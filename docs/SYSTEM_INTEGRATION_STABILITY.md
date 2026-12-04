@@ -137,3 +137,23 @@ These are on-demand observations, not live route or safety certification. Native
 rail, air/ferry runtime readiness, other registry domains, diagnostics UI,
 performance telemetry and present/absent native proof remain open. Do not
 publish a new runtime until original acceptance and exact-tree verification pass.
+
+## INT-04 / INT-06 / INT-10 — registered public transport readiness
+
+`TransportReadiness` centralizes the public registered passenger admission
+checks: route ownership and availability, current infrastructure fingerprint,
+commissioned endpoints, international policy and optional native engine.
+`NativePassengerLink` binds the exact MTR link and direction to its current
+network digest, endpoints, country, distance and mode. The existing rail owner
+indexes this immutable projection during initialization, shares the same mode
+selection with registration, and does not invent a second ledger. Existing
+public property permission checks, native network readiness, tickets, prices,
+payments and boarding remain in their original owners. At exact road booking,
+check the path's fingerprint, endpoints and distance even when the geometry
+cache already has a path, then require the original historical construction
+proof. General provisioned journeys, medical, freight and private vehicles
+retain their previous admission contracts; these changes do not claim to
+complete their integration. `/hgintegration transport` reports provider and
+network readiness without creating Society data or generating chunks. Unit
+fixtures cover all native public modes and stale route identity. Native
+present/absent, actual public journey and save/reopen acceptance remain open.

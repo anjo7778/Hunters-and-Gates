@@ -3,6 +3,7 @@ package com.huntersandgates.command;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.integration.WorldInfrastructureRegistry;
 import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
+import com.huntersandgates.transport.service.TransportReadiness;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.CommandSourceStack;
@@ -22,6 +23,7 @@ public final class IntegrationCommands {
                 .requires(source -> source.hasPermission(2))
                 .executes(ctx -> status(ctx.getSource()))
                 .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
+                .then(Commands.literal("transport").executes(ctx -> transport(ctx.getSource())))
                 .then(Commands.literal("city")
                         .then(Commands.argument("country", IntegerArgumentType.integer(0, 31))
                                 .then(Commands.argument("city", IntegerArgumentType.integer(0, 8))
@@ -45,6 +47,15 @@ public final class IntegrationCommands {
         }
         info(source, audit.modernActive() ? "Published plan identities agree; native service checks are separate."
                 : "No inconsistent published links detected. Full modern infrastructure is not active.");
+        return 1;
+    }
+
+    private static int transport(CommandSourceStack source) {
+        var status = TransportReadiness.providers(source.getServer().overworld());
+        info(source, "Road provider=" + status.roadProvider() + ", construction plan=" + status.roadPlan());
+        info(source, "Native rail/ferry/air provider=" + status.nativeProvider() + ", network ready=" + status.nativeReady());
+        info(source, status.nativeStatus());
+        info(source, "Provider status is not a route, seat, boarding or arrival guarantee.");
         return 1;
     }
 

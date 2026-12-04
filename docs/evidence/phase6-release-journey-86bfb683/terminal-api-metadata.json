@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "kind": "serialized_original_terminal_api_metadata",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47241328903,
+  "job": {
+    "id": 144733224834,
+    "name": "modern-smoke / rendered-journeys",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47241328903,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install native display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare verified complete runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Independently verify original frames, every paid leg and native reload evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15805676200,
+    "name": "huntersgates-modern-journeys-86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "size_in_bytes": 19951734,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15805676200",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15805676200/zip",
+    "expired": false,
+    "created_at": "2026-12-04T03:09:26Z",
+    "expires_at": "2026-12-18T03:09:24Z",
+    "updated_at": "2026-12-04T03:09:26Z",
+    "digest": "sha256:6451bc858949b3469c0108f1b82fadeba18bad38dfe4a6eb6907e365fb695d63",
+    "workflow_run": {
+      "id": 47241328903,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "release/huntersgates-v0.6.0-alpha.2",
+      "head_sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    }
+  },
+  "source": {
+    "commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "parents": [
+      "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+      "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+    ],
+    "git_commit_api_independently_read": true
+  }
+}

@@ -351,3 +351,42 @@ for distance, retained return, pending cleanup, health and removed witnesses
 without changing the original one-tick assertion or tolerance. Root cause and
 native retest remain open. Do not waive this regression or infer that a
 successful compatibility run proves combined gameplay acceptance.
+
+## INT-11 follow-up — independent compatibility receipt
+
+The follow-up branch preserves the original powers run on its frozen head.
+Changes to either integration preflight or acceptance script now trigger
+the powers PR workflow. Source preflight additionally compares the pack,
+installer manifest and explicit Gradle Minecraft/NeoForge versions; it
+rejects missing or duplicate ordinary runtime assignments.
+
+The standalone NeoForge compatibility workflow now has a non-publishing
+`integration-compatibility-acceptance` job on system-stability PRs. It uses
+the same exact checkout and same-attempt inventory checks under a separate
+compatibility scope, requires the original family-source check, complete
+transaction regression suite and disposable server boot/tick/save/stop
+step, and rejects powers receipts in that scope. Its artifact is named
+`integration-compatibility-acceptance-<checkout>-<attempt>`. The powers
+receipt still covers its original twelve leaves only. Neither receipt
+alone constitutes combined acceptance: reviewers must require both
+successful receipts for the same PR base, head, checkout and tree, plus
+the remaining feature-specific native and delivery evidence. A change in
+the tested source invalidates earlier acceptance. No previous CI has
+been cancelled, no release or pack pins have been changed, and the
+follow-up still requires its own verification.
+
+To check the downloaded receipts against a reviewed candidate, run from the
+follow-up source checkout (replace all placeholder values with the exact
+reviewed PR identity):
+
+```sh
+python tools/integration_receipts.py --powers powers.json --compatibility compatibility.json --base BASE_SHA --head HEAD_SHA --checkout MERGE_SHA --tree TREE_SHA --pull-request PR_NUMBER
+```
+
+The matcher requires the full expected job inventory for both scopes and
+distinct valid run IDs, with matching base, head, checkout, tree and PR.
+It checks receipt contents only; reviewers must obtain original artifacts
+from GitHub, independently verify each workflow's conclusion and confirm
+that the reviewed candidate is still current. Independent workflows may
+have different attempt numbers. This is not a signed attestation, a
+merge permission, or a release/activation gate by itself.

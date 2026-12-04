@@ -1,6 +1,6 @@
 """Verify the exact integration PR checkout and its required Actions test leaves.
 
-Run only on the original non-publishing powers workflow. This gate checks
+Run only on the reviewed non-publishing powers or compatibility workflow. This gate checks
 GitHub's same-attempt job/step metadata and the actual checkout identity; the
 existing native/rendered evidence verifiers remain mandatory. It does not
 authenticate an arbitrary exported JSON report or approve a release.
@@ -83,14 +83,30 @@ REQUIRED = {
     },
 }
 NON_TEST_JOBS = {"integration-acceptance", "publish-prerelease"}
+COMPATIBILITY_REQUIRED = {
+    "compatibility": (
+        "Require current family sources",
+        "Validate definition and transaction regression tests",
+        "Boot, tick, save and stop a disposable NeoForge server",
+    ),
+}
+SCOPES = {
+    "powers": ("Hunter powers addon", "integration-powers-workflow-only",
+               REQUIRED_GROUPS, REQUIRED, NON_TEST_JOBS),
+    "compatibility": ("Minecraft 1.21.1 NeoForge compatibility",
+                      "integration-compatibility-workflow-only",
+                      {"compatibility"}, COMPATIBILITY_REQUIRED,
+                      {"integration-compatibility-acceptance"}),
+}
 
 
-def validate_jobs(pages, needs, head, run_id, attempt):
+def validate_jobs(pages, needs, head, run_id, attempt, *, scope="powers"):
     """Strictly require every original leaf and critical step in one attempt."""
+    _, _, required_groups, required, non_test_jobs = SCOPES[scope]
     errors = []
-    if set(needs) != REQUIRED_GROUPS:
+    if set(needs) != required_groups:
         errors.append("Required workflow dependency groups changed")
-    for group in sorted(REQUIRED_GROUPS):
+    for group in sorted(required_groups):
         if needs.get(group, {}).get("result") != "success":
             errors.append(f"dependency group did not pass: {group}")
     if not isinstance(pages, list) or not pages:
@@ -109,14 +125,14 @@ def validate_jobs(pages, needs, head, run_id, attempt):
         if name in by_name:
             errors.append(f"duplicate job name: {name}")
         by_name[name] = job
-        if name not in REQUIRED and name not in NON_TEST_JOBS:
+        if name not in required and name not in non_test_jobs:
             errors.append(f"unreviewed workflow leaf: {name}")
         if job.get("run_id") != run_id or job.get("run_attempt") != attempt:
             errors.append(f"wrong run or attempt: {name}")
         # Actions lists the PR head SHA rather than the synthetic merge SHA.
         if job.get("head_sha") != head:
             errors.append(f"wrong PR head: {name}")
-    for name, steps in REQUIRED.items():
+    for name, steps in required.items():
         job = by_name.get(name)
         if job is None:
             errors.append(f"missing required job: {name}")
@@ -147,14 +163,18 @@ def checkout_identity(repo, event, sha):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scope", choices=sorted(SCOPES), default="powers")
     parser.add_argument("--jobs", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    report = {"schema": 1, "scope": "integration-powers-workflow-only",
+    workflow, scope, _, required, _ = SCOPES[args.scope]
+    report = {"schema": 1, "scope": scope,
               "status": "blocked", "errors": []}
     try:
         if os.environ["GITHUB_EVENT_NAME"] != "pull_request":
             raise ValueError("Integration gate requires a pull_request checkout")
+        if os.environ["GITHUB_WORKFLOW"] != workflow:
+            raise ValueError("Workflow does not match acceptance scope")
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
         repo = Path(__file__).resolve().parents[1]
         report.update(checkout_identity(repo, event, os.environ["GITHUB_SHA"]))
@@ -163,8 +183,8 @@ def main():
         report["errors"] = tree_errors(repo, report["checkout"]) + validate_jobs(
             json.loads(args.jobs.read_text(encoding="utf-8")),
             json.loads(os.environ["INTEGRATION_NEEDS"]),
-            report["head"], report["run_id"], report["attempt"])
-        report["required_jobs"] = sorted(REQUIRED)
+            report["head"], report["run_id"], report["attempt"], scope=args.scope)
+        report["required_jobs"] = sorted(required)
         if not report["errors"]:
             report["status"] = "passed"
     except (OSError, ValueError, TypeError, KeyError, AttributeError, subprocess.SubprocessError) as exc:

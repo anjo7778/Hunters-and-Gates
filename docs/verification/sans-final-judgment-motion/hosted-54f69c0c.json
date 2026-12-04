@@ -1,0 +1,71 @@
+{
+  "source_commit": "54f69c0c1af70921b44a67cc7634e2ab329732ae",
+  "source_tree": "60f6f371c3b606c149eb8fdc5da9e6df74f051e8",
+  "run_id": 47230984407,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47230984407",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 144697864109,
+      "name": "build-and-test",
+      "conclusion": "success",
+      "started_at": "2026-12-04T00:03:19Z",
+      "completed_at": "2026-12-04T00:16:42Z"
+    },
+    {
+      "id": 144697864620,
+      "name": "native-staff / native-staff-candidate",
+      "conclusion": "success",
+      "started_at": "2026-12-04T00:23:13Z",
+      "completed_at": "2026-12-04T00:26:56Z"
+    },
+    {
+      "id": 144697864728,
+      "name": "client-smoke / rendered-client",
+      "conclusion": "success",
+      "started_at": "2026-12-03T23:51:52Z",
+      "completed_at": "2026-12-04T00:09:06Z"
+    },
+    {
+      "id": 144697864733,
+      "name": "city-smoke / rendered-cities",
+      "conclusion": "success",
+      "started_at": "2026-12-04T00:11:13Z",
+      "completed_at": "2026-12-04T00:23:11Z"
+    },
+    {
+      "id": 144697864841,
+      "name": "city-smoke / independent-city-orders (23)",
+      "conclusion": "success",
+      "started_at": "2026-12-03T23:54:55Z",
+      "completed_at": "2026-12-04T00:03:26Z"
+    },
+    {
+      "id": 144697864989,
+      "name": "city-smoke / city-disabled-order-control",
+      "conclusion": "success",
+      "started_at": "2026-12-04T00:11:34Z",
+      "completed_at": "2026-12-04T00:14:57Z"
+    },
+    {
+      "id": 144697864997,
+      "name": "city-smoke / independent-city-orders (3)",
+      "conclusion": "success",
+      "started_at": "2026-12-04T00:12:56Z",
+      "completed_at": "2026-12-04T00:30:14Z"
+    },
+    {
+      "id": 144717594210,
+      "name": "publish-prerelease",
+      "conclusion": "skipped",
+      "started_at": "2026-12-04T00:30:14Z",
+      "completed_at": "2026-12-04T00:30:14Z"
+    }
+  ],
+  "rendered_client_log_summary": [
+    "2026-12-04T00:08:49.0450508Z [00:08:48] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: HUNTERS_GATES_CLIENT_SMOKE_PASSED: 5533 checks, 640 screenshots",
+    "2026-12-04T00:08:49.6266647Z BUILD SUCCESSFUL in 16m 34s",
+    "2026-12-04T00:08:50.0804906Z Rendered client passed 5533 steps; 322 abilities and every firing beam, native NPC casts, settings and reconnect have current frame evidence."
+  ],
+  "scope": "Full required Hunter powers workflow on the original published native implementation, before the later camera-only fixture and evidence publication. Native integration with and without Hunter Society, complete baseline client/reconnect, native staff, and city jobs passed. The feature-branch release job was intentionally skipped. This does not claim experimental shader-profile acceptance or acceptance of later fixture additions."
+}

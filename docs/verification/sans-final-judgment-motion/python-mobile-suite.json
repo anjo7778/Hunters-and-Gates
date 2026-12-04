@@ -1,0 +1,22 @@
+{
+  "source_commit": "df817aab332d2dc424efc1fd20ffe2f834cba91a",
+  "source_tree": "9560116f984e0bb3310bf89553736ff05bbcf774",
+  "command": "python3 -m unittest discover -s tests -v",
+  "tests": 616,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "duration_seconds": 101.687,
+  "log": "python-mobile-suite.log.gz",
+  "log_sha256": "ecb637fef6114e8243df71532891b098594cc44814f6ce062495d6e282a8be51",
+  "uncompressed_log_sha256": "c26b296b9d7aa22c4c3a38b5b990a46be4e6e08fa82a061544a3eba333e8f3ab",
+  "changed_test_and_tool_source_sha256": {
+    "tools/sans_victim_motion_evidence.py": "d1c1b9b99ccc104634895b024fa2b54a3f98968d98a8ad600ca8067087cb1445",
+    "tests/sans_victim_motion_fixtures.py": "359ac1a40d8354387c29fdd7a013f988d930c8017b73e8b5a2a9c115b15e5f89",
+    "tests/test_sans_victim_motion_evidence.py": "2aaf3efe946796da94d55faaca54523ac2eb6098af91557e4e2e0000ccf727bc",
+    "tools/verify_client_smoke.py": "3c899a748166b79dc421a7cde26d770a665040e7903d23f586ab389582dbd0d8",
+    "tests/test_client_evidence.py": "ac6e7b7a87ac2148a28e3746f104375723dd27cf0c991ffbb76210417c280a5d"
+  },
+  "scope": "Complete repository Python unittest suite including 21 new native-victim evidence tests and two new full-client proof requirements. Synthetic parser fixtures are not runtime gameplay or rendered acceptance. Java production sources are unchanged."
+}

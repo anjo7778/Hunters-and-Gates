@@ -38,7 +38,7 @@ jobs:
               sys.path.insert(0,'tools')
               from compatibility import scrub
               root=Path('addon/build/gametest-npc-aegis-acquisition');out=Path('test-results/native-return-observation')/str(iteration);out.mkdir(parents=True,exist_ok=False)
-              record={'schema':1,'source':os.environ['GITHUB_SHA'],'release_acceptance':False,'scope':'Fixture geometry candidate: original scoped instance rooms/corridors, collision-clear pickup approach and native exit query; original actors, native combat/collection/return and finite deadlines unchanged; not release acceptance','files':{}}
+              record={'schema':1,'source':os.environ['GITHUB_SHA'],'release_acceptance':False,'scope':'Fixture geometry/native-reload-witness candidate: exact private native-factory lineage + actual disk join only; original rooms/corridors/pickup/exit; native actors, damage, drops, collection, return and deadlines unchanged; not release acceptance','files':{}}
               if root.is_dir():
                   for p in root.iterdir():
                       if p.is_file() and p.suffix in {'.xml','.json','.marker'} and p.stat().st_size<=8*1024*1024:
@@ -46,7 +46,7 @@ jobs:
                   log=root/'logs/latest.log'
                   if log.is_file():
                       with log.open('rb') as f:f.seek(max(0,log.stat().st_size-4*1024*1024));raw=f.read(4*1024*1024)
-                      text=scrub(raw.decode('utf-8',errors='replace'));(out/'native-bounded-scrubbed.log').write_text(text,encoding='utf-8');record['observations']=[line for line in text.splitlines() if 'HG_RETURN_PORTAL_OBSERVATION' in line or 'HG_NATIVE_GOD_INITIAL_STATE' in line]
+                      text=scrub(raw.decode('utf-8',errors='replace'));(out/'native-bounded-scrubbed.log').write_text(text,encoding='utf-8');record['observations']=[line for line in text.splitlines() if 'HG_RETURN_PORTAL_OBSERVATION' in line or 'HG_NATIVE_GOD_INITIAL_STATE' in line or 'HG_NATIVE_GOD_JOIN_ORIGIN' in line]
               record['changed_paths']=subprocess.check_output(['git','diff','--name-only','38c860df285979206fb953d67541f03864ba1b80','HEAD'],text=True).splitlines()
               assert set(record['changed_paths'])=={'.github/workflows/phase4-native-return-observation.yml','addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java','addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java'}
               (out/'diagnostic.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')

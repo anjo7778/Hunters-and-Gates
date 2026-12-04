@@ -191,6 +191,8 @@ public final class NativeSocietyGodAcquisitionGameTests {
         final List<Runnable> cleanup = new ArrayList<>();
         final List<ItemEntity> originalDrops = new ArrayList<>();
         final Set<LivingEntity> originalNativeBosses = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        final Set<LivingEntity> reloadedNativeBosses = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        int nativeBossJoinObservations;
         NativeSocietyGateRightsGameTests.Fixture civic;
         TestHunters hunter;
         Connection connection;
@@ -312,6 +314,27 @@ public final class NativeSocietyGodAcquisitionGameTests {
                     helper.assertTrue(originalNativeBosses.size() < 8, "The passive original-boss observer is finite");
                     originalNativeBosses.add(body);
                 }
+                // A genuine original may be natively saved/unloaded before the
+                // controlled party reaches its room. Trust only an actual disk
+                // join with a prior private native-factory witness, exact UUID,
+                // type and persistent instance/encounter/marker lineage.
+                boolean originalReload=event.loadedFromDisk()&&java.util.stream.Stream.concat(
+                        originalNativeBosses.stream(),reloadedNativeBosses.stream()).anyMatch(prior->
+                    prior!=body&&prior.isRemoved()&&prior.getRemovalReason()==net.minecraft.world.entity.Entity.RemovalReason.UNLOADED_TO_CHUNK
+                    &&prior.getUUID().equals(body.getUUID())&&prior.getType()==body.getType()
+                    &&prior.getPersistentData().getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                    &&body.getPersistentData().getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                    &&java.util.List.of(DungeonMobLevelAdapter.INSTANCE_TAG,DungeonMobLevelAdapter.ENCOUNTER_TAG,DungeonMobLevelAdapter.MARKER_TAG)
+                        .stream().allMatch(key->!prior.getPersistentData().getString(key).isBlank()
+                            &&prior.getPersistentData().getString(key).equals(body.getPersistentData().getString(key))));
+                if(originalReload){
+                    helper.assertTrue(reloadedNativeBosses.size()<8,"The native boss reload witness is finite");
+                    reloadedNativeBosses.add(body);
+                }
+                if(++nativeBossJoinObservations<=16)LogUtils.getLogger().info(
+                    "HG_NATIVE_GOD_JOIN_ORIGIN uuid={} object={} originalFactory={} loadedFromDisk={} originalReload={} ticks={} originalObjects={} reloadObjects={} frames={}",
+                    body.getUUID(),System.identityHashCode(body),originalSpawn,event.loadedFromDisk(),originalReload,body.tickCount,
+                    originalNativeBosses.size(),reloadedNativeBosses.size(),StackWalker.getInstance().walk(frames->frames.limit(16).map(Object::toString).toList()));
             };
             attackListener = event -> {
                 if (event.getEntity() == hunter.player && event.getTarget() == boss) {
@@ -439,7 +462,10 @@ public final class NativeSocietyGodAcquisitionGameTests {
                         "The original native God mob pool spawns That Which Made Them");
                 boss = (LivingEntity) body;
                 var tag = boss.getPersistentData();
+                boolean witnessedOriginal=originalNativeBosses.contains(boss)||reloadedNativeBosses.contains(boss);
                 String nativeInitial="original="+originalNativeBosses.contains(boss)
+                    +" nativeReload="+reloadedNativeBosses.contains(boss)+" originalObjects="+originalNativeBosses.size()
+                    +" priorSameUuid="+originalNativeBosses.stream().anyMatch(prior->prior.getUUID().equals(boss.getUUID()))
                     +" runtime="+tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
                     +" instance="+tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())
                     +" encounter="+tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key())
@@ -447,7 +473,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
                     +" inside="+lair.bounds().contains(boss.blockPosition())+" alive="+boss.isAlive()
                     +" hp="+boss.getHealth()+" max="+boss.getMaxHealth()+" position="+boss.position()+" ticks="+boss.tickCount;
                 LogUtils.getLogger().info("HG_NATIVE_GOD_INITIAL_STATE {}",nativeInitial);
-                helper.assertTrue(originalNativeBosses.contains(boss) && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                helper.assertTrue(witnessedOriginal && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
                                 && tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())
                                 && tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key())
                                 && tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id())

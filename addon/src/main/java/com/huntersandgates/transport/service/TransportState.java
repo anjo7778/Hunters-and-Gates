@@ -176,6 +176,12 @@ public final class TransportState {
      * Unfinished road services still require READY. */
     public static boolean publicPassengerRoute(Route r){
         return r!=null&&(r.status()==ServiceStatus.READY||provisionedNativePassengerRoute(r))
+                &&hasPublicPassengerIdentity(r);
+    }
+    /** Public passenger mode and identity only; each caller must separately
+     * enforce service availability and its physical admission requirements. */
+    public static boolean hasPublicPassengerIdentity(Route r){
+        return r!=null
                 &&Set.of(Mode.TAXI,Mode.BUS,Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,
                         Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT).contains(r.mode())
                 &&!r.id().startsWith("rescue/")&&!r.id().startsWith("charter/")
@@ -317,6 +323,18 @@ public final class TransportState {
         changed(); return true;
     }
 
+    /** A failed external settlement keeps its funded value in the existing native refund owner.
+     * Check headroom for retaining and claiming; the trusted caller must prove
+     * funding and deduplicate the settlement. This is not a new wallet or a reservation of future revisions. */
+    public boolean canRetainRefund(Actor actor, long amount) {
+        return actor != null && amount > 0 && amount <= MAX_MONEY && changes <= Long.MAX_VALUE - 2
+                && refund(actor) <= MAX_MONEY - amount
+                && (refunds.containsKey(actor) || refunds.size() < MAX_TRIPS);
+    }
+    public boolean retainRefund(Actor actor, long amount) {
+        if (!canRetainRefund(actor, amount) || !addRefund(actor, amount)) return false;
+        changed(); return true;
+    }
     public boolean canClaimRefund(Actor actor, long amount) {
         return actor != null && changes < Long.MAX_VALUE && amount > 0 && refund(actor) == amount;
     }

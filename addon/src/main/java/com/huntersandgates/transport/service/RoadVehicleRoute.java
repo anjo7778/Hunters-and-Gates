@@ -22,7 +22,7 @@ public final class RoadVehicleRoute {
     public static final class Path {
         private final List<Point> points;
         private final long[] distances;
-        private final boolean[] laneJoins;
+        private final RoadLaneGeometry laneGeometry;
         private final RoadConstructionPlan plan;
         Path(List<Point> points, RoadConstructionPlan plan) {
             List<Point> compact = new ArrayList<>();
@@ -38,7 +38,7 @@ public final class RoadVehicleRoute {
             }
             this.points = List.copyOf(compact); this.plan = plan; distances = new long[this.points.size()];
             for (int i = 1; i < this.points.size(); i++) distances[i] = distances[i - 1] + length(this.points.get(i - 1), this.points.get(i));
-            laneJoins = laneJoins();
+            laneGeometry = new RoadLaneGeometry(this.points.stream().map(p -> new RoadLaneGeometry.Point(p.x(),p.z())).toList());
         }
         public List<Point> points() { return points; }
         /** Reuse the same surveyed geometry; do not plan a new return shortcut. */
@@ -66,60 +66,9 @@ public final class RoadVehicleRoute {
             return List.copyOf(result);
         }
         public Sample sample(double along, double laneOffset) {
-            along = Math.clamp(along, 0, distance()); int segment = 1;
-            while (segment < distances.length - 1 && distances[segment] < along) segment++;
-            Point a = points.get(segment - 1), b = points.get(segment);
-            double t = (along - distances[segment - 1]) / Math.max(1, distances[segment] - distances[segment - 1]);
-            double x = a.x() + (b.x() - a.x()) * t, z = a.z() + (b.z() - a.z()) * t;
-            double dx = Math.signum(b.x() - a.x()), dz = Math.signum(b.z() - a.z());
-            // Join opposite lanes at separate miter points on the existing
-            // turning apron. Short U-turn and terminal clusters retain the
-            // original center approach; a reversed inner lane is not safe.
-            double fromStart = along - distances[segment - 1], toEnd = distances[segment] - along;
-            boolean joinedStart = laneJoins[segment - 1], joinedEnd = laneJoins[segment];
-            double offset = laneOffset * Math.min(joinedStart ? 1 : Math.clamp(fromStart / 8, 0, 1),
-                    joinedEnd ? 1 : Math.clamp(toEnd / 8, 0, 1));
-            x -= dz * offset; z += dx * offset;
-            double startWeight = joinedStart ? Math.clamp(1 - fromStart / 8, 0, 1) : 0;
-            double endWeight = joinedEnd ? Math.clamp(1 - toEnd / 8, 0, 1) : 0;
-            // Overlapping transitions are admitted only on short S links.
-            // Their two adjacent normals agree, so retain one full miter
-            // contribution instead of adding the same lane offset twice.
-            double weightTotal = Math.max(1, startWeight + endWeight);
-            if (startWeight > 0) {
-                Point previous = points.get(segment - 2);
-                double weight = startWeight / weightTotal;
-                x -= Math.signum(a.z() - previous.z()) * offset * weight;
-                z += Math.signum(a.x() - previous.x()) * offset * weight;
-            }
-            if (endWeight > 0) {
-                Point next = points.get(segment + 1);
-                double weight = endWeight / weightTotal;
-                x -= Math.signum(next.z() - b.z()) * offset * weight;
-                z += Math.signum(next.x() - b.x()) * offset * weight;
-            }
-            var surface = plan.surface((int) Math.round(x), (int) Math.round(z)).orElseThrow(() -> new IllegalStateException("Vehicle route escaped its surveyed surface"));
-            return new Sample(x + 0.5, surface.surfaceY(), z + 0.5, along, segment);
-        }
-        private boolean[] laneJoins() {
-            boolean[] joined = new boolean[points.size()];
-            for (int at = 1; at < points.size() - 1; at++)
-                joined[at] = (points.get(at - 1).x() == points.get(at).x()) != (points.get(at).x() == points.get(at + 1).x());
-            for (int edge = 0; edge < points.size() - 1; edge++) {
-                if (distances[edge + 1] - distances[edge] >= 8) continue;
-                boolean sameOuterDirection = edge > 0 && edge + 2 < points.size()
-                        && Math.signum(points.get(edge).x() - points.get(edge - 1).x()) == Math.signum(points.get(edge + 2).x() - points.get(edge + 1).x())
-                        && Math.signum(points.get(edge).z() - points.get(edge - 1).z()) == Math.signum(points.get(edge + 2).z() - points.get(edge + 1).z());
-                if (!sameOuterDirection) joined[edge] = joined[edge + 1] = false;
-            }
-            // A short connected cluster uses one policy on both sides of each
-            // shared vertex. Two linear passes propagate an unsafe U/terminal
-            // boundary, preserving the old continuous taper for that cluster.
-            for (int at = 1; at < points.size(); at++)
-                if (distances[at] - distances[at - 1] < 8 && !joined[at - 1]) joined[at] = false;
-            for (int at = points.size() - 2; at >= 0; at--)
-                if (distances[at + 1] - distances[at] < 8 && !joined[at + 1]) joined[at] = false;
-            return joined;
+            var at=laneGeometry.sample(along,laneOffset);
+            var surface=plan.surface((int)Math.round(at.x()),(int)Math.round(at.z())).orElseThrow(() -> new IllegalStateException("Vehicle route escaped its surveyed surface"));
+            return new Sample(at.x()+0.5,surface.surfaceY(),at.z()+0.5,at.distance(),at.segment());
         }
         public double project(double x, double z, double previous) {
             double best = Math.clamp(previous, 0, distance()), squared = Double.POSITIVE_INFINITY;

@@ -10,7 +10,7 @@ from verify_god_acquisition import require, integer, exact_uuid
 SCOPE = "original_native_stationary_altar_defense"
 
 
-def verify_altar_defense(data: dict, *, instance: str, world: str, boss: str) -> None:
+def verify_altar_defense(data: dict, *, instance: str, world: str, boss: str, encounter: str) -> None:
     require(type(data) is dict and data.get("schema") == 1 and data.get("scope") == SCOPE
             and data.get("fresh_world_run") == world and data.get("full_acceptance") is False,
             "Missing original stationary altar-defense scope")
@@ -21,10 +21,54 @@ def verify_altar_defense(data: dict, *, instance: str, world: str, boss: str) ->
     integer(data, "native_cinematic_wait_ticks", 0, 9_999)
     attempts = integer(data, "attempts", 0, 9_999)
     integer(data, "completed_invariant_checks", attempts, attempts)
+    integer(data, "reward_ledger_checks", attempts, attempts)
     hits = integer(data, "native_damage_hits", 0, attempts)
     damage = data.get("native_damage")
     require(type(damage) in (int, float) and math.isfinite(damage) and damage >= 0
             and (hits > 0) == (damage > 0), "Stationary defense damage must be actually observed")
+    controls = data.get("discovery_encounter_controls")
+    require(type(controls) is dict and controls.get("scope") == "read_only_original_native_authorization"
+            and controls.get("instance") == instance and controls.get("boss") == boss
+            and controls.get("boss_encounter") == encounter,
+            "Missing real native boss/normal discovery authorization controls")
+    require(exact_uuid(controls.get("normal"), "normal") != boss,
+            "The native normal-wave control cannot substitute the original boss")
+    for key in ("boss_encounter", "normal_encounter", "normal_marker"):
+        require(type(controls.get(key)) is str and re.fullmatch(r"[a-zA-Z0-9_.:/-]{1,160}", controls[key]) is not None,
+                "Native discovery controls require their original encounter and marker")
+    require(controls["boss_encounter"] != controls["normal_encounter"],
+            "Normal and boss discovery controls must use distinct original native waves")
+    for key in ("boss_native_role", "boss_player_authorized", "boss_npc_authorized", "reward_ledgers_unchanged"):
+        require(controls.get(key) is True, "Missing real native discovery positive or invariant: " + key)
+    for key in ("normal_native_role", "normal_player_authorized", "normal_npc_authorized"):
+        require(controls.get(key) is False, "A normal native wave cannot reserve exceptional rewards: " + key)
+    deaths = integer(data, "native_normal_deaths", 0, hits)
+    first_death, last_death = data.get("first_native_normal_death"), data.get("last_native_normal_death")
+    require(type(first_death) is dict and type(last_death) is dict, "Missing bounded actual normal-wave death records")
+    if deaths == 0:
+        require(first_death == last_death == {}, "A native normal death cannot be invented")
+    else:
+        if deaths == 1:
+            require(first_death == last_death, "One actual native normal death requires one consistent retained record")
+        for entry, number in ((first_death, 1), (last_death, deaths)):
+            integer(entry, "number", number, number)
+            integer(entry, "attempt", 1, attempts)
+            integer(entry, "game_time", 0, 2**63 - 1)
+            integer(entry, "native_damage_hits", 1, 1)
+            require(exact_uuid(entry.get("target"), "target") != boss and entry.get("instance") == instance
+                    and entry.get("native_encounter_boss") is False and entry.get("encounter") != encounter,
+                    "Actual normal death must remain bound to an original nonboss wave")
+            for key in ("encounter", "marker"):
+                require(type(entry.get(key)) is str and re.fullmatch(r"[a-zA-Z0-9_.:/-]{1,160}", entry[key]) is not None,
+                        "Actual normal death requires original tracked encounter and marker")
+            for key in ("tracked_before_attack", "reward_ledgers_unchanged", "original_boss_alive"):
+                require(entry.get(key) is True, "Missing actual normal-death invariant: " + key)
+            before, after = entry.get("boss_health_before"), entry.get("boss_health_after")
+            require(type(before) in (int, float) and math.isfinite(before) and before > 0 and after == before,
+                    "Actual normal death cannot replace or damage the original boss")
+        require(last_death["attempt"] - first_death["attempt"] >= deaths - 1
+                and last_death["game_time"] - first_death["game_time"] >= deaths - 1,
+                "Actual normal-death records must retain their native attack order")
     first, last = data.get("first_attack"), data.get("last_attack")
     require(type(first) is dict and type(last) is dict, "Missing bounded stationary-defense records")
     if attempts == 0:
@@ -43,7 +87,8 @@ def verify_altar_defense(data: dict, *, instance: str, world: str, boss: str) ->
         require(type(charge) in (int, float) and math.isfinite(charge) and charge == 1,
                 "Stationary attacks require full native charge")
         for key in ("native_reach", "native_selected_original_target", "line_of_sight",
-                    "stationary_player_and_unchanged_finder", "original_boss_health_and_attribution_unchanged"):
+                    "stationary_player_and_unchanged_finder", "original_boss_health_and_attribution_unchanged",
+                    "reward_ledgers_unchanged"):
             require(entry.get(key) is True, "Missing actual stationary native guard: " + key)
         require(entry.get("boss_no_ai") is False, "The native cinematic must release before stationary defense")
         before, after = entry.get("boss_health_before"), entry.get("boss_health_after")
@@ -99,3 +144,13 @@ def verify_altar_defense(data: dict, *, instance: str, world: str, boss: str) ->
     require(sum(value["native_damage_hits"] for value in retained) <= hits
             and sum(value["native_damage"] for value in retained) <= damage,
             "Distinct retained stationary attacks cannot exceed their aggregate damage")
+    for death in (() if deaths == 0 else (first_death, last_death)):
+        require(first["game_time"] <= death["game_time"] <= last["game_time"],
+                "An actual normal death must occur within the original native attack interval")
+        for attack in retained:
+            if attack["attempt"] == death["attempt"]:
+                require(attack["native_target_guard"]["target"] == death["target"]
+                        and attack["game_time"] == death["game_time"] and attack["target_health_after"] == 0
+                        and attack["native_damage_hits"] == death["native_damage_hits"]
+                        and attack["boss_health_after"] == death["boss_health_after"],
+                        "A retained actual normal death must agree with its original native attack")

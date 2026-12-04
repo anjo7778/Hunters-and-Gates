@@ -458,7 +458,7 @@ def verify_evidence(row: dict) -> dict:
     verify_melee_geometry(row)
     verify_altar_geometry(row)
     verify_altar_defense(row.get("native_altar_defense"), instance=row["instance"],
-                        world=row["fresh_world_run"], boss=row["boss"])
+                        world=row["fresh_world_run"], boss=row["boss"], encounter=row.get("encounter"))
     require(row.get("discovery_finder") == row["npc_profile"]
             and row.get("final_owner") == row["native_player_participant"],
             "The original NPC discoverer and final funded owner lineage do not agree")

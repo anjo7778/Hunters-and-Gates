@@ -51,6 +51,16 @@ def original_evidence():
         "full_acceptance": False, "source_commit": "a" * 40, "native_combat_tick_limit": 10_000, "native_cinematic_wait_ticks": 0,
         "attempts": 0, "completed_invariant_checks": 0, "native_damage_hits": 0, "native_damage": 0,
         "first_attack": {}, "last_attack": {},
+        "reward_ledger_checks": 0, "native_normal_deaths": 0,
+        "first_native_normal_death": {}, "last_native_normal_death": {},
+        "discovery_encounter_controls": {
+            "scope": "read_only_original_native_authorization", "instance": row["instance"], "boss": row["boss"],
+            "boss_encounter": "boss_0", "boss_native_role": True,
+            "boss_player_authorized": True, "boss_npc_authorized": True,
+            "normal": str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/normal")),
+            "normal_encounter": "lair_adds", "normal_marker": "lair_0_0", "normal_native_role": False,
+            "normal_player_authorized": False, "normal_npc_authorized": False, "reward_ledgers_unchanged": True,
+        },
     }
     return row
 

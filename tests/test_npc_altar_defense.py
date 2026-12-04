@@ -27,16 +27,69 @@ def defense_record():
         "player_bounds": [0, 0, 0, .6, 1.8, .6], "target_bounds": [.5, 0, 0, 1.5, 2, 1],
         "native_reach": True, "native_selected_original_target": True, "line_of_sight": True,
         "stationary_player_and_unchanged_finder": True, "original_boss_health_and_attribution_unchanged": True,
+        "reward_ledgers_unchanged": True,
         "boss_no_ai": False, "boss_health_before": 4_000.0, "boss_health_after": 4_000.0,
         "target_health_before": 300.0, "target_health_after": 250.0, "native_damage_hits": 1, "native_damage": 50.0,
     }
     data = row["native_altar_defense"]
-    data.update(attempts=1, completed_invariant_checks=1, native_damage_hits=1, native_damage=50.0,
+    data.update(attempts=1, completed_invariant_checks=1, reward_ledger_checks=1, native_damage_hits=1, native_damage=50.0,
                 first_attack=attack, last_attack=copy.deepcopy(attack), native_cinematic_wait_ticks=60)
     return row
 
 
 class StationaryAltarDefenseTests(unittest.TestCase):
+    def test_native_encounter_role_is_required_for_both_real_actor_kinds(self):
+        for key, value in (("boss_native_role", False), ("boss_player_authorized", False),
+                           ("boss_npc_authorized", False), ("normal_native_role", True),
+                           ("normal_player_authorized", True), ("normal_npc_authorized", True),
+                           ("reward_ledgers_unchanged", False), ("normal_encounter", "boss_0"),
+                           ("boss_encounter", "another_boss")):
+            row = defense_record()
+            row["native_altar_defense"]["discovery_encounter_controls"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_evidence(row)
+
+    def test_actual_normal_death_retains_original_role_damage_and_reward_refusal(self):
+        row = defense_record()
+        data = row["native_altar_defense"]
+        data["native_normal_deaths"] = 1
+        death = {"number": 1, "attempt": 1, "game_time": 200,
+                 "target": data["first_attack"]["native_target_guard"]["target"], "instance": row["instance"],
+                 "encounter": "lair_adds", "marker": "lair_0_0", "native_encounter_boss": False,
+                 "tracked_before_attack": True, "native_damage_hits": 1, "reward_ledgers_unchanged": True,
+                 "original_boss_alive": True, "boss_health_before": 4_000.0, "boss_health_after": 4_000.0}
+        data.update(first_native_normal_death=death, last_native_normal_death=copy.deepcopy(death))
+        for name in ("first_attack", "last_attack"):
+            data[name]["target_health_after"] = 0
+        self.assertEqual(verify_evidence(row), row)
+        for key, value in (("target", row["boss"]), ("native_encounter_boss", True),
+                           ("tracked_before_attack", False), ("native_damage_hits", 0),
+                           ("reward_ledgers_unchanged", False), ("original_boss_alive", False),
+                           ("boss_health_after", 3_999.0), ("encounter", "boss_0"), ("game_time", 201)):
+            changed = copy.deepcopy(row)
+            for name in ("first_native_normal_death", "last_native_normal_death"):
+                changed["native_altar_defense"][name][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_evidence(changed)
+
+    def test_every_native_defense_preserves_all_three_reward_ledgers(self):
+        row = defense_record()
+        row["native_altar_defense"]["reward_ledger_checks"] = 0
+        with self.assertRaises(ValueError):
+            verify_evidence(row)
+        row = defense_record()
+        for name in ("first_attack", "last_attack"):
+            row["native_altar_defense"][name]["reward_ledgers_unchanged"] = False
+        with self.assertRaises(ValueError):
+            verify_evidence(row)
+
+    def test_new_native_discovery_controls_cannot_be_omitted(self):
+        for key in ("discovery_encounter_controls", "reward_ledger_checks", "native_normal_deaths",
+                    "first_native_normal_death", "last_native_normal_death"):
+            row = defense_record()
+            del row["native_altar_defense"][key]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_evidence(row)
     def test_exact_overlapping_native_hostile_does_not_need_to_be_finder_target(self):
         row = defense_record()
         self.assertEqual(verify_evidence(row), row)

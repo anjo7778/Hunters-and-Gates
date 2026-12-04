@@ -2,6 +2,8 @@ package com.huntersandgates.test;
 
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.equipment.ArtifactContent;
+import com.huntersandgates.equipment.ExceptionalCrystalLedger;
+import com.huntersandgates.equipment.ExceptionalTreasureLedger;
 import com.huntersandgates.equipment.NativeAegisDiscovery;
 import com.huntersandgates.equipment.UniqueAegisLedger;
 import com.huntersandgates.equipment.UniqueAegisService;
@@ -259,6 +261,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         NpcCoreCollectionObservation coreCollectionObservation;
         NpcEntrantCombatObservation entrantCombatObservation;
         NpcNativeSpawnProvenanceObservation.Scope spawnProvenance;
+        java.util.Map<String,Object> discoveryEncounterControls=java.util.Map.of();
+        int altarDefenseLedgerChecks,altarDefenseNativeNormalDeaths;
+        java.util.Map<String,Object> firstAltarNormalDeath=java.util.Map.of(),lastAltarNormalDeath=java.util.Map.of();
         long lastEntrantAttack=-1;
         EntrantApproachObservation entrantApproachObservation;
         int entrantApproachCalls,entrantApproachCompleted,entrantApproachAborted,entrantApproachFailed,entrantApproachSelected,entrantApproachObservationErrors;
@@ -1362,6 +1367,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         @Override void fight(long now)throws Exception{
             helper.assertTrue(now-stageTick<10_000&&attacks<400&&raidBody.isAlive(),"Real native NPC combat is finite: "+status());
             helper.assertTrue(originalGateUnloaded&&gateAbsent(),"The real NPC fight never reloads or force-loads its original remote gate");
+            if(discoveryEncounterControls.isEmpty())verifyOriginalDiscoveryEncounters();
             var god=(DungeonMobEntity)boss;
             // BossArrival owns its temporary native NoAI hold. Let its ordinary
             // release tick run; neither alter the hold nor reset the combat clock.
@@ -1401,6 +1407,56 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "The untouched native altar window permits this actual original NPC melee: open="+DivineAltars.isOpen(god)+" "+status());
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
         }
+        List<CompoundTag> nativeRewardState(){
+            return List.of(UniqueAegisLedger.get(server).save(new CompoundTag(),server.registryAccess()),
+                ExceptionalCrystalLedger.get(server).save(new CompoundTag(),server.registryAccess()),
+                ExceptionalTreasureLedger.get(server).save(new CompoundTag(),server.registryAccess()));
+        }
+        void verifyOriginalDiscoveryEncounters()throws Exception{
+            // Read the actual private authorization boundary without dispatching
+            // death/drop events or reserving a reward. Both bodies already came
+            // from the unchanged native generator and remain alive and untouched.
+            LivingEntity normal=null;
+            net.solocraft.dungeon.runtime.DungeonInstanceSavedData.EncounterState normalEncounter=null;
+            String normalMarker="";
+            for(var candidate:instance.encounters()){
+                if(candidate.boss()||!candidate.activated()||candidate.completed())continue;
+                for(var id:candidate.trackedMobs()){
+                    if(!(dungeon.getEntity(id) instanceof DungeonMobEntity body)||!body.isAlive()
+                            ||body.tier()==MobTier.BOSS||!lair.bounds().contains(body.blockPosition()))continue;
+                    var tag=body.getPersistentData();var markerId=tag.getString(DungeonMobLevelAdapter.MARKER_TAG);
+                    if(!tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                            ||!instance.id().toString().equals(tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG))
+                            ||!candidate.key().equals(tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG))
+                            ||candidate.markers().stream().filter(value->markerId.equals(value.id())
+                                &&lair.bounds().contains(value.position())).count()!=1)continue;
+                    normal=body;normalEncounter=candidate;normalMarker=markerId;break;
+                }
+                if(normal!=null)break;
+            }
+            // Its separate native wave may still be pending. Continue the same
+            // combat tick unchanged, retrying this read only within its old bound.
+            if(normal==null)return;
+            var authorize=NativeAegisDiscovery.class.getDeclaredMethod("authorize",LivingEntity.class,LivingEntity.class);
+            authorize.setAccessible(true);
+            var before=nativeRewardState();
+            boolean bossPlayer=authorize.invoke(null,boss,hunter.player)!=null;
+            boolean bossNpc=authorize.invoke(null,boss,raidBody)!=null;
+            helper.assertTrue(encounter.boss()&&bossPlayer&&bossNpc,
+                "The original live native boss remains eligible for both real admitted actor kinds before death");
+            boolean normalPlayer=authorize.invoke(null,normal,hunter.player)!=null;
+            boolean normalNpc=authorize.invoke(null,normal,raidBody)!=null;
+            helper.assertTrue(!normalPlayer&&!normalNpc&&nativeRewardState().equals(before),
+                "The exact original normal wave refuses both admitted actors without reserving any of the three rewards");
+            var row=new LinkedHashMap<String,Object>();row.put("scope","read_only_original_native_authorization");
+            row.put("instance",instance.id().toString());row.put("boss",boss.getStringUUID());
+            row.put("boss_encounter",encounter.key());row.put("boss_native_role",encounter.boss());
+            row.put("boss_player_authorized",bossPlayer);row.put("boss_npc_authorized",bossNpc);
+            row.put("normal",normal.getStringUUID());row.put("normal_encounter",normalEncounter.key());
+            row.put("normal_marker",normalMarker);row.put("normal_native_role",normalEncounter.boss());
+            row.put("normal_player_authorized",normalPlayer);row.put("normal_npc_authorized",normalNpc);
+            row.put("reward_ledgers_unchanged",true);discoveryEncounterControls=java.util.Map.copyOf(row);
+        }
         boolean defendOriginalAltarOverlap(long now){
             // A native hostile can walk into a stationary entrant. Such an
             // overlap is not missing floor support and cannot be escaped by a
@@ -1434,8 +1490,16 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 row.put("native_reach",true);row.put("native_selected_original_target",selected.selectable());row.put("line_of_sight",true);
                 row.put("boss_no_ai",((Mob)boss).isNoAi());row.put("boss_health_before",bossHealth);
                 row.put("target_health_before",target.getHealth());int hitsBefore=altarDefenseHits;double damageBefore=altarDefenseDamage;
+                var rewardsBefore=nativeRewardState();
+                var nativeRecord=instance.encounter(target.getPersistentData().getString(DungeonMobLevelAdapter.ENCOUNTER_TAG)).orElse(null);
+                boolean trackedNormal=nativeRecord!=null&&!nativeRecord.boss()&&nativeRecord.activated()&&!nativeRecord.completed()
+                    &&nativeRecord.trackedMobs().contains(target.getUUID())
+                    &&target.getPersistentData().getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG);
                 lastAltarDefenseAttack=tick;altarDefenseTarget=target;
                 try{hunter.player.attack(target);}finally{altarDefenseTarget=null;}
+                helper.assertTrue(nativeRewardState().equals(rewardsBefore),
+                    "An actual pre-boss nonboss attack or death cannot reserve the unique core, crystal or treasure reward: "+guard.facts());
+                altarDefenseLedgerChecks++;
                 helper.assertTrue(hunter.player.position().equals(playerBefore)&&raidBody.position().equals(finderBefore)
                         &&raidBody.getDeltaMovement().equals(finderMotion)&&raidBody.getTarget()==finderTarget&&raidBody.isNoAi()==finderNoAi
                         &&boss.getHealth()==bossHealth&&attackEvents==0&&realDeaths==0&&realDrops==0,
@@ -1444,6 +1508,18 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 row.put("stationary_player_and_unchanged_finder",true);row.put("original_boss_health_and_attribution_unchanged",true);
                 row.put("target_health_after",target.getHealth());row.put("native_damage_hits",altarDefenseHits-hitsBefore);
                 row.put("native_damage",altarDefenseDamage-damageBefore);row.put("boss_health_after",boss.getHealth());
+                row.put("reward_ledgers_unchanged",true);
+                if(trackedNormal&&target.isDeadOrDying()){
+                    var death=new LinkedHashMap<String,Object>();death.put("number",++altarDefenseNativeNormalDeaths);
+                    death.put("attempt",altarDefenseAttempts);death.put("game_time",tick);death.put("target",target.getStringUUID());
+                    death.put("instance",instance.id().toString());death.put("encounter",nativeRecord.key());
+                    death.put("marker",target.getPersistentData().getString(DungeonMobLevelAdapter.MARKER_TAG));
+                    death.put("native_encounter_boss",nativeRecord.boss());death.put("tracked_before_attack",true);
+                    death.put("native_damage_hits",altarDefenseHits-hitsBefore);death.put("reward_ledgers_unchanged",true);
+                    death.put("original_boss_alive",boss.isAlive());death.put("boss_health_before",bossHealth);
+                    death.put("boss_health_after",boss.getHealth());lastAltarNormalDeath=java.util.Map.copyOf(death);
+                    if(firstAltarNormalDeath.isEmpty())firstAltarNormalDeath=lastAltarNormalDeath;
+                }
                 lastAltarDefense=java.util.Map.copyOf(row);if(firstAltarDefense.isEmpty())firstAltarDefense=lastAltarDefense;
                 return true;
             }
@@ -1456,6 +1532,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("native_combat_tick_limit",10_000);row.put("native_cinematic_wait_ticks",nativeCinematicWaits);
             row.put("attempts",altarDefenseAttempts);row.put("completed_invariant_checks",altarDefenseInvariantChecks);
             row.put("native_damage_hits",altarDefenseHits);row.put("native_damage",altarDefenseDamage);
+            row.put("discovery_encounter_controls",discoveryEncounterControls);row.put("reward_ledger_checks",altarDefenseLedgerChecks);
+            row.put("native_normal_deaths",altarDefenseNativeNormalDeaths);
+            row.put("first_native_normal_death",firstAltarNormalDeath);row.put("last_native_normal_death",lastAltarNormalDeath);
             row.put("first_attack",firstAltarDefense);row.put("last_attack",lastAltarDefense);return row;
         }
         void logAltarDefense(){
@@ -2403,6 +2482,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "Original-event redelivery after native disk reload cannot rediscover, restore, copy or reclaim the transferred lineage");
         }
         void writeNpcEvidence()throws Exception{
+            helper.assertTrue(!discoveryEncounterControls.isEmpty(),
+                "The original native boss and normal-wave discovery controls must both be observed before acceptance");
             var claim=UniqueAegisLedger.get(server).current().orElseThrow();var discovery=UniqueAegisLedger.get(server).discovery().orElseThrow();
             var row=new LinkedHashMap<String,Object>();
             row.put("schema",1);row.put("test",TEST);row.put("scope","native_npc_first_aegis_acquisition");row.put("status","pass");

@@ -68,6 +68,31 @@ The original physical distance, native step/drop, support, full-body sweep and
 actor-state bounds remain. The old reader rejected a genuine original route from
 artifact `15880384230`; the corrected reader accepts those same bytes and marker.
 
+### Original boss encounter authority
+
+A subsequent local cities-and-transport replay on
+`bbd9fccb3424acf92b89026aee347e749b6dbfde` caught a separate production defect.
+An actual stationary attack killed a normal native Unnamed Thing from
+`r9:lair_adds:lair_adds_wave`, marker `lair_0_0`. The original boss still had
+`4546.7505` health, but the unique discovery ledger already named that add's
+encounter. The unchanged fixture correctly stopped before further combat.
+The saved ledger's SHA-256 is
+`9c4b8f66c7d72a4884a88140262f191c0e51710b01a36444f65597e20efc8a4e`.
+
+The previous production authorization verified native tracking, active encounter,
+original marker and boss-room location, but it did not require the encounter
+itself to be a boss encounter. Earlier prototype documentation explicitly described
+that broader boss-room boundary. The correction adds the native
+`EncounterState.boss()` predicate already used by original boss selection and
+native instance completion. It does not infer boss identity from a name, tier or
+mutable entity tag. The shared authorization protects the unique core and both
+exceptional reward ledgers; it does not rewrite existing discoveries or saves.
+
+The real native fixture checks the original normal add's refusal and original
+boss's admission without dispatching synthetic deaths or drops. Actual stationary
+nonboss attacks must leave all three reward ledgers untouched. The original full
+NPC boss kill remains the positive acquisition and custody proof.
+
 ## Qualification and delivery
 
 The complete original local native acquisition passed at source
@@ -81,10 +106,11 @@ archive and manifest are retained under
 This is local Linux evidence using the original baseline profile; it does not
 substitute for hosted Windows or the final combined matrix.
 
-The final assembly also closes the path filters for both new receipt readers and
-adds their defense controls to each preflight provider. These CI-only changes
-and this retained evidence follow the named local run; the next complete hosted
-run must qualify their own final source.
+The first submitted assembly closed the path filters for both new receipt readers
+and added defense controls to each preflight provider. All 1,031 local Python tests
+passed on `bbd9fccb3424acf92b89026aee347e749b6dbfde`; its subsequent native replay
+found the boss-encounter defect above. Those earlier passes do not qualify the
+new production correction. The complete hosted run must qualify the final source.
 
 The combined source must pass the existing complete 28-job matrix, including both
 native workshop providers, original acquisition and custody, full paid transport,
@@ -95,4 +121,9 @@ and run outcomes are recorded in the PR's qualification update.
 Only accepted source may proceed to the normal alpha.4 publisher. The public JAR
 must be authenticated before updating the prepared 26-artifact pack. Real server
 boot/reopen and Windows installation/update/rollback/repair checks remain required
-before activation. No user world or installed instance is modified by this work.
+before activation. The server check must restart the same saved world and read
+back a value written by the original running server, in addition to the original
+startup, ticking, save and clean-shutdown requirements. Two fresh disposable
+worlds do not establish reopen. Activation must also update the exact active-pack
+inventory assertions from the old definition to the authenticated 26 artifacts.
+No user world or installed instance is modified by this work.

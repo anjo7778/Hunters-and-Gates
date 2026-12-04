@@ -62,15 +62,15 @@ public final class NativeTransportLayeredRoadsGameTests {
         }
         h.assertTrue(halves>0&&full>0,"The actual production course exercises both native eight- and sixteen-layer states");h.succeed();
     }
-    @GameTest(template="empty",timeoutTicks=1800,batch="huntersgates_layered_roads_taxi")
+    @GameTest(template="empty",timeoutTicks=8000,batch="huntersgates_layered_roads_taxi")
     public static void layeredRoadsNativeTaxiClimbsDescendsAndBrakesOnProductionGrades(GameTestHelper h)throws Exception{car(h,941056,"huntersgates:city_taxi",false,false);}
-    @GameTest(template="empty",timeoutTicks=1800,batch="huntersgates_layered_roads_bus")
+    @GameTest(template="empty",timeoutTicks=8000,batch="huntersgates_layered_roads_bus")
     public static void layeredRoadsNativeBusCarriesTheSameNpcAcrossProductionGrades(GameTestHelper h)throws Exception{car(h,942080,"huntersgates:city_bus",false,true);}
-    @GameTest(template="empty",timeoutTicks=1800,batch="huntersgates_layered_roads_fine_car")
+    @GameTest(template="empty",timeoutTicks=8000,batch="huntersgates_layered_roads_fine_car")
     public static void layeredRoadsNativeTaxiHandlesAllSixteenLayerHeightsWithoutRelocation(GameTestHelper h)throws Exception{car(h,943104,"huntersgates:city_taxi",true,false);}
-    @GameTest(template="empty",timeoutTicks=2000,batch="huntersgates_layered_roads_npc")
+    @GameTest(template="empty",timeoutTicks=8000,batch="huntersgates_layered_roads_npc")
     public static void layeredRoadsNativeVillagerWalksUpAndDownAllSixteenLayers(GameTestHelper h)throws Exception{walk(h,944128,false);}
-    @GameTest(template="empty",timeoutTicks=2000,batch="huntersgates_layered_roads_blocked_npc")
+    @GameTest(template="empty",timeoutTicks=8000,batch="huntersgates_layered_roads_blocked_npc")
     public static void layeredRoadsNativeVillagerCannotCrossARealBlockedRoadThenResumes(GameTestHelper h)throws Exception{walk(h,945152,true);}
 
     @GameTest(template="empty",timeoutTicks=100,batch="huntersgates_layered_roads_damage")
@@ -94,17 +94,18 @@ public final class NativeTransportLayeredRoadsGameTests {
     }
     private static void car(GameTestHelper h,int x,String frame,boolean fine,boolean passenger)throws Exception{
         var scene=new Scene(h,x,fine);var level=h.getLevel();var path=new RoadVehicleRoute(scene.plan).route(new Point(x,scene.z),new Point(x+160,scene.z)).orElseThrow();
-        AutomobileEntity[] body={null};Villager[] rider={null};int[] ticks={0},parked={0};double[] progress={2},travel={0},highest={72};Vec3[] previous={null};boolean[] finished={false};
+        AutomobileEntity[] body={null};Villager[] rider={null};int[] ticks={0},preparation={0},parked={0};long preparationStarted=System.nanoTime();double[] progress={2},travel={0},highest={72};Vec3[] previous={null};boolean[] finished={false};
         h.onEachTick(()->{
             if(finished[0])return;
             try{
-                if(++ticks[0]>=1750)h.fail("Layered native vehicle incomplete: frame="+frame+" fine="+fine+" progress="+progress[0]+" position="+(body[0]==null?null:body[0].position()));
                 if(body[0]==null){
+                    if(++preparation[0]>6000||System.nanoTime()-preparationStarted>30_000_000_000L)h.fail("Roads course preparation did not settle: "+scene.readyChunks()+"/"+scene.chunks.size()+" entity-ticking chunks after "+preparation[0]+" native ticks");
                     if(!scene.ticking())return;
                     var start=path.sample(2,2);body[0]=AutomobilityAdapter.create(level,UUID.randomUUID(),frame,new Vec3(start.x(),scene.height(start.x()),start.z()),-90,true);
                     h.assertTrue(level.addFreshEntity(body[0]),"One original native automobile joins the loaded actual Roads course");scene.bodies.add(body[0]);previous[0]=body[0].position();
                     if(passenger){rider[0]=scene.villager(body[0].position());h.assertTrue(rider[0].startRiding(body[0],true),"A real native civilian boards the actual native bus");}return;
                 }
+                if(++ticks[0]>=1750)h.fail("Layered native vehicle incomplete after ready-course admission: frame="+frame+" fine="+fine+" progress="+progress[0]+" position="+body[0].position());
                 var auto=body[0];h.assertTrue(level.getEntity(auto.getUUID())==auto&&!auto.isRemoved(),"The same native automobile owns the continuous trip");
                 double moved=auto.position().distanceTo(previous[0]);h.assertTrue(moved<2,"Native wheel motion cannot be replaced by relocation");travel[0]+=moved;previous[0]=auto.position();highest[0]=Math.max(highest[0],auto.getY());
                 progress[0]=path.project(auto.getX(),auto.getZ(),progress[0]);boolean stopping=progress[0]>=path.distance()-AutomobilityAdapter.parkingApproach(auto);
@@ -114,20 +115,20 @@ public final class NativeTransportLayeredRoadsGameTests {
                 if(passenger)h.assertTrue(rider[0].isAlive()&&rider[0].getVehicle()==auto,"The same real NPC remains aboard through native suspension and grades");
                 if(parked[0]>=20){
                     h.assertTrue(travel[0]>140&&highest[0]>=75.5&&auto.getY()<73&&Math.abs(auto.getHSpeed())<.02,"Actual native wheel travel climbs the crest, descends and brakes");
-                    report(level,frame+(fine?"-sixteenth":"-kernel"),Map.of("ticks",ticks[0],"travelled",travel[0],"highest_y",highest[0],"final_y",auto.getY(),"final_speed",auto.getHSpeed(),"final_position",List.of(auto.getX(),auto.getY(),auto.getZ()),"vehicle_uuid",auto.getUUID().toString(),"passenger",passenger,"policy",fine?"native sixteen-layer physics fixture":RoadSurfacePalette.ROADS_POLICY));
+                    report(level,frame+(fine?"-sixteenth":"-kernel"),Map.of("preparation_ticks",preparation[0],"ticks",ticks[0],"travelled",travel[0],"highest_y",highest[0],"final_y",auto.getY(),"final_speed",auto.getHSpeed(),"final_position",List.of(auto.getX(),auto.getY(),auto.getZ()),"vehicle_uuid",auto.getUUID().toString(),"passenger",passenger,"policy",fine?"native sixteen-layer physics fixture":RoadSurfacePalette.ROADS_POLICY));
                     finished[0]=true;scene.close();h.succeed();
                 }
             }catch(RuntimeException|Error error){finished[0]=true;scene.close();throw error;}
         });
     }
     private static void walk(GameTestHelper h,int x,boolean blocked)throws Exception{
-        var scene=new Scene(h,x,true);var level=h.getLevel();Villager[] npc={null};int[] ticks={0},blockedTicks={0};double[] highest={72},travel={0};Vec3[] previous={null};boolean[] finished={false},opened={!blocked};int wall=x+48;Map<BlockPos,BlockState> wallBefore=new LinkedHashMap<>();
+        var scene=new Scene(h,x,true);var level=h.getLevel();Villager[] npc={null};int[] ticks={0},preparation={0},blockedTicks={0};long preparationStarted=System.nanoTime();double[] highest={72},travel={0};Vec3[] previous={null};boolean[] finished={false},opened={!blocked};int wall=x+48;Map<BlockPos,BlockState> wallBefore=new LinkedHashMap<>();
         if(blocked)for(int xx=wall;xx<wall+2;xx++)for(int z=scene.z-6;z<=scene.z+6;z++)for(int y=74;y<=79;y++){var position=new BlockPos(xx,y,z);wallBefore.put(position,level.getBlockState(position));scene.set(position,Blocks.STONE.defaultBlockState());}
         h.onEachTick(()->{
             if(finished[0])return;
             try{
-                if(++ticks[0]>=1950)h.fail("Layered native NPC incomplete: blocked="+blocked+" position="+(npc[0]==null?null:npc[0].position())+" navigationDone="+(npc[0]==null?null:npc[0].getNavigation().isDone()));
-                if(npc[0]==null){if(!scene.ticking())return;double start=x+(blocked?44.5:2.5);npc[0]=scene.villager(new Vec3(start,scene.height(start),scene.z+.5));previous[0]=npc[0].position();return;}
+                if(npc[0]==null){if(++preparation[0]>6000||System.nanoTime()-preparationStarted>30_000_000_000L)h.fail("Roads NPC course preparation did not settle: "+scene.readyChunks()+"/"+scene.chunks.size()+" entity-ticking chunks after "+preparation[0]+" native ticks");if(!scene.ticking())return;double start=x+(blocked?44.5:2.5);npc[0]=scene.villager(new Vec3(start,scene.height(start),scene.z+.5));previous[0]=npc[0].position();return;}
+                if(++ticks[0]>=1950)h.fail("Layered native NPC incomplete after ready-course admission: blocked="+blocked+" position="+npc[0].position()+" navigationDone="+npc[0].getNavigation().isDone());
                 var actor=npc[0];h.assertTrue(!actor.isNoAi()&&!actor.isNoGravity()&&actor.isAlive()&&level.getEntity(actor.getUUID())==actor,"The same initialized native villager keeps ordinary AI and gravity");
                 double moved=actor.position().distanceTo(previous[0]);h.assertTrue(moved<1.5,"NPC walking remains actual native movement");travel[0]+=moved;previous[0]=actor.position();highest[0]=Math.max(highest[0],actor.getY());
                 if(blocked&&!opened[0]){
@@ -138,7 +139,7 @@ public final class NativeTransportLayeredRoadsGameTests {
                     actor.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(new Vec3(target,scene.height(target),scene.z+.5),.8F,0));}
                 if(actor.getX()>=x+146&&opened[0]){
                     h.assertTrue(travel[0]>(blocked?95:135)&&highest[0]>=75.5&&actor.getY()<73,"Native NPC navigation climbs and descends the actual Roads surface");
-                    report(level,blocked?"villager-blocked-resume":"villager-sixteenth",Map.of("ticks",ticks[0],"travelled",travel[0],"highest_y",highest[0],"blocked_observation_ticks",blockedTicks[0],"no_ai",actor.isNoAi(),"no_gravity",actor.isNoGravity(),"final_position",List.of(actor.getX(),actor.getY(),actor.getZ()),"npc_uuid",actor.getUUID().toString()));
+                    report(level,blocked?"villager-blocked-resume":"villager-sixteenth",Map.of("preparation_ticks",preparation[0],"ticks",ticks[0],"travelled",travel[0],"highest_y",highest[0],"blocked_observation_ticks",blockedTicks[0],"no_ai",actor.isNoAi(),"no_gravity",actor.isNoGravity(),"final_position",List.of(actor.getX(),actor.getY(),actor.getZ()),"npc_uuid",actor.getUUID().toString()));
                     finished[0]=true;scene.close();h.succeed();
                 }
             }catch(RuntimeException|Error error){finished[0]=true;scene.close();throw error;}
@@ -169,6 +170,7 @@ public final class NativeTransportLayeredRoadsGameTests {
             }catch(Exception|Error error){close();throw error;}
         }
         double height(double worldX){double d=Math.clamp(Math.floor(worldX)-x,0,160);if(!fine)return plan.surface((int)Math.floor(worldX),z).orElseThrow().surfaceY();return 72+Math.max(0,Math.min(d,128-d))/16.0;}
+        long readyChunks(){return chunks.stream().filter(c->level.areEntitiesLoaded(c.toLong())&&level.isPositionEntityTicking(c.getMiddleBlockPosition(74))).count();}
         boolean ticking(){return chunks.stream().allMatch(c->level.areEntitiesLoaded(c.toLong())&&level.isPositionEntityTicking(c.getMiddleBlockPosition(74)));}
         void set(BlockPos position,BlockState state){var p=position.immutable();before.putIfAbsent(p,level.getBlockState(p));level.setBlock(p,state,2);}
         Villager villager(Vec3 position){var v=EntityType.VILLAGER.create(level);if(v==null)throw new IllegalStateException("Native villager unavailable");v.setPos(position);v.finalizeSpawn(level,level.getCurrentDifficultyAt(v.blockPosition()),MobSpawnType.COMMAND,null);v.setPersistenceRequired();if(!level.addFreshEntity(v))throw new IllegalStateException("Native villager admission failed");bodies.add(v);return v;}

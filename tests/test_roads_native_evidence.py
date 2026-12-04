@@ -22,7 +22,7 @@ class RoadsEvidenceTests(unittest.TestCase):
             ET.SubElement(self.xml, 'testcase', name=name)
         self.write_xml()
         for name, (origin, key, minimum) in VERIFIER.REPORTS.items():
-            record = dict(schema=1, status='passed', source='exact-source', ticks=400,
+            record = dict(schema=1, status='passed', source='exact-source', ticks=400, preparation_ticks=20,
                           travelled=minimum+10, highest_y=76, final_position=[origin+146,72,960000.5])
             record[key] = str(uuid4())
             if key == 'vehicle_uuid':
@@ -62,7 +62,7 @@ class RoadsEvidenceTests(unittest.TestCase):
     def test_unbraked_stationary_or_invalid_native_body_reports_are_rejected(self):
         path = self.path('huntersgates-city_bus-kernel')
         original = json.loads(path.read_text())
-        for key, value in [('travelled', 0), ('travelled', float('nan')), ('highest_y', True),
+        for key, value in [('preparation_ticks', 6001), ('travelled', 0), ('travelled', float('nan')), ('highest_y', True),
                            ('final_speed', .5), ('passenger', False), ('vehicle_uuid', 'not-a-uuid'),
                            ('final_position', [0,72,0]), ('policy', 'different-road')]:
             with self.subTest(key=key):

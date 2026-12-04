@@ -51,7 +51,8 @@ def verify(world, source):
             raise ValueError('Failed, missing or stale native motion report')
         if (not number(record.get('travelled'), minimum_travel, 220)
                 or not number(record.get('highest_y'), 75.5, 78)
-                or type(record.get('ticks')) is not int or not 60 <= record['ticks'] < 1950):
+                or type(record.get('ticks')) is not int or not 60 <= record['ticks'] < 1950
+                or type(record.get('preparation_ticks')) is not int or not 1 <= record['preparation_ticks'] <= 6000):
             raise ValueError('Missing bounded native uphill/downhill motion')
         position = record.get('final_position', [])
         if (len(position) != 3 or not number(position[0], origin + 140, origin + 170)

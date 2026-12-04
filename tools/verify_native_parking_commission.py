@@ -6,7 +6,7 @@ journey pass. It checks original retained owner bytes and the native halt logs.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 import gzip
 import hashlib
 import io
@@ -18,6 +18,7 @@ import uuid
 
 PHASES = ("start", "prepared", "economics", "recovered")
 FILES = {phase: "city-parking-commission-" + phase + ".json" for phase in PHASES}
+LAUNCH_FILES = {phase: "city-parking-commission-launch-" + phase + ".json" for phase in ("economics", "recovered")}
 CUT_CODES = {"prepared": 86, "economics": 87}
 CUT_BOUNDARIES = {"prepared": "durableInfrastructure:RETURN/PREPARED", "economics": "durableSociety:RETURN"}
 INFRASTRUCTURE = "data/huntersgates_infrastructure.dat"
@@ -93,6 +94,14 @@ def read(path):
     result = parse_json(path.read_text(encoding="utf-8"))
     require(type(result) is dict, "Commissioning receipt is not an object")
     return result
+
+
+def timestamp_micros(value):
+    require(type(value) is str, "Missing original process timestamp")
+    stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    require(stamp.utcoffset() is not None, "Original process timestamp lacks its timezone")
+    delta = stamp.astimezone(timezone.utc) - datetime(1970, 1, 1, tzinfo=timezone.utc)
+    return (delta.days * 86400 + delta.seconds) * 1_000_000 + delta.microseconds
 
 
 def header(row, phase, source, run_id):
@@ -197,15 +206,22 @@ def validate(records, hashes, source, run_id, through="recovered", fresh=None, r
                 "Durable commissioning phase, original public economics or actor changed: " + phase)
         require(row.get("predecessor_sha256") == hashes[phases[index-1]] and row.get("start_sha256") == hashes["start"],
                 "Commissioning did not consume the exact previous actual process receipt")
-        require(all(row[key] == start[key] for key in (*CLOCK_FIELDS, "level_sha256", "player_sha256")),
-                "Original pre-tick level/player/native clock changed across commissioning cuts")
+        require(all(row[key] == start[key] for key in (*CLOCK_FIELDS, "player_sha256")),
+                "Original pre-tick player/native clock changed across commissioning cuts")
+        if phase == "prepared":
+            require(row["level_sha256"] == start["level_sha256"],
+                    "Original level checkpoint changed before the actual PREPARED cut")
         if phase in CUT_CODES:
             require(integer(row.get("exit_code"), CUT_CODES[phase], CUT_CODES[phase])
                     and row.get("boundary") == CUT_BOUNDARIES[phase], "Wrong actual native pre-COMMITTED halt boundary")
         if phase != "prepared":
             prior = records[phases[index-1]]
             require(row.get("input_infrastructure_sha256") == prior["infrastructure_sha256"]
-                    and row.get("input_society_sha256") == prior["society_sha256"],
+                    and row.get("input_society_sha256") == prior["society_sha256"]
+                    and row.get("input_level_sha256") == prior["level_sha256"]
+                    and row.get("input_player_sha256") == prior["player_sha256"]
+                    and checksum(row.get("launch_sha256")) and checksum(row.get("startup_level_sha256"))
+                    and row["level_sha256"] == row["startup_level_sha256"],
                     "Recovery did not read the exact previous durable native owner files")
     first = records["prepared"]
     require((start["session"], start["process_id"]) == (first["session"], first["process_id"])
@@ -247,7 +263,7 @@ class NbtTag:
     value: object
 
 
-def read_nbt(path, limit=128 * 1024 * 1024):
+def read_nbt(path, limit=128 * 1024 * 1024, exact_types=False):
     """Bounded, read-only NBT decoder for original retained save payloads."""
     with gzip.open(regular(path), "rb") as stream:
         raw = stream.read(limit+1)
@@ -265,13 +281,15 @@ def read_nbt(path, limit=128 * 1024 * 1024):
     def value(kind, depth):
         budget[0] -= 1
         require(budget[0] >= 0 and depth <= 64 and 1 <= kind <= 12, "Unbounded or unknown original NBT tag")
+        if exact_types and kind in (5, 6): return take(4 if kind == 5 else 8)
         if kind in (1, 2, 3, 4, 5, 6): return number({1:"b", 2:"h", 3:"i", 4:"q", 5:"f", 6:"d"}[kind])
         if kind == 7: return take(number("i"))
         if kind == 8: return string()
         if kind == 9:
             element, count = number("B"), number("i")
             require(0 <= count <= budget[0] and (count == 0 or 1 <= element <= 12), "Invalid native NBT list")
-            return [NbtTag(element, value(element, depth+1)) for _ in range(count)]
+            entries = [NbtTag(element, value(element, depth+1)) for _ in range(count)]
+            return (element, entries) if exact_types else entries
         if kind == 10:
             result = {}
             while (child := number("B")) != 0:
@@ -283,9 +301,9 @@ def read_nbt(path, limit=128 * 1024 * 1024):
         budget[0] -= count
         return tuple(struct.unpack(">"+("i" if kind == 11 else "q")*count, take(count*width)))
     require(number("B") == 10, "Original native owner is not a compound root")
-    string(); result = value(10, 0)
+    name = string(); result = value(10, 0)
     require(not stream.read(1), "Trailing original NBT evidence bytes")
-    return result
+    return (name, result) if exact_types else result
 
 
 def tag(compound, name, kind):
@@ -294,11 +312,61 @@ def tag(compound, name, kind):
     return compound[name].value
 
 
+def verify_startup_level(previous, startup, launch_utc, observed_utc):
+    """Permit only Main's original pre-spin LONG LastPlayed write.
+
+    Float/double bits, empty-list element types and the root name remain part
+    of the comparison. No tag is rewritten in either original evidence file.
+    """
+    before_name, before = read_nbt(previous, exact_types=True)
+    after_name, after = read_nbt(startup, exact_types=True)
+    before_data, after_data = tag(before, "Data", 10), tag(after, "Data", 10)
+    before_played, after_played = tag(before_data, "LastPlayed", 4), tag(after_data, "LastPlayed", 4)
+    require(integer(before_played) and integer(after_played) and after_played > before_played,
+            "Native startup did not retain the original advancing LONG LastPlayed timestamp")
+    require(timestamp_micros(launch_utc) <= after_played * 1000 <= timestamp_micros(observed_utc),
+            "Native LastPlayed timestamp falls outside its actual launch/startup observation")
+    before_data = {key: value for key, value in before_data.items() if key != "LastPlayed"}
+    after_data = {key: value for key, value in after_data.items() if key != "LastPlayed"}
+    before = {**before, "Data": NbtTag(10, before_data)}
+    after = {**after, "Data": NbtTag(10, after_data)}
+    require(before_name == after_name and before == after,
+            "Native startup changed an original typed level.dat field besides Data.LastPlayed")
+
+
 def owner_paths(start, receipt, phase):
     paths = {SOCIETY: receipt["society_sha256"], "level.dat": receipt["level_sha256"],
              "playerdata/"+start["actor"]+".dat": receipt["player_sha256"]}
     if phase != "start": paths[INFRASTRUCTURE] = receipt["infrastructure_sha256"]
     return paths
+
+
+def verify_launch(directory, source, phase, live_boundary=False):
+    """Bind the host's raw pre-launch observation to the preceding real cut."""
+    require(phase in LAUNCH_FILES, "Unknown original commissioning relaunch")
+    prior_phase = "prepared" if phase == "economics" else "economics"
+    start = read(directory/FILES["start"])
+    prior = read(directory/FILES[prior_phase])
+    launch = read(directory/LAUNCH_FILES[phase])
+    keys = set(("schema status phase source run_id world_relative manifest actor predecessor_sha256 "
+                "captured_utc host_process_id level_sha256 player_sha256 society_sha256 infrastructure_sha256").split())
+    require(set(launch) == keys and integer(launch.get("schema"), 1, 1) and launch.get("status") == "verified"
+            and launch.get("phase") == phase and launch.get("source") == source == start.get("source") == prior.get("source")
+            and launch.get("run_id") == start.get("run_id") == prior.get("run_id")
+            and launch.get("world_relative") == "world" and launch.get("manifest") == start.get("manifest") == prior.get("manifest")
+            and launch.get("actor") == start.get("actor") and integer(launch.get("host_process_id"), 1)
+            and launch.get("predecessor_sha256") == digest(directory/FILES[prior_phase]),
+            "Missing exact host pre-launch native checkpoint observation")
+    require(timestamp_micros(launch.get("captured_utc")) >= timestamp_micros(prior.get("captured_utc")),
+            "Host launch observation predates its original native cut")
+    for field in ("level_sha256", "player_sha256", "society_sha256", "infrastructure_sha256"):
+        require(checksum(launch.get(field)) and launch[field] == prior.get(field),
+                "Host pre-launch checkpoint differs from the preceding raw owner: " + field)
+    if live_boundary:
+        for relative, expected in owner_paths(start, prior, prior_phase).items():
+            require(digest(directory/"world"/relative) == expected,
+                    "Original native owner changed after the raw pre-launch observation: " + relative)
+    return launch
 
 
 def native_evidence(native):
@@ -427,12 +495,24 @@ def verify_files(directory, source, through="recovered", fresh=None, reopen=None
     original_native = None
     for phase in phases:
         native = verify_owner_bytes(directory/"commission-native-owners"/phase, records["start"], records[phase], phase)
+        if phase in LAUNCH_FILES:
+            receipt = records[phase]
+            launch = verify_launch(directory, source, phase)
+            startup = directory/"commission-native-owners"/(phase+"-startup")
+            require(digest(directory/LAUNCH_FILES[phase]) == receipt["launch_sha256"]
+                    and digest(startup/"level.dat_old") == receipt["input_level_sha256"] == launch["level_sha256"]
+                    and digest(startup/"level.dat") == receipt["startup_level_sha256"] == receipt["level_sha256"],
+                    "Actual startup primary/backup level bytes or their host handoff changed")
+            verify_startup_level(startup/"level.dat_old", startup/"level.dat", launch["captured_utc"], receipt["captured_utc"])
         if native is not None:
             require(original_native is None or native == original_native,
                     "Original physical native endpoint/binding contents changed between real commissioning processes")
             original_native = native
     if live_boundary:
         verify_owner_bytes(directory/"world", records["start"], records[through], through)
+        if through in LAUNCH_FILES:
+            require(digest(directory/"world/level.dat_old") == records[through]["input_level_sha256"],
+                    "Original startup backup level bytes changed before the next process")
     if fresh is not None and original_native is not None:
         evidence = native_evidence(original_native)
         require(fresh.get("binding") == evidence["binding"]
@@ -479,4 +559,10 @@ def verify_host(directory, source, fresh, reopen, require_passed=True):
         else:
             require(integer(row.get("exit_code"), 0, 0) and row.get("stopped_report_sha256") == digest(directory/("city-parking-"+phase+"-stopped.json")),
                     "Normal paid process did not succeed and reach its actual ServerStopped boundary")
+        if phase in ("economics", "fresh"):
+            recovery_phase = "economics" if phase == "economics" else "recovered"
+            recovery = read(directory/FILES[recovery_phase])
+            verify_launch(directory, source, recovery_phase)
+            require(row.get("launch_receipt_sha256") == digest(directory/LAUNCH_FILES[recovery_phase]) == recovery.get("launch_sha256"),
+                    "Host did not launch from the exact raw native checkpoint handoff")
     return host

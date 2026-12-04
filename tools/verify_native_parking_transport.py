@@ -162,7 +162,8 @@ def prepare(directory: Path, source: str, phase: str, profile: str) -> None:
     manifest = source_manifest(source, profile)
     if phase == "prepared":
         require(not any((directory / name).exists() for name in ("world", "city-parking-native.marker",
-                "city-parking-source.json", "city-parking-fresh.json", "city-parking-reopen.json", *commissioning.FILES.values())),
+                "city-parking-source.json", "city-parking-fresh.json", "city-parking-reopen.json",
+                *commissioning.FILES.values(), *commissioning.LAUNCH_FILES.values())),
                 "Preserve the previous paid world/evidence and select a new run label")
         directory.mkdir(parents=True, exist_ok=True)
         manifest["run_id"] = str(uuid.uuid4())
@@ -189,6 +190,7 @@ def prepare(directory: Path, source: str, phase: str, profile: str) -> None:
         if phase in ("economics", "recovered"):
             prior = "prepared" if phase == "economics" else "economics"
             commissioning.verify_files(directory, source, through=prior, live_boundary=True)
+            commissioning.verify_launch(directory, source, phase, live_boundary=True)
             require(not any((directory/name).exists() for name in (commissioning.FILES[phase], "city-parking-fresh-stopped.json",
                     "city-parking-reopen.json", "city-parking-reopen-stopped.json")),
                     "Cut recovery cannot replace later evidence or treat a normal stopped run as an interruption")

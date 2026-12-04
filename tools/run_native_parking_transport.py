@@ -32,6 +32,27 @@ def write(path: Path, data: dict) -> None:
     temporary.replace(path)
 
 
+def checkpoint_launch(directory: Path, source: str, phase: str) -> str:
+    """Observe exact original files before launch; never change a world file."""
+    require(phase in commissioning.LAUNCH_FILES, "Unknown commissioning checkpoint launch")
+    prior_phase = "prepared" if phase == "economics" else "economics"
+    commissioning.verify_files(directory, source, through=prior_phase, live_boundary=True)
+    start = read(directory/commissioning.FILES["start"])
+    prior = read(directory/commissioning.FILES[prior_phase])
+    receipt = {"schema": 1, "status": "verified", "phase": phase, "source": source,
+               "run_id": start["run_id"], "world_relative": "world", "manifest": start["manifest"], "actor": start["actor"],
+               "predecessor_sha256": digest(directory/commissioning.FILES[prior_phase]),
+               "captured_utc": now(), "host_process_id": os.getpid()}
+    receipt.update({field: prior[field] for field in ("level_sha256", "player_sha256", "society_sha256", "infrastructure_sha256")})
+    path = directory/commissioning.LAUNCH_FILES[phase]
+    require(not any(parent.is_symlink() for parent in (path, *path.parents)), "Pre-launch evidence cannot follow links")
+    with path.open("x", encoding="utf-8") as output:
+        output.write(json.dumps(receipt, indent=2) + "\n")
+        output.flush(); os.fsync(output.fileno())
+    commissioning.verify_launch(directory, source, phase, live_boundary=True)
+    return digest(path)
+
+
 def launch(command: list[str], environment: dict, log: Path, timeout: int) -> dict:
     began = time.monotonic()
     row = {"command": command, "started_utc": now(), "timed_out": False}
@@ -76,8 +97,12 @@ def main() -> None:
     try:
         for phase, task in PROCESSES:
             require(exact_source(args.source) == source_tree, "Current source tree changed between native paid processes")
+            launch_hash = None
+            if phase in ("economics", "fresh"):
+                launch_hash = checkpoint_launch(directory, args.source, "economics" if phase == "economics" else "recovered")
             print(f"{phase}: launching exact native paid parking profile; retaining the original world", flush=True)
             row = {"phase": phase, **launch(common + [task], environment, directory / ("host-" + phase + ".log"), 1200)}
+            if launch_hash is not None: row["launch_receipt_sha256"] = launch_hash
             host["processes"].append(row); write(report, host)
             if phase in commissioning.CUT_CODES:
                 native_file = directory/commissioning.FILES[phase]

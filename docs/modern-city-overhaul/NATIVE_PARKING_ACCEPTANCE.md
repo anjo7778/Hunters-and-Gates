@@ -49,6 +49,18 @@ retained native owner files and the exact chained prior receipt. A normal
 `ServerStoppedEvent` cannot substitute for either abrupt cut. Failed, timed-out,
 reordered or missing processes stop the host without replacing their evidence.
 
+Before each commissioning recovery launch, the host records the exact prior
+level, player, Society and Infrastructure bytes; Gradle preparation checks those
+same files again before starting the native child. Pinned Minecraft `Main`
+saves `level.dat` before server spin, updating its LONG `Data.LastPlayed` field
+and moving the original raw file to `level.dat_old`. The helper retains both
+actual startup files. The independent reader requires the backup to match the
+prior raw hash and permits only that one typed timestamp change. The timestamp
+must advance and fall within the actual launch/observation interval. Every
+other NBT tag, including floating-point bits and list element types, must stay
+identical. Current level/player bytes and native gameplay clocks remain exact
+through the subsequent cut; no world file is restored or suppressed.
+
 Only the explicit `recovered` commissioning phase can use existing infrastructure
 in paid-fresh. Its handoff verifies the original saved actor, reviewed endpoints,
 49 generated chunks, durable original economic payload and committed native

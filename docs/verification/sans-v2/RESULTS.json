@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "runtime_source": "6037f5205e716b43f0101a9500dadb74a0cfa3b1",
+  "authority_god_base": "e0115e0efe2bd53c6899655f4cf84148a2888292",
+  "main_ancestor": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "playable_merge": "8d43d919",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "java": "21.0.7",
+  "original_staff_upstream": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+  "pack_lock_sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e",
+  "native": [
+    {
+      "name": "native-v2-full-r6",
+      "source": "d1297514db023e1dfc98ae9041e2a01a38c3f206",
+      "scope": "Unfiltered fullPackRuntime; Society present; city/transport disabled",
+      "tests": 1425,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "f2224abd732c51860848ba7c66ecae41466358c513baf60a1ead6e29373e5fd0"
+    },
+    {
+      "name": "native-growth-focused",
+      "source": "09a69435838b2f4783946cf9a2c78057276c97ec",
+      "scope": "Expanded focused V2 native survival",
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "ef6643b4cc55ee707ca2a7378815ffa8a553886d93828254335956fe72743208"
+    },
+    {
+      "name": "native-v2-lifecycle-r2",
+      "source": "6037f5205e716b43f0101a9500dadb74a0cfa3b1",
+      "scope": "Actual death/respawn and disk logout/reconnect",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "a525b93af8e7a01233f4d41100fa61a94dde9d8af3c17db9b43fb0666556b2cc"
+    },
+    {
+      "name": "native-v2-restart-write",
+      "source": "6037f5205e716b43f0101a9500dadb74a0cfa3b1",
+      "scope": "Normal native stop/start checkpoint write; JVM39836",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "6fe58d17da9573841f5f954cc35c7752c4abe5bc3c68c3e54cf5afae9c430d03"
+    },
+    {
+      "name": "native-v2-restart-read",
+      "source": "6037f5205e716b43f0101a9500dadb74a0cfa3b1",
+      "scope": "Same native world in second JVM57520; original UUID/data/world clock",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "32d2222bb961dac8269d0ba886301d4bc6663a27ee96db4536e68c0b22dfc3be"
+    },
+    {
+      "name": "native-v2-full-city-transport",
+      "source": "6037f5205e716b43f0101a9500dadb74a0cfa3b1",
+      "scope": "Unfiltered fullPackRuntime + cityRuntime + transportRuntime + Society",
+      "tests": 1533,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "da8137bb0960ff93fd11ce70d9cc8150832e191f0cbf1d7f0fee3331b4e25b70"
+    },
+    {
+      "name": "native-v2-without-society",
+      "source": "6037f5205e716b43f0101a9500dadb74a0cfa3b1",
+      "scope": "Unfiltered fullPackRuntime; Society absent; city/transport disabled",
+      "tests": 1016,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "e2639804e3a0486f2091e5fdec1afa180a65462b41c185624fe0826f794f7e05"
+    }
+  ],
+  "family": [
+    {
+      "source": "6037f5205e716b43f0101a9500dadb74a0cfa3b1",
+      "receipt": "native-v2-full-city-transport-family.json",
+      "sha256": "71b1ea29f8ca8d72c55326d81d2764eeda1460cfc1206fe70988136ad1ffaba1",
+      "result": {
+        "status": "pass",
+        "families": 74,
+        "player_abilities": 315,
+        "player_retired_denied": 3,
+        "player_native_qualification_denied": 5,
+        "npc_abilities": 273,
+        "npc_authority_denied": 16
+      }
+    },
+    {
+      "source": "6037f5205e716b43f0101a9500dadb74a0cfa3b1",
+      "receipt": "native-v2-without-society-family.json",
+      "sha256": "659c85223bab2b5f7b85fa0830ca1788e94edca0daebe3fdba20edad7858fcb3",
+      "result": {
+        "status": "pass",
+        "families": 74,
+        "player_abilities": 315,
+        "player_retired_denied": 3,
+        "player_native_qualification_denied": 5,
+        "mode": "without_optional_society"
+      }
+    }
+  ],
+  "gradle_check": {
+    "source": "6037f5205e716b43f0101a9500dadb74a0cfa3b1",
+    "status": "passed",
+    "log_sha256": "7f5e7037074a880f2454299ba908809b3f841afaf2bab32b3075211fd2e9cb40"
+  },
+  "java_unit": {
+    "tests": 981,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "visual_python": {
+    "tests": 28,
+    "failures": [],
+    "errors": [],
+    "skipped": []
+  },
+  "python": {
+    "tests": 856,
+    "failures": 0,
+    "errors": [
+      {
+        "test": "test_output_symlink_is_rejected_even_when_target_is_empty_or_missing (test_prepare_wukong_provider.PreparationTests.test_output_symlink_is_rejected_even_when_target_is_empty_or_missing)",
+        "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\jonat\\Documents\\Codex\\2026-12-03\\files-pasted-by-the-user-hunters\\work\\sans-v2-gameplay\\tests\\test_prepare_wukong_provider.py\", line 60, in test_output_symlink_is_rejected_even_when_target_is_empty_or_missing\n    self.output.symlink_to(target, target_is_directory=True)\n  File \"C:\\Users\\jonat\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\pathlib.py\", line 1386, in symlink_to\n    os.symlink(target, self, target_is_directory)\nOSError: [WinError 1314] A required privilege is not held by the client: 'C:\\\\Users\\\\jonat\\\\Documents\\\\Codex\\\\2026-12-03\\\\files-pasted-by-the-user-hunters\\\\work\\\\python-test-temp\\\\tmpy03olhin\\\\elsewhere' -> 'C:\\\\Users\\\\jonat\\\\Documents\\\\Codex\\\\2026-12-03\\\\files-pasted-by-the-user-hunters\\\\work\\\\python-test-temp\\\\tmpy03olhin\\\\.wukong-port-work'\n"
+      }
+    ],
+    "skipped": [
+      "test_symlink_capture_is_rejected (test_city_evidence.CityEvidenceTests.test_symlink_capture_is_rejected)",
+      "test_reject_symlinked_capture (test_phase2_controls_evidence.NativeControlsEvidenceTests.test_reject_symlinked_capture)",
+      "test_reject_image_link_and_unexpected_path (test_phase2_parkour_evidence.NativeParkourEvidenceTests.test_reject_image_link_and_unexpected_path)",
+      "test_reject_replaced_screenshot_wrong_path_and_symlink (test_phase2_render_budget_evidence.RenderBudgetEvidenceTests.test_reject_replaced_screenshot_wrong_path_and_symlink)",
+      "test_shared_target_rejects_another_profile_and_linked_loader_settings (test_shared_delivery.SharedDeliveryTests.test_shared_target_rejects_another_profile_and_linked_loader_settings)"
+    ]
+  },
+  "release_acceptance": false,
+  "remaining": [
+    "Separate animation worker exports unavailable; full rigs/hands/cameras/interruptions unverified",
+    "Natural earned post-God tier and repeated refinement journeys unverified",
+    "All high-level retained profile balance and visual combinations unverified",
+    "Crowded player-battle performance unverified; cohort and maximum-road-planning hitches disclosed",
+    "Windows symlink privilege1314; no test skip or OS privilege change added",
+    "Final source-matched CI must pass before release"
+  ],
+  "rendered": [
+    {
+      "scope": "addon-focused",
+      "sha256": "a41d6e7e0331407196b0be9793968989a6ec0bd6373fe69b0ce6b165899586b3",
+      "status": "focused_passed",
+      "source": "6037f5205e716b43f0101a9500dadb74a0cfa3b1",
+      "checks": 186,
+      "screenshots": 20
+    },
+    {
+      "scope": "original-staff",
+      "sha256": "42fbac20cb8e9b22e0a50e05ed9588be5d4fd0be06ea35e54d8ab97b252e1912",
+      "status": "passed",
+      "source": "6037f5205e716b43f0101a9500dadb74a0cfa3b1",
+      "checks": 216,
+      "screenshots": 29
+    }
+  ]
+}

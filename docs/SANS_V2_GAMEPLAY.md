@@ -94,7 +94,7 @@ retain their separately reviewed fixed allocations and behavior.
 /huntersans blasters authored
 ```
 
-Quantity accepts 1–24 and requires an owned authored formation that can support
+Quantity accepts 1â€“24 and requires an owned authored formation that can support
 that count. Zero restores authored quantities. A smaller selected quantity never
 unlocks a larger formation, duplicates an exposure budget or changes an existing
 deployment. Constellation, Armageddon, Final Judgment and sustained refinements
@@ -109,8 +109,8 @@ not decode the new payload as the old packet.
 
 Bone Manipulation's **Options** controls configure the original Barrage and
 Lance projectile paths. Other bone fields keep their authored patterns and
-their own technique selection. Quantity0 restores authored count;1–16 and
-size0.5–2 are further limited by earned mastery. Arced needs Intermediate and
+their own technique selection. Quantity0 restores authored count;1â€“16 and
+size0.5â€“2 are further limited by earned mastery. Arced needs Intermediate and
 predictive needs Advanced; assisted targeting chooses an actually observed
 hostile. Additional nodes divide the original total damage budget and pay a
 positive size/quantity-weighted native price. The quote captures physical hit
@@ -191,7 +191,7 @@ Soul Restoration profiles share `huntersgates:sans_v2_recovery` in the existing
 native cooldown store. A profile switch cannot erase recovery. Interrupted paid
 Reconstruction does not refund resources or replace prior history.
 
-Final Judgment captures one victim and snapshots a 55–100% effectiveness fraction
+Final Judgment captures one victim and snapshots a 55â€“100% effectiveness fraction
 of its existing package. Only the same owner's actual successful Karmic pulses,
 current soul-vulnerability stacks and actual target wounds contribute. The
 sequence cannot assign target health or guarantee death. Armageddon's48 logical
@@ -249,10 +249,16 @@ of every higher-level technique/profile still require acceptance playthroughs.
 
 ## Acceptance status
 
-See `docs/verification/sans-v2/STATUS.md` for exact executed checks and current
-gaps. V1 release receipts do not certify this candidate. Natural earned evolution
-journeys, every technique/profile combination, native save/reopen/death/
-disconnect/server restart, full optional-mod matrix, rendering, crowded-combat
-performance and replacement of legacy Colossus-specific acceptance fixtures
-must be assessed against this branch. CI remains strict. This branch is not
-release-ready, and its animation worker exports have not been integrated.
+See `docs/verification/sans-v2/STATUS.md` and `RESULTS.json` there for executed
+checks, exact candidate hashes, runtime profiles and limits. V1 release receipts
+do not certify V2. The complete locked Society/city/transport native run and the
+Society-absent run passed. Actual death/respawn, disk logout/reconnect and a
+separate-JVM normal restart have native receipts. Original Colossus-positive
+fixtures have been replaced with strict retirement and personal-combat checks.
+
+Natural earned evolution journeys, every high-level technique/profile, all
+rendered matrix/variant/placement and hand/rig/camera combinations, arbitrary
+crash-phase recovery, and crowded player battles remain acceptance work.
+Existing cohort and maximum-road-planning hitches are disclosed. CI remains
+strict and must pass against the integrated source. The animation worker's
+exports are unavailable and have not been integrated. This branch stays a draft.

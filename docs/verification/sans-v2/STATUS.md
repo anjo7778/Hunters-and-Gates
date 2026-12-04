@@ -1,104 +1,142 @@
 # Sans V2 development acceptance
 
-This branch is a work in progress. It has not passed release acceptance.
+This branch is a draft and has not passed release acceptance.
 
-Baseline: Authority/God PR #196 at
-`e0115e0efe2bd53c6899655f4cf84148a2888292`, including main
-`86bfb6838065cc5703cf5fb989d1bc70b76e7c15` and merged playable PR #165.
-The shared animation contract was published as `4a5ab0c0`.
+## Source lineage
 
-## Executed development checks
+- Authority/God PR #196 baseline: `e0115e0efe2bd53c6899655f4cf84148a2888292`.
+- Accepted main in that ancestry: `86bfb6838065cc5703cf5fb989d1bc70b76e7c15`.
+- Merged playable Sans PR #165 is already an ancestor. Native Agony, reviewed
+  original JinGuBang and Moonless movesets remain their original providers.
+- Shared animation contract: first published at `4a5ab0c0`.
+- Complete baseline native rerun: `d1297514db023e1dfc98ae9041e2a01a38c3f206`.
+- Broader bounded scaling implementation: `09a69435838b2f4783946cf9a2c78057276c97ec`.
+- Actual lifecycle fixtures: `6037f5205e716b43f0101a9500dadb74a0cfa3b1`.
 
-- Full Java unit suite: 980 cases, zero failures/errors/skips on the most recent
-  completed development run. The earlier deliberately retained red runs exposed
-  an obsolete Colossus witness fixture and an overlength new catalogue detail;
-  those inputs were corrected without relaxing the witness rules or parser.
-- Production, unit, native-test and client-test compilation passed with Java21,
-  MC1.21.1 and the pinned NeoForge dependencies.
-- Seven focused actual native survival cases initially passed: retired-slot/save migration,
-  original-resource preservation and retired native-cast rejection; sibling
-  qualification denial/preset configuration; one paid three-node formation with
-  immutable active quantity; real physical Bone Wall collision/cleanup; paid
-  sustained healing/shared recovery/interruption; paid Last Corridor, measured
-  warned damage, visible node publication and failed-upkeep cleanup.
-- Expanded focused native run:22 cases,21 passed and one failed the new personal
-  certificate's partial-evidence assertion. The shared anti-farming owner permits
-  only one outcome per target/encounter pair; the fixture was correctly denied
-  repeat credit. Its next revision uses distinct targets in each encounter;
-  acceptance must use the rerun result, not assume that change passes.
-  Passing cases include one exact native payment for six size-captured bones,
-  malformed-profile refusal, two separately paid simultaneous matrix formations,
-  immutable settings, native preset restoration, and retired save/entity/packet
-  refusal. The separate original staff provider's five cases also passed.
-- Pure checks enumerate all384 ordinary blaster geometry/firing/targeting
-  combinations with finite coordinates and existing entitlement identities.
-  This does not establish native or rendered behavior for every combination.
-- Licensed asset validation passed for739 licensed files/notices with an exact
-  allowlist for the17 V2 translation additions. Python asset13/13, content14/14
-  and NPC Aegis14/14 targeted cases passed. Three staff-generator cases passed;
-  its real symlink case is blocked by Windows privilege1314. No skip was added.
-- The mandatory original staff provider's separate five native cases passed.
-- Source generation check passed: 74 families, 323 technical registrations,
-  including three inert compatibility IDs and67 retained Sans technique IDs
-  grouped into exactly ten player-facing powers.
+Runtime is Minecraft1.21.1, NeoForge21.1.259, Java21.0.7. The original staff
+provider is built from pinned upstream `8fabccd3e2753907cbb102a8c0d6e84aa150f65c`.
 
-These are development checks. Seeded prior mastery/Transcendence in native
-fixtures is disclosed and is not a natural earned progression playthrough.
-The earlier class-name native diagnostic selected no V2 cases despite Gradle's
-zero exit; it is not accepted evidence. Subsequent named-case XML was inspected.
-The initial full native run on candidate43f0866b had1036 cases and21 failures.
-The next development run had1037 cases and23 failures: obsolete positive
-Colossus/Drain/Causality expectations, unfinished Blasters room reachability,
-two Sans family matrix issues, and six failures associated with persisted
-unique-world/facility state. Current development changes replace retired
-positive cases with strict retirement cases, preserve hostile/shared-rig cases,
-give the physical NPC Wall an explicit native utility admission, and make the
-retained-technique family sweep exclude the three separately tested inert IDs.
-Fresh-world candidate `0356512a36a0f3443262f5986681f920358676ab`
-(tree`10e565596511a4748c3ab0c2147f2a8df021509e`) completed1038 cases:
-1037 passed and one failed. Equivalent personal certification, Transcendent
-Blasters and Authority Coordination passed; the retained-technique player sweep
-attempted Restoration while Reconstruction's shared recovery clock was active.
-The next fixture waits for that actual clock rather than clearing it. It also
-requires exact native refusal evidence for every retired ID in the strict
-family collector, rather than accepting a silently omitted compatibility ID.
-Manual convergence now has a native packed-ray regression case: distinct
-muzzles must point toward the same manual aim point.
-No CI workflow or suite selector was changed.
+## Executed checks
 
-The first full Python workspace-temp rerun had842 cases,3 failures,10 errors
-and5 existing skips. After exact asset allowlisting, design metadata, import
-context and a Windows fixture newline correction, the full rerun completed855
-cases:849 passed, zero assertion failures,5 existing platform skips and one
-Windows privilege1314 error in the strict real-symlink test. Its new strict
-retirement-coverage collector tests separately passed8/8 after that run.
-Full native and optional-mod acceptance remain independent of focused checks.
+| Check | Exact tested source | Result and scope |
+|---|---|---|
+| Required Gradle `check` | 6037f520 runtime/test sources | Passed, including runtime isolation and native city watchdog/support-column checks |
+| Java unit suite | 09a69435 runtime, later fixture-only compilation | 981 cases; zero failures, errors or skips |
+| Full native server, Society present | d1297514 | All 1,425 required cases passed, plus all 5 original staff-provider cases |
+| Full native server, Society + city + transport | 6037f520 | All 1,533 required cases passed, plus all 5 original staff-provider cases |
+| Full native server, Society absent | 6037f520 | All 1,016 required cases passed, plus all 5 original staff-provider cases |
+| Strict player-family collector, Society absent | 6037f520 | All 74 families,315 player outcomes,3 retirement and5 native qualification denials passed |
+| Strict all-family collector | d1297514 and6037f520 full city/transport | 74 families;315 player ability outcomes;273 NPC ability outcomes; exact3 player-retirement refusals;5 separate native qualification denials;16 NPC Authority denials |
+| Expanded focused native V2 | 09a69435 | All30 cases passed, plus5 original staff-provider cases |
+| Actual native death/respawn and disk logout/reconnect | 6037f520 | Both cases passed; exact V2 attachment copy, real PlayerList lifecycle, original paid mana and inventory, no revived paid sources |
+| Same-world separate-JVM restart | 6037f520 | Write/read passed across processes39836ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢57520; same original UUID, exact native playerdata, resumed saved world clock, no revived paid source |
+| Focused rendered addon client | 6037f520 |186 actual checks,20 screenshots; paid Constellation, remote cues, menu matrix/bones/presets and live server controls; result `focused_passed` |
+| Original staff rendered parity | 6037f520 |216 checks,29 frames; original four stances, native combos, charged heavy, Focus consumption and dodge stamina |
+| Visual packaging Python suite | Current source |28/28 passed, zero skips/errors |
+| Content generation | Current runtime |74 families,323 technical IDs, no generated drift |
+| Licensed assets | Current runtime |739 assets/notices; exact17 V2 translation additions, original628 keys preserved |
 
-## Required remaining work
+The full native suite includes all 384 formation/firing/targeting combinations
+through actual native casts. Every current matrix case checks finite geometry,
+positive native payment, warnings, real target intersections, aggregate damage
+limits and cleanup. A separate24-node rapid-fire case prevents staggered skulls
+from copying the original damage package into extra per-victim windows.
+Native V2 also covers manual convergence, concurrently paid independent sources,
+three-target resisted soul input with separate payment and shared displacement,
+presets, physical Wall collision, actual sustained healing interruption, Last
+Corridor, retired save/slot/entity/packet rejection and personal certificates.
 
-- Validate the implemented independent ordinary formation/firing/targeting
-  matrix and its new menu controls across all combinations, range/terrain,
-  protected targets, training, tournament restrictions and crowded encounters.
-  Bone Barrage/Lance quantity/size/trajectory has paid native coverage; other
-  authored field patterns need complete retained-profile acceptance.
-- Finish the broader post-God refinement axes and validate natural earned
-  Supreme→Boundless and repeatable refinement journeys. Current stable scaling
-  drives cooldowns, compatible blaster efficiency/charge/precision, construct
-  durability and bounded regeneration; a helper is not evidence for all axes.
-- Verify all ten powers and every retained profile against protected targets,
-  training provenance, tournament rules, native weapons and simultaneous use.
-  Complete equivalent personal certificate and trial-room reachability against
-  strict native clocks, unique target/encounter pairs and real payment. Shared
-  rig and hostile-boss acceptance remains unchanged.
-- Execute actual save/reopen, death, disconnect and server-process restart;
-  full pack and optional-mod absence; rendered client/camera and native staff
-  parity; crowded-battle performance; all-family regressions.
-- Integrate the separate animation worker's verified exports. `sans_v2` remains
-  a proposed animation namespace; actual current identifiers are documented in
-  the shared contract. Both dominant hands/rigs and interruption require visual
-  acceptance.
-- Record exact committed candidate hashes and source-matched final receipts.
+The five high-level native cases use100,1000,10000,1000000 and1e100. They observe
+the full native finite level, cast through the original registry, require one
+positive payment and cooldown, verify captured geometry/timing after a level
+change, and deny automatic Authority/God/evolution. Pure numerical checks also
+include Double.MAX_VALUE. This does not certify every profile at every level.
 
-No CI check, node/entity budget, native payment rule or visual acceptance gate
-has been disabled to create a pass. Main, pack/release pins and Test Studio
-activation have not changed.
+Seeded earlier mastery/Transcendence in component fixtures is disclosed. The
+personal certificate, Blasters room and Authority Coordination use actual paid
+combat outcomes and native clocks for the room/objective under test; earlier
+rooms or qualification prerequisites can be synthetic. These results do not
+claim a naturally earned Awakening-to-Boundless playthrough.
+
+## Failures found and resolved without lowering acceptance limits
+
+Earlier full native runs were retained as development diagnostics. They exposed
+obsolete positive Colossus/Drain/Causality expectations, a shared-recovery-clock
+fixture conflict, duplicated target/encounter evidence, progression-room
+reachability and persisted disposable-world state. Retired positive cases now
+require actual native refusal, no payment/cooldown/effect or progression credit.
+Shared/hostile rig coverage remains. The all-family collector still enumerates
+all 70 Sans IDs and requires negative runtime proof for the exact three retired
+ones; it does not silently omit them.
+
+The original48-Hunter/24-hostile/1024-offscreen cohort found a real production
+country reconciliation defect:16 background registrations plus a separate civic
+registration could exceed the unchanged16-per-tick limit. Both paths now share
+the same server-tick quota. Original isolated cohort acceptance passed:1200
+active ticks; maximum16 registrations,20 constructs,25 effects and22 runtime
+objects; zero offscreen unearned work/refills/extra forced chunks. Measured
+active server time was p50=11.7432ms,p95=26.0258ms,max292.1807ms, with an
+unbudgeted daily-cycle sample181.8796ms. The caps pass; the hitches mean this
+is not proof of smooth crowded multiplayer.
+
+Full runs also exposed asynchronous entity-file IO not catching up with
+accelerated GameTest ticks:2000 preparation ticks elapsed in about2.7 wall
+seconds. Only the cohort and cold-signal fixtures' unmeasured entity-IO
+preparation now yield one ordinary50ms Minecraft frame while native readiness
+is false. Actual entity-loaded/entity-ticking predicates, original tick
+limits, cold/live intervals and every gameplay/performance assertion remain.
+The subsequent full1425-case run passed. No manual ready flag or forced
+chunk-status replacement is used.
+
+The first new lifecycle fixture failed on the mock transport's unconfigured
+login-pipeline output before reaching gameplay. It now acknowledges the exact
+server-issued pending teleport identity through the existing native helper;
+the real persistence/death assertions then passed.
+
+The maximum-country full-profile road-planning case also passed unchanged. Its
+32-country/288-city synthetic layout had 8,128 facilities and 9,416 signs; recorded
+plan creation was 201.0654 seconds, including 13.7607 seconds of actual native
+terrain sampling. Two thread dumps showed the server progressing through the
+existing immutable road lookup maps during creation/replay. This is a serious
+planning-speed limitation, not a smooth-startup certification; road code and
+its original workload/assertions were not changed.
+
+## Environment-limited and remaining acceptance
+
+The final full Python run completed 856 cases in 860.226 seconds:850 passes,
+no assertion failures,5 existing Windows platform skips and one real-symlink
+error, Windows privilege1314. The unchanged strict symlink test also failed
+with that same privilege error outside the filesystem sandbox. No skip, relaxed
+symlink rule or OS privilege change was added. The strict family-retirement
+collector is included in this final run.
+
+Required before release:
+
+- Complete natural earned God-to-Supreme/Primordial/Cosmic/Origin/Boundless and
+  repeat-refinement journeys. All 13 growth axes now have runtime hooks, but
+  every high-level profile's balance and natural reachability need playthroughs.
+- Complete visual acceptance for every retained technique/profile, all matrix
+  combinations/variants/placement modes, both dominant hands, supported rigs,
+  cameras and interruption. Focused rendered evidence is narrower.
+- Extend lifecycle acceptance to power-loss recovery at every possible cast
+  phase. Actual death, native respawn, disk logout/reconnect and separate-process
+  normal restart passed. The full locked Society/city/transport profile passed
+ 1533 native cases; Society absence passed 1,016. These do not cover every possible
+  third-party mod/version combination.
+- Exercise crowded player SansV2 battles and resolve material performance
+  concerns; the native mixed-NPC cohort is a bounded component workload.
+- Integrate and verify the separate animation worker's exports. At the latest
+  remote check no `feature/sans-v2-animations` branch was available. The actual
+  existing runtime clip IDs and proposed `sans_v2` exports remain distinct.
+- Obtain source-matched CI acceptance. A queued job is not a pass. The pushed
+  dfa101e2 compatibility workflow passed; its addon workflow remained queued.
+
+No existing CI workflow, suite selector, budget, native payment rule or asset
+integrity threshold was disabled. Main, release/pack pins and Test Studio
+activation are unchanged. The licensed asset manifest changes only as required
+for the exact V2 translation asset digest; it is not a release-pin update.
+
+The final report commit changes documentation/receipts only. Runtime, unit and
+native/client fixture source remains exactly the tested 6037f520 candidate.
+Raw XML, strict family receipts, logs and unedited rendered captures are bundled
+in the accompanying `Sans-V2-acceptance.zip` workspace deliverable.

@@ -67,7 +67,7 @@ public final class CityProviderPreview {
     private record CityView(BlockPos center,LotInfo road){}
     private record ResidenceView(LotInfo house,List<LotInfo> roads){}
     private List<LotInfo> residentialRoads=List.of();
-    private volatile Vec3 viewTarget;
+    private volatile Vec3 viewTarget,viewLookTarget;
     private volatile float viewYaw,viewPitch;
     private volatile int viewVersion;
     private int flightAcknowledgedVersion;
@@ -262,7 +262,7 @@ public final class CityProviderPreview {
             String id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
             if(id.contains("bed")||id.contains("chest")||id.contains("barrel")||id.contains("furnace")||id.contains("crafting_table")||id.contains("bookshelf"))
                 {counts.merge(id,1,Integer::sum);furnishings.add(pos.immutable());}
-            if(yy<=y+7&&xx>=x+3&&xx<=x+12&&zz>=z+3&&zz<=z+12&&state.isAir()&&level.getBlockState(pos.above()).isAir()
+            if(yy<=y+14&&xx>=x+3&&xx<=x+12&&zz>=z+3&&zz<=z+12&&state.isAir()&&level.getBlockState(pos.above()).isAir()
                     &&level.getBlockState(pos.below()).isSolidRender(level,pos.below()))eyes.add(pos.immutable());
         }
         eyes.sort(java.util.Comparator.<BlockPos>comparingInt(at->roomClearance(level,at)).reversed());
@@ -272,12 +272,18 @@ public final class CityProviderPreview {
         if(firstObservation)furniture=Map.copyOf(counts);
         else if(!furniture.equals(counts))throw new IllegalStateException("Actual residence furniture changed across save/rejoin");
         Vec3 chosen=Vec3.atBottomCenterOf(eye),look=null;double best=-1;
-        for(var at:eyes.subList(0,Math.min(12,eyes.size())))for(var furnitureAt:furnishings){
+        var choices=new ArrayList<BlockPos>();
+        for(int floor=y+1;floor<=y+14;floor++){
+            final int floorY=floor;
+            choices.addAll(eyes.stream().filter(at->at.getY()==floorY).limit(4).toList());
+        }
+        for(var at:choices)for(var furnitureAt:furnishings){
             var foot=Vec3.atBottomCenterOf(at);var from=foot.add(0,player().getEyeHeight(),0);var target=Vec3.atCenterOf(furnitureAt);double distance=from.distanceTo(target);
             if(distance<2||distance>7||target.subtract(from).horizontalDistance()<2)continue;
             var hit=level.clip(new ClipContext(from,target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
             if(hit.getType()!=HitResult.Type.BLOCK||!hit.getBlockPos().equals(furnitureAt))continue;
-            double score=roomClearance(level,at)+Math.min(distance,4)*2;
+            String furnishing=BuiltInRegistries.BLOCK.getKey(level.getBlockState(furnitureAt).getBlock()).toString();
+            double score=roomClearance(level,at)+Math.min(distance,4)*2+(furnishing.endsWith("_bed")?24:furnishing.contains("bookshelf")?8:0);
             if(score>best){best=score;chosen=foot;look=target;}
         }
         if(look==null)look=chosen.add(3,player().getEyeHeight(),3);
@@ -302,22 +308,33 @@ public final class CityProviderPreview {
     }
     private void positionDowntown(LotInfo road){
         var ground=clearRoadPositions(road).stream().min(java.util.Comparator.comparingDouble(at->at.distanceToSqr(Vec3.atCenterOf(road.chunk().getMiddleBlockPosition(road.streetLevel()))))).orElseThrow(()->new IllegalStateException("No real clear Roads column for downtown"));
-        double y=Math.min(player().serverLevel().getMaxBuildHeight()-8,ground.y+90);
+        double y=Math.min(player().serverLevel().getMaxBuildHeight()-8,ground.y+60);
         var target=new Vec3(city.getX()+.5,ground.y+18,city.getZ()+.5);
-        if(Math.abs(target.x-ground.x)+Math.abs(target.z-ground.z)<16)target=ground.add(48,18,48);
+        if(Math.abs(target.x-ground.x)+Math.abs(target.z-ground.z)<64)target=ground.add(64,18,64);
         setView(new Vec3(ground.x,y,ground.z),target);
     }
     private void positionResidentialStreet(){
-        var house=lots.getFirst();var level=player().serverLevel();var target=new Vec3(house.chunk().getMinBlockX()+8,house.streetLevel()+4,house.chunk().getMinBlockZ()+8);
-        Vec3 chosen=null;double best=Double.MAX_VALUE;
+        var house=lots.getFirst();var level=player().serverLevel();
+        Vec3 chosen=null,look=null;double best=Double.MAX_VALUE;int candidates=0;
         for(var road:residentialRoads)for(var foot:clearRoadPositions(road)){
-            double distance=foot.subtract(target).horizontalDistance();if(distance<8||distance>60)continue;
-            var hit=level.clip(new ClipContext(foot.add(0,player().getEyeHeight(),0),target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
-            if(hit.getType()==HitResult.Type.BLOCK&&(hit.getBlockPos().getX()<house.chunk().getMinBlockX()-2||hit.getBlockPos().getX()>house.chunk().getMaxBlockX()+2||hit.getBlockPos().getZ()<house.chunk().getMinBlockZ()-2||hit.getBlockPos().getZ()>house.chunk().getMaxBlockZ()+2))continue;
-            if(distance<best){best=distance;chosen=foot;}
+            double centerX=house.chunk().getMinBlockX()+8,centerZ=house.chunk().getMinBlockZ()+8;
+            double distance=Math.hypot(foot.x-centerX,foot.z-centerZ);if(distance<8||distance>60)continue;
+            candidates++;
+            // Native vanilla terrain can put the real road above lot.streetLevel.
+            // Read the actual pavement height and aim at the original facade above
+            // it, rather than tracing into the road or a foreground lamp.
+            for(int rise:new int[]{3,6,10}){
+                var target=new Vec3(centerX,Math.max(house.streetLevel()+4,foot.y+rise),centerZ);
+                var hit=level.clip(new ClipContext(foot.add(0,player().getEyeHeight(),0),target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
+                if(hit.getType()!=HitResult.Type.BLOCK||hit.getBlockPos().getX()<house.chunk().getMinBlockX()-2
+                        ||hit.getBlockPos().getX()>house.chunk().getMaxBlockX()+2||hit.getBlockPos().getZ()<house.chunk().getMinBlockZ()-2
+                        ||hit.getBlockPos().getZ()>house.chunk().getMaxBlockZ()+2)continue;
+                double score=distance+rise*.15;
+                if(score<best){best=score;chosen=foot;look=target;}
+            }
         }
-        if(chosen==null)throw new IllegalStateException("No actual residential road view clear of unrelated foreground blocks");
-        setView(chosen,target);
+        if(chosen==null)throw new IllegalStateException("No actual residential road view clear of unrelated foreground blocks; candidates="+candidates+", lot="+house);
+        setView(chosen,look);
     }
     private void prepareClientFlight(){
         if(mc.player==null||!mc.player.isCreative()||!mc.player.getAbilities().mayfly)
@@ -330,15 +347,24 @@ public final class CityProviderPreview {
         var p=player();if(!p.gameMode.isCreative())throw new IllegalStateException("The native preview must retain its selected Creative mode");
         var delta=look.subtract(foot.add(0,p.getEyeHeight(),0));float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
         p.getAbilities().flying=true;p.onUpdateAbilities();p.connection.teleport(foot.x,foot.y,foot.z,yaw,pitch);
-        viewTarget=foot;viewYaw=yaw;viewPitch=pitch;viewVersion++;
+        viewTarget=foot;viewLookTarget=look;viewYaw=yaw;viewPitch=pitch;viewVersion++;
     }
     private boolean atViewTarget(){return !(mc.player==null||viewTarget==null||mc.player.position().distanceToSqr(viewTarget)>.25||Math.abs(net.minecraft.util.Mth.wrapDegrees(mc.player.getYRot()-viewYaw))>2||Math.abs(mc.player.getXRot()-viewPitch)>2);}
+    private boolean viewChunksReady(){
+        if(mc.level==null||viewTarget==null||viewLookTarget==null)return false;
+        int x=net.minecraft.util.Mth.floor(viewTarget.x)>>4,z=net.minecraft.util.Mth.floor(viewTarget.z)>>4;
+        for(int dz=-3;dz<=3;dz++)for(int dx=-3;dx<=3;dx++)if(!mc.level.getChunkSource().hasChunk(x+dx,z+dz))return false;
+        x=net.minecraft.util.Mth.floor(viewLookTarget.x)>>4;z=net.minecraft.util.Mth.floor(viewLookTarget.z)>>4;
+        for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)if(!mc.level.getChunkSource().hasChunk(x+dx,z+dz))return false;
+        return true;
+    }
     private void arm(String name){capture=name;captureAfter=worldFrames+60;}
     private void render(RenderLevelStageEvent event){
         if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_LEVEL)return;
         worldFrames++;
-        if(finished||capture==null||worldFrames<captureAfter||mc.screen!=null||mc.level==null)return;
-        if(!atViewTarget())return;
+        if(finished||capture==null||mc.screen!=null||mc.level==null)return;
+        if(!atViewTarget()||!viewChunksReady()){captureAfter=worldFrames+60;return;}
+        if(worldFrames<captureAfter)return;
         try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
             Files.createDirectories(output);var name=capture;var path=output.resolve(name+".png");image.writeToFile(path);
             var colors=new java.util.HashSet<Integer>();for(int y=0;y<image.getHeight();y+=13)for(int x=0;x<image.getWidth();x+=13)colors.add(image.getPixelRGBA(x,y));
@@ -359,7 +385,7 @@ public final class CityProviderPreview {
         try{Files.createDirectories(output);var data=new LinkedHashMap<String,Object>();
             data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
             data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
-            data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);
+            data.put("native_view_chunks_ready",viewChunksReady());data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);
             if(mc.player!=null){data.put("actual_yaw",mc.player.getYRot());data.put("actual_pitch",mc.player.getXRot());data.put("creative_flight",mc.player.getAbilities().flying);data.put("native_on_ground",mc.player.onGround());}
             if(viewTarget!=null){data.put("requested_yaw",viewYaw);data.put("requested_pitch",viewPitch);data.put("client_at_requested_view",atViewTarget());}
             data.put("screen_class",mc.screen==null?"none":mc.screen.getClass().getName());data.put("screen_title",mc.screen==null?"":mc.screen.getTitle().getString());if(mc.player!=null)data.put("actual_player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()));if(viewTarget!=null)data.put("requested_player_position",List.of(viewTarget.x,viewTarget.y,viewTarget.z));data.put("updated_utc",Instant.now().toString());data.put("checks",List.copyOf(checks));data.put("frames",List.copyOf(frames));if(error!=null)data.put("error",error.toString());

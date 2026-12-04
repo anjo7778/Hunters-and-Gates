@@ -15,10 +15,14 @@ existing payment system. This candidate reconciles:
 | Combined addon candidate | `0.6.0-alpha.3` |
 
 Phase 4's independent branch and acceptance results are preserved.
-The separately accepted Phase 6/Phase 4 source is publishing alpha.2; its release
-branch has the same tree as accepted main. Preserve that publisher's current-main
-guard before merging alpha.3 source. The two release candidates remain separate. Published Sans alpha.1 is
-immutable. The combined alpha.3 candidate must pass its own native/rendered
+The separately accepted Phase 6/Phase 4 alpha.2 release branch has the same tree
+as accepted main. At the 2026-12-04 05:09 UTC coordination check, both alpha.2
+attempts had failed, both publisher jobs were skipped, and no alpha.2 tag,
+release, draft or live attempt existed. This clears the earlier active-publisher
+hold; refs and publication state must still be checked again before merging or
+publishing. The two release candidates remain separate. Published Sans alpha.1
+is versioned and hash-pinned; its release API does not report immutability.
+The combined alpha.3 candidate must pass its own native/rendered
 acceptance before publication and installed-pack activation. No prior isolated
 food result or Phase 4 result certifies the combined source.
 
@@ -239,13 +243,13 @@ actions, owner and quote refusals, original item components, custody, funded
 payable, conservation and exactly-once settlement assertions remain unchanged.
 The failure now includes actual row text and action verbs.
 
-Two other native failures need more evidence. The preserved-wallet full profile
+Two other native failures needed more evidence at that source. The preserved-wallet full profile
 failed the original Tanker X-grade axe conservation assertion, although that case
 passed in native-modern and the Windows workshop preflight. The existing bounded
 money observer now also covers that exact axe/role, and the unchanged final
-assertion includes both actual balances and cycles. The 1,000-Gold total,
-700-tick native combat observation limit and 800-tick GameTest timeout remain
-required; the failure does not yet establish a payment defect or an
+assertion included both actual balances and cycles. That diagnostic follow-up
+retained the 1,000-Gold total, 700-tick native combat observation limit and
+800-tick GameTest timeout; that failure did not establish a payment defect or an
 ambient-simulation cause.
 The legacy workflow also retains those existing single-line observations using
 the modern native gate's bounded extractor: at most 128 MiB scanned, 32 KiB per
@@ -270,6 +274,64 @@ This follow-up corrects two expectations and adds bounded diagnostics and their
 artifact retention, with no production, runtime-default, dependency or deadline changes. Neither
 the original compound failure messages nor the changed assertions are a
 substitute for fresh complete native execution on the corrected source.
+
+### Transaction boundaries and garage observations after `02b2b23e`
+
+The preserved-wallet run on `02b2b23e`/`7eb7c388` executed 1,122 native cases
+and failed only the Tanker's paid `argentite_spear` case. The actual purchase
+had debited the Hunter from 1,000 to 980. After native combat and the original
+20-Gold claim, the seller held 20 and the Hunter held 3,446; the original native
+simulation cycle had advanced from 7 to 8. The exact intervening wallet writer
+was not retained. The pinned native market can pay daily income and perform
+other trades for this living, registered Hunter, so an unchanged global wallet
+total across unrelated native time is not a transaction invariant. The passing
+targeted legacy witnesses still preserved fractional native Gold, the independent
+Lightman bank and the saved legacy authority. Neither those witnesses nor the
+separate passing native-modern run erase this full-profile failure.
+
+The corrected shared weapon fixture checks exact conservation immediately after
+the original purchase, including its funded seller payable. It retains that
+payment's original ID, owner, amount and reason through actual combat and custody
+reload. The later actual claim must credit exactly 20, leave the current canonical
+Hunter wallet unchanged, and remove the original seller escrow. Repeating that
+claim must fail without changing either wallet or any remaining payable.
+
+The spear/Tanker case also performs one real, finite resale before native combat:
+a supplier provides a marked original battleaxe for 1 Gold, the Hunter lists the
+same unused lot at its native quote, and a second native Hunter buys it with a
+finite initial balance. Actual escrow delivery and the supplier's actual claim
+must conserve all three wallets, change the original Hunter's balance by exactly
+the quote minus 1, and preserve the original spear and its 20-Gold payable.
+The control requires unchanged native/game clocks, canonical owners and rank,
+and rejects a repeated purchase. It proves a valid independent income path; it
+does not identify the historical 2,466-Gold writer. Every original native hit,
+wear, sheath, reload, redraw, break, no-regrowth and rank assertion remains,
+with the same 700-tick observation and 800-tick test limits.
+
+The same source's rendered journey stopped when the existing native garage
+guard refused storage of the owned delivery van. The bus, border taxi, city car
+and city taxi milestones had completed; rail and air had not started. This was
+an explicit storage refusal, not a journey deadline failure. The retained result
+did not distinguish body availability, garage access, the two distance bounds
+or passengers at the actual rejected call.
+
+A client-test-only observer now captures the original vehicle, entity and garage
+locals immediately before that guard's original rejection. It wraps the existing
+garage-access call once and returns the original result unchanged; a short-circuit
+that never evaluated access remains explicitly unknown. Pure position, distance
+and passenger readings are labelled as observations in the same server call.
+At most four rejection snapshots and eight passenger details per snapshot are
+logged. Diagnostic failure cannot replace the original rejection. Existing log
+scrubbing remains in place; equality flags preserve identity correspondence after
+UUID redaction. No production guard, original journey action, movement, chunk
+request, distance threshold, clock or timeout changes.
+
+Exact failed-source artifacts and the scope of both corrections are recorded in
+[the subsequent failure record](verification/food-credits-native-02b2.json).
+All four workshop provider jobs passed on `02b2b23e`, including the original
+Linux/Windows acquisition and six-cut restart checks; these do not explain the
+older custody timeout or qualify this later edited source. The corrected
+transaction checks and injected observer require fresh complete hosted acceptance.
 
 ### Historical local observations before the preceding hosted run
 

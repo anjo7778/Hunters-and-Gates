@@ -351,3 +351,26 @@ for distance, retained return, pending cleanup, health and removed witnesses
 without changing the original one-tick assertion or tolerance. Root cause and
 native retest remain open. Do not waive this regression or infer that a
 successful compatibility run proves combined gameplay acceptance.
+
+## INT-11 follow-up — independent compatibility receipt
+
+The follow-up branch preserves the original powers run on its frozen head.
+Changes to either integration preflight or acceptance script now trigger
+the powers PR workflow. Source preflight additionally compares the pack,
+installer manifest and explicit Gradle Minecraft/NeoForge versions; it
+rejects missing or duplicate ordinary runtime assignments.
+
+The standalone NeoForge compatibility workflow now has a non-publishing
+`integration-compatibility-acceptance` job on system-stability PRs. It uses
+the same exact checkout and same-attempt inventory checks under a separate
+compatibility scope, requires the original family-source check, complete
+transaction regression suite and disposable server boot/tick/save/stop
+step, and rejects powers receipts in that scope. Its artifact is named
+`integration-compatibility-acceptance-<checkout>-<attempt>`. The powers
+receipt still covers its original twelve leaves only. Neither receipt
+alone constitutes combined acceptance: reviewers must require both
+successful receipts for the same PR base, head, checkout and tree, plus
+the remaining feature-specific native and delivery evidence. A change in
+the tested source invalidates earlier acceptance. No previous CI has
+been cancelled, no release or pack pins have been changed, and the
+follow-up still requires its own verification.

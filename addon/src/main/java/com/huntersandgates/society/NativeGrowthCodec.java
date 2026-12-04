@@ -2,6 +2,7 @@ package com.huntersandgates.society;
 
 import com.huntersandgates.society.NpcGrowthLedger.Curve;
 import com.huntersandgates.society.NpcGrowthProfile.HumanRank;
+import java.math.BigInteger;
 import java.util.EnumMap;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
@@ -11,12 +12,14 @@ import net.minecraft.nbt.Tag;
 public final class NativeGrowthCodec {
     public static final String TAG_KEY = "huntersgates_growth";
     public static final int SCHEMA = 1;
+    public static final int EVOLUTION_SCHEMA = 2;
+    private static final int MAX_DECIMAL_DIGITS = 4_096;
 
     private NativeGrowthCodec() {}
 
     public static CompoundTag write(NativeGrowthState state) {
         var tag = new CompoundTag();
-        tag.putInt("schema", SCHEMA);
+        tag.putInt("schema", state.evolution() == null ? SCHEMA : EVOLUTION_SCHEMA);
         tag.putString("hunter_id", state.hunterId().toString());
         var growth = state.growth();
         tag.putString("awakening", growth.awakeningRank().name());
@@ -40,12 +43,19 @@ public final class NativeGrowthCodec {
         state.curve().thresholds().forEach((rank, value) -> thresholds.putLong(rank.name(), value));
         curve.put("thresholds", thresholds);
         tag.put("curve", curve);
+        if (state.evolution() != null) tag.put("evolution", writeEvolution(state.evolution()));
         return tag;
     }
 
     public static NativeGrowthState read(CompoundTag tag) {
         require(tag, "schema", Tag.TAG_INT);
-        if (tag.getInt("schema") != SCHEMA) throw new IllegalArgumentException("Unknown native growth schema");
+        int schema = tag.getInt("schema");
+        if (schema != SCHEMA && schema != EVOLUTION_SCHEMA) {
+            throw new IllegalArgumentException("Unknown native growth schema");
+        }
+        if (schema == SCHEMA && tag.contains("evolution")) {
+            throw new IllegalArgumentException("Continued progression cannot use the legacy schema");
+        }
         String text = string(tag, "hunter_id");
         UUID id = UUID.fromString(text);
         if (!id.toString().equals(text)) throw new IllegalArgumentException("Noncanonical hunter identity");
@@ -66,7 +76,57 @@ public final class NativeGrowthCodec {
         return new NativeGrowthState(id, growth, curve, number(tag, "base_awakening_power"),
                 number(tag, "base_power_ceiling"), tag.getInt("native_mastery_potential"),
                 number(tag, "training_sessions"), number(tag, "raids"), number(tag, "wins"),
-                number(tag, "last_evaluation_cycle"), number(tag, "sequence"));
+                number(tag, "last_evaluation_cycle"), number(tag, "sequence"),
+                schema == EVOLUTION_SCHEMA ? readEvolution(tag) : null);
+    }
+
+    private static CompoundTag writeEvolution(NativeEvolutionState state) {
+        var tag = new CompoundTag();
+        tag.putInt("schema", 1);
+        tag.putString("curve", "native-quadratic-continuation-v1");
+        tag.putString("level", decimal(state.progress().level()));
+        tag.putString("xp", decimal(state.progress().xp()));
+        tag.putInt("fractional_xp", state.progress().fractionalXp());
+        tag.putInt("efficiency_permille", state.efficiencyPermille());
+        tag.putInt("initial_native_level", state.initialNativeLevel());
+        tag.putLong("initial_awakening_power", state.initialAwakeningPower());
+        tag.putLong("initial_power_ceiling", state.initialPowerCeiling());
+        tag.putLong("initial_combat_power", state.initialCombatPower());
+        return tag;
+    }
+
+    private static NativeEvolutionState readEvolution(CompoundTag outer) {
+        require(outer, "evolution", Tag.TAG_COMPOUND);
+        var tag = outer.getCompound("evolution");
+        require(tag, "schema", Tag.TAG_INT);
+        if (tag.getInt("schema") != 1
+                || !string(tag, "curve").equals("native-quadratic-continuation-v1")) {
+            throw new IllegalArgumentException("Unknown native continuation rules");
+        }
+        require(tag, "fractional_xp", Tag.TAG_INT);
+        require(tag, "efficiency_permille", Tag.TAG_INT);
+        require(tag, "initial_native_level", Tag.TAG_INT);
+        return new NativeEvolutionState(new EvolutionProgress(integer(tag, "level"), integer(tag, "xp"),
+                tag.getInt("fractional_xp")), tag.getInt("efficiency_permille"),
+                tag.getInt("initial_native_level"), number(tag, "initial_awakening_power"),
+                number(tag, "initial_power_ceiling"), number(tag, "initial_combat_power"));
+    }
+
+    private static BigInteger integer(CompoundTag tag, String key) {
+        String text = string(tag, key);
+        if (text.isEmpty() || text.length() > MAX_DECIMAL_DIGITS
+                || !text.matches("0|[1-9][0-9]*")) {
+            throw new IllegalArgumentException("Invalid continued progression integer: " + key);
+        }
+        return new BigInteger(text);
+    }
+
+    private static String decimal(BigInteger value) {
+        String text = value.toString();
+        if (text.length() > MAX_DECIMAL_DIGITS) {
+            throw new IllegalArgumentException("Continued progression exceeds the supported save envelope");
+        }
+        return text;
     }
 
     private static HumanRank rank(CompoundTag tag, String key) {

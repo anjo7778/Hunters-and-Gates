@@ -7,7 +7,7 @@ import java.util.*;
 /** Persistent first-party monster ecology. Native adapters retain entity, gate, reward and chunk ownership. */
 public final class MonsterSocietyState {
     public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 4_000_000;
-    private static final int SCHEMA = 10, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    private static final int SCHEMA = 11, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -109,6 +109,7 @@ public final class MonsterSocietyState {
     private final MonsterPresences presences = new MonsterPresences();
     private final MonsterCampaigns campaigns = new MonsterCampaigns();
     private final EliteObjectives objectives = new EliteObjectives();
+    private final MonsterEvolution evolution = new MonsterEvolution();
     private MonsterDisasters disasters = new MonsterDisasters();
 
     public MonsterSocietyState(long seed, long completedDay) {
@@ -119,6 +120,7 @@ public final class MonsterSocietyState {
     public MonsterDisasters disasters() { return disasters; }
     public MonsterCampaigns campaigns() { return campaigns; }
     public EliteObjectives objectives() { return objectives; }
+    public MonsterEvolution evolution() { return evolution; }
     public Optional<MonsterCampaigns.Plan> campaign(Region home) { return campaigns.plan(home); }
     public Optional<MonsterCampaigns.Settlement> settlement(Region home) { return campaigns.settlement(home); }
     public int dispersedSurvivors() { return campaigns.diaspora().stream().mapToInt(MonsterCampaigns.Diaspora::survivors).sum(); }
@@ -188,6 +190,7 @@ public final class MonsterSocietyState {
     public boolean observePresence(Region home, UUID id, int x, int z) { return presences.observe(this, home, id, x, z); }
     public float presenceHealth(Region home) { return presences.health(home); }
     public Optional<MonsterPresences.Vitals> presenceVitals(Region home) { return presences.vitals(home); }
+    List<MonsterPresences.Vitals> knownIndividuals(Region home) { return presences.knownIndividuals(home); }
     public boolean updatePresenceHealth(Region home, UUID id, float ratio) { return presences.updateHealth(this,home,id,ratio); }
     public Optional<MonsterPresences.Lease> presence(Region home) { return presences.lease(home); }
     public Optional<MonsterPresences.Lease> reservePresence(Region home) { return presences.reserve(this, home); }
@@ -356,6 +359,9 @@ public final class MonsterSocietyState {
     }
     /** Advances whole world days in coordinate order, with a persisted cursor. Each visit or day boundary costs one work unit. */
     public int advance(long targetDay, int maxVisits) {
+        return advance(targetDay, maxVisits, false);
+    }
+    public int advance(long targetDay, int maxVisits, boolean growthEnabled) {
         if (targetDay < 0 || maxVisits < 0 || maxVisits > MAX_VISITS) throw new IllegalArgumentException("Invalid advance budget");
         if (maxVisits == 0 || targetDay <= completedDay) return 0;
         if (colonies.isEmpty()) { completedDay = targetDay; cursor = null; disasters.advance(this,completedDay); return 1; }
@@ -373,6 +379,7 @@ public final class MonsterSocietyState {
             colonies.put(cursor, updated);
             if (updated.guards == 0) loseElite(cursor, day);
             presences.tick(this,cursor,day);
+            if (growthEnabled || evolution.size() > 0) evolution.visit(this,cursor,day,growthEnabled);
             if (day % 7 == 0) borderContacts(cursor, day);
             expeditions.resolveIncoming(this, cursor, day);
             considerElite(cursor, day);
@@ -528,7 +535,8 @@ public final class MonsterSocietyState {
         try {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream out = new DataOutputStream(bytes)) {
-                out.writeInt(SCHEMA); out.writeLong(seed); out.writeLong(completedDay); out.writeBoolean(cursor != null);
+                // Untouched worlds keep their original schema-ten byte layout.
+                out.writeInt(evolution.size() == 0 ? 10 : SCHEMA); out.writeLong(seed); out.writeLong(completedDay); out.writeBoolean(cursor != null);
                 if (cursor != null) writeRegion(out, cursor);
                 out.writeInt(colonies.size());
                 for (Colony c : colonies.values()) {
@@ -555,6 +563,7 @@ public final class MonsterSocietyState {
                 campaigns.write(out);
                 disasters.write(out);
                 objectives.write(out);
+                if (evolution.size() > 0) evolution.write(out);
             }
             byte[] result = bytes.toByteArray();
             if (result.length > MAX_BYTES) throw new IllegalStateException("Ecology checkpoint too large");
@@ -636,6 +645,7 @@ public final class MonsterSocietyState {
                 state.disasters = MonsterDisasters.read(in,state);
             }
             if(schema>=10)state.objectives.read(in,state);
+            if(schema>=11)state.evolution.read(in,state);
             for (Colony c : state.colonies.values()) {
                 Elite elite = state.elites.get(c.region);
                 if (elite != null && elite.alive() && c.guards == 0 && !state.campaigns.departedElite(c.region) && !state.projectedElite(c.region))

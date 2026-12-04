@@ -65,6 +65,10 @@ final class EliteObjectiveRuntime {
         // getLastDamageSource is updated only after die() returns in the pinned
         // native implementation, so it cannot authenticate a first lethal hit.
         if(saved==null||level!=guard.level()||victim.level()!=level||!victim.isDeadOrDying())return;
-        if(saved.state().objectives().confirmedKill(saved.state(),guard.lease(),guard.individualId(),victim.getUUID(),level.getGameTime()))saved.setDirty();
+        MonsterEvolutionRuntime.observe(guard);
+        if(saved.state().objectives().confirmedKill(saved.state(),guard.lease(),guard.individualId(),victim.getUUID(),level.getGameTime())) {
+            MonsterEvolutionRuntime.completed(guard,victim);
+            saved.setDirty();
+        }
     }
 }

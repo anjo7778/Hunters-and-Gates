@@ -15,13 +15,22 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
                                 long baseAwakeningPower, long basePowerCeiling,
                                 int nativeMasteryPotential, long trainingSessions,
                                 long raids, long wins, long lastEvaluationCycle,
-                                long sequence) {
+                                long sequence, NativeEvolutionState evolution) {
     private static final int OUTCOME_BUDGET = 64;
     private static final long EVALUATION_INTERVAL = 7;
     private static final Curve INITIAL_CURVE = initialCurve();
     private static final long POTENTIAL_SALT = 0x6c4f762d681d3e27L;
     private static final long TRAINING_SALT = 0x119e0b2d50349e4fL;
     private static final long RAID_SALT = 0x7a36d29b21489563L;
+
+    /** Schema-1/source compatibility; legacy worlds retain the original rules. */
+    public NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve curve,
+                             long baseAwakeningPower, long basePowerCeiling,
+                             int nativeMasteryPotential, long trainingSessions,
+                             long raids, long wins, long lastEvaluationCycle, long sequence) {
+        this(hunterId, growth, curve, baseAwakeningPower, basePowerCeiling,
+                nativeMasteryPotential, trainingSessions, raids, wins, lastEvaluationCycle, sequence, null);
+    }
 
     public NativeGrowthState {
         Objects.requireNonNull(hunterId, "hunterId");
@@ -63,6 +72,7 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
      */
     public NativeGrowthState inheritInitialPotential(HumanRank previous) {
         Objects.requireNonNull(previous, "previous");
+        if (evolution != null) return this;
         if (sequence != 0 || growth.currentRank() != growth.awakeningRank()
                 || growth.trainingProgress() != 0) return this;
         HumanRank start = growth.awakeningRank();
@@ -107,6 +117,9 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         long newWins = observedWins - wins;
         if (newWins > newRaids) throw new IllegalArgumentException("Native wins exceed new raid outcomes");
         if (newTraining == 0 && newRaids == 0) return this;
+        // Continued XP is accepted only by the actual native award callback.
+        // A reconciliation pass consumes missed outcomes without inventing XP.
+        if (evolution != null) return discard(sessions, observedRaids, observedWins);
         if (!mayGrow || sequence == Long.MAX_VALUE) {
             return discard(sessions, observedRaids, observedWins);
         }
@@ -178,11 +191,52 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
     }
 
     public long projectedAwakeningPower() {
-        return scale(baseAwakeningPower);
+        return evolution == null ? scale(baseAwakeningPower) : evolution.projectedAwakeningPower();
     }
 
     public long projectedPowerCeiling() {
-        return scale(basePowerCeiling);
+        return evolution == null ? scale(basePowerCeiling) : evolution.projectedPowerCeiling();
+    }
+
+    /**
+     * Explicit opt-in migration at a settled native profile. Exact earned XP and
+     * currently projected strength are retained; the old frozen curve, private
+     * potential and rank history remain archived in this same owner.
+     */
+    public NativeGrowthState enableEvolution(int nativeLevel, long nativeXp, long nativeCombatPower,
+                                             long sessions, long observedRaids, long observedWins) {
+        if (evolution != null) return this;
+        validateCounters(sessions, observedRaids, observedWins);
+        if (sessions < trainingSessions || observedRaids < raids || observedWins < wins) {
+            throw new IllegalArgumentException("Cannot migrate a regressed native profile");
+        }
+        var continuation = NativeEvolutionState.migrate(nativeLevel, nativeXp, nativeMasteryPotential,
+                projectedAwakeningPower(), projectedPowerCeiling(), nativeCombatPower);
+        return new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower, basePowerCeiling,
+                nativeMasteryPotential, sessions, observedRaids, observedWins, lastEvaluationCycle,
+                sequence, continuation);
+    }
+
+    /**
+     * One native activity outcome authorizes one committed XP award. There is no
+     * elapsed-time award, arbitrary client award or player-level input. Duplicate
+     * callbacks and counter rollback cannot replay it. Disabled/dead/retired
+     * periods consume checkpoints without banking awards for later activation.
+     */
+    public NativeGrowthState awardEvolution(long rawAmount, long sessions, long observedRaids,
+                                            long observedWins, boolean mayGrow) {
+        if (evolution == null) throw new IllegalStateException("Evolution not migrated");
+        if (rawAmount < 0) throw new IllegalArgumentException("Negative native XP award");
+        validateCounters(sessions, observedRaids, observedWins);
+        if (sessions < trainingSessions || observedRaids < raids || observedWins < wins) return this;
+        long newRaids = observedRaids - raids;
+        if (observedWins - wins > newRaids) throw new IllegalArgumentException("Invalid new raid wins");
+        if (sessions == trainingSessions && newRaids == 0) return this;
+        var nextEvolution = mayGrow && rawAmount > 0 ? evolution.award(rawAmount) : evolution;
+        long consumed = saturatedAdd(sessions - trainingSessions, newRaids);
+        return new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower, basePowerCeiling,
+                nativeMasteryPotential, sessions, observedRaids, observedWins, lastEvaluationCycle,
+                saturatedAdd(sequence, consumed), nextEvolution);
     }
 
     /** Native Hunter Society exposes E..S; our private extension retains higher ranks. */
@@ -200,7 +254,7 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
     private NativeGrowthState with(NpcGrowthProfile next, long sessions, long raids,
                                     long wins, long cycle, long sequence) {
         return new NativeGrowthState(hunterId, next, curve, baseAwakeningPower,
-                basePowerCeiling, nativeMasteryPotential, sessions, raids, wins, cycle, sequence);
+                basePowerCeiling, nativeMasteryPotential, sessions, raids, wins, cycle, sequence, evolution);
     }
 
     private long scale(long original) {

@@ -663,6 +663,7 @@ public final class SocietyPortal {
                             :new Dossier(rank,true,safe(countryName(viewer,disclosed.country()),128),
                                     disclosed.license().name(),safe(disclosed.title(),80),
                                     disclosed.raids(),disclosed.rescues(),disclosed.discoveries(),visiblePresence(viewer,profile));
+                    dossier=dossier.withEvolution(NativeEvolutionPresentation.ownerView(viewer,profile));
                     result.add(row(profile.hunterId.toString(), "[" + rank + distinction + "] " + safe(profile.name, 160), details, actions).withCard(dossier));
                 }
             }

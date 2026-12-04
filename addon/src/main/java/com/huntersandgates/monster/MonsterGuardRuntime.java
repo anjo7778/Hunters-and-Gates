@@ -61,6 +61,7 @@ public final class MonsterGuardRuntime {
                 if (!level.addFreshEntity(guard)) return null;
                 UUID faction=state.controller(home);
                 ACTIVE.computeIfAbsent(server,ignored->new LinkedHashMap<>()).put(lease.id(),new Active(guard,observer.getUUID(),faction,level.getGameTime(),automatic));
+                MonsterEvolutionRuntime.observe(guard);
                 if (automatic) attachThreat(state,home,guard);
                 if (MonsterTerrain.survey(level,state,home,pos)) saved.setDirty();
                 committed=true; return guard;
@@ -134,7 +135,13 @@ public final class MonsterGuardRuntime {
 
     /** The personal planner may control only the exact live body admitted by this owner. */
     static MonsterSocietySavedData exceptionalOwner(MonsterGuardEntity guard){
-        if(guard==null||guard.lease()==null||guard.role()!=MonsterPresences.Role.EXCEPTIONAL
+        if (guard == null || guard.role() != MonsterPresences.Role.EXCEPTIONAL) return null;
+        var saved = evolutionOwner(guard);
+        return saved != null && saved.state().elite(guard.lease().home())
+                .filter(e -> e.alive() && e.id().equals(guard.individualId())).isPresent() ? saved : null;
+    }
+    static MonsterSocietySavedData evolutionOwner(MonsterGuardEntity guard){
+        if(guard==null||guard.lease()==null
                 ||!guard.isAlive()||guard.isRemoved()||!(guard.level() instanceof ServerLevel level)
                 ||!level.getServer().isSameThread()||level!=level.getServer().overworld()
                 ||level.getEntity(guard.getUUID())!=guard)return null;
@@ -145,7 +152,7 @@ public final class MonsterGuardRuntime {
         if(state.presence(lease.home()).filter(lease::equals).isEmpty()
                 ||!state.controller(lease.home()).equals(record.faction())
                 ||state.colony(lease.home()).filter(c->!c.extinct()).isEmpty()
-                ||state.elite(lease.home()).filter(e->e.alive()&&e.id().equals(guard.individualId())).isEmpty())return null;
+                ||state.presenceVitals(lease.home()).filter(v->v.individualId().equals(guard.individualId())).isEmpty())return null;
         return saved;
     }
     static boolean threatensHome(MonsterGuardEntity guard,LivingEntity target){
@@ -219,6 +226,7 @@ public final class MonsterGuardRuntime {
                 boolean outside=guard.level()!=server.overworld() || !MonsterSocietyState.Region.atBlock(guard.getBlockX(),guard.getBlockZ()).equals(lease.home())
                         || admitted&&!saved.state().controller(lease.home()).equals(record.faction());
                 if (admitted && !guard.isRemoved() && !guard.confirmedDead() && guard.getHealth()>0) {
+                    if (!outside && guard.tickCount % 20 == 0) MonsterEvolutionRuntime.observe(guard);
                     if (saved.state().updatePresenceHealth(lease.home(),lease.id(),guard.getHealth()/guard.getMaxHealth())) saved.setDirty();
                     if(!outside&&guard.role()==MonsterPresences.Role.EXCEPTIONAL&&guard.tickCount%20==0){
                         EliteObjectiveRuntime.observe(guard);
@@ -227,7 +235,7 @@ public final class MonsterGuardRuntime {
                     if (!outside && viewer!=null && viewer.distanceToSqr(guard)<=32*32
                             && com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(viewer,guard)) {
                         if (saved.state().observePresence(lease.home(),lease.id(),guard.getBlockX(),guard.getBlockZ())) saved.setDirty();
-                        if (saved.state().disasters().observeTerritory(lease.home(),server.overworld().getGameTime()/24_000L)) saved.setDirty();
+                        if (MonsterSocietyServer.observeTerritory(server,saved,lease.home())) saved.setDirty();
                     }
                 }
                 boolean pendingDeath=guard.isDeadOrDying()&&!guard.confirmedDead();
@@ -251,7 +259,7 @@ public final class MonsterGuardRuntime {
                 var witness=observer(server,core,record.observer(),record.automatic(),32);
                 if (admitted && !core.isRemoved() && !core.confirmedDead() && witness!=null
                         && com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(witness,core)
-                        && saved.state().disasters().observeTerritory(core.home(),server.overworld().getGameTime()/24_000L)) saved.setDirty();
+                        && MonsterSocietyServer.observeTerritory(server,saved,core.home())) saved.setDirty();
                 if (!admitted || core.isRemoved() || core.confirmedDead() || server.overworld().getDifficulty()==Difficulty.PEACEFUL
                         || !core.isDeadOrDying()&&observer(server,core,record.observer(),record.automatic(),96)==null&&!locallyEngaged(core)) { core.discard(); it.remove(); }
             }

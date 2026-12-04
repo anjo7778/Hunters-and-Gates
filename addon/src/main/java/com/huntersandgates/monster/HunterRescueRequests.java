@@ -92,7 +92,8 @@ public final class HunterRescueRequests {
         // Report a real witness; the native gate-break manager retains responsibility
         // for discovery, qualification, assignment, transport and combat.
         var ledger=saved.state().disasters();
-        if(ledger.witness(expected.incident(),now/24_000L)){ledger.refresh(saved.state(),now/24_000L);saved.setDirty();}
+        long day=MonsterSocietyServer.outcomeDay(player.server,saved,expected.incident());
+        if(ledger.witness(expected.incident(),day)){ledger.refresh(saved.state(),day);saved.setDirty();}
         requests(player.server).put(player.getUUID(),new Request(player,expected,now));
         return true;
     }

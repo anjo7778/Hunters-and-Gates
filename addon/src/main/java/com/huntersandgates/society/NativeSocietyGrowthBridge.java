@@ -4,6 +4,7 @@ import com.huntersandgates.society.NpcGrowthProfile.HumanRank;
 import com.huntersandgates.society.generation.SocietyGenerationCarrier;
 import com.huntersandgates.society.generation.SocietyGenerationPlan;
 import com.huntersandgates.society.generation.SocietyGenerationSettings;
+import com.huntersandgates.evolution.EvolutionPolicyServer;
 import com.mojang.logging.LogUtils;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
@@ -17,6 +18,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -71,6 +73,7 @@ public final class NativeSocietyGrowthBridge {
             target.hg$setGrowth(source.hg$getGrowth());
             target.hg$setQuarantinedGrowth(source.hg$getQuarantinedGrowth() == null
                     ? null : source.hg$getQuarantinedGrowth().copy());
+            restoreContinuation(incoming, source.hg$getGrowth());
         }
     }
 
@@ -129,6 +132,7 @@ public final class NativeSocietyGrowthBridge {
             if (!state.hunterId().equals(profile.hunterId)) throw new IllegalArgumentException("Growth identity mismatch");
             carrier(profile).hg$setGrowth(state);
             carrier(profile).hg$setQuarantinedGrowth(null);
+            restoreContinuation(profile, state);
             if (onServerThread()) HunterProgressionRules.recalculatePower(profile);
         } catch (RuntimeException invalid) {
             // Native SavedData catches load exceptions and can recreate the
@@ -161,6 +165,74 @@ public final class NativeSocietyGrowthBridge {
         }
     }
 
+    /**
+     * Replaces only an explicitly migrated actor's native award transaction.
+     * Cancelling the original method prevents both its level-100 truncation and
+     * a second award into the compatibility XP field. Unmigrated actors return
+     * empty and execute the unchanged native method.
+     */
+    public static OptionalInt replaceNativeAward(SocietyHunterProfile profile, long rawAmount) {
+        if (profile == null || !onServerThread()) return OptionalInt.empty();
+        var state = carrier(profile).hg$getGrowth();
+        if (state == null || state.evolution() == null) return OptionalInt.empty();
+        var server = ServerLifecycleHooks.getCurrentServer();
+        if (server.overworld() == null || rawAmount <= 0) return OptionalInt.of(0);
+        var owner = HunterSocietySavedData.get(server.overworld());
+        if (owner.getHunterProfile(profile.hunterId) != profile) return OptionalInt.of(0);
+        try {
+            boolean active = evolutionGrowthActive(server, profile);
+            var next = state.awardEvolution(rawAmount, profile.trainingSessions, profile.raids,
+                    profile.wins, active);
+            if (!next.equals(state)) {
+                carrier(profile).hg$setGrowth(next);
+                restoreContinuation(profile, next);
+                NativeSocietyPowerBridge.observeMastery(profile);
+                HunterProgressionRules.recalculatePower(profile);
+                owner.setDirty();
+                if (!next.evolution().progress().level().equals(state.evolution().progress().level())) {
+                    refreshMainPresence(server, profile);
+                }
+            } else {
+                restoreContinuation(profile, state);
+            }
+            return OptionalInt.of(next.evolution().progress().level()
+                    .subtract(state.evolution().progress().level())
+                    .min(java.math.BigInteger.valueOf(Integer.MAX_VALUE)).intValueExact());
+        } catch (RuntimeException invalid) {
+            quarantine(profile, NativeGrowthCodec.write(state), invalid);
+            owner.setDirty();
+            return OptionalInt.of(0);
+        }
+    }
+
+    /** Only the same native profile carries the primitive compatibility fields. */
+    private static void restoreContinuation(SocietyHunterProfile profile, NativeGrowthState state) {
+        if (state == null || state.evolution() == null) return;
+        profile.level = state.evolution().progress().nativeLevelCarrier();
+        profile.xp = state.evolution().progress().nativeXpCarrier();
+    }
+
+    /** Server-only canonical progression lookup; no private state is sent to clients. */
+    public static Optional<EvolutionProgress> evolutionProgress(MinecraftServer server, UUID hunterId) {
+        if (server == null || hunterId == null || !server.isSameThread() || server.overworld() == null) {
+            return Optional.empty();
+        }
+        var profile = HunterSocietySavedData.get(server.overworld()).getHunterProfile(hunterId);
+        if (profile == null) return Optional.empty();
+        var state = carrier(profile).hg$getGrowth();
+        return state == null || state.evolution() == null ? Optional.empty()
+                : Optional.of(state.evolution().progress());
+    }
+
+    static boolean evolutionGrowthActive(MinecraftServer server, SocietyHunterProfile profile) {
+        if (server == null || profile == null || !server.isSameThread() || server.overworld() == null) return false;
+        var owner = HunterSocietySavedData.get(server.overworld());
+        if (owner.getHunterProfile(profile.hunterId) != profile) return false;
+        var settings = originalSettings(owner, profile);
+        return EvolutionPolicyServer.npcGrowthEnabled(server) && mayGrow(profile)
+                && (settings == null || settings.dynamicProgression());
+    }
+
     /** A verified configured original world may control the existing extension.
      * Absent, legacy or unreadable settings keep published compatibility behavior.
      * This does not disable native XP awards, native mastery or the player's System.
@@ -185,8 +257,21 @@ public final class NativeSocietyGrowthBridge {
             boolean mayReawaken = settings == null || settings.exceptionalAwakenings();
             var next = state.observe(profile.trainingSessions, profile.raids, profile.wins,
                     profile.lastGateRank, active, mayReawaken);
+            // Migrate only a registered, settled actor after normal native XP and
+            // any bounded legacy backlog have been observed. No historical XP is
+            // fabricated, and no existing family/mastery policy is changed.
+            var server = ServerLifecycleHooks.getCurrentServer();
+            if (next.evolution() == null && next.equals(state) && owner != null
+                    && owner.getHunterProfile(profile.hunterId) == profile
+                    && EvolutionPolicyServer.npcGrowthEnabled(server)
+                    && next.trainingSessions() == profile.trainingSessions
+                    && next.raids() == profile.raids && next.wins() == profile.wins) {
+                next = next.enableEvolution(profile.level, profile.xp, profile.power,
+                        profile.trainingSessions, profile.raids, profile.wins);
+            }
             if (next.equals(state)) return boundPending;
             carrier.hg$setGrowth(next);
+            restoreContinuation(profile, next);
             return true;
         } catch (RuntimeException invalid) {
             quarantine(profile, NativeGrowthCodec.write(state), invalid);
@@ -199,6 +284,7 @@ public final class NativeSocietyGrowthBridge {
         if (profile == null || !onServerThread()) return;
         var state = carrier(profile).hg$getGrowth();
         if (state == null) return;
+        restoreContinuation(profile, state);
         profile.awakeningPower = state.projectedAwakeningPower();
         profile.powerCeiling = state.projectedPowerCeiling();
     }
@@ -214,6 +300,7 @@ public final class NativeSocietyGrowthBridge {
 
     public static void start(MinecraftServer server) {
         reset();
+        EvolutionCombatScaling.registerResolver(server, "huntersgates:npc", NativeEvolutionCombatResolver::resolve);
     }
 
     public static void reset() {

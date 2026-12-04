@@ -70,6 +70,9 @@
     "TournamentSocietyEventsMixin",
     "TournamentRelationMixin",
     "TournamentNpcSkillsMixin",
+    "FactionThreatMixin",
+    "FactionNativeAiMixin",
+    "FactionSocietyEventsMixin",
     "MonsterGateIncidentAccessor",
     "MonsterGateBreakMixin"
   ],

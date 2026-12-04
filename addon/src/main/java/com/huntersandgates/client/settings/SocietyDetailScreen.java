@@ -67,6 +67,16 @@ public final class SocietyDetailScreen extends Screen {
                 wrapped.addAll(font.split(Component.literal("Recorded raids: "+number(d.raids())+" · Recorded rescues: "+number(d.rescues())
                         +" · Discoveries: "+number(d.discoveries())),w-20));
             }else wrapped.addAll(font.split(Component.literal("No published Association registration. Achievement counters unavailable."),w-20));
+            if(d.evolution()!=null){
+                var evolution=d.evolution();
+                for(String line:List.of("Owner inspection · Level "+evolution.level(),
+                        "Earned levels since adoption: "+evolution.earnedLevels()+" · XP: "+evolution.xp(),
+                        "Learning efficiency: ×"+evolution.efficiency(),
+                        "Innate strength: "+evolution.innateStrength()+" · Combat strength: "+evolution.combatStrength(),
+                        "Progression: "+(evolution.growthActive()?"active":"paused")+" · Ordinary Hunter progression; no System granted.",
+                        "Registered rank is separate. Levels do not grant God qualification, Authority or Ascension."))
+                    wrapped.addAll(font.split(Component.literal(line),w-20));
+            }
         }
         for(String line:record.lines())wrapped.addAll(font.split(Component.literal(line),w-20));
         lines=List.copyOf(wrapped);
@@ -90,7 +100,8 @@ public final class SocietyDetailScreen extends Screen {
     private static String number(long n){return String.format(Locale.ROOT,"%,d",n);}
     @Override public void renderBackground(GuiGraphics g,int mouseX,int mouseY,float delta){
         CivicTheme.background(g,width,height);CivicTheme.panel(g,x,y,w,h,false);
-        CivicTheme.section(g,font,record.card() instanceof Crisis?"ASSOCIATION / INCIDENT COMMAND":"HUNTERS / PUBLIC DOSSIER",x,y,w);
+        CivicTheme.section(g,font,record.card() instanceof Crisis?"ASSOCIATION / INCIDENT COMMAND":
+                record.card() instanceof Dossier dossier&&dossier.evolution()!=null?"HUNTERS / OWNER INSPECTION":"HUNTERS / PUBLIC DOSSIER",x,y,w);
         CivicTheme.heading(g,font,record.title(),x+8,y+21,w-16,1f,CivicTheme.TEXT);
         portraitDrawn=false;portraitEntity="";portraitSkin="";
         if(dossierLayout!=null&&!dossierLayout.ready){
@@ -107,8 +118,8 @@ public final class SocietyDetailScreen extends Screen {
             metricRow(g,x+dossierLayout.metricsX,y+60,dossierLayout.metricsWidth,
                     w<420?new String[]{"Raids","Rescues","Finds"}:new String[]{"Recorded raids","Recorded rescues","Discoveries"},new String[]{
                     d.registered()?number(d.raids()):"—",d.registered()?number(d.rescues()):"—",d.registered()?number(d.discoveries()):"—"});
-            CivicTheme.line(g,CivicTypography.rank(),"RANK "+d.rank(),x+dossierLayout.metricsX+2,y+41,dossierLayout.metricsWidth-4,CivicTheme.BLUE);
-            CivicTheme.line(g,font,"Public record",x+dossierLayout.metricsX+2,y+104,dossierLayout.metricsWidth-4,CivicTheme.MUTED);
+            CivicTheme.line(g,CivicTypography.rank(),"REGISTERED RANK "+d.rank(),x+dossierLayout.metricsX+2,y+41,dossierLayout.metricsWidth-4,CivicTheme.BLUE);
+            CivicTheme.line(g,font,d.evolution()==null?"Public record":"Owner progression view",x+dossierLayout.metricsX+2,y+104,dossierLayout.metricsWidth-4,CivicTheme.MUTED);
         }
         int start=detailPage*visibleLines;
         for(int i=start;i<Math.min(lines.size(),start+visibleLines);i++)

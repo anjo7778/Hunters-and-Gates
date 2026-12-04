@@ -2,7 +2,8 @@
 
 The separate [Infinite Evolution, Sovereigns and Living Time expansion](docs/INFINITE_EVOLUTION_EXPANSION.md)
 records the complete accepted future feature set and the selected 105-minute
-day cycle. This is a design branch; its settings and gameplay are not activated.
+day cycle. Its [isolated implementation](docs/expansions/infinite-evolution/IMPLEMENTATION_STATUS.md)
+is in progress; the live pack and installed-world settings are not activated.
 
 The managed pack currently selects **0.6.0-alpha.1**. The additional **Phase 6
 source is an unreleased 0.6.0-alpha.2 candidate** in

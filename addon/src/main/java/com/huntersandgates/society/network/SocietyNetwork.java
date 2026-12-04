@@ -24,7 +24,7 @@ public final class SocietyNetwork {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         // Row presentation fields are a wire change. Require matching client/server protocol.
-        var registrar = event.registrar("14");
+        var registrar = event.registrar("15");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -114,7 +114,9 @@ public final class SocietyNetwork {
                 case 3 -> new QuotePreview(b.readVarLong(),b.readVarInt(),readOptionalItem(b),readOptionalItem(b),b.readBoolean());
                 case 4 -> new Provider(b.readUtf(128));
                 case 5 -> new Dossier(b.readUtf(16),b.readBoolean(),b.readUtf(128),b.readUtf(32),b.readUtf(80),
-                        b.readVarLong(),b.readVarLong(),b.readVarLong(),b.readBoolean()?b.readUUID():null);
+                        b.readVarLong(),b.readVarLong(),b.readVarLong(),b.readBoolean()?b.readUUID():null,
+                        b.readBoolean()?new EvolutionInspection(b.readUtf(192),b.readUtf(192),b.readUtf(192),
+                                b.readUtf(192),b.readUtf(192),b.readUtf(192),b.readBoolean()):null);
                 case 6 -> readCrisis(b);
                 case 7 -> readBracket(b);
                 case 8 -> readGuild(b);
@@ -153,6 +155,12 @@ public final class SocietyNetwork {
                 b.writeVarLong(dossier.raids());b.writeVarLong(dossier.rescues());b.writeVarLong(dossier.discoveries());
                 b.writeBoolean(dossier.presenceEntityId()!=null);
                 if(dossier.presenceEntityId()!=null)b.writeUUID(dossier.presenceEntityId());
+                var evolution=dossier.evolution();b.writeBoolean(evolution!=null);
+                if(evolution!=null){
+                    b.writeUtf(evolution.level(),192);b.writeUtf(evolution.xp(),192);b.writeUtf(evolution.earnedLevels(),192);
+                    b.writeUtf(evolution.efficiency(),192);b.writeUtf(evolution.innateStrength(),192);
+                    b.writeUtf(evolution.combatStrength(),192);b.writeBoolean(evolution.growthActive());
+                }
             }
             case Bracket bracket -> {
                 b.writeByte(7);b.writeByte(bracket.status().ordinal());b.writeUtf(bracket.cap(),16);b.writeByte(bracket.capacity());

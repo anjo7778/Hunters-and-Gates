@@ -2,7 +2,7 @@ package com.huntersandgates.society.network;
 
 import java.util.List;
 
-/** Deliberately public projections: no native profile NBT, potential or powers. */
+/** Bounded projections; private progression is included only in an explicit owner inspection. */
 public final class SocietyView {
     public static final int PAGE_SIZE = 20;
     public enum Page {
@@ -56,11 +56,29 @@ public final class SocietyView {
             if(endsCycle<0||unusedRetainer<0)throw new IllegalArgumentException("Invalid service contract");
         }
     }
-    /** Only the existing public Association profile is included; no private progression or broker history. */
+    /** Bounded owner inspection, separate from public Association registration. */
+    public record EvolutionInspection(String level,String xp,String earnedLevels,String efficiency,
+                                      String innateStrength,String combatStrength,boolean growthActive) {
+        public EvolutionInspection {
+            for(String value:new String[]{level,xp,earnedLevels,efficiency,innateStrength,combatStrength}) {
+                boundedText(value,192);
+                if(value.isBlank())throw new IllegalArgumentException("Missing evolution inspection value");
+            }
+        }
+    }
+    /** Public registration plus an optional server-authorized owner inspection. No raw profile NBT. */
     public record Dossier(String rank,boolean registered,String country,String license,String title,
-                          long raids,long rescues,long discoveries,java.util.UUID presenceEntityId) implements Card {
+                          long raids,long rescues,long discoveries,java.util.UUID presenceEntityId,
+                          EvolutionInspection evolution) implements Card {
         public Dossier(String rank,boolean registered,String country,String license,String title,long raids,long rescues,long discoveries){
-            this(rank,registered,country,license,title,raids,rescues,discoveries,null);
+            this(rank,registered,country,license,title,raids,rescues,discoveries,null,null);
+        }
+        public Dossier(String rank,boolean registered,String country,String license,String title,long raids,long rescues,long discoveries,
+                       java.util.UUID presenceEntityId){
+            this(rank,registered,country,license,title,raids,rescues,discoveries,presenceEntityId,null);
+        }
+        public Dossier withEvolution(EvolutionInspection value){
+            return new Dossier(rank,registered,country,license,title,raids,rescues,discoveries,presenceEntityId,value);
         }
         public Dossier {
             boundedText(rank,16);boundedText(country,128);boundedText(license,32);boundedText(title,80);

@@ -1,6 +1,6 @@
 # Hunters & Gates — Infinite Evolution, Sovereigns and Living Time
 
-**Status: accepted expansion design; gameplay implementation pending.**
+**Status: accepted expansion design; isolated gameplay implementation in progress.**
 
 **Branch:** `planning/infinite-evolution-living-time`
 
@@ -11,7 +11,8 @@
 The user approved adding **everything discussed in this conversation** on its
 own branch. This package records the complete scope, the selected 105-minute
 world clock, intended defaults, integration contracts, and implementation gates.
-It does not install these settings or make the listed gameplay available.
+Implementation and verification are tracked in the [current status](expansions/infinite-evolution/IMPLEMENTATION_STATUS.md).
+This branch does not install the expansion or activate settings in existing worlds.
 
 The expansion combines the discussion names **Supernatural Evolution**,
 **Rise of the Sovereigns**, **Infinite Evolution**, **System Users**,

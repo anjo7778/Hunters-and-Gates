@@ -23,6 +23,8 @@ public final class CivicUndergroundService {
                               CountryState countries, long cycle, int budget) {
         thread(server);
         if (state.crimeIntensity() == 0 || cycle < 0 || budget < 1 || countries == null) return 0;
+        if (com.huntersandgates.evolution.EvolutionPolicyServer.factionsEnabled(server))
+            return com.huntersandgates.evolution.faction.NativeFactionRuntime.advance(server,data,state,countries,cycle,budget);
         var services = SocietyServices.state(server); if (services == null) return 0;
         var book = state.underground();
         // This scan considers only already known profiles. It creates no NPC, location, or criminal event.
@@ -75,6 +77,37 @@ public final class CivicUndergroundService {
             if (steal(server,data,state,countries,cell.id(),leader.hunterId,victim.hunterId,observer,amount,cycle,noticed)) used++;
         }
         return used;
+    }
+
+    /**
+     * Reuse the original private trade/research transactions from an admitted
+     * evolved decision. This is an internal server operation, never a client
+     * assertion that a trade or research project completed.
+     */
+    public static boolean workExistingCell(MinecraftServer server, HunterSocietySavedData data, CivicState state,
+                                           CountryState countries, UUID cellId, UUID actorId, long cycle) {
+        thread(server);
+        var services = SocietyServices.state(server);
+        var countrySave = com.huntersandgates.country.CountryServer.data(server);
+        if (!com.huntersandgates.evolution.EvolutionPolicyServer.factionsEnabled(server)
+                || services == null || services.civic() != state || data != SocietyServices.nativeData(server)
+                || !countrySave.healthy() || countries != countrySave.state()
+                || state.crimeIntensity() == 0 || state.workCycle() != cycle) return false;
+        Cell cell = state.underground().cell(cellId);
+        var actor = data.getHunterProfile(actorId);
+        if (cell == null || cell.lastAttemptCycle() != cycle || !cell.members().contains(actorId)
+                || !eligible(actor) || !inCity(countries,actorId,cell.country(),cell.city())) return false;
+        long participants = cell.members().stream().map(data::getHunterProfile).filter(CivicUndergroundService::eligible)
+                .filter(p -> inCity(countries,p.hunterId,cell.country(),cell.city())).count();
+        if (participants < 2) return false;
+        List<SocietyHunterProfile> residents = data.allHunterProfiles().stream().filter(p -> eligible(p)
+                && state.registration(p.hunterId) != null && countries.citizen(p.hunterId) != null)
+                .sorted(Comparator.comparing(p -> p.hunterId)).toList();
+        return switch (cell.purpose()) {
+            case ROGUE -> false;
+            case BLACK_MARKET -> trade(server,data,state,cell,actor,residents,countries,cycle);
+            case SECRET_RESEARCH -> research(server,data,state,cell,actor,residents,countries,cycle);
+        };
     }
 
     /** A server-owned encounter transaction. The actual native debit and credit precede any crime, memory or news claim. */

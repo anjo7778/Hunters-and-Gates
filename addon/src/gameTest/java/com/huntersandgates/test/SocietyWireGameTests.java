@@ -208,6 +208,9 @@ public final class SocietyWireGameTests {
                 new ServiceContract(ServiceKind.SECURITY,ServiceStatus.EXPIRED,30,125),
                 new Dossier("B",true,"Country","ACTIVE","Registered Hunter",4,2,1,
                         java.util.UUID.fromString("00000000-0000-0000-0000-000000000123")),
+                new Dossier("X",true,"Country","ACTIVE","Registered Hunter",41,2,1)
+                        .withEvolution(new EvolutionInspection("1.00000e1000","1 / 2.00000e2000","1.00000e1000",
+                                "1.050","9.00000e1003","9.63000e1003",false)),
                 new Dossier("E",false,"","","",0,0,0),
                 new Crisis(CrisisPhase.DISASTER,4,-1024,256,2,3,4,16,List.of(new WitnessRegion(-4,1),new WitnessRegion(-3,1))),
                 new Bracket(BracketStatus.FINISHED,"E",2,List.of("Anonymous Hunter","Anonymous Hunter"),

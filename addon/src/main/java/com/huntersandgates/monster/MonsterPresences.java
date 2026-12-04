@@ -73,6 +73,12 @@ public final class MonsterPresences {
         return true;
     }
     Optional<Lease> lease(Region home) { return Optional.ofNullable(active.get(home)); }
+    List<Vitals> knownIndividuals(Region home) {
+        var values = new ArrayList<Vitals>(2);
+        if (vitals.containsKey(home)) values.add(vitals.get(home));
+        if (exceptionalVitals.containsKey(home)) values.add(exceptionalVitals.get(home));
+        return List.copyOf(values);
+    }
     int size() { return active.size(); }
     private NavigableMap<Region,Vitals> profiles(Role role) { return role==Role.EXCEPTIONAL ? exceptionalVitals : vitals; }
     Optional<Vitals> vitals(Region home) {
@@ -105,7 +111,7 @@ public final class MonsterPresences {
         Colony c = state.colony(home).orElseThrow();
         boolean exists=exceptional ? state.elite(home).filter(e->e.alive()&&e.id().equals(prior.individualId)).isPresent()
                 : c.guards()>state.castes(home).exceptional();
-        if (c.extinct() || !exists) { profiles.remove(home); return; }
+        if (c.extinct() || !exists) { state.evolution().retire(prior.individualId); profiles.remove(home); return; }
         if (prior.healthFraction >= 1 || day <= prior.updatedDay || c.stock() < c.population() * 2 + 1) return;
         state.adjustExpeditionRoster(home, 0, -1);
         profiles.put(home, new Vitals(prior.individualId, home, prior.role, prior.firstSerial,
@@ -118,7 +124,10 @@ public final class MonsterPresences {
         Colony c = state.colony(home).orElse(null);
         if (c == null || c.extinct() || c.stock() < 1 || active.containsKey(home) || active.size() >= MAX_ACTIVE || serial == Long.MAX_VALUE) return Optional.empty();
         var roles = state.castes(home);
-        if (roles.total()==0) { vitals.remove(home); return Optional.empty(); }
+        if (roles.total()==0) {
+            Vitals old = vitals.remove(home); if (old != null) state.evolution().retire(old.individualId);
+            return Optional.empty();
+        }
         boolean exceptional=roles.exceptional()>0 && (roles.total()==1 || serial%3==2);
         Vitals prior = (exceptional ? exceptionalVitals : vitals).get(home);
         if (exceptional && prior!=null && !state.elite(home).orElseThrow().id().equals(prior.individualId)) { exceptionalVitals.remove(home); prior=null; }
@@ -156,7 +165,10 @@ public final class MonsterPresences {
         }
         if (!survived) state.raidAlert(home, 12);
         if (!survived && lease.role==Role.EXCEPTIONAL) state.physicalEliteDeath(home,profiles(lease.role).get(home).individualId,c.lastDay());
-        if (!survived || c.extinct()) profiles(lease.role).remove(home);
+        if (!survived || c.extinct()) {
+            state.evolution().retire(profiles(lease.role).get(home).individualId);
+            profiles(lease.role).remove(home);
+        }
         Sighting seen = observed.get(home);
         if (seen != null && seen.guardId.equals(id)) {
             observed.put(home,new Sighting(home,seen.species,seen.guardId,seen.serial,seen.x,seen.z,

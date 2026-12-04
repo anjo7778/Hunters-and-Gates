@@ -1,0 +1,227 @@
+package com.huntersandgates.evolution.time;
+
+import java.nio.file.Files;
+import java.util.Map;
+import java.util.Objects;
+import java.util.OptionalLong;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.storage.LevelResource;
+
+/**
+ * Opt-in native solar-clock adapter. The shared event owner invokes beforeTick /
+ * afterTick from overworld LevelTickEvent.Pre/Post, before native autosave.
+ * ServerTickEvent.Post is too late: it is after autosave in the pinned runtime.
+ * This class never registers itself, edits game
+ * time, advances Society cycles, completes a task, or computes offline rewards.
+ */
+public final class LivingTimeServer {
+    private static final Map<MinecraftServer, LivingTimeSavedData> ACTIVE = new WeakHashMap<>();
+    private static final Map<MinecraftServer, TickStart> TICKS = new WeakHashMap<>();
+    private record TickStart(LivingTimeState state, long gameTime, long dayTime, boolean daylightCycle,
+                             long nativeIncrement, float nativeRate, float expectedNativeFraction) {}
+    public record Snapshot(boolean healthy, boolean enabled, boolean paused, long settingsRevision,
+                           LivingTimeSettings settings, UUID epoch, CalendarPosition position,
+                           LivingTimeState.PauseReason pauseReason, String notice) {}
+    public record Result(String code, String message, Snapshot snapshot) {}
+    private LivingTimeServer() {}
+
+    public static void beforeTick(MinecraftServer server) {
+        requireThread(server);
+        TICKS.remove(server);
+        var data = data(server);
+        if (data == null || !data.healthy(server.overworld().getSeed())) return;
+        var state = data.state();
+        if (!state.settings().enabled() || state.pauseReason() != LivingTimeState.PauseReason.NONE) return;
+        var level = server.overworld();
+        LivingTimeState.PauseReason conflict = null;
+        if (level.getGameTime() != state.lastGameTime()) conflict = LivingTimeState.PauseReason.GAME_TIME_DISCONTINUITY;
+        else if (level.getDayTime() != state.lastDayTime()) conflict = LivingTimeState.PauseReason.EXTERNAL_TIME_CHANGE;
+        else if (Float.floatToIntBits(level.getDayTimePerTick()) != Float.floatToIntBits(state.position().nativeRate(state.settings()))
+                || Float.floatToIntBits(level.getDayTimeFraction()) != Float.floatToIntBits(state.position().nativeFraction()))
+            conflict = LivingTimeState.PauseReason.EXTERNAL_CLOCK_SPEED_CHANGE;
+        if (conflict != null) {
+            data.replace(state, state.pause(conflict)); releaseNativeRate(server, state); return;
+        }
+        float nativeAdvance = level.getDayTimeFraction() + level.getDayTimePerTick();
+        long nativeIncrement = (long) nativeAdvance;
+        boolean daylight = level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT);
+        TICKS.put(server, new TickStart(state, level.getGameTime(), level.getDayTime(),
+                daylight, nativeIncrement, level.getDayTimePerTick(),
+                daylight ? nativeAdvance - nativeIncrement : level.getDayTimeFraction()));
+    }
+
+    public static void afterTick(MinecraftServer server) {
+        requireThread(server);
+        TickStart start = TICKS.remove(server);
+        if (start == null) return;
+        var data = data(server);
+        if (data == null || !data.healthy(server.overworld().getSeed()) || data.state() != start.state()) return;
+        var level = server.overworld();
+        if (Float.floatToIntBits(level.getDayTimePerTick()) != Float.floatToIntBits(start.nativeRate())) {
+            data.replace(start.state(), start.state().pause(LivingTimeState.PauseReason.EXTERNAL_CLOCK_SPEED_CHANGE)); return;
+        }
+        if (level.getGameTime() == start.gameTime() + 1
+                && level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT) == start.daylightCycle()
+                && Float.floatToIntBits(level.getDayTimeFraction()) != Float.floatToIntBits(start.expectedNativeFraction())) {
+            data.replace(start.state(), start.state().pause(LivingTimeState.PauseReason.EXTERNAL_CLOCK_SPEED_CHANGE));
+            releaseNativeRate(server, start.state()); return;
+        }
+        var result = start.state().tick(start.gameTime(), start.dayTime(), start.daylightCycle(),
+                level.getGameTime(), level.getDayTime(), level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT), start.nativeIncrement());
+        // A native setter is non-throwing for the already checked long value.
+        // SavedData + level data still require actual process-restart acceptance.
+        result.dayTimeToSet().ifPresent(level::setDayTime);
+        data.replace(start.state(), result.state());
+        if (result.state().pauseReason() != LivingTimeState.PauseReason.NONE) releaseNativeRate(server, start.state());
+        else if (result.dayTimeToSet().isPresent()) {
+            installNativeRate(server, result.state());
+            if (level.getGameTime() % 20 == 0) synchronize(server);
+        }
+    }
+
+    public static Snapshot status(MinecraftServer server) {
+        requireThread(server);
+        var data = data(server);
+        if (data == null) {
+            CalendarPosition point = null;
+            try { point = CalendarPosition.fromNativeDayTime(server.overworld().getDayTime()); }
+            catch (IllegalArgumentException ignored) { /* Explicit unavailable projection below. */ }
+            return new Snapshot(true, false, false, 0, LivingTimeSettings.defaults(), null, point,
+                    LivingTimeState.PauseReason.NONE, "Living Time is disabled. Selected durations are 60/35/5/5 minutes; enabling starts a new calendar epoch. Schedule, offline, and manual-skip adapters are pending.");
+        }
+        if (!data.healthy(server.overworld().getSeed()))
+            return new Snapshot(false, false, true, -1, LivingTimeSettings.defaults(), null, null,
+                    LivingTimeState.PauseReason.SAVE_TIME_MISMATCH, "Living Time data is unreadable or belongs to another seed; its original record is preserved read-only.");
+        var state = data.state();
+        boolean paused = state.pauseReason() != LivingTimeState.PauseReason.NONE;
+        String notice = paused ? "Living Time paused: " + state.pauseReason()
+                + ". Inspect native time; disable then explicitly enable to establish a new epoch. No missing time or world outcomes were applied."
+                : state.settings().enabled() ? "Solar clock active. Native combat and vehicle ticks are unchanged. Calendar schedule integration remains partial; offline progression and manual skips are not yet integrated."
+                : "Living Time disabled; native solar progression remains active. Offline progression and manual catch-up are not applied.";
+        CalendarPosition displayed = state.position();
+        if (!state.settings().enabled()) {
+            try { displayed = CalendarPosition.fromNativeDayTime(server.overworld().getDayTime()); }
+            catch (IllegalArgumentException invalid) { displayed = null; }
+        }
+        return new Snapshot(true, state.settings().enabled(), paused, state.settingsRevision(), state.settings(),
+                state.epoch(), displayed, state.pauseReason(), notice);
+    }
+
+    /** Empty means ecology mutations must defer; never substitute a faster fallback for corrupt clock data. */
+    public static OptionalLong ecologyDay(MinecraftServer server) {
+        requireThread(server);
+        var saved = data(server);
+        long gameTime = server.overworld().getGameTime();
+        if (saved == null) return gameTime < 0 ? OptionalLong.empty() : OptionalLong.of(gameTime / 24_000);
+        if (!saved.healthy(server.overworld().getSeed())) return OptionalLong.empty();
+        var state = saved.state();
+        try { return OptionalLong.of(state.ecology().day(gameTime, state.position().civilDay())); }
+        catch (IllegalArgumentException | IllegalStateException | ArithmeticException invalid) { return OptionalLong.empty(); }
+    }
+
+    /** Only the integrated owner or a level-four dedicated operator may edit this world. */
+    public static boolean canEdit(ServerPlayer actor) {
+        return actor != null && actor.getServer() != null && canEdit(actor.createCommandSourceStack());
+    }
+
+    public static boolean canEdit(CommandSourceStack source) {
+        if (source == null || source.getServer() == null) return false;
+        var server = source.getServer();
+        if (server.isDedicatedServer()) return source.hasPermission(4);
+        if (!(source.getEntity() instanceof ServerPlayer actor)) return false;
+        var owner = server.getSingleplayerProfile();
+        return owner != null && owner.getId() != null && owner.getId().equals(actor.getUUID());
+    }
+
+    public static Result apply(ServerPlayer actor, long expectedSettingsRevision, LivingTimeSettings settings) {
+        Objects.requireNonNull(actor, "actor");
+        return apply(actor.createCommandSourceStack(), expectedSettingsRevision, settings);
+    }
+
+    public static Result apply(CommandSourceStack source, long expectedSettingsRevision, LivingTimeSettings settings) {
+        Objects.requireNonNull(source, "source"); Objects.requireNonNull(settings, "settings");
+        var server = source.getServer(); requireThread(server);
+        if (!canEdit(source)) return new Result("denied", "Only the world owner or level-four dedicated operator can edit Living Time.", status(server));
+        // Check absence/revision before creating a record for a stale or invalid edit.
+        var current = data(server);
+        if (current != null && !current.healthy(server.overworld().getSeed()))
+            return new Result("quarantined", "Living Time data is preserved read-only.", status(server));
+        long revision = current == null ? 0 : current.state().settingsRevision();
+        if (expectedSettingsRevision != revision)
+            return new Result("conflict", "Clock settings changed; reload before applying.", status(server));
+        try {
+            var level = server.overworld();
+            LivingTimeState previous = current == null ? LivingTimeState.create(level.getSeed(), level.getGameTime(), level.getDayTime(), UUID.randomUUID()) : current.state();
+            NativeTimeBaseline baseline = settings.enabled() && !previous.settings().enabled()
+                    ? new NativeTimeBaseline(level.getDayTimePerTick(), level.getDayTimeFraction()) : previous.nativeBaseline();
+            LivingTimeState next = previous.configure(expectedSettingsRevision, settings, level.getGameTime(), level.getDayTime(), UUID.randomUUID(), baseline);
+            if (next.equals(previous)) return new Result("unchanged", "Clock settings are already current.", status(server));
+            if (current == null) {
+                current = LivingTimeSavedData.create(next);
+                level.getDataStorage().set(LivingTimeSavedData.NAME, current); ACTIVE.put(server, current);
+            } else current.replace(previous, next);
+            TICKS.remove(server);
+            if (settings.enabled()) installNativeRate(server, next); else releaseNativeRate(server, previous);
+            synchronize(server);
+            return new Result("applied", settings.enabled() ? "Living Time enabled for this world. Only the solar clock is currently integrated."
+                    : "Living Time disabled for this world.", status(server));
+        } catch (IllegalArgumentException | IllegalStateException | ArithmeticException invalid) {
+            return new Result("invalid", invalid.getMessage(), status(server));
+        }
+    }
+
+    public static void stop(MinecraftServer server) { TICKS.remove(server); ACTIVE.remove(server); }
+
+    private static LivingTimeSavedData data(MinecraftServer server) {
+        requireThread(server);
+        if (ACTIVE.containsKey(server)) return ACTIVE.get(server);
+        var level = server.overworld();
+        var factory = new SavedData.Factory<LivingTimeSavedData>(LivingTimeSavedData::unreadableFile, LivingTimeSavedData::load, null);
+        var saved = level.getDataStorage().get(factory, LivingTimeSavedData.NAME);
+        if (saved == null) {
+            var path = server.getWorldPath(LevelResource.ROOT).resolve("data").resolve(LivingTimeSavedData.NAME + ".dat");
+            if (!Files.notExists(path)) saved = LivingTimeSavedData.unreadableFile();
+        }
+        if (saved != null && saved.healthy(level.getSeed()) && saved.state().settings().enabled()
+                && saved.state().pauseReason() == LivingTimeState.PauseReason.NONE
+                && (saved.state().lastGameTime() != level.getGameTime() || saved.state().lastDayTime() != level.getDayTime())) {
+            var old = saved.state(); saved.replace(old, old.pause(LivingTimeState.PauseReason.SAVE_TIME_MISMATCH));
+            releaseNativeRate(server, old);
+        }
+        ACTIVE.put(server, saved); return saved;
+    }
+
+    private static void synchronize(MinecraftServer server) {
+        // NeoForge's existing payload preserves fraction/rate for supported
+        // clients and uses the ordinary packet for an unsupported client.
+        server.forceTimeSynchronization();
+    }
+
+    private static void installNativeRate(MinecraftServer server, LivingTimeState state) {
+        var level = server.overworld();
+        // Exact rational state owns accumulated progress; the pinned native
+        // float is a bounded projection for actual level ticks and clients.
+        level.setDayTimeFraction(state.position().nativeFraction());
+        level.setDayTimePerTick(state.position().nativeRate(state.settings()));
+    }
+
+    private static void releaseNativeRate(MinecraftServer server, LivingTimeState state) {
+        if (!state.settings().enabled()) return;
+        var level = server.overworld();
+        // Do not overwrite a rate changed by another command/mod. A clock that
+        // still has our exact rate returns to its pre-activation provider.
+        if (Float.floatToIntBits(level.getDayTimePerTick()) == Float.floatToIntBits(state.position().nativeRate(state.settings())))
+            level.setDayTimePerTick(state.nativeBaseline().rate());
+    }
+
+    private static void requireThread(MinecraftServer server) {
+        if (server == null || !server.isSameThread() || server.overworld() == null)
+            throw new IllegalStateException("Living Time requires the owning server thread and overworld");
+    }
+}

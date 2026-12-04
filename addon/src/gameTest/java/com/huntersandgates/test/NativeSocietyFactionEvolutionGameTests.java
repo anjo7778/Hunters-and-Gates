@@ -1,0 +1,459 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.country.CountryConfig;
+import com.huntersandgates.country.CountrySavedData;
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.country.CountryState;
+import com.huntersandgates.evolution.EvolutionPolicy;
+import com.huntersandgates.evolution.EvolutionPolicyData;
+import com.huntersandgates.evolution.EvolutionPolicyServer;
+import com.huntersandgates.evolution.faction.NativeFactionRuntime;
+import com.huntersandgates.evolution.faction.NativeFactionConflicts;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.civic.CivicCrimeState;
+import com.huntersandgates.society.civic.CivicService;
+import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.society.life.LifeState;
+import com.nexshey.huntersociety.data.GuildStrategy;
+import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.combat.HunterThreatRules;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyGuildProfile;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.hunter.HunterProgressionRules;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.SplittableRandom;
+import java.util.UUID;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.solocraft.guild.GuildData;
+import net.solocraft.guild.GuildHunter;
+import net.solocraft.guild.GuildSavedData;
+import net.solocraft.entity.HunterEntity;
+import net.solocraft.init.SololevelingModEntities;
+
+/** Actual native civic transactions and loaded combat, including native permanent death. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyFactionEvolutionGameTests {
+    private static final String BATCH = "huntersgates_faction_evolution";
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
+    public static void independentOptInAndExistingCrimePolicyAreBothRequired(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper)) {
+            f.hunter("Existing uncommitted actor", 10, true);
+            f.hunter("Existing willing peer", 10, true);
+            f.hunter("Existing resident", 500, false);
+            f.civic.configure(f.civic.revision(), 3, f.civic.law(0));
+            f.civic.beginCycle(f.cycle, f.identities());
+            String before = f.civic.toJson();
+            helper.assertTrue(NativeFactionRuntime.advance(f.server, f.data, f.civic, f.countries, f.cycle, 2) == 0
+                            && f.civic.toJson().equals(before),
+                    "Disabled expansion does not form groups or act; the original optional crime owner is unchanged");
+            f.enabled(true);
+            f.civic.configure(f.civic.revision(), 0, f.civic.law(0));
+            before = f.civic.toJson();
+            helper.assertTrue(NativeFactionRuntime.advance(f.server, f.data, f.civic, f.countries, f.cycle, 2) == 0
+                            && f.civic.toJson().equals(before),
+                    "Enabling faction motives does not override the existing peaceful crime setting");
+            f.civic.configure(f.civic.revision(), 3, f.civic.law(0));
+            helper.assertTrue(NativeFactionRuntime.advance(f.server, new HunterSocietySavedData(), f.civic,
+                            f.countries, f.cycle, 2) == 0 && f.civic.underground().cells().isEmpty(),
+                    "A detached native owner cannot authorize an encounter on the running world's records");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
+    public static void scheduledMotiveAwareTheftPreservesNativeFundsEvidenceAndRivalryAfterSave(GameTestHelper helper) throws Exception {
+        try (Fixture f = new Fixture(helper)) {
+            var thief = f.hunter("Actual motive-driven thief", 10, true);
+            var partner = f.hunter("Actual existing accomplice", 10, true);
+            var victim = f.hunter("Actual native victim", 500, false);
+            f.hunter("Actual encounter witness", 0, false);
+            f.enabled(true); f.civic.configure(f.civic.revision(), 3, f.civic.law(0));
+            UUID cell = new UUID(0x485746414354494fL, 0x4e54455354000001L);
+            f.civic.underground().form(cell, 0, 0, CivicCrimeState.Purpose.ROGUE,
+                    List.of(thief.hunterId, partner.hunterId), f.cycle);
+            long chosen = opportunityCycle(cell, f.cycle);
+            long originalXp = thief.xp;
+            f.advance(chosen);
+            helper.assertTrue(thief.marketGold == 35 && victim.marketGold == 475 && partner.marketGold == 10
+                            && thief.xp == originalXp && f.civic.underground().transfers().size() == 1,
+                    "The ordinary civic cycle executes one funded original transaction without extra XP, a new wallet or a phantom participant");
+            var transfer = f.civic.underground().transfers().getFirst();
+            helper.assertTrue(transfer.cell().equals(cell) && transfer.from().equals(victim.hunterId)
+                            && transfer.to().equals(thief.hunterId) && transfer.amount() == 25
+                            && f.civic.investigations().size() == 1 && f.civic.investigation(transfer.id()).evidence().size() == 2,
+                    "Only the actually noticed native transfer creates one case with its actual victim and distinct encounter witness");
+            var relation = SocietyServices.state(f.server).life().relationship(thief.hunterId, victim.hunterId);
+            helper.assertTrue(relation != null && relation.rivalry() == 30 && relation.trust() == -35,
+                    "The actual betrayed pair acquires the persistent rivalry used by future decisions");
+            f.advance(chosen);
+            helper.assertTrue(thief.marketGold == 35 && victim.marketGold == 475
+                            && f.civic.underground().transfers().size() == 1,
+                    "Repeating the completed native cycle cannot repeat the transfer");
+
+            HunterSocietySavedData restored = load(f.data.save(new CompoundTag(), helper.getLevel().registryAccess()),
+                    helper.getLevel().registryAccess());
+            var saved = ((SocietyServicesCarrier) (Object) restored).hg$getServices();
+            helper.assertTrue(restored.getHunterProfile(thief.hunterId).marketGold == 35
+                            && restored.getHunterProfile(victim.hunterId).marketGold == 475
+                            && saved.civic().underground().transfers().getFirst().equals(transfer)
+                            && !saved.civic().underground().attempt(cell, chosen)
+                            && saved.life().relationship(thief.hunterId, victim.hunterId).equals(relation),
+                    "Actual native serialization retains original funds, exact receipts, replay watermarks and the same rivalry together");
+            f.enabled(false);
+            f.civic.beginCycle(chosen + 1, f.identities());
+            helper.assertTrue(NativeFactionRuntime.advance(f.server, f.data, f.civic, f.countries, chosen + 1, 2) == 0
+                            && thief.marketGold == 35 && victim.marketGold == 475,
+                    "Disabling the expansion stops further evolved decisions while preserving the completed crime");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
+    public static void realGuildLeaderCoordinatesOnlyWillingCurrentMembersWithoutConvictingTheGuild(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper)) {
+            var leader = f.hunter("Actual corrupt guild leader", 10, true);
+            var accomplice = f.hunter("Willing native member", 10, true);
+            var dissenter = f.hunter("Honourable native member", 500, false);
+            GuildData guild = f.guild(leader, List.of(leader, accomplice, dissenter));
+            int rosterBefore = f.data.allHunterProfiles().size();
+            f.enabled(true); f.civic.configure(f.civic.revision(), 3, f.civic.law(0));
+            f.advance(f.cycle);
+            helper.assertTrue(f.civic.underground().cells().size() == 1, "One existing guild can organize a bounded private group");
+            var cell = f.civic.underground().cells().getFirst();
+            helper.assertTrue(cell.members().equals(List.of(leader.hunterId, accomplice.hunterId))
+                            && f.data.allHunterProfiles().size() == rosterBefore && guild.hunters.size() == 3,
+                    "The real leader and willing existing member participate; the dissenting member and native roster are preserved");
+            helper.assertTrue(dissenter.marketGold == 500 && f.civic.investigations().isEmpty()
+                            && CivicService.guildSanctions(f.server, f.civic).isEmpty(),
+                    "Private intent is not crime evidence or a collective conviction, and current guildmates cannot be theft victims");
+            accomplice.morality = 90;
+            long attempt = cell.lastAttemptCycle();
+            f.advance(f.cycle + 1);
+            helper.assertTrue(f.civic.underground().cell(cell.id()).lastAttemptCycle() == attempt,
+                    "A reformed member is no longer conscripted; the surviving leader alone cannot execute the group's operation");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_faction_physical_guards", timeoutTicks = 100)
+    public static void exactPhysicalPairRetainsNativeProtectionAndCancelledHitsHaveNoEvidence(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper, true)) {
+            var villain = f.hunter("Existing hostile Hunter", 100, true);
+            var accomplice = f.hunter("Existing offscreen associate", 100, true);
+            var victim = f.hunter("Existing rival Hunter", 100, false);
+            var innocent = f.hunter("Actual uninvolved bystander", 100, false);
+            var actor = f.body(villain, 2); var target = f.body(victim, 4); var bystander = f.body(innocent, 7);
+            UUID cell = f.feud(villain, accomplice, victim);
+            f.civic.configure(f.civic.revision(), 3, f.civic.law(f.homeCountry));
+            HunterCombatAIManager.tickEntity(actor);
+            helper.assertTrue(actor.getTarget() == null && f.civic.underground().cell(cell).lastAttemptCycle() == -1,
+                    "The actual native AI keeps its original neutral behavior until the world explicitly enables factions");
+            f.enabled(true);
+            victim.canonical = true;
+            HunterCombatAIManager.tickEntity(actor);
+            helper.assertTrue(actor.getTarget() == null, "Existing campaign/canonical identities cannot become faction victims");
+            victim.canonical = false;
+            target.getPersistentData().putBoolean("slr_story_intro_follow_owner", true);
+            HunterCombatAIManager.tickEntity(actor);
+            helper.assertTrue(actor.getTarget() == null, "The native story-temple follower is preserved");
+            target.getPersistentData().remove("slr_story_intro_follow_owner");
+            target.getPersistentData().putUUID("hs_support_owner", UUID.randomUUID());
+            HunterCombatAIManager.tickEntity(actor);
+            helper.assertTrue(actor.getTarget() == null, "Paid native support reservations are not stolen by a feud");
+            target.getPersistentData().remove("hs_support_owner");
+            f.civic.conceal(victim.hunterId, true);
+            HunterCombatAIManager.tickEntity(actor);
+            helper.assertTrue(actor.getTarget() == null, "A concealed assessment is not replaced with private rank knowledge");
+            f.civic.conceal(victim.hunterId, false);
+            HunterCombatAIManager.tickEntity(actor);
+            helper.assertTrue(actor.getTarget() == target && target.getTarget() == actor
+                            && NativeFactionConflicts.opponents(actor, target)
+                            && HunterThreatRules.isHostile(actor, target) && HunterThreatRules.mayTargetSocietyHunter(target, actor)
+                            && !HunterThreatRules.isHostile(actor, bystander)
+                            && f.civic.investigations().isEmpty(),
+                    "Only the actual admitted pair enters native hostility; intentions alone create no assault, evidence or bystander permission");
+            float untouched = bystander.getHealth();
+            bystander.hurt(actor.damageSources().mobAttack(actor), 4);
+            helper.assertTrue(bystander.getHealth() == untouched, "The complete native damage handler still protects third parties");
+            actor.setTarget(target);
+            Consumer<LivingIncomingDamageEvent> cancel = event -> {
+                if (event.getEntity() == target && event.getSource().getEntity() == actor) event.setCanceled(true);
+            };
+            float before = target.getHealth();
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, LivingIncomingDamageEvent.class, cancel);
+            try { target.hurt(actor.damageSources().mobAttack(actor), 4); }
+            finally { NeoForge.EVENT_BUS.unregister(cancel); }
+            helper.assertTrue(target.getHealth() == before && f.civic.investigations().isEmpty() && villain.morality == 10,
+                    "A cancelled actual hit does not generate a crime receipt, personality penalty or fabricated injury");
+            UUID sharedGroup = UUID.randomUUID(); villain.presenceGroupId = sharedGroup; victim.presenceGroupId = sharedGroup;
+            helper.assertTrue(!NativeFactionConflicts.opponents(actor, target), "New native squad membership immediately withdraws hostile authority");
+            target.hurt(actor.damageSources().mobAttack(actor), 4);
+            helper.assertTrue(target.getHealth() == before, "A previously admitted pair cannot bypass a subsequently applicable ally protection");
+            villain.presenceGroupId = UUID.randomUUID(); victim.presenceGroupId = UUID.randomUUID();
+            f.enabled(false);
+            helper.assertTrue(!NativeFactionConflicts.opponents(actor, target), "Disabling the world policy immediately removes every pair exception");
+            NativeFactionConflicts.clear(f.server); f.enabled(true);
+            HunterCombatAIManager.tickEntity(actor);
+            helper.assertTrue(actor.getTarget() == null && f.civic.underground().cell(cell).lastAttemptCycle() == f.cycle,
+                    "Ending/restarting an encounter cannot replay its persisted native cell attempt in the same day");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_faction_native_killing", timeoutTicks = 600)
+    public static void existingCriminalGuildLeaderCanKillARealRivalThroughNativeAiAndDeath(GameTestHelper helper) {
+        Fixture f = new Fixture(helper, true);
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener() {
+            @Override public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo test) {}
+            @Override public void testPassed(net.minecraft.gametest.framework.GameTestInfo test, net.minecraft.gametest.framework.GameTestRunner runner) { f.close(); }
+            @Override public void testFailed(net.minecraft.gametest.framework.GameTestInfo test, net.minecraft.gametest.framework.GameTestRunner runner) { f.close(); }
+            @Override public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo oldTest, net.minecraft.gametest.framework.GameTestInfo newTest, net.minecraft.gametest.framework.GameTestRunner runner) { f.close(); }
+        });
+        try {
+            var leader = f.hunter("Existing murderous guild leader", 100, true);
+            var accomplice = f.hunter("Existing willing guild member", 100, true);
+            var victim = f.hunter("Existing rival guild Hunter", 100, false);
+            var witness = f.hunter("First actual nearby witness", 100, false);
+            var otherWitness = f.hunter("Second actual nearby witness", 100, false);
+            var criminalGuild = f.guild(leader, List.of(leader, accomplice));
+            var victimGuild = f.guild(victim, List.of(victim, witness, otherWitness));
+            var actor = f.body(leader, 2); var target = f.body(victim, 3.5);
+            f.body(witness, 7); f.body(otherWitness, 9);
+            f.feud(leader, accomplice, victim);
+            f.enabled(true); f.civic.configure(f.civic.revision(), 3, f.civic.law(f.homeCountry));
+            // A vulnerable existing combatant makes the observed native death
+            // deterministic without injecting a hit, a kill, or a death event.
+            target.setHealth(1);
+            f.damageObserver = event -> {
+                if (event.getEntity() == target && event.getSource().getEntity() == actor && event.getNewDamage() > 0)
+                    f.observedNativeDamage = true;
+            };
+            NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, f.damageObserver);
+            actor.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
+            actor.getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION, f.level.getGameTime() - 20);
+            HunterCombatAIManager.tickEntity(actor);
+            observeNativeDeath(helper, f, leader, victim, actor, target, criminalGuild, victimGuild, 0);
+        } catch (Throwable failure) { f.close(); throw failure; }
+    }
+
+    private static void observeNativeDeath(GameTestHelper helper, Fixture f, SocietyHunterProfile killer,
+                                          SocietyHunterProfile victim, HunterEntity actor, HunterEntity target,
+                                          GuildData criminalGuild, GuildData victimGuild, int elapsed) {
+        helper.runAfterDelay(1, () -> {
+            try {
+                if (victim.status != HunterLifeStatus.DEAD || target.isAlive()) {
+                    helper.assertTrue(elapsed < 400, "The real native AI must produce the lethal hit within its bounded encounter; target="
+                            + (actor.getTarget() == target) + ", hostile=" + HunterThreatRules.isHostile(actor, target)
+                            + ", actualDamage=" + f.observedNativeDamage + ", victimHealth=" + target.getHealth());
+                    observeNativeDeath(helper, f, killer, victim, actor, target, criminalGuild, victimGuild, elapsed + 1);
+                    return;
+                }
+                // Let the post-tick observer verify the original native permanent death.
+                helper.runAfterDelay(1, () -> {
+                    try {
+                        helper.assertTrue(f.observedNativeDamage && victim.status == HunterLifeStatus.DEAD && !target.isAlive()
+                                        && killer.status == HunterLifeStatus.ACTIVE && killer.morality == 9
+                                        && criminalGuild.hunters.size() == 2 && victimGuild.hunters.size() == 2
+                                        && victimGuild.hunters.stream().noneMatch(member -> member.id.equals(victim.hunterId)),
+                                "The actual native AI dealt health damage, and the original death owner permanently removed the real victim from its actual guild");
+                        var killings = f.civic.investigations().stream().filter(c -> c.offense() == CivicState.Offense.KILLING).toList();
+                        helper.assertTrue(killings.size() == 1 && killings.getFirst().subject().equals(killer.hunterId)
+                                        && killings.getFirst().evidence().size() >= 2 && killings.getFirst().evidence().stream()
+                                            .noneMatch(e -> e.witness().equals(victim.hunterId)),
+                                "One confirmed killing has its actual living witnesses; the dead victim is not invented as a witness");
+                        f.advance(f.cycle);
+                        HunterSocietySavedData restored = load(f.data.save(new CompoundTag(), f.level.registryAccess()), f.level.registryAccess());
+                        var saved = ((SocietyServicesCarrier) (Object) restored).hg$getServices();
+                        helper.assertTrue(restored.getHunterProfile(victim.hunterId).status == HunterLifeStatus.DEAD
+                                        && restored.getHunterProfile(killer.hunterId).morality == 9
+                                        && saved.civic().investigation(killings.getFirst().id()).equals(killings.getFirst())
+                                        && saved.civic().registration(victim.hunterId).status() == CivicState.LicenseStatus.DECEASED,
+                                "Actual native serialization preserves permanent death, the behavioral consequence and the committed civic evidence together");
+                        f.close(); helper.succeed();
+                    } catch (Exception failure) { f.close(); throw new AssertionError(failure); }
+                    catch (Error failure) { f.close(); throw failure; }
+                });
+            } catch (Throwable failure) { f.close(); throw failure; }
+        });
+    }
+
+    /** Select one deterministic fixture opportunity before execution, without retrying a failed native operation. */
+    private static long opportunityCycle(UUID cell, long start) {
+        for (long offset = 0; offset < 10_000; offset++) {
+            long candidate = Math.addExact(start, offset);
+            var random = new SplittableRandom(cell.getMostSignificantBits() ^ Long.rotateLeft(candidate, 17));
+            if (random.nextInt(100) < 9 && random.nextInt(100) < 35) return candidate;
+        }
+        throw new AssertionError("The pinned deterministic fixture opportunity was not found");
+    }
+    private static HunterSocietySavedData load(CompoundTag tag, HolderLookup.Provider registries) throws Exception {
+        var method = HunterSocietySavedData.class.getDeclaredMethod("load", CompoundTag.class, HolderLookup.Provider.class);
+        method.setAccessible(true); return (HunterSocietySavedData) method.invoke(null, tag, registries);
+    }
+
+    private static final class Fixture implements AutoCloseable {
+        final MinecraftServer server;
+        final ServerLevel level;
+        final GameTestHelper helper;
+        final int homeCountry;
+        final boolean physical;
+        final HunterSocietySavedData data;
+        final SocietyServicesCarrier carrier;
+        final SocietyServicesState previous;
+        final Tag quarantine;
+        final CivicState civic;
+        final CountryState countries;
+        final long cycle;
+        final List<SocietyHunterProfile> hunters = new ArrayList<>();
+        final List<GuildData> guilds = new ArrayList<>();
+        final Map<MinecraftServer, CountrySavedData> countryCache;
+        final CountrySavedData previousCountry;
+        final Map<MinecraftServer, EvolutionPolicyData> policyCache;
+        final EvolutionPolicyData previousPolicy;
+        final boolean hadPolicy;
+        final List<HunterEntity> bodies = new ArrayList<>();
+        TestHunters observer;
+        Consumer<LivingDamageEvent.Post> damageObserver;
+        boolean observedNativeDamage, closed;
+
+        Fixture(GameTestHelper helper) { this(helper, false); }
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper, boolean physical) {
+            this.helper = helper; this.physical = physical; level = helper.getLevel();
+            server = level.getServer(); data = HunterSocietySavedData.get(server.overworld());
+            if (physical) {
+                com.nexshey.huntersociety.guild.NpcGuildBootstrap.ensureNpcGuildsNow(server);
+                for (int i = 0; i < 366 && !data.isWorldAgeInitialized(); i++)
+                    com.nexshey.huntersociety.simulation.HunterSocietySimulation.tick(server);
+                helper.assertTrue(data.isWorldAgeInitialized(), "Native world initialization completes before a physical faction encounter");
+            }
+            previousCountry = CountryServer.data(server);
+            try {
+                var countryField = CountryServer.class.getDeclaredField("ACTIVE"); countryField.setAccessible(true);
+                countryCache = (Map<MinecraftServer, CountrySavedData>) countryField.get(null);
+                var policyField = EvolutionPolicyServer.class.getDeclaredField("ACTIVE"); policyField.setAccessible(true);
+                policyCache = (Map<MinecraftServer, EvolutionPolicyData>) policyField.get(null);
+            } catch (ReflectiveOperationException failure) { throw new AssertionError("Pinned fixture ownership seam changed", failure); }
+            countries = new CountryState(56, new CountryConfig(2, 4096, 1));
+            BlockPos origin = helper.absolutePos(BlockPos.ZERO);
+            homeCountry = physical ? countries.countryAt(origin.getX() + 2, origin.getZ() + 2) : 0;
+            if (homeCountry < 0) throw new AssertionError("The loaded fixture must be inside its actual country");
+            countryCache.put(server, new CountrySavedData(countries));
+            hadPolicy = policyCache.containsKey(server); previousPolicy = policyCache.get(server);
+            policyCache.put(server, new EvolutionPolicyData());
+            carrier = (SocietyServicesCarrier) (Object) data;
+            previous = carrier.hg$getServices(); quarantine = carrier.hg$getQuarantinedServices();
+            carrier.hg$setServices(new SocietyServicesState()); carrier.hg$setQuarantinedServices(null);
+            civic = SocietyServices.state(server).civic(); cycle = Math.max(0, data.getSimulationCycle());
+            civic.ensureCountry(0); civic.ensureCountry(1);
+            SocietyServices.state(server).life().settings(false, true);
+            if (physical) {
+                observer = TestHunters.awakened(helper); observer.observeNativePresences();
+                observer.player.connection.teleport(origin.getX() + 2, origin.getY() + 2, origin.getZ() - 3, 0, 0);
+                observer.player.setNoGravity(true);
+            }
+        }
+        void enabled(boolean enabled) {
+            var before = EvolutionPolicyServer.snapshot(server);
+            EvolutionPolicyServer.edit(server.createCommandSourceStack(), before.policy().revision(), EvolutionPolicy.Feature.FACTIONS, enabled);
+        }
+        SocietyHunterProfile hunter(String name, long gold, boolean criminal) {
+            UUID id = new UUID(0x484746414354494fL, hunters.size() + 1L);
+            if (data.getHunterProfile(id) != null) throw new AssertionError("Fixture identity already belongs to an existing actor");
+            var profile = new SocietyHunterProfile(id, null, name, "E", "Fighter");
+            profile.level = 1; profile.potential = 50; profile.awakeningPower = 100; profile.powerCeiling = 500;
+            profile.marketGold = gold; profile.combatFatigue = 0; profile.morality = criminal ? 10 : 90;
+            profile.greed = criminal ? 90 : 20; profile.ambition = criminal ? 85 : 40;
+            profile.discipline = 30; profile.bravery = 65; profile.loyalty = 50; profile.markIndependent();
+            HunterProgressionRules.recalculatePower(profile); data.putHunterProfile(profile); hunters.add(profile);
+            var city = countries.country(homeCountry).cities().getFirst();
+            BlockPos origin = helper.absolutePos(BlockPos.ZERO);
+            countries.enroll(id, false, "", physical ? origin.getX() + 2 : city.x(), physical ? origin.getZ() + 2 : city.z(), true, null, cycle);
+            civic.observe(id, false, name, homeCountry, "E", CivicState.LicenseStatus.ACTIVE, cycle);
+            var life = SocietyServices.state(server).life();
+            life.enroll(id, LifeState.Career.HUNTER, LifeState.Specialty.FRONTLINE, "Existing ambition", false, 25, false, cycle, 0, 0);
+            life.observe(id, cycle, 0, 0, true, false, homeCountry, LifeState.Routine.AVAILABLE);
+            return profile;
+        }
+        HunterEntity body(SocietyHunterProfile profile, double x) {
+            var entity = (HunterEntity) SololevelingModEntities.HUNTER.get().create(level);
+            if (entity == null) throw new AssertionError("Pinned native Hunter entity is absent");
+            BlockPos origin = helper.absolutePos(BlockPos.ZERO);
+            entity.setPos(origin.getX() + x, origin.getY() + 2, origin.getZ() + 2);
+            entity.setNoGravity(true); entity.setNoAi(false);
+            profile.presenceAnchored = true; profile.presenceAmbient = false; profile.presenceGroupId = UUID.randomUUID();
+            profile.presenceEntityId = entity.getUUID(); profile.presenceExpiresTick = 0;
+            profile.presenceX = entity.getX(); profile.presenceY = entity.getY(); profile.presenceZ = entity.getZ();
+            profile.presenceLastSeenTick = level.getGameTime();
+            HunterPresenceManager.syncIdentity(profile, entity, level.getGameTime());
+            entity.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, Long.MAX_VALUE);
+            if (!level.addFreshEntity(entity)) throw new AssertionError("Actual native body was not added");
+            bodies.add(entity); return entity;
+        }
+        UUID feud(SocietyHunterProfile actor, SocietyHunterProfile partner, SocietyHunterProfile target) {
+            UUID cell = CivicState.derived(actor.hunterId, "fixture_existing_cell", cycle);
+            var resident = countries.citizen(actor.hunterId);
+            civic.underground().form(cell, resident.residence(), resident.city(), CivicCrimeState.Purpose.ROGUE,
+                    List.of(actor.hunterId, partner.hunterId), cycle);
+            SocietyServices.state(server).life().relationshipEvent(actor.hunterId, target.hunterId,
+                    LifeState.Activity.BETRAYAL, cycle, "fixture_prior_betrayal", cycle);
+            return cell;
+        }
+        GuildData guild(SocietyHunterProfile leader, List<SocietyHunterProfile> members) {
+            var nativeGuilds = GuildSavedData.get(server.overworld());
+            var guild = nativeGuilds.createGuild("Existing faction fixture guild", UUID.randomUUID(), leader.name);
+            guilds.add(guild);
+            data.putProfile(new SocietyGuildProfile(guild.id, "hg_faction_test_" + guild.id, GuildStrategy.BALANCED, 1000, 90));
+            countries.registerGuild(guild.id, homeCountry);
+            for (var member : members) {
+                member.joinGuild(guild.id, 0);
+                guild.hunters.add(new GuildHunter(member.hunterId, member.name, member.rank, member.hunterClass));
+            }
+            return guild;
+        }
+        List<UUID> identities() { return hunters.stream().map(p -> p.hunterId).toList(); }
+        void advance(long current) {
+            civic.beginCycle(current, identities());
+            CivicService.advance(server, data, civic, current, 64);
+        }
+        @Override public void close() {
+            if (closed) return; closed = true;
+            NativeFactionConflicts.clear(server);
+            if (damageObserver != null) NeoForge.EVENT_BUS.unregister(damageObserver);
+            for (var body : bodies) {
+                com.huntersandgates.power.PowerCombat.clear(body);
+                com.huntersandgates.platform.PowerRuntime.clear(body); body.discard();
+            }
+            if (observer != null) observer.close();
+            for (var profile : hunters) data.allHunterProfiles().remove(profile);
+            var nativeGuilds = GuildSavedData.get(server.overworld());
+            for (var guild : guilds) { data.removeProfile(guild.id); nativeGuilds.deleteGuild(guild.id); }
+            nativeGuilds.markDirty();
+            carrier.hg$setServices(previous); carrier.hg$setQuarantinedServices(quarantine); data.setDirty();
+            countryCache.put(server, previousCountry);
+            if (hadPolicy) policyCache.put(server, previousPolicy); else policyCache.remove(server);
+        }
+    }
+}

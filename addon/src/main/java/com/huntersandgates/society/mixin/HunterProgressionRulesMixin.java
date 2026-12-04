@@ -14,6 +14,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class HunterProgressionRulesMixin {
     @Inject(
             method = "awardXp(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;J)I",
+            at = @At("HEAD"), cancellable = true)
+    private static void huntersgates$continueEarnedNativeXp(
+            SocietyHunterProfile profile, long rawAmount, CallbackInfoReturnable<Integer> callback) {
+        var replacement = NativeSocietyGrowthBridge.replaceNativeAward(profile, rawAmount);
+        if (replacement.isPresent()) callback.setReturnValue(replacement.getAsInt());
+    }
+
+    @Inject(
+            method = "awardXp(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;J)I",
             at = @At("RETURN"))
     private static void huntersgates$observeNativeAward(
             SocietyHunterProfile profile, long rawAmount, CallbackInfoReturnable<Integer> callback) {

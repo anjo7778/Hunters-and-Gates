@@ -4,6 +4,6 @@
   "package": "com.huntersandgates.test.client.mixin",
   "plugin": "com.huntersandgates.test.client.mixin.ModernRuntimeCostMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ModernRuntimeServerCostMixin", "ModernRuntimeLevelAccess", "ModernRuntimeTransportCostMixin", "ModernRuntimeWorkCostMixin", "NativeGarageStorageObservationMixin"],
+  "mixins": ["ModernRuntimeServerCostMixin", "ModernRuntimeLevelAccess", "ModernRuntimeTransportCostMixin", "ModernRuntimeWorkCostMixin", "NativeGarageStorageObservationMixin", "NativeFerryBoardingPoseObservationMixin"],
   "injectors": { "defaultRequire": 1 }
 }

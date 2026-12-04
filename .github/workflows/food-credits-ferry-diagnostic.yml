@@ -1,0 +1,91 @@
+name: Focused native ferry render-pose diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostic/food-credits-ferry-20261204
+
+permissions:
+  contents: read
+
+concurrency:
+  group: focused-native-ferry-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rendered-coastal-ferry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install native display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Bind the exact focused diagnostic source
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path.cwd()
+          def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
+          assert git('rev-parse','HEAD')==os.environ['GITHUB_SHA']
+          assert not git('status','--porcelain','--untracked-files=no')
+          paths=['addon/src/clientTest/java/com/huntersandgates/test/client/NativeFerryBoardingPoseObservation.java', 'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java', 'addon/src/clientTest/java/com/huntersandgates/test/client/mixin/ModernRuntimeCostMixinPlugin.java', 'addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeFerryBoardingPoseObservationMixin.java', 'addon/src/clientTest/resources/huntersgates.client_test.modern_cost.mixins.json', 'addon/build.gradle', 'addon/dependencies.lock.json', 'tools/fetch_addon_dependencies.py', 'tools/verify_modern_ferry.py', 'tools/verify_modern_smoke.py', 'tools/verify_modern_journeys.py', '.github/workflows/modern-world.yml', '.github/workflows/food-credits-ferry-diagnostic.yml']
+          report={'schema':1,'source_commit':os.environ['GITHUB_SHA'],'source_tree':git('rev-parse','HEAD^{tree}'),
+           'scope':'Focused original coastal-ferry diagnostic only; no full 28-job acceptance or release claim.',
+           'profile':'Original fullPackRuntime/cityRuntime/transportRuntime; seed70,8countries,4096size,3regionals, nativeClockPauseProbe=true. No food or currency runtime flags added.',
+           'files':{p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in paths}}
+          out=root/'test-results/ferry-diagnostic/source-before.json';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(report,indent=2)+chr(10))
+          print('Exact source bound:',report['source_commit'],report['source_tree'])
+          PY
+      - name: Prepare verified complete runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      # Native normal-noise calibration admits a real port/island water link
+      # here. The client must independently generate and operate it.
+      - name: Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 35m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=70 -PmodernCountries=8 -PmodernCountrySize=4096 -PmodernRegionals=3 -PmodernFerrySmoke=true -PnativeClockPauseProbe=true :runModernClientSmoke
+      - name: Require actual paid ferry motion, native pause continuity, original frames and same-world reload
+        run: python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source "$GITHUB_SHA" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause
+      - name: Collect bounded scrubbed client diagnostics
+        if: always()
+        run: python tools/verify_modern_smoke.py --collect-only
+      - name: Retain exact source binding after native completion
+        if: always()
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path.cwd();before=root/'test-results/ferry-diagnostic/source-before.json'
+          evidence=root/'addon/build/modern-test-world/modern-evidence';evidence.mkdir(parents=True,exist_ok=True)
+          head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          tree=subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip()
+          tracked=subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],text=True).strip()
+          report={'schema':1,'source_commit':head,'source_tree':tree,'tracked_status':tracked,'before_present':before.is_file()}
+          if before.is_file():
+           original=json.loads(before.read_text());(evidence/'diagnostic-source-before.json').write_bytes(before.read_bytes())
+           report['files']={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in original['files']}
+           report['source_unchanged']=head==os.environ['GITHUB_SHA']==original['source_commit'] and tree==original['source_tree'] and not tracked and report['files']==original['files']
+          else:report['source_unchanged']=False
+          (evidence/'diagnostic-source-after.json').write_text(json.dumps(report,indent=2)+chr(10))
+          assert report['source_unchanged'],'Exact diagnostic source changed or the initial binding is unavailable'
+          print('Exact source remained unchanged:',head,tree)
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: huntersgates-modern-coastal-ferry-${{ github.sha }}
+          path: addon/build/modern-test-world/modern-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+

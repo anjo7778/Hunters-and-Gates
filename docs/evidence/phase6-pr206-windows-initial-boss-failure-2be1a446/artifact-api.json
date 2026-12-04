@@ -1,0 +1,19 @@
+{
+  "id": 15813087429,
+  "name": "phase6-workshop-windows-2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "size_in_bytes": 298367,
+  "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15813087429",
+  "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15813087429/zip",
+  "expired": false,
+  "created_at": "2026-12-04T05:46:29Z",
+  "expires_at": "2026-12-11T05:46:28Z",
+  "updated_at": "2026-12-04T05:46:29Z",
+  "digest": "sha256:793550099538b47f66bf451603804cf3a1927c583b63292d318925784d184144",
+  "workflow_run": {
+    "id": 47274969158,
+    "repository_id": 1478437864,
+    "head_repository_id": 1478437864,
+    "head_branch": "integration/phase6-native-closeout-20261204",
+    "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+  }
+}

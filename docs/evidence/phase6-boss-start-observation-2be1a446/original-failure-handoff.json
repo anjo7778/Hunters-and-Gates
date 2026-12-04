@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "additive_original_failed_windows_source_bound_evidence",
+  "source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "prefix": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446",
+  "files": 22,
+  "total_bytes": 1997462,
+  "tree_elements_blob": "d961bf7007b6e5e45a674de59f0f12ca973b2550",
+  "original_zip_blob": "37528497d4258d986c987ecc4f4137c9d6447baf",
+  "receipt_blob": "036e4cf271e028522a414a3cba3a1b1064dff322",
+  "local": "/dev/shm/phase6-pr206-2be1-windows-failure/bundle",
+  "all_immutable_upload_hashes_matched": true,
+  "job_conclusion": "failure",
+  "npc_case": {
+    "records": 1,
+    "failures": 1
+  },
+  "remaining_workshop_and_provider": {
+    "native_passed": 55,
+    "provider_passed": 9
+  },
+  "no_complete_windows_or_release_acceptance": true
+}

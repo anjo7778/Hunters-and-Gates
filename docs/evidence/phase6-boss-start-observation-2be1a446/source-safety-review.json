@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "status": "source_review_only_native_execution_pending",
+  "original": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+  "candidate": "d87a6316bc13fa3388b6689a36afbfa8dc32a1d8",
+  "patch": "f37f2f77e711a4bd0573e15fa5394b931fd29c34",
+  "original_short_circuit_expression_text_identical": true,
+  "original_assertion_literal_identical": true,
+  "successful_guard_snapshot_reads": 0,
+  "successful_guard_reporting": 0,
+  "finally_retains_original_assertion_even_if_observer_throws": true,
+  "observation_maximum_characters": 8192,
+  "observation_maximum_line_characters": 512,
+  "new_native_world_authority_or_clock_queries": false,
+  "new_native_state_or_movement_mutation": false,
+  "native_or_jvm_execution_performed": false,
+  "original_failure_cause_established": false
+}

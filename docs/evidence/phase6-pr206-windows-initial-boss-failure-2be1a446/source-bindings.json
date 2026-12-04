@@ -1,0 +1,34 @@
+{
+  "source_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "source_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "original_manifest_source_files": 2960,
+  "original_manifest_compiled_files": 3238,
+  "source_files_independently_compared": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "bytes": 56894,
+      "git_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+      "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+      "original_source_manifest_value": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+      "matched": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "bytes": 85115,
+      "git_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+      "sha256": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632",
+      "original_source_manifest_value": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632",
+      "matched": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "bytes": 8786,
+      "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+      "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+      "original_source_manifest_value": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+      "matched": true
+    }
+  ],
+  "compiled_bytes_reinspected": false,
+  "scope": "Exact Git source bytes compared to original hosted source manifest; no local classes or native run rebuilt."
+}

@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "kind": "original_failed_windows_npc_acquisition_with_independent_remaining_workshop_success",
+  "recorded_utc": "2026-12-04T05:56:34.487158+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 206,
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "head_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "actual_workflow_checkout": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "generated_pr_merge": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "generated_merge_tree_equals_head": true,
+  "run_id": 47274969158,
+  "job_id": 144846949361,
+  "job_conclusion": "failure",
+  "artifact_id": 15813087429,
+  "artifact_name": "phase6-workshop-windows-2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "original_zip": {
+    "bytes": 298367,
+    "sha256": "793550099538b47f66bf451603804cf3a1927c583b63292d318925784d184144",
+    "git_blob": "37528497d4258d986c987ecc4f4137c9d6447baf"
+  },
+  "original_zip_member_crcs_verified": 10,
+  "original_job_log": {
+    "bytes": 496330,
+    "sha256": "8b08a4ae8d958cba81a2e667ba8267c6b0aaf9854c21de1c6a6ac8b3f5d1ef9d",
+    "git_blob": "4470f461c17d39bd3df09aa47a697a7404edb974"
+  },
+  "original_job_log_fetch_attempts": 1,
+  "original_log_fetch_success": true,
+  "original_member_mapping": [
+    {
+      "archive_member": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "preserved_path": "originals/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml"
+    },
+    {
+      "archive_member": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "preserved_path": "originals/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml"
+    },
+    {
+      "archive_member": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "preserved_path": "originals/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml"
+    },
+    {
+      "archive_member": "gametest-results.xml",
+      "preserved_path": "originals/gametest-results.xml"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/diagnostics.json",
+      "preserved_path": "originals/npc-aegis-acquisition/diagnostics.json"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/fresh-world.marker",
+      "preserved_path": "originals/npc-aegis-acquisition/fresh-world.marker"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/latest.scrubbed.log",
+      "preserved_path": "originals/npc-aegis-acquisition/latest.scrubbed.log.txt"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/native.xml",
+      "preserved_path": "originals/npc-aegis-acquisition/native.xml"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/source-manifest.json",
+      "preserved_path": "originals/npc-aegis-acquisition/source-manifest.json"
+    },
+    {
+      "archive_member": "qualification.json",
+      "preserved_path": "originals/qualification.json"
+    }
+  ],
+  "xml": [
+    {
+      "member": "gametest-results.xml",
+      "records": 55,
+      "unique_pairs": 55,
+      "bad": []
+    },
+    {
+      "member": "npc-aegis-acquisition/native.xml",
+      "records": 1,
+      "unique_pairs": 1,
+      "bad": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:npc_aegis_native_acquisition",
+          "time": "8.509",
+          "kind": "failure",
+          "message": "(-4211343, -60, 7511088) The untouched native spawn carries its original instance/encounter/marker provenance and full health",
+          "text": null
+        }
+      ]
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "records": 4,
+      "unique_pairs": 4,
+      "bad": []
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "records": 3,
+      "unique_pairs": 3,
+      "bad": []
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "records": 2,
+      "unique_pairs": 2,
+      "bad": []
+    }
+  ],
+  "native_failure": {
+    "testcase": "huntersgates:npc_aegis_native_acquisition",
+    "classname": "huntersgates:empty",
+    "message": "(-4211343, -60, 7511088) The untouched native spawn carries its original instance/encounter/marker provenance and full health",
+    "xml_testcase_seconds": 8.509,
+    "logged_whole_game_test_run_seconds": 9.651,
+    "source_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+    "source_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+    "source_line_in_original_stack": 447,
+    "stage": 3,
+    "fixture_combat_loop_started": false,
+    "which_compound_predicate_failed": "unobserved",
+    "last_progress": "stage2, boss=none, zero fixture attacks/hits; helper loaded/alive. This does not measure the selected boss health or other guard constituents.",
+    "admission_control_marker": "HG_NPC_UNLOADED_ADMISSION_CONTROLS_PASSED at05:44:26.3539626Z in original full hosted log",
+    "failure_marker_utc": "2026-12-04T05:44:27.9518433Z",
+    "post_assignment_boss_snapshot_present": false
+  },
+  "missing_original_npc_inputs": {
+    "evidence.json": "missing_or_linked",
+    "native-data/npc-aegis-acquired-inventory.nbt": "missing_or_linked",
+    "native-data/npc-aegis-funded-escrow.nbt": "missing_or_linked",
+    "native-data/npc-aegis-restored-escrow.nbt": "missing_or_linked",
+    "native-data/npc-aegis-restored-ledger.dat": "missing_or_linked",
+    "native-data/huntersgates_unique_aegis.dat": "missing_or_linked"
+  },
+  "retained_log_limits": {
+    "status": "scrubbed_diagnostic",
+    "original_bytes": 76622,
+    "retained_tail_bytes": 76622,
+    "scrubbed_bytes": 75053,
+    "omitted_overlong_lines": 1
+  },
+  "separate_observed_passes": {
+    "workshop_cases": 55,
+    "provider_unit_cases": 9,
+    "native_windows_lock_receipt": "denied_then_recovered, original bytes preserved; independently retained qualification JSON"
+  },
+  "acceptance": {
+    "npc": false,
+    "windows_leaf": false,
+    "combined_source": false,
+    "release": false
+  },
+  "limits": [
+    "The compound initial-boss guard does not identify its failing constituent.",
+    "No production/fixture repair, rerun, source change or timer change is inferred or performed.",
+    "Original compiled manifest is retained but canonical class bytes are absent from this artifact and were not rebuilt or independently re-inspected.",
+    "The passing55/9 qualification covers its original narrower scope, not the failed NPC acquisition or complete Windows leaf.",
+    "Original archive, logs and extracted members are byte-preserved; .log member is named .log.txt only to avoid generic Git ignore patterns."
+  ]
+}

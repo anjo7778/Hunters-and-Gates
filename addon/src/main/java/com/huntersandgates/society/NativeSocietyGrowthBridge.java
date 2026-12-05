@@ -185,8 +185,11 @@ public final class NativeSocietyGrowthBridge {
         if (owner.getHunterProfile(profile.hunterId) != profile) return OptionalInt.of(0);
         try {
             boolean active = evolutionGrowthActive(server, profile);
+            boolean talentsActive = EvolutionPolicyServer.npcTalentsEnabled(server);
+            var lesson = com.huntersandgates.society.life.NativeLessonEvidence.currentAward(profile, rawAmount);
+            var receipt = lesson == null ? null : lesson.consume();
             var next = state.awardEvolution(rawAmount, profile.trainingSessions, profile.raids,
-                    profile.wins, active);
+                    profile.wins, active, receipt, talentsActive);
             if (!next.equals(state)) {
                 carrier(profile).hg$setGrowth(next);
                 restoreContinuation(profile, next);
@@ -199,6 +202,8 @@ public final class NativeSocietyGrowthBridge {
             } else {
                 restoreContinuation(profile, state);
             }
+            if (lesson != null) lesson.settled(next, active && talentsActive
+                    && state.exactLesson(receipt, profile.trainingSessions, profile.raids, profile.wins));
             return OptionalInt.of(next.evolution().progress().level()
                     .subtract(state.evolution().progress().level())
                     .min(java.math.BigInteger.valueOf(Integer.MAX_VALUE)).intValueExact());
@@ -216,6 +221,23 @@ public final class NativeSocietyGrowthBridge {
         profile.xp = state.evolution().progress().nativeXpCarrier();
     }
 
+    /** No award is issued here: only future learning efficiency changes after the original payment and work commit. */
+    public static void paidLessonCompleted(com.huntersandgates.society.life.NativeLessonEvidence.Completion completion) {
+        if (completion == null) return;
+        var receipt = completion.consume(); if (receipt == null) return;
+        var profile = completion.hunter(); var server = completion.server(); var owner = completion.owner();
+        var growthOwner = carrier(profile); var state = growthOwner.hg$getGrowth();
+        if (growthOwner.hg$getQuarantinedGrowth() != null || state == null || state.evolution() == null) return;
+        try {
+            var next = state.completedLesson(receipt, completion.exactSource()
+                    && EvolutionPolicyServer.npcTalentsEnabled(server) && evolutionGrowthActive(server, profile));
+            if (next == state) return;
+            growthOwner.hg$setGrowth(next); owner.setDirty();
+        } catch (RuntimeException invalid) {
+            quarantine(profile, NativeGrowthCodec.write(state), invalid); owner.setDirty();
+        }
+    }
+
     /** Only the original medical service can construct this completed native-health/work capability. */
     public static void medicalSupportCompleted(com.huntersandgates.immersion.MedicalSupportEvidence.Completion completion) {
         if (completion == null) return;
@@ -228,7 +250,7 @@ public final class NativeSocietyGrowthBridge {
         // No adoption, counter conversion or retrospective scan is performed by support work.
         if (state == null || state.evolution() == null) return;
         try {
-            var next = state.medicalSupport(receipt, evolutionGrowthActive(server, profile));
+            var next = state.medicalSupport(receipt, evolutionGrowthActive(server, profile), EvolutionPolicyServer.npcTalentsEnabled(server));
             if (next == state) return;
             carrier(profile).hg$setGrowth(next);
             restoreContinuation(profile, next);

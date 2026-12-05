@@ -227,23 +227,26 @@ public final class LifeService {
                 || !state.canCompleteLesson(pupil.hunterId, teacher.hunterId, cycle, study.continued())) return false;
         long fee = 5L + Math.clamp(teacher.level, 1, 100);
         if (pupil.marketGold < fee || teacher.marketGold < 0 || teacher.marketGold > Long.MAX_VALUE - fee) return false;
-        pupil.marketGold -= fee; teacher.marketGold += fee;
-        pupil.operationalState = HunterOperationalState.TRAINING;
-        pupil.trainingSessions++;
-        pupil.lastOutcome = "academy_training";
-        long xp = HunterProgressionRules.trainingXp(1, new Random(pupil.hunterId.getMostSignificantBits()
-                ^ teacher.hunterId.getLeastSignificantBits() ^ cycle));
-        HunterProgressionRules.awardXp(pupil, xp);
-        pupil.combatFatigue = Math.min(100, pupil.combatFatigue + 8);
-        teacher.combatFatigue = Math.min(100, teacher.combatFatigue + 2);
-        pupil.releaseToIdleIfNotInjured();
-        if (state.completeLesson(pupil.hunterId, teacher.hunterId, cycle, pupil.trainingSessions, study.continued())) {
-            var earned = state.assessPaidLesson(pupil.hunterId, teacher.hunterId, cycle,
-                    pupil.trainingSessions, pupil.raids, pupil.wins);
-            if (earned != null && !AcademyQualifications.acceptsLessons(earned, study.continued()))
-                state.releaseMentor(pupil.hunterId, cycle);
+        try (var lesson = NativeLessonEvidence.begin(server, data, state, pupil, teacher, cycle, fee)) {
+            pupil.marketGold -= fee; teacher.marketGold += fee;
+            pupil.operationalState = HunterOperationalState.TRAINING;
+            pupil.trainingSessions++;
+            pupil.lastOutcome = "academy_training";
+            long xp = HunterProgressionRules.trainingXp(1, new Random(pupil.hunterId.getMostSignificantBits()
+                    ^ teacher.hunterId.getLeastSignificantBits() ^ cycle));
+            lesson.award(xp);
+            pupil.combatFatigue = Math.min(100, pupil.combatFatigue + 8);
+            teacher.combatFatigue = Math.min(100, teacher.combatFatigue + 2);
+            pupil.releaseToIdleIfNotInjured();
+            if (state.completeLesson(pupil.hunterId, teacher.hunterId, cycle, pupil.trainingSessions, study.continued())) {
+                lesson.completed();
+                var earned = state.assessPaidLesson(pupil.hunterId, teacher.hunterId, cycle,
+                        pupil.trainingSessions, pupil.raids, pupil.wins);
+                if (earned != null && !AcademyQualifications.acceptsLessons(earned, study.continued()))
+                    state.releaseMentor(pupil.hunterId, cycle);
+            }
+            data.setDirty(); return true;
         }
-        data.setDirty(); return true;
     }
 
     private static void socialVisit(MinecraftServer server, HunterSocietySavedData data, LifeState state,

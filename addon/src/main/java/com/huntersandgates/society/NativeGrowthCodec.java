@@ -59,6 +59,11 @@ public final class NativeGrowthCodec {
         if (schema == SCHEMA && tag.contains("evolution")) {
             throw new IllegalArgumentException("Continued progression cannot use the legacy schema");
         }
+        if (schema == EVOLUTION_SCHEMA && tag.getCompound("evolution").getInt("schema") == 3
+                && !tag.getAllKeys().equals(Set.of("schema", "hunter_id", "awakening", "current", "unlocked", "potential",
+                "registered", "training", "base_awakening_power", "base_power_ceiling", "native_mastery_potential",
+                "training_sessions", "raids", "wins", "last_evaluation_cycle", "sequence", "curve", "evolution")))
+            throw new IllegalArgumentException("Unknown or missing adopted discipline growth fields");
         String text = string(tag, "hunter_id");
         UUID id = UUID.fromString(text);
         if (!id.toString().equals(text)) throw new IllegalArgumentException("Noncanonical hunter identity");
@@ -66,6 +71,9 @@ public final class NativeGrowthCodec {
                 rank(tag, "unlocked"), rank(tag, "potential"), rank(tag, "registered"), number(tag, "training"));
         require(tag, "curve", Tag.TAG_COMPOUND);
         var encodedCurve = tag.getCompound("curve");
+        if (schema == EVOLUTION_SCHEMA && tag.getCompound("evolution").getInt("schema") == 3
+                && !encodedCurve.getAllKeys().equals(Set.of("id", "max_award", "thresholds")))
+            throw new IllegalArgumentException("Unknown or missing adopted discipline curve fields");
         String curveId = string(encodedCurve, "id");
         // Rules as well as the thresholds are versioned; unknown semantics must
         // not silently turn into the current balance policy.
@@ -85,7 +93,7 @@ public final class NativeGrowthCodec {
 
     private static CompoundTag writeEvolution(NativeEvolutionState state) {
         var tag = new CompoundTag();
-        tag.putInt("schema", state.medicalSupport() == null ? 1 : 2);
+        tag.putInt("schema", state.talents() != null ? 3 : state.medicalSupport() == null ? 1 : 2);
         tag.putString("curve", "native-quadratic-continuation-v1");
         tag.putString("level", decimal(state.progress().level()));
         tag.putString("xp", decimal(state.progress().xp()));
@@ -96,6 +104,7 @@ public final class NativeGrowthCodec {
         tag.putLong("initial_power_ceiling", state.initialPowerCeiling());
         tag.putLong("initial_combat_power", state.initialCombatPower());
         if (state.medicalSupport() != null) tag.put("medical_support", writeMedicalSupport(state.medicalSupport()));
+        if (state.talents() != null) tag.put("talents", NativeDisciplineCodec.write(state.talents()));
         return tag;
     }
 
@@ -104,12 +113,21 @@ public final class NativeGrowthCodec {
         var tag = outer.getCompound("evolution");
         require(tag, "schema", Tag.TAG_INT);
         int schema = tag.getInt("schema");
-        if ((schema != 1 && schema != 2)
+        if ((schema != 1 && schema != 2 && schema != 3)
                 || !string(tag, "curve").equals("native-quadratic-continuation-v1")) {
             throw new IllegalArgumentException("Unknown native continuation rules");
         }
         if (schema == 1 && tag.contains("medical_support"))
             throw new IllegalArgumentException("Medical support requires its versioned continuation schema");
+        if (schema < 3 && tag.contains("talents"))
+            throw new IllegalArgumentException("Discipline talents require their versioned continuation schema");
+        if (schema == 3) {
+            var fields = new java.util.HashSet<>(Set.of("schema", "curve", "level", "xp", "fractional_xp", "efficiency_permille",
+                    "initial_native_level", "initial_awakening_power", "initial_power_ceiling", "initial_combat_power", "talents"));
+            if (tag.contains("medical_support")) fields.add("medical_support");
+            if (!tag.getAllKeys().equals(fields)) throw new IllegalArgumentException("Unknown or missing adopted discipline continuation fields");
+            require(tag, "talents", Tag.TAG_COMPOUND);
+        }
         require(tag, "fractional_xp", Tag.TAG_INT);
         require(tag, "efficiency_permille", Tag.TAG_INT);
         require(tag, "initial_native_level", Tag.TAG_INT);
@@ -117,7 +135,8 @@ public final class NativeGrowthCodec {
                 tag.getInt("fractional_xp")), tag.getInt("efficiency_permille"),
                 tag.getInt("initial_native_level"), number(tag, "initial_awakening_power"),
                 number(tag, "initial_power_ceiling"), number(tag, "initial_combat_power"),
-                schema == 2 ? readMedicalSupport(tag) : null);
+                schema == 2 || schema == 3 && tag.contains("medical_support") ? readMedicalSupport(tag) : null,
+                schema == 3 ? NativeDisciplineCodec.read(tag.getCompound("talents")) : null);
     }
 
     private static CompoundTag writeMedicalSupport(NativeMedicalSupportReceipt receipt) {

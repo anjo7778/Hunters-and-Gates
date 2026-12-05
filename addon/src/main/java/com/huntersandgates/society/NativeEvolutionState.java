@@ -7,13 +7,22 @@ import java.util.Objects;
 public record NativeEvolutionState(EvolutionProgress progress, int efficiencyPermille,
                                    int initialNativeLevel, long initialAwakeningPower,
                                    long initialPowerCeiling, long initialCombatPower,
-                                   NativeMedicalSupportReceipt medicalSupport) {
+                                   NativeMedicalSupportReceipt medicalSupport,
+                                   NativeDisciplineTalents talents) {
     /** Existing actors retain the absent source receipt until an actual appointment commits. */
     public NativeEvolutionState(EvolutionProgress progress, int efficiencyPermille,
                                 int initialNativeLevel, long initialAwakeningPower,
                                 long initialPowerCeiling, long initialCombatPower) {
         this(progress, efficiencyPermille, initialNativeLevel, initialAwakeningPower,
-                initialPowerCeiling, initialCombatPower, null);
+                initialPowerCeiling, initialCombatPower, null, null);
+    }
+    /** Existing medical saves acquire no new talent state merely by loading. */
+    public NativeEvolutionState(EvolutionProgress progress, int efficiencyPermille,
+                                int initialNativeLevel, long initialAwakeningPower,
+                                long initialPowerCeiling, long initialCombatPower,
+                                NativeMedicalSupportReceipt medicalSupport) {
+        this(progress, efficiencyPermille, initialNativeLevel, initialAwakeningPower,
+                initialPowerCeiling, initialCombatPower, medicalSupport, null);
     }
     public NativeEvolutionState {
         Objects.requireNonNull(progress, "progress");
@@ -38,17 +47,43 @@ public record NativeEvolutionState(EvolutionProgress progress, int efficiencyPer
 
     public NativeEvolutionState award(long rawAmount) {
         return new NativeEvolutionState(progress.award(rawAmount, efficiencyPermille), efficiencyPermille,
-                initialNativeLevel, initialAwakeningPower, initialPowerCeiling, initialCombatPower, medicalSupport);
+                initialNativeLevel, initialAwakeningPower, initialPowerCeiling, initialCombatPower, medicalSupport, talents);
+    }
+
+    NativeEvolutionState awardLesson(long rawAmount, NativePaidLessonReceipt receipt, boolean useTalents) {
+        if (!useTalents) return award(rawAmount);
+        var learning = talents == null ? NativeDisciplineTalents.enroll(receipt.hunter()) : talents;
+        return new NativeEvolutionState(progress.award(rawAmount, learning.efficiency(efficiencyPermille, receipt.discipline())),
+                efficiencyPermille, initialNativeLevel, initialAwakeningPower, initialPowerCeiling,
+                initialCombatPower, medicalSupport, learning);
+    }
+
+    NativeEvolutionState completedLesson(NativePaidLessonReceipt receipt, boolean mayImprove) {
+        if (talents == null) return this;
+        var learning = talents.completedLesson(receipt, mayImprove);
+        return learning == talents ? this : new NativeEvolutionState(progress, efficiencyPermille,
+                initialNativeLevel, initialAwakeningPower, initialPowerCeiling, initialCombatPower, medicalSupport, learning);
     }
 
     /** Original professional-work cycles are monotonic; disabled appointments remain consumed. */
     NativeEvolutionState medicalSupport(NativeMedicalSupportReceipt receipt, boolean mayGrow) {
+        return medicalSupport(receipt, mayGrow, false);
+    }
+
+    NativeEvolutionState medicalSupport(NativeMedicalSupportReceipt receipt, boolean mayGrow, boolean useTalents) {
         Objects.requireNonNull(receipt);
         if (medicalSupport != null && (receipt.cycle() <= medicalSupport.cycle()
                 || receipt.wound().equals(medicalSupport.wound()))) return this;
-        return new NativeEvolutionState(mayGrow ? progress.award(receipt.rawXp(), efficiencyPermille) : progress,
+        var learning = talents;
+        if (mayGrow && useTalents && learning == null) learning = NativeDisciplineTalents.enroll(receipt.hunter());
+        int efficiency = mayGrow && useTalents
+                ? learning.efficiency(efficiencyPermille, NativeDisciplineTalents.Discipline.HEALING) : efficiencyPermille;
+        // The actual appointment receives its one existing award using the previous efficiency.
+        var nextProgress = mayGrow ? progress.award(receipt.rawXp(), efficiency) : progress;
+        if (learning != null) learning = learning.completedMedical(receipt, mayGrow && useTalents);
+        return new NativeEvolutionState(nextProgress,
                 efficiencyPermille, initialNativeLevel, initialAwakeningPower, initialPowerCeiling,
-                initialCombatPower, receipt);
+                initialCombatPower, receipt, learning);
     }
 
     public BigInteger exactAwakeningPower() { return scale(initialAwakeningPower); }

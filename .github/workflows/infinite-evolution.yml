@@ -128,6 +128,7 @@ jobs:
           --tests '*AnnualTournamentScheduleTest' --tests '*TournamentStateTest'
           --tests '*NativeMedicalSupport*'
           --tests '*NpcSystem*'
+          --tests '*NativeDiscipline*' --tests '*NpcTalents*' --tests '*CombatFeedback*'
           --tests '*RisingHunterTrendsTest' --tests '*PhonePublicTest'
           :compileGameTestJava
       - name: Execute native expansion cases in a disposable world
@@ -136,7 +137,7 @@ jobs:
           ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
           '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
           -PfullPackRuntime=true -PfreshGameTestWorld=true
-          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects|continuedLessons|continuedMentorship|automaticContinuedStudy|adulthoodHistoryOccursOnce|countryOffsetsAnnualNotices|unknownCalendarPreferences|actualPhoneCalendar|closedCalendarCounter|actualLocalDateWaitsForNativeEntrants|originalReloadAndChangedEpoch|nativeMedicalWork|disabledAndNeverAdoptedAppointments|onlyUncancelledAttributedRecovery|originalRaidFactsDrive|publicTrendReads|completePhoneProjectionRoundTrips|oversizedRisingComparisonStatus|originalDeepSleepKeeps|ordinaryNativeSprintCannotBeSilenced|nativeProjectileWoundsTeach|cancelledAbsorbedHiddenFriendly|nativeObstacleDetours|prospectiveClinicalQuest|disabledAndUnadoptedObjectives|acquiredSystemStores'
+          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects|continuedLessons|continuedMentorship|automaticContinuedStudy|adulthoodHistoryOccursOnce|countryOffsetsAnnualNotices|unknownCalendarPreferences|actualPhoneCalendar|closedCalendarCounter|actualLocalDateWaitsForNativeEntrants|originalReloadAndChangedEpoch|nativeMedicalWork|disabledAndNeverAdoptedAppointments|onlyUncancelledAttributedRecovery|originalRaidFactsDrive|publicTrendReads|completePhoneProjectionRoundTrips|oversizedRisingComparisonStatus|originalDeepSleepKeeps|ordinaryNativeSprintCannotBeSilenced|nativeProjectileWoundsTeach|cancelledAbsorbedHiddenFriendly|nativeObstacleDetours|prospectiveClinicalQuest|disabledAndUnadoptedObjectives|acquiredSystemStores|originalPaidLessonsImprove|originalFundsFatigueCompatibility|changingOnlyAnAbsentPlayers|actualUsefulNativeTreatments'
           :runGameTestServer
       - name: Require every named case at this exact commit
         run: python tools/verify_infinite_evolution.py --source "$EXACT_SOURCE"

@@ -5,8 +5,13 @@ import java.util.Objects;
 /** Saved, explicit adoption of independently verified expansion components. */
 public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
                               boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority,
-                              boolean npcSystems) {
-    public enum Feature { NPC_GROWTH, MONSTER_GROWTH, FACTIONS, SUPERNATURAL_COMBAT, NPC_PARTIAL_AUTHORITY, NPC_COMPLETE_AUTHORITY, NPC_SYSTEMS }
+                              boolean npcSystems, boolean npcTalents) {
+    public enum Feature { NPC_GROWTH, MONSTER_GROWTH, FACTIONS, SUPERNATURAL_COMBAT, NPC_PARTIAL_AUTHORITY, NPC_COMPLETE_AUTHORITY, NPC_SYSTEMS, NPC_TALENTS }
+
+    public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
+                           boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority, boolean npcSystems) {
+        this(revision, npcGrowth, monsterGrowth, factions, supernaturalCombat, npcPartialAuthority, npcCompleteAuthority, npcSystems, false);
+    }
 
     public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
                            boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority) {
@@ -33,6 +38,7 @@ public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterG
             case NPC_PARTIAL_AUTHORITY -> npcPartialAuthority;
             case NPC_COMPLETE_AUTHORITY -> npcCompleteAuthority;
             case NPC_SYSTEMS -> npcSystems;
+            case NPC_TALENTS -> npcTalents;
         };
     }
 
@@ -48,6 +54,7 @@ public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterG
                 feature == Feature.SUPERNATURAL_COMBAT ? enabled : supernaturalCombat,
                 feature == Feature.NPC_PARTIAL_AUTHORITY ? enabled : npcPartialAuthority,
                 feature == Feature.NPC_COMPLETE_AUTHORITY ? enabled : npcCompleteAuthority,
-                feature == Feature.NPC_SYSTEMS ? enabled : npcSystems);
+                feature == Feature.NPC_SYSTEMS ? enabled : npcSystems,
+                feature == Feature.NPC_TALENTS ? enabled : npcTalents);
     }
 }

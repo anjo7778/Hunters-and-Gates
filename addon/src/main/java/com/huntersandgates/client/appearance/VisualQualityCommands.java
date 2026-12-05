@@ -2,6 +2,8 @@ package com.huntersandgates.client.appearance;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.appearance.VisualQuality;
+import com.huntersandgates.appearance.CombatFeedbackSettings;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import java.util.Arrays;
 import net.minecraft.client.Minecraft;
@@ -20,7 +22,14 @@ public final class VisualQualityCommands {
     @SubscribeEvent public static void register(RegisterClientCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("huntervisuals")
                 .executes(ctx->feedback("Effect quality: "+ClientVisualSettings.quality().label()
-                        +". Use /huntervisuals quality <low|balanced|high|cinematic>.",true))
+                        +". Clash camera shake: "+ClientCombatFeedback.settings().shakePercent()+"%; impact frames: "
+                        +ClientCombatFeedback.settings().impactPercent()+"%. Use /huntervisuals quality <low|balanced|high|cinematic>, "
+                        +"shake <0–100>, impact <0–100>, or feedback off.",true))
+                .then(Commands.literal("feedback").then(Commands.literal("off").executes(ctx->setFeedback(CombatFeedbackSettings.OFF))))
+                .then(Commands.literal("shake").then(Commands.argument("percent",IntegerArgumentType.integer(0,100))
+                        .executes(ctx->setFeedback(new CombatFeedbackSettings(IntegerArgumentType.getInteger(ctx,"percent"),ClientCombatFeedback.settings().impactPercent())))))
+                .then(Commands.literal("impact").then(Commands.argument("percent",IntegerArgumentType.integer(0,100))
+                        .executes(ctx->setFeedback(new CombatFeedbackSettings(ClientCombatFeedback.settings().shakePercent(),IntegerArgumentType.getInteger(ctx,"percent"))))))
                 .then(Commands.literal("quality").then(Commands.argument("preset",StringArgumentType.word())
                         .suggests((ctx,builder)->SharedSuggestionProvider.suggest(
                                 Arrays.stream(VisualQuality.values()).map(VisualQuality::id),builder))
@@ -31,6 +40,10 @@ public final class VisualQualityCommands {
                                 return feedback("Effect quality: "+next.label()+" (shared renderer only).",true);
                             } catch(IllegalArgumentException invalid) {return feedback(invalid.getMessage(),false);}
                         }))));
+    }
+    private static int setFeedback(CombatFeedbackSettings next) {
+        if (!ClientCombatFeedback.settings(next)) return feedback("Combat feedback changed for this session, but the local preference could not be saved.",false);
+        return feedback("Clash camera shake: "+next.shakePercent()+"%; impact frames: "+next.impactPercent()+"%.",true);
     }
     private static int feedback(String message,boolean success) {
         if(Minecraft.getInstance().player!=null)

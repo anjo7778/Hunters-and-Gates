@@ -55,6 +55,7 @@ public final class EvolutionPolicyServer {
     public static boolean supernaturalEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.SUPERNATURAL_COMBAT); }
     public static boolean npcPartialAuthorityEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_PARTIAL_AUTHORITY); }
     public static boolean npcSystemsEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_SYSTEMS); }
+    public static boolean npcTalentsEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_TALENTS); }
     public static boolean npcCompleteAuthorityEnabled(MinecraftServer server) {
         return npcPartialAuthorityEnabled(server) && enabled(server, EvolutionPolicy.Feature.NPC_COMPLETE_AUTHORITY);
     }
@@ -89,6 +90,7 @@ public final class EvolutionPolicyServer {
                 case SUPERNATURAL_COMBAT -> "combat"; case NPC_PARTIAL_AUTHORITY -> "partial_authority";
                 case NPC_COMPLETE_AUTHORITY -> "complete_authority";
                 case NPC_SYSTEMS -> "npc_systems";
+                case NPC_TALENTS -> "npc_talents";
             };
             root.then(Commands.literal(name).requires(EvolutionPolicyServer::owner)
                     .then(Commands.literal("enable").executes(ctx -> change(ctx.getSource(), feature, true)))
@@ -108,6 +110,7 @@ public final class EvolutionPolicyServer {
                 + ", NPC Partial Authority " + state(policy.npcPartialAuthority())
                 + ", NPC Complete Authority " + state(policy.npcPartialAuthority() && policy.npcCompleteAuthority())
                 + ", rare NPC Systems " + state(policy.npcSystems())
+                + ", NPC discipline talents " + state(policy.npcTalents())
                 + ". Use /hunterclock offline status for the separate offline policy."), false);
         return 1;
     }

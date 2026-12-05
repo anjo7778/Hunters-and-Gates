@@ -148,11 +148,23 @@ public final class NativeSocietyMonsterAdaptationGameTests {
             fixture.guard.setNoAi(true); fixture.guard.getNavigation().stop(); fixture.guard.setTarget(null);
             for (int z = -8; z <= 8; z++) for (int y = 0; y < 3; y++) fixture.block(18, y, z, Blocks.AIR.defaultBlockState());
             fixture.later(45, () -> {
-                fixture.positionForRoute(); fixture.guard.setNoAi(false);
+                // Keep the real enemy at the home center. Ordinary melee motion
+                // before goal admission may move the guard, so a fixed radius
+                // chosen for an earlier position is not a valid prerequisite.
+                fixture.positionForRoute(10, 0); fixture.guard.setNoAi(false);
                 fixture.await(() -> fixture.guard.adaptingRoute(), 140, "A safe ordinary path remains available after the obstacle control", () -> {
                     var admitted = fixture.guard.getNavigation().getPath(); fixture.assertRoute(admitted);
-                    // Both bodies remain inside radius seven. Only a future route node leaves it.
-                    fixture.guard.restrictTo(fixture.center, 7);
+                    helper.assertTrue(fixture.adaptationGoal().canContinueToUse(),
+                            "The actual learned native route is still eligible immediately before only its original home restriction changes");
+                    double bodyDistance = fixture.center.distSqr(fixture.guard.blockPosition());
+                    double enemyDistance = fixture.center.distSqr(fixture.observer.player.blockPosition());
+                    int radius = (int) Math.floor(Math.sqrt(Math.max(bodyDistance, enemyDistance))) + 1;
+                    helper.assertTrue(radius > 0 && radius < fixture.guard.getRestrictRadius(),
+                            "The smallest integer radius containing both actual actors is a genuine narrowing of the native home");
+                    fixture.guard.restrictTo(fixture.center, radius);
+                    LOGGER.info("HG_NATIVE_ADAPTATION_CHANGED_HOME body={} enemy={} home={} radius={} bodyDistanceSquared={} enemyDistanceSquared={} path={}",
+                            fixture.guard.position(), fixture.observer.player.position(), fixture.center, radius,
+                            bodyDistance, enemyDistance, fixture.routeDiagnostic(admitted));
                     helper.assertTrue(fixture.guard.isWithinRestriction(fixture.guard.blockPosition())
                                     && fixture.guard.isWithinRestriction(fixture.observer.player.blockPosition())
                                     && outsideRestriction(fixture.guard, admitted),
@@ -363,7 +375,11 @@ public final class NativeSocietyMonsterAdaptationGameTests {
         }
 
         void positionForRoute() {
-            clearContext(); placeGuard(6, 0); placeObserver(-6, 0); guard.setHome(center);
+            positionForRoute(6, -6);
+        }
+
+        void positionForRoute(int guardX, int observerX) {
+            clearContext(); placeGuard(guardX, 0); placeObserver(observerX, 0); guard.setHome(center);
             guard.setTarget(observer.player);
             h.assertTrue(guard.isAlive() && !guard.retreating() && PowerCombat.hasLoadedLineOfSight(guard, observer.player),
                     "Declared native route positions retain visible, living enemies and the original ordinary home restriction");

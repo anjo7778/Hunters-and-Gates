@@ -26,6 +26,7 @@ import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.SplittableRandom;
@@ -39,6 +40,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -282,11 +285,14 @@ public final class NativeSocietyFactionEvolutionGameTests {
             var otherWitness = f.hunter("Second actual nearby witness", 100, false);
             var criminalGuild = f.guild(leader, List.of(leader, accomplice));
             var victimGuild = f.guild(victim, List.of(victim, witness, otherWitness));
-            // This case observes moving native combat. A suspended NoGravity
-            // target stays above the floor after the attacker's real dash or
-            // flight skill restores gravity, invalidating the encounter setup.
-            var actor = f.body(leader, 2, true); var target = f.body(victim, 3.5, true);
+            // This is a close-quarters native-death fixture, not an open-field
+            // pursuit benchmark. The original wounded Hunter retreats toward
+            // its same-guild witnesses; a real low-ceiling corridor keeps that
+            // movement inside ordinary melee reach without changing either AI.
+            f.prepareMeleeCorridor();
+            var actor = f.corridorBody(leader, 2.5); var target = f.corridorBody(victim, 3.5);
             f.body(witness, 7, true); f.body(otherWitness, 9, true);
+            f.assertMeleeCorridor(actor, target);
             f.feud(leader, accomplice, victim);
             // Exercise a casualty after the Association has already observed
             // this native day. A confirmed native casualty must update the
@@ -295,8 +301,8 @@ public final class NativeSocietyFactionEvolutionGameTests {
             helper.assertTrue(f.civic.registration(victim.hunterId).status() == CivicState.LicenseStatus.ACTIVE,
                     "The original civic observer records the actual living rival before the encounter");
             f.enabled(true); f.civic.configure(f.civic.revision(), 3, f.civic.law(f.homeCountry));
-            // A vulnerable existing combatant makes the observed native death
-            // deterministic without injecting a hit, a kill, or a death event.
+            // Controlled vulnerable health bounds the casualty observation;
+            // native movement, attacks, hit rolls and damage remain authoritative.
             target.setHealth(1);
             f.damageObserver = event -> {
                 if (event.getEntity() == target && event.getSource().getEntity() == actor && event.getNewDamage() > 0)
@@ -317,6 +323,7 @@ public final class NativeSocietyFactionEvolutionGameTests {
         helper.runAfterDelay(1, () -> {
             try {
                 if (victim.status != HunterLifeStatus.DEAD || target.isAlive()) {
+                    f.assertMeleeCorridor(actor, target);
                     if (elapsed % 40 == 0) logNativeEncounter(f, killer, victim, actor, target, elapsed + 1);
                     helper.assertTrue(elapsed < 400, "The real native AI must produce the lethal hit within its bounded encounter; target="
                             + (actor.getTarget() == target) + ", hostile=" + HunterThreatRules.isHostile(actor, target)
@@ -384,7 +391,7 @@ public final class NativeSocietyFactionEvolutionGameTests {
                                            SocietyHunterProfile victimProfile, HunterEntity actor,
                                            HunterEntity target, int elapsed) {
         com.mojang.logging.LogUtils.getLogger().info(
-                "HG_NATIVE_FACTION_ENCOUNTER elapsed={} targets={}/{} opponents={} hostile={} actorAlive={} victimAlive={} actorStatus={} victimStatus={} actorHealth={} victimHealth={} actorPos={} victimPos={} actorGround={} victimGround={} actorNoGravity={} victimNoGravity={} distance={} sight={} actorReady={} victimReady={} actualDamage={} actorPresent={} victimPresent={} actorOperation={} victimOperation={} actorTick={} victimTick={} fatigue={} skill={} cells={}",
+                "HG_NATIVE_FACTION_ENCOUNTER elapsed={} targets={}/{} opponents={} hostile={} actorAlive={} victimAlive={} actorStatus={} victimStatus={} actorHealth={} victimHealth={} actorPos={} victimPos={} actorGround={} victimGround={} actorNoGravity={} victimNoGravity={} distance={} sight={} actorReady={} victimReady={} actualDamage={} actorPresent={} victimPresent={} actorOperation={} victimOperation={} actorTick={} victimTick={} fatigue={} skill={} actorIntent={} victimIntent={} actorJob={} victimJob={} victimFatigue={} corridorBlocks={} cells={}",
                 elapsed, actor.getTarget() == target, target.getTarget() == actor,
                 NativeFactionConflicts.opponents(actor, target), HunterThreatRules.isHostile(actor, target),
                 actor.isAlive(), target.isAlive(), actorProfile.status, victimProfile.status,
@@ -395,7 +402,10 @@ public final class NativeSocietyFactionEvolutionGameTests {
                 target.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY), f.observedNativeDamage,
                 actor.getUUID().equals(actorProfile.presenceEntityId), target.getUUID().equals(victimProfile.presenceEntityId),
                 actorProfile.operationalState, victimProfile.operationalState, actor.tickCount, target.tickCount,
-                actorProfile.combatFatigue, actor.getPersistentData().getString("hs_ai_last_skill"), f.civic.underground().cells());
+                actorProfile.combatFatigue, actor.getPersistentData().getString("hs_ai_last_skill"),
+                actor.getPersistentData().getString("hs_move_intent"), target.getPersistentData().getString("hs_move_intent"),
+                actorProfile.hunterClass, victimProfile.hunterClass, victimProfile.combatFatigue,
+                f.originalBlocks.size(), f.civic.underground().cells());
     }
 
     /** Select one deterministic fixture opportunity before execution, without retrying a failed native operation. */
@@ -434,6 +444,7 @@ public final class NativeSocietyFactionEvolutionGameTests {
         final EvolutionPolicyData previousPolicy;
         final boolean hadPolicy;
         final List<HunterEntity> bodies = new ArrayList<>();
+        final Map<BlockPos, BlockState> originalBlocks = new LinkedHashMap<>();
         TestHunters observer;
         Consumer<LivingDamageEvent.Post> damageObserver;
         boolean observedNativeDamage, closed;
@@ -500,11 +511,14 @@ public final class NativeSocietyFactionEvolutionGameTests {
             return body(profile, x, false);
         }
         HunterEntity body(SocietyHunterProfile profile, double x, boolean grounded) {
-            var entity = (HunterEntity) SololevelingModEntities.HUNTER.get().create(level);
-            if (entity == null) throw new AssertionError("Pinned native Hunter entity is absent");
             double px = origin.getX() + x, pz = origin.getZ() + 2;
             int y = grounded ? level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     net.minecraft.util.Mth.floor(px), net.minecraft.util.Mth.floor(pz)) : origin.getY() + 2;
+            return bodyAt(profile, px, y, pz, grounded);
+        }
+        private HunterEntity bodyAt(SocietyHunterProfile profile, double px, double y, double pz, boolean grounded) {
+            var entity = (HunterEntity) SololevelingModEntities.HUNTER.get().create(level);
+            if (entity == null) throw new AssertionError("Pinned native Hunter entity is absent");
             entity.setPos(px, y, pz);
             entity.setNoGravity(!grounded); entity.setNoAi(false); entity.setPersistenceRequired();
             if (grounded) {
@@ -521,6 +535,37 @@ public final class NativeSocietyFactionEvolutionGameTests {
             entity.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, Long.MAX_VALUE);
             if (!level.addFreshEntity(entity)) throw new AssertionError("Actual native body was not added");
             bodies.add(entity); return entity;
+        }
+        void prepareMeleeCorridor() {
+            helper.assertTrue(physical && originalBlocks.isEmpty(), "Close-quarters preparation occurs once before native combat");
+            // Two real floor blocks, one block wide, with ordinary collision
+            // walls and a two-block-high ceiling. Eye-level windows retain the
+            // external witnesses' actual line of sight. Nothing moves a body
+            // or changes this geometry once the original encounter begins.
+            for (int x = 1; x <= 4; x++) for (int z = 1; z <= 3; z++) for (int y = -1; y <= 2; y++) {
+                BlockPos pos = origin.offset(x, y, z);
+                helper.assertTrue(level.getBlockEntity(pos) == null, "Disposable corridor cannot replace an original block entity");
+                originalBlocks.put(pos, level.getBlockState(pos));
+                boolean interior = (x == 2 || x == 3) && z == 2;
+                boolean solid = y == -1 || y == 2 || y == 0 && !interior;
+                level.setBlockAndUpdate(pos, (solid ? Blocks.STONE_BRICKS : Blocks.AIR).defaultBlockState());
+            }
+        }
+        HunterEntity corridorBody(SocietyHunterProfile profile, double x) {
+            return bodyAt(profile, origin.getX() + x, origin.getY(), origin.getZ() + 2.5, true);
+        }
+        void assertMeleeCorridor(HunterEntity actor, HunterEntity target) {
+            for (HunterEntity body : List.of(actor, target)) {
+                var box = body.getBoundingBox();
+                helper.assertTrue(!body.isNoAi() && !body.isNoGravity()
+                                && box.minX >= origin.getX() + 2 - .00001 && box.maxX <= origin.getX() + 4 + .00001
+                                && box.minY >= origin.getY() - .00001 && box.maxY <= origin.getY() + 2 + .00001
+                                && box.minZ >= origin.getZ() + 2 - .00001 && box.maxZ <= origin.getZ() + 3 + .00001,
+                        "Actual native body stays inside the supported close-quarters fixture without repositioning: " + body.position());
+            }
+            double nativeReach = 1.25 + actor.getBbWidth() * .5 + target.getBbWidth() * .5;
+            helper.assertTrue(actor.distanceToSqr(target) <= nativeReach * nativeReach && actor.hasLineOfSight(target),
+                    "Physical corridor retains ordinary native melee reach and sight: distance=" + actor.distanceTo(target));
         }
         UUID feud(SocietyHunterProfile actor, SocietyHunterProfile partner, SocietyHunterProfile target) {
             UUID cell = CivicState.derived(actor.hunterId, "fixture_existing_cell", cycle);
@@ -581,6 +626,8 @@ public final class NativeSocietyFactionEvolutionGameTests {
                 com.huntersandgates.power.PowerCombat.clear(body);
                 com.huntersandgates.platform.PowerRuntime.clear(body); body.discard();
             }
+            originalBlocks.forEach((pos, state) -> level.setBlockAndUpdate(pos, state));
+            originalBlocks.clear();
             if (observer != null) observer.close();
             for (var profile : hunters) data.allHunterProfiles().remove(profile);
             var nativeGuilds = GuildSavedData.get(server.overworld());

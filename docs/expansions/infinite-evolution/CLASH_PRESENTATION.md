@@ -1,0 +1,75 @@
+# Local presentation for committed clashes
+
+The original paid projectile collision remains the only producer. Both original
+constructs first reserve their peer receipt and spend their real remaining impact.
+Only then can they publish one optional presentation event. The payload contains
+a derived event identity, dimension, collision position and bounded intensity.
+It carries no private profile, rank, mana, item or progression data and has no
+client-to-server request.
+
+The original sound, residual projectile, native damage and knockback remain
+owned by combat. The former unconditional clash flash becomes a local controlled
+perimeter impact frame. The existing ordinary critical particles remain.
+
+## Local accessibility controls
+
+Both new effects default **off**. Every client independently chooses:
+
+- `/huntervisuals shake <0–100>` for directional camera motion.
+- `/huntervisuals impact <0–100>` for brief perimeter frames.
+- `/huntervisuals feedback off` to stop both immediately.
+- `/huntervisuals` to inspect the current values alongside existing detail quality.
+
+Only explicit local changes write `config/huntersgates-combat-feedback.txt`.
+Missing, malformed, oversized and future files remain untouched and default off.
+A setting change stops pending effects even if the local preference cannot be
+saved; the command explains that the choice then applies for this session.
+
+Camera motion adds small offsets to the native camera-render event. It never
+writes player look, position, velocity, attacks or timing. The maximum summed
+offsets are 1.5 degrees yaw, 0.8 pitch and 1.2 roll; individual envelopes fade
+within eight local client ticks and no more than 500 milliseconds. Direction is
+relative to the observed collision and current camera bearing. The native Epic
+Fight and camera-clearance owners remain in place.
+
+Impact frames darken only a narrow perimeter, with opacity at most 32/255. They
+last at most two rendered frames or 150 milliseconds, whichever ends first, and
+can start at most once per twenty local client ticks and per one elapsed second.
+Both intervals must pass, including during client tick catch-up. This does not freeze the
+render loop, pause combat, introduce full-screen flashes, or change the calendar.
+
+## Bounded lifetime and visibility
+
+The server sends only within 32 blocks and actual unobstructed line of sight,
+through a negotiated optional channel. Each level admits at most eight feedback
+events per native tick, inspects at most 64 viewers per event, and performs at
+most 32 line-of-sight rays for at most 32 recipients. A ray is considered only
+after the native voxel traversal confirms every crossed block's chunk is loaded,
+with a further cap of 64 visited positions. These cosmetic
+limits do not reject or re-resolve the actual paid clash.
+
+The receiver independently checks its current dimension, camera, distance and
+line of sight. It retains at most four camera envelopes and 64 recent event IDs;
+replaying the same event cannot extend an effect. New camera impulses have a
+four-tick admission interval. Pause, menus, death, sleep, spectator mode, a
+non-player camera, disconnect and world/session replacement cancel effects.
+Preferences remain local across reconnects; no effect queue is serialized.
+
+## Qualification
+
+Focused numeric, persistence, accessibility and crowded-event tests accompany
+the feature. The existing actual two-Hunter clash fixture also inspects both
+native outbound transports, rejects presentation for all denied clash cases,
+and requires no duplicate event from the residual damaging projectile.
+
+The integrated source passed all twelve focused presentation unit cases, the
+actual paid opposing-projectile/domain native case, and client-source
+compilation. Both original native transports received the same single committed
+clash event; the denied scenarios received none, and the residual projectile's
+later native hit did not replay the event. The original payment, damage, domain,
+interruption and custody assertions remained in place.
+
+Actual rendered client capture and measured frame cost are still pending. A
+native outbound payload is not proof of a rendered camera or perimeter effect.
+These results do not establish completed AV-01 acceptance, cinematic time
+effects, or supernatural sky/weather changes.

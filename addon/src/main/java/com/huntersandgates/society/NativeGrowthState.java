@@ -46,6 +46,13 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         if (evolution != null && evolution.medicalSupport() != null
                 && !hunterId.equals(evolution.medicalSupport().hunter()))
             throw new IllegalArgumentException("Medical support belongs to another native Hunter");
+        if (evolution != null && evolution.talents() != null) {
+            if (!hunterId.equals(evolution.talents().hunter()))
+                throw new IllegalArgumentException("Discipline talents belong to another native Hunter");
+            var lesson = evolution.talents().lastLesson();
+            if (lesson != null && lesson.trainingSessions() > trainingSessions)
+                throw new IllegalArgumentException("Talent lesson exceeds the original native training checkpoint");
+        }
         // Reuse the ledger's saved-profile/curve invariant without creating a
         // second ledger or copying any native XP, ownership or identity state.
         new NpcGrowthLedger.Entry(hunterId, growth, curve, sequence);
@@ -229,6 +236,12 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
      */
     public NativeGrowthState awardEvolution(long rawAmount, long sessions, long observedRaids,
                                             long observedWins, boolean mayGrow) {
+        return awardEvolution(rawAmount, sessions, observedRaids, observedWins, mayGrow, null, false);
+    }
+
+    NativeGrowthState awardEvolution(long rawAmount, long sessions, long observedRaids,
+                                    long observedWins, boolean mayGrow,
+                                    NativePaidLessonReceipt lesson, boolean useTalents) {
         if (evolution == null) throw new IllegalStateException("Evolution not migrated");
         if (rawAmount < 0) throw new IllegalArgumentException("Negative native XP award");
         validateCounters(sessions, observedRaids, observedWins);
@@ -236,19 +249,42 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         long newRaids = observedRaids - raids;
         if (observedWins - wins > newRaids) throw new IllegalArgumentException("Invalid new raid wins");
         if (sessions == trainingSessions && newRaids == 0) return this;
-        var nextEvolution = mayGrow && rawAmount > 0 ? evolution.award(rawAmount) : evolution;
+        if (lesson != null && (!hunterId.equals(lesson.hunter()) || lesson.rawXp() != rawAmount
+                || lesson.trainingSessions() != sessions)) throw new IllegalArgumentException("Mismatched native lesson source");
+        boolean exactLesson = exactLesson(lesson, sessions, observedRaids, observedWins);
+        var nextEvolution = !mayGrow || rawAmount == 0 ? evolution : exactLesson
+                ? evolution.awardLesson(rawAmount, lesson, useTalents) : evolution.award(rawAmount);
         long consumed = saturatedAdd(sessions - trainingSessions, newRaids);
         return new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower, basePowerCeiling,
                 nativeMasteryPotential, sessions, observedRaids, observedWins, lastEvaluationCycle,
                 saturatedAdd(sequence, consumed), nextEvolution);
     }
 
+    boolean exactLesson(NativePaidLessonReceipt lesson, long sessions, long observedRaids, long observedWins) {
+        return lesson != null && trainingSessions < Long.MAX_VALUE && sessions == trainingSessions + 1
+                && lesson.trainingSessions() == sessions && lesson.hunter().equals(hunterId)
+                && observedRaids == raids && observedWins == wins;
+    }
+
+    /** Completion can improve only after the actual original tuition, award and fatigue transaction. */
+    NativeGrowthState completedLesson(NativePaidLessonReceipt receipt, boolean mayImprove) {
+        if (!hunterId.equals(receipt.hunter())) throw new IllegalArgumentException("Foreign native lesson completion");
+        if (evolution == null || receipt.trainingSessions() != trainingSessions) return this;
+        var next = evolution.completedLesson(receipt, mayImprove);
+        return next == evolution ? this : new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower,
+                basePowerCeiling, nativeMasteryPotential, trainingSessions, raids, wins, lastEvaluationCycle, sequence, next);
+    }
+
     /** The runtime adapter requires an actual committed treatment; this value never scans old work totals. */
     public NativeGrowthState medicalSupport(NativeMedicalSupportReceipt receipt, boolean mayGrow) {
+        return medicalSupport(receipt, mayGrow, false);
+    }
+
+    NativeGrowthState medicalSupport(NativeMedicalSupportReceipt receipt, boolean mayGrow, boolean useTalents) {
         Objects.requireNonNull(receipt);
         if (!hunterId.equals(receipt.hunter())) throw new IllegalArgumentException("Foreign medical support receipt");
         if (evolution == null) return this;
-        var next = evolution.medicalSupport(receipt, mayGrow);
+        var next = evolution.medicalSupport(receipt, mayGrow, useTalents);
         if (next == evolution) return this;
         return new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower, basePowerCeiling,
                 nativeMasteryPotential, trainingSessions, raids, wins, lastEvaluationCycle, sequence, next);

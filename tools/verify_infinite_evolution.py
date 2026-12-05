@@ -62,6 +62,10 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "prospectiveClinicalQuestPaysCanonicalXpAndSurvivesNativeReloadOnce",
     "disabledAndUnadoptedObjectivesUseTheirOriginalOwnersWithoutBanking",
     "acquiredSystemStoresAndUsesFundedOriginalLotsWithSafeDisableAndEstateRelease",
+    "originalPaidLessonsImproveOnlySubsequentLearningAndSurviveNativeDiskReplacement",
+    "originalFundsFatigueCompatibilityAndUnknownRawGrowthStillControlTalentAdmission",
+    "changingOnlyAnAbsentPlayersNativeLevelCannotChangeTheSameActualPaidLesson",
+    "actualUsefulNativeTreatmentsImproveHealingProspectivelyWithoutDuplicateXpOrPresenceRerolls",
 ))
 REQUIRED_UNIT = frozenset((
     "EvolutionPolicyTest", "EvolutionProgressTest", "NativeEvolutionStateTest",
@@ -87,6 +91,8 @@ REQUIRED_UNIT = frozenset((
     "MonsterAdaptationTest",
     "NpcSystemPolicyTest", "NativeNpcSystemStateTest", "NativeNpcSystemCodecTest",
     "NpcSystemInventoryRulesTest",
+    "NpcTalentsPolicyTest", "NativeDisciplineTalentsTest", "NativeDisciplineCodecTest",
+    "CombatFeedbackTimelineTest", "CombatFeedbackSettingsTest",
 ))
 
 

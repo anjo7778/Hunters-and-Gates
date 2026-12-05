@@ -443,7 +443,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
             clashed.add(other.getUUID());other.clashed.add(getUUID());
             damage=spent.firstRemaining();other.damage=spent.secondRemaining();resolved++;
             Vec3 point=start.lerp(end,contact.time()).lerp(contact.start().lerp(contact.end(),contact.time()),.5);
-            level.sendParticles(ParticleTypes.FLASH,point.x,point.y,point.z,1,0,0,0,0);
+            com.huntersandgates.appearance.CombatFeedbackNetwork.committed(level,getUUID(),other.getUUID(),point,spent.shockImpulse());
             level.sendParticles(ParticleTypes.CRIT,point.x,point.y,point.z,10,.3,.3,.3,.08);
             level.playSound(null,point.x,point.y,point.z,SoundEvents.GENERIC_EXPLODE,SoundSource.PLAYERS,.4f,1.6f);
             clashImpulse(level,actor,opponent,point,spent.shockImpulse(),other);

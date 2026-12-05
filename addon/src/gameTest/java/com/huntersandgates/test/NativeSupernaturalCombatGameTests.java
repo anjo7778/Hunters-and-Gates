@@ -152,6 +152,9 @@ public final class NativeSupernaturalCombatGameTests {
             try{
                 scope=new PolicyScope(h,true);first=TestHunters.opposing(h);second=TestHunters.opposing(h);
                 first.observeNativePresences();second.observeNativePresences();
+                h.assertTrue(first.player.connection.hasChannel(com.huntersandgates.appearance.CombatFeedbackNetwork.Impact.TYPE.id())
+                        &&second.player.connection.hasChannel(com.huntersandgates.appearance.CombatFeedbackNetwork.Impact.TYPE.id()),
+                        "Both real native connections negotiated the optional committed-clash presentation payload");
                 configure(h,first,"fire",PowerMastery.BEGINNER,6);configure(h,second,"ice",PowerMastery.BEGINNER,14);
                 first.acknowledgeNativeTeleports();second.acknowledgeNativeTeleports();
                 h.runAfterDelay(65,()->{try{
@@ -173,6 +176,7 @@ public final class NativeSupernaturalCombatGameTests {
             if(scenario==5)earlierVictim=hostile(h,first.player,8,8,1000);
             double firstMana=HunterMana.current(first.player),secondMana=HunterMana.current(second.player);
             int beforeA=firstReceipts.size(),beforeB=secondReceipts.size();
+            first.drainOutboundPackets();second.drainOutboundPackets();
             cast(first,"fire_1");
             if(scenario==2)h.assertTrue(PowerEngine.execute(second.player,ability("ice_1")),"The trusted uncommitted helper creates its ordinary existing projectile for the denial case");
             else cast(second,"ice_1");
@@ -181,20 +185,34 @@ public final class NativeSupernaturalCombatGameTests {
             h.assertTrue(scenario==2?secondReceipts.size()==beforeB&&HunterMana.current(second.player)==secondMana
                     :secondReceipts.size()==beforeB+1&&secondMana-HunterMana.current(second.player)==secondReceipts.getLast().paidAmount(),"Second source's real payment or its absence is independently observed");
             h.runAfterDelay(5,()->{try{
+                var feedbackA=feedback(first);var feedbackB=feedback(second);
                 if(scenario==0){
                     h.assertTrue(a.clashCount()==1&&b.clashCount()==1&&b.isRemoved()&&a.remainingImpact()==originalA-originalB
                             &&b.remainingImpact()==0,"Opposing paid native trajectories consume equal finite impact and leave only the stronger residue");
+                    h.assertTrue(feedbackA.size()==1&&feedbackB.size()==1&&feedbackA.getFirst().equals(feedbackB.getFirst())
+                            &&feedbackA.getFirst().dimension().equals(h.getLevel().dimension().location())
+                            &&new net.minecraft.world.phys.Vec3(feedbackA.getFirst().x(),feedbackA.getFirst().y(),feedbackA.getFirst().z()).distanceTo(first.player.position())<16,
+                            "One actual committed clash sends the same bounded local event through both original native transports");
                     float health=second.player.getHealth();
                     h.runAfterDelay(4,()->{try{
-                        h.assertTrue(a.isRemoved()&&second.player.getHealth()<health,"The real residual projectile continues into the original native damaging hit");nextScenario();
+                        h.assertTrue(a.isRemoved()&&second.player.getHealth()<health,"The real residual projectile continues into the original native damaging hit");
+                        h.assertTrue(feedback(first).isEmpty()&&feedback(second).isEmpty(),"The original residual hit cannot replay the already committed clash presentation");nextScenario();
                     }catch(RuntimeException|Error error){close();throw error;}});
                 }else{
                     h.assertTrue(a.clashCount()==0&&b.clashCount()==0,"Disabled, unpaid, parallel, allied and earlier-victim trajectories cannot fabricate a clash: "+scenario);
+                    h.assertTrue(feedbackA.isEmpty()&&feedbackB.isEmpty(),"Denied native clashes emit no invented client impact: "+scenario);
                     if(scenario==5)h.assertTrue(a.isRemoved()&&earlierVictim.getHealth()<earlierVictim.getMaxHealth(),"An actual closer native victim is hit before any later possible projectile contact");
                     else h.assertTrue(a.remainingImpact()==originalA&&b.remainingImpact()==originalB,"Denied contact preserves each original impact budget");
                     nextScenario();
                 }
             }catch(RuntimeException|Error error){close();throw error;}});
+        }
+        java.util.List<com.huntersandgates.appearance.CombatFeedbackNetwork.Impact> feedback(TestHunters actor){
+            return actor.drainOutboundPackets().stream().filter(net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket.class::isInstance)
+                    .map(net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket.class::cast)
+                    .map(net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket::payload)
+                    .filter(com.huntersandgates.appearance.CombatFeedbackNetwork.Impact.class::isInstance)
+                    .map(com.huntersandgates.appearance.CombatFeedbackNetwork.Impact.class::cast).toList();
         }
         void nextScenario(){scenario++;if(scenario<6)beginScenario();else domains();}
         void reset(){

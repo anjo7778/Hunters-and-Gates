@@ -39,3 +39,6 @@ requiredMods=["hunter_society"]
 [[mixins]]
 config="huntersgates.game_test.original_lair_retention.mixins.json"
 requiredMods=["hunter_society", "slrdungeons"]
+
+[[mixins]]
+config="huntersgates.game_test.async_readiness.mixins.json"

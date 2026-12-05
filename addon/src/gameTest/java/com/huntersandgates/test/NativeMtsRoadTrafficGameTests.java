@@ -106,7 +106,8 @@ public final class NativeMtsRoadTrafficGameTests {
         BuilderEntityExisting current;
         Vec3 previous;
         double travelled, maximumLegProgress, startingFuel, previousFuel;
-        long wallet, revenue;
+        double wallet;
+        long revenue;
         int ticks, leg, legStarted, samples;
         boolean acquired, finished;
         String failure = "";
@@ -185,7 +186,8 @@ public final class NativeMtsRoadTrafficGameTests {
             fixture.rider.player.setItemInHand(InteractionHand.OFF_HAND, original);
             var quote = NativeVehicleAcquisition.fleetQuote(fixture.rider.player, fixture.stops.getFirst().id());
             helper.assertTrue(quote != null, "One actual original bus has a funded qualified public-terminal quote");
-            long publicBefore = fixture.city.state.publicBalance(0), sellerBefore = fixture.rider.state().golds;
+            long publicBefore = fixture.city.state.publicBalance(0);
+            double sellerBefore = fixture.rider.state().golds;
             var bought = NativeVehicleAcquisition.supplyFleet(fixture.rider.player, fixture.stops.getFirst().id(), quote);
             helper.assertTrue(bought.ok() && original.isEmpty() && state.vehicles().size() == 1,
                     "Public procurement consumes exactly one supplied original: " + bought.message());

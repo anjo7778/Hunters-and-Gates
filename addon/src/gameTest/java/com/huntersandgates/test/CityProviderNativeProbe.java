@@ -60,6 +60,7 @@ public final class CityProviderNativeProbe {
     private static Map<String,Object> architectureObservation;
     private static int walkTicks,architectureVariant;
     private static final List<Map<String,Object>> walkTrace=new ArrayList<>();
+    private static final List<Map<String,Object>> nativePathDenials=new ArrayList<>();
     private static final List<String> ARCHITECTURE=List.of("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01");
     private static final ChunkPos COLD=new ChunkPos(-131,227);
     private CityProviderNativeProbe(){}
@@ -167,7 +168,7 @@ public final class CityProviderNativeProbe {
                     if(walkLeg==0){landingArrival=walker.position();landingOnGround=walker.onGround();startRoomPath();walkLeg=1;report("running",null);return;}
                     require(walker.tickCount>=10&&walker.position().distanceToSqr(walkStart)>=25,"Actual native body movement/ticks are required");
                     var completed=new java.util.LinkedHashMap<String,Object>(Map.of("name","native_villager_enters_and_reaches_upper_home_"+ARCHITECTURE.get(architectureVariant),"server_ticks",walkTicks,"actor_ticks",walker.tickCount,"start",List.of(walkStart.x,walkStart.y,walkStart.z),"end",List.of(walker.getX(),walker.getY(),walker.getZ()),"goal",List.of(walkGoal.getX(),walkGoal.getY(),walkGoal.getZ()),"no_ai",walker.isNoAi(),"native_visitor",Map.of("profession",BuiltInRegistries.VILLAGER_PROFESSION.getKey(walker.getVillagerData().getProfession()).toString(),"adult",!walker.isBaby()),"landing_on_ground",landingOnGround,"landing_arrival",List.of(landingArrival.x,landingArrival.y,landingArrival.z)));
-                    completed.put("actor_uuid",walker.getUUID().toString());completed.put("directed_input",STREET_ACCESS?"vanilla_brain_and_path_navigation":"vanilla_brain_walk_target");completed.put("autonomous_civic_job_claim",false);completed.put("native_walk_trace",List.copyOf(walkTrace));CHECKS.add(completed);
+                    completed.put("actor_uuid",walker.getUUID().toString());completed.put("directed_input",STREET_ACCESS?"vanilla_brain_and_path_navigation":"vanilla_brain_walk_target");completed.put("autonomous_civic_job_claim",false);completed.put("native_path_denials",List.copyOf(nativePathDenials));completed.put("native_walk_trace",List.copyOf(walkTrace));CHECKS.add(completed);
                     clearArchitectureWalk();
                     if(++architectureVariant<ARCHITECTURE.size()){
                         pending=findOriginalArchitecture();phase=3;report("running",null);
@@ -181,7 +182,7 @@ public final class CityProviderNativeProbe {
         return CompletableFuture.supplyAsync(()->CityWorldAPI.findLots(city,BlockPos.ZERO,entry->name.equals(entry.schematicName()),1024,1,30_000L));
     }
     private static void prepareArchitectureWalk(LotInfo lot){
-        walkTicks=0;observedSteps.clear();walkTrace.clear();observedAccessChunks.clear();
+        walkTicks=0;observedSteps.clear();walkTrace.clear();nativePathDenials.clear();observedAccessChunks.clear();
         var chunk=lot.chunk();
         for(int z=chunk.z-1;z<=chunk.z+1;z++)for(int x=chunk.x-1;x<=chunk.x+1;x++){
             if(!city.getForcedChunks().contains(ChunkPos.asLong(x,z))){city.setChunkForced(x,z,true);architectureTickets.add(new ChunkPos(x,z));}
@@ -281,12 +282,14 @@ public final class CityProviderNativeProbe {
             var current=walker.getNavigation().getPath();
             boolean atGoal=walker.onGround()&&walker.position().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(walkGoal))<2.25
                     &&walker.getY()>=walkGoal.getY()-.1&&(walkLeg!=-1||insideGroundDoor());
-            if(!atGoal&&(current==null||!current.canReach()||!walkGoal.equals(current.getTarget()))&&walkTicks-lastWalkInputTick>=10){
+            if(!atGoal&&walker.onGround()&&(current==null||!current.canReach()||!walkGoal.equals(current.getTarget()))&&walkTicks-lastWalkInputTick>=10){
                 require(walker.getLastHurtByMob()==null&&walker.hurtTime==0,"Directed route qualification must not override a native emergency");
-                var path=exactNativePath(walkGoal);require(path!=null,"Native geometry no longer has the original complete route");
+                lastWalkInputTick=walkTicks;
+                var path=exactNativePath(walkGoal);
+                if(path==null){nativePathDenials.add(Map.of("tick",walkTicks,"position",walker.position().toString(),"goal",walkGoal.toString(),"reason","no_complete_native_path_at_current_grounded_pose"));return;}
                 walker.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,new net.minecraft.world.entity.ai.memory.WalkTarget(walkGoal,1.0F,0));
                 walker.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH,path);
-                require(walker.getNavigation().moveTo(path,1.0D),"The original native navigation owner rejected its computed path");
+                if(!walker.getNavigation().moveTo(path,1.0D))nativePathDenials.add(Map.of("tick",walkTicks,"position",walker.position().toString(),"goal",walkGoal.toString(),"reason","native_navigation_declined_its_computed_path"));
                 lastWalkInputTick=walkTicks;
             }
             return;

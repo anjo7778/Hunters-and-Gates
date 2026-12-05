@@ -253,9 +253,6 @@ public final class CityProviderNativeProbe {
                 streetDoor=door;
             }
             architectureObserver=TestHunters.observerInLevel(city,start);
-            // Complete the genuine teleport packet emitted by the existing mock
-            // login owner; do not duplicate connection ticks or force actor flags.
-            architectureObserver.acknowledgeNativeTeleports();
             walker.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(start));
             walker.finalizeSpawn(city,city.getCurrentDifficultyAt(start),net.minecraft.world.entity.MobSpawnType.COMMAND,null);walker.setPersistenceRequired();
             // A directed visitor has no job assignment. Use vanilla's nonworking

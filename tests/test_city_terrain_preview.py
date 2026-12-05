@@ -62,7 +62,7 @@ class TerrainPreviewContractTest(unittest.TestCase):
         data = self.evidence()
         data["civilization_mode"] = "native_construction_2"
         data["checks"][0].update(codec="cityworld:hg_civilization", provider_version="7.3.1+hg.civilization.2/adapter-2")
-        data["checks"][1].update(outside_city_and_infrastructure=True,chunk=[0,0],natural_columns=16)
+        data["checks"][1].update(outside_city_and_infrastructure=True,chunk=[0,0],natural_columns=16,native_cover_samples=[10,10,10,10])
         for sample in data["checks"][1]["samples"]:sample["natural_support"]=True
         data["checks"].extend([
             {"step":"observed native skyline camera clearance","all_roof_columns_full":True,"roof_columns":25,
@@ -110,6 +110,11 @@ class TerrainPreviewContractTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'soil'):verifier.verify_terrain(data)
         data=self.construction();data['checks'][1]['samples'][0]['natural_support']=False
         with self.assertRaisesRegex(ValueError,'soil'):verifier.verify_terrain(data)
+
+    def test_native_land_cover_must_be_original_natural_metadata(self):
+        for cover in [[50,50,50,50],[0,0,0,0],[10,50,50,10],[True,10,10,10],[]]:
+            data=self.construction();data['checks'][1]['native_cover_samples']=cover
+            with self.assertRaisesRegex(ValueError,'land-cover'):verifier.verify_terrain(data)
 
     def test_preview_profile_cannot_silently_fall_back(self):
         for mode, terrain in (("unknown", "tellus"), ("native_construction_2", "vanilla")):

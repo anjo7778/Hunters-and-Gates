@@ -376,19 +376,31 @@ public final class CityProviderPreview {
             var rail=com.huntersandgates.transport.service.RailInfrastructureServer.planFor(level).orElseThrow();
             return !roads.reservesChunk(chunk.x,chunk.z)&&!facilities.reservesChunk(chunk.x,chunk.z)&&!rail.reservesChunk(chunk.x,chunk.z);
         }
+        private static com.yucareux.tellus.worldgen.EarthChunkGenerator terrain(ServerLevel level){
+            var city=(me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator)level.getChunkSource().getGenerator();
+            return (com.yucareux.tellus.worldgen.EarthChunkGenerator)city.terrainDelegate().orElseThrow();
+        }
+        private static List<Integer> coverSamples(ServerLevel level,net.minecraft.world.level.ChunkPos chunk){
+            var terrain=terrain(level);var values=new ArrayList<Integer>();
+            for(int[] offset:new int[][]{{8,8},{3,3},{12,3},{3,12}})
+                values.add(terrain.sampleVisualCoverClass(chunk.getMinBlockX()+offset[0],chunk.getMinBlockZ()+offset[1]));
+            return List.copyOf(values);
+        }
+        private static boolean soilCover(int cover){
+            // Native0.8.4 WorldCover codes: tree/shrub/grass/crop/moss. This is
+            // a narrow preview preference, never a substitute terrain classifier.
+            return cover==10||cover==20||cover==30||cover==40||cover==100;
+        }
         private static java.util.function.Predicate<LotInfo> ruralPredicate(ServerLevel level){
-            // Capture original immutable query inputs on the server thread, then sample off-thread.
-            // This is a preview selection only, never construction or service admission.
-            var raw=CityGenerationProviders.forWorld(level).orElseThrow().planning(level).orElseThrow().captureRawColumns(level).orElseThrow();
-            int min=level.getMinBuildHeight(),max=level.getMaxBuildHeight();
+            // Capture the actual original generator on the server thread; use
+            // its public cover query rather than its synthetic stone/water base column.
+            var terrain=terrain(level);
             return lot->{
                 if(!wilderness(level,lot.chunk()))return false;
                 int natural=0;var chunk=lot.chunk();
                 for(int[] offset:new int[][]{{8,8},{3,3},{12,3},{3,12}}){
-                    var column=raw.column(chunk.getMinBlockX()+offset[0],chunk.getMinBlockZ()+offset[1]);
-                    boolean soil=false;
-                    for(int y=max-1;y>=min;y--){var state=column.getBlock(y);if(state.isAir())continue;soil=naturalSoil(state)&&state.getFluidState().isEmpty();break;}
-                    if(soil)natural++;else if(offset[0]==8&&offset[1]==8)return false;
+                    int cover=terrain.sampleVisualCoverClass(chunk.getMinBlockX()+offset[0],chunk.getMinBlockZ()+offset[1]);
+                    if(soilCover(cover))natural++;else if(offset[0]==8&&offset[1]==8)return false;
                 }
                 return natural>=3;
             };
@@ -464,7 +476,7 @@ public final class CityProviderPreview {
             if(supported<8||civilization&&natural<8)continue;
             int x=chunk.getMinBlockX()+8,z=chunk.getMinBlockZ()+8;
             int y=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
-            checks.add(Map.of("step","observed native geographic ground","chunk",List.of(chunk.x,chunk.z),"supported_columns",supported,"natural_columns",natural,"samples",samples,"outside_city_and_infrastructure",civilization));
+            checks.add(Map.of("step","observed native geographic ground","chunk",List.of(chunk.x,chunk.z),"supported_columns",supported,"natural_columns",natural,"samples",samples,"outside_city_and_infrastructure",civilization,"native_cover_samples",civilization?ConstructionSpaceDiagnostics.coverSamples(level,chunk):List.of()));
             setView(new Vec3(x+.5,Math.min(y+35,level.getMaxBuildHeight()-8),z+.5),new Vec3(x+48.5,y+8,z+48.5));
             ruralPositionReady=true;return;
         }

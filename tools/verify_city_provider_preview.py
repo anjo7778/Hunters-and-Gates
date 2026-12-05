@@ -66,6 +66,10 @@ def verify_terrain(result):
                 or any(type(sample.get('natural_support')) is not bool or sample['natural_support'] and not sample['dry_support'] for sample in rural['samples'])
                 or sum(sample['natural_support'] for sample in rural['samples'])!=natural):
             raise ValueError('Native countryside lacks actual dry natural-soil coverage')
+        cover=rural.get('native_cover_samples')
+        if (not isinstance(cover,list) or len(cover)!=4 or any(type(v) is not int or not 0<=v<=100 for v in cover)
+                or cover[0] not in (10,20,30,40,100) or sum(v in (10,20,30,40,100) for v in cover)<3):
+            raise ValueError('Native countryside lacks its actual original public land-cover observations')
 
 
 def verify_creation(result):

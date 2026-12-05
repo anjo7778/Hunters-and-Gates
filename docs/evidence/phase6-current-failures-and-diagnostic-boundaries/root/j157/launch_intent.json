@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "one_shot_current_PR_journey_original_reader_launch_intent",
+  "at": "2026-12-05 11:02:28 UTC",
+  "branch": "diagnostic/phase6-combined157af-journey-originals-20261205",
+  "candidate": "e0fc0856029c9d52ed297ef1cfaca9f423f85ce4",
+  "tree": "b43620fd575aa19d8d580af685d2dcd048271193",
+  "sole_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "contract": {
+    "size_bytes": 6795,
+    "sha256": "a9ab9c7ff3bfdce2e2abf1ae2fd20f0ef0c4d77ef327160fbc7960eb220572d9",
+    "git_blob": "d89312eb38826dbaa682c908b62ee011fbbdad99"
+  },
+  "fresh_metadata": {
+    "size_bytes": 29214,
+    "sha256": "29d60f0338f198faa3d61e387301de26c6a5f1dae450f569f45fd3e5d0c85dce",
+    "git_blob": "6ead0815862e76f5c7788749c0cf411532b07dcd"
+  },
+  "artifact": 15927887128,
+  "requests_before": 0,
+  "maximum_original_requests": 1,
+  "retry_allowed": false,
+  "required_order": "durable original ZIP consumption; fresh branch absence; atomic creation; exact ref readback; terminal helper; separate original helper-log consumption",
+  "native_acceptance": false
+}

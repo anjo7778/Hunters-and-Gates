@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "kind": "entity_promotion_passive_design_static_source_proof",
+  "checks_passed": 91,
+  "checks": [
+    {
+      "name": "complete saved input literal",
+      "pass": true
+    },
+    {
+      "name": "complete saved input historical_map",
+      "pass": true
+    },
+    {
+      "name": "complete saved input contemporary_map",
+      "pass": true
+    },
+    {
+      "name": "complete saved input project_binding",
+      "pass": true
+    },
+    {
+      "name": "complete saved input ChunkMap",
+      "pass": true
+    },
+    {
+      "name": "complete saved input ChunkHolder",
+      "pass": true
+    },
+    {
+      "name": "complete saved input GenerationChunkHolder",
+      "pass": true
+    },
+    {
+      "name": "complete saved input GameTestInfo",
+      "pass": true
+    },
+    {
+      "name": "complete saved input Util",
+      "pass": true
+    },
+    {
+      "name": "complete saved input ExistingAsync",
+      "pass": true
+    },
+    {
+      "name": "complete saved input Roadside",
+      "pass": true
+    },
+    {
+      "name": "complete saved input Residence",
+      "pass": true
+    },
+    {
+      "name": "complete saved input Build",
+      "pass": true
+    },
+    {
+      "name": "complete saved input ExistingReadiness",
+      "pass": true
+    },
+    {
+      "name": "design only and actual source role",
+      "pass": true
+    },
+    {
+      "name": "complete declared body ChunkMap",
+      "pass": true
+    },
+    {
+      "name": "historical member pin ChunkMap",
+      "pass": true
+    },
+    {
+      "name": "complete declared body ChunkHolder",
+      "pass": true
+    },
+    {
+      "name": "historical member pin ChunkHolder",
+      "pass": true
+    },
+    {
+      "name": "complete declared body GenerationChunkHolder",
+      "pass": true
+    },
+    {
+      "name": "historical member pin GenerationChunkHolder",
+      "pass": true
+    },
+    {
+      "name": "complete declared body GameTestInfo",
+      "pass": true
+    },
+    {
+      "name": "historical member pin GameTestInfo",
+      "pass": true
+    },
+    {
+      "name": "complete declared body Util",
+      "pass": true
+    },
+    {
+      "name": "contemporary member pin Util",
+      "pass": true
+    },
+    {
+      "name": "complete declared body ExistingAsync",
+      "pass": true
+    },
+    {
+      "name": "complete declared body Roadside",
+      "pass": true
+    },
+    {
+      "name": "current project pin Roadside",
+      "pass": true
+    },
+    {
+      "name": "complete declared body Residence",
+      "pass": true
+    },
+    {
+      "name": "current project pin Residence",
+      "pass": true
+    },
+    {
+      "name": "complete declared body Build",
+      "pass": true
+    },
+    {
+      "name": "current project pin Build",
+      "pass": true
+    },
+    {
+      "name": "complete declared body ExistingReadiness",
+      "pass": true
+    },
+    {
+      "name": "current project pin ExistingReadiness",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection ChunkMap:115",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity ChunkMap:115",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection ChunkMap:293",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity ChunkMap:293",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection ChunkMap:364",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity ChunkMap:364",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection ChunkHolder:32",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity ChunkHolder:32",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection ChunkHolder:245",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity ChunkHolder:245",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection GenerationChunkHolder:24",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity GenerationChunkHolder:24",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection GenerationChunkHolder:276",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity GenerationChunkHolder:276",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection GameTestInfo:226",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity GameTestInfo:226",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection Util:465",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity Util:465",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection ExistingAsync:185",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity ExistingAsync:185",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection Roadside:44",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity Roadside:44",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection Roadside:153",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity Roadside:153",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection Roadside:236",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity Roadside:236",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection Residence:577",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity Residence:577",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection Residence:618",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity Residence:618",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection Build:237",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity Build:237",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection ExistingReadiness:94",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity ExistingReadiness:94",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection ExistingReadiness:150",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity ExistingReadiness:150",
+      "pass": true
+    },
+    {
+      "name": "complete indexed selection ExistingReadiness:229",
+      "pass": true
+    },
+    {
+      "name": "UTF8 offset and source identity ExistingReadiness:229",
+      "pass": true
+    },
+    {
+      "name": "exact range source and early absence branch",
+      "pass": true
+    },
+    {
+      "name": "range two mapper source sites",
+      "pass": true
+    },
+    {
+      "name": "updateFutures exactly two entity future writes",
+      "pass": true
+    },
+    {
+      "name": "exact field and existing delivery-stage source",
+      "pass": true
+    },
+    {
+      "name": "original confirmation thenRunAsync source site count",
+      "pass": true
+    },
+    {
+      "name": "held final position metadata needs no holder lookup",
+      "pass": true
+    },
+    {
+      "name": "original sequence shape and original internal joins unchanged",
+      "pass": true
+    },
+    {
+      "name": "existing no-get future state pattern",
+      "pass": true
+    },
+    {
+      "name": "exact existing original reference passthrough sites",
+      "pass": true
+    },
+    {
+      "name": "exact cleanup fallback native body",
+      "pass": true
+    },
+    {
+      "name": "original roadside actors and readiness budget source preserved as baseline",
+      "pass": true
+    },
+    {
+      "name": "original residence key/force/guard budget source",
+      "pass": true
+    },
+    {
+      "name": "exact GameTest process property forwarding site",
+      "pass": true
+    },
+    {
+      "name": "new opt-in absent from unchanged base",
+      "pass": true
+    },
+    {
+      "name": "both flags remain root-composed and default off",
+      "pass": true
+    },
+    {
+      "name": "bounded exact current chains",
+      "pass": true
+    },
+    {
+      "name": "bounded output no retained completed histories",
+      "pass": true
+    },
+    {
+      "name": "no new future work/lookup",
+      "pass": true
+    },
+    {
+      "name": "honest future and source limits",
+      "pass": true
+    }
+  ],
+  "source_bodies": 10,
+  "exact_source_selections": 19,
+  "proposed_hook_groups": 10,
+  "implementation_written": false,
+  "source_approval_pending": true,
+  "native_or_original_requests": 0,
+  "scope": "Pure saved-body/hash/literal/API-design checks. No source patch, JVM, original/ZIP, parser factory, ref, launch or acceptance."
+}

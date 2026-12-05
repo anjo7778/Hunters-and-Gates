@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 15929339095,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyOTMzOTA5NQ==",
+      "name": "huntersgates-core-absence-return-diagnostic-0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+      "size_in_bytes": 492909,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15929339095",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15929339095/zip",
+      "expired": false,
+      "digest": "sha256:d3a553b7841a07918f4dd6cdd217176e76beef042ef327218d7bf1e6a97cf587",
+      "created_at": "2026-12-05T11:05:07Z",
+      "updated_at": "2026-12-05T11:05:07Z",
+      "expires_at": "2026-12-12T11:05:06Z",
+      "workflow_run": {
+        "id": 47511856391,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/phase6-combined157af-tournament-return-observation-20261205",
+        "head_sha": "0cc1c41f7aa546daf2376edcbe628e600a788ae8"
+      }
+    }
+  ]
+}

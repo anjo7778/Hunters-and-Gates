@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "kind": "arsenal_lifecycle_passive_diagnostic_pending_contract",
+  "ready": false,
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "source_manifest": {
+    "size_bytes": 7302,
+    "sha256": "5cc6403c4774307743eb5a304d35bd3895f06d8cb471f4bcb018216bd209d740",
+    "git_blob": "b27860cf508fcf378c5795d5f4e398646552d747"
+  },
+  "source_map": {
+    "size_bytes": 4296,
+    "sha256": "f313ba5afaaccf93f16a552b0490eabaca15707e183482b38229b141196f86e4",
+    "git_blob": "c0f66178c22bddc14a1d75014992711b0bb1e0ff"
+  },
+  "author_review": {
+    "size_bytes": 7412,
+    "sha256": "8cac8db0d8845292c2ae166b2cbbc0076717e45ca63f4151eeda36c1ead940a4",
+    "git_blob": "afce99a4692297e0ae8c8e3e83b7817eb2115b97"
+  },
+  "checker": {
+    "size_bytes": 27458,
+    "sha256": "697bc23c3d42ac6b02ecbcd8a48f301998f895597bdc88efe7ce52b051aff320",
+    "git_blob": "783e6c1a790f566f3a5a84a70d0069641e697f84"
+  },
+  "proof": {
+    "size_bytes": 189789,
+    "sha256": "685face574cc55287b772523d0b66a85cf53b74ebf5c37242750732aa083a275",
+    "git_blob": "cf6e72989b6bc1dad0a7bf6ddc117ec116e6253e"
+  },
+  "api_source_binding": {
+    "size_bytes": 40245,
+    "sha256": "6e4970cd7ade27c18f331e2fb9a43acbe30aa525781973748e7b362d39c4d2b6",
+    "git_blob": "af8efeb7722a6f6e01158a95b90adec28406adb3"
+  },
+  "source_peer": null,
+  "root_review": null,
+  "root_composed_build": null,
+  "root_composed_toml": null,
+  "workflow": null,
+  "workflow_peer": null,
+  "branch": null,
+  "candidate": null,
+  "tree": null,
+  "run": null,
+  "job": null,
+  "launch": null,
+  "original_log": null,
+  "artifact": null,
+  "acceptance": false,
+  "original_requests": 0,
+  "native_execution": false,
+  "scope": "Source-only passive diagnostic preparation. This contract does not grant or allocate a native run, original log/ZIP or ref action. Root owns composition and actual launch after the required reviews.",
+  "metadata_path_correction": {
+    "size_bytes": 2070,
+    "sha256": "4ad03200a07349ceb448c929326df9fee8162ed5cd4218ac6fd73edbf8d98e85",
+    "git_blob": "5c899073a2b4bfe407ea8d8a3848a589f7e18eb1"
+  },
+  "supersedes": {
+    "size_bytes": 1896,
+    "sha256": "062859311af33a23d1f782382b59510131ddce085d473abf058e9ed6c6a83175",
+    "git_blob": "5887468651c7748a92b71956e87ebd9e8ce42037"
+  }
+}

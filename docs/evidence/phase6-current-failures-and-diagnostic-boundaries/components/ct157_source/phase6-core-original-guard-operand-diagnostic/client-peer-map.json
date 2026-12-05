@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "independent_core_guard_capture_peer_evidence_map",
+  "status": "clear_source_only",
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "source_manifest": "36008f9af682156bc031d4db36900f0e6e704034",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-peer/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5899,
+      "sha256": "fd85c426d83114a0efccf108f5deca0eafd500d5576ee17b257173f473f2b447",
+      "git_blob": "145fa9dd1433e5d945646c5ef99755e2c4f112eb",
+      "role": "review",
+      "full_saved_readback_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 19688,
+      "sha256": "ad8c6cdf3af21ccdf7e6b57545fa091024b4d9683985c31f7ac4651997636309",
+      "git_blob": "c8c0b45e251cb2797fb00c5f158687a765256575",
+      "role": "proof",
+      "full_saved_readback_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 14980,
+      "sha256": "1b5f3b160a1027bdb7005b87488d9ab3927e0035ab18a4c4bed8c706ae2e63fb",
+      "git_blob": "a4aa614fca7dfc1543e40da8eb6e7a0d3a981f5e",
+      "role": "checker",
+      "full_saved_readback_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3940,
+      "sha256": "2ab931fc84c3b40269cac3dc95eeef4332320c78c870826e8e55e4a4c84af7e8",
+      "git_blob": "8a52a88414fd3a799558da8acb9f10da905f3400",
+      "role": "inputManifest",
+      "full_saved_readback_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-peer/literal-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 22001,
+      "sha256": "cacee71dee1e7fa87b6ec89caaabeed734fbe88616b328b59a956aab0eda1cdc",
+      "git_blob": "8bf7c5824cd5e62c3671f4f503792c0fdcdcdf75",
+      "role": "binding",
+      "full_saved_readback_verified": true
+    }
+  ],
+  "ready": false,
+  "source_changes_requested": 0,
+  "refs_or_originals_or_native_execution": 0
+}

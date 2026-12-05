@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "root_review_of_passive_arsenal_lifecycle_observation_design",
+  "at": "2026-12-05 11:07:48 UTC",
+  "result": "PROCEED_TO_SOURCE_IMPLEMENTATION_AND_INDEPENDENT_REVIEW",
+  "proposal": {
+    "size_bytes": 12726,
+    "sha256": "767aa4d58688da18d66d7849d88af0aa4072b000a3d1de9403bd8090d0b9296e",
+    "git_blob": "6ba371d39068ade0dc7bda90de01be76636246e5"
+  },
+  "literal_source_bundle": {
+    "size_bytes": 34104,
+    "sha256": "184e85fbdb2d5325726d0d3d07127e7e46f4787ffc6efb6a59f5eb8f07c09e98",
+    "git_blob": "b0be10024f336f29deddcf2257b49e3435e2e397"
+  },
+  "design_source_proof": {
+    "size_bytes": 6978,
+    "sha256": "5ddc0199d99e7b72a1832397f23fde4b46a9fc8748e552bad7f9e350db8b79fa",
+    "git_blob": "e26fd8954201a4602c74840cbf0ae4202d82568c"
+  },
+  "actual_original_failure": {
+    "size_bytes": 3755,
+    "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+    "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+  },
+  "root_current_failure_boundary": {
+    "size_bytes": 5332,
+    "sha256": "19fdeef7f5746453af0e56c5c6955126c22823a2af6c98f6a3e70f24a97b475a",
+    "git_blob": "6cb963a985ddc5b9c6fac0d072dd49537cb68183"
+  },
+  "accepted_scope": [
+    "Exact original held-body/world/test/thread scope; original object reference is authority.",
+    "Forward each original native method/call exactly once with unchanged arguments, return values and original exception propagation.",
+    "Keep actual synchronous event cancellation, normal/abrupt method completion and actual stored removal reason as separate observations.",
+    "Arm after the unchanged fixture return; retain the61-tick setup gap and any initially dead/removed body as unobserved earlier history.",
+    "Bound all active/retained tokens, first/latest summaries and stacks; runtime serialization/line bounds remain authoritative.",
+    "Close observer before original fixture cleanup and at the exact finish fallback without invoking or replacing any native cleanup."
+  ],
+  "implementation_review_requirements": [
+    "Observer before/after/finally bookkeeping must be no-throw and cannot mask an original exception or skip/duplicate an original invocation.",
+    "Never use UUID lookup, new world queries, new damage evaluation, additional ticks, scheduled callbacks, healing, immunity, replacement actors or source deadline changes.",
+    "Use existing pinned test-only Mixin machinery; prove the opt-in reaches the actual hosted GameTest JVM and defaults off. Coordinate any shared build/TOML wiring with the promotion component rather than independently overwriting it.",
+    "Keep production sources and original fixture/source assertions exact outside the minimal observation bridge spans.",
+    "Provide full changed files, complete reversible derivation, fixed bounds/projection, explicit injection/application limits and independent source peer before root composition/launch."
+  ],
+  "native_cause_established": false,
+  "gameplay_repair_authorized_by_this_receipt": false,
+  "runtime_or_ref_or_original_request_authorized_to_author": false,
+  "native_acceptance": false
+}

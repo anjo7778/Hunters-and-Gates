@@ -1,0 +1,704 @@
+{
+  "schema": 1,
+  "kind": "independent_current_PR_Journey_producer_source_custody_proof",
+  "checks_passed": 130,
+  "checks": [
+    {
+      "name": "producer exact saved baseline and candidate",
+      "pass": true
+    },
+    {
+      "name": "producer complete indexed identities",
+      "pass": true
+    },
+    {
+      "name": "producer entire indexed forward",
+      "pass": true
+    },
+    {
+      "name": "producer entire indexed reversal",
+      "pass": true
+    },
+    {
+      "name": "workflow exact saved baseline and candidate",
+      "pass": true
+    },
+    {
+      "name": "workflow complete indexed identities",
+      "pass": true
+    },
+    {
+      "name": "workflow entire indexed forward",
+      "pass": true
+    },
+    {
+      "name": "workflow entire indexed reversal",
+      "pass": true
+    },
+    {
+      "name": "spec exact saved baseline and candidate",
+      "pass": true
+    },
+    {
+      "name": "spec complete indexed identities",
+      "pass": true
+    },
+    {
+      "name": "spec entire indexed forward",
+      "pass": true
+    },
+    {
+      "name": "spec entire indexed reversal",
+      "pass": true
+    },
+    {
+      "name": "exact16 first-three indexed spans",
+      "pass": true
+    },
+    {
+      "name": "complete four-artifact derivation/patch input identities",
+      "pass": true
+    },
+    {
+      "name": "whole unified file producer",
+      "pass": true
+    },
+    {
+      "name": "producer complete unified forward",
+      "pass": true
+    },
+    {
+      "name": "producer complete unified reverse",
+      "pass": true
+    },
+    {
+      "name": "whole unified file workflow",
+      "pass": true
+    },
+    {
+      "name": "workflow complete unified forward",
+      "pass": true
+    },
+    {
+      "name": "workflow complete unified reverse",
+      "pass": true
+    },
+    {
+      "name": "whole unified file spec",
+      "pass": true
+    },
+    {
+      "name": "spec complete unified forward",
+      "pass": true
+    },
+    {
+      "name": "spec complete unified reverse",
+      "pass": true
+    },
+    {
+      "name": "exact20 first-three unified hunks",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition InspectionError",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition require",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition unique",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition invalid_constant",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition decode",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition identity",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition write_json",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition read_bounded",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition NoRedirect",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition api",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition validate_spec",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition git",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition source_proof",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition download_original",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition inspect_zip",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition check_originals",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition capture_binding",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition derive_protocol_export",
+      "pass": true
+    },
+    {
+      "name": "complete inherited definition export_frames",
+      "pass": true
+    },
+    {
+      "name": "all17 non-main functions plus2classes unchanged",
+      "pass": true
+    },
+    {
+      "name": "complete ordered PR merge/head/equal-tree/helper-role block exact in reviewed current Modern producer",
+      "pass": true
+    },
+    {
+      "name": "all report/PNG/fixed original selectors unchanged",
+      "pass": true
+    },
+    {
+      "name": "one sole fixed ZIP acquisition call",
+      "pass": true
+    },
+    {
+      "name": "only reviewed Git subprocess path",
+      "pass": true
+    },
+    {
+      "name": "original archive/member/expanded/membercount/portable caps exact",
+      "pass": true
+    },
+    {
+      "name": "unchanged bounded read-only helper plumbing",
+      "pass": true
+    },
+    {
+      "name": "whole producer embedded exactly once",
+      "pass": true
+    },
+    {
+      "name": "whole standalone spec embedded exactly once",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value schema",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value repository",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value source_commit",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value source_tree",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value event_head",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value base_commit",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value pull_request",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value source_parents",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value source_checkout_role",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value source_event",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value source_branch",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value source_workflow",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value run_id",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value run_attempt",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value run_terminal_required",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value run_conclusion",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value job_id",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value job_name",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value job_conclusion",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value artifact_id",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value artifact_name",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value artifact_bytes",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value artifact_sha256",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value expected_seed",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value expected_country_size",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value helper_branch",
+      "pass": true
+    },
+    {
+      "name": "fixed original spec value helper_parent",
+      "pass": true
+    },
+    {
+      "name": "readyfalse helper source/branch",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple .github/workflows/modern-world.yml",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple tools/verify_modern_journeys.py",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple tools/verify_modern_smoke.py",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple tools/verify_client_smoke.py",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "pass": true
+    },
+    {
+      "name": "complete current source and actual e364 tuple .github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "name": "all21 complete current sources525664bytes",
+      "pass": true
+    },
+    {
+      "name": "old diagnostic workflow replaced by actual canonical caller",
+      "pass": true
+    },
+    {
+      "name": "fresh exact PR merge/tree/ordered base+head",
+      "pass": true
+    },
+    {
+      "name": "fresh event head/tree equal actual merge",
+      "pass": true
+    },
+    {
+      "name": "exact saved terminal/custody/artifact binding",
+      "pass": true
+    },
+    {
+      "name": "actual terminal PR parent run identity",
+      "pass": true
+    },
+    {
+      "name": "actual run PR206 head/base binding",
+      "pass": true
+    },
+    {
+      "name": "actual exact terminal failed Journey job",
+      "pass": true
+    },
+    {
+      "name": "saved actual native/strict/collector/upload step outcomes; separate from producer preserving original_steps",
+      "pass": true
+    },
+    {
+      "name": "exact saved original artifact metadata",
+      "pass": true
+    },
+    {
+      "name": "saved artifact remained unrequested/unallocated by owner at record",
+      "pass": true
+    },
+    {
+      "name": "whole original log identity matches saved custody and exact reconstruction proof",
+      "pass": true
+    },
+    {
+      "name": "original log readback precision:40 exact chunks, no direct whole-readback claim or retry",
+      "pass": true
+    },
+    {
+      "name": "original BOM and all bytes preserved by owner receipt",
+      "pass": true
+    },
+    {
+      "name": "spec binds exact preserved original-log custody references",
+      "pass": true
+    },
+    {
+      "name": "literal whole source span .github/workflows/modern-world.yml:128",
+      "pass": true
+    },
+    {
+      "name": "literal whole source span .github/workflows/powers.yml:74",
+      "pass": true
+    },
+    {
+      "name": "literal whole source span addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java:80",
+      "pass": true
+    },
+    {
+      "name": "literal whole source span addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java:584",
+      "pass": true
+    },
+    {
+      "name": "literal whole source span addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java:28",
+      "pass": true
+    },
+    {
+      "name": "literal whole source span addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java:80",
+      "pass": true
+    },
+    {
+      "name": "literal whole source span addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java:118",
+      "pass": true
+    },
+    {
+      "name": "literal whole source span addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java:26",
+      "pass": true
+    },
+    {
+      "name": "literal whole source span addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java:557",
+      "pass": true
+    },
+    {
+      "name": "literal whole source span addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java:11",
+      "pass": true
+    },
+    {
+      "name": "canonical caller/runtime workflow do not set diagnostic opt-in",
+      "pass": true
+    },
+    {
+      "name": "whole existing movement value remains opaque and untruncated",
+      "pass": true
+    },
+    {
+      "name": "same original report source/fixture/status observational summary",
+      "pass": true
+    },
+    {
+      "name": "terminal parent run remains separately labeled from native job",
+      "pass": true
+    }
+  ],
+  "indexed_spans": 16,
+  "indexed_forward_reverse_comparisons": 32,
+  "unified_hunks": 20,
+  "unified_exact_context_line_comparisons": 511,
+  "protected_python": [
+    {
+      "name": "InspectionError",
+      "kind": "class",
+      "size_bytes": 44,
+      "sha256": "731d8bd0e673530081e543baf8c2ec046cb0ebca36cf87781fbe5d19c9d05dc3",
+      "git_blob": "b53b3b20b778ef158db4955dcdbb30e2768509c4"
+    },
+    {
+      "name": "require",
+      "kind": "def",
+      "size_bytes": 94,
+      "sha256": "89e6b887ee6bb74f9d3215f6318303523575661a6e50a4e6c429250d2380144e",
+      "git_blob": "f257ec41d986ca0acc15cccb19aa46d2c3b44068"
+    },
+    {
+      "name": "unique",
+      "kind": "def",
+      "size_bytes": 167,
+      "sha256": "c7e1439e231b09b51214524bf15c3765924ff424d2c32e5eb2240bc511adc00f",
+      "git_blob": "f2cfafda4af86c73449ec94bbfb5c4dec6c2f366"
+    },
+    {
+      "name": "invalid_constant",
+      "kind": "def",
+      "size_bytes": 78,
+      "sha256": "e9a7efe725abe33a92e8c83ab07e49f7263dbaa42cb6f2f915cc49233c841e8d",
+      "git_blob": "cc500a798de163d69935c907d0e913236e3df650"
+    },
+    {
+      "name": "decode",
+      "kind": "def",
+      "size_bytes": 103,
+      "sha256": "fff8814fd8c57536ca7a6bfe150a280ed18f1e58b9f43d7bce21d8402af13894",
+      "git_blob": "6b7b7ff58b34802f76593067b4a6c927b0c1beba"
+    },
+    {
+      "name": "identity",
+      "kind": "def",
+      "size_bytes": 192,
+      "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+      "git_blob": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59"
+    },
+    {
+      "name": "write_json",
+      "kind": "def",
+      "size_bytes": 151,
+      "sha256": "946a1d03eda0f4761a2d54c82563f838553bd1dacec167cd4d881bf8b5ae6ec2",
+      "git_blob": "0f317df2132345d6c8a7a0a10ecd0873d0c11278"
+    },
+    {
+      "name": "read_bounded",
+      "kind": "def",
+      "size_bytes": 290,
+      "sha256": "b439287986ad4dbcd9ed2089b9c69722ab086ecac30d14025df86f5f52e146f2",
+      "git_blob": "e954c926fdc672fcf487198eb3bc14ed2e04d700"
+    },
+    {
+      "name": "NoRedirect",
+      "kind": "class",
+      "size_bytes": 151,
+      "sha256": "835cf64adeb8d67df17c932913744d41fea40b27172398ba50742d96ba14a088",
+      "git_blob": "cd2dd8449c4b4926975ec4b6d6d9e5581c23fd70"
+    },
+    {
+      "name": "api",
+      "kind": "def",
+      "size_bytes": 516,
+      "sha256": "ebe7724e5910a4381f0b0ca85240f121ce426c777d656c458d77b0673a7e8f68",
+      "git_blob": "97c6d580a1dbbab1f33a43013bb69f05bb71e0b3"
+    },
+    {
+      "name": "validate_spec",
+      "kind": "def",
+      "size_bytes": 568,
+      "sha256": "3b77b71a5e7e4777eb71b440a5801d4480dcbf939ae51f0bf128af83daaf5638",
+      "git_blob": "154759dbedf06225181a335bc85da339cf7bf181"
+    },
+    {
+      "name": "git",
+      "kind": "def",
+      "size_bytes": 160,
+      "sha256": "2eedda4e6c8897f1678fb27ace630361d5a5226e7a9a2edbaa39f0c6c18f7ea8",
+      "git_blob": "d0da3097a9c467334551e8e26ba4ca772203ed7c"
+    },
+    {
+      "name": "source_proof",
+      "kind": "def",
+      "size_bytes": 636,
+      "sha256": "83bb9790827a61b0af75355b74306b6f67d4ee2882520ef78313ec07775d3c7e",
+      "git_blob": "76aa8b982fbb334135823700faf1ae6f8c08984b"
+    },
+    {
+      "name": "download_original",
+      "kind": "def",
+      "size_bytes": 2131,
+      "sha256": "3566643180e4423c0df85fa8a11f03bfc4cb34d8330c661e2fa65ecdd4ff0c15",
+      "git_blob": "f3d5a039efdbb6b79e40ac51ebe8984e3238a844"
+    },
+    {
+      "name": "inspect_zip",
+      "kind": "def",
+      "size_bytes": 1978,
+      "sha256": "f616c8b5d805c938f9baa800ff5cad40401aa086f41140f743241e696cc52e90",
+      "git_blob": "3a15d67c050a997cab853df9717fa762d249f9df"
+    },
+    {
+      "name": "check_originals",
+      "kind": "def",
+      "size_bytes": 304,
+      "sha256": "e2d633b167f6ffc7e3110334af402c2908424650f05f4a6379ae7dbfdc04313d",
+      "git_blob": "97c9828467cbd514ae85d9ec272ee53620e01e00"
+    },
+    {
+      "name": "capture_binding",
+      "kind": "def",
+      "size_bytes": 2009,
+      "sha256": "3daafa990b4a06ae4306a282df754971d4a8e0cebfbd3f0d6cc8d0d7692673d1",
+      "git_blob": "b362dd56b2e4145600fbe03a8524eaef223b8fc3"
+    },
+    {
+      "name": "derive_protocol_export",
+      "kind": "def",
+      "size_bytes": 2141,
+      "sha256": "deb49e43a4d3ec52ab31f2d76740e37974367d2bb2adb1052446e2be3c5f7766",
+      "git_blob": "a2f72c2c227c73e283c9681a70b20d792496618e"
+    },
+    {
+      "name": "export_frames",
+      "kind": "def",
+      "size_bytes": 1155,
+      "sha256": "6006da5827da91cc800f749e0f211ca6bc4504dacc732370341154d56470ca3e",
+      "git_blob": "0b82a5889e387425959c7485da193d8edaa34a90"
+    }
+  ],
+  "source_count": 21,
+  "source_bytes": 525664,
+  "narrow_directories": 7,
+  "source_literal_spans": 10,
+  "artifacts": {
+    "producer": {
+      "size_bytes": 30753,
+      "sha256": "d2e341ee3e4e2635ff9ccc9d0a34cd25148f76c3036572c67d0dc26da85cc220",
+      "git_blob": "4fb3a82df92d3705ed05a8c0c6eef516e528b666"
+    },
+    "workflow": {
+      "size_bytes": 39789,
+      "sha256": "36985d3cae839abd24ef47b95b810cf287ffec4777fd44e5f98f024ff2ff6265",
+      "git_blob": "f9b7166f0be34b7e67fe25dd680cd49290c864c6"
+    },
+    "spec": {
+      "size_bytes": 2205,
+      "sha256": "27e93fd58f0443a204701f396927eb07a5044502c21e5e22d8a49e2d490ac12a",
+      "git_blob": "3189411b368ad7e9686d0107e2640acb01355c4f"
+    }
+  },
+  "derivation": {
+    "size_bytes": 114459,
+    "sha256": "ff7e3e884ced0f9a95dcc77f630b696366eccabd3ca737067e93ddc0f341226e",
+    "git_blob": "9445c886341dae614d55be7a0adde47b7ed3d975"
+  },
+  "patch": {
+    "size_bytes": 47865,
+    "sha256": "98f0b98694ab2e9da08e19df5ec74d91b7e9173fdcd7fc9c63b078df6c37c1f9",
+    "git_blob": "8515f9bbeb683191319356cb1b3e8801810e0651"
+  },
+  "complete_source_tree_review": false,
+  "reader_factory_invocations": 0,
+  "original_requests": 0,
+  "original_log_body_refetched": false,
+  "native_execution": false,
+  "native_acceptance": false,
+  "scope": "Independent complete first-three source/workflow/spec preservation and current PR source/custody metadata. Decoder semantics remain separately peered. Source identities do not establish current original archive member existence or a gameplay cause."
+}

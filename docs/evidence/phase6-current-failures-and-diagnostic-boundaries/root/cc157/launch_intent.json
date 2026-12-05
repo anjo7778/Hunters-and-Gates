@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "root_one_shot_retained_copy_reader_launch_intent",
+  "at": "2026-12-05 10:15:10 UTC",
+  "branch": "diagnostic/phase6-combined157af-core-absence-log-20261205",
+  "candidate": "2786674341941aba3e95801310f30eb64a465c82",
+  "tree": "edd87b3b6689c7cfeaa3cf975d52de8f9c9cbf3f",
+  "sole_parent": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+  "contract": {
+    "size_bytes": 8183,
+    "sha256": "7053d15efa6690cc0f9d5c39969b5a0e0853f3d479baa8af5b7b725dd090bc01",
+    "git_blob": "0f1d1c2f30b7b988057c168d5f02fb67939d1d0a"
+  },
+  "fresh_metadata": {
+    "size_bytes": 23025,
+    "sha256": "b80164638ea16e7cb1fc0de45677ed90fff1eee58c43640258ca9e4eaf8e3a31",
+    "git_blob": "192d7b9121c6163aa51699ff8c2c679388c2a881"
+  },
+  "retained_copy_artifact_id": 15927006543,
+  "forbidden_original_artifact_id": 15925202216,
+  "prior_copy_requests": 0,
+  "maximum_copy_requests": 1,
+  "retry_allowed": false,
+  "required_order": "durable copy budget consumption; fresh absence; atomic branch create; exact ref readback; terminal helper and separate original-log consumption",
+  "main_or_source_ref_change": false,
+  "native_acceptance": false
+}

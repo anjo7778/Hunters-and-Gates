@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "kind": "static_retained_core_absence_log_author_proof",
+  "passed": true,
+  "checks": 3866,
+  "reconstruction": [
+    {
+      "role": "producer",
+      "spans": 9,
+      "hunks": 9,
+      "before": {
+        "size_bytes": 29202,
+        "sha256": "56b76551291f90c62de6e405878fa5aa95bdb725d5f36045b00cfcf45b4f2088",
+        "git_blob": "088fa0316770782768d06378ab3ba1951c1ae1b0"
+      },
+      "after": {
+        "size_bytes": 30429,
+        "sha256": "f39f3d6105d897111488911b0c726cb8bb735b77b550b6e69be5510fc0ad25e8",
+        "git_blob": "2da14360a3f6dc6f89012c7b0d191f36b692754c"
+      }
+    },
+    {
+      "role": "workflow",
+      "spans": 10,
+      "hunks": 13,
+      "before": {
+        "size_bytes": 40296,
+        "sha256": "b3a007113b9658fbd9989228f39ffa59a416ed797635441b59efafc45c72ed45",
+        "git_blob": "a23069f10d7adce564789a735d8cec1266312bc0"
+      },
+      "after": {
+        "size_bytes": 41960,
+        "sha256": "171ff7517df1a310a26f822f54f0fb70a485abb50d01e847e5e244e1dee4ca4e",
+        "git_blob": "5b26813d44e15a363b6bd12f35808a08c275f4af"
+      }
+    },
+    {
+      "role": "spec",
+      "spans": 1,
+      "hunks": 2,
+      "before": {
+        "size_bytes": 4036,
+        "sha256": "43f451a18b7e1682acdde627c2ac3f356b557ead21ca2f6aa4fb9fcff2e86169",
+        "git_blob": "aaf63c4f84b6dda2fc899dd3d57ad4cc97d18667"
+      },
+      "after": {
+        "size_bytes": 4100,
+        "sha256": "6924e03eab7023d27b080f5f9d2e618c24f7b916131cb83feb370671cdea326e",
+        "git_blob": "4e8471cadf88150fde418ec11aa9b41d48929ddf"
+      }
+    },
+    {
+      "role": "decoder",
+      "spans": 15,
+      "hunks": 7,
+      "before": {
+        "size_bytes": 25221,
+        "sha256": "31a4f10c83636578247505764214991dde58a26a268a04e3e9ea566af079edfb",
+        "git_blob": "69b1e4dae5a58295bbe305c28e277aacaa5cdddb"
+      },
+      "after": {
+        "size_bytes": 26125,
+        "sha256": "16cc3a4329f5935f22ab9c8a36a7bb7131ac9608e174758423cc2a75265c06dd",
+        "git_blob": "e72a639de82282d5cb7a5df418905aa8010754f1"
+      }
+    }
+  ],
+  "complete_source_pins": 9,
+  "complete_source_bytes": 183181,
+  "unchanged_python_functions": [
+    "require",
+    "unique",
+    "invalid_constant",
+    "decode",
+    "identity",
+    "write_json",
+    "read_bounded",
+    "api",
+    "validate_spec",
+    "git",
+    "source_proof",
+    "download_original",
+    "inspect_zip",
+    "check_originals",
+    "export_frames"
+  ],
+  "unchanged_decoder_functions": [
+    "need",
+    "obj",
+    "keys",
+    "int",
+    "same",
+    "checkId",
+    "rawFrame",
+    "validateExpected",
+    "headerCheck",
+    "selectedBytesFromFrame",
+    "manifest",
+    "memberIdentity",
+    "originalText"
+  ],
+  "complete_framing_prefix": {
+    "start": "function parseHostedLog(",
+    "end_exclusive": " return {schema:1,kind:",
+    "bytes": 3781
+  },
+  "known_original_log_selection_bytes": 9740984,
+  "original_selection_bytes": 8388608,
+  "all_runtime_or_reader_factory_execution": false,
+  "original_endpoint_requests": 0,
+  "retained_copy_endpoint_requests": 0,
+  "ref_actions": 0,
+  "limitations": [
+    "Pure text/hash and saved metadata proof only; hosted acquisition, gzip framing, original file contents and the failing conjunct remain unknown.",
+    "The selected original file log already reflects collector scrubbing/UTF-8 replacement; exact archived-byte preservation does not reverse prior losses.",
+    "Known original inner ZIP and log Git identities were computed by first custody; this checker does not claim those bodies have been recovered or directly Git-read.",
+    "Ready remains false; root owns fresh metadata, budget, concrete tree, ref and launch gates."
+  ]
+}

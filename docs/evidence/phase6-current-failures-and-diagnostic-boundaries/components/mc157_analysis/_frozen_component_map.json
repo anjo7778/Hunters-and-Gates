@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "current157af_modern_failure_analysis_evidence_map",
+  "source_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "source_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/current157af-modern-failure-analysis/README.md",
+      "role": "analysis",
+      "identity": {
+        "size_bytes": 15386,
+        "sha256": "53b80c845b8856735695389ba2577a00c3e108cc36006f21adf8a2dd816824ca",
+        "git_blob": "e810defcc61fc728d384c72743658c940b30a75a",
+        "full_git_readback_exact": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/current157af-modern-failure-analysis/literal.json",
+      "role": "literal",
+      "identity": {
+        "size_bytes": 178862,
+        "sha256": "dd6a247911891728a5a3c2aef1e80a45d128d05ecd4aa73fe7e2d37aaf80a53a",
+        "git_blob": "d8c5573b9b09efd9d227dfa876ad5a6f7a23368d",
+        "full_git_readback_exact": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/current157af-modern-failure-analysis/checker.js",
+      "role": "checker",
+      "identity": {
+        "size_bytes": 14100,
+        "sha256": "d109236fe7960f2de9276e1c2212d1a307a2fbbeb07cc9789a7c0b5bd36ef0c4",
+        "git_blob": "9053b0615908bd7ab6ac00462bb9992edc5b8dc6",
+        "full_git_readback_exact": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/current157af-modern-failure-analysis/proof.json",
+      "role": "proof",
+      "identity": {
+        "size_bytes": 25213,
+        "sha256": "4656c85f5924a5ea83e08319b87b982403b7758d2a8c789fe4696106e028b89b",
+        "git_blob": "8e2e7a41856dcce91c43ead6188230862a498f6a",
+        "full_git_readback_exact": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/current157af-modern-failure-analysis/inputs.json",
+      "role": "inputs",
+      "identity": {
+        "size_bytes": 5914,
+        "sha256": "fd1ae71fea9c38d9eb8f3fa082007cc6a3c556f65e4717f43a320466053e0f82",
+        "git_blob": "c9e25d4001f81d9588b1d3ade5186e798b2a3c8b",
+        "full_git_readback_exact": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/current157af-modern-failure-analysis/complementary-root-arsenal-boundary.json",
+      "role": "complementary_root_review",
+      "identity": {
+        "size_bytes": 5332,
+        "sha256": "19fdeef7f5746453af0e56c5c6955126c22823a2af6c98f6a3e70f24a97b475a",
+        "git_blob": "6cb963a985ddc5b9c6fac0d072dd49537cb68183",
+        "full_saved_git_body_rehashed": true
+      }
+    }
+  ],
+  "checks_passed": 189,
+  "source_changes": 0,
+  "native_or_original_requests": 0,
+  "fix_supported": false,
+  "scope": "Frozen current episode evidence and source-bound pending-promotion/Arsenal limits. Separate root-authorized passive design follows; no behavior or acceptance claim."
+}

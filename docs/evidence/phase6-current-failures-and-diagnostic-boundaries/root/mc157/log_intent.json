@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "root_fixed_reader_single_original_log_intent",
+  "at": "2026-12-05 10:40:08 UTC",
+  "owner": "/root",
+  "run_id": 47510368837,
+  "job_id": 145643995802,
+  "source_commit": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+  "terminal": "5988c1d9e49a4a476c75efa1cb5e03557f4b7213",
+  "source_binding": "abb88fdd634fa5c279f759f0c522d3e61020669c",
+  "registration": "056a002b6b55f5cb3154aa92877cc4ed097547c6",
+  "maximum_requests": 1,
+  "requests_before": 0,
+  "complete_decoded_UTF8_BOM_preserved": true,
+  "full_saved_Git_readback_before_analysis": true,
+  "retry_allowed": false
+}

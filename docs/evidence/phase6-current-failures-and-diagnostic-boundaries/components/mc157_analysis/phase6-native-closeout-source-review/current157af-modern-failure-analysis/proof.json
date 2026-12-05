@@ -1,0 +1,841 @@
+{
+  "schema": 1,
+  "kind": "current157af_modern_failure_literal_and_native_promotion_static_proof",
+  "checks_passed": 189,
+  "checks": [
+    {
+      "label": "complete input literal",
+      "pass": true
+    },
+    {
+      "label": "exact input identity literal",
+      "pass": true
+    },
+    {
+      "label": "complete input xml",
+      "pass": true
+    },
+    {
+      "label": "exact input identity xml",
+      "pass": true
+    },
+    {
+      "label": "complete input recovery",
+      "pass": true
+    },
+    {
+      "label": "exact input identity recovery",
+      "pass": true
+    },
+    {
+      "label": "complete input inspection",
+      "pass": true
+    },
+    {
+      "label": "exact input identity inspection",
+      "pass": true
+    },
+    {
+      "label": "complete input historical_map",
+      "pass": true
+    },
+    {
+      "label": "exact input identity historical_map",
+      "pass": true
+    },
+    {
+      "label": "complete input project_binding",
+      "pass": true
+    },
+    {
+      "label": "exact input identity project_binding",
+      "pass": true
+    },
+    {
+      "label": "complete input arsenal",
+      "pass": true
+    },
+    {
+      "label": "exact input identity arsenal",
+      "pass": true
+    },
+    {
+      "label": "complete input residence",
+      "pass": true
+    },
+    {
+      "label": "exact input identity residence",
+      "pass": true
+    },
+    {
+      "label": "complete input roadside",
+      "pass": true
+    },
+    {
+      "label": "exact input identity roadside",
+      "pass": true
+    },
+    {
+      "label": "complete input source:addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "pass": true
+    },
+    {
+      "label": "exact input identity source:addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "pass": true
+    },
+    {
+      "label": "complete input source:addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "exact input identity source:addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "complete input source:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "exact input identity source:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "complete input source:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "exact input identity source:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "complete input source:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "exact input identity source:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "complete input source:net/minecraft/server/level/ChunkHolder.java",
+      "pass": true
+    },
+    {
+      "label": "exact input identity source:net/minecraft/server/level/ChunkHolder.java",
+      "pass": true
+    },
+    {
+      "label": "complete input source:net/minecraft/server/level/ChunkMap.java",
+      "pass": true
+    },
+    {
+      "label": "exact input identity source:net/minecraft/server/level/ChunkMap.java",
+      "pass": true
+    },
+    {
+      "label": "complete input source:net/minecraft/server/level/ServerLevel.java",
+      "pass": true
+    },
+    {
+      "label": "exact input identity source:net/minecraft/server/level/ServerLevel.java",
+      "pass": true
+    },
+    {
+      "label": "complete input source:net/minecraft/server/level/ServerChunkCache.java",
+      "pass": true
+    },
+    {
+      "label": "exact input identity source:net/minecraft/server/level/ServerChunkCache.java",
+      "pass": true
+    },
+    {
+      "label": "complete input source:net/minecraft/server/level/DistanceManager.java",
+      "pass": true
+    },
+    {
+      "label": "exact input identity source:net/minecraft/server/level/DistanceManager.java",
+      "pass": true
+    },
+    {
+      "label": "complete input source:net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "pass": true
+    },
+    {
+      "label": "exact input identity source:net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "pass": true
+    },
+    {
+      "label": "complete input source:net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "pass": true
+    },
+    {
+      "label": "exact input identity source:net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "pass": true
+    },
+    {
+      "label": "actual current source roles",
+      "pass": true
+    },
+    {
+      "label": "whole actual recovery six frames no omissions",
+      "pass": true
+    },
+    {
+      "label": "actual original and retained copy ownership",
+      "pass": true
+    },
+    {
+      "label": "current actual recovery has no native acceptance",
+      "pass": true
+    },
+    {
+      "label": "whole original literal arsenal",
+      "pass": true
+    },
+    {
+      "label": "actual selected member arsenal",
+      "pass": true
+    },
+    {
+      "label": "actual source commit arsenal",
+      "pass": true
+    },
+    {
+      "label": "no capture read-error key arsenal",
+      "pass": true
+    },
+    {
+      "label": "whole original literal residence",
+      "pass": true
+    },
+    {
+      "label": "actual selected member residence",
+      "pass": true
+    },
+    {
+      "label": "actual source commit residence",
+      "pass": true
+    },
+    {
+      "label": "no capture read-error key residence",
+      "pass": true
+    },
+    {
+      "label": "whole original literal roadside",
+      "pass": true
+    },
+    {
+      "label": "actual selected member roadside",
+      "pass": true
+    },
+    {
+      "label": "actual source commit roadside",
+      "pass": true
+    },
+    {
+      "label": "no capture read-error key roadside",
+      "pass": true
+    },
+    {
+      "label": "whole generated XML testcase records",
+      "pass": true
+    },
+    {
+      "label": "whole generated XML unique pairs",
+      "pass": true
+    },
+    {
+      "label": "whole generated XML failure and skip counts",
+      "pass": true
+    },
+    {
+      "label": "exact current three failed tests",
+      "pass": true
+    },
+    {
+      "label": "complete failed testcase slice earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+      "pass": true
+    },
+    {
+      "label": "failed testcase UTF8 index earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+      "pass": true
+    },
+    {
+      "label": "complete failed testcase slice nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+      "pass": true
+    },
+    {
+      "label": "failed testcase UTF8 index nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+      "pass": true
+    },
+    {
+      "label": "complete failed testcase slice hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+      "pass": true
+    },
+    {
+      "label": "failed testcase UTF8 index hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+      "pass": true
+    },
+    {
+      "label": "actual original cast guard operands",
+      "pass": true
+    },
+    {
+      "label": "actual local outcome callback count and native time",
+      "pass": true
+    },
+    {
+      "label": "actual original Arsenal bounds",
+      "pass": true
+    },
+    {
+      "label": "actual later actor state only",
+      "pass": true
+    },
+    {
+      "label": "actual later fresh witness",
+      "pass": true
+    },
+    {
+      "label": "roadside whole watched chunk and actor scope",
+      "pass": true
+    },
+    {
+      "label": "roadside original failed readiness bound",
+      "pass": true
+    },
+    {
+      "label": "roadside later snapshot and original cap labels",
+      "pass": true
+    },
+    {
+      "label": "roadside empty completed-load inbox",
+      "pass": true
+    },
+    {
+      "label": "roadside shared IO metadata, not per-chunk progress",
+      "pass": true
+    },
+    {
+      "label": "roadside every actual holder and original forced ticket",
+      "pass": true
+    },
+    {
+      "label": "roadside every own FULL success and desired ENTITY status",
+      "pass": true
+    },
+    {
+      "label": "roadside every distance range true with no pending unload",
+      "pass": true
+    },
+    {
+      "label": "roadside exact literal summary",
+      "pass": true
+    },
+    {
+      "label": "residence whole watched chunk and actor scope",
+      "pass": true
+    },
+    {
+      "label": "residence original failed readiness bound",
+      "pass": true
+    },
+    {
+      "label": "residence later snapshot and original cap labels",
+      "pass": true
+    },
+    {
+      "label": "residence empty completed-load inbox",
+      "pass": true
+    },
+    {
+      "label": "residence shared IO metadata, not per-chunk progress",
+      "pass": true
+    },
+    {
+      "label": "residence every actual holder and original forced ticket",
+      "pass": true
+    },
+    {
+      "label": "residence every own FULL success and desired ENTITY status",
+      "pass": true
+    },
+    {
+      "label": "residence every distance range true with no pending unload",
+      "pass": true
+    },
+    {
+      "label": "residence exact literal summary",
+      "pass": true
+    },
+    {
+      "label": "roadside all nineteen FRESH HIDDEN",
+      "pass": true
+    },
+    {
+      "label": "roadside block promotion future counts",
+      "pass": true
+    },
+    {
+      "label": "residence actual load-state counts",
+      "pass": true
+    },
+    {
+      "label": "residence actual visibility counts",
+      "pass": true
+    },
+    {
+      "label": "residence actual promotion future counts",
+      "pass": true
+    },
+    {
+      "label": "no watched PENDING entity-load status in either snapshot",
+      "pass": true
+    },
+    {
+      "label": "actual capture intervals distinct from readiness wait",
+      "pass": true
+    },
+    {
+      "label": "project source role current head and merge",
+      "pass": true
+    },
+    {
+      "label": "actual current source binding addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "pass": true
+    },
+    {
+      "label": "actual current source binding addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "actual current source binding addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "actual current source binding addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "actual current source binding addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "individual historical source identity net/minecraft/server/level/ChunkHolder.java",
+      "pass": true
+    },
+    {
+      "label": "individual historical source identity net/minecraft/server/level/ChunkMap.java",
+      "pass": true
+    },
+    {
+      "label": "individual historical source identity net/minecraft/server/level/ServerLevel.java",
+      "pass": true
+    },
+    {
+      "label": "individual historical source identity net/minecraft/server/level/ServerChunkCache.java",
+      "pass": true
+    },
+    {
+      "label": "individual historical source identity net/minecraft/server/level/DistanceManager.java",
+      "pass": true
+    },
+    {
+      "label": "individual historical source identity net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "pass": true
+    },
+    {
+      "label": "individual historical source identity net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "pass": true
+    },
+    {
+      "label": "literal source lines addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java:22",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java:22",
+      "pass": true
+    },
+    {
+      "label": "literal source lines addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java:25",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java:25",
+      "pass": true
+    },
+    {
+      "label": "literal source lines addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:44",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:44",
+      "pass": true
+    },
+    {
+      "label": "literal source lines addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:129",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:129",
+      "pass": true
+    },
+    {
+      "label": "literal source lines addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:153",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:153",
+      "pass": true
+    },
+    {
+      "label": "literal source lines addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:236",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:236",
+      "pass": true
+    },
+    {
+      "label": "literal source lines addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:575",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:575",
+      "pass": true
+    },
+    {
+      "label": "literal source lines addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:618",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:618",
+      "pass": true
+    },
+    {
+      "label": "literal source lines addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:39",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:39",
+      "pass": true
+    },
+    {
+      "label": "literal source lines addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:150",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:150",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ChunkHolder.java:32",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ChunkHolder.java:32",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ChunkHolder.java:245",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ChunkHolder.java:245",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ChunkMap.java:109",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ChunkMap.java:109",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ChunkMap.java:293",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ChunkMap.java:293",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ChunkMap.java:364",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ChunkMap.java:364",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ChunkMap.java:649",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ChunkMap.java:649",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ChunkMap.java:671",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ChunkMap.java:671",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ChunkMap.java:704",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ChunkMap.java:704",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ChunkMap.java:1197",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ChunkMap.java:1197",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ServerLevel.java:239",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ServerLevel.java:239",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ServerLevel.java:431",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ServerLevel.java:431",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ServerLevel.java:1394",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ServerLevel.java:1394",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ServerLevel.java:1681",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ServerLevel.java:1681",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ServerChunkCache.java:134",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ServerChunkCache.java:134",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ServerChunkCache.java:227",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ServerChunkCache.java:227",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ServerChunkCache.java:278",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ServerChunkCache.java:278",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/ServerChunkCache.java:312",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/ServerChunkCache.java:312",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/DistanceManager.java:108",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/DistanceManager.java:108",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/DistanceManager.java:215",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/DistanceManager.java:215",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/server/level/DistanceManager.java:253",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/server/level/DistanceManager.java:253",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/world/level/entity/PersistentEntitySectionManager.java:32",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/world/level/entity/PersistentEntitySectionManager.java:32",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/world/level/entity/PersistentEntitySectionManager.java:144",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/world/level/entity/PersistentEntitySectionManager.java:144",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/world/level/entity/PersistentEntitySectionManager.java:215",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/world/level/entity/PersistentEntitySectionManager.java:215",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/world/level/entity/PersistentEntitySectionManager.java:313",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/world/level/entity/PersistentEntitySectionManager.java:313",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/world/level/chunk/storage/EntityStorage.java:32",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/world/level/chunk/storage/EntityStorage.java:32",
+      "pass": true
+    },
+    {
+      "label": "literal source lines net/minecraft/world/level/chunk/storage/EntityStorage.java:84",
+      "pass": true
+    },
+    {
+      "label": "literal source identity/index net/minecraft/world/level/chunk/storage/EntityStorage.java:84",
+      "pass": true
+    },
+    {
+      "label": "source exact confirmation and ENTITY future relation",
+      "pass": true
+    },
+    {
+      "label": "source original 25-input FULL range and asynchronous continuation",
+      "pass": true
+    },
+    {
+      "label": "source load admission, completion and unload-reset semantics",
+      "pass": true
+    },
+    {
+      "label": "source exact two fixture predicates and listener wiring",
+      "pass": true
+    },
+    {
+      "label": "source cached-empty storage is separate from manager status",
+      "pass": true
+    },
+    {
+      "label": "source availability limitation",
+      "pass": true
+    }
+  ],
+  "source_count": 12,
+  "source_selection_count": 36,
+  "whole_original_json_bytes": 65898,
+  "xml_summary": {
+    "records": 1111,
+    "unique_class_name_pairs": 1102,
+    "failures": 3,
+    "skipped": 0
+  },
+  "observed_counts": {
+    "roadside": {
+      "entity_manager_load_status": {
+        "FRESH": 19
+      },
+      "entity_manager_visibility": {
+        "HIDDEN": 19
+      },
+      "entities_loaded": {
+        "false": 19
+      },
+      "position_entity_ticking": {
+        "false": 19
+      },
+      "entity_storage_empty_chunk_cache": {
+        "true": 19
+      },
+      "full_future": {
+        "completed_success": 19
+      },
+      "ticking_future": {
+        "completed_success": 18,
+        "pending": 1
+      },
+      "entity_ticking_future": {
+        "pending": 19
+      }
+    },
+    "residence": {
+      "entity_manager_load_status": {
+        "FRESH": 10,
+        "LOADED": 6
+      },
+      "entity_manager_visibility": {
+        "HIDDEN": 10,
+        "TRACKED": 4,
+        "TICKING": 2
+      },
+      "entities_loaded": {
+        "false": 10,
+        "true": 6
+      },
+      "position_entity_ticking": {
+        "false": 14,
+        "true": 2
+      },
+      "entity_storage_empty_chunk_cache": {
+        "false": 10,
+        "true": 6
+      },
+      "full_future": {
+        "completed_success": 16
+      },
+      "ticking_future": {
+        "completed_success": 13,
+        "pending": 3
+      },
+      "entity_ticking_future": {
+        "pending": 14,
+        "completed_success": 2
+      }
+    }
+  },
+  "decision": {
+    "behavior_fix_supported": false,
+    "readiness_boundary": "pending original entity-ticking promotion; exact aggregate input/continuation/confirmation not observed",
+    "arsenal_boundary": "original cast true and immediate cooldown false; later dead/removed actor does not time or explain refusal"
+  },
+  "execution_scope": "Pure text/hash/JSON/static source checks only. No JVM, native run, original or ZIP request, decoder factory, ref or source edit."
+}

@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "kind": "current_combined157af_journey_saved_original_source_binding",
+  "source_roles": {
+    "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "ordered_merge_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "equal_head_merge_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "actual_run": 47501304718,
+    "actual_job": 145615714970,
+    "job_conclusion": "failure",
+    "native_step": 7,
+    "strict_step": 8,
+    "strict_conclusion": "skipped"
+  },
+  "prior_complete_current_source_binding": "e70c16838de72299abb38ba7a37390458e371734",
+  "recovery": {
+    "receipt": "88f89c559a8a89b2c6961134bd34816e96854ab8",
+    "inspection": "c0edea98e7d70c03ae60bf1b659524c3311e944c",
+    "originals_map": "59b7caa807543e8ae4ea8ed48d16828ac05a95bf",
+    "helper_log": "4752674c3ae88abe06765ab5f94447275069b92d",
+    "helper_log_custody": "e0ff809ea6ddb1a525e3d228b1c1c70731caee18",
+    "frames": 4,
+    "omissions": 0,
+    "reader": "e0fc0856029c9d52ed297ef1cfaca9f423f85ce4",
+    "helper_run": 47512412780,
+    "helper_job": 145650457960,
+    "scope": "Complete raw report/watchdog preserved and verified by root before interpretation; no second ZIP download. Derived absent-section wrapper is not an original archive member."
+  },
+  "originals": [
+    {
+      "role": "report",
+      "size_bytes": 1509423,
+      "sha256": "9b42b88f2ff9f543df5007696d78c8266b117746d376d50e6b2d2f7b20d0f278",
+      "git_blob": "b82e18e0264134183dc032c0ffa3aa0257d36a34",
+      "saved_git_fetches_this_review": 1
+    },
+    {
+      "role": "watchdog",
+      "size_bytes": 23046,
+      "sha256": "c1376b4f42696d9424516d5f1c5ef3253ffb153529045c87d9d0f5930194e0d6",
+      "git_blob": "a72cd0b8d571dcec719bd8e83d48a34c7b32e68b",
+      "saved_git_fetches_this_review": 1
+    },
+    {
+      "role": "derived",
+      "size_bytes": 742,
+      "sha256": "637132c066792404f2244a404cb40adcde2ac5fc02aee0ecc5062881919bbebe",
+      "git_blob": "0aa00e5d45f4716cf8de2b6abd474ef9523d9ea2",
+      "saved_git_fetches_this_review": 1
+    }
+  ],
+  "original_job_log": {
+    "size_bytes": 5163158,
+    "sha256": "c4c0640cf7272ff002f3a1027ba1f6991e02376106b197322a4fc47e9e82db8f",
+    "git_blob": "3d247c54022142eb176142462fa9a66d558c1e1a",
+    "custody": "d07abc549f2fbf3799f28e4c1be915b677018279",
+    "lossless_chunk_manifest": "645e8cbe2575a6eeb0d0484dda7dd764d850736a",
+    "whole_reconstruction_proof": "9cf4f97dca1700ad2d6e0eae3ed79b209633495c",
+    "scope": "Original endpoint consumed once previously; complete untouched BOM-bearing string verified through 40 saved lossless chunks before earlier log analysis. This analysis reuses that cache; no endpoint or full-log fetch."
+  },
+  "directories": [
+    {
+      "role": "client source directory",
+      "size_bytes": 110490,
+      "sha256": "07cbd12429c881fcbc474b2f413ea11de6d790801f6ff80fcc747f381c33d87d",
+      "git_blob": "702bec1864173aeef0957161eec9c200474cf468",
+      "scope": "Previously saved actual exact-e364 directory response; rehashed from authenticated current-reader cache."
+    },
+    {
+      "role": "canonical workflows",
+      "size_bytes": 22014,
+      "sha256": "566166717278de51de2e85f70b007827dbf86395863816576e4cd5a6fd235267",
+      "git_blob": "62cf148c1b30ee62c84bb885f97e0001f8677637",
+      "scope": "Previously saved actual exact-e364 directory response; rehashed from current-reader cache."
+    },
+    {
+      "role": "transport/service directory",
+      "size_bytes": 52376,
+      "sha256": "e61e4dbc79358e44cc638d7f5e10419d306368c9add2792c828c0f4f7b0181b2",
+      "git_blob": "de48ad3c5e6d4d5053087b42072a4620b8ac9411",
+      "scope": "Fresh narrow exact-e364 contents response, saved and completely read back for this analysis."
+    }
+  ],
+  "sources": [
+    {
+      "key": "transit",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 150748,
+      "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+      "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+      "selected_lines": [
+        [
+          302,
+          365
+        ],
+        [
+          1567,
+          1650
+        ],
+        [
+          1918,
+          1937
+        ]
+      ]
+    },
+    {
+      "key": "world",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 57019,
+      "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+      "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+      "selected_lines": [
+        [
+          70,
+          99
+        ],
+        [
+          116,
+          135
+        ],
+        [
+          154,
+          173
+        ],
+        [
+          530,
+          606
+        ]
+      ]
+    },
+    {
+      "key": "watchdog",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "size_bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581",
+      "selected_lines": [
+        [
+          85,
+          149
+        ],
+        [
+          235,
+          310
+        ]
+      ]
+    },
+    {
+      "key": "air_timetable",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeAirTimetableObservation.java",
+      "size_bytes": 12882,
+      "sha256": "db6825e4c3e6fb9a3e39cc4bec56162f2e74d45ab915e1b41eb658d407e16591",
+      "git_blob": "0ecd16a661aa1f3554c35043f1de980e54eb01d4",
+      "selected_lines": [
+        [
+          10,
+          125
+        ]
+      ]
+    },
+    {
+      "key": "train_timetable",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java",
+      "size_bytes": 14302,
+      "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+      "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56",
+      "selected_lines": [
+        [
+          75,
+          158
+        ]
+      ]
+    },
+    {
+      "key": "private_air",
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "size_bytes": 16823,
+      "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+      "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e",
+      "selected_lines": [
+        [
+          19,
+          92
+        ],
+        [
+          187,
+          197
+        ]
+      ]
+    },
+    {
+      "key": "runtime",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "size_bytes": 15231,
+      "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+      "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+      "selected_lines": [
+        [
+          16,
+          23
+        ],
+        [
+          42,
+          78
+        ],
+        [
+          135,
+          164
+        ],
+        [
+          172,
+          231
+        ]
+      ]
+    },
+    {
+      "key": "movement_observer",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "size_bytes": 33933,
+      "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+      "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77",
+      "selected_lines": [
+        [
+          24,
+          40
+        ],
+        [
+          558,
+          579
+        ]
+      ]
+    },
+    {
+      "key": "canonical_modern",
+      "path": ".github/workflows/modern-world.yml",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "selected_lines": [
+        [
+          128,
+          163
+        ]
+      ]
+    },
+    {
+      "key": "powers",
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "selected_lines": [
+        [
+          65,
+          78
+        ]
+      ]
+    }
+  ],
+  "literal": {
+    "size_bytes": 755344,
+    "sha256": "33386a0695521f100f295b6af1519c423d6a622105d0801e884ada5bf8d6d539",
+    "git_blob": "9aac882761ef6f426cbcde23e342d6753856d022",
+    "coverage": "205 whole JSON values, all six native-wait containers/all 1,177 retained rows, complete watchdog, 22 original log lines, 21 exact source spans. Other original report fields remain available in the full original and are not silently treated as absent."
+  },
+  "proof": {
+    "size_bytes": 2313,
+    "sha256": "90d266b2b69455d7ab8127474c37a46c06acc157caaa94f0e017350a55969269",
+    "git_blob": "b971b208cea0d900dfa5953d366af45156751547",
+    "checker": {
+      "size_bytes": 10315,
+      "sha256": "51aee84ca4e52d2de25d97cac60c676302b41733ea11e09cafe921859d9a5c28",
+      "git_blob": "60fda5e7d21d01f04f5f98bee265c439b829ec27"
+    },
+    "indexer": {
+      "size_bytes": 1301,
+      "sha256": "0e6d15d47a4b2e2c12c2ecdbaaed2960522f6465dcd158f4cc7e5e3ba7f88e19",
+      "git_blob": "b2c37a926cb2e9b9e3ad9fd7c0ef5de310abeda7"
+    },
+    "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "scope": "Read-only actual-episode evidence analysis. No original/copy/ref/runtime request, no source mutation, no installed-native ABI claim, no inferred individual Offer result, and no reused historical-episode cause."
+}

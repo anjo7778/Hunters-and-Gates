@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "core_guard_diagnostic_exact_ref_readback",
+  "at": "2026-12-05 10:55:56 UTC",
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-combined157af-tournament-return-observation-20261205",
+    "node_id": "REF_kwDOWB8r6NoAUXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtY29tYmluZWQxNTdhZi10b3VybmFtZW50LXJldHVybi1vYnNlcnZhdGlvbi0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-combined157af-tournament-return-observation-20261205",
+    "object": {
+      "sha": "0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0cc1c41f7aa546daf2376edcbe628e600a788ae8"
+    }
+  },
+  "expected_commit": "0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+  "tree": "8db651ddf89d7f3c54899d0b9dfac6d72e5e3211",
+  "ordered_parents": [
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "creation": "80b37bfd1a0000df5eee3bb2130d0e204f59d6f4",
+  "exact": true,
+  "source_or_main_ref_change": false,
+  "qualifying_run": false,
+  "native_acceptance": false
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "current_core_complete_absence_log_analysis_evidence_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-current-core-complete-absence-log/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6542,
+      "sha256": "6f0fab11f642d1bdcedfdccaa80f4a7ec1e398746930a7893eeeb8e521098829",
+      "git_blob": "267d500d30c771c769eab8e589d681b331c8961b"
+    },
+    {
+      "path": "docs/evidence/phase6-current-core-complete-absence-log/literal.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 45115,
+      "sha256": "f1f904843df06cbba06ac022bc9a3591aaf6d2db6b53ddbdee15594373763d7a",
+      "git_blob": "284c2724905d80d238613cc01e6bf1bbd056400c"
+    },
+    {
+      "path": "docs/evidence/phase6-current-core-complete-absence-log/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2343,
+      "sha256": "c9be0eb58906d9495a63b26fd81ec3370e5ecc26e5033ba389d41a29a75518f3",
+      "git_blob": "4bde786da4bab36094b8b3217c0eac8508662d9f"
+    },
+    {
+      "path": "docs/evidence/phase6-current-core-complete-absence-log/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7874,
+      "sha256": "cd17f3db56e1199d569ec706fd2b83cb28e03727d6af585ed057d64e8441013c",
+      "git_blob": "6f4cfeedc7b77eee8caf6f59627584b00895842a"
+    },
+    {
+      "path": "docs/evidence/phase6-current-core-complete-absence-log/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4679,
+      "sha256": "c472e55a9e7678b2516471b1282fa82c2ad17e45af0143d4e7a82bb6b51d3ea3",
+      "git_blob": "83cc53683c8fa46944093214d99e6ea9675dbf86"
+    },
+    {
+      "path": "docs/evidence/phase6-current-core-complete-absence-log/tools-source-directory.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 103083,
+      "sha256": "2b5a5874a126507efe4a30d83e99e4fedb17a5f88742d3c3ee5b5e5c92f6701b",
+      "git_blob": "77ff8b8c95601187ebea6bcfc9c263826419941e"
+    }
+  ],
+  "files_count": 6,
+  "root_chunk_manifest": "c0b652d9c78f55de9bf5698592433d3a8224eb38",
+  "complementary_routing_peer": "7ba692cbfa25f611570bfa35a063a2ca65d0603a",
+  "behavior_repair_authored": false
+}

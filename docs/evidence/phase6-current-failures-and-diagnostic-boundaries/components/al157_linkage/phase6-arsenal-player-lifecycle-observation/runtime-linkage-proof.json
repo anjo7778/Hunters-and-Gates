@@ -1,0 +1,344 @@
+{
+  "schema": 1,
+  "kind": "arsenal_runtime_linkage_static_proof",
+  "status": "SOURCE_SUPPORTED_HOSTED_APPLICATION_PENDING",
+  "checks": 137,
+  "checks_passed": [
+    "wrap_method full size_bytes",
+    "wrap_method full sha256",
+    "wrap_method full git_blob",
+    "wrap_method immutable URL",
+    "wrap_operation full size_bytes",
+    "wrap_operation full sha256",
+    "wrap_operation full git_blob",
+    "wrap_operation immutable URL",
+    "wrap_method_info full size_bytes",
+    "wrap_method_info full sha256",
+    "wrap_method_info full git_blob",
+    "wrap_method_info immutable URL",
+    "wrap_method_injector full size_bytes",
+    "wrap_method_injector full sha256",
+    "wrap_method_injector full git_blob",
+    "wrap_method_injector immutable URL",
+    "wrap_method_extension full size_bytes",
+    "wrap_method_extension full sha256",
+    "wrap_method_extension full git_blob",
+    "wrap_method_extension immutable URL",
+    "wrap_operation_info full size_bytes",
+    "wrap_operation_info full sha256",
+    "wrap_operation_info full git_blob",
+    "wrap_operation_info immutable URL",
+    "injection_info full size_bytes",
+    "injection_info full sha256",
+    "injection_info full git_blob",
+    "injection_info immutable URL",
+    "operation full size_bytes",
+    "operation full sha256",
+    "operation full git_blob",
+    "operation immutable URL",
+    "wrap_method_stage full size_bytes",
+    "wrap_method_stage full sha256",
+    "wrap_method_stage full git_blob",
+    "wrap_method_stage immutable URL",
+    "late_info full size_bytes",
+    "late_info full sha256",
+    "late_info full git_blob",
+    "late_info immutable URL",
+    "bootstrap full size_bytes",
+    "bootstrap full sha256",
+    "bootstrap full git_blob",
+    "bootstrap immutable URL",
+    "service_impl full size_bytes",
+    "service_impl full sha256",
+    "service_impl full git_blob",
+    "service_impl immutable URL",
+    "late_extension full size_bytes",
+    "late_extension full sha256",
+    "late_extension full git_blob",
+    "late_extension immutable URL",
+    "mixin_internals full size_bytes",
+    "mixin_internals full sha256",
+    "mixin_internals full git_blob",
+    "mixin_internals immutable URL",
+    "wrap_method_point full size_bytes",
+    "wrap_method_point full sha256",
+    "wrap_method_point full git_blob",
+    "wrap_method_point immutable URL",
+    "mixin_extensions full size_bytes",
+    "mixin_extensions full sha256",
+    "mixin_extensions full git_blob",
+    "mixin_extensions immutable URL",
+    "TargetSelectors full size_bytes",
+    "TargetSelectors full sha256",
+    "TargetSelectors full git_blob",
+    "TargetSelectors immutable URL",
+    "InjectionInfo full size_bytes",
+    "InjectionInfo full sha256",
+    "InjectionInfo full git_blob",
+    "InjectionInfo immutable URL",
+    "unchanged authenticated target/input new_death_mixin",
+    "unchanged authenticated target/input new_removal_mixin",
+    "unchanged authenticated target/input new_finish_mixin",
+    "unchanged authenticated target/input new_helper",
+    "unchanged authenticated target/input source_entity",
+    "unchanged authenticated target/input source_game_test_info",
+    "unchanged authenticated target/input source_serverplayer_patch",
+    "unchanged authenticated target/input source_common_hooks",
+    "unchanged authenticated target/input source_test_hunters",
+    "exact MixinExtras0.5.5 immutable commit",
+    "exact Fabric Mixin0.8.7 tag",
+    "current generation existing saved log",
+    "literal current runtime Mixin version",
+    "literal current runtime MixinExtras version",
+    "wrap_method exact annotation field String[] method();",
+    "wrap_method exact annotation field boolean remap() default true;",
+    "wrap_method exact annotation field int require() default -1;",
+    "wrap_method exact annotation field int expect() default 1;",
+    "wrap_method exact annotation field int allow() default -1;",
+    "wrap_method exact annotation field int order() default 1000;",
+    "wrap_operation exact annotation field String[] method();",
+    "wrap_operation exact annotation field boolean remap() default true;",
+    "wrap_operation exact annotation field int require() default -1;",
+    "wrap_operation exact annotation field int expect() default 1;",
+    "wrap_operation exact annotation field int allow() default -1;",
+    "wrap_operation exact annotation field int order() default 1000;",
+    "operation INVOKE supports At and exact arguments",
+    "operation generic varargs declaration",
+    "method handler source argument rule",
+    "method injector checks target modifiers/signature",
+    "method injector checks every target argument",
+    "method injector exact Operation argument",
+    "method injector rejects excess or missing arguments",
+    "method whole point does not depend on return count",
+    "method abstract targets rejected",
+    "declared method selector scan",
+    "required count actual application validation",
+    "allowed count actual application validation",
+    "require/allow1 produce maximum1",
+    "ServerPlayer die declared in exact patch context",
+    "ServerPlayer exact callsite",
+    "held fixture is directly constructed ServerPlayer",
+    "Entity owns final setRemoved declaration",
+    "Entity owns actual private removal field",
+    "GameTestInfo owns private finish declaration",
+    "CommonHooks owns static declared boolean method",
+    "actual CommonHooks cancellation Boolean",
+    "die wrapper exact declared owner",
+    "die whole handler excludes separate receiver argument",
+    "event handler exact static parameter list",
+    "event invocation exact descriptor/nonremapped API",
+    "removal target is declaring Entity not inherited ServerPlayer",
+    "finish target declared GameTestInfo",
+    "original source forwards exact arguments",
+    "WrapOperation uses late injection info",
+    "late injection is queued",
+    "late extension executes queued injections at postApply",
+    "service lists late extension before wrap method extension",
+    "service registers extensions in listed order",
+    "nonpriority registration appends",
+    "Mixin processes active extensions in list order",
+    "whole method transformation is postApply",
+    "whole method captures current modified body",
+    "whole method preserves current try/catch body",
+    "whole method move retains declared access then private inner"
+  ],
+  "source_files": [
+    {
+      "key": "wrap_method",
+      "identity": {
+        "size_bytes": 2056,
+        "sha256": "8007a3fba4d1a017b5ceb0ee64c483c4ad73e64e63292b55b997f73bb6b5c439",
+        "git_blob": "d5231961315150a6ddd6068cb99dea9263328dad"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/injector/wrapmethod/WrapMethod.java"
+    },
+    {
+      "key": "wrap_operation",
+      "identity": {
+        "size_bytes": 5529,
+        "sha256": "5320e195d9774277243ece0db8c548dd88dbf7228f5eff917740a2975ea99c63",
+        "git_blob": "41d2facade3de27cfda7ab314370cdd4f0805084"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/injector/wrapoperation/WrapOperation.java"
+    },
+    {
+      "key": "wrap_method_info",
+      "identity": {
+        "size_bytes": 1113,
+        "sha256": "34daefa3ec24e6f6ee4460a30a6d573934056e4755105924a15e39ca8d4705d1",
+        "git_blob": "be05813142ef820d6bdc1244fc3e88c09ec01994"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/injector/wrapmethod/WrapMethodInjectionInfo.java"
+    },
+    {
+      "key": "wrap_method_injector",
+      "identity": {
+        "size_bytes": 4799,
+        "sha256": "985ef93d193326d55aa54ef85f49b237324c71df8175fc55798017e62b22eaa5",
+        "git_blob": "fa8d92b9205654344af20a8b4db2cef8579a4755"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/injector/wrapmethod/WrapMethodInjector.java"
+    },
+    {
+      "key": "wrap_method_extension",
+      "identity": {
+        "size_bytes": 1861,
+        "sha256": "6dff0af50c8b7266d8ca2df7c5cfa79396c0bed2e6ece80c3b2fe626f280f8ab",
+        "git_blob": "736f0b1f5f374830a42e915296acccd2fffce8c4"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/injector/wrapmethod/WrapMethodApplicatorExtension.java"
+    },
+    {
+      "key": "wrap_operation_info",
+      "identity": {
+        "size_bytes": 3988,
+        "sha256": "72b1d11f2360b02036705ed802a35d3ef373bc64c0f617d914dff2b0498fbc9c",
+        "git_blob": "a7bf721bf27e051d91c28ecdc50c8d8fcb072867"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/injector/wrapoperation/WrapOperationInjectionInfo.java"
+    },
+    {
+      "key": "injection_info",
+      "identity": {
+        "size_bytes": 785,
+        "sha256": "bc3cc387c2e3feb697f956a060e7de2d64f7866bf79600ae6b4d329d311e4993",
+        "git_blob": "77bbe53364a95523a34d51023c3467df71e3083e"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/injector/MixinExtrasInjectionInfo.java"
+    },
+    {
+      "key": "operation",
+      "identity": {
+        "size_bytes": 515,
+        "sha256": "2fd1f6c097d82067f0d2d82f6ff2e70e9613e9099c664196f044a4328c8a69f7",
+        "git_blob": "7fbf14c7e1e4923dfba88ecd8663901a159ed670"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/injector/wrapoperation/Operation.java"
+    },
+    {
+      "key": "wrap_method_stage",
+      "identity": {
+        "size_bytes": 9988,
+        "sha256": "da9c45ac29ebb05a703bb16d5cdfacb581b875e4aa4b3004e87dffba6829a123",
+        "git_blob": "aa39071cbf629831d8068e99ed11817031dfe4be"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/injector/wrapmethod/WrapMethodStage.java"
+    },
+    {
+      "key": "late_info",
+      "identity": {
+        "size_bytes": 2165,
+        "sha256": "f46bf1b0c2fc666c3b502f88c7f40cca0a774fe2f1f6eeecae072b997880357a",
+        "git_blob": "d8e3d89c1cf41fe01130897f26d994fd5c7eaa72"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/injector/MixinExtrasLateInjectionInfo.java"
+    },
+    {
+      "key": "bootstrap",
+      "identity": {
+        "size_bytes": 549,
+        "sha256": "945deea210556f006cfa19c7c0f72f8a3bb9a1744f2d7d56dcccbcfd474754b1",
+        "git_blob": "ce2c0afcf8e4eceea21d4b5acbcbdb93376bd748"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/MixinExtrasBootstrap.java"
+    },
+    {
+      "key": "service_impl",
+      "identity": {
+        "size_bytes": 12312,
+        "sha256": "e4be15e9086fe8f32f5ce33e3113b529a51cbb3855a2b6179642944c702b8053",
+        "git_blob": "f05f9c3143cebf2c465cc894661b3d6222d133bd"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/service/MixinExtrasServiceImpl.java"
+    },
+    {
+      "key": "late_extension",
+      "identity": {
+        "size_bytes": 2345,
+        "sha256": "a3dbef5acddd449c26c6dcba16a047e6e8fb1e50b50a43c86a99dcb754ec1091",
+        "git_blob": "7f1b0faff65388b265a5440c5556789bf72e2e7e"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/injector/LateInjectionApplicatorExtension.java"
+    },
+    {
+      "key": "mixin_internals",
+      "identity": {
+        "size_bytes": 8860,
+        "sha256": "05f73ea06d0e400ba46a53feb21065eff7946dabc3fbdfafa6abcda3a01da4d8",
+        "git_blob": "86721b35a09033fa626156b3b213d42fb66dc033"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/utils/MixinInternals.java"
+    },
+    {
+      "key": "wrap_method_point",
+      "identity": {
+        "size_bytes": 710,
+        "sha256": "430b0d36cc9e4bea1bb6d103e157d960a5a0196ac43b293239f04389dae315cb",
+        "git_blob": "c2763723617e127eef3c877b4a23c5884561445e"
+      },
+      "url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/b78912113b5b037dfd27d4b651231fd6895243bb/src/main/java/com/llamalad7/mixinextras/injector/wrapmethod/WrapMethodInjectionPoint.java"
+    },
+    {
+      "key": "mixin_extensions",
+      "identity": {
+        "size_bytes": 7952,
+        "sha256": "9fd226e5da704a8a7323e4cfe5b898a5d6d2490506df77f9612c392fbd0230eb",
+        "git_blob": "8512cfbae725e07c31c24f8fb01556d50e61b11e"
+      },
+      "url": "https://raw.githubusercontent.com/FabricMC/Mixin/5c563d94c8612b8cdaa876dc6c7b47d51cd59b97/src/main/java/org/spongepowered/asm/mixin/transformer/ext/Extensions.java"
+    },
+    {
+      "key": "TargetSelectors",
+      "identity": {
+        "size_bytes": 15117,
+        "sha256": "3f036c974bb2a1c5c4ea0596fdb0be1e60c77afbb27632ff41cbdbc0720b1cee",
+        "git_blob": "b46ee143ecd4ea6efbb24b6277fdda2465652b96"
+      },
+      "url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/selectors/TargetSelectors.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97"
+    },
+    {
+      "key": "InjectionInfo",
+      "identity": {
+        "size_bytes": 29167,
+        "sha256": "c951ae70f38685444f873028986eebbf603401c36eb80e4263650c95c6d559d0",
+        "git_blob": "743ca0dff43641567d0f189f84c6cd9db753cfc1"
+      },
+      "url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/struct/InjectionInfo.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97"
+    }
+  ],
+  "saved_runtime_version_rows": [
+    {
+      "line": 905,
+      "utf16_start": 109764,
+      "utf16_end": 110090,
+      "utf8_start": 109868,
+      "content": "2026-12-05T08:55:25.4536076Z [08:55:24] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER"
+    },
+    {
+      "line": 941,
+      "utf16_start": 114244,
+      "utf16_end": 114421,
+      "utf8_start": 114348,
+      "content": "2026-12-05T08:55:27.5378295Z [08:55:27] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5)."
+    },
+    {
+      "line": 1382,
+      "utf16_start": 188234,
+      "utf16_end": 188560,
+      "utf8_start": 188338,
+      "content": "2026-12-05T08:56:21.3814862Z [08:56:20] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER"
+    },
+    {
+      "line": 1418,
+      "utf16_start": 192714,
+      "utf16_end": 192891,
+      "utf8_start": 192818,
+      "content": "2026-12-05T08:56:23.1686938Z [08:56:23] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5)."
+    }
+  ],
+  "source_unchanged": true,
+  "installed_bytecode_equivalence": false,
+  "compiler_or_mixin_execution": false,
+  "original_requests": 0,
+  "ref_actions": 0
+}

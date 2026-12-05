@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "retained_core_absence_log_concrete_tree_peer_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-core-absence-log-retained-reader/concrete-tree-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bf776dcfaf2c616d02996235dc54d1f891b6d2c",
+      "size_bytes": 10583,
+      "sha256": "3f844b77b73770531474f706fc0f240798a2c504e8cece451566ad98e61f3bca",
+      "git_blob": "2bf776dcfaf2c616d02996235dc54d1f891b6d2c"
+    },
+    {
+      "path": "docs/evidence/phase6-core-absence-log-retained-reader/concrete-tree-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7454d936a4ab3b866df0f64a04048861a2f0fb29",
+      "size_bytes": 9884,
+      "sha256": "b481bb19b5b03548ddea21ef388ce6ceb094f3e4fb30180d780f04b7e71f8084",
+      "git_blob": "7454d936a4ab3b866df0f64a04048861a2f0fb29"
+    },
+    {
+      "path": "docs/evidence/phase6-core-absence-log-retained-reader/concrete-tree-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be6f837e307a7e2042a0fcfd8ec316d2ac6e38d4",
+      "size_bytes": 5473,
+      "sha256": "ad06a992d6ed5a1e6c8a2b9909ff876a46be7b3a4ab9c55eaaf5c60eb24c7ce4",
+      "git_blob": "be6f837e307a7e2042a0fcfd8ec316d2ac6e38d4"
+    },
+    {
+      "path": "docs/evidence/phase6-core-absence-log-retained-reader/concrete-tree-peer/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf01a8923036d06e98fc335eeaa602c78ffde754",
+      "size_bytes": 2547,
+      "sha256": "865428362d213bd722c294414fb16cd6145d05d946a2956ce703636302207748",
+      "git_blob": "bf01a8923036d06e98fc335eeaa602c78ffde754"
+    }
+  ],
+  "original_requests": 0,
+  "ref_actions": 0
+}

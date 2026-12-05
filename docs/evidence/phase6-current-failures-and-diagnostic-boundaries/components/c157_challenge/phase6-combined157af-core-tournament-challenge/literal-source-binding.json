@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "kind": "current_core_tournament_challenge_literal_source_binding",
+  "source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "event": "pull_request",
+    "run_id": 47501304718,
+    "job_id": 145615714735
+  },
+  "documents": {
+    "absenceXml": {
+      "size_bytes": 71973,
+      "sha256": "52b8162751e07fd4b8355f8123706488019d2e22a61e795e2c94b6c9aef6cfe0",
+      "git_blob": "28026bb50867d089ee3fa2a647b31bfe1afc44bc"
+    },
+    "fullXml": {
+      "size_bytes": 120419,
+      "sha256": "dfc3b67e6fb84c3b7b69948a7d1c033d1a3a41caa1fce09db39fe456c629a3c5",
+      "git_blob": "958483c2fc62fae1ac94b5071e776bb60e107769"
+    },
+    "originalMap": {
+      "size_bytes": 21643,
+      "sha256": "ec9ea7a55df97b2b5e627e87293cf2637aec9d1efbed2ea1253807eb1912e247",
+      "git_blob": "9707a63538403a4d7f8fe1552840b6ef5149b5b7"
+    },
+    "inspection": {
+      "size_bytes": 112937,
+      "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
+      "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
+    },
+    "recovery": {
+      "size_bytes": 3493,
+      "sha256": "237970345bf1d18c38c4472819b78041203df77ca8b90b04da8368dc780cef1a",
+      "git_blob": "76f5665d4af4c784512d502c78c91d0d4be2eea3"
+    },
+    "fixture": {
+      "size_bytes": 18450,
+      "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+      "git_blob": "4be061794c037345f35c520408aed7abbe61ceac"
+    },
+    "cleanup": {
+      "size_bytes": 4170,
+      "sha256": "46ec96b1ff2a9d4cbd32ac1a58544c29cb4c2a54ea6908362f431638e3f5fe91",
+      "git_blob": "6fac6258331d6a768b2cd1adbe2effe68f266b73"
+    },
+    "service": {
+      "size_bytes": 66933,
+      "sha256": "f993d562ca27d95d325b06097ee9db1fa6ec9947998953192eec824e48f47d16",
+      "git_blob": "fb059a033900815af2e840c31cce582f92faf576"
+    },
+    "powerTargets": {
+      "size_bytes": 10106,
+      "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+      "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176"
+    },
+    "collector": {
+      "size_bytes": 10550,
+      "sha256": "ca24316a95807048c72524dc6c8b667d96d0f858a1e6bd32a87e9aba2d049925",
+      "git_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6"
+    },
+    "platformDirectory": {
+      "size_bytes": 18469,
+      "sha256": "6ddb8ed45a55d04cba245683a5ba0dc3c7f44414c4538c62d1d59de532dd04f6",
+      "git_blob": "78935144043d852f0657b1e69cb0c80988629f46"
+    },
+    "tournamentDirectory": {
+      "size_bytes": 13470,
+      "sha256": "a64f17932c6f4dba62eae4121fa7622928cba112a9102878ce9402568dc49dca",
+      "git_blob": "fb47e65ef6e75fe8f48bb27d5c1ab7fb30450e58"
+    },
+    "fixtureDirectory": {
+      "size_bytes": 347448,
+      "sha256": "674d892ff6188fe6c243a89ee5f3bb2b3a3e4b333c45c0540df6de02256f5060",
+      "git_blob": "46f8252b073a397529081e87a85c7e713886324d"
+    }
+  },
+  "source_paths": {
+    "fixture": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+    "cleanup": "addon/src/main/java/com/huntersandgates/platform/EntityDepartureCleanup.java",
+    "service": "addon/src/main/java/com/huntersandgates/tournament/TournamentService.java",
+    "powerTargets": "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java",
+    "collector": "tools/collect_addon_results.py"
+  },
+  "xml": {
+    "test_name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+    "absence_case_count": 595,
+    "absence_failure_count": 1,
+    "absence_selected_case": [
+      "<testcase classname=\"huntersgates:formation_arena\" name=\"nativetournamentreturnmovesonlyaftersectiontraversal\" time=\"0.012\"><failure message=\"(-2344449, -60, -12218608) Safe departure restores only the owned return, grants no health and preserves other section occupants\"/></testcase>"
+    ],
+    "full_case_count": 1011,
+    "full_selected_case": [
+      "<testcase classname=\"huntersgates:formation_arena\" name=\"nativetournamentreturnmovesonlyaftersectiontraversal\" time=\"0.006\"/>"
+    ],
+    "selection_method": "Complete self-closing or paired testcase elements; selected element count is checked against the number of testcase start tags, without claiming a general-purpose XML parser."
+  },
+  "retained_archive_evidence": {
+    "member": {
+      "name": "gametest-without-society/logs/latest.log",
+      "directory": false,
+      "crc32": "b0059423",
+      "bytes": 9740984,
+      "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+      "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+    },
+    "selected_export": {
+      "name": "gametest-without-society/logs/latest.log",
+      "output": "original-core-without-society-latest.log.gz",
+      "role": "original_collected_scrubbed_absence_file_log",
+      "content_kind": "utf8_text",
+      "limit": 8388608,
+      "original": {
+        "bytes": 9740984,
+        "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+        "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+      },
+      "retained_in_original_zip": true,
+      "status": "portable_omitted",
+      "reason": "individual_export_bound"
+    },
+    "tournament_json_members": [],
+    "computed_only_member_git_sha_must_not_be_fetched": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+  },
+  "spans": [
+    {
+      "label": "unchanged original five-conjunct assertion",
+      "key": "fixture",
+      "source": {
+        "size_bytes": 18450,
+        "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+        "git_blob": "4be061794c037345f35c520408aed7abbe61ceac"
+      },
+      "first_line": 81,
+      "last_line": 120,
+      "start_char": 5202,
+      "end_char": 8272,
+      "start_utf8_byte": 5202,
+      "text": "    @GameTest(template = \"formation_arena\", batch = \"native_entity_departure\", timeoutTicks = 100)\n    public static void nativeTournamentReturnMovesOnlyAfterSectionTraversal(GameTestHelper h) {\n        var f = new Fixture(h);\n        try {\n            var start = f.actor.position();\n            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);\n            h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), \"Saved native return crosses a real section boundary\");\n            var floor = BlockPos.containing(destination).below();\n            f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);\n            var saved = new CompoundTag(); saved.putString(\"dimension\", f.level.dimension().location().toString());\n            saved.putDouble(\"x\", destination.x); saved.putDouble(\"y\", destination.y); saved.putDouble(\"z\", destination.z);\n            f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved);\n            var witnesses = List.of(f.witness(), f.witness());\n            float health = f.actor.getHealth();\n            f.visibility(Visibility.HIDDEN);\n            h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)\n                            && f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                    \"The native leave callback retains the saved return without moving its current section entry\");\n            f.visibility(Visibility.TICKING);\n            h.runAfterDelay(1, () -> {\n                try {\n                    boolean safeReturn = f.actor.position().distanceToSqr(destination) < .001\n                                    && !f.actor.getPersistentData().contains(\"huntersgates:tournament_return\")\n                                    && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health\n                                    && witnesses.stream().noneMatch(Entity::isRemoved);\n                    try {\n                        if (!safeReturn) observeTournamentReturnFailure(f, start, destination, health, witnesses);\n                    } finally {\n                        h.assertTrue(safeReturn,\n                                \"Safe departure restores only the owned return, grants no health and preserves other section occupants\");\n                    }\n                    f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved.copy());\n                    TournamentService.departed(f.actor);\n                    h.assertTrue(!f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                            \"Explicit tournament departure remains synchronous outside native traversal\");\n                    f.close(); h.succeed();\n                } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n            });\n        } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n    }",
+      "selection_identity": {
+        "size_bytes": 3070,
+        "sha256": "7cd8f594e96bf65007ea63c8646715cbe801b32a7be798d50e6a43007058ea98",
+        "git_blob": "db5820a65d6baeab5e887b1c81cb36742e03a289"
+      }
+    },
+    {
+      "label": "post-predicate bounded observer and both output routes",
+      "key": "fixture",
+      "source": {
+        "size_bytes": 18450,
+        "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+        "git_blob": "4be061794c037345f35c520408aed7abbe61ceac"
+      },
+      "first_line": 122,
+      "last_line": 205,
+      "start_char": 8274,
+      "end_char": 14275,
+      "start_utf8_byte": 8274,
+      "text": "    /** Terminal held-reference reads only; the original frozen assertion still fails. */\n    private static void observeTournamentReturnFailure(Fixture f, Vec3 start, Vec3 destination,\n            float originalHealth, List<Entity> witnesses) {\n        try {\n            var actor = f.actor;\n            var position = actor.position();\n            float currentHealth = actor.getHealth();\n            boolean pending = EntityDepartureCleanup.pending(actor);\n            var data = actor.getPersistentData();\n            boolean returnPresent = data.contains(\"huntersgates:tournament_return\");\n            var report = new java.util.LinkedHashMap<String, Object>();\n            report.put(\"kind\", \"read_only_tournament_return_failure_v1\");\n            report.put(\"source_commit\", boundedObservationText(System.getenv(\"GITHUB_SHA\")));\n            report.put(\"frozen_original_guard_pass\", false);\n            report.put(\"scope\", \"Held original actor, destination, witnesses and existing tag/queue scalars after the unchanged one-delay assertion failed\");\n            report.put(\"snapshot_reads_are_not_atomic\", true);\n            report.put(\"snapshot_conjuncts_are_post_predicate_reads\", true);\n            report.put(\"original_test_timeout_ticks\", 100);\n            report.put(\"original_observation_delay_ticks\", 1);\n            report.put(\"original_start\", observationPosition(start));\n            report.put(\"saved_destination\", observationPosition(destination));\n            report.put(\"actor_uuid\", actor.getUUID().toString());\n            report.put(\"actor_tick_count\", actor.tickCount);\n            report.put(\"actor_position\", observationPosition(position));\n            report.put(\"actor_removed\", actor.isRemoved());\n            report.put(\"actor_removal_reason\", String.valueOf(actor.getRemovalReason()));\n            report.put(\"actor_health\", observationNumber(currentHealth));\n            report.put(\"actor_max_health\", observationNumber(actor.getMaxHealth()));\n            report.put(\"original_health\", observationNumber(originalHealth));\n            report.put(\"destination_distance_squared\", observationNumber(position.distanceToSqr(destination)));\n            report.put(\"return_tag_present\", returnPresent);\n            if (returnPresent) {\n                var tag = data.getCompound(\"huntersgates:tournament_return\");\n                report.put(\"remaining_return\", java.util.Map.of(\n                        \"dimension\", boundedObservationText(tag.getString(\"dimension\")),\n                        \"position\", List.of(observationNumber(tag.getDouble(\"x\")),\n                                observationNumber(tag.getDouble(\"y\")), observationNumber(tag.getDouble(\"z\")))));\n            }\n            report.put(\"pending_any\", pending);\n            report.put(\"pending_combat\", EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.COMBAT));\n            report.put(\"pending_tournament\", EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.TOURNAMENT));\n            var rows = new ArrayList<java.util.Map<String, Object>>();\n            boolean witnessesPresent = true;\n            for (int i = 0; i < Math.min(2, witnesses.size()); i++) {\n                Entity witness = witnesses.get(i);\n                boolean removed = witness.isRemoved();\n                witnessesPresent &= !removed;\n                rows.add(java.util.Map.of(\"uuid\", witness.getUUID().toString(), \"removed\", removed,\n                        \"removal_reason\", String.valueOf(witness.getRemovalReason()),\n                        \"tick_count\", witness.tickCount, \"position\", observationPosition(witness.position())));\n            }\n            report.put(\"witness_count\", witnesses.size());\n            report.put(\"witnesses\", rows);\n            report.put(\"witnesses_omitted\", Math.max(0, witnesses.size() - rows.size()));\n            report.put(\"snapshot_conjuncts\", java.util.Map.of(\n                    \"at_saved_destination\", position.distanceToSqr(destination) < .001,\n                    \"return_tag_absent\", !returnPresent, \"pending_absent\", !pending,\n                    \"no_health_increase\", currentHealth <= originalHealth,\n                    \"original_witnesses_not_removed\", witnesses.size() == rows.size() && witnessesPresent));\n            report.put(\"not_measured\", List.of(\"destination load/collision/liquid/support at restoration\",\n                    \"actor pose or health at the earlier Post drain\", \"intermediate actor changes\"));\n            String json = new com.google.gson.GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report) + \"\\n\";\n            byte[] bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8);\n            if (bytes.length > 8192 || json.lines().anyMatch(line -> line.length() > 512)) {\n                System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE payload_bound\"); return;\n            }\n            var cwd = java.nio.file.Path.of(\"\").toAbsolutePath().normalize();\n            String profile = switch (cwd.getFileName().toString()) {\n                case \"gametest-world\" -> \"full\";\n                case \"gametest-without-society\" -> \"without-society\";\n                default -> null;\n            };\n            if (profile != null) {\n                var directory = cwd.getParent().resolve(\"modern-native-evidence\");\n                java.nio.file.Files.createDirectories(directory);\n                java.nio.file.Files.write(directory.resolve(profile + \"-tournament-return-failure-observation.json\"), bytes);\n            } else System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_FILE_UNAVAILABLE unexpected_working_directory\");\n            System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_FAILURE_BEGIN\");\n            System.out.print(json);\n            System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_FAILURE_END\");\n        } catch (Exception | LinkageError unavailable) {\n            System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE \" + unavailable.getClass().getSimpleName());\n        }\n    }",
+      "selection_identity": {
+        "size_bytes": 6001,
+        "sha256": "58f313e97b29c5afc16a6835f0e550024e350daa90c120bc15c5f8845120bd32",
+        "git_blob": "242110d13b8e114823a39efc32c50d65f01f5772"
+      }
+    },
+    {
+      "label": "original actor, destination support, witnesses and cleanup lifecycle",
+      "key": "fixture",
+      "source": {
+        "size_bytes": 18450,
+        "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+        "git_blob": "4be061794c037345f35c520408aed7abbe61ceac"
+      },
+      "first_line": 225,
+      "last_line": 272,
+      "start_char": 15249,
+      "end_char": 18441,
+      "start_utf8_byte": 15249,
+      "text": "    private static final class Fixture implements AutoCloseable {\n        final GameTestHelper h;\n        final ServerLevel level;\n        final HunterEntity actor;\n        final ChunkPos chunk;\n        final List<Entity> bodies = new ArrayList<>();\n        boolean closed;\n        BlockPos floor;\n        net.minecraft.world.level.block.state.BlockState oldFloor;\n        Fixture(GameTestHelper h) {\n            this.h = h; level = h.getLevel();\n            var point = h.absolutePos(new BlockPos(16, 2, 16)); chunk = new ChunkPos(point);\n            actor = (HunterEntity) SololevelingModEntities.HUNTER.get().create(level);\n            h.assertTrue(actor != null, \"The pinned native Hunter entity exists\");\n            actor.setPos(chunk.getMinBlockX() + 8.5, point.getY(), chunk.getMinBlockZ() + 8.5);\n            actor.setNoAi(true); actor.setNoGravity(true);\n            h.testInfo.addListener(new GameTestListener() {\n                @Override public void testStructureLoaded(GameTestInfo test) {}\n                @Override public void testPassed(GameTestInfo test, GameTestRunner runner) { close(); }\n                @Override public void testFailed(GameTestInfo test, GameTestRunner runner) { close(); }\n                @Override public void testAddedForRerun(GameTestInfo oldTest, GameTestInfo newTest, GameTestRunner runner) { close(); }\n            });\n            actor.getPersistentData().putString(\"huntersgates_family_v1\", PowerFamily.SANS.id());\n            NpcPowerProfiles.ensure(actor);\n            h.assertTrue(level.addFreshEntity(actor), \"Native Hunter is admitted to the actual section manager\");\n            bodies.add(actor); visibility(Visibility.TICKING);\n            h.assertTrue(level.getEntity(actor.getUUID()) == actor && PowerCombat.canUseAbility(actor, \"bone_barrage\"),\n                    \"The original unmanaged starter permission is available in the loaded native section\");\n        }\n        PowerEffectEntity effect() {\n            var effect = PowerEffectEntity.spawn(actor, \"bone_barrage\", PowerEffectEntity.SIGIL, actor.position(), actor.position(), .2f, 100);\n            h.assertTrue(effect != null && !effect.isRemoved(), \"Original owned effect enters the same native entity section\");\n            bodies.add(effect); return effect;\n        }\n        Entity witness() {\n            var entity = EntityType.HUSK.create(level); h.assertTrue(entity != null, \"Native section witness exists\");\n            entity.setNoAi(true); entity.setNoGravity(true); entity.setPos(actor.position().add(0, 0, 2));\n            h.assertTrue(level.addFreshEntity(entity), \"Independent witness is admitted after the owner in the same live section\");\n            bodies.add(entity); return entity;\n        }\n        void visibility(Visibility visibility) { manager(level).updateChunkStatus(chunk, visibility); }\n        @Override public void close() {\n            if (closed) return; closed = true;\n            visibility(Visibility.TICKING); PowerCombat.clear(actor);\n            actor.getPersistentData().remove(\"huntersgates:tournament_return\");\n            bodies.forEach(Entity::discard);\n            if (floor != null) level.setBlock(floor, oldFloor, 2);\n        }",
+      "selection_identity": {
+        "size_bytes": 3192,
+        "sha256": "d82e95ec21645c0dd5a95db1914b24c6a2de75a6eb1e7bc5dc9fd533a994a3a3",
+        "git_blob": "0a8c2ceb49e33f370c3ce473199a1b38642d054c"
+      }
+    },
+    {
+      "label": "identity-owned deferred queue and Post/stop drains",
+      "key": "cleanup",
+      "source": {
+        "size_bytes": 4170,
+        "sha256": "46ec96b1ff2a9d4cbd32ac1a58544c29cb4c2a54ea6908362f431638e3f5fe91",
+        "git_blob": "6fac6258331d6a768b2cd1adbe2effe68f266b73"
+      },
+      "first_line": 21,
+      "last_line": 78,
+      "start_char": 749,
+      "end_char": 4167,
+      "start_utf8_byte": 749,
+      "text": "/** Native chunk demotion posts leave events while iterating live entity sections.\n * Revoke authority immediately; remove bodies and restore positions only after\n * that traversal has returned. This queue never replaces a saved ownership record. */\n@EventBusSubscriber(modid = HuntersGates.ID)\npublic final class EntityDepartureCleanup {\n    public enum Owner { COMBAT, TOURNAMENT }\n    private static final Map<LivingEntity, Pending> PENDING = new IdentityHashMap<>();\n    private static final ArrayDeque<Pending> ORDER = new ArrayDeque<>();\n    private static final class Pending {\n        final LivingEntity actor;\n        final MinecraftServer server;\n        final Map<Owner, Runnable> actions = new EnumMap<>(Owner.class);\n        Pending(LivingEntity actor, MinecraftServer server) { this.actor = actor; this.server = server; }\n    }\n    private EntityDepartureCleanup() {}\n\n    public static void defer(LivingEntity actor, Owner owner, Runnable cleanup) {\n        if (!(actor.level() instanceof ServerLevel level) || !level.getServer().isSameThread()\n                || actor.isAlwaysTicking()) throw new IllegalStateException(\"Only a server-owned non-player departure may be queued\");\n        var work = PENDING.get(actor);\n        if (work == null) {\n            work = new Pending(actor, level.getServer()); PENDING.put(actor, work); ORDER.addLast(work);\n        }\n        work.actions.putIfAbsent(owner, cleanup);\n    }\n    public static boolean pending(Entity actor) { return actor != null && !actor.level().isClientSide && PENDING.containsKey(actor); }\n    public static boolean pending(Entity actor, Owner owner) {\n        if (actor == null || actor.level().isClientSide) return false;\n        var work = PENDING.get(actor); return work != null && work.actions.containsKey(owner);\n    }\n    private static void drain(MinecraftServer server) {\n        for (var work : List.copyOf(ORDER)) {\n            if (work.server != server || PENDING.get(work.actor) != work) continue;\n            var completed = EnumSet.noneOf(Owner.class);\n            // At most the two owned lifecycle hooks. Keep the fence installed\n            // through every callback, including callbacks queued by cleanup.\n            while (true) {\n                Owner next = null;\n                for (var owner : Owner.values()) if (work.actions.containsKey(owner) && !completed.contains(owner)) { next = owner; break; }\n                if (next == null) break;\n                completed.add(next); work.actions.get(next).run();\n            }\n            PENDING.remove(work.actor, work);\n            ORDER.removeFirstOccurrence(work);\n        }\n    }\n    @SubscribeEvent(priority = EventPriority.HIGHEST)\n    public static void tick(ServerTickEvent.Post event) { drain(event.getServer()); }\n    @SubscribeEvent(priority = EventPriority.LOWEST)\n    public static void stopping(ServerStoppingEvent event) { drain(event.getServer()); }\n    @SubscribeEvent(priority = EventPriority.LOWEST)\n    public static void stopped(ServerStoppedEvent event) {\n        // Level shutdown can emit further leaves after the final ordinary tick.\n        // Native world teardown and each owner's stop hook have already retired\n        // those bodies; do not retain their old server or actor references.\n        PENDING.values().removeIf(work -> work.server == event.getServer());\n        ORDER.removeIf(work -> work.server == event.getServer());\n    }",
+      "selection_identity": {
+        "size_bytes": 3418,
+        "sha256": "26a8d66997589cbdb029e8f8db3ef08120ae90d78ecceb656bfc0e69d785e9a8",
+        "git_blob": "f6c2c2fa712774e9899cf457b596dcc90132ab23"
+      }
+    },
+    {
+      "label": "save, move and guarded return restoration",
+      "key": "service",
+      "source": {
+        "size_bytes": 66933,
+        "sha256": "f993d562ca27d95d325b06097ee9db1fa6ec9947998953192eec824e48f47d16",
+        "git_blob": "fb059a033900815af2e840c31cce582f92faf576"
+      },
+      "first_line": 437,
+      "last_line": 458,
+      "start_char": 34165,
+      "end_char": 35750,
+      "start_utf8_byte": 34172,
+      "text": "    private static void saveReturn(LivingEntity actor) {\n        if (actor.getPersistentData().contains(RETURN)) return;\n        CompoundTag tag = new CompoundTag(); tag.putString(\"dimension\", actor.level().dimension().location().toString());\n        tag.putDouble(\"x\", actor.getX()); tag.putDouble(\"y\", actor.getY()); tag.putDouble(\"z\", actor.getZ());\n        actor.getPersistentData().put(RETURN, tag);\n    }\n    private static void move(LivingEntity actor, Vec3 destination) {\n        actor.stopRiding(); actor.setDeltaMovement(Vec3.ZERO); actor.fallDistance = 0;\n        if (actor instanceof ServerPlayer player) player.connection.teleport(destination.x, destination.y, destination.z, player.getYRot(), player.getXRot());\n        else actor.teleportTo(destination.x, destination.y, destination.z);\n        if (actor instanceof Mob mob) { mob.getNavigation().stop(); mob.setTarget(null); }\n    }\n    public static void restoreReturn(LivingEntity actor) {\n        if (!actor.getPersistentData().contains(RETURN)) return;\n        CompoundTag tag = actor.getPersistentData().getCompound(RETURN);\n        if (actor.level() instanceof ServerLevel level && level.dimension().location().toString().equals(tag.getString(\"dimension\"))) {\n            Vec3 pos = new Vec3(tag.getDouble(\"x\"), tag.getDouble(\"y\"), tag.getDouble(\"z\"));\n            if (Double.isFinite(pos.lengthSqr()) && actor.distanceToSqr(pos) < 128 * 128\n                    && com.huntersandgates.platform.PowerTargets.standable(actor, pos)) move(actor, pos);\n        }\n        actor.getPersistentData().remove(RETURN);\n    }",
+      "selection_identity": {
+        "size_bytes": 1585,
+        "sha256": "8ea4e24e6e3932634b87cf6dea5e440f1c10d0ce9f459de0315318393fb37f44",
+        "git_blob": "eb56c5f59d95c114523cb8163f169fff7bcf9d06"
+      }
+    },
+    {
+      "label": "tournament ownership, deferred cleanup and rejoin fence",
+      "key": "service",
+      "source": {
+        "size_bytes": 66933,
+        "sha256": "f993d562ca27d95d325b06097ee9db1fa6ec9947998953192eec824e48f47d16",
+        "git_blob": "fb059a033900815af2e840c31cce582f92faf576"
+      },
+      "first_line": 573,
+      "last_line": 618,
+      "start_char": 45260,
+      "end_char": 48185,
+      "start_utf8_byte": 45267,
+      "text": "    private static boolean departureOwned(LivingEntity actor) {\n        return participating(actor) || RECOVERY.containsKey(actor) || SPECTATORS.containsKey(actor)\n                || TournamentSuppression.limited(actor) || actor.getPersistentData().contains(RETURN);\n    }\n    /** Only native non-player untracking needs deferred entity/position changes. */\n    public static void untracked(LivingEntity actor) {\n        if (!departureOwned(actor) || EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.TOURNAMENT)) return;\n        var captured = new ArrayList<DepartingProjectile>();\n        Bout active = bout(actor);\n        if (active != null && actor.level() instanceof ServerLevel level) {\n            // Native processUnloads may remove the body before ServerTick.Post,\n            // making Projectile.getOwner() forget it. Observe only this bout's\n            // existing cleanup area; no entities or ownership are changed here.\n            for (Entity entity : level.getEntities((Entity) null, TournamentArena.bounds(active.arena).inflate(32), e -> e instanceof Projectile)) {\n                var projectile = (Projectile) entity;\n                Entity nativeOwner = projectile.getOwner();\n                if (nativeOwner != null && damageOwner(projectile) == actor) {\n                    var retained = new DepartingProjectile(projectile, actor, nativeOwner);\n                    captured.add(retained); DEPARTING_PROJECTILES.put(projectile, retained);\n                }\n            }\n        }\n        EntityDepartureCleanup.defer(actor, EntityDepartureCleanup.Owner.TOURNAMENT, () -> {\n            try { departed(actor); }\n            finally {\n                for (var retained : captured) {\n                    // A real reassignment belongs to its new native owner and\n                    // must not be discarded using our earlier observation.\n                    Entity currentOwner = retained.projectile().getOwner();\n                    if ((currentOwner == null || currentOwner == retained.nativeOwner())\n                            && ((TournamentProjectileOwnerAccess) retained.projectile()).huntersgates$ownedBy(retained.nativeOwner())) retained.projectile().discard();\n                    DEPARTING_PROJECTILES.remove(retained.projectile(), retained);\n                }\n            }\n        });\n    }\n    public static void departed(LivingEntity actor) {\n        if (!departureOwned(actor)) return;\n        Bout active = bout(actor);\n        if (active != null) finish(actor.getServer(), active, active.identity(active.other(actor)), Outcome.DISQUALIFICATION);\n        RECOVERY.remove(actor); SPECTATORS.remove(actor); cleanup(actor); restoreReturn(actor);\n    }\n    public static void joined(LivingEntity actor) {\n        if (EntityDepartureCleanup.pending(actor)) return;\n        if (!participating(actor)) { TournamentSuppression.cleanupStale(actor); restoreReturn(actor); }\n    }",
+      "selection_identity": {
+        "size_bytes": 2925,
+        "sha256": "aeff58b3ecf748291c61705b6f158b17890a385ee1944436b067b972fcef66cd",
+        "git_blob": "54029c8d226939e6884171baa638f1dfc13869a3"
+      }
+    },
+    {
+      "label": "destination standability predicates",
+      "key": "powerTargets",
+      "source": {
+        "size_bytes": 10106,
+        "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+        "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176"
+      },
+      "first_line": 63,
+      "last_line": 68,
+      "start_char": 4396,
+      "end_char": 4963,
+      "start_utf8_byte": 4396,
+      "text": "    public static boolean standable(LivingEntity actor,Vec3 destination){\n        if(!(actor.level() instanceof ServerLevel level)||!Double.isFinite(destination.lengthSqr()))return false;\n        AABB body=actor.getBoundingBox().move(destination.subtract(actor.position()));BlockPos feet=BlockPos.containing(destination);\n        if(!PowerCombat.isLoadedAndUnobstructed(level,actor,body)||!level.hasChunkAt(feet.below())||level.containsAnyLiquid(body))return false;\n        return level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP);\n    }",
+      "selection_identity": {
+        "size_bytes": 567,
+        "sha256": "873f2b6f77ea89d4707e9ba2c213ea3be688acceb4f023b3d90ba1f3aedb5ad9",
+        "git_blob": "7a1b1e1e985b59980113c201a082becf0d05dae3"
+      }
+    },
+    {
+      "label": "canonical collector selection and output boundary",
+      "key": "collector",
+      "source": {
+        "size_bytes": 10550,
+        "sha256": "ca24316a95807048c72524dc6c8b667d96d0f858a1e6bd32a87e9aba2d049925",
+        "git_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6"
+      },
+      "first_line": 152,
+      "last_line": 178,
+      "start_char": 8339,
+      "end_char": 10050,
+      "start_utf8_byte": 8339,
+      "text": "    files = unit + native + without_society\n    for directory, pattern in [(\"logs\", \"*.log\"), (\"crash-reports\", \"*.txt\")]:\n        files.extend((build / \"gametest-world\" / directory).glob(pattern))\n        files.extend((build / \"gametest-without-society\" / directory).glob(pattern))\n    for source in files:\n        if source.stat().st_size <= 16 * 1024 * 1024:\n            relative = source.relative_to(build)\n            target = output / relative\n            target.parent.mkdir(parents=True, exist_ok=True)\n            target.write_text(scrub(source.read_text(encoding=\"utf-8\", errors=\"replace\")), encoding=\"utf-8\")\n    # Preserve the actual bounded population measurement as a small standalone\n    # artifact as well as in its scrubbed native log. Never infer it from counts.\n    native_log = build / \"gametest-world\" / \"logs\" / \"latest.log\"\n    if native_log.is_file() and native_log.stat().st_size <= 16 * 1024 * 1024:\n        for line in native_log.read_text(encoding=\"utf-8\", errors=\"replace\").splitlines():\n            if \"HG_POPULATION_BENCH \" not in line:\n                continue\n            try:\n                benchmark = json.loads(line.split(\"HG_POPULATION_BENCH \", 1)[1])\n            except (ValueError, IndexError):\n                continue\n            if benchmark.get(\"schema\") == 1 and benchmark.get(\"fixture\") == \"native_phase3_population\":\n                result[\"population_benchmark\"] = benchmark\n                (output / \"population-benchmark.json\").write_text(\n                    json.dumps({\"commit\": result[\"commit\"], **benchmark}, indent=2) + \"\\n\", encoding=\"utf-8\")\n    text = json.dumps(result, indent=2) + \"\\n\"\n    (output / \"result.json\").write_text(text, encoding=\"utf-8\")",
+      "selection_identity": {
+        "size_bytes": 1711,
+        "sha256": "e5188017cbb2ef078ec9cd21c45eea17bb651864546298b701345bfdb1418fdf",
+        "git_blob": "2c7a0b80ad9e35199c051f7ec77b3db78c2499ab"
+      }
+    }
+  ],
+  "limits": {
+    "no_native_execution": true,
+    "no_original_endpoint_request": true,
+    "no_source_mutation": true,
+    "no_failed_conjunct_identified": true
+  }
+}

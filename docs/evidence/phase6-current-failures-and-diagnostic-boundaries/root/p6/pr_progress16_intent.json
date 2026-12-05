@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "at": "2026-12-05 09:45:42 UTC",
+  "pr": 206,
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "previous_body": "fc7d32159a5c890410d23c01249b97438b9083eb",
+  "new_body": "1942b39c6e7782d315d14a3e3ede7b4e82cae115",
+  "previous_updated_at": "2026-12-05T08:58:00Z",
+  "preserved_suffix_characters": 13217,
+  "preserved_tail_characters": 6179,
+  "current_status": "61e9b53642ab15ca86121129f67403a432420f02",
+  "evidence_ref_readback": "c1969e61891ebe0f54494aa51fc02fd79a23bb8d",
+  "scope": "Progress body update only; no title, source, run, release or acceptance change"
+}

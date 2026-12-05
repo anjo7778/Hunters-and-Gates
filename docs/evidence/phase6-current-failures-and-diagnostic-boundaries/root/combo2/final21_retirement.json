@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "permanent_retirement_of_failed_combined157af_whole21_original_reader",
+  "recorded_at": "2026-12-05 09:35:42 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "reason": "The current head has canonical Core and Native Modern failures; both failing original job logs are unavailable and permanently spent. Separate reviewed one-archive diagnostics are required to recover their original test evidence. The overlapping whole21 archive acquisition helper for this failed head must never be launched.",
+  "current_failed_job_bindings": {
+    "core": "be3aee81a44fb54290819405bc46929cd66b93dc",
+    "native_modern": "440b6db779759dae1f9ab435ceebffe9bd2d9347"
+  },
+  "retired_preparation": {
+    "branch": "diagnostic/phase6-combined157af-final21-originals-20261205",
+    "workflow": ".github/workflows/phase6-combined157af-final21-originals.yml",
+    "producer": "88f78fb911834bae4c2d89296c137b60fa1982fe",
+    "parser": "80467f1270c2bad5faee91e280a947956e5d5485",
+    "pending_spec": "c78693590908187f398594c365eeb233b9eb4d49",
+    "pending_workflow": "5890e228a1cddc4fa5a89ef87f298dc112457b63",
+    "reviewed_pending_contract": "c15fc4549efe5c8dc611c0ce8ef6e5b6f303b4bf",
+    "final_evidence_map": "748a4e2b1388c19b9723be5fb534573017852f78",
+    "final_handoff": "f20e0b03b7012bfd5eac0fdc75cd56b061dc4712",
+    "producer_peer": "6f33c792e6662219c2cb3de06d67132cb83dfb54",
+    "parser_peer": "95884bed4c98b695cbe6b6d8e2cd2f20ddf3b9bc",
+    "ready": false,
+    "helper_commit": null,
+    "helper_run": null,
+    "helper_job": null,
+    "original_allocations": 0,
+    "original_requests": 0
+  },
+  "distinct_diagnostics_preparing": [
+    {
+      "scope": "core",
+      "artifact_id": 15925202216,
+      "metadata": "7332df78d3f10af8ea79795e32c79531918ceacd",
+      "source_contract": "d134c8665f772960506ed8f86f5f6e202e1a3a44",
+      "allocation": false,
+      "acquisition": false
+    },
+    {
+      "scope": "native-modern",
+      "artifact_id": 15925531482,
+      "metadata": "7169269e1676b5e8b7acacc37fba04b1eabfd117",
+      "allocation": false,
+      "acquisition": false
+    }
+  ],
+  "retirement_scope": "Only this failed source's whole21 original-archive acquisition helper. Canonical CI runs continue unchanged and all21 result/log records remain owned by the existing registry. All preparation source/evidence remains immutable and available; no artifact, source or ref is deleted.",
+  "future_gate": "An eventual corrected source must receive its own fresh canonical21 qualification, current-source case/event/tree review and separately reviewed helper contract. This retired executable spec must not be filled or rebound to that future source.",
+  "root_original_requests_in_this_action": 0,
+  "ref_actions": 0,
+  "native_acceptance_granted": false
+}

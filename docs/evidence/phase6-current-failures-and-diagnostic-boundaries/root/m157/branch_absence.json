@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "at": "2026-12-05 09:55:49 UTC",
+  "branch": "diagnostic/phase6-combined157af-modern-originals-20261205",
+  "response": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "artifact_consumed": "b0f684bc49bce542acfdf3d7a5a22ee262bbaa23"
+}

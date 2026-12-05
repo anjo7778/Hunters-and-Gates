@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "final_retained_core_absence_log_reader_handoff",
+  "status": "Both independent source and decoder reviews CLEAR; ready=false and root concrete/custody/launch gates pending",
+  "author_handoff": {
+    "size_bytes": 3798,
+    "sha256": "ce757a962a45939c5160fd05a770bd411b023ab5040f9f922a7f7ba860e57340",
+    "git_blob": "0bbff11ab11189fcae1ec2bef17f9b9b7541e846"
+  },
+  "author_map": {
+    "size_bytes": 14097,
+    "sha256": "7553dc23bb816f98ce57650427eb5fe7c5ea3b5a494e47af204539d4da9ecd98",
+    "git_blob": "62748b7bed47c1bc1e65e3bc18512eadbc88ac79"
+  },
+  "final_contract": {
+    "size_bytes": 3162,
+    "sha256": "39e5a67067ab370794577eae33d58f996844439e244728c8dafe3538c588f1a6",
+    "git_blob": "09ebce57211b12f2d16c4d7676f4e93e08c69631"
+  },
+  "code": {
+    "producer": {
+      "size_bytes": 30429,
+      "sha256": "f39f3d6105d897111488911b0c726cb8bb735b77b550b6e69be5510fc0ad25e8",
+      "git_blob": "2da14360a3f6dc6f89012c7b0d191f36b692754c"
+    },
+    "workflow": {
+      "size_bytes": 41960,
+      "sha256": "171ff7517df1a310a26f822f54f0fb70a485abb50d01e847e5e244e1dee4ca4e",
+      "git_blob": "5b26813d44e15a363b6bd12f35808a08c275f4af"
+    },
+    "spec": {
+      "size_bytes": 4100,
+      "sha256": "6924e03eab7023d27b080f5f9d2e618c24f7b916131cb83feb370671cdea326e",
+      "git_blob": "4e8471cadf88150fde418ec11aa9b41d48929ddf"
+    },
+    "decoder": {
+      "size_bytes": 26125,
+      "sha256": "16cc3a4329f5935f22ab9c8a36a7bb7131ac9608e174758423cc2a75265c06dd",
+      "git_blob": "e72a639de82282d5cb7a5df418905aa8010754f1"
+    }
+  },
+  "branch": "diagnostic/phase6-combined157af-core-absence-log-20261205",
+  "workflow_path": ".github/workflows/phase6-combined157af-core-absence-log.yml",
+  "sole_parent": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+  "producer_peer": {
+    "review": "420b737f49d3420e810ea125bf37823c8fbe9b44",
+    "proof": "30db883ef6ee2dab8d930d7b12dbb928471255d8",
+    "checker": "2bfff31355038b41740c95f5c7b49b071c4adb09",
+    "inputs": "850e499a2770e27453ea1248f8d35b972658773c"
+  },
+  "decoder_peer": {
+    "review": "67805dce5735393227ec425a11de7238b11f6725",
+    "proof": "b92d661bc792f810d924afd8fbd6edc03b86f444",
+    "checker": "deb72925948a3887f92ec07c1f4aac22dbf5f368",
+    "map": "365e7533295d296c757bc0e89329a8bb2621fe27"
+  },
+  "author_checks": 3866,
+  "source_files_changed_after_reviews": false,
+  "ready": false,
+  "retained_copy_budget_allocation": null,
+  "helper_candidate_commit": null,
+  "helper_candidate_tree": null,
+  "helper_run": null,
+  "helper_job": null,
+  "root_owns_all_refs_and_original_endpoints": true,
+  "selected_original_log_recovered": false,
+  "original_failure_conjunct": "unknown"
+}

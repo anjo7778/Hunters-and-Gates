@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "kind": "core_original_guard_operand_diagnostic_pending_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "baseline_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "source_map": {
+    "size_bytes": 1447,
+    "sha256": "cc0d10afcd2ec2f21f2870fa3d6ec3db17d39e72e9c792929e04e93bb544a149",
+    "git_blob": "570a1f3b3f7ed83a1a08d83ae277d735e480c10b"
+  },
+  "derivation": {
+    "size_bytes": 22889,
+    "sha256": "30e5d1fd924c1bb2e18573ed45373c6baca1f586a59164d92c5af5ffa4491608",
+    "git_blob": "e28c7ded7d5e68aa190b02ddb4738b974f63c961"
+  },
+  "patch": {
+    "size_bytes": 18756,
+    "sha256": "5284c64d1d21289f0030f924d6d3502f9a7d63a9e17ae6095e3a4fe9ac951f94",
+    "git_blob": "196368334cbb61608d83b4f271ba477b421fdcd9"
+  },
+  "workflow": {
+    "path": ".github/workflows/phase6-combined157af-tournament-return-observation.yml",
+    "identity": {
+      "size_bytes": 2423,
+      "sha256": "f429ca16545f173ffdc2c9d135d4c714fad2282a9ab8f2d614bdcac760b11303",
+      "git_blob": "99f5b1bd49d29edf01b44b8e787c4566a9f4713e"
+    },
+    "branch": "diagnostic/phase6-combined157af-tournament-return-observation-20261205",
+    "ready_gate": "jobs.observe-original-absence-profile.if: ${{ false }}",
+    "native_profile_command": "./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer",
+    "job_minutes": 30,
+    "artifact_retention_days": 7,
+    "artifact_name": "huntersgates-core-absence-return-diagnostic-${{ github.sha }}",
+    "artifact_path": "test-results/powers/",
+    "diagnostic_only": true
+  },
+  "evidence": {
+    "analysis": "267d500d30c771c769eab8e589d681b331c8961b",
+    "literal": "284c2724905d80d238613cc01e6bf1bbd056400c",
+    "proof": "4bde786da4bab36094b8b3217c0eac8508662d9f",
+    "whole_log_chunk_manifest": "c0b652d9c78f55de9bf5698592433d3a8224eb38",
+    "routing_peer": "7ba692cbfa25f611570bfa35a063a2ca65d0603a"
+  },
+  "prohibited_changes": [
+    "production return and cleanup code",
+    "actor and witness identity or pose",
+    "1-tick delay and 100-tick test bound",
+    "original guard getter or stream call order/count",
+    "original guard message and finally assertion",
+    "acceptance widening or qualifying rerun claim"
+  ],
+  "current_candidate_commit": null,
+  "current_candidate_tree": null,
+  "run_id": null,
+  "job_id": null,
+  "source_peer": {
+    "size_bytes": 5899,
+    "sha256": "fd85c426d83114a0efccf108f5deca0eafd500d5576ee17b257173f473f2b447",
+    "git_blob": "145fa9dd1433e5d945646c5ef99755e2c4f112eb"
+  },
+  "workflow_peer": {
+    "size_bytes": 5899,
+    "sha256": "fd85c426d83114a0efccf108f5deca0eafd500d5576ee17b257173f473f2b447",
+    "git_blob": "145fa9dd1433e5d945646c5ef99755e2c4f112eb"
+  },
+  "source_or_native_execution": false,
+  "ref_actions": 0,
+  "original_or_retained_copy_or_log_requests": 0,
+  "manifest": {
+    "size_bytes": 3076,
+    "sha256": "43df94c1240d25198ba6919bfd50cc1004474267ef8a0225f66aa488b3075dbd",
+    "git_blob": "36008f9af682156bc031d4db36900f0e6e704034"
+  },
+  "author_proof": {
+    "size_bytes": 3253,
+    "sha256": "569a6670c8763bfce77cd4cfc633f604135088e49394a02fe2deb93971ce75a3",
+    "git_blob": "2c8dac4029596cce98214880b94c682e0967b4a1"
+  },
+  "author_checker": {
+    "size_bytes": 12706,
+    "sha256": "a145687285e897e3c5e90b6dc32f9013265f9a4bf6ad4396995cf10ba2c21112",
+    "git_blob": "612c504b7cc3c3ef51d1eb8eef7b4fa9bacaa112"
+  },
+  "source_binding": {
+    "size_bytes": 7298,
+    "sha256": "394346bbaefeb14fba8748a7786896bba914575cdbc3dca2d754b66ba11b3d11",
+    "git_blob": "405dfc185df0fb1ce4fb2e4af724037637ba7a6d"
+  },
+  "rationale": {
+    "size_bytes": 4990,
+    "sha256": "4be5ce6dda04baae5112a72b3da4cec1beaf9736ea019a1799cdc152913faa5d",
+    "git_blob": "93646d12e434d37d74121e24072b31b9910341ce"
+  },
+  "independent_peer_proof": {
+    "size_bytes": 19688,
+    "sha256": "ad8c6cdf3af21ccdf7e6b57545fa091024b4d9683985c31f7ac4651997636309",
+    "git_blob": "c8c0b45e251cb2797fb00c5f158687a765256575"
+  },
+  "independent_peer_checker": {
+    "size_bytes": 14980,
+    "sha256": "1b5f3b160a1027bdb7005b87488d9ab3927e0035ab18a4c4bed8c706ae2e63fb",
+    "git_blob": "a4aa614fca7dfc1543e40da8eb6e7a0d3a981f5e"
+  },
+  "independent_peer_binding": {
+    "size_bytes": 22001,
+    "sha256": "cacee71dee1e7fa87b6ec89caaabeed734fbe88616b328b59a956aab0eda1cdc",
+    "git_blob": "8bf7c5824cd5e62c3671f4f503792c0fdcdcdf75"
+  },
+  "independent_peer_map": {
+    "size_bytes": 2398,
+    "sha256": "7cc51dbe9d52ee95e0466b88bbae37c282efa0ed93788026e40ee5321b0eafc1",
+    "git_blob": "2e1f89f6b337c44587ee15466014bdf523e4f619"
+  },
+  "author_pre_peer_contract": {
+    "size_bytes": 3512,
+    "sha256": "d66fab415b453d995b96a7a9f89b5474e94141286233c935de8a01b8c707df2c",
+    "git_blob": "fd836045993b3eb20bc373322a5136787b8adc19"
+  },
+  "source_files_changed_after_freeze": false,
+  "scope": "Source-reviewed preparation only. Root separately owns the ready-only workflow fill, concrete candidate composition, tree review, refs and diagnostic launch. The author does not bind those future actions here."
+}

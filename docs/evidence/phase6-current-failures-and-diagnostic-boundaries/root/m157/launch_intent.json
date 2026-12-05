@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "root_one_shot_combined157af_modern_original_reader_launch_intent",
+  "at_utc": "2026-12-05 09:55:46 UTC",
+  "branch": "diagnostic/phase6-combined157af-modern-originals-20261205",
+  "candidate": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+  "tree": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+  "sole_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "contract": {
+    "size_bytes": 7410,
+    "sha256": "1deffea272d4ad94fa754e7d5e1471494cf53430c6c28e10e55821567faf42e6",
+    "git_blob": "6fab75e66c0d4d4d129566d6177627dc3d1e8b89"
+  },
+  "fresh_original_metadata": {
+    "size_bytes": 27921,
+    "sha256": "52ef5a358e736fef96c6f9fa1226f319701f2b0dff027722e9d08a8822bec933",
+    "git_blob": "fde6d58c3fff14c04bcfb164d7f411e7e1e669b5"
+  },
+  "original_artifact_id": 15925531482,
+  "original_ZIP_requests_before": 0,
+  "maximum_original_ZIP_attempts": 1,
+  "required_order": "durable consumed budget; fresh absence; atomic branch create; exact ref/source readback; original helper log only after terminal and separate durable log-budget consumption",
+  "original_owner": "/root",
+  "retry_allowed": false,
+  "main_or_release_mutation": false,
+  "native_acceptance": false
+}

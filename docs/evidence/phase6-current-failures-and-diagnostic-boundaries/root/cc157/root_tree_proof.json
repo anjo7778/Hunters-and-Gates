@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "2786674341941aba3e95801310f30eb64a465c82",
+  "candidate_tree": "edd87b3b6689c7cfeaa3cf975d52de8f9c9cbf3f",
+  "ordered_parents": [
+    "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619"
+  ],
+  "base_commit": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+  "base_tree": "dbc761736a5849722f130fad26b00f6d31a50eb6",
+  "base_ordered_parents": [
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "full_plan": {
+    "size_bytes": 3291920,
+    "sha256": "4f26b10ad7fe7369c0704bb3c61d42a17a4febebbd1dbf507336b71dc0af3993",
+    "git_blob": "c04a02aa5ff2759acc0e8bf36cd35cd5ef5910ad"
+  },
+  "counts": {
+    "base_leaves": 7533,
+    "candidate_leaves": 7534,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7533,
+    "replacements": 0,
+    "additions": 1,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": ".github/workflows/phase6-combined157af-core-absence-log.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e2b20127706655780bc2475cda426bc130bd236e"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "One read-only retained-copy recovery workflow addition. Every parent leaf and the spent original reader remain unchanged. No native runtime, source fix, ref, original or retained-copy acquisition occurs in composition."
+}

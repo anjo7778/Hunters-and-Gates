@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "modern157af_reader_retained_artifact_metadata_no_download",
+  "observed_at_utc": "2026-12-05 09:56:33 UTC",
+  "run_id": 47506750258,
+  "helper_commit": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+  "listing": {
+    "total_count": 1,
+    "artifacts": [
+      {
+        "id": 15926916846,
+        "node_id": "MDg6QXJ0aWZhY3QxNTkyNjkxNjg0Ng==",
+        "name": "phase6-original-native-modern-47506750258",
+        "size_in_bytes": 82959,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15926916846",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15926916846/zip",
+        "expired": false,
+        "digest": "sha256:9cd24ec9050dd9220b8c5f967074084ed642b077ce40ccf885d4404fb3fd8f6a",
+        "created_at": "2026-12-05T09:56:07Z",
+        "updated_at": "2026-12-05T09:56:07Z",
+        "expires_at": "2027-03-05T09:55:53Z",
+        "workflow_run": {
+          "id": 47506750258,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-combined157af-modern-originals-20261205",
+          "head_sha": "8ca363e3909e987d0d7e70c0f703fa570c597792"
+        }
+      }
+    ]
+  },
+  "retained_copy_budgets_consumed": 0
+}

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "root_current_journey_reader_terminal_immutable_tree_binding",
+  "at": "2026-12-05 11:04:10 UTC",
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-combined157af-journey-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoARXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtY29tYmluZWQxNTdhZi1qb3VybmV5LW9yaWdpbmFscy0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-combined157af-journey-originals-20261205",
+    "object": {
+      "sha": "e0fc0856029c9d52ed297ef1cfaca9f423f85ce4",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/e0fc0856029c9d52ed297ef1cfaca9f423f85ce4"
+    }
+  },
+  "commit": {
+    "sha": "e0fc0856029c9d52ed297ef1cfaca9f423f85ce4",
+    "node_id": "C_kwDOWB8r6NoAKGUwZmMwODU2MDI5YzlkNTJlZDI5N2VmMWNmYWNhOWY0MjNmODVjZTQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/e0fc0856029c9d52ed297ef1cfaca9f423f85ce4",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/e0fc0856029c9d52ed297ef1cfaca9f423f85ce4",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T10:57:56Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T10:57:56Z"
+    },
+    "tree": {
+      "sha": "b43620fd575aa19d8d580af685d2dcd048271193",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/b43620fd575aa19d8d580af685d2dcd048271193"
+    },
+    "message": "Recover exact failed combined Journey report and watchdog without rerunning native tests",
+    "parents": [
+      {
+        "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "exact": true,
+  "complete_actual_tree_peer": {
+    "size_bytes": 3725,
+    "sha256": "8b0a850dee7d31286ebbef389cf8aaa30a6dc09a8cc7eb8a7c454e1b8990117b",
+    "git_blob": "7f635688109423a5798df8e3b855da2a77263a12"
+  },
+  "complete_actual_tree_proof": {
+    "size_bytes": 3061,
+    "sha256": "1c77a7b0ac61eac8bff45dbbe52be990f257bdc469154e327820d06ab603ebd2",
+    "git_blob": "4f5a8b6706ba5646860a0557bf624c1ac5fd03fb"
+  },
+  "full_plan": {
+    "size_bytes": 3292183,
+    "sha256": "a330f3d67c856237c0f34681a6cb81dcb7321f737521aa0b06a58620046ca5ea",
+    "git_blob": "48e07267e7d7c457b6e2655b82e566679812a232"
+  },
+  "run": 47512412780,
+  "job": 145650457960,
+  "native_acceptance": false
+}

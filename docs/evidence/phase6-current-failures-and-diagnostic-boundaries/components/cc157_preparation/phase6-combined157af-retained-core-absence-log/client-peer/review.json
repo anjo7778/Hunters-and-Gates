@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "kind": "independent_retained_core_absence_log_decoder_pairing_review",
+  "verdict": "CLEAR",
+  "source_revision_requested": false,
+  "reviewed_code": {
+    "producer": {
+      "size_bytes": 30429,
+      "sha256": "f39f3d6105d897111488911b0c726cb8bb735b77b550b6e69be5510fc0ad25e8",
+      "git_blob": "2da14360a3f6dc6f89012c7b0d191f36b692754c"
+    },
+    "workflow": {
+      "size_bytes": 41960,
+      "sha256": "171ff7517df1a310a26f822f54f0fb70a485abb50d01e847e5e244e1dee4ca4e",
+      "git_blob": "5b26813d44e15a363b6bd12f35808a08c275f4af"
+    },
+    "spec": {
+      "size_bytes": 4100,
+      "sha256": "6924e03eab7023d27b080f5f9d2e618c24f7b916131cb83feb370671cdea326e",
+      "git_blob": "4e8471cadf88150fde418ec11aa9b41d48929ddf"
+    },
+    "decoder": {
+      "size_bytes": 26125,
+      "sha256": "16cc3a4329f5935f22ab9c8a36a7bb7131ac9608e174758423cc2a75265c06dd",
+      "git_blob": "e72a639de82282d5cb7a5df418905aa8010754f1"
+    }
+  },
+  "exact_baseline_roles": {
+    "producer": "088fa0316770782768d06378ab3ba1951c1ae1b0",
+    "workflow": "a23069f10d7adce564789a735d8cec1266312bc0",
+    "spec": "aaf63c4f84b6dda2fc899dd3d57ad4cc97d18667",
+    "decoder": "69b1e4dae5a58295bbe305c28e277aacaa5cdddb"
+  },
+  "static_proof": {
+    "size_bytes": 80327,
+    "sha256": "ebd6b44c5415e4ee4013913259c66e18087e0b8069e2f46d599b1d626ed20002",
+    "git_blob": "b92d661bc792f810d924afd8fbd6edc03b86f444"
+  },
+  "checker": {
+    "size_bytes": 18146,
+    "sha256": "a79499d338ab4e5c8f95d72366733fdd0fe027018e41d3892e9f7ef72773cfc9",
+    "git_blob": "deb72925948a3887f92ec07c1f4aac22dbf5f368"
+  },
+  "verified": {
+    "full_reconstruction": {
+      "indexed_spans": 35,
+      "unified_hunks": 31,
+      "both_directions_all_four_artifacts": true,
+      "checks": 1379
+    },
+    "complete_unchanged_definitions": {
+      "python_non_main": 15,
+      "no_redirect_class": true,
+      "javascript_sections": 13,
+      "framing_prefix": {
+        "size_bytes": 3781,
+        "sha256": "15b321f03d4e0704d4d3ad055f2daab3f8b4c49c01d16b5d1718a2e2daba73ef",
+        "git_blob": "457e111bc84d6a3edfa9c39625a23988229ba6b4"
+      }
+    },
+    "pairing": "Whole embedded producer, compact workflow spec, standalone pending spec, decoder FIXED_SPEC, producer FIXED without ready, three full selected tuples and all nine canonical source identities agree.",
+    "original_identity_chain": "Only the distinct retained-copy artifact 15927006543 is represented. The complete outer artifact identity, prior first-inspection bytes, inner original ZIP identity and existing selected log identity are fixed. Original artifact 15925202216 and unavailable original Actions log remain spent and forbidden to this reader.",
+    "source_roles": "The custody source is actual push HEAD 2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619 with sole parent 157af49f3f8073843c6bb5a89d70df3dc34ec2a5. The inner first receipt separately retains original PR test merge e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f, head 157af and ordered merge parents base 86bfb then head.",
+    "source_body_checks": {
+      "full_bodies": 9,
+      "bytes": 183181,
+      "fresh_custody_commit_and_existing_workflow_path": true,
+      "other_eight_source_bodies_and_previous_core_bindings_reused": true,
+      "no_complete_tree_review_claim": true
+    },
+    "metadata": "Saved complete custody helper terminal metadata and retained-copy artifact metadata agree with fixed run 47506073178, job 145630525250, artifact 15927006543, successful custody outcome, exact source and 3,564,668-byte outer ZIP digest.",
+    "selection_order": [
+      {
+        "member": "inspection.json",
+        "output": "original-first-inspection.json.gz",
+        "limit": 1048576,
+        "role": "first_custody_inspection",
+        "content_kind": "utf8_json",
+        "layer": "outer",
+        "identity": {
+          "bytes": 112937,
+          "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
+          "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
+        }
+      },
+      {
+        "member": "gametest-without-society/logs/latest.log",
+        "output": "original-core-without-society-latest.log.gz",
+        "limit": 9740984,
+        "role": "original_collected_scrubbed_absence_file_log",
+        "content_kind": "utf8_text",
+        "layer": "inner",
+        "identity": {
+          "bytes": 9740984,
+          "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+          "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+        }
+      },
+      {
+        "member": "original.zip",
+        "output": "original-core-native.zip.gz",
+        "limit": 33554432,
+        "role": "retained_original_native_archive",
+        "content_kind": "binary_zip",
+        "layer": "outer",
+        "identity": {
+          "bytes": 3024222,
+          "sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
+          "git_blob": "2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"
+        }
+      }
+    ],
+    "bounds": "The new selected archived log is explicitly capped at its exact 9,740,984 bytes. The original Core reader's 8 MiB selection is not rewritten. General bounds remain 128 MiB ZIP, 32 MiB member and reviewed gzip ceiling, 512 MiB combined expansion, 1,024 entries, 1 MiB receipt, 4 MiB portable aggregate, 16 MiB hosted log and 150,000 lines. Whole outer custody retention remains 90 days.",
+    "decoding": "Anchored Actions timestamps, BOM handling, strict base64/UTF-8/JSON primitives, ordered framing, end markers, complete payload SHA/Git identities, bounded gzip verification and selected original identity checks remain unchanged. Binary ZIP is excluded from the text accessor; archived log text is not interpreted or normalized.",
+    "omissions": "Receipt and complete log precede the binary inner ZIP. Compressed-export and aggregate omissions remain distinct and explicit. Missing or mismatched required custody members fail hosted inspection. The complete first receipt and its inner manifest are independently replayed by the decoder only if that original frame is transported; the inner binary ZIP is independently hashed by the decoder only if its frame is transported.",
+    "readiness": "Both standalone and embedded spec remain ready=false. The first workflow gate rejects an unfilled template. External pending contract has no allocated budget, concrete candidate, helper run/job or original-log custody filled."
+  },
+  "limits": [
+    "This is static source/pairing review. The reader factory, parser and real or synthetic accepted log were not invoked.",
+    "Hosted ZIP CRC/extraction checks are receipt facts; this V8 review did not open or acquire any artifact.",
+    "The computed existing log SHA ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9 was not fetched. It is a member identity until actual saved recovery exists.",
+    "The archived file log has already passed the original Core collector's scrubbing and replacement UTF-8 decoding. Exact archived-byte recovery cannot undo that earlier transformation or replace the unavailable native Actions log.",
+    "Portable success can include explicit selected-frame omissions. It does not guarantee that the complete log will fit transport; actual recovery must check frame availability and complete identities.",
+    "Caller must independently bind future helper terminal metadata, actual immutable helper commit and complete saved original helper log identity. Supplied numeric helper IDs are not authenticated by frame text alone.",
+    "No failing tournament conjunct, native acceptance, runtime outcome or source correction is inferred. Root retains concrete tree review, allocation and launch authority."
+  ],
+  "original_endpoint_requests": 0,
+  "source_changes": 0,
+  "refs_changed": 0,
+  "native_execution": 0
+}

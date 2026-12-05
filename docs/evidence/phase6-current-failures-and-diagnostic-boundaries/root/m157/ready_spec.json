@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "pull_request": 206,
+  "source_event": "pull_request",
+  "source_branch": "integration/phase6-native-closeout-20261204",
+  "source_workflow": ".github/workflows/powers.yml",
+  "run_id": 47501304718,
+  "run_attempt": 1,
+  "run_terminal_required": false,
+  "job_id": 145615714937,
+  "job_name": "modern-smoke / native-modern",
+  "job_conclusion": "failure",
+  "artifact_id": 15925531482,
+  "artifact_name": "huntersgates-modern-native-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "artifact_bytes": 37932,
+  "artifact_sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+  "helper_branch": "diagnostic/phase6-combined157af-modern-originals-20261205",
+  "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "original_full_job_log": {
+    "state": "retrieval_failed",
+    "git_blob": null,
+    "bytes": null,
+    "sha256": null,
+    "original_request_count": 1,
+    "endpoint_consumed": true,
+    "retry_allowed": false,
+    "retrieval_receipt_blob": "5ca2c6a565d00d6f5a74ab603b602ee2a8af320e",
+    "scope": "The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint.",
+    "consumed_receipt_blob": "99b8b1184ccda20bee92b61a6a51c137f4a532b5"
+  },
+  "source_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "source_checkout_role": "pull_request_test_merge",
+  "required_job_steps": [
+    {
+      "number": 6,
+      "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "number": 7,
+      "name": "Reject stale transport test holders when switching to the city-only runtime",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 8,
+      "name": "Verify optional Society absence with city and transport engines installed",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 9,
+      "name": "Restore the full test profile without inheriting absence-run outputs",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 10,
+      "name": "Preserve exact-source native acceptance records",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 11,
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "terminal_metadata_blob": "440b6db779759dae1f9ab435ceebffe9bd2d9347",
+  "artifact_metadata_blob": "7169269e1676b5e8b7acacc37fba04b1eabfd117"
+}

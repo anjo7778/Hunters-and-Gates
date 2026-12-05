@@ -1,0 +1,7127 @@
+{
+  "schema": 1,
+  "kind": "independent_combined157af_modern_producer_static_proof",
+  "status": "PASS",
+  "check_count": 1770,
+  "checks": [
+    {
+      "label": "full input 46547b535e74c4be2539210117314ccf4bac7793",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 46547b535e74c4be2539210117314ccf4bac7793",
+      "pass": true
+    },
+    {
+      "label": "full input 0a067a64fe43cbd8cdb081b7949d9750eaf35b5e",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 0a067a64fe43cbd8cdb081b7949d9750eaf35b5e",
+      "pass": true
+    },
+    {
+      "label": "full input 3d1368777c1374e1c5fe7e5137f99a532622acb1",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 3d1368777c1374e1c5fe7e5137f99a532622acb1",
+      "pass": true
+    },
+    {
+      "label": "full input e3d379181a50a6c71862584f9a98f1cd79bfa3b5",
+      "pass": true
+    },
+    {
+      "label": "full Git hash e3d379181a50a6c71862584f9a98f1cd79bfa3b5",
+      "pass": true
+    },
+    {
+      "label": "full input 8cdd38bbfbfcd4e311261da8412d82c6990d0ad6",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 8cdd38bbfbfcd4e311261da8412d82c6990d0ad6",
+      "pass": true
+    },
+    {
+      "label": "full input b73fda228c5c1bf352236b60347bf8a5bbc73bca",
+      "pass": true
+    },
+    {
+      "label": "full Git hash b73fda228c5c1bf352236b60347bf8a5bbc73bca",
+      "pass": true
+    },
+    {
+      "label": "full input 7169269e1676b5e8b7acacc37fba04b1eabfd117",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 7169269e1676b5e8b7acacc37fba04b1eabfd117",
+      "pass": true
+    },
+    {
+      "label": "full input 440b6db779759dae1f9ab435ceebffe9bd2d9347",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 440b6db779759dae1f9ab435ceebffe9bd2d9347",
+      "pass": true
+    },
+    {
+      "label": "full input 5ca2c6a565d00d6f5a74ab603b602ee2a8af320e",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 5ca2c6a565d00d6f5a74ab603b602ee2a8af320e",
+      "pass": true
+    },
+    {
+      "label": "full input b9986cad540290428010816872ecb997fa1be5d9",
+      "pass": true
+    },
+    {
+      "label": "full Git hash b9986cad540290428010816872ecb997fa1be5d9",
+      "pass": true
+    },
+    {
+      "label": "full input 5d0b4adb18febf61031e665c933e535b796e9692",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 5d0b4adb18febf61031e665c933e535b796e9692",
+      "pass": true
+    },
+    {
+      "label": "full input 5110c1bcb868cb27a0ac7a01cab78ea41e6abd74",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 5110c1bcb868cb27a0ac7a01cab78ea41e6abd74",
+      "pass": true
+    },
+    {
+      "label": "full input 04830e6f4f935c6ffd1975f95db5da8e5f5e133a",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 04830e6f4f935c6ffd1975f95db5da8e5f5e133a",
+      "pass": true
+    },
+    {
+      "label": "first three scoped artifacts",
+      "pass": true
+    },
+    {
+      "label": "exact scoped indexed counts",
+      "pass": true
+    },
+    {
+      "label": "full input 5d0b4adb18febf61031e665c933e535b796e9692",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 5d0b4adb18febf61031e665c933e535b796e9692",
+      "pass": true
+    },
+    {
+      "label": "before whole identity producer",
+      "pass": true
+    },
+    {
+      "label": "full input 46547b535e74c4be2539210117314ccf4bac7793",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 46547b535e74c4be2539210117314ccf4bac7793",
+      "pass": true
+    },
+    {
+      "label": "after whole identity producer",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence producer 0",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before producer 0",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence producer 1",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before producer 1",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence producer 2",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before producer 2",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence producer 3",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before producer 3",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence producer 4",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before producer 4",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence producer 5",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before producer 5",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence producer 6",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before producer 6",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence producer 7",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before producer 7",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence producer 8",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before producer 8",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence producer 9",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before producer 9",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence producer 10",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before producer 10",
+      "pass": true
+    },
+    {
+      "label": "whole indexed forward producer",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after producer 11",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after producer 10",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after producer 9",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after producer 8",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after producer 7",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after producer 6",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after producer 5",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after producer 4",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after producer 3",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after producer 2",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after producer 1",
+      "pass": true
+    },
+    {
+      "label": "full input 5d0b4adb18febf61031e665c933e535b796e9692",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 5d0b4adb18febf61031e665c933e535b796e9692",
+      "pass": true
+    },
+    {
+      "label": "whole indexed reverse producer",
+      "pass": true
+    },
+    {
+      "label": "full input 5110c1bcb868cb27a0ac7a01cab78ea41e6abd74",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 5110c1bcb868cb27a0ac7a01cab78ea41e6abd74",
+      "pass": true
+    },
+    {
+      "label": "before whole identity workflow",
+      "pass": true
+    },
+    {
+      "label": "full input 0a067a64fe43cbd8cdb081b7949d9750eaf35b5e",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 0a067a64fe43cbd8cdb081b7949d9750eaf35b5e",
+      "pass": true
+    },
+    {
+      "label": "after whole identity workflow",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence workflow 0",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before workflow 0",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence workflow 1",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before workflow 1",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence workflow 2",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before workflow 2",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence workflow 3",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before workflow 3",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence workflow 4",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before workflow 4",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence workflow 5",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before workflow 5",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence workflow 6",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before workflow 6",
+      "pass": true
+    },
+    {
+      "label": "whole indexed forward workflow",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after workflow 7",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after workflow 6",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after workflow 5",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after workflow 4",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after workflow 3",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after workflow 2",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after workflow 1",
+      "pass": true
+    },
+    {
+      "label": "full input 5110c1bcb868cb27a0ac7a01cab78ea41e6abd74",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 5110c1bcb868cb27a0ac7a01cab78ea41e6abd74",
+      "pass": true
+    },
+    {
+      "label": "whole indexed reverse workflow",
+      "pass": true
+    },
+    {
+      "label": "full input 04830e6f4f935c6ffd1975f95db5da8e5f5e133a",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 04830e6f4f935c6ffd1975f95db5da8e5f5e133a",
+      "pass": true
+    },
+    {
+      "label": "before whole identity spec",
+      "pass": true
+    },
+    {
+      "label": "full input 3d1368777c1374e1c5fe7e5137f99a532622acb1",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 3d1368777c1374e1c5fe7e5137f99a532622acb1",
+      "pass": true
+    },
+    {
+      "label": "after whole identity spec",
+      "pass": true
+    },
+    {
+      "label": "indexed sequence spec 0",
+      "pass": true
+    },
+    {
+      "label": "indexed exact before spec 0",
+      "pass": true
+    },
+    {
+      "label": "whole indexed forward spec",
+      "pass": true
+    },
+    {
+      "label": "indexed exact after spec 1",
+      "pass": true
+    },
+    {
+      "label": "full input 04830e6f4f935c6ffd1975f95db5da8e5f5e133a",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 04830e6f4f935c6ffd1975f95db5da8e5f5e133a",
+      "pass": true
+    },
+    {
+      "label": "whole indexed reverse spec",
+      "pass": true
+    },
+    {
+      "label": "unified patch LF",
+      "pass": true
+    },
+    {
+      "label": "patch old header",
+      "pass": true
+    },
+    {
+      "label": "patch new header",
+      "pass": true
+    },
+    {
+      "label": "same patch path",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch old header",
+      "pass": true
+    },
+    {
+      "label": "patch new header",
+      "pass": true
+    },
+    {
+      "label": "same patch path",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch old header",
+      "pass": true
+    },
+    {
+      "label": "patch new header",
+      "pass": true
+    },
+    {
+      "label": "same patch path",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch old header",
+      "pass": true
+    },
+    {
+      "label": "patch new header",
+      "pass": true
+    },
+    {
+      "label": "same patch path",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "patch hunk header",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch legal line",
+      "pass": true
+    },
+    {
+      "label": "patch complete counts",
+      "pass": true
+    },
+    {
+      "label": "four patch paths match indexed file order",
+      "pass": true
+    },
+    {
+      "label": "full input 5d0b4adb18febf61031e665c933e535b796e9692",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 5d0b4adb18febf61031e665c933e535b796e9692",
+      "pass": true
+    },
+    {
+      "label": "original final LF",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 1",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 2",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 3",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 4",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 16",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 17",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 18",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 19",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 20",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 21",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 22",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 23",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 25",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 26",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 27",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 28",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 29",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 30",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 31",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 87",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 88",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 89",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 90",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 91",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 92",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 93",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 94",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 95",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 96",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 97",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 98",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 99",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 100",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 101",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 102",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 103",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 104",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 105",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 106",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 107",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 108",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 109",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 110",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 111",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 112",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 115",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 116",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 117",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 118",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 119",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 120",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 121",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 122",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 123",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 124",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 125",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 126",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 127",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 128",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 129",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 130",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 131",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 222",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 223",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 224",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 225",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 226",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 227",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 228",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 229",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 230",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 282",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 283",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 284",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 285",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 286",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 287",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 331",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 332",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 333",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 334",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 335",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 336",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 337",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 347",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 348",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 349",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 350",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 351",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 352",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 353",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 354",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 355",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 356",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 357",
+      "pass": true
+    },
+    {
+      "label": "full input 46547b535e74c4be2539210117314ccf4bac7793",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 46547b535e74c4be2539210117314ccf4bac7793",
+      "pass": true
+    },
+    {
+      "label": "whole unified forward producer",
+      "pass": true
+    },
+    {
+      "label": "full input 46547b535e74c4be2539210117314ccf4bac7793",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 46547b535e74c4be2539210117314ccf4bac7793",
+      "pass": true
+    },
+    {
+      "label": "original final LF",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 1",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 2",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 3",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 4",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 16",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 17",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 18",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 19",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 20",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 21",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 22",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 23",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 25",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 26",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 27",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 28",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 29",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 30",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 31",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 32",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 33",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 34",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 35",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 36",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 37",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 38",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 39",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 40",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 41",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 42",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 43",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 44",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 45",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 101",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 102",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 103",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 104",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 105",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 106",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 107",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 108",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 109",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 110",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 111",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 112",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 113",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 114",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 115",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 116",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 117",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 118",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 119",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 120",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 121",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 122",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 123",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 124",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 125",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 126",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 129",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 130",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 131",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 132",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 133",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 134",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 135",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 136",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 137",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 138",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 139",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 140",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 141",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 142",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 143",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 144",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 145",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 146",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 147",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 148",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 149",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 150",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 151",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 152",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 153",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 154",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 155",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 156",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 157",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 158",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 159",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 160",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 161",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 162",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 163",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 164",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 165",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 166",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 167",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 168",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 169",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 170",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 171",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 172",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 173",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 174",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 175",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 176",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 177",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 178",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 179",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 180",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 181",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 182",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 183",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 184",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 185",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 186",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 187",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 188",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 189",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 280",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 281",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 282",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 283",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 284",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 285",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 286",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 287",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 288",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 289",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 290",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 291",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 292",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 293",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 294",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 346",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 347",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 348",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 349",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 350",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 351",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 352",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 353",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 354",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 355",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 399",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 400",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 401",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 402",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 403",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 404",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 405",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 415",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 416",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 417",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 418",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 419",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 420",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 421",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 422",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 423",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 424",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 425",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 426",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line producer.py 427",
+      "pass": true
+    },
+    {
+      "label": "full input 5d0b4adb18febf61031e665c933e535b796e9692",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 5d0b4adb18febf61031e665c933e535b796e9692",
+      "pass": true
+    },
+    {
+      "label": "whole unified reverse producer",
+      "pass": true
+    },
+    {
+      "label": "full input 5110c1bcb868cb27a0ac7a01cab78ea41e6abd74",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 5110c1bcb868cb27a0ac7a01cab78ea41e6abd74",
+      "pass": true
+    },
+    {
+      "label": "original final LF",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 1",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 2",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 3",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 4",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 5",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 6",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 7",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 8",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 9",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 10",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 11",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 12",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 13",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 14",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 17",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 18",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 19",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 20",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 21",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 22",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 23",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 46",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 47",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 48",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 49",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 50",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 51",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 52",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 64",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 65",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 66",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 67",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 68",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 69",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 70",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 71",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 73",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 74",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 75",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 76",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 77",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 78",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 79",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 135",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 136",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 137",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 138",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 139",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 140",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 141",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 142",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 143",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 144",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 145",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 146",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 147",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 148",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 149",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 150",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 151",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 152",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 153",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 154",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 155",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 156",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 157",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 158",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 159",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 160",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 163",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 164",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 165",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 166",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 167",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 168",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 169",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 170",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 171",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 172",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 173",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 174",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 175",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 176",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 177",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 178",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 179",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 270",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 271",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 272",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 273",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 274",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 275",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 276",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 277",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 278",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 330",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 331",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 332",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 333",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 334",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 335",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 379",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 380",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 381",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 382",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 383",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 384",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 385",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 395",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 396",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 397",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 398",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 399",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 400",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 401",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 402",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 403",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 404",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 405",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 426",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 427",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 428",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 429",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 430",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 431",
+      "pass": true
+    },
+    {
+      "label": "full input 0a067a64fe43cbd8cdb081b7949d9750eaf35b5e",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 0a067a64fe43cbd8cdb081b7949d9750eaf35b5e",
+      "pass": true
+    },
+    {
+      "label": "whole unified forward workflow",
+      "pass": true
+    },
+    {
+      "label": "full input 0a067a64fe43cbd8cdb081b7949d9750eaf35b5e",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 0a067a64fe43cbd8cdb081b7949d9750eaf35b5e",
+      "pass": true
+    },
+    {
+      "label": "original final LF",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 1",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 2",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 3",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 4",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 5",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 6",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 7",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 8",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 9",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 10",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 11",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 12",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 13",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 14",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 17",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 18",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 19",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 20",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 21",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 22",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 23",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 46",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 47",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 48",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 49",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 50",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 51",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 52",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 64",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 65",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 66",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 67",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 68",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 69",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 70",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 71",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 73",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 74",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 75",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 76",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 77",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 78",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 79",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 80",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 81",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 82",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 83",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 84",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 85",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 86",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 87",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 88",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 89",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 90",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 91",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 92",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 93",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 149",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 150",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 151",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 152",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 153",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 154",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 155",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 156",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 157",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 158",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 159",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 160",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 161",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 162",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 163",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 164",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 165",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 166",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 167",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 168",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 169",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 170",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 171",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 172",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 173",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 174",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 177",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 178",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 179",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 180",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 181",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 182",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 183",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 184",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 185",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 186",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 187",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 188",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 189",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 190",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 191",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 192",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 193",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 194",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 195",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 196",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 197",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 198",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 199",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 200",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 201",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 202",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 203",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 204",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 205",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 206",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 207",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 208",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 209",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 210",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 211",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 212",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 213",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 214",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 215",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 216",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 217",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 218",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 219",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 220",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 221",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 222",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 223",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 224",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 225",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 226",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 227",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 228",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 229",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 230",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 231",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 232",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 233",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 234",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 235",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 236",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 237",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 328",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 329",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 330",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 331",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 332",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 333",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 334",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 335",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 336",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 337",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 338",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 339",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 340",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 341",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 342",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 394",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 395",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 396",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 397",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 398",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 399",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 400",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 401",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 402",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 403",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 447",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 448",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 449",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 450",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 451",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 452",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 453",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 463",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 464",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 465",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 466",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 467",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 468",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 469",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 470",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 471",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 472",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 473",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 474",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 475",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 496",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 497",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 498",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 499",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 500",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line .github/workflows/phase6-combined157af-modern-originals.yml 501",
+      "pass": true
+    },
+    {
+      "label": "full input 5110c1bcb868cb27a0ac7a01cab78ea41e6abd74",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 5110c1bcb868cb27a0ac7a01cab78ea41e6abd74",
+      "pass": true
+    },
+    {
+      "label": "whole unified reverse workflow",
+      "pass": true
+    },
+    {
+      "label": "full input 04830e6f4f935c6ffd1975f95db5da8e5f5e133a",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 04830e6f4f935c6ffd1975f95db5da8e5f5e133a",
+      "pass": true
+    },
+    {
+      "label": "original final LF",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 2",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 3",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 4",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 5",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 6",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 7",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 8",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 9",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 10",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 11",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 12",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 13",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 14",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 15",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 16",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 17",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 18",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 19",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 20",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 21",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 22",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 23",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 24",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 25",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 26",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 27",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 30",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 31",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 32",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 33",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 34",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 35",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 36",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 37",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 38",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 39",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 40",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 41",
+      "pass": true
+    },
+    {
+      "label": "full input 3d1368777c1374e1c5fe7e5137f99a532622acb1",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 3d1368777c1374e1c5fe7e5137f99a532622acb1",
+      "pass": true
+    },
+    {
+      "label": "whole unified forward spec",
+      "pass": true
+    },
+    {
+      "label": "full input 3d1368777c1374e1c5fe7e5137f99a532622acb1",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 3d1368777c1374e1c5fe7e5137f99a532622acb1",
+      "pass": true
+    },
+    {
+      "label": "original final LF",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 2",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 3",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 4",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 5",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 6",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 7",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 8",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 9",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 10",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 11",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 12",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 13",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 14",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 15",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 16",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 17",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 18",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 19",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 20",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 21",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 22",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 23",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 24",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 25",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 26",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 27",
+      "pass": true
+    },
+    {
+      "label": "patch exact ordered offset",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 30",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 31",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 32",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 33",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 34",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 35",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 36",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 37",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 38",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 39",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 40",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 41",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 42",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 43",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 44",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 45",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 46",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 47",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 48",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 49",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 50",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 51",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 52",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 53",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 54",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 55",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 56",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 57",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 58",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 59",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 60",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 61",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 62",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 63",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 64",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 65",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 66",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 67",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 68",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 69",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 70",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 71",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 72",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 73",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 74",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 75",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 76",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 77",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 78",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 79",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 80",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 81",
+      "pass": true
+    },
+    {
+      "label": "patch exact full line reader-spec.ready-false.json 82",
+      "pass": true
+    },
+    {
+      "label": "full input 04830e6f4f935c6ffd1975f95db5da8e5f5e133a",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 04830e6f4f935c6ffd1975f95db5da8e5f5e133a",
+      "pass": true
+    },
+    {
+      "label": "whole unified reverse spec",
+      "pass": true
+    },
+    {
+      "label": "exact first-three hunk count",
+      "pass": true
+    },
+    {
+      "label": "source bounds FIXED = {",
+      "pass": true
+    },
+    {
+      "label": "entire Python FIXED matches pending spec",
+      "pass": true
+    },
+    {
+      "label": "one workflow compact spec",
+      "pass": true
+    },
+    {
+      "label": "entire workflow spec semantic pairing",
+      "pass": true
+    },
+    {
+      "label": "entire producer embedded once exactly",
+      "pass": true
+    },
+    {
+      "label": "source bounds CANONICAL_SOURCES = {",
+      "pass": true
+    },
+    {
+      "label": "exact eighteen canonical sources",
+      "pass": true
+    },
+    {
+      "label": "full input 62cf148c1b30ee62c84bb885f97e0001f8677637",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 62cf148c1b30ee62c84bb885f97e0001f8677637",
+      "pass": true
+    },
+    {
+      "label": "full directory identity workflow_dir",
+      "pass": true
+    },
+    {
+      "label": "immutable merge directory workflow_dir",
+      "pass": true
+    },
+    {
+      "label": "full input 77ff8b8c95601187ebea6bcfc9c263826419941e",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 77ff8b8c95601187ebea6bcfc9c263826419941e",
+      "pass": true
+    },
+    {
+      "label": "full directory identity tools_dir",
+      "pass": true
+    },
+    {
+      "label": "immutable merge directory tools_dir",
+      "pass": true
+    },
+    {
+      "label": "full input e5367bce42a9c1b26e37906d8d087b71b6716f0e",
+      "pass": true
+    },
+    {
+      "label": "full Git hash e5367bce42a9c1b26e37906d8d087b71b6716f0e",
+      "pass": true
+    },
+    {
+      "label": "full directory identity addon_dir",
+      "pass": true
+    },
+    {
+      "label": "immutable merge directory addon_dir",
+      "pass": true
+    },
+    {
+      "label": "full input 46f8252b073a397529081e87a85c7e713886324d",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 46f8252b073a397529081e87a85c7e713886324d",
+      "pass": true
+    },
+    {
+      "label": "full directory identity fixture_dir",
+      "pass": true
+    },
+    {
+      "label": "immutable merge directory fixture_dir",
+      "pass": true
+    },
+    {
+      "label": "full input 472dc9453ec359f8659b82de36415108e5cb3510",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 472dc9453ec359f8659b82de36415108e5cb3510",
+      "pass": true
+    },
+    {
+      "label": "full directory identity mixin_dir",
+      "pass": true
+    },
+    {
+      "label": "immutable merge directory mixin_dir",
+      "pass": true
+    },
+    {
+      "label": "full input 8d0ac30522555c9195ef56ce7de6910ea9bc7d09",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 8d0ac30522555c9195ef56ce7de6910ea9bc7d09",
+      "pass": true
+    },
+    {
+      "label": "full directory identity resources_dir",
+      "pass": true
+    },
+    {
+      "label": "immutable merge directory resources_dir",
+      "pass": true
+    },
+    {
+      "label": "full input c624a1831d0caf4031ca8747a02956910d034b83",
+      "pass": true
+    },
+    {
+      "label": "full Git hash c624a1831d0caf4031ca8747a02956910d034b83",
+      "pass": true
+    },
+    {
+      "label": "full directory identity meta_dir",
+      "pass": true
+    },
+    {
+      "label": "immutable merge directory meta_dir",
+      "pass": true
+    },
+    {
+      "label": "full input 71c04696af833fd120abf2f2dbb165b4b345a306",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 71c04696af833fd120abf2f2dbb165b4b345a306",
+      "pass": true
+    },
+    {
+      "label": "complete commit metadata head",
+      "pass": true
+    },
+    {
+      "label": "full input ea9b9906a3dd4a0a27014ac1f42ce69e3f985887",
+      "pass": true
+    },
+    {
+      "label": "full Git hash ea9b9906a3dd4a0a27014ac1f42ce69e3f985887",
+      "pass": true
+    },
+    {
+      "label": "complete commit metadata merge",
+      "pass": true
+    },
+    {
+      "label": "full input 76c9d296f7fcfd59a5302f065ce46061a839a53b",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 76c9d296f7fcfd59a5302f065ce46061a839a53b",
+      "pass": true
+    },
+    {
+      "label": "complete commit metadata base",
+      "pass": true
+    },
+    {
+      "label": "actual head/merge/base identities",
+      "pass": true
+    },
+    {
+      "label": "actual ordered PR merge parents",
+      "pass": true
+    },
+    {
+      "label": "same actual immutable head/merge tree",
+      "pass": true
+    },
+    {
+      "label": "actual event head sole parent",
+      "pass": true
+    },
+    {
+      "label": "full input 84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "pass": true
+    },
+    {
+      "label": "complete source body .github/workflows/modern-world.yml",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin .github/workflows/modern-world.yml",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple .github/workflows/modern-world.yml",
+      "pass": true
+    },
+    {
+      "label": "full input f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "pass": true
+    },
+    {
+      "label": "full Git hash f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "pass": true
+    },
+    {
+      "label": "complete source body .github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin .github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple .github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "label": "full input e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "pass": true
+    },
+    {
+      "label": "full Git hash e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "full input 33684b91aefb377c85268b5c0960a96a8ef04549",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 33684b91aefb377c85268b5c0960a96a8ef04549",
+      "pass": true
+    },
+    {
+      "label": "complete source body tools/fetch_addon_dependencies.py",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin tools/fetch_addon_dependencies.py",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple tools/fetch_addon_dependencies.py",
+      "pass": true
+    },
+    {
+      "label": "full input 803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "full input b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+      "pass": true
+    },
+    {
+      "label": "full Git hash b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "full input 37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "full input 419f10b24c478b08056392b79614a76c10df41c4",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 419f10b24c478b08056392b79614a76c10df41c4",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "pass": true
+    },
+    {
+      "label": "full input 3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "full input 83fedfaf89216647143e41d13b3dd7f277d553a1",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 83fedfaf89216647143e41d13b3dd7f277d553a1",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "full input 46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "full input a44a90c6169682fe1cfcb3d2e52e393c18072497",
+      "pass": true
+    },
+    {
+      "label": "full Git hash a44a90c6169682fe1cfcb3d2e52e393c18072497",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "full input a47148f4ed632f888073a31084cc15a34b665c95",
+      "pass": true
+    },
+    {
+      "label": "full Git hash a47148f4ed632f888073a31084cc15a34b665c95",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "full input c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+      "pass": true
+    },
+    {
+      "label": "full Git hash c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "full input 6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "full input 1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "pass": true
+    },
+    {
+      "label": "full input 76945f869378d096109fae6f1a0b21c89fe42b10",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 76945f869378d096109fae6f1a0b21c89fe42b10",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "full input 394a8e826c907358a592bf35f45dbc555b2d4857",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 394a8e826c907358a592bf35f45dbc555b2d4857",
+      "pass": true
+    },
+    {
+      "label": "complete source body addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "fixed source pin addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "actual immutable directory tuple addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "pass": true
+    },
+    {
+      "label": "bound eighteen rows",
+      "pass": true
+    },
+    {
+      "label": "all full current source bytes",
+      "pass": true
+    },
+    {
+      "label": "preserved PR source-role field schema",
+      "pass": true
+    },
+    {
+      "label": "preserved PR source-role field repository",
+      "pass": true
+    },
+    {
+      "label": "preserved PR source-role field base_commit",
+      "pass": true
+    },
+    {
+      "label": "preserved PR source-role field pull_request",
+      "pass": true
+    },
+    {
+      "label": "preserved PR source-role field source_event",
+      "pass": true
+    },
+    {
+      "label": "preserved PR source-role field source_branch",
+      "pass": true
+    },
+    {
+      "label": "preserved PR source-role field source_workflow",
+      "pass": true
+    },
+    {
+      "label": "preserved PR source-role field run_attempt",
+      "pass": true
+    },
+    {
+      "label": "preserved PR source-role field run_terminal_required",
+      "pass": true
+    },
+    {
+      "label": "preserved PR source-role field job_name",
+      "pass": true
+    },
+    {
+      "label": "preserved PR source-role field job_conclusion",
+      "pass": true
+    },
+    {
+      "label": "preserved PR source-role field source_checkout_role",
+      "pass": true
+    },
+    {
+      "label": "pending PR diagnostic with observational parent run",
+      "pass": true
+    },
+    {
+      "label": "spec ordered merge source",
+      "pass": true
+    },
+    {
+      "label": "new helper sole current head",
+      "pass": true
+    },
+    {
+      "label": "exact terminal original job",
+      "pass": true
+    },
+    {
+      "label": "exact original run role",
+      "pass": true
+    },
+    {
+      "label": "actual PR head/base pair",
+      "pass": true
+    },
+    {
+      "label": "exact required original step 6",
+      "pass": true
+    },
+    {
+      "label": "exact required original step 7",
+      "pass": true
+    },
+    {
+      "label": "exact required original step 8",
+      "pass": true
+    },
+    {
+      "label": "exact required original step 9",
+      "pass": true
+    },
+    {
+      "label": "exact required original step 10",
+      "pass": true
+    },
+    {
+      "label": "exact required original step 11",
+      "pass": true
+    },
+    {
+      "label": "exact full-profile failure and skipped absence scope",
+      "pass": true
+    },
+    {
+      "label": "exact fixed unexpired artifact metadata",
+      "pass": true
+    },
+    {
+      "label": "artifact current run/head/branch binding",
+      "pass": true
+    },
+    {
+      "label": "fixed terminal metadata receipt",
+      "pass": true
+    },
+    {
+      "label": "fixed artifact metadata receipt",
+      "pass": true
+    },
+    {
+      "label": "exact missing-log episode",
+      "pass": true
+    },
+    {
+      "label": "permanently consumed original log no alternate",
+      "pass": true
+    },
+    {
+      "label": "transport error not native evidence",
+      "pass": true
+    },
+    {
+      "label": "spec exact failure receipt",
+      "pass": true
+    },
+    {
+      "label": "spec consumed marker",
+      "pass": true
+    },
+    {
+      "label": "no invented original log identity",
+      "pass": true
+    },
+    {
+      "label": "source bounds SELECTED = (",
+      "pass": true
+    },
+    {
+      "label": "source bounds SELECTED = (",
+      "pass": true
+    },
+    {
+      "label": "all sixteen tuple bytes unchanged from reviewed D216",
+      "pass": true
+    },
+    {
+      "label": "sixteen complete selector rows",
+      "pass": true
+    },
+    {
+      "label": "unique fixed input/output paths",
+      "pass": true
+    },
+    {
+      "label": "same finite original export bounds",
+      "pass": true
+    },
+    {
+      "label": "source bounds     for required in SPEC[\"required_",
+      "pass": true
+    },
+    {
+      "label": "source bounds     for required in SPEC[\"required_",
+      "pass": true
+    },
+    {
+      "label": "entire original-step predicate reused exactly",
+      "pass": true
+    },
+    {
+      "label": "source bounds                \"unselected_regular_",
+      "pass": true
+    },
+    {
+      "label": "source bounds                \"unselected_regular_",
+      "pass": true
+    },
+    {
+      "label": "entire unselected-member accounting expression reused",
+      "pass": true
+    },
+    {
+      "label": "complete original PR source/run/job validation prefix unchanged",
+      "pass": true
+    },
+    {
+      "label": "source bounds     require(artifact[\"id\"]",
+      "pass": true
+    },
+    {
+      "label": "source bounds     require(artifact[\"id\"]",
+      "pass": true
+    },
+    {
+      "label": "complete metadata/archive/download/member/export/posthash pipeline unchanged",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition InspectionError",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition require",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition unique",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition invalid_constant",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition decode",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition identity",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition write_json",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition read_bounded",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition NoRedirect",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition api",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition git",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition source_proof",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition download_original",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition inspect_zip",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition check_originals",
+      "pass": true
+    },
+    {
+      "label": "complete inherited Python definition export_frames",
+      "pass": true
+    },
+    {
+      "label": "complete validate_spec diagnostic text only",
+      "pass": true
+    },
+    {
+      "label": "complete original bounded exception handling preserved",
+      "pass": true
+    },
+    {
+      "label": "unchanged archive/transport limits",
+      "pass": true
+    },
+    {
+      "label": "one download definition and one original invocation",
+      "pass": true
+    },
+    {
+      "label": "original API paths unchanged",
+      "pass": true
+    },
+    {
+      "label": "no original log endpoint or native execution introduced",
+      "pass": true
+    },
+    {
+      "label": "unchanged wrapper control timeout-minutes: 15",
+      "pass": true
+    },
+    {
+      "label": "unchanged wrapper control python-version: '3.12'",
+      "pass": true
+    },
+    {
+      "label": "unchanged wrapper control persist-credentials: false",
+      "pass": true
+    },
+    {
+      "label": "unchanged wrapper control fetch-depth: 1",
+      "pass": true
+    },
+    {
+      "label": "unchanged wrapper control retention-days: 90",
+      "pass": true
+    },
+    {
+      "label": "unchanged wrapper control if-no-files-found: warn",
+      "pass": true
+    },
+    {
+      "label": "unchanged wrapper control if: always()",
+      "pass": true
+    },
+    {
+      "label": "unchanged wrapper control cancel-in-progress: false",
+      "pass": true
+    },
+    {
+      "label": "all original action pins unchanged",
+      "pass": true
+    },
+    {
+      "label": "exact new branch/output plumbing",
+      "pass": true
+    },
+    {
+      "label": "full input 84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "pass": true
+    },
+    {
+      "label": "entire canonical collector job source span",
+      "pass": true
+    },
+    {
+      "label": "collector job source span hash",
+      "pass": true
+    },
+    {
+      "label": "complete original job byte count",
+      "pass": true
+    },
+    {
+      "label": "canonical job does not opt in async observer",
+      "pass": true
+    },
+    {
+      "label": "full input 419f10b24c478b08056392b79614a76c10df41c4",
+      "pass": true
+    },
+    {
+      "label": "full Git hash 419f10b24c478b08056392b79614a76c10df41c4",
+      "pass": true
+    },
+    {
+      "label": "optional writer property/path/byte ceiling grounded",
+      "pass": true
+    },
+    {
+      "label": "review scope no original/native/factory action",
+      "pass": true
+    }
+  ],
+  "scope": "Producer/workflow/spec only. Decoder pairing is a separate client review.",
+  "indexed_spans": 19,
+  "unified_hunks": 23,
+  "inherited_python_definitions": [
+    "InspectionError",
+    "require",
+    "unique",
+    "invalid_constant",
+    "decode",
+    "identity",
+    "write_json",
+    "read_bounded",
+    "NoRedirect",
+    "api",
+    "git",
+    "source_proof",
+    "download_original",
+    "inspect_zip",
+    "check_originals",
+    "export_frames"
+  ],
+  "source_pin_count": 18,
+  "complete_source_bytes": 215948,
+  "selected_original_paths": 16,
+  "exact_whole_canonical_native_job_bytes": 7059,
+  "artifact": {
+    "id": 15925531482,
+    "bytes": 37932,
+    "sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6"
+  },
+  "source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "shared_run_terminal_required": false
+  },
+  "native_acceptance_granted": false,
+  "execution": "Pure text/hash/metadata reconstruction only; no producer, decoder factory, hosted log, ZIP, native, JVM, verifier or original endpoint execution."
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "core_diagnostic_independent_complete_tree_peer_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-tree-peer/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3489,
+      "sha256": "c34a446a70cdd07058a52b0f0fdb44e24c3de80215369cd90075d8676b4c5524",
+      "git_blob": "5c21bc7a7497926d5d5a12b966d723a4107e56c3",
+      "role": "review",
+      "full_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-tree-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3814,
+      "sha256": "082b0a7441f049ff6526b0490f4bd3f791cd2c0ab2214c470abb50ab46bc0827",
+      "git_blob": "9ea78688393a0258e8578917467b66a07907cf6a",
+      "role": "proof",
+      "full_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-tree-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9011,
+      "sha256": "3841ef85e49dc38da5ac0891fd079def78c6da222d5347178f3562ae6a8de7fa",
+      "git_blob": "0f1558f1ab74a321f9492a9649f487261360f624",
+      "role": "checker",
+      "full_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-tree-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3988,
+      "sha256": "620d8ee315462a67cbf799671f46904dd70e239d79d3f9e9cf6c723818ceabf4",
+      "git_blob": "fcd71f60082ac8d55763daf5d73fb002deba020c",
+      "role": "inputs",
+      "full_saved_readback_exact": true
+    }
+  ],
+  "file_count": 4,
+  "map_excludes_itself": true,
+  "source_changes": 0,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_execution": false
+}

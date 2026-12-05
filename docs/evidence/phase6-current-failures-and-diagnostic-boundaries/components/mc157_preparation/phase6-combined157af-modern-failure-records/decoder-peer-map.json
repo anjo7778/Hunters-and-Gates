@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "independent_retained_modern_failure_decoder_peer_evidence_map",
+  "root": "docs/evidence/phase6-combined157af-modern-failure-records/client-peer/",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-failure-records/client-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f039f3db5ac3916d482b453f0bd4f4d6004426ad",
+      "size_bytes": 10142,
+      "sha256": "a6720c135ec1bc26eee220b95cbbe207ce1fc83d4d0eb1b5c44b146068bb78bf",
+      "role": "review",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-failure-records/client-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bee90acf3c03565c22a6b6a9583fd32e5a8cd67",
+      "size_bytes": 61327,
+      "sha256": "b311c4f55fee90fb6eef1203f1141f7b24cbf793426144841eed3901a21f867c",
+      "role": "proof",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-failure-records/client-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fae560c84bff5845c3ee2077984a9dcc3d72351",
+      "size_bytes": 20121,
+      "sha256": "aa68dcb68afaaa5ed1422c4b47347f02dcae4d2f6ea15db30c31afe6ef15071f",
+      "role": "checker",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-failure-records/client-peer/checker-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59f2935c79bbd7186102dff3463ec17a55a60f84",
+      "size_bytes": 6580,
+      "sha256": "7133d8469df158cfecf3728a917a59a2fe1bd8a2565b3a7adba6a2f8303a8cdf",
+      "role": "inputManifest",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-failure-records/client-peer/actual-custody-commit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e8e1bcb26306fc1b61e4a2dc3364c498ca3369a",
+      "size_bytes": 1226,
+      "sha256": "4d7c62d0bfa7af5b7120309c0d2092c9a565b8e1b88c1cda131c077858a208eb",
+      "role": "custodyCommit",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-failure-records/client-peer/actual-custody-workflows.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ac739d52f8c44b2a07783ea2afdc6d4bdea145a",
+      "size_bytes": 23319,
+      "sha256": "8532b214b2d24fae80467573e7519a69f5dce9eed149a56ba9c3ca8a0535e993",
+      "role": "custodyWorkflows",
+      "complete_saved_readback_exact": true
+    }
+  ],
+  "file_count": 6,
+  "map_excludes_itself": true,
+  "original_requests": 0,
+  "native_execution": 0,
+  "source_changes": 0
+}

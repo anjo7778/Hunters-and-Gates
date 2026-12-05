@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "independent_current_pr_journey_decoder_pairing_review",
+  "reviewer": "/root/phase6_ci_audit",
+  "result": "CLEAR",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "scope": "Independent immutable-source, full-body preservation and decoder/producer/spec pairing review. Producer/archive semantic review is complementary and belongs to the native peer. This review performs no decoder factory invocation, hosted-log parsing, producer execution, original request, ref mutation or native run.",
+  "frozen_pair": {
+    "producer": {
+      "size_bytes": 30753,
+      "sha256": "d2e341ee3e4e2635ff9ccc9d0a34cd25148f76c3036572c67d0dc26da85cc220",
+      "git_blob": "4fb3a82df92d3705ed05a8c0c6eef516e528b666"
+    },
+    "workflow": {
+      "size_bytes": 39789,
+      "sha256": "36985d3cae839abd24ef47b95b810cf287ffec4777fd44e5f98f024ff2ff6265",
+      "git_blob": "f9b7166f0be34b7e67fe25dd680cd49290c864c6"
+    },
+    "spec": {
+      "size_bytes": 2205,
+      "sha256": "27e93fd58f0443a204701f396927eb07a5044502c21e5e22d8a49e2d490ac12a",
+      "git_blob": "3189411b368ad7e9686d0107e2640acb01355c4f"
+    },
+    "decoder": {
+      "size_bytes": 32051,
+      "sha256": "e7acffd87185d09b56f06c0d661c8ce2a3b563e407927e097f23ef9fbe44c592",
+      "git_blob": "36558f1cf77011477a52625456774b91f703127b"
+    }
+  },
+  "baseline_decoder": {
+    "git_blob": "ea0a08d92d107a94302e3d1e6055b6cd97defea4"
+  },
+  "derivation": {
+    "size_bytes": 114459,
+    "sha256": "ff7e3e884ced0f9a95dcc77f630b696366eccabd3ca737067e93ddc0f341226e",
+    "git_blob": "9445c886341dae614d55be7a0adde47b7ed3d975"
+  },
+  "unified_patch": {
+    "size_bytes": 47865,
+    "sha256": "98f0b98694ab2e9da08e19df5ec74d91b7e9173fdcd7fc9c63b078df6c37c1f9",
+    "git_blob": "8515f9bbeb683191319356cb1b3e8801810e0651"
+  },
+  "checker": {
+    "size_bytes": 14532,
+    "sha256": "38dba4fff1cb2f206161d12c1305d1861815acdd6ce495bdd4d2e43692ea6b6a",
+    "git_blob": "0f4a834ab63232e445a3166424d36ecaae4a1b56"
+  },
+  "proof": {
+    "size_bytes": 60200,
+    "sha256": "9499a1e688074df0baa2a685b49f94f1a33acc885271687da6917aeaabf24eda",
+    "git_blob": "5e71eaf29d22d9b7f3dce853d97456d7ae31512d"
+  },
+  "inputs": {
+    "size_bytes": 12109,
+    "sha256": "476d0ea3cced6dd70b08e781e86e656f5ad25dd477037e4db8bc0f0e1eb61bcb",
+    "git_blob": "a9c793275a4b2b6eaaa7cc8c8a7e6709bd88b7d3"
+  },
+  "author_source_binding": {
+    "size_bytes": 30714,
+    "sha256": "4d001646072a2c6146a258883983329683fb125979f1f62a3726a9f1be227920",
+    "git_blob": "e70c16838de72299abb38ba7a37390458e371734"
+  },
+  "author_pending_contract": {
+    "size_bytes": 4107,
+    "sha256": "b3c0b7ca45187958d0f3974e1b93bcdb4e5a153cf0df8aa20f7bfc826ecc92a9",
+    "git_blob": "afe7498641bb5c6559991ab34e258e9b91d09ce9"
+  },
+  "evidence": {
+    "complete_inputs": 48,
+    "complete_input_bytes": 1361557,
+    "independent_static_checks": 901,
+    "full_indexed_reversals": {
+      "producer": 9,
+      "workflow": 6,
+      "spec": 1,
+      "decoder": 5
+    },
+    "full_unified_hunks": {
+      "producer": 8,
+      "workflow": 11,
+      "spec": 1,
+      "decoder": 3
+    },
+    "source_pins": 21,
+    "complete_source_bytes": 525664,
+    "narrow_actual_directory_copies": 7,
+    "protected_js_functions": 18,
+    "total_js_functions": 19,
+    "parser": {
+      "whole_parseHostedLog_bytes": 5530,
+      "whole_parseHostedLog_hash": {
+        "size_bytes": 5530,
+        "sha256": "ba948d77dd0f85d0ff35d29bd05e03f94cb2aaf0568f92f5978613999b6f7ff4",
+        "git_blob": "5db05d6836fdcd97af96e97b9744ac34bbde6478"
+      },
+      "framing_receipt_prefix": {
+        "start": "function parseHostedLog(",
+        "end_exclusive": " return {schema:1,kind:",
+        "size_bytes": 3781,
+        "sha256": "15b321f03d4e0704d4d3ad055f2daab3f8b4c49c01d16b5d1718a2e2daba73ef",
+        "git_blob": "457e111bc84d6a3edfa9c39625a23988229ba6b4"
+      }
+    },
+    "changes": "The decoder has exactly five sequential edits: provenance comment, fixed current PR spec, canonical source map, one receipt-source expression, and the terminal scope label. Reversing the last two literal edits restores the entire validateReceipt section. Every other named JS section and the full parseHostedLog body are byte-identical.",
+    "receipt_guard": "The exact RECEIPT_SOURCE expression is byte-identical to reviewed PR decoder 0f1f3a0d135b914cbe6cdb6792266ce612859dd4. It binds actual checkout e364 separately from event head 157af, base 86bfb, ordered parents [base, head], explicit pull_request_test_merge role, caller-supplied helper commit and the complete fixed spec. The old push equality is not retained.",
+    "prefix_scope": "The 3,781-byte unchanged prefix starts at function parseHostedLog( and stops immediately before the returned result object beginning ' return {schema:1,kind:'. It includes the complete framing loop, final required-transport check, strict receipt parse and validateReceipt invocation. The entire function section through the following accessor boundary is 5,530 bytes.",
+    "canonical_delta": "The baseline diagnostic Journey wrapper is replaced in the 21-pin map by the actual powers.yml caller. The other 20 pins remain exact. All 21 complete bodies were independently rehashed and their paths/sizes/hashes checked against saved narrow actual e364 checkout directory metadata.",
+    "embedding": "The entire 30,753-byte Python producer is embedded once in the workflow with indentation only. The standalone pretty spec, compact workflow scalar and decoder FIXED_SPEC are JSON-identical. Every producer FIXED value matches. The author spec remains ready=false."
+  },
+  "actual_episode": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "event": "pull_request",
+    "pull_request": 206,
+    "run_id": 47501304718,
+    "attempt": 1,
+    "job_id": 145615714970,
+    "job_name": "modern-smoke / rendered-journeys",
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "original_artifact": {
+      "id": 15927887128,
+      "bytes": 13365829,
+      "sha256": "2bf374b41e61cce1356efd6d58558699ccf52864c9bdbc1b24bcbd294d004d3a"
+    },
+    "saved_terminal": "6d1173ab0caba7249193e48f30b440906505855c",
+    "saved_artifact_metadata": "e46e132496b83b7ffdd59e8367330caf013b9fec",
+    "saved_log_custody": "d07abc549f2fbf3799f28e4c1be915b677018279",
+    "numbered_step_boundary": "Saved terminal metadata independently establishes native step 7 failure, strict step 8 skipped, collector 9 and upload 10 success. This review does not promote those facts into a new decoder step-status gate.",
+    "original_log_boundary": "The native Actions log is already spent. Its direct whole saved-blob readback was incomplete; the saved custody receipt records 40 complete lossless chunk readbacks and exact whole reconstruction. This peer reads the custody receipt, not that original log or its chunks.",
+    "optional_observation": "The actual canonical powers/modern-world workflow does not set huntersgates.journeyMovementChunkObservation=true. The helper and plugin both require that opt-in. The reader preserves optional missing/disabled observation states and does not infer that vehicle or movement records were generated."
+  },
+  "preserved_transport": [
+    "Unchanged selectors preserve the whole original result.json through bounded gzip and the optional exact diagnostic-watchdog-modern-smoke.txt through the existing raw pathway. No PNG is selected.",
+    "The derived payload remains a separately labeled opaque copy of the whole journey_movement_chunk_observation parent. Existing recursive whole-value replay checks it against the complete raw report. No vehicle field, event or child section is silently selected or dropped.",
+    "Missing, null, parse-unavailable, individually bounded, compressed-bound and aggregate-omission states remain explicit. A raw report can be retained without claiming that strict JSON interpretation succeeded.",
+    "The strict timestamp/marker/base64/frame-order/payload identity/receipt/member binding and exact utility/gzip-wrapper pins are unchanged. Receipt parsing and original/derived full identities remain mandatory.",
+    "Existing limits remain 16 MiB log, 150,000 log lines, 1 MiB receipt, 4 MiB portable payload aggregate, 16 MiB report/member, 1 MiB selected watchdog, 128 MiB ZIP, 512 MiB expanded total, 512 members and the same external 32 MiB gzip ceiling."
+  ],
+  "limits": [
+    "No current report contents, watchdog availability, observer presence, gameplay cause or acceptance outcome is established by static review.",
+    "The future helper commit/tree/run/job and actual saved complete helper log remain caller-bound and null in the pending contract.",
+    "Actual helper execution, archive availability, complete frame recovery and runtime source postchecks remain gates after root composition and exclusive allocation.",
+    "No new source correction or runtime change is requested. All four frozen code objects remain unchanged."
+  ],
+  "requested_action": "Root may use this CLEAR pairing receipt alongside the independent producer/custody review for a ready-only fill and concrete-tree review. It is not launch, archive-budget or native-acceptance authorization."
+}

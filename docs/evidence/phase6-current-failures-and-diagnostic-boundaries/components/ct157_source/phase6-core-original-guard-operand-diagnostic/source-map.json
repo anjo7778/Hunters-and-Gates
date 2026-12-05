@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "core_absence_original_guard_diagnostic_changed_path_map",
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "ready": false,
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 19016,
+      "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+      "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea",
+      "base_git_blob": "4be061794c037345f35c520408aed7abbe61ceac",
+      "role": "passive original-guard operand capture"
+    },
+    {
+      "path": "tools/collect_addon_results.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 12165,
+      "sha256": "4d6dda322ca9c45c29855f4a37317a4e74ce13bcbe1f3510a90541c9e1b64fcc",
+      "git_blob": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a",
+      "base_git_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6",
+      "role": "exact diagnostic-file custody only"
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-tournament-return-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2423,
+      "sha256": "f429ca16545f173ffdc2c9d135d4c714fad2282a9ab8f2d614bdcac760b11303",
+      "git_blob": "99f5b1bd49d29edf01b44b8e787c4566a9f4713e",
+      "base_git_blob": null,
+      "role": "ready-false isolated absence-profile diagnostic"
+    }
+  ]
+}

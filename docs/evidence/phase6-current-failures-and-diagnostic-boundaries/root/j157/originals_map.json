@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "current_journey_complete_selected_originals_and_separate_derivation",
+  "originals": [
+    {
+      "member": "result.json",
+      "identity": {
+        "size_bytes": 1509423,
+        "sha256": "9b42b88f2ff9f543df5007696d78c8266b117746d376d50e6b2d2f7b20d0f278",
+        "git_blob": "b82e18e0264134183dc032c0ffa3aa0257d36a34"
+      },
+      "complete_saved_readback": true
+    },
+    {
+      "member": "diagnostic-watchdog-modern-smoke.txt",
+      "identity": {
+        "size_bytes": 23046,
+        "sha256": "c1376b4f42696d9424516d5f1c5ef3253ffb153529045c87d9d0f5930194e0d6",
+        "git_blob": "a72cd0b8d571dcec719bd8e83d48a34c7b32e68b"
+      },
+      "complete_saved_readback": true
+    }
+  ],
+  "original_count": 2,
+  "original_bytes": 1532469,
+  "separate_derived_document": {
+    "identity": {
+      "size_bytes": 742,
+      "sha256": "637132c066792404f2244a404cb40adcde2ac5fc02aee0ecc5062881919bbebe",
+      "git_blob": "0aa00e5d45f4716cf8de2b6abd474ef9523d9ea2"
+    },
+    "complete_saved_readback": true,
+    "original_archive_member": false,
+    "scope": "Reviewed whole-section derivation, including explicit absent/disabled state; no additional native observation is created."
+  },
+  "inspection": {
+    "size_bytes": 32520,
+    "sha256": "222883a67495ae2db8ab54bcae2e93f639e324755b852dcf3cdc80710eacf40a",
+    "git_blob": "c0edea98e7d70c03ae60bf1b659524c3311e944c"
+  },
+  "native_acceptance": false
+}

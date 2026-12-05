@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "exact_original_journey_chunk_reconstruction_proof",
+  "whole": {
+    "size_bytes": 5163158,
+    "sha256": "c4c0640cf7272ff002f3a1027ba1f6991e02376106b197322a4fc47e9e82db8f",
+    "git_blob": "3d247c54022142eb176142462fa9a66d558c1e1a"
+  },
+  "complete_chunks_verified": 40,
+  "full_saved_chunk_readback_claims": true,
+  "whole_original_leading_bom": true,
+  "original_endpoint_requests": 1,
+  "whole_git_blob_created": true,
+  "whole_direct_saved_blob_readback_verified": false,
+  "whole_saved_readback_via_exact_chunks": true,
+  "all_original_returned_code_units_reconstructed": 5163012,
+  "all_original_utf8_bytes_reconstructed": 5163158,
+  "content_interpretation": false
+}

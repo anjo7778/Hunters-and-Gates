@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "root_original_arsenal_failure_boundary_and_exact_source_review",
+  "original_snapshot": {
+    "size_bytes": 3755,
+    "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+    "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+  },
+  "cross_profile_original_case_literals": [
+    {
+      "role": "core_full",
+      "original_xml": {
+        "size_bytes": 120419,
+        "sha256": "dfc3b67e6fb84c3b7b69948a7d1c033d1a3a41caa1fce09db39fe456c629a3c5",
+        "git_blob": "958483c2fc62fae1ac94b5071e776bb60e107769"
+      },
+      "literal": "<testcase classname=\"huntersgates:formation_arena\" name=\"earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants\" time=\"13.371\"/>",
+      "failure": false
+    },
+    {
+      "role": "core_without_society",
+      "original_xml": {
+        "size_bytes": 71973,
+        "sha256": "52b8162751e07fd4b8355f8123706488019d2e22a61e795e2c94b6c9aef6cfe0",
+        "git_blob": "28026bb50867d089ee3fa2a647b31bfe1afc44bc"
+      },
+      "literal": "<testcase classname=\"huntersgates:formation_arena\" name=\"earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants\" time=\"11.222\"/>",
+      "failure": false
+    },
+    {
+      "role": "modern_full",
+      "original_xml": {
+        "size_bytes": 133748,
+        "sha256": "f72e63ccd8ca181aa077c5994ea0c1159c74831b0e6841cde6344c5e0ba4c959",
+        "git_blob": "a6bd855166f005aa339488d9cfe17283853db4e7"
+      },
+      "literal": "<testcase classname=\"huntersgates:formation_arena\" name=\"earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants\" time=\"10.536\"><failure message=\"(-2963561, -60, 10073359) Each survival weapon technique pays its single native initial cost: arsenal_pinning_lances outcome=8 mana=11000.0 -&gt; 11000.0 cost=440 position=(-2963552.5, -58.0, 1.00733675E7) mastery=ADVANCED constructs=0\"/></testcase>",
+      "failure": true
+    }
+  ],
+  "source_bodies": [
+    {
+      "role": "arsenal_playthrough",
+      "identity": {
+        "size_bytes": 7780,
+        "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+        "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5"
+      }
+    },
+    {
+      "role": "arsenal_observer",
+      "identity": {
+        "size_bytes": 9771,
+        "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15",
+        "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+      }
+    },
+    {
+      "role": "family_fixture",
+      "identity": {
+        "size_bytes": 2024,
+        "sha256": "d67b10587824731fdf4143660f65d532a500ec643e19fc3673b15a5460d50acb",
+        "git_blob": "06a5b4a9773fc951f9728ee04911bb6c7dc28c1a"
+      }
+    },
+    {
+      "role": "test_hunters",
+      "identity": {
+        "size_bytes": 8786,
+        "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+        "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6"
+      }
+    },
+    {
+      "role": "formation_tests",
+      "identity": {
+        "size_bytes": 16443,
+        "sha256": "8069053dd2bb57579dc5f680057c30a9a05e1af7a88f1b50c797f8b5617a8379",
+        "git_blob": "6809fb05ce96a81bfd60a1447e8fea18f91f1e68"
+      }
+    }
+  ],
+  "observed_original_guard": {
+    "native_cast_returned": true,
+    "original_postcast_cooldown": false,
+    "payment_operands_evaluated": false,
+    "checked_mana": null,
+    "checked_cost": null
+  },
+  "observed_later_post_message_actor": {
+    "uuid": "2e5b92a4-f1c9-4553-b329-e4262cbbed7d",
+    "id": 175,
+    "health": 0,
+    "alive": false,
+    "removed": true,
+    "added_to_level": false,
+    "same_native_uuid_body": false,
+    "tick_count": 5089
+  },
+  "source_findings": [
+    "Trial uses the same held FamilyTestFixture.player through native casts, original callback delays and close.",
+    "Formation.prepare constructs the Survival player, sets the original pose/noGravity, adds that body to the level and performs the original61 setup ticks; this current source is unchanged.",
+    "Trial.start schedules the existing player.tick()/doTick() callbacks. Trial.next preserves its existing pose/velocity reset between encounters, mana reserve and original new encounter witness.",
+    "The pre-cast guard tests native learning and elapsed cooldown, not the actor's life/removal state. The actual retained actor state is observed only after the original cast, post-cast guard and original failure message."
+  ],
+  "limits": [
+    "The native registry's returned true and the failed cooldown guard are exact observations; they do not by themselves prove that the weapon effect was admitted.",
+    "The later dead/removed/UUID-mismatched body does not identify whether it was already dead at cast entry or when/why it died or was removed.",
+    "No death timestamp is derived from actor.tick_count; original ticking/lifecycle effects and the removed body's later callbacks are not measured here.",
+    "The two passing Core profile records establish their own outcomes only; neither repairs the failed Modern case nor licenses an unchanged retry.",
+    "No replacement actor, heal, immunity, login rewrite, pose change, extra tick or production behavior fix is supported by this evidence alone."
+  ],
+  "native_or_artifact_requests": 0,
+  "source_changes": 0,
+  "native_acceptance": false
+}

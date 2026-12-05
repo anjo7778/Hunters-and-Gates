@@ -1,0 +1,1084 @@
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java
+new file mode 100644
+--- /dev/null
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java
+@@ -0,0 +1,646 @@
++package com.huntersandgates.test;
++
++import com.google.gson.GsonBuilder;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.util.ArrayList;
++import java.util.Collection;
++import java.util.IdentityHashMap;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.concurrent.CompletableFuture;
++import java.util.concurrent.atomic.AtomicLong;
++import net.minecraft.core.BlockPos;
++import net.minecraft.gametest.framework.GameTestHelper;
++import net.minecraft.gametest.framework.GameTestInfo;
++import net.minecraft.server.level.ChunkHolder;
++import net.minecraft.server.level.FullChunkStatus;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.world.level.chunk.status.ChunkStatus;
++
++/** Observes original entity-promotion calls. Never requests, awaits or completes native work. */
++public final class NativeEntityPromotionObservation {
++    public static final String PROPERTY = "huntersgates.nativeEntityPromotionObservation";
++    private static final int MAX_SCOPES = 2, MAX_KEYS = 64, MAX_FRAMES = 2, MAX_INPUTS = 25;
++    private static final int MAX_STATES = 30, MAX_BYTES = 32768, MAX_TEXT = 160;
++    private static final Object REGISTRY = new Object();
++    private static final AtomicLong HOOK_ERRORS = new AtomicLong(), UNBOUND_ASSIGNMENTS = new AtomicLong();
++    private static volatile Scope[] active = new Scope[0];
++    private static final ThreadLocal<Construction> CONSTRUCTION = new ThreadLocal<>();
++    private static final ThreadLocal<Frame> CALL = new ThreadLocal<>();
++    private NativeEntityPromotionObservation() {}
++
++    public static final class Scope {
++        final Object lock = new Object();
++        final String fixture;
++        final List<Integer> origin;
++        final long armedNano = System.nanoTime(), errorBase = HOOK_ERRORS.get(), unboundBase = UNBOUND_ASSIGNMENTS.get();
++        final LinkedHashMap<Long, Key> keys = new LinkedHashMap<>();
++        final Chain[] candidates = new Chain[MAX_FRAMES];
++        GameTestHelper helper;
++        GameTestInfo info;
++        ServerLevel level;
++        Thread thread;
++        Object map;
++        volatile boolean open = true;
++        int ownedFrames;
++        long errors, omittedKeys, ambiguousScopes, frameRefusals, maskedCalls, predicateCalls, sequence;
++        long unassignedReplacements, snapshotAttempts, snapshotRefusals, updatingBridges, visibleBridges;
++        Long firstFalse;
++        Boolean failedLoaded, failedTicking;
++        boolean tickingInvoked, predicateObserved;
++        Map<String, Object> terminal = Map.of();
++        String terminalCoverage = "current_visible_holder_bridge_unobserved";
++        Scope(GameTestHelper helper, String fixture, ServerLevel level, BlockPos origin) {
++            this.helper = helper; this.info = helper.testInfo; this.fixture = fixture; this.level = level;
++            this.origin = List.of(origin.getX(), origin.getY(), origin.getZ()); this.thread = Thread.currentThread();
++        }
++    }
++    private static final class Key {
++        final long key;
++        long factories, factoryReturns, factoryAbrupt, assignments, unmatchedAssignments, replacements;
++        Chain current;
++        Key(long key) { this.key = key; }
++    }
++    private static final class Child {
++        final long key;
++        final int holderIdentity;
++        Object holder;
++        Integer distance;
++        Boolean full;
++        Child(long key, Object holder) {
++            this.key = key; this.holder = holder; this.holderIdentity = identity(holder);
++        }
++    }
++    private static final class Chain {
++        final Scope scope;
++        final Key key;
++        final long ordinal, enteredNano = System.nanoTime();
++        final int mapIdentity, holderIdentity;
++        Object map;
++        ChunkHolder holder;
++        CompletableFuture<?> entity, range, sequenceFuture, confirmation, delivery;
++        final List<Child> children = new ArrayList<>(MAX_INPUTS);
++        final List<CompletableFuture<?>> inputs = new ArrayList<>(MAX_INPUTS);
++        long returnedNano, assignedNano, rangeEntries, rangeReturns, rangeAbrupt, lookups, statuses;
++        long lookupAbrupt, statusAbrupt, sequenceEntries, sequenceReturns, sequenceAbrupt;
++        long promotionEntries, promotionReturns, promotionAbrupt, confirmationReturns, confirmationAbrupt;
++        int suppliedInputs = -1, pendingChild = -1, slot = -1;
++        boolean factoryReturned, assigned, earlyNull, orderExact = true, inputAssociation, cleared;
++        Chain(Scope scope, Key key, Object map, ChunkHolder holder, long ordinal) {
++            this.scope = scope; this.key = key; this.map = map; this.holder = holder; this.ordinal = ordinal;
++            this.mapIdentity = identity(map); this.holderIdentity = identity(holder);
++        }
++        void clear() {
++            cleared = true; map = null; holder = null; entity = null; range = null; sequenceFuture = null;
++            confirmation = null; delivery = null; inputs.clear();
++            for (Child child : children) child.holder = null;
++        }
++    }
++    public static final class Construction {
++        Construction previous;
++        Scope scope;
++        Construction(Construction previous, Scope scope) { this.previous = previous; this.scope = scope; }
++    }
++    public static final class Frame {
++        Frame previous;
++        Chain chain;
++        final int kind;
++        boolean counted;
++        Frame(Frame previous, Chain chain, int kind) { this.previous = previous; this.chain = chain; this.kind = kind; }
++    }
++
++    private static int identity(Object value) { return value == null ? 0 : System.identityHashCode(value); }
++    private static String bounded(String value) {
++        if (value == null) return "";
++        return value.length() <= MAX_TEXT ? value : value.substring(0, MAX_TEXT);
++    }
++    private static boolean live(Scope scope) {
++        return scope != null && scope.open && scope.thread == Thread.currentThread();
++    }
++    private static void error(Scope scope) {
++        try {
++            HOOK_ERRORS.incrementAndGet();
++            if (scope != null) synchronized (scope.lock) { scope.errors++; }
++        } catch (Throwable ignored) {}
++    }
++    private static long positionKey(ChunkHolder holder) {
++        // GenerationChunkHolder.getPos returns its original final position; no chunk lookup.
++        return holder.getPos().toLong();
++    }
++    public static Scope arm(GameTestHelper helper, String fixture) {
++        Scope scope = null;
++        try {
++            if (!Boolean.getBoolean(PROPERTY)) return null;
++            synchronized (REGISTRY) {
++                if (active.length >= MAX_SCOPES) { error(null); return null; }
++                scope = new Scope(helper, bounded(fixture), helper.getLevel(), helper.absolutePos(BlockPos.ZERO));
++                Scope[] next = new Scope[active.length + 1];
++                System.arraycopy(active, 0, next, 0, active.length); next[active.length] = scope; active = next;
++            }
++            return scope;
++        } catch (Throwable failure) { error(scope); finish(scope, "arm_capture_error"); return null; }
++    }
++    public static Construction beginConstruction(Scope scope) {
++        Construction token = null;
++        try {
++            Construction previous = CONSTRUCTION.get();
++            if (!live(scope) && previous == null) return null;
++            token = new Construction(previous, live(scope) ? scope : null); CONSTRUCTION.set(token); return token;
++        } catch (Throwable failure) { error(scope); return null; }
++    }
++    public static void endConstruction(Construction token) {
++        if (token == null) return;
++        try {
++            if (token.previous == null) CONSTRUCTION.remove(); else CONSTRUCTION.set(token.previous);
++        } catch (Throwable failure) { error(token.scope); }
++        finally { token.scope = null; token.previous = null; }
++    }
++    public static Scope constructionWatched(ServerLevel level, Collection<Long> keys) {
++        try {
++            Construction token = CONSTRUCTION.get();
++            Scope scope = token == null ? null : token.scope;
++            if (!live(scope) || scope.level != level) return null;
++            for (long key : keys) watch(scope, level, key);
++            return scope;
++        } catch (Throwable failure) { error(null); return null; }
++    }
++    public static void watch(Scope scope, ServerLevel level, long key) {
++        if (scope == null) return;
++        try {
++            synchronized (scope.lock) {
++                if (!live(scope) || scope.level != level || scope.keys.containsKey(key)) return;
++                if (scope.keys.size() >= MAX_KEYS) { scope.omittedKeys++; return; }
++                scope.keys.put(key, new Key(key));
++            }
++        } catch (Throwable failure) { error(scope); }
++    }
++    public static void beginPredicate(Scope scope) {
++        if (scope == null) return;
++        try {
++            synchronized (scope.lock) {
++                if (!live(scope)) return;
++                scope.predicateCalls++; scope.predicateObserved = true; scope.firstFalse = null;
++                scope.failedLoaded = null; scope.failedTicking = null; scope.tickingInvoked = false;
++            }
++        } catch (Throwable failure) { error(scope); }
++    }
++    public static void loaded(Scope scope, long key, boolean value) {
++        if (scope == null) return;
++        try {
++            synchronized (scope.lock) {
++                if (live(scope) && !value && scope.firstFalse == null) {
++                    scope.firstFalse = key; scope.failedLoaded = false;
++                    scope.failedTicking = null; scope.tickingInvoked = false;
++                }
++            }
++        } catch (Throwable failure) { error(scope); }
++    }
++    public static void ticking(Scope scope, long key, boolean value) {
++        if (scope == null) return;
++        try {
++            synchronized (scope.lock) {
++                if (live(scope) && !value && scope.firstFalse == null) {
++                    scope.firstFalse = key; scope.failedLoaded = true;
++                    scope.failedTicking = false; scope.tickingInvoked = true;
++                }
++            }
++        } catch (Throwable failure) { error(scope); }
++    }
++    private static Scope ownedScope(Object map, ServerLevel level, long key) {
++        Scope found = null;
++        for (Scope scope : active) {
++            if (!live(scope) || scope.level != level || !scope.keys.containsKey(key)) continue;
++            if (found != null) {
++                found.ambiguousScopes++; scope.ambiguousScopes++; return null;
++            }
++            found = scope;
++        }
++        if (found != null && found.map != null && found.map != map) { found.ambiguousScopes++; return null; }
++        return found;
++    }
++    private static Frame frame(Chain chain, int kind) {
++        Frame previous = CALL.get();
++        if (chain == null && previous == null && active.length == 0) return null;
++        Frame frame = new Frame(previous, chain, kind);
++        if (chain != null) {
++            Scope scope = chain.scope;
++            if (!live(scope) || scope.ownedFrames >= MAX_FRAMES) {
++                scope.frameRefusals++; frame.chain = null;
++            } else { scope.ownedFrames++; frame.counted = true; }
++        } else if (previous != null && previous.chain != null) previous.chain.scope.maskedCalls++;
++        CALL.set(frame); return frame;
++    }
++    public static Frame beginPrepare(Object map, ServerLevel level, ChunkHolder holder) {
++        Frame token = null;
++        try {
++            if (active.length == 0 && CALL.get() == null) return null;
++            long keyValue = positionKey(holder);
++            Scope scope = ownedScope(map, level, keyValue);
++            if (scope == null) return frame(null, 1);
++            synchronized (scope.lock) {
++                if (!live(scope)) return frame(null, 1);
++                scope.map = map; Key key = scope.keys.get(keyValue); key.factories++;
++                for (int i = 0; i < scope.candidates.length; i++) {
++                    Chain old = scope.candidates[i];
++                    if (old != null && old.factoryReturned && old.holder == holder && old.map == map) {
++                        old.clear(); scope.candidates[i] = null; scope.unassignedReplacements++;
++                    }
++                }
++                int slot = -1;
++                for (int i = 0; i < scope.candidates.length; i++) if (scope.candidates[i] == null) { slot = i; break; }
++                if (slot < 0 || scope.ownedFrames >= MAX_FRAMES) {
++                    scope.frameRefusals++; return frame(null, 1);
++                }
++                Chain chain = new Chain(scope, key, map, holder, ++scope.sequence); chain.slot = slot;
++                scope.candidates[slot] = chain;
++                token = frame(chain, 1);
++                return token;
++            }
++        } catch (Throwable failure) {
++            error(token == null || token.chain == null ? null : token.chain.scope);
++            return maskAfterError(1, token);
++        }
++    }
++    public static Frame beginRange(Object map, ChunkHolder holder, int radius) {
++        try {
++            Frame parent = CALL.get(); Chain chain = parent == null ? null : parent.chain;
++            if (parent == null || parent.kind != 1 || chain == null || !live(chain.scope)
++                    || chain.map != map || chain.holder != holder || radius != 2) return frame(null, 2);
++            synchronized (chain.scope.lock) {
++                Frame token = frame(chain, 2);
++                if (token.chain != null) chain.rangeEntries++;
++                return token;
++            }
++        } catch (Throwable failure) { error(null); return maskAfterError(2, null); }
++    }
++    public static void lookupReturned(Object map, long key, ChunkHolder holder, boolean returned) {
++        try {
++            Frame frame = CALL.get(); Chain chain = frame == null ? null : frame.chain;
++            if (frame == null || frame.kind != 2 || chain == null || chain.map != map) return;
++            synchronized (chain.scope.lock) {
++                if (!live(chain.scope) || chain.cleared) return;
++                chain.lookups++;
++                if (!returned) { chain.lookupAbrupt++; chain.orderExact = false; return; }
++                if (chain.pendingChild != -1) chain.orderExact = false;
++                if (chain.children.size() >= MAX_INPUTS) { chain.orderExact = false; return; }
++                chain.children.add(new Child(key, holder)); chain.pendingChild = chain.children.size() - 1;
++                if (holder == null) { chain.earlyNull = true; chain.pendingChild = -1; }
++            }
++        } catch (Throwable failure) { error(null); }
++    }
++    public static void statusReturned(int distance, Object status, boolean returned) {
++        try {
++            Frame frame = CALL.get(); Chain chain = frame == null ? null : frame.chain;
++            if (frame == null || frame.kind != 2 || chain == null) return;
++            synchronized (chain.scope.lock) {
++                if (!live(chain.scope) || chain.cleared) return;
++                chain.statuses++;
++                if (!returned) { chain.statusAbrupt++; chain.orderExact = false; return; }
++                if (chain.pendingChild < 0 || chain.pendingChild >= chain.children.size()) {
++                    chain.orderExact = false; return;
++                }
++                Child child = chain.children.get(chain.pendingChild);
++                child.distance = distance; child.full = status == ChunkStatus.FULL;
++                if (child.holder == null || !child.full || distance < 0 || distance > 2) chain.orderExact = false;
++                chain.pendingChild = -1;
++            }
++        } catch (Throwable failure) { error(null); }
++    }
++    public static Frame sequenceArguments(List<?> values) {
++        Frame frame = null;
++        try {
++            frame = CALL.get(); Chain chain = frame == null ? null : frame.chain;
++            if (frame == null || frame.kind != 2 || chain == null) return null;
++            synchronized (chain.scope.lock) {
++                if (!live(chain.scope) || chain.cleared) return null;
++                chain.sequenceEntries++; chain.suppliedInputs = values.size();
++                if (chain.sequenceEntries != 1 || values.size() > MAX_INPUTS) {
++                    chain.orderExact = false; return frame;
++                }
++                for (Object value : values) {
++                    if (!(value instanceof CompletableFuture<?> future)) { chain.orderExact = false; break; }
++                    chain.inputs.add(future);
++                }
++                chain.inputAssociation = chain.orderExact && !chain.earlyNull && chain.pendingChild == -1
++                        && chain.lookups == MAX_INPUTS && chain.statuses == MAX_INPUTS
++                        && chain.children.size() == MAX_INPUTS && chain.inputs.size() == MAX_INPUTS
++                        && chain.suppliedInputs == MAX_INPUTS;
++                return frame;
++            }
++        } catch (Throwable failure) { error(frame == null || frame.chain == null ? null : frame.chain.scope); return frame; }
++    }
++    public static void sequenceReturned(Frame frame, CompletableFuture<?> value, boolean returned) {
++        if (frame == null) return;
++        try {
++            Chain chain = frame.chain;
++            if (chain == null) return;
++            synchronized (chain.scope.lock) {
++                if (!live(chain.scope) || chain.cleared) return;
++                if (returned) { chain.sequenceReturns++; chain.sequenceFuture = value; }
++                else chain.sequenceAbrupt++;
++            }
++        } catch (Throwable failure) { error(null); }
++    }
++    public static void endPrepare(Frame frame, CompletableFuture<?> value, boolean returned) {
++        if (frame == null) return;
++        try {
++            Chain chain = frame.chain;
++            if (chain != null) synchronized (chain.scope.lock) {
++                if (live(chain.scope) && !chain.cleared) {
++                    if (returned) {
++                        chain.key.factoryReturns++; chain.factoryReturned = true;
++                        chain.entity = value; chain.returnedNano = System.nanoTime();
++                    } else {
++                        chain.key.factoryAbrupt++;
++                        if (chain.slot >= 0 && chain.scope.candidates[chain.slot] == chain) chain.scope.candidates[chain.slot] = null;
++                        chain.clear();
++                    }
++                }
++            }
++        } catch (Throwable failure) { error(null); }
++        finally { restore(frame); }
++    }
++    public static void endRange(Frame frame, CompletableFuture<?> value, boolean returned) {
++        if (frame == null) return;
++        try {
++            Chain chain = frame.chain;
++            if (chain != null) synchronized (chain.scope.lock) {
++                if (live(chain.scope) && !chain.cleared) {
++                    if (returned) { chain.rangeReturns++; chain.range = value; } else chain.rangeAbrupt++;
++                }
++                for (Child child : chain.children) child.holder = null;
++            }
++        } catch (Throwable failure) { error(null); }
++        finally { restore(frame); }
++    }
++    public static void assigned(Object map, ChunkHolder holder, CompletableFuture<?> value) {
++        try {
++            if (active.length == 0) return;
++            long key = positionKey(holder); Scope found = null;
++            for (Scope scope : active) {
++                if (!live(scope) || scope.map != map || !scope.keys.containsKey(key)) continue;
++                if (found != null) { found.ambiguousScopes++; scope.ambiguousScopes++; return; }
++                found = scope;
++            }
++            if (found == null) { UNBOUND_ASSIGNMENTS.incrementAndGet(); return; }
++            synchronized (found.lock) {
++                if (!live(found)) return;
++                Key row = found.keys.get(key); row.assignments++;
++                Chain candidate = null;
++                for (Chain test : found.candidates)
++                    if (test != null && test.factoryReturned && test.map == map && test.holder == holder && test.entity == value && value != null) {
++                        if (candidate != null) { found.ambiguousScopes++; candidate = null; break; }
++                        candidate = test;
++                    }
++                if (row.current != null && row.current != candidate) { row.current.clear(); row.current = null; row.replacements++; }
++                if (candidate == null) { row.unmatchedAssignments++; return; }
++                candidate.assigned = true; candidate.assignedNano = System.nanoTime(); row.current = candidate;
++                found.candidates[candidate.slot] = null; candidate.slot = -1;
++            }
++        } catch (Throwable failure) { error(null); }
++    }
++    public static Frame beginPromotion(Object map, ChunkHolder holder, CompletableFuture<?> future, FullChunkStatus status) {
++        try {
++            if (active.length == 0 && CALL.get() == null) return null;
++            Chain found = null;
++            if (status == FullChunkStatus.ENTITY_TICKING) {
++                for (Scope scope : active) {
++                    if (!live(scope) || scope.map != map) continue;
++                    for (Key row : scope.keys.values()) {
++                        Chain chain = row.current;
++                        if (chain == null || chain.holder != holder || chain.entity != future || !chain.assigned) continue;
++                        if (found != null) { found.scope.ambiguousScopes++; scope.ambiguousScopes++; return frame(null, 3); }
++                        found = chain;
++                    }
++                }
++            }
++            if (found == null) return frame(null, 3);
++            synchronized (found.scope.lock) {
++                Frame token = frame(found, 3);
++                if (token.chain != null) found.promotionEntries++;
++                return token;
++            }
++        } catch (Throwable failure) { error(null); return maskAfterError(3, null); }
++    }
++    public static void confirmationReturned(CompletableFuture<?> receiver, CompletableFuture<?> value, boolean returned) {
++        try {
++            Frame frame = CALL.get(); Chain chain = frame == null ? null : frame.chain;
++            if (frame == null || frame.kind != 3 || chain == null) return;
++            synchronized (chain.scope.lock) {
++                if (!live(chain.scope) || chain.cleared) return;
++                chain.confirmation = receiver;
++                if (returned) { chain.confirmationReturns++; chain.delivery = value; }
++                else chain.confirmationAbrupt++;
++            }
++        } catch (Throwable failure) { error(null); }
++    }
++    public static void endPromotion(Frame frame, boolean returned) {
++        if (frame == null) return;
++        try {
++            Chain chain = frame.chain;
++            if (chain != null) synchronized (chain.scope.lock) {
++                if (live(chain.scope) && !chain.cleared) {
++                    if (returned) chain.promotionReturns++; else chain.promotionAbrupt++;
++                }
++            }
++        } catch (Throwable failure) { error(null); }
++        finally { restore(frame); }
++    }
++    private static Frame maskAfterError(int kind, Frame token) {
++        if (token != null) return token;
++        try { return frame(null, kind); }
++        catch (Throwable failure) { error(null); return null; }
++    }
++    private static void restore(Frame frame) {
++        try {
++            Chain chain = frame.chain;
++            if (frame.counted && chain != null) synchronized (chain.scope.lock) {
++                chain.scope.ownedFrames = Math.max(0, chain.scope.ownedFrames - 1);
++            }
++        } catch (Throwable failure) { error(null); }
++        finally {
++            try { if (frame.previous == null) CALL.remove(); else CALL.set(frame.previous); }
++            catch (Throwable failure) { error(null); }
++            finally { frame.chain = null; frame.previous = null; frame.counted = false; }
++        }
++    }
++    public static void visibleHolder(GameTestHelper helper, long key, boolean visible, ChunkHolder holder,
++            CompletableFuture<?> future, String originalLabel) {
++        try {
++            Scope found = null;
++            for (Scope scope : active) {
++                if (!live(scope) || scope.helper != helper || scope.info != helper.testInfo) continue;
++                if (found != null) { found.ambiguousScopes++; scope.ambiguousScopes++; return; }
++                found = scope;
++            }
++            if (found == null) return;
++            synchronized (found.lock) {
++                if (!live(found)) return;
++                if (!visible) { found.updatingBridges++; return; }
++                found.visibleBridges++;
++                if (found.firstFalse == null || found.firstFalse.longValue() != key) return;
++                found.snapshotAttempts++;
++                if (found.snapshotAttempts != 1) { found.snapshotRefusals++; return; }
++                Key row = found.keys.get(key); Chain chain = row == null ? null : row.current;
++                String unavailable = holder == null ? "actual_visible_holder_absent"
++                        : row == null ? "original_first_false_key_not_watched_or_omitted"
++                        : chain == null ? "assigned_chain_unobserved_or_replaced"
++                        : chain.holder != holder ? "current_visible_holder_reference_mismatch"
++                        : chain.entity != future ? "current_entity_future_reference_mismatch"
++                        : chain.map != found.map || !chain.assigned ? "assignment_provenance_unavailable" : null;
++                Map<String, Object> snapshot = new LinkedHashMap<>();
++                snapshot.put("key", keyText(key)); snapshot.put("existing_future_label", bounded(originalLabel));
++                snapshot.put("actual_visible_holder_identity_label", identity(holder));
++                snapshot.put("actual_entity_future_identity_label", identity(future));
++                snapshot.put("same_observed_assigned_holder_and_future", unavailable == null);
++                if (unavailable != null) {
++                    found.terminalCoverage = unavailable; snapshot.put("coverage", unavailable); found.terminal = snapshot; return;
++                }
++                snapshot.put("chain", snapshot(chain));
++                found.terminalCoverage = "exact_current_visible_holder_and_assigned_entity_future";
++                snapshot.put("coverage", found.terminalCoverage); found.terminal = snapshot;
++            }
++        } catch (Throwable failure) { error(null); }
++    }
++    private static String keyText(long key) { return (int)key + "," + (int)(key >> 32); }
++    private static String state(CompletableFuture<?> future) {
++        if (!future.isDone()) return "pending_at_read";
++        if (future.isCancelled()) return "cancelled_at_read";
++        if (future.isCompletedExceptionally()) return "exceptional_at_read";
++        return "completed_normally_at_read";
++    }
++    private static Integer futureId(CompletableFuture<?> future, IdentityHashMap<CompletableFuture<?>, Integer> ids,
++            List<Map<String, Object>> values, Scope scope) {
++        if (future == null) return null;
++        Integer prior = ids.get(future);
++        if (prior != null) return prior;
++        if (ids.size() >= MAX_STATES) { scope.snapshotRefusals++; return null; }
++        int id = ids.size() + 1; ids.put(future, id);
++        Map<String, Object> row = new LinkedHashMap<>();
++        row.put("id", id); row.put("identity_label", identity(future)); row.put("read_started_nano", Long.toString(System.nanoTime()));
++        try { row.put("state", state(future)); }
++        catch (Throwable failure) { error(scope); row.put("state", "capture_error"); row.put("error", bounded(failure.getClass().getName())); }
++        row.put("read_finished_nano", Long.toString(System.nanoTime())); values.add(row); return id;
++    }
++    private static Map<String, Object> snapshot(Chain chain) {
++        Scope scope = chain.scope; Map<String, Object> row = new LinkedHashMap<>();
++        row.put("ordinal", chain.ordinal); row.put("map_identity_label", chain.mapIdentity); row.put("holder_identity_label", chain.holderIdentity);
++        row.put("factory_entered_nano", Long.toString(chain.enteredNano)); row.put("factory_returned_nano", Long.toString(chain.returnedNano));
++        row.put("field_assigned_nano", Long.toString(chain.assignedNano)); row.put("snapshot_started_nano", Long.toString(System.nanoTime()));
++        row.put("original_factory_returned", chain.factoryReturned); row.put("actual_assignment_matched", chain.assigned);
++        row.put("range_entries_returns_abrupt", List.of(chain.rangeEntries, chain.rangeReturns, chain.rangeAbrupt));
++        row.put("lookup_returns_or_abrupt_count", chain.lookups); row.put("lookup_abrupt", chain.lookupAbrupt);
++        row.put("status_returns_or_abrupt_count", chain.statuses); row.put("status_abrupt", chain.statusAbrupt);
++        row.put("early_null_holder_observed", chain.earlyNull); row.put("source_order_capture_exact", chain.orderExact);
++        row.put("actual_sequence_list_size", chain.suppliedInputs); row.put("input_holder_status_association_complete", chain.inputAssociation);
++        row.put("sequence_entries_returns_abrupt", List.of(chain.sequenceEntries, chain.sequenceReturns, chain.sequenceAbrupt));
++        row.put("promotion_entries_returns_abrupt", List.of(chain.promotionEntries, chain.promotionReturns, chain.promotionAbrupt));
++        row.put("thenRunAsync_returns_abrupt", List.of(chain.confirmationReturns, chain.confirmationAbrupt));
++        IdentityHashMap<CompletableFuture<?>, Integer> ids = new IdentityHashMap<>();
++        List<Map<String, Object>> values = new ArrayList<>(), inputs = new ArrayList<>(), prefix = new ArrayList<>();
++        for (Child child : chain.children) {
++            Map<String, Object> item = new LinkedHashMap<>();
++            item.put("key", keyText(child.key)); item.put("holder_identity_label", child.holderIdentity);
++            item.put("original_distance", child.distance); item.put("original_status_was_full", child.full); prefix.add(item);
++        }
++        for (int i = 0; i < chain.inputs.size(); i++) {
++            Map<String, Object> item = new LinkedHashMap<>(); item.put("index", i);
++            item.put("future_id", futureId(chain.inputs.get(i), ids, values, scope));
++            item.put("same_source_order_child_index", chain.inputAssociation ? i : null); inputs.add(item);
++        }
++        row.put("actual_lookup_status_prefix", prefix); row.put("actual_sequence_inputs", inputs);
++        row.put("sequence_future_id", futureId(chain.sequenceFuture, ids, values, scope));
++        row.put("range_future_id", futureId(chain.range, ids, values, scope));
++        row.put("assigned_entity_future_id", futureId(chain.entity, ids, values, scope));
++        row.put("confirmation_bridge_id", futureId(chain.confirmation, ids, values, scope));
++        row.put("registered_delivery_future_id", futureId(chain.delivery, ids, values, scope));
++        row.put("unique_future_states", values); row.put("snapshot_finished_nano", Long.toString(System.nanoTime()));
++        return row;
++    }
++    public static void finish(Scope scope, String reason) {
++        if (scope == null) return;
++        Map<String, Object> report = null; String fixture = scope.fixture; List<Integer> origin = scope.origin;
++        try {
++            synchronized (scope.lock) {
++                if (!scope.open) return;
++                scope.open = false;
++                try {
++                    report = new LinkedHashMap<>();
++                    report.put("kind", "original_native_entity_promotion_v1");
++                    report.put("source_commit", bounded(System.getenv("GITHUB_SHA")));
++                    report.put("fixture", scope.fixture); report.put("fixture_origin", scope.origin); report.put("close_reason", bounded(reason));
++                    report.put("armed_nano", Long.toString(scope.armedNano)); report.put("closed_nano", Long.toString(System.nanoTime()));
++                    report.put("limits", Map.of("active_scopes", MAX_SCOPES, "authored_keys", MAX_KEYS, "owned_frames", MAX_FRAMES,
++                            "sequence_inputs", MAX_INPUTS, "unique_terminal_future_states", MAX_STATES, "output_bytes", MAX_BYTES, "text_chars", MAX_TEXT));
++                    report.put("predicate_starts", scope.predicateCalls); report.put("predicate_observed", scope.predicateObserved);
++                    report.put("first_false_key", scope.firstFalse == null ? null : keyText(scope.firstFalse));
++                    report.put("first_false_entities_loaded", scope.failedLoaded); report.put("first_false_ticking_operand_invoked", scope.tickingInvoked);
++                    report.put("first_false_position_entity_ticking", scope.failedTicking);
++                    report.put("terminal_coverage", scope.terminalCoverage); report.put("current_chain_snapshot", scope.terminal);
++                    report.put("visible_holder_bridges", scope.visibleBridges); report.put("updating_holder_bridges", scope.updatingBridges);
++                    report.put("snapshot_attempts", scope.snapshotAttempts); report.put("snapshot_refusals", scope.snapshotRefusals);
++                    report.put("omitted_authored_keys", scope.omittedKeys); report.put("ambiguous_scope_refusals", scope.ambiguousScopes);
++                    report.put("owned_frame_refusals", scope.frameRefusals); report.put("nested_unowned_masks", scope.maskedCalls);
++                    report.put("unassigned_candidate_replacements", scope.unassignedReplacements); report.put("capture_errors", scope.errors);
++                    report.put("shared_hook_errors_since_arm", HOOK_ERRORS.get() - scope.errorBase);
++                    report.put("shared_unbound_assignments_since_arm", UNBOUND_ASSIGNMENTS.get() - scope.unboundBase);
++                    report.put("shared_counters_are_not_per_fixture_causality", true);
++                    report.put("future_state_scope", "Later non-atomic flags only; normal future completion does not prove a successful ChunkResult.");
++                    report.put("identity_scope", "Reference equality gates ownership; numeric identity labels may collide and are not the equality proof.");
++                    report.put("coverage_scope", "Pre-arm, replaced, unmatched, capped or ambiguous chains remain unavailable; no queue or eventual-completion inference.");
++                    report.put("key_counter_columns", "x,z|factories,returns,abrupt,assignments,unmatched,replacements|current_assignment");
++                    List<String> coverage = new ArrayList<>();
++                    for (Key key : scope.keys.values()) coverage.add(keyText(key.key) + "|" + key.factories + "," + key.factoryReturns + ","
++                            + key.factoryAbrupt + "," + key.assignments + "," + key.unmatchedAssignments + "," + key.replacements + "|" + (key.current != null));
++                    report.put("authored_key_coverage", coverage);
++                    int pending = 0; for (Chain chain : scope.candidates) if (chain != null) pending++;
++                    report.put("unassigned_candidates_at_close", pending); report.put("owned_frames_at_close", scope.ownedFrames);
++                } finally {
++                    for (Key key : scope.keys.values()) { if (key.current != null) key.current.clear(); key.current = null; }
++                    for (int i = 0; i < scope.candidates.length; i++) { if (scope.candidates[i] != null) scope.candidates[i].clear(); scope.candidates[i] = null; }
++                    scope.keys.clear(); scope.terminal = Map.of(); scope.helper = null; scope.info = null;
++                    scope.level = null; scope.map = null; scope.thread = null;
++                }
++            }
++        } catch (Throwable failure) { error(scope); }
++        finally {
++            try {
++                synchronized (REGISTRY) {
++                    List<Scope> next = new ArrayList<>(MAX_SCOPES);
++                    for (Scope held : active) if (held != scope) next.add(held);
++                    active = next.toArray(Scope[]::new);
++                }
++            } catch (Throwable failure) { error(null); }
++        }
++        if (report != null) write(report, fixture, origin);
++    }
++    public static void finishing(GameTestInfo info) {
++        try {
++            for (Scope scope : active) if (scope.info == info) finish(scope, "test_info_finish_cleanup_only");
++        } catch (Throwable failure) { error(null); }
++    }
++    private static void write(Map<String, Object> report, String fixture, List<Integer> origin) {
++        try {
++            byte[] bytes = (new GsonBuilder().disableHtmlEscaping().setPrettyPrinting().serializeNulls().create().toJson(report) + "\n")
++                    .getBytes(StandardCharsets.UTF_8);
++            if (bytes.length > MAX_BYTES) { System.out.println("HG_NATIVE_ENTITY_PROMOTION_UNAVAILABLE byte_bound fixture=" + fixture); return; }
++            Path cwd = Path.of("").toAbsolutePath().normalize();
++            String profile = switch (cwd.getFileName().toString()) {
++                case "gametest-world" -> "full";
++                case "gametest-without-society" -> "without-society";
++                default -> null;
++            };
++            if (profile == null) { System.out.println("HG_NATIVE_ENTITY_PROMOTION_UNAVAILABLE unexpected_working_directory fixture=" + fixture); return; }
++            Path output = cwd.getParent().resolve("modern-native-evidence"); Files.createDirectories(output);
++            String name = profile + "-" + fixture + "-" + origin.get(0) + "_" + origin.get(1) + "_" + origin.get(2) + "-entity-promotion.json";
++            Files.write(output.resolve(name), bytes);
++            System.out.println("HG_NATIVE_ENTITY_PROMOTION_FILE fixture=" + fixture + " bytes=" + bytes.length + " file=" + name);
++        } catch (Throwable failure) {
++            try { System.out.println("HG_NATIVE_ENTITY_PROMOTION_UNAVAILABLE " + bounded(failure.getClass().getName())); }
++            catch (Throwable ignored) {}
++        }
++    }
++}
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java
+new file mode 100644
+--- /dev/null
++++ b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java
+@@ -0,0 +1,77 @@
++package com.huntersandgates.test.mixin;
++
++import com.huntersandgates.test.NativeEntityPromotionObservation;
++import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
++import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
++import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
++import java.util.List;
++import java.util.concurrent.CompletableFuture;
++import java.util.function.IntFunction;
++import net.minecraft.server.level.ChunkHolder;
++import net.minecraft.server.level.ChunkMap;
++import net.minecraft.server.level.ChunkResult;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.world.level.chunk.ChunkAccess;
++import net.minecraft.world.level.chunk.LevelChunk;
++import net.minecraft.world.level.chunk.status.ChunkStatus;
++import org.spongepowered.asm.mixin.Final;
++import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.Shadow;
++import org.spongepowered.asm.mixin.injection.At;
++
++/** All supplied arguments and returned futures come from original native invocations. */
++@Mixin(ChunkMap.class)
++public abstract class NativeEntityPromotionChunkMapMixin {
++    @Shadow @Final private ServerLevel level;
++
++    @WrapMethod(method = "prepareEntityTickingChunk(Lnet/minecraft/server/level/ChunkHolder;)Ljava/util/concurrent/CompletableFuture;", require = 1, allow = 1)
++    private CompletableFuture<ChunkResult<LevelChunk>> huntersgates$entityPromotion(ChunkHolder holder,
++            Operation<CompletableFuture<ChunkResult<LevelChunk>>> original) {
++        NativeEntityPromotionObservation.Frame call = null;
++        try { call = NativeEntityPromotionObservation.beginPrepare(this, level, holder); } catch (Throwable ignored) {}
++        CompletableFuture<ChunkResult<LevelChunk>> value = null; boolean returned = false;
++        try { value = original.call(holder); returned = true; return value; }
++        finally { try { NativeEntityPromotionObservation.endPrepare(call, value, returned); } catch (Throwable ignored) {} }
++    }
++
++    @WrapMethod(method = "getChunkRangeFuture(Lnet/minecraft/server/level/ChunkHolder;ILjava/util/function/IntFunction;)Ljava/util/concurrent/CompletableFuture;", require = 1, allow = 1)
++    private CompletableFuture<ChunkResult<List<ChunkAccess>>> huntersgates$entityRange(ChunkHolder holder, int radius,
++            IntFunction<ChunkStatus> status, Operation<CompletableFuture<ChunkResult<List<ChunkAccess>>>> original) {
++        NativeEntityPromotionObservation.Frame call = null;
++        try { call = NativeEntityPromotionObservation.beginRange(this, holder, radius); } catch (Throwable ignored) {}
++        CompletableFuture<ChunkResult<List<ChunkAccess>>> value = null; boolean returned = false;
++        try { value = original.call(holder, radius, status); returned = true; return value; }
++        finally { try { NativeEntityPromotionObservation.endRange(call, value, returned); } catch (Throwable ignored) {} }
++    }
++
++    @WrapOperation(method = "getChunkRangeFuture(Lnet/minecraft/server/level/ChunkHolder;ILjava/util/function/IntFunction;)Ljava/util/concurrent/CompletableFuture;",
++            at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ChunkMap;getUpdatingChunkIfPresent(J)Lnet/minecraft/server/level/ChunkHolder;"),
++            require = 1, allow = 1)
++    private ChunkHolder huntersgates$originalDependencyHolder(ChunkMap map, long key, Operation<ChunkHolder> original) {
++        ChunkHolder value = null; boolean returned = false;
++        try { value = original.call(map, key); returned = true; return value; }
++        finally { try { NativeEntityPromotionObservation.lookupReturned(map, key, value, returned); } catch (Throwable ignored) {} }
++    }
++
++    @WrapOperation(method = "getChunkRangeFuture(Lnet/minecraft/server/level/ChunkHolder;ILjava/util/function/IntFunction;)Ljava/util/concurrent/CompletableFuture;",
++            at = @At(value = "INVOKE", target = "Ljava/util/function/IntFunction;apply(I)Ljava/lang/Object;"),
++            require = 2, allow = 2)
++    private Object huntersgates$originalDependencyStatus(IntFunction<?> function, int distance, Operation<Object> original) {
++        Object value = null; boolean returned = false;
++        try { value = original.call(function, distance); returned = true; return value; }
++        finally { try { NativeEntityPromotionObservation.statusReturned(distance, value, returned); } catch (Throwable ignored) {} }
++    }
++
++    @WrapOperation(method = "getChunkRangeFuture(Lnet/minecraft/server/level/ChunkHolder;ILjava/util/function/IntFunction;)Ljava/util/concurrent/CompletableFuture;",
++            at = @At(value = "INVOKE", target = "Lnet/minecraft/Util;sequence(Ljava/util/List;)Ljava/util/concurrent/CompletableFuture;"),
++            require = 1, allow = 1)
++    private CompletableFuture<List<ChunkResult<ChunkAccess>>> huntersgates$originalDependencyList(
++            List<CompletableFuture<ChunkResult<ChunkAccess>>> values,
++            Operation<CompletableFuture<List<ChunkResult<ChunkAccess>>>> original) {
++        NativeEntityPromotionObservation.Frame call = null;
++        try { call = NativeEntityPromotionObservation.sequenceArguments(values); } catch (Throwable ignored) {}
++        CompletableFuture<List<ChunkResult<ChunkAccess>>> value = null; boolean returned = false;
++        try { value = original.call(values); returned = true; return value; }
++        finally { try { NativeEntityPromotionObservation.sequenceReturned(call, value, returned); } catch (Throwable ignored) {} }
++    }
++}
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java
+new file mode 100644
+--- /dev/null
++++ b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java
+@@ -0,0 +1,54 @@
++package com.huntersandgates.test.mixin;
++
++import com.huntersandgates.test.NativeEntityPromotionObservation;
++import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
++import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
++import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
++import java.util.concurrent.CompletableFuture;
++import java.util.concurrent.Executor;
++import net.minecraft.server.level.ChunkHolder;
++import net.minecraft.server.level.ChunkMap;
++import net.minecraft.server.level.ChunkResult;
++import net.minecraft.server.level.FullChunkStatus;
++import net.minecraft.world.level.chunk.LevelChunk;
++import org.objectweb.asm.Opcodes;
++import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.Shadow;
++import org.spongepowered.asm.mixin.injection.At;
++import org.spongepowered.asm.mixin.injection.Inject;
++import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
++
++@Mixin(ChunkHolder.class)
++public abstract class NativeEntityPromotionChunkHolderMixin {
++    @Shadow private volatile CompletableFuture<ChunkResult<LevelChunk>> entityTickingChunkFuture;
++
++    @Inject(method = "updateFutures(Lnet/minecraft/server/level/ChunkMap;Ljava/util/concurrent/Executor;)V",
++            at = @At(value = "FIELD", target = "Lnet/minecraft/server/level/ChunkHolder;entityTickingChunkFuture:Ljava/util/concurrent/CompletableFuture;",
++                    opcode = Opcodes.PUTFIELD, shift = At.Shift.AFTER), require = 2, allow = 2)
++    private void huntersgates$actualEntityFutureAssignment(ChunkMap map, Executor executor, CallbackInfo callback) {
++        try { NativeEntityPromotionObservation.assigned(map, (ChunkHolder)(Object)this, entityTickingChunkFuture); }
++        catch (Throwable ignored) {}
++    }
++
++    @WrapMethod(method = "scheduleFullChunkPromotion(Lnet/minecraft/server/level/ChunkMap;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/Executor;Lnet/minecraft/server/level/FullChunkStatus;)V",
++            require = 1, allow = 1)
++    private void huntersgates$originalPromotion(ChunkMap map, CompletableFuture<ChunkResult<LevelChunk>> future,
++            Executor executor, FullChunkStatus status, Operation<Void> original) {
++        NativeEntityPromotionObservation.Frame call = null;
++        try { call = NativeEntityPromotionObservation.beginPromotion(map, (ChunkHolder)(Object)this, future, status); }
++        catch (Throwable ignored) {}
++        boolean returned = false;
++        try { original.call(map, future, executor, status); returned = true; }
++        finally { try { NativeEntityPromotionObservation.endPromotion(call, returned); } catch (Throwable ignored) {} }
++    }
++
++    @WrapOperation(method = "scheduleFullChunkPromotion(Lnet/minecraft/server/level/ChunkMap;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/Executor;Lnet/minecraft/server/level/FullChunkStatus;)V",
++            at = @At(value = "INVOKE", target = "Ljava/util/concurrent/CompletableFuture;thenRunAsync(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"),
++            require = 1, allow = 1)
++    private CompletableFuture<Void> huntersgates$originalConfirmationDelivery(CompletableFuture<Void> receiver,
++            Runnable action, Executor executor, Operation<CompletableFuture<Void>> original) {
++        CompletableFuture<Void> value = null; boolean returned = false;
++        try { value = original.call(receiver, action, executor); returned = true; return value; }
++        finally { try { NativeEntityPromotionObservation.confirmationReturned(receiver, value, returned); } catch (Throwable ignored) {} }
++    }
++}
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java
+new file mode 100644
+--- /dev/null
++++ b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java
+@@ -0,0 +1,17 @@
++package com.huntersandgates.test.mixin;
++
++import com.huntersandgates.test.NativeEntityPromotionObservation;
++import net.minecraft.gametest.framework.GameTestInfo;
++import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.injection.At;
++import org.spongepowered.asm.mixin.injection.Inject;
++import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
++
++/** Exact-test fallback releases observations before native finish/cleanup; no outcome is inferred. */
++@Mixin(GameTestInfo.class)
++public abstract class NativeEntityPromotionFinishMixin {
++    @Inject(method = "finish()V", at = @At("HEAD"), require = 1, allow = 1)
++    private void huntersgates$promotionCleanup(CallbackInfo callback) {
++        try { NativeEntityPromotionObservation.finishing((GameTestInfo)(Object)this); } catch (Throwable ignored) {}
++    }
++}
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java
+new file mode 100644
+--- /dev/null
++++ b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java
+@@ -0,0 +1,20 @@
++package com.huntersandgates.test.mixin;
++
++import java.util.List;
++import java.util.Set;
++import org.objectweb.asm.tree.ClassNode;
++import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
++import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
++
++/** Only the isolated entity-promotion diagnostic opts into these game-test hooks. */
++public final class NativeEntityPromotionPlugin implements IMixinConfigPlugin {
++    public void onLoad(String name){}
++    public boolean shouldApplyMixin(String target,String mixin){
++        return Boolean.getBoolean("huntersgates.nativeEntityPromotionObservation");
++    }
++    public String getRefMapperConfig(){return null;}
++    public void acceptTargets(Set<String> mine,Set<String> others){}
++    public List<String> getMixins(){return null;}
++    public void preApply(String target,ClassNode node,String mixin,IMixinInfo info){}
++    public void postApply(String target,ClassNode node,String mixin,IMixinInfo info){}
++}
+diff --git a/addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json b/addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json
+new file mode 100644
+--- /dev/null
++++ b/addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json
+@@ -0,0 +1,15 @@
++{
++  "required": true,
++  "minVersion": "0.8",
++  "package": "com.huntersandgates.test.mixin",
++  "plugin": "com.huntersandgates.test.mixin.NativeEntityPromotionPlugin",
++  "compatibilityLevel": "JAVA_21",
++  "mixins": [
++    "NativeEntityPromotionChunkMapMixin",
++    "NativeEntityPromotionChunkHolderMixin",
++    "NativeEntityPromotionFinishMixin"
++  ],
++  "injectors": {
++    "defaultRequire": 1
++  }
++}
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java
+@@ -43,7 +43,18 @@
+ public final class NativeTransportRecoveryGameTests {
+     @GameTest(template = "empty", timeoutTicks = 2200, batch = "huntersgates_native_transport_recovery")
+     public static void nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection(GameTestHelper helper) throws Exception {
+-        var fixture = new Fixture(helper); boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};
++        NativeEntityPromotionObservation.Scope observedPromotion = null;
++        try { observedPromotion = NativeEntityPromotionObservation.arm(helper, "roadside-recovery"); } catch (Throwable ignored) {}
++        final NativeEntityPromotionObservation.Scope promotion = observedPromotion;
++        NativeEntityPromotionObservation.Construction construction = null;
++        try { construction = NativeEntityPromotionObservation.beginConstruction(promotion); } catch (Throwable ignored) {}
++        final Fixture fixture;
++        try { fixture = new Fixture(helper); }
++        catch (Exception | Error failure) {
++            try { NativeEntityPromotionObservation.finish(promotion, "fixture_construction_abrupt"); } catch (Throwable ignored) {}
++            throw failure;
++        } finally { try { NativeEntityPromotionObservation.endConstruction(construction); } catch (Throwable ignored) {} }
++        boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};
+         helper.onEachTick(() -> {
+             if (finished[0]) return;
+             try {
+@@ -54,11 +65,13 @@
+                                 NativeEntityReadinessFailureObservation.failed(helper, "roadside-recovery", fixture.chunks,
+                                         fixture.garage.groundY() + 1, readyTicks[0], 180, List.of(fixture.owner.player, fixture.intruder.player));
+                             } finally {
++                                try { NativeEntityPromotionObservation.finish(promotion, "original_readiness_bound_failed"); } catch (Throwable ignored) {}
+                                 helper.fail("Native recovery fixture entity chunks did not become ready");
+                             }
+                         }
+                         return;
+                     }
++                    try { NativeEntityPromotionObservation.finish(promotion, "original_readiness_true"); } catch (Throwable ignored) {}
+                     fixture.publish(helper); published[0] = true;
+                 }
+                 ticks[0]++;
+@@ -156,6 +169,7 @@
+         AutomobileEntity original; CompoundTag originalData; final Set<Long> chunks; final Map<ServerLevel, Object> roads; final Object previousRoads;
+         final ItemStack cargo; final String closedCell; final AABB pickupBox, destinationBox; final Vec3 pickup;
+         boolean closed;
++        final NativeEntityPromotionObservation.Scope promotion;
+         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper) throws Exception {
+             society = new NativeSocietyCityLifeGameTests.Fixture(helper, false); level = society.level;
+             owner = TestHunters.unawakened(helper); intruder = TestHunters.unawakened(helper); society.registerPlayer(owner.player); society.registerPlayer(intruder.player);
+@@ -172,6 +186,9 @@
+             var constructor = InfrastructurePlan.class.getDeclaredConstructor(long.class, String.class, String.class, List.class, List.class, List.class); constructor.setAccessible(true);
+             var parkingOnly = (InfrastructurePlan) constructor.newInstance(23L, f.cities().fingerprint(), f.graph().fingerprint(), List.of(garage), List.of(), List.of());
+             var infrastructure = InfrastructureSavedData.create(f.infrastructure()); var roadData = RoadConstructionSavedData.create(f.road());
++            NativeEntityPromotionObservation.Scope observedPromotion = null;
++            try { observedPromotion = NativeEntityPromotionObservation.constructionWatched(level, chunks); } catch (Throwable ignored) {}
++            promotion = observedPromotion;
+             for (long key : chunks) {
+                 var position = new ChunkPos(key); level.setChunkForced(position.x, position.z, true); var chunk = RoadFurnitureGameTests.chunk(level, position);
+                 for (int x = position.getMinBlockX(); x <= position.getMaxBlockX(); x++) for (int z = position.getMinBlockZ(); z <= position.getMaxBlockZ(); z++)
+@@ -197,8 +214,15 @@
+             pickupBox = new AABB(pickup, pickup).inflate(24); destinationBox = new AABB(Vec3.atCenterOf(garage.entrance()), Vec3.atCenterOf(garage.entrance())).inflate(32);
+         }
+         boolean entityChunksReady() {
+-            return chunks.stream().allMatch(key -> level.areEntitiesLoaded(key)
+-                    && level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key) * 16 + 8, garage.groundY() + 1, ChunkPos.getZ(key) * 16 + 8)));
++            try { NativeEntityPromotionObservation.beginPredicate(promotion); } catch (Throwable ignored) {}
++            return chunks.stream().allMatch(key -> {
++                boolean loaded = level.areEntitiesLoaded(key);
++                try { NativeEntityPromotionObservation.loaded(promotion, key, loaded); } catch (Throwable ignored) {}
++                if (!loaded) return false;
++                boolean ticking = level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key) * 16 + 8, garage.groundY() + 1, ChunkPos.getZ(key) * 16 + 8));
++                try { NativeEntityPromotionObservation.ticking(promotion, key, ticking); } catch (Throwable ignored) {}
++                return ticking;
++            });
+         }
+         void publish(GameTestHelper helper) {
+             publish(helper, "huntersgates:delivery_van", new Actor(ActorKind.PLAYER, owner.player.getUUID()));
+@@ -234,6 +258,7 @@
+                     "Managed retirement must not call the native attachment-removal path that drops another copy of cargo");
+         }
+         @Override public void close() {
++            try { NativeEntityPromotionObservation.finish(promotion, "fixture_cleanup"); } catch (Throwable ignored) {}
+             if (closed) return; closed = true; var live = level.getEntity(entity);
+             if (live instanceof AutomobileEntity auto) { auto.hitboxes.forEach(Entity::discard); auto.discard(); }
+             if (previousRoads == null) roads.remove(level); else roads.put(level, previousRoads);
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java
+@@ -551,7 +551,7 @@
+ 
+     @GameTest(template="empty",batch="huntersgates_citylife_ready_views",timeoutTicks=260)
+     public static void civilianViewsKeepOneIndependentIdentityAcrossProximityAndNativeReload(GameTestHelper helper)throws Exception{
+-        whenResidenceReady(helper,(fixture,observer)->{
++        whenResidenceReady(helper,null,(fixture,observer)->{
+             fixture.state.density(2);
+             var plan=InfrastructureServer.planFor(fixture.level).orElseThrow();
+             var materialize=CityLifeService.class.getDeclaredMethod("materialize",net.minecraft.server.MinecraftServer.class,CityLifeState.class,CityLifeState.Civilian.class,InfrastructurePlan.class);materialize.setAccessible(true);
+@@ -576,7 +576,9 @@
+ 
+     @GameTest(template="empty",batch="huntersgates_citylife_hidden_views",timeoutTicks=260)
+     public static void hiddenNativeSectionsKeepCivilianIdentityWithoutAllocationOrChunkCopy(GameTestHelper helper)throws Exception{
+-        whenResidenceReady(helper,(fixture,observer)->{
++        NativeEntityPromotionObservation.Scope promotion=null;
++        try{promotion=NativeEntityPromotionObservation.arm(helper,"residence");}catch(Throwable ignored){}
++        whenResidenceReady(helper,promotion,(fixture,observer)->{
+             fixture.state.density(1);var person=fixture.state.civilians().iterator().next();
+             var plan=InfrastructureServer.planFor(fixture.level).orElseThrow();
+             var materialize=CityLifeService.class.getDeclaredMethod("materialize",net.minecraft.server.MinecraftServer.class,CityLifeState.class,CityLifeState.Civilian.class,InfrastructurePlan.class);materialize.setAccessible(true);
+@@ -615,10 +617,12 @@
+     }
+ 
+     @FunctionalInterface interface ResidenceAssertion { void check(Fixture fixture,TestHunters observer)throws Exception; }
+-    static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{
++    static void whenResidenceReady(GameTestHelper helper,NativeEntityPromotionObservation.Scope promotion,ResidenceAssertion assertion)throws Exception{
+         var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);
+         var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};
+-        Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();
++        Runnable cleanup=()->{if(done[0])return;
++            try{NativeEntityPromotionObservation.finish(promotion,"fixture_cleanup");}catch(Throwable ignored){}
++            done[0]=true;observer.close();fixture.close();
+             for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};
+         try{
+             fixture.buildResidence();fixture.state.density(0);
+@@ -630,24 +634,35 @@
+             var bounds=fixture.apartment.footprint();
+             for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)
+                 for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){
+-                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
++                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);long key=chunk.toLong();if(!fixture.level.getForcedChunks().contains(key)){
++                        try{NativeEntityPromotionObservation.watch(promotion,fixture.level,key);}catch(Throwable ignored){}
++                        fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
+                 }
+             observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);
+             helper.onEachTick(()->{
+                 if(done[0])return;
+                 try{
+-                    boolean ready=forced.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
+-                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));
++                    try{NativeEntityPromotionObservation.beginPredicate(promotion);}catch(Throwable ignored){}
++                    boolean ready=forced.stream().allMatch(chunk->{
++                        long key=chunk.toLong();boolean loaded=fixture.level.areEntitiesLoaded(key);
++                        try{NativeEntityPromotionObservation.loaded(promotion,key,loaded);}catch(Throwable ignored){}
++                        if(!loaded)return false;
++                        boolean ticking=fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()));
++                        try{NativeEntityPromotionObservation.ticking(promotion,key,ticking);}catch(Throwable ignored){}
++                        return ticking;
++                    });
+                     if(!ready){
+                         boolean withinOriginalBound=++ticks[0]<240;
+                         try{
+                             if(!withinOriginalBound)NativeEntityReadinessFailureObservation.failed(helper,"residence",forced.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),
+                                     81,ticks[0],240,List.of(observer.player));
+                         }finally{
++                            if(!withinOriginalBound)try{NativeEntityPromotionObservation.finish(promotion,"original_readiness_bound_failed");}catch(Throwable ignored){}
+                             helper.assertTrue(withinOriginalBound,"The explicit residence fixture must finish native entity IO and enter ticking status");
+                         }
+                         return;
+                     }
++                    try{NativeEntityPromotionObservation.finish(promotion,"original_readiness_true");}catch(Throwable ignored){}
+                     assertion.check(fixture,observer);cleanup.run();helper.succeed();
+                 }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
+             });
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java
+@@ -109,12 +109,12 @@
+                 row.put("existing_tickets", read(() -> tickets(distance, key)));
+                 ChunkMap map = level.getChunkSource().chunkMap;
+                 ChunkHolder visible = map.getVisibleChunkIfPresent(key);
+-                row.put("visible_holder", holder(visible));
++                row.put("visible_holder", holder(helper, key, true, visible));
+                 row.put("updating_holder", read(() -> {
+                     var method = ChunkMap.class.getDeclaredMethod("getUpdatingChunkIfPresent", long.class);
+                     method.setAccessible(true);
+                     ChunkHolder updating = (ChunkHolder)method.invoke(map, key);
+-                    return Map.of("same_as_visible", updating == visible, "state", holder(updating));
++                    return Map.of("same_as_visible", updating == visible, "state", holder(helper, key, false, updating));
+                 }));
+                 chunks.add(row);
+             }
+@@ -147,10 +147,13 @@
+         }
+     }
+ 
+-    private static Map<String, Object> holder(ChunkHolder holder) {
++    private static Map<String, Object> holder(GameTestHelper helper, long key, boolean visible, ChunkHolder holder) {
+         var row = new LinkedHashMap<String, Object>();
+         row.put("present", holder != null);
+-        if (holder == null) return row;
++        if (holder == null) {
++            try { NativeEntityPromotionObservation.visibleHolder(helper, key, visible, null, null, "absent_holder"); } catch (Throwable ignored) {}
++            return row;
++        }
+         row.put("ticket_level", holder.getTicketLevel());
+         row.put("queue_level", holder.getQueueLevel());
+         row.put("generation_references", holder.getGenerationRefCount());
+@@ -159,7 +162,10 @@
+         row.put("persisted_status", read(() -> String.valueOf(holder.getPersistedStatus())));
+         row.put("full_future", future(holder.getFullChunkFuture()));
+         row.put("ticking_future", future(holder.getTickingChunkFuture()));
+-        row.put("entity_ticking_future", future(holder.getEntityTickingChunkFuture()));
++        var entityFuture = holder.getEntityTickingChunkFuture();
++        String entityState = future(entityFuture);
++        row.put("entity_ticking_future", entityState);
++        try { NativeEntityPromotionObservation.visibleHolder(helper, key, visible, holder, entityFuture, entityState); } catch (Throwable ignored) {}
+         return row;
+     }
+ 
+diff --git a/addon/build.gradle b/addon/build.gradle
+--- a/addon/build.gradle
++++ b/addon/build.gradle
+@@ -241,6 +241,7 @@
+             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')
+             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
++            systemProperty 'huntersgates.nativeEntityPromotionObservation', providers.gradleProperty('nativeEntityPromotionObservation').getOrElse('false')
+             systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)
+             gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
+         }
+diff --git a/addon/src/gameTest/resources/META-INF/neoforge.mods.toml b/addon/src/gameTest/resources/META-INF/neoforge.mods.toml
+--- a/addon/src/gameTest/resources/META-INF/neoforge.mods.toml
++++ b/addon/src/gameTest/resources/META-INF/neoforge.mods.toml
+@@ -46,3 +46,6 @@
+ 
+ [[mixins]]
+ config="huntersgates.game_test.async_readiness.mixins.json"
++
++[[mixins]]
++config="huntersgates.game_test.entity_promotion_observation.mixins.json"

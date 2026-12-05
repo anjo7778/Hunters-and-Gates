@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "kind": "independent_core_guard_capture_source_boundary",
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "reviewed_manifest": {
+    "size_bytes": 3076,
+    "sha256": "43df94c1240d25198ba6919bfd50cc1004474267ef8a0225f66aa488b3075dbd",
+    "git_blob": "36008f9af682156bc031d4db36900f0e6e704034"
+  },
+  "reviewed_contract": {
+    "size_bytes": 3512,
+    "sha256": "d66fab415b453d995b96a7a9f89b5474e94141286233c935de8a01b8c707df2c",
+    "git_blob": "fd836045993b3eb20bc373322a5136787b8adc19"
+  },
+  "source_map": {
+    "size_bytes": 1447,
+    "sha256": "cc0d10afcd2ec2f21f2870fa3d6ec3db17d39e72e9c792929e04e93bb544a149",
+    "git_blob": "570a1f3b3f7ed83a1a08d83ae277d735e480c10b"
+  },
+  "inputs": {
+    "size_bytes": 3940,
+    "sha256": "2ab931fc84c3b40269cac3dc95eeef4332320c78c870826e8e55e4a4c84af7e8",
+    "git_blob": "8a52a88414fd3a799558da8acb9f10da905f3400"
+  },
+  "selections": [
+    {
+      "role": "Complete original compound guard, assertion and cleanup context",
+      "input": "base_fixture",
+      "source": {
+        "size_bytes": 18450,
+        "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+        "git_blob": "4be061794c037345f35c520408aed7abbe61ceac"
+      },
+      "start_line": 81,
+      "end_line": 121,
+      "text": "    @GameTest(template = \"formation_arena\", batch = \"native_entity_departure\", timeoutTicks = 100)\n    public static void nativeTournamentReturnMovesOnlyAfterSectionTraversal(GameTestHelper h) {\n        var f = new Fixture(h);\n        try {\n            var start = f.actor.position();\n            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);\n            h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), \"Saved native return crosses a real section boundary\");\n            var floor = BlockPos.containing(destination).below();\n            f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);\n            var saved = new CompoundTag(); saved.putString(\"dimension\", f.level.dimension().location().toString());\n            saved.putDouble(\"x\", destination.x); saved.putDouble(\"y\", destination.y); saved.putDouble(\"z\", destination.z);\n            f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved);\n            var witnesses = List.of(f.witness(), f.witness());\n            float health = f.actor.getHealth();\n            f.visibility(Visibility.HIDDEN);\n            h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)\n                            && f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                    \"The native leave callback retains the saved return without moving its current section entry\");\n            f.visibility(Visibility.TICKING);\n            h.runAfterDelay(1, () -> {\n                try {\n                    boolean safeReturn = f.actor.position().distanceToSqr(destination) < .001\n                                    && !f.actor.getPersistentData().contains(\"huntersgates:tournament_return\")\n                                    && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health\n                                    && witnesses.stream().noneMatch(Entity::isRemoved);\n                    try {\n                        if (!safeReturn) observeTournamentReturnFailure(f, start, destination, health, witnesses);\n                    } finally {\n                        h.assertTrue(safeReturn,\n                                \"Safe departure restores only the owned return, grants no health and preserves other section occupants\");\n                    }\n                    f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved.copy());\n                    TournamentService.departed(f.actor);\n                    h.assertTrue(!f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                            \"Explicit tournament departure remains synchronous outside native traversal\");\n                    f.close(); h.succeed();\n                } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n            });\n        } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n    }\n\n",
+      "text_identity": {
+        "size_bytes": 3072,
+        "sha256": "71b33cb863f8956ff8567c0892a87a9bab1f5487e5aedaccad92c07b46b954c5",
+        "git_blob": "4af631708edaeab2f48940679964e26945cfda14"
+      }
+    },
+    {
+      "role": "Complete new guard capture and unchanged assertion/cleanup context",
+      "input": "fixture",
+      "source": {
+        "size_bytes": 19016,
+        "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+        "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+      },
+      "start_line": 81,
+      "end_line": 133,
+      "text": "    @GameTest(template = \"formation_arena\", batch = \"native_entity_departure\", timeoutTicks = 100)\n    public static void nativeTournamentReturnMovesOnlyAfterSectionTraversal(GameTestHelper h) {\n        var f = new Fixture(h);\n        try {\n            var start = f.actor.position();\n            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);\n            h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), \"Saved native return crosses a real section boundary\");\n            var floor = BlockPos.containing(destination).below();\n            f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);\n            var saved = new CompoundTag(); saved.putString(\"dimension\", f.level.dimension().location().toString());\n            saved.putDouble(\"x\", destination.x); saved.putDouble(\"y\", destination.y); saved.putDouble(\"z\", destination.z);\n            f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved);\n            var witnesses = List.of(f.witness(), f.witness());\n            float health = f.actor.getHealth();\n            f.visibility(Visibility.HIDDEN);\n            h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)\n                            && f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                    \"The native leave callback retains the saved return without moving its current section entry\");\n            f.visibility(Visibility.TICKING);\n            h.runAfterDelay(1, () -> {\n                try {\n                    boolean distanceEvaluated = false, returnTagEvaluated = false, pendingEvaluated = false;\n                    boolean healthEvaluated = false, witnessesEvaluated = false;\n                    double guardDistanceSquared = Double.NaN;\n                    boolean guardReturnTagPresent = false, guardPending = false, guardWitnessesPresent = false;\n                    float guardHealth = Float.NaN;\n                    // Flags are consumed only after this expression returned normally. Every flag factor is true.\n                    boolean safeReturn = (distanceEvaluated = true)\n                                    && (guardDistanceSquared = f.actor.position().distanceToSqr(destination)) < .001\n                                    && (returnTagEvaluated = true)\n                                    && !(guardReturnTagPresent = f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"))\n                                    && (pendingEvaluated = true) && !(guardPending = EntityDepartureCleanup.pending(f.actor))\n                                    && (healthEvaluated = true) && (guardHealth = f.actor.getHealth()) <= health\n                                    && (witnessesEvaluated = true)\n                                    && (guardWitnessesPresent = witnesses.stream().noneMatch(Entity::isRemoved));\n                    try {\n                        if (!safeReturn) observeTournamentReturnFailure(start, destination, health,\n                                distanceEvaluated, guardDistanceSquared, returnTagEvaluated, guardReturnTagPresent,\n                                pendingEvaluated, guardPending, healthEvaluated, guardHealth,\n                                witnessesEvaluated, guardWitnessesPresent);\n                    } finally {\n                        h.assertTrue(safeReturn,\n                                \"Safe departure restores only the owned return, grants no health and preserves other section occupants\");\n                    }\n                    f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved.copy());\n                    TournamentService.departed(f.actor);\n                    h.assertTrue(!f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                            \"Explicit tournament departure remains synchronous outside native traversal\");\n                    f.close(); h.succeed();\n                } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n            });\n        } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n    }\n",
+      "text_identity": {
+        "size_bytes": 4275,
+        "sha256": "b910bdbab48023e824e33d50a211ac720423c895d11ab371a1545d458273bf84",
+        "git_blob": "a3e4b68c33a1f1fa46b2f6e0e5f58aca7aaef28e"
+      }
+    },
+    {
+      "role": "Complete new failure reporter and operand row constructor",
+      "input": "fixture",
+      "source": {
+        "size_bytes": 19016,
+        "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+        "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+      },
+      "start_line": 135,
+      "end_line": 208,
+      "text": "    /** Original normal-return operands only; later short-circuited operands remain unobserved. */\n    private static void observeTournamentReturnFailure(Vec3 start, Vec3 destination, float originalHealth,\n            boolean distanceEvaluated, double distanceSquared, boolean returnTagEvaluated, boolean returnTagPresent,\n            boolean pendingEvaluated, boolean pending, boolean healthEvaluated, float currentHealth,\n            boolean witnessesEvaluated, boolean witnessesPresent) {\n        try {\n            var report = new java.util.LinkedHashMap<String, Object>();\n            report.put(\"kind\", \"read_only_tournament_return_guard_failure_v2\");\n            report.put(\"source_commit\", boundedObservationText(System.getenv(\"GITHUB_SHA\")));\n            report.put(\"frozen_original_guard_pass\", false);\n            report.put(\"scope\", \"Original returned guard operands from the held fixture actor and original witness stream; no diagnostic entity queries\");\n            report.put(\"guard_completed_normally\", true);\n            report.put(\"operand_reads_are_not_atomic\", true);\n            report.put(\"later_short_circuited_operands_are_unobserved\", true);\n            report.put(\"original_test_timeout_ticks\", 100);\n            report.put(\"original_observation_delay_ticks\", 1);\n            report.put(\"original_start\", observationPosition(start));\n            report.put(\"saved_destination\", observationPosition(destination));\n            report.put(\"original_health\", observationNumber(originalHealth));\n            var operands = new java.util.LinkedHashMap<String, Object>();\n            operands.put(\"destination_distance_squared\", observedGuardOperand(distanceEvaluated,\n                    distanceEvaluated ? observationNumber(distanceSquared) : null));\n            operands.put(\"return_tag_present\", observedGuardOperand(returnTagEvaluated,\n                    returnTagEvaluated ? returnTagPresent : null));\n            operands.put(\"cleanup_pending\", observedGuardOperand(pendingEvaluated,\n                    pendingEvaluated ? pending : null));\n            operands.put(\"actor_health\", observedGuardOperand(healthEvaluated,\n                    healthEvaluated ? observationNumber(currentHealth) : null));\n            operands.put(\"original_witness_stream_none_removed\", observedGuardOperand(witnessesEvaluated,\n                    witnessesEvaluated ? witnessesPresent : null));\n            report.put(\"original_guard_operands\", operands);\n            report.put(\"original_predicates\", List.of(\"distance_squared < 0.001\", \"return_tag_present == false\",\n                    \"cleanup_pending == false\", \"actor_health <= original_health\", \"witness_stream_none_removed == true\"));\n            report.put(\"not_measured\", List.of(\"later short-circuited guard operands\",\n                    \"individual witness predicate calls\", \"destination load/collision/liquid/support at restoration\",\n                    \"actor pose or health at the earlier Post drain\", \"intermediate actor changes\"));\n            String json = new com.google.gson.GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report) + \"\\n\";\n            byte[] bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8);\n            if (bytes.length > 8192 || json.lines().anyMatch(line -> line.length() > 512)) {\n                com.mojang.logging.LogUtils.getLogger().error(\"HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE payload_bound\"); return;\n            }\n            try {\n                var cwd = java.nio.file.Path.of(\"\").toAbsolutePath().normalize();\n                String profile = switch (cwd.getFileName().toString()) {\n                    case \"gametest-world\" -> \"full\";\n                    case \"gametest-without-society\" -> \"without-society\";\n                    default -> null;\n                };\n                if (profile != null) {\n                    var directory = cwd.getParent().resolve(\"modern-native-evidence\");\n                    java.nio.file.Files.createDirectories(directory);\n                    java.nio.file.Files.write(directory.resolve(profile + \"-tournament-return-failure-observation.json\"), bytes);\n                } else com.mojang.logging.LogUtils.getLogger().error(\n                        \"HG_NATIVE_TOURNAMENT_RETURN_FILE_UNAVAILABLE unexpected_working_directory\");\n            } catch (Exception | LinkageError unavailable) {\n                com.mojang.logging.LogUtils.getLogger().error(\"HG_NATIVE_TOURNAMENT_RETURN_FILE_UNAVAILABLE {}\",\n                        unavailable.getClass().getSimpleName());\n            }\n            var logger = com.mojang.logging.LogUtils.getLogger();\n            logger.error(\"HG_NATIVE_TOURNAMENT_RETURN_FAILURE_BEGIN\");\n            json.lines().forEach(line -> logger.error(\"{}\", line));\n            logger.error(\"HG_NATIVE_TOURNAMENT_RETURN_FAILURE_END\");\n        } catch (Exception | LinkageError unavailable) {\n            com.mojang.logging.LogUtils.getLogger().error(\"HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE {}\",\n                    unavailable.getClass().getSimpleName());\n        }\n    }\n\n    private static java.util.Map<String, Object> observedGuardOperand(boolean evaluated, Object value) {\n        var row = new java.util.LinkedHashMap<String, Object>();\n        row.put(\"evaluated\", evaluated);\n        row.put(\"value\", evaluated ? value : null);\n        return row;\n    }\n",
+      "text_identity": {
+        "size_bytes": 5364,
+        "sha256": "0ed5dd449c4e9e4ed44974e1418e6d41ebb25dd410e0687bdef23994549de0e2",
+        "git_blob": "19c726db60548eb6c68b63a35b870a60e0ad7d90"
+      }
+    },
+    {
+      "role": "Exact two-file collector insertion",
+      "input": "collector",
+      "source": {
+        "size_bytes": 12165,
+        "sha256": "4d6dda322ca9c45c29855f4a37317a4e74ce13bcbe1f3510a90541c9e1b64fcc",
+        "git_blob": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a"
+      },
+      "start_line": 162,
+      "end_line": 189,
+      "text": "    # Failure-only passive observations are separate from native acceptance.\n    # Keep these two exact source-written files; never glob worlds or enlarge log bounds.\n    diagnostic_files = {}\n    for profile in (\"full\", \"without-society\"):\n        relative = Path(\"modern-native-evidence\") / f\"{profile}-tournament-return-failure-observation.json\"\n        source = build / relative\n        record = {\"status\": \"missing\", \"path\": str(relative)}\n        try:\n            if source.is_file():\n                original_bytes = source.stat().st_size\n                record[\"original_bytes\"] = original_bytes\n                if original_bytes > 8192:\n                    record.update(status=\"omitted\", reason=\"original_diagnostic_bound\")\n                else:\n                    clean = scrub(source.read_text(encoding=\"utf-8\", errors=\"replace\")).encode(\"utf-8\")\n                    if len(clean) > 8192:\n                        record.update(status=\"omitted\", reason=\"scrubbed_diagnostic_bound\")\n                    else:\n                        target = output / relative\n                        target.parent.mkdir(parents=True, exist_ok=True)\n                        target.write_bytes(clean)\n                        record.update(status=\"copied_scrubbed\", copied_bytes=len(clean))\n        except (OSError, UnicodeError) as error:\n            record.update(status=\"unavailable\", error_type=type(error).__name__)\n        diagnostic_files[profile] = record\n    result[\"tournament_return_diagnostics\"] = {\n        \"scope\": \"diagnostic_only_not_acceptance\", \"member_limit_bytes\": 8192, \"files\": diagnostic_files\n    }\n",
+      "text_identity": {
+        "size_bytes": 1615,
+        "sha256": "166fb9a8bc9134e97768e5bc139a11458e58f1ed9262e9ff80a4401ce0137a95",
+        "git_blob": "1c7a3ee316dd1a9369583e76d684b945bbc97627"
+      }
+    },
+    {
+      "role": "Established existing LOGGER route",
+      "input": "logger_source",
+      "source": {
+        "size_bytes": 2790,
+        "sha256": "76f43982db2a3830d97a8ad3b38c4ca055e9b71553acb2b736d0f8bf29fe25f8",
+        "git_blob": "dfb780e85dab1487fa76e3613e6c5976aa529807"
+      },
+      "start_line": 23,
+      "end_line": 35,
+      "text": "\n    public HuntersGatesTestMod(IEventBus bus) {\n        try {\n            GlobalTestReporter.replaceWith(new JUnitLikeTestReporter(new File(\"gametest-results.xml\")) {\n                @Override public void onTestFailed(net.minecraft.gametest.framework.GameTestInfo test) {\n                    super.onTestFailed(test);\n                    com.mojang.logging.LogUtils.getLogger().error(\"HG_NATIVE_FAILURE {}\", test.getTestName(), test.getError());\n                    // A later native crash must not hide earlier concrete failures.\n                    // The partial file is diagnostic only; release gates consume the final report.\n                    try { save(new File(\"gametest-results.partial.xml\")); }\n                    catch (javax.xml.transform.TransformerException error) {\n                        throw new IllegalStateException(\"Could not retain the native failure report\", error);\n                    }\n",
+      "text_identity": {
+        "size_bytes": 917,
+        "sha256": "2f71f023b2cbcee47425ef5eab6e85cdadc9015d0ab5746d4f94b9f091134a3d",
+        "git_blob": "31c6275ca13fe63ed886007ead7c6ef345ece8d4"
+      }
+    }
+  ],
+  "semantic_findings": [
+    "All five original operand expressions execute once and in the same outer short-circuit order. Primitive stores and always-true flags recover the original Boolean expression exactly after whitespace normalization.",
+    "Flags are reported only after the complete original expression returned normally false. A true flag therefore does not report an exceptional call. Later operands are evaluated=false/value=null; original call exceptions bypass the reporter and retain original outer cleanup.",
+    "witnesses.stream().noneMatch(Entity::isRemoved) remains the original short-circuit aggregate; no per-witness identity or predicate result is inferred.",
+    "The reporter receives prepared constants and captured scalars, makes no new actor/witness/entity lookup, and cannot change the original safeReturn Boolean used in the unchanged finally assertion.",
+    "The same bounded file path is attempted independently before the LOGGER lines; caught file errors no longer prevent the logger route. Existing LOGGER source is bound, while future compilation/emission remains unproved.",
+    "Collector copies are explicitly scrubbed UTF-8 replacement output, with original/copy 8192-byte checks and missing/omitted/unavailable states. They are neither lossless original bytes nor acceptance.",
+    "Only selected canonical absence-profile setup/build/collector/upload sections form the isolated 13-step workflow. Original full absence command and 30-minute/7-day limits remain exact; its false gate and root launch control remain.",
+    "Complete 1935-byte/max191-character ASCII projection includes every report field. Arbitrary non-ASCII/escaping can still hit runtime 8192-byte/512-character refusal."
+  ],
+  "limits": [
+    "No original endpoint, artifact, native, Java compiler, Python collector or workflow execution.",
+    "No new full source-tree or actual candidate verification by this narrow peer.",
+    "Existing compound XML/log failure still does not identify the original failing conjunct; no production correction or qualification is granted."
+  ],
+  "proof": {
+    "size_bytes": 19688,
+    "sha256": "ad8c6cdf3af21ccdf7e6b57545fa091024b4d9683985c31f7ac4651997636309",
+    "git_blob": "c8c0b45e251cb2797fb00c5f158687a765256575"
+  },
+  "checker": {
+    "size_bytes": 14980,
+    "sha256": "1b5f3b160a1027bdb7005b87488d9ab3927e0035ab18a4c4bed8c706ae2e63fb",
+    "git_blob": "a4aa614fca7dfc1543e40da8eb6e7a0d3a981f5e"
+  }
+}

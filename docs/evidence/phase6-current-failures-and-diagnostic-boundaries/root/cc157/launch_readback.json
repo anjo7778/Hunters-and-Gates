@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "at": "2026-12-05 10:15:17 UTC",
+  "branch": "diagnostic/phase6-combined157af-core-absence-log-20261205",
+  "observed": {
+    "ref": "refs/heads/diagnostic/phase6-combined157af-core-absence-log-20261205",
+    "node_id": "REF_kwDOWB8r6NoARHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtY29tYmluZWQxNTdhZi1jb3JlLWFic2VuY2UtbG9nLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-combined157af-core-absence-log-20261205",
+    "object": {
+      "sha": "2786674341941aba3e95801310f30eb64a465c82",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/2786674341941aba3e95801310f30eb64a465c82"
+    }
+  },
+  "expected_commit": "2786674341941aba3e95801310f30eb64a465c82",
+  "expected_tree": "edd87b3b6689c7cfeaa3cf975d52de8f9c9cbf3f",
+  "sole_parent": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+  "exact": true,
+  "creation": "b4a8a82f272d31496525a33fdfe5c8c2c30261c8",
+  "copy_consumed_receipt": "0aa3beb9adc74a533f6b4818100eb07f72e24ace",
+  "original_native_requests": 0,
+  "native_acceptance": false
+}

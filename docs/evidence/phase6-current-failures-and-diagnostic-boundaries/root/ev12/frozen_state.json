@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "phase6_checkpoint12_current_failures_and_diagnostic_boundaries",
+  "frozen_at_utc": "2026-12-05 11:45:59 UTC",
+  "phase6_complete": false,
+  "native_acceptance": false,
+  "source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "required21": {
+      "passed": 18,
+      "failed": 3,
+      "terminal": true,
+      "original_logs_saved": 18,
+      "original_log_retrieval_failures": 3
+    }
+  },
+  "base_evidence": {
+    "head": "1e3567f3a65934cd07c76aa8c74f1759e95d120e",
+    "tree": "932ed9e5e0fdd6393e124f7bcad61fc33a026802",
+    "parent": "3d6f3f45e55fa3fd3fbf371180d596c60db4fdcb"
+  },
+  "core": {
+    "canonical_compound_assertion_failed": true,
+    "failing_conjunct_unknown": true,
+    "complete_absence_file_bytes": 9740984,
+    "direct_whole_readback": false,
+    "full_content_via21_chunks": true,
+    "isolated_diagnostic": "47511856391 /145648717549 success metadata only; original log retrieval failed/spent; per-case and actual emission not recovered.",
+    "unallocated_original_artifact": 15929339095
+  },
+  "modern": {
+    "current_failed_cases": [
+      "Arsenal paid returning autonomy",
+      "Roadside original180 readiness",
+      "Residence original240 readiness"
+    ],
+    "supported_behavior_correction": false,
+    "arsenal_source_frozen": true,
+    "promotion_source_frozen": true,
+    "independent_source_peers_pending": true,
+    "root_combined_source_map": {
+      "size_bytes": 8922,
+      "sha256": "984d52cb69963390f2b9609d394d3f3b79a2bee51eadaadbcc82f1e17dc5e1aa",
+      "git_blob": "f046d69d277c13e79f5e81ff22be0b4bb468c4bd"
+    },
+    "root_combined_contract": {
+      "size_bytes": 2339,
+      "sha256": "5cc4fcfb689e2df6045cf3f4a522e6718432602db0672d1c8194ba97bc78be4d",
+      "git_blob": "b96ab46221095f52769663c6fb1c8bc40a219bfc"
+    },
+    "isolated_candidate": null,
+    "isolated_run": null
+  },
+  "journey": {
+    "canonical_failure": "total4500046/4500000ms; sequence993; charterwait",
+    "charter_log_interval_seconds": "35.1971008",
+    "step_progress_age_ms": 3939,
+    "retained_timetable_rows": 1177,
+    "waits": 6,
+    "charter_reads": 5,
+    "charter_native_budget_remaining_at_last_read_ms": 2307200,
+    "all_six_budgets_exact": true,
+    "original_offer_return_unrecorded": true,
+    "nested_report_not_terminal_fresh": true,
+    "verification_messages": 994,
+    "watchdog_starts_not_994": true,
+    "supported_behavior_correction": false,
+    "minimum_passive_source_implementation_approved": {
+      "size_bytes": 3073,
+      "sha256": "8793564005a1e7e0236c0583d3b946196baf652217e90b84df827be5ee42672e",
+      "git_blob": "e78a7006d8632e20996e73ed722e11febeabda6b"
+    }
+  },
+  "retired_current_final21_reader": {
+    "size_bytes": 2955,
+    "sha256": "d8235c4d6c97fdb42ed4e5ff6467b116ce22f8ef5001d7c8307f49a9a8b330b3",
+    "git_blob": "2cbf9e802dd647030a270de766ccb09aa7651a45"
+  },
+  "release_and_activation": {
+    "merged": false,
+    "published_alpha2": false,
+    "activated_alpha2": false,
+    "remaining": "Fresh exact combined21; ordinary merge;12 prerequisites+publisher; immutable public JAR; separate16-archive/schema3 activation; released-pack server and Windows install/update/rollback/resync/repair; truthful final docs."
+  },
+  "pr_progress18": {
+    "size_bytes": 929,
+    "sha256": "1b3b6dcf175b015e62ced6bf341a014d16df6424942c3f95d9543da315dac1c6",
+    "git_blob": "9e62242bd4b8fa4011976a24725fe5b29c88927e"
+  },
+  "scope": "Frozen results and explicit observation gaps only. Source/static proof counts are not native passes. No direct-image/manual-UI/installed-bytecode claim."
+}

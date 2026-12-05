@@ -1,0 +1,51 @@
+{
+  "kind": "native_entity_promotion_whole_serialization_projection_v1",
+  "source_helper": {
+    "size_bytes": 38003,
+    "sha256": "584278b35a96b516dc13e4db969d98dbb6506463211f12403ca140d11cfbd655",
+    "git_blob": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292",
+    "full_git_readback_exact": true
+  },
+  "generator": {
+    "size_bytes": 4392,
+    "sha256": "e441634a9ee4ee736da60b86c9d5cd2daacd4f7f070718b4adf3219656c58d6f",
+    "git_blob": "20c0e1320bfaf6dbea4669e109f570a35ea3e357",
+    "full_git_readback_exact": true
+  },
+  "records": {
+    "full_ascii": {
+      "size_bytes": 29235,
+      "sha256": "3d55b710de619ffa66288105c55f16eb2e461573d34b8ac1a99cc434bb771fbb",
+      "git_blob": "0834d6d9e60e05611db0663e0dff7ff7bec413e3",
+      "full_git_readback_exact": true
+    },
+    "maximum_error_ascii": {
+      "size_bytes": 34335,
+      "sha256": "45bba2b666606d2e4360274585f8ec1a9e04d0c3d72acf1aff970d15ac326920",
+      "git_blob": "b30d270ea013b7eee0bc939edada23f76ce1e21a",
+      "full_git_readback_exact": true
+    },
+    "escaping": {
+      "size_bytes": 59135,
+      "sha256": "6d6565a8c6d05f1fd7f1eb4167d76f897b32d90a89ed5590e8c25b8b00cd08c9",
+      "git_blob": "e91bc0bff5402e6bde8eeba11568a64f3fac9e90",
+      "full_git_readback_exact": true
+    }
+  },
+  "assessment": {
+    "native_or_java_execution": false,
+    "java_gson_exact_execution": false,
+    "ascii_string_and_numeric_width_projection": true,
+    "whole_record": true,
+    "keys": 64,
+    "child_prefix": 25,
+    "inputs": 25,
+    "future_states": 30,
+    "byte_guard": 32768,
+    "normal_fits": true,
+    "all_error_ascii_fits": false,
+    "escaped_fits": false
+  },
+  "scope": "Static complete field/width projection only, with 64 authored keys, 25 actual inputs/prefix rows and 30 unique future-state rows. JSON is not an actual Java/Gson or native execution. The full ordinary ASCII record fits; maximum-length errors or escaping can exceed the original 32768-byte guard and are explicitly refused by runtime output. No universal fit claim.",
+  "source_key_completeness": "All finish report fields, all full chain fields, and every future-state normal/error union field are independently checked by the 461-check static source proof."
+}

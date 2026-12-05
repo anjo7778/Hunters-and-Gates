@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only",
+  "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "original_receipts": {
+    "native.xml": {
+      "bytes": 262,
+      "sha256": "6b3fa6144a779d87b6371ad449007d8775bb4a1961c5d71fd9a6df0fa8d89d44"
+    },
+    "evidence.json": {
+      "bytes": 5759,
+      "sha256": "42c84ff2d9ad9057853cc66429897ba1ba365c90ef96e4001ec8cd868e4949bb"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "f7ed670319920b9400e5a3a604182565e290c9f14f6d0d9c6bb33514c403ec81"
+    },
+    "source-manifest.json": {
+      "bytes": 1050975,
+      "sha256": "30b328d3d4dce985ceaf49ca3c3d348325f42afeaa42c0aede703042d212ece2"
+    },
+    "native-data/npc-aegis-acquired-inventory.nbt": {
+      "bytes": 296,
+      "sha256": "acf0e5c85f6a7ba7c5fad38a94b669b69fd515f258ec4963d4c47b697bca3ab6"
+    },
+    "native-data/npc-aegis-funded-escrow.nbt": {
+      "bytes": 963569,
+      "sha256": "d3e42f6c0f765330b83c959b8141fe80c64f35131c0cbc3eeaf24b8d5331671a"
+    },
+    "native-data/npc-aegis-restored-escrow.nbt": {
+      "bytes": 963893,
+      "sha256": "6e813fb4a00cb8c68e7d969dad785ba05b2afa758a2f8e9653d1585a3671f738"
+    },
+    "native-data/npc-aegis-restored-ledger.dat": {
+      "bytes": 303,
+      "sha256": "05bfb7bab505173b4d03d157675afe397407e47d956e5488fe4a8651360a29e0"
+    },
+    "native-data/huntersgates_unique_aegis.dat": {
+      "bytes": 324,
+      "sha256": "dd5429f79779c182e7b2e5fae42a2ee0361856faa4b824e2e232ad96d730696b"
+    }
+  },
+  "unavailable": {},
+  "log": {
+    "status": "scrubbed_diagnostic",
+    "original_bytes": 132876,
+    "retained_tail_bytes": 132876,
+    "scrubbed_bytes": 121401,
+    "omitted_overlong_lines": 2
+  }
+}

@@ -1,0 +1,940 @@
+[05Dec2026 09:03:13.251] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.259, --fml.neoFormVersion, 20240808.144430]
+[05Dec2026 09:03:13.253] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM [IP]+2-LTS
+[05Dec2026 09:03:13.254] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version [IP] by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[05Dec2026 09:03:13.327] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[05Dec2026 09:03:13.354] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[05Dec2026 09:03:13.578] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 3 dependencies adding them to mods collection
+[05Dec2026 09:03:13.579] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Curios API 9.5.1+1.21.1 (curios)
+		Epic Fight [IP] (epicfight)
+		Epic Parcool 21.0.0 (epicparcool)
+		GeckoLib 4 4.9.5 (geckolib)
+		Hunters and Gates 0.6.0-alpha.2 (huntersgates)
+		Hunters and Gates Game Tests 0.6.0-alpha.2 (huntersgates_test)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.259 (neoforge)
+		ParCool! [IP] (parcool)
+		Player Animator 2.0.4+1.21.1 (playeranimator)
+		Solo Leveling System [ADDON] 1.2.0 (sls)
+		Solo Leveling: Hunter Society [IP] (hunter_society)
+		SoloCraft: Dungeon Expansion 0.34.1-beta (slrdungeons)
+		SoloCraft: Forgeworks 1.0.0 (slrforge)
+		SoloCraft: Reawakening 1.3.3 (sololeveling)
+		Weapons of miracle 2.0.178 (wom)
+		Wukong Compact Native Staff Port 1.0.0-neoforge-staff-port.1 (wukong)
+[05Dec2026 09:03:14.103] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[05Dec2026 09:03:14.111] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[05Dec2026 09:03:14.163] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[05Dec2026 09:03:14.238] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[05Dec2026 09:03:14.249] [main/WARN] [mixin/]: Reference map 'slrdungeons.refmap.json' for slrdungeons.mixins.json could not be read. If this is a development environment you can ignore this message
+[05Dec2026 09:03:14.253] [main/WARN] [mixin/]: Reference map 'mixins.epicparcool.refmap.json' for epicparcool.mixins.json could not be read. If this is a development environment you can ignore this message
+[05Dec2026 09:03:14.253] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[05Dec2026 09:03:14.254] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[05Dec2026 09:03:14.254] [main/WARN] [mixin/]: Reference map 'epicfight.mixins.refmap.json' for epicfight.mixins.json could not be read. If this is a development environment you can ignore this message
+[05Dec2026 09:03:14.673] [main/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/alrex/parcool/common/attachment/client/Animation for invalid dist DEDICATED_SERVER
+[05Dec2026 09:03:14.674] [main/WARN] [mixin/]: Error loading class: com/alrex/parcool/common/attachment/client/Animation (java.lang.RuntimeException: Attempted to load class com/alrex/parcool/common/attachment/client/Animation for invalid dist DEDICATED_SERVER)
+[05Dec2026 09:03:14.677] [main/WARN] [mixin/]: @Mixin target com.alrex.parcool.common.attachment.client.Animation was not found epicparcool.mixins.json:ParCoolMixinAnimation from mod epicparcool
+[05Dec2026 09:03:14.989] [main/WARN] [mixin/]: Error loading class: io/github/foundationgames/automobility/entity/AutomobileEntity (java.lang.ClassNotFoundException: io.github.foundationgames.automobility.entity.AutomobileEntity)
+[05Dec2026 09:03:15.597] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[05Dec2026 09:03:20.157] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[05Dec2026 09:03:20.159] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[05Dec2026 09:03:20.165] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, [UUID]]
+[05Dec2026 09:03:20.166] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, [UUID]]
+[05Dec2026 09:03:20.167] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[05Dec2026 09:03:20.275] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.259, for MC 1.21.1
+[05Dec2026 09:03:20.402] [modloading-worker-0/INFO] [epicfight/]: Loaded mod compatibility module: CuriosCompat
+[05Dec2026 09:03:20.912] [modloading-worker-0/INFO] [fr.saruki.slrdungeons.util.SlrLog/]: [SLRDungeons] SoloCraft: Dungeon Expansion loading
+[05Dec2026 09:03:20.919] [modloading-worker-0/INFO] [fr.saruki.slrdungeons.util.SlrLog/]: [SLRDungeons] generic.max_health ceiling raised from 1024.0 to 1000000.0 so God creatures can exceed it
+[05Dec2026 09:03:20.941] [modloading-worker-0/INFO] [net.slrforge.SlrForgeMod/]: Epic Fight found: registering the slrforge:bone_bow weapon type.
+[05Dec2026 09:03:20.987] [modloading-worker-0/INFO] [fr.saruki.slrdungeons.util.SlrLog/]: [SLRDungeons] Declared 52 dungeon(s) and 279 creature(s).
+[05Dec2026 09:03:21.351] [modloading-worker-0/INFO] [com.nexshey.huntersociety.HunterSociety/]: Loading Solo Leveling: Hunter Society [IP]
+[05Dec2026 09:03:21.775] [modloading-sync-worker/INFO] [com.p1nero.wukong.WukongMoveset/]: Registering complete Great Sage animation set
+[05Dec2026 09:03:22.018] [modloading-sync-worker/INFO] [fr.saruki.slrdungeons.util.SlrLog/]: [SLRDungeons] Registered attributes for 279 creature(s).
+[05Dec2026 09:03:22.307] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:combo_attacks
+[05Dec2026 09:03:22.308] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:guard
+[05Dec2026 09:03:22.308] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:impact_guard
+[05Dec2026 09:03:22.308] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:last_active, epicfight:penalty_restore_counter, epicfight:parry_motion_counter] for epicfight:parrying
+[05Dec2026 09:03:22.308] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record, epicfight:stacks, epicfight:resisting_damage_type] for epicfight:adaptive_skin
+[05Dec2026 09:03:22.308] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[05Dec2026 09:03:22.309] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks, epicfight:entity_id] for epicfight:bonebreaker
+[05Dec2026 09:03:22.309] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record, epicfight:entity_id] for epicfight:vengeance
+[05Dec2026 09:03:22.309] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:fall_distance] for epicfight:meteor_slam
+[05Dec2026 09:03:22.309] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks] for epicfight:revelation
+[05Dec2026 09:03:22.309] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[05Dec2026 09:03:22.309] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick, epicfight:jump_count] for epicfight:phantom_ascent
+[05Dec2026 09:03:22.309] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[05Dec2026 09:03:22.309] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+[05Dec2026 09:03:22.310] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[05Dec2026 09:03:22.310] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[05Dec2026 09:03:22.310] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[05Dec2026 09:03:22.310] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wukong:direction, wukong:reset_timer, wukong:dodge_played, wukong:count] for wukong:dodge
+[05Dec2026 09:03:22.310] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wukong:magicarts_cfda, wukong:playing_staff_spin] for wukong:staff_spin
+[05Dec2026 09:03:22.310] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wukong:is_special_success, wukong:red_timer, wukong:can_first_timer, wukong:last_stack, wukong:is_in_special_attack, wukong:stance, wukong:derive_timer, wukong:charged4_timer, wukong:play_sound, wukong:damage_reduce, wukong:repeating_derive_timer, wukong:can_second_timer, wukong:key_pressing, wukong:protect_next_fall, wukong:is_charging, wukong:can_first_derive, wukong:can_jump_heavy, wukong:can_second_derive, wukong:stars_consumed, wukong:add_beans] for wukong:smash_heavy_attack
+[05Dec2026 09:03:22.310] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wukong:is_special_success, wukong:red_timer, wukong:pillar_jianghaifan, wukong:can_first_timer, wukong:pillar_fashu_stack, wukong:last_stack, wukong:is_in_special_attack, wukong:pillar_feng_yu_zhuan, wukong:derive_timer, wukong:charged4_timer, wukong:play_sound, wukong:damage_reduce, wukong:pillar_jianghaifan_timer, wukong:repeating_derive_timer, wukong:can_second_timer, wukong:key_pressing, wukong:protect_next_fall, wukong:is_charging, wukong:can_first_derive, wukong:can_jump_heavy, wukong:can_second_derive, wukong:stars_consumed, wukong:add_beans, wukong:pillar_fashu_timer] for wukong:pillar_heavy_attack
+[05Dec2026 09:03:22.311] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wukong:thrust_can_second_derive, wukong:thrust_second_back, wukong:thrust_protect_next_fall, wukong:red_timer, wukong:thrust_is_charging, wukong:thrust_fashu_stack, wukong:charged4_timer, wukong:thrust_derive_timer_two, wukong:thrust_key_pressing, wukong:thrust_fashu_timer, wukong:repeating_derive_timer, wukong:can_second_timer, wukong:thrust_last_stack, wukong:key_pressing, wukong:is_charging, wukong:thrust_retreat_timer, wukong:thrust_charged4_timer, wukong:thrust_meters_back, wukong:is_attack_key_down, wukong:is_special_success, wukong:last_stack, wukong:thrust_play_sound, wukong:is_in_special_attack, wukong:is_repeating_derive, wukong:thrust_step_back, wukong:stars_consumed, wukong:thrust_can_first_derive, wukong:thrust_derive_timer, wukong:thrust_juesick_back, wukong:add_beans] for wukong:thrust_heavy_attack
+[05Dec2026 09:03:22.311] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wukong:greatsage_one_timer, wukong:is_special_success, wukong:red_timer, wukong:greatsage_number, wukong:can_first_timer, wukong:greatsage_stars_consumed, wukong:last_stack, wukong:greatsage_charged4_timer, wukong:greatsage_red_timer, wukong:is_in_special_attack, wukong:charged4_timer, wukong:greatsage_two_timer, wukong:play_sound, wukong:damage_reduce, wukong:greatsage_three_timer, wukong:can_second_timer, wukong:key_pressing, wukong:protect_next_fall, wukong:is_charging, wukong:can_second_derive, wukong:stars_consumed, wukong:greatsage_pillar, wukong:greatsage_four_timer, wukong:add_beans] for wukong:greatsage_heavy_attack
+[05Dec2026 09:03:22.311] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:target_id] for wom:ender_obscuris
+[05Dec2026 09:03:22.311] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:timer_refresh, wom:dodge] for wom:dodge_master
+[05Dec2026 09:03:22.311] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:cooldown, wom:registered_health, wom:timer_refresh, wom:dodge, wom:active, wom:registered_position] for wom:time_travel
+[05Dec2026 09:03:22.311] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:cooldown] for wom:punishment_kick
+[05Dec2026 09:03:22.311] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, wom:parrying, wom:holding_rmb, wom:last_active, epicfight:penalty_restore_counter, wom:consumprion_value] for wom:counter_attack
+[05Dec2026 09:03:22.311] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, epicfight:penalty, wom:charge, wom:cooldown, wom:timer_refresh, epicfight:penalty_restore_counter, wom:holding_stance, wom:consumprion_value, wom:vengence_duration] for wom:vengeful_parry
+[05Dec2026 09:03:22.312] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, wom:parrying, wom:charge, wom:cooldown, wom:holding_rmb, epicfight:penalty_restore_counter] for wom:perfect_bulwark
+[05Dec2026 09:03:22.312] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:charge, wom:cycle] for wom:soul_protection
+[05Dec2026 09:03:22.312] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:charge, wom:cycle] for wom:shulker_cloak
+[05Dec2026 09:03:22.312] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, epicfight:penalty, wom:holding_rmb, epicfight:penalty_restore_counter, wom:active] for wom:buster_parade
+[05Dec2026 09:03:22.312] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:timer_refresh, wom:active, wom:duree] for wom:pain_anticipation
+[05Dec2026 09:03:22.312] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:timer_refresh, wom:active, wom:duree] for wom:latent_retribution
+[05Dec2026 09:03:22.312] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:rate, wom:power] for wom:critical_knowledge
+[05Dec2026 09:03:22.312] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:cooldown, wom:recovery_rate, wom:max_shield] for wom:heart_shield
+[05Dec2026 09:03:22.313] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:step, wom:saved_elapsed_time, wom:melody_index] for wom:dancing_blade
+[05Dec2026 09:03:22.313] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:stage, wom:timer_refresh, wom:active, wom:duree, wom:cycle] for wom:meditation
+[05Dec2026 09:03:22.313] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:cooldown] for wom:dopamine
+[05Dec2026 09:03:22.313] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:last_active] for wom:manipulator
+[05Dec2026 09:03:22.313] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:rate, wom:stack, wom:power] for wom:lethal_focus
+[05Dec2026 09:03:22.313] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:wall_glide, wom:timer_refresh, wom:jump_key_up, wom:wall_running, wom:angle] for wom:spider_techniques
+[05Dec2026 09:03:22.313] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:diving, wom:cooldown, wom:water_dashing, wom:jump_key_up, wom:mermaid_movement, wom:crawling, wom:consumprion_value] for wom:aqua_maneuvre
+[05Dec2026 09:03:22.313] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:buffing, wom:wall_glide, wom:stage, wom:active, wom:verso, wom:wall_running, wom:consumprion_value] for wom:natural_sprinter
+[05Dec2026 09:03:22.314] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer] for wom:lunatic_vivacity
+[05Dec2026 09:03:22.314] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:holding_rmb, wom:registered_health, wom:consumprion_value] for wom:voodoo_magic
+[05Dec2026 09:03:22.314] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:target_id, wom:target_distance] for wom:back_and_forth
+[05Dec2026 09:03:22.314] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:combo, wom:cooldown] for wom:shooting_style
+[05Dec2026 09:03:22.314] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:active] for wom:proximity_exploiter
+[05Dec2026 09:03:22.314] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:stack] for wom:all_eyes_on_you
+[05Dec2026 09:03:22.314] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:stack] for wom:all_eyes_on_me
+[05Dec2026 09:03:22.314] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:cooldown] for wom:avatar_of_might
+[05Dec2026 09:03:22.315] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:attacks, wom:active, wom:stack] for wom:agony_plunge
+[05Dec2026 09:03:22.315] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:timer_refresh, wom:active] for wom:true_berserk
+[05Dec2026 09:03:22.315] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:blackhole, wom:active, wom:darkness_target, wom:zoom_cooldown, wom:darkness_portal_timer, wom:serius_focus, wom:ascending, wom:timer_refresh, wom:zoom, wom:darkness_target_reaped, wom:darkness_portal_angle, wom:blackhole_timer, wom:witherccatharsis, wom:timer, wom:darkness_target_hited, wom:shoot, wom:holding_rmb, wom:blackhole_vec, wom:witheraftereffect, wom:serius_focus_cooldown, wom:darkness_portal_vec, wom:darkness_activate_portal, wom:blackhole_active, wom:shoot_cooldown, wom:darkness_target_vec] for wom:demonic_ascension
+[05Dec2026 09:03:22.315] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:buffing, wom:redemptioon, wom:expiation, wom:timer_refresh, wom:buffed, wom:verso, wom:strenght] for wom:plunder_perdition
+[05Dec2026 09:03:22.315] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:parrying, wom:combo, wom:gesetz_sprengkopf, wom:cooldown, wom:holding_rmb, wom:guard_point, wom:charged, wom:charging_time, wom:holding_stance, wom:guard_point_result] for wom:regierung
+[05Dec2026 09:03:22.315] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:charge, wom:frequency, wom:attacks, wom:holding_rmb, wom:timedslash, wom:active, wom:second_draw, wom:saved_charge, wom:cooldown, wom:timer_refresh, wom:damage, wom:stack, wom:holding_stance, wom:charging] for wom:sakura_state
+[05Dec2026 09:03:22.315] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:combo, wom:zoom_cooldown, wom:cooldown, wom:shoot, wom:using_item, wom:holding_rmb, wom:zoom, wom:nofalldamage, wom:reload_cooldown] for wom:ender_blast
+[05Dec2026 09:03:22.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:combo, wom:zoom_cooldown, wom:side, wom:cooldown, wom:shoot, wom:using_item, wom:holding_rmb, wom:zoom, wom:nofalldamage, wom:reload_cooldown] for wom:ender_fusion
+[05Dec2026 09:03:22.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:crescent, wom:echo, wom:lunar_eclipse_stack, wom:timer_refresh] for wom:lunar_eclipse
+[05Dec2026 09:03:22.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:charge, wom:stored_heat_level, wom:solar_infernio, wom:holding_rmb, wom:timed_attack, wom:particle, wom:heat_level, wom:solar_obscuridad, wom:cycle, wom:solar_obscuridad_ta_timer, wom:solar_crematorio, wom:timer_refresh, wom:charging, wom:heating_speed] for wom:solar_arcano
+[05Dec2026 09:03:22.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:serius_focus_cooldown, wom:serius_focus] for wom:rechargement
+[05Dec2026 09:03:22.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:stack] for wom:unbreakable
+[05Dec2026 09:03:22.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:sheath] for wom:satsujin_passive
+[05Dec2026 09:03:22.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:basic_attack, wom:idle, wom:blink, wom:withercurse, wom:particle, wom:lapse, wom:catharsis] for wom:demon_mark_passive
+[05Dec2026 09:03:22.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:stack] for wom:herrscher_passive
+[05Dec2026 09:03:22.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:saved_charge, wom:holding_rmb, wom:timer_refresh, wom:charged_attack, wom:movespeed, wom:active, wom:charged, wom:charging_time, wom:charging] for wom:torment_passive
+[05Dec2026 09:03:22.317] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:idle, wom:verso] for wom:lunar_echo_passive
+[05Dec2026 09:03:22.317] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:charge, wom:stored_heat_level, wom:solar_infernio, wom:timed_attack, wom:particle, wom:heat_level, wom:solar_obscuridad, wom:cycle, wom:solar_obscuridad_ta_timer, wom:solar_crematorio, wom:timer_refresh, wom:charging, wom:heating_speed] for wom:solar_passive
+[05Dec2026 09:03:22.317] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:bullet_loaded_old, wom:charge, wom:shell_number, wom:bullet_loaded, wom:active, wom:shell_delay, wom:charged, wom:super_reload, wom:shell_anim, wom:cycle, wom:bullet_overloaded] for wom:napoleon_passive
+[05Dec2026 09:03:22.406] [modloading-sync-worker/INFO] [fr.saruki.slrdungeons.util.SlrLog/]: [SLRDungeons] Linked against SoloCraft: DungeonLevelHelper, DungeonMobLevelAdapter, DungeonScalableEntity, ProceduralDungeonRank
+[05Dec2026 09:03:22.456] [modloading-sync-worker/INFO] [fr.saruki.slrdungeons.util.SlrLog/]: [SLRDungeons] Content validated: 279 creature(s) across 52 dungeon(s).
+[05Dec2026 09:03:22.519] [modloading-sync-worker/INFO] [fr.saruki.slrdungeons.util.SlrLog/]: [SLRDungeons] SoloCraft's 116 legacy packets renumbered by name, so a client and a server cannot disagree about which is which
+[05Dec2026 09:03:22.631] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[05Dec2026 09:03:22.655] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/moddev/artifacts/neoforge-21.1.259.jar%23126!/assets/.mcassetsroot' uses unexpected schema
+[05Dec2026 09:03:22.656] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/moddev/artifacts/neoforge-21.1.259.jar%23126!/data/.mcassetsroot' uses unexpected schema
+[05Dec2026 09:03:22.662] [main/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [huntersgates]
+[05Dec2026 09:03:23.006] [main/WARN] [net.minecraft.gametest.framework.GameTestRegistry/]: HG_DIAGNOSTIC_ONLY: 1 of 1012 native tests selected by ^huntersgates:npc_aegis_native_acquisition$; this is not a full acceptance run
+[05Dec2026 09:03:23.672] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:parcool:grant_parcool_guide - No component with type: 'patchouli:book'; No component with type: 'patchouli:book' missed input: {"patchouli:book":"parcool:parcool_guide"}; Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: patchouli:guide_book
+[05Dec2026 09:03:23.865] [Worker-Main-3/INFO] [epicfight/]: Generated conditional modifier: epicfight:bokken/generated/modifier/ochs
+[05Dec2026 09:03:23.866] [Worker-Main-3/INFO] [epicfight/]: Generated moveset modifier: epicfight:bokken/generated/modifier/ochs
+[05Dec2026 09:03:24.350] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe parcool:parcool_guide
+com.google.gson.JsonParseException: No component with type: 'patchouli:book'; No component with type: 'patchouli:book' missed input: {"patchouli:book":"parcool:parcool_guide"}; Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: patchouli:guide_book
+	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287) ~[datafixerupper-8.0.16.jar%2379!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.crafting.RecipeManager.apply(RecipeManager.java:60) ~[neoforge-21.1.259.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.crafting.RecipeManager.apply(RecipeManager.java:36) ~[neoforge-21.1.259.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[neoforge-21.1.259.jar%23126!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[neoforge-21.1.259.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.Util.blockUntilDone(Util.java:872) ~[neoforge-21.1.259.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.Util.blockUntilDone(Util.java:861) ~[neoforge-21.1.259.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.create(GameTestServer.java:93) ~[neoforge-21.1.259.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.lambda$main$0(Main.java:195) ~[neoforge-21.1.259.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.spin(MinecraftServer.java:273) ~[neoforge-21.1.259.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:195) ~[neoforge-21.1.259.jar%23126!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeServerDevLaunchHandler.runService(NeoForgeServerDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2382!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+[05Dec2026 09:03:24.358] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 2335 recipes
+[05Dec2026 09:03:24.482] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1571 advancements
+[05Dec2026 09:03:26.356] [main/INFO] [Curios API/]: Loaded 10 curio slots
+[05Dec2026 09:03:26.358] [main/INFO] [Curios API/]: Loaded 1 curio entities
+[05Dec2026 09:03:26.369] [main/WARN] [epicfight/]: Skill epicfight:air_slash doesn't exist in the registry.
+[05Dec2026 09:03:26.370] [main/INFO] [epicfight/]: Pulling epicfight:greatsword from register
+[05Dec2026 09:03:26.370] [main/INFO] [epicfight/]: Pulling epicfight:armor from register
+[05Dec2026 09:03:26.371] [main/INFO] [epicfight/]: Pulling wom:staff from register
+[05Dec2026 09:03:26.371] [main/INFO] [epicfight/]: Pulling wom:clawed_gauntle from register
+[05Dec2026 09:03:26.371] [main/INFO] [epicfight/]: Pulling wom:agony from register
+[05Dec2026 09:03:26.371] [main/INFO] [epicfight/]: Pulling epicfight:crossbow from register
+[05Dec2026 09:03:26.371] [main/INFO] [epicfight/]: Pulling wom:ender_blaster from register
+[05Dec2026 09:03:26.371] [main/INFO] [epicfight/]: Pulling epicfight:tachi from register
+[05Dec2026 09:03:26.371] [main/INFO] [epicfight/]: Pulling epicfight:bokken from register
+[05Dec2026 09:03:26.371] [main/INFO] [epicfight/]: Pulling epicfight:pickaxe from register
+[05Dec2026 09:03:26.372] [main/INFO] [epicfight/]: Pulling wom:torment from register
+[05Dec2026 09:03:26.372] [main/INFO] [epicfight/]: Pulling wom:solar from register
+[05Dec2026 09:03:26.372] [main/INFO] [epicfight/]: Pulling epicfight:hoe from register
+[05Dec2026 09:03:26.372] [main/INFO] [epicfight/]: Pulling epicfight:uchigatana from register
+[05Dec2026 09:03:26.372] [main/INFO] [epicfight/]: Pulling wom:evil_tachi from register
+[05Dec2026 09:03:26.372] [main/INFO] [epicfight/]: Pulling wom:moonless from register
+[05Dec2026 09:03:26.372] [main/INFO] [epicfight/]: Pulling epicfight:spear from register
+[05Dec2026 09:03:26.372] [main/INFO] [epicfight/]: Pulling wom:orbit from register
+[05Dec2026 09:03:26.372] [main/INFO] [epicfight/]: Pulling wom:antitheus from register
+[05Dec2026 09:03:26.372] [main/INFO] [epicfight/]: Pulling wom:napoleon from register
+[05Dec2026 09:03:26.372] [main/INFO] [epicfight/]: Pulling epicfight:trident from register
+[05Dec2026 09:03:26.373] [main/INFO] [epicfight/]: Pulling wom:satsujin from register
+[05Dec2026 09:03:26.373] [main/INFO] [epicfight/]: Pulling epicfight:axe from register
+[05Dec2026 09:03:26.373] [main/INFO] [epicfight/]: Pulling epicfight:shield from register
+[05Dec2026 09:03:26.373] [main/INFO] [epicfight/]: Pulling wom:ruine from register
+[05Dec2026 09:03:26.373] [main/INFO] [epicfight/]: Pulling wom:gesetz from register
+[05Dec2026 09:03:26.373] [main/INFO] [epicfight/]: Pulling epicfight:shovel from register
+[05Dec2026 09:03:26.373] [main/INFO] [epicfight/]: Pulling epicfight:sword from register
+[05Dec2026 09:03:26.373] [main/INFO] [epicfight/]: Pulling epicfight:dagger from register
+[05Dec2026 09:03:26.373] [main/INFO] [epicfight/]: Pulling wom:blackstar from register
+[05Dec2026 09:03:26.373] [main/INFO] [epicfight/]: Pulling slrforge:bone_bow from register
+[05Dec2026 09:03:26.373] [main/INFO] [epicfight/]: Pulling epicfight:fist from register
+[05Dec2026 09:03:26.373] [main/INFO] [epicfight/]: Pulling epicfight:bow from register
+[05Dec2026 09:03:26.374] [main/INFO] [epicfight/]: Pulling wom:nova from register
+[05Dec2026 09:03:26.374] [main/INFO] [epicfight/]: Pulling epicfight:longsword from register
+[05Dec2026 09:03:26.374] [main/INFO] [epicfight/]: Pulling wom:herrscher from register
+[05Dec2026 09:03:26.374] [main/INFO] [epicfight/]: Pulling epicfight:map from register
+[05Dec2026 09:03:26.387] [main/WARN] [epicfight/]: Error while deserializing datapack for minecraft:wooden_sword: No value present
+[05Dec2026 09:03:26.429] [main/INFO] [net.solocraft.SololevelingMod/]: Loaded SLR dungeon data revision 1: 624 rooms, 58 dungeons, 124 mob pools (0 errors, 104 warnings)
+[05Dec2026 09:03:26.430] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:abyssal_prison_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.430] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:abyssal_prison_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.430] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:blood_catacombs_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.430] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:blood_catacombs_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.430] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:blood_moon_forest_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.430] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:blood_moon_forest_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.431] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:chaos_cathedral_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.431] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:chaos_cathedral_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.431] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:corrupted_celestial_citadel_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.431] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:corrupted_celestial_citadel_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.431] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:corrupted_sewers_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.431] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:corrupted_sewers_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.431] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:cursed_desert_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.431] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:cursed_desert_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.431] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:cursed_forest_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.431] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:cursed_forest_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.431] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:death_marsh_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:death_marsh_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_city_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_city_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_kingdom_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_kingdom_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_kingdoms_deep_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_kingdoms_deep_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:dimensional_prison_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:dimensional_prison_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:dragon_realm_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:dragon_realm_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:eternal_ice_realm_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:eternal_ice_realm_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:fallen_god_temple_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.432] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:fallen_god_temple_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:forbidden_library_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:forbidden_library_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:forgotten_crypt_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:forgotten_crypt_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:frozen_valley_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:frozen_valley_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:giant_bastion_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:giant_bastion_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:giant_canyon_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:giant_canyon_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:goblin_ruins_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:goblin_ruins_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:grey_fang_cave_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:grey_fang_cave_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.433] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:harpy_nest_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.434] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:harpy_nest_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.434] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:infernal_forge_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.439] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:infernal_forge_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.439] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:infernal_warzone_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.439] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:infernal_warzone_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:infested_mine_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:infested_mine_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:kamishs_ember_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:kamishs_ember_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:kobold_fortress_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:kobold_fortress_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:legion_of_the_dead_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:legion_of_the_dead_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:lost_jungle_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:lost_jungle_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:orc_citadel_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:orc_citadel_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:primordial_dragon_tomb_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:primordial_dragon_tomb_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:royal_necropolis_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.440] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:royal_necropolis_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:serpent_temple_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:serpent_temple_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:spider_realm_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:spider_realm_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:spore_forest_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:spore_forest_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:storm_highway_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:storm_highway_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:sunken_palace_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:sunken_palace_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_absolute_being_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_absolute_being_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_brilliant_fragment_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_brilliant_fragment_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_endless_muster_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.441] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_endless_muster_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.442] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_hour_of_the_blade_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.442] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_hour_of_the_blade_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.442] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_iron_body_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.445] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_iron_body_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.445] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_rulers_vigil_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.445] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_rulers_vigil_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.445] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_shifting_sanctum_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.445] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_shifting_sanctum_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.454] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_unending_front_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.454] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_unending_front_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.454] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_widening_rift_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.454] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_widening_rift_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.454] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:throne_of_the_fallen_monarch_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.454] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:throne_of_the_fallen_monarch_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.454] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:vampire_castle_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.454] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:vampire_castle_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.455] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:void_city_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.455] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:void_city_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.455] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:worlds_end_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.455] [main/WARN] [net.solocraft.SololevelingMod/]: [SLR dungeon data] slrdungeons:worlds_end_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05Dec2026 09:03:26.462] [main/INFO] [net.slrforge.SlrForgeMod/]: 3 material_drops mappings name mobs that are not registered (namespaces: [sololeveling]). Expected if that mod is not installed; check for typos otherwise.
+[05Dec2026 09:03:26.462] [main/INFO] [net.slrforge.SlrForgeMod/]: Loaded drop chances for 6 material families and mappings for 311 mobs
+[05Dec2026 09:03:27.328] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[05Dec2026 09:03:27.359] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[05Dec2026 09:03:27.541] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 213 ms
+[05Dec2026 09:03:27.565] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Started game test server
+[05Dec2026 09:03:27.594] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[05Dec2026 09:03:27.659] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: Hunter Society background population bootstrap started: 5 active guild(s), 195 queued, 0 independent Hunters. Menus remain available while this completes.
+[05Dec2026 09:03:27.679] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: Hunter Society integrity reconcile: 122 profile(s) checked, 244 repair(s) [dead roster 0, duplicate/invalid roster 0, identity 0, state 0, presence 0, affiliation 0, power 0, economy 0, loadout 122, combat 122, transfers 0].
+[05Dec2026 09:03:27.717] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: [SLHS Compat] Dungeon Expansion has no legacy GateReservation API; using native 0.34+ Gate/party access plus SLHS raid occupancy.
+[05Dec2026 09:03:27.718] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: Dungeon Expansion compatibility enabled (9 gate ranks detected).
+[05Dec2026 09:03:27.718] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: [SLHS Compat] Dungeon Expansion 0.34.1-beta detected | Gate rank API: OK | Reservation API: NATIVE / NOT REQUIRED | Entry API: OK | Instance repair: OK
+[05Dec2026 09:03:27.841] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: Hunter Society integrity reconcile: 178 profile(s) checked, 112 repair(s) [dead roster 0, duplicate/invalid roster 0, identity 0, state 0, presence 0, affiliation 0, power 0, economy 0, loadout 56, combat 56, transfers 0].
+[05Dec2026 09:03:27.855] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 1 tests are now running at position 6923405, -59, 10721041!
+[05Dec2026 09:03:28.017] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'huntersgates_npc_aegis_native_acquisition:0' (1 tests)...
+[05Dec2026 09:03:28.322] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [ ]
+[05Dec2026 09:03:28.408] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: Hunter Society population migration: 0 S-Rank NPC(s) normalized, 0 operational state(s) migrated.
+[05Dec2026 09:03:28.433] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: Hunter Society world-rank migration: +31 D, +57 C, +45 B, +38 A, +20 S autonomous Hunter(s).
+[05Dec2026 09:03:28.436] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: Hunter Society S-Rank class balance migration: 6 procedural Hunter(s) reclassified | S 42 | Assassin S 5.
+[05Dec2026 09:03:28.440] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: Hunter Society background bootstrap complete: 200 active managed guild(s), 2811 Hunter profiles, 420 independent Hunters. Created this session: 195 guild(s) / 420 independent Hunter(s). Leadership updates: 0.
+[05Dec2026 09:03:28.440] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: Hunter Society existing-world sync complete: Minecraft day 0 -> Society day 1 (0 historical day(s) replayed).
+[05Dec2026 09:03:28.802] [Server thread/INFO] [fr.saruki.slrdungeons.util.SlrLog/]: [SLRDungeons] Hunter Society is installed: gates live 240000.0 ticks, and breaks follow that
+[05Dec2026 09:03:29.020] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:29.969] [Server thread/INFO] [com.huntersandgates.equipment.NativeExpansionOutcrops/]: HG_PHASE6_UPPER_CAPACITY rank=GOD instance=[UUID] columns=40 candidates=160 quota=20
+[05Dec2026 09:03:29.975] [Server thread/INFO] [com.huntersandgates.equipment.NativeExpansionOutcrops/]: HG_PHASE6_UPPER_OUTCROPS rank=GOD gate=[UUID] instance=[UUID] status=PLACED planned=20 placed=20
+[05Dec2026 09:03:29.978] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ORIGINAL_LAIR_RETAINED {
+  "schema": 1,
+  "event": "original_successful_generation_callback_tail",
+  "scope": "Same authored lair pinned through original force(); held references only; no boss lookup or substitute acceptance",
+  "fresh_world_run": "[UUID]",
+  "fixture_property": "huntersgates.npcAegisAcquisition",
+  "gate_uuid": "[UUID]",
+  "binding_gate_uuid": "[UUID]",
+  "entrant_uuid": "[UUID]",
+  "instance_uuid": "[UUID]",
+  "generation_instance_uuid": "[UUID]",
+  "dimension": "sololeveling:dungeon_dimension_s",
+  "dungeon": "slrdungeons:the_absolute_being",
+  "held_context": {
+    "same_gate": true,
+    "same_entrant": true,
+    "matching_generation_record": true,
+    "same_dungeon": true,
+    "same_server": true
+  },
+  "fixture_stage": 2,
+  "cached_started_tick": 22,
+  "cached_stage_tick": 37,
+  "original_lair_min": [
+    4017,
+    96,
+    4012
+  ],
+  "original_lair_max": [
+    4047,
+    109,
+    4042
+  ],
+  "selected_chunks": [
+    {
+      "prior_forced": false,
+      "z": 250,
+      "x": 251
+    },
+    {
+      "prior_forced": false,
+      "z": 251,
+      "x": 251
+    },
+    {
+      "prior_forced": false,
+      "z": 252,
+      "x": 251
+    },
+    {
+      "prior_forced": false,
+      "z": 250,
+      "x": 252
+    },
+    {
+      "prior_forced": false,
+      "z": 251,
+      "x": 252
+    },
+    {
+      "prior_forced": false,
+      "z": 252,
+      "x": 252
+    }
+  ],
+  "all_fixture_ticket_count": 6,
+  "original_spawn_observer_count": 0,
+  "held_original_spawns": [],
+  "held_original_spawns_omitted": 0
+}
+[05Dec2026 09:03:30.071] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: HG_Test has made the advancement [S Rank Dungeon]
+[05Dec2026 09:03:30.174] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r1:bend_pack:bend_pack_wave could not spawn marker bend_0_0: The finalized mob does not fit at 4108, 97, 4083.
+[05Dec2026 09:03:30.180] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_0_0: The finalized mob does not fit at 4072, 97, 4083.
+[05Dec2026 09:03:30.181] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_2_2: The finalized mob does not fit at 4072, 97, 4091.
+[05Dec2026 09:03:30.182] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r6:hall_pack:hall_pack_wave could not spawn marker hall_0_0: The finalized mob does not fit at 4028, 97, 4066.
+[05Dec2026 09:03:30.183] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r7:cross_pack:cross_pack_wave could not spawn marker cross_0_0: The finalized mob does not fit at 4027, 97, 4047.
+[05Dec2026 09:03:30.184] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r7:cross_pack:cross_pack_wave could not spawn marker cross_1_1: The finalized mob does not fit at 4037, 97, 4057.
+[05Dec2026 09:03:30.184] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r7:cross_pack:cross_pack_wave could not spawn marker cross_2_2: The finalized mob does not fit at 4037, 97, 4047.
+[05Dec2026 09:03:30.187] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r8:lair_adds:lair_adds_wave could not spawn marker lair_1_1: The finalized mob does not fit at 4040, 97, 4029.
+[05Dec2026 09:03:30.188] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r8:lair_adds:lair_adds_wave could not spawn marker lair_2_2: The finalized mob does not fit at 4024, 97, 4036.
+[05Dec2026 09:03:30.188] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r9:vault_pack:vault_pack_wave could not spawn marker vault_0_0: The finalized mob does not fit at 4051, 101, 4052.
+[05Dec2026 09:03:30.189] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r9:vault_pack:vault_pack_wave could not spawn marker vault_2_2: The finalized mob does not fit at 4044, 97, 4059.
+[05Dec2026 09:03:30.190] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r10:shrine_guards:shrine_guards_wave could not spawn marker shrine_1_1: The finalized mob does not fit at 4064, 97, 4057.
+[05Dec2026 09:03:30.190] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r10:shrine_guards:shrine_guards_wave could not spawn marker shrine_2_2: The finalized mob does not fit at 4074, 97, 4057.
+[05Dec2026 09:03:30.191] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r11:shrine_guards:shrine_guards_wave could not spawn marker shrine_1_1: The finalized mob does not fit at 4019, 97, 4047.
+[05Dec2026 09:03:30.333] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:30.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: HG_Test has made the advancement [Best Friends Forever]
+[05Dec2026 09:03:30.432] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: Hunter Society skin library loaded 423 skin(s): 414 active packaged Hunters (18 blacklisted), 9 vanilla fallbacks, 0 external.
+[05Dec2026 09:03:30.656] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:30.820] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r5:bend_pack:bend_pack_wave could not spawn marker bend_2_2: The finalized mob does not fit at 4028, 97, 4083.
+[05Dec2026 09:03:30.919] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=2 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=none attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=0 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:30.925] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:31.222] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_UNLOADED_ADMISSION_CONTROLS_PASSED gate=[UUID] body=[UUID] instance=[UUID] loaded=false forced=false removal=UNLOADED_TO_CHUNK negative_controls=passed
+[05Dec2026 09:03:31.320] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:31.452] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:31.598] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:31.735] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:31.852] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=5569.771/5683.44 attacks=2 hits=1 damage=56.83440017700195 attackEvents=0 canceledAttacks=0 incomingEvents=5 canceledIncoming=0 npcPhase=0 altarStrikes=20 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:31.867] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:31.985] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:32.069] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:32.115] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_2_2: The finalized mob does not fit at 4072, 97, 4091.
+[05Dec2026 09:03:32.116] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r6:hall_pack:hall_pack_wave could not spawn marker hall_0_0: The finalized mob does not fit at 4028, 97, 4066.
+[05Dec2026 09:03:32.117] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r7:cross_pack:cross_pack_wave could not spawn marker cross_2_2: The finalized mob does not fit at 4037, 97, 4047.
+[05Dec2026 09:03:32.120] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r10:shrine_guards:shrine_guards_wave could not spawn marker shrine_2_2: The finalized mob does not fit at 4074, 97, 4057.
+[05Dec2026 09:03:32.176] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:32.271] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:32.350] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=5285.5986/5683.44 attacks=7 hits=5 damage=284.17200088500977 attackEvents=0 canceledAttacks=0 incomingEvents=16 canceledIncoming=0 npcPhase=0 altarStrikes=20 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:32.352] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:32.472] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:32.553] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:32.638] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:32.757] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:32.896] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=4830.923/5683.44 attacks=12 hits=10 damage=568.3440017700195 attackEvents=0 canceledAttacks=0 incomingEvents=30 canceledIncoming=0 npcPhase=0 altarStrikes=20 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:32.908] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:32.982] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.034] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.076] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_0_0: The finalized mob does not fit at 4072, 97, 4083.
+[05Dec2026 09:03:33.076] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_1_1: The finalized mob does not fit at 4064, 97, 4091.
+[05Dec2026 09:03:33.078] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r7:cross_pack:cross_pack_wave could not spawn marker cross_0_0: The finalized mob does not fit at 4027, 97, 4047.
+[05Dec2026 09:03:33.080] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r10:shrine_guards:shrine_guards_wave could not spawn marker shrine_2_2: The finalized mob does not fit at 4074, 97, 4057.
+[05Dec2026 09:03:33.110] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.162] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.218] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=4489.916/5683.44 attacks=17 hits=15 damage=852.5160026550293 attackEvents=0 canceledAttacks=0 incomingEvents=42 canceledIncoming=0 npcPhase=0 altarStrikes=20 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:33.219] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.279] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.341] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.395] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.451] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.515] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=4262.578/5683.44 attacks=20 hits=17 damage=966.1848030090332 attackEvents=0 canceledAttacks=0 incomingEvents=49 canceledIncoming=0 npcPhase=0 altarStrikes=25 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:33.519] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.575] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.631] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.659] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_0_0: The finalized mob does not fit at 4072, 97, 4083.
+[05Dec2026 09:03:33.659] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_1_1: The finalized mob does not fit at 4064, 97, 4091.
+[05Dec2026 09:03:33.660] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_2_2: The finalized mob does not fit at 4072, 97, 4091.
+[05Dec2026 09:03:33.661] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r7:cross_pack:cross_pack_wave could not spawn marker cross_2_2: The finalized mob does not fit at 4037, 97, 4047.
+[05Dec2026 09:03:33.694] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.753] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.814] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=4148.909/5683.44 attacks=23 hits=19 damage=1079.853603363037 attackEvents=0 canceledAttacks=0 incomingEvents=51 canceledIncoming=0 npcPhase=0 altarStrikes=40 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:33.817] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.869] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.919] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:33.966] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.012] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.059] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=3864.7368/5683.44 attacks=28 hits=24 damage=1364.0256042480469 attackEvents=0 canceledAttacks=0 incomingEvents=56 canceledIncoming=0 npcPhase=0 altarStrikes=40 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:34.064] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.112] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.164] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.185] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_0_0: The finalized mob does not fit at 4072, 97, 4083.
+[05Dec2026 09:03:34.186] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_2_2: The finalized mob does not fit at 4072, 97, 4091.
+[05Dec2026 09:03:34.187] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r7:cross_pack:cross_pack_wave could not spawn marker cross_0_0: The finalized mob does not fit at 4027, 97, 4047.
+[05Dec2026 09:03:34.222] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.281] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.323] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=3580.5645/5683.44 attacks=33 hits=29 damage=1648.1976051330566 attackEvents=0 canceledAttacks=0 incomingEvents=61 canceledIncoming=0 npcPhase=0 altarStrikes=40 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:34.325] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.374] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.414] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.453] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.489] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.526] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=3296.392/5683.44 attacks=38 hits=34 damage=1932.3696060180664 attackEvents=0 canceledAttacks=0 incomingEvents=67 canceledIncoming=0 npcPhase=0 altarStrikes=40 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:34.531] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.574] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.629] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.661] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_1_1: The finalized mob does not fit at 4064, 97, 4091.
+[05Dec2026 09:03:34.661] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_2_2: The finalized mob does not fit at 4072, 97, 4091.
+[05Dec2026 09:03:34.694] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.742] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.791] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=3182.7231/5683.44 attacks=40 hits=36 damage=2046.0384063720703 attackEvents=0 canceledAttacks=0 incomingEvents=69 canceledIncoming=0 npcPhase=0 altarStrikes=60 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:34.795] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.833] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.870] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.912] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:34.986] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.036] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=2898.5508/5683.44 attacks=45 hits=41 damage=2330.21040725708 attackEvents=0 canceledAttacks=0 incomingEvents=74 canceledIncoming=0 npcPhase=0 altarStrikes=60 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:35.042] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.065] [Server thread/INFO] [com.nexshey.huntersociety.HunterSociety/]: Hunter Society integrity reconcile: 2819 profile(s) checked, 5266 repair(s) [dead roster 0, duplicate/invalid roster 0, identity 0, state 0, presence 0, affiliation 0, power 0, economy 0, loadout 2628, combat 2638, transfers 0].
+[05Dec2026 09:03:35.116] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.160] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.182] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_1_1: The finalized mob does not fit at 4064, 97, 4091.
+[05Dec2026 09:03:35.183] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_2_2: The finalized mob does not fit at 4072, 97, 4091.
+[05Dec2026 09:03:35.207] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.261] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.328] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=2784.8818/5683.44 attacks=50 hits=43 damage=2443.879207611084 attackEvents=0 canceledAttacks=0 incomingEvents=76 canceledIncoming=0 npcPhase=0 altarStrikes=60 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:35.332] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.388] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.434] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.479] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.530] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.592] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=2500.7095/5683.44 attacks=55 hits=48 damage=2728.0512084960938 attackEvents=0 canceledAttacks=0 incomingEvents=81 canceledIncoming=0 npcPhase=0 altarStrikes=60 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:35.599] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.669] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.741] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.765] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_0_0: The finalized mob does not fit at 4072, 97, 4083.
+[05Dec2026 09:03:35.766] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_1_1: The finalized mob does not fit at 4064, 97, 4091.
+[05Dec2026 09:03:35.766] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_2_2: The finalized mob does not fit at 4072, 97, 4091.
+[05Dec2026 09:03:35.794] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.848] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.902] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=2159.7026/5683.44 attacks=60 hits=53 damage=3012.2232093811035 attackEvents=0 canceledAttacks=0 incomingEvents=87 canceledIncoming=0 npcPhase=0 altarStrikes=60 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:35.903] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:35.998] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.095] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.163] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.201] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.237] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=1989.1995/5683.44 attacks=63 hits=56 damage=3182.7264099121094 attackEvents=0 canceledAttacks=0 incomingEvents=90 canceledIncoming=0 npcPhase=0 altarStrikes=80 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:36.241] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.289] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.338] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.356] [Server thread/WARN] [net.solocraft.SololevelingMod/]: Dungeon encounter r3:hall_pack:hall_pack_wave could not spawn marker hall_1_1: The finalized mob does not fit at 4064, 97, 4091.
+[05Dec2026 09:03:36.381] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.424] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.472] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=1648.1934/5683.44 attacks=68 hits=61 damage=3466.898410797119 attackEvents=0 canceledAttacks=0 incomingEvents=96 canceledIncoming=0 npcPhase=0 altarStrikes=80 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:36.473] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.521] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.556] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.597] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.637] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.678] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=1364.0216/5683.44 attacks=73 hits=66 damage=3751.070411682129 attackEvents=0 canceledAttacks=0 incomingEvents=101 canceledIncoming=0 npcPhase=0 altarStrikes=80 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:36.682] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.752] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.799] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.845] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.882] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.919] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=1250.3529/5683.44 attacks=78 hits=68 damage=3864.739212036133 attackEvents=0 canceledAttacks=0 incomingEvents=104 canceledIncoming=0 npcPhase=0 altarStrikes=80 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:36.919] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.955] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:36.985] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.023] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.131] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.173] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=1136.6842/5683.44 attacks=80 hits=70 damage=3978.4080123901367 attackEvents=0 canceledAttacks=0 incomingEvents=106 canceledIncoming=0 npcPhase=0 altarStrikes=93 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:37.176] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.218] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.248] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.282] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.315] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.356] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=852.5122/5683.44 attacks=85 hits=75 damage=4262.5800132751465 attackEvents=0 canceledAttacks=0 incomingEvents=111 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:37.357] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.391] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.420] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.451] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.480] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.511] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=738.8434/5683.44 attacks=90 hits=77 damage=4376.24881362915 attackEvents=0 canceledAttacks=0 incomingEvents=113 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:37.515] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.564] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.596] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.628] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.661] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.688] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=738.8434/5683.44 attacks=95 hits=77 damage=4376.24881362915 attackEvents=0 canceledAttacks=0 incomingEvents=113 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:37.689] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.722] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.796] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.833] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.862] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.889] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=738.8434/5683.44 attacks=100 hits=77 damage=4376.24881362915 attackEvents=0 canceledAttacks=0 incomingEvents=113 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:37.893] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.936] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:37.986] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.036] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.118] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.180] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=682.009/5683.44 attacks=101 hits=78 damage=4433.083213806152 attackEvents=0 canceledAttacks=0 incomingEvents=114 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:38.181] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.212] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.250] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.301] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.340] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.375] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=397.8369/5683.44 attacks=106 hits=83 damage=4717.255214691162 attackEvents=0 canceledAttacks=0 incomingEvents=119 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:38.378] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.408] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.444] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.486] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.527] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.579] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=113.6649/5683.44 attacks=111 hits=88 damage=5001.427215576172 attackEvents=0 canceledAttacks=0 incomingEvents=125 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:38.580] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.620] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.638] [Server thread/INFO] [net.solocraft.SololevelingMod/]: Completed dungeon instance [UUID] (slrdungeons:the_absolute_being)
+[05Dec2026 09:03:38.639] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: HG_Test has earned the title Slayer of Gods.
+[05Dec2026 09:03:38.642] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: NEW #1 - HG_Test now leads the first kills (1 first kill(s)).
+[05Dec2026 09:03:38.649] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity DungeonBossEntity['That Which Made Them [Lv. 350]'/21, l='ServerLevel[Test Level]', x=4040.96, y=97.00, z=4033.14] died: That Which Made Them [Lv. 350] was slain by [Slayer of Gods] [S • #10] Native Aegis party 0
+[05Dec2026 09:03:38.672] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_NATIVE_DEATH instance=[UUID] boss=[UUID] originalHealth=5683.43994140625 hits=90 damage=5115.096015930176 core=[UUID] crystal=NONE treasure=NONE
+[05Dec2026 09:03:38.734] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.791] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.830] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.862] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=0.0/5683.44 attacks=113 hits=90 damage=5115.096015930176 attackEvents=0 canceledAttacks=0 incomingEvents=127 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:38.865] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.900] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.939] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.972] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:38.999] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.036] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=0.0/5683.44 attacks=113 hits=90 damage=5115.096015930176 attackEvents=0 canceledAttacks=0 incomingEvents=127 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:39.037] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.084] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.123] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.164] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.212] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.271] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=0.0/5683.44 attacks=113 hits=90 damage=5115.096015930176 attackEvents=0 canceledAttacks=0 incomingEvents=127 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:39.273] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.308] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.339] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.374] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.408] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.437] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=0.0/5683.44 attacks=113 hits=90 damage=5115.096015930176 attackEvents=0 canceledAttacks=0 incomingEvents=127 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:39.438] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.476] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.502] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.537] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.573] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.607] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=0.0/5683.44 attacks=113 hits=90 damage=5115.096015930176 attackEvents=0 canceledAttacks=0 incomingEvents=127 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:39.609] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.662] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.697] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.734] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.772] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.840] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=0.0/5683.44 attacks=113 hits=90 damage=5115.096015930176 attackEvents=0 canceledAttacks=0 incomingEvents=127 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:39.841] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.880] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.908] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:39.966] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:40.000] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:40.030] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=0.0/5683.44 attacks=113 hits=90 damage=5115.096015930176 attackEvents=0 canceledAttacks=0 incomingEvents=127 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+[05Dec2026 09:03:40.033] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:40.048] [Server thread/INFO] [com.huntersandgates.test.NativeCoreCollectionObservation/]: HG_NPC_CORE_LIVE_TARGET {
+  "schema": 1,
+  "status": "diagnostic_only",
+  "trigger": "fixture_core_lot_present",
+  "snapshot_scope": "First reached actual live-target predicate within first256 escrow calls; retained on success or failure",
+  "setter_scope": "Exact armed original body/thread only; argument/caller facts are not proof of accepted assignment",
+  "captured": true,
+  "capture_attempted": true,
+  "setter_observer_enabled": false,
+  "target_observation_errors": 0,
+  "setter_calls": 0,
+  "null_setter_calls": 0,
+  "setter_stack_requests": 0,
+  "uncaptured_setters": 0,
+  "stack_frame_scope": "First8 frames after observer, each at most128 characters; may omit deeper callers",
+  "snapshot": {
+    "target_type": "slrdungeons:first_draft",
+    "target_uuid": "[UUID]",
+    "body_tick_at_call_entry": 2680,
+    "same_as_original_boss": false,
+    "held_helper_reference_count": 8,
+    "actual_target_alive_return": true,
+    "original_helper_reference_index": -1,
+    "target_java_class": "fr.saruki.slrdungeons.entity.mob.DungeonMobEntity",
+    "last_captured_setter": {
+      "scope": "Last captured nonnull setter attempt; no accepted-state requery; first32 stack requests only",
+      "observed": false
+    },
+    "target_position": [
+      4037.6588205599483,
+      97.0,
+      4032.4874312842667
+    ],
+    "setter_calls_at_snapshot": 0,
+    "target_removal_reason": "none",
+    "same_as_original_player": false,
+    "original_context_captured": true,
+    "target_tick": 589,
+    "held_helper_references_omitted": 0,
+    "same_as_watched_body": false,
+    "native_phase": "tick",
+    "target_removed": false,
+    "uncaptured_setters_at_snapshot": 0,
+    "captured_call": 2,
+    "target_nbt_provenance": "unavailable: no noninitializing existing-field accessor bound",
+    "same_as_last_getTarget_return": true,
+    "setter_stack_requests_at_snapshot": 0
+  }
+}
+[05Dec2026 09:03:40.049] [Server thread/INFO] [com.huntersandgates.test.NativeCoreCollectionObservation/]: HG_NPC_CORE_COLLECTION {
+  "schema": 1,
+  "status": "diagnostic_only",
+  "trigger": "fixture_core_lot_present",
+  "original_body": "[UUID]",
+  "original_drop": "[UUID]",
+  "expected_party": {
+    "finder": "[UUID]",
+    "player": "[UUID]",
+    "gate": "[UUID]",
+    "party": "[UUID]",
+    "instance": "[UUID]",
+    "body": "[UUID]"
+  },
+  "armed_at_existing_fixture_tick": 2723,
+  "native_tick_calls": 35,
+  "same_uuid_other_body_calls": 0,
+  "observed_collection_returns": 2,
+  "observed_collection_true_returns": 1,
+  "capture_limit": 256,
+  "uncaptured_calls": 0,
+  "observation_errors": 0,
+  "semantics": "First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.",
+  "first": {
+    "body_tick": 2660,
+    "body_position": [
+      4040.813271635452,
+      97.09104062657043,
+      4032.896230838939
+    ],
+    "body_removed": false,
+    "body_no_ai": false,
+    "drop_tick": 3,
+    "drop_position": [
+      4041.202802617312,
+      97.551264,
+      4033.0203686598916
+    ],
+    "drop_removed": false,
+    "drop_alive": true,
+    "tick.eligible": true,
+    "last_recorded_native_call": "collect.returned",
+    "tick.discovery_present": true,
+    "tick.discovery_matches_expected": true,
+    "tick.issued": false,
+    "tick.services_present": true,
+    "tick.profile_present": true,
+    "tick.profile": {
+      "status": "ACTIVE",
+      "finder_matches": true,
+      "retirement_requested": false,
+      "operation": "RAIDING"
+    },
+    "tick.identity": true,
+    "tick.commerce_same_as_fixture": true,
+    "tick.actual_lot_at_commerce_return": false,
+    "tick.fixture_lot_at_commerce_return": false,
+    "tick.existing_authentic_cores": 0,
+    "tick.loaded_body_same_object": true,
+    "tick.loaded_body_present": true,
+    "tick.session_party_present": true,
+    "tick.session_party_matches_expected": true,
+    "tick.party_present": true,
+    "tick.party_matches_expected": true,
+    "tick.owner.entered": true,
+    "tick.owner.loaded_drop_same_object": true,
+    "tick.owner.loaded_drop_present": true,
+    "tick.owner.loaded_body_same_object": true,
+    "tick.owner.loaded_body_present": true,
+    "tick.owner.session_party_present": true,
+    "tick.owner.session_party_matches_expected": true,
+    "tick.owner.party_present": true,
+    "tick.owner.party_matches_expected": true,
+    "tick.owner.owner": "[UUID]",
+    "tick.query_bounds": [
+      4028.513271623531,
+      85.09104062657043,
+      4020.596230827018,
+      4053.113271647373,
+      110.89104057888672,
+      4045.19623085086
+    ],
+    "tick.filtered_drop_count": 1,
+    "tick.selected_drop_same_object": true,
+    "tick.selected_drop_uuid": "[UUID]",
+    "tick.distance_squared": 0.3789501378704827,
+    "collect.entered": true,
+    "collect.drop_same_object": true,
+    "collect.pickup_delay": true,
+    "collect.returned": false,
+    "native_tick_returned_normally": true,
+    "actual_lot_after": false,
+    "fixture_lot_after": false
+  },
+  "last": {
+    "body_tick": 3340,
+    "body_position": [
+      4040.357074056,
+      97.0,
+      4033.8445698934192
+    ],
+    "body_removed": false,
+    "body_no_ai": false,
+    "drop_tick": 683,
+    "drop_position": [
+      4041.8227067759804,
+      97.0,
+      4032.723898807323
+    ],
+    "drop_removed": false,
+    "drop_alive": true,
+    "tick.eligible": true,
+    "last_recorded_native_call": "collect.returned",
+    "tick.discovery_present": true,
+    "tick.discovery_matches_expected": true,
+    "tick.issued": false,
+    "tick.services_present": true,
+    "tick.profile_present": true,
+    "tick.profile": {
+      "status": "ACTIVE",
+      "finder_matches": true,
+      "retirement_requested": false,
+      "operation": "RAIDING"
+    },
+    "tick.identity": true,
+    "tick.commerce_same_as_fixture": true,
+    "tick.actual_lot_at_commerce_return": false,
+    "tick.fixture_lot_at_commerce_return": false,
+    "tick.existing_authentic_cores": 0,
+    "tick.loaded_body_same_object": true,
+    "tick.loaded_body_present": true,
+    "tick.session_party_present": true,
+    "tick.session_party_matches_expected": true,
+    "tick.party_present": true,
+    "tick.party_matches_expected": true,
+    "tick.owner.entered": true,
+    "tick.owner.loaded_drop_same_object": true,
+    "tick.owner.loaded_drop_present": true,
+    "tick.owner.loaded_body_same_object": true,
+    "tick.owner.loaded_body_present": true,
+    "tick.owner.session_party_present": true,
+    "tick.owner.session_party_matches_expected": true,
+    "tick.owner.party_present": true,
+    "tick.owner.party_matches_expected": true,
+    "tick.owner.owner": "[UUID]",
+    "tick.query_bounds": [
+      4028.057074044079,
+      85.0,
+      4021.5445698814983,
+      4052.657074067921,
+      110.79999995231628,
+      4046.14456990534
+    ],
+    "tick.filtered_drop_count": 1,
+    "tick.selected_drop_same_object": true,
+    "tick.selected_drop_uuid": "[UUID]",
+    "tick.distance_squared": 3.4039829530891392,
+    "collect.entered": true,
+    "collect.drop_same_object": true,
+    "collect.pickup_delay": false,
+    "collect.distance_squared": 3.4039829530891392,
+    "collect.line_of_sight": true,
+    "collect.owner.entered": true,
+    "collect.owner.loaded_drop_same_object": true,
+    "collect.owner.loaded_drop_present": true,
+    "collect.owner.loaded_body_same_object": true,
+    "collect.owner.loaded_body_present": true,
+    "collect.owner.session_party_present": true,
+    "collect.owner.session_party_matches_expected": true,
+    "collect.owner.party_present": true,
+    "collect.owner.party_matches_expected": true,
+    "collect.owner.owner": "[UUID]",
+    "collect.services_present": true,
+    "collect.commerce_same_as_fixture": true,
+    "collect.actual_lot_at_commerce_return": false,
+    "collect.fixture_lot_at_commerce_return": false,
+    "collect.discovery_present": true,
+    "collect.discovery_matches_expected": true,
+    "collect.issued": false,
+    "collect.identity": true,
+    "collect.returned": true,
+    "native_tick_returned_normally": true,
+    "actual_lot_after": true,
+    "fixture_lot_after": true
+  }
+}
+[05Dec2026 09:03:40.136] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[omitted diagnostic log line: 3247 retained characters; limit 1024]
+[05Dec2026 09:03:40.394] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:40.440] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:40.468] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:40.559] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=minecraft:overworld generated=true active=false instance=[UUID] boss=0.0/5683.44 attacks=113 hits=90 damage=5115.096015930176 attackEvents=0 canceledAttacks=0 incomingEvents=127 canceledIncoming=0 npcPhase=1 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=DISCARDED nativeBodyLoaded=false
+[05Dec2026 09:03:40.560] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:41.536] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_NATIVE_CHECKPOINT file=npc-aegis-funded-escrow.nbt bytes=963569 accounted=36853207 budget=67108864 native_profiles=2819
+[05Dec2026 09:03:41.621] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:42.148] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_NATIVE_CHECKPOINT file=npc-aegis-restored-escrow.nbt bytes=963893 accounted=36855926 budget=67108864 native_profiles=2819
+[05Dec2026 09:03:42.506] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:42.537] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:42.577] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:42.603] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=minecraft:overworld generated=true active=false instance=[UUID] boss=0.0/5683.44 attacks=113 hits=90 damage=5115.096015930176 attackEvents=0 canceledAttacks=0 incomingEvents=127 canceledIncoming=0 npcPhase=3 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=DISCARDED nativeBodyLoaded=false
+[05Dec2026 09:03:42.605] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:42.782] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:42.817] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:42.891] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:43.134] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:43.176] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=minecraft:overworld generated=true active=false instance=[UUID] boss=0.0/5683.44 attacks=113 hits=90 damage=5115.096015930176 attackEvents=0 canceledAttacks=0 incomingEvents=127 canceledIncoming=0 npcPhase=3 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=DISCARDED nativeBodyLoaded=false
+[05Dec2026 09:03:43.177] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:43.225] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[05Dec2026 09:03:43.259] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]
+[omitted diagnostic log line: 5154 retained characters; limit 1024]
+[05Dec2026 09:03:43.890] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+]
+[05Dec2026 09:03:43.928] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ========= 1 GAME TESTS COMPLETE IN 16.07 s ======================
+[05Dec2026 09:03:43.929] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: All 1 required tests passed :)
+[05Dec2026 09:03:43.929] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ====================================================
+[05Dec2026 09:03:43.943] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[05Dec2026 09:03:43.944] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[05Dec2026 09:03:43.944] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[05Dec2026 09:03:44.659] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[05Dec2026 09:03:45.355] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[05Dec2026 09:03:45.357] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[05Dec2026 09:03:45.358] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/huntersgates:judgment_hall
+[05Dec2026 09:03:45.370] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[05Dec2026 09:03:45.370] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[05Dec2026 09:03:45.370] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[05Dec2026 09:03:45.370] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (judgment_hall): All chunks are saved
+[05Dec2026 09:03:45.370] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05Dec2026 09:03:45.390] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Game test server shutting down

@@ -1,0 +1,899 @@
+{
+  "kind": "read_only_native_entity_readiness_failure_v1",
+  "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "fixture": "residence",
+  "fixture_origin": [
+    -2963563,
+    -60,
+    10076705
+  ],
+  "dimension": "minecraft:overworld",
+  "original_readiness_result": false,
+  "original_bound_already_failed": true,
+  "original_observation_bound": 240,
+  "failed_readiness_observations": 240,
+  "game_test_tick": 239,
+  "native_game_time": 283729,
+  "native_server_tick": 283729,
+  "scope": "Failure-only reads after the original predicate was frozen; no actors, requests, tickets, waits, clocks or native state are changed",
+  "snapshot_reads_are_not_atomic": true,
+  "predicate_scope": "Readiness operands below are later diagnostic reads, not a reconstruction of the original short-circuit evaluation",
+  "future_scope": "Only existing futures are inspected without waiting; target status is not completion",
+  "native_io_scope": "Existing load-status maps, completed-load inbox and shared storage queues; no per-chunk read future is retained by the native entity manager",
+  "chunk_limit": 64,
+  "queue_scan_limit": 256,
+  "ticket_limit_per_chunk": 8,
+  "watched_chunk_count": 16,
+  "omitted_watched_chunks": 0,
+  "native_entity_manager": "net.minecraft.world.level.entity.PersistentEntitySectionManager",
+  "completed_load_inbox": {
+    "entries_scanned": 0,
+    "watched_keys_in_scanned_entries": [],
+    "more_entries_at_scan_end": false,
+    "scope": "Existing completed-load inbox only; absence does not identify an in-flight IO operation"
+  },
+  "native_entity_storage": {
+    "class": "net.minecraft.world.level.chunk.storage.EntityStorage",
+    "scope": "Shared entity-storage queue metadata, not per-watched-chunk ownership or progress",
+    "deserializer_mailbox": {
+      "status_bits": 0,
+      "closed_bit": false,
+      "scheduled_bit": false,
+      "scheduled_bit_is_not_proof_of_executing_work": true,
+      "queued_tasks_scanned": 0,
+      "more_tasks_at_scan_end": false
+    },
+    "io_mailbox": {
+      "status_bits": 0,
+      "closed_bit": false,
+      "scheduled_bit": false,
+      "scheduled_bit_is_not_proof_of_executing_work": true,
+      "queued_tasks": 0
+    },
+    "pending_write_count": 0
+  },
+  "held_fixture_actors": [
+    {
+      "uuid": "d346729f-5de4-4c92-8508-f34ff1ac278f",
+      "native_id": 4040,
+      "tick_count": 239,
+      "position": [
+        324127.5,
+        81.0,
+        460960.5
+      ],
+      "same_level": true,
+      "removed": false,
+      "removal_reason": "null"
+    }
+  ],
+  "omitted_held_actors": 0,
+  "watched_chunks": [
+    {
+      "x": 20256,
+      "z": 28809,
+      "tested_y": 81,
+      "entities_loaded": false,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "FRESH",
+      "entity_manager_visibility": "HIDDEN",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": false,
+      "existing_tickets": {
+        "count": 2,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          },
+          {
+            "type": "player",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20256,
+      "z": 28810,
+      "tested_y": 81,
+      "entities_loaded": false,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "FRESH",
+      "entity_manager_visibility": "HIDDEN",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": false,
+      "existing_tickets": {
+        "count": 2,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          },
+          {
+            "type": "player",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20256,
+      "z": 28811,
+      "tested_y": 81,
+      "entities_loaded": false,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "FRESH",
+      "entity_manager_visibility": "HIDDEN",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": false,
+      "existing_tickets": {
+        "count": 1,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20256,
+      "z": 28812,
+      "tested_y": 81,
+      "entities_loaded": false,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "FRESH",
+      "entity_manager_visibility": "HIDDEN",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": false,
+      "existing_tickets": {
+        "count": 1,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20257,
+      "z": 28809,
+      "tested_y": 81,
+      "entities_loaded": true,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "LOADED",
+      "entity_manager_visibility": "TRACKED",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": true,
+      "existing_tickets": {
+        "count": 1,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20257,
+      "z": 28810,
+      "tested_y": 81,
+      "entities_loaded": true,
+      "position_entity_ticking": true,
+      "entity_manager_load_status": "LOADED",
+      "entity_manager_visibility": "TICKING",
+      "entity_manager_position_can_tick": true,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": true,
+      "existing_tickets": {
+        "count": 2,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          },
+          {
+            "type": "player",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "completed_success"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "completed_success"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20257,
+      "z": 28811,
+      "tested_y": 81,
+      "entities_loaded": true,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "LOADED",
+      "entity_manager_visibility": "TRACKED",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": true,
+      "existing_tickets": {
+        "count": 2,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          },
+          {
+            "type": "player",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20257,
+      "z": 28812,
+      "tested_y": 81,
+      "entities_loaded": false,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "FRESH",
+      "entity_manager_visibility": "HIDDEN",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": false,
+      "existing_tickets": {
+        "count": 1,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20258,
+      "z": 28809,
+      "tested_y": 81,
+      "entities_loaded": false,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "FRESH",
+      "entity_manager_visibility": "HIDDEN",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": false,
+      "existing_tickets": {
+        "count": 1,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20258,
+      "z": 28810,
+      "tested_y": 81,
+      "entities_loaded": true,
+      "position_entity_ticking": true,
+      "entity_manager_load_status": "LOADED",
+      "entity_manager_visibility": "TICKING",
+      "entity_manager_position_can_tick": true,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": true,
+      "existing_tickets": {
+        "count": 2,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          },
+          {
+            "type": "player",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "completed_success"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "completed_success"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20258,
+      "z": 28811,
+      "tested_y": 81,
+      "entities_loaded": true,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "LOADED",
+      "entity_manager_visibility": "TRACKED",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": true,
+      "existing_tickets": {
+        "count": 2,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          },
+          {
+            "type": "player",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20258,
+      "z": 28812,
+      "tested_y": 81,
+      "entities_loaded": false,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "FRESH",
+      "entity_manager_visibility": "HIDDEN",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": false,
+      "existing_tickets": {
+        "count": 1,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "pending",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "pending",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20259,
+      "z": 28809,
+      "tested_y": 81,
+      "entities_loaded": false,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "FRESH",
+      "entity_manager_visibility": "HIDDEN",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": false,
+      "existing_tickets": {
+        "count": 1,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20259,
+      "z": 28810,
+      "tested_y": 81,
+      "entities_loaded": true,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "LOADED",
+      "entity_manager_visibility": "TRACKED",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": true,
+      "existing_tickets": {
+        "count": 1,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "completed_success",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "completed_success",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20259,
+      "z": 28811,
+      "tested_y": 81,
+      "entities_loaded": false,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "FRESH",
+      "entity_manager_visibility": "HIDDEN",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": false,
+      "existing_tickets": {
+        "count": 1,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "pending",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "pending",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    },
+    {
+      "x": 20259,
+      "z": 28812,
+      "tested_y": 81,
+      "entities_loaded": false,
+      "position_entity_ticking": false,
+      "entity_manager_load_status": "FRESH",
+      "entity_manager_visibility": "HIDDEN",
+      "entity_manager_position_can_tick": false,
+      "distance_manager_entity_ticking_range": true,
+      "entity_unload_pending": false,
+      "entity_storage_empty_chunk_cache": false,
+      "existing_tickets": {
+        "count": 1,
+        "truncated": false,
+        "first": [
+          {
+            "type": "forced",
+            "level": 31
+          }
+        ]
+      },
+      "visible_holder": {
+        "present": true,
+        "ticket_level": 31,
+        "queue_level": 31,
+        "generation_references": 25,
+        "ticket_target_full_status": "ENTITY_TICKING",
+        "latest_completed_generation_status": "minecraft:full",
+        "persisted_status": "minecraft:full",
+        "full_future": "completed_success",
+        "ticking_future": "pending",
+        "entity_ticking_future": "pending"
+      },
+      "updating_holder": {
+        "state": {
+          "present": true,
+          "ticket_level": 31,
+          "queue_level": 31,
+          "generation_references": 25,
+          "ticket_target_full_status": "ENTITY_TICKING",
+          "latest_completed_generation_status": "minecraft:full",
+          "persisted_status": "minecraft:full",
+          "full_future": "completed_success",
+          "ticking_future": "pending",
+          "entity_ticking_future": "pending"
+        },
+        "same_as_visible": true
+      }
+    }
+  ],
+  "capture_nanos": 1046106,
+  "capture_timing_scope": "Failure-only reads, excluding serialization and output; no admission or wait-start timestamp was added"
+}

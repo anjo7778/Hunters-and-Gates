@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "allocated_original_log_retrieval_unavailable",
+  "lane": "city",
+  "job_id": 145615715028,
+  "requested_at": "2026-12-05 09:18:48 UTC",
+  "consumed_ledger": {
+    "size_bytes": 12357,
+    "sha256": "d75b864870e62d0d7a76db88c207d47871fe19242414a0f0d612e5e911ebc299",
+    "git_blob": "d52b810f612e082823629450c7ea8107cd0b752f"
+  },
+  "classification": {
+    "kind": "unavailable_response",
+    "original_log_available": false,
+    "reason": "Complete string body unavailable."
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+      }
+    ],
+    "isError": true
+  },
+  "no_original_retry": true
+}

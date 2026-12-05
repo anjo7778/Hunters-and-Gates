@@ -1,0 +1,271 @@
+name: Hunter powers addon
+
+on:
+  push:
+    branches: [main, 'feature/**', 'release/huntersgates-v*']
+  pull_request:
+    paths:
+      - 'addon/**'
+      - 'powers/**'
+      - 'tools/family_content.py'
+      - 'tools/family_research.py'
+      - 'tools/fetch_addon_dependencies.py'
+      - 'tools/audit_phase6_native_resources.py'
+      - 'tools/verify_god_acquisition.py'
+      - 'tools/verify_npc_aegis_acquisition.py'
+      - 'tools/verify_city_smoke.py'
+      - 'tools/verify_city_terrain_audit.py'
+      - 'tools/summarize_city_generation_failures.py'
+      - 'tools/city_terrain_evidence.py'
+      - 'tools/city_physical_evidence.py'
+      - '.github/workflows/city-client.yml'
+      - '.github/workflows/modern-world.yml'
+      - 'tools/verify_modern_smoke.py'
+      - 'tools/verify_modern_journeys.py'
+      - 'tools/verify_modern_ferry.py'
+      - 'tools/compare_modern_generation_order.py'
+      - 'tools/collect_addon_results.py'
+      - 'tools/publish_power_release.py'
+      - 'tools/wukong_provider.py'
+      - 'tools/prepare_wukong_provider.py'
+      - 'tools/prepare_wukong_staff*.mjs'
+      - 'tools/migrate_wukong_staff_runtime.mjs'
+      - 'tools/verify_wukong_staff_client.py'
+      - 'wukong-port-compile/**'
+      - '.github/workflows/wukong-staff-port.yml'
+      - 'tools/packlib.py'
+      - 'tools/patch_automobility.py'
+      - 'tests/**'
+      - 'manifest.json'
+      - 'pack.lock.json'
+      - 'overrides/**'
+      - '.github/workflows/powers.yml'
+      - '.github/workflows/client.yml'
+      - 'tools/verify_client_smoke.py'
+      - 'tools/verify_interface_journeys.py'
+      - 'tools/verify_tournament_enrollment.py'
+      - 'tools/verify_asset_library.py'
+      - 'tools/convert_spirit_mesh.py'
+      - 'asset-library/**'
+      - 'visuals/generate_city_packs.py'
+      - 'visuals/generate_dungeon_pack.py'
+      - 'visuals/generate_slr_compat_pack.py'
+      - 'visuals/generate_forgeworks_pack.py'
+      - 'visuals/generate_combat_compat_packs.py'
+      - 'visuals/generate_hunter_society_pack.py'
+      - 'tools/inspect_sls_icons.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hunter-powers-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') }}
+
+jobs:
+  native-staff:
+    uses: ./.github/workflows/wukong-staff-port.yml
+
+  client-smoke:
+    uses: ./.github/workflows/client.yml
+
+  city-smoke:
+    uses: ./.github/workflows/city-client.yml
+
+  modern-smoke:
+    uses: ./.github/workflows/modern-world.yml
+
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      artifact-id: ${{ steps.addon-artifact.outputs.artifact-id }}
+      sha256: ${{ steps.release-bundle.outputs.sha256 }}
+      size: ${{ steps.release-bundle.outputs.size }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Validate exact release branch and addon version
+        if: startsWith(github.ref, 'refs/heads/release/')
+        run: python tools/publish_power_release.py validate-ref
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Enforce family contribution ownership
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'power/')
+        shell: python
+        run: |
+          import json, os, re, subprocess, sys
+          event = json.load(open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8'))
+          pull = event['pull_request']
+          lane = pull['head']['ref'].removeprefix('power/')
+          base, head = pull['base']['sha'], pull['head']['sha']
+          if not all(isinstance(sha, str) and re.fullmatch(r'[0-9a-f]{40}', sha) for sha in (base, head)):
+              raise ValueError('Pull request ownership requires exact event base/head commit SHAs')
+          subprocess.run([sys.executable, 'tools/family_content.py', 'owners',
+                          '--lane', lane, '--base', base, '--head', head], check=True)
+      - name: Assemble family PR outputs without requiring workers to commit aggregates
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'power/')
+        run: python tools/family_content.py generate --write
+      - name: Require deterministic family source and generated catalogues
+        run: python tools/family_content.py generate --check
+      - name: Validate pack definition
+        run: python -m unittest discover -s tests -v
+      - name: Verify NPC acquisition evidence negative controls
+        run: python -m unittest discover -s tests -p test_npc_aegis_evidence.py -v
+      - name: Prepare verified native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Audit exact native gate and Forgeworks resource contracts
+        run: python tools/audit_phase6_native_resources.py
+      - name: Verify asset permissions, source hashes and required notices
+        run: python tools/verify_asset_library.py
+      - name: Build addon and run unit tests
+        id: build
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :build
+      - name: Test native System integration in a disposable game world
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :runGameTestServer
+      - name: Earn the authentic God discovery in a separate always-fresh native world
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :runGodAcquisitionGameTest
+      - name: Require exactly one genuine God acquisition and original saved receipts
+        if: always()
+        run: python tools/verify_god_acquisition.py --source "${{ github.sha }}" --output test-results/powers/god-acquisition
+      - name: Acquire the NPC-first Aegis through its separate always-fresh native world
+        if: always() && steps.build.outcome == 'success'
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :runNpcAegisAcquisitionGameTest
+      - name: Require exactly one genuine NPC acquisition and original custody receipts
+        if: always()
+        run: python tools/verify_npc_aegis_acquisition.py --source "${{ github.sha }}" --output test-results/powers/npc-aegis-acquisition
+      - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
+        if: always()
+        shell: python {0}
+        env:
+          NPC_EVIDENCE_OUTPUT: test-results/powers/npc-aegis-acquisition
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'tools')
+          from compatibility import scrub
+
+          run = Path('addon/build/gametest-npc-aegis-acquisition')
+          output = Path(os.environ['NPC_EVIDENCE_OUTPUT'])
+          output.mkdir(parents=True, exist_ok=True)
+          files = {
+              'native.xml': 'gametest-results.xml',
+              'evidence.json': 'npc-aegis-acquisition-evidence.json',
+              'fresh-world.marker': 'fresh-world.marker',
+              'source-manifest.json': 'npc-aegis-acquisition-source.json',
+              'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
+              'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',
+              'native-data/npc-aegis-restored-escrow.nbt': 'npc-aegis-restored-escrow.nbt',
+              'native-data/npc-aegis-restored-ledger.dat': 'npc-aegis-restored-ledger.dat',
+              'native-data/huntersgates_unique_aegis.dat': 'world/data/huntersgates_unique_aegis.dat',
+          }
+          retained, unavailable = {}, {}
+          for name, relative in files.items():
+              path = run / relative
+              if not path.is_file() or path.is_symlink():
+                  unavailable[name] = 'missing_or_linked'
+                  continue
+              with path.open('rb') as stream:
+                  data = stream.read(8 * 1024 * 1024 + 1)
+              if len(data) > 8 * 1024 * 1024:
+                  unavailable[name] = 'exceeds_8_MiB_diagnostic_bound'
+                  continue
+              target = output / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          log = run / 'logs/latest.log'
+          log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}
+          if log.is_file() and not log.is_symlink():
+              size = log.stat().st_size
+              with log.open('rb') as stream:
+                  stream.seek(max(0, size - 2 * 1024 * 1024))
+                  tail = stream.read(2 * 1024 * 1024)
+              lines, omitted_overlong_lines = [], 0
+              for line in tail.decode('utf-8', errors='replace').splitlines(keepends=True):
+                  length = len(line.rstrip('\r\n'))
+                  if length > 1024:
+                      lines.append(f'[omitted diagnostic log line: {length} retained characters; limit 1024]\n')
+                      omitted_overlong_lines += 1
+                  else:
+                      lines.append(line)
+              clean = scrub(''.join(lines)).encode('utf-8')[-2 * 1024 * 1024:].decode('utf-8', errors='ignore')
+              (output / 'latest.scrubbed.log').write_text(clean, encoding='utf-8')
+              log_info = {'status': 'scrubbed_diagnostic', 'original_bytes': size,
+                          'retained_tail_bytes': len(tail), 'scrubbed_bytes': len(clean.encode('utf-8')),
+                          'omitted_overlong_lines': omitted_overlong_lines}
+          (output / 'diagnostics.json').write_text(json.dumps({
+              'schema': 1, 'status': 'diagnostic_only',
+              'source_commit': os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA'],
+              'original_receipts': retained, 'unavailable': unavailable, 'log': log_info,
+          }, indent=2) + '\n', encoding='utf-8')
+      - name: Verify player powers with optional Hunter Society absent
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer
+      - name: Collect scrubbed test evidence
+        if: always()
+        run: python tools/collect_addon_results.py
+      - name: Package verified first-party addon and checksums
+        id: release-bundle
+        run: python tools/publish_power_release.py package
+      - name: Upload addon
+        id: addon-artifact
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-${{ github.sha }}
+          path: addon/build/release/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-test-results-${{ github.sha }}
+          path: test-results/powers/
+          if-no-files-found: warn
+          retention-days: 7
+
+  publish-prerelease:
+    needs: [build-and-test, client-smoke, city-smoke, modern-smoke, native-staff]
+    if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Download this successful build's exact addon artifact
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          artifact-ids: ${{ needs.build-and-test.outputs.artifact-id }}
+          path: addon/build/release/
+      - name: Verify and publish a new first-party prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA256: ${{ needs.build-and-test.outputs.sha256 }}
+          EXPECTED_SIZE: ${{ needs.build-and-test.outputs.size }}
+        run: >-
+          python tools/publish_power_release.py publish
+          --expected-sha256 "$EXPECTED_SHA256"
+          --expected-size "$EXPECTED_SIZE"

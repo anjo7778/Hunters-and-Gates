@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "pr_progress18_full_body_readback",
+  "pr": 206,
+  "url": "https://github.com/anjo7778/Hunters-and-Gates/pull/206",
+  "updated_at": "2026-12-05T11:42:27Z",
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "title": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "body": {
+    "size_bytes": 21774,
+    "sha256": "eef9cb5941980bf48e30b1af8270fc15c03625f7cc7089a5ca2bb3f31bbfe1d6",
+    "git_blob": "22d47379dd940f7bc46588edc98ad99d578d5038"
+  },
+  "intent": {
+    "size_bytes": 1255,
+    "sha256": "45e9cd440be51eb073ca9f0cb67376af15701fa8d6086bd7d047884c6f5b4812",
+    "git_blob": "688b4f4f2bd5c310ee09213d9b2ddf88461218e0"
+  },
+  "full_body_exact": true,
+  "protected_source_changes_suffix_chars": 13217,
+  "protected_original_tail_chars": 6179,
+  "protected_both_exact": true,
+  "source_and_base_unchanged": true
+}

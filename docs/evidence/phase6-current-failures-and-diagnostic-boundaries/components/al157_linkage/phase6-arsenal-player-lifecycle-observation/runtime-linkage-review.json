@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "kind": "arsenal_frozen_source_runtime_linkage_review",
+  "status": "NO_SOURCE_LEVEL_BLOCKER_HOSTED_GATES_EXPLICIT",
+  "source_manifest": "b27860cf508fcf378c5795d5f4e398646552d747",
+  "source_map": "c0f66178c22bddc14a1d75014992711b0bb1e0ff",
+  "source_changed": false,
+  "primary_bundle": {
+    "size_bytes": 128941,
+    "sha256": "ab75273554bd4786790258cf726f6b3927f68096839d215c5d9edff62890d66e",
+    "git_blob": "8ca9b43ac0ce1e583bcd3ce8868ad80925c5112f"
+  },
+  "checker": {
+    "size_bytes": 9459,
+    "sha256": "8f4f158c3602ad7c8dab4104e560c20989fc45a04ddb3571dcc36e2aaaf07726",
+    "git_blob": "ca77c2105e4162a8398fb057af85fb4f50192966"
+  },
+  "proof": {
+    "size_bytes": 16126,
+    "sha256": "e70a51127dbe79712ac666304bdda4316efadaf050b0ddf88eb0b15c779faa3c",
+    "git_blob": "b14623abea5ca6c1b760e4aa99ab0f364bbee099"
+  },
+  "version_binding": {
+    "current_saved_job_log": "de02e2fbd7e0bbfdca616272f54341f0cce0b593",
+    "run": 47501304718,
+    "job": 145615714879,
+    "checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "scope": "Whole already-consumed saved Git log was rehashed. It records Mixin 0.8.7 from Fabric0.16.4+mixin.0.8.7 and MixinExtras0.5.5. This current-generation independent job is version corroboration, not proof of application in the forthcoming isolated diagnostic.",
+    "mixin_tag_commit": "5c563d94c8612b8cdaa876dc6c7b47d51cd59b97",
+    "mixinextras_tag_commit": "b78912113b5b037dfd27d4b651231fd6895243bb",
+    "installed_class_equivalence": false
+  },
+  "targets": [
+    {
+      "owner": "net.minecraft.server.level.ServerPlayer",
+      "descriptor": "die(Lnet/minecraft/world/damagesource/DamageSource;)V",
+      "declaration": "Declared public method in the exact release-linked ServerPlayer patch, not an inherited LivingEntity selector. TestHunters directly constructs ServerPlayer.",
+      "handler": "void(DamageSource, Operation<Void>)",
+      "forward": "original.call(source)",
+      "gate": "Full installed method/body is unavailable. Exact descriptor, nonabstract/static shape and source-compatible handler must compile and apply."
+    },
+    {
+      "owner": "net.minecraft.server.level.ServerPlayer",
+      "enclosing_descriptor": "die(Lnet/minecraft/world/damagesource/DamageSource;)V",
+      "invocation": "Lnet/neoforged/neoforge/common/CommonHooks;onLivingDeath(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;)Z",
+      "declaration": "Declared static public CommonHooks method; the patched ServerPlayer body calls it. Static-call handler has LivingEntity and DamageSource arguments without a CommonHooks receiver.",
+      "handler": "boolean(LivingEntity, DamageSource, Operation<Boolean>)",
+      "forward": "original.call(entity,source)",
+      "gate": "The installed transformed die body must retain exactly one matching callsite; invocation target is explicitly remap=false while the native enclosing selector retains default remapping."
+    },
+    {
+      "owner": "net.minecraft.world.entity.Entity",
+      "descriptor": "setRemoved(Lnet/minecraft/world/entity/Entity$RemovalReason;)V",
+      "declaration": "Declared public final method on Entity. The held ServerPlayer inherits it; targeting Entity rather than asking ServerPlayer for an inherited body is deliberate.",
+      "field": "private Entity.RemovalReason removalReason",
+      "handler": "void(Entity.RemovalReason, Operation<Void>)",
+      "forward": "original.call(reason)",
+      "gate": "Installed declaring owner, method descriptor and private shadow field must resolve under the runtime mappings. No @Mutable or field write is added."
+    },
+    {
+      "owner": "net.minecraft.gametest.framework.GameTestInfo",
+      "descriptor": "finish()V",
+      "declaration": "Declared private concrete method in the complete matched source.",
+      "handler": "void(CallbackInfo)",
+      "hook": "RETURN, noncancelable, require=1, allow=1",
+      "gate": "Installed method must resolve and have the required matching RETURN point. Its normal return is a cleanup boundary, not a test-success claim."
+    }
+  ],
+  "annotation_fields": {
+    "WrapMethod": {
+      "pinned_blob": "d5231961315150a6ddd6068cb99dea9263328dad",
+      "fields": [
+        "String[] method()",
+        "boolean remap() default true",
+        "int require() default -1",
+        "int expect() default 1",
+        "int allow() default -1",
+        "int order() default 1000"
+      ]
+    },
+    "WrapOperation": {
+      "pinned_blob": "41d2facade3de27cfda7ab314370cdd4f0805084",
+      "fields": [
+        "String[] method()",
+        "At[] at() default {}",
+        "boolean remap() default true",
+        "int require() default -1",
+        "int expect() default 1",
+        "int allow() default -1",
+        "int order() default 1000"
+      ]
+    },
+    "require_allow": "All frozen hooks use require=1/allow=1. Mixin validates successful injection counts, not runtime invocation counts or execution of the callsite. WrapMethod contributes a whole-method injection at its first instruction; it does not require a guessed method-return count.",
+    "order": "The order annotation fields are documented as respected on Mixin0.8.7+. The frozen source does not override their default."
+  },
+  "application_order": {
+    "expected_pipeline": "MixinExtras0.5.5 queues WrapOperation for LateInjectionApplicatorExtension.postApply. Its service registers that extension before WrapMethodApplicatorExtension; pinned Mixin traverses active extensions in order. WrapMethod then moves the current method instructions and try/catch blocks into the wrapped inner method. Therefore the already-injected event wrapper is expected to execute inside the original.call made while the death token is active.",
+    "body_binding": "The whole-method wrapper obtains the target arguments plus Operation, and each frozen original.call forwards those exact arguments once. The source-supported static operation wrapper uses its actual original instruction arguments and Boolean return.",
+    "limits": [
+      "Another mixin may cancel/return before the event call; no event observation on that execution is not a linkage defect or death proof.",
+      "Other wrappers may chain, return early, throw or change what their Operation does. Our one original.call cannot prove the untouched vanilla implementation was reached exactly once by every other participant.",
+      "A competing redirect/overwrite or changed transformed owner/descriptor can remove or alter the target. Required injection checks should fail instead of silently treating a missing static site as observed.",
+      "Later extensions or non-Mixin transformations are not modeled as globally immutable. The frozen token guards reject unmatched/nested contexts; a null observation remains unobserved.",
+      "Source-level ordering is not a substitute for successful application of the actually assembled classpath."
+    ]
+  },
+  "root_runtime_gates": [
+    "Compose both independent build/TOML additions, retain the exact source pins, and pass -ParsenalPlayerLifecycleObservation=true to the original GameTest task.",
+    "Compile the test-only helper and handlers against the selected dependency graph, then successfully apply the required declared method, callsite, shadow field and finish RETURN hooks.",
+    "Observe the actual enabled diagnostic and its bounded emitted record or explicit unavailable/error state. Metadata success or absence of a marker alone does not prove hook execution.",
+    "Keep original assertions, native actors, ticks, bounds and acceptance unchanged. A successful diagnostic is not a gameplay repair."
+  ],
+  "sidecar_metadata_correction": "5c899073a2b4bfe407ea8d8a3848a589f7e18eb1",
+  "corrected_handoff": "659ef93189100fbf6d77343ff9346a16423759cb",
+  "compiler_or_mixin_execution": false,
+  "original_requests": 0,
+  "ref_actions": 0
+}

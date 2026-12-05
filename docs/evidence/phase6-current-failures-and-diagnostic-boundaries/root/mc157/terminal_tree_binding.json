@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "root_retained_reader_terminal_immutable_commit_binding",
+  "observed_at": "2026-12-05 10:40:03 UTC",
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-combined157af-modern-failure-records-20261205",
+    "node_id": "REF_kwDOWB8r6NoASnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtY29tYmluZWQxNTdhZi1tb2Rlcm4tZmFpbHVyZS1yZWNvcmRzLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-combined157af-modern-failure-records-20261205",
+    "object": {
+      "sha": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4"
+    }
+  },
+  "commit": {
+    "sha": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+    "node_id": "C_kwDOWB8r6NoAKDI1MmU3NmI3YzA0YjI4NDJmY2YzYmIzZmM0NDA2YjZlMWQ2NGE3ZjQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T10:30:15Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T10:30:15Z"
+    },
+    "tree": {
+      "sha": "345cd54dc1b6d2b6da151543451f6affc5b37e26",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/345cd54dc1b6d2b6da151543451f6affc5b37e26"
+    },
+    "message": "Recover retained Modern failure snapshots without repeating the original request",
+    "parents": [
+      {
+        "sha": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/8ca363e3909e987d0d7e70c0f703fa570c597792",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/8ca363e3909e987d0d7e70c0f703fa570c597792"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "parent": {
+    "sha": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "node_id": "C_kwDOWB8r6NoAKDhjYTM2M2UzOTA5ZTk4N2QwZDdlNzBjMGY3MDNmYTU3MGM1OTc3OTI",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T09:47:56Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T09:47:56Z"
+    },
+    "tree": {
+      "sha": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/539a6baac5b2741e1cd797aff92e45b96bd4bb5d"
+    },
+    "message": "Inspect original Modern evidence for combined Phase 6 qualification",
+    "parents": [
+      {
+        "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "exact_helper_tree": "345cd54dc1b6d2b6da151543451f6affc5b37e26",
+  "exact_ordered_parents": [
+    "8ca363e3909e987d0d7e70c0f703fa570c597792"
+  ],
+  "complete_actual_tree_peer": {
+    "size_bytes": 4110,
+    "sha256": "58dc8694385363fc5cd78191cc0821cd24d159950286c7c3da9e4e36ec1aab4d",
+    "git_blob": "facb2d63b917ee6f261e262a38802e755c5eab58"
+  },
+  "complete_actual_tree_proof": {
+    "size_bytes": 9090,
+    "sha256": "38c0d506e30171459004ba2abaeb98b4969151cf8f6a9d545905b7afa20ed0f4",
+    "git_blob": "3bb18c91ccf2835545456f7718b7f0e6a9852f28"
+  },
+  "complete_plan": {
+    "size_bytes": 3291945,
+    "sha256": "e111b2d0c56577de1306d52862e6a993594f98a139ff72e741d64186def8b386",
+    "git_blob": "27501e5c763cdac92ddce74bd0483d5a453a071c"
+  },
+  "run": 47510368837,
+  "job": 145643995802,
+  "exact": true,
+  "native_acceptance": false
+}

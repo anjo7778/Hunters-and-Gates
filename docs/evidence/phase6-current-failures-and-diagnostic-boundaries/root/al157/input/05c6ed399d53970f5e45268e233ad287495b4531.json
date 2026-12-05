@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "kind": "arsenal_exact_body_lifecycle_source_indexed_derivation",
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "index_unit": "JavaScript UTF-16 code units; sequential edits apply to each intermediate full text",
+  "files": [
+    {
+      "role": "fixture",
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "base": {
+        "size_bytes": 7780,
+        "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+        "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5"
+      },
+      "candidate": {
+        "size_bytes": 8648,
+        "sha256": "6994269993d669969dd033e4ea7e0f7af591b60d50344bb0ac1149f851d481c0",
+        "git_blob": "9f83841722d02ace5e6eff2f61b0b6f55d64fef3"
+      },
+      "edits": [
+        {
+          "label": "bounded scope field",
+          "at": 1567,
+          "before": "        net.minecraft.world.phys.Vec3 origin;\n",
+          "after": "        net.minecraft.world.phys.Vec3 origin;\n        Object lifecycleObservation;\n"
+        },
+        {
+          "label": "observer-only bridges",
+          "at": 1650,
+          "before": "        Trial(GameTestHelper h){this.h=h;}\n",
+          "after": "        Trial(GameTestHelper h){this.h=h;}\n        void armObservation(){try{lifecycleObservation=ArsenalPlayerLifecycleObservation.arm(h,fixture.player);}catch(Throwable ignored){}}\n        void observe(String phase,String ability){try{ArsenalPlayerLifecycleObservation.boundary(lifecycleObservation,phase,ability,outcomes);}catch(Throwable ignored){}}\n        void closeObservation(){try{ArsenalPlayerLifecycleObservation.close(lifecycleObservation,\"original_trial_close\");}catch(Throwable ignored){}finally{lifecycleObservation=null;}}\n"
+        },
+        {
+          "label": "existing delayed callback phase",
+          "at": 2279,
+          "before": "try{action.run();}catch(RuntimeException|Error failure)",
+          "after": "try{observe(\"scheduled_callback\",null);action.run();}catch(RuntimeException|Error failure)"
+        },
+        {
+          "label": "arm after original fixture return",
+          "at": 2559,
+          "before": "fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);PowerProfiles.assignForTest",
+          "after": "fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);armObservation();PowerProfiles.assignForTest"
+        },
+        {
+          "label": "original tick pair phase only",
+          "at": 3067,
+          "before": "h.onEachTick(()->{if(!closed){fixture.player.tick();fixture.player.doTick();}});",
+          "after": "h.onEachTick(()->{if(!closed){observe(\"tick_entry\",null);fixture.player.tick();observe(\"tick_return_doTick_entry\",null);fixture.player.doTick();observe(\"doTick_return\",null);}});"
+        },
+        {
+          "label": "cast entry phase",
+          "at": 3827,
+          "before": "        void cast(String id){\n",
+          "after": "        void cast(String id){\n            observe(\"cast_entry\",id);\n"
+        },
+        {
+          "label": "next entry phase",
+          "at": 5514,
+          "before": "        void next(){\n",
+          "after": "        void next(){\n            observe(\"next_entry\",null);\n"
+        },
+        {
+          "label": "outcome entry phase",
+          "at": 6631,
+          "before": "        void verifyOutcome(){\n",
+          "after": "        void verifyOutcome(){\n            observe(\"outcome_entry\",null);\n"
+        },
+        {
+          "label": "transcend entry phase",
+          "at": 7216,
+          "before": "        void transcend(){\n",
+          "after": "        void transcend(){\n            observe(\"transcend_entry\",null);\n"
+        },
+        {
+          "label": "close before original cleanup",
+          "at": 8473,
+          "before": "void close(){if(closed)return;closed=true;if(witness",
+          "after": "void close(){if(closed)return;closed=true;closeObservation();if(witness"
+        }
+      ]
+    },
+    {
+      "role": "build",
+      "path": "addon/build.gradle",
+      "base": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "candidate": {
+        "size_bytes": 71418,
+        "sha256": "6272bf5798aef000d72f2c31649bbffa4ead7e697280344525aa6414d96a27d6",
+        "git_blob": "00f43adb0e418fc21370b70de1be23529d382140"
+      },
+      "edits": [
+        {
+          "label": "explicit default-off GameTest JVM property",
+          "at": 13500,
+          "before": "            systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')\n",
+          "after": "            systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')\n            systemProperty 'huntersgates.arsenalPlayerLifecycleObservation', providers.gradleProperty('arsenalPlayerLifecycleObservation').getOrElse('false')\n"
+        }
+      ]
+    },
+    {
+      "role": "toml",
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "base": {
+        "size_bytes": 1238,
+        "sha256": "9565b3080419db17eeefabee324ef0e36653462b471207637eaed35e9b018677",
+        "git_blob": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b"
+      },
+      "candidate": {
+        "size_bytes": 1331,
+        "sha256": "6b50b1dd0967b8b3f8647ceb243479f04753cc2c714a6e712a712da6717cbf2d",
+        "git_blob": "9ca89a2327418b6b302e056ed69753dd2e38a6a5"
+      },
+      "edits": [
+        {
+          "label": "separate test-only mixin config",
+          "at": 1167,
+          "before": "[[mixins]]\nconfig=\"huntersgates.game_test.async_readiness.mixins.json\"\n",
+          "after": "[[mixins]]\nconfig=\"huntersgates.game_test.async_readiness.mixins.json\"\n\n[[mixins]]\nconfig=\"huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json\"\n"
+        }
+      ]
+    },
+    {
+      "role": "helper",
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "base": null,
+      "candidate": {
+        "size_bytes": 29195,
+        "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+        "git_blob": "8a811b3a2f177fa701878133aeb32063139b599b"
+      },
+      "edits": [
+        {
+          "label": "new complete helper",
+          "at": 0,
+          "before": "",
+          "after": "package com.huntersandgates.families.spirit_arsenal.gametest;\n\nimport com.google.gson.GsonBuilder;\nimport com.mojang.logging.LogUtils;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\nimport net.minecraft.gametest.framework.GameTestHelper;\nimport net.minecraft.gametest.framework.GameTestInfo;\nimport net.minecraft.server.level.ServerLevel;\nimport net.minecraft.server.level.ServerPlayer;\nimport net.minecraft.world.damagesource.DamageSource;\nimport net.minecraft.world.entity.Entity;\n\n/** Exact-body passive history. No event, tick, damage, lookup, or cleanup is replayed. */\npublic final class ArsenalPlayerLifecycleObservation {\n    private static final boolean ENABLED=Boolean.getBoolean(\"huntersgates.arsenalPlayerLifecycleObservation\");\n    private static final int MAX_BYTES=32*1024, MAX_LINE=512, MAX_TEXT=128, MAX_CONTEXT=48;\n    private static final int MAX_CALLS=64, MAX_BOUNDARIES=80000, MAX_CAST_ENTRIES=128, MAX_FRAMES=16;\n    private static final Object LOCK=new Object();\n    private static final ThreadLocal<Call> DEATH=new ThreadLocal<>(), REMOVAL=new ThreadLocal<>();\n    /** Nested calls carry no actor/source references and cannot borrow the outer capture. */\n    private static final Object MASKED=new Object();\n    private static volatile Scope active;\n    private static long armErrors, overlappingArms;\n\n    private ArsenalPlayerLifecycleObservation() {}\n\n    private static final class Scope {\n        GameTestHelper helper;\n        GameTestInfo test;\n        ServerPlayer actor;\n        ServerLevel level;\n        Thread owner;\n        boolean closed, counterOverflow;\n        long sequence, errors, wrongThread, wrongWorld;\n        long boundaries, boundaryOmitted, castEntries, castEntriesOmitted;\n        long deathEntries, deathCaptured, deathOmitted, deathNormal, deathAbrupt, deathNested;\n        long removalEntries, removalCaptured, removalOmitted, removalNormal, removalAbrupt, removalNested;\n        long tickEntry, tickReturn, doTickEntry, doTickReturn;\n        int outcomes;\n        String phase=\"armed\", ability=\"none\";\n        Map<String,Object> identity, initial, firstUnwell, latestCast, terminal;\n        Map<String,Object> firstDeath, firstUncanceled, firstDeadReturn, firstAbruptDeath, latestDeath;\n        Map<String,Object> firstRemoval, latestRemoval;\n        List<String> deathStack=List.of(), removalStack=List.of();\n        boolean deathStackAttempted, deathStackAvailable, deathStackMore;\n        boolean removalStackAttempted, removalStackAvailable, removalStackMore;\n        int deathStackTruncated, removalStackTruncated;\n        Scope(GameTestHelper h,ServerPlayer p){\n            helper=h;test=h.testInfo;actor=p;level=h.getLevel();owner=Thread.currentThread();\n        }\n    }\n\n    private static final class Call {\n        Scope scope;\n        DamageSource source;\n        Map<String,Object> row;\n        Entity.RemovalReason prior;\n        List<String> stack;\n        boolean stackMore, stackAvailable, nestingOverflow;\n        int stackTruncated, nested;\n        Call(Scope s){scope=s;}\n    }\n\n    public static Object arm(GameTestHelper helper,ServerPlayer actor){\n        if(!ENABLED)return null;\n        Scope s=null;\n        try{\n            synchronized(LOCK){\n                if(active!=null){if(overlappingArms<Long.MAX_VALUE)overlappingArms++;return null;}\n                if(helper==null||actor==null||actor.level()!=helper.getLevel())return null;\n                s=new Scope(helper,actor);\n                var identity=new LinkedHashMap<String,Object>();\n                identity.put(\"uuid\",actor.getUUID().toString());identity.put(\"entity_id\",actor.getId());\n                identity.put(\"class\",text(actor.getClass().getName()));\n                identity.put(\"dimension\",text(s.level.dimension().location().toString()));\n                s.identity=identity;\n                active=s;\n                s.initial=snapshot(s);\n                if(unwell(s.initial))s.firstUnwell=s.initial;\n                return s;\n            }\n        }catch(Throwable unavailable){\n            synchronized(LOCK){\n                if(armErrors<Long.MAX_VALUE)armErrors++;\n                if(active==s)active=null;\n                if(s!=null)release(s);\n            }\n            return null;\n        }\n    }\n\n    /** Only the original fixture callback supplies phase/outcome context. */\n    public static void boundary(Object token,String phase,String ability,int outcomes){\n        if(!ENABLED||!(token instanceof Scope s))return;\n        try{\n            synchronized(LOCK){\n                if(!valid(s))return;\n                s.phase=context(phase);if(ability!=null)s.ability=context(ability);s.outcomes=outcomes;\n                s.boundaries=increment(s,s.boundaries);\n                if(\"tick_entry\".equals(phase))s.tickEntry=increment(s,s.tickEntry);\n                if(\"tick_return_doTick_entry\".equals(phase)){\n                    s.tickReturn=increment(s,s.tickReturn);s.doTickEntry=increment(s,s.doTickEntry);\n                }\n                if(\"doTick_return\".equals(phase))s.doTickReturn=increment(s,s.doTickReturn);\n                if(s.boundaries>MAX_BOUNDARIES){s.boundaryOmitted=increment(s,s.boundaryOmitted);return;}\n                if(s.firstUnwell==null&&(!s.actor.isAlive()||s.actor.isRemoved())){\n                    s.firstUnwell=snapshot(s);\n                }\n                if(\"cast_entry\".equals(phase)){\n                    s.castEntries=increment(s,s.castEntries);\n                    if(s.castEntries<=MAX_CAST_ENTRIES)s.latestCast=snapshot(s);\n                    else s.castEntriesOmitted=increment(s,s.castEntriesOmitted);\n                }\n            }\n        }catch(Throwable unavailable){error(s);}\n    }\n\n    public static Object beginDeath(ServerPlayer receiver,DamageSource source){\n        if(!ENABLED)return null;\n        Call call=null;\n        try{\n            Call outer=DEATH.get();\n            if(outer!=null){mask(outer,true);return MASKED;}\n            synchronized(LOCK){\n                Scope s=active;if(!matches(s,receiver))return null;\n                s.deathEntries=increment(s,s.deathEntries);\n                if(s.deathEntries>MAX_CALLS){s.deathOmitted=increment(s,s.deathOmitted);return null;}\n                call=new Call(s);call.source=source;DEATH.set(call);\n                s.deathCaptured=increment(s,s.deathCaptured);\n                var row=baseRow(s,\"server_player_die\",s.deathEntries);\n                row.put(\"before\",snapshot(s));row.put(\"source\",sourceFacts(s,source));\n                row.put(\"normal_return\",null);row.put(\"completion\",\"entered\");\n                row.put(\"after\",null);row.put(\"event_call_entries\",0L);\n                row.put(\"event_normal_returns\",0L);row.put(\"event_abrupt\",0L);\n                row.put(\"event_canceled_returns\",0L);row.put(\"event_uncanceled_returns\",0L);\n                row.put(\"first_event_canceled_return\",null);row.put(\"last_event_canceled_return\",null);\n                row.put(\"source_reference_bound\",true);\n                call.row=row;\n                if(s.firstDeath==null)s.firstDeath=row;\n                s.latestDeath=row;\n                if(!s.deathStackAttempted){\n                    s.deathStackAttempted=true;captureStack(call);\n                    s.deathStack=call.stack==null?List.of():call.stack;\n                    s.deathStackAvailable=call.stackAvailable;s.deathStackMore=call.stackMore;\n                    s.deathStackTruncated=call.stackTruncated;call.stack=null;\n                }\n                return call;\n            }\n        }catch(Throwable unavailable){\n            if(call!=null){error(call.scope);clear(call,DEATH);}\n            else error(active);\n            return null;\n        }\n    }\n\n    public static Object beginDeathEvent(net.minecraft.world.entity.LivingEntity receiver,DamageSource source){\n        if(!ENABLED)return null;\n        try{\n            Call call=DEATH.get();\n            if(call==null||call.nested!=0||call.nestingOverflow||call.source!=source)return null;\n            synchronized(LOCK){\n                Scope s=call.scope;\n                if(!matches(s,receiver)||call.row==null)return null;\n                plus(s,call.row,\"event_call_entries\");\n                return call;\n            }\n        }catch(Throwable unavailable){error(active);return null;}\n    }\n\n    public static void endDeathEvent(Object token,boolean returned,boolean canceled){\n        if(!(token instanceof Call call))return;\n        try{\n            synchronized(LOCK){\n                Scope s=call.scope;\n                if(DEATH.get()!=call||call.nested!=0||call.nestingOverflow||!valid(s)||call.row==null)return;\n                if(returned){\n                    plus(s,call.row,\"event_normal_returns\");\n                    plus(s,call.row,canceled?\"event_canceled_returns\":\"event_uncanceled_returns\");\n                    if(call.row.get(\"first_event_canceled_return\")==null)\n                        call.row.put(\"first_event_canceled_return\",canceled);\n                    call.row.put(\"last_event_canceled_return\",canceled);\n                    if(!canceled&&s.firstUncanceled==null)s.firstUncanceled=call.row;\n                }else plus(s,call.row,\"event_abrupt\");\n            }\n        }catch(Throwable unavailable){error(call.scope);}\n    }\n\n    public static void endDeath(Object token,boolean returned){\n        if(token==MASKED){unmask(DEATH);return;}\n        if(!(token instanceof Call call))return;\n        try{\n            synchronized(LOCK){\n                Scope s=call.scope;\n                if(DEATH.get()!=call||!valid(s)||call.row==null)return;\n                call.row.put(\"normal_return\",returned);\n                call.row.put(\"completion\",returned?\"normal_return\":\"abrupt\");\n                if(returned)s.deathNormal=increment(s,s.deathNormal);\n                else{\n                    s.deathAbrupt=increment(s,s.deathAbrupt);\n                    if(s.firstAbruptDeath==null)s.firstAbruptDeath=call.row;\n                }\n                Map<String,Object> after=snapshot(s);call.row.put(\"after\",after);\n                if(returned&&unwell(after)&&s.firstDeadReturn==null)s.firstDeadReturn=call.row;\n            }\n        }catch(Throwable unavailable){error(call.scope);}\n        finally{clear(call,DEATH);}\n    }\n\n    public static Object beginRemoval(Entity receiver,Entity.RemovalReason supplied,Entity.RemovalReason prior){\n        if(!ENABLED)return null;\n        Call call=null;\n        try{\n            Call outer=REMOVAL.get();\n            if(outer!=null){mask(outer,false);return MASKED;}\n            synchronized(LOCK){\n                Scope s=active;if(!matches(s,receiver))return null;\n                s.removalEntries=increment(s,s.removalEntries);\n                if(s.removalEntries>MAX_CALLS){s.removalOmitted=increment(s,s.removalOmitted);return null;}\n                call=new Call(s);call.prior=prior;REMOVAL.set(call);\n                s.removalCaptured=increment(s,s.removalCaptured);\n                var row=baseRow(s,\"entity_set_removed\",s.removalEntries);\n                row.put(\"supplied_reason\",reason(supplied));row.put(\"prior_stored_reason\",reason(prior));\n                row.put(\"actual_stored_reason\",null);row.put(\"null_to_nonnull\",null);\n                row.put(\"normal_return\",null);row.put(\"completion\",\"entered\");\n                row.put(\"before\",snapshot(s));row.put(\"after\",null);\n                Call death=DEATH.get();\n                row.put(\"within_death_sequence\",death!=null&&death.scope==s&&death.nested==0\n                        &&!death.nestingOverflow&&death.row!=null?death.row.get(\"sequence\"):null);\n                call.row=row;s.latestRemoval=row;\n                if(prior==null&&s.firstRemoval==null&&!s.removalStackAttempted)captureStack(call);\n                return call;\n            }\n        }catch(Throwable unavailable){\n            if(call!=null){error(call.scope);clear(call,REMOVAL);}\n            else error(active);\n            return null;\n        }\n    }\n\n    public static void endRemoval(Object token,Entity.RemovalReason actual,boolean returned){\n        if(token==MASKED){unmask(REMOVAL);return;}\n        if(!(token instanceof Call call))return;\n        try{\n            synchronized(LOCK){\n                Scope s=call.scope;\n                if(REMOVAL.get()!=call||!valid(s)||call.row==null)return;\n                call.row.put(\"actual_stored_reason\",reason(actual));\n                boolean transition=call.prior==null&&actual!=null;\n                call.row.put(\"null_to_nonnull\",transition);call.row.put(\"normal_return\",returned);\n                call.row.put(\"completion\",returned?\"normal_return\":\"abrupt\");\n                if(returned)s.removalNormal=increment(s,s.removalNormal);\n                else s.removalAbrupt=increment(s,s.removalAbrupt);\n                if(transition&&s.firstRemoval==null){\n                    s.firstRemoval=call.row;s.removalStackAttempted=true;\n                    s.removalStack=call.stack==null?List.of():call.stack;\n                    s.removalStackAvailable=call.stackAvailable;s.removalStackMore=call.stackMore;\n                    s.removalStackTruncated=call.stackTruncated;\n                }\n                call.row.put(\"after\",snapshot(s));\n            }\n        }catch(Throwable unavailable){error(call.scope);}\n        finally{clear(call,REMOVAL);}\n    }\n\n    public static void close(Object token,String reason){\n        if(!(token instanceof Scope s))return;\n        finish(s,reason);\n    }\n\n    /** Exact original test identity; no new test listener, callback, tick or cleanup action. */\n    public static void testFinished(GameTestInfo test){\n        if(!ENABLED)return;\n        Scope s=active;\n        if(s!=null&&s.test==test)finish(s,\"original_test_finish\");\n    }\n\n    private static void finish(Scope s,String why){\n        Map<String,Object> output=null;\n        try{\n            synchronized(LOCK){\n                if(active!=s||s.closed)return;\n                if(s.owner!=Thread.currentThread()){s.wrongThread=increment(s,s.wrongThread);return;}\n                s.closed=true;active=null;\n                try{s.terminal=snapshot(s);}catch(Throwable unavailable){s.errors=increment(s,s.errors);}\n                markActive(DEATH.get(),s);markActive(REMOVAL.get(),s);\n                output=report(s,context(why));\n            }\n            if(output!=null)emit(output);\n        }catch(Throwable unavailable){\n            try{LogUtils.getLogger().warn(\"HG_ARSENAL_PLAYER_LIFECYCLE_UNAVAILABLE {}\",text(unavailable.getClass().getName()));}\n            catch(Throwable ignored){}\n        }finally{\n            synchronized(LOCK){\n                if(s.closed){\n                    Call death=DEATH.get();if(death!=null&&death.scope==s)clear(death,DEATH);\n                    Call removal=REMOVAL.get();if(removal!=null&&removal.scope==s)clear(removal,REMOVAL);\n                    release(s);\n                }\n            }\n        }\n    }\n\n    private static void markActive(Call call,Scope s){\n        if(call!=null&&call.scope==s&&call.row!=null&&\"entered\".equals(call.row.get(\"completion\")))\n            call.row.put(\"completion\",\"active_at_scope_close\");\n    }\n\n    private static Map<String,Object> report(Scope s,String why){\n        var row=new LinkedHashMap<String,Object>();\n        row.put(\"schema\",1);row.put(\"kind\",\"arsenal_player_lifecycle_observation_v1\");\n        row.put(\"source_commit\",text(System.getenv(\"GITHUB_SHA\")));row.put(\"enabled\",true);\n        row.put(\"close_reason\",why);row.put(\"original_body\",s.identity);\n        row.put(\"original_test_timeout_ticks\",25000);row.put(\"original_outcome_delay_ticks\",110);\n        row.put(\"original_quiet_delay_ticks\",590);row.put(\"setup_ticks_before_arm\",61);\n        row.put(\"pre_arm_history\",\"unobserved; an initially dead or removed body has no earlier cause recorded\");\n        row.put(\"state_scope\",\"Separate direct body reads at an observation point; not an atomic snapshot or a native death verdict\");\n        row.put(\"event_scope\",\"Actual original CommonHooks return: true means event canceled, false permits continuation; neither alone proves death\");\n        row.put(\"removal_scope\",\"Original supplied/prior/actual field reasons; a lifecycle reason is not a damage mechanism\");\n        row.put(\"cleanup_scope\",\"Capture closes before original Trial cleanup or at original test finish; observer never invokes fixture cleanup\");\n        row.put(\"initial\",s.initial);row.put(\"first_callback_observed_unwell\",s.firstUnwell);\n        row.put(\"latest_captured_cast_entry\",s.latestCast);row.put(\"terminal_before_cleanup\",s.terminal);\n        var counts=new LinkedHashMap<String,Object>();\n        counts.put(\"boundaries\",s.boundaries);counts.put(\"boundary_omitted\",s.boundaryOmitted);\n        counts.put(\"cast_entries\",s.castEntries);counts.put(\"cast_entries_omitted\",s.castEntriesOmitted);\n        counts.put(\"fixture_tick_entry_boundaries\",s.tickEntry);counts.put(\"fixture_tick_return_boundaries\",s.tickReturn);\n        counts.put(\"fixture_doTick_entry_boundaries\",s.doTickEntry);counts.put(\"fixture_doTick_return_boundaries\",s.doTickReturn);\n        counts.put(\"death_entries\",s.deathEntries);counts.put(\"death_capture_attempts\",s.deathCaptured);\n        counts.put(\"death_capture_omitted\",s.deathOmitted);counts.put(\"death_normal_captured\",s.deathNormal);\n        counts.put(\"death_abrupt_captured\",s.deathAbrupt);counts.put(\"nested_death_masked\",s.deathNested);\n        counts.put(\"removal_entries\",s.removalEntries);counts.put(\"removal_capture_attempts\",s.removalCaptured);\n        counts.put(\"removal_capture_omitted\",s.removalOmitted);counts.put(\"removal_normal_captured\",s.removalNormal);\n        counts.put(\"removal_abrupt_captured\",s.removalAbrupt);counts.put(\"nested_removal_masked\",s.removalNested);\n        counts.put(\"death_completion_unobserved\",Math.max(0,s.deathCaptured-s.deathNormal-s.deathAbrupt));\n        counts.put(\"removal_completion_unobserved\",Math.max(0,s.removalCaptured-s.removalNormal-s.removalAbrupt));\n        counts.put(\"wrong_thread\",s.wrongThread);counts.put(\"wrong_world\",s.wrongWorld);\n        counts.put(\"observer_errors\",s.errors);counts.put(\"counter_overflow\",s.counterOverflow);\n        counts.put(\"process_arm_errors\",armErrors);counts.put(\"process_overlapping_arms\",overlappingArms);\n        row.put(\"counts\",counts);\n        var deaths=new ArrayList<Map<String,Object>>();\n        addUnique(deaths,s.firstDeath);addUnique(deaths,s.firstUncanceled);addUnique(deaths,s.firstDeadReturn);\n        addUnique(deaths,s.firstAbruptDeath);addUnique(deaths,s.latestDeath);\n        var removals=new ArrayList<Map<String,Object>>();addUnique(removals,s.firstRemoval);addUnique(removals,s.latestRemoval);\n        row.put(\"death_records\",deaths);row.put(\"removal_records\",removals);\n        row.put(\"death_retained\",deaths.size());row.put(\"death_details_not_retained\",Math.max(0,s.deathCaptured-deaths.size()));\n        row.put(\"removal_retained\",removals.size());row.put(\"removal_details_not_retained\",Math.max(0,s.removalCaptured-removals.size()));\n        row.put(\"first_death_sequence\",sequence(s.firstDeath));row.put(\"first_uncanceled_event_sequence\",sequence(s.firstUncanceled));\n        row.put(\"first_unwell_normal_return_sequence\",sequence(s.firstDeadReturn));\n        row.put(\"first_abrupt_death_sequence\",sequence(s.firstAbruptDeath));\n        row.put(\"first_actual_removal_sequence\",sequence(s.firstRemoval));\n        row.put(\"first_death_stack\",s.deathStack);row.put(\"death_stack_attempted\",s.deathStackAttempted);\n        row.put(\"death_stack_available\",s.deathStackAvailable);row.put(\"death_stack_more\",s.deathStackMore);\n        row.put(\"death_stack_truncated_frames\",s.deathStackTruncated);\n        row.put(\"first_actual_removal_stack\",s.removalStack);row.put(\"removal_stack_attempted\",s.removalStackAttempted);\n        row.put(\"removal_stack_available\",s.removalStackAvailable);row.put(\"removal_stack_more\",s.removalStackMore);\n        row.put(\"removal_stack_truncated_frames\",s.removalStackTruncated);\n        row.put(\"limits\",Map.of(\"utf8_bytes\",MAX_BYTES,\"line_chars\",MAX_LINE,\"call_capture_per_kind\",MAX_CALLS,\n                \"boundary_reads\",MAX_BOUNDARIES,\"cast_entries\",MAX_CAST_ENTRIES,\"stack_frames\",MAX_FRAMES,\"text_chars\",MAX_TEXT,\"context_chars\",MAX_CONTEXT));\n        row.put(\"capture_scope\",\"Latest means latest captured within each fixed call/read cap; normal/abrupt counts cover completed observations only\");\n        row.put(\"not_observed_scope\",\"Null/empty records are not proof of absence when pre-arm, masked, incomplete, omitted or unavailable\");\n        return row;\n    }\n\n    private static Map<String,Object> baseRow(Scope s,String kind,long ordinal){\n        var row=new LinkedHashMap<String,Object>();s.sequence=increment(s,s.sequence);\n        row.put(\"sequence\",s.sequence);row.put(\"kind\",kind);row.put(\"kind_entry\",ordinal);\n        row.put(\"phase\",s.phase);row.put(\"last_cast_context\",s.ability);row.put(\"completed_outcomes\",s.outcomes);\n        return row;\n    }\n\n    private static Map<String,Object> snapshot(Scope s){\n        var row=new LinkedHashMap<String,Object>();\n        row.put(\"phase\",s.phase);row.put(\"last_cast_context\",s.ability);row.put(\"completed_outcomes\",s.outcomes);\n        row.put(\"game_test_tick\",s.helper.getTick());row.put(\"game_time\",s.level.getGameTime());\n        row.put(\"server_tick\",s.level.getServer().getTickCount());row.put(\"nano\",Long.toString(System.nanoTime()));\n        ServerPlayer p=s.actor;row.put(\"body_tick\",p.tickCount);row.put(\"health\",number(p.getHealth()));\n        row.put(\"alive\",p.isAlive());row.put(\"removed\",p.isRemoved());row.put(\"removal_reason\",reason(p.getRemovalReason()));\n        row.put(\"same_level_reference\",p.level()==s.level);\n        var point=p.position();row.put(\"position\",List.of(number(point.x),number(point.y),number(point.z)));\n        return row;\n    }\n\n    private static Map<String,Object> sourceFacts(Scope s,DamageSource source){\n        if(source==null)return null;\n        var row=new LinkedHashMap<String,Object>();\n        row.put(\"class\",text(source.getClass().getName()));row.put(\"message_id\",text(source.getMsgId()));\n        row.put(\"direct\",causeEntity(s,source.getDirectEntity()));row.put(\"causing\",causeEntity(s,source.getEntity()));\n        return row;\n    }\n    private static Map<String,Object> causeEntity(Scope s,Entity entity){\n        if(entity==null)return null;\n        var row=new LinkedHashMap<String,Object>();\n        row.put(\"same_original_body\",entity==s.actor);row.put(\"class\",text(entity.getClass().getName()));\n        row.put(\"uuid\",entity.getUUID().toString());row.put(\"entity_id\",entity.getId());\n        return row;\n    }\n    private static boolean unwell(Map<String,Object> row){\n        return row!=null&&(Boolean.FALSE.equals(row.get(\"alive\"))||Boolean.TRUE.equals(row.get(\"removed\")));\n    }\n    private static Object sequence(Map<String,Object> row){return row==null?null:row.get(\"sequence\");}\n    private static void addUnique(List<Map<String,Object>> rows,Map<String,Object> row){\n        if(row==null)return;for(var previous:rows)if(previous==row)return;rows.add(row);\n    }\n    private static boolean valid(Scope s){\n        if(s==null||s.closed||active!=s)return false;\n        if(s.owner!=Thread.currentThread()){s.wrongThread=increment(s,s.wrongThread);return false;}\n        if(s.actor==null||s.actor.level()!=s.level){s.wrongWorld=increment(s,s.wrongWorld);return false;}\n        return true;\n    }\n    private static boolean matches(Scope s,Entity entity){return s!=null&&s.actor==entity&&valid(s);}\n    private static long increment(Scope s,long value){\n        if(value==Long.MAX_VALUE){s.counterOverflow=true;return value;}return value+1;\n    }\n    private static void plus(Scope s,Map<String,Object> row,String key){\n        row.put(key,increment(s,((Number)row.get(key)).longValue()));\n    }\n    private static void error(Scope s){\n        try{synchronized(LOCK){if(s!=null&&!s.closed)s.errors=increment(s,s.errors);}}\n        catch(Throwable ignored){}\n    }\n    private static void mask(Call call,boolean death){\n        try{synchronized(LOCK){\n            if(call.nested==Integer.MAX_VALUE)call.nestingOverflow=true;else call.nested++;\n            Scope s=call.scope;if(s!=null&&!s.closed){\n                if(death)s.deathNested=increment(s,s.deathNested);else s.removalNested=increment(s,s.removalNested);\n            }\n        }}catch(Throwable ignored){}\n    }\n    private static void unmask(ThreadLocal<Call> local){\n        try{Call call=local.get();if(call!=null&&!call.nestingOverflow&&call.nested>0)call.nested--;}\n        catch(Throwable ignored){}\n    }\n    private static void clear(Call call,ThreadLocal<Call> local){\n        try{if(local.get()==call)local.remove();}catch(Throwable ignored){}\n        try{call.scope=null;call.source=null;call.row=null;call.prior=null;call.stack=null;}catch(Throwable ignored){}\n    }\n    private static void release(Scope s){\n        s.helper=null;s.test=null;s.actor=null;s.level=null;s.owner=null;\n        s.identity=null;s.initial=null;s.firstUnwell=null;s.latestCast=null;s.terminal=null;\n        s.firstDeath=null;s.firstUncanceled=null;s.firstDeadReturn=null;s.firstAbruptDeath=null;s.latestDeath=null;\n        s.firstRemoval=null;s.latestRemoval=null;s.deathStack=List.of();s.removalStack=List.of();\n    }\n    private static void captureStack(Call call){\n        try{\n            var frames=StackWalker.getInstance().walk(stream->stream.skip(1).limit(MAX_FRAMES+1)\n                    .map(frame->frame.getClassName()+\".\"+frame.getMethodName()+\":\"+frame.getLineNumber()).toList());\n            call.stackMore=frames.size()>MAX_FRAMES;var kept=new ArrayList<String>();\n            for(int i=0;i<Math.min(MAX_FRAMES,frames.size());i++){\n                String frame=frames.get(i);if(frame.length()>MAX_TEXT)call.stackTruncated++;kept.add(text(frame));\n            }\n            call.stack=List.copyOf(kept);call.stackAvailable=true;\n        }catch(Throwable unavailable){error(call.scope);call.stack=List.of();}\n    }\n    private static String context(String value){String s=String.valueOf(value);return s.length()<=MAX_CONTEXT?s:s.substring(0,MAX_CONTEXT);}\n    private static String reason(Entity.RemovalReason reason){return reason==null?null:reason.name();}\n    private static Object number(double n){return Double.isFinite(n)?n:Double.toString(n);}\n    private static String text(Object value){String s=String.valueOf(value);return s.length()<=MAX_TEXT?s:s.substring(0,MAX_TEXT);}\n\n    private static void emit(Map<String,Object> row){\n        try{\n            String json=new GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(row)+\"\\n\";\n            byte[] bytes=json.getBytes(StandardCharsets.UTF_8);boolean tooLong=false;\n            for(String line:json.split(\"\\n\",-1))if(line.length()>MAX_LINE){tooLong=true;break;}\n            if(bytes.length>MAX_BYTES||tooLong){\n                var fallback=new LinkedHashMap<String,Object>();\n                fallback.put(\"schema\",1);fallback.put(\"kind\",\"arsenal_player_lifecycle_observation_v1\");\n                fallback.put(\"status\",\"unavailable_serialization_bound\");fallback.put(\"actual_utf8_bytes\",bytes.length);\n                fallback.put(\"max_utf8_bytes\",MAX_BYTES);fallback.put(\"line_bound_exceeded\",tooLong);\n                fallback.put(\"scope\",\"Complete lifecycle history unavailable; no death/removal absence or acceptance claim\");\n                json=new GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(fallback)+\"\\n\";\n                bytes=json.getBytes(StandardCharsets.UTF_8);\n            }\n            if(bytes.length>MAX_BYTES)return;\n            for(String line:json.split(\"\\n\",-1))if(line.length()>MAX_LINE)return;\n            try{\n                Path cwd=Path.of(\"\").toAbsolutePath().normalize();\n                String profile=switch(cwd.getFileName().toString()){\n                    case \"gametest-world\"->\"full\";case \"gametest-without-society\"->\"without-society\";default->null;};\n                if(profile!=null){\n                    Path output=cwd.getParent().resolve(\"modern-native-evidence\");Files.createDirectories(output);\n                    Files.write(output.resolve(profile+\"-arsenal-player-lifecycle-observation.json\"),bytes);\n                }else LogUtils.getLogger().warn(\"HG_ARSENAL_PLAYER_LIFECYCLE_FILE_UNAVAILABLE unexpected_working_directory\");\n            }catch(Throwable unavailable){\n                try{LogUtils.getLogger().warn(\"HG_ARSENAL_PLAYER_LIFECYCLE_FILE_UNAVAILABLE {}\",text(unavailable.getClass().getName()));}catch(Throwable ignored){}\n            }\n            LogUtils.getLogger().info(\"HG_ARSENAL_PLAYER_LIFECYCLE_BEGIN\");\n            for(String line:json.split(\"\\n\"))LogUtils.getLogger().info(\"{}\",line);\n            LogUtils.getLogger().info(\"HG_ARSENAL_PLAYER_LIFECYCLE_END\");\n        }catch(Throwable unavailable){\n            try{LogUtils.getLogger().warn(\"HG_ARSENAL_PLAYER_LIFECYCLE_UNAVAILABLE {}\",text(unavailable.getClass().getName()));}catch(Throwable ignored){}\n        }\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "role": "death_mixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerDeathObservationMixin.java",
+      "base": null,
+      "candidate": {
+        "size_bytes": 2143,
+        "sha256": "3568ffe7cc38fb39b49a9d347a771b7e57c94d53d39f85c6c3940eee5d63e804",
+        "git_blob": "9070aaf11e51d753cb792fbafc0034da1c578477"
+      },
+      "edits": [
+        {
+          "label": "new complete death_mixin",
+          "at": 0,
+          "before": "",
+          "after": "package com.huntersandgates.test.mixin;\n\nimport com.huntersandgates.families.spirit_arsenal.gametest.ArsenalPlayerLifecycleObservation;\nimport com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;\nimport com.llamalad7.mixinextras.injector.wrapoperation.Operation;\nimport com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;\nimport net.minecraft.server.level.ServerPlayer;\nimport net.minecraft.world.damagesource.DamageSource;\nimport net.minecraft.world.entity.LivingEntity;\nimport org.spongepowered.asm.mixin.Mixin;\nimport org.spongepowered.asm.mixin.injection.At;\n\n/** Original method and event-dispatch call are forwarded once, including exceptional completion. */\n@Mixin(ServerPlayer.class)\npublic abstract class ArsenalPlayerDeathObservationMixin {\n    @WrapMethod(method=\"die(Lnet/minecraft/world/damagesource/DamageSource;)V\",require=1,allow=1)\n    private void huntersgates$arsenalDeath(DamageSource source,Operation<Void> original){\n        Object token=null;\n        try{token=ArsenalPlayerLifecycleObservation.beginDeath((ServerPlayer)(Object)this,source);}catch(Throwable ignored){}\n        boolean returned=false;\n        try{original.call(source);returned=true;}\n        finally{try{ArsenalPlayerLifecycleObservation.endDeath(token,returned);}catch(Throwable ignored){}}\n    }\n\n    @WrapOperation(method=\"die(Lnet/minecraft/world/damagesource/DamageSource;)V\",\n            at=@At(value=\"INVOKE\",target=\"Lnet/neoforged/neoforge/common/CommonHooks;onLivingDeath(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;)Z\",remap=false),\n            require=1,allow=1)\n    private boolean huntersgates$arsenalDeathEvent(LivingEntity entity,DamageSource source,Operation<Boolean> original){\n        Object token=null;\n        try{token=ArsenalPlayerLifecycleObservation.beginDeathEvent(entity,source);}catch(Throwable ignored){}\n        boolean returned=false,canceled=false;\n        try{canceled=original.call(entity,source);returned=true;return canceled;}\n        finally{try{ArsenalPlayerLifecycleObservation.endDeathEvent(token,returned,canceled);}catch(Throwable ignored){}}\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "role": "removal_mixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerRemovalObservationMixin.java",
+      "base": null,
+      "candidate": {
+        "size_bytes": 1234,
+        "sha256": "97cc41d602481275db1918a35967aad10feb5a1ca1c6ff2a893935b4beff3f26",
+        "git_blob": "154df4da275d26715847bea7499edda0a6b76301"
+      },
+      "edits": [
+        {
+          "label": "new complete removal_mixin",
+          "at": 0,
+          "before": "",
+          "after": "package com.huntersandgates.test.mixin;\n\nimport com.huntersandgates.families.spirit_arsenal.gametest.ArsenalPlayerLifecycleObservation;\nimport com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;\nimport com.llamalad7.mixinextras.injector.wrapoperation.Operation;\nimport net.minecraft.world.entity.Entity;\nimport org.spongepowered.asm.mixin.Mixin;\nimport org.spongepowered.asm.mixin.Shadow;\n\n/** Records the original supplied reason and actual field outcome without replaying its native guard. */\n@Mixin(Entity.class)\npublic abstract class ArsenalPlayerRemovalObservationMixin {\n    @Shadow private Entity.RemovalReason removalReason;\n\n    @WrapMethod(method=\"setRemoved(Lnet/minecraft/world/entity/Entity$RemovalReason;)V\",require=1,allow=1)\n    private void huntersgates$arsenalRemoval(Entity.RemovalReason reason,Operation<Void> original){\n        Object token=null;\n        try{token=ArsenalPlayerLifecycleObservation.beginRemoval((Entity)(Object)this,reason,this.removalReason);}catch(Throwable ignored){}\n        boolean returned=false;\n        try{original.call(reason);returned=true;}\n        finally{try{ArsenalPlayerLifecycleObservation.endRemoval(token,this.removalReason,returned);}catch(Throwable ignored){}}\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "role": "finish_mixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerTestFinishObservationMixin.java",
+      "base": null,
+      "candidate": {
+        "size_bytes": 861,
+        "sha256": "b6fa78f6f24c806bbd0f5c6642af169db02530f44135bfb377d1f158d0f8f1d5",
+        "git_blob": "cf3762b43a9d1386c79b8eda0f67ad32d455667e"
+      },
+      "edits": [
+        {
+          "label": "new complete finish_mixin",
+          "at": 0,
+          "before": "",
+          "after": "package com.huntersandgates.test.mixin;\n\nimport com.huntersandgates.families.spirit_arsenal.gametest.ArsenalPlayerLifecycleObservation;\nimport net.minecraft.gametest.framework.GameTestInfo;\nimport org.spongepowered.asm.mixin.Mixin;\nimport org.spongepowered.asm.mixin.injection.At;\nimport org.spongepowered.asm.mixin.injection.Inject;\nimport org.spongepowered.asm.mixin.injection.callback.CallbackInfo;\n\n/** Exact held-test fallback releases only observer state after the original finish method returns. */\n@Mixin(GameTestInfo.class)\npublic abstract class ArsenalPlayerTestFinishObservationMixin {\n    @Inject(method=\"finish()V\",at=@At(\"RETURN\"),require=1,allow=1)\n    private void huntersgates$arsenalTestFinished(CallbackInfo callback){\n        try{ArsenalPlayerLifecycleObservation.testFinished((GameTestInfo)(Object)this);}catch(Throwable ignored){}\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "role": "plugin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerLifecycleObservationPlugin.java",
+      "base": null,
+      "candidate": {
+        "size_bytes": 977,
+        "sha256": "ea24b2b139e0f31839f8ee60c25abff7ec07346c8efcd432dcda2bbea00fd6f4",
+        "git_blob": "f9b2337617c4b4e28a1575b95bc1cc1331fbb6b1"
+      },
+      "edits": [
+        {
+          "label": "new complete plugin",
+          "at": 0,
+          "before": "",
+          "after": "package com.huntersandgates.test.mixin;\n\nimport java.util.List;\nimport java.util.Set;\nimport org.objectweb.asm.tree.ClassNode;\nimport org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;\nimport org.spongepowered.asm.mixin.extensibility.IMixinInfo;\n\n/** Only the isolated Arsenal lifecycle diagnostic opts into these game-test hooks. */\npublic final class ArsenalPlayerLifecycleObservationPlugin implements IMixinConfigPlugin {\n    public void onLoad(String name){}\n    public boolean shouldApplyMixin(String target,String mixin){\n        return Boolean.getBoolean(\"huntersgates.arsenalPlayerLifecycleObservation\");\n    }\n    public String getRefMapperConfig(){return null;}\n    public void acceptTargets(Set<String> mine,Set<String> others){}\n    public List<String> getMixins(){return null;}\n    public void preApply(String target,ClassNode node,String mixin,IMixinInfo info){}\n    public void postApply(String target,ClassNode node,String mixin,IMixinInfo info){}\n}\n"
+        }
+      ]
+    },
+    {
+      "role": "config",
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json",
+      "base": null,
+      "candidate": {
+        "size_bytes": 411,
+        "sha256": "ce0496101a1c5fc36e54d0381784f4dd8b0d005cee3a2a6ca724818ae0c8376c",
+        "git_blob": "8385c143e875fbee3b187bf94caed346e097e525"
+      },
+      "edits": [
+        {
+          "label": "new complete config",
+          "at": 0,
+          "before": "",
+          "after": "{\n  \"required\": true,\n  \"minVersion\": \"0.8\",\n  \"package\": \"com.huntersandgates.test.mixin\",\n  \"plugin\": \"com.huntersandgates.test.mixin.ArsenalPlayerLifecycleObservationPlugin\",\n  \"compatibilityLevel\": \"JAVA_21\",\n  \"mixins\": [\n    \"ArsenalPlayerDeathObservationMixin\",\n    \"ArsenalPlayerRemovalObservationMixin\",\n    \"ArsenalPlayerTestFinishObservationMixin\"\n  ],\n  \"injectors\": {\n    \"defaultRequire\": 1\n  }\n}\n"
+        }
+      ]
+    }
+  ],
+  "scope": "Three existing files and six new test-only files. Build and TOML are standalone additions against the shared unchanged baseline for root composition, not replacement of Native's independently authored promotion additions.",
+  "native_execution": false
+}

@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "kind": "core_original_guard_operand_diagnostic_final_evidence_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 19016,
+      "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+      "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/collect_addon_results.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 12165,
+      "sha256": "4d6dda322ca9c45c29855f4a37317a4e74ce13bcbe1f3510a90541c9e1b64fcc",
+      "git_blob": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/isolated-absence-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2423,
+      "sha256": "f429ca16545f173ffdc2c9d135d4c714fad2282a9ab8f2d614bdcac760b11303",
+      "git_blob": "99f5b1bd49d29edf01b44b8e787c4566a9f4713e"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1447,
+      "sha256": "cc0d10afcd2ec2f21f2870fa3d6ec3db17d39e72e9c792929e04e93bb544a149",
+      "git_blob": "570a1f3b3f7ed83a1a08d83ae277d735e480c10b"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 22889,
+      "sha256": "30e5d1fd924c1bb2e18573ed45373c6baca1f586a59164d92c5af5ffa4491608",
+      "git_blob": "e28c7ded7d5e68aa190b02ddb4738b974f63c961"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 18756,
+      "sha256": "5284c64d1d21289f0030f924d6d3502f9a7d63a9e17ae6095e3a4fe9ac951f94",
+      "git_blob": "196368334cbb61608d83b4f271ba477b421fdcd9"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 12706,
+      "sha256": "a145687285e897e3c5e90b6dc32f9013265f9a4bf6ad4396995cf10ba2c21112",
+      "git_blob": "612c504b7cc3c3ef51d1eb8eef7b4fa9bacaa112"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3253,
+      "sha256": "569a6670c8763bfce77cd4cfc633f604135088e49394a02fe2deb93971ce75a3",
+      "git_blob": "2c8dac4029596cce98214880b94c682e0967b4a1"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3545,
+      "sha256": "e8b1b01fbf4b301082c695251f344762206c8c2b50ce7f1f4f0d927a06637793",
+      "git_blob": "3bee7486e47030206dd5c44ff22f2e5966650608"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/projection.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4996,
+      "sha256": "e4320972adc3379af804f6a09baaefab20cc41ddee5329a332054a70a06acf35",
+      "git_blob": "4267a7ef367c63e03ed33e0ebe7ff825505a2c97"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7298,
+      "sha256": "394346bbaefeb14fba8748a7786896bba914575cdbc3dca2d754b66ba11b3d11",
+      "git_blob": "405dfc185df0fb1ce4fb2e4af724037637ba7a6d"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3076,
+      "sha256": "43df94c1240d25198ba6919bfd50cc1004474267ef8a0225f66aa488b3075dbd",
+      "git_blob": "36008f9af682156bc031d4db36900f0e6e704034"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4990,
+      "sha256": "4be5ce6dda04baae5112a72b3da4cec1beaf9736ea019a1799cdc152913faa5d",
+      "git_blob": "93646d12e434d37d74121e24072b31b9910341ce"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3512,
+      "sha256": "d66fab415b453d995b96a7a9f89b5474e94141286233c935de8a01b8c707df2c",
+      "git_blob": "fd836045993b3eb20bc373322a5136787b8adc19"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/metadata/addon__src__gameTest__java__com__huntersandgates__test.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 347448,
+      "sha256": "fdcaf17b4a1dfc0ff9937a769b5d9c42c2bd8275d4836acb409d79a9847d31fe",
+      "git_blob": "5f2a04088731022ff3ce23b3a8a92b2a4cebe150"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/metadata/tools.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 103083,
+      "sha256": "903080f0c0629470a6cf341d358b51d208530e99834823a4b6f38df44c46a12a",
+      "git_blob": "afe5a38b5afd4000b4f8ca09e63c4f81f71d590b"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/metadata/.github__workflows.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 22014,
+      "sha256": "53f0b3f7c092d549251bf072257f1738bcf7ac98b1bf8299ba548f24a2a084d8",
+      "git_blob": "8ce8399c16cc024e842755035aff5f3377bfe818"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/metadata/commit.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1239,
+      "sha256": "33db53fc071ea71d149b220d37f1621b56c3dc6360b6f0f96edfe463492abd65",
+      "git_blob": "71c04696af833fd120abf2f2dbb165b4b345a306"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-peer/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5899,
+      "sha256": "fd85c426d83114a0efccf108f5deca0eafd500d5576ee17b257173f473f2b447",
+      "git_blob": "145fa9dd1433e5d945646c5ef99755e2c4f112eb",
+      "role": "review",
+      "full_saved_readback_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 19688,
+      "sha256": "ad8c6cdf3af21ccdf7e6b57545fa091024b4d9683985c31f7ac4651997636309",
+      "git_blob": "c8c0b45e251cb2797fb00c5f158687a765256575",
+      "role": "proof",
+      "full_saved_readback_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 14980,
+      "sha256": "1b5f3b160a1027bdb7005b87488d9ab3927e0035ab18a4c4bed8c706ae2e63fb",
+      "git_blob": "a4aa614fca7dfc1543e40da8eb6e7a0d3a981f5e",
+      "role": "checker",
+      "full_saved_readback_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3940,
+      "sha256": "2ab931fc84c3b40269cac3dc95eeef4332320c78c870826e8e55e4a4c84af7e8",
+      "git_blob": "8a52a88414fd3a799558da8acb9f10da905f3400",
+      "role": "inputManifest",
+      "full_saved_readback_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-tournament-return-observation/client-peer/literal-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 22001,
+      "sha256": "cacee71dee1e7fa87b6ec89caaabeed734fbe88616b328b59a956aab0eda1cdc",
+      "git_blob": "8bf7c5824cd5e62c3671f4f503792c0fdcdcdf75",
+      "role": "binding",
+      "full_saved_readback_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/source-reviewed-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5121,
+      "sha256": "f14fae3a3f269853f38cad4201a0b8fda757dc1be49ebc729247eb9b851ee888",
+      "git_blob": "5bc09da94523b5c921e073531098f6e7f46bb39c"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/client-peer-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2398,
+      "sha256": "7cc51dbe9d52ee95e0466b88bbae37c282efa0ed93788026e40ee5321b0eafc1",
+      "git_blob": "2e1f89f6b337c44587ee15466014bdf523e4f619"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/prior-author-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6148,
+      "sha256": "c62904d96b36d6535a3694e710fb69c44db3018ee95c67f0702626495ed4e7df",
+      "git_blob": "915c931a621599e7479d1a874034a77c1dec7404"
+    },
+    {
+      "path": "docs/evidence/phase6-core-original-guard-operand-diagnostic/prior-author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2187,
+      "sha256": "0959e1f2e2dd65ad7b9606655b1b928a1c5967f46ce232424cf4b2a0f1911aca",
+      "git_blob": "0557a0a6a8c892a7a133e2fb83c66af7ab6bbbba"
+    }
+  ],
+  "files_count": 27,
+  "source_peer_pending": false,
+  "ready": false,
+  "source_files_changed_after_freeze": false
+}

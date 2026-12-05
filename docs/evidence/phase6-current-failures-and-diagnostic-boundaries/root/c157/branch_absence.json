@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "at": "2026-12-05 09:47:43 UTC",
+  "branch": "diagnostic/phase6-combined157af-core-originals-20261205",
+  "response": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "artifact_consumed": "6a63f522bb239e929a8141839515456acefbf53d"
+}

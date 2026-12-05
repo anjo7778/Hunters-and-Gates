@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "kind": "combined157af_final21_reader_pending_author_contract",
+  "ready": false,
+  "operational_status": "unlaunched_preparation_no_artifact_budget",
+  "native_acceptance_granted": false,
+  "source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "head_and_merge_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "ordered_merge_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ]
+  },
+  "helper": {
+    "branch": "diagnostic/phase6-combined157af-final21-originals-20261205",
+    "workflow_path": ".github/workflows/phase6-combined157af-final21-originals.yml",
+    "sole_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "commit": null,
+    "tree": null,
+    "run_id": null,
+    "job_id": null,
+    "attempt": null
+  },
+  "registration": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "source_binding": "77158b1674e1a0a82a0f285717992994f5e3434c",
+  "case_inventory": "458146b521f41b9875473efeef67863835265ef4",
+  "launch_inventory": "25543de8ce5a51f359c325554925d499d9f0e567",
+  "spacing_delta": "32dc2db3beff9da745e8911ed792ee150ab00620",
+  "artifacts": {
+    "producer": {
+      "size_bytes": 78380,
+      "sha256": "c1dda4c397b20a752187fdd389cf4a1ac7c936ccc3b2c35e505f42d801eb9832",
+      "git_blob": "88f78fb911834bae4c2d89296c137b60fa1982fe"
+    },
+    "parser": {
+      "size_bytes": 39136,
+      "sha256": "400d1e7a4c2afd59e9d8eb7f566a88b682153149b45fd5bcb71b709091f472ed",
+      "git_blob": "80467f1270c2bad5faee91e280a947956e5d5485"
+    },
+    "specification": {
+      "size_bytes": 18432,
+      "sha256": "35cc8b1da06e2fd408d26a37c5bdeffea43ed3b2ea2cfb28d1a8f57f3b18b04b",
+      "git_blob": "c78693590908187f398594c365eeb233b9eb4d49"
+    },
+    "workflow": {
+      "size_bytes": 107143,
+      "sha256": "96f2221df8bb86dfd426cb007ad63864b9f0247f2a782da155a8dae863b94edc",
+      "git_blob": "5890e228a1cddc4fa5a89ef87f298dc112457b63"
+    },
+    "derivation": {
+      "size_bytes": 72446,
+      "sha256": "b8212e7e29455e9d3c34bbfed9fed5f04286f1814bf8c22cdc26aca729d5ac02",
+      "git_blob": "c633188bd8db54675d855408f8c7d37cb788f737"
+    },
+    "patch": {
+      "size_bytes": 47267,
+      "sha256": "5133ea8e030c69ba4fb58939365bb3eb1fdba81552d050d190122b9615507319",
+      "git_blob": "97da563534791d151ecec26bf29b5510c9e475c0"
+    },
+    "checker": {
+      "size_bytes": 19224,
+      "sha256": "f65a4aa7bca136d2b97366ffb6354884f016855ec7ea67b42ce2b94f1d71a0ba",
+      "git_blob": "84a220b4a28ed8fc77a3fe944ba10435f616649a"
+    },
+    "proof": {
+      "size_bytes": 232173,
+      "sha256": "f48e66c42bb50da5aa61fdf07187ddd2f585836b752fc8f75cfc99028c864eb3",
+      "git_blob": "e92e809a7d473ee71af95b2efdaffcc24e1e5fde"
+    },
+    "inputs": {
+      "size_bytes": 15951,
+      "sha256": "4c3385a7bfc13476da4ed604dfe23d1d5b7ef71645084013f7bb2cda372456ff",
+      "git_blob": "85d2b2df25c24e4036eb6df360b68cba87a94960"
+    },
+    "binding": {
+      "size_bytes": 32669,
+      "sha256": "27be94b4a4db0de7590cfdce38ae55db35339391f08fdb1fefe4655e1eae3fd1",
+      "git_blob": "59e8f2b96471b085b09b069924a4e873989f2167"
+    }
+  },
+  "author_checks": 2560,
+  "producer_content_peer": null,
+  "parser_content_peer": null,
+  "concrete_tree_peer": null,
+  "root_final_ready_fill": null,
+  "pending_fields": {
+    "all_21_terminal_conclusions": null,
+    "all_18_original_artifact_states_ids_sizes_digests": null,
+    "all_21_original_log_outcomes_and_custody": null,
+    "original_zip_allocations": null,
+    "helper_original_log_allocation": null
+  },
+  "preservation": {
+    "producer": "One helper branch string literal; exact actual PR head branch unchanged.",
+    "parser": "Three literal edits: writer comment, WRITER_SCRIPT exact new producer identity and strict helper branch value. No factory invoked.",
+    "workflow": "Seven bounded metadata/embedding edits. Every original step/action/resource/custody/replay operation remains exact.",
+    "spec": "Known source/run/job/expected-name/case-review metadata only. Every selector, count and processing bound preserved."
+  },
+  "artifact_custody": "No original ZIP is allocated, consumed or requested by this preparation. Root alone owns fresh terminal fill, new artifact metadata, whole-tree/parent review and consume-before-once acquisition. Agent-specific original log custody is separate and cannot authorize archive acquisition.",
+  "earlier_reader_retirement": "Every earlier final21 helper/spec allocation remains permanently retired, including old0dba and earlier7bffa originals. No prior original budget is reopened.",
+  "failed_head_diagnosis_boundary": "Root has separately proposed a single core original-archive diagnostic because the new core log retrieval failed. That is a distinct reader scope and must not relax this21-lane count or acceptance contract. If root allocates any157af artifact elsewhere, this whole-final21 preparation cannot overlap it and must be explicitly retired for this head. A future qualifying head requires a separate freshly reviewed source/case/metadata retarget and new allocations.",
+  "no_runtime_claim": "Static source preservation and custody preparation do not establish completed qualification, native behavior, visual acceptance, release/publication or product readiness."
+}

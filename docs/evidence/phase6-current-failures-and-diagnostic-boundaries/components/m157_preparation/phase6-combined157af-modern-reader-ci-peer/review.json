@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "independent_combined157af_modern_original_reader_producer_review",
+  "reviewer": "/root/phase6_ci_audit",
+  "verdict": "CLEAR",
+  "scope": "Frozen producer, workflow, ready-false spec, complete source/metadata/ZIP custody contract. Decoder execution and actual artifact contents are outside this static review.",
+  "candidate": {
+    "producer": {
+      "size_bytes": 29272,
+      "sha256": "3df1e756f6e18c952b7686ff65343598ee6487b8dbbf8693f76c1287553cdaa2",
+      "git_blob": "46547b535e74c4be2539210117314ccf4bac7793"
+    },
+    "workflow": {
+      "size_bytes": 38749,
+      "sha256": "8c20ef65ff9ed6be0f1b8ef8a9ef11d46fcbed98621b35c9319a1b2e6bb42f20",
+      "git_blob": "0a067a64fe43cbd8cdb081b7949d9750eaf35b5e"
+    },
+    "spec": {
+      "size_bytes": 3034,
+      "sha256": "1308b7a824c8b5eef6c5997f732f2eab3fcf0275554ae7be03ff51ff005259b7",
+      "git_blob": "3d1368777c1374e1c5fe7e5137f99a532622acb1"
+    }
+  },
+  "baseline": {
+    "producer": "5d0b4adb18febf61031e665c933e535b796e9692",
+    "workflow": "5110c1bcb868cb27a0ac7a01cab78ea41e6abd74",
+    "spec": "04830e6f4f935c6ffd1975f95db5da8e5f5e133a"
+  },
+  "additive_reviewed_selection_and_steps": "b9986cad540290428010816872ecb997fa1be5d9",
+  "derivation": {
+    "size_bytes": 116924,
+    "sha256": "2246cd9921a7a61b3458bd4df282a5a38e0bf40a05cac54d6ff8dc7a42c0b683",
+    "git_blob": "e3d379181a50a6c71862584f9a98f1cd79bfa3b5"
+  },
+  "full_patch": {
+    "size_bytes": 66148,
+    "sha256": "98447535d6f1be3f4e4ceb4432c835551ec5154f0999d54ddfd94dedcf8e3469",
+    "git_blob": "8cdd38bbfbfcd4e311261da8412d82c6990d0ad6"
+  },
+  "checker": {
+    "size_bytes": 16640,
+    "sha256": "f0a943d33d50b0d107efae0640c799d8489d0d43b961aa955379e2325f261f0a",
+    "git_blob": "18a6fc89b1cf19ff461907b1f110b20ba4e85d56"
+  },
+  "proof": {
+    "size_bytes": 165165,
+    "sha256": "1804d20485159bdfea65fa88b7c95e15816bd521c05e912f7118668212c7e205",
+    "git_blob": "2ec0e7ecac5e343c8a06816acb9ef76f07b41961"
+  },
+  "inputs": {
+    "size_bytes": 8332,
+    "sha256": "37e62ea56c0c10d98e068e2481cac5fb86272f868388742a421b87a76ec4d0ab",
+    "git_blob": "b39f9234160466b0b356bb9e7c18ffed859d9241"
+  },
+  "independent_binding": {
+    "size_bytes": 22158,
+    "sha256": "db93c0805cffcf946d9c5cfbad16ae248d5d60f39a4f7b5828a7080dc783632c",
+    "git_blob": "b73fda228c5c1bf352236b60347bf8a5bbc73bca"
+  },
+  "checks": 1770,
+  "whole_reconstruction": {
+    "first_three_indexed_spans": 19,
+    "first_three_unified_hunks": 23,
+    "forward": true,
+    "reverse": true,
+    "complete_inherited_python_definitions": 16,
+    "definition_scope": "Fourteen functions plus InspectionError and NoRedirect classes are byte-identical. validate_spec changes only its diagnostic message."
+  },
+  "source_roles": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "original_job": 145615714937,
+    "original_run": 47501304718,
+    "attempt": 1
+  },
+  "source_closure": {
+    "whole_bodies": 18,
+    "whole_bytes": 215948,
+    "actual_narrow_paths_verified": true,
+    "canonical_native_job_bytes": 7059,
+    "recursive_tree_fetch": false
+  },
+  "findings": [
+    "Complete PR source/run/job validation is byte-identical to the reviewed PR baseline. It binds event head separately from ordered merge checkout, compares head/merge tree equality and requires the helper's sole parent to be that event head.",
+    "Shared powers run status remains observational. The exact original job is terminal failure; saved metadata and required predicates agree on full-native step6 failure, steps7–9 skipped and collector/upload10–11 success.",
+    "The sixteen complete original selectors and their caps are byte-identical to reviewed D216. The reused original-step predicate and unselected regular-member expression are exact. D216 push source roles were not imported.",
+    "All eighteen complete source identities match freshly read exact-merge directory tuples. The whole canonical native-modern job remains unchanged and does not enable the async-readiness property; optional files are not presumed present.",
+    "The original full-job-log request is permanently spent after Transport closed. The exact114-byte tool error is explicitly separate from unavailable native log bytes. No retry or alternate endpoint is introduced.",
+    "One ZIP invocation remains, with exact fixed size/digest/source metadata, token-free bounded redirect, full member CRC/hash checks, safe paths, all-member/source postchecks and the unchanged90-day always-upload custody.",
+    "The entire archive acquisition, selected whole-byte gzip export and postcheck pipeline is byte-identical to the baseline. XML/JSON/log content is never normalized or interpreted by this producer.",
+    "Archive limits remain128/32/512MiB and1,024 members, selected caps unchanged and portable aggregate4MiB. Missing, individual, compressed and aggregate omissions remain explicit; full archive/member custody is retained.",
+    "No previous isolated failure cause, native worker relationship, future status, testcase count or behavior repair is transferred to the current original. Strict failure and absence-skipped scope remain distinct.",
+    "This review does not approve a future ready fill, concrete tree, artifact allocation or launch. Root must separately retire any overlapping current-head whole21 reader before allocating this original."
+  ],
+  "no_material_issue_found": true,
+  "source_revision_requested": false,
+  "original_endpoint_requests": 0,
+  "zip_requests": 0,
+  "reader_factory_executed": false,
+  "native_executed": false,
+  "native_acceptance_granted": false
+}

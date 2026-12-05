@@ -1,0 +1,520 @@
+﻿2026-12-05T08:52:27.3694100Z Current runner version: '2.338.2'
+2026-12-05T08:52:27.3716001Z ##[group]Runner Image Provisioner
+2026-12-05T08:52:27.3716644Z Hosted Compute Agent
+2026-12-05T08:52:27.3717076Z Version: 20261111.635
+2026-12-05T08:52:27.3717519Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T08:52:27.3718059Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T08:52:27.3718572Z Worker ID: {69ede287-4a9c-460c-a945-7a30bb35f369}
+2026-12-05T08:52:27.3719069Z Region: centralus
+2026-12-05T08:52:27.3719467Z Cloud: Azure
+2026-12-05T08:52:27.3719845Z ##[endgroup]
+2026-12-05T08:52:27.3720859Z ##[group]Operating System
+2026-12-05T08:52:27.3721309Z Microsoft Windows Server 2025
+2026-12-05T08:52:27.3721734Z 10.0.26100
+2026-12-05T08:52:27.3722116Z Datacenter
+2026-12-05T08:52:27.3722477Z ##[endgroup]
+2026-12-05T08:52:27.3722848Z ##[group]Runner Image
+2026-12-05T08:52:27.3723306Z Image: windows-2025-vs2026
+2026-12-05T08:52:27.3723748Z Version: 20261129.326.1
+2026-12-05T08:52:27.3726019Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-05T08:52:27.3727861Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-05T08:52:27.3728644Z ##[endgroup]
+2026-12-05T08:52:27.3729547Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T08:52:27.3731084Z Contents: read
+2026-12-05T08:52:27.3731544Z Metadata: read
+2026-12-05T08:52:27.3731996Z ##[endgroup]
+2026-12-05T08:52:27.3733704Z Secret source: Actions
+2026-12-05T08:52:27.3734381Z Cache mode: write
+2026-12-05T08:52:27.3734979Z Prepare workflow directory
+2026-12-05T08:52:27.4079623Z Prepare all required actions
+2026-12-05T08:52:27.4136844Z Getting action download info
+2026-12-05T08:52:27.6011004Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-05T08:52:27.7032979Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-05T08:52:28.2106990Z Complete job name: upgrade
+2026-12-05T08:52:28.4471655Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-05T08:52:28.4472679Z with:
+2026-12-05T08:52:28.4473041Z   ref: 157af49f3f8073843c6bb5a89d70df3dc34ec2a5
+2026-12-05T08:52:28.4473474Z   path: candidate
+2026-12-05T08:52:28.4473812Z   persist-credentials: false
+2026-12-05T08:52:28.4474208Z   repository: anjo7778/Hunters-and-Gates
+2026-12-05T08:52:28.4477233Z   token: ***
+2026-12-05T08:52:28.4477554Z   ssh-strict: true
+2026-12-05T08:52:28.4477880Z   ssh-user: git
+2026-12-05T08:52:28.4478185Z   clean: true
+2026-12-05T08:52:28.4478513Z   sparse-checkout-cone-mode: true
+2026-12-05T08:52:28.4478900Z   fetch-depth: 1
+2026-12-05T08:52:28.4479219Z   fetch-tags: false
+2026-12-05T08:52:28.4479538Z   show-progress: true
+2026-12-05T08:52:28.4479860Z   lfs: false
+2026-12-05T08:52:28.4480164Z   submodules: false
+2026-12-05T08:52:28.4480496Z   set-safe-directory: true
+2026-12-05T08:52:28.4480895Z   allow-unsafe-pr-checkout: false
+2026-12-05T08:52:28.4481472Z ##[endgroup]
+2026-12-05T08:52:28.7397362Z Syncing repository: anjo7778/Hunters-and-Gates
+2026-12-05T08:52:28.7398779Z ##[group]Getting Git version info
+2026-12-05T08:52:28.7399359Z Working directory is 'D:\a\Hunters-and-Gates\Hunters-and-Gates\candidate'
+2026-12-05T08:52:28.9011433Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-05T08:52:29.5061588Z git version 2.56.1.windows.1
+2026-12-05T08:52:29.5112341Z ##[endgroup]
+2026-12-05T08:52:29.5129060Z Temporarily overriding HOME='D:\a\_temp\5b94278f-2132-45cc-ac64-4ffab27f2b76' before making global git config changes
+2026-12-05T08:52:29.5129701Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T08:52:29.5137633Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Hunters-and-Gates\Hunters-and-Gates\candidate
+2026-12-05T08:52:29.5705409Z ##[group]Determining repository object format
+2026-12-05T08:52:29.5708504Z ##[endgroup]
+2026-12-05T08:52:29.5708895Z ##[group]Initializing the repository
+2026-12-05T08:52:29.5716004Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Hunters-and-Gates\Hunters-and-Gates\candidate
+2026-12-05T08:52:29.6465104Z Initialized empty Git repository in D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git/
+2026-12-05T08:52:29.6509441Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/anjo7778/Hunters-and-Gates
+2026-12-05T08:52:29.7064167Z ##[endgroup]
+2026-12-05T08:52:29.7064624Z ##[group]Disabling automatic garbage collection
+2026-12-05T08:52:29.7072109Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-05T08:52:29.7390446Z ##[endgroup]
+2026-12-05T08:52:29.7391354Z ##[group]Setting up auth
+2026-12-05T08:52:29.7391789Z Removing SSH command configuration
+2026-12-05T08:52:29.7401342Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T08:52:29.7754950Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T08:52:33.3190475Z Removing HTTP extra header
+2026-12-05T08:52:33.3198579Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T08:52:33.3509482Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T08:52:33.8227113Z Removing includeIf entries pointing to credentials config files
+2026-12-05T08:52:33.8235395Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T08:52:33.8544926Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T08:52:34.3091860Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-05T08:52:34.3395325Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git.path D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:52:34.3695310Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git/worktrees/*.path D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:52:34.4038853Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/candidate/.git.path /github/runner_temp/git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:52:34.4342774Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/candidate/.git/worktrees/*.path /github/runner_temp/git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:52:34.4638884Z ##[endgroup]
+2026-12-05T08:52:34.4639457Z ##[group]Fetching the repository
+2026-12-05T08:52:34.4649375Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 157af49f3f8073843c6bb5a89d70df3dc34ec2a5
+2026-12-05T08:52:39.0771031Z From https://github.com/anjo7778/Hunters-and-Gates
+2026-12-05T08:52:39.0774017Z  * branch            157af49f3f8073843c6bb5a89d70df3dc34ec2a5 -> FETCH_HEAD
+2026-12-05T08:52:39.0824065Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --verify --quiet 157af49f3f8073843c6bb5a89d70df3dc34ec2a5^{object}
+2026-12-05T08:52:39.1165542Z 157af49f3f8073843c6bb5a89d70df3dc34ec2a5
+2026-12-05T08:52:39.1201774Z ##[endgroup]
+2026-12-05T08:52:39.1202224Z ##[group]Determining the checkout info
+2026-12-05T08:52:39.1202695Z ##[endgroup]
+2026-12-05T08:52:39.1210337Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-05T08:52:39.1639974Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-05T08:52:39.1951191Z ##[group]Checking out the ref
+2026-12-05T08:52:39.1951784Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 157af49f3f8073843c6bb5a89d70df3dc34ec2a5
+2026-12-05T08:52:40.4406140Z Updating files:  52% (3917/7532)
+2026-12-05T08:52:40.4882961Z Updating files:  53% (3992/7532)
+2026-12-05T08:52:40.5107076Z Updating files:  54% (4068/7532)
+2026-12-05T08:52:40.5328984Z Updating files:  55% (4143/7532)
+2026-12-05T08:52:40.5836911Z Updating files:  56% (4218/7532)
+2026-12-05T08:52:40.6182208Z Updating files:  57% (4294/7532)
+2026-12-05T08:52:40.6452636Z Updating files:  58% (4369/7532)
+2026-12-05T08:52:40.6842178Z Updating files:  59% (4444/7532)
+2026-12-05T08:52:40.7177954Z Updating files:  60% (4520/7532)
+2026-12-05T08:52:40.7465690Z Updating files:  61% (4595/7532)
+2026-12-05T08:52:40.7856268Z Updating files:  62% (4670/7532)
+2026-12-05T08:52:40.8157088Z Updating files:  63% (4746/7532)
+2026-12-05T08:52:40.8447785Z Updating files:  64% (4821/7532)
+2026-12-05T08:52:40.8794940Z Updating files:  65% (4896/7532)
+2026-12-05T08:52:40.9165365Z Updating files:  66% (4972/7532)
+2026-12-05T08:52:40.9541917Z Updating files:  67% (5047/7532)
+2026-12-05T08:52:40.9896767Z Updating files:  68% (5122/7532)
+2026-12-05T08:52:41.0285936Z Updating files:  69% (5198/7532)
+2026-12-05T08:52:41.0746114Z Updating files:  70% (5273/7532)
+2026-12-05T08:52:41.1052851Z Updating files:  71% (5348/7532)
+2026-12-05T08:52:41.1454093Z Updating files:  72% (5424/7532)
+2026-12-05T08:52:41.1753571Z Updating files:  73% (5499/7532)
+2026-12-05T08:52:41.1987811Z Updating files:  74% (5574/7532)
+2026-12-05T08:52:41.2330929Z Updating files:  75% (5649/7532)
+2026-12-05T08:52:41.2498723Z Updating files:  76% (5725/7532)
+2026-12-05T08:52:41.2768342Z Updating files:  77% (5800/7532)
+2026-12-05T08:52:41.2992580Z Updating files:  78% (5875/7532)
+2026-12-05T08:52:41.3166924Z Updating files:  79% (5951/7532)
+2026-12-05T08:52:41.3502582Z Updating files:  80% (6026/7532)
+2026-12-05T08:52:41.3968848Z Updating files:  81% (6101/7532)
+2026-12-05T08:52:41.5103691Z Updating files:  82% (6177/7532)
+2026-12-05T08:52:41.5325433Z Updating files:  82% (6213/7532)
+2026-12-05T08:52:41.5691016Z Updating files:  83% (6252/7532)
+2026-12-05T08:52:41.5905787Z Updating files:  84% (6327/7532)
+2026-12-05T08:52:41.6074664Z Updating files:  85% (6403/7532)
+2026-12-05T08:52:41.6231602Z Updating files:  86% (6478/7532)
+2026-12-05T08:52:41.6495616Z Updating files:  87% (6553/7532)
+2026-12-05T08:52:41.6646933Z Updating files:  88% (6629/7532)
+2026-12-05T08:52:41.6782207Z Updating files:  89% (6704/7532)
+2026-12-05T08:52:41.6923326Z Updating files:  90% (6779/7532)
+2026-12-05T08:52:41.7057083Z Updating files:  91% (6855/7532)
+2026-12-05T08:52:41.7192742Z Updating files:  92% (6930/7532)
+2026-12-05T08:52:41.7332616Z Updating files:  93% (7005/7532)
+2026-12-05T08:52:41.7466747Z Updating files:  94% (7081/7532)
+2026-12-05T08:52:41.7612510Z Updating files:  95% (7156/7532)
+2026-12-05T08:52:41.7781503Z Updating files:  96% (7231/7532)
+2026-12-05T08:52:41.7972813Z Updating files:  97% (7307/7532)
+2026-12-05T08:52:41.8166051Z Updating files:  98% (7382/7532)
+2026-12-05T08:52:41.8349922Z Updating files:  99% (7457/7532)
+2026-12-05T08:52:41.8350200Z Updating files: 100% (7532/7532)
+2026-12-05T08:52:41.8350408Z Updating files: 100% (7532/7532), done.
+2026-12-05T08:52:41.8504572Z Note: switching to '157af49f3f8073843c6bb5a89d70df3dc34ec2a5'.
+2026-12-05T08:52:41.8504967Z 
+2026-12-05T08:52:41.8505221Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T08:52:41.8505789Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T08:52:41.8506713Z state without impacting any branches by switching back to a branch.
+2026-12-05T08:52:41.8507070Z 
+2026-12-05T08:52:41.8507285Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T08:52:41.8507822Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T08:52:41.8508136Z 
+2026-12-05T08:52:41.8508326Z   git switch -c <new-branch-name>
+2026-12-05T08:52:41.8508529Z 
+2026-12-05T08:52:41.8508645Z Or undo this operation with:
+2026-12-05T08:52:41.8508836Z 
+2026-12-05T08:52:41.8508939Z   git switch -
+2026-12-05T08:52:41.8509068Z 
+2026-12-05T08:52:41.8509325Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T08:52:41.8509685Z 
+2026-12-05T08:52:41.8510039Z HEAD is now at 157af49 Fix Phase 6 native collection and acceptance fixtures with reviewed observations
+2026-12-05T08:52:41.8807992Z ##[endgroup]
+2026-12-05T08:52:41.9092953Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-05T08:52:41.9372425Z 157af49f3f8073843c6bb5a89d70df3dc34ec2a5
+2026-12-05T08:52:41.9410917Z ##[group]Removing auth
+2026-12-05T08:52:41.9411149Z Removing SSH command configuration
+2026-12-05T08:52:41.9419533Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T08:52:41.9736016Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T08:52:42.4596070Z Removing HTTP extra header
+2026-12-05T08:52:42.4604712Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T08:52:42.4926734Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T08:52:42.9656987Z Removing includeIf entries pointing to credentials config files
+2026-12-05T08:52:42.9669538Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T08:52:42.9958474Z includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git.path
+2026-12-05T08:52:42.9959011Z includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git/worktrees/*.path
+2026-12-05T08:52:42.9959421Z includeif.gitdir:/github/workspace/candidate/.git.path
+2026-12-05T08:52:42.9959739Z includeif.gitdir:/github/workspace/candidate/.git/worktrees/*.path
+2026-12-05T08:52:42.9999399Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git.path
+2026-12-05T08:52:43.0286364Z D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:52:43.0329379Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git.path D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:52:43.0656065Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git/worktrees/*.path
+2026-12-05T08:52:43.0946531Z D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:52:43.0988735Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git/worktrees/*.path D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:52:43.1310362Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/candidate/.git.path
+2026-12-05T08:52:43.1595410Z /github/runner_temp/git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:52:43.1636082Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/candidate/.git.path /github/runner_temp/git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:52:43.1964214Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/candidate/.git/worktrees/*.path
+2026-12-05T08:52:43.2253317Z /github/runner_temp/git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:52:43.2294392Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/candidate/.git/worktrees/*.path /github/runner_temp/git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:52:43.2616949Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T08:52:43.7222123Z Removing credentials config 'D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config'
+2026-12-05T08:52:43.7232662Z ##[endgroup]
+2026-12-05T08:52:43.7570782Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-05T08:52:43.7571112Z with:
+2026-12-05T08:52:43.7571295Z   ref: 86bfb6838065cc5703cf5fb989d1bc70b76e7c15
+2026-12-05T08:52:43.7571513Z   path: previous
+2026-12-05T08:52:43.7571680Z   persist-credentials: false
+2026-12-05T08:52:43.7571871Z   repository: anjo7778/Hunters-and-Gates
+2026-12-05T08:52:43.7573696Z   token: ***
+2026-12-05T08:52:43.7573846Z   ssh-strict: true
+2026-12-05T08:52:43.7573998Z   ssh-user: git
+2026-12-05T08:52:43.7574137Z   clean: true
+2026-12-05T08:52:43.7574290Z   sparse-checkout-cone-mode: true
+2026-12-05T08:52:43.7574479Z   fetch-depth: 1
+2026-12-05T08:52:43.7574973Z   fetch-tags: false
+2026-12-05T08:52:43.7575135Z   show-progress: true
+2026-12-05T08:52:43.7575283Z   lfs: false
+2026-12-05T08:52:43.7575417Z   submodules: false
+2026-12-05T08:52:43.7575563Z   set-safe-directory: true
+2026-12-05T08:52:43.7575765Z   allow-unsafe-pr-checkout: false
+2026-12-05T08:52:43.7575990Z ##[endgroup]
+2026-12-05T08:52:43.8480002Z Syncing repository: anjo7778/Hunters-and-Gates
+2026-12-05T08:52:43.8485064Z ##[group]Getting Git version info
+2026-12-05T08:52:43.8486068Z Working directory is 'D:\a\Hunters-and-Gates\Hunters-and-Gates\previous'
+2026-12-05T08:52:43.8951058Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-05T08:52:43.9243339Z git version 2.56.1.windows.1
+2026-12-05T08:52:43.9281983Z ##[endgroup]
+2026-12-05T08:52:43.9296947Z Temporarily overriding HOME='D:\a\_temp\2bcadd08-2834-41ce-a90a-29434145f69d' before making global git config changes
+2026-12-05T08:52:43.9297795Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T08:52:43.9305578Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Hunters-and-Gates\Hunters-and-Gates\previous
+2026-12-05T08:52:43.9640459Z ##[group]Determining repository object format
+2026-12-05T08:52:43.9643764Z ##[endgroup]
+2026-12-05T08:52:43.9644239Z ##[group]Initializing the repository
+2026-12-05T08:52:43.9653410Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Hunters-and-Gates\Hunters-and-Gates\previous
+2026-12-05T08:52:44.0025080Z Initialized empty Git repository in D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git/
+2026-12-05T08:52:44.0071726Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/anjo7778/Hunters-and-Gates
+2026-12-05T08:52:44.0478570Z ##[endgroup]
+2026-12-05T08:52:44.0479060Z ##[group]Disabling automatic garbage collection
+2026-12-05T08:52:44.0514867Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-05T08:52:44.0838715Z ##[endgroup]
+2026-12-05T08:52:44.0839030Z ##[group]Setting up auth
+2026-12-05T08:52:44.0840880Z Removing SSH command configuration
+2026-12-05T08:52:44.0851130Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T08:52:44.1170717Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T08:52:44.5920721Z Removing HTTP extra header
+2026-12-05T08:52:44.5928822Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T08:52:44.6248126Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T08:52:45.1008763Z Removing includeIf entries pointing to credentials config files
+2026-12-05T08:52:45.1018526Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T08:52:45.1337625Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T08:52:45.6267598Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-05T08:52:45.6587124Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git.path D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:52:45.6905492Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git/worktrees/*.path D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:52:45.7279017Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/previous/.git.path /github/runner_temp/git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:52:45.7594129Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/previous/.git/worktrees/*.path /github/runner_temp/git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:52:45.7900831Z ##[endgroup]
+2026-12-05T08:52:45.7901218Z ##[group]Fetching the repository
+2026-12-05T08:52:45.7913097Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 86bfb6838065cc5703cf5fb989d1bc70b76e7c15
+2026-12-05T08:52:48.1956415Z From https://github.com/anjo7778/Hunters-and-Gates
+2026-12-05T08:52:48.1956824Z  * branch            86bfb6838065cc5703cf5fb989d1bc70b76e7c15 -> FETCH_HEAD
+2026-12-05T08:52:48.1997628Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --verify --quiet 86bfb6838065cc5703cf5fb989d1bc70b76e7c15^{object}
+2026-12-05T08:52:48.2276109Z 86bfb6838065cc5703cf5fb989d1bc70b76e7c15
+2026-12-05T08:52:48.2308122Z ##[endgroup]
+2026-12-05T08:52:48.2308485Z ##[group]Determining the checkout info
+2026-12-05T08:52:48.2309844Z ##[endgroup]
+2026-12-05T08:52:48.2318070Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-05T08:52:48.2678985Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-05T08:52:48.2990557Z ##[group]Checking out the ref
+2026-12-05T08:52:48.2998963Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 86bfb6838065cc5703cf5fb989d1bc70b76e7c15
+2026-12-05T08:52:49.3529086Z Updating files:  73% (4075/5535)
+2026-12-05T08:52:49.3667637Z Updating files:  74% (4096/5535)
+2026-12-05T08:52:49.3971011Z Updating files:  75% (4152/5535)
+2026-12-05T08:52:49.4127390Z Updating files:  76% (4207/5535)
+2026-12-05T08:52:49.4453980Z Updating files:  77% (4262/5535)
+2026-12-05T08:52:49.4829316Z Updating files:  78% (4318/5535)
+2026-12-05T08:52:49.5081499Z Updating files:  79% (4373/5535)
+2026-12-05T08:52:49.5363800Z Updating files:  80% (4428/5535)
+2026-12-05T08:52:49.5481194Z Updating files:  81% (4484/5535)
+2026-12-05T08:52:49.5610040Z Updating files:  82% (4539/5535)
+2026-12-05T08:52:49.5841991Z Updating files:  83% (4595/5535)
+2026-12-05T08:52:49.5944783Z Updating files:  84% (4650/5535)
+2026-12-05T08:52:49.6054416Z Updating files:  85% (4705/5535)
+2026-12-05T08:52:49.6154217Z Updating files:  86% (4761/5535)
+2026-12-05T08:52:49.6254435Z Updating files:  87% (4816/5535)
+2026-12-05T08:52:49.6357071Z Updating files:  88% (4871/5535)
+2026-12-05T08:52:49.6461257Z Updating files:  89% (4927/5535)
+2026-12-05T08:52:49.7491801Z Updating files:  90% (4982/5535)
+2026-12-05T08:52:49.7595991Z Updating files:  91% (5037/5535)
+2026-12-05T08:52:49.7696302Z Updating files:  92% (5093/5535)
+2026-12-05T08:52:49.7799558Z Updating files:  93% (5148/5535)
+2026-12-05T08:52:49.7918922Z Updating files:  94% (5203/5535)
+2026-12-05T08:52:49.8029375Z Updating files:  95% (5259/5535)
+2026-12-05T08:52:49.8164464Z Updating files:  96% (5314/5535)
+2026-12-05T08:52:49.8312757Z Updating files:  97% (5369/5535)
+2026-12-05T08:52:49.8452477Z Updating files:  98% (5425/5535)
+2026-12-05T08:52:49.8588495Z Updating files:  99% (5480/5535)
+2026-12-05T08:52:49.8588787Z Updating files: 100% (5535/5535)
+2026-12-05T08:52:49.8588992Z Updating files: 100% (5535/5535), done.
+2026-12-05T08:52:49.8727817Z Note: switching to '86bfb6838065cc5703cf5fb989d1bc70b76e7c15'.
+2026-12-05T08:52:49.8728229Z 
+2026-12-05T08:52:49.8728472Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T08:52:49.8729034Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T08:52:49.8729387Z state without impacting any branches by switching back to a branch.
+2026-12-05T08:52:49.8729588Z 
+2026-12-05T08:52:49.8729732Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T08:52:49.8730065Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T08:52:49.8730254Z 
+2026-12-05T08:52:49.8730357Z   git switch -c <new-branch-name>
+2026-12-05T08:52:49.8730483Z 
+2026-12-05T08:52:49.8730567Z Or undo this operation with:
+2026-12-05T08:52:49.8730690Z 
+2026-12-05T08:52:49.8730752Z   git switch -
+2026-12-05T08:52:49.8730837Z 
+2026-12-05T08:52:49.8730995Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T08:52:49.8731213Z 
+2026-12-05T08:52:49.8731338Z HEAD is now at 86bfb68 Merge Phase 6 final source acceptance (#190)
+2026-12-05T08:52:49.8867829Z ##[endgroup]
+2026-12-05T08:52:49.9219110Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-05T08:52:49.9508032Z 86bfb6838065cc5703cf5fb989d1bc70b76e7c15
+2026-12-05T08:52:49.9544754Z ##[group]Removing auth
+2026-12-05T08:52:49.9544981Z Removing SSH command configuration
+2026-12-05T08:52:49.9552916Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T08:52:49.9870980Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T08:52:50.4489129Z Removing HTTP extra header
+2026-12-05T08:52:50.4502384Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T08:52:50.4815099Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T08:52:50.9560775Z Removing includeIf entries pointing to credentials config files
+2026-12-05T08:52:50.9567553Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T08:52:50.9840883Z includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git.path
+2026-12-05T08:52:50.9841747Z includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git/worktrees/*.path
+2026-12-05T08:52:50.9842715Z includeif.gitdir:/github/workspace/previous/.git.path
+2026-12-05T08:52:50.9843181Z includeif.gitdir:/github/workspace/previous/.git/worktrees/*.path
+2026-12-05T08:52:50.9877530Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git.path
+2026-12-05T08:52:51.0147582Z D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:52:51.0184506Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git.path D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:52:51.0497910Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git/worktrees/*.path
+2026-12-05T08:52:51.0772923Z D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:52:51.0808196Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git/worktrees/*.path D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:52:51.1114201Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/previous/.git.path
+2026-12-05T08:52:51.1386495Z /github/runner_temp/git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:52:51.1421838Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/previous/.git.path /github/runner_temp/git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:52:51.1738958Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/previous/.git/worktrees/*.path
+2026-12-05T08:52:51.2017673Z /github/runner_temp/git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:52:51.2054290Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/previous/.git/worktrees/*.path /github/runner_temp/git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:52:51.2373101Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T08:52:51.7141637Z Removing credentials config 'D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config'
+2026-12-05T08:52:51.7152818Z ##[endgroup]
+2026-12-05T08:52:51.7449998Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+2026-12-05T08:52:51.7450348Z with:
+2026-12-05T08:52:51.7450505Z   python-version: 3.12
+2026-12-05T08:52:51.7450686Z   check-latest: false
+2026-12-05T08:52:51.7452482Z   token: ***
+2026-12-05T08:52:51.7452642Z   update-environment: true
+2026-12-05T08:52:51.7452821Z   allow-prereleases: false
+2026-12-05T08:52:51.7452998Z   freethreaded: false
+2026-12-05T08:52:51.7453150Z ##[endgroup]
+2026-12-05T08:52:51.8761403Z ##[group]Installed versions
+2026-12-05T08:52:51.8937929Z Successfully set up CPython (3.12.10)
+2026-12-05T08:52:51.8938426Z ##[endgroup]
+2026-12-05T08:52:51.9199058Z ##[group]Run python - <<'PY'
+2026-12-05T08:52:51.9199459Z [36;1mpython - <<'PY'[0m
+2026-12-05T08:52:51.9199658Z [36;1mimport os[0m
+2026-12-05T08:52:51.9199814Z [36;1mimport sys[0m
+2026-12-05T08:52:51.9199965Z [36;1mimport tempfile[0m
+2026-12-05T08:52:51.9200141Z [36;1mfrom pathlib import Path[0m
+2026-12-05T08:52:51.9200349Z [36;1mfrom hashlib import sha256[0m
+2026-12-05T08:52:51.9200561Z [36;1mold = Path('previous').resolve()[0m
+2026-12-05T08:52:51.9200781Z [36;1mnew = Path('candidate').resolve()[0m
+2026-12-05T08:52:51.9201024Z [36;1msys.path.insert(0, str(new / 'tools'))[0m
+2026-12-05T08:52:51.9201246Z [36;1mimport packlib[0m
+2026-12-05T08:52:51.9201503Z [36;1mold_commit, new_commit = os.environ['OLD_SHA'], os.environ['NEW_SHA'][0m
+2026-12-05T08:52:51.9201978Z [36;1mif old_commit == new_commit:[0m
+2026-12-05T08:52:51.9202262Z [36;1m    raise RuntimeError('Expected distinct base and candidate commits')[0m
+2026-12-05T08:52:51.9202593Z [36;1mdef require(condition, message):[0m
+2026-12-05T08:52:51.9203108Z [36;1m    if not condition:[0m
+2026-12-05T08:52:51.9203302Z [36;1m        raise RuntimeError(message)[0m
+2026-12-05T08:52:51.9203504Z [36;1mdef checkpoint(name):[0m
+2026-12-05T08:52:51.9203691Z [36;1m    print('PASS: ' + name, flush=True)[0m
+2026-12-05T08:52:51.9203936Z [36;1mdef check(definition, commit, root, instance):[0m
+2026-12-05T08:52:51.9204197Z [36;1m    manifest, lock = packlib.validate(definition)[0m
+2026-12-05T08:52:51.9204499Z [36;1m    record = packlib.verify_installed(root, instance=instance)[0m
+2026-12-05T08:52:51.9204880Z [36;1m    mods = {m['filename']: m for m in packlib.all_mods(lock) if m['side'] != 'server'}[0m
+2026-12-05T08:52:51.9205249Z [36;1m    require(record['commit'] == commit, 'Wrong installed commit')[0m
+2026-12-05T08:52:51.9205620Z [36;1m    require(record['version'] == manifest['version'], 'Wrong installed pack version')[0m
+2026-12-05T08:52:51.9206097Z [36;1m    require(record.get('first_party', []) == [m for m in lock.get('first_party', []) if m['side'] != 'server'],[0m
+2026-12-05T08:52:51.9206506Z [36;1m            'Wrong installed first-party pin')[0m
+2026-12-05T08:52:51.9206914Z [36;1m    require(record.get('external_runtime', []) == [m for m in lock.get('external_runtime', []) if m['side'] != 'server'],[0m
+2026-12-05T08:52:51.9207384Z [36;1m            'Wrong installed external runtime pins or transformation provenance')[0m
+2026-12-05T08:52:51.9207705Z [36;1m    folder = instance / '.minecraft' / 'mods'[0m
+2026-12-05T08:52:51.9208036Z [36;1m    require({p.name for p in folder.glob('*.jar')} == set(mods), 'Wrong installed JAR set')[0m
+2026-12-05T08:52:51.9208352Z [36;1m    for name, mod in mods.items():[0m
+2026-12-05T08:52:51.9208554Z [36;1m        p = folder / name[0m
+2026-12-05T08:52:51.9208915Z [36;1m        require(p.stat().st_size == mod['size'] and packlib.file_hash(p) == mod['sha256'],[0m
+2026-12-05T08:52:51.9209270Z [36;1m                'Wrong installed JAR bytes: ' + name)[0m
+2026-12-05T08:52:51.9209572Z [36;1m    require(not (root / 'pending.json').exists(), 'Unfinished transaction')[0m
+2026-12-05T08:52:51.9209851Z [36;1m    return record[0m
+2026-12-05T08:52:51.9210112Z [36;1m# A real Windows runner, fresh cache, and published artifacts; no mocks[0m
+2026-12-05T08:52:51.9210457Z [36;1m# and no existing Minecraft installations or launcher accounts.[0m
+2026-12-05T08:52:51.9210811Z [36;1mwith tempfile.TemporaryDirectory(prefix='hg-delivery-') as temp:[0m
+2026-12-05T08:52:51.9211163Z [36;1m    # Windows may return an 8.3 temp alias. Match Studio's canonical[0m
+2026-12-05T08:52:51.9211508Z [36;1m    # approved-root contract instead of weakening its redirect guard.[0m
+2026-12-05T08:52:51.9211791Z [36;1m    work = Path(temp).resolve()[0m
+2026-12-05T08:52:51.9212032Z [36;1m    root = work / 'studio' / 'modpacks' / 'hunters-and-gates'[0m
+2026-12-05T08:52:51.9213414Z [36;1m    instance = work / 'prism' / 'instances' / 'MTS-Hunters-and-Gates'[0m
+2026-12-05T08:52:51.9213808Z [36;1m    packlib.sync(root, old, old_commit, instance=instance)[0m
+2026-12-05T08:52:51.9214086Z [36;1m    check(old, old_commit, root, instance)[0m
+2026-12-05T08:52:51.9214360Z [36;1m    checkpoint('Install exact previous published pack')[0m
+2026-12-05T08:52:51.9214637Z [36;1m    game = instance / '.minecraft'[0m
+2026-12-05T08:52:51.9214840Z [36;1m    preserved = {[0m
+2026-12-05T08:52:51.9215124Z [36;1m        game / 'saves' / 'DeliverySmoke' / 'level.dat': b'disposable world marker',[0m
+2026-12-05T08:52:51.9215484Z [36;1m        game / 'options.txt': b'key_key.attack:key.mouse.left\n',[0m
+2026-12-05T08:52:51.9215826Z [36;1m        game / 'config' / 'neoforge-client.toml': b'# simulated runtime rewrite\n',[0m
+2026-12-05T08:52:51.9216653Z [36;1m        instance.parent / 'MTS-SAO' / 'instance.cfg': b'other instance marker',[0m
+2026-12-05T08:52:51.9216928Z [36;1m    }[0m
+2026-12-05T08:52:51.9217102Z [36;1m    for path, data in preserved.items():[0m
+2026-12-05T08:52:51.9217363Z [36;1m        path.parent.mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T08:52:51.9217603Z [36;1m        path.write_bytes(data)[0m
+2026-12-05T08:52:51.9217798Z [36;1m    def check_preserved():[0m
+2026-12-05T08:52:51.9218008Z [36;1m        for path, data in preserved.items():[0m
+2026-12-05T08:52:51.9218314Z [36;1m            require(path.read_bytes() == data, 'Unmanaged data changed: ' + path.name)[0m
+2026-12-05T08:52:51.9218662Z [36;1m    packlib.sync(root, new, new_commit, instance=instance)[0m
+2026-12-05T08:52:51.9218950Z [36;1m    record = check(new, new_commit, root, instance)[0m
+2026-12-05T08:52:51.9219184Z [36;1m    check_preserved()[0m
+2026-12-05T08:52:51.9219538Z [36;1m    checkpoint('Update to exact candidate; preserve world, controls, runtime settings and other instance')[0m
+2026-12-05T08:52:51.9219931Z [36;1m    packlib.rollback(root, instance=instance)[0m
+2026-12-05T08:52:51.9220174Z [36;1m    check(old, old_commit, root, instance)[0m
+2026-12-05T08:52:51.9220384Z [36;1m    check_preserved()[0m
+2026-12-05T08:52:51.9220647Z [36;1m    checkpoint('Rollback restores previous published JARs and ownership')[0m
+2026-12-05T08:52:51.9220986Z [36;1m    packlib.sync(root, new, new_commit, instance=instance)[0m
+2026-12-05T08:52:51.9221258Z [36;1m    record = check(new, new_commit, root, instance)[0m
+2026-12-05T08:52:51.9221485Z [36;1m    check_preserved()[0m
+2026-12-05T08:52:51.9221689Z [36;1m    checkpoint('Resync candidate after rollback')[0m
+2026-12-05T08:52:51.9221928Z [36;1m    pins = record.get('first_party', [])[0m
+2026-12-05T08:52:51.9222237Z [36;1m    require(len(pins) == 1, 'Expected exactly one installed Hunters & Gates addon')[0m
+2026-12-05T08:52:51.9222569Z [36;1m    addon = game / 'mods' / pins[0]['filename'][0m
+2026-12-05T08:52:51.9222789Z [36;1m    addon.unlink()[0m
+2026-12-05T08:52:51.9223231Z [36;1m    try:[0m
+2026-12-05T08:52:51.9223439Z [36;1m        packlib.verify_installed(root, instance=instance)[0m
+2026-12-05T08:52:51.9223702Z [36;1m    except packlib.PackError as error:[0m
+2026-12-05T08:52:51.9224056Z [36;1m        require('missing or changed' in str(error), 'Unexpected verification failure: ' + str(error))[0m
+2026-12-05T08:52:51.9224382Z [36;1m    else:[0m
+2026-12-05T08:52:51.9224609Z [36;1m        raise RuntimeError('Missing addon did not block verification')[0m
+2026-12-05T08:52:51.9224935Z [36;1m    packlib.sync(root, new, new_commit, instance=instance)[0m
+2026-12-05T08:52:51.9225196Z [36;1m    check(new, new_commit, root, instance)[0m
+2026-12-05T08:52:51.9225403Z [36;1m    check_preserved()[0m
+2026-12-05T08:52:51.9225662Z [36;1m    checkpoint('Missing addon blocks launch verification and is repaired')[0m
+2026-12-05T08:52:51.9225961Z [36;1mfrom hashlib import sha1[0m
+2026-12-05T08:52:51.9226193Z [36;1mfor name in ('packlib.py', 'patch_automobility.py'):[0m
+2026-12-05T08:52:51.9226808Z [36;1m    library = (new / 'tools' / name).read_bytes()[0m
+2026-12-05T08:52:51.9227094Z [36;1m    blob = b'blob ' + str(len(library)).encode() + b'\0' + library[0m
+2026-12-05T08:52:51.9227383Z [36;1m    print(name + ' git blob: ' + sha1(blob).hexdigest())[0m
+2026-12-05T08:52:51.9227666Z [36;1m    print(name + ' SHA-256: ' + sha256(library).hexdigest())[0m
+2026-12-05T08:52:51.9227897Z [36;1mPY[0m
+2026-12-05T08:52:51.9244861Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-05T08:52:51.9245176Z env:
+2026-12-05T08:52:51.9245387Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-05T08:52:51.9245802Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-05T08:52:51.9246159Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-05T08:52:51.9246618Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-05T08:52:51.9246919Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-05T08:52:51.9247188Z   OLD_SHA: 86bfb6838065cc5703cf5fb989d1bc70b76e7c15
+2026-12-05T08:52:51.9247418Z   NEW_SHA: 157af49f3f8073843c6bb5a89d70df3dc34ec2a5
+2026-12-05T08:52:51.9247623Z ##[endgroup]
+2026-12-05T08:53:01.9076259Z PASS: Install exact previous published pack
+2026-12-05T08:53:07.0730737Z PASS: Update to exact candidate; preserve world, controls, runtime settings and other instance
+2026-12-05T08:53:11.5161189Z PASS: Rollback restores previous published JARs and ownership
+2026-12-05T08:53:15.6058778Z PASS: Resync candidate after rollback
+2026-12-05T08:53:19.6562603Z PASS: Missing addon blocks launch verification and is repaired
+2026-12-05T08:53:19.7289802Z packlib.py git blob: 30975695503c6c91a8e39ff98be6fd88c225478c
+2026-12-05T08:53:19.7290233Z packlib.py SHA-256: d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56
+2026-12-05T08:53:19.7290664Z patch_automobility.py git blob: f27c0d6c30d84d1767613b17f83eeb331c5e3f44
+2026-12-05T08:53:19.7291106Z patch_automobility.py SHA-256: 0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b
+2026-12-05T08:53:19.7631308Z Post job cleanup.
+2026-12-05T08:53:19.9186295Z Post job cleanup.
+2026-12-05T08:53:20.0500971Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-05T08:53:20.0792205Z git version 2.56.1.windows.1
+2026-12-05T08:53:20.0853266Z Temporarily overriding HOME='D:\a\_temp\b5d32f2c-4300-4abd-8cbb-28ee89b39d49' before making global git config changes
+2026-12-05T08:53:20.0854181Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T08:53:20.0862830Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Hunters-and-Gates\Hunters-and-Gates\previous
+2026-12-05T08:53:20.1258745Z Removing SSH command configuration
+2026-12-05T08:53:20.1268510Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T08:53:20.1584915Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T08:53:20.6399287Z Removing HTTP extra header
+2026-12-05T08:53:20.6408566Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T08:53:20.6714389Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T08:53:21.1286705Z Removing includeIf entries pointing to credentials config files
+2026-12-05T08:53:21.1296998Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T08:53:21.1557913Z includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git.path
+2026-12-05T08:53:21.1559228Z includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git/worktrees/*.path
+2026-12-05T08:53:21.1590290Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git.path
+2026-12-05T08:53:21.1848556Z D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:53:21.1886253Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git.path D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:53:21.2183014Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git/worktrees/*.path
+2026-12-05T08:53:21.2445903Z D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:53:21.2479892Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/previous/.git/worktrees/*.path D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config
+2026-12-05T08:53:21.2766756Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T08:53:21.7749487Z Removing credentials config 'D:\a\_temp\git-credentials-b6e5c57d-48cc-47fc-94b0-7e21fada5b06.config'
+2026-12-05T08:53:21.8068734Z Post job cleanup.
+2026-12-05T08:53:21.9376698Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-05T08:53:21.9653366Z git version 2.56.1.windows.1
+2026-12-05T08:53:21.9708443Z Temporarily overriding HOME='D:\a\_temp\6a5f6e68-557c-4bb2-b587-efeadc286ee5' before making global git config changes
+2026-12-05T08:53:21.9709377Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T08:53:21.9716727Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Hunters-and-Gates\Hunters-and-Gates\candidate
+2026-12-05T08:53:22.0055351Z Removing SSH command configuration
+2026-12-05T08:53:22.0065278Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T08:53:22.0366977Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T08:53:22.4916759Z Removing HTTP extra header
+2026-12-05T08:53:22.4925909Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T08:53:22.5221880Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T08:53:22.9928670Z Removing includeIf entries pointing to credentials config files
+2026-12-05T08:53:22.9938978Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T08:53:23.0198912Z includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git.path
+2026-12-05T08:53:23.0199464Z includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git/worktrees/*.path
+2026-12-05T08:53:23.0230852Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git.path
+2026-12-05T08:53:23.0487908Z D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:53:23.0523271Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git.path D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:53:23.0813445Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git/worktrees/*.path
+2026-12-05T08:53:23.1122451Z D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:53:23.1156159Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Hunters-and-Gates/Hunters-and-Gates/candidate/.git/worktrees/*.path D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config
+2026-12-05T08:53:23.1446760Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T08:53:23.5961885Z Removing credentials config 'D:\a\_temp\git-credentials-4fd3e51f-ae6d-461e-8a15-aabe830ee8e0.config'
+2026-12-05T08:53:23.6124452Z Cleaning up orphan processes

@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "kind": "root_filled_reviewed_retained_copy_reader_contract",
+  "ready": true,
+  "author_reviewed_pending_contract": {
+    "size_bytes": 3162,
+    "sha256": "39e5a67067ab370794577eae33d58f996844439e244728c8dafe3538c588f1a6",
+    "git_blob": "09ebce57211b12f2d16c4d7676f4e93e08c69631"
+  },
+  "helper": {
+    "branch": "diagnostic/phase6-combined157af-core-absence-log-20261205",
+    "path": ".github/workflows/phase6-combined157af-core-absence-log.yml",
+    "commit": "2786674341941aba3e95801310f30eb64a465c82",
+    "tree": "edd87b3b6689c7cfeaa3cf975d52de8f9c9cbf3f",
+    "ordered_parents": [
+      "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619"
+    ],
+    "job_name": "inspect-saved-core-absence-log",
+    "run_id": null,
+    "job_id": null
+  },
+  "fixed_retained_copy_spec": {
+    "schema": 1,
+    "ready": true,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+    "source_tree": "dbc761736a5849722f130fad26b00f6d31a50eb6",
+    "event_head": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+    "base_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "source_parents": [
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "source_checkout_role": "custody_reader_push_head",
+    "source_event": "push",
+    "source_branch": "diagnostic/phase6-combined157af-core-originals-20261205",
+    "source_workflow": ".github/workflows/phase6-combined157af-core-originals.yml",
+    "run_id": 47506073178,
+    "run_attempt": 1,
+    "run_terminal_required": true,
+    "run_conclusion": "success",
+    "job_id": 145630525250,
+    "job_name": "inspect-original-failed-core",
+    "job_conclusion": "success",
+    "artifact_id": 15927006543,
+    "artifact_name": "phase6-original-combined157af-core-47506073178",
+    "artifact_bytes": 3564668,
+    "artifact_sha256": "a3d980ac8f815450d3c4ddd63495cb8ae9bb1147a25437c0576bc32dadf3f80e",
+    "helper_branch": "diagnostic/phase6-combined157af-core-absence-log-20261205",
+    "helper_parent": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+    "forbidden_original_artifact_id": 15925202216,
+    "retained_original_zip_identity": {
+      "bytes": 3024222,
+      "sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
+      "git_blob": "2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"
+    },
+    "retained_first_inspection_identity": {
+      "bytes": 112937,
+      "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
+      "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
+    },
+    "retained_member_name": "gametest-without-society/logs/latest.log",
+    "retained_member_identity": {
+      "bytes": 9740984,
+      "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+      "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+    },
+    "first_inspection_spec": {
+      "schema": 1,
+      "ready": true,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+      "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "pull_request": 206,
+      "source_event": "pull_request",
+      "source_branch": "integration/phase6-native-closeout-20261204",
+      "source_workflow": ".github/workflows/powers.yml",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "run_terminal_required": false,
+      "job_id": 145615714735,
+      "job_name": "build-and-test",
+      "job_conclusion": "failure",
+      "artifact_id": 15925202216,
+      "artifact_name": "huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "artifact_bytes": 3024222,
+      "artifact_sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
+      "helper_branch": "diagnostic/phase6-combined157af-core-originals-20261205",
+      "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "original_full_job_log": {
+        "state": "retrieval_failed",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "original_request_count": 1,
+        "endpoint_consumed": true,
+        "retry_allowed": false,
+        "retrieval_receipt_blob": "2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379",
+        "scope": "The core evidence owner's sole original full-job-log request returned Transport closed with no original log body and is permanently consumed. The saved 114-byte tool error is not a native log. This inspector never requests that log or an alternate endpoint."
+      },
+      "source_parents": [
+        "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      ],
+      "source_checkout_role": "pull_request_test_merge"
+    },
+    "first_recovery_proof": "76f5665d4af4c784512d502c78c91d0d4be2eea3",
+    "acquisition_scope": "Only the never-acquired retained-copy artifact 15927006543 is requested. Original artifact 15925202216 and all original/helper log endpoints remain forbidden."
+  },
+  "code": {
+    "producer": {
+      "size_bytes": 30429,
+      "sha256": "f39f3d6105d897111488911b0c726cb8bb735b77b550b6e69be5510fc0ad25e8",
+      "git_blob": "2da14360a3f6dc6f89012c7b0d191f36b692754c"
+    },
+    "decoder": {
+      "size_bytes": 26125,
+      "sha256": "16cc3a4329f5935f22ab9c8a36a7bb7131ac9608e174758423cc2a75265c06dd",
+      "git_blob": "e72a639de82282d5cb7a5df418905aa8010754f1"
+    },
+    "ready_workflow": {
+      "size_bytes": 41959,
+      "sha256": "d1f1e70d255bf82a80827fbea6bd79ba0907747431b6f84f5c6c3dda54b15653",
+      "git_blob": "e2b20127706655780bc2475cda426bc130bd236e"
+    },
+    "ready_spec": {
+      "size_bytes": 4099,
+      "sha256": "456a635e7f78562a006dc6aa4b35e508b6eb2c87e8b15417abc1e87a4f72dea7",
+      "git_blob": "1d315e13b1484916797e7644f71c411e352f4f2c"
+    }
+  },
+  "ready_only_fill": {
+    "size_bytes": 1654,
+    "sha256": "f42b983729f453c9502313f2a595a515e68a352878dde332de2c21642a4e4331",
+    "git_blob": "93f5979df9c7785b8e1d6aec4564d06aa191a9bf"
+  },
+  "source_content_peer": {
+    "size_bytes": 3931,
+    "sha256": "56d8e9273ea107d09f80b02bd03e1c73be01a2de986b7332d11911aed0ba62af",
+    "git_blob": "420b737f49d3420e810ea125bf37823c8fbe9b44"
+  },
+  "decoder_content_peer": {
+    "size_bytes": 7805,
+    "sha256": "1e63e6f6cdc8d2eb5bb7c9b184b07e378f2a58d37ce90b5eb326144f62bd454c",
+    "git_blob": "67805dce5735393227ec425a11de7238b11f6725"
+  },
+  "independent_concrete_tree": {
+    "size_bytes": 2547,
+    "sha256": "865428362d213bd722c294414fb16cd6145d05d946a2956ce703636302207748",
+    "git_blob": "bf01a8923036d06e98fc335eeaa602c78ffde754"
+  },
+  "independent_tree_proof": {
+    "size_bytes": 9884,
+    "sha256": "b481bb19b5b03548ddea21ef388ce6ceb094f3e4fb30180d780f04b7e71f8084",
+    "git_blob": "7454d936a4ab3b866df0f64a04048861a2f0fb29"
+  },
+  "complete_plan": {
+    "size_bytes": 3291920,
+    "sha256": "4f26b10ad7fe7369c0704bb3c61d42a17a4febebbd1dbf507336b71dc0af3993",
+    "git_blob": "c04a02aa5ff2759acc0e8bf36cd35cd5ef5910ad"
+  },
+  "root_complete_tree_proof": {
+    "size_bytes": 1607,
+    "sha256": "b7b0dd3edd016c16d3d902c56902012aedd32e5ba4bd47a7d47910504ec5df96",
+    "git_blob": "d1275c760dbd26138e99bddec9af614f66647bdc"
+  },
+  "fresh_custody_metadata": {
+    "size_bytes": 23025,
+    "sha256": "b80164638ea16e7cb1fc0de45677ed90fff1eee58c43640258ca9e4eaf8e3a31",
+    "git_blob": "192d7b9121c6163aa51699ff8c2c679388c2a881"
+  },
+  "retained_copy_allocation": {
+    "owner": "/root",
+    "artifact_id": 15927006543,
+    "maximum": 1,
+    "consumed_before_launch_required": true,
+    "retry_allowed": false
+  },
+  "forbidden_original_artifact": {
+    "id": 15925202216,
+    "permanently_consumed": true,
+    "requests_allowed": 0
+  },
+  "helper_original_log": {
+    "owner": "/root",
+    "maximum": 1,
+    "terminal_required": true,
+    "consumed_before_endpoint_required": true,
+    "full_UTF8_saved_and_read_back_before_interpretation": true
+  },
+  "scope": "Only the new fixed retained-copy artifact may be acquired. Original native artifact/log budgets stay spent, source and native acceptance remain unchanged.",
+  "native_acceptance": false
+}

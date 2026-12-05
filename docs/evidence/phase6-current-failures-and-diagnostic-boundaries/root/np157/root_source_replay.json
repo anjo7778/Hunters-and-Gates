@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "root_promotion_source_author_proof_reexecution",
+  "parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "checker": {
+    "size_bytes": 21075,
+    "sha256": "aab146f540cbe45c64571e09c436ebe9574b1453723cd5c80ad106417edc2683",
+    "git_blob": "6a8d533bb856376e802205ec318e7b3c337b3cb7"
+  },
+  "manifest": {
+    "size_bytes": 12550,
+    "sha256": "c9503fa0b499df28c2ec5bb100b6e9738d4642eb689d5c96cd468fd884a62461",
+    "git_blob": "491ac36c16a4d4cc365f01f4f62dfc13a7db573b"
+  },
+  "expected_proof": {
+    "size_bytes": 61907,
+    "sha256": "c001a2b79a44d4a10050b1a869ed0237ab331f243b307f8d0937ea0d7cf1888c",
+    "git_blob": "12d809af59b6beca394c4257615dd1a54f19cdf9"
+  },
+  "complete_input_count": 44,
+  "complete_input_bytes": 1707530,
+  "exact_proof_output": true,
+  "passed": 461,
+  "failed": 0,
+  "root_read_complete_helper_and_native_wrappers": true,
+  "no_native_execution": true,
+  "independent_peer_pending": true
+}

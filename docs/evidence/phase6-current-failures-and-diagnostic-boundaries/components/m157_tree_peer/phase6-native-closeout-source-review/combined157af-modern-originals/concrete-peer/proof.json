@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "kind": "independent_current_modern_reader_concrete_tree_and_ready_fill_peer",
+  "checks_passed": 50,
+  "checks": [
+    {
+      "name": "complete original plan body/hash",
+      "pass": true
+    },
+    {
+      "name": "planned exact base",
+      "pass": true
+    },
+    {
+      "name": "planned exact candidate",
+      "pass": true
+    },
+    {
+      "name": "actual base commit/tree/sole ordered parent",
+      "pass": true
+    },
+    {
+      "name": "actual candidate commit/tree/sole ordered parent",
+      "pass": true
+    },
+    {
+      "name": "plan matches actual ordered parents",
+      "pass": true
+    },
+    {
+      "name": "actual executed PR merge/head tree and ordered base/head parents",
+      "pass": true
+    },
+    {
+      "name": "base complete actual recursive API response",
+      "pass": true
+    },
+    {
+      "name": "base exact leaf count and unique paths",
+      "pass": true
+    },
+    {
+      "name": "base every actual leaf path/mode/type/SHA matches full plan",
+      "pass": true
+    },
+    {
+      "name": "base every-directory count and recomputed root",
+      "pass": true
+    },
+    {
+      "name": "base all941 directories incl root independently reencoded and matched actual API/plan",
+      "pass": true
+    },
+    {
+      "name": "candidate complete actual recursive API response",
+      "pass": true
+    },
+    {
+      "name": "candidate exact leaf count and unique paths",
+      "pass": true
+    },
+    {
+      "name": "candidate every actual leaf path/mode/type/SHA matches full plan",
+      "pass": true
+    },
+    {
+      "name": "candidate every-directory count and recomputed root",
+      "pass": true
+    },
+    {
+      "name": "candidate all941 directories incl root independently reencoded and matched actual API/plan",
+      "pass": true
+    },
+    {
+      "name": "exact7532 preserved/zero replaced/deleted/one addition",
+      "pass": true
+    },
+    {
+      "name": "sole addition is exact reviewed ready workflow",
+      "pass": true
+    },
+    {
+      "name": "exact full-plan change declaration",
+      "pass": true
+    },
+    {
+      "name": "fixed isolated branch/path",
+      "pass": true
+    },
+    {
+      "name": "complete actual ready workflow body",
+      "pass": true
+    },
+    {
+      "name": "actual added workflow size",
+      "pass": true
+    },
+    {
+      "name": "exact frozen pending artifacts",
+      "pass": true
+    },
+    {
+      "name": "exact root ready spec",
+      "pass": true
+    },
+    {
+      "name": "only ready spec scalar differs",
+      "pass": true
+    },
+    {
+      "name": "complete exact spec unfill",
+      "pass": true
+    },
+    {
+      "name": "complete exact workflow unfill; producer and all other bytes unchanged",
+      "pass": true
+    },
+    {
+      "name": "standalone ready spec equals exact embedded spec",
+      "pass": true
+    },
+    {
+      "name": "concrete helper parent retains actual source roles",
+      "pass": true
+    },
+    {
+      "name": "unchanged original job/run/artifact bindings",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved .github/workflows/modern-world.yml",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved .github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/build.gradle",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved tools/fetch_addon_dependencies.py",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "pass": true
+    },
+    {
+      "name": "original source pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "all18 canonical source pins retained",
+      "pass": true
+    }
+  ],
+  "leaf_tuple_checks": 15065,
+  "directory_hash_checks": 1882,
+  "complete_plan_identity": {
+    "size_bytes": 3291404,
+    "sha256": "89e4e5149d57a6a309e73d22e3bd5345b57d23ffaf51c8e89658037801cbb51a",
+    "git_blob": "c46609eff5f457150ba06a214a212219401dee68"
+  },
+  "actual": {
+    "base": {
+      "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+      "ordered_parents": [
+        "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    "candidate": {
+      "commit": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+      "tree": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+      "ordered_parents": [
+        "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      ]
+    },
+    "executed_merge": {
+      "commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+      "ordered_parents": [
+        "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      ]
+    }
+  },
+  "normalized_actual_tuple_and_directory_identities": {
+    "base": {
+      "leaves": {
+        "size_bytes": 1230623,
+        "sha256": "e36bf51ae28e1902444f2e7cefb48a39663e689ef0362d4ab6ae0ca78178fb92",
+        "git_blob": "fdabab174f447272045cd1e5b194947bfb9b94ce"
+      },
+      "directories": {
+        "size_bytes": 106083,
+        "sha256": "7b299a0dbce4b0253a1aafe01f90c42d81a9af68cb4c24dd875260095e96ec28",
+        "git_blob": "cfee04da51650bc97f6d80fca98c6200251704d6"
+      },
+      "reencoded_root": "ca4794a21569a009b603cb62645822dd3f20840b",
+      "leaf_count": 7532,
+      "directory_count": 941
+    },
+    "candidate": {
+      "leaves": {
+        "size_bytes": 1230773,
+        "sha256": "4228b3c05bf9975d003dfe08aa7916e6396e5acd4a4c59264ac1c57e82d37e27",
+        "git_blob": "b7d2e4c4590abf3bb68b52f776caddb6f3021c8f"
+      },
+      "directories": {
+        "size_bytes": 106083,
+        "sha256": "50acb46bcfc05edbe1862878aa7d0ca54f141966ddbf0161696ee1de726eb8ce",
+        "git_blob": "ecc376a09f00d3a193c6fc90055b95c65e7c7aa4"
+      },
+      "reencoded_root": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+      "leaf_count": 7533,
+      "directory_count": 941
+    }
+  },
+  "changes": {
+    "preserved": 7532,
+    "replacements": 0,
+    "deletions": 0,
+    "additions": [
+      {
+        "path": ".github/workflows/phase6-combined157af-modern-originals.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "05e1b1ad86a47bbf56d42d4b855af7d8f28e6574"
+      }
+    ]
+  },
+  "ready_only_fill_verified": true,
+  "canonical_pins": 18,
+  "original_requests": 0,
+  "ref_actions": 0,
+  "native_execution": false,
+  "scope": "Independent verification of root-composed actual commit/tree and ready-only fill; source authoring and independent source peers remain separately bound. This is not artifact allocation or native qualification."
+}

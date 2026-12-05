@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "root_current_pr_journey_reader_ready_only_fill",
+  "at": "2026-12-05 10:57:52 UTC",
+  "author_peer_bound_contract": {
+    "size_bytes": 6695,
+    "sha256": "83cbde53a02f22f2ff561360d105c5e5bb22db33d0b6bbd31851f4e1ae404a32",
+    "git_blob": "b6ad52855e5292975f9fa81334f43f04257da4a9"
+  },
+  "producer_peer": {
+    "size_bytes": 5414,
+    "sha256": "3dbbeeb0fc4efcefb094b9cff9ec4971cdc6c8ea07f802ab464262217b88e37b",
+    "git_blob": "7cea0a8b3d92fb146eeff8916f88e72ed2e5dc22"
+  },
+  "decoder_peer": {
+    "size_bytes": 9361,
+    "sha256": "5537418d49fbdb66615ce16197e84fda6c80e08ccef3636127fbb128eae5c5db",
+    "git_blob": "baf7d10871c83caf873feaec13b96747468095c9"
+  },
+  "root_static_reexecution": {
+    "size_bytes": 1177,
+    "sha256": "8cd03cbbe315d83a029de83fd6490601c4e7af4ebdf2aae80fc1f16446cec829",
+    "git_blob": "746010452aacf316f19417fc0dfc8bd6d157a79d"
+  },
+  "original_spec": {
+    "size_bytes": 2205,
+    "sha256": "27e93fd58f0443a204701f396927eb07a5044502c21e5e22d8a49e2d490ac12a",
+    "git_blob": "3189411b368ad7e9686d0107e2640acb01355c4f"
+  },
+  "original_workflow": {
+    "size_bytes": 39789,
+    "sha256": "36985d3cae839abd24ef47b95b810cf287ffec4777fd44e5f98f024ff2ff6265",
+    "git_blob": "f9b7166f0be34b7e67fe25dd680cd49290c864c6"
+  },
+  "ready_spec": {
+    "size_bytes": 2204,
+    "sha256": "ed204534adb2cd18de40080f2c3e7aea889fb20f384b57ff574076718f063287",
+    "git_blob": "767b72377a54657cbe718ad2ff02c32690175e52"
+  },
+  "ready_workflow": {
+    "size_bytes": 39788,
+    "sha256": "1720069bafb65f5ea7b3cafa22f510fa3e753ebc6f2701d866595aac21e46ea2",
+    "git_blob": "10d03bc8f4a892759dc0469e257f1795dac167a2"
+  },
+  "producer_unchanged": {
+    "size_bytes": 30753,
+    "sha256": "d2e341ee3e4e2635ff9ccc9d0a34cd25148f76c3036572c67d0dc26da85cc220",
+    "git_blob": "4fb3a82df92d3705ed05a8c0c6eef516e528b666"
+  },
+  "decoder_unchanged": {
+    "size_bytes": 32051,
+    "sha256": "e7acffd87185d09b56f06c0d661c8ce2a3b563e407927e097f23ef9fbe44c592",
+    "git_blob": "36558f1cf77011477a52625456774b91f703127b"
+  },
+  "sole_change": "The single top-level ready false→true scalar in standalone spec and its exact compact embedded copy.",
+  "standalone_and_embedded_spec_exact": true,
+  "complete_reverse_to_reviewed_bytes": true,
+  "source_or_native_behavior_changes": false,
+  "original_requests": 0,
+  "native_acceptance": false
+}

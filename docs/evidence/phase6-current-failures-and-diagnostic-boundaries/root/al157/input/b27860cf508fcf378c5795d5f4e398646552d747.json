@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "kind": "arsenal_exact_body_lifecycle_source_manifest",
+  "ready": false,
+  "status": "FROZEN_SOURCE_AWAITING_INDEPENDENT_PEER_AND_ROOT_COMPOSITION",
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "actual_failed_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "approval": "552a59fab597402fa63338cc3dbbe4d5982b03a4",
+  "proposal": "6ba371d39068ade0dc7bda90de01be76636246e5",
+  "actual_failure": "dd941236051b813c1c106c0f98ee844dc4c4e70e",
+  "source_map": {
+    "size_bytes": 4296,
+    "sha256": "f313ba5afaaccf93f16a552b0490eabaca15707e183482b38229b141196f86e4",
+    "git_blob": "c0f66178c22bddc14a1d75014992711b0bb1e0ff"
+  },
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f83841722d02ace5e6eff2f61b0b6f55d64fef3",
+      "size": 8648,
+      "sha256": "6994269993d669969dd033e4ea7e0f7af591b60d50344bb0ac1149f851d481c0",
+      "baseline": {
+        "size_bytes": 7780,
+        "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+        "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5"
+      },
+      "role": "fixture"
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00f43adb0e418fc21370b70de1be23529d382140",
+      "size": 71418,
+      "sha256": "6272bf5798aef000d72f2c31649bbffa4ead7e697280344525aa6414d96a27d6",
+      "baseline": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "role": "build"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ca89a2327418b6b302e056ed69753dd2e38a6a5",
+      "size": 1331,
+      "sha256": "6b50b1dd0967b8b3f8647ceb243479f04753cc2c714a6e712a712da6717cbf2d",
+      "baseline": {
+        "size_bytes": 1238,
+        "sha256": "9565b3080419db17eeefabee324ef0e36653462b471207637eaed35e9b018677",
+        "git_blob": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b"
+      },
+      "role": "toml"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a811b3a2f177fa701878133aeb32063139b599b",
+      "size": 29195,
+      "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+      "baseline": null,
+      "role": "helper"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerDeathObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9070aaf11e51d753cb792fbafc0034da1c578477",
+      "size": 2143,
+      "sha256": "3568ffe7cc38fb39b49a9d347a771b7e57c94d53d39f85c6c3940eee5d63e804",
+      "baseline": null,
+      "role": "death_mixin"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerRemovalObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "154df4da275d26715847bea7499edda0a6b76301",
+      "size": 1234,
+      "sha256": "97cc41d602481275db1918a35967aad10feb5a1ca1c6ff2a893935b4beff3f26",
+      "baseline": null,
+      "role": "removal_mixin"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerTestFinishObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf3762b43a9d1386c79b8eda0f67ad32d455667e",
+      "size": 861,
+      "sha256": "b6fa78f6f24c806bbd0f5c6642af169db02530f44135bfb377d1f158d0f8f1d5",
+      "baseline": null,
+      "role": "finish_mixin"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerLifecycleObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9b2337617c4b4e28a1575b95bc1cc1331fbb6b1",
+      "size": 977,
+      "sha256": "ea24b2b139e0f31839f8ee60c25abff7ec07346c8efcd432dcda2bbea00fd6f4",
+      "baseline": null,
+      "role": "plugin"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8385c143e875fbee3b187bf94caed346e097e525",
+      "size": 411,
+      "sha256": "ce0496101a1c5fc36e54d0381784f4dd8b0d005cee3a2a6ca724818ae0c8376c",
+      "baseline": null,
+      "role": "config"
+    }
+  ],
+  "derivation": {
+    "size_bytes": 45503,
+    "sha256": "e2d5861c6b9521f7d33c46ea2a6b0c8baeac13ff5ded9132ec3d67d61685a151",
+    "git_blob": "05c6ed399d53970f5e45268e233ad287495b4531"
+  },
+  "unified_patch": {
+    "size_bytes": 44933,
+    "sha256": "eff731e1bde03ade46c5d570bb5b37399123f0d8554e40678a3345291580adb7",
+    "git_blob": "dde58e96d207683769d7c2e18379c6cfb26edea1"
+  },
+  "projection": {
+    "identity": {
+      "size_bytes": 31988,
+      "sha256": "717f021757e6b7dae4a1de7b58d2ef8034bd5ae7932f230dd2b4e4b85f7a682b",
+      "git_blob": "2ce7c2c4638f10a6806ef8ff03d42426862237ad"
+    },
+    "scope": "Complete maximum field-union with five death records, two removal records, four body-state records, two sixteen-frame stacks and all counters. Plain ASCII bounded strings and conservatively quoted widest scalar representations; not an arbitrary escaping/Unicode upper bound.",
+    "max_line_chars": 153,
+    "runtime_byte_cap": 32768,
+    "runtime_line_cap": 512
+  },
+  "defaults": {
+    "property": "huntersgates.arsenalPlayerLifecycleObservation",
+    "gradle_property": "arsenalPlayerLifecycleObservation",
+    "default": "false",
+    "isolated_enable_argument": "-ParsenalPlayerLifecycleObservation=true",
+    "actual_gameTestServer_property": "systemProperty in neoForge.runs.gameTestServer"
+  },
+  "preservation": [
+    "Every original fixture statement/call/assertion/short-circuit/cleanup/timer remains in original order outside inserted observer-only bridges.",
+    "Every wrapped native original is called exactly once with its actual supplied arguments and original exception propagation; observer before/finally calls have independent Throwable guards.",
+    "No production source, actor, health, pose, mana, native tick count, callback, world query, bounds or deadline is changed."
+  ],
+  "scope_limits": [
+    "The original 61 setup player ticks before formationArena returns are outside observation.",
+    "Event cancellation is distinct from post-method body state and actual stored removal reason.",
+    "Partial, pre-arm, masked, capped, unavailable and abrupt observations cannot establish absence.",
+    "Exact release-linked public source and current regenerated native sources are not installed class/JAR equivalence; compile and Mixin application remain hosted gates.",
+    "This is passive diagnostic preparation, not gameplay repair or native acceptance."
+  ],
+  "independent_peer": null,
+  "author_checker": null,
+  "author_proof": null,
+  "root_wrapper": null,
+  "candidate": null,
+  "tree": null,
+  "run": null,
+  "job": null,
+  "original_requests": 0,
+  "ref_actions": 0,
+  "native_execution": false
+}

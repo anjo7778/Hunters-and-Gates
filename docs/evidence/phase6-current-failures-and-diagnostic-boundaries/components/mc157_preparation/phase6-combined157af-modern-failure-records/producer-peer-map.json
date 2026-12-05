@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "independent_modern_retained_copy_producer_peer_evidence_map",
+  "scope": "Static source/custody peer only; no original acquisition, execution or ref action.",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-retained-failure-records/independent-producer-peer/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5749,
+      "sha256": "d9ab61836747c44624f3cce5b1da2bafda08b6e98e0904f369c00dc6b9fc16e1",
+      "git_blob": "135dc724ef6caa3ba859f7abb88eb0ae0084d74a"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-retained-failure-records/independent-producer-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6754,
+      "sha256": "e9afc263e316b720691115914e6bde748f1e5addfeb58b1dc02d3e87444e0d40",
+      "git_blob": "80f706c3875ec4e34eff88556651b735888198a2"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-retained-failure-records/independent-producer-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 16261,
+      "sha256": "b837e5410be7bca74c743b2f75b9ca2b514d3b664e0f4deff80eeaa17e758a16",
+      "git_blob": "5790d8a6568c8b393e66312fe016227c2b5db211"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-retained-failure-records/independent-producer-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7456,
+      "sha256": "13d4b86413f89ba34d9295b90c9212dbeefc7a6b73814a28d39b4ed446aa3bbb",
+      "git_blob": "05aef5098559074df6a008af39450e4b4f91f20c"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-retained-failure-records/independent-producer-peer/source-custody-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 31585,
+      "sha256": "a4586a07d772b246ec675929f3f6e661847eda9aa61fbae31b25d7c0c21b5e88",
+      "git_blob": "43cbc9ce942789f93bbe31d3ce12ca236ec921d3"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-retained-failure-records/independent-producer-peer/metadata/.github__workflows.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 23319,
+      "sha256": "8532b214b2d24fae80467573e7519a69f5dce9eed149a56ba9c3ca8a0535e993",
+      "git_blob": "6ac739d52f8c44b2a07783ea2afdc6d4bdea145a"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-retained-failure-records/independent-producer-peer/metadata/addon.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 11222,
+      "sha256": "4ca3c190eff278e9803c1c1b691d2f1976336a08e392c16859dcbd084751e839",
+      "git_blob": "bd63ee1844c59b7e255fa64b0b9fa6a3aa760e88"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-retained-failure-records/independent-producer-peer/metadata/tools.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 103083,
+      "sha256": "0a2cf4350b4d9d2ece2f7442085055e9cb076d32476675d604d92f62716e2a57",
+      "git_blob": "da8f3000ba2efa70cce34136f907e057f898d281"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-retained-failure-records/independent-producer-peer/metadata/addon__src__gameTest__java__com__huntersandgates__families__spirit_arsenal__gametest.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6361,
+      "sha256": "f961039eb600873f01d639288f47f526262509814811fa283d8ab6f72648e061",
+      "git_blob": "4cd21d777c2b08ee6ab39fc45bc34d06fed09090"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-retained-failure-records/independent-producer-peer/metadata/addon__src__gameTest__java__com__huntersandgates__test.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 347448,
+      "sha256": "fa390280cfb7976216633f26fd3d5b1ed46051dc645735bd170c414737cff231",
+      "git_blob": "e5c79bd293d7ad24f49ca91a5fa319b0eeae6928"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-retained-failure-records/independent-producer-peer/metadata/custody-commit.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1226,
+      "sha256": "4d7c62d0bfa7af5b7120309c0d2092c9a565b8e1b88c1cda131c077858a208eb",
+      "git_blob": "3e8e1bcb26306fc1b61e4a2dc3364c498ca3369a"
+    }
+  ],
+  "files_count": 11
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "current_journey_saved_original_literal_and_source_proof",
+  "checks": 5811,
+  "all_checks_passed": true,
+  "report_nodes": 39439,
+  "report_selected_whole_values": 205,
+  "source_files": 10,
+  "source_spans": 21,
+  "log_selected_whole_lines": 22,
+  "retained_wait_rows": 1177,
+  "completed_boarding_wall_millis": 2487749,
+  "charter_logged_wait_nanoseconds": "35197100800",
+  "waits": [
+    {
+      "name": "private_charter",
+      "rows": 5,
+      "budget_millis": 2327350,
+      "native_elapsed_millis": 20150,
+      "wall_elapsed_millis": 20157,
+      "remaining_native_millis": 2307200,
+      "boarded_native_vehicle": null
+    },
+    {
+      "name": "passenger_flight_journey/0",
+      "rows": 41,
+      "budget_millis": 1742550,
+      "native_elapsed_millis": 201250,
+      "wall_elapsed_millis": 201188,
+      "remaining_native_millis": 1541300,
+      "boarded_native_vehicle": "7187504796414480500"
+    },
+    {
+      "name": "international_train_journey/0",
+      "rows": 119,
+      "budget_millis": 2207100,
+      "native_elapsed_millis": 239400,
+      "wall_elapsed_millis": 239358,
+      "remaining_native_millis": 1967700,
+      "boarded_native_vehicle": "899720151542820203"
+    },
+    {
+      "name": "metro_transfer_journey/0",
+      "rows": 714,
+      "budget_millis": 2207100,
+      "native_elapsed_millis": 1446800,
+      "wall_elapsed_millis": 1446827,
+      "remaining_native_millis": 760300,
+      "boarded_native_vehicle": "-6480117377567904094"
+    },
+    {
+      "name": "metro_transfer_journey/1",
+      "rows": 38,
+      "budget_millis": 2207100,
+      "native_elapsed_millis": 75150,
+      "wall_elapsed_millis": 75162,
+      "remaining_native_millis": 2131950,
+      "boarded_native_vehicle": "-6480117377567904094"
+    },
+    {
+      "name": "return_train_journey/0",
+      "rows": 260,
+      "budget_millis": 1803300,
+      "native_elapsed_millis": 525250,
+      "wall_elapsed_millis": 525214,
+      "remaining_native_millis": 1278050,
+      "boarded_native_vehicle": "-6480117377567904094"
+    }
+  ],
+  "scope": "Static exact-byte/lexical/source/arithmetic validation of saved originals only. No original endpoint, reader factory, game/native execution, new world query or behavior simulation. Snapshot and call-coverage limitations remain explicit."
+}

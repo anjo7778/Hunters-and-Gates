@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "current_journey_availability_preparation_file_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-combined157af-current-journey-availability-proposal/proposal.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e844d322e0d7621e20e5c980c5289cb4be618b1",
+      "size_bytes": 12277,
+      "sha256": "0817519d60cdc3b002f28b0b69090c6b7e8db73b14647c7217f765a0b74babbc",
+      "role": "new saved/readback review artifact"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-journey-availability-proposal/source-and-operands.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43042118a219b59b7b18368a8c11027dcb7b6baa",
+      "size_bytes": 45406,
+      "sha256": "5a801588b5212e674c2b7c3d020e300e77a16390c457c21f4ea06f4f571c6735",
+      "role": "new saved/readback review artifact"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-journey-availability-proposal/check-budget.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97029b0348bbd4aa0dc5b80921b96f2200d2b662",
+      "size_bytes": 4360,
+      "sha256": "acc501b00ab2a51260e7774d8c15cc36ed71f0830aed3e3e11be217eec71c05b",
+      "role": "new saved/readback review artifact"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-journey-availability-proposal/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6eced33ca8223a3f4234492029d3590a3a187f5e",
+      "size_bytes": 1518,
+      "sha256": "f26b3635527335561d765aa3a50f1a896fd61997a17e94ad887939248a1fd526",
+      "role": "new saved/readback review artifact"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-journey-availability-proposal/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a7d3713a16b1b8ac5511df493690de30d1fd620",
+      "size_bytes": 3245,
+      "sha256": "51b25ea6ce22c1300a9d2bb66d11f5e0a89432ba1c2f3740453ff2fadfdf9239",
+      "role": "new saved/readback review artifact"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-journey-availability-proposal/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bf19bc36976b49cd51654bad6ae3250d288f39d",
+      "size_bytes": 1060,
+      "sha256": "9a004aab81add0d4b48ce084ea5270d12cfc6d755d53013c46d671cedea4073f",
+      "role": "new saved/readback review artifact"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-journey-availability-proposal/source/NativeTimetableBound.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31",
+      "size_bytes": 4103,
+      "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+      "role": "exact existing current source, complete saved-body fetch and hash verified; evidence copy"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-journey-availability-proposal/source/TransportService.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c681aea7bfafe7a831542920ef127a9958396632",
+      "size_bytes": 46829,
+      "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+      "role": "exact existing current source, complete saved-body fetch and hash verified; evidence copy"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-journey-availability-proposal/source/TransportState.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b376f083beac7e0ae854833910c9247dadfb500c",
+      "size_bytes": 43980,
+      "sha256": "e0840eda46a160d5aa0f28faa67a710e9a4b62b048c8549224f3409c9e10b9a2",
+      "role": "exact existing current source, complete saved-body fetch and hash verified; evidence copy"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-journey-availability-proposal/metadata/testSupport-e364-directory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28b1c59463b6f010a9c85ba07da5ca6eacba8a49",
+      "size_bytes": 4280,
+      "sha256": "f3f58f2e304a9ee0bc78b4d9783ca647101e18c0892840b1ffba6117bd2e6592",
+      "role": "fresh exact-e364 narrow source directory saved and fully read back"
+    }
+  ],
+  "payload_count": 10,
+  "mapped_bytes": 167058,
+  "factual_map": "7acf5d449ee72606cf274c4c550751841a13b1a2",
+  "proposal_only": true,
+  "exclude_map_itself": true
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "retained_copy_ZIP_budget_consumed_before_launch",
+  "at": "2026-12-05 10:37:52 UTC",
+  "owner": "/root",
+  "artifact_id": 15926916846,
+  "run_id": 47506750258,
+  "job_id": 145632653573,
+  "custody_source": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+  "expected_bytes": 82959,
+  "expected_sha256": "9cd24ec9050dd9220b8c5f967074084ed642b077ce40ccf885d4404fb3fd8f6a",
+  "forbidden_original_artifact_id": 15925531482,
+  "original_request_allowed": false,
+  "maximum_copy_requests": 1,
+  "consumed": true,
+  "retry_allowed": false,
+  "launch_intent": "7db1e86f72e626244faf149fa99acaa496c02300",
+  "physical_copy_acquisition": "not_yet_observed"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "arsenal_runtime_linkage_evidence_map",
+  "source_unchanged": true,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/runtime-linkage-review.json",
+      "size_bytes": 7873,
+      "sha256": "34cec681c390a8d0dbdd31efc7ca40848fc6c2810c6627103ffd7d3250335780",
+      "git_blob": "0ae9ad522c1f03e77967ab130b0c86643a486e1b"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/runtime-linkage-primary-sources.json",
+      "size_bytes": 128941,
+      "sha256": "ab75273554bd4786790258cf726f6b3927f68096839d215c5d9edff62890d66e",
+      "git_blob": "8ca9b43ac0ce1e583bcd3ce8868ad80925c5112f"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/check-runtime-linkage.js",
+      "size_bytes": 9459,
+      "sha256": "8f4f158c3602ad7c8dab4104e560c20989fc45a04ddb3571dcc36e2aaaf07726",
+      "git_blob": "ca77c2105e4162a8398fb057af85fb4f50192966"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/runtime-linkage-proof.json",
+      "size_bytes": 16126,
+      "sha256": "e70a51127dbe79712ac666304bdda4316efadaf050b0ddf88eb0b15c779faa3c",
+      "git_blob": "b14623abea5ca6c1b760e4aa99ab0f364bbee099"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/runtime-linkage-inputs.json",
+      "size_bytes": 495,
+      "sha256": "ac2fc4e374ed71d361b3c8ababc9a5e9722b2b652ba21cb2ceeb38b39129282b",
+      "git_blob": "4fe9573bfce2c43979ab48c0e24ed546b3f3d32f"
+    }
+  ]
+}

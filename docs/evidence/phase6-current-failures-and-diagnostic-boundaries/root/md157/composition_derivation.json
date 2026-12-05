@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "root_modern_diagnostic_composition_derivation",
+  "ready": false,
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "branch": "diagnostic/phase6-combined157af-modern-lifecycle-promotion-20261205",
+  "workflow": ".github/workflows/phase6-combined157af-modern-lifecycle-promotion.yml",
+  "shared": [
+    {
+      "path": "addon/build.gradle",
+      "base": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "candidate": {
+        "size_bytes": 71574,
+        "sha256": "ced61f1eb60bb0184ad6cfc00b5039f3226e5e569fb4a14e59a5b79655f8c26c",
+        "git_blob": "b5652d3d1030f4bb172713dfebfbd7a58a428e1f"
+      },
+      "anchor": "            systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')",
+      "arsenal_append": "\n            systemProperty 'huntersgates.arsenalPlayerLifecycleObservation', providers.gradleProperty('arsenalPlayerLifecycleObservation').getOrElse('false')",
+      "promotion_append": "\n            systemProperty 'huntersgates.nativeEntityPromotionObservation', providers.gradleProperty('nativeEntityPromotionObservation').getOrElse('false')",
+      "standalone_candidates_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "base": {
+        "size_bytes": 1238,
+        "sha256": "9565b3080419db17eeefabee324ef0e36653462b471207637eaed35e9b018677",
+        "git_blob": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b"
+      },
+      "candidate": {
+        "size_bytes": 1416,
+        "sha256": "31f527f9c55605ecb281526d4d5c8a60864c0057f79a2a1df96888b96c725442",
+        "git_blob": "facef59822613d4d08cf13a72a7c09bf4346b382"
+      },
+      "arsenal_append": "\n[[mixins]]\nconfig=\"huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json\"\n",
+      "promotion_append": "\n[[mixins]]\nconfig=\"huntersgates.game_test.entity_promotion_observation.mixins.json\"\n",
+      "standalone_candidates_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "wrapper": {
+    "source": {
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    "original_job_start_utf16": 111,
+    "original_job_end_utf16": 7170,
+    "original_job": "  native-modern:\n    runs-on: ubuntu-latest\n    timeout-minutes: 35\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5\n        with:\n          distribution: temurin\n          java-version: '21'\n      - name: Verify pinned complete native city and transport dependencies\n        run: python tools/fetch_addon_dependencies.py --full-pack\n      - name: Test physical roads, native engines, aircraft, ownership and civilian integration\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer\n      - name: Reject stale transport test holders when switching to the city-only runtime\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation\n      - name: Verify optional Society absence with city and transport engines installed\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer\n      - name: Restore the full test profile without inheriting absence-run outputs\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation\n      - name: Preserve exact-source native acceptance records\n        if: always()\n        run: |\n          mkdir -p addon/build/modern-native-evidence\n          python -c 'import json,os,pathlib; pathlib.Path(\"addon/build/modern-native-evidence/source.json\").write_text(json.dumps({\"source_commit\":os.environ[\"GITHUB_SHA\"],\"scope\":\"Native tests only; rendered passenger and independent generation gates remain separate\"},indent=2)+\"\\n\")'\n          if test -f addon/build/gametest-world/gametest-results.xml; then\n            cp addon/build/gametest-world/gametest-results.xml addon/build/modern-native-evidence/full-native.xml\n          fi\n          if test -f addon/build/gametest-without-society/gametest-results.xml; then\n            cp addon/build/gametest-without-society/gametest-results.xml addon/build/modern-native-evidence/without-society.xml\n          fi\n          python - <<'PY'\n          from pathlib import Path\n          import shutil\n          import json\n          def retain_weapon_funds(source, destination):\n              limits = {\"scan_bytes\": 128 * 1024 * 1024, \"line_bytes\": 32768,\n                        \"retained_bytes\": 256 * 1024, \"retained_lines\": 64}\n              report = {\"source\": str(source), \"source_present\": source.is_file(),\n                        \"limits\": limits, \"source_bytes\": 0, \"scanned_bytes\": 0,\n                        \"matched_lines\": 0, \"retained_lines\": 0, \"retained_bytes\": 0,\n                        \"oversized_matches_dropped\": 0, \"capacity_matches_dropped\": 0,\n                        \"partial_line_dropped\": False, \"scan_limit_reached\": False}\n              if not source.is_file():\n                  return report\n              report[\"source_bytes\"] = source.stat().st_size\n              retained = []\n              with source.open(\"rb\") as stream:\n                  while report[\"scanned_bytes\"] < min(report[\"source_bytes\"], limits[\"scan_bytes\"]):\n                      size = min(limits[\"line_bytes\"] + 1, limits[\"scan_bytes\"] - report[\"scanned_bytes\"])\n                      line = stream.readline(size)\n                      if not line:\n                          break\n                      report[\"scanned_bytes\"] += len(line)\n                      matched = b\"HG_NATIVE_WEAPON_FUNDS \" in line or b\"HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE \" in line\n                      oversized = len(line) > limits[\"line_bytes\"]\n                      complete = line.endswith(b\"\\n\") or report[\"scanned_bytes\"] >= report[\"source_bytes\"]\n                      while not complete and report[\"scanned_bytes\"] < limits[\"scan_bytes\"]:\n                          size = min(limits[\"line_bytes\"] + 1, limits[\"scan_bytes\"] - report[\"scanned_bytes\"])\n                          rest = stream.readline(size)\n                          if not rest:\n                              complete = True\n                              break\n                          oversized = True\n                          report[\"scanned_bytes\"] += len(rest)\n                          complete = rest.endswith(b\"\\n\") or report[\"scanned_bytes\"] >= report[\"source_bytes\"]\n                      if not complete:\n                          report[\"partial_line_dropped\"] = True\n                          break\n                      if not matched:\n                          continue\n                      report[\"matched_lines\"] += 1\n                      if oversized:\n                          report[\"oversized_matches_dropped\"] += 1\n                      elif (report[\"retained_lines\"] >= limits[\"retained_lines\"]\n                            or report[\"retained_bytes\"] + len(line) > limits[\"retained_bytes\"]):\n                          report[\"capacity_matches_dropped\"] += 1\n                      else:\n                          retained.append(line)\n                          report[\"retained_lines\"] += 1\n                          report[\"retained_bytes\"] += len(line)\n              report[\"scan_limit_reached\"] = report[\"scanned_bytes\"] < report[\"source_bytes\"]\n              if retained:\n                  destination.write_bytes(b\"\".join(retained))\n              return report\n\n          destination = Path('addon/build/modern-native-evidence')\n          funds_retention = {}\n          for profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):\n              for name in ('terrain-cost.json', 'coarse-survey-cost.json'):\n                  source = Path('addon/build') / folder / 'road-evidence' / name\n                  if source.is_file():\n                      shutil.copyfile(source, destination / (profile + '-' + name))\n              funds_retention[profile] = retain_weapon_funds(\n                  Path('addon/build') / folder / 'logs/latest.log',\n                  destination / (profile + '-weapon-funds-observations.log'))\n          (destination / 'weapon-funds-retention.json').write_text(json.dumps({\n              'kind': 'bounded_native_weapon_funds_log_retention_v1',\n              'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',\n              'profiles': funds_retention}, indent=2) + '\\n')\n          PY\n      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-native-${{ github.sha }}\n          path: addon/build/modern-native-evidence/\n          if-no-files-found: warn\n          retention-days: 14\n\n",
+    "omitted_post_full_steps": "      - name: Reject stale transport test holders when switching to the city-only runtime\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation\n      - name: Verify optional Society absence with city and transport engines installed\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer\n      - name: Restore the full test profile without inheriting absence-run outputs\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation\n",
+    "original_command": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer",
+    "diagnostic_command": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -ParsenalPlayerLifecycleObservation=true -PnativeEntityPromotionObservation=true :test :runGameTestServer",
+    "header": "name: Phase6 Modern original lifecycle and promotion diagnostic\n\non:\n  push:\n    branches: [diagnostic/phase6-combined157af-modern-lifecycle-promotion-20261205]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: phase6-modern-lifecycle-promotion-diagnostic-${{ github.ref }}\n  cancel-in-progress: false\n\njobs:\n",
+    "candidate": {
+      "size_bytes": 6791,
+      "sha256": "7439a837df496f038f8b09d1489c0c9fe53df71927b23e2b804ee5e8b1360f31",
+      "git_blob": "f6c766cbed103675e45778b644be46a0f44a9639"
+    },
+    "timeout_minutes": 35,
+    "retention_days": 14,
+    "artifact_path": "addon/build/modern-native-evidence/",
+    "original_collection_body_preserved_except_source_scope": true,
+    "original_pinned_setup_and_dependency_steps_preserved": true,
+    "canonical_workflow_unchanged": true
+  },
+  "native_execution": false,
+  "original_requests": 0,
+  "ref_actions": 0
+}

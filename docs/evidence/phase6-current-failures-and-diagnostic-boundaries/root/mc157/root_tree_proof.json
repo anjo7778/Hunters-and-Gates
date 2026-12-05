@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+  "candidate_tree": "345cd54dc1b6d2b6da151543451f6affc5b37e26",
+  "ordered_parents": [
+    "8ca363e3909e987d0d7e70c0f703fa570c597792"
+  ],
+  "base_commit": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+  "base_tree": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+  "base_ordered_parents": [
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "full_plan": {
+    "size_bytes": 3291945,
+    "sha256": "e111b2d0c56577de1306d52862e6a993594f98a139ff72e741d64186def8b386",
+    "git_blob": "27501e5c763cdac92ddce74bd0483d5a453a071c"
+  },
+  "counts": {
+    "base_leaves": 7533,
+    "candidate_leaves": 7534,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7533,
+    "replacements": 0,
+    "additions": 1,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": ".github/workflows/phase6-combined157af-modern-failure-records.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3f4aad163b5f6270eb09fb2fb736e0774c05457e"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "One read-only retained-copy recovery workflow addition. Every parent leaf and spent original reader preserved. No native runtime, source fix, ref, original or retained-copy acquisition occurs in composition."
+}

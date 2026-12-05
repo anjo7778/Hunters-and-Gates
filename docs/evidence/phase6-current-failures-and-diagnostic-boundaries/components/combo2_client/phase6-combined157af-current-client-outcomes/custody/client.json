@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "complete_allocated_original_job_log_custody",
+  "recorded_at": "2026-12-05 09:14:56 UTC",
+  "lane": "client",
+  "owner": "/root/merge_client_acceptance",
+  "run_id": 47501304718,
+  "job_id": 145615714938,
+  "job_name": "client-smoke / rendered-client",
+  "source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "event": "pull_request",
+    "attempt": 1
+  },
+  "allocation_registry": {
+    "size_bytes": 25045,
+    "sha256": "0e77936e2959c1678cc58dda228eaa77125e211c795d98571a9b739bde5b6b35",
+    "git_blob": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7"
+  },
+  "source_binding": {
+    "size_bytes": 130453,
+    "sha256": "f301fd793512b6dd31aa99d8b7ba5c79ef1d52f9575190667ec9ddbda1be0927",
+    "git_blob": "77158b1674e1a0a82a0f285717992994f5e3434c"
+  },
+  "terminal_metadata": {
+    "size_bytes": 31264,
+    "sha256": "d6fd4e35298410c53225848ebfb038e0e7a88c894162762596604f177f69e39c",
+    "git_blob": "8fc6b1be12dee79c07feb014761aa0e5c215f0b5"
+  },
+  "intent": {
+    "size_bytes": 1927,
+    "sha256": "e9d76af2fd7ca0ede88ff474e3f9cfcc2a08b1ba727d472213f845fb5d10aeee",
+    "git_blob": "515795a2730dd10705e7580e15633c91ba7a0674"
+  },
+  "consumed_before_request": {
+    "size_bytes": 10458,
+    "sha256": "5130f3644c78dbaad7003c2a65a67c308c4b6995002a8f12decd91fe260a7bcc",
+    "git_blob": "b8719daf3c62277053a7157b8668725eadd72550"
+  },
+  "requested_at": "2026-12-05 09:14:30 UTC",
+  "original_endpoint_requests": 1,
+  "original_budget_permanently_consumed": true,
+  "response_shape": {
+    "isError": false,
+    "structuredContent_keys": [
+      "content"
+    ],
+    "selected_original_text_field": "structuredContent.content",
+    "top_level_status_not_used": true
+  },
+  "classification": {
+    "kind": "candidate_original_timestamped_job_log",
+    "original_log_available": true,
+    "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+  },
+  "original_log": {
+    "size_bytes": 2343046,
+    "sha256": "325fd79850ce2516ddd4dfa69af0b37992a8b7e9e7dfee3e16527a5180f27bb4",
+    "git_blob": "d897b2f628177d8c8eb74c1972672eda75d68aa6"
+  },
+  "preservation": {
+    "complete_original_decoded_utf8": true,
+    "leading_bom_preserved": true,
+    "trimmed": false,
+    "newlines_normalized": false,
+    "reencoded_content_rewritten": false,
+    "git_created_exact_identity": true,
+    "complete_saved_git_readback_equal": true,
+    "full_saved_readback_hashed": true,
+    "analysis_started_before_preservation": false
+  },
+  "original_artifact_requested": false,
+  "native_acceptance_granted": false,
+  "scope": "Whole original Actions job log preserved once before interpretation. Terminal success is metadata, not independent report/PNG acceptance. No original or alternate request may be made again."
+}

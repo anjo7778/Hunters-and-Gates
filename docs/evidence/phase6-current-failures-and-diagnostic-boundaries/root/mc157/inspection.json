@@ -1,0 +1,606 @@
+{
+  "schema": 1,
+  "kind": "saved_copy_combined157af_modern_failure_records_custody_only",
+  "inspection_complete": true,
+  "native_acceptance_granted": false,
+  "source": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+  "source_tree": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+  "event_head": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+  "base_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "source_parents": [
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "source_checkout_role": "custody_reader_push_head",
+  "inspection_commit": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+  "fixed_saved_copy_spec": {
+    "schema": 1,
+    "ready": true,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "source_tree": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+    "event_head": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "base_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "source_parents": [
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "source_checkout_role": "custody_reader_push_head",
+    "source_event": "push",
+    "source_branch": "diagnostic/phase6-combined157af-modern-originals-20261205",
+    "source_workflow": ".github/workflows/phase6-combined157af-modern-originals.yml",
+    "run_id": 47506750258,
+    "run_attempt": 1,
+    "run_terminal_required": true,
+    "run_conclusion": "success",
+    "job_id": 145632653573,
+    "job_name": "inspect-original-failed-native-modern",
+    "job_conclusion": "success",
+    "artifact_id": 15926916846,
+    "artifact_name": "phase6-original-native-modern-47506750258",
+    "artifact_bytes": 82959,
+    "artifact_sha256": "9cd24ec9050dd9220b8c5f967074084ed642b077ce40ccf885d4404fb3fd8f6a",
+    "helper_branch": "diagnostic/phase6-combined157af-modern-failure-records-20261205",
+    "helper_parent": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "forbidden_original_artifact_id": 15925531482,
+    "retained_original_zip_identity": {
+      "bytes": 37932,
+      "sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+      "git_blob": "f2ddbcccef1064d9776c68f430f61ea97b789587"
+    },
+    "retained_first_inspection_identity": {
+      "bytes": 27652,
+      "sha256": "4d1d306aaf724851c718d8ec8a98f63e9a0649210fc6b0190722e6317c125ccd",
+      "git_blob": "b18d8729855b853cd7c85818f4c15a29164caf85"
+    },
+    "retained_members": [
+      {
+        "name": "full-arsenal-cast-failure-observation.json",
+        "identity": {
+          "bytes": 3755,
+          "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+          "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+        }
+      },
+      {
+        "name": "full-residence--2963563_-60_10076705-readiness-failure.json",
+        "identity": {
+          "bytes": 28779,
+          "sha256": "49d20b4c1de8dee281884f2bfef30156ca2a9a434f1954dcb0369a027d4f091a",
+          "git_blob": "cc29a51aa190ad0be0c30616f6fce4edc610fb36"
+        }
+      },
+      {
+        "name": "full-roadside-recovery--2963550_-60_10076667-readiness-failure.json",
+        "identity": {
+          "bytes": 33364,
+          "sha256": "c35fd3d37691806ddc65f3e2fc8a2077876fa7bbc553ba22ee366437f3523d7f",
+          "git_blob": "730f9c561857dc11711a7fa35a2f61cc4578cee9"
+        }
+      }
+    ],
+    "first_inspection_spec": {
+      "schema": 1,
+      "ready": true,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+      "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "pull_request": 206,
+      "source_event": "pull_request",
+      "source_branch": "integration/phase6-native-closeout-20261204",
+      "source_workflow": ".github/workflows/powers.yml",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "run_terminal_required": false,
+      "job_id": 145615714937,
+      "job_name": "modern-smoke / native-modern",
+      "job_conclusion": "failure",
+      "artifact_id": 15925531482,
+      "artifact_name": "huntersgates-modern-native-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "artifact_bytes": 37932,
+      "artifact_sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+      "helper_branch": "diagnostic/phase6-combined157af-modern-originals-20261205",
+      "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "original_full_job_log": {
+        "state": "retrieval_failed",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "original_request_count": 1,
+        "endpoint_consumed": true,
+        "retry_allowed": false,
+        "retrieval_receipt_blob": "5ca2c6a565d00d6f5a74ab603b602ee2a8af320e",
+        "scope": "The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint.",
+        "consumed_receipt_blob": "99b8b1184ccda20bee92b61a6a51c137f4a532b5"
+      },
+      "source_parents": [
+        "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      ],
+      "source_checkout_role": "pull_request_test_merge",
+      "required_job_steps": [
+        {
+          "number": 6,
+          "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "number": 7,
+          "name": "Reject stale transport test holders when switching to the city-only runtime",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 8,
+          "name": "Verify optional Society absence with city and transport engines installed",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 9,
+          "name": "Restore the full test profile without inheriting absence-run outputs",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 10,
+          "name": "Preserve exact-source native acceptance records",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "terminal_metadata_blob": "440b6db779759dae1f9ab435ceebffe9bd2d9347",
+      "artifact_metadata_blob": "7169269e1676b5e8b7acacc37fba04b1eabfd117"
+    },
+    "first_recovery_proof": "40ce76f69aa6172e2df2b54894212d3a3dbb3501",
+    "acquisition_scope": "Only the never-acquired retained-copy artifact15926916846 is requested. Original artifact15925531482 and all original/helper log endpoints are forbidden."
+  },
+  "custody_job_conclusion": "success",
+  "custody_run_snapshot": {
+    "status": "completed",
+    "conclusion": "success",
+    "terminal_required": true
+  },
+  "original_native_job_conclusion": "failure",
+  "outer_custody_zip": {
+    "bytes": 82959,
+    "sha256": "9cd24ec9050dd9220b8c5f967074084ed642b077ce40ccf885d4404fb3fd8f6a",
+    "git_blob": "279be6726a6c7e93274af4986f6f79801794fb9e"
+  },
+  "outer_custody_zip_retained_in_inspection_artifact": "custody-artifact.zip",
+  "outer_members": [
+    {
+      "name": "inspection-commit-api.json",
+      "directory": false,
+      "crc32": "cf6d2386",
+      "bytes": 1395,
+      "sha256": "fefa83157d8616586f4585e51449fa4502d982da42f1c3d3ecdf313a0bcfeff7",
+      "git_blob": "7c63d1565f7e8437d5c1f33adf12e09cda6140fd"
+    },
+    {
+      "name": "original-artifact-api.json",
+      "directory": false,
+      "crc32": "735588ed",
+      "bytes": 868,
+      "sha256": "8a812bb5ed5cf92e68904b1b89c5c9b69871a8f9e6d82dc285e18186675d4346",
+      "git_blob": "2ecf3114184be50fa0acb043729dd797b097659c"
+    },
+    {
+      "name": "inspection.json",
+      "directory": false,
+      "crc32": "fb19d684",
+      "bytes": 27652,
+      "sha256": "4d1d306aaf724851c718d8ec8a98f63e9a0649210fc6b0190722e6317c125ccd",
+      "git_blob": "b18d8729855b853cd7c85818f4c15a29164caf85"
+    },
+    {
+      "name": "original-full-coarse-survey-cost.json.gz",
+      "directory": false,
+      "crc32": "8b5fed09",
+      "bytes": 449,
+      "sha256": "478d3475de53c9645814316440385d13a563b4a4d88c84ac266371d8b314ab92",
+      "git_blob": "35a629f2333e4f1820c265ad1a7f5665f716dcd5"
+    },
+    {
+      "name": "original-full-native.xml.gz",
+      "directory": false,
+      "crc32": "7c2ef8ea",
+      "bytes": 27815,
+      "sha256": "58293d24ea2fd95444ade1dd32e10d4c5062f725726a5ef0a66e34791b4d62d7",
+      "git_blob": "175518cfd3356a1321f74f4c00ed40fff652e75b"
+    },
+    {
+      "name": "original-full-terrain-cost.json.gz",
+      "directory": false,
+      "crc32": "8264b4dd",
+      "bytes": 230,
+      "sha256": "e8f01480acb7677e988d051d360a14fd7a9364f495f24ed1bcbe2fe003d0333e",
+      "git_blob": "3468cf76079a53d4866ed33d140b363076600e17"
+    },
+    {
+      "name": "original-full-weapon-funds-observations.log.gz",
+      "directory": false,
+      "crc32": "7808dc05",
+      "bytes": 1971,
+      "sha256": "2a1e74d7de3825c241c3e3433af1ece8ecba57b9e8d449efa82e31e2609cd9ba",
+      "git_blob": "2547d744453c5fd46473018b818c8155c7ff94d7"
+    },
+    {
+      "name": "original-head-api.json",
+      "directory": false,
+      "crc32": "125923ed",
+      "bytes": 1408,
+      "sha256": "d8265f8103dcfb0c4902198fb1240d443b8d5eece3ed24d636555129247ba308",
+      "git_blob": "3e00d01813c4b4ebad1995ad6e9b23f059864c5f"
+    },
+    {
+      "name": "original-job-api.json",
+      "directory": false,
+      "crc32": "a9ff545b",
+      "bytes": 4963,
+      "sha256": "605cb8e9965057de5807e5a54cf4b7c121bbaca81eb6ff2927e948a8f0efeeb4",
+      "git_blob": "e46aec0f17f0aa4368564eb33ec1b824c6388970"
+    },
+    {
+      "name": "original-run-api.json",
+      "directory": false,
+      "crc32": "fa3d21be",
+      "bytes": 15916,
+      "sha256": "c0900e636c5d6b385dd7ca4171c7e899946f3680295af23d859229eca53a6774",
+      "git_blob": "8fc908db68309e33f627ecd530ef162cad65b980"
+    },
+    {
+      "name": "original-source-api.json",
+      "directory": false,
+      "crc32": "0f2ad3c5",
+      "bytes": 2906,
+      "sha256": "2ed9195329f37fa4928e8ca6c625bca931d63e0dda44334b7bf48fe2f3446fb5",
+      "git_blob": "e831c47502bbd4c7ea67deb83ed3394d21b7ca67"
+    },
+    {
+      "name": "original-source.json.gz",
+      "directory": false,
+      "crc32": "1e854492",
+      "bytes": 151,
+      "sha256": "d0d6fada933bbab5f1e60d1fc95e61743d1193923b2fcc98a89c98251eb52e0a",
+      "git_blob": "e9279f459e8a2d58d27a60df5eda1b0f6c8edb9f"
+    },
+    {
+      "name": "original-weapon-funds-retention.json.gz",
+      "directory": false,
+      "crc32": "7a789310",
+      "bytes": 410,
+      "sha256": "86052e16fa619b1f62f079452faa1c2ff03df03a80d4dc477d70daff61493901",
+      "git_blob": "d0a14ca211f42c44c8dc7603d220c894b7449266"
+    },
+    {
+      "name": "original.zip",
+      "directory": false,
+      "crc32": "d1cef125",
+      "bytes": 37932,
+      "sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+      "git_blob": "f2ddbcccef1064d9776c68f430f61ea97b789587"
+    }
+  ],
+  "inner_original_zip": {
+    "bytes": 37932,
+    "sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+    "git_blob": "f2ddbcccef1064d9776c68f430f61ea97b789587"
+  },
+  "inner_members": [
+    {
+      "name": "full-coarse-survey-cost.json",
+      "directory": false,
+      "crc32": "993fdbe6",
+      "bytes": 1069,
+      "sha256": "4eac2c1466143125a68e893ddd49ae3105bc92003817620334070b216ed357ca",
+      "git_blob": "b46991fd06b84f3236ca9aefdb6d87d1953d2284"
+    },
+    {
+      "name": "full-arsenal-cast-failure-observation.json",
+      "directory": false,
+      "crc32": "d6399d50",
+      "bytes": 3755,
+      "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+      "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+    },
+    {
+      "name": "full-native.xml",
+      "directory": false,
+      "crc32": "043ce74b",
+      "bytes": 133748,
+      "sha256": "f72e63ccd8ca181aa077c5994ea0c1159c74831b0e6841cde6344c5e0ba4c959",
+      "git_blob": "a6bd855166f005aa339488d9cfe17283853db4e7"
+    },
+    {
+      "name": "full-residence--2963563_-60_10076705-readiness-failure.json",
+      "directory": false,
+      "crc32": "4226b9a6",
+      "bytes": 28779,
+      "sha256": "49d20b4c1de8dee281884f2bfef30156ca2a9a434f1954dcb0369a027d4f091a",
+      "git_blob": "cc29a51aa190ad0be0c30616f6fce4edc610fb36"
+    },
+    {
+      "name": "full-roadside-recovery--2963550_-60_10076667-readiness-failure.json",
+      "directory": false,
+      "crc32": "e37b15bf",
+      "bytes": 33364,
+      "sha256": "c35fd3d37691806ddc65f3e2fc8a2077876fa7bbc553ba22ee366437f3523d7f",
+      "git_blob": "730f9c561857dc11711a7fa35a2f61cc4578cee9"
+    },
+    {
+      "name": "full-terrain-cost.json",
+      "directory": false,
+      "crc32": "ee1a0a22",
+      "bytes": 301,
+      "sha256": "04c6eeab3fa1043ebc90e09c6e7128e47c8822f08b0e48b8e4cde29e000dbef9",
+      "git_blob": "ce8db54a7f9069f84847b95af15c137dfa460cb9"
+    },
+    {
+      "name": "full-weapon-funds-observations.log",
+      "directory": false,
+      "crc32": "f125aa9f",
+      "bytes": 65169,
+      "sha256": "5b89048a7ca9682db717ac3602489035b7835a1c8e699d1b7b6bd2eae3756f56",
+      "git_blob": "2aa5da31357e8cf3597ccfff029b9bfee19d08ed"
+    },
+    {
+      "name": "source.json",
+      "directory": false,
+      "crc32": "3a494d08",
+      "bytes": 167,
+      "sha256": "4662bff7e5770452526886145078d675268994d55ed636c1359338984ea1f2b9",
+      "git_blob": "ef3c3818f03ca84a55238794855be843a61e7454"
+    },
+    {
+      "name": "weapon-funds-retention.json",
+      "directory": false,
+      "crc32": "f6900cc9",
+      "bytes": 1305,
+      "sha256": "5be0fbbb4ad2f7b66561fef0a9e148dd56c05d2fe168e035e46cc61ae7eaaf94",
+      "git_blob": "9c17ec3e7a5b7c1bd83ba9a6c2b538351acf445e"
+    }
+  ],
+  "first_inspection_identity": {
+    "bytes": 27652,
+    "sha256": "4d1d306aaf724851c718d8ec8a98f63e9a0649210fc6b0190722e6317c125ccd",
+    "git_blob": "b18d8729855b853cd7c85818f4c15a29164caf85"
+  },
+  "inner_manifest_matches_first_inspection": true,
+  "all_outer_member_crcs_checked": true,
+  "all_inner_member_crcs_checked": true,
+  "all_outer_members_unchanged_after_inspection": true,
+  "all_inner_members_unchanged_after_inspection": true,
+  "outer_zip_hash_unchanged_after_inspection": true,
+  "inner_zip_hash_unchanged_after_inspection": true,
+  "source_checkout_clean_before_and_after": true,
+  "canonical_custody_sources": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-modern-originals.yml",
+      "bytes": 38748,
+      "sha256": "6b7874d1fd3fc1864a5cfde11a9d42e2a45f3116369b96916cf7d55bbb702300",
+      "git_blob": "05e1b1ad86a47bbf56d42d4b855af7d8f28e6574"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArmamentGameTests.java",
+      "bytes": 11146,
+      "sha256": "f16b5252e6452251dec89537af7adbe22b978f83511292a3f83d780c8d38c9e8",
+      "git_blob": "8d4b4545f9ce509e5ad00f8d2c0017070882920a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "bytes": 7780,
+      "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+      "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "bytes": 9771,
+      "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15",
+      "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "bytes": 22079,
+      "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+      "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "bytes": 122134,
+      "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+      "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "bytes": 16009,
+      "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+      "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+    }
+  ],
+  "selected_original_exports": [
+    {
+      "name": "inspection.json",
+      "output": "original-first-inspection.json.gz",
+      "limit": 1048576,
+      "role": "first_custody_inspection",
+      "content_kind": "utf8_json",
+      "layer": "outer",
+      "original": {
+        "bytes": 27652,
+        "sha256": "4d1d306aaf724851c718d8ec8a98f63e9a0649210fc6b0190722e6317c125ccd",
+        "git_blob": "b18d8729855b853cd7c85818f4c15a29164caf85"
+      },
+      "payload": {
+        "bytes": 6923,
+        "sha256": "ea7c439fefc2fff91fbe8fe549400a79056924784bb9c6bd88c5cfc6a1d43dbc",
+        "git_blob": "8e7fdd2be9d5f2c80d60b9569b024587bcbedb0a"
+      },
+      "payload_format": "gzip",
+      "retained_through_custody_chain": true,
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "original.zip",
+      "output": "original-native-modern.zip.gz",
+      "limit": 33554432,
+      "role": "retained_original_native_archive",
+      "content_kind": "binary_zip",
+      "layer": "outer",
+      "original": {
+        "bytes": 37932,
+        "sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+        "git_blob": "f2ddbcccef1064d9776c68f430f61ea97b789587"
+      },
+      "payload": {
+        "bytes": 37132,
+        "sha256": "79ef8ca744d8efc64e92cce6250c0cf2b0aa82294ad07a5a30b8545015b9996d",
+        "git_blob": "aa6899fafa362e7edecaa933c838521dfed27a8c"
+      },
+      "payload_format": "gzip",
+      "retained_through_custody_chain": true,
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "full-arsenal-cast-failure-observation.json",
+      "output": "original-arsenal-cast-failure-observation.json.gz",
+      "limit": 8388608,
+      "role": "original_full_arsenal_cast_failure_observation",
+      "content_kind": "utf8_json",
+      "layer": "inner",
+      "original": {
+        "bytes": 3755,
+        "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+        "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+      },
+      "payload": {
+        "bytes": 1415,
+        "sha256": "e61d7e9e9e8bfb0544bf4c6bf89f667c8e2fcdd6c7d37131fee76a1449bb34af",
+        "git_blob": "d2cedbcf893f91bb2be8233b2bd2210a9d3216c7"
+      },
+      "payload_format": "gzip",
+      "retained_through_custody_chain": true,
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "full-residence--2963563_-60_10076705-readiness-failure.json",
+      "output": "original-residence-readiness-failure.json.gz",
+      "limit": 8388608,
+      "role": "original_full_residence_readiness_failure_observation",
+      "content_kind": "utf8_json",
+      "layer": "inner",
+      "original": {
+        "bytes": 28779,
+        "sha256": "49d20b4c1de8dee281884f2bfef30156ca2a9a434f1954dcb0369a027d4f091a",
+        "git_blob": "cc29a51aa190ad0be0c30616f6fce4edc610fb36"
+      },
+      "payload": {
+        "bytes": 1916,
+        "sha256": "659a47814ea0c9c6053ad17d18cae47c879aa6a534b3a0b044bdfe8864a08b7c",
+        "git_blob": "9c30c2b68ef84218f7576c7ad52475e60b2f3857"
+      },
+      "payload_format": "gzip",
+      "retained_through_custody_chain": true,
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "full-roadside-recovery--2963550_-60_10076667-readiness-failure.json",
+      "output": "original-roadside-recovery-readiness-failure.json.gz",
+      "limit": 8388608,
+      "role": "original_full_roadside_recovery_readiness_failure_observation",
+      "content_kind": "utf8_json",
+      "layer": "inner",
+      "original": {
+        "bytes": 33364,
+        "sha256": "c35fd3d37691806ddc65f3e2fc8a2077876fa7bbc553ba22ee366437f3523d7f",
+        "git_blob": "730f9c561857dc11711a7fa35a2f61cc4578cee9"
+      },
+      "payload": {
+        "bytes": 1958,
+        "sha256": "de1156d7f6bf9a44e8b29892feac28f5899ec366059b6bdd518e149c9e1253c8",
+        "git_blob": "d9374fd80db3d214366d6a0ee1e97cdd19bc9e6a"
+      },
+      "payload_format": "gzip",
+      "retained_through_custody_chain": true,
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    }
+  ],
+  "portable_aggregate_payload_limit": 4194304,
+  "archive_limits": {
+    "outer": {
+      "zip": 134217728,
+      "member": 33554432,
+      "expanded": 536870912,
+      "members": 1024
+    },
+    "inner": {
+      "zip": 134217728,
+      "member": 33554432,
+      "expanded": 536870912,
+      "members": 1024
+    },
+    "combined_expanded": 536870912
+  },
+  "combined_expanded_bytes": 391723,
+  "acquisition": {
+    "requested_artifact_id": 15926916846,
+    "artifact_download_call_sites": 1,
+    "forbidden_original_artifact_id": 15925531482,
+    "original_artifact_request_permitted": false,
+    "any_job_log_request_permitted": false
+  },
+  "strict_replay": {
+    "status": "not_requested",
+    "executed": false
+  },
+  "scope": [
+    "One new retained-copy custody artifact is acquired; the spent native original endpoint and all log endpoints are never requested.",
+    "Both ZIP layers are bounded and completely CRC/hash checked in separate directories; combined expansion is bounded before inner extraction.",
+    "The entire first inspection receipt and retained original ZIP are bound to their pre-existing complete identities. The complete inner member manifest must equal that first receipt.",
+    "The three actual full-profile failure snapshots are recovered as unchanged original bytes, not regenerated, summarized or rewritten.",
+    "The first inspection, complete original native ZIP and all three fixed failure records are gzip transported losslessly; binary ZIP bytes are never decoded as text.",
+    "The original native job remains failed. Custody-reader success is not native acceptance, a verifier replay, causal attribution or qualification.",
+    "The complete outer custody ZIP is retained for 90 days, including on a later error; portable omissions remain explicit."
+  ]
+}

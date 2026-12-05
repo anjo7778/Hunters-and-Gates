@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "arsenal_lifecycle_passive_source_author_review",
+  "status": "SOURCE_FROZEN_INDEPENDENT_PEER_PENDING",
+  "ready": false,
+  "approval": "552a59fab597402fa63338cc3dbbe4d5982b03a4",
+  "source_manifest": {
+    "size_bytes": 7302,
+    "sha256": "5cc6403c4774307743eb5a304d35bd3895f06d8cb471f4bcb018216bd209d740",
+    "git_blob": "b27860cf508fcf378c5795d5f4e398646552d747"
+  },
+  "source_map": {
+    "size_bytes": 4296,
+    "sha256": "f313ba5afaaccf93f16a552b0490eabaca15707e183482b38229b141196f86e4",
+    "git_blob": "c0f66178c22bddc14a1d75014992711b0bb1e0ff"
+  },
+  "full_derivation": {
+    "size_bytes": 45503,
+    "sha256": "e2d5861c6b9521f7d33c46ea2a6b0c8baeac13ff5ded9132ec3d67d61685a151",
+    "git_blob": "05c6ed399d53970f5e45268e233ad287495b4531"
+  },
+  "unified_patch": {
+    "size_bytes": 44933,
+    "sha256": "eff731e1bde03ade46c5d570bb5b37399123f0d8554e40678a3345291580adb7",
+    "git_blob": "dde58e96d207683769d7c2e18379c6cfb26edea1"
+  },
+  "checker": {
+    "size_bytes": 27458,
+    "sha256": "697bc23c3d42ac6b02ecbcd8a48f301998f895597bdc88efe7ce52b051aff320",
+    "git_blob": "783e6c1a790f566f3a5a84a70d0069641e697f84"
+  },
+  "proof": {
+    "size_bytes": 189789,
+    "sha256": "685face574cc55287b772523d0b66a85cf53b74ebf5c37242750732aa083a275",
+    "git_blob": "cf6e72989b6bc1dad0a7bf6ddc117ec116e6253e"
+  },
+  "inputs": {
+    "size_bytes": 11784,
+    "sha256": "5cf8c2e176607da38b678400c9ae67c7ddb70e595188a7ec721b156313d056db",
+    "git_blob": "461d64cd6c54e7a1bbcf75866adeeeb842055340"
+  },
+  "api_source_binding": {
+    "size_bytes": 40245,
+    "sha256": "6e4970cd7ade27c18f331e2fb9a43acbe30aa525781973748e7b362d39c4d2b6",
+    "git_blob": "af8efeb7722a6f6e01158a95b90adec28406adb3"
+  },
+  "projection": {
+    "size_bytes": 31988,
+    "sha256": "717f021757e6b7dae4a1de7b58d2ef8034bd5ae7932f230dd2b4e4b85f7a682b",
+    "git_blob": "2ce7c2c4638f10a6806ef8ff03d42426862237ad"
+  },
+  "projection_script": {
+    "size_bytes": 3298,
+    "sha256": "3472180ad0f4e85bf80bea186754dec8d33f1c8c4c6df820d2a96ac5edb2cf74",
+    "git_blob": "9bcf6155f74716c29e1c94d767b88927cd5fed8f"
+  },
+  "decision": "Observe first scoped native death/removal calls and direct state without changing gameplay. The current failure record does not identify the original cause.",
+  "what_changed": [
+    "ArsenalMasteryPlaythrough gains a held observer token and no-throw phase/arm/close bridges only. All native fixture calls, guards, assertions, exact messages, delays and cleanup remain in order.",
+    "Three test-only hooks surround original ServerPlayer.die, its original CommonHooks call and Entity.setRemoved; a noncanceling exact GameTestInfo.finish RETURN fallback closes only observer state.",
+    "One separate bounded helper keeps actual event result, normal/abrupt call completion, direct original-body state and stored removal reason distinct.",
+    "One default-off gameTestServer systemProperty and one test-only TOML config append wire this component. Root must compose these from the common baselines with the promotion component."
+  ],
+  "static_evidence": {
+    "checks": 2885,
+    "complete_inputs": 45,
+    "input_bytes": 979325,
+    "source_files": 9,
+    "replacements": 3,
+    "additions": 6,
+    "indexed_spans": 18,
+    "unified_hunks": 12,
+    "protected_fixture_definitions": 5,
+    "full_fixture_reversal": true,
+    "original_native_invocations": "Each original wrapper contains one original.call with actual supplied arguments and observer-only guards before/finally. Original exceptions propagate without catch/rethrow substitution."
+  },
+  "retention": {
+    "scopes": 1,
+    "active_tokens_per_kind": 1,
+    "nested_depth_masking": true,
+    "first_call_capture_attempts_per_kind": 64,
+    "boundary_read_limit": 80000,
+    "cast_entry_limit": 128,
+    "retained_death_records": 5,
+    "retained_removal_records": 2,
+    "body_states": 4,
+    "stacks": 2,
+    "frames_per_stack": 16,
+    "frame_text_chars": 128,
+    "phase_and_ability_chars": 48,
+    "all_other_text_chars": 128,
+    "serialization_utf8_bytes": 32768,
+    "line_chars": 512,
+    "projection_utf8_bytes": 31988,
+    "projection_max_line_chars": 153,
+    "qualifier": "Projection is the complete plain-ASCII field union, with conservative quoted scalar widths. Arbitrary escaping/Unicode may exceed the cap and produces the explicit bounded unavailable fallback. Runtime guards remain authoritative."
+  },
+  "interpretation_limits": [
+    "Coverage begins after formationArena returns. Its original 61 setup ticks and all earlier history are unobserved.",
+    "CommonHooks true is a canceled event; false permits the original continuation. Neither result alone establishes death.",
+    "Normal die return with a dead/removed body is sampled state; it may have been unwell before the call.",
+    "Entity removal reason is a lifecycle reason. An abrupt call may already have assigned the field, so returned status and actual field outcome are separate.",
+    "Latest retained records are latest within the fixed capture window, not proof about omitted later calls.",
+    "Capture errors, closed or masked contexts and partial states retain explicit counters/nulls. No missing row proves no native event.",
+    "Current regenerated native members and release-linked upstream public source do not establish installed class equality or successful application of these new hooks."
+  ],
+  "unchanged_source_set": [
+    "Production return/combat/health/actor behavior",
+    "FamilyTestFixture",
+    "FormationGameTests",
+    "TestHunters",
+    "Existing ArsenalCastFailureObservation",
+    "Original test timeout 25000, outcome wait 110, quiet wait 590",
+    "No added tick, task, callback, world lookup or gameplay query"
+  ],
+  "required_root_integration": {
+    "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "build_base": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+    "toml_base": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+    "gradle_enable_argument": "-ParsenalPlayerLifecycleObservation=true",
+    "sidecars": [
+      "addon/build/modern-native-evidence/full-arsenal-player-lifecycle-observation.json",
+      "addon/build/modern-native-evidence/without-society-arsenal-player-lifecycle-observation.json"
+    ],
+    "logger_markers": [
+      "HG_ARSENAL_PLAYER_LIFECYCLE_BEGIN",
+      "HG_ARSENAL_PLAYER_LIFECYCLE_END",
+      "HG_ARSENAL_PLAYER_LIFECYCLE_UNAVAILABLE",
+      "HG_ARSENAL_PLAYER_LIFECYCLE_FILE_UNAVAILABLE"
+    ],
+    "collector": "Root must retain the exact sidecars beside the original outputs. No collector/runtime workflow is authored in this component."
+  },
+  "independent_peer": null,
+  "candidate": null,
+  "run": null,
+  "job": null,
+  "native_execution": false,
+  "original_requests": 0,
+  "ref_actions": 0,
+  "metadata_supersession": {
+    "prior_author_review": {
+      "size_bytes": 6749,
+      "sha256": "7f3e070d66578a3f125ce56da5d9929d3fd48dcb453950db8a198db7e17ea2a7",
+      "git_blob": "93b5aae8a7d0ec44ed14ca70213f3afc27b23284"
+    },
+    "reason": "Correct only the declared sidecar paths. gameTestServer.gameDirectory is addon/build/{gametest-world|gametest-without-society}; helper cwd.getParent().resolve(\"modern-native-evidence\") therefore writes addon/build/modern-native-evidence. Original proposal/review path wording was inaccurate; canonical Modern upload already retains this directory.",
+    "source_checker_proof_unchanged": true
+  }
+}

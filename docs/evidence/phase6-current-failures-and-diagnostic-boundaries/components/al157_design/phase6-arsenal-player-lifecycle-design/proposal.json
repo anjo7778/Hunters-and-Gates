@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "kind": "proposed_arsenal_exact_player_death_removal_observation",
+  "status": "DESIGN_ONLY_REQUIRES_ROOT_REVIEW",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "actual_failed_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "actual_snapshot": {
+    "size_bytes": 3755,
+    "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+    "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+  },
+  "root_boundary": {
+    "size_bytes": 5332,
+    "sha256": "19fdeef7f5746453af0e56c5c6955126c22823a2af6c98f6a3e70f24a97b475a",
+    "git_blob": "6cb963a985ddc5b9c6fac0d072dd49537cb68183"
+  },
+  "primary_analysis": {
+    "size_bytes": 15386,
+    "sha256": "53b80c845b8856735695389ba2577a00c3e108cc36006f21adf8a2dd816824ca",
+    "git_blob": "e810defcc61fc728d384c72743658c940b30a75a"
+  },
+  "literal_source_binding": {
+    "size_bytes": 34104,
+    "sha256": "184e85fbdb2d5325726d0d3d07127e7e46f4787ffc6efb6a59f5eb8f07c09e98",
+    "git_blob": "b0be10024f336f29deddcf2257b49e3435e2e397"
+  },
+  "evidence_gap": "The actual failed cast returned true, its first cooldown operand returned false, and the payment operands were not evaluated. The later held original player is health 0, not alive, removed, not added, and absent as the same UUID body. No existing record establishes the first death/removal invocation, its supplied cause, or its relation to original tick/doTick, cast, outcome or quiet callbacks.",
+  "design": {
+    "name": "ArsenalPlayerLifecycleObservation",
+    "property": "huntersgates.arsenalPlayerLifecycleObservation",
+    "config": "huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json",
+    "active_scope": "One held original ServerPlayer, its exact ServerLevel, owner thread and public h.testInfo reference. Arm immediately after the original formationArena call returns and before the next original trial action. No player lookup, replacement or newly created native actor. A direct initial body-state snapshot establishes the start of coverage; the original 61 setup ticks precede arming and remain expressly unobserved.",
+    "existing_fixture_bridges": [
+      "Store a test-only scope after the original fixture assignment. Leave all original fixture setup, power assignment, mana, learning and cooldown calls in their original order.",
+      "Add no-throw phase/counter bridges immediately around the existing tick() then doTick() pair and at existing cast/outcome/quiet callback boundaries. These bridges neither invoke either native tick nor schedule another callback. Original delayed actions and all native statements retain their order.",
+      "Before original Trial.close cleanup discards witnesses or the held player, stop capture and emit the separate sidecar. Preserve the original closed guard, native cleanup order and original exceptions. The observer does not invoke fixture cleanup."
+    ],
+    "death_wrapper": {
+      "target": "net.minecraft.server.level.ServerPlayer",
+      "descriptor": "die(Lnet/minecraft/world/damagesource/DamageSource;)V",
+      "mechanism": "Test-only MixinExtras whole-method original-once wrapper. Capture the actual supplied DamageSource and direct held-body state at entry and after normal return; a finally path records normal versus abrupt completion and always clears transient source/token references. Original invocation, exception object and control flow pass through unchanged.",
+      "evidence": "The exact release-linked ServerPlayer patch pins this public method and its CommonHooks call. The complete ServerPlayer installed body is unavailable; the design does not assume a single return or copy its implementation.",
+      "interpretation": "A die invocation and even a normal return do not by themselves establish accepted death. Preserve actual pre/post alive/health/removed/removal-reason values separately, and do not treat preexisting zero health or a canceled event as a newly observed death transition."
+    },
+    "death_event_return": {
+      "target": "The original CommonHooks.onLivingDeath(LivingEntity,DamageSource)Z invocation inside that same ServerPlayer.die method",
+      "mechanism": "A require=1/allow=1 call wrapper forwards the original static call exactly once, records its actual returned cancellation Boolean, and returns it unchanged. Bind to the current same-body and same-DamageSource-reference death token; nested or unrelated calls cannot borrow an outer token.",
+      "interpretation": "Record event_canceled_return as the actual synchronous event-dispatch result used at this original callsite. The CommonHooks body posts LivingDeathEvent and returns isCanceled(). A true value is a canceled death event, not death. A false value permits the original continuation but is still distinct from post-method body state. No additional event is posted, listener ordering is assumed, or cancellation is changed.",
+      "benefit": "This retains public event semantics without installing a listener whose priority might be mistaken for the final event result."
+    },
+    "removal_wrapper": {
+      "target": "net.minecraft.world.entity.Entity",
+      "descriptor": "setRemoved(Lnet/minecraft/world/entity/Entity$RemovalReason;)V",
+      "mechanism": "A whole-method original-once wrapper reads the existing removalReason field before and in finally after the original call, and records the actual supplied RemovalReason. Filter the receiver by exact held body reference. Retain the first null-to-nonnull assignment outcome, normal versus abrupt completion and a bounded first caller stack.",
+      "evidence": "The complete regenerated Entity source declares setRemoved final, sets the field only when previously null, then stops riding/passengers and calls levelCallback.onRemove. The actual stored reason may differ from a later supplied reason, so both remain separate.",
+      "interpretation": "A removal reason is an observed native lifecycle reason, not an inferred damage mechanism. If the original method throws after assigning the field, record that field state with abrupt completion. Do not equate zero health, a leave event, or a queued callback with this actual field transition."
+    },
+    "fallback_cleanup": {
+      "target": "Exact held net.minecraft.gametest.framework.GameTestInfo.finish()V",
+      "mechanism": "A noncanceling RETURN injection performs observer-only close for the exact h.testInfo reference if Trial.close has not already done so. Full saved GameTestInfo source shows finish marks done for succeed/fail. This catches original tick/assertion/timeout termination without adding a schedule or listener and without calling native cleanup.",
+      "limits": "The injection is only a scope termination boundary. It does not change the test error, original finish call, timer, success/failure listeners, or source timeout. Installed injection application remains a required native gate."
+    },
+    "record": {
+      "identity": "Original body UUID/class/id are labels captured from that same object, never authority for matching. Hold the exact object only while this scope is active.",
+      "phases": "Existing actor tick/doTick/cast/outcome/quiet/close boundaries supplied by the original Trial. Track phase counts and normal-return flags; an abrupt original call remains abrupt. A first observed dead/removed phase state is labeled as a sample, not the exact instant of transition.",
+      "death_retention": "At most five distinct summaries: first death invocation, first actual uncanceled death-event return, first normal return with a dead/removed body, first abrupt invocation and latest invocation. Deduplicate if these designate one call. Preserve total and omitted counts; retain source references only in active tokens, not in the serialized history.",
+      "removal_retention": "First observed removal transition and latest scoped removal summary, deduplicated; total, incomplete, abrupt and omitted counts are explicit.",
+      "state_retention": "Initial armed state, first observed dead/removed state at an existing callback boundary, latest cast-entry state and final pre-cleanup state. This is not a per-tick history.",
+      "cause_fields": "Actual supplied DamageSource message/type and direct/source entity scalar identities, with exact-reference booleans for the held actor. Never query the world or combat authority, re-evaluate damage, consult a replacement UUID body, or retain unrelated entities. Damage scalar or event cancellation is not asserted to be a health delta or accepted death.",
+      "stacks": "At most two retained stacks: first scoped death invocation and first actual removal transition, each at most 16 frames, at most 128 characters per frame. Truncation is explicit.",
+      "caps": "One active scope; finite active death/removal tokens with depth masking and explicit overflow; 32 KiB complete UTF-8 sidecar cap and 512 characters per emitted line. All per-string and row limits are fixed before implementation. A full field-union projection must be checked before source freeze; actual serialization guards are authoritative.",
+      "failure_states": "Explicit disabled, unavailable, not_observed, incomplete, abrupt, nested-masked, counter-overflow and omission states; a missing or capped record never becomes evidence that no death/removal occurred.",
+      "errors": "All observer entry points fail closed to bounded error accounting and never throw into original gameplay calls. Original exceptions propagate; observer cleanup cannot replace them."
+    },
+    "retention": {
+      "file": "addon/modern-native-evidence/{full|without-society}-arsenal-player-lifecycle-observation.json",
+      "log": "Separate bounded LOGGER marker block and explicit unavailable marker, without changing the original ArsenalCastFailureObservation output.",
+      "writing": "Serialize only at original pre-cleanup close or exact test-finish fallback, not within each native damage/death call. Root will bind the diagnostic wrapper and collector to retain the exact sidecar alongside original outputs.",
+      "disjointness": "Native's entity-promotion helper/config/fixtures remain separate. Only the shared gameTest TOML/resource declaration requires root composition."
+    }
+  },
+  "proposed_paths": {
+    "modify": [
+      "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "addon/src/gameTest/resources/META-INF/neoforge.mods.toml"
+    ],
+    "add": [
+      "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerDeathObservationMixin.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerRemovalObservationMixin.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerTestFinishObservationMixin.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerLifecycleObservationPlugin.java",
+      "addon/src/gameTest/resources/huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json"
+    ],
+    "preserve": "Production sources, TestHunters, FormationGameTests, FamilyTestFixture, existing ArsenalCastFailureObservation and original native method bodies remain unchanged."
+  },
+  "preserved_contract": [
+    "Original held actor and witnesses, native registry calls and payment guard short circuit.",
+    "Original tick()/doTick() invocations, exact order, no added ticks.",
+    "Original 25,000-tick test timeout, 110-tick outcome and 590-tick quiet delays.",
+    "Original pose/noGravity/velocity/mana/health/learning/cooldowns and original fixture setup.",
+    "Original assertions/messages, success/failure, cleanup and restore actions.",
+    "No immunity, heal, culling, replacement/login change, extra world/chunk/registry query or altered native timing."
+  ],
+  "source_limits": [
+    "Current Entity/Player source members are regenerated pinned-version evidence, not recovered historical or installed-class equality.",
+    "Official CommonHooks/event/ServerPlayer patch is linked to version 21.1.259 through the immutable merged upstream commit, not a directly extracted installed JAR.",
+    "The actual hosted compiler/Mixin application remains a gate. No source name or synthetic lambda is guessed.",
+    "The setup-before-arm interval is explicitly unobserved; initial dead/removed state cannot establish an earlier cause."
+  ],
+  "future_source_manifest": null,
+  "future_candidate": null,
+  "future_run": null,
+  "source_changes": 0,
+  "original_requests": 0,
+  "ref_actions": 0,
+  "native_execution": false
+}

@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "kind": "actual_combined157af_journey_log_only_episode",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47501304718,
+  "job_id": 145615714970,
+  "attempt": 1,
+  "event": "pull_request",
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "terminal": {
+    "size_bytes": 23147,
+    "sha256": "514007872ccdc09e6d551ce04b8700bbee1e168a6d82704e7597c571bfb12a47",
+    "git_blob": "6d1173ab0caba7249193e48f30b440906505855c"
+  },
+  "custody": {
+    "size_bytes": 4206,
+    "sha256": "429ad5f184a09c7ac2797b1c986002118b7cf8578ffc6141d06eea4b77377952",
+    "git_blob": "d07abc549f2fbf3799f28e4c1be915b677018279"
+  },
+  "ledger": {
+    "size_bytes": 14381,
+    "sha256": "bea4b4fe41baa30ec6802f4efe8c251d3cc9ba48daefcadc779e9de15a412961",
+    "git_blob": "8a74841127db0ef432c965ec145261e3cabdf0a3"
+  },
+  "literal": {
+    "size_bytes": 419165,
+    "sha256": "51ccfad49e1a569c74683e93f1e5afa7764a7c8fa96ebc37392e31f4787d6c8c",
+    "git_blob": "301e254c1e570cfafcc104e01531f2ef0d7bd1fd"
+  },
+  "proof": {
+    "size_bytes": 2539,
+    "sha256": "5a3b835d953ba6aa6fcfc71a65df591ab5c774205ec520311db0116262cb4722",
+    "git_blob": "fc3c9f2ab06037a3d9d8836d4a50c2e7c0e26b9f"
+  },
+  "checker": {
+    "size_bytes": 5245,
+    "sha256": "0fdd531a900d22aebed32e74e667a397b84e6e08b6fa853b875c0271f4d4b618",
+    "git_blob": "9c172c9f4816a3f5b60d037cb59ba414174b5c57"
+  },
+  "original": {
+    "size_bytes": 5163158,
+    "sha256": "c4c0640cf7272ff002f3a1027ba1f6991e02376106b197322a4fc47e9e82db8f",
+    "git_blob": "3d247c54022142eb176142462fa9a66d558c1e1a"
+  },
+  "preservation": {
+    "original_requests": 1,
+    "leading_bom": true,
+    "whole_git_blob_created": true,
+    "direct_full_saved_readback_exact": false,
+    "verified_lossless_chunks": 40,
+    "manifest": {
+      "size_bytes": 17503,
+      "sha256": "9c74e6b5dfce52b76ee15415727cd6f3403401eb1a0b8e0cbfa05e18076e24f4",
+      "git_blob": "645e8cbe2575a6eeb0d0484dda7dd764d850736a"
+    },
+    "proof": {
+      "size_bytes": 703,
+      "sha256": "e9196db40cffad9be63325613d56961edf0f98f740484b2dc2829d02b1d2bde4",
+      "git_blob": "9cf4f97dca1700ad2d6e0eae3ed79b209633495c"
+    },
+    "whole_reconstruction_exact": true,
+    "specific_direct_readback_transport_cause_not_recorded": true,
+    "analysis_started_after_chunk_readbacks": true
+  },
+  "actual_outcome": {
+    "status": "failure",
+    "failure_line": 10254,
+    "failure_time": "2026-12-05T10:18:12.2078502Z",
+    "reason": "modern-smoke total deadline",
+    "step": "wait for a real empty charter aircraft with open doors",
+    "native_process_exit": 124,
+    "gradle_step_exit": 1,
+    "strict_verifier": "skipped",
+    "collector": "success",
+    "upload": "success"
+  },
+  "chronology": {
+    "all_logged_step_starts": 994,
+    "all_timetable_log_messages": 6,
+    "phases": [
+      {
+        "name": "international_train",
+        "begin": {
+          "line": 3745,
+          "time": "2026-12-05T09:18:49.1078593Z",
+          "step": "select normally generated international_train stops"
+        },
+        "end": {
+          "line": 4801,
+          "time": "2026-12-05T09:24:06.5082677Z",
+          "step": "verify completed international_train itinerary"
+        },
+        "log_interval_millis": 317401,
+        "meaning": "Elapsed between logged step labels; not CPU attribution and not a standalone strict-verifier result."
+      },
+      {
+        "name": "return_train",
+        "begin": {
+          "line": 4803,
+          "time": "2026-12-05T09:24:06.5085110Z",
+          "step": "select normally generated return_train stops"
+        },
+        "end": {
+          "line": 6165,
+          "time": "2026-12-05T09:34:08.4079190Z",
+          "step": "verify completed return_train itinerary"
+        },
+        "log_interval_millis": 601899,
+        "meaning": "Elapsed between logged step labels; not CPU attribution and not a standalone strict-verifier result."
+      },
+      {
+        "name": "metro_transfer",
+        "begin": {
+          "line": 6167,
+          "time": "2026-12-05T09:34:08.5079174Z",
+          "step": "select normally generated metro_transfer stops"
+        },
+        "end": {
+          "line": 9413,
+          "time": "2026-12-05T10:00:42.7079476Z",
+          "step": "verify completed metro_transfer itinerary"
+        },
+        "log_interval_millis": 1594200,
+        "meaning": "Elapsed between logged step labels; not CPU attribution and not a standalone strict-verifier result."
+      },
+      {
+        "name": "passenger_flight",
+        "begin": {
+          "line": 9415,
+          "time": "2026-12-05T10:00:42.9090443Z",
+          "step": "select normally generated passenger_flight stops"
+        },
+        "end": {
+          "line": 10087,
+          "time": "2026-12-05T10:17:14.2107910Z",
+          "step": "verify completed passenger_flight itinerary"
+        },
+        "log_interval_millis": 991301,
+        "meaning": "Elapsed between logged step labels; not CPU attribution and not a standalone strict-verifier result."
+      }
+    ],
+    "largest_single_logged_step_interval": {
+      "from": {
+        "line": 6216,
+        "time": "2026-12-05T09:34:13.5078955Z",
+        "step": "walk through the actual native open doors for metro_transfer leg 1"
+      },
+      "to": {
+        "line": 8372,
+        "time": "2026-12-05T09:58:20.5156158Z",
+        "step": "verify authenticated native boarding for metro_transfer leg 1"
+      },
+      "log_interval_millis": 1447008
+    },
+    "charter_wait": {
+      "start": {
+        "line": 10251,
+        "time": "2026-12-05T10:17:37.0107494Z",
+        "step": "wait for a real empty charter aircraft with open doors"
+      },
+      "failure_time": "2026-12-05T10:18:12.2078502Z",
+      "exact_log_interval_nanoseconds": "35197100800",
+      "seconds": 35.1971008
+    },
+    "limits": "Log-time intervals preserve order and elapsed wall time only; they do not identify all intermediate callbacks, sampling states, CPU cost, scheduling cause or final nested evidence freshness."
+  },
+  "charter_first_read": {
+    "line": 10252,
+    "time": "2026-12-05T10:17:37.1123996Z",
+    "entry_server_tick": 71400,
+    "entry_native_millis": 1796465077486,
+    "deadline_native_millis": 1796467404836,
+    "budget_millis": 2327350,
+    "rotation_millis": 1742527,
+    "residual_millis": 584814,
+    "fixture_total_limit_millis": 2700000,
+    "progress_rows": 1,
+    "schedule_revalidations": 1,
+    "boarding_wall_elapsed_millis": 0,
+    "interpretation": "This is the first native read. Source logs only when progress.size()==1. The field named final_fleet in this line is not a terminal fleet snapshot. residual_millis is the native entry schedule component, not remaining wall-clock suite time."
+  },
+  "source_boundaries": [
+    {
+      "source": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+      "lines": "69–78, 584–606",
+      "fact": "Ordinary complete mode has a 4,500,000 ms total and 240,000 ms step guard. report serializes full native_waits, native_journey_observations, runtime_cost and conditional movement parent."
+    },
+    {
+      "source": "9f45488951617244f11d0ed01b9bdb815af89581",
+      "lines": "107–149, 264–310",
+      "fact": "The independent watchdog prioritizes total expiry, rewrites only outer failure/time/watchdog fields in the last completed report, and then writes a separate thread dump. Native clock advance may refresh the step clock but does not refresh totalStart. No terminal nested snapshot or stack is present in this log-only review."
+    },
+    {
+      "source": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+      "lines": "1567–1645",
+      "fact": "charterOffer starts nativeWait, waits for an actual native reading, then polls the original server-side offer. nativeWait updates evidence from completed original reads and logs only its first completed read. No booking-order correction is justified by this line."
+    },
+    {
+      "source": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "fact": "Actual canonical rendered-journeys keeps the 90-minute job, 78-minute process cap, original command/strict/collector/whole evidence directory. It contains no journeyMovementChunkObservation opt-in; current archived section presence must be observed and must not be borrowed from ED600."
+    },
+    {
+      "source": "78508af7bbdd063e65d55f117c8c87765bef8a77",
+      "lines": "26–40",
+      "fact": "The movement observer requires both modernSmoke and journeyMovementChunkObservation. Its own 65,536-byte/2,048-line cap does not authorize a wider reader or imply it ran."
+    }
+  ],
+  "artifact_metadata": {
+    "size_bytes": 1869,
+    "sha256": "4fc7945f71aff48a9323942b8b952e0fed0fdf79f834dd79faf51e1773b2ff8f",
+    "git_blob": "e46e132496b83b7ffdd59e8367330caf013b9fec"
+  },
+  "artifact": {
+    "id": 15927887128,
+    "bytes": 13365829,
+    "sha256": "2bf374b41e61cce1356efd6d58558699ccf52864c9bdbc1b24bcbd294d004d3a",
+    "upload_reported_files": 49,
+    "name": "huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "requested": false
+  },
+  "decision": {
+    "behavior_fix_supported": false,
+    "next_step": "Prepare a fixed ready=false one-shot current-PR original-artifact reader preserving whole result.json, manifest-conditional original watchdog, and opaque existing whole movement parent with absent/omission/fallback states explicit.",
+    "reason": "Actual log closes the terminal label and chronology, but not terminal snapshot ages, active stacks, full native wait history, runtime/memory use or the state of the actual offer at expiry.",
+    "unchanged": [
+      "total/step/native deadlines",
+      "pacing and native clocks",
+      "ticket and actor identity",
+      "planner, reach and chunk bounds",
+      "native calls and production authority",
+      "all original endpoint budgets"
+    ]
+  },
+  "old_episode_separation": "This is current PR 157af/e364. ED600 also ended at charter total expiry but had different timing; 286 ended at a taxi STEP deadline. Neither earlier cause nor elapsed time is transferred.",
+  "acceptance": "The Journey lane failed. Logged completed itinerary labels do not grant native suite or combined qualification."
+}

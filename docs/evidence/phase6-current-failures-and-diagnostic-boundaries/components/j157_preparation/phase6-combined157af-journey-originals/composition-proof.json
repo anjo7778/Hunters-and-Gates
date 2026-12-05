@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "current_journey_reader_final_payload_composition_proof",
+  "payloads_before_self_and_handoff": 70,
+  "payload_bytes_before_self_and_handoff": 1690217,
+  "all_complete_cached_body_identities_rehashed": true,
+  "unique_paths": true,
+  "all_paths_under_docs_evidence": true,
+  "source_inputs_preserved": 48,
+  "producer_peer_map_preserved": true,
+  "decoder_peer_map_preserved": true,
+  "tuple_vector_identity": {
+    "size_bytes": 20265,
+    "sha256": "297382cd0d9694a0a360661946d585563f538dac1ba79d8eac7876a5fbce8e3b",
+    "git_blob": "2d3b986cfb33be42fe3e6729a7153590fbb4b34a"
+  },
+  "fingerprint_scope": "Sort the final map excluding roles composition_proof and final_handoff by path.localeCompare; project path/mode/type/git_blob/size_bytes/sha256 in that order and stringify without indentation plus LF.",
+  "frozen_code_unchanged": {
+    "producer": {
+      "size_bytes": 30753,
+      "sha256": "d2e341ee3e4e2635ff9ccc9d0a34cd25148f76c3036572c67d0dc26da85cc220",
+      "git_blob": "4fb3a82df92d3705ed05a8c0c6eef516e528b666"
+    },
+    "workflow": {
+      "size_bytes": 39789,
+      "sha256": "36985d3cae839abd24ef47b95b810cf287ffec4777fd44e5f98f024ff2ff6265",
+      "git_blob": "f9b7166f0be34b7e67fe25dd680cd49290c864c6"
+    },
+    "spec": {
+      "size_bytes": 2205,
+      "sha256": "27e93fd58f0443a204701f396927eb07a5044502c21e5e22d8a49e2d490ac12a",
+      "git_blob": "3189411b368ad7e9686d0107e2640acb01355c4f"
+    },
+    "decoder": {
+      "size_bytes": 32051,
+      "sha256": "e7acffd87185d09b56f06c0d661c8ce2a3b563e407927e097f23ef9fbe44c592",
+      "git_blob": "36558f1cf77011477a52625456774b91f703127b"
+    }
+  },
+  "contract": {
+    "size_bytes": 6695,
+    "sha256": "83cbde53a02f22f2ff561360d105c5e5bb22db33d0b6bbd31851f4e1ae404a32",
+    "git_blob": "b6ad52855e5292975f9fa81334f43f04257da4a9"
+  },
+  "contract_ready": false,
+  "actual_helper_fields_null": true,
+  "reader_factory_or_log_parse_or_native_execution": false,
+  "original_artifact_requests": 0,
+  "refs_mutated": 0
+}

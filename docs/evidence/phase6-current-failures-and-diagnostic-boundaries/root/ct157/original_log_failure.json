@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "root_single_original_log_unavailable",
+  "owner": "/root",
+  "job_id": 145648717549,
+  "run_id": 47511856391,
+  "classification": {
+    "kind": "tool_error_text_not_a_job_log",
+    "original_log_available": false,
+    "reason": "Transport closed"
+  },
+  "endpoint_consumed": true,
+  "request_count": 1,
+  "original_log_available": false,
+  "error_envelope": "c701e3d00536096d456f8b2730f755914e32ebeb",
+  "error_text": "2f782bfb971579da3526777e7554adc7c339d860",
+  "intent": "743aea6ad5471a85cb4491a238603a9802b00752",
+  "consumed_marker": "febd6e642b1f742b4ac0f0dd662880cd1272c2a7",
+  "retry_allowed": false
+}

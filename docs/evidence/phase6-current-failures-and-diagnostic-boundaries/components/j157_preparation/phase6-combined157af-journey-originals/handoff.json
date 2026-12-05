@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "kind": "final_reviewed_current_pr_journey_original_reader_handoff",
+  "status": "CLEAR_preparation_only",
+  "ready": false,
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "original_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "source_role": "pull_request_test_merge",
+  "original_run_id": 47501304718,
+  "original_job_id": 145615714970,
+  "original_job_conclusion": "failure",
+  "original_artifact": {
+    "id": 15927887128,
+    "size_bytes": 13365829,
+    "sha256": "2bf374b41e61cce1356efd6d58558699ccf52864c9bdbc1b24bcbd294d004d3a",
+    "owner": "/root",
+    "author_requests": 0
+  },
+  "helper": {
+    "branch": "diagnostic/phase6-combined157af-journey-originals-20261205",
+    "path": ".github/workflows/phase6-combined157af-journey-originals.yml",
+    "sole_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "commit": null,
+    "tree": null,
+    "run_id": null,
+    "job_id": null,
+    "terminal_metadata": null,
+    "original_helper_log": null
+  },
+  "frozen_pair": {
+    "producer": {
+      "size_bytes": 30753,
+      "sha256": "d2e341ee3e4e2635ff9ccc9d0a34cd25148f76c3036572c67d0dc26da85cc220",
+      "git_blob": "4fb3a82df92d3705ed05a8c0c6eef516e528b666"
+    },
+    "workflow": {
+      "size_bytes": 39789,
+      "sha256": "36985d3cae839abd24ef47b95b810cf287ffec4777fd44e5f98f024ff2ff6265",
+      "git_blob": "f9b7166f0be34b7e67fe25dd680cd49290c864c6"
+    },
+    "spec": {
+      "size_bytes": 2205,
+      "sha256": "27e93fd58f0443a204701f396927eb07a5044502c21e5e22d8a49e2d490ac12a",
+      "git_blob": "3189411b368ad7e9686d0107e2640acb01355c4f"
+    },
+    "decoder": {
+      "size_bytes": 32051,
+      "sha256": "e7acffd87185d09b56f06c0d661c8ce2a3b563e407927e097f23ef9fbe44c592",
+      "git_blob": "36558f1cf77011477a52625456774b91f703127b"
+    }
+  },
+  "final_pending_contract": {
+    "size_bytes": 6695,
+    "sha256": "83cbde53a02f22f2ff561360d105c5e5bb22db33d0b6bbd31851f4e1ae404a32",
+    "git_blob": "b6ad52855e5292975f9fa81334f43f04257da4a9"
+  },
+  "author_checker": {
+    "size_bytes": 14391,
+    "sha256": "ab4f79a4291fd297e7f554de19d84c3fcf16d94376b6c810eb38d796a6b3550c",
+    "git_blob": "9a911abed151302f2db13d0ebc7ccef0e8024f6f"
+  },
+  "author_proof": {
+    "size_bytes": 37735,
+    "sha256": "b8c71315c427aa5c61def9484afa136bdae0bdd09d26d191d992b3172b0a1321",
+    "git_blob": "ca416bd62fd71b6b1e371afd4fd877829034c1f9"
+  },
+  "author_inputs": {
+    "size_bytes": 11441,
+    "sha256": "7c78dd2a83788ef240e898b18a01660ae81e369168561a9c48a5246fd0226631",
+    "git_blob": "658f3d316c7585a5d446d15542c1ca1a1e8e3dd5"
+  },
+  "source_binding": {
+    "size_bytes": 30714,
+    "sha256": "4d001646072a2c6146a258883983329683fb125979f1f62a3726a9f1be227920",
+    "git_blob": "e70c16838de72299abb38ba7a37390458e371734"
+  },
+  "producer_peer": {
+    "result": "CLEAR",
+    "review": {
+      "size_bytes": 5414,
+      "sha256": "3dbbeeb0fc4efcefb094b9cff9ec4971cdc6c8ea07f802ab464262217b88e37b",
+      "git_blob": "7cea0a8b3d92fb146eeff8916f88e72ed2e5dc22"
+    },
+    "proof": {
+      "size_bytes": 20594,
+      "sha256": "b1d92f848f8f82be900018a7bed1045c1dc3ce0b342326ca9a5c67d266ee6c90",
+      "git_blob": "f6f01983ec26942d1f3f814839703f507c79279a"
+    },
+    "checker": {
+      "size_bytes": 13420,
+      "sha256": "3995334d7cd852ff2868b8ad0c27604fe1840a2471e5746157b5b53de4cf664f",
+      "git_blob": "fa9561b631286dafa779df70da38817de1520bb7"
+    },
+    "binding": {
+      "size_bytes": 45070,
+      "sha256": "9d073830ff7613d39dbe3ec06e384a6956141c1e7c19e4aa3edabf88fb25513a",
+      "git_blob": "3df634c251d2204cd5cf9b7e6b86301c2700443e"
+    },
+    "inputs": {
+      "size_bytes": 20728,
+      "sha256": "109dab53bb6cb306563f3c8f67403404bc06eb994f241f6a4f7104998ec61704",
+      "git_blob": "8ed9819ec53df3131b813184db09397efa236085"
+    },
+    "map": {
+      "size_bytes": 2325,
+      "sha256": "e708772b3fabf1a84ce59d6935b8654b0c77de2e8228002b2b2fbb0c39015774",
+      "git_blob": "9b68b1b300e510f80ca69cf4edf61192bd6196f2"
+    }
+  },
+  "decoder_peer": {
+    "result": "CLEAR",
+    "review": {
+      "size_bytes": 9361,
+      "sha256": "5537418d49fbdb66615ce16197e84fda6c80e08ccef3636127fbb128eae5c5db",
+      "git_blob": "baf7d10871c83caf873feaec13b96747468095c9"
+    },
+    "proof": {
+      "size_bytes": 60200,
+      "sha256": "9499a1e688074df0baa2a685b49f94f1a33acc885271687da6917aeaabf24eda",
+      "git_blob": "5e71eaf29d22d9b7f3dce853d97456d7ae31512d"
+    },
+    "checker": {
+      "size_bytes": 14532,
+      "sha256": "38dba4fff1cb2f206161d12c1305d1861815acdd6ce495bdd4d2e43692ea6b6a",
+      "git_blob": "0f4a834ab63232e445a3166424d36ecaae4a1b56"
+    },
+    "inputs": {
+      "size_bytes": 12109,
+      "sha256": "476d0ea3cced6dd70b08e781e86e656f5ad25dd477037e4db8bc0f0e1eb61bcb",
+      "git_blob": "a9c793275a4b2b6eaaa7cc8c8a7e6709bd88b7d3"
+    },
+    "map": {
+      "size_bytes": 1248,
+      "sha256": "0be48fe07198afa180e022adc17edd78697785e6d121a85f00bfd66b94ddbd4a",
+      "git_blob": "9bece70f85cdeb7375037fb1978a2baccd702e94"
+    }
+  },
+  "root_static_reexecution": {
+    "size_bytes": 1177,
+    "sha256": "8cd03cbbe315d83a029de83fd6490601c4e7af4ebdf2aae80fc1f16446cec829",
+    "git_blob": "746010452aacf316f19417fc0dfc8bd6d157a79d"
+  },
+  "composition_proof": {
+    "size_bytes": 2019,
+    "sha256": "6301b2c39180b0aa63e094139446df3bae79883dfa679a02f6505833d35b779c",
+    "git_blob": "cec2f589df072f0c0b348dd31a08263e01963c82"
+  },
+  "map_file_count": 72,
+  "map_scope": "The separately supplied final map includes this handoff and the composition proof; it excludes itself to avoid circular identity. All 70 other complete mapped bodies were rehashed for composition.",
+  "unchanged_scope": "Complete raw original report, optional exact watchdog and opaque whole movement/vehicle parent; unchanged source postchecks, framing, strict parsing, omissions, archive/member/portable/time/retention limits.",
+  "next_owner_steps": [
+    "Root reviewed ready-only spec/workflow fill with complete producer equality",
+    "Concrete actual tree/parents/source-preservation peer",
+    "Root durable exclusive original-artifact allocation before branch/run",
+    "Caller binds actual helper run/job terminal and complete original helper log saved before decoding"
+  ],
+  "source_changes_since_peers": 0,
+  "original_job_log_already_spent": true,
+  "refs_mutated": 0,
+  "native_or_verifier_execution": false,
+  "decoder_factory_invoked": false,
+  "actual_or_synthetic_hosted_reader_log_parsed": false,
+  "native_acceptance_granted": false
+}

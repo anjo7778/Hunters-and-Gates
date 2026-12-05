@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "kind": "ten_lane_completed_evidence_addition_without_custody_change",
+  "before": {
+    "size_bytes": 23904,
+    "sha256": "3cac5e141bab23b4fbc907829004fbfd8c26c3503825dc75731fd2e0eae20d96",
+    "git_blob": "c8a9c4247a705dbd1b1ad1191fe95c1a8bee59cd"
+  },
+  "after": {
+    "size_bytes": 25628,
+    "sha256": "d7707a54d4dd53e8bd4ef094c1f1b7b6b54c92ffc09d958b9f332fc5bee5168c",
+    "git_blob": "9c58a32923d0362567da2a530acc3a19f5ba0de3"
+  },
+  "only_added_or_filled": [
+    "previous_ledger",
+    "literal_evidence_bundle",
+    "literal_proof",
+    "analysis"
+  ],
+  "rows": [
+    {
+      "lane": "city-order-3",
+      "field": "literal_proof",
+      "before": null,
+      "after": "d679fbc98bace36da4dab7a467372ca5947f922d"
+    },
+    {
+      "lane": "city-order-3",
+      "field": "analysis",
+      "before": null,
+      "after": "f0c1a4c25fd5f49084720a2da7b2f29817e6d3ab"
+    },
+    {
+      "lane": "city-order-3",
+      "field": "literal_evidence_bundle",
+      "before": null,
+      "after": "94212a9054c2ad7c0337eac893ec9c7b93d79629"
+    },
+    {
+      "lane": "city-order-23",
+      "field": "literal_proof",
+      "before": null,
+      "after": "d679fbc98bace36da4dab7a467372ca5947f922d"
+    },
+    {
+      "lane": "city-order-23",
+      "field": "analysis",
+      "before": null,
+      "after": "f0c1a4c25fd5f49084720a2da7b2f29817e6d3ab"
+    },
+    {
+      "lane": "city-order-23",
+      "field": "literal_evidence_bundle",
+      "before": null,
+      "after": "94212a9054c2ad7c0337eac893ec9c7b93d79629"
+    },
+    {
+      "lane": "modern-order-24",
+      "field": "literal_proof",
+      "before": null,
+      "after": "d679fbc98bace36da4dab7a467372ca5947f922d"
+    },
+    {
+      "lane": "modern-order-24",
+      "field": "analysis",
+      "before": null,
+      "after": "f0c1a4c25fd5f49084720a2da7b2f29817e6d3ab"
+    },
+    {
+      "lane": "modern-order-24",
+      "field": "literal_evidence_bundle",
+      "before": null,
+      "after": "94212a9054c2ad7c0337eac893ec9c7b93d79629"
+    },
+    {
+      "lane": "modern-order-29",
+      "field": "literal_proof",
+      "before": null,
+      "after": "d679fbc98bace36da4dab7a467372ca5947f922d"
+    },
+    {
+      "lane": "modern-order-29",
+      "field": "analysis",
+      "before": null,
+      "after": "f0c1a4c25fd5f49084720a2da7b2f29817e6d3ab"
+    },
+    {
+      "lane": "modern-order-29",
+      "field": "literal_evidence_bundle",
+      "before": null,
+      "after": "94212a9054c2ad7c0337eac893ec9c7b93d79629"
+    },
+    {
+      "lane": "city-disabled",
+      "field": "literal_proof",
+      "before": null,
+      "after": "d679fbc98bace36da4dab7a467372ca5947f922d"
+    },
+    {
+      "lane": "city-disabled",
+      "field": "analysis",
+      "before": null,
+      "after": "f0c1a4c25fd5f49084720a2da7b2f29817e6d3ab"
+    },
+    {
+      "lane": "city-disabled",
+      "field": "literal_evidence_bundle",
+      "before": null,
+      "after": "94212a9054c2ad7c0337eac893ec9c7b93d79629"
+    },
+    {
+      "lane": "compatibility",
+      "field": "literal_proof",
+      "before": null,
+      "after": "d679fbc98bace36da4dab7a467372ca5947f922d"
+    },
+    {
+      "lane": "compatibility",
+      "field": "analysis",
+      "before": null,
+      "after": "f0c1a4c25fd5f49084720a2da7b2f29817e6d3ab"
+    },
+    {
+      "lane": "compatibility",
+      "field": "literal_evidence_bundle",
+      "before": null,
+      "after": "94212a9054c2ad7c0337eac893ec9c7b93d79629"
+    },
+    {
+      "lane": "currency",
+      "field": "literal_proof",
+      "before": null,
+      "after": "d679fbc98bace36da4dab7a467372ca5947f922d"
+    },
+    {
+      "lane": "currency",
+      "field": "analysis",
+      "before": null,
+      "after": "f0c1a4c25fd5f49084720a2da7b2f29817e6d3ab"
+    },
+    {
+      "lane": "currency",
+      "field": "literal_evidence_bundle",
+      "before": null,
+      "after": "94212a9054c2ad7c0337eac893ec9c7b93d79629"
+    },
+    {
+      "lane": "history",
+      "field": "literal_proof",
+      "before": null,
+      "after": "d679fbc98bace36da4dab7a467372ca5947f922d"
+    },
+    {
+      "lane": "history",
+      "field": "analysis",
+      "before": null,
+      "after": "f0c1a4c25fd5f49084720a2da7b2f29817e6d3ab"
+    },
+    {
+      "lane": "history",
+      "field": "literal_evidence_bundle",
+      "before": null,
+      "after": "94212a9054c2ad7c0337eac893ec9c7b93d79629"
+    },
+    {
+      "lane": "delivery",
+      "field": "literal_proof",
+      "before": null,
+      "after": "d679fbc98bace36da4dab7a467372ca5947f922d"
+    },
+    {
+      "lane": "delivery",
+      "field": "analysis",
+      "before": null,
+      "after": "f0c1a4c25fd5f49084720a2da7b2f29817e6d3ab"
+    },
+    {
+      "lane": "delivery",
+      "field": "literal_evidence_bundle",
+      "before": null,
+      "after": "94212a9054c2ad7c0337eac893ec9c7b93d79629"
+    },
+    {
+      "lane": "curios",
+      "field": "literal_proof",
+      "before": null,
+      "after": "d679fbc98bace36da4dab7a467372ca5947f922d"
+    },
+    {
+      "lane": "curios",
+      "field": "analysis",
+      "before": null,
+      "after": "f0c1a4c25fd5f49084720a2da7b2f29817e6d3ab"
+    },
+    {
+      "lane": "curios",
+      "field": "literal_evidence_bundle",
+      "before": null,
+      "after": "94212a9054c2ad7c0337eac893ec9c7b93d79629"
+    }
+  ],
+  "original_calls_unchanged": 10,
+  "complete_originals_unchanged": 10,
+  "failures_unchanged": 0,
+  "remaining_owned_original_budgets": 0
+}

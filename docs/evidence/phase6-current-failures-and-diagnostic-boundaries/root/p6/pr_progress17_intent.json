@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "phase6_authorized_PR_progress_body_update",
+  "at": "2026-12-05 10:43:22 UTC",
+  "pr": 206,
+  "expected_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "expected_title": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "old_body": {
+    "size_bytes": 24665,
+    "sha256": "793294969741890caff8f1bc74d547661bb3cb6c2339bf1fdcc2eaabc2dad314",
+    "git_blob": "1942b39c6e7782d315d14a3e3ede7b4e82cae115"
+  },
+  "new_body": {
+    "size_bytes": 22494,
+    "sha256": "71823326165562356364a7200fe787e35807a677609ce4c5c107f48680f8787f",
+    "git_blob": "78a5049732d27a6e47fef9c26675823d64476286"
+  },
+  "protected_suffix": {
+    "characters": 13217,
+    "identity": {
+      "size_bytes": 13220,
+      "sha256": "caa77bad671f4cbdff86fa33b9e04d0c94eaaef36eec0efe531ae35d8109f225",
+      "git_blob": "fb6ebbacaad2b5b78635724f4b0bcea00a1e5526"
+    }
+  },
+  "protected_tail": {
+    "characters": 6179,
+    "identity": {
+      "size_bytes": 6182,
+      "sha256": "7119e06de30de579904666b8ea7b4a1a9a013be0b4f39069e0c1c2cb4cee5155",
+      "git_blob": "674c2bd550f593469aa51374f8ced42eede86b65"
+    }
+  },
+  "scope": "Replace only the current evidence-progress prefix; preserve exact source-change/history suffix and title.",
+  "source_ref_change": false,
+  "native_acceptance": false
+}

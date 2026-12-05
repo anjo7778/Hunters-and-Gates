@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "complete_core_absence_log_direct_saved_blob_readback_unavailable",
+  "original": {
+    "size_bytes": 9740984,
+    "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+    "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+  },
+  "whole_blob_created_with_exact_Git_SHA": true,
+  "whole_blob_readback_attempts": 1,
+  "whole_blob_readback_exact": false,
+  "reason": "The single full saved-blob readback did not provide a complete exact body. No original endpoint or whole-body readback retry occurred.",
+  "complete_original_body_still_held": true,
+  "native_log_interpretation_performed": false,
+  "next": "Preserve every exact UTF-8 character in bounded lossless chunks, fully read back every saved chunk, reconstruct the whole log and verify its complete original byte identities before interpretation."
+}

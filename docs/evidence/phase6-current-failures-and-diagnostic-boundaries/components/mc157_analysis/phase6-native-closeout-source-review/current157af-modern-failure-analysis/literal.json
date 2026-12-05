@@ -1,0 +1,985 @@
+{
+  "schema": 1,
+  "kind": "current157af_modern_failure_whole_records_and_exact_source_selections",
+  "source_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "source_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "native_run": 47501304718,
+  "native_job": 145615714937,
+  "recovery": "07cd99da5221f4f3280f438db22eb677b1127a37",
+  "first_inspection": "b18d8729855b853cd7c85818f4c15a29164caf85",
+  "retained_inspection": "2449793f28703b4fdc13cb4aa007f75b894c9f3a",
+  "canonical_source_binding": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+  "original_records": {
+    "arsenal": {
+      "identity": {
+        "size_bytes": 3755,
+        "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+        "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+      },
+      "complete_text": "{\n  \"schema\": 1,\n  \"kind\": \"arsenal_native_cast_failure_v1\",\n  \"source_commit\": \"e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f\",\n  \"frozen_guard_pass\": false,\n  \"original_assertion\": \"Each survival weapon technique pays its single native initial cost: arsenal_pinning_lances outcome\\u003d8 mana\\u003d11000.0 -\\u003e 11000.0 cost\\u003d440 position\\u003d(-2963552.5, -58.0, 1.00733675E7) mastery\\u003dADVANCED constructs\\u003d0\",\n  \"scope\": \"Actual original cast return and short-circuit guard operands; remaining fields are passive post-guard state after original message evaluation, not replayed admission or a refusal trace\",\n  \"original_test_timeout_ticks\": 25000,\n  \"original_outcome_delay_ticks\": 110,\n  \"original_quiet_delay_ticks\": 590,\n  \"game_test_tick\": 5600,\n  \"game_time\": 22290,\n  \"server_tick\": 22290,\n  \"ability\": \"arsenal_pinning_lances\",\n  \"completed_outcome_callbacks\": 8,\n  \"precast_learning_and_expired_cooldown_guard_passed\": true,\n  \"native_cast_returned\": true,\n  \"original_postcast_cooldown\": false,\n  \"original_payment_operands_evaluated\": false,\n  \"mana_before_cast\": 11000.0,\n  \"original_checked_mana\": null,\n  \"original_checked_cost\": null,\n  \"actor\": {\n    \"uuid\": \"2e5b92a4-f1c9-4553-b329-e4262cbbed7d\",\n    \"id\": 175,\n    \"class\": \"net.minecraft.server.level.ServerPlayer\",\n    \"dimension\": \"minecraft:overworld\",\n    \"tick_count\": 5089,\n    \"removed\": true,\n    \"alive\": false,\n    \"added_to_level\": false,\n    \"position\": [\n      -2963552.5,\n      -58.0,\n      1.00733675E7\n    ],\n    \"bounds\": [\n      -2963552.800000012,\n      -58.0,\n      1.0073367199999988E7,\n      -2963552.199999988,\n      -56.200000047683716,\n      1.0073367800000012E7\n    ],\n    \"velocity\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"on_ground\": false,\n    \"health\": 0.0,\n    \"eye\": [\n      -2963552.5,\n      -56.37999999523163,\n      1.00733675E7\n    ],\n    \"spectator\": false,\n    \"connection_present\": true,\n    \"same_native_uuid_body\": false\n  },\n  \"witness\": {\n    \"uuid\": \"22f8b52e-7154-439b-8d61-256080555655\",\n    \"id\": 218,\n    \"class\": \"net.minecraft.world.entity.monster.Husk\",\n    \"dimension\": \"minecraft:overworld\",\n    \"tick_count\": 0,\n    \"removed\": false,\n    \"alive\": true,\n    \"added_to_level\": true,\n    \"position\": [\n      -2963552.5,\n      -58.0,\n      1.00733705E7\n    ],\n    \"bounds\": [\n      -2963552.800000012,\n      -58.0,\n      1.0073370199999988E7,\n      -2963552.199999988,\n      -56.049999952316284,\n      1.0073370800000012E7\n    ],\n    \"velocity\": [\n      0.0,\n      0.0,\n      0.0\n    ],\n    \"on_ground\": false,\n    \"health\": 1000.0,\n    \"eye\": [\n      -2963552.5,\n      -56.25999999046326,\n      1.00733705E7\n    ],\n    \"same_native_uuid_body\": true\n  },\n  \"existing_combat_state\": {\n    \"session\": \"1a13f9ca-d695-4393-8ef5-b730a99835c6\",\n    \"retiring\": false,\n    \"tracked_counts_after_original_message\": {\n      \"constructs\": 0,\n      \"effects\": 0,\n      \"formations\": 0,\n      \"fields\": 0,\n      \"armaments\": 0,\n      \"decoys\": 0\n    },\n    \"armament_examples\": [],\n    \"armament_entries_scanned\": 0,\n    \"armament_scan_limit\": 16,\n    \"armament_scan_truncated\": false\n  },\n  \"shared_constructs\": {\n    \"set_size\": 1,\n    \"scan_limit\": 512,\n    \"scanned\": 1,\n    \"scan_truncated\": false,\n    \"live_same_level_intersecting_region\": 0,\n    \"observed_armament_nodes\": 0,\n    \"region\": [\n      -2963680.800000012,\n      -186.0,\n      1.0073239199999988E7,\n      -2963424.199999988,\n      71.79999995231628,\n      1.0073495800000012E7\n    ],\n    \"armament_examples\": [],\n    \"example_limit\": 16\n  },\n  \"inventory_scope\": \"Existing tracked sets only; no native world query, no validity/lease/capacity reevaluation; counts may include removed entries except where the original assertion message already pruned them\"\n}\n"
+    },
+    "residence": {
+      "identity": {
+        "size_bytes": 28779,
+        "sha256": "49d20b4c1de8dee281884f2bfef30156ca2a9a434f1954dcb0369a027d4f091a",
+        "git_blob": "cc29a51aa190ad0be0c30616f6fce4edc610fb36"
+      },
+      "complete_text": "{\n  \"kind\": \"read_only_native_entity_readiness_failure_v1\",\n  \"source_commit\": \"e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f\",\n  \"fixture\": \"residence\",\n  \"fixture_origin\": [\n    -2963563,\n    -60,\n    10076705\n  ],\n  \"dimension\": \"minecraft:overworld\",\n  \"original_readiness_result\": false,\n  \"original_bound_already_failed\": true,\n  \"original_observation_bound\": 240,\n  \"failed_readiness_observations\": 240,\n  \"game_test_tick\": 239,\n  \"native_game_time\": 283729,\n  \"native_server_tick\": 283729,\n  \"scope\": \"Failure-only reads after the original predicate was frozen; no actors, requests, tickets, waits, clocks or native state are changed\",\n  \"snapshot_reads_are_not_atomic\": true,\n  \"predicate_scope\": \"Readiness operands below are later diagnostic reads, not a reconstruction of the original short-circuit evaluation\",\n  \"future_scope\": \"Only existing futures are inspected without waiting; target status is not completion\",\n  \"native_io_scope\": \"Existing load-status maps, completed-load inbox and shared storage queues; no per-chunk read future is retained by the native entity manager\",\n  \"chunk_limit\": 64,\n  \"queue_scan_limit\": 256,\n  \"ticket_limit_per_chunk\": 8,\n  \"watched_chunk_count\": 16,\n  \"omitted_watched_chunks\": 0,\n  \"native_entity_manager\": \"net.minecraft.world.level.entity.PersistentEntitySectionManager\",\n  \"completed_load_inbox\": {\n    \"entries_scanned\": 0,\n    \"watched_keys_in_scanned_entries\": [],\n    \"more_entries_at_scan_end\": false,\n    \"scope\": \"Existing completed-load inbox only; absence does not identify an in-flight IO operation\"\n  },\n  \"native_entity_storage\": {\n    \"class\": \"net.minecraft.world.level.chunk.storage.EntityStorage\",\n    \"scope\": \"Shared entity-storage queue metadata, not per-watched-chunk ownership or progress\",\n    \"deserializer_mailbox\": {\n      \"status_bits\": 0,\n      \"closed_bit\": false,\n      \"scheduled_bit\": false,\n      \"scheduled_bit_is_not_proof_of_executing_work\": true,\n      \"queued_tasks_scanned\": 0,\n      \"more_tasks_at_scan_end\": false\n    },\n    \"io_mailbox\": {\n      \"status_bits\": 0,\n      \"closed_bit\": false,\n      \"scheduled_bit\": false,\n      \"scheduled_bit_is_not_proof_of_executing_work\": true,\n      \"queued_tasks\": 0\n    },\n    \"pending_write_count\": 0\n  },\n  \"held_fixture_actors\": [\n    {\n      \"uuid\": \"d346729f-5de4-4c92-8508-f34ff1ac278f\",\n      \"native_id\": 4040,\n      \"tick_count\": 239,\n      \"position\": [\n        324127.5,\n        81.0,\n        460960.5\n      ],\n      \"same_level\": true,\n      \"removed\": false,\n      \"removal_reason\": \"null\"\n    }\n  ],\n  \"omitted_held_actors\": 0,\n  \"watched_chunks\": [\n    {\n      \"x\": 20256,\n      \"z\": 28809,\n      \"tested_y\": 81,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": false,\n      \"existing_tickets\": {\n        \"count\": 2,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          },\n          {\n            \"type\": \"player\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20256,\n      \"z\": 28810,\n      \"tested_y\": 81,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": false,\n      \"existing_tickets\": {\n        \"count\": 2,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          },\n          {\n            \"type\": \"player\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20256,\n      \"z\": 28811,\n      \"tested_y\": 81,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": false,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20256,\n      \"z\": 28812,\n      \"tested_y\": 81,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": false,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20257,\n      \"z\": 28809,\n      \"tested_y\": 81,\n      \"entities_loaded\": true,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"LOADED\",\n      \"entity_manager_visibility\": \"TRACKED\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20257,\n      \"z\": 28810,\n      \"tested_y\": 81,\n      \"entities_loaded\": true,\n      \"position_entity_ticking\": true,\n      \"entity_manager_load_status\": \"LOADED\",\n      \"entity_manager_visibility\": \"TICKING\",\n      \"entity_manager_position_can_tick\": true,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 2,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          },\n          {\n            \"type\": \"player\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"completed_success\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"completed_success\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20257,\n      \"z\": 28811,\n      \"tested_y\": 81,\n      \"entities_loaded\": true,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"LOADED\",\n      \"entity_manager_visibility\": \"TRACKED\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 2,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          },\n          {\n            \"type\": \"player\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20257,\n      \"z\": 28812,\n      \"tested_y\": 81,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": false,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20258,\n      \"z\": 28809,\n      \"tested_y\": 81,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": false,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20258,\n      \"z\": 28810,\n      \"tested_y\": 81,\n      \"entities_loaded\": true,\n      \"position_entity_ticking\": true,\n      \"entity_manager_load_status\": \"LOADED\",\n      \"entity_manager_visibility\": \"TICKING\",\n      \"entity_manager_position_can_tick\": true,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 2,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          },\n          {\n            \"type\": \"player\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"completed_success\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"completed_success\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20258,\n      \"z\": 28811,\n      \"tested_y\": 81,\n      \"entities_loaded\": true,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"LOADED\",\n      \"entity_manager_visibility\": \"TRACKED\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 2,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          },\n          {\n            \"type\": \"player\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20258,\n      \"z\": 28812,\n      \"tested_y\": 81,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": false,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"pending\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"pending\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20259,\n      \"z\": 28809,\n      \"tested_y\": 81,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": false,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20259,\n      \"z\": 28810,\n      \"tested_y\": 81,\n      \"entities_loaded\": true,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"LOADED\",\n      \"entity_manager_visibility\": \"TRACKED\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20259,\n      \"z\": 28811,\n      \"tested_y\": 81,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": false,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"pending\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"pending\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 20259,\n      \"z\": 28812,\n      \"tested_y\": 81,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": false,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 25,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"pending\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 25,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"pending\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    }\n  ],\n  \"capture_nanos\": 1046106,\n  \"capture_timing_scope\": \"Failure-only reads, excluding serialization and output; no admission or wait-start timestamp was added\"\n}\n"
+    },
+    "roadside": {
+      "identity": {
+        "size_bytes": 33364,
+        "sha256": "c35fd3d37691806ddc65f3e2fc8a2077876fa7bbc553ba22ee366437f3523d7f",
+        "git_blob": "730f9c561857dc11711a7fa35a2f61cc4578cee9"
+      },
+      "complete_text": "{\n  \"kind\": \"read_only_native_entity_readiness_failure_v1\",\n  \"source_commit\": \"e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f\",\n  \"fixture\": \"roadside-recovery\",\n  \"fixture_origin\": [\n    -2963550,\n    -60,\n    10076667\n  ],\n  \"dimension\": \"minecraft:overworld\",\n  \"original_readiness_result\": false,\n  \"original_bound_already_failed\": true,\n  \"original_observation_bound\": 180,\n  \"failed_readiness_observations\": 180,\n  \"game_test_tick\": 179,\n  \"native_game_time\": 256028,\n  \"native_server_tick\": 256028,\n  \"scope\": \"Failure-only reads after the original predicate was frozen; no actors, requests, tickets, waits, clocks or native state are changed\",\n  \"snapshot_reads_are_not_atomic\": true,\n  \"predicate_scope\": \"Readiness operands below are later diagnostic reads, not a reconstruction of the original short-circuit evaluation\",\n  \"future_scope\": \"Only existing futures are inspected without waiting; target status is not completion\",\n  \"native_io_scope\": \"Existing load-status maps, completed-load inbox and shared storage queues; no per-chunk read future is retained by the native entity manager\",\n  \"chunk_limit\": 64,\n  \"queue_scan_limit\": 256,\n  \"ticket_limit_per_chunk\": 8,\n  \"watched_chunk_count\": 19,\n  \"omitted_watched_chunks\": 0,\n  \"native_entity_manager\": \"net.minecraft.world.level.entity.PersistentEntitySectionManager\",\n  \"completed_load_inbox\": {\n    \"entries_scanned\": 0,\n    \"watched_keys_in_scanned_entries\": [],\n    \"more_entries_at_scan_end\": false,\n    \"scope\": \"Existing completed-load inbox only; absence does not identify an in-flight IO operation\"\n  },\n  \"native_entity_storage\": {\n    \"class\": \"net.minecraft.world.level.chunk.storage.EntityStorage\",\n    \"scope\": \"Shared entity-storage queue metadata, not per-watched-chunk ownership or progress\",\n    \"deserializer_mailbox\": {\n      \"status_bits\": 0,\n      \"closed_bit\": false,\n      \"scheduled_bit\": false,\n      \"scheduled_bit_is_not_proof_of_executing_work\": true,\n      \"queued_tasks_scanned\": 0,\n      \"more_tasks_at_scan_end\": false\n    },\n    \"io_mailbox\": {\n      \"status_bits\": 0,\n      \"closed_bit\": false,\n      \"scheduled_bit\": false,\n      \"scheduled_bit_is_not_proof_of_executing_work\": true,\n      \"queued_tasks\": 0\n    },\n    \"pending_write_count\": 0\n  },\n  \"held_fixture_actors\": [\n    {\n      \"uuid\": \"a366efff-f8e5-4b07-9333-c6347cc80a4a\",\n      \"native_id\": 4035,\n      \"tick_count\": 0,\n      \"position\": [\n        805387.5,\n        72.0,\n        800007.5\n      ],\n      \"same_level\": true,\n      \"removed\": false,\n      \"removal_reason\": \"null\"\n    },\n    {\n      \"uuid\": \"1223dc3e-89e3-47ac-b1a5-12a75a1a1b17\",\n      \"native_id\": 4036,\n      \"tick_count\": 0,\n      \"position\": [\n        805388.5,\n        72.0,\n        800007.5\n      ],\n      \"same_level\": true,\n      \"removed\": false,\n      \"removal_reason\": \"null\"\n    }\n  ],\n  \"omitted_held_actors\": 0,\n  \"watched_chunks\": [\n    {\n      \"x\": 50336,\n      \"z\": 49989,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 35,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 35,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50337,\n      \"z\": 49989,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 35,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 35,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50336,\n      \"z\": 49990,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 40,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 40,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50337,\n      \"z\": 49990,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 40,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 40,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50335,\n      \"z\": 49991,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50336,\n      \"z\": 49991,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50337,\n      \"z\": 49991,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50335,\n      \"z\": 49992,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50336,\n      \"z\": 49992,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50337,\n      \"z\": 49992,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50335,\n      \"z\": 49993,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50335,\n      \"z\": 49994,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50335,\n      \"z\": 49995,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50335,\n      \"z\": 49996,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50336,\n      \"z\": 49996,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50336,\n      \"z\": 49997,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50336,\n      \"z\": 49998,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 45,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 45,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50336,\n      \"z\": 49999,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 39,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"completed_success\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 39,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"completed_success\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    },\n    {\n      \"x\": 50336,\n      \"z\": 50000,\n      \"tested_y\": 72,\n      \"entities_loaded\": false,\n      \"position_entity_ticking\": false,\n      \"entity_manager_load_status\": \"FRESH\",\n      \"entity_manager_visibility\": \"HIDDEN\",\n      \"entity_manager_position_can_tick\": false,\n      \"distance_manager_entity_ticking_range\": true,\n      \"entity_unload_pending\": false,\n      \"entity_storage_empty_chunk_cache\": true,\n      \"existing_tickets\": {\n        \"count\": 1,\n        \"truncated\": false,\n        \"first\": [\n          {\n            \"type\": \"forced\",\n            \"level\": 31\n          }\n        ]\n      },\n      \"visible_holder\": {\n        \"present\": true,\n        \"ticket_level\": 31,\n        \"queue_level\": 31,\n        \"generation_references\": 38,\n        \"ticket_target_full_status\": \"ENTITY_TICKING\",\n        \"latest_completed_generation_status\": \"minecraft:full\",\n        \"persisted_status\": \"minecraft:full\",\n        \"full_future\": \"completed_success\",\n        \"ticking_future\": \"pending\",\n        \"entity_ticking_future\": \"pending\"\n      },\n      \"updating_holder\": {\n        \"state\": {\n          \"present\": true,\n          \"ticket_level\": 31,\n          \"queue_level\": 31,\n          \"generation_references\": 38,\n          \"ticket_target_full_status\": \"ENTITY_TICKING\",\n          \"latest_completed_generation_status\": \"minecraft:full\",\n          \"persisted_status\": \"minecraft:full\",\n          \"full_future\": \"completed_success\",\n          \"ticking_future\": \"pending\",\n          \"entity_ticking_future\": \"pending\"\n        },\n        \"same_as_visible\": true\n      }\n    }\n  ],\n  \"capture_nanos\": 4716587,\n  \"capture_timing_scope\": \"Failure-only reads, excluding serialization and output; no admission or wait-start timestamp was added\"\n}\n"
+    }
+  },
+  "complete_xml_identity": {
+    "size_bytes": 133748,
+    "sha256": "f72e63ccd8ca181aa077c5994ea0c1159c74831b0e6841cde6344c5e0ba4c959",
+    "git_blob": "a6bd855166f005aa339488d9cfe17283853db4e7"
+  },
+  "complete_xml_counts": {
+    "records": 1111,
+    "unique_class_name_pairs": 1102,
+    "failures": 3,
+    "skipped": 0
+  },
+  "xml_failure_selections": [
+    {
+      "source": {
+        "size_bytes": 133748,
+        "sha256": "f72e63ccd8ca181aa077c5994ea0c1159c74831b0e6841cde6344c5e0ba4c959",
+        "git_blob": "a6bd855166f005aa339488d9cfe17283853db4e7"
+      },
+      "start_utf16": 1843,
+      "end_utf16": 2252,
+      "start_utf8_byte": 1843,
+      "attributes": {
+        "classname": "huntersgates:formation_arena",
+        "name": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+        "time": "10.536"
+      },
+      "text": "<testcase classname=\"huntersgates:formation_arena\" name=\"earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants\" time=\"10.536\"><failure message=\"(-2963561, -60, 10073359) Each survival weapon technique pays its single native initial cost: arsenal_pinning_lances outcome=8 mana=11000.0 -&gt; 11000.0 cost=440 position=(-2963552.5, -58.0, 1.00733675E7) mastery=ADVANCED constructs=0\"/></testcase>",
+      "selection_identity": {
+        "size_bytes": 409,
+        "sha256": "098b8d5f4620fbc6bbd3414db86b28414d297a8bb73537a84393a7bd79b0c7d4",
+        "git_blob": "1fbf5ec8d19c9d9b7bd5f75ce480988746b94479"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 133748,
+        "sha256": "f72e63ccd8ca181aa077c5994ea0c1159c74831b0e6841cde6344c5e0ba4c959",
+        "git_blob": "a6bd855166f005aa339488d9cfe17283853db4e7"
+      },
+      "start_utf16": 105213,
+      "end_utf16": 105483,
+      "start_utf8_byte": 105213,
+      "attributes": {
+        "classname": "huntersgates:empty",
+        "name": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+        "time": "0.888"
+      },
+      "text": "<testcase classname=\"huntersgates:empty\" name=\"nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection\" time=\"0.888\"><failure message=\"(-2963550, -60, 10076667) Native recovery fixture entity chunks did not become ready\"/></testcase>",
+      "selection_identity": {
+        "size_bytes": 270,
+        "sha256": "9ff4ac26ba327c65c91278dad25a6d71198dd3c769c4852dd3b80c02cd31607d",
+        "git_blob": "cb6793065fb1674ac4ebae90aa371630afe59b2d"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 133748,
+        "sha256": "f72e63ccd8ca181aa077c5994ea0c1159c74831b0e6841cde6344c5e0ba4c959",
+        "git_blob": "a6bd855166f005aa339488d9cfe17283853db4e7"
+      },
+      "start_utf16": 106261,
+      "end_utf16": 106591,
+      "start_utf8_byte": 106261,
+      "attributes": {
+        "classname": "huntersgates:empty",
+        "name": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+        "time": "2.663"
+      },
+      "text": "<testcase classname=\"huntersgates:empty\" name=\"hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy\" time=\"2.663\"><failure message=\"(-2963563, -60, 10076705) net.minecraft.gametest.framework.GameTestAssertException: The explicit residence fixture must finish native entity IO and enter ticking status\"/></testcase>",
+      "selection_identity": {
+        "size_bytes": 330,
+        "sha256": "387136ad3522e83ad08187ce3c5c48184b68da83dd984be34c6df29b09971bed",
+        "git_blob": "9917af6017de970b6e12068f5240bc9d64dcd05d"
+      }
+    }
+  ],
+  "source_selections": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "source": {
+        "size_bytes": 7780,
+        "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+        "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5"
+      },
+      "source_role": "executed-current-project-source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 22,
+      "end_line": 85,
+      "start_utf16": 980,
+      "start_utf8_byte": 980,
+      "purpose": "Original cast/guard/message/observer order, outcome counter and unchanged lifecycle",
+      "selection_identity": {
+        "size_bytes": 6791,
+        "sha256": "5546f27c19674e3af584b732badf39662c65fe8987c3153cf087090ab9c4fd31",
+        "git_blob": "a5c5f7a66302cc438a6e37b160034e8d4e498da0"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    @GameTest(template=\"formation_arena\",batch=\"arsenal_mastery_playthrough\",setupTicks=4,timeoutTicks=25000)\n    public static void earnedWeaponRolesLeadToPaidReturningAutonomyWithoutRankOrSystemGrants(GameTestHelper helper){\n        var trial=new Trial(helper);try{trial.start();}catch(RuntimeException|Error failure){trial.close();throw failure;}\n    }\n    private static final class Trial {\n        final GameTestHelper h;FamilyTestFixture fixture;Husk witness;PowerArmamentEntity dominion;\n        int outcomes;boolean closed,system;double level,manaAfterTranscendence;String rank;\n        net.minecraft.world.phys.Vec3 origin;\n        Trial(GameTestHelper h){this.h=h;}\n        void later(int delay,Runnable action){h.runAfterDelay(delay,()->{if(closed)return;try{action.run();}catch(RuntimeException|Error failure){close();throw failure;}});}\n        FamilyProgress progress(){return PowerProgression.get(fixture.player).orElseThrow().families().get(\"spirit_arsenal\");}\n        void start(){\n            fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId(\"spirit_arsenal\").orElseThrow());\n            h.assertTrue(progress().equals(FamilyProgress.BEGINNER),\"Arsenal begins without seeded stages, challenge witnesses or legacy grants\");\n            fixture.state().Intelligence=100;net.solocraft.util.CooldownManager.set(fixture.player,\"mana_refresh\",1000000);\n            origin=fixture.player.position();\n            h.onEachTick(()->{if(!closed){fixture.player.tick();fixture.player.doTick();}});\n            level=fixture.state().Level;rank=NativeHunterAccess.rank(fixture.player);system=fixture.state().Player;next();\n        }\n        void reserve(){fixture.state().MP=HunterMana.maximum(fixture.player);}\n        void opponent(){witness=EntityType.HUSK.create(h.getLevel());witness.setNoAi(true);witness.setNoGravity(true);witness.setPos(fixture.player.position().add(0,0,3));witness.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);witness.setHealth(1000);h.assertTrue(h.getLevel().addFreshEntity(witness),\"A fresh eligible combat witness enters the loaded arena\");}\n        void cast(String id){\n            var skill=PowerAbilities.byId(id);double before=HunterMana.current(fixture.player);\n            h.assertTrue(!AbilityCooldowns.isOnCooldown(fixture.player,\"huntersgates\",id)&&NativeHunterAccess.hasLearned(fixture.player,skill.name()),\"Native learning and elapsed cooldown admit the earned weapon technique: \"+id);\n            boolean nativeCastReturned=HunterAbilityRegistry.cast(fixture.player,skill.name());\n            boolean nativeCooldown=AbilityCooldowns.isOnCooldown(fixture.player,\"huntersgates\",id);\n            double checkedMana=Double.NaN,checkedCost=Double.NaN;\n            boolean paid=nativeCooldown&&(checkedMana=HunterMana.current(fixture.player))==before-(checkedCost=HunterMana.cost(fixture.player,skill.cost()));\n            String originalMessage=\"Each survival weapon technique pays its single native initial cost: \"+id+\" outcome=\"+outcomes+\" mana=\"+before+\" -> \"+HunterMana.current(fixture.player)+\" cost=\"+HunterMana.cost(fixture.player,skill.cost())+\" position=\"+fixture.player.position()+\" mastery=\"+progress().earned()+\" constructs=\"+PowerCombat.activeConstructs(fixture.player);\n            try {if(!paid)ArsenalCastFailureObservation.failed(h,fixture.player,witness,id,outcomes,before,nativeCastReturned,nativeCooldown,checkedMana,checkedCost,originalMessage);}\n            finally {h.assertTrue(paid,originalMessage);}\n        }\n        void arrow(){var arrow=new Arrow(EntityType.ARROW,h.getLevel());arrow.setOwner(witness);arrow.setNoGravity(true);arrow.setPos(fixture.player.getEyePosition().add(0,0,2));arrow.setDeltaMovement(0,0,-.7);h.getLevel().addFreshEntity(arrow);}\n        void next(){\n            // Native fixture recovery only between quiet encounters; no refill\n            // or deadline reset inside a combination or autonomous observation.\n            // Reset only the independent encounter fixture, after the former\n            // source was cleaned up and the real quiet world ticks elapsed.\n            fixture.player.setPos(origin);fixture.player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);fixture.player.setYRot(0);fixture.player.setXRot(0);\n            reserve();opponent();\n            if(outcomes<3){cast(\"arsenal_guard\");later(8,()->{fixture.player.invulnerableTime=0;fixture.player.hurt(fixture.player.damageSources().mobAttack(witness),2);});}\n            else if(outcomes<7)cast(\"spirit_arsenal\");\n            else if(outcomes<13)cast(\"arsenal_pinning_lances\");\n            else if(outcomes<21){cast(\"arsenal_pinning_lances\");later(32,()->cast(\"arsenal_parrying_constellation\"));later(56,this::arrow);}\n            else cast(\"arsenal_thousandfold_phalanx\");\n            later(110,this::verifyOutcome);\n        }\n        void verifyOutcome(){\n            outcomes++;int stage=outcomes>=33?5:outcomes>=21?4:outcomes>=13?3:outcomes>=7?2:outcomes>=3?1:0;\n            h.assertTrue(progress().earned().ordinal()==stage&&progress().completed().size()==stage,\"Actual useful weapon outcome \"+outcomes+\" earns the consecutive stage: \"+progress());\n            PowerProfiles.ensureAwakening(fixture.player);PowerCombat.clear(fixture.player);witness.discard();witness=null;\n            if(outcomes==33)later(30,this::transcend);else later(590,this::next);\n        }\n        void transcend(){\n            reserve();opponent();cast(\"arsenal_infinite_blade_dominion\");manaAfterTranscendence=HunterMana.current(fixture.player);\n            dominion=h.getLevel().getEntitiesOfClass(PowerArmamentEntity.class,fixture.player.getBoundingBox().inflate(24),c->c.ownedBy(fixture.player)).getFirst();\n            later(30,this::arrow);later(125,()->{\n                h.assertTrue(dominion.volleys()>=2&&dominion.hits()>=2&&dominion.interceptions()>0&&HunterMana.current(fixture.player)<manaAfterTranscendence,\"Earned Dominion returns survivors into later useful volleys, protects against a real threat and pays native upkeep\");\n                h.assertTrue(fixture.state().Level==level&&NativeHunterAccess.rank(fixture.player).equals(rank)&&fixture.state().Player==system,\"Arsenal mastery changes no native Hunter level, rank or System ownership\");\n                var portfolio=PowerProgression.get(fixture.player).orElseThrow();h.assertTrue(PowerPortfolioNbt.read(PowerPortfolioNbt.write(portfolio)).equals(portfolio)&&progress().completed().size()==5,\"All five stable milestones survive native portfolio encoding\");\n                close();h.succeed();\n            });\n        }\n        void close(){if(closed)return;closed=true;if(witness!=null)witness.discard();if(fixture!=null){PowerCombat.clear(fixture.player);fixture.close();}}"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "source": {
+        "size_bytes": 9771,
+        "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15",
+        "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+      },
+      "source_role": "executed-current-project-source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 25,
+      "end_line": 56,
+      "start_utf16": 920,
+      "start_utf8_byte": 920,
+      "purpose": "Exact frozen cast and short-circuit operands versus later state",
+      "selection_identity": {
+        "size_bytes": 2439,
+        "sha256": "665bca10d32a93e356e5e745e4a051a5cad312a376d642e92610009a92f5be15",
+        "git_blob": "c375c447a8d686b8bfe22d4305fffd147a6b93f5"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    private static final int MAX_BYTES=32*1024, MAX_SHARED=512, MAX_EXAMPLES=16;\n    private ArsenalCastFailureObservation() {}\n\n    static void failed(GameTestHelper h, ServerPlayer actor, LivingEntity witness, String ability,\n            int outcomes, double before, boolean nativeCastReturned, boolean cooldown,\n            double checkedMana, double checkedCost, String originalMessage) {\n        try {\n            var row=new LinkedHashMap<String,Object>();\n            row.put(\"schema\",1);row.put(\"kind\",\"arsenal_native_cast_failure_v1\");\n            row.put(\"source_commit\",text(System.getenv(\"GITHUB_SHA\")));\n            row.put(\"frozen_guard_pass\",false);row.put(\"original_assertion\",originalMessage);\n            row.put(\"scope\",\"Actual original cast return and short-circuit guard operands; remaining fields are passive post-guard state after original message evaluation, not replayed admission or a refusal trace\");\n            row.put(\"original_test_timeout_ticks\",25000);\n            row.put(\"original_outcome_delay_ticks\",110);row.put(\"original_quiet_delay_ticks\",590);\n            row.put(\"game_test_tick\",h.getTick());row.put(\"game_time\",h.getLevel().getGameTime());\n            row.put(\"server_tick\",h.getLevel().getServer().getTickCount());\n            row.put(\"ability\",ability);row.put(\"completed_outcome_callbacks\",outcomes);\n            row.put(\"precast_learning_and_expired_cooldown_guard_passed\",true);\n            row.put(\"native_cast_returned\",nativeCastReturned);row.put(\"original_postcast_cooldown\",cooldown);\n            row.put(\"original_payment_operands_evaluated\",cooldown);\n            row.put(\"mana_before_cast\",number(before));\n            row.put(\"original_checked_mana\",cooldown?number(checkedMana):null);\n            row.put(\"original_checked_cost\",cooldown?number(checkedCost):null);\n            row.put(\"actor\",entity(actor));row.put(\"witness\",entity(witness));\n            row.put(\"existing_combat_state\",read(()->combatState(actor)));\n            row.put(\"shared_constructs\",read(()->shared(actor)));\n            row.put(\"inventory_scope\",\"Existing tracked sets only; no native world query, no validity/lease/capacity reevaluation; counts may include removed entries except where the original assertion message already pruned them\");\n            emit(row);\n        } catch (Exception failure) {\n            System.out.println(\"HG_ARSENAL_CAST_FAILURE_UNAVAILABLE \"+text(failure));\n        }\n    }"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "source": {
+        "size_bytes": 22079,
+        "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+        "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+      },
+      "source_role": "executed-current-project-source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 44,
+      "end_line": 64,
+      "start_utf16": 2093,
+      "start_utf8_byte": 2093,
+      "purpose": "180-observation failure before publication",
+      "selection_identity": {
+        "size_bytes": 1341,
+        "sha256": "37bf7e0ff052e3f743e8cd11c76bcf43b5b6899a81a447a0e7697661974d527c",
+        "git_blob": "6d1976b5d03f80d75c2fd4d0e620893a5171b4a3"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    @GameTest(template = \"empty\", timeoutTicks = 2200, batch = \"huntersgates_native_transport_recovery\")\n    public static void nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection(GameTestHelper helper) throws Exception {\n        var fixture = new Fixture(helper); boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};\n        helper.onEachTick(() -> {\n            if (finished[0]) return;\n            try {\n                if (!published[0]) {\n                    if (!fixture.entityChunksReady()) {\n                        if (++readyTicks[0] >= 180) {\n                            try {\n                                NativeEntityReadinessFailureObservation.failed(helper, \"roadside-recovery\", fixture.chunks,\n                                        fixture.garage.groundY() + 1, readyTicks[0], 180, List.of(fixture.owner.player, fixture.intruder.player));\n                            } finally {\n                                helper.fail(\"Native recovery fixture entity chunks did not become ready\");\n                            }\n                        }\n                        return;\n                    }\n                    fixture.publish(helper); published[0] = true;\n                }\n                ticks[0]++;"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "source": {
+        "size_bytes": 22079,
+        "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+        "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+      },
+      "source_role": "executed-current-project-source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 129,
+      "end_line": 150,
+      "start_utf16": 10684,
+      "start_utf8_byte": 10684,
+      "purpose": "Original failure cleanup",
+      "selection_identity": {
+        "size_bytes": 2146,
+        "sha256": "f7ee0d5cfc69efec7d2573dac4cebd2fc488fb4dac2063c0bf0b3381c27507da",
+        "git_blob": "1df45195b12e5e17a57cfdac678fc6c1ce814d3c"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "                    helper.assertTrue(collected.ok(), \"Normal garage collection restores the recovered native body: \" + collected.message());\n                    var restored = (AutomobileEntity) fixture.level.getEntity(fixture.entity); fixture.assertCargo(helper, restored);\n                    var stale = new AutomobileEntity(fixture.level); stale.load(fixture.originalData.copy()); stale.setUUID(fixture.entity);\n                    helper.assertTrue(!RoadTrafficServer.joined(fixture.level, stale), \"The old pre-pickup native generation cannot rejoin after collection\");\n                    stale.getPersistentData().remove(AutomobilityAdapter.VEHICLE_TAG); stale.hitboxes.forEach(Entity::discard); stale.discard();\n                    helper.assertTrue(RoadTrafficServer.store(fixture.owner.player, fixture.vehicle).ok(), \"The recovered van can use ordinary garage storage\");\n                    fixture.assertNoDrops(helper);\n                    helper.assertTrue(RoadTrafficServer.collect(fixture.owner.player, fixture.vehicle).ok(), \"A second ordinary collection retains its single cargo-bearing registration\");\n                    fixture.assertCargo(helper, (AutomobileEntity) fixture.level.getEntity(fixture.entity));\n                    fixture.assertNoDrops(helper);\n                    helper.assertTrue(state.vehicle(fixture.vehicle).owner().id().equals(fixture.owner.player.getUUID()) && state.vehicle(fixture.vehicle).condition() == 47,\n                            \"Neither recovery nor a store/collect cycle repairs damage or changes ownership for free\");\n                    finished[0] = true; fixture.close(); helper.succeed();\n                }\n                if (ticks[0] >= 2150) helper.fail(\"Native recovery incomplete: \" + VehicleRecoveryService.status(fixture.owner.player, fixture.vehicle));\n            } catch (Exception | Error failure) {\n                finished[0] = true; fixture.close();\n                if (failure instanceof RuntimeException runtime) throw runtime;\n                if (failure instanceof Error error) throw error;\n                throw new AssertionError(failure);\n            }\n        });"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "source": {
+        "size_bytes": 22079,
+        "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+        "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+      },
+      "source_role": "executed-current-project-source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 153,
+      "end_line": 208,
+      "start_utf16": 12838,
+      "start_utf8_byte": 12838,
+      "purpose": "Original force/setup/readiness/publication order",
+      "selection_identity": {
+        "size_bytes": 6234,
+        "sha256": "7dab37dc6487ba815a35b6306a199b9f24b1fdebefbe883c35fcdb97867b0bb1",
+        "git_blob": "94b6819a3b641575e870dda3afedf94cfcc3ba6e"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    static final class Fixture implements AutoCloseable {\n        final NativeSocietyCityLifeGameTests.Fixture society; final TestHunters owner, intruder; final ServerLevel level;\n        final InfrastructurePlan.Facility garage; final UUID vehicle = UUID.randomUUID(), entity = UUID.randomUUID(), guest;\n        AutomobileEntity original; CompoundTag originalData; final Set<Long> chunks; final Map<ServerLevel, Object> roads; final Object previousRoads;\n        final ItemStack cargo; final String closedCell; final AABB pickupBox, destinationBox; final Vec3 pickup;\n        boolean closed;\n        @SuppressWarnings(\"unchecked\") Fixture(GameTestHelper helper) throws Exception {\n            society = new NativeSocietyCityLifeGameTests.Fixture(helper, false); level = society.level;\n            owner = TestHunters.unawakened(helper); intruder = TestHunters.unawakened(helper); society.registerPlayer(owner.player); society.registerPlayer(intruder.player);\n            guest = intruder.player.getUUID();\n            owner.state().golds = 10_000; intruder.state().golds = 10_000;\n            var f = RoadFurnitureGameTests.fixture(23, 805376, 800000);\n            garage = f.infrastructure().facilities().stream().filter(facility -> facility.kind() == FacilityKind.PARKING).findFirst().orElseThrow();\n            var junction = f.graph().snapshot().anchors().getFirst().anchors().junction().point();\n            var path = new RoadVehicleRoute(f.road()).route(junction, new Point(garage.entrance().getX(), garage.entrance().getZ())).orElseThrow();\n            closedCell = \"incident/\" + UUID.randomUUID() + \"/\" + path.cells().getFirst();\n            chunks = new TreeSet<>(RoadConstructionServer.requiredChunks(path.points()));\n            for (int x = garage.footprint().minX() >> 4; x <= garage.footprint().maxX() >> 4; x++)\n                for (int z = garage.footprint().minZ() >> 4; z <= garage.footprint().maxZ() >> 4; z++) chunks.add(ChunkPos.asLong(x, z));\n            var constructor = InfrastructurePlan.class.getDeclaredConstructor(long.class, String.class, String.class, List.class, List.class, List.class); constructor.setAccessible(true);\n            var parkingOnly = (InfrastructurePlan) constructor.newInstance(23L, f.cities().fingerprint(), f.graph().fingerprint(), List.of(garage), List.of(), List.of());\n            var infrastructure = InfrastructureSavedData.create(f.infrastructure()); var roadData = RoadConstructionSavedData.create(f.road());\n            for (long key : chunks) {\n                var position = new ChunkPos(key); level.setChunkForced(position.x, position.z, true); var chunk = RoadFurnitureGameTests.chunk(level, position);\n                for (int x = position.getMinBlockX(); x <= position.getMaxBlockX(); x++) for (int z = position.getMinBlockZ(); z <= position.getMaxBlockZ(); z++)\n                    for (int y = 64; y < 70; y++) chunk.setBlockState(new BlockPos(x, y, z), Blocks.STONE.defaultBlockState(), false);\n                RoadConstruction.build(chunk, f.road()); InfrastructureGeneration.build(chunk, parkingOnly);\n                for (int x = position.getMinBlockX(); x <= position.getMaxBlockX(); x++) for (int z = position.getMinBlockZ(); z <= position.getMaxBlockZ(); z++)\n                    if (f.road().surface(x, z).isPresent() || garage.footprint().contains(x, z)) for (int y = 64; y <= garage.maximumY(); y++) {\n                        var at = new BlockPos(x, y, z); level.setBlock(at, chunk.getBlockState(at), 2);\n                        var source = chunk.getBlockEntity(at); var live = level.getBlockEntity(at);\n                        if (source != null && live != null) live.loadWithComponents(source.saveWithFullMetadata(level.registryAccess()), level.registryAccess());\n                    }\n                if (f.road().reservesChunk(position.x, position.z)) { roadData.markComplete(position.x, position.z, f.road()); level.getChunk(position.x, position.z).setData(RoadConstructionServer.CHUNK_PROOF, f.road().fingerprint()); }\n                if (parkingOnly.reservesChunk(position.x, position.z)) infrastructure.markComplete(position.x, position.z);\n            }\n            society.active.put(level, infrastructure); society.state.bind(f.infrastructure().fingerprint());\n            society.state.registerFacility(garage.id(), garage.kind().name(), garage.countryId(), garage.cityId(), garage.address());\n            var field = RoadConstructionServer.class.getDeclaredField(\"ACTIVE\"); field.setAccessible(true); roads = (Map<ServerLevel, Object>) field.get(null);\n            var active = Class.forName(RoadConstructionServer.class.getName() + \"$Active\").getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class); active.setAccessible(true);\n            previousRoads = roads.put(level, active.newInstance(f.road(), roadData, new RoadConstructionServer.Diagnostics(true, 0, 0)));\n            pickup = new Vec3(junction.x() + .5, f.road().surface(junction.x(), junction.z()).orElseThrow().surfaceY(), junction.z() + .5);\n            owner.player.setPos(pickup.add(4, 0, 0)); intruder.player.setPos(pickup.add(5, 0, 0));\n            cargo = new ItemStack(Items.DIAMOND, 7); cargo.set(DataComponents.CUSTOM_NAME, Component.literal(\"Serialized recovery cargo\"));\n            pickupBox = new AABB(pickup, pickup).inflate(24); destinationBox = new AABB(Vec3.atCenterOf(garage.entrance()), Vec3.atCenterOf(garage.entrance())).inflate(32);\n        }\n        boolean entityChunksReady() {\n            return chunks.stream().allMatch(key -> level.areEntitiesLoaded(key)\n                    && level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key) * 16 + 8, garage.groundY() + 1, ChunkPos.getZ(key) * 16 + 8)));\n        }\n        void publish(GameTestHelper helper) {\n            publish(helper, \"huntersgates:delivery_van\", new Actor(ActorKind.PLAYER, owner.player.getUUID()));\n        }\n        void publish(GameTestHelper helper, String model, Actor account) {\n            helper.assertTrue(original == null && entityChunksReady(), \"Publish only after actual native entity-chunk readiness\");\n            original = AutomobilityAdapter.create(level, entity, model, pickup, 0, false);"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "source": {
+        "size_bytes": 22079,
+        "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+        "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+      },
+      "source_role": "executed-current-project-source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 236,
+      "end_line": 242,
+      "start_utf16": 21558,
+      "start_utf8_byte": 21558,
+      "purpose": "Original resource/ticket/actor cleanup",
+      "selection_identity": {
+        "size_bytes": 512,
+        "sha256": "f19cd3899bbebee2ccae9d6be5b8ed9e5063f7eed90883f20a0b6912b500573e",
+        "git_blob": "233b522d6c20a02f475adda0d5167451e939bed0"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "        @Override public void close() {\n            if (closed) return; closed = true; var live = level.getEntity(entity);\n            if (live instanceof AutomobileEntity auto) { auto.hitboxes.forEach(Entity::discard); auto.discard(); }\n            if (previousRoads == null) roads.remove(level); else roads.put(level, previousRoads);\n            for (long key : chunks) level.setChunkForced(ChunkPos.getX(key), ChunkPos.getZ(key), false);\n            owner.close(); intruder.close(); society.close();\n        }"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "source": {
+        "size_bytes": 122134,
+        "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+        "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+      },
+      "source_role": "executed-current-project-source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 575,
+      "end_line": 616,
+      "start_utf16": 60145,
+      "start_utf8_byte": 60145,
+      "purpose": "Residence identity assertions are after readiness helper",
+      "selection_identity": {
+        "size_bytes": 4028,
+        "sha256": "ee9a8164315947399f5e34d4e67458bcf0d815f2709bb8ef312dcefd3042fcdc",
+        "git_blob": "1ea027969ee43f7836ad1278f53d8095fb956142"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    }\n\n    @GameTest(template=\"empty\",batch=\"huntersgates_citylife_hidden_views\",timeoutTicks=260)\n    public static void hiddenNativeSectionsKeepCivilianIdentityWithoutAllocationOrChunkCopy(GameTestHelper helper)throws Exception{\n        whenResidenceReady(helper,(fixture,observer)->{\n            fixture.state.density(1);var person=fixture.state.civilians().iterator().next();\n            var plan=InfrastructureServer.planFor(fixture.level).orElseThrow();\n            var materialize=CityLifeService.class.getDeclaredMethod(\"materialize\",net.minecraft.server.MinecraftServer.class,CityLifeState.class,CityLifeState.Civilian.class,InfrastructurePlan.class);materialize.setAccessible(true);\n            materialize.invoke(null,fixture.level.getServer(),fixture.state,person,plan);\n            var original=(net.minecraft.world.entity.npc.Villager)fixture.level.getEntity(person.id());\n            helper.assertTrue(original!=null,\"A loaded entity-ticking residence publishes one canonical civilian body\");\n            original.setNoAi(true);original.setHealth(11);var position=original.blockPosition();\n            var chunk=new net.minecraft.world.level.ChunkPos(position);\n            var sections=((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)fixture.level).hg$entitySections();\n            try{\n                helper.assertTrue(original.shouldBeSaved()&&!original.saveAsPassenger(new CompoundTag()),\n                        \"The native manager still selects the view for unload, while the authoritative city biography prevents a second chunk/passenger copy\");\n                sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.HIDDEN);\n                helper.assertTrue(sections.isLoaded(person.id())&&fixture.level.getEntity(person.id())==null,\n                        \"The real native hidden section owns the UUID even though visible lookup returns null\");\n                helper.assertTrue(person.position().equals(new CityLifeState.Position(position.getX(),position.getY(),position.getZ()))&&person.health()==11,\n                        \"Native visibility loss checkpoints actual position and health before the view is retired\");\n                var counter=net.minecraft.world.entity.Entity.class.getDeclaredField(\"ENTITY_COUNTER\");counter.setAccessible(true);\n                var ids=(java.util.concurrent.atomic.AtomicInteger)counter.get(null);int before=ids.get();\n                for(int repeat=0;repeat<32;repeat++)materialize.invoke(null,fixture.level.getServer(),fixture.state,person,plan);\n                helper.assertTrue(ids.get()==before&&!original.isRemoved()&&!CityLifeService.mayPublishView(fixture.level,person.id(),position),\n                        \"Repeated ordinary service work makes no speculative entity allocations while the hidden UUID remains owned\");\n                sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.TICKING);\n                materialize.invoke(null,fixture.level.getServer(),fixture.state,person,plan);\n                helper.assertTrue(fixture.level.getEntity(person.id())==original&&original.getHealth()==11,\n                        \"Revealing the same native section reuses the exact body and health instead of duplicating the citizen\");\n                sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.HIDDEN);\n                var unload=net.minecraft.world.level.entity.PersistentEntitySectionManager.class.getDeclaredMethod(\"processChunkUnload\",long.class);unload.setAccessible(true);\n                helper.assertTrue((boolean)unload.invoke(sections,chunk.toLong())&&!sections.isLoaded(person.id())&&original.isRemoved(),\n                        \"Native chunk retirement releases the actual UUID and does not leak an unsaved hidden body\");\n            }finally{\n                if(!original.isRemoved())original.discard();\n                sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.TICKING);\n            }\n        });\n    }\n"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "source": {
+        "size_bytes": 122134,
+        "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+        "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+      },
+      "source_role": "executed-current-project-source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 618,
+      "end_line": 654,
+      "start_utf16": 64298,
+      "start_utf8_byte": 64298,
+      "purpose": "Original residence force/setup/240-observation predicate and cleanup",
+      "selection_identity": {
+        "size_bytes": 2963,
+        "sha256": "8cfa4685845d97215d7ff8f6780d7c5944af4101b402cb16ab206bcbd1e07cf6",
+        "git_blob": "338f15d308f12501d1f1038f6a4d3cf40da27da4"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{\n        var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);\n        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};\n        Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();\n            for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};\n        try{\n            fixture.buildResidence();fixture.state.density(0);\n            // Entity IO is asynchronous, so keep this disposable cohort out of ordinary commute\n            // selection while it prepares. Otherwise a real failed booking advances its retry\n            // throttle before the test issues the explicit trip below.\n            var routine=CityLifeState.Civilian.class.getDeclaredField(\"routine\");routine.setAccessible(true);\n            for(var person:fixture.state.civilians())routine.set(person,CityLifeState.Routine.SHELTERED);\n            var bounds=fixture.apartment.footprint();\n            for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)\n                for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){\n                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}\n                }\n            observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);\n            helper.onEachTick(()->{\n                if(done[0])return;\n                try{\n                    boolean ready=forced.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())\n                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));\n                    if(!ready){\n                        boolean withinOriginalBound=++ticks[0]<240;\n                        try{\n                            if(!withinOriginalBound)NativeEntityReadinessFailureObservation.failed(helper,\"residence\",forced.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),\n                                    81,ticks[0],240,List.of(observer.player));\n                        }finally{\n                            helper.assertTrue(withinOriginalBound,\"The explicit residence fixture must finish native entity IO and enter ticking status\");\n                        }\n                        return;\n                    }\n                    assertion.check(fixture,observer);cleanup.run();helper.succeed();\n                }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}\n            });\n        }catch(Exception|Error error){cleanup.run();throw error;}"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "source": {
+        "size_bytes": 16009,
+        "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+        "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+      },
+      "source_role": "executed-current-project-source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 39,
+      "end_line": 126,
+      "start_utf16": 1600,
+      "start_utf8_byte": 1600,
+      "purpose": "Failure-only non-atomic snapshot semantics and unchanged caps",
+      "selection_identity": {
+        "size_bytes": 6684,
+        "sha256": "a4731a532a6be0f4828f6f2d66f6285b1b7f57ee7c7de55e7c861f040374dfd9",
+        "git_blob": "867deab6cfc2a188865d2218822ccb599fce79b1"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "final class NativeEntityReadinessFailureObservation {\n    private static final int MAX_CHUNKS = 64, MAX_QUEUE_SCAN = 256, MAX_TICKETS = 8;\n    private static final int MAX_ACTORS = 4, MAX_BYTES = 128 * 1024;\n    private NativeEntityReadinessFailureObservation() {}\n\n    static void failed(GameTestHelper helper, String scope, Collection<Long> watchedChunks,\n            int y, int observations, int originalBound, List<? extends Entity> heldActors) {\n        try {\n            long started = System.nanoTime();\n            ServerLevel level = helper.getLevel();\n            BlockPos origin = helper.absolutePos(BlockPos.ZERO);\n            var report = new LinkedHashMap<String, Object>();\n            report.put(\"kind\", \"read_only_native_entity_readiness_failure_v1\");\n            report.put(\"source_commit\", bounded(System.getenv(\"GITHUB_SHA\")));\n            report.put(\"fixture\", scope);\n            report.put(\"fixture_origin\", List.of(origin.getX(), origin.getY(), origin.getZ()));\n            report.put(\"dimension\", level.dimension().location().toString());\n            report.put(\"original_readiness_result\", false);\n            report.put(\"original_bound_already_failed\", true);\n            report.put(\"original_observation_bound\", originalBound);\n            report.put(\"failed_readiness_observations\", observations);\n            report.put(\"game_test_tick\", helper.getTick());\n            report.put(\"native_game_time\", level.getGameTime());\n            report.put(\"native_server_tick\", level.getServer().getTickCount());\n            report.put(\"scope\", \"Failure-only reads after the original predicate was frozen; no actors, requests, tickets, waits, clocks or native state are changed\");\n            report.put(\"snapshot_reads_are_not_atomic\", true);\n            report.put(\"predicate_scope\", \"Readiness operands below are later diagnostic reads, not a reconstruction of the original short-circuit evaluation\");\n            report.put(\"future_scope\", \"Only existing futures are inspected without waiting; target status is not completion\");\n            report.put(\"native_io_scope\", \"Existing load-status maps, completed-load inbox and shared storage queues; no per-chunk read future is retained by the native entity manager\");\n            report.put(\"chunk_limit\", MAX_CHUNKS);\n            report.put(\"queue_scan_limit\", MAX_QUEUE_SCAN);\n            report.put(\"ticket_limit_per_chunk\", MAX_TICKETS);\n            report.put(\"watched_chunk_count\", watchedChunks.size());\n            var keys = new ArrayList<Long>();\n            for (long key : watchedChunks) { if (keys.size() >= MAX_CHUNKS) break; keys.add(key); }\n            report.put(\"omitted_watched_chunks\", Math.max(0, watchedChunks.size() - keys.size()));\n            Object manager = field(ServerLevel.class, \"entityManager\").get(level);\n            report.put(\"native_entity_manager\", manager.getClass().getName());\n            report.put(\"completed_load_inbox\", read(() -> inbox(manager, keys)));\n            report.put(\"native_entity_storage\", read(() -> storage(manager)));\n            var actors = new ArrayList<Map<String, Object>>();\n            for (Entity actor : heldActors) {\n                if (actors.size() >= MAX_ACTORS) break;\n                var row = new LinkedHashMap<String, Object>();\n                row.put(\"uuid\", actor.getUUID().toString());\n                row.put(\"native_id\", actor.getId());\n                row.put(\"tick_count\", actor.tickCount);\n                row.put(\"position\", List.of(actor.getX(), actor.getY(), actor.getZ()));\n                row.put(\"same_level\", actor.level() == level);\n                row.put(\"removed\", actor.isRemoved());\n                row.put(\"removal_reason\", String.valueOf(actor.getRemovalReason()));\n                actors.add(row);\n            }\n            report.put(\"held_fixture_actors\", actors);\n            report.put(\"omitted_held_actors\", Math.max(0, heldActors.size() - actors.size()));\n            DistanceManager distance = level.getChunkSource().chunkMap.getDistanceManager();\n            var chunks = new ArrayList<Map<String, Object>>();\n            for (long key : keys) {\n                int x = ChunkPos.getX(key), z = ChunkPos.getZ(key);\n                BlockPos position = new BlockPos(x * 16 + 8, y, z * 16 + 8);\n                var row = new LinkedHashMap<String, Object>();\n                row.put(\"x\", x); row.put(\"z\", z); row.put(\"tested_y\", y);\n                row.put(\"entities_loaded\", level.areEntitiesLoaded(key));\n                row.put(\"position_entity_ticking\", level.isPositionEntityTicking(position));\n                row.put(\"entity_manager_load_status\", read(() -> String.valueOf(((Long2ObjectMap<?>)field(PersistentEntitySectionManager.class, \"chunkLoadStatuses\").get(manager)).get(key))));\n                row.put(\"entity_manager_visibility\", read(() -> String.valueOf(((Long2ObjectMap<?>)field(PersistentEntitySectionManager.class, \"chunkVisibility\").get(manager)).get(key))));\n                row.put(\"entity_manager_position_can_tick\", ((PersistentEntitySectionManager<?>)manager).canPositionTick(position));\n                row.put(\"distance_manager_entity_ticking_range\", distance.inEntityTickingRange(key));\n                row.put(\"entity_unload_pending\", read(() -> ((LongSet)field(PersistentEntitySectionManager.class, \"chunksToUnload\").get(manager)).contains(key)));\n                row.put(\"entity_storage_empty_chunk_cache\", read(() -> emptyCached(manager, key)));\n                row.put(\"existing_tickets\", read(() -> tickets(distance, key)));\n                ChunkMap map = level.getChunkSource().chunkMap;\n                ChunkHolder visible = map.getVisibleChunkIfPresent(key);\n                row.put(\"visible_holder\", holder(visible));\n                row.put(\"updating_holder\", read(() -> {\n                    var method = ChunkMap.class.getDeclaredMethod(\"getUpdatingChunkIfPresent\", long.class);\n                    method.setAccessible(true);\n                    ChunkHolder updating = (ChunkHolder)method.invoke(map, key);\n                    return Map.of(\"same_as_visible\", updating == visible, \"state\", holder(updating));\n                }));\n                chunks.add(row);\n            }\n            report.put(\"watched_chunks\", chunks);\n            report.put(\"capture_nanos\", System.nanoTime() - started);\n            report.put(\"capture_timing_scope\", \"Failure-only reads, excluding serialization and output; no admission or wait-start timestamp was added\");\n            byte[] bytes = (new GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report) + \"\\n\")\n                    .getBytes(StandardCharsets.UTF_8);\n            if (bytes.length > MAX_BYTES) {"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "source": {
+        "size_bytes": 16009,
+        "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+        "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+      },
+      "source_role": "executed-current-project-source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 150,
+      "end_line": 164,
+      "start_utf16": 9565,
+      "start_utf8_byte": 9565,
+      "purpose": "Existing holder future snapshot and target-status fields",
+      "selection_identity": {
+        "size_bytes": 941,
+        "sha256": "9c6d505cc95dfa89132818fae6f734b9a2e8208dd62271be067a654816b3e4ae",
+        "git_blob": "8b0bf7b51b3a8fd9c33b7e9dc443d875da69ef78"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    private static Map<String, Object> holder(ChunkHolder holder) {\n        var row = new LinkedHashMap<String, Object>();\n        row.put(\"present\", holder != null);\n        if (holder == null) return row;\n        row.put(\"ticket_level\", holder.getTicketLevel());\n        row.put(\"queue_level\", holder.getQueueLevel());\n        row.put(\"generation_references\", holder.getGenerationRefCount());\n        row.put(\"ticket_target_full_status\", String.valueOf(holder.getFullStatus()));\n        row.put(\"latest_completed_generation_status\", read(() -> String.valueOf(holder.getLatestStatus())));\n        row.put(\"persisted_status\", read(() -> String.valueOf(holder.getPersistedStatus())));\n        row.put(\"full_future\", future(holder.getFullChunkFuture()));\n        row.put(\"ticking_future\", future(holder.getTickingChunkFuture()));\n        row.put(\"entity_ticking_future\", future(holder.getEntityTickingChunkFuture()));\n        return row;\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkHolder.java",
+      "source": {
+        "size_bytes": 14918,
+        "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+        "git_blob": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 32,
+      "end_line": 84,
+      "start_utf16": 1380,
+      "start_utf8_byte": 1380,
+      "purpose": "Independent future fields and confirmation identity",
+      "selection_identity": {
+        "size_bytes": 2664,
+        "sha256": "30e753b4355d7427ba7e7b4211ef9a2388c3fa38aee4326fb370cf81056889e3",
+        "git_blob": "1bd104e5bfc105257cabd2717c58be7889a81281"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "public class ChunkHolder extends GenerationChunkHolder {\n    public static final ChunkResult<LevelChunk> UNLOADED_LEVEL_CHUNK = ChunkResult.error(\"Unloaded level chunk\");\n    private static final CompletableFuture<ChunkResult<LevelChunk>> UNLOADED_LEVEL_CHUNK_FUTURE = CompletableFuture.completedFuture(UNLOADED_LEVEL_CHUNK);\n    private final LevelHeightAccessor levelHeightAccessor;\n    private volatile CompletableFuture<ChunkResult<LevelChunk>> fullChunkFuture = UNLOADED_LEVEL_CHUNK_FUTURE;\n    private volatile CompletableFuture<ChunkResult<LevelChunk>> tickingChunkFuture = UNLOADED_LEVEL_CHUNK_FUTURE;\n    private volatile CompletableFuture<ChunkResult<LevelChunk>> entityTickingChunkFuture = UNLOADED_LEVEL_CHUNK_FUTURE;\n    private int oldTicketLevel;\n    private int ticketLevel;\n    private int queueLevel;\n    private boolean hasChangedSections;\n    private final ShortSet[] changedBlocksPerSection;\n    private final BitSet blockChangedLightSectionFilter = new BitSet();\n    private final BitSet skyChangedLightSectionFilter = new BitSet();\n    private final LevelLightEngine lightEngine;\n    private final ChunkHolder.LevelChangeListener onLevelChange;\n    private final ChunkHolder.PlayerProvider playerProvider;\n    private boolean wasAccessibleSinceLastSave;\n    private CompletableFuture<?> pendingFullStateConfirmation = CompletableFuture.completedFuture(null);\n    private CompletableFuture<?> sendSync = CompletableFuture.completedFuture(null);\n    private CompletableFuture<?> saveSync = CompletableFuture.completedFuture(null);\n\n    public ChunkHolder(\n        ChunkPos p_142986_,\n        int p_142987_,\n        LevelHeightAccessor p_142988_,\n        LevelLightEngine p_142989_,\n        ChunkHolder.LevelChangeListener p_142990_,\n        ChunkHolder.PlayerProvider p_142991_\n    ) {\n        super(p_142986_);\n        this.levelHeightAccessor = p_142988_;\n        this.lightEngine = p_142989_;\n        this.onLevelChange = p_142990_;\n        this.playerProvider = p_142991_;\n        this.oldTicketLevel = ChunkLevel.MAX_LEVEL + 1;\n        this.ticketLevel = this.oldTicketLevel;\n        this.queueLevel = this.oldTicketLevel;\n        this.setTicketLevel(p_142987_);\n        this.changedBlocksPerSection = new ShortSet[p_142988_.getSectionsCount()];\n    }\n\n    public CompletableFuture<ChunkResult<LevelChunk>> getTickingChunkFuture() {\n        return this.tickingChunkFuture;\n    }\n\n    public CompletableFuture<ChunkResult<LevelChunk>> getEntityTickingChunkFuture() {\n        return this.entityTickingChunkFuture;\n    }\n\n    public CompletableFuture<ChunkResult<LevelChunk>> getFullChunkFuture() {\n        return this.fullChunkFuture;\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkHolder.java",
+      "source": {
+        "size_bytes": 14918,
+        "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+        "git_blob": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 245,
+      "end_line": 313,
+      "start_utf16": 10813,
+      "start_utf8_byte": 10813,
+      "purpose": "Full-status confirmation cancellation, promotion, and demotion",
+      "selection_identity": {
+        "size_bytes": 3527,
+        "sha256": "af8b6854a07eea9b9af636b6b07e0bc460eef7713dd91e1bf1f70c681dc5e391",
+        "git_blob": "c8210b8909e24742878431a52c2dfc9845c4203b"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    private void scheduleFullChunkPromotion(\n        ChunkMap p_142999_, CompletableFuture<ChunkResult<LevelChunk>> p_143000_, Executor p_143001_, FullChunkStatus p_287621_\n    ) {\n        this.pendingFullStateConfirmation.cancel(false);\n        CompletableFuture<Void> completablefuture = new CompletableFuture<>();\n        completablefuture.thenRunAsync(() -> p_142999_.onFullChunkStatusChange(this.pos, p_287621_), p_143001_);\n        this.pendingFullStateConfirmation = completablefuture;\n        p_143000_.thenAccept(p_329909_ -> p_329909_.ifSuccess(p_200424_ -> completablefuture.complete(null)));\n    }\n\n    private void demoteFullChunk(ChunkMap p_287599_, FullChunkStatus p_287649_) {\n        this.pendingFullStateConfirmation.cancel(false);\n        p_287599_.onFullChunkStatusChange(this.pos, p_287649_);\n    }\n\n    protected void updateFutures(ChunkMap p_143004_, Executor p_143005_) {\n        FullChunkStatus fullchunkstatus = ChunkLevel.fullStatus(this.oldTicketLevel);\n        FullChunkStatus fullchunkstatus1 = ChunkLevel.fullStatus(this.ticketLevel);\n        boolean flag = fullchunkstatus.isOrAfter(FullChunkStatus.FULL);\n        boolean flag1 = fullchunkstatus1.isOrAfter(FullChunkStatus.FULL);\n        this.wasAccessibleSinceLastSave |= flag1;\n        if (!flag && flag1) {\n            this.fullChunkFuture = p_143004_.prepareAccessibleChunk(this);\n            this.scheduleFullChunkPromotion(p_143004_, this.fullChunkFuture, p_143005_, FullChunkStatus.FULL);\n            this.addSaveDependency(this.fullChunkFuture);\n        }\n\n        if (flag && !flag1) {\n            this.fullChunkFuture.complete(UNLOADED_LEVEL_CHUNK);\n            this.fullChunkFuture = UNLOADED_LEVEL_CHUNK_FUTURE;\n        }\n\n        boolean flag2 = fullchunkstatus.isOrAfter(FullChunkStatus.BLOCK_TICKING);\n        boolean flag3 = fullchunkstatus1.isOrAfter(FullChunkStatus.BLOCK_TICKING);\n        if (!flag2 && flag3) {\n            this.tickingChunkFuture = p_143004_.prepareTickingChunk(this);\n            this.scheduleFullChunkPromotion(p_143004_, this.tickingChunkFuture, p_143005_, FullChunkStatus.BLOCK_TICKING);\n            this.addSaveDependency(this.tickingChunkFuture);\n        }\n\n        if (flag2 && !flag3) {\n            this.tickingChunkFuture.complete(UNLOADED_LEVEL_CHUNK);\n            this.tickingChunkFuture = UNLOADED_LEVEL_CHUNK_FUTURE;\n        }\n\n        boolean flag4 = fullchunkstatus.isOrAfter(FullChunkStatus.ENTITY_TICKING);\n        boolean flag5 = fullchunkstatus1.isOrAfter(FullChunkStatus.ENTITY_TICKING);\n        if (!flag4 && flag5) {\n            if (this.entityTickingChunkFuture != UNLOADED_LEVEL_CHUNK_FUTURE) {\n                throw (IllegalStateException)Util.pauseInIde(new IllegalStateException());\n            }\n\n            this.entityTickingChunkFuture = p_143004_.prepareEntityTickingChunk(this);\n            this.scheduleFullChunkPromotion(p_143004_, this.entityTickingChunkFuture, p_143005_, FullChunkStatus.ENTITY_TICKING);\n            this.addSaveDependency(this.entityTickingChunkFuture);\n        }\n\n        if (flag4 && !flag5) {\n            this.entityTickingChunkFuture.complete(UNLOADED_LEVEL_CHUNK);\n            this.entityTickingChunkFuture = UNLOADED_LEVEL_CHUNK_FUTURE;\n        }\n\n        if (!fullchunkstatus1.isOrAfter(fullchunkstatus)) {\n            this.demoteFullChunk(p_143004_, fullchunkstatus1);\n        }\n\n        this.onLevelChange.onLevelChange(this.pos, this::getQueueLevel, this.ticketLevel, this::setQueueLevel);\n        this.oldTicketLevel = this.ticketLevel;\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "source": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 109,
+      "end_line": 116,
+      "start_utf16": 5225,
+      "start_utf8_byte": 5225,
+      "purpose": "Original forced-ticket target constant",
+      "selection_identity": {
+        "size_bytes": 580,
+        "sha256": "2a98c4b1e9120ef2ab21219fa2dd1f722920b9a5b5c912cfe054f9436794475c",
+        "git_blob": "46124aff1bb7716c0a80cd510c2a68ebf416cf5b"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    private static final Logger LOGGER = LogUtils.getLogger();\n    private static final int CHUNK_SAVED_PER_TICK = 200;\n    private static final int CHUNK_SAVED_EAGERLY_PER_TICK = 20;\n    private static final int EAGER_CHUNK_SAVE_COOLDOWN_IN_MILLIS = 10000;\n    public static final int MIN_VIEW_DISTANCE = 2;\n    public static final int MAX_VIEW_DISTANCE = 32;\n    public static final int FORCED_TICKET_LEVEL = ChunkLevel.byStatus(FullChunkStatus.ENTITY_TICKING);\n    private final Long2ObjectLinkedOpenHashMap<ChunkHolder> updatingChunkMap = new Long2ObjectLinkedOpenHashMap<>();"
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "source": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 293,
+      "end_line": 334,
+      "start_utf16": 14012,
+      "start_utf8_byte": 14012,
+      "purpose": "Actual range input holder schedule returns and aggregate completion",
+      "selection_identity": {
+        "size_bytes": 1965,
+        "sha256": "732b36b7c3b437dfc73437d59327221d1f247a21c92a2566ccda8bbebb54385f",
+        "git_blob": "aa413f0df6331589c2728c1780bdfe24174a0cf9"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    private CompletableFuture<ChunkResult<List<ChunkAccess>>> getChunkRangeFuture(ChunkHolder p_281446_, int p_282030_, IntFunction<ChunkStatus> p_282923_) {\n        if (p_282030_ == 0) {\n            ChunkStatus chunkstatus1 = p_282923_.apply(0);\n            return p_281446_.scheduleChunkGenerationTask(chunkstatus1, this).thenApply(p_329931_ -> p_329931_.map(List::of));\n        } else {\n            List<CompletableFuture<ChunkResult<ChunkAccess>>> list = new ArrayList<>();\n            ChunkPos chunkpos = p_281446_.getPos();\n\n            for (int i = -p_282030_; i <= p_282030_; i++) {\n                for (int j = -p_282030_; j <= p_282030_; j++) {\n                    int k = Math.max(Math.abs(j), Math.abs(i));\n                    long l = ChunkPos.asLong(chunkpos.x + j, chunkpos.z + i);\n                    ChunkHolder chunkholder = this.getUpdatingChunkIfPresent(l);\n                    if (chunkholder == null) {\n                        return UNLOADED_CHUNK_LIST_FUTURE;\n                    }\n\n                    ChunkStatus chunkstatus = p_282923_.apply(k);\n                    list.add(chunkholder.scheduleChunkGenerationTask(chunkstatus, this));\n                }\n            }\n\n            return Util.sequence(list).thenApply(p_347038_ -> {\n                List<ChunkAccess> list1 = Lists.newArrayList();\n\n                for (ChunkResult<ChunkAccess> chunkresult : p_347038_) {\n                    if (chunkresult == null) {\n                        throw this.debugFuturesAndCreateReportedException(new IllegalStateException(\"At least one of the chunk futures were null\"), \"n/a\");\n                    }\n\n                    ChunkAccess chunkaccess = chunkresult.orElse(null);\n                    if (chunkaccess == null) {\n                        return UNLOADED_CHUNK_LIST_RESULT;\n                    }\n\n                    list1.add(chunkaccess);\n                }\n\n                return ChunkResult.of(list1);\n            });\n        }\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "source": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 364,
+      "end_line": 367,
+      "start_utf16": 17653,
+      "start_utf8_byte": 17653,
+      "purpose": "Entity promotion radius2 FULL aggregate and main-thread continuation",
+      "selection_identity": {
+        "size_bytes": 339,
+        "sha256": "c6ce369accf0986188cefa1ec163d028ef9d7cd92eed046470cb35131b9cf3ec",
+        "git_blob": "c86ce0395711e1d13f4f05b0b4566dd0790c6687"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    public CompletableFuture<ChunkResult<LevelChunk>> prepareEntityTickingChunk(ChunkHolder p_281455_) {\n        return this.getChunkRangeFuture(p_281455_, 2, p_329942_ -> ChunkStatus.FULL)\n            .thenApplyAsync(p_329945_ -> p_329945_.map(p_214939_ -> (LevelChunk)p_214939_.get(p_214939_.size() / 2)), this.mainThreadExecutor);\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "source": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 649,
+      "end_line": 669,
+      "start_utf16": 30214,
+      "start_utf8_byte": 30214,
+      "purpose": "Original generation task queue handoff",
+      "selection_identity": {
+        "size_bytes": 909,
+        "sha256": "3907e2efd70fd015dbce5304026bdeca5ccec54bf2768ec7ea02353ff1b61ba8",
+        "git_blob": "b6a5c41c95348ca1c8a8d9a832e6f78d91526008"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    @Override\n    public ChunkGenerationTask scheduleGenerationTask(ChunkStatus p_347605_, ChunkPos p_347675_) {\n        ChunkGenerationTask chunkgenerationtask = ChunkGenerationTask.create(this, p_347605_, p_347675_);\n        this.pendingGenerationTasks.add(chunkgenerationtask);\n        return chunkgenerationtask;\n    }\n\n    private void runGenerationTask(ChunkGenerationTask p_347721_) {\n        this.worldgenMailbox.tell(ChunkTaskPriorityQueueSorter.message(p_347721_.getCenter(), () -> {\n            CompletableFuture<?> completablefuture = p_347721_.runUntilWait();\n            if (completablefuture != null) {\n                completablefuture.thenRun(() -> this.runGenerationTask(p_347721_));\n            }\n        }));\n    }\n\n    @Override\n    public void runGenerationTasks() {\n        this.pendingGenerationTasks.forEach(this::runGenerationTask);\n        this.pendingGenerationTasks.clear();\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "source": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 671,
+      "end_line": 691,
+      "start_utf16": 31125,
+      "start_utf8_byte": 31125,
+      "purpose": "Block-ticking radius1 and original postprocess/continuations",
+      "selection_identity": {
+        "size_bytes": 1433,
+        "sha256": "7362aba12a083b3eec1bb17fd2483151c6957289decc5e2725ea6d77456934e2",
+        "git_blob": "489cb96be951615032ccd9e6304e7a4d918b4597"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    public CompletableFuture<ChunkResult<LevelChunk>> prepareTickingChunk(ChunkHolder p_143054_) {\n        CompletableFuture<ChunkResult<List<ChunkAccess>>> completablefuture = this.getChunkRangeFuture(p_143054_, 1, p_329920_ -> ChunkStatus.FULL);\n        CompletableFuture<ChunkResult<LevelChunk>> completablefuture1 = completablefuture.<ChunkResult<LevelChunk>>thenApplyAsync(\n                p_329912_ -> p_329912_.map(p_293806_ -> (LevelChunk)p_293806_.get(p_293806_.size() / 2)),\n                p_347057_ -> this.mainThreadMailbox.tell(ChunkTaskPriorityQueueSorter.message(p_143054_, p_347057_))\n            )\n            .thenApplyAsync(p_329924_ -> p_329924_.ifSuccess(p_347050_ -> {\n                    p_347050_.postProcessGeneration();\n                    this.level.startTickingChunk(p_347050_);\n                    CompletableFuture<?> completablefuture2 = p_143054_.getSendSyncFuture();\n                    if (completablefuture2.isDone()) {\n                        this.onChunkReadyToSend(p_347050_);\n                    } else {\n                        completablefuture2.thenAcceptAsync(p_300774_ -> this.onChunkReadyToSend(p_347050_), this.mainThreadExecutor);\n                    }\n                }), this.mainThreadExecutor);\n        completablefuture1.handle((p_331041_, p_287365_) -> {\n            this.tickingGenerated.getAndIncrement();\n            return null;\n        });\n        return completablefuture1;"
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "source": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 704,
+      "end_line": 710,
+      "start_utf16": 32920,
+      "start_utf8_byte": 32920,
+      "purpose": "Accessible-chunk separate dependency and main-mailbox continuation",
+      "selection_identity": {
+        "size_bytes": 466,
+        "sha256": "bd273b2604a763d85e3ec30e9950a149796886674031a90c96da117085924e9a",
+        "git_blob": "7e4a3f40033481b6c4862c3e585148788ba972e4"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    public CompletableFuture<ChunkResult<LevelChunk>> prepareAccessibleChunk(ChunkHolder p_143110_) {\n        return this.getChunkRangeFuture(p_143110_, 1, ChunkLevel::getStatusAroundFullChunk)\n            .thenApplyAsync(\n                p_329940_ -> p_329940_.map(p_203092_ -> (LevelChunk)p_203092_.get(p_203092_.size() / 2)),\n                p_347047_ -> this.mainThreadMailbox.tell(ChunkTaskPriorityQueueSorter.message(p_143110_, p_347047_))\n            );\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "source": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 1197,
+      "end_line": 1199,
+      "start_utf16": 53600,
+      "start_utf8_byte": 53600,
+      "purpose": "Status listener forwarding",
+      "selection_identity": {
+        "size_bytes": 163,
+        "sha256": "dd47cdacb4fc87428df0a856964c6a92757ed448a915fcf49fc7fa4682f3821f",
+        "git_blob": "a87c3cc1d01a1e2a99d4674f93d8713ddfcf0f54"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    void onFullChunkStatusChange(ChunkPos p_287612_, FullChunkStatus p_287685_) {\n        this.chunkStatusListener.onChunkStatusChange(p_287612_, p_287685_);\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ServerLevel.java",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 239,
+      "end_line": 264,
+      "start_utf16": 11685,
+      "start_utf8_byte": 11685,
+      "purpose": "Original entity manager and status-listener wiring",
+      "selection_identity": {
+        "size_bytes": 1069,
+        "sha256": "67879bf22e516062bbe38e90cd1850428ff5097923ff0dd4aa30c7f5a5e98f05",
+        "git_blob": "aa77ad34ecf03cd72f7b7ae50c64bf5cae14f956"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "        EntityPersistentStorage<Entity> entitypersistentstorage = new EntityStorage(\n            new SimpleRegionStorage(\n                new RegionStorageInfo(p_215001_.getLevelId(), p_215003_, \"entities\"),\n                p_215001_.getDimensionPath(p_215003_).resolve(\"entities\"),\n                datafixer,\n                flag,\n                DataFixTypes.ENTITY_CHUNK\n            ),\n            this,\n            p_214999_\n        );\n        this.entityManager = new PersistentEntitySectionManager<>(Entity.class, new ServerLevel.EntityCallbacks(), entitypersistentstorage);\n        this.chunkSource = new ServerChunkCache(\n            this,\n            p_215001_,\n            datafixer,\n            p_214999_.getStructureManager(),\n            p_215000_,\n            chunkgenerator,\n            p_214999_.getPlayerList().getViewDistance(),\n            p_214999_.getPlayerList().getSimulationDistance(),\n            flag,\n            p_215005_,\n            this.entityManager::updateChunkStatus,\n            () -> p_214999_.overworld().getDataStorage()\n        );"
+    },
+    {
+      "path": "net/minecraft/server/level/ServerLevel.java",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 431,
+      "end_line": 434,
+      "start_utf16": 19859,
+      "start_utf8_byte": 19859,
+      "purpose": "Original entity-manager tick",
+      "selection_identity": {
+        "size_bytes": 119,
+        "sha256": "4a9e843b3f29db6f0e44cb1a8289e2284f988790ba2fcf05565a2b7845ce2ca6",
+        "git_blob": "55e3a93687d00d1ac59d658951eec3f8e55d20fa"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "        profilerfiller.push(\"entityManagement\");\n        this.entityManager.tick();\n        profilerfiller.pop();\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ServerLevel.java",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 1394,
+      "end_line": 1414,
+      "start_utf16": 58832,
+      "start_utf8_byte": 58832,
+      "purpose": "Original force path: own getChunk before distance-ticket update",
+      "selection_identity": {
+        "size_bytes": 771,
+        "sha256": "f633f1ca7c393cab87156662305243f61b2a940c77c13dd0c2b171000023b0e9",
+        "git_blob": "3599c6ee288179545853edafd3ae37f16af68c44"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    public boolean setChunkForced(int p_8603_, int p_8604_, boolean p_8605_) {\n        ForcedChunksSavedData forcedchunkssaveddata = this.getDataStorage().computeIfAbsent(ForcedChunksSavedData.factory(), \"chunks\");\n        ChunkPos chunkpos = new ChunkPos(p_8603_, p_8604_);\n        long i = chunkpos.toLong();\n        boolean flag;\n        if (p_8605_) {\n            flag = forcedchunkssaveddata.getChunks().add(i);\n            if (flag) {\n                this.getChunk(p_8603_, p_8604_);\n            }\n        } else {\n            flag = forcedchunkssaveddata.getChunks().remove(i);\n        }\n\n        forcedchunkssaveddata.setDirty(flag);\n        if (flag) {\n            this.getChunkSource().updateChunkForced(chunkpos, p_8605_);\n        }\n\n        return flag;\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ServerLevel.java",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 1681,
+      "end_line": 1691,
+      "start_utf16": 69366,
+      "start_utf8_byte": 69366,
+      "purpose": "Exact fixture predicate implementations",
+      "selection_identity": {
+        "size_bytes": 537,
+        "sha256": "ab42a49b7def9d779eb87d8c0865a8fd462e70d5dc5efd6c60f868378b6c8da1",
+        "git_blob": "901e41d4ae11f15cc7fcaf993449efd9292bffb0"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    public boolean areEntitiesLoaded(long p_143320_) {\n        return this.entityManager.areEntitiesLoaded(p_143320_);\n    }\n\n    private boolean isPositionTickingWithEntitiesLoaded(long p_184111_) {\n        return this.areEntitiesLoaded(p_184111_) && this.chunkSource.isPositionTicking(p_184111_);\n    }\n\n    public boolean isPositionEntityTicking(BlockPos p_143341_) {\n        return this.entityManager.canPositionTick(p_143341_) && this.chunkSource.chunkMap.getDistanceManager().inEntityTickingRange(ChunkPos.asLong(p_143341_));\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ServerChunkCache.java",
+      "source": {
+        "size_bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 134,
+      "end_line": 169,
+      "start_utf16": 5364,
+      "start_utf8_byte": 5364,
+      "purpose": "Original own-chunk get/request/managed wait result",
+      "selection_identity": {
+        "size_bytes": 1970,
+        "sha256": "7380721411f0e04ed69cae36702e2f11ed6cfa53b37b92c309c4b1e8c1af2a03",
+        "git_blob": "b53c46d4533e4fe49e8d6489e95a0f076fe5681f"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    @Nullable\n    @Override\n    public ChunkAccess getChunk(int p_8360_, int p_8361_, ChunkStatus p_330876_, boolean p_8363_) {\n        if (Thread.currentThread() != this.mainThread) {\n            return CompletableFuture.<ChunkAccess>supplyAsync(() -> this.getChunk(p_8360_, p_8361_, p_330876_, p_8363_), this.mainThreadProcessor).join();\n        } else {\n            ProfilerFiller profilerfiller = this.level.getProfiler();\n            profilerfiller.incrementCounter(\"getChunk\");\n            long i = ChunkPos.asLong(p_8360_, p_8361_);\n\n            for (int j = 0; j < 4; j++) {\n                if (i == this.lastChunkPos[j] && p_330876_ == this.lastChunkStatus[j]) {\n                    ChunkAccess chunkaccess = this.lastChunk[j];\n                    if (chunkaccess != null || !p_8363_) {\n                        return chunkaccess;\n                    }\n                }\n            }\n\n            ChunkHolder chunkholder = this.getVisibleChunkIfPresent(i);\n            if (chunkholder != null && chunkholder.currentlyLoading != null)\n                return chunkholder.currentlyLoading; // Neo: If the requested chunk is loading, bypass the future chain to prevent a deadlock.\n\n            profilerfiller.incrementCounter(\"getChunkCacheMiss\");\n            CompletableFuture<ChunkResult<ChunkAccess>> completablefuture = this.getChunkFutureMainThread(p_8360_, p_8361_, p_330876_, p_8363_);\n            this.mainThreadProcessor.managedBlock(completablefuture::isDone);\n            ChunkResult<ChunkAccess> chunkresult = completablefuture.join();\n            ChunkAccess chunkaccess1 = chunkresult.orElse(null);\n            if (chunkaccess1 == null && p_8363_) {\n                throw (IllegalStateException)Util.pauseInIde(new IllegalStateException(\"Chunk not there when requested: \" + chunkresult.getError()));\n            } else {\n                this.storeInCache(i, chunkaccess1, p_330876_);\n                return chunkaccess1;\n            }\n        }\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ServerChunkCache.java",
+      "source": {
+        "size_bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 227,
+      "end_line": 249,
+      "start_utf16": 9846,
+      "start_utf8_byte": 9846,
+      "purpose": "Original requested generation status and holder schedule return",
+      "selection_identity": {
+        "size_bytes": 1230,
+        "sha256": "bedf628afddd4791b9f5ea7f9e24beb604b5d98920ad4c9755b3a249c401a77d",
+        "git_blob": "0276719f19ce108da30bcc3d24b97b146a045912"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    private CompletableFuture<ChunkResult<ChunkAccess>> getChunkFutureMainThread(int p_8457_, int p_8458_, ChunkStatus p_331599_, boolean p_8460_) {\n        ChunkPos chunkpos = new ChunkPos(p_8457_, p_8458_);\n        long i = chunkpos.toLong();\n        int j = ChunkLevel.byStatus(p_331599_);\n        ChunkHolder chunkholder = this.getVisibleChunkIfPresent(i);\n        if (p_8460_) {\n            this.distanceManager.addTicket(TicketType.UNKNOWN, chunkpos, j, chunkpos);\n            if (this.chunkAbsent(chunkholder, j)) {\n                ProfilerFiller profilerfiller = this.level.getProfiler();\n                profilerfiller.push(\"chunkLoad\");\n                this.runDistanceManagerUpdates();\n                chunkholder = this.getVisibleChunkIfPresent(i);\n                profilerfiller.pop();\n                if (this.chunkAbsent(chunkholder, j)) {\n                    throw (IllegalStateException)Util.pauseInIde(new IllegalStateException(\"No chunk holder after ticket has been added\"));\n                }\n            }\n        }\n\n        return this.chunkAbsent(chunkholder, j)\n            ? GenerationChunkHolder.UNLOADED_CHUNK_FUTURE\n            : chunkholder.scheduleChunkGenerationTask(p_331599_, this.chunkMap);\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ServerChunkCache.java",
+      "source": {
+        "size_bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 278,
+      "end_line": 288,
+      "start_utf16": 12027,
+      "start_utf8_byte": 12027,
+      "purpose": "Original distance updates and pending generation scheduling",
+      "selection_identity": {
+        "size_bytes": 362,
+        "sha256": "82c8b782828b17ba9418df656f1b8af65e8a8d7022218b25a1b561ca823c8603",
+        "git_blob": "1379fbad2f2678bd7ba1b91251a229f7f6f52d84"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    boolean runDistanceManagerUpdates() {\n        boolean flag = this.distanceManager.runAllUpdates(this.chunkMap);\n        boolean flag1 = this.chunkMap.promoteChunkMap();\n        this.chunkMap.runGenerationTasks();\n        if (!flag && !flag1) {\n            return false;\n        } else {\n            this.clearCache();\n            return true;\n        }\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/ServerChunkCache.java",
+      "source": {
+        "size_bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 312,
+      "end_line": 329,
+      "start_utf16": 13083,
+      "start_utf8_byte": 13083,
+      "purpose": "Original per-tick scheduling",
+      "selection_identity": {
+        "size_bytes": 613,
+        "sha256": "c650d3ed2d866f68200bb081471858602c02a6186f031f97ff834846b9a9d717",
+        "git_blob": "18db383d967b000bded60fe9120e999932849b44"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    public void tick(BooleanSupplier p_201913_, boolean p_201914_) {\n        this.level.getProfiler().push(\"purge\");\n        if (this.level.tickRateManager().runsNormally() || !p_201914_) {\n            this.distanceManager.purgeStaleTickets();\n        }\n\n        this.runDistanceManagerUpdates();\n        this.level.getProfiler().popPush(\"chunks\");\n        if (p_201914_) {\n            this.tickChunks();\n            this.chunkMap.tick();\n        }\n\n        this.level.getProfiler().popPush(\"unload\");\n        this.chunkMap.tick(p_201913_);\n        this.level.getProfiler().pop();\n        this.clearCache();\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/DistanceManager.java",
+      "source": {
+        "size_bytes": 23492,
+        "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+        "git_blob": "615bef180899066145b2e066aa795965272ca185"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 108,
+      "end_line": 122,
+      "start_utf16": 5237,
+      "start_utf8_byte": 5237,
+      "purpose": "Highest-allowed status and holder future update order",
+      "selection_identity": {
+        "size_bytes": 742,
+        "sha256": "6051bb525ab95ef0e8af58cb57c970e89a0169df84a7be6c95218be094478362",
+        "git_blob": "0c664949db70afa4485c91f142f0ac027541e9ff"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    public boolean runAllUpdates(ChunkMap p_140806_) {\n        this.naturalSpawnChunkCounter.runAllUpdates();\n        this.tickingTicketsTracker.runAllUpdates();\n        this.playerTicketManager.runAllUpdates();\n        int i = Integer.MAX_VALUE - this.ticketTracker.runDistanceUpdates(Integer.MAX_VALUE);\n        boolean flag = i != 0;\n        if (flag) {\n        }\n\n        if (!this.chunksToUpdateFutures.isEmpty()) {\n            this.chunksToUpdateFutures.forEach(p_347062_ -> p_347062_.updateHighestAllowedStatus(p_140806_));\n            this.chunksToUpdateFutures.forEach(p_183908_ -> p_183908_.updateFutures(p_140806_, this.mainThreadExecutor));\n            this.chunksToUpdateFutures.clear();\n            return true;\n        } else {"
+    },
+    {
+      "path": "net/minecraft/server/level/DistanceManager.java",
+      "source": {
+        "size_bytes": 23492,
+        "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+        "git_blob": "615bef180899066145b2e066aa795965272ca185"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 215,
+      "end_line": 225,
+      "start_utf16": 10217,
+      "start_utf8_byte": 10217,
+      "purpose": "Forced ticket enters both original trackers",
+      "selection_identity": {
+        "size_bytes": 486,
+        "sha256": "08ee36d53130b11a4920115d0c01c978c92a544549291b4902b0c10c87546f83",
+        "git_blob": "be32cd2e86eeffda525bb6cd2389834fd497a419"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    protected void updateChunkForced(ChunkPos p_140800_, boolean p_140801_) {\n        Ticket<ChunkPos> ticket = new Ticket<>(TicketType.FORCED, ChunkMap.FORCED_TICKET_LEVEL, p_140800_);\n        long i = p_140800_.toLong();\n        if (p_140801_) {\n            this.addTicket(i, ticket);\n            this.tickingTicketsTracker.addTicket(i, ticket);\n        } else {\n            this.removeTicket(i, ticket);\n            this.tickingTicketsTracker.removeTicket(i, ticket);\n        }\n    }"
+    },
+    {
+      "path": "net/minecraft/server/level/DistanceManager.java",
+      "source": {
+        "size_bytes": 23492,
+        "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+        "git_blob": "615bef180899066145b2e066aa795965272ca185"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 253,
+      "end_line": 255,
+      "start_utf16": 11993,
+      "start_utf8_byte": 11993,
+      "purpose": "Distance range tests ticket tracker, not entity future",
+      "selection_identity": {
+        "size_bytes": 154,
+        "sha256": "ad0477f6ef834a59aaa90a6edc6f1bb071d584bd1d4bfe518002c490c27a7985",
+        "git_blob": "a52b907e7287f7df94eaa7afb42f809c7ddab42e"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    public boolean inEntityTickingRange(long p_183914_) {\n        return ChunkLevel.isEntityTicking(this.tickingTicketsTracker.getLevel(p_183914_));\n    }"
+    },
+    {
+      "path": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "source": {
+        "size_bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 32,
+      "end_line": 53,
+      "start_utf16": 1122,
+      "start_utf8_byte": 1122,
+      "purpose": "FRESH/HIDDEN defaults",
+      "selection_identity": {
+        "size_bytes": 1493,
+        "sha256": "42bff65cad47738d145b9352575e2ebaa514fd3e38da0edaa486b35fdfb7fd18",
+        "git_blob": "81a116bf45492c86a8cf49e989983082821ea4a6"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "public class PersistentEntitySectionManager<T extends EntityAccess> implements AutoCloseable {\n    static final Logger LOGGER = LogUtils.getLogger();\n    final Set<UUID> knownUuids = Sets.newHashSet();\n    final LevelCallback<T> callbacks;\n    private final EntityPersistentStorage<T> permanentStorage;\n    private final EntityLookup<T> visibleEntityStorage;\n    final EntitySectionStorage<T> sectionStorage;\n    private final LevelEntityGetter<T> entityGetter;\n    private final Long2ObjectMap<Visibility> chunkVisibility = new Long2ObjectOpenHashMap<>();\n    private final Long2ObjectMap<PersistentEntitySectionManager.ChunkLoadStatus> chunkLoadStatuses = new Long2ObjectOpenHashMap<>();\n    private final LongSet chunksToUnload = new LongOpenHashSet();\n    private final Queue<ChunkEntities<T>> loadingInbox = Queues.newConcurrentLinkedQueue();\n\n    public PersistentEntitySectionManager(Class<T> p_157503_, LevelCallback<T> p_157504_, EntityPersistentStorage<T> p_157505_) {\n        this.visibleEntityStorage = new EntityLookup<>();\n        this.sectionStorage = new EntitySectionStorage<>(p_157503_, this.chunkVisibility);\n        this.chunkVisibility.defaultReturnValue(Visibility.HIDDEN);\n        this.chunkLoadStatuses.defaultReturnValue(PersistentEntitySectionManager.ChunkLoadStatus.FRESH);\n        this.callbacks = p_157504_;\n        this.permanentStorage = p_157505_;\n        this.entityGetter = new LevelEntityGetterAdapter<>(this.visibleEntityStorage, this.sectionStorage);\n    }"
+    },
+    {
+      "path": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "source": {
+        "size_bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 144,
+      "end_line": 186,
+      "start_utf16": 5725,
+      "start_utf8_byte": 5725,
+      "purpose": "Status delivery, visibility and entity load admission",
+      "selection_identity": {
+        "size_bytes": 2062,
+        "sha256": "94b323dfd731f27af65730b45c080e6ab4f5967fa4385b9acdb8d5c49c1574ca",
+        "git_blob": "0c1eb15a77f4feb4fdd801f5d7a9e218ecbb8453"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    public void updateChunkStatus(ChunkPos p_287590_, FullChunkStatus p_287623_) {\n        Visibility visibility = Visibility.fromFullChunkStatus(p_287623_);\n        this.updateChunkStatus(p_287590_, visibility);\n    }\n\n    public void updateChunkStatus(ChunkPos p_157528_, Visibility p_157529_) {\n        long i = p_157528_.toLong();\n        if (p_157529_ == Visibility.HIDDEN) {\n            this.chunkVisibility.remove(i);\n            this.chunksToUnload.add(i);\n        } else {\n            this.chunkVisibility.put(i, p_157529_);\n            this.chunksToUnload.remove(i);\n            this.ensureChunkQueuedForLoad(i);\n        }\n\n        this.sectionStorage.getExistingSectionsInChunk(i).forEach(p_157545_ -> {\n            Visibility visibility = p_157545_.updateChunkStatus(p_157529_);\n            boolean flag = visibility.isAccessible();\n            boolean flag1 = p_157529_.isAccessible();\n            boolean flag2 = visibility.isTicking();\n            boolean flag3 = p_157529_.isTicking();\n            if (flag2 && !flag3) {\n                p_157545_.getEntities().filter(p_157603_ -> !p_157603_.isAlwaysTicking()).forEach(this::stopTicking);\n            }\n\n            if (flag && !flag1) {\n                p_157545_.getEntities().filter(p_157601_ -> !p_157601_.isAlwaysTicking()).forEach(this::stopTracking);\n            } else if (!flag && flag1) {\n                p_157545_.getEntities().filter(p_157599_ -> !p_157599_.isAlwaysTicking()).forEach(this::startTracking);\n            }\n\n            if (!flag2 && flag3) {\n                p_157545_.getEntities().filter(p_157597_ -> !p_157597_.isAlwaysTicking()).forEach(this::startTicking);\n            }\n        });\n    }\n\n    private void ensureChunkQueuedForLoad(long p_157556_) {\n        PersistentEntitySectionManager.ChunkLoadStatus persistententitysectionmanager$chunkloadstatus = this.chunkLoadStatuses.get(p_157556_);\n        if (persistententitysectionmanager$chunkloadstatus == PersistentEntitySectionManager.ChunkLoadStatus.FRESH) {\n            this.requestChunkLoad(p_157556_);\n        }"
+    },
+    {
+      "path": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "source": {
+        "size_bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 215,
+      "end_line": 257,
+      "start_utf16": 9197,
+      "start_utf8_byte": 9197,
+      "purpose": "PENDING-before-request, unload reset, inbox LOADED, original tick",
+      "selection_identity": {
+        "size_bytes": 1788,
+        "sha256": "95a2aef3619cb9a12dcdccf571efdae5df4417b62c2e8cfa82a54fdb0dfb382f",
+        "git_blob": "6e6280a58a01ed00d72bad280c9bc7d22bad5b0e"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    private void requestChunkLoad(long p_157563_) {\n        this.chunkLoadStatuses.put(p_157563_, PersistentEntitySectionManager.ChunkLoadStatus.PENDING);\n        ChunkPos chunkpos = new ChunkPos(p_157563_);\n        this.permanentStorage.loadEntities(chunkpos).thenAccept(this.loadingInbox::add).exceptionally(p_157532_ -> {\n            LOGGER.error(\"Failed to read chunk {}\", chunkpos, p_157532_);\n            return null;\n        });\n    }\n\n    private boolean processChunkUnload(long p_157569_) {\n        boolean flag = this.storeChunkSections(p_157569_, p_157595_ -> p_157595_.getPassengersAndSelf().forEach(this::unloadEntity));\n        if (!flag) {\n            return false;\n        } else {\n            this.chunkLoadStatuses.remove(p_157569_);\n            return true;\n        }\n    }\n\n    private void unloadEntity(EntityAccess p_157586_) {\n        p_157586_.setRemoved(Entity.RemovalReason.UNLOADED_TO_CHUNK);\n        p_157586_.setLevelCallback(EntityInLevelCallback.NULL);\n    }\n\n    private void processUnloads() {\n        this.chunksToUnload.removeIf(p_157584_ -> this.chunkVisibility.get(p_157584_) != Visibility.HIDDEN ? true : this.processChunkUnload(p_157584_));\n    }\n\n    private void processPendingLoads() {\n        ChunkEntities<T> chunkentities;\n        while ((chunkentities = this.loadingInbox.poll()) != null) {\n            chunkentities.getEntities().forEach(p_157593_ -> {\n                this.addEntity(p_157593_, true);\n                if (p_157593_ instanceof Entity entity) entity.onAddedToLevel();\n            });\n            this.chunkLoadStatuses.put(chunkentities.getPos().toLong(), PersistentEntitySectionManager.ChunkLoadStatus.LOADED);\n        }\n    }\n\n    public void tick() {\n        this.processPendingLoads();\n        this.processUnloads();\n    }"
+    },
+    {
+      "path": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "source": {
+        "size_bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 313,
+      "end_line": 323,
+      "start_utf16": 12710,
+      "start_utf8_byte": 12710,
+      "purpose": "Manager ticking/loaded predicates",
+      "selection_identity": {
+        "size_bytes": 453,
+        "sha256": "172ef5efea2574da34bb5d6973c79d26b3642b00fe3813d33fdd995f8b982f59",
+        "git_blob": "8da987138b56477de9b41eaaaa34f6780daf1182"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    public boolean canPositionTick(BlockPos p_202168_) {\n        return this.chunkVisibility.get(ChunkPos.asLong(p_202168_)).isTicking();\n    }\n\n    public boolean canPositionTick(ChunkPos p_202166_) {\n        return this.chunkVisibility.get(p_202166_.toLong()).isTicking();\n    }\n\n    public boolean areEntitiesLoaded(long p_157508_) {\n        return this.chunkLoadStatuses.get(p_157508_) == PersistentEntitySectionManager.ChunkLoadStatus.LOADED;\n    }"
+    },
+    {
+      "path": "net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "source": {
+        "size_bytes": 6510,
+        "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80",
+        "git_blob": "3b5558449190caeec32df8c1c15ecd5040ed351b"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 32,
+      "end_line": 71,
+      "start_utf16": 1288,
+      "start_utf8_byte": 1288,
+      "purpose": "Empty-cache completion versus original asynchronous read/deserialization",
+      "selection_identity": {
+        "size_bytes": 2361,
+        "sha256": "aaa2f7014153ef9e90a13e686c39ce8fcd183078f7b39d160eaadc1d639215c9",
+        "git_blob": "f348e82d5bdabe418ab2f4e374b3adcb5c55e81a"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    private final LongSet emptyChunks = new LongOpenHashSet();\n    private final ProcessorMailbox<Runnable> entityDeserializerQueue;\n\n    public EntityStorage(SimpleRegionStorage p_321748_, ServerLevel p_196924_, Executor p_196928_) {\n        this.simpleRegionStorage = p_321748_;\n        this.level = p_196924_;\n        this.entityDeserializerQueue = ProcessorMailbox.create(p_196928_, \"entity-deserializer\");\n    }\n\n    @Override\n    public CompletableFuture<ChunkEntities<Entity>> loadEntities(ChunkPos p_156551_) {\n        if (this.emptyChunks.contains(p_156551_.toLong())) {\n            return CompletableFuture.completedFuture(emptyChunk(p_156551_));\n        } else {\n            CompletableFuture<Optional<CompoundTag>> completablefuture = this.simpleRegionStorage.read(p_156551_);\n            this.reportLoadFailureIfPresent(completablefuture, p_156551_);\n            return completablefuture.thenApplyAsync(p_351988_ -> {\n                if (p_351988_.isEmpty()) {\n                    this.emptyChunks.add(p_156551_.toLong());\n                    return emptyChunk(p_156551_);\n                } else {\n                    try {\n                        ChunkPos chunkpos = readChunkPos(p_351988_.get());\n                        if (!Objects.equals(p_156551_, chunkpos)) {\n                            LOGGER.error(\"Chunk file at {} is in the wrong location. (Expected {}, got {})\", p_156551_, p_156551_, chunkpos);\n                            this.level.getServer().reportMisplacedChunk(chunkpos, p_156551_, this.simpleRegionStorage.storageInfo());\n                        }\n                    } catch (Exception exception) {\n                        LOGGER.warn(\"Failed to parse chunk {} position info\", p_156551_, exception);\n                        this.level.getServer().reportChunkLoadFailure(exception, this.simpleRegionStorage.storageInfo(), p_156551_);\n                    }\n\n                    CompoundTag compoundtag = this.simpleRegionStorage.upgradeChunkTag(p_351988_.get(), -1);\n                    ListTag listtag = compoundtag.getList(\"Entities\", 10);\n                    List<Entity> list = EntityType.loadEntitiesRecursive(listtag, this.level).collect(ImmutableList.toImmutableList());\n                    return new ChunkEntities<>(p_156551_, list);\n                }\n            }, this.entityDeserializerQueue::tell);\n        }\n    }"
+    },
+    {
+      "path": "net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "source": {
+        "size_bytes": 6510,
+        "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80",
+        "git_blob": "3b5558449190caeec32df8c1c15ecd5040ed351b"
+      },
+      "source_role": "individually-historical-size-sha256-matched-native-source",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 84,
+      "end_line": 111,
+      "start_utf16": 4147,
+      "start_utf8_byte": 4147,
+      "purpose": "Empty-cache mutation during storage is not current manager transaction evidence",
+      "selection_identity": {
+        "size_bytes": 1292,
+        "sha256": "58066d19ce067c04d0712a4667faf62b9b9d7a49931d13d36649abd9ffe563d3",
+        "git_blob": "f69510c398dd88ac45a2f6163b5f384724e84bf2"
+      },
+      "selection_identity_scope": "computed literal slice; no separate uploaded-body claim",
+      "text": "    }\n\n    @Override\n    public void storeEntities(ChunkEntities<Entity> p_156559_) {\n        ChunkPos chunkpos = p_156559_.getPos();\n        if (p_156559_.isEmpty()) {\n            if (this.emptyChunks.add(chunkpos.toLong())) {\n                this.reportSaveFailureIfPresent(this.simpleRegionStorage.write(chunkpos, null), chunkpos);\n            }\n        } else {\n            ListTag listtag = new ListTag();\n            p_156559_.getEntities().forEach(p_156567_ -> {\n                CompoundTag compoundtag1 = new CompoundTag();\n                try {\n                if (p_156567_.save(compoundtag1)) {\n                    listtag.add(compoundtag1);\n                }\n                } catch (Exception e) {\n                    LOGGER.error(\"An Entity type {} has thrown an exception trying to write state. It will not persist. Report this to the mod author\", p_156567_.getType(), e);\n                }\n            });\n            CompoundTag compoundtag = NbtUtils.addCurrentDataVersion(new CompoundTag());\n            compoundtag.put(\"Entities\", listtag);\n            writeChunkPos(compoundtag, chunkpos);\n            this.reportSaveFailureIfPresent(this.simpleRegionStorage.write(chunkpos, compoundtag), chunkpos);\n            this.emptyChunks.remove(chunkpos.toLong());\n        }\n    }"
+    }
+  ],
+  "native_source_availability": {
+    "map": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+    "individual_historical_members_size_sha256_matched": true,
+    "whole_historical_archive_recovered": false,
+    "installed_native_class_equivalence_claimed": false,
+    "scope": "Complete saved native source bytes individually matched historical member pins. This source inspection does not freshly establish installed JVM bytecode."
+  },
+  "observed_counts": {
+    "roadside": {
+      "entity_manager_load_status": {
+        "FRESH": 19
+      },
+      "entity_manager_visibility": {
+        "HIDDEN": 19
+      },
+      "entities_loaded": {
+        "false": 19
+      },
+      "position_entity_ticking": {
+        "false": 19
+      },
+      "entity_storage_empty_chunk_cache": {
+        "true": 19
+      },
+      "full_future": {
+        "completed_success": 19
+      },
+      "ticking_future": {
+        "completed_success": 18,
+        "pending": 1
+      },
+      "entity_ticking_future": {
+        "pending": 19
+      }
+    },
+    "residence": {
+      "entity_manager_load_status": {
+        "FRESH": 10,
+        "LOADED": 6
+      },
+      "entity_manager_visibility": {
+        "HIDDEN": 10,
+        "TRACKED": 4,
+        "TICKING": 2
+      },
+      "entities_loaded": {
+        "false": 10,
+        "true": 6
+      },
+      "position_entity_ticking": {
+        "false": 14,
+        "true": 2
+      },
+      "entity_storage_empty_chunk_cache": {
+        "false": 10,
+        "true": 6
+      },
+      "full_future": {
+        "completed_success": 16
+      },
+      "ticking_future": {
+        "completed_success": 13,
+        "pending": 3
+      },
+      "entity_ticking_future": {
+        "pending": 14,
+        "completed_success": 2
+      }
+    }
+  },
+  "limits": [
+    "All original JSON snapshots are preserved whole; selected source ranges are exact indexed literals from complete saved bodies.",
+    "XML counts are a static scan of complete generated testcase tags, not a new native or acceptance execution.",
+    "Snapshot rows are later, non-atomic reads; no original first-false chunk or per-chunk admission-time record exists.",
+    "Native original Actions log remains permanently unavailable/spent; no original or retained-copy request was made by this analysis.",
+    "No additional code, timing, ticket, room, actor, cleanup or acceptance change is authorized by these records."
+  ]
+}

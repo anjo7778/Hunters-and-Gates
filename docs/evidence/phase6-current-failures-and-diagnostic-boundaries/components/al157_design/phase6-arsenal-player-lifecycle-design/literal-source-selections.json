@@ -1,0 +1,356 @@
+{
+  "schema": 1,
+  "kind": "arsenal_exact_body_death_removal_design_source_selections",
+  "original_snapshot": {
+    "size_bytes": 3755,
+    "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+    "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+  },
+  "root_boundary": {
+    "size_bytes": 5332,
+    "sha256": "19fdeef7f5746453af0e56c5c6955126c22823a2af6c98f6a3e70f24a97b475a",
+    "git_blob": "6cb963a985ddc5b9c6fac0d072dd49537cb68183"
+  },
+  "source_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "actual_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "version_binding": {
+    "size_bytes": 9862,
+    "sha256": "7da40ec578abcc71899f327d2c7b8e00c8690841203f5d11790830434d245436",
+    "git_blob": "81e333581dc92e0e7aa8841d230f933e4d12f8f8"
+  },
+  "upstream_commit": "3cae64530de368936d4c07497d3f0a25e2f9ffec",
+  "source_provenance": {
+    "entity_player": "Whole contemporary regenerated NeoForge 21.1.259 source members in map73639; no individual historical or installed bytecode equivalence claim.",
+    "game_test": "Individually historical size/SHA-matched GameTestHelper and GameTestInfo in map49d5, still no newly inspected installed-class byte equivalence.",
+    "neoForge_hooks": "Official version-specific changelog to merged PR3627 to immutable NeoForged/NeoForge commit3cae645. Four complete immutable primary files fetched and saved/read back. No floating branch or guessed tag was used.",
+    "serverplayer_limit": "Only the exact official patch context for ServerPlayer.die is held. Its complete installed method body/return count is not recovered. A whole-method original-once wrapper would not assume a single return site."
+  },
+  "selections": [
+    {
+      "key": "fixture",
+      "source": {
+        "size_bytes": 7780,
+        "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+        "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5"
+      },
+      "url": null,
+      "start_line": 22,
+      "end_line": 85,
+      "start_utf16": 980,
+      "start_utf8_byte": 980,
+      "purpose": "Original trial lifecycle, tick/doTick pair, cast and short-circuit guard, outcome/quiet clocks and close.",
+      "selection_identity": {
+        "size_bytes": 6792,
+        "sha256": "6e111f967d80837fed6d77a71da00f7fc78c6b3d2244652f60473ec0286d11a0",
+        "git_blob": "58c9d1fa1b1db180d2f30824bcd9f084f4334bf3"
+      },
+      "text": "    @GameTest(template=\"formation_arena\",batch=\"arsenal_mastery_playthrough\",setupTicks=4,timeoutTicks=25000)\n    public static void earnedWeaponRolesLeadToPaidReturningAutonomyWithoutRankOrSystemGrants(GameTestHelper helper){\n        var trial=new Trial(helper);try{trial.start();}catch(RuntimeException|Error failure){trial.close();throw failure;}\n    }\n    private static final class Trial {\n        final GameTestHelper h;FamilyTestFixture fixture;Husk witness;PowerArmamentEntity dominion;\n        int outcomes;boolean closed,system;double level,manaAfterTranscendence;String rank;\n        net.minecraft.world.phys.Vec3 origin;\n        Trial(GameTestHelper h){this.h=h;}\n        void later(int delay,Runnable action){h.runAfterDelay(delay,()->{if(closed)return;try{action.run();}catch(RuntimeException|Error failure){close();throw failure;}});}\n        FamilyProgress progress(){return PowerProgression.get(fixture.player).orElseThrow().families().get(\"spirit_arsenal\");}\n        void start(){\n            fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId(\"spirit_arsenal\").orElseThrow());\n            h.assertTrue(progress().equals(FamilyProgress.BEGINNER),\"Arsenal begins without seeded stages, challenge witnesses or legacy grants\");\n            fixture.state().Intelligence=100;net.solocraft.util.CooldownManager.set(fixture.player,\"mana_refresh\",1000000);\n            origin=fixture.player.position();\n            h.onEachTick(()->{if(!closed){fixture.player.tick();fixture.player.doTick();}});\n            level=fixture.state().Level;rank=NativeHunterAccess.rank(fixture.player);system=fixture.state().Player;next();\n        }\n        void reserve(){fixture.state().MP=HunterMana.maximum(fixture.player);}\n        void opponent(){witness=EntityType.HUSK.create(h.getLevel());witness.setNoAi(true);witness.setNoGravity(true);witness.setPos(fixture.player.position().add(0,0,3));witness.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);witness.setHealth(1000);h.assertTrue(h.getLevel().addFreshEntity(witness),\"A fresh eligible combat witness enters the loaded arena\");}\n        void cast(String id){\n            var skill=PowerAbilities.byId(id);double before=HunterMana.current(fixture.player);\n            h.assertTrue(!AbilityCooldowns.isOnCooldown(fixture.player,\"huntersgates\",id)&&NativeHunterAccess.hasLearned(fixture.player,skill.name()),\"Native learning and elapsed cooldown admit the earned weapon technique: \"+id);\n            boolean nativeCastReturned=HunterAbilityRegistry.cast(fixture.player,skill.name());\n            boolean nativeCooldown=AbilityCooldowns.isOnCooldown(fixture.player,\"huntersgates\",id);\n            double checkedMana=Double.NaN,checkedCost=Double.NaN;\n            boolean paid=nativeCooldown&&(checkedMana=HunterMana.current(fixture.player))==before-(checkedCost=HunterMana.cost(fixture.player,skill.cost()));\n            String originalMessage=\"Each survival weapon technique pays its single native initial cost: \"+id+\" outcome=\"+outcomes+\" mana=\"+before+\" -> \"+HunterMana.current(fixture.player)+\" cost=\"+HunterMana.cost(fixture.player,skill.cost())+\" position=\"+fixture.player.position()+\" mastery=\"+progress().earned()+\" constructs=\"+PowerCombat.activeConstructs(fixture.player);\n            try {if(!paid)ArsenalCastFailureObservation.failed(h,fixture.player,witness,id,outcomes,before,nativeCastReturned,nativeCooldown,checkedMana,checkedCost,originalMessage);}\n            finally {h.assertTrue(paid,originalMessage);}\n        }\n        void arrow(){var arrow=new Arrow(EntityType.ARROW,h.getLevel());arrow.setOwner(witness);arrow.setNoGravity(true);arrow.setPos(fixture.player.getEyePosition().add(0,0,2));arrow.setDeltaMovement(0,0,-.7);h.getLevel().addFreshEntity(arrow);}\n        void next(){\n            // Native fixture recovery only between quiet encounters; no refill\n            // or deadline reset inside a combination or autonomous observation.\n            // Reset only the independent encounter fixture, after the former\n            // source was cleaned up and the real quiet world ticks elapsed.\n            fixture.player.setPos(origin);fixture.player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);fixture.player.setYRot(0);fixture.player.setXRot(0);\n            reserve();opponent();\n            if(outcomes<3){cast(\"arsenal_guard\");later(8,()->{fixture.player.invulnerableTime=0;fixture.player.hurt(fixture.player.damageSources().mobAttack(witness),2);});}\n            else if(outcomes<7)cast(\"spirit_arsenal\");\n            else if(outcomes<13)cast(\"arsenal_pinning_lances\");\n            else if(outcomes<21){cast(\"arsenal_pinning_lances\");later(32,()->cast(\"arsenal_parrying_constellation\"));later(56,this::arrow);}\n            else cast(\"arsenal_thousandfold_phalanx\");\n            later(110,this::verifyOutcome);\n        }\n        void verifyOutcome(){\n            outcomes++;int stage=outcomes>=33?5:outcomes>=21?4:outcomes>=13?3:outcomes>=7?2:outcomes>=3?1:0;\n            h.assertTrue(progress().earned().ordinal()==stage&&progress().completed().size()==stage,\"Actual useful weapon outcome \"+outcomes+\" earns the consecutive stage: \"+progress());\n            PowerProfiles.ensureAwakening(fixture.player);PowerCombat.clear(fixture.player);witness.discard();witness=null;\n            if(outcomes==33)later(30,this::transcend);else later(590,this::next);\n        }\n        void transcend(){\n            reserve();opponent();cast(\"arsenal_infinite_blade_dominion\");manaAfterTranscendence=HunterMana.current(fixture.player);\n            dominion=h.getLevel().getEntitiesOfClass(PowerArmamentEntity.class,fixture.player.getBoundingBox().inflate(24),c->c.ownedBy(fixture.player)).getFirst();\n            later(30,this::arrow);later(125,()->{\n                h.assertTrue(dominion.volleys()>=2&&dominion.hits()>=2&&dominion.interceptions()>0&&HunterMana.current(fixture.player)<manaAfterTranscendence,\"Earned Dominion returns survivors into later useful volleys, protects against a real threat and pays native upkeep\");\n                h.assertTrue(fixture.state().Level==level&&NativeHunterAccess.rank(fixture.player).equals(rank)&&fixture.state().Player==system,\"Arsenal mastery changes no native Hunter level, rank or System ownership\");\n                var portfolio=PowerProgression.get(fixture.player).orElseThrow();h.assertTrue(PowerPortfolioNbt.read(PowerPortfolioNbt.write(portfolio)).equals(portfolio)&&progress().completed().size()==5,\"All five stable milestones survive native portfolio encoding\");\n                close();h.succeed();\n            });\n        }\n        void close(){if(closed)return;closed=true;if(witness!=null)witness.discard();if(fixture!=null){PowerCombat.clear(fixture.player);fixture.close();}}\n"
+    },
+    {
+      "key": "failure_observer",
+      "source": {
+        "size_bytes": 9771,
+        "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15",
+        "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+      },
+      "url": null,
+      "start_line": 25,
+      "end_line": 56,
+      "start_utf16": 920,
+      "start_utf8_byte": 920,
+      "purpose": "Existing post-guard snapshot point and original operands.",
+      "selection_identity": {
+        "size_bytes": 2440,
+        "sha256": "25e81d72ecba6cf21af5feb56e02c381fd5cf8ca1c6c4a5c53d02104dd2cba93",
+        "git_blob": "99471137c0f430855f0c451e6d49b2d34cc2184b"
+      },
+      "text": "    private static final int MAX_BYTES=32*1024, MAX_SHARED=512, MAX_EXAMPLES=16;\n    private ArsenalCastFailureObservation() {}\n\n    static void failed(GameTestHelper h, ServerPlayer actor, LivingEntity witness, String ability,\n            int outcomes, double before, boolean nativeCastReturned, boolean cooldown,\n            double checkedMana, double checkedCost, String originalMessage) {\n        try {\n            var row=new LinkedHashMap<String,Object>();\n            row.put(\"schema\",1);row.put(\"kind\",\"arsenal_native_cast_failure_v1\");\n            row.put(\"source_commit\",text(System.getenv(\"GITHUB_SHA\")));\n            row.put(\"frozen_guard_pass\",false);row.put(\"original_assertion\",originalMessage);\n            row.put(\"scope\",\"Actual original cast return and short-circuit guard operands; remaining fields are passive post-guard state after original message evaluation, not replayed admission or a refusal trace\");\n            row.put(\"original_test_timeout_ticks\",25000);\n            row.put(\"original_outcome_delay_ticks\",110);row.put(\"original_quiet_delay_ticks\",590);\n            row.put(\"game_test_tick\",h.getTick());row.put(\"game_time\",h.getLevel().getGameTime());\n            row.put(\"server_tick\",h.getLevel().getServer().getTickCount());\n            row.put(\"ability\",ability);row.put(\"completed_outcome_callbacks\",outcomes);\n            row.put(\"precast_learning_and_expired_cooldown_guard_passed\",true);\n            row.put(\"native_cast_returned\",nativeCastReturned);row.put(\"original_postcast_cooldown\",cooldown);\n            row.put(\"original_payment_operands_evaluated\",cooldown);\n            row.put(\"mana_before_cast\",number(before));\n            row.put(\"original_checked_mana\",cooldown?number(checkedMana):null);\n            row.put(\"original_checked_cost\",cooldown?number(checkedCost):null);\n            row.put(\"actor\",entity(actor));row.put(\"witness\",entity(witness));\n            row.put(\"existing_combat_state\",read(()->combatState(actor)));\n            row.put(\"shared_constructs\",read(()->shared(actor)));\n            row.put(\"inventory_scope\",\"Existing tracked sets only; no native world query, no validity/lease/capacity reevaluation; counts may include removed entries except where the original assertion message already pruned them\");\n            emit(row);\n        } catch (Exception failure) {\n            System.out.println(\"HG_ARSENAL_CAST_FAILURE_UNAVAILABLE \"+text(failure));\n        }\n    }\n"
+    },
+    {
+      "key": "formation",
+      "source": {
+        "size_bytes": 16443,
+        "sha256": "8069053dd2bb57579dc5f680057c30a9a05e1af7a88f1b50c797f8b5617a8379",
+        "git_blob": "6809fb05ce96a81bfd60a1447e8fea18f91f1e68"
+      },
+      "url": null,
+      "start_line": 175,
+      "end_line": 181,
+      "start_utf16": 14410,
+      "start_utf8_byte": 14410,
+      "purpose": "Original fixture setup and 61 setup tick calls before the Arsenal trial receives the body.",
+      "selection_identity": {
+        "size_bytes": 670,
+        "sha256": "2e21800774a21f361b8c167155e3bb3cbfae2f5bd5110bf18f9158000745af19",
+        "git_blob": "c13db3c04871b91193548e838fc4dec3c1b408eb"
+      },
+      "text": "    static TestHunters prepare(GameTestHelper h,PowerMastery mastery){\n        var fixture=TestHunters.awakened(h);var player=fixture.player;\n        var pos=h.absolutePos(new BlockPos(8,2,8));player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);player.setYRot(0);player.setXRot(0);player.setNoGravity(true);h.getLevel().addNewPlayer(player);\n        for(int i=0;i<61;i++)player.tick();\n        fixture.state().Intelligence=100;PowerProfiles.assignForTest(player,PowerFamily.SANS);grant(player,mastery);PowerProfiles.ensureAwakening(player);\n        fixture.state().MP=HunterMana.maximum(player);AbilityCooldowns.clear(player,\"huntersgates\",WALL);return fixture;\n    }\n"
+    },
+    {
+      "key": "test_hunters",
+      "source": {
+        "size_bytes": 8786,
+        "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+        "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6"
+      },
+      "url": null,
+      "start_line": 160,
+      "end_line": 169,
+      "start_utf16": 8384,
+      "start_utf8_byte": 8384,
+      "purpose": "Original cleanup discards the held player; observation must close before this cleanup.",
+      "selection_identity": {
+        "size_bytes": 402,
+        "sha256": "0733317988739c5d6e9ffab56238d7d150cacceb46871c7f750fe7be8228d83c",
+        "git_blob": "f6c8b46fce0b78105fee526e7d2cf1c20ab8b181"
+      },
+      "text": "    public void close() {\n        if(!closed&&nativeKeepAliveReplies>0)\n            LogUtils.getLogger().info(\"HG_TEST_NATIVE_KEEPALIVE_REPLIES handled={} source=actual_successful_outbound_packets\",nativeKeepAliveReplies);\n        closed=true;\n        if(observing){player.server.getPlayerList().remove(player);observing=false;}\n        player.discard();\n        channel.finishAndReleaseAll();\n    }\n}\n"
+    },
+    {
+      "key": "entity",
+      "source": {
+        "size_bytes": 139369,
+        "sha256": "ca0586cb259e95dbd29524bf2db0ed7eaccfa5ca3a3c21492f5072c6ceef44bb",
+        "git_blob": "3680e17fdbe119e06740cfb16dd2d36ec62fae11"
+      },
+      "url": null,
+      "start_line": 330,
+      "end_line": 360,
+      "start_utf16": 15085,
+      "start_utf8_byte": 15085,
+      "purpose": "Native kill/discard/remove forwarding.",
+      "selection_identity": {
+        "size_bytes": 767,
+        "sha256": "d0447e26fba774c67ccd6a881498ffe2187f1b90dda4d3ca75feb614f24cef19",
+        "git_blob": "50fa3f0905402e33400558d89804cb4be05270ee"
+      },
+      "text": "        return this.tags.remove(p_20138_);\n    }\n\n    public void kill() {\n        this.remove(Entity.RemovalReason.KILLED);\n        this.gameEvent(GameEvent.ENTITY_DIE);\n    }\n\n    public final void discard() {\n        this.remove(Entity.RemovalReason.DISCARDED);\n    }\n\n    protected abstract void defineSynchedData(SynchedEntityData.Builder p_326003_);\n\n    public SynchedEntityData getEntityData() {\n        return this.entityData;\n    }\n\n    @Override\n    public boolean equals(Object p_20245_) {\n        return p_20245_ instanceof Entity ? ((Entity)p_20245_).id == this.id : false;\n    }\n\n    @Override\n    public int hashCode() {\n        return this.id;\n    }\n\n    public void remove(Entity.RemovalReason p_146834_) {\n        this.setRemoved(p_146834_);\n    }\n"
+    },
+    {
+      "key": "entity",
+      "source": {
+        "size_bytes": 139369,
+        "sha256": "ca0586cb259e95dbd29524bf2db0ed7eaccfa5ca3a3c21492f5072c6ceef44bb",
+        "git_blob": "3680e17fdbe119e06740cfb16dd2d36ec62fae11"
+      },
+      "url": null,
+      "start_line": 3463,
+      "end_line": 3490,
+      "start_utf16": 129902,
+      "start_utf8_byte": 129902,
+      "purpose": "Final native setRemoved implementation, first reason assignment and callback order.",
+      "selection_identity": {
+        "size_bytes": 673,
+        "sha256": "2910778b636618a2aedb64f1ddcdc6f8a8931b09f56779d99800e0beaf873c9a",
+        "git_blob": "958967432669cad21f60bbeda0e49596f8eca6f0"
+      },
+      "text": "    public final boolean isRemoved() {\n        return this.removalReason != null;\n    }\n\n    @Nullable\n    public Entity.RemovalReason getRemovalReason() {\n        return this.removalReason;\n    }\n\n    @Override\n    public final void setRemoved(Entity.RemovalReason p_146876_) {\n        if (this.removalReason == null) {\n            this.removalReason = p_146876_;\n        }\n\n        if (this.removalReason.shouldDestroy()) {\n            this.stopRiding();\n        }\n\n        this.getPassengers().forEach(Entity::stopRiding);\n        this.levelCallback.onRemove(p_146876_);\n    }\n\n    protected void unsetRemoved() {\n        this.removalReason = null;\n    }\n\n    @Override\n"
+    },
+    {
+      "key": "player",
+      "source": {
+        "size_bytes": 93155,
+        "sha256": "750fc78b308139047c444bf6ac766d4afa5285154b2d69c9da20bdda046515c8",
+        "git_blob": "66784f0ea221ced935bbd994fd47a303a1b06912"
+      },
+      "url": null,
+      "start_line": 648,
+      "end_line": 673,
+      "start_utf16": 26086,
+      "start_utf8_byte": 26086,
+      "purpose": "Recovered Player die hook; not substituted for the ServerPlayer override body.",
+      "selection_identity": {
+        "size_bytes": 1106,
+        "sha256": "f11670a1dafea977be5b55d99dbcc913275e202fa26838b5c813f27153f769b2",
+        "git_blob": "0343910df7f2de82d267f7d5e761e28459222a18"
+      },
+      "text": "    public void die(DamageSource p_36152_) {\n        if (net.neoforged.neoforge.common.CommonHooks.onLivingDeath(this, p_36152_)) return;\n        super.die(p_36152_);\n        this.reapplyPosition();\n        if (!this.isSpectator() && this.level() instanceof ServerLevel serverlevel) {\n            this.dropAllDeathLoot(serverlevel, p_36152_);\n        }\n\n        if (p_36152_ != null) {\n            this.setDeltaMovement(\n                (double)(-Mth.cos((this.getHurtDir() + this.getYRot()) * (float) (Math.PI / 180.0)) * 0.1F),\n                0.1F,\n                (double)(-Mth.sin((this.getHurtDir() + this.getYRot()) * (float) (Math.PI / 180.0)) * 0.1F)\n            );\n        } else {\n            this.setDeltaMovement(0.0, 0.1, 0.0);\n        }\n\n        this.awardStat(Stats.DEATHS);\n        this.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_DEATH));\n        this.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));\n        this.clearFire();\n        this.setSharedFlagOnFire(false);\n        this.setLastDeathLocation(Optional.of(GlobalPos.of(this.level().dimension(), this.blockPosition())));\n    }\n\n"
+    },
+    {
+      "key": "common_hooks",
+      "source": {
+        "size_bytes": 80544,
+        "sha256": "6239d5436eed6a6f8631a3029a6a4e8408bb7ee28295ea2d9bb3df814bfb88d2",
+        "git_blob": "16fc3d92044fe5b759a3bdfd161dc055b7323739"
+      },
+      "url": "https://raw.githubusercontent.com/NeoForged/NeoForge/3cae64530de368936d4c07497d3f0a25e2f9ffec/src/main/java/net/neoforged/neoforge/common/CommonHooks.java",
+      "start_line": 361,
+      "end_line": 363,
+      "start_utf16": 19018,
+      "start_utf8_byte": 19018,
+      "purpose": "Exact synchronous LivingDeathEvent dispatch and returned cancellation boolean.",
+      "selection_identity": {
+        "size_bytes": 170,
+        "sha256": "7cf035e98f0f6bf7b49c716fa9f6cfe793edd28a1bf7d6a83e37a88e70549358",
+        "git_blob": "2be691702caec3aeb44da6bcc6bab315bbdc89c8"
+      },
+      "text": "\n    public static boolean onLivingDeath(LivingEntity entity, DamageSource src) {\n        return NeoForge.EVENT_BUS.post(new LivingDeathEvent(entity, src)).isCanceled();\n"
+    },
+    {
+      "key": "living_death_event",
+      "source": {
+        "size_bytes": 1516,
+        "sha256": "9a54e3c7f7fa1b4dc49d9df7aef6f10ce8296c75719b74e32d5482ed3b7f75e0",
+        "git_blob": "e9a29ac54f02e90327249744a46d5d7311d96bdb"
+      },
+      "url": "https://raw.githubusercontent.com/NeoForged/NeoForge/3cae64530de368936d4c07497d3f0a25e2f9ffec/src/main/java/net/neoforged/neoforge/event/entity/living/LivingDeathEvent.java",
+      "start_line": 14,
+      "end_line": 42,
+      "start_utf16": 456,
+      "start_utf8_byte": 456,
+      "purpose": "Cancelable death event API and source accessor.",
+      "selection_identity": {
+        "size_bytes": 1029,
+        "sha256": "83352af41da9be81b687d6048c8f850ab571c3b6018d43a06a9dea5fc74aa131",
+        "git_blob": "761140ea5b8a4c8a358ee1a456f2c60a192e0026"
+      },
+      "text": "import net.neoforged.neoforge.common.NeoForge;\n\n/**\n * LivingDeathEvent is fired when an Entity dies. <br>\n * This event is fired whenever an Entity dies in\n * {@link LivingEntity#die(DamageSource)},\n * {@link Player#die(DamageSource)}, and\n * {@link ServerPlayer#die(DamageSource)}. <br>\n * <br>\n * This event is fired via the {@link CommonHooks#onLivingDeath(LivingEntity, DamageSource)}.<br>\n * <br>\n * {@link #source} contains the DamageSource that caused the entity to die. <br>\n * <br>\n * This event is {@link ICancellableEvent}.<br>\n * If this event is canceled, the Entity does not die.<br>\n * <br>\n * This event does not have a result. {@link HasResult}<br>\n * <br>\n * This event is fired on the {@link NeoForge#EVENT_BUS}.\n **/\npublic class LivingDeathEvent extends LivingEvent implements ICancellableEvent {\n    private final DamageSource source;\n\n    public LivingDeathEvent(LivingEntity entity, DamageSource source) {\n        super(entity);\n        this.source = source;\n    }\n\n    public DamageSource getSource() {\n"
+    },
+    {
+      "key": "serverplayer_patch",
+      "source": {
+        "size_bytes": 16318,
+        "sha256": "4d35d50b12daac0b3d75a1b6e5740cc59abba97493d8a5afd08b87a6f59d9aa1",
+        "git_blob": "dcf6f24226c815393bdd08360550beedb91472a8"
+      },
+      "url": "https://raw.githubusercontent.com/NeoForged/NeoForge/3cae64530de368936d4c07497d3f0a25e2f9ffec/patches/net/minecraft/server/level/ServerPlayer.java.patch",
+      "start_line": 26,
+      "end_line": 34,
+      "start_utf16": 1232,
+      "start_utf8_byte": 1232,
+      "purpose": "Release-linked ServerPlayer.die signature and actual CommonHooks call before original continuation.",
+      "selection_identity": {
+        "size_bytes": 433,
+        "sha256": "0dea97429db1c5655e3dbf26218c0d8870a9e1daafb74593c3c7bf8df0d7eb79",
+        "git_blob": "32274dc230816aab642b1abe29e61a886e451a0e"
+      },
+      "text": "@@ -657,6 +_,7 @@\n     @Override\n     public void die(DamageSource p_9035_) {\n         this.gameEvent(GameEvent.ENTITY_DIE);\n+        if (net.neoforged.neoforge.common.CommonHooks.onLivingDeath(this, p_9035_)) return;\n         boolean flag = this.level().getGameRules().getBoolean(GameRules.RULE_SHOWDEATHMESSAGES);\n         if (flag) {\n             Component component = this.getCombatTracker().getDeathMessage();\n@@ -826,7 +_,7 @@\n"
+    },
+    {
+      "key": "livingentity_patch",
+      "source": {
+        "size_bytes": 39783,
+        "sha256": "3b2bd4404291a91e33ea656f85a91084bb0ce6f288d78a8310fe11c299e2e141",
+        "git_blob": "56a087a75b0478dccd5a60371c01b55791da3678"
+      },
+      "url": "https://raw.githubusercontent.com/NeoForged/NeoForge/3cae64530de368936d4c07497d3f0a25e2f9ffec/patches/net/minecraft/world/entity/LivingEntity.java.patch",
+      "start_line": 272,
+      "end_line": 280,
+      "start_utf16": 13916,
+      "start_utf8_byte": 13916,
+      "purpose": "Release-linked base die event guard; not a full installed class body.",
+      "selection_identity": {
+        "size_bytes": 349,
+        "sha256": "00d899e15977fcdc50a7bf75254fda2fd5d98f2cca82eb25bae63d2e02b2e2aa",
+        "git_blob": "d5066eb4f8a959fec21fe16aa0628a1014fd044c"
+      },
+      "text": "@@ -1326,6 +_,7 @@\n     }\n \n     public void die(DamageSource p_21014_) {\n+        if (net.neoforged.neoforge.common.CommonHooks.onLivingDeath(this, p_21014_)) return;\n         if (!this.isRemoved() && !this.dead) {\n             Entity entity = p_21014_.getEntity();\n             LivingEntity livingentity = this.getKillCredit();\n@@ -1361,7 +_,7 @@\n"
+    },
+    {
+      "key": "game_test_helper",
+      "source": {
+        "size_bytes": 43982,
+        "sha256": "b6f853221e379c1413ab80c74b6ca90a063061fbc8c4a771b885939adb57005b",
+        "git_blob": "b03547f337ad9f1e035de784ef995870a923a0a6"
+      },
+      "url": null,
+      "start_line": 63,
+      "end_line": 74,
+      "start_utf16": 2826,
+      "start_utf8_byte": 2826,
+      "purpose": "Public exact held GameTestInfo binding.",
+      "selection_identity": {
+        "size_bytes": 286,
+        "sha256": "2f5c39d89cfc662b083217a93809612b297ac1a74cb9a01d7783f2ed920f5e7e",
+        "git_blob": "1bd5894c209c482a5df0e69ac8eb9c409b25d42f"
+      },
+      "text": "\npublic class GameTestHelper {\n    public final GameTestInfo testInfo;\n    private boolean finalCheckAdded;\n\n    public GameTestHelper(GameTestInfo p_127597_) {\n        this.testInfo = p_127597_;\n    }\n\n    public ServerLevel getLevel() {\n        return this.testInfo.getLevel();\n    }\n"
+    },
+    {
+      "key": "game_test_helper",
+      "source": {
+        "size_bytes": 43982,
+        "sha256": "b6f853221e379c1413ab80c74b6ca90a063061fbc8c4a771b885939adb57005b",
+        "git_blob": "b03547f337ad9f1e035de784ef995870a923a0a6"
+      },
+      "url": null,
+      "start_line": 930,
+      "end_line": 933,
+      "start_utf16": 42680,
+      "start_utf8_byte": 42680,
+      "purpose": "Original onEachTick schedules only the existing native callbacks within the same timeout.",
+      "selection_identity": {
+        "size_bytes": 238,
+        "sha256": "ed873b479416e3c40af5b22cae516559ba72e8515ee6df4f822c8413cd3a9d3e",
+        "git_blob": "036c9239b95d17c96d545dd8c6158ef24a57b234"
+      },
+      "text": "    public void onEachTick(Runnable p_177424_) {\n        LongStream.range(this.testInfo.getTick(), (long)this.testInfo.getTimeoutTicks())\n            .forEach(p_177283_ -> this.testInfo.setRunAtTickTime(p_177283_, p_177424_::run));\n    }\n"
+    },
+    {
+      "key": "game_test_info",
+      "source": {
+        "size_bytes": 12018,
+        "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57",
+        "git_blob": "53fd80e72a8f371c56a5a0aeaec2a33f4fa02a32"
+      },
+      "url": null,
+      "start_line": 225,
+      "end_line": 248,
+      "start_utf16": 8112,
+      "start_utf8_byte": 8112,
+      "purpose": "Finish/succeed/fail lifecycle allows a no-schedule cleanup fallback for exact test identity.",
+      "selection_identity": {
+        "size_bytes": 691,
+        "sha256": "336b237a2e91d236d2b9a473d06b03e644cbf44140a744b192fa3a57a5fcba90",
+        "git_blob": "d27912d099cbda57cd93579d29e570d1c7ba8ec4"
+      },
+      "text": "\n    private void finish() {\n        if (!this.done) {\n            this.done = true;\n            if (this.timer.isRunning()) {\n                this.timer.stop();\n            }\n        }\n    }\n\n    public void succeed() {\n        if (this.error == null) {\n            this.finish();\n            AABB aabb = this.getStructureBounds();\n            List<Entity> list = this.getLevel().getEntitiesOfClass(Entity.class, aabb.inflate(1.0), p_305655_ -> !(p_305655_ instanceof Player));\n            list.forEach(p_305656_ -> p_305656_.remove(Entity.RemovalReason.DISCARDED));\n        }\n    }\n\n    public void fail(Throwable p_127623_) {\n        this.error = p_127623_;\n        this.finish();\n    }\n\n"
+    },
+    {
+      "key": "known_drop_helper",
+      "source": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "url": null,
+      "start_line": 381,
+      "end_line": 418,
+      "start_utf16": 23398,
+      "start_utf8_byte": 23398,
+      "purpose": "Existing exact-body test-only event registration/cleanup pattern, supporting alternative event boundary.",
+      "selection_identity": {
+        "size_bytes": 2382,
+        "sha256": "84091ab935e1e28081baedd95626f04214dcce701abcc21403aae6b686188ae5",
+        "git_blob": "2d32cf5b43f6a0b2a5089632cfcefb0ce2227bb2"
+      },
+      "text": "    private static void armDropObservation(Watch watch){\n        DropObservation state=null;\n        try{\n            if(!Boolean.getBoolean(\"huntersgates.npcCoreDamageObservation\"))return;\n            state=new DropObservation();watch.dropObservation=state;\n            state.level=watch.drop.level();\n            var context=new LinkedHashMap<String,Object>();\n            context.put(\"body_uuid\",watch.body.getUUID().toString());\n            context.put(\"drop_uuid\",watch.drop.getUUID().toString());context.put(\"drop_id\",watch.drop.getId());\n            context.put(\"expected_player_known\",watch.originalPlayer!=null);\n            if(watch.originalPlayer!=null){\n                context.put(\"expected_player_uuid\",watch.originalPlayer.getUUID().toString());\n                context.put(\"expected_player_id\",watch.originalPlayer.getId());\n            }\n            state.context=Map.copyOf(context);\n            // A previous failed unregister may leave only static, noncapturing listeners.\n            if(dropCleanupPending&&!unregisterDropListeners(state))return;\n            state.cleanupComplete=false;dropCleanupPending=true;\n            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,ItemEntityPickupEvent.Pre.class,DROP_PRE);\n            state.registrations++;\n            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,ItemEntityPickupEvent.Post.class,DROP_POST);\n            state.registrations++;\n            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityLeaveLevelEvent.class,DROP_LEAVE);\n            state.registrations++;\n            state.registrationComplete=true;state.active=true;\n        }catch(Throwable unavailable){\n            if(state!=null){\n                try{state.registrationErrors++;state.active=false;unregisterDropListeners(state);}\n                catch(Throwable ignored){}\n            }\n            try{LogUtils.getLogger().warn(\"HG_NPC_CORE_DROP_UNAVAILABLE registration_failed\");}catch(Throwable ignored){}\n        }\n    }\n    private static boolean unregisterDropListeners(DropObservation state){\n        synchronized(state){state.active=false;}boolean complete=true;\n        for(var listener:List.of(DROP_PRE,DROP_POST,DROP_LEAVE)){\n            try{state.unregisterAttempts++;NeoForge.EVENT_BUS.unregister(listener);}\n            catch(Throwable unavailable){state.unregisterErrors++;complete=false;}\n"
+    },
+    {
+      "key": "known_damage_helper",
+      "source": {
+        "size_bytes": 17252,
+        "sha256": "6a59da2c6ba2cb984e7cab2fd53ceab0f0fcd3569646a30830f524f1345cfab7",
+        "git_blob": "b0844d2888d8368dca805f6834d5566b3deb6648"
+      },
+      "url": null,
+      "start_line": 184,
+      "end_line": 203,
+      "start_utf16": 9612,
+      "start_utf8_byte": 9612,
+      "purpose": "Existing exact damage source scalar and direct-reference reporting convention.",
+      "selection_identity": {
+        "size_bytes": 1459,
+        "sha256": "553da2d2e6db374ef33d7eb57fa88db2217831549e6d8a9b7543f4f42d424c89",
+        "git_blob": "31007528f5896264fd628372ae96534506054c76"
+      },
+      "text": "    public static void damagePost(LivingDamageEvent.Post event){\n        try{\n            var state=scope();if(state==null||event.getSource().getEntity()!=state.watch.body)return;\n            if(++state.postEvents>MAX_CALLS){state.postOmissions++;return;}\n            float damage=event.getNewDamage();\n            if(Float.isFinite(damage)){state.capturedPostDamage+=damage;if(damage>0)state.positivePosts++;}\n            var call=HURT.get();\n            if(matches(call,event.getEntity(),event.getSource())){\n                call.post++;if(Float.isFinite(damage))call.damage+=damage;\n                call.facts.put(\"last_original_Post_new_damage\",number(damage));\n            }else{\n                state.unmatchedPosts++;\n                var row=new LinkedHashMap<String,Object>();row.put(\"event\",state.postEvents);\n                row.put(\"body_tick\",state.watch.body.tickCount);row.put(\"receiver\",entity(event.getEntity()));\n                row.put(\"source_type\",bounded(event.getSource().getMsgId()));row.put(\"new_damage\",number(damage));\n                row.put(\"responsible_same_original_body\",true);\n                row.put(\"direct_same_original_body\",event.getSource().getDirectEntity()==state.watch.body);\n                row.put(\"same_as_last_original_target\",event.getEntity()==state.lastTarget);\n                if(state.firstUnmatchedPost==null)state.firstUnmatchedPost=Map.copyOf(row);\n                state.lastUnmatchedPost=Map.copyOf(row);\n"
+    }
+  ],
+  "actions": {
+    "source_changes": 0,
+    "original_requests": 0,
+    "native_runs": 0,
+    "ref_actions": 0
+  }
+}

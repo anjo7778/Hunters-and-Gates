@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "kind": "combined157af_current_client_ferry_log_only_outcome",
+  "recorded_at": "2026-12-05 09:23:28 UTC",
+  "owner": "/root/merge_client_acceptance",
+  "source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "event": "pull_request",
+    "attempt": 1
+  },
+  "allocation_registry": {
+    "size_bytes": 25045,
+    "sha256": "0e77936e2959c1678cc58dda228eaa77125e211c795d98571a9b739bde5b6b35",
+    "git_blob": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7"
+  },
+  "source_binding": {
+    "size_bytes": 130453,
+    "sha256": "f301fd793512b6dd31aa99d8b7ba5c79ef1d52f9575190667ec9ddbda1be0927",
+    "git_blob": "77158b1674e1a0a82a0f285717992994f5e3434c"
+  },
+  "terminal": {
+    "size_bytes": 31264,
+    "sha256": "d6fd4e35298410c53225848ebfb038e0e7a88c894162762596604f177f69e39c",
+    "git_blob": "8fc6b1be12dee79c07feb014761aa0e5c215f0b5"
+  },
+  "literal_source_selection": {
+    "size_bytes": 243131,
+    "sha256": "c4958632df2b9be1e55fc3b34fa590c00fb6a7f8bd0812500d705ee01ebd74a4",
+    "git_blob": "ba04bf2e4f33d1965073c4c0f0538402f2b5108d"
+  },
+  "checker": {
+    "size_bytes": 8263,
+    "sha256": "85dae30be259fd2de2f6cbffcd222b46fcdd74efc6705fb76fa12f9a94a2fc36",
+    "git_blob": "23318172edf1bbdef61e0234f088b120440800fc"
+  },
+  "proof": {
+    "size_bytes": 12706,
+    "sha256": "4a06817767534a018bc8a982b1f06bad513c5fcfdc9f7b3e561e7cdf32a28176",
+    "git_blob": "2c9ba6a8ab91b03c8324529d0ca45d6ac8059020"
+  },
+  "client": {
+    "run_id": 47501304718,
+    "job_id": 145615714938,
+    "conclusion": "success",
+    "original_log": {
+      "size_bytes": 2343046,
+      "sha256": "325fd79850ce2516ddd4dfa69af0b37992a8b7e9e7dfee3e16527a5180f27bb4",
+      "git_blob": "d897b2f628177d8c8eb74c1972672eda75d68aa6"
+    },
+    "custody": {
+      "size_bytes": 3008,
+      "sha256": "39dc5869e9083224e933a0668faf8698a9c7c9bb8430de667e83f970fdfaec49",
+      "git_blob": "daceda5f91e3ad9db507e3f3957070202a34a6da"
+    },
+    "native_completion": {
+      "checks": 5687,
+      "reported_screenshots": 653
+    },
+    "strict_client_output": {
+      "steps": 5687,
+      "abilities": 322,
+      "current_frame_evidence_reported": true
+    },
+    "actual_eye_saved_capture_stages": 15,
+    "eye_scope": "The current log records combat_only_on saved at line 9038, continuous before/start/end/after captures and the boundary checkpoint, plus saved_before/saved_rejoined. The current strict client verifier calls the unchanged complete Eye verifier, including every expected visible draw and minimum opacity across the original whole window, continuous first-frame/no-reset accumulation, same native cast/receipt and actual rejoin conditions. Its successful result is observed. Individual current report window values and PNG bytes have not been recovered here.",
+    "appearance_strict_pass": true,
+    "history_strict_pass": true,
+    "metadata_strict_step_numbers": [
+      11,
+      18,
+      19
+    ],
+    "expected_family_pr_only_assembly_step_7": "skipped by canonical workflow; native and all three strict verifiers succeeded",
+    "artifact_upload_only": {
+      "id": 15925512321,
+      "name": "huntersgates-rendered-client-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "bytes": 113423984,
+      "sha256": "c3cb397a56c305fd7b0dab3fe96a101936344972f8b91f34dcc1514a70ff01bc",
+      "source": "saved original upload messages; no original ZIP acquisition"
+    }
+  },
+  "ferry": {
+    "run_id": 47501304718,
+    "job_id": 145615714932,
+    "conclusion": "success",
+    "original_log": {
+      "size_bytes": 1260295,
+      "sha256": "91812a0c3ae76ea354d455d080b03d14556ee56d40d28c3459068cb9cb4e8302",
+      "git_blob": "9b156e1b3d3eee1ef1cc33da8d84668455f8d342"
+    },
+    "custody": {
+      "size_bytes": 3014,
+      "sha256": "2c1b890417855f7a03bdcc3db04275f40868a00785b264b5938195610f934ad1",
+      "git_blob": "9f38ecea5bbad8d1c624f56a56df2cfdf09dfcd8"
+    },
+    "native_completion": {
+      "checks": 179,
+      "reported_screenshots": 9
+    },
+    "strict_result": {
+      "ferry_journeys": 2,
+      "seed": 70,
+      "source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+    },
+    "required_pause": {
+      "requested_wall_millis": 24000,
+      "observed_wall_millis": 24000,
+      "server_tick": 7687,
+      "native_millis": 1796461661466,
+      "world_frames": 458,
+      "observations": 24
+    },
+    "actual_pause_ticket": "05f3aa44-d71b-49c5-9ec6-45d06c50eeea",
+    "actual_pause_vehicle": "8031602742886254205",
+    "both_itinerary_completion_checkpoints": true,
+    "same_world_reopen_and_original_customer_ticket_checkpoints": true,
+    "metadata_native_step_7": "success",
+    "metadata_strict_step_8": "success",
+    "fresh_opening_events": {
+      "logged": 16,
+      "per_direction": 8,
+      "whole_selected_rows_preserved": true,
+      "actual_standing_release_logged_each_direction": true,
+      "scope": "Only the bounded logged first-eight transitions per direction; this is not the whole retained report history or proof of unlogged operations."
+    },
+    "artifact_upload_only": {
+      "id": 15925546324,
+      "name": "huntersgates-modern-coastal-ferry-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "bytes": 2914720,
+      "sha256": "d51d32ce20ff13c5483f13f5ed81ef88c01a29c4d1f90e5883905c42a3c18808",
+      "source": "saved original upload messages; no original ZIP acquisition"
+    }
+  },
+  "source_files": [
+    {
+      "path": "tools/verify_client_smoke.py",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "size_bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    {
+      "path": "tools/verify_history_client.py",
+      "size_bytes": 5336,
+      "sha256": "f302123afa8dcafacaef6a2a24ea6c633453ef7939d2c179e4e00ec1258ab580",
+      "git_blob": "d61809042fc5c2762b2742131d8af5ed7139bae0"
+    },
+    {
+      "path": "tools/verify_phase2_appearance.py",
+      "size_bytes": 24705,
+      "sha256": "e2bc1245c75c6cdd36f4f7be60414ece6f9db1f19568149d8e7d560e2d089c29",
+      "git_blob": "824b3582ca784a42cccb338f97566e90632f6764"
+    },
+    {
+      "path": "tools/verify_native_clock_pause.py",
+      "size_bytes": 3981,
+      "sha256": "f34347e5be85ad63c17afaff34b8f996691f468ebb104378c29c4ddb0d8989e4",
+      "git_blob": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696"
+    },
+    {
+      "path": "tools/sans_eye_evidence.py",
+      "size_bytes": 19335,
+      "sha256": "389fbc3ddac37441ddda8d2fa89d79981309aac9df74799ec924b52b68b955cf",
+      "git_blob": "0b9aab9d68e4367d657715aa98258a7c897e14fc"
+    }
+  ],
+  "city": {
+    "job_id": 145615715028,
+    "metadata_conclusion": "success",
+    "terminal": {
+      "size_bytes": 22491,
+      "sha256": "a2ddd4ff58e6f081f09526c24e68a66fc4e4c8422da7979008d5ff2e12128b11",
+      "git_blob": "459732832219898c87c436c65f434192613f4d3d"
+    },
+    "original_log_available": false,
+    "retrieval_failure": {
+      "size_bytes": 2955,
+      "sha256": "4f48a62b8273ff3d1ff22bfc9b6eecb74b4a3b79cc1aa1de1276e4c27be1bc53",
+      "git_blob": "ff6058ac5df458133f3761ac5aa819b0fc52d510"
+    },
+    "scope": "The one original endpoint failed Transport closed; the 114-byte error is not a job log. No city checks/screenshots/native acceptance counts are inferred."
+  },
+  "owner_ledger": {
+    "size_bytes": 12611,
+    "sha256": "39a0d50cd81c0891ff9663bb9a6af2c64bd3ab601b6236a81d571fe9c78c7f97",
+    "git_blob": "51f4c79906cb32d8c2d6912ac0357e465a14865b"
+  },
+  "qualification_limits": [
+    "This records only the current client and ferry original-process/strict-verifier successes. It does not qualify the full 21-job source, release package or activation.",
+    "No current client/ferry original result.json or PNG was acquired; automatic verifier execution is observed, while full original report recovery, independent replay and manual image review remain separate.",
+    "No verifier was rerun locally and no native/JVM process, artifact acquisition, ref or source mutation was performed.",
+    "Older original failures remain unchanged and are not explained retrospectively by these current successes.",
+    "Journey remains exclusively allocated and unconsumed until exact terminal metadata; city’s failed original request remains permanently spent."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "kind": "core_diagnostic_actual_tree_peer_reproduction_inputs",
+  "plan": {
+    "size_bytes": 3292879,
+    "sha256": "396a088c8ec7328c9be99c11ad4ef400015dba221542ce9b7ec3888f676bfe63",
+    "git_blob": "ce0c3cb9885b4ee44fcdfd826764aa3a4c9688c5"
+  },
+  "hash_utility": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "source_map": {
+    "size_bytes": 1447,
+    "sha256": "cc0d10afcd2ec2f21f2870fa3d6ec3db17d39e72e9c792929e04e93bb544a149",
+    "git_blob": "570a1f3b3f7ed83a1a08d83ae277d735e480c10b"
+  },
+  "fixture": {
+    "size_bytes": 19016,
+    "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+    "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+  },
+  "collector": {
+    "size_bytes": 12165,
+    "sha256": "4d6dda322ca9c45c29855f4a37317a4e74ce13bcbe1f3510a90541c9e1b64fcc",
+    "git_blob": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a"
+  },
+  "pending_workflow": {
+    "size_bytes": 2423,
+    "sha256": "f429ca16545f173ffdc2c9d135d4c714fad2282a9ab8f2d614bdcac760b11303",
+    "git_blob": "99f5b1bd49d29edf01b44b8e787c4566a9f4713e"
+  },
+  "ready_workflow": {
+    "size_bytes": 2422,
+    "sha256": "eeedb4d32fc1eb4f9a89cb1b7d42d2cf8a2c041006ebd1c4eb4e04197803ada2",
+    "git_blob": "ceb8f5ebde42030cb98693bb5fe52aba5aeb7bf3"
+  },
+  "ready_fill": {
+    "size_bytes": 2378,
+    "sha256": "6146f7365f26bd7de21d2f55bdbf2d508a891972a84aa8458752650e6387b2b2",
+    "git_blob": "296176a895ba0fe107543ccb05f899bb294bf60c"
+  },
+  "actual_git_API_requests": [
+    {
+      "key": "parentCommit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "received_raw_identity": {
+        "size_bytes": 1239,
+        "sha256": "33db53fc071ea71d149b220d37f1621b56c3dc6360b6f0f96edfe463492abd65",
+        "git_blob": "71c04696af833fd120abf2f2dbb165b4b345a306"
+      },
+      "full_received_body_used": true,
+      "raw_identity_not_a_separate_upload_claim": true
+    },
+    {
+      "key": "candidateCommit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+      "received_raw_identity": {
+        "size_bytes": 1235,
+        "sha256": "f70b67bb08987ba2d5edbaa25f2b0d174c1eb30777276d697ccaa9ddbcbf2825",
+        "git_blob": "d0c24e8d82fd067ecf40c384e604dd1d0e98b293"
+      },
+      "full_received_body_used": true,
+      "raw_identity_not_a_separate_upload_claim": true
+    },
+    {
+      "key": "parentTree",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/ca4794a21569a009b603cb62645822dd3f20840b?recursive=1",
+      "received_raw_identity": {
+        "size_bytes": 2429610,
+        "sha256": "4c5c0ce4da0b4d2021521bfaa8a234d7ac3ab54c26f7ca336a4651edbb7a4077",
+        "git_blob": "7125ffd0df271e8bdea80a921e247ed3ad876940"
+      },
+      "full_received_body_used": true,
+      "raw_identity_not_a_separate_upload_claim": true
+    },
+    {
+      "key": "candidateTree",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/8db651ddf89d7f3c54899d0b9dfac6d72e5e3211?recursive=1",
+      "received_raw_identity": {
+        "size_bytes": 2429900,
+        "sha256": "d57d498e02c5ecb6cc436d7e7a610e6db75e4aa6438a5c19ac07678b39844000",
+        "git_blob": "51886423da56e13442d521a7d5c5732d0e3967b3"
+      },
+      "full_received_body_used": true,
+      "raw_identity_not_a_separate_upload_claim": true
+    }
+  ],
+  "invocation": "eval(checkerText)(GitHelpers, I), with complete raw UTF-8 strings at I.plan,parentCommit,candidateCommit,parentTree,candidateTree,fixture,collector,pendingWorkflow,readyWorkflow,sourceMap,readyFill. Recursive API reads must be complete and untruncated. No native or original endpoint is involved.",
+  "scope": "The complete authenticated saved plan retains both tuple and directory vectors. Fresh actual API vectors were independently compared and reencoded. Large response arrays are released after the compact proof."
+}

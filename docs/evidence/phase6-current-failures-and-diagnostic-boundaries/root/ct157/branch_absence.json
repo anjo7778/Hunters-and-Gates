@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "at": "2026-12-05 10:55:52 UTC",
+  "branch": "diagnostic/phase6-combined157af-tournament-return-observation-20261205",
+  "response": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "intent": "bb0e999988451a8f24ad2f76b29796a8b534b7db"
+}

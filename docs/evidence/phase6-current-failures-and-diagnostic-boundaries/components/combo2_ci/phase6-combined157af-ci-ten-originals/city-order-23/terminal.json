@@ -1,0 +1,1704 @@
+{
+  "schema": 1,
+  "kind": "combined157af_ci_exact_job_terminal_metadata",
+  "observed_at": "2026-12-05 09:07:34 UTC",
+  "allocation": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "source_binding": "77158b1674e1a0a82a0f285717992994f5e3434c",
+  "checkout_role": "merge",
+  "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "expected_base": null,
+  "run": {
+    "id": 47501304718,
+    "name": "Hunter powers addon",
+    "node_id": "WFR_kwLOWB8r6M8AAAALD0xjjg",
+    "head_branch": "integration/phase6-native-closeout-20261204",
+    "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "path": ".github/workflows/powers.yml",
+    "display_title": "Correct Phase 6 native acceptance fixtures for release qualification",
+    "run_number": 1809,
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "workflow_id": 436284763,
+    "check_suite_id": 128447711023,
+    "check_suite_node_id": "CS_kwDOWB8r6M8AAAAd6BSHLw",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304718",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47501304718",
+    "pull_requests": [
+      {
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/pulls/206",
+        "id": 5640818770,
+        "number": 206,
+        "head": {
+          "ref": "integration/phase6-native-closeout-20261204",
+          "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+          "repo": {
+            "id": 1478437864,
+            "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates",
+            "name": "Hunters-and-Gates"
+          }
+        },
+        "base": {
+          "ref": "main",
+          "sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+          "repo": {
+            "id": 1478437864,
+            "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates",
+            "name": "Hunters-and-Gates"
+          }
+        }
+      }
+    ],
+    "created_at": "2026-12-05T08:52:24Z",
+    "updated_at": "2026-12-05T09:00:33Z",
+    "actor": {
+      "login": "anjo7778",
+      "id": 58578469,
+      "node_id": "MDQ6VXNlcjU4NTc4NDY5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/58578469?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/anjo7778",
+      "html_url": "https://github.com/anjo7778",
+      "followers_url": "https://api.github.com/users/anjo7778/followers",
+      "following_url": "https://api.github.com/users/anjo7778/following{/other_user}",
+      "gists_url": "https://api.github.com/users/anjo7778/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/anjo7778/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/anjo7778/subscriptions",
+      "organizations_url": "https://api.github.com/users/anjo7778/orgs",
+      "repos_url": "https://api.github.com/users/anjo7778/repos",
+      "events_url": "https://api.github.com/users/anjo7778/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/anjo7778/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/wukong-staff-port.yml@e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "sha": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "ref": "refs/pull/206/merge"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/modern-world.yml@e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "sha": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "ref": "refs/pull/206/merge"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/client.yml@e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "sha": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "ref": "refs/pull/206/merge"
+      },
+      {
+        "path": "anjo7778/Hunters-and-Gates/.github/workflows/city-client.yml@e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "sha": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "ref": "refs/pull/206/merge"
+      }
+    ],
+    "run_started_at": "2026-12-05T08:52:24Z",
+    "triggering_actor": {
+      "login": "anjo7778",
+      "id": 58578469,
+      "node_id": "MDQ6VXNlcjU4NTc4NDY5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/58578469?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/anjo7778",
+      "html_url": "https://github.com/anjo7778",
+      "followers_url": "https://api.github.com/users/anjo7778/followers",
+      "following_url": "https://api.github.com/users/anjo7778/following{/other_user}",
+      "gists_url": "https://api.github.com/users/anjo7778/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/anjo7778/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/anjo7778/subscriptions",
+      "organizations_url": "https://api.github.com/users/anjo7778/orgs",
+      "repos_url": "https://api.github.com/users/anjo7778/repos",
+      "events_url": "https://api.github.com/users/anjo7778/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/anjo7778/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304718/jobs",
+    "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304718/logs",
+    "check_suite_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-suites/128447711023",
+    "artifacts_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304718/artifacts",
+    "cancel_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304718/cancel",
+    "rerun_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304718/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/workflows/436284763",
+    "head_commit": {
+      "id": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "tree_id": "ca4794a21569a009b603cb62645822dd3f20840b",
+      "message": "Fix Phase 6 native collection and acceptance fixtures with reviewed observations",
+      "timestamp": "2026-12-05T08:32:27Z",
+      "author": {
+        "name": "Jonatan",
+        "email": "58578469+anjo7778@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "Jonatan",
+        "email": "58578469+anjo7778@users.noreply.github.com"
+      }
+    },
+    "repository": {
+      "id": 1478437864,
+      "node_id": "R_kgDOWB8r6A",
+      "name": "Hunters-and-Gates",
+      "full_name": "anjo7778/Hunters-and-Gates",
+      "private": false,
+      "owner": {
+        "login": "anjo7778",
+        "id": 58578469,
+        "node_id": "MDQ6VXNlcjU4NTc4NDY5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/58578469?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/anjo7778",
+        "html_url": "https://github.com/anjo7778",
+        "followers_url": "https://api.github.com/users/anjo7778/followers",
+        "following_url": "https://api.github.com/users/anjo7778/following{/other_user}",
+        "gists_url": "https://api.github.com/users/anjo7778/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/anjo7778/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/anjo7778/subscriptions",
+        "organizations_url": "https://api.github.com/users/anjo7778/orgs",
+        "repos_url": "https://api.github.com/users/anjo7778/repos",
+        "events_url": "https://api.github.com/users/anjo7778/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/anjo7778/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates",
+      "description": "Hunters & Gates: Minecraft 1.21.1 NeoForge modpack manifests, configuration and compatibility tests",
+      "fork": false,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates",
+      "forks_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/forks",
+      "keys_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/teams",
+      "hooks_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/hooks",
+      "issue_events_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/events",
+      "assignees_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/tags",
+      "blobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/languages",
+      "stargazers_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/stargazers",
+      "contributors_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contributors",
+      "subscribers_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/subscribers",
+      "subscription_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/subscription",
+      "commits_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/merges",
+      "archive_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/downloads",
+      "issues_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/labels{/name}",
+      "releases_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/deployments"
+    },
+    "head_repository": {
+      "id": 1478437864,
+      "node_id": "R_kgDOWB8r6A",
+      "name": "Hunters-and-Gates",
+      "full_name": "anjo7778/Hunters-and-Gates",
+      "private": false,
+      "owner": {
+        "login": "anjo7778",
+        "id": 58578469,
+        "node_id": "MDQ6VXNlcjU4NTc4NDY5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/58578469?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/anjo7778",
+        "html_url": "https://github.com/anjo7778",
+        "followers_url": "https://api.github.com/users/anjo7778/followers",
+        "following_url": "https://api.github.com/users/anjo7778/following{/other_user}",
+        "gists_url": "https://api.github.com/users/anjo7778/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/anjo7778/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/anjo7778/subscriptions",
+        "organizations_url": "https://api.github.com/users/anjo7778/orgs",
+        "repos_url": "https://api.github.com/users/anjo7778/repos",
+        "events_url": "https://api.github.com/users/anjo7778/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/anjo7778/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates",
+      "description": "Hunters & Gates: Minecraft 1.21.1 NeoForge modpack manifests, configuration and compatibility tests",
+      "fork": false,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates",
+      "forks_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/forks",
+      "keys_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/teams",
+      "hooks_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/hooks",
+      "issue_events_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/events",
+      "assignees_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/tags",
+      "blobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/languages",
+      "stargazers_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/stargazers",
+      "contributors_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contributors",
+      "subscribers_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/subscribers",
+      "subscription_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/subscription",
+      "commits_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/merges",
+      "archive_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/downloads",
+      "issues_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/labels{/name}",
+      "releases_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/deployments"
+    }
+  },
+  "job": {
+    "id": 145615714864,
+    "name": "city-smoke / independent-city-orders (23)",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47501304718,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install virtual display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare verified optional city fixture",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Compare actual generation in two independent worlds",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Require actual terrain and generation-order evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Summarize retained generation failures without granting acceptance",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Upload independent-world evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23
+      }
+    ]
+  },
+  "jobs_response": {
+    "jobs": [
+      {
+        "id": 145615714735,
+        "name": "build-and-test",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 47501304718,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Validate exact release branch and addon version",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Enforce family contribution ownership",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6
+          },
+          {
+            "name": "Assemble family PR outputs without requiring workers to commit aggregates",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7
+          },
+          {
+            "name": "Require deterministic family source and generated catalogues",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Validate pack definition",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Verify NPC acquisition evidence negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Prepare verified native dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Audit exact native gate and Forgeworks resource contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Verify asset permissions, source hashes and required notices",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Build addon and run unit tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Test native System integration in a disposable game world",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Earn the authentic God discovery in a separate always-fresh native world",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Require exactly one genuine God acquisition and original saved receipts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Acquire the NPC-first Aegis through its separate always-fresh native world",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Require exactly one genuine NPC acquisition and original custody receipts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Verify player powers with optional Hunter Society absent",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 21
+          },
+          {
+            "name": "Collect scrubbed test evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Package verified first-party addon and checksums",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 23
+          },
+          {
+            "name": "Upload addon",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 24
+          },
+          {
+            "name": "Upload test results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 48
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 49
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 50
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 51
+          }
+        ]
+      },
+      {
+        "id": 145615714842,
+        "name": "native-staff / native-staff-candidate",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47501304718,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-java@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Verify Wukong custody codec and dormant timer projection",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Prepare exact upstream source, native assets and license notices",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Fetch existing hash-pinned dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Verify actual native registries, animations, stance custody and input guard",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Require all original native staff tests and inspected archives",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Install virtual display and software OpenGL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Exercise actual staff controls, native combat and held renderer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Require exact-source original native staff framebuffer evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Archive bounded build diagnostics only",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Post Run actions/setup-java@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 30
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 31
+          }
+        ]
+      },
+      {
+        "id": 145615714864,
+        "name": "city-smoke / independent-city-orders (23)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47501304718,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install virtual display and software OpenGL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Prepare verified optional city fixture",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Compare actual generation in two independent worlds",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Require actual terrain and generation-order evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Collect bounded scrubbed client diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Summarize retained generation failures without granting acceptance",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Upload independent-world evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          }
+        ]
+      },
+      {
+        "id": 145615714874,
+        "name": "modern-smoke / independent-modern-orders (29)",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47501304718,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install native display and software OpenGL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Prepare verified complete runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Generate the forward manifest in a fresh normal-noise modern world",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 7
+          },
+          {
+            "name": "Generate the opposite order in a separate fresh process and world",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8
+          },
+          {
+            "name": "Compare all actual block IDs and independent physical plan identities",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9
+          },
+          {
+            "name": "Collect bounded scrubbed generation diagnostics",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "pending",
+            "conclusion": null,
+            "number": 20
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "pending",
+            "conclusion": null,
+            "number": 21
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "pending",
+            "conclusion": null,
+            "number": 22
+          }
+        ]
+      },
+      {
+        "id": 145615714876,
+        "name": "city-smoke / independent-city-orders (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47501304718,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install virtual display and software OpenGL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Prepare verified optional city fixture",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Compare actual generation in two independent worlds",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Require actual terrain and generation-order evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Collect bounded scrubbed client diagnostics",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Summarize retained generation failures without granting acceptance",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Upload independent-world evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          }
+        ]
+      },
+      {
+        "id": 145615714879,
+        "name": "city-smoke / city-disabled-order-control",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47501304718,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Prepare the same pinned optional runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Generate forward control in an ordinary fresh city-disabled world",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Generate reverse control in a separate ordinary fresh world",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Validate control evidence and report actual block differences",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Upload diagnostic evidence without overriding city acceptance",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          }
+        ]
+      },
+      {
+        "id": 145615714932,
+        "name": "modern-smoke / rendered-coastal-ferry",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47501304718,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install native display and software OpenGL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Prepare verified complete runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 7
+          },
+          {
+            "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8
+          },
+          {
+            "name": "Collect bounded scrubbed client diagnostics",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "pending",
+            "conclusion": null,
+            "number": 18
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "pending",
+            "conclusion": null,
+            "number": 19
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "pending",
+            "conclusion": null,
+            "number": 20
+          }
+        ]
+      },
+      {
+        "id": 145615714937,
+        "name": "modern-smoke / native-modern",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47501304718,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Verify pinned complete native city and transport dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 6
+          },
+          {
+            "name": "Reject stale transport test holders when switching to the city-only runtime",
+            "status": "pending",
+            "conclusion": null,
+            "number": 7
+          },
+          {
+            "name": "Verify optional Society absence with city and transport engines installed",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8
+          },
+          {
+            "name": "Restore the full test profile without inheriting absence-run outputs",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9
+          },
+          {
+            "name": "Preserve exact-source native acceptance records",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "pending",
+            "conclusion": null,
+            "number": 20
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "pending",
+            "conclusion": null,
+            "number": 21
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "pending",
+            "conclusion": null,
+            "number": 22
+          }
+        ]
+      },
+      {
+        "id": 145615714938,
+        "name": "client-smoke / rendered-client",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47501304718,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install virtual display and software OpenGL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Prepare verified complete client pack",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Assemble source-only family PR contributions",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7
+          },
+          {
+            "name": "Require current family sources and provider indexes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Inspect exact pinned SLS artwork resolver",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Exercise rendered client and real native skill connection",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 10
+          },
+          {
+            "name": "Require current successful client evidence",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11
+          },
+          {
+            "name": "Assemble indexed optional visual ZIP collection",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12
+          },
+          {
+            "name": "Upload indexed optional visual ZIP collection",
+            "status": "pending",
+            "conclusion": null,
+            "number": 13
+          },
+          {
+            "name": "Upload verified optional SLR compatibility artwork",
+            "status": "pending",
+            "conclusion": null,
+            "number": 14
+          },
+          {
+            "name": "Upload verified optional Forgeworks materials",
+            "status": "pending",
+            "conclusion": null,
+            "number": 15
+          },
+          {
+            "name": "Upload verified optional combat skill artwork",
+            "status": "pending",
+            "conclusion": null,
+            "number": 16
+          },
+          {
+            "name": "Upload verified optional Hunter Society materials",
+            "status": "pending",
+            "conclusion": null,
+            "number": 17
+          },
+          {
+            "name": "Require current weighted body geometry and appearance evidence",
+            "status": "pending",
+            "conclusion": null,
+            "number": 18
+          },
+          {
+            "name": "Require current Phase 3.17 history gameplay and archive evidence",
+            "status": "pending",
+            "conclusion": null,
+            "number": 19
+          },
+          {
+            "name": "Collect bounded scrubbed client diagnostics",
+            "status": "pending",
+            "conclusion": null,
+            "number": 20
+          },
+          {
+            "name": "Upload bounded client evidence",
+            "status": "pending",
+            "conclusion": null,
+            "number": 21
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "pending",
+            "conclusion": null,
+            "number": 40
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "pending",
+            "conclusion": null,
+            "number": 41
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "pending",
+            "conclusion": null,
+            "number": 42
+          }
+        ]
+      },
+      {
+        "id": 145615714970,
+        "name": "modern-smoke / rendered-journeys",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47501304718,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install native display and software OpenGL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Prepare verified complete runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 7
+          },
+          {
+            "name": "Independently verify original frames, every paid leg and native reload evidence",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8
+          },
+          {
+            "name": "Collect bounded scrubbed client diagnostics",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "pending",
+            "conclusion": null,
+            "number": 18
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "pending",
+            "conclusion": null,
+            "number": 19
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "pending",
+            "conclusion": null,
+            "number": 20
+          }
+        ]
+      },
+      {
+        "id": 145615714977,
+        "name": "modern-smoke / independent-modern-orders (24)",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47501304718,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install native display and software OpenGL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Prepare verified complete runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Generate the forward manifest in a fresh normal-noise modern world",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 7
+          },
+          {
+            "name": "Generate the opposite order in a separate fresh process and world",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8
+          },
+          {
+            "name": "Compare all actual block IDs and independent physical plan identities",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9
+          },
+          {
+            "name": "Collect bounded scrubbed generation diagnostics",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "pending",
+            "conclusion": null,
+            "number": 20
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "pending",
+            "conclusion": null,
+            "number": 21
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "pending",
+            "conclusion": null,
+            "number": 22
+          }
+        ]
+      },
+      {
+        "id": 145615715028,
+        "name": "city-smoke / rendered-cities",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47501304718,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install virtual display and software OpenGL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Prepare verified optional city fixture",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Verify optional city runtime and existing-world isolation",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 7
+          },
+          {
+            "name": "Generate physical country cities and verify real save/rejoin",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8
+          },
+          {
+            "name": "Require current successful client evidence",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9
+          },
+          {
+            "name": "Collect bounded scrubbed client diagnostics",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10
+          },
+          {
+            "name": "Retain native city regression XML",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11
+          },
+          {
+            "name": "Upload bounded client evidence",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "pending",
+            "conclusion": null,
+            "number": 22
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "pending",
+            "conclusion": null,
+            "number": 23
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "pending",
+            "conclusion": null,
+            "number": 24
+          }
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "event_head_and_base_exact": true,
+    "attempt1": true,
+    "workflow_and_job_exact": true,
+    "job_terminal": true,
+    "run_status_observation_only": true
+  }
+}

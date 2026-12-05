@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "independent_read_only_core_tournament_challenge_evidence_map",
+  "root": "docs/evidence/phase6-combined157af-core-tournament-challenge/",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-combined157af-core-tournament-challenge/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf397b1fefc6e78b508c23f6ce6adaa3ed36a1c0",
+      "size_bytes": 8524,
+      "sha256": "9ceaf8d1fe9f3c604c491db3f93274624033c0959ec363416c16e67ecc68fbb8",
+      "role": "analysis",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-core-tournament-challenge/literal-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6e08dc7dbb66db17a873254b0d59213775f8bb1",
+      "size_bytes": 33972,
+      "sha256": "8516c9f45cb4596e955d5171ad8075201c1104ce8e5ffa017748bfa167453d66",
+      "role": "literal",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-core-tournament-challenge/checker-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbd8b9b60329fb70180874dd302fa065fe9b16c7",
+      "size_bytes": 3853,
+      "sha256": "5d60ade0068fca405fe361e5903b8005d9f0ed1e8c418593c5166fa48d741069",
+      "role": "inputManifest",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-core-tournament-challenge/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd0a9e3b887029585381730ec2c5bae14602aa97",
+      "size_bytes": 8248,
+      "sha256": "48a6b5201ee313293868e39408636d84fa1fbc9dd6feaa2a323eafdd807a595e",
+      "role": "checker",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-core-tournament-challenge/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63dadb9b75860ae97aae08262e5262443bfa484c",
+      "size_bytes": 10453,
+      "sha256": "4e92c4407bef205287db1b401698e53a21615753ada17a1227aaf1544d5ea3e9",
+      "role": "proof",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-core-tournament-challenge/source-platform-directory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78935144043d852f0657b1e69cb0c80988629f46",
+      "size_bytes": 18469,
+      "sha256": "6ddb8ed45a55d04cba245683a5ba0dc3c7f44414c4538c62d1d59de532dd04f6",
+      "role": "platformDirectory",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-core-tournament-challenge/source-tournament-directory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb47e65ef6e75fe8f48bb27d5c1ab7fb30450e58",
+      "size_bytes": 13470,
+      "sha256": "a64f17932c6f4dba62eae4121fa7622928cba112a9102878ce9402568dc49dca",
+      "role": "tournamentDirectory",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-core-tournament-challenge/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f011a1a2971373e845d3e16ecc5bb5605a190986",
+      "size_bytes": 2197,
+      "sha256": "d6954119f54f12542556e1ac437264fd6bed199f839b3cc027a1d1fa13faa378",
+      "role": "readme",
+      "complete_saved_readback_exact": true
+    }
+  ],
+  "file_count": 8,
+  "map_excludes_itself": true,
+  "no_original_requests": true,
+  "no_runtime_or_source_change": true
+}

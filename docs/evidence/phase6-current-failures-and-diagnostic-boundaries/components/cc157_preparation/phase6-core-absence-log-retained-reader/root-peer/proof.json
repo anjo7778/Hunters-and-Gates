@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "kind": "independent_root_retained_core_producer_review_proof",
+  "result": "CLEAR",
+  "checks_passed": 154,
+  "checks": [
+    {
+      "name": "three exact primary derivation records",
+      "pass": true
+    },
+    {
+      "name": "producer whole baseline identity",
+      "pass": true
+    },
+    {
+      "name": "producer whole candidate identity",
+      "pass": true
+    },
+    {
+      "name": "producer span offset 0",
+      "pass": true
+    },
+    {
+      "name": "producer exact forward span 0",
+      "pass": true
+    },
+    {
+      "name": "producer span offset 1",
+      "pass": true
+    },
+    {
+      "name": "producer exact forward span 1",
+      "pass": true
+    },
+    {
+      "name": "producer span offset 2",
+      "pass": true
+    },
+    {
+      "name": "producer exact forward span 2",
+      "pass": true
+    },
+    {
+      "name": "producer span offset 3",
+      "pass": true
+    },
+    {
+      "name": "producer exact forward span 3",
+      "pass": true
+    },
+    {
+      "name": "producer span offset 4",
+      "pass": true
+    },
+    {
+      "name": "producer exact forward span 4",
+      "pass": true
+    },
+    {
+      "name": "producer span offset 5",
+      "pass": true
+    },
+    {
+      "name": "producer exact forward span 5",
+      "pass": true
+    },
+    {
+      "name": "producer span offset 6",
+      "pass": true
+    },
+    {
+      "name": "producer exact forward span 6",
+      "pass": true
+    },
+    {
+      "name": "producer span offset 7",
+      "pass": true
+    },
+    {
+      "name": "producer exact forward span 7",
+      "pass": true
+    },
+    {
+      "name": "producer span offset 8",
+      "pass": true
+    },
+    {
+      "name": "producer exact forward span 8",
+      "pass": true
+    },
+    {
+      "name": "producer whole forward result",
+      "pass": true
+    },
+    {
+      "name": "producer exact reverse span 0",
+      "pass": true
+    },
+    {
+      "name": "producer exact reverse span 1",
+      "pass": true
+    },
+    {
+      "name": "producer exact reverse span 2",
+      "pass": true
+    },
+    {
+      "name": "producer exact reverse span 3",
+      "pass": true
+    },
+    {
+      "name": "producer exact reverse span 4",
+      "pass": true
+    },
+    {
+      "name": "producer exact reverse span 5",
+      "pass": true
+    },
+    {
+      "name": "producer exact reverse span 6",
+      "pass": true
+    },
+    {
+      "name": "producer exact reverse span 7",
+      "pass": true
+    },
+    {
+      "name": "producer exact reverse span 8",
+      "pass": true
+    },
+    {
+      "name": "producer whole reverse result",
+      "pass": true
+    },
+    {
+      "name": "workflow whole baseline identity",
+      "pass": true
+    },
+    {
+      "name": "workflow whole candidate identity",
+      "pass": true
+    },
+    {
+      "name": "workflow span offset 0",
+      "pass": true
+    },
+    {
+      "name": "workflow exact forward span 0",
+      "pass": true
+    },
+    {
+      "name": "workflow span offset 1",
+      "pass": true
+    },
+    {
+      "name": "workflow exact forward span 1",
+      "pass": true
+    },
+    {
+      "name": "workflow span offset 2",
+      "pass": true
+    },
+    {
+      "name": "workflow exact forward span 2",
+      "pass": true
+    },
+    {
+      "name": "workflow span offset 3",
+      "pass": true
+    },
+    {
+      "name": "workflow exact forward span 3",
+      "pass": true
+    },
+    {
+      "name": "workflow span offset 4",
+      "pass": true
+    },
+    {
+      "name": "workflow exact forward span 4",
+      "pass": true
+    },
+    {
+      "name": "workflow span offset 5",
+      "pass": true
+    },
+    {
+      "name": "workflow exact forward span 5",
+      "pass": true
+    },
+    {
+      "name": "workflow span offset 6",
+      "pass": true
+    },
+    {
+      "name": "workflow exact forward span 6",
+      "pass": true
+    },
+    {
+      "name": "workflow span offset 7",
+      "pass": true
+    },
+    {
+      "name": "workflow exact forward span 7",
+      "pass": true
+    },
+    {
+      "name": "workflow span offset 8",
+      "pass": true
+    },
+    {
+      "name": "workflow exact forward span 8",
+      "pass": true
+    },
+    {
+      "name": "workflow span offset 9",
+      "pass": true
+    },
+    {
+      "name": "workflow exact forward span 9",
+      "pass": true
+    },
+    {
+      "name": "workflow whole forward result",
+      "pass": true
+    },
+    {
+      "name": "workflow exact reverse span 0",
+      "pass": true
+    },
+    {
+      "name": "workflow exact reverse span 1",
+      "pass": true
+    },
+    {
+      "name": "workflow exact reverse span 2",
+      "pass": true
+    },
+    {
+      "name": "workflow exact reverse span 3",
+      "pass": true
+    },
+    {
+      "name": "workflow exact reverse span 4",
+      "pass": true
+    },
+    {
+      "name": "workflow exact reverse span 5",
+      "pass": true
+    },
+    {
+      "name": "workflow exact reverse span 6",
+      "pass": true
+    },
+    {
+      "name": "workflow exact reverse span 7",
+      "pass": true
+    },
+    {
+      "name": "workflow exact reverse span 8",
+      "pass": true
+    },
+    {
+      "name": "workflow exact reverse span 9",
+      "pass": true
+    },
+    {
+      "name": "workflow whole reverse result",
+      "pass": true
+    },
+    {
+      "name": "spec whole baseline identity",
+      "pass": true
+    },
+    {
+      "name": "spec whole candidate identity",
+      "pass": true
+    },
+    {
+      "name": "spec span offset 0",
+      "pass": true
+    },
+    {
+      "name": "spec exact forward span 0",
+      "pass": true
+    },
+    {
+      "name": "spec whole forward result",
+      "pass": true
+    },
+    {
+      "name": "spec exact reverse span 0",
+      "pass": true
+    },
+    {
+      "name": "spec whole reverse result",
+      "pass": true
+    },
+    {
+      "name": "complete function/class roster preserved",
+      "pass": true
+    },
+    {
+      "name": "only main differs among complete functions/classes",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved InspectionError",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved require",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved unique",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved invalid_constant",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved decode",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved identity",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved write_json",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved read_bounded",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved NoRedirect",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved api",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved validate_spec",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved git",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved source_proof",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved download_original",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved inspect_zip",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved check_originals",
+      "pass": true
+    },
+    {
+      "name": "complete inherited unit preserved export_frames",
+      "pass": true
+    },
+    {
+      "name": "all inherited archive ceilings",
+      "pass": true
+    },
+    {
+      "name": "four MiB portable ceiling",
+      "pass": true
+    },
+    {
+      "name": "one outer artifact download call site",
+      "pass": true
+    },
+    {
+      "name": "exact five metadata API calls; no Actions log/retry endpoint",
+      "pass": true
+    },
+    {
+      "name": "no native runner or retry operation",
+      "pass": true
+    },
+    {
+      "name": "spent original explicitly excluded",
+      "pass": true
+    },
+    {
+      "name": "exact pending outer and forbidden original",
+      "pass": true
+    },
+    {
+      "name": "sole successful custody parent",
+      "pass": true
+    },
+    {
+      "name": "exact custody tree and sole source parent",
+      "pass": true
+    },
+    {
+      "name": "exact successful custody run/job/attempt",
+      "pass": true
+    },
+    {
+      "name": "distinct copy custody source role",
+      "pass": true
+    },
+    {
+      "name": "fixed fresh helper branch",
+      "pass": true
+    },
+    {
+      "name": "exact nested original PR spec",
+      "pass": true
+    },
+    {
+      "name": "ordered original merge parents",
+      "pass": true
+    },
+    {
+      "name": "complete first receipt identity",
+      "pass": true
+    },
+    {
+      "name": "original custody kind and scope",
+      "pass": true
+    },
+    {
+      "name": "exact original inner archive identity",
+      "pass": true
+    },
+    {
+      "name": "known exact native archive file member",
+      "pass": true
+    },
+    {
+      "name": "exact selected original member bytes",
+      "pass": true
+    },
+    {
+      "name": "exact selected original member sha256",
+      "pass": true
+    },
+    {
+      "name": "exact selected original member git_blob",
+      "pass": true
+    },
+    {
+      "name": "new fixed exact log selection",
+      "pass": true
+    },
+    {
+      "name": "exact log fits unchanged member/gzip ceiling",
+      "pass": true
+    },
+    {
+      "name": "preserved first reader's omission; it is not modified",
+      "pass": true
+    },
+    {
+      "name": "already saved retained-copy metadata identity",
+      "pass": true
+    },
+    {
+      "name": "successful saved custody terminal metadata",
+      "pass": true
+    },
+    {
+      "name": "complete immutable source plan binding",
+      "pass": true
+    },
+    {
+      "name": "nine source pins",
+      "pass": true
+    },
+    {
+      "name": "complete canonical source bytes .github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "name": "actual immutable source tuple .github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "name": "complete canonical source bytes addon/build.gradle",
+      "pass": true
+    },
+    {
+      "name": "actual immutable source tuple addon/build.gradle",
+      "pass": true
+    },
+    {
+      "name": "complete canonical source bytes tools/fetch_addon_dependencies.py",
+      "pass": true
+    },
+    {
+      "name": "actual immutable source tuple tools/fetch_addon_dependencies.py",
+      "pass": true
+    },
+    {
+      "name": "complete canonical source bytes tools/collect_addon_results.py",
+      "pass": true
+    },
+    {
+      "name": "actual immutable source tuple tools/collect_addon_results.py",
+      "pass": true
+    },
+    {
+      "name": "complete canonical source bytes tools/compatibility.py",
+      "pass": true
+    },
+    {
+      "name": "actual immutable source tuple tools/compatibility.py",
+      "pass": true
+    },
+    {
+      "name": "complete canonical source bytes tools/family_evidence.py",
+      "pass": true
+    },
+    {
+      "name": "actual immutable source tuple tools/family_evidence.py",
+      "pass": true
+    },
+    {
+      "name": "complete canonical source bytes tools/verify_god_acquisition.py",
+      "pass": true
+    },
+    {
+      "name": "actual immutable source tuple tools/verify_god_acquisition.py",
+      "pass": true
+    },
+    {
+      "name": "complete canonical source bytes tools/verify_npc_aegis_acquisition.py",
+      "pass": true
+    },
+    {
+      "name": "actual immutable source tuple tools/verify_npc_aegis_acquisition.py",
+      "pass": true
+    },
+    {
+      "name": "complete canonical source bytes .github/workflows/phase6-combined157af-core-originals.yml",
+      "pass": true
+    },
+    {
+      "name": "actual immutable source tuple .github/workflows/phase6-combined157af-core-originals.yml",
+      "pass": true
+    },
+    {
+      "name": "complete canonical source byte total",
+      "pass": true
+    },
+    {
+      "name": "whole embedded script span exists",
+      "pass": true
+    },
+    {
+      "name": "embedded complete producer exact",
+      "pass": true
+    },
+    {
+      "name": "whole workflow inline spec exact",
+      "pass": true
+    },
+    {
+      "name": "workflow preservation contents: read",
+      "pass": true
+    },
+    {
+      "name": "workflow preservation actions: read",
+      "pass": true
+    },
+    {
+      "name": "workflow preservation cancel-in-progress: false",
+      "pass": true
+    },
+    {
+      "name": "workflow preservation timeout-minutes: 15",
+      "pass": true
+    },
+    {
+      "name": "workflow preservation retention-days: 90",
+      "pass": true
+    },
+    {
+      "name": "workflow preservation if: always()",
+      "pass": true
+    },
+    {
+      "name": "workflow exact isolated branch",
+      "pass": true
+    },
+    {
+      "name": "first receipt and log precede optional binary ZIP",
+      "pass": true
+    },
+    {
+      "name": "complete inner manifest equals first custody",
+      "pass": true
+    },
+    {
+      "name": "combined expansion checked before inner extraction",
+      "pass": true
+    },
+    {
+      "name": "both complete extracted layers rechecked",
+      "pass": true
+    },
+    {
+      "name": "source cleanliness and identities rechecked",
+      "pass": true
+    }
+  ],
+  "primary_indexed_spans": 20,
+  "unchanged_non_main_functions": 15,
+  "unchanged_classes": 2,
+  "canonical_source_count": 9,
+  "canonical_source_bytes": 183181,
+  "outer_artifact": 15927006543,
+  "forbidden_original_artifact": 15925202216,
+  "exact_log_bytes": 9740984,
+  "producer_execution": false,
+  "decoder_factory_execution": false,
+  "artifact_requests": 0,
+  "native_acceptance": false
+}

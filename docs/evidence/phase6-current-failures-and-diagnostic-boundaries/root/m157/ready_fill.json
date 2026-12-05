@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "root_modern157af_only_ready_boolean_fill",
+  "source_peer": "f5ecff8b90e4fdd21909759633013e2d96110302",
+  "decoder_peer": "2d610563359a9cc129aa55b7cc78d515073aa0fa",
+  "root_static_review": "758958ef76bd0a09c7f33e470fd486ecc8041b60",
+  "before_spec": {
+    "size_bytes": 3034,
+    "sha256": "1308b7a824c8b5eef6c5997f732f2eab3fcf0275554ae7be03ff51ff005259b7",
+    "git_blob": "3d1368777c1374e1c5fe7e5137f99a532622acb1"
+  },
+  "after_spec": {
+    "size_bytes": 3033,
+    "sha256": "473e21dd6eab0f9f5129e5bcc158bba68456091a7f341a5bb6cdcb77b8c7518b",
+    "git_blob": "a186391393c0701d04f14ad01532b3fb9f31b75a"
+  },
+  "before_workflow": {
+    "size_bytes": 38749,
+    "sha256": "8c20ef65ff9ed6be0f1b8ef8a9ef11d46fcbed98621b35c9319a1b2e6bb42f20",
+    "git_blob": "0a067a64fe43cbd8cdb081b7949d9750eaf35b5e"
+  },
+  "after_workflow": {
+    "size_bytes": 38748,
+    "sha256": "6b7874d1fd3fc1864a5cfde11a9d42e2a45f3116369b96916cf7d55bbb702300",
+    "git_blob": "05e1b1ad86a47bbf56d42d4b855af7d8f28e6574"
+  },
+  "changed_properties": [
+    "ready"
+  ],
+  "changed_scalar_count_per_body": 1,
+  "whole_spec_unfill_exact": true,
+  "whole_workflow_unfill_exact": true,
+  "embedded_spec_matches_standalone": true,
+  "producer_unchanged": "46547b535e74c4be2539210117314ccf4bac7793",
+  "decoder_unchanged": "0f1f3a0d135b914cbe6cdb6792266ce612859dd4",
+  "source_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "tested_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "helper_candidate": null,
+  "original_artifact_allocation": false,
+  "original_requests": 0,
+  "native_acceptance_granted": false,
+  "scope": "Only the reviewed readiness scalar; later concrete tree peer, fresh bindings and durable original allocation precede root launch."
+}

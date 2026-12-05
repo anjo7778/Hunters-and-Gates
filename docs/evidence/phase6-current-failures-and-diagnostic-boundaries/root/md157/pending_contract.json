@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "modern_lifecycle_promotion_isolated_diagnostic_contract",
+  "ready": false,
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "parent_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "branch": "diagnostic/phase6-combined157af-modern-lifecycle-promotion-20261205",
+  "workflow": ".github/workflows/phase6-combined157af-modern-lifecycle-promotion.yml",
+  "job": null,
+  "source_map": {
+    "size_bytes": 8922,
+    "sha256": "984d52cb69963390f2b9609d394d3f3b79a2bee51eadaadbcc82f1e17dc5e1aa",
+    "git_blob": "f046d69d277c13e79f5e81ff22be0b4bb468c4bd"
+  },
+  "root_composition": {
+    "size_bytes": 11962,
+    "sha256": "8c43f773dac3bdb03e950e5f390c7627f803b133f7e8e3998712fe35122edb04",
+    "git_blob": "9507db2fc09e4d613bfcb0cd1ce40df03ddc9dff"
+  },
+  "required_flags": [
+    "-ParsenalPlayerLifecycleObservation=true",
+    "-PnativeEntityPromotionObservation=true"
+  ],
+  "native_command": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -ParsenalPlayerLifecycleObservation=true -PnativeEntityPromotionObservation=true :test :runGameTestServer",
+  "timeout_minutes": 35,
+  "artifact": {
+    "name_template": "huntersgates-modern-lifecycle-promotion-diagnostic-${{ github.sha }}",
+    "path": "addon/build/modern-native-evidence/",
+    "retention_days": 14
+  },
+  "required_peers": [
+    "promotion source/API/semantics",
+    "Arsenal source/API/semantics",
+    "root shared-file and wrapper composition",
+    "complete concrete candidate tree and ordered parent"
+  ],
+  "expected_canonical_qualification": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "pass": 18,
+    "fail": 3,
+    "unchanged": true
+  },
+  "original_job_log_owner": "root",
+  "original_job_log_budget": 1,
+  "original_artifact_allocation": null,
+  "candidate": null,
+  "run": null,
+  "approval_scope": "Existing authorized diagnostic work only; ready stays false until source and concrete gates pass.",
+  "native_execution": false,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "job_name": "observe-original-modern-full-profile",
+  "metadata_correction": {
+    "supersedes": "62843a1e0d32c80e1ca922cd192f35296f4825c9",
+    "detail": "Add the distinct expected job_name field; job remains null until an actual run is registered. No source or workflow change."
+  }
+}

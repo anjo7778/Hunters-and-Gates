@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "original_ZIP_budget_consumed_before_one_shot_helper_launch",
+  "at_utc": "2026-12-05 09:47:41 UTC",
+  "owner": "/root",
+  "artifact_id": 15925202216,
+  "run_id": 47501304718,
+  "job_id": 145615714735,
+  "source_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "source_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "expected_bytes": 3024222,
+  "expected_sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
+  "launch_intent": "d38e008af237242a13289a3a16907a59eb980eee",
+  "maximum": 1,
+  "consumed": true,
+  "retry_allowed": false,
+  "physical_acquisition": "not_yet_observed; the sole reviewed hosted request may follow branch creation",
+  "whole21_retirement": "2cbf9e802dd647030a270de766ccb09aa7651a45"
+}

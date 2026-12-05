@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "kind": "version_linked_neoforge_public_pickup_and_tracking_leave_api_binding",
+  "status": "PRIMARY_SOURCE_READ_PROPOSAL_ONLY",
+  "exact_project_parent": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "current_helper": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+    "size_bytes": 21464,
+    "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+    "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+  },
+  "current_fixture": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "size_bytes": 85612,
+    "sha256": "3f2c1da0e6d430753bf4bfcd9565e27863839e2d58e4aef55a3ac65524c9cf90",
+    "git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+  },
+  "version": {
+    "neoforge": "21.1.259",
+    "minecraft": "1.21.1",
+    "event_bus": "8.0.5",
+    "official_changelog": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.259/neoforge-21.1.259-changelog.txt",
+    "observed_version_entry": {
+      "version": "21.1.259",
+      "pull_request": 3627,
+      "title": "Backport to 1.21.1: Fix Item#onLeftClickEntity being called using the wrong item stack during spin attacks"
+    },
+    "official_moddev_config": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.259/neoforge-21.1.259-moddev-config.json",
+    "observed_source_coordinate": "net.neoforged:neoforge:21.1.259:sources",
+    "upstream_pr_api_identity": {
+      "size_bytes": 18076,
+      "sha256": "d1f11bd66538e4a2fd54d7232324fc405bc0a44c5808131c40289cab2071d7e1",
+      "git_blob": "3097b58450739b323e4abf6d2f462da244ab379e"
+    },
+    "upstream_merge_commit": "3cae64530de368936d4c07497d3f0a25e2f9ffec",
+    "upstream_branch": "1.21.1",
+    "upstream_commit_api_identity": {
+      "size_bytes": 2615,
+      "sha256": "87d1cc70f46de5f0317db76da89d138acdaa6e33fff3ef34b018df640b7f6dc5",
+      "git_blob": "16a467f927b0cbb0d6033f250e810da0cb0cebda"
+    },
+    "mapping_scope": "The official version-specific changelog identifies PR3627; its merged1.21.1 Git commit is the immutable source revision read here. This is a release-linked primary-source binding, not a newly extracted installed-class or sources-JAR byte comparison. Version-number Git refs21.1.259 and Bus8.0.5 were unavailable; no floating branch source was substituted."
+  },
+  "files": [
+    {
+      "retained_path": "upstream/ItemEntityPickupEvent.java",
+      "upstream_repository": "NeoForged/NeoForge",
+      "upstream_commit": "3cae64530de368936d4c07497d3f0a25e2f9ffec",
+      "upstream_path": "src/main/java/net/neoforged/neoforge/event/entity/player/ItemEntityPickupEvent.java",
+      "upstream_url": "https://api.github.com/repos/NeoForged/NeoForge/contents/src/main/java/net/neoforged/neoforge/event/entity/player/ItemEntityPickupEvent.java?ref=3cae64530de368936d4c07497d3f0a25e2f9ffec",
+      "size_bytes": 4016,
+      "sha256": "cab9c5c58a63f07e3fed7e69321fb113eebffa817d39f4075c19149ca86eaa1f",
+      "git_blob": "70c69ac5a34f132214b5bf6fefd389af4f8f7629"
+    },
+    {
+      "retained_path": "upstream/EntityLeaveLevelEvent.java",
+      "upstream_repository": "NeoForged/NeoForge",
+      "upstream_commit": "3cae64530de368936d4c07497d3f0a25e2f9ffec",
+      "upstream_path": "src/main/java/net/neoforged/neoforge/event/entity/EntityLeaveLevelEvent.java",
+      "upstream_url": "https://api.github.com/repos/NeoForged/NeoForge/contents/src/main/java/net/neoforged/neoforge/event/entity/EntityLeaveLevelEvent.java?ref=3cae64530de368936d4c07497d3f0a25e2f9ffec",
+      "size_bytes": 1142,
+      "sha256": "dfc4dca4d27057da82b172f5276acd084f4238caf2c1e6079ac2ab14d73f5bff",
+      "git_blob": "68421037a0e46c24fa69bf3a0c83480cdf4986a0"
+    },
+    {
+      "retained_path": "upstream/EntityEvent.java",
+      "upstream_repository": "NeoForged/NeoForge",
+      "upstream_commit": "3cae64530de368936d4c07497d3f0a25e2f9ffec",
+      "upstream_path": "src/main/java/net/neoforged/neoforge/event/entity/EntityEvent.java",
+      "upstream_url": "https://api.github.com/repos/NeoForged/NeoForge/contents/src/main/java/net/neoforged/neoforge/event/entity/EntityEvent.java?ref=3cae64530de368936d4c07497d3f0a25e2f9ffec",
+      "size_bytes": 5600,
+      "sha256": "507a58e560e17816ccb81081f2608417173ba47f36eadb82630544143da30d43",
+      "git_blob": "20b956e4971e7d272736cdc765bac72c1ba77c42"
+    },
+    {
+      "retained_path": "upstream/ItemEntity.java.patch",
+      "upstream_repository": "NeoForged/NeoForge",
+      "upstream_commit": "3cae64530de368936d4c07497d3f0a25e2f9ffec",
+      "upstream_path": "patches/net/minecraft/world/entity/item/ItemEntity.java.patch",
+      "upstream_url": "https://api.github.com/repos/NeoForged/NeoForge/contents/patches/net/minecraft/world/entity/item/ItemEntity.java.patch?ref=3cae64530de368936d4c07497d3f0a25e2f9ffec",
+      "size_bytes": 6507,
+      "sha256": "6c48c1cacf8fa9b7afcb61f8b541782a6a5d0b48a4d32ae2868f1e2fe637e489",
+      "git_blob": "71d2564a7f6dd67dea58bdc981b3ad1658bee539"
+    },
+    {
+      "retained_path": "upstream/ServerLevel.java.patch",
+      "upstream_repository": "NeoForged/NeoForge",
+      "upstream_commit": "3cae64530de368936d4c07497d3f0a25e2f9ffec",
+      "upstream_path": "patches/net/minecraft/server/level/ServerLevel.java.patch",
+      "upstream_url": "https://api.github.com/repos/NeoForged/NeoForge/contents/patches/net/minecraft/server/level/ServerLevel.java.patch?ref=3cae64530de368936d4c07497d3f0a25e2f9ffec",
+      "size_bytes": 16786,
+      "sha256": "d9dc7428b5467f35b42e9f972b3eb9079312e660755b77b6be1f880ed88e6249",
+      "git_blob": "30cdaf00ed7bc897b27e66024ae37422106f68c2"
+    },
+    {
+      "retained_path": "upstream/EventHooks.java",
+      "upstream_repository": "NeoForged/NeoForge",
+      "upstream_commit": "3cae64530de368936d4c07497d3f0a25e2f9ffec",
+      "upstream_path": "src/main/java/net/neoforged/neoforge/event/EventHooks.java",
+      "upstream_url": "https://api.github.com/repos/NeoForged/NeoForge/contents/src/main/java/net/neoforged/neoforge/event/EventHooks.java?ref=3cae64530de368936d4c07497d3f0a25e2f9ffec",
+      "size_bytes": 59299,
+      "sha256": "83f577d8c146b0bb80e359054cc490829b3664ffbaf3b61a2cb141c6d2cc61ff",
+      "git_blob": "c0202f84b30303c24e14d41eeebb5f0161c31552"
+    }
+  ],
+  "api_findings": [
+    {
+      "source": "ItemEntityPickupEvent.java",
+      "lines": [
+        20,
+        45
+      ],
+      "fact": "The abstract base exposes public getPlayer() and getItemEntity(), each returning its held field."
+    },
+    {
+      "source": "ItemEntityPickupEvent.java",
+      "lines": [
+        56,
+        82
+      ],
+      "fact": "Pre is logical-server collision-time state. canPickup() returns the current TriState; setCanPickup is a mutator that the witness must never call."
+    },
+    {
+      "source": "ItemEntityPickupEvent.java",
+      "lines": [
+        95,
+        120
+      ],
+      "fact": "Post exposes an original-stack copy and a live remaining-stack reference. Only immediate scalar counts/identities may be read; neither stack may be modified or retained."
+    },
+    {
+      "source": "ItemEntity.java.patch",
+      "lines": [
+        105,
+        127
+      ],
+      "fact": "The original patch posts Pre before the default pickup-delay/target/inventory branch, and posts Post after Inventory.add returned true, before take/discard. Pre is not a successful-pickup proof. A Post event identifies the actual supplied Player in that path."
+    },
+    {
+      "source": "EventHooks.java",
+      "lines": [
+        534,
+        558
+      ],
+      "fact": "The posting methods synchronously call NeoForge.EVENT_BUS.post with the original item/player references."
+    },
+    {
+      "source": "EntityLeaveLevelEvent.java",
+      "lines": [
+        12,
+        35
+      ],
+      "fact": "This noncancellable event supplies the original entity and level at tracking-end on both logical sides. A server-thread/exact-world gate is required; the event alone does not identify pickup, destruction or unload."
+    },
+    {
+      "source": "ServerLevel.java.patch",
+      "lines": [
+        229,
+        252
+      ],
+      "fact": "The server callback posts EntityLeaveLevelEvent after onRemovedFromLevel. The witness records actual current removal reason plus the first bounded callback stack; deeper or delayed cause is not inferred."
+    },
+    {
+      "source": "current NPC986d",
+      "lines": [
+        216,
+        236
+      ],
+      "fact": "The current fixture already uses public addListener(EventPriority.LOWEST,false,EventClass,Consumer) and an EntityLeaveLevelEvent callback with StackWalker."
+    },
+    {
+      "source": "current NPC986d",
+      "lines": [
+        1020,
+        1027
+      ],
+      "fact": "The same current fixture unregisters retained Consumers with NeoForge.EVENT_BUS.unregister. This executed source pattern avoids depending on an unverified new bus/private ABI."
+    },
+    {
+      "source": "current helper23bb",
+      "lines": [
+        71,
+        86
+      ],
+      "fact": "The exact genuine NPC phase0 arm already holds original drop/body/player and creating thread. No fixture integration or replacement actor is required."
+    }
+  ],
+  "limitations": [
+    "No current original-drop recipient or removal cause is established by source research.",
+    "No archive, native class, JVM, original Actions log or artifact was acquired or executed.",
+    "An event result is a value at this listener's execution point; other equal-priority listeners may run later.",
+    "Tracking-end may follow a different removal or unload path. The actual recorded stack and current reason are evidence, not a fabricated category.",
+    "The existing canonical source supplies the public bus registration/unregistration pattern; fresh compiler/application success remains a hosted gate."
+  ]
+}

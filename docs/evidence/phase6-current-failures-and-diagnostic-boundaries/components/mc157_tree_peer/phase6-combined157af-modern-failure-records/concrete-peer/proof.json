@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "kind": "independent_modern_retained_failure_reader_concrete_tree_ready_peer",
+  "checks_passed": 47,
+  "checks": [
+    {
+      "name": "complete full plan bytes/SHA256/Git identity",
+      "pass": true
+    },
+    {
+      "name": "exact planned custody parent/tree",
+      "pass": true
+    },
+    {
+      "name": "exact planned candidate/tree",
+      "pass": true
+    },
+    {
+      "name": "fresh actual custody parent commit/tree/sole ordered parent",
+      "pass": true
+    },
+    {
+      "name": "fresh actual candidate commit/tree/sole ordered parent",
+      "pass": true
+    },
+    {
+      "name": "full plan ordered parents equal fresh actual commits",
+      "pass": true
+    },
+    {
+      "name": "parent complete untruncated actual recursive tree",
+      "pass": true
+    },
+    {
+      "name": "parent exact unique leaf counts",
+      "pass": true
+    },
+    {
+      "name": "parent every complete actual leaf tuple equals full plan",
+      "pass": true
+    },
+    {
+      "name": "parent all directory counts and reconstructed root",
+      "pass": true
+    },
+    {
+      "name": "parent every directory including root independently reencoded and equal actual API/full plan",
+      "pass": true
+    },
+    {
+      "name": "candidate complete untruncated actual recursive tree",
+      "pass": true
+    },
+    {
+      "name": "candidate exact unique leaf counts",
+      "pass": true
+    },
+    {
+      "name": "candidate every complete actual leaf tuple equals full plan",
+      "pass": true
+    },
+    {
+      "name": "candidate all directory counts and reconstructed root",
+      "pass": true
+    },
+    {
+      "name": "candidate every directory including root independently reencoded and equal actual API/full plan",
+      "pass": true
+    },
+    {
+      "name": "all7533 parent leaves preserved/no replacements or deletions",
+      "pass": true
+    },
+    {
+      "name": "exact one100644 ready workflow addition",
+      "pass": true
+    },
+    {
+      "name": "complete change declaration matches actual tree difference",
+      "pass": true
+    },
+    {
+      "name": "complete exact planned counts",
+      "pass": true
+    },
+    {
+      "name": "fixed proposed branch and workflow path",
+      "pass": true
+    },
+    {
+      "name": "actual new workflow body and API size",
+      "pass": true
+    },
+    {
+      "name": "exact independently peer-reviewed pending workflow/spec",
+      "pass": true
+    },
+    {
+      "name": "exact ready specification",
+      "pass": true
+    },
+    {
+      "name": "only top-level ready scalar changes; all nested first-spec fields exact",
+      "pass": true
+    },
+    {
+      "name": "complete spec byte reversal at unique top-level ready marker",
+      "pass": true
+    },
+    {
+      "name": "complete embedded-workflow ready-only byte reversal",
+      "pass": true
+    },
+    {
+      "name": "ready standalone spec and exact workflow spec embedding agree",
+      "pass": true
+    },
+    {
+      "name": "actual new helper parent versus successful custody source roles",
+      "pass": true
+    },
+    {
+      "name": "fixed successful prior custody source/run/job/copy",
+      "pass": true
+    },
+    {
+      "name": "nested failed native source and forbidden original remain distinct",
+      "pass": true
+    },
+    {
+      "name": "already-ready historical first-inspection spec untouched",
+      "pass": true
+    },
+    {
+      "name": "fixed canonical source preserved .github/workflows/modern-world.yml",
+      "pass": true
+    },
+    {
+      "name": "fixed canonical source preserved .github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "name": "fixed canonical source preserved addon/build.gradle",
+      "pass": true
+    },
+    {
+      "name": "fixed canonical source preserved tools/fetch_addon_dependencies.py",
+      "pass": true
+    },
+    {
+      "name": "fixed canonical source preserved .github/workflows/phase6-combined157af-modern-originals.yml",
+      "pass": true
+    },
+    {
+      "name": "fixed canonical source preserved addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArmamentGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "fixed canonical source preserved addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "pass": true
+    },
+    {
+      "name": "fixed canonical source preserved addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "pass": true
+    },
+    {
+      "name": "fixed canonical source preserved addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "fixed canonical source preserved addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "fixed canonical source preserved addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "name": "all11 fixed canonical sources remain exact",
+      "pass": true
+    },
+    {
+      "name": "root ready-only receipt independently matches full actual bytes",
+      "pass": true
+    },
+    {
+      "name": "root fill retains exact frozen producer/decoder and one ready scalar",
+      "pass": true
+    },
+    {
+      "name": "full plan binds actual final content peers/contract/fill",
+      "pass": true
+    }
+  ],
+  "actual_leaf_tuple_checks": 15067,
+  "actual_directory_hash_checks": 1882,
+  "complete_plan": {
+    "size_bytes": 3291945,
+    "sha256": "e111b2d0c56577de1306d52862e6a993594f98a139ff72e741d64186def8b386",
+    "git_blob": "27501e5c763cdac92ddce74bd0483d5a453a071c"
+  },
+  "actual": {
+    "parent": {
+      "commit": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+      "tree": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+      "ordered_parents": [
+        "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      ]
+    },
+    "candidate": {
+      "commit": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+      "tree": "345cd54dc1b6d2b6da151543451f6affc5b37e26",
+      "ordered_parents": [
+        "8ca363e3909e987d0d7e70c0f703fa570c597792"
+      ]
+    }
+  },
+  "complete_normalized_actual_identities": {
+    "parent": {
+      "leaf_count": 7533,
+      "directory_count": 941,
+      "reencoded_root": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+      "normalized_leaves": {
+        "size_bytes": 1230773,
+        "sha256": "4228b3c05bf9975d003dfe08aa7916e6396e5acd4a4c59264ac1c57e82d37e27",
+        "git_blob": "b7d2e4c4590abf3bb68b52f776caddb6f3021c8f"
+      },
+      "normalized_directories": {
+        "size_bytes": 106083,
+        "sha256": "50acb46bcfc05edbe1862878aa7d0ca54f141966ddbf0161696ee1de726eb8ce",
+        "git_blob": "ecc376a09f00d3a193c6fc90055b95c65e7c7aa4"
+      },
+      "identity_scope": "Normalized complete actual tuple identities are computed audit identities, not separate uploaded-body claims."
+    },
+    "candidate": {
+      "leaf_count": 7534,
+      "directory_count": 941,
+      "reencoded_root": "345cd54dc1b6d2b6da151543451f6affc5b37e26",
+      "normalized_leaves": {
+        "size_bytes": 1230929,
+        "sha256": "8896ada3e9f1d3cb79f69af26c631a9820c38b902d9ca918216cdd785e291c98",
+        "git_blob": "38372f23a124872130e12a7d61e223cce4d166e0"
+      },
+      "normalized_directories": {
+        "size_bytes": 106083,
+        "sha256": "35e7e0b5fd94b89637239400057a7e640e211024dfd7b21c201ad4f18ac2f3a0",
+        "git_blob": "3b72f9729229dd8c26024e32c282776f34d5c7f9"
+      },
+      "identity_scope": "Normalized complete actual tuple identities are computed audit identities, not separate uploaded-body claims."
+    }
+  },
+  "changes": {
+    "preserved": 7533,
+    "replacements": 0,
+    "deletions": 0,
+    "additions": [
+      {
+        "path": ".github/workflows/phase6-combined157af-modern-failure-records.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3f4aad163b5f6270eb09fb2fb736e0774c05457e"
+      }
+    ]
+  },
+  "ready_fill": {
+    "root_receipt": "8a4fbb39655e648ee1cef730477bafd65c88709b",
+    "ready_workflow": {
+      "size_bytes": 46428,
+      "sha256": "ab4c269cac067be8b4411f14c17750425bf50c107a456e70a3675db13a4636ac",
+      "git_blob": "3f4aad163b5f6270eb09fb2fb736e0774c05457e"
+    },
+    "ready_spec": {
+      "size_bytes": 6049,
+      "sha256": "c6873a9900d62b893a9488c7ca5eeea9ec5e5024f26d9c3e4ef3b103fa2e3624",
+      "git_blob": "cc72fd9e956746ce9b0e0988eece17b305187848"
+    },
+    "only_top_level_ready_changed": true,
+    "complete_workflow_and_spec_roundtrip": true,
+    "nested_first_spec_unchanged": true
+  },
+  "canonical_source_pins": 11,
+  "source_authoring_scope": "The author of the already independently peer-reviewed reader source independently verifies root's concrete complete tree composition here; this is not a new independent review of its own source semantics.",
+  "original_or_copy_requests": 0,
+  "ref_actions": 0,
+  "native_execution": false,
+  "allocation_granted": false,
+  "native_acceptance": false
+}

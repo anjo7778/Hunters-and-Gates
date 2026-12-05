@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "kind": "independent_combined157af_retained_modern_failure_decoder_peer",
+  "verdict": "CLEAR",
+  "source_revision_requested": false,
+  "reviewed_code": {
+    "producer": {
+      "size_bytes": 33139,
+      "sha256": "ab40954c9c54c622313c2ff33dbcec85c664b494b3603dd23a2e6653bb69f366",
+      "git_blob": "7620305206c3cdf1b41968371682b06d4da72b66"
+    },
+    "workflow": {
+      "size_bytes": 46429,
+      "sha256": "6b2e08f1ccfde095051faeb9d2a2c5cf90df8338ce933f0dd78cada215a78017",
+      "git_blob": "b2ef6345e01257a51de067f428eefdcc40af0373"
+    },
+    "spec": {
+      "size_bytes": 6050,
+      "sha256": "8d7a34574b24a965f925d36a31785a64b19f56e0250c6c8dd9403fa0edbc5ac0",
+      "git_blob": "74670af55906888a273e8a23e9fbdab0494b6533"
+    },
+    "decoder": {
+      "size_bytes": 28998,
+      "sha256": "dbdfaf96bac7615f7b8906bed003864519f48dd524f9067eddac4206cdf87baa",
+      "git_blob": "721e3143d776b6713fa7e2d28f64a6043204b542"
+    }
+  },
+  "baseline": {
+    "producer": "088fa0316770782768d06378ab3ba1951c1ae1b0",
+    "workflow": "a23069f10d7adce564789a735d8cec1266312bc0",
+    "spec": "aaf63c4f84b6dda2fc899dd3d57ad4cc97d18667",
+    "decoder": "69b1e4dae5a58295bbe305c28e277aacaa5cdddb"
+  },
+  "checker": {
+    "size_bytes": 20121,
+    "sha256": "aa68dcb68afaaa5ed1422c4b47347f02dcae4d2f6ea15db30c31afe6ef15071f",
+    "git_blob": "6fae560c84bff5845c3ee2077984a9dcc3d72351"
+  },
+  "proof": {
+    "size_bytes": 61327,
+    "sha256": "b311c4f55fee90fb6eef1203f1141f7b24cbf793426144841eed3901a21f867c",
+    "git_blob": "2bee90acf3c03565c22a6b6a9583fd32e5a8cd67"
+  },
+  "static_verification": {
+    "checks": 1532,
+    "indexed_spans": 38,
+    "unified_hunks": 33,
+    "complete_forward_reverse_all_four_artifacts": true,
+    "unchanged_python_functions": 15,
+    "unchanged_NoRedirect_class": true,
+    "unchanged_js_sections": 14,
+    "full_unchanged_framing_prefix": {
+      "size_bytes": 3781,
+      "sha256": "15b321f03d4e0704d4d3ad055f2daab3f8b4c49c01d16b5d1718a2e2daba73ef",
+      "git_blob": "457e111bc84d6a3edfa9c39625a23988229ba6b4"
+    },
+    "complete_embedded_producer_exact": true,
+    "standalone_compact_workflow_decoder_and_producer_fixed_specs_agree": true,
+    "canonical_complete_bodies": 11,
+    "canonical_body_bytes": 329165
+  },
+  "semantic_review": [
+    "The saved-copy custody source is successful push HEAD 8ca363e3909e987d0d7e70c0f703fa570c597792, with sole parent 157af49f3f8073843c6bb5a89d70df3dc34ec2a5. The complete prior receipt separately retains the failed native PR test merge e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f and its ordered base/head parents.",
+    "Only distinct new retained-copy artifact 15926916846 is fixed for acquisition. The original native artifact 15925531482 and original Actions log remain spent. The complete outer artifact identity, first receipt, inner ZIP and three original member identities are independently fixed.",
+    "The narrow semantic change replaces the former single inner-member assertion with iteration over the three exact fixed original member names and identities. Full selected-frame accounting, regular-member checks, whole inner-manifest equality with the first receipt and before/after source/archive preservation remain unchanged.",
+    "The five exact selections are the complete first inspection, binary inner original ZIP, and complete Arsenal/residence/roadside-recovery failure JSONs. Their actual member identities are taken from the already-saved prior inspection. None of those computed JSON member SHA values was treated as a remotely saved body or fetched.",
+    "The decoder verifies raw/compressed frame identities, then whole decompressed original identities and the narrower fixed selection limit. It does not interpret the three failure JSONs or reconstruct fields; their raw bytes remain authoritative. Binary ZIP is excluded from the text accessor.",
+    "The first complete receipt is strictly parsed and compared to the complete inner manifest only when transported. The inner ZIP is independently full-hash verified by the decoder only when its frame is present. Compressed-export and aggregate portable omissions remain explicit.",
+    "All inherited limits remain: 128 MiB per ZIP, 32 MiB member and reviewed gzip wrapper ceiling, 512 MiB combined expansion, 1,024 entries, 1 MiB receipt, 8 MiB per selected failure JSON, 4 MiB portable aggregate, 16 MiB hosted log and 150,000 lines. The complete outer custody artifact remains retained for 90 days.",
+    "Timestamp/BOM framing, strict UTF-8/base64/JSON utility binding, ordered BEGIN/END accounting, source/run/job/artifact header binding, exact saved hosted-log identity and future externally supplied helper identity remain intact. The inherited SAVED_MODERN_LANDMARK_FRAME error prefix is unchanged and conveys no causal interpretation.",
+    "The pending standalone and workflow specification remains ready=false; the initial workflow validation rejects an unfilled template. No concrete new helper commit/run/log identity or acquisition authority is supplied by this peer."
+  ],
+  "source_and_metadata_binding": {
+    "saved_complete_prior_inspection": {
+      "size_bytes": 27652,
+      "sha256": "4d1d306aaf724851c718d8ec8a98f63e9a0649210fc6b0190722e6317c125ccd",
+      "git_blob": "b18d8729855b853cd7c85818f4c15a29164caf85"
+    },
+    "saved_recovery": {
+      "size_bytes": 5384,
+      "sha256": "0d208fdcff1396ce29332953f9067d92c12d8d64bc01430e9551f2c719b56472",
+      "git_blob": "40ce76f69aa6172e2df2b54894212d3a3dbb3501"
+    },
+    "saved_successful_custody_terminal": {
+      "size_bytes": 18801,
+      "sha256": "fd24da5c7c574f2abca24034a729862719c4016fc762f0ae5f721ab79ec036c4",
+      "git_blob": "7335565fef2f7ade0b5fbdd4b8b5239eb5f619e8"
+    },
+    "saved_retained_copy_artifact_metadata": {
+      "size_bytes": 1307,
+      "sha256": "fb25b2e3e9688686a75ca5fdb9b60c32c4813ba46635ba8773d71dd9d5898046",
+      "git_blob": "8ef58dccf365cb412afc197f3e0dffa97dc1f601"
+    },
+    "fresh_custody_commit": {
+      "size_bytes": 1226,
+      "sha256": "4d7c62d0bfa7af5b7120309c0d2092c9a565b8e1b88c1cda131c077858a208eb",
+      "git_blob": "3e8e1bcb26306fc1b61e4a2dc3364c498ca3369a"
+    },
+    "fresh_custody_workflow_directory": {
+      "size_bytes": 23319,
+      "sha256": "8532b214b2d24fae80467573e7519a69f5dce9eed149a56ba9c3ca8a0535e993",
+      "git_blob": "6ac739d52f8c44b2a07783ea2afdc6d4bdea145a"
+    },
+    "source_binding_scope": "All 11 complete source bodies were independently rehashed. Fresh custody commit/tree/ordered-parent metadata and the executed custody workflow tuple were checked here. This peer does not claim a new complete-tree audit or independently fresh directory lookup for every other source; the producer-side peer and root concrete gate retain that scope."
+  },
+  "exact_original_selections": [
+    {
+      "name": "inspection.json",
+      "output": "original-first-inspection.json.gz",
+      "limit": 1048576,
+      "role": "first_custody_inspection",
+      "content_kind": "utf8_json",
+      "layer": "outer",
+      "identity": {
+        "bytes": 27652,
+        "sha256": "4d1d306aaf724851c718d8ec8a98f63e9a0649210fc6b0190722e6317c125ccd",
+        "git_blob": "b18d8729855b853cd7c85818f4c15a29164caf85"
+      }
+    },
+    {
+      "name": "original.zip",
+      "output": "original-native-modern.zip.gz",
+      "limit": 33554432,
+      "role": "retained_original_native_archive",
+      "content_kind": "binary_zip",
+      "layer": "outer",
+      "identity": {
+        "bytes": 37932,
+        "sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+        "git_blob": "f2ddbcccef1064d9776c68f430f61ea97b789587"
+      }
+    },
+    {
+      "name": "full-arsenal-cast-failure-observation.json",
+      "output": "original-arsenal-cast-failure-observation.json.gz",
+      "limit": 8388608,
+      "role": "original_full_arsenal_cast_failure_observation",
+      "content_kind": "utf8_json",
+      "layer": "inner",
+      "identity": {
+        "bytes": 3755,
+        "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+        "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+      }
+    },
+    {
+      "name": "full-residence--2963563_-60_10076705-readiness-failure.json",
+      "output": "original-residence-readiness-failure.json.gz",
+      "limit": 8388608,
+      "role": "original_full_residence_readiness_failure_observation",
+      "content_kind": "utf8_json",
+      "layer": "inner",
+      "identity": {
+        "bytes": 28779,
+        "sha256": "49d20b4c1de8dee281884f2bfef30156ca2a9a434f1954dcb0369a027d4f091a",
+        "git_blob": "cc29a51aa190ad0be0c30616f6fce4edc610fb36"
+      }
+    },
+    {
+      "name": "full-roadside-recovery--2963550_-60_10076667-readiness-failure.json",
+      "output": "original-roadside-recovery-readiness-failure.json.gz",
+      "limit": 8388608,
+      "role": "original_full_roadside_recovery_readiness_failure_observation",
+      "content_kind": "utf8_json",
+      "layer": "inner",
+      "identity": {
+        "bytes": 33364,
+        "sha256": "c35fd3d37691806ddc65f3e2fc8a2077876fa7bbc553ba22ee366437f3523d7f",
+        "git_blob": "730f9c561857dc11711a7fa35a2f61cc4578cee9"
+      }
+    }
+  ],
+  "limitations": [
+    "Static review only: no producer, reader factory, accepted-log parser, JVM, game test or native execution.",
+    "No original/retained artifact download, original job-log endpoint, ref change, branch launch or source change was performed.",
+    "ZIP extraction and CRC checks remain hosted custody facts; this V8 review did not open an archive.",
+    "Actual helper terminal metadata and complete original helper-log custody must still be bound by the caller before decoding. Numeric helper IDs are not authenticated by their presence in expected-input metadata alone.",
+    "Any transported omission remains an omission. This peer does not claim that recovery has occurred, identify an Arsenal or readiness cause, or alter current native failure or qualification state.",
+    "Root retains acquisition allocation, ready-only fill, complete concrete tree review and launch authority."
+  ],
+  "native_acceptance": false
+}

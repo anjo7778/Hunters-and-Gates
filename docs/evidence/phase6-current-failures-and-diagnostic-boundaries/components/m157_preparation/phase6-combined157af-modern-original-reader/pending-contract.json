@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "kind": "current_combined157af_modern_original_reader_pending_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "proposed_branch": "diagnostic/phase6-combined157af-modern-originals-20261205",
+  "workflow_path": ".github/workflows/phase6-combined157af-modern-originals.yml",
+  "helper_sole_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "pending": {
+    "helper_commit": null,
+    "helper_tree": null,
+    "workflow_ready_blob": null,
+    "spec_ready_blob": null,
+    "helper_run_id": null,
+    "helper_job_id": null,
+    "helper_attempt": null,
+    "original_artifact_allocation_receipt": null,
+    "helper_original_log_allocation": null
+  },
+  "original": {
+    "schema": 1,
+    "ready": false,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "pull_request": 206,
+    "source_event": "pull_request",
+    "source_branch": "integration/phase6-native-closeout-20261204",
+    "source_workflow": ".github/workflows/powers.yml",
+    "run_id": 47501304718,
+    "run_attempt": 1,
+    "run_terminal_required": false,
+    "job_id": 145615714937,
+    "job_name": "modern-smoke / native-modern",
+    "job_conclusion": "failure",
+    "artifact_id": 15925531482,
+    "artifact_name": "huntersgates-modern-native-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "artifact_bytes": 37932,
+    "artifact_sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+    "helper_branch": "diagnostic/phase6-combined157af-modern-originals-20261205",
+    "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "original_full_job_log": {
+      "state": "retrieval_failed",
+      "git_blob": null,
+      "bytes": null,
+      "sha256": null,
+      "original_request_count": 1,
+      "endpoint_consumed": true,
+      "retry_allowed": false,
+      "retrieval_receipt_blob": "5ca2c6a565d00d6f5a74ab603b602ee2a8af320e",
+      "scope": "The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint.",
+      "consumed_receipt_blob": "99b8b1184ccda20bee92b61a6a51c137f4a532b5"
+    },
+    "source_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "source_checkout_role": "pull_request_test_merge",
+    "required_job_steps": [
+      {
+        "number": 6,
+        "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 7,
+        "name": "Reject stale transport test holders when switching to the city-only runtime",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "number": 8,
+        "name": "Verify optional Society absence with city and transport engines installed",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "number": 9,
+        "name": "Restore the full test profile without inheriting absence-run outputs",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "number": 10,
+        "name": "Preserve exact-source native acceptance records",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 11,
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "terminal_metadata_blob": "440b6db779759dae1f9ab435ceebffe9bd2d9347",
+    "artifact_metadata_blob": "7169269e1676b5e8b7acacc37fba04b1eabfd117"
+  },
+  "frozen_artifacts": [
+    {
+      "key": "producer",
+      "path": "producer.py",
+      "size_bytes": 29272,
+      "sha256": "3df1e756f6e18c952b7686ff65343598ee6487b8dbbf8693f76c1287553cdaa2",
+      "git_blob": "46547b535e74c4be2539210117314ccf4bac7793"
+    },
+    {
+      "key": "workflow",
+      "path": ".github/workflows/phase6-combined157af-modern-originals.yml",
+      "size_bytes": 38749,
+      "sha256": "8c20ef65ff9ed6be0f1b8ef8a9ef11d46fcbed98621b35c9319a1b2e6bb42f20",
+      "git_blob": "0a067a64fe43cbd8cdb081b7949d9750eaf35b5e"
+    },
+    {
+      "key": "spec",
+      "path": "reader-spec.ready-false.json",
+      "size_bytes": 3034,
+      "sha256": "1308b7a824c8b5eef6c5997f732f2eab3fcf0275554ae7be03ff51ff005259b7",
+      "git_blob": "3d1368777c1374e1c5fe7e5137f99a532622acb1"
+    },
+    {
+      "key": "decoder",
+      "path": "decode-current-modern-originals.mjs",
+      "size_bytes": 25641,
+      "sha256": "d211f327597b17529b84c3be244992ccdd839bb7a2331df5c1dd3afcabb92d34",
+      "git_blob": "0f1f3a0d135b914cbe6cdb6792266ce612859dd4"
+    }
+  ],
+  "derivation": {
+    "size_bytes": 116924,
+    "sha256": "2246cd9921a7a61b3458bd4df282a5a38e0bf40a05cac54d6ff8dc7a42c0b683",
+    "git_blob": "e3d379181a50a6c71862584f9a98f1cd79bfa3b5"
+  },
+  "patch": {
+    "size_bytes": 66148,
+    "sha256": "98447535d6f1be3f4e4ceb4432c835551ec5154f0999d54ddfd94dedcf8e3469",
+    "git_blob": "8cdd38bbfbfcd4e311261da8412d82c6990d0ad6"
+  },
+  "checker": {
+    "size_bytes": 15478,
+    "sha256": "4c1bed208107a70369afec533f474637eab69c334d635ab3abeb24a7d1120186",
+    "git_blob": "a0fcafa7c183fb6d62fc24db6c0813bcb560718c"
+  },
+  "proof": {
+    "size_bytes": 140510,
+    "sha256": "f6ebcc684dfd4ab310e795bc738bf971e4818f363444e49ae0e1be468ed3a557",
+    "git_blob": "ceeb0f8a31172eef006795b9d294a205cf87ec4a"
+  },
+  "source_binding": {
+    "size_bytes": 51266,
+    "sha256": "e0d109b4ed9ebe1af3a7d39146b650bffcd3d0f7599516310701ec95233305d6",
+    "git_blob": "6368727cc68f226cc16ab3808f0b97c2cecb2116"
+  },
+  "peer_status": {
+    "producer": "pending independent CI receipt",
+    "decoder": "pending independent client receipt",
+    "concrete_helper_tree": "root-owned pending"
+  },
+  "ownership": {
+    "original_artifact_id": 15925531482,
+    "original_artifact_state": "unallocated_unrequested_at_author_freeze",
+    "original_artifact_requests": 0,
+    "maximum_authorized_after_root_allocation": 1,
+    "original_job_id": 145615714937,
+    "original_log_state": "spent_unavailable",
+    "original_log_retries_allowed": false,
+    "original_job_log_request_count": 1,
+    "root_only_original_zip_and_helper_log": true
+  },
+  "source_roles": {
+    "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "executed_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "original_ordered_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "original_event": "pull_request",
+    "original_parent_run_terminal_required": false
+  },
+  "limits": {
+    "zip": 134217728,
+    "member": 33554432,
+    "expanded": 536870912,
+    "members": 1024,
+    "portable_payload": 4194304,
+    "receipt": 1048576,
+    "helper_job_minutes": 15,
+    "custody_retention_days": 90,
+    "selected_members": 16
+  },
+  "no_jvm_or_native_or_verifier_replay": true,
+  "canonical_observer_flag": "No async-readiness opt-in in actual canonical job; original member existence remains archive-conditional.",
+  "overlapping_final21_reader": "Root must explicitly retire the current combined157af whole21 reader before allocating this overlapping original Modern ZIP. Preparation does not allocate or revive any earlier budget.",
+  "native_acceptance_granted": false,
+  "remaining_review": "Independent producer/archive and paired decoder peers, exact ready-only fill, complete actual helper tree/ordered parent, fresh metadata/expiry/budget binding, root-owned launch and single acquisition; then root saves the complete sole original helper log before decoding."
+}

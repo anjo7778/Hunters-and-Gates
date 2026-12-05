@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "kind": "reproducible_current_journey_analysis_inputs",
+  "invocation": "eval(checker)(H, rawByGitBlob, eval('('+indexer+')'))",
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "checker": {
+    "size_bytes": 10315,
+    "sha256": "51aee84ca4e52d2de25d97cac60c676302b41733ea11e09cafe921859d9a5c28",
+    "git_blob": "60fda5e7d21d01f04f5f98bee265c439b829ec27"
+  },
+  "indexer": {
+    "size_bytes": 1301,
+    "sha256": "0e6d15d47a4b2e2c12c2ecdbaaed2960522f6465dcd158f4cc7e5e3ba7f88e19",
+    "git_blob": "b2c37a926cb2e9b9e3ad9fd7c0ef5de310abeda7"
+  },
+  "items": [
+    {
+      "role": "report",
+      "size_bytes": 1509423,
+      "sha256": "9b42b88f2ff9f543df5007696d78c8266b117746d376d50e6b2d2f7b20d0f278",
+      "git_blob": "b82e18e0264134183dc032c0ffa3aa0257d36a34",
+      "saved_git_fetches_this_review": 1
+    },
+    {
+      "role": "watchdog",
+      "size_bytes": 23046,
+      "sha256": "c1376b4f42696d9424516d5f1c5ef3253ffb153529045c87d9d0f5930194e0d6",
+      "git_blob": "a72cd0b8d571dcec719bd8e83d48a34c7b32e68b",
+      "saved_git_fetches_this_review": 1
+    },
+    {
+      "role": "derived",
+      "size_bytes": 742,
+      "sha256": "637132c066792404f2244a404cb40adcde2ac5fc02aee0ecc5062881919bbebe",
+      "git_blob": "0aa00e5d45f4716cf8de2b6abd474ef9523d9ea2",
+      "saved_git_fetches_this_review": 1
+    },
+    {
+      "role": "current complete original job log",
+      "size_bytes": 5163158,
+      "sha256": "c4c0640cf7272ff002f3a1027ba1f6991e02376106b197322a4fc47e9e82db8f",
+      "git_blob": "3d247c54022142eb176142462fa9a66d558c1e1a"
+    },
+    {
+      "role": "literal selections",
+      "size_bytes": 755344,
+      "sha256": "33386a0695521f100f295b6af1519c423d6a622105d0801e884ada5bf8d6d539",
+      "git_blob": "9aac882761ef6f426cbcde23e342d6753856d022"
+    },
+    {
+      "key": "transit",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 150748,
+      "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+      "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+    },
+    {
+      "key": "world",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 57019,
+      "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+      "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+    },
+    {
+      "key": "watchdog",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "size_bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+    },
+    {
+      "key": "air_timetable",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeAirTimetableObservation.java",
+      "size_bytes": 12882,
+      "sha256": "db6825e4c3e6fb9a3e39cc4bec56162f2e74d45ab915e1b41eb658d407e16591",
+      "git_blob": "0ecd16a661aa1f3554c35043f1de980e54eb01d4"
+    },
+    {
+      "key": "train_timetable",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java",
+      "size_bytes": 14302,
+      "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+      "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56"
+    },
+    {
+      "key": "private_air",
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "size_bytes": 16823,
+      "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+      "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e"
+    },
+    {
+      "key": "runtime",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "size_bytes": 15231,
+      "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+      "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+    },
+    {
+      "key": "movement_observer",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "size_bytes": 33933,
+      "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+      "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+    },
+    {
+      "key": "canonical_modern",
+      "path": ".github/workflows/modern-world.yml",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "key": "powers",
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    }
+  ],
+  "original_endpoint_policy": "All items are already-saved Git inputs. For the large original job log use its existing verified 40-chunk manifest; no original endpoint retry."
+}

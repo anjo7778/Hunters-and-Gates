@@ -1,0 +1,40 @@
+(function () {
+function verify(T, raw, L, G) {
+ let checks=0; function ok(v,m){checks++;if(!v)throw Error(m);}
+ for(const [id,body] of Object.entries(T))ok(typeof body==="string"&&G.identity(body).git_blob===id,"complete input identity "+id);
+ const mid="c0b652d9c78f55de9bf5698592433d3a8224eb38",m=JSON.parse(T[mid]);
+ ok(m.total_chunks===21&&m.chunks.length===21,"twenty-one chunks");
+ const whole=G.identity(raw);for(const k of ["size_bytes","sha256","git_blob"])ok(whole[k]===m.original[k],"whole "+k);
+ ok(raw.length===9740984&&whole.size_bytes===9740984&&!/[^\x00-\x7f]/.test(raw),"whole ASCII UTF16 and UTF8 lengths");
+ let cursor=0,total=0;for(let i=0;i<m.chunks.length;i++){const c=m.chunks[i];ok(c.index===i&&c.start_utf16===cursor,"contiguous chunk "+i);const s=raw.slice(c.start_utf16,c.end_utf16_exclusive),a=G.identity(s);for(const k of ["size_bytes","sha256","git_blob"])ok(a[k]===c[k],"chunk "+i+" "+k);ok(s.length===c.end_utf16_exclusive-c.start_utf16,"chunk length "+i);cursor=c.end_utf16_exclusive;total+=a.size_bytes;}
+ ok(cursor===raw.length&&total===whole.size_bytes,"complete joined length");
+ const rootProof=JSON.parse(T["b9f40ac253f50a7d9b6645b9f70b8103082d7bd8"]);ok(rootProof.direct_full_blob_readback_exact===false&&rootProof.complete_content_readback_exact_via_chunks===true,"direct-readback limit");
+ const counts=L.whole_log_scan.map(x=>({pattern:x.pattern,count:raw.split(x.pattern).length-1}));for(let i=0;i<counts.length;i++)ok(counts[i].count===0&&counts[i].count===L.whole_log_scan[i].count,"complete zero scan "+counts[i].pattern);
+ const assertions=[["HG_NATIVE_FAILURE nativetournamentreturnmovesonlyaftersectiontraversal",1],["Safe departure restores only the owned return, grants no health and preserves other section occupants",1],["EntityDepartureGameTests.java:109",1],["========= 595 GAME TESTS COMPLETE",1],["1 required tests failed",1],["Running test batch 'native_entity_departure:0' (2 tests)",1]];
+ for(const [text,n] of assertions)ok(raw.split(text).length-1===n,"exact count "+text);
+ function sliceCheck(x){const s=x.source_blob===whole.git_blob?raw:T[x.source_blob];ok(typeof s==="string","literal source");ok(s.slice(x.start_utf16,x.end_utf16_exclusive)===x.text,"literal exact "+x.label);ok((x.source_blob===whole.git_blob?x.start_utf16:G.utf8(s.slice(0,x.start_utf16)).length)===x.start_byte,"literal start byte");ok((x.source_blob===whole.git_blob?x.end_utf16_exclusive:G.utf8(s.slice(0,x.end_utf16_exclusive)).length)===x.end_byte_exclusive,"literal end byte");ok(s.slice(0,x.start_utf16).split("\n").length===x.start_line,"literal start line");ok(s.slice(0,x.end_utf16_exclusive).split("\n").length===x.end_line,"literal end line");ok(JSON.stringify(G.identity(x.text))===JSON.stringify(x.text_identity),"literal text identity");}
+ for(const x of [...L.spans,...L.error_headlines])sliceCheck(x);
+ const errors=[...raw.matchAll(/^.*\[(?:[^\]\n]*\/)?(?:ERROR|FATAL)\].*$/gm)];ok(errors.length===18&&L.error_headlines.length===18,"all ERROR/FATAL headlines");for(let i=0;i<errors.length;i++)ok(errors[i].index===L.error_headlines[i].start_utf16&&errors[i][0]===L.error_headlines[i].text,"error headline order");
+ const f=T["4be061794c037345f35c520408aed7abbe61ceac"],helper=f.slice(f.indexOf("    private static void observeTournamentReturnFailure("),f.indexOf("    private static List<Object> observationPosition("));
+ const pred=f.indexOf("boolean safeReturn ="),call=f.indexOf("if (!safeReturn) observeTournamentReturnFailure",pred),fin=f.indexOf("} finally {",call),guard=f.indexOf("h.assertTrue(safeReturn",fin);ok(pred>=0&&call>pred&&fin>call&&guard>fin,"original predicate and diagnostic finally order");
+ for(const x of ["f.actor.position().distanceToSqr(destination) < .001","!f.actor.getPersistentData().contains(\"huntersgates:tournament_return\")","!EntityDepartureCleanup.pending(f.actor)","f.actor.getHealth() <= health","witnesses.stream().noneMatch(Entity::isRemoved)"])ok(f.slice(pred,call).includes(x),"original conjunct "+x);
+ ok(f.includes("timeoutTicks = 100")&&f.includes("h.runAfterDelay(1, () -> {"),"original bounds");
+ ok(helper.includes("snapshot_reads_are_not_atomic")&&helper.includes("snapshot_conjuncts_are_post_predicate_reads"),"post-predicate limits explicit");
+ ok(helper.includes("bytes.length > 8192")&&helper.includes("line.length() > 512"),"observer bounds");
+ ok((helper.match(/System\.out\.(?:println|print)\(/g)||[]).length===6,"six System.out output call sites");
+ ok(!/getLogger|LOGGER|Logger/.test(helper),"no logger route in observer");
+ ok(helper.indexOf("java.nio.file.Files.write")<helper.indexOf('System.out.println("HG_NATIVE_TOURNAMENT_RETURN_FAILURE_BEGIN")'),"file write before success console marker");
+ ok(helper.includes('catch (Exception | LinkageError unavailable)')&&helper.includes('"HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE "'),"observer unavailable path");
+ ok(helper.includes('cwd.getParent().resolve("modern-native-evidence")')&&helper.includes('profile + "-tournament-return-failure-observation.json"'),"separate exact file route");
+ const collect=T["51bfa843c00751b05250c4a5889e7e6470ee90e6"];ok(!collect.includes("modern-native-evidence")&&!collect.includes("tournament-return"),"no separate snapshot selection");
+ for(const x of ['[("logs", "*.log"), ("crash-reports", "*.txt")]','source.stat().st_size <= 16 * 1024 * 1024','scrub(source.read_text(encoding="utf-8", errors="replace"))'])ok(collect.includes(x),"actual collector limit and transformation "+x);
+ const listener=T["dfb780e85dab1487fa76e3613e6c5976aa529807"];ok(listener.includes('LogUtils.getLogger().error("HG_NATIVE_FAILURE {}", test.getTestName(), test.getError())'),"actual logger failure route");
+ const scrub=T["a0b8837c2bd983e88f77b5c51f0abb7febec9206"].slice(T["a0b8837c2bd983e88f77b5c51f0abb7febec9206"].indexOf("def scrub("),T["a0b8837c2bd983e88f77b5c51f0abb7febec9206"].indexOf("\ndef ",T["a0b8837c2bd983e88f77b5c51f0abb7febec9206"].indexOf("def scrub(")+5));
+ ok((scrub.match(/re\.sub\(/g)||[]).length===5&&scrub.includes("return text"),"five replacement-only scrub statements");ok(!scrub.includes("HG_NATIVE")&&!scrub.includes("splitlines"),"no marker-specific or line dropping scrub");
+ const wf=T["f66285dab3a0d8aa2d68dff32a2492df31d11fdb"];ok(wf.includes("./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer")&&wf.includes("run: python tools/collect_addon_results.py")&&wf.includes("path: test-results/powers/"),"original execution and artifact route");
+ const archive=JSON.parse(T["9893ed06219efaa59eeb860bca31a454f7a34fd7"]);ok(archive.members.length===262,"whole original archive member count");ok(!archive.members.some(x=>/tournament-return|modern-native-evidence/i.test(x.name||x.path||"")),"no separate snapshot in complete archive manifest");
+ const prior=JSON.parse(T["8d5e405b46be22b941faf2cb2139808bfe125f94"]);ok(prior.complete_xml_counts.absence.records===595&&prior.complete_xml_counts.absence.failed===1&&prior.complete_xml_counts.full.failed===0,"previous complete XML episode boundary");
+ return {schema:1,kind:"independent_complete_core_absence_log_and_routing_static_proof",passed:true,checks,original:whole,manifest:mid,chunk_count:21,complete_chunk_and_whole_reconstruction:true,direct_whole_blob_fetch:false,whole_log_zero_counts:counts,error_headlines:18,literal_spans:L.spans.length,source_input_count:Object.keys(T).length,original_assertion_identified:true,failed_conjunct_identified:false,emission_success_identified:false,stdout_to_file_routing_established:false,behavior_correction_supported:false,source_changed:false,original_endpoint_requests:0,native_or_runtime_execution:false,scope:"The whole collector-written file log is verified; absent diagnostics do not establish no stdout emission or no uncollected file. The exact source and finally assertion preserve that limitation."};
+}
+return verify;
+})()

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "current_pr_journey_reader_actual_tree_peer_evidence_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-combined157af-journey-originals/client-concrete-tree-peer/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3725,
+      "sha256": "8b0a850dee7d31286ebbef389cf8aaa30a6dc09a8cc7eb8a7c454e1b8990117b",
+      "git_blob": "7f635688109423a5798df8e3b855da2a77263a12",
+      "role": "review",
+      "full_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-journey-originals/client-concrete-tree-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3061,
+      "sha256": "1c77a7b0ac61eac8bff45dbbe52be990f257bdc469154e327820d06ab603ebd2",
+      "git_blob": "4f5a8b6706ba5646860a0557bf624c1ac5fd03fb",
+      "role": "proof",
+      "full_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-journey-originals/client-concrete-tree-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9941,
+      "sha256": "a8b6778740d48ebcf60cf33cf07d2b76c5ce92c0533a7b9cb1f20e080bed5c02",
+      "git_blob": "879dbdbfe0729605d6dfd2a35a184795200fe15f",
+      "role": "checker",
+      "full_saved_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-journey-originals/client-concrete-tree-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4564,
+      "sha256": "f17506a7c75716321a97c875774336a07b8716a78a3a34589e36fd32c842d67e",
+      "git_blob": "fc76fcd3438d4f3b738799df6fd8a2e18141e004",
+      "role": "inputs",
+      "full_saved_readback_exact": true
+    }
+  ],
+  "file_count": 4,
+  "map_excludes_itself": true,
+  "source_author_role_separate_from_root_composition": true,
+  "source_content_peers": [
+    "7cea0a8b3d92fb146eeff8916f88e72ed2e5dc22",
+    "baf7d10871c83caf873feaec13b96747468095c9"
+  ],
+  "source_changes": 0,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_execution": false
+}

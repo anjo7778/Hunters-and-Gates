@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "kind": "current157af_modern_failure_analysis_static_inputs",
+  "hash_helper": {
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "scope": "pure V8 UTF-8/Git/SHA helper; no native or decoder factory"
+  },
+  "literal": {
+    "size_bytes": 178862,
+    "sha256": "dd6a247911891728a5a3c2aef1e80a45d128d05ecd4aa73fe7e2d37aaf80a53a",
+    "git_blob": "d8c5573b9b09efd9d227dfa876ad5a6f7a23368d",
+    "full_git_readback_exact": true
+  },
+  "inputs": {
+    "literal": {
+      "size_bytes": 178862,
+      "sha256": "dd6a247911891728a5a3c2aef1e80a45d128d05ecd4aa73fe7e2d37aaf80a53a",
+      "git_blob": "d8c5573b9b09efd9d227dfa876ad5a6f7a23368d"
+    },
+    "xml": {
+      "size_bytes": 133748,
+      "sha256": "f72e63ccd8ca181aa077c5994ea0c1159c74831b0e6841cde6344c5e0ba4c959",
+      "git_blob": "a6bd855166f005aa339488d9cfe17283853db4e7"
+    },
+    "recovery": {
+      "size_bytes": 2974,
+      "sha256": "9c2511cfc7b733067c5dd77c1cf0ebb8ba9c07513a74af78197998b6e7079e7f",
+      "git_blob": "07cd99da5221f4f3280f438db22eb677b1127a37"
+    },
+    "inspection": {
+      "size_bytes": 24060,
+      "sha256": "876e12219487ee69332e8ddb5e5207746acc803bbadc8dca817142598fe90ed3",
+      "git_blob": "2449793f28703b4fdc13cb4aa007f75b894c9f3a"
+    },
+    "historical_map": {
+      "size_bytes": 26543,
+      "sha256": "582cbc58f7efc72edba0a61158db4c011bdcef29ec5fbfa99edfee0ed0f4ba4f",
+      "git_blob": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513"
+    },
+    "project_binding": {
+      "size_bytes": 41986,
+      "sha256": "95bd9bd09ee9199e53e9437a9d6caf5077fca86920fbaa4863df610f869dc980",
+      "git_blob": "48159f73e2a519b51b3c6b079df4f4dd35aa3152"
+    },
+    "arsenal": {
+      "size_bytes": 3755,
+      "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+      "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+    },
+    "residence": {
+      "size_bytes": 28779,
+      "sha256": "49d20b4c1de8dee281884f2bfef30156ca2a9a434f1954dcb0369a027d4f091a",
+      "git_blob": "cc29a51aa190ad0be0c30616f6fce4edc610fb36"
+    },
+    "roadside": {
+      "size_bytes": 33364,
+      "sha256": "c35fd3d37691806ddc65f3e2fc8a2077876fa7bbc553ba22ee366437f3523d7f",
+      "git_blob": "730f9c561857dc11711a7fa35a2f61cc4578cee9"
+    },
+    "source:addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java": {
+      "size_bytes": 7780,
+      "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+      "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5"
+    },
+    "source:addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java": {
+      "size_bytes": 9771,
+      "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15",
+      "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+    },
+    "source:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java": {
+      "size_bytes": 22079,
+      "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+      "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+    },
+    "source:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java": {
+      "size_bytes": 122134,
+      "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+      "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+    },
+    "source:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java": {
+      "size_bytes": 16009,
+      "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+      "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+    },
+    "source:net/minecraft/server/level/ChunkHolder.java": {
+      "size_bytes": 14918,
+      "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+      "git_blob": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe"
+    },
+    "source:net/minecraft/server/level/ChunkMap.java": {
+      "size_bytes": 60373,
+      "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+      "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+    },
+    "source:net/minecraft/server/level/ServerLevel.java": {
+      "size_bytes": 77451,
+      "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+      "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+    },
+    "source:net/minecraft/server/level/ServerChunkCache.java": {
+      "size_bytes": 22621,
+      "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+      "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0"
+    },
+    "source:net/minecraft/server/level/DistanceManager.java": {
+      "size_bytes": 23492,
+      "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+      "git_blob": "615bef180899066145b2e066aa795965272ca185"
+    },
+    "source:net/minecraft/world/level/chunk/storage/EntityStorage.java": {
+      "size_bytes": 6510,
+      "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80",
+      "git_blob": "3b5558449190caeec32df8c1c15ecd5040ed351b"
+    },
+    "source:net/minecraft/world/level/entity/PersistentEntitySectionManager.java": {
+      "size_bytes": 20144,
+      "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+      "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+    }
+  },
+  "usage": "Fetch only these already-saved immutable Git text bodies, preserve complete UTF-8, pass the map as raw to the static checker with H from the pinned helper. No original, ZIP, native or workflow execution.",
+  "limits": [
+    "Project source binding records the reader-preparation state; current consumed-copy state comes only from the later actual recovery.",
+    "Source slices have computed identities and are not claimed as separately uploaded bodies."
+  ]
+}

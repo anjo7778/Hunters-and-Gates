@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "kind": "combined157af_modern_retained_failure_reader_static_checker_inputs",
+  "checker": {
+    "size_bytes": 16427,
+    "sha256": "0d621f4413a2cf431c68ed8b32fad76549c45ec875a4fd46c9895e621f7dbd83",
+    "git_blob": "09c5902babe1336469c343b178e83e80d5ef87b2"
+  },
+  "hash_helper": {
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "role": "pure UTF-8/SHA/Git identity utilities"
+  },
+  "result": {
+    "size_bytes": 17128,
+    "sha256": "f1c0cfda48f61ac3fa51eeae40a6d4eb4d8bca815eff725dce757cad1422e9a7",
+    "git_blob": "cbbd7de310c7958039701ce6a696e2dfafce4812"
+  },
+  "invocation": "Construct input with the exact UTF-8 body at each referenced Git blob, preserve actual_tuples and commit.inline_utf8 exactly, then call checkCurrentModernFailureReader(input,H). This is a pure text/hash checker; do not invoke the reader producer or decoder factory.",
+  "input": {
+    "base": {
+      "producer": {
+        "size_bytes": 29202,
+        "sha256": "56b76551291f90c62de6e405878fa5aa95bdb725d5f36045b00cfcf45b4f2088",
+        "git_blob": "088fa0316770782768d06378ab3ba1951c1ae1b0"
+      },
+      "workflow": {
+        "size_bytes": 40296,
+        "sha256": "b3a007113b9658fbd9989228f39ffa59a416ed797635441b59efafc45c72ed45",
+        "git_blob": "a23069f10d7adce564789a735d8cec1266312bc0"
+      },
+      "spec": {
+        "size_bytes": 4036,
+        "sha256": "43f451a18b7e1682acdde627c2ac3f356b557ead21ca2f6aa4fb9fcff2e86169",
+        "git_blob": "aaf63c4f84b6dda2fc899dd3d57ad4cc97d18667"
+      },
+      "decoder": {
+        "size_bytes": 25221,
+        "sha256": "31a4f10c83636578247505764214991dde58a26a268a04e3e9ea566af079edfb",
+        "git_blob": "69b1e4dae5a58295bbe305c28e277aacaa5cdddb"
+      }
+    },
+    "candidate": {
+      "producer": {
+        "size_bytes": 33139,
+        "sha256": "ab40954c9c54c622313c2ff33dbcec85c664b494b3603dd23a2e6653bb69f366",
+        "git_blob": "7620305206c3cdf1b41968371682b06d4da72b66"
+      },
+      "workflow": {
+        "size_bytes": 46429,
+        "sha256": "6b2e08f1ccfde095051faeb9d2a2c5cf90df8338ce933f0dd78cada215a78017",
+        "git_blob": "b2ef6345e01257a51de067f428eefdcc40af0373"
+      },
+      "spec": {
+        "size_bytes": 6050,
+        "sha256": "8d7a34574b24a965f925d36a31785a64b19f56e0250c6c8dd9403fa0edbc5ac0",
+        "git_blob": "74670af55906888a273e8a23e9fbdab0494b6533"
+      },
+      "decoder": {
+        "size_bytes": 28998,
+        "sha256": "dbdfaf96bac7615f7b8906bed003864519f48dd524f9067eddac4206cdf87baa",
+        "git_blob": "721e3143d776b6713fa7e2d28f64a6043204b542"
+      }
+    },
+    "derivation": {
+      "size_bytes": 141736,
+      "sha256": "35f2b43289da520496765f5e63c29811327e4ea682b00ae9b475e2905115258f",
+      "git_blob": "7f70f8faeca5e4f11a719fd9aa6cc8a460824d3e"
+    },
+    "patch": {
+      "size_bytes": 85283,
+      "sha256": "edb85e01eba0f90500f6dbe3542f48f38d2b4120ee02b069268ef74cd1f9cf8b",
+      "git_blob": "2f7a5d1df061f0b3b17592adb85db98885c5d6e2"
+    },
+    "sources": {
+      ".github/workflows/modern-world.yml": {
+        "size_bytes": 14277,
+        "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      },
+      ".github/workflows/powers.yml": {
+        "size_bytes": 12714,
+        "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+        "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+      },
+      "addon/build.gradle": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "tools/fetch_addon_dependencies.py": {
+        "size_bytes": 3247,
+        "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+        "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+      },
+      ".github/workflows/phase6-combined157af-modern-originals.yml": {
+        "size_bytes": 38748,
+        "sha256": "6b7874d1fd3fc1864a5cfde11a9d42e2a45f3116369b96916cf7d55bbb702300",
+        "git_blob": "05e1b1ad86a47bbf56d42d4b855af7d8f28e6574"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArmamentGameTests.java": {
+        "size_bytes": 11146,
+        "sha256": "f16b5252e6452251dec89537af7adbe22b978f83511292a3f83d780c8d38c9e8",
+        "git_blob": "8d4b4545f9ce509e5ad00f8d2c0017070882920a"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java": {
+        "size_bytes": 7780,
+        "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+        "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java": {
+        "size_bytes": 9771,
+        "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15",
+        "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java": {
+        "size_bytes": 22079,
+        "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+        "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java": {
+        "size_bytes": 122134,
+        "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+        "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java": {
+        "size_bytes": 16009,
+        "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+        "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+      }
+    },
+    "actual_tuples": {
+      ".github/workflows/modern-world.yml": {
+        "path": ".github/workflows/modern-world.yml",
+        "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+        "size": 14277,
+        "type": "file"
+      },
+      ".github/workflows/phase6-combined157af-modern-originals.yml": {
+        "path": ".github/workflows/phase6-combined157af-modern-originals.yml",
+        "sha": "05e1b1ad86a47bbf56d42d4b855af7d8f28e6574",
+        "size": 38748,
+        "type": "file"
+      },
+      ".github/workflows/powers.yml": {
+        "path": ".github/workflows/powers.yml",
+        "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+        "size": 12714,
+        "type": "file"
+      },
+      "tools/fetch_addon_dependencies.py": {
+        "path": "tools/fetch_addon_dependencies.py",
+        "sha": "33684b91aefb377c85268b5c0960a96a8ef04549",
+        "size": 3247,
+        "type": "file"
+      },
+      "addon/build.gradle": {
+        "path": "addon/build.gradle",
+        "sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+        "size": 71260,
+        "type": "file"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+        "size": 16009,
+        "type": "file"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "sha": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+        "size": 122134,
+        "type": "file"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+        "size": 22079,
+        "type": "file"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArmamentGameTests.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArmamentGameTests.java",
+        "sha": "8d4b4545f9ce509e5ad00f8d2c0017070882920a",
+        "size": 11146,
+        "type": "file"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+        "sha": "79fbb873de8f9ac2d9eb601c8a9026edef743526",
+        "size": 9771,
+        "type": "file"
+      },
+      "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "sha": "d05eede9efab8818eb9575598444271dc5bc8de5",
+        "size": 7780,
+        "type": "file"
+      }
+    },
+    "first_inspection": {
+      "size_bytes": 27652,
+      "sha256": "4d1d306aaf724851c718d8ec8a98f63e9a0649210fc6b0190722e6317c125ccd",
+      "git_blob": "b18d8729855b853cd7c85818f4c15a29164caf85"
+    },
+    "metadata": {
+      "size_bytes": 1307,
+      "sha256": "fb25b2e3e9688686a75ca5fdb9b60c32c4813ba46635ba8773d71dd9d5898046",
+      "git_blob": "8ef58dccf365cb412afc197f3e0dffa97dc1f601"
+    },
+    "terminal": {
+      "size_bytes": 18801,
+      "sha256": "fd24da5c7c574f2abca24034a729862719c4016fc762f0ae5f721ab79ec036c4",
+      "git_blob": "7335565fef2f7ade0b5fbdd4b8b5239eb5f619e8"
+    },
+    "recovery": {
+      "size_bytes": 5384,
+      "sha256": "0d208fdcff1396ce29332953f9067d92c12d8d64bc01430e9551f2c719b56472",
+      "git_blob": "40ce76f69aa6172e2df2b54894212d3a3dbb3501"
+    },
+    "commit": {
+      "identity": {
+        "size_bytes": 1226,
+        "sha256": "4d7c62d0bfa7af5b7120309c0d2092c9a565b8e1b88c1cda131c077858a208eb",
+        "git_blob": "3e8e1bcb26306fc1b61e4a2dc3364c498ca3369a"
+      },
+      "inline_utf8": "{\"sha\":\"8ca363e3909e987d0d7e70c0f703fa570c597792\",\"node_id\":\"C_kwDOWB8r6NoAKDhjYTM2M2UzOTA5ZTk4N2QwZDdlNzBjMGY3MDNmYTU3MGM1OTc3OTI\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/8ca363e3909e987d0d7e70c0f703fa570c597792\",\"html_url\":\"https://github.com/anjo7778/Hunters-and-Gates/commit/8ca363e3909e987d0d7e70c0f703fa570c597792\",\"author\":{\"name\":\"Jonatan\",\"email\":\"58578469+anjo7778@users.noreply.github.com\",\"date\":\"2026-12-05T09:47:56Z\"},\"committer\":{\"name\":\"Jonatan\",\"email\":\"58578469+anjo7778@users.noreply.github.com\",\"date\":\"2026-12-05T09:47:56Z\"},\"tree\":{\"sha\":\"539a6baac5b2741e1cd797aff92e45b96bd4bb5d\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/539a6baac5b2741e1cd797aff92e45b96bd4bb5d\"},\"message\":\"Inspect original Modern evidence for combined Phase 6 qualification\",\"parents\":[{\"sha\":\"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\"html_url\":\"https://github.com/anjo7778/Hunters-and-Gates/commit/157af49f3f8073843c6bb5a89d70df3dc34ec2a5\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+      "storage_scope": "Exact metadata response is embedded here; its computed Git identity is not a separate saved-body claim."
+    },
+    "binding": {
+      "size_bytes": 41986,
+      "sha256": "95bd9bd09ee9199e53e9437a9d6caf5077fca86920fbaa4863df610f869dc980",
+      "git_blob": "48159f73e2a519b51b3c6b079df4f4dd35aa3152"
+    }
+  },
+  "source_role": "Successful custody-reader source 8ca363; the nested prior receipt independently binds failed native PR checkout e364 and event head157af.",
+  "unavailable_original_member_bodies": "The three selected failure JSON body identities are only manifest pins until root's new retained-copy acquisition/recovery. Do not fetch their computed Git identities as existing saved blobs.",
+  "original_requests": 0,
+  "native_execution": false,
+  "ready": false
+}

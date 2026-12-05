@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "independent_core_guard_diagnostic_complete_actual_tree_peer_proof",
+  "passed": true,
+  "check_count": 79905,
+  "groups": [
+    "Both actual commit objects and complete ordered parent lists match the frozen plan.",
+    "Every complete actual leaf tuple and directory hash matches the plan; both trees were independently reencoded from leaf tuples using Git tree ordering and binary object encoding.",
+    "Exactly two replacements and one workflow addition; all 7,530 other leaves, every production leaf and every existing workflow are unchanged.",
+    "Exact reviewed fixture and collector bodies and single false-to-true job-gate fill are bound; all remaining workflow bytes and 13 steps are unchanged."
+  ],
+  "plan": {
+    "size_bytes": 3292879,
+    "sha256": "396a088c8ec7328c9be99c11ad4ef400015dba221542ce9b7ec3888f676bfe63",
+    "git_blob": "ce0c3cb9885b4ee44fcdfd826764aa3a4c9688c5"
+  },
+  "plan_body_fetched_once_and_fully_rehashed": true,
+  "base": {
+    "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "ordered_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ],
+    "leaves": 7532,
+    "directories_including_root": 941
+  },
+  "candidate": {
+    "commit": "0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+    "tree": "8db651ddf89d7f3c54899d0b9dfac6d72e5e3211",
+    "ordered_parents": [
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "leaves": 7533,
+    "directories_including_root": 941
+  },
+  "changes": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "4be061794c037345f35c520408aed7abbe61ceac",
+      "sha": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+    },
+    {
+      "path": "tools/collect_addon_results.py",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "51bfa843c00751b05250c4a5889e7e6470ee90e6",
+      "sha": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a"
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-tournament-return-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ceb8f5ebde42030cb98693bb5fe52aba5aeb7bf3"
+    }
+  ],
+  "preserved_leaves": 7530,
+  "replacements": 2,
+  "additions": 1,
+  "deletions": 0,
+  "all_production_leaves_preserved": 2654,
+  "all_preexisting_workflows_preserved": 19,
+  "api_received_identities": {
+    "parentCommit": {
+      "size_bytes": 1239,
+      "sha256": "33db53fc071ea71d149b220d37f1621b56c3dc6360b6f0f96edfe463492abd65",
+      "git_blob": "71c04696af833fd120abf2f2dbb165b4b345a306"
+    },
+    "candidateCommit": {
+      "size_bytes": 1235,
+      "sha256": "f70b67bb08987ba2d5edbaa25f2b0d174c1eb30777276d697ccaa9ddbcbf2825",
+      "git_blob": "d0c24e8d82fd067ecf40c384e604dd1d0e98b293"
+    },
+    "parentTree": {
+      "size_bytes": 2429610,
+      "sha256": "4c5c0ce4da0b4d2021521bfaa8a234d7ac3ab54c26f7ca336a4651edbb7a4077",
+      "git_blob": "7125ffd0df271e8bdea80a921e247ed3ad876940"
+    },
+    "candidateTree": {
+      "size_bytes": 2429900,
+      "sha256": "d57d498e02c5ecb6cc436d7e7a610e6db75e4aa6438a5c19ac07678b39844000",
+      "git_blob": "51886423da56e13442d521a7d5c5732d0e3967b3"
+    }
+  },
+  "api_identity_scope": "Complete received Git API response bytes were hashed; these fields alone do not claim that the response has been separately uploaded as a Git blob.",
+  "ready_only_reversal": true,
+  "full_tree_vectors_equal_and_independently_reencoded": true,
+  "source_peer": "145fa9dd1433e5d945646c5ef99755e2c4f112eb",
+  "source_peer_proof": "c8c0b45e251cb2797fb00c5f158687a765256575",
+  "qualifying_run": false,
+  "native_or_workflow_execution": false,
+  "original_or_artifact_requests": 0,
+  "ref_actions": 0
+}

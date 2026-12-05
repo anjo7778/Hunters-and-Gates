@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "retained_core_log_reader_terminal_immutable_source_binding",
+  "observed_at": "2026-12-05 10:19:20 UTC",
+  "actual_commit": {
+    "sha": "2786674341941aba3e95801310f30eb64a465c82",
+    "node_id": "C_kwDOWB8r6NoAKDI3ODY2NzQzNDE5NDFhYmEzZTk1ODAxMzEwZjMwZWI2NGE0NjVjODI",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/2786674341941aba3e95801310f30eb64a465c82",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/2786674341941aba3e95801310f30eb64a465c82",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T10:09:19Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T10:09:19Z"
+    },
+    "tree": {
+      "sha": "edd87b3b6689c7cfeaa3cf975d52de8f9c9cbf3f",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/edd87b3b6689c7cfeaa3cf975d52de8f9c9cbf3f"
+    },
+    "message": "Recover retained Core absence failure log without repeating the original request",
+    "parents": [
+      {
+        "sha": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "workflow": ".github/workflows/phase6-combined157af-core-absence-log.yml",
+  "ready_workflow": {
+    "size_bytes": 41959,
+    "sha256": "d1f1e70d255bf82a80827fbea6bd79ba0907747431b6f84f5c6c3dda54b15653",
+    "git_blob": "e2b20127706655780bc2475cda426bc130bd236e"
+  },
+  "full_plan": {
+    "size_bytes": 3291920,
+    "sha256": "4f26b10ad7fe7369c0704bb3c61d42a17a4febebbd1dbf507336b71dc0af3993",
+    "git_blob": "c04a02aa5ff2759acc0e8bf36cd35cd5ef5910ad"
+  },
+  "root_complete_tree_proof": "d1275c760dbd26138e99bddec9af614f66647bdc",
+  "independent_complete_tree_peer": "bf01a8923036d06e98fc335eeaa602c78ffde754",
+  "independent_complete_tree_proof": "7454d936a4ab3b866df0f64a04048861a2f0fb29",
+  "terminal": "6bbe42724611a252fa4410e97b1d9c1aea78a462",
+  "new_recursive_fetch": false,
+  "scope": "Complete immutable verified composition plus fresh exact terminal commit/tree/ordered parents."
+}

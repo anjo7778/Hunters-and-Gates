@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "kind": "modern157af_complete_selected_originals_saved_map",
+  "original_artifact": 15925531482,
+  "source_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "source_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "inspection": "b18d8729855b853cd7c85818f4c15a29164caf85",
+  "decoder_binding": "0fb40c34907708437201e16893d0a389113d3167",
+  "reader_log": {
+    "size_bytes": 171048,
+    "sha256": "8b722757a1f161352602318eeb720eb04de1546e0622b7ad277a8b1aaaf0d4a8",
+    "git_blob": "948812a7406faed37dc70d604c331b0e6cd6d5e7"
+  },
+  "files": [
+    {
+      "output": "original-full-native.xml.gz",
+      "source_path": "full-native.xml",
+      "key": "m157.original.full-native.xml",
+      "size_bytes": 133748,
+      "sha256": "f72e63ccd8ca181aa077c5994ea0c1159c74831b0e6841cde6344c5e0ba4c959",
+      "git_blob": "a6bd855166f005aa339488d9cfe17283853db4e7",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 27815,
+        "git_blob": "175518cfd3356a1321f74f4c00ed40fff652e75b",
+        "sha256": "58293d24ea2fd95444ade1dd32e10d4c5062f725726a5ef0a66e34791b4d62d7"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "948812a7406faed37dc70d604c331b0e6cd6d5e7"
+    },
+    {
+      "output": "original-source.json.gz",
+      "source_path": "source.json",
+      "key": "m157.original.source.json",
+      "size_bytes": 167,
+      "sha256": "4662bff7e5770452526886145078d675268994d55ed636c1359338984ea1f2b9",
+      "git_blob": "ef3c3818f03ca84a55238794855be843a61e7454",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 151,
+        "git_blob": "e9279f459e8a2d58d27a60df5eda1b0f6c8edb9f",
+        "sha256": "d0d6fada933bbab5f1e60d1fc95e61743d1193923b2fcc98a89c98251eb52e0a"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "948812a7406faed37dc70d604c331b0e6cd6d5e7"
+    },
+    {
+      "output": "original-full-terrain-cost.json.gz",
+      "source_path": "full-terrain-cost.json",
+      "key": "m157.original.full-terrain-cost.json",
+      "size_bytes": 301,
+      "sha256": "04c6eeab3fa1043ebc90e09c6e7128e47c8822f08b0e48b8e4cde29e000dbef9",
+      "git_blob": "ce8db54a7f9069f84847b95af15c137dfa460cb9",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 230,
+        "git_blob": "3468cf76079a53d4866ed33d140b363076600e17",
+        "sha256": "e8f01480acb7677e988d051d360a14fd7a9364f495f24ed1bcbe2fe003d0333e"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "948812a7406faed37dc70d604c331b0e6cd6d5e7"
+    },
+    {
+      "output": "original-full-coarse-survey-cost.json.gz",
+      "source_path": "full-coarse-survey-cost.json",
+      "key": "m157.original.full-coarse-survey-cost.json",
+      "size_bytes": 1069,
+      "sha256": "4eac2c1466143125a68e893ddd49ae3105bc92003817620334070b216ed357ca",
+      "git_blob": "b46991fd06b84f3236ca9aefdb6d87d1953d2284",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 449,
+        "git_blob": "35a629f2333e4f1820c265ad1a7f5665f716dcd5",
+        "sha256": "478d3475de53c9645814316440385d13a563b4a4d88c84ac266371d8b314ab92"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "948812a7406faed37dc70d604c331b0e6cd6d5e7"
+    },
+    {
+      "output": "original-full-weapon-funds-observations.log.gz",
+      "source_path": "full-weapon-funds-observations.log",
+      "key": "m157.original.full-weapon-funds-observations.log",
+      "size_bytes": 65169,
+      "sha256": "5b89048a7ca9682db717ac3602489035b7835a1c8e699d1b7b6bd2eae3756f56",
+      "git_blob": "2aa5da31357e8cf3597ccfff029b9bfee19d08ed",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 1971,
+        "git_blob": "2547d744453c5fd46473018b818c8155c7ff94d7",
+        "sha256": "2a1e74d7de3825c241c3e3433af1ece8ecba57b9e8d449efa82e31e2609cd9ba"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "948812a7406faed37dc70d604c331b0e6cd6d5e7"
+    },
+    {
+      "output": "original-weapon-funds-retention.json.gz",
+      "source_path": "weapon-funds-retention.json",
+      "key": "m157.original.weapon-funds-retention.json",
+      "size_bytes": 1305,
+      "sha256": "5be0fbbb4ad2f7b66561fef0a9e148dd56c05d2fe168e035e46cc61ae7eaaf94",
+      "git_blob": "9c17ec3e7a5b7c1bd83ba9a6c2b538351acf445e",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 410,
+        "git_blob": "d0a14ca211f42c44c8dc7603d220c894b7449266",
+        "sha256": "86052e16fa619b1f62f079452faa1c2ff03df03a80d4dc477d70daff61493901"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "948812a7406faed37dc70d604c331b0e6cd6d5e7"
+    }
+  ],
+  "complete_original_count": 6,
+  "selected_originals_expected": 16,
+  "selected_originals_not_exported": [
+    {
+      "name": "full-landmark-async-readiness.json",
+      "output": "original-full-landmark-async-readiness.json.gz",
+      "role": "original_full_profile_landmark_async_readiness",
+      "content_kind": "utf8_json",
+      "limit": 32768,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    },
+    {
+      "name": "full-cold_signal-async-readiness.json",
+      "output": "original-full-cold_signal-async-readiness.json.gz",
+      "role": "original_full_profile_cold_signal_async_readiness",
+      "content_kind": "utf8_json",
+      "limit": 32768,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    },
+    {
+      "name": "full-landmark-failure-observation.json",
+      "output": "original-full-landmark-failure-observation.json.gz",
+      "role": "original_full_profile_landmark_failure_observation",
+      "content_kind": "utf8_json",
+      "limit": 131072,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    },
+    {
+      "name": "without-society.xml",
+      "output": "original-without-society.xml.gz",
+      "role": "original_society_absence_native_report",
+      "content_kind": "utf8_xml",
+      "limit": 8388608,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    },
+    {
+      "name": "without-society-landmark-async-readiness.json",
+      "output": "original-without-society-landmark-async-readiness.json.gz",
+      "role": "original_absence_profile_landmark_async_readiness",
+      "content_kind": "utf8_json",
+      "limit": 32768,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    },
+    {
+      "name": "without-society-cold_signal-async-readiness.json",
+      "output": "original-without-society-cold_signal-async-readiness.json.gz",
+      "role": "original_absence_profile_cold_signal_async_readiness",
+      "content_kind": "utf8_json",
+      "limit": 32768,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    },
+    {
+      "name": "without-society-landmark-failure-observation.json",
+      "output": "original-without-society-landmark-failure-observation.json.gz",
+      "role": "original_absence_profile_landmark_failure_observation",
+      "content_kind": "utf8_json",
+      "limit": 131072,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    },
+    {
+      "name": "without-society-terrain-cost.json",
+      "output": "original-without-society-terrain-cost.json.gz",
+      "role": "original_absence_profile_terrain_cost",
+      "content_kind": "utf8_json",
+      "limit": 8388608,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    },
+    {
+      "name": "without-society-coarse-survey-cost.json",
+      "output": "original-without-society-coarse-survey-cost.json.gz",
+      "role": "original_absence_profile_coarse_survey_cost",
+      "content_kind": "utf8_json",
+      "limit": 8388608,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    },
+    {
+      "name": "without-society-weapon-funds-observations.log",
+      "output": "original-without-society-weapon-funds-observations.log.gz",
+      "role": "original_absence_profile_bounded_funds_observations",
+      "content_kind": "utf8_text",
+      "limit": 262144,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    }
+  ],
+  "portable_frames": 7,
+  "portable_frame_omissions": 0,
+  "all_transported_original_gzip_bytes_verified": true,
+  "all_declared_exports_accounted_for": true,
+  "scope": "Complete authoritative uncompressed originals saved/read back. Ten missing selected members remain missing; zero aggregate frame omissions does not imply full selector presence. Gzip transport remains in the complete saved reader log; no second ZIP acquisition.",
+  "native_acceptance": false
+}

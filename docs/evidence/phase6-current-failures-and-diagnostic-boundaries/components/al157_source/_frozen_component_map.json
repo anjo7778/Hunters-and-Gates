@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "kind": "arsenal_lifecycle_author_evidence_map",
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "count": 26,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source-manifest.json",
+      "size_bytes": 7302,
+      "sha256": "5cc6403c4774307743eb5a304d35bd3895f06d8cb471f4bcb018216bd209d740",
+      "git_blob": "b27860cf508fcf378c5795d5f4e398646552d747"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source-map.json",
+      "size_bytes": 4296,
+      "sha256": "f313ba5afaaccf93f16a552b0490eabaca15707e183482b38229b141196f86e4",
+      "git_blob": "c0f66178c22bddc14a1d75014992711b0bb1e0ff"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source-indexed-derivation.json",
+      "size_bytes": 45503,
+      "sha256": "e2d5861c6b9521f7d33c46ea2a6b0c8baeac13ff5ded9132ec3d67d61685a151",
+      "git_blob": "05c6ed399d53970f5e45268e233ad287495b4531"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source.patch",
+      "size_bytes": 44933,
+      "sha256": "eff731e1bde03ade46c5d570bb5b37399123f0d8554e40678a3345291580adb7",
+      "git_blob": "dde58e96d207683769d7c2e18379c6cfb26edea1"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/check-source.js",
+      "size_bytes": 27458,
+      "sha256": "697bc23c3d42ac6b02ecbcd8a48f301998f895597bdc88efe7ce52b051aff320",
+      "git_blob": "783e6c1a790f566f3a5a84a70d0069641e697f84"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source-proof.json",
+      "size_bytes": 189789,
+      "sha256": "685face574cc55287b772523d0b66a85cf53b74ebf5c37242750732aa083a275",
+      "git_blob": "cf6e72989b6bc1dad0a7bf6ddc117ec116e6253e"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source-checker-inputs.json",
+      "size_bytes": 11784,
+      "sha256": "5cf8c2e176607da38b678400c9ae67c7ddb70e595188a7ec721b156313d056db",
+      "git_blob": "461d64cd6c54e7a1bbcf75866adeeeb842055340"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source-api-binding.json",
+      "size_bytes": 40245,
+      "sha256": "6e4970cd7ade27c18f331e2fb9a43acbe30aa525781973748e7b362d39c4d2b6",
+      "git_blob": "af8efeb7722a6f6e01158a95b90adec28406adb3"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/complete-ascii-projection.json",
+      "size_bytes": 31988,
+      "sha256": "717f021757e6b7dae4a1de7b58d2ef8034bd5ae7932f230dd2b4e4b85f7a682b",
+      "git_blob": "2ce7c2c4638f10a6806ef8ff03d42426862237ad"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/project-record.js",
+      "size_bytes": 3298,
+      "sha256": "3472180ad0f4e85bf80bea186754dec8d33f1c8c4c6df820d2a96ac5edb2cf74",
+      "git_blob": "9bcf6155f74716c29e1c94d767b88927cd5fed8f"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/author-review.json",
+      "size_bytes": 7412,
+      "sha256": "8cac8db0d8845292c2ae166b2cbbc0076717e45ca63f4151eeda36c1ead940a4",
+      "git_blob": "afce99a4692297e0ae8c8e3e83b7817eb2115b97"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/pending-contract.json",
+      "size_bytes": 2286,
+      "sha256": "635bf21579b8a0fc8dcf4862d97281d578e2f7bb56152ac7804ef65dcb48a6fb",
+      "git_blob": "0815b84be12b2e745bff21ff781dbf168ee00a58"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source/addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "size_bytes": 8648,
+      "sha256": "6994269993d669969dd033e4ea7e0f7af591b60d50344bb0ac1149f851d481c0",
+      "git_blob": "9f83841722d02ace5e6eff2f61b0b6f55d64fef3"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source/addon/build.gradle",
+      "size_bytes": 71418,
+      "sha256": "6272bf5798aef000d72f2c31649bbffa4ead7e697280344525aa6414d96a27d6",
+      "git_blob": "00f43adb0e418fc21370b70de1be23529d382140"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source/addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "size_bytes": 1331,
+      "sha256": "6b50b1dd0967b8b3f8647ceb243479f04753cc2c714a6e712a712da6717cbf2d",
+      "git_blob": "9ca89a2327418b6b302e056ed69753dd2e38a6a5"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source/addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "size_bytes": 29195,
+      "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+      "git_blob": "8a811b3a2f177fa701878133aeb32063139b599b"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source/addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerDeathObservationMixin.java",
+      "size_bytes": 2143,
+      "sha256": "3568ffe7cc38fb39b49a9d347a771b7e57c94d53d39f85c6c3940eee5d63e804",
+      "git_blob": "9070aaf11e51d753cb792fbafc0034da1c578477"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source/addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerRemovalObservationMixin.java",
+      "size_bytes": 1234,
+      "sha256": "97cc41d602481275db1918a35967aad10feb5a1ca1c6ff2a893935b4beff3f26",
+      "git_blob": "154df4da275d26715847bea7499edda0a6b76301"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source/addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerTestFinishObservationMixin.java",
+      "size_bytes": 861,
+      "sha256": "b6fa78f6f24c806bbd0f5c6642af169db02530f44135bfb377d1f158d0f8f1d5",
+      "git_blob": "cf3762b43a9d1386c79b8eda0f67ad32d455667e"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source/addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerLifecycleObservationPlugin.java",
+      "size_bytes": 977,
+      "sha256": "ea24b2b139e0f31839f8ee60c25abff7ec07346c8efcd432dcda2bbea00fd6f4",
+      "git_blob": "f9b2337617c4b4e28a1575b95bc1cc1331fbb6b1"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/source/addon/src/gameTest/resources/huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json",
+      "size_bytes": 411,
+      "sha256": "ce0496101a1c5fc36e54d0381784f4dd8b0d005cee3a2a6ca724818ae0c8376c",
+      "git_blob": "8385c143e875fbee3b187bf94caed346e097e525"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/binding/fixture_dir.json",
+      "size_bytes": 6361,
+      "sha256": "107a36413ce8f14961ae55f751936ab31aec327e5f57f1a317ab2456cc765e97",
+      "git_blob": "0a8457c5ee9357d1b151660fa6f4ff9513a09e93"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/binding/mixin_dir.json",
+      "size_bytes": 34815,
+      "sha256": "f9ba6f68644dde3da6ef0e6177cf94e5d1f574bfcba8718890be6f01d678310a",
+      "git_blob": "52c63bd66a75701f8381411aa0706a6083ba642e"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/binding/resource_dir.json",
+      "size_bytes": 15803,
+      "sha256": "d9b05d326b8f7cb5e7f82b5c396ef58e5b10ad7d9b61ec2a04c375483b2a1648",
+      "git_blob": "974fed9062fe1306e6b93018976046922513fa44"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/binding/toml_dir.json",
+      "size_bytes": 1264,
+      "sha256": "8a78e8d87d84e6a9bc74a9e1a6a1f713056a7c261bd9c36b36082e75be3f87c5",
+      "git_blob": "ed791c204142ef5cdd63c99d19cc141129720191"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-observation/sidecar-path-correction.json",
+      "size_bytes": 2070,
+      "sha256": "4ad03200a07349ceb448c929326df9fee8162ed5cd4218ac6fd73edbf8d98e85",
+      "git_blob": "5c899073a2b4bfe407ea8d8a3848a589f7e18eb1"
+    }
+  ],
+  "status": "SOURCE_FROZEN_PEER_PENDING",
+  "scope": "Immutable complete source and pure-text proof artifacts; no runtime or acceptance result.",
+  "supersedes": {
+    "size_bytes": 8002,
+    "sha256": "4e48941013fdc602d219384e58d82ce6f33c3b1f1f9f7aa8954353edd1cfbd9d",
+    "git_blob": "8f403f7aaa77aed6b88e0ede18c255a52d3fc920"
+  }
+}

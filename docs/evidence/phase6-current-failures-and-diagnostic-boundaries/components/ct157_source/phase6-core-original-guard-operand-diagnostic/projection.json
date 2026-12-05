@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "static_conservative_core_guard_failure_ASCII_projection",
+  "projection": {
+    "kind": "read_only_tournament_return_guard_failure_v2",
+    "source_commit": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff[omitted]",
+    "frozen_original_guard_pass": false,
+    "scope": "Original returned guard operands from the held fixture actor and original witness stream; no diagnostic entity queries",
+    "guard_completed_normally": true,
+    "operand_reads_are_not_atomic": true,
+    "later_short_circuited_operands_are_unobserved": true,
+    "original_test_timeout_ticks": 100,
+    "original_observation_delay_ticks": 1,
+    "original_start": [
+      -1.7976931348623157e+308,
+      -1.7976931348623157e+308,
+      -1.7976931348623157e+308
+    ],
+    "saved_destination": [
+      -1.7976931348623157e+308,
+      -1.7976931348623157e+308,
+      -1.7976931348623157e+308
+    ],
+    "original_health": -1.7976931348623157e+308,
+    "original_guard_operands": {
+      "destination_distance_squared": {
+        "evaluated": true,
+        "value": -1.7976931348623157e+308
+      },
+      "return_tag_present": {
+        "evaluated": true,
+        "value": false
+      },
+      "cleanup_pending": {
+        "evaluated": true,
+        "value": false
+      },
+      "actor_health": {
+        "evaluated": true,
+        "value": -1.7976931348623157e+308
+      },
+      "original_witness_stream_none_removed": {
+        "evaluated": true,
+        "value": false
+      }
+    },
+    "original_predicates": [
+      "distance_squared < 0.001",
+      "return_tag_present == false",
+      "cleanup_pending == false",
+      "actor_health <= original_health",
+      "witness_stream_none_removed == true"
+    ],
+    "not_measured": [
+      "later short-circuited guard operands",
+      "individual witness predicate calls",
+      "destination load/collision/liquid/support at restoration",
+      "actor pose or health at the earlier Post drain",
+      "intermediate actor changes"
+    ]
+  },
+  "json": "{\n  \"kind\": \"read_only_tournament_return_guard_failure_v2\",\n  \"source_commit\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff[omitted]\",\n  \"frozen_original_guard_pass\": false,\n  \"scope\": \"Original returned guard operands from the held fixture actor and original witness stream; no diagnostic entity queries\",\n  \"guard_completed_normally\": true,\n  \"operand_reads_are_not_atomic\": true,\n  \"later_short_circuited_operands_are_unobserved\": true,\n  \"original_test_timeout_ticks\": 100,\n  \"original_observation_delay_ticks\": 1,\n  \"original_start\": [\n    -1.7976931348623157e+308,\n    -1.7976931348623157e+308,\n    -1.7976931348623157e+308\n  ],\n  \"saved_destination\": [\n    -1.7976931348623157e+308,\n    -1.7976931348623157e+308,\n    -1.7976931348623157e+308\n  ],\n  \"original_health\": -1.7976931348623157e+308,\n  \"original_guard_operands\": {\n    \"destination_distance_squared\": {\n      \"evaluated\": true,\n      \"value\": -1.7976931348623157e+308\n    },\n    \"return_tag_present\": {\n      \"evaluated\": true,\n      \"value\": false\n    },\n    \"cleanup_pending\": {\n      \"evaluated\": true,\n      \"value\": false\n    },\n    \"actor_health\": {\n      \"evaluated\": true,\n      \"value\": -1.7976931348623157e+308\n    },\n    \"original_witness_stream_none_removed\": {\n      \"evaluated\": true,\n      \"value\": false\n    }\n  },\n  \"original_predicates\": [\n    \"distance_squared \\u003c 0.001\",\n    \"return_tag_present \\u003d\\u003d false\",\n    \"cleanup_pending \\u003d\\u003d false\",\n    \"actor_health \\u003c\\u003d original_health\",\n    \"witness_stream_none_removed \\u003d\\u003d true\"\n  ],\n  \"not_measured\": [\n    \"later short-circuited guard operands\",\n    \"individual witness predicate calls\",\n    \"destination load/collision/liquid/support at restoration\",\n    \"actor pose or health at the earlier Post drain\",\n    \"intermediate actor changes\"\n  ]\n}\n",
+  "identity": {
+    "size_bytes": 1935,
+    "sha256": "9a4b434321172e50b0692d3d441acb7c37168ef096bb4d962231e1f91b7b96ad",
+    "git_blob": "120f7b40f5ba85dd0759ddaa7229897fefec34c6"
+  },
+  "line_count": 58,
+  "max_line_characters": 191,
+  "bounds": {
+    "utf8_bytes": 8192,
+    "max_line_characters": 512
+  },
+  "scope": "Conservative fully populated ASCII field projection, not a native record. Uses all five evaluated operands, a maximum-length bounded source string, and long finite double text even for the float field; default Gson HTML-safe characters are expanded. Earlier short-circuits replace values with null. This is not a guarantee for arbitrary escaping or non-ASCII; the unchanged runtime 8 KiB/512-character refusal remains authoritative.",
+  "native_execution": false
+}

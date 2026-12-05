@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "kind": "combined157af_failed_core_artifact_metadata_no_original_acquisition",
+  "observed_at": "2026-12-05 09:12:31 UTC",
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "run_id": 47501304718,
+  "job_id": 145615714735,
+  "job_conclusion": "failure",
+  "original_log_unavailable": true,
+  "owner_ledger": "d942010dc550b70053560e9e0c30bb038d84ca09",
+  "artifact": {
+    "id": 15925202216,
+    "name": "huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "size_in_bytes": 3024222,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925202216",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925202216/zip",
+    "expired": false,
+    "created_at": "2026-12-05T09:05:52Z",
+    "expires_at": "2026-12-12T09:05:51Z",
+    "updated_at": "2026-12-05T09:05:52Z",
+    "digest": "sha256:c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
+    "workflow_run": {
+      "id": 47501304718,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    }
+  },
+  "complete_listing_as_returned": {
+    "artifacts": [
+      {
+        "id": 15926180012,
+        "name": "hg-combat-compatibility-art-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_in_bytes": 67842,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15926180012",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15926180012/zip",
+        "expired": false,
+        "created_at": "2026-12-05T09:12:17Z",
+        "expires_at": "2026-12-12T09:12:17Z",
+        "updated_at": "2026-12-05T09:12:17Z",
+        "digest": "sha256:f679f066913e961caa95c2f72525d9d32e795839238bc77af7d1b61cbda5451c",
+        "workflow_run": {
+          "id": 47501304718,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-native-closeout-20261204",
+          "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        }
+      },
+      {
+        "id": 15926135254,
+        "name": "hg-slr-compatibility-art-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_in_bytes": 42510,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15926135254",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15926135254/zip",
+        "expired": false,
+        "created_at": "2026-12-05T09:12:15Z",
+        "expires_at": "2026-12-12T09:12:14Z",
+        "updated_at": "2026-12-05T09:12:15Z",
+        "digest": "sha256:675f2a220fcf5e372fea64978359fe293ba4466ebf0965a7c4f5c33a74b69abd",
+        "workflow_run": {
+          "id": 47501304718,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-native-closeout-20261204",
+          "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        }
+      },
+      {
+        "id": 15925650023,
+        "name": "huntersgates-city-order-3-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_in_bytes": 2638046,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925650023",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925650023/zip",
+        "expired": false,
+        "created_at": "2026-12-05T09:02:21Z",
+        "expires_at": "2026-12-12T09:02:18Z",
+        "updated_at": "2026-12-05T09:02:21Z",
+        "digest": "sha256:126c02204a27f46d0979559a5d7300257d30748968df502f612cc18bd861883a",
+        "workflow_run": {
+          "id": 47501304718,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-native-closeout-20261204",
+          "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        }
+      },
+      {
+        "id": 15925631907,
+        "name": "hg-society-office-materials-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_in_bytes": 6592,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925631907",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925631907/zip",
+        "expired": false,
+        "created_at": "2026-12-05T09:12:18Z",
+        "expires_at": "2026-12-12T09:12:18Z",
+        "updated_at": "2026-12-05T09:12:18Z",
+        "digest": "sha256:c0af03139e3dd88e76bb2bbf902ea923976af4a799137a9b1284dfbd0a322b28",
+        "workflow_run": {
+          "id": 47501304718,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-native-closeout-20261204",
+          "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        }
+      },
+      {
+        "id": 15925512321,
+        "name": "huntersgates-rendered-client-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_in_bytes": 113423984,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925512321",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925512321/zip",
+        "expired": false,
+        "created_at": "2026-12-05T09:12:25Z",
+        "expires_at": "2026-12-12T09:12:21Z",
+        "updated_at": "2026-12-05T09:12:25Z",
+        "digest": "sha256:c3cb397a56c305fd7b0dab3fe96a101936344972f8b91f34dcc1514a70ff01bc",
+        "workflow_run": {
+          "id": 47501304718,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-native-closeout-20261204",
+          "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        }
+      },
+      {
+        "id": 15925407504,
+        "name": "hg-forgeworks-compatibility-art-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_in_bytes": 24589,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925407504",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925407504/zip",
+        "expired": false,
+        "created_at": "2026-12-05T09:12:16Z",
+        "expires_at": "2026-12-12T09:12:15Z",
+        "updated_at": "2026-12-05T09:12:16Z",
+        "digest": "sha256:5c024f5071a15bba553bc7fdfecf9c231e73fe8279542f0d0eae0b90d21ecbb6",
+        "workflow_run": {
+          "id": 47501304718,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-native-closeout-20261204",
+          "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        }
+      },
+      {
+        "id": 15925402389,
+        "name": "hg-optional-visual-bundle-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_in_bytes": 310386,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925402389",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925402389/zip",
+        "expired": false,
+        "created_at": "2026-12-05T09:12:14Z",
+        "expires_at": "2026-12-12T09:12:13Z",
+        "updated_at": "2026-12-05T09:12:14Z",
+        "digest": "sha256:b4187adf61d4023af26280daa5798122a1b61a365653a25f3c77d4f1ecb678d3",
+        "workflow_run": {
+          "id": 47501304718,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-native-closeout-20261204",
+          "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        }
+      },
+      {
+        "id": 15925286269,
+        "name": "huntersgates-city-order-23-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_in_bytes": 2618198,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925286269",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925286269/zip",
+        "expired": false,
+        "created_at": "2026-12-05T09:06:52Z",
+        "expires_at": "2026-12-12T09:06:50Z",
+        "updated_at": "2026-12-05T09:06:52Z",
+        "digest": "sha256:25a0a5af31a38995af483e4b23dd308c16f13e055954fd561fb1c2211e511654",
+        "workflow_run": {
+          "id": 47501304718,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-native-closeout-20261204",
+          "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        }
+      },
+      {
+        "id": 15925270183,
+        "name": "huntersgates-city-disabled-order-control-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_in_bytes": 59870,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925270183",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925270183/zip",
+        "expired": false,
+        "created_at": "2026-12-05T08:57:08Z",
+        "expires_at": "2026-12-12T08:57:08Z",
+        "updated_at": "2026-12-05T08:57:08Z",
+        "digest": "sha256:ef8356d54b1f97d0ccdf987eca353f4086fa906f4da9c390ae6cf85e180417da",
+        "workflow_run": {
+          "id": 47501304718,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-native-closeout-20261204",
+          "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        }
+      },
+      {
+        "id": 15925202216,
+        "name": "huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_in_bytes": 3024222,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925202216",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15925202216/zip",
+        "expired": false,
+        "created_at": "2026-12-05T09:05:52Z",
+        "expires_at": "2026-12-12T09:05:51Z",
+        "updated_at": "2026-12-05T09:05:52Z",
+        "digest": "sha256:c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
+        "workflow_run": {
+          "id": 47501304718,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-native-closeout-20261204",
+          "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        }
+      },
+      {
+        "id": 15924609465,
+        "name": "wukong-native-staff-diagnostics",
+        "size_in_bytes": 6846918,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15924609465",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15924609465/zip",
+        "expired": false,
+        "created_at": "2026-12-05T09:00:28Z",
+        "expires_at": "2026-12-12T09:00:26Z",
+        "updated_at": "2026-12-05T09:00:28Z",
+        "digest": "sha256:4e31e8522999a5f9c41d111fb0a9b3eb6ec34fa02ec0522f40814059c5e06557",
+        "workflow_run": {
+          "id": 47501304718,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-native-closeout-20261204",
+          "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        }
+      }
+    ]
+  },
+  "scope": "Metadata only. Parent run may remain in progress. This record allocates or acquires no original artifact ZIP.",
+  "original_zip_requests": 0,
+  "native_acceptance_granted": false
+}

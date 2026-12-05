@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "complete_original_core_absence_log_saved_content_reconstruction_proof",
+  "manifest": {
+    "size_bytes": 8898,
+    "sha256": "3885c204919b745e17630badb4133d174eb5a6d2a91e21d2f44ec80075c351f1",
+    "git_blob": "c0b652d9c78f55de9bf5698592433d3a8224eb38"
+  },
+  "original": {
+    "size_bytes": 9740984,
+    "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+    "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+  },
+  "chunk_count": 21,
+  "all_chunks_saved_and_fully_read_back": true,
+  "whole_concatenation_exact": true,
+  "whole_UTF8_bytes": 9740984,
+  "whole_SHA256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+  "whole_Git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+  "direct_full_blob_readback_exact": false,
+  "complete_content_readback_exact_via_chunks": true,
+  "original_or_copy_requests": 0,
+  "native_acceptance": false,
+  "supersedes_abbreviated_manifest_reference": "1aea1711f2689c98a62a14c3eb7b7299c5c9eec1"
+}

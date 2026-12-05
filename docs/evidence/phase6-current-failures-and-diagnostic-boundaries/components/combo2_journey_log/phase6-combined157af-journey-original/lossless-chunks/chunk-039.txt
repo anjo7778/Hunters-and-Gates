@@ -1,0 +1,268 @@
+296408033","head":[513.5,72.0,240.5],"current_route":"0","vehicle":"-6362491466471351741"},{"on_route":false,"next_route":"-6821857069838878450","next_platform":"8867832515351551287","door_multiplier":-1,"current_platform":"8867832515351551287","moving":false,"siding":"-4683649434015818471","head":[-801.5,72.0,-79.5],"current_route":"0","vehicle":"-4928663970654352621"},{"on_route":false,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-2288079186907173150","moving":false,"siding":"-7864931648728248149","head":[-653.0,84.0,-191.5],"current_route":"0","vehicle":"899720151542820203"},{"on_route":true,"next_route":"5555592028247899392","next_platform":"8867832515351551287","door_multiplier":1,"current_platform":"3443099749344520154","moving":false,"siding":"-5229014111296408033","head":[516.5,72.0,240.5],"current_route":"-6821857069838878450","vehicle":"7187504796414480500"}],"destination_platform_present":true,"ticket_completed_cycle":3545,"native_passenger_records":[],"elapsed_ticks":8,"destination_platform":"3443099749344520154","native_car_pose_inputs":[{"bogie1_position":-14.25,"bogie2_position":-2.0,"length":30.0,"model":"a320","car":0,"reversed":true,"bogies":[{"first_position":[546.5,72.0,240.5],"second_tilt":-0.0,"second_position":[545.0,72.0,240.5],"first_tilt":-0.0},{"first_position":[534.5,72.0,240.5],"second_tilt":-0.0,"second_position":[532.5,72.0,240.5],"first_tilt":-0.0}]}],"ticket_present":true,"ticket_vehicle":"","native_riding":false,"observation":34,"ticket_last_cycle":3545,"destination_platform_matches_stop":true,"native_fleet_size":5,"ticket_status":"ARRIVED","previous_tick":70897,"native_millis":1796465052736,"transport_cycle":3545,"native_vehicle_present":true,"sample_distance":1.9799977725306,"passenger_head_distance_squared":918.0,"fleet_snapshot_limit":32,"destination_exit":{"nearby_entities":[],"exit_facility_ready":true,"below":"Block{mtr:platform}[door_type\u003dnone,facing\u003dnorth,side\u003d0]","feet":"Block{minecraft:air}","native_exit_no_collision":true,"position":[546.5,75.0,237.5],"collision_query_chunks_loaded":true,"chunk_loaded":true,"head":"Block{minecraft:air}","arrival_player_distance_squared":0.25,"nearby_entity_count":0,"arrival_facility_ready":true,"nearby_entity_limit":8},"ticket_departure_cycle":3206,"previous_position":[545.1931966889538,75.0,238.98750001192093],"ticket_route":"mtr/7f658de0-9c49-3fb0-9e41-67be4b396db3/0"}
+2026-12-05T10:17:12.5079005Z [10:17:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native client disembarked
+2026-12-05T10:17:12.5095426Z [10:17:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual transfer platform for passenger_flight leg 1
+2026-12-05T10:17:12.5130012Z [10:17:12] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native passenger alighting diagnostic {"journey":"passenger_flight","leg":1,"native_vehicle":"7187504796414480500","destination_platform":"3443099749344520154","expected_platform_position":[546.5,75.0,237.5],"server_position":[546.5,75.0,237.5],"server_tick":70906,"distance_squared":0.0,"client_position_after_exit":[546.5,74.92159999847412,237.5],"client_tick_after_exit":70903,"server_on_ground":true,"server_vertical_velocity":-0.0784000015258789,"below_player":"Block{mtr:platform}[door_type\u003dnone,facing\u003dnorth,side\u003d0]","below_destination":"Block{mtr:platform}[door_type\u003dnone,facing\u003dnorth,side\u003d0]"}
+2026-12-05T10:17:12.6090401Z [10:17:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request passenger_flight_leg1_arrival screenshot
+2026-12-05T10:17:12.7082266Z [10:17:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight_leg1_arrival screenshot captured
+2026-12-05T10:17:14.1148844Z [10:17:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern framebuffer passenger_flight_leg1_arrival: 1280x720, sampled colors=974
+2026-12-05T10:17:14.2107910Z [10:17:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed passenger_flight itinerary
+2026-12-05T10:17:14.2129428Z [10:17:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: restore normal camera after passenger_flight
+2026-12-05T10:17:14.3108838Z [10:17:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select normally generated private_charter stops
+2026-12-05T10:17:14.4108139Z [10:17:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only private_charter endpoint footprints
+2026-12-05T10:17:14.5106629Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[30, 11] nativeTicks=0 elapsedMillis=0 explicitRequests=183
+2026-12-05T10:17:14.5107747Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[31, 11] nativeTicks=0 elapsedMillis=0 explicitRequests=184
+2026-12-05T10:17:14.5187570Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[32, 11] nativeTicks=0 elapsedMillis=0 explicitRequests=185
+2026-12-05T10:17:14.5197583Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[33, 11] nativeTicks=0 elapsedMillis=0 explicitRequests=186
+2026-12-05T10:17:14.5277248Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[34, 11] nativeTicks=0 elapsedMillis=0 explicitRequests=187
+2026-12-05T10:17:14.5278544Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[35, 11] nativeTicks=0 elapsedMillis=0 explicitRequests=188
+2026-12-05T10:17:14.5307272Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[36, 11] nativeTicks=0 elapsedMillis=0 explicitRequests=189
+2026-12-05T10:17:14.5337195Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[37, 11] nativeTicks=0 elapsedMillis=0 explicitRequests=190
+2026-12-05T10:17:14.6080139Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[38, 11] nativeTicks=0 elapsedMillis=0 explicitRequests=191
+2026-12-05T10:17:14.6107581Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[39, 11] nativeTicks=0 elapsedMillis=0 explicitRequests=192
+2026-12-05T10:17:14.6108845Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[40, 11] nativeTicks=0 elapsedMillis=0 explicitRequests=193
+2026-12-05T10:17:14.6134343Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[41, 11] nativeTicks=0 elapsedMillis=0 explicitRequests=194
+2026-12-05T10:17:14.7128018Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[30, 12] nativeTicks=0 elapsedMillis=0 explicitRequests=195
+2026-12-05T10:17:14.7129942Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[31, 12] nativeTicks=0 elapsedMillis=0 explicitRequests=196
+2026-12-05T10:17:14.7157880Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[32, 12] nativeTicks=0 elapsedMillis=0 explicitRequests=197
+2026-12-05T10:17:14.7178001Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[33, 12] nativeTicks=0 elapsedMillis=0 explicitRequests=198
+2026-12-05T10:17:14.7181397Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[34, 12] nativeTicks=0 elapsedMillis=0 explicitRequests=199
+2026-12-05T10:17:14.7182548Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[35, 12] nativeTicks=0 elapsedMillis=0 explicitRequests=200
+2026-12-05T10:17:14.7184001Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[36, 12] nativeTicks=0 elapsedMillis=0 explicitRequests=201
+2026-12-05T10:17:14.7185226Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[37, 12] nativeTicks=0 elapsedMillis=0 explicitRequests=202
+2026-12-05T10:17:14.9079232Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[38, 12] nativeTicks=0 elapsedMillis=0 explicitRequests=203
+2026-12-05T10:17:14.9113364Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[39, 12] nativeTicks=0 elapsedMillis=0 explicitRequests=204
+2026-12-05T10:17:14.9136472Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[40, 12] nativeTicks=0 elapsedMillis=0 explicitRequests=205
+2026-12-05T10:17:14.9167849Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[41, 12] nativeTicks=0 elapsedMillis=0 explicitRequests=206
+2026-12-05T10:17:14.9189803Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[30, 13] nativeTicks=0 elapsedMillis=0 explicitRequests=207
+2026-12-05T10:17:14.9234369Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[31, 13] nativeTicks=0 elapsedMillis=0 explicitRequests=208
+2026-12-05T10:17:14.9253449Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[32, 13] nativeTicks=0 elapsedMillis=0 explicitRequests=209
+2026-12-05T10:17:14.9274028Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[33, 13] nativeTicks=0 elapsedMillis=0 explicitRequests=210
+2026-12-05T10:17:15.0097505Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[34, 13] nativeTicks=0 elapsedMillis=0 explicitRequests=211
+2026-12-05T10:17:15.0099287Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[35, 13] nativeTicks=0 elapsedMillis=0 explicitRequests=212
+2026-12-05T10:17:15.0100457Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[36, 13] nativeTicks=0 elapsedMillis=0 explicitRequests=213
+2026-12-05T10:17:15.0101626Z [10:17:14] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[37, 13] nativeTicks=0 elapsedMillis=0 explicitRequests=214
+2026-12-05T10:17:15.2137473Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[38, 13] nativeTicks=0 elapsedMillis=0 explicitRequests=215
+2026-12-05T10:17:15.2192918Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[39, 13] nativeTicks=0 elapsedMillis=0 explicitRequests=216
+2026-12-05T10:17:15.2316912Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[40, 13] nativeTicks=0 elapsedMillis=0 explicitRequests=217
+2026-12-05T10:17:15.2318849Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[41, 13] nativeTicks=0 elapsedMillis=0 explicitRequests=218
+2026-12-05T10:17:15.3118400Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[30, 14] nativeTicks=0 elapsedMillis=0 explicitRequests=219
+2026-12-05T10:17:15.3174941Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[31, 14] nativeTicks=0 elapsedMillis=0 explicitRequests=220
+2026-12-05T10:17:15.3229923Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[32, 14] nativeTicks=0 elapsedMillis=0 explicitRequests=221
+2026-12-05T10:17:15.3307860Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[33, 14] nativeTicks=0 elapsedMillis=0 explicitRequests=222
+2026-12-05T10:17:15.4102962Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[34, 14] nativeTicks=0 elapsedMillis=0 explicitRequests=223
+2026-12-05T10:17:15.4138027Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[35, 14] nativeTicks=0 elapsedMillis=0 explicitRequests=224
+2026-12-05T10:17:15.4200376Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[36, 14] nativeTicks=0 elapsedMillis=0 explicitRequests=225
+2026-12-05T10:17:15.4247671Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[37, 14] nativeTicks=0 elapsedMillis=0 explicitRequests=226
+2026-12-05T10:17:15.6108177Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[38, 14] nativeTicks=0 elapsedMillis=0 explicitRequests=227
+2026-12-05T10:17:15.6162689Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[39, 14] nativeTicks=0 elapsedMillis=0 explicitRequests=228
+2026-12-05T10:17:15.6202851Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[40, 14] nativeTicks=0 elapsedMillis=0 explicitRequests=229
+2026-12-05T10:17:15.6247293Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[41, 14] nativeTicks=0 elapsedMillis=0 explicitRequests=230
+2026-12-05T10:17:15.7106014Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[30, 15] nativeTicks=0 elapsedMillis=0 explicitRequests=231
+2026-12-05T10:17:15.7137642Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[31, 15] nativeTicks=0 elapsedMillis=0 explicitRequests=232
+2026-12-05T10:17:15.7190209Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[32, 15] nativeTicks=0 elapsedMillis=0 explicitRequests=233
+2026-12-05T10:17:15.7257481Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[33, 15] nativeTicks=0 elapsedMillis=0 explicitRequests=234
+2026-12-05T10:17:15.8137619Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[34, 15] nativeTicks=0 elapsedMillis=0 explicitRequests=235
+2026-12-05T10:17:15.8217694Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[35, 15] nativeTicks=0 elapsedMillis=0 explicitRequests=236
+2026-12-05T10:17:15.8247340Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[36, 15] nativeTicks=0 elapsedMillis=0 explicitRequests=237
+2026-12-05T10:17:15.8307752Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[37, 15] nativeTicks=0 elapsedMillis=0 explicitRequests=238
+2026-12-05T10:17:15.9088861Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[38, 15] nativeTicks=0 elapsedMillis=0 explicitRequests=239
+2026-12-05T10:17:15.9177691Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[39, 15] nativeTicks=0 elapsedMillis=0 explicitRequests=240
+2026-12-05T10:17:15.9258044Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[40, 15] nativeTicks=0 elapsedMillis=0 explicitRequests=241
+2026-12-05T10:17:15.9309193Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[41, 15] nativeTicks=0 elapsedMillis=0 explicitRequests=242
+2026-12-05T10:17:16.0128773Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[30, 16] nativeTicks=0 elapsedMillis=0 explicitRequests=243
+2026-12-05T10:17:16.0167580Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[31, 16] nativeTicks=0 elapsedMillis=0 explicitRequests=244
+2026-12-05T10:17:16.0187651Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[32, 16] nativeTicks=0 elapsedMillis=0 explicitRequests=245
+2026-12-05T10:17:16.0257577Z [10:17:15] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[33, 16] nativeTicks=0 elapsedMillis=0 explicitRequests=246
+2026-12-05T10:17:16.1108430Z [10:17:16] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[34, 16] nativeTicks=0 elapsedMillis=0 explicitRequests=247
+2026-12-05T10:17:16.1167953Z [10:17:16] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[35, 16] nativeTicks=0 elapsedMillis=0 explicitRequests=248
+2026-12-05T10:17:16.1188295Z [10:17:16] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[36, 16] nativeTicks=0 elapsedMillis=0 explicitRequests=249
+2026-12-05T10:17:16.1278462Z [10:17:16] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[37, 16] nativeTicks=0 elapsedMillis=0 explicitRequests=250
+2026-12-05T10:17:16.2130821Z [10:17:16] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[38, 16] nativeTicks=0 elapsedMillis=0 explicitRequests=251
+2026-12-05T10:17:16.2151088Z [10:17:16] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[39, 16] nativeTicks=0 elapsedMillis=0 explicitRequests=252
+2026-12-05T10:17:16.2196798Z [10:17:16] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[40, 16] nativeTicks=0 elapsedMillis=0 explicitRequests=253
+2026-12-05T10:17:16.2277240Z [10:17:16] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[41, 16] nativeTicks=0 elapsedMillis=0 explicitRequests=254
+2026-12-05T10:17:16.9108748Z [10:17:16] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-60, -9] nativeTicks=12 elapsedMillis=591 explicitRequests=255
+2026-12-05T10:17:17.2117991Z [10:17:17] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-59, -9] nativeTicks=7 elapsedMillis=354 explicitRequests=256
+2026-12-05T10:17:17.8098147Z [10:17:17] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-58, -9] nativeTicks=12 elapsedMillis=593 explicitRequests=257
+2026-12-05T10:17:18.2079223Z [10:17:18] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-57, -9] nativeTicks=8 elapsedMillis=399 explicitRequests=258
+2026-12-05T10:17:18.6098648Z [10:17:18] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-56, -9] nativeTicks=8 elapsedMillis=398 explicitRequests=259
+2026-12-05T10:17:19.3088075Z [10:17:19] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-55, -9] nativeTicks=13 elapsedMillis=648 explicitRequests=260
+2026-12-05T10:17:19.8085502Z [10:17:19] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-54, -9] nativeTicks=10 elapsedMillis=498 explicitRequests=261
+2026-12-05T10:17:20.1151839Z [10:17:20] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-53, -9] nativeTicks=6 elapsedMillis=301 explicitRequests=262
+2026-12-05T10:17:20.5098610Z [10:17:20] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-52, -9] nativeTicks=8 elapsedMillis=395 explicitRequests=263
+2026-12-05T10:17:20.9081564Z [10:17:20] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-51, -9] nativeTicks=8 elapsedMillis=396 explicitRequests=264
+2026-12-05T10:17:21.2083266Z [10:17:21] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-50, -9] nativeTicks=6 elapsedMillis=299 explicitRequests=265
+2026-12-05T10:17:21.3090112Z [10:17:21] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-49, -9] nativeTicks=3 elapsedMillis=150 explicitRequests=266
+2026-12-05T10:17:21.9088464Z [10:17:21] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-60, -8] nativeTicks=12 elapsedMillis=595 explicitRequests=267
+2026-12-05T10:17:22.3130923Z [10:17:22] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-59, -8] nativeTicks=7 elapsedMillis=346 explicitRequests=268
+2026-12-05T10:17:22.5078817Z [10:17:22] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-58, -8] nativeTicks=5 elapsedMillis=248 explicitRequests=269
+2026-12-05T10:17:22.8098691Z [10:17:22] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-57, -8] nativeTicks=5 elapsedMillis=248 explicitRequests=270
+2026-12-05T10:17:23.0079595Z [10:17:22] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-56, -8] nativeTicks=4 elapsedMillis=198 explicitRequests=271
+2026-12-05T10:17:23.3119373Z [10:17:23] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-55, -8] nativeTicks=6 elapsedMillis=300 explicitRequests=272
+2026-12-05T10:17:23.7089446Z [10:17:23] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-54, -8] nativeTicks=8 elapsedMillis=398 explicitRequests=273
+2026-12-05T10:17:23.9092007Z [10:17:23] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-53, -8] nativeTicks=5 elapsedMillis=248 explicitRequests=274
+2026-12-05T10:17:24.5094850Z [10:17:24] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-52, -8] nativeTicks=11 elapsedMillis=549 explicitRequests=275
+2026-12-05T10:17:24.8079202Z [10:17:24] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-51, -8] nativeTicks=5 elapsedMillis=283 explicitRequests=276
+2026-12-05T10:17:25.2098141Z [10:17:25] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-50, -8] nativeTicks=9 elapsedMillis=413 explicitRequests=277
+2026-12-05T10:17:25.5088083Z [10:17:25] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-49, -8] nativeTicks=6 elapsedMillis=332 explicitRequests=278
+2026-12-05T10:17:25.9088217Z [10:17:25] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-60, -7] nativeTicks=9 elapsedMillis=411 explicitRequests=279
+2026-12-05T10:17:26.3091933Z [10:17:26] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-59, -7] nativeTicks=7 elapsedMillis=349 explicitRequests=280
+2026-12-05T10:17:26.6079187Z [10:17:26] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-58, -7] nativeTicks=7 elapsedMillis=348 explicitRequests=281
+2026-12-05T10:17:27.1088285Z [10:17:27] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-57, -7] nativeTicks=10 elapsedMillis=495 explicitRequests=282
+2026-12-05T10:17:28.1118760Z [10:17:28] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-56, -7] nativeTicks=19 elapsedMillis=953 explicitRequests=283
+2026-12-05T10:17:28.3088800Z [10:17:28] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-55, -7] nativeTicks=5 elapsedMillis=245 explicitRequests=284
+2026-12-05T10:17:29.0098256Z [10:17:28] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-54, -7] nativeTicks=13 elapsedMillis=648 explicitRequests=285
+2026-12-05T10:17:29.2108010Z [10:17:29] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-53, -7] nativeTicks=3 elapsedMillis=208 explicitRequests=286
+2026-12-05T10:17:29.3079054Z [10:17:29] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-52, -7] nativeTicks=3 elapsedMillis=99 explicitRequests=287
+2026-12-05T10:17:29.7088203Z [10:17:29] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-51, -7] nativeTicks=8 elapsedMillis=387 explicitRequests=288
+2026-12-05T10:17:30.0088049Z [10:17:29] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-50, -7] nativeTicks=7 elapsedMillis=346 explicitRequests=289
+2026-12-05T10:17:30.4118014Z [10:17:30] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-49, -7] nativeTicks=8 elapsedMillis=400 explicitRequests=290
+2026-12-05T10:17:30.9088194Z [10:17:30] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-60, -6] nativeTicks=9 elapsedMillis=441 explicitRequests=291
+2026-12-05T10:17:31.4082466Z [10:17:31] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-59, -6] nativeTicks=10 elapsedMillis=498 explicitRequests=292
+2026-12-05T10:17:31.7081884Z [10:17:31] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-58, -6] nativeTicks=7 elapsedMillis=354 explicitRequests=293
+2026-12-05T10:17:32.2088668Z [10:17:32] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-57, -6] nativeTicks=9 elapsedMillis=443 explicitRequests=294
+2026-12-05T10:17:32.2176903Z [10:17:32] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Independent raid resolved: Gate 94897bfb-78a4-46f7-a8d8-01ab783d14f4 | E-Rank | Hunters 2 | outcome=SUCCESS
+2026-12-05T10:17:32.5078857Z [10:17:32] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-56, -6] nativeTicks=7 elapsedMillis=347 explicitRequests=295
+2026-12-05T10:17:32.6079249Z [10:17:32] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-55, -6] nativeTicks=2 elapsedMillis=91 explicitRequests=296
+2026-12-05T10:17:32.7128571Z [10:17:32] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-54, -6] nativeTicks=2 elapsedMillis=88 explicitRequests=297
+2026-12-05T10:17:32.8079163Z [10:17:32] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-53, -6] nativeTicks=2 elapsedMillis=76 explicitRequests=298
+2026-12-05T10:17:32.9078997Z [10:17:32] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-52, -6] nativeTicks=1 elapsedMillis=68 explicitRequests=299
+2026-12-05T10:17:33.0108076Z [10:17:32] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-51, -6] nativeTicks=3 elapsedMillis=137 explicitRequests=300
+2026-12-05T10:17:33.1079985Z [10:17:33] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-50, -6] nativeTicks=1 elapsedMillis=64 explicitRequests=301
+2026-12-05T10:17:33.2079277Z [10:17:33] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-49, -6] nativeTicks=2 elapsedMillis=96 explicitRequests=302
+2026-12-05T10:17:33.3098363Z [10:17:33] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-60, -5] nativeTicks=2 elapsedMillis=85 explicitRequests=303
+2026-12-05T10:17:33.4089472Z [10:17:33] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-59, -5] nativeTicks=2 elapsedMillis=114 explicitRequests=304
+2026-12-05T10:17:33.5090322Z [10:17:33] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-58, -5] nativeTicks=2 elapsedMillis=85 explicitRequests=305
+2026-12-05T10:17:33.6088437Z [10:17:33] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-57, -5] nativeTicks=2 elapsedMillis=113 explicitRequests=306
+2026-12-05T10:17:33.7108893Z [10:17:33] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-56, -5] nativeTicks=2 elapsedMillis=76 explicitRequests=307
+2026-12-05T10:17:33.8078922Z [10:17:33] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-55, -5] nativeTicks=2 elapsedMillis=110 explicitRequests=308
+2026-12-05T10:17:33.9078790Z [10:17:33] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-54, -5] nativeTicks=2 elapsedMillis=84 explicitRequests=309
+2026-12-05T10:17:34.0093924Z [10:17:33] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-53, -5] nativeTicks=2 elapsedMillis=87 explicitRequests=310
+2026-12-05T10:17:34.1081669Z [10:17:34] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-52, -5] nativeTicks=3 elapsedMillis=129 explicitRequests=311
+2026-12-05T10:17:34.2098598Z [10:17:34] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-51, -5] nativeTicks=1 elapsedMillis=81 explicitRequests=312
+2026-12-05T10:17:34.3094101Z [10:17:34] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-50, -5] nativeTicks=2 elapsedMillis=96 explicitRequests=313
+2026-12-05T10:17:34.4089101Z [10:17:34] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-49, -5] nativeTicks=2 elapsedMillis=100 explicitRequests=314
+2026-12-05T10:17:34.5108136Z [10:17:34] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-60, -4] nativeTicks=3 elapsedMillis=104 explicitRequests=315
+2026-12-05T10:17:34.6078958Z [10:17:34] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-59, -4] nativeTicks=2 elapsedMillis=120 explicitRequests=316
+2026-12-05T10:17:34.7078621Z [10:17:34] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-58, -4] nativeTicks=1 elapsedMillis=48 explicitRequests=317
+2026-12-05T10:17:34.8079334Z [10:17:34] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-57, -4] nativeTicks=2 elapsedMillis=100 explicitRequests=318
+2026-12-05T10:17:34.9078673Z [10:17:34] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-56, -4] nativeTicks=2 elapsedMillis=99 explicitRequests=319
+2026-12-05T10:17:35.0078581Z [10:17:34] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-55, -4] nativeTicks=2 elapsedMillis=103 explicitRequests=320
+2026-12-05T10:17:35.1078577Z [10:17:35] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-54, -4] nativeTicks=2 elapsedMillis=101 explicitRequests=321
+2026-12-05T10:17:35.2078629Z [10:17:35] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-53, -4] nativeTicks=2 elapsedMillis=99 explicitRequests=322
+2026-12-05T10:17:35.3079159Z [10:17:35] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-52, -4] nativeTicks=2 elapsedMillis=102 explicitRequests=323
+2026-12-05T10:17:35.4083644Z [10:17:35] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-51, -4] nativeTicks=2 elapsedMillis=101 explicitRequests=324
+2026-12-05T10:17:35.5124479Z [10:17:35] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-50, -4] nativeTicks=2 elapsedMillis=100 explicitRequests=325
+2026-12-05T10:17:35.6098633Z [10:17:35] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-49, -4] nativeTicks=3 elapsedMillis=113 explicitRequests=326
+2026-12-05T10:17:35.6107968Z [10:17:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed private_charter endpoints
+2026-12-05T10:17:35.7078675Z [10:17:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before private_charter tickets
+2026-12-05T10:17:35.7079958Z [10:17:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real private_charter tickets lectern
+2026-12-05T10:17:35.8078810Z [10:17:35] [Server thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_APPROACH name=private_charter tickets facility=f/1/0/airport/0 terminal=BlockPos{x=578, y=72, z=176} facing=north standing=BlockPos{x=580, y=72, z=176} floor=Block{minecraft:gray_concrete}
+2026-12-05T10:17:35.9079270Z [10:17:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: private_charter tickets physical lectern synchronized
+2026-12-05T10:17:35.9080490Z [10:17:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: private_charter tickets native counter approach settled
+2026-12-05T10:17:36.0095089Z [10:17:35] [Server thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_READY name=private_charter tickets tick=71376/player=(580.5, 72.0, 176.5)/eye=(580.5, 73.62000000476837, 176.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(579.0, 72.78011077088033, 176.5)/hit_block=MutableBlockPos{x=578, y=72, z=176}/hit_side=east/floor=Block{minecraft:gray_concrete}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false
+2026-12-05T10:17:36.0097461Z [10:17:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: private_charter tickets actual client ray reaches its lectern
+2026-12-05T10:17:36.1078556Z [10:17:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual private_charter tickets lectern
+2026-12-05T10:17:36.1079993Z [10:17:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_CLICK name=private_charter tickets result=CONSUME tick=71379/player=(580.5, 72.0, 176.5)/eye=(580.5, 73.62000000476837, 176.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(579.0, 72.78011077088033, 176.5)/hit_block=MutableBlockPos{x=578, y=72, z=176}/hit_side=east/floor=Block{minecraft:gray_concrete}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false
+2026-12-05T10:17:36.1081252Z [10:17:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: private_charter tickets authenticated menu opened
+2026-12-05T10:17:36.2098009Z [10:17:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native TRAVEL section for private_charter tickets
+2026-12-05T10:17:36.3128003Z [10:17:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: private_charter tickets requested section ready
+2026-12-05T10:17:36.4087795Z [10:17:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: filter actual private_charter departures
+2026-12-05T10:17:37.0079352Z [10:17:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_ACTION name=filter actual private_charter departures verb=travel_mode target= value=CHARTER reply=Showing private charter departures. gold=908308
+2026-12-05T10:17:37.0107494Z [10:17:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for a real empty charter aircraft with open doors
+2026-12-05T10:17:37.1123996Z [10:17:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native passenger frozen timetable {"entry_fleet":[{"current_route":"0","door_multiplier":-1,"next_route":"0","head":[513.5,72.0,240.5],"on_route":false,"next_platform":"0","vehicle":"-6362491466471351741","path_sections":96,"siding":"-5229014111296408033","current_platform":"0","models":["a320"]},{"current_route":"0","door_multiplier":-1,"next_route":"-6821857069838878450","head":[-801.5,72.0,-79.5],"on_route":false,"next_platform":"8867832515351551287","vehicle":"-4928663970654352621","path_sections":50,"siding":"-4683649434015818471","current_platform":"8867832515351551287","models":["a320"]},{"current_route":"-6821857069838878450","door_multiplier":-1,"next_route":"5555592028247899392","head":[1244.0846040000179,206.58265752959036,240.5],"on_route":true,"next_platform":"8867832515351551287","vehicle":"7187504796414480500","path_sections":96,"siding":"-5229014111296408033","current_platform":"3443099749344520154","models":["a320"]}],"origin_platform":"3443099749344520154","native_route":"-6821857069838878450","budget_ticks":46547,"schema":1,"stop_grace_millis":10000,"policy":"finite_native_air_rotation_v1","residual_millis":584814,"fixture_total_limit_millis":2700000,"rotation_millis":1742527,"budget_millis":2327350,"entry_native_millis":1796465077486,"final_fleet":[{"current_route":"0","door_multiplier":-1,"next_route":"0","head":[513.5,72.0,240.5],"on_route":false,"next_platform":"0","vehicle":"-6362491466471351741","path_sections":96,"siding":"-5229014111296408033","current_platform":"0","models":["a320"]},{"current_route":"0","door_multiplier":-1,"next_route":"-6821857069838878450","head":[-801.5,72.0,-79.5],"on_route":false,"next_platform":"8867832515351551287","vehicle":"-4928663970654352621","path_sections":50,"siding":"-4683649434015818471","current_platform":"8867832515351551287","models":["a320"]},{"current_route":"-6821857069838878450","door_multiplier":-1,"next_route":"5555592028247899392","head":[1244.0846040000179,206.58265752959036,240.5],"on_route":true,"next_platform":"8867832515351551287","vehicle":"7187504796414480500","path_sections":96,"siding":"-5229014111296408033","current_platform":"3443099749344520154","models":["a320"]}],"deadline_native_millis":1796467404836,"quantum_millis":50,"progress":[{"server_tick":71400,"wall_elapsed_millis":0,"native_millis":1796465077486,"riding_native_vehicle":"","native_fleet":[{"on_route":false,"siding":"-5229014111296408033","path_sections":96,"vehicle":"-6362491466471351741","models":["a320"]},{"on_route":false,"siding":"-4683649434015818471","path_sections":50,"vehicle":"-4928663970654352621","models":["a320"]},{"on_route":true,"siding":"-5229014111296408033","path_sections":96,"vehicle":"7187504796414480500","models":["a320"]}]}],"stall_wall_limit_millis":240000,"component_section_count":9,"boarding_wall_elapsed_millis":0,"schedule_revalidations":1,"plan_fingerprint":"9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345","destination_platform":"8867832515351551287","entry_wall_delay_millis":0,"final_client_visibility":{},"entry_server_tick":71400,"schedules":[{"repeat_infinitely":false,"depot":"-8480614246355226455","models":["a320"],"departures":[0,16666,583333,600000,1166666,1183333],"use_real_time":false,"maximum_gap_millis":566667,"max_vehicles":2,"serves_itinerary":true,"active_at_entry":true,"siding":"-5229014111296408033","native_transport_mode":"AIRPLANE","manual":false,"circuit_millis":574764,"repeat_millis":1200000,"routes":[{"platforms":["3443099749344520154","8867832515351551287"],"route":"-1400202229149188948"},{"platforms":["8867832515351551287","3443099749344520154","8867832515351551287"],"route":"-6821857069838878450"},{"platforms":["8867832515351551287","3443099749344520154"],"route":"5555592028247899392"}]},{"repeat_infinitely":false,"depot":"7479622969836650037","models":["a320"],"departures":[0,16666,300000,316666,600000,616666,900000,916666],"use_real_time":false,"maximum_gap_millis":283334,"max_vehicles":2,"serves_itinerary":true,"active_at_entry":false,"siding":"-4683649434015818471","native_transport_mode":"AIRPLANE","manual":false,"circuit_millis":297662,"repeat_millis":1200000,"routes":[{"platforms":["8867832515351551287","3443099749344520154","8867832515351551287"],"route":"-6821857069838878450"}]}],"native_transport_mode":"AIRPLANE","boarding_wall_limit_millis":2700000,"final_schedules":[{"repeat_infinitely":false,"depot":"-8480614246355226455","routes":[{"platforms":["3443099749344520154","8867832515351551287"],"route":"-1400202229149188948"},{"platforms":["8867832515351551287","3443099749344520154","8867832515351551287"],"route":"-6821857069838878450"},{"platforms":["8867832515351551287","3443099749344520154"],"route":"5555592028247899392"}],"departures":[0,16666,583333,600000,1166666,1183333],"use_real_time":false,"maximum_gap_millis":566667,"max_vehicles":2,"active_at_capture":true,"serves_itinerary":true,"siding":"-5229014111296408033","native_transport_mode":"AIRPLANE","manual":false,"circuit_millis":574764,"repeat_millis":1200000,"models":["a320"]},{"repeat_infinitely":false,"depot":"7479622969836650037","routes":[{"platforms":["8867832515351551287","3443099749344520154","8867832515351551287"],"route":"-6821857069838878450"}],"departures":[0,16666,300000,316666,600000,616666,900000,916666],"use_real_time":false,"maximum_gap_millis":283334,"max_vehicles":2,"active_at_capture":false,"serves_itinerary":true,"siding":"-4683649434015818471","native_transport_mode":"AIRPLANE","manual":false,"circuit_millis":297662,"repeat_millis":1200000,"models":["a320"]}]}
+2026-12-05T10:18:07.2108827Z [10:18:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] the Proving Yard stands to the south, about 1073 blocks away. The Instructor and Quartermaster await you for training, world quests, and supplies!
+2026-12-05T10:18:12.2078502Z HUNTERS_GATES_CITY_WATCHDOG_FAILED: modern-smoke total deadline; step=wait for a real empty charter aircraft with open doors; diagnostic=diagnostic-watchdog-modern-smoke.txt
+2026-12-05T10:18:13.4078274Z 
+2026-12-05T10:18:13.4078977Z > Task :runModernClientSmoke FAILED
+2026-12-05T10:18:13.4079345Z 
+2026-12-05T10:18:13.4079351Z 
+2026-12-05T10:18:13.4079577Z FAILURE: Build failed with an exception.
+2026-12-05T10:18:13.4079700Z 
+2026-12-05T10:18:13.4079761Z * What went wrong:
+2026-12-05T10:18:13.4079934Z Execution failed for task ':runModernClientSmoke'.
+2026-12-05T10:18:13.4080360Z > Process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java'' finished with non-zero exit value 124
+2026-12-05T10:18:13.4080866Z [Incubating] Problems report is available at: file:///home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/reports/problems/problems-report.html
+2026-12-05T10:18:13.4081256Z 
+2026-12-05T10:18:13.4083509Z 
+2026-12-05T10:18:13.4083771Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-05T10:18:13.4084334Z * Try:
+2026-12-05T10:18:13.4084585Z > Run with --stacktrace option to get the stack trace.
+2026-12-05T10:18:13.4084923Z > Run with --info or --debug option to get more log output.
+2026-12-05T10:18:13.4085299Z > Run with --scan to generate a Build Scan (powered by Develocity).
+2026-12-05T10:18:13.4085637Z > Get more help at https://help.gradle.org.
+2026-12-05T10:18:13.4085811Z 
+2026-12-05T10:18:13.4085909Z BUILD FAILED in 1h 17m 18s
+2026-12-05T10:18:13.4099643Z 
+2026-12-05T10:18:13.4099998Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-05T10:18:13.4100276Z 
+2026-12-05T10:18:13.4100695Z For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-05T10:18:13.4101532Z 17 actionable tasks: 17 executed
+2026-12-05T10:18:13.6007539Z ##[error]Process completed with exit code 1.
+2026-12-05T10:18:13.6062852Z ##[group]Run python tools/verify_modern_smoke.py --collect-only
+2026-12-05T10:18:13.6063131Z [36;1mpython tools/verify_modern_smoke.py --collect-only[0m
+2026-12-05T10:18:13.6134351Z shell: /usr/bin/bash -e {0}
+2026-12-05T10:18:13.6134495Z env:
+2026-12-05T10:18:13.6134613Z   LIBGL_ALWAYS_SOFTWARE: true
+2026-12-05T10:18:13.6134755Z   ALSOFT_DRIVERS: null
+2026-12-05T10:18:13.6134962Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T10:18:13.6135206Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T10:18:13.6135441Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T10:18:13.6135651Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T10:18:13.6135948Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T10:18:13.6136163Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T10:18:13.6136420Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T10:18:13.6136788Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T10:18:13.6136997Z   MAVEN_ARGS: -ntp
+2026-12-05T10:18:13.6137125Z ##[endgroup]
+2026-12-05T10:18:13.8158302Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+2026-12-05T10:18:13.8158541Z with:
+2026-12-05T10:18:13.8158742Z   name: huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f
+2026-12-05T10:18:13.8159009Z   path: addon/build/modern-test-world/modern-evidence/
+2026-12-05T10:18:13.8159195Z   if-no-files-found: warn
+2026-12-05T10:18:13.8159328Z   retention-days: 14
+2026-12-05T10:18:13.8159455Z   compression-level: 6
+2026-12-05T10:18:13.8159580Z   overwrite: false
+2026-12-05T10:18:13.8159715Z   include-hidden-files: false
+2026-12-05T10:18:13.8159852Z env:
+2026-12-05T10:18:13.8159967Z   LIBGL_ALWAYS_SOFTWARE: true
+2026-12-05T10:18:13.8160113Z   ALSOFT_DRIVERS: null
+2026-12-05T10:18:13.8160271Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T10:18:13.8160510Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T10:18:13.8160742Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T10:18:13.8160985Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T10:18:13.8161202Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T10:18:13.8161423Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T10:18:13.8161660Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T10:18:13.8161930Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T10:18:13.8162148Z   MAVEN_ARGS: -ntp
+2026-12-05T10:18:13.8162270Z ##[endgroup]
+2026-12-05T10:18:13.9293622Z With the provided path, there will be 49 files uploaded
+2026-12-05T10:18:13.9297635Z Artifact name is valid!
+2026-12-05T10:18:13.9298043Z Root directory input is valid!
+2026-12-05T10:18:14.2333224Z Beginning upload of artifact content to blob storage
+2026-12-05T10:18:15.0362973Z Uploaded bytes 8388608
+2026-12-05T10:18:15.3465818Z Uploaded bytes 13365829
+2026-12-05T10:18:15.3889579Z Finished uploading artifact content to blob storage!
+2026-12-05T10:18:15.3890202Z SHA256 digest of uploaded artifact zip is 2bf374b41e61cce1356efd6d58558699ccf52864c9bdbc1b24bcbd294d004d3a
+2026-12-05T10:18:15.3891006Z Finalizing artifact upload
+2026-12-05T10:18:15.7708379Z Artifact huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f.zip successfully finalized. Artifact ID 15927887128
+2026-12-05T10:18:15.7709088Z Artifact huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f has been successfully uploaded! Final size is 13365829 bytes. Artifact ID is 15927887128
+2026-12-05T10:18:15.7711574Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47501304718/artifacts/15927887128
+2026-12-05T10:18:15.7934975Z Post job cleanup.
+2026-12-05T10:18:15.9014078Z Post job cleanup.
+2026-12-05T10:18:15.9662784Z [command]/usr/bin/git version
+2026-12-05T10:18:15.9730504Z git version 2.56.1
+2026-12-05T10:18:15.9759444Z Temporarily overriding HOME='/home/runner/work/_temp/8a38411d-c200-4ec3-a70e-f040cc446328' before making global git config changes
+2026-12-05T10:18:15.9760479Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T10:18:15.9763426Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Hunters-and-Gates/Hunters-and-Gates
+2026-12-05T10:18:15.9801231Z Removing SSH command configuration
+2026-12-05T10:18:15.9806656Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T10:18:15.9838920Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T10:18:16.0246969Z Removing HTTP extra header
+2026-12-05T10:18:16.0253912Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T10:18:16.0304353Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T10:18:16.0609106Z Removing includeIf entries pointing to credentials config files
+2026-12-05T10:18:16.0616297Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T10:18:16.0646171Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T10:18:16.1012232Z Cleaning up orphan processes

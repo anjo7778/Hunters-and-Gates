@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "kind": "root_retained_core_absence_reader_actual_decoder_binding",
+  "expected": {
+    "originalSpec": {
+      "schema": 1,
+      "ready": true,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+      "source_tree": "dbc761736a5849722f130fad26b00f6d31a50eb6",
+      "event_head": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+      "base_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "source_parents": [
+        "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      ],
+      "source_checkout_role": "custody_reader_push_head",
+      "source_event": "push",
+      "source_branch": "diagnostic/phase6-combined157af-core-originals-20261205",
+      "source_workflow": ".github/workflows/phase6-combined157af-core-originals.yml",
+      "run_id": 47506073178,
+      "run_attempt": 1,
+      "run_terminal_required": true,
+      "run_conclusion": "success",
+      "job_id": 145630525250,
+      "job_name": "inspect-original-failed-core",
+      "job_conclusion": "success",
+      "artifact_id": 15927006543,
+      "artifact_name": "phase6-original-combined157af-core-47506073178",
+      "artifact_bytes": 3564668,
+      "artifact_sha256": "a3d980ac8f815450d3c4ddd63495cb8ae9bb1147a25437c0576bc32dadf3f80e",
+      "helper_branch": "diagnostic/phase6-combined157af-core-absence-log-20261205",
+      "helper_parent": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+      "forbidden_original_artifact_id": 15925202216,
+      "retained_original_zip_identity": {
+        "bytes": 3024222,
+        "sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
+        "git_blob": "2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"
+      },
+      "retained_first_inspection_identity": {
+        "bytes": 112937,
+        "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
+        "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
+      },
+      "retained_member_name": "gametest-without-society/logs/latest.log",
+      "retained_member_identity": {
+        "bytes": 9740984,
+        "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+        "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+      },
+      "first_inspection_spec": {
+        "schema": 1,
+        "ready": true,
+        "repository": "anjo7778/Hunters-and-Gates",
+        "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+        "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "pull_request": 206,
+        "source_event": "pull_request",
+        "source_branch": "integration/phase6-native-closeout-20261204",
+        "source_workflow": ".github/workflows/powers.yml",
+        "run_id": 47501304718,
+        "run_attempt": 1,
+        "run_terminal_required": false,
+        "job_id": 145615714735,
+        "job_name": "build-and-test",
+        "job_conclusion": "failure",
+        "artifact_id": 15925202216,
+        "artifact_name": "huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "artifact_bytes": 3024222,
+        "artifact_sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
+        "helper_branch": "diagnostic/phase6-combined157af-core-originals-20261205",
+        "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "original_full_job_log": {
+          "state": "retrieval_failed",
+          "git_blob": null,
+          "bytes": null,
+          "sha256": null,
+          "original_request_count": 1,
+          "endpoint_consumed": true,
+          "retry_allowed": false,
+          "retrieval_receipt_blob": "2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379",
+          "scope": "The core evidence owner's sole original full-job-log request returned Transport closed with no original log body and is permanently consumed. The saved 114-byte tool error is not a native log. This inspector never requests that log or an alternate endpoint."
+        },
+        "source_parents": [
+          "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+          "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        ],
+        "source_checkout_role": "pull_request_test_merge"
+      },
+      "first_recovery_proof": "76f5665d4af4c784512d502c78c91d0d4be2eea3",
+      "acquisition_scope": "Only the never-acquired retained-copy artifact 15927006543 is requested. Original artifact 15925202216 and all original/helper log endpoints remain forbidden."
+    },
+    "inspectionCommit": "2786674341941aba3e95801310f30eb64a465c82",
+    "inspectionRun": 47508410942,
+    "inspectionJob": 145637865564,
+    "readerLog": {
+      "bytes": 4393952,
+      "sha256": "99cbfc9eb38f1a33c00bc7c6658275c67c95cb101851124fa6ac30faa56eb82a",
+      "git_blob": "209b41ff62e2f215753a15403d4da580418b3147"
+    }
+  },
+  "decoder": {
+    "size_bytes": 26125,
+    "sha256": "16cc3a4329f5935f22ab9c8a36a7bb7131ac9608e174758423cc2a75265c06dd",
+    "git_blob": "e72a639de82282d5cb7a5df418905aa8010754f1"
+  },
+  "ready_spec": {
+    "size_bytes": 4099,
+    "sha256": "456a635e7f78562a006dc6aa4b35e508b6eb2c87e8b15417abc1e87a4f72dea7",
+    "git_blob": "1d315e13b1484916797e7644f71c411e352f4f2c"
+  },
+  "terminal": "6bbe42724611a252fa4410e97b1d9c1aea78a462",
+  "terminal_tree_binding": "86892a1cd05956ac2e8f46498d7b19c97c2d6c06",
+  "helper_original_log_custody": "951be776d9b8d519f52bbe3edf2e62ba910ecd6c",
+  "producer_peer": "420b737f49d3420e810ea125bf37823c8fbe9b44",
+  "decoder_peer": "67805dce5735393227ec425a11de7238b11f6725",
+  "concrete_peer": "bf01a8923036d06e98fc335eeaa602c78ffde754",
+  "dependencies": {
+    "utilities": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "gzip_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "saved_log_only": true,
+  "original_or_copy_requests": 0,
+  "native_acceptance": false
+}

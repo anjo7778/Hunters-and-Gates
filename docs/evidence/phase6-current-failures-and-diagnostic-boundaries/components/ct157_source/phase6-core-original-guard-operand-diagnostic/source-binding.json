@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "kind": "core_original_guard_diagnostic_source_binding",
+  "source_parent": {
+    "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "ordered_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ],
+    "fresh_metadata": [
+      {
+        "role": "addon/src/gameTest/java/com/huntersandgates/test",
+        "size_bytes": 347448,
+        "sha256": "fdcaf17b4a1dfc0ff9937a769b5d9c42c2bd8275d4836acb409d79a9847d31fe",
+        "git_blob": "5f2a04088731022ff3ce23b3a8a92b2a4cebe150"
+      },
+      {
+        "role": "tools",
+        "size_bytes": 103083,
+        "sha256": "903080f0c0629470a6cf341d358b51d208530e99834823a4b6f38df44c46a12a",
+        "git_blob": "afe5a38b5afd4000b4f8ca09e63c4f81f71d590b"
+      },
+      {
+        "role": ".github/workflows",
+        "size_bytes": 22014,
+        "sha256": "53f0b3f7c092d549251bf072257f1738bcf7ac98b1bf8299ba548f24a2a084d8",
+        "git_blob": "8ce8399c16cc024e842755035aff5f3377bfe818"
+      },
+      {
+        "role": "commit",
+        "size_bytes": 1239,
+        "sha256": "33db53fc071ea71d149b220d37f1621b56c3dc6360b6f0f96edfe463492abd65",
+        "git_blob": "71c04696af833fd120abf2f2dbb165b4b345a306"
+      }
+    ]
+  },
+  "changed_paths": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 19016,
+      "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+      "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea",
+      "base_git_blob": "4be061794c037345f35c520408aed7abbe61ceac",
+      "role": "passive original-guard operand capture"
+    },
+    {
+      "path": "tools/collect_addon_results.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 12165,
+      "sha256": "4d6dda322ca9c45c29855f4a37317a4e74ce13bcbe1f3510a90541c9e1b64fcc",
+      "git_blob": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a",
+      "base_git_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6",
+      "role": "exact diagnostic-file custody only"
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-tournament-return-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2423,
+      "sha256": "f429ca16545f173ffdc2c9d135d4c714fad2282a9ab8f2d614bdcac760b11303",
+      "git_blob": "99f5b1bd49d29edf01b44b8e787c4566a9f4713e",
+      "base_git_blob": null,
+      "role": "ready-false isolated absence-profile diagnostic"
+    }
+  ],
+  "actual_failure": {
+    "analysis": "267d500d30c771c769eab8e589d681b331c8961b",
+    "literal": "284c2724905d80d238613cc01e6bf1bbd056400c",
+    "proof": "4bde786da4bab36094b8b3217c0eac8508662d9f",
+    "original_file": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+    "lossless_chunks": "c0b652d9c78f55de9bf5698592433d3a8224eb38",
+    "direct_whole_blob_readback": false
+  },
+  "logging_api": {
+    "source": "dfb780e85dab1487fa76e3613e6c5976aa529807",
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/HuntersGatesTestMod.java",
+    "observed_current_log_marker": "HG_NATIVE_FAILURE nativetournamentreturnmovesonlyaftersectiontraversal",
+    "scope": "The existing LogUtils.getLogger().error source and actual LOGGER record establish an available logger route; no assumption about System.out file routing is required."
+  },
+  "original_guard": {
+    "native_calls": [
+      "f.actor.position().distanceToSqr(destination)",
+      "f.actor.getPersistentData().contains(\"huntersgates:tournament_return\")",
+      "EntityDepartureCleanup.pending(f.actor)",
+      "f.actor.getHealth()",
+      "witnesses.stream().noneMatch(Entity::isRemoved)"
+    ],
+    "short_circuit_order_unchanged": true,
+    "primitive_capture_only_before_failure_formatter": true,
+    "original_calls_completed_normally_required_for_record": true,
+    "unobserved_later_values": null,
+    "none_match_method_reference_preserved": true,
+    "per_witness_results_not_retained": true,
+    "production_return_cleanup_unchanged": true,
+    "original_finally_assertion_text_and_cleanup_identical": true,
+    "delay_ticks": 1,
+    "test_timeout_ticks": 100
+  },
+  "output": {
+    "whole_record_utf8_limit": 8192,
+    "line_characters_limit": 512,
+    "ascii_projection": {
+      "size_bytes": 4996,
+      "sha256": "e4320972adc3379af804f6a09baaefab20cc41ddee5329a332054a70a06acf35",
+      "git_blob": "4267a7ef367c63e03ed33e0ebe7ff825505a2c97"
+    },
+    "projected_bytes": 1935,
+    "projected_max_line": 191,
+    "scope": "Projection is not a native result; runtime rejection remains authoritative.",
+    "collector_two_exact_paths": [
+      "modern-native-evidence/full-tournament-return-failure-observation.json",
+      "modern-native-evidence/without-society-tournament-return-failure-observation.json"
+    ],
+    "collector_encoding": "Existing scrub and UTF-8 replacement policy; complete copied file under fixed 8 KiB original and resulting-byte limits.",
+    "collector_states": [
+      "missing",
+      "copied_scrubbed",
+      "omitted:original_diagnostic_bound",
+      "omitted:scrubbed_diagnostic_bound",
+      "unavailable:error_type"
+    ],
+    "acceptance_inference": false
+  },
+  "workflow": {
+    "base": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+    "header": "name: Phase6 Core absence return diagnostic\n\non:\n  push:\n    branches: [diagnostic/phase6-combined157af-tournament-return-observation-20261205]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: phase6-core-absence-return-diagnostic-${{ github.ref }}\n  cancel-in-progress: false\n\njobs:\n  observe-original-absence-profile:\n    if: ${{ false }}\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    steps:\n",
+    "sections": [
+      {
+        "label": "Canonical checkout and Python setup",
+        "start_line": 87,
+        "end_line": 93
+      },
+      {
+        "label": "Canonical Java setup",
+        "start_line": 97,
+        "end_line": 100
+      },
+      {
+        "label": "Canonical unconditional static/build gates and native dependency preparation",
+        "start_line": 117,
+        "end_line": 132
+      },
+      {
+        "label": "Exact original complete absence-profile invocation and always collector",
+        "start_line": 217,
+        "end_line": 222
+      },
+      {
+        "label": "Original test artifact upload with diagnostic-specific artifact name",
+        "start_line": 234,
+        "end_line": 241
+      }
+    ],
+    "artifact_name_change": {
+      "before": "          name: huntersgates-test-results-${{ github.sha }}",
+      "after": "          name: huntersgates-core-absence-return-diagnostic-${{ github.sha }}"
+    },
+    "omitted": "Other reusable jobs, PR/release-only metadata steps, full native profile, God/NPC native acquisition and release packaging; this is an isolated diagnostic absence profile."
+  },
+  "remaining_gates": [
+    "Independent source review",
+    "Root complete candidate tree and ready-only fill",
+    "Root allocation and launch",
+    "Actual Java compile/native result and recovered original evidence"
+  ],
+  "executed": {
+    "native": false,
+    "Java": false,
+    "Python": false,
+    "reader": false,
+    "workflow": false,
+    "ref": false,
+    "original_endpoint": false
+  }
+}

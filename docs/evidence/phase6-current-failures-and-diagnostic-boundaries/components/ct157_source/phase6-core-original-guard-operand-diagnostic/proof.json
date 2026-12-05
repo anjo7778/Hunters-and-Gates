@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "kind": "core_original_guard_operand_diagnostic_static_proof",
+  "passed": true,
+  "checks": 1053,
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "base": {
+        "size_bytes": 18450,
+        "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+        "git_blob": "4be061794c037345f35c520408aed7abbe61ceac"
+      },
+      "candidate": {
+        "size_bytes": 19016,
+        "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+        "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+      }
+    },
+    {
+      "path": "tools/collect_addon_results.py",
+      "base": {
+        "size_bytes": 10550,
+        "sha256": "ca24316a95807048c72524dc6c8b667d96d0f858a1e6bd32a87e9aba2d049925",
+        "git_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6"
+      },
+      "candidate": {
+        "size_bytes": 12165,
+        "sha256": "4d6dda322ca9c45c29855f4a37317a4e74ce13bcbe1f3510a90541c9e1b64fcc",
+        "git_blob": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a"
+      }
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-tournament-return-observation.yml",
+      "base": null,
+      "candidate": {
+        "size_bytes": 2423,
+        "sha256": "f429ca16545f173ffdc2c9d135d4c714fad2282a9ab8f2d614bdcac760b11303",
+        "git_blob": "99f5b1bd49d29edf01b44b8e787c4566a9f4713e"
+      }
+    }
+  ],
+  "indexed_spans": 4,
+  "unified_hunks": 4,
+  "hunk_rows": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "hunks": 2
+    },
+    {
+      "path": "tools/collect_addon_results.py",
+      "hunks": 1
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-tournament-return-observation.yml",
+      "hunks": 1
+    }
+  ],
+  "original_guard_calls": [
+    "f.actor.position().distanceToSqr(destination)",
+    "f.actor.getPersistentData().contains(\"huntersgates:tournament_return\")",
+    "EntityDepartureCleanup.pending(f.actor)",
+    "f.actor.getHealth()",
+    "witnesses.stream().noneMatch(Entity::isRemoved)"
+  ],
+  "original_guard_unwrap_exact": true,
+  "whole_original_assertion_finally_cleanup_suffix_exact": true,
+  "complete_fixture_tail_bytes": 4173,
+  "collector_original_body_exact_after_single_addition": true,
+  "original_native_profile_command_unchanged": true,
+  "workflow_ready": false,
+  "projected_record_bytes": 1935,
+  "projected_max_line_characters": 191,
+  "production_behavior_changed": false,
+  "native_or_compiler_or_python_or_workflow_execution": false,
+  "refs_or_original_requests": 0,
+  "limits": [
+    "Static source algebra and complete byte preservation; hosted Java compilation/application remain unproved.",
+    "Normal false guard completion is required before any flags are consumed; thrown original calls retain the original exception path.",
+    "No per-witness predicate values are recorded; the unchanged original noneMatch aggregate alone is captured.",
+    "Projection is a conservative ASCII field-size check, not an actual native observation or arbitrary-escaping guarantee.",
+    "No failing native conjunct or gameplay repair is claimed; the isolated workflow is diagnostic only."
+  ]
+}

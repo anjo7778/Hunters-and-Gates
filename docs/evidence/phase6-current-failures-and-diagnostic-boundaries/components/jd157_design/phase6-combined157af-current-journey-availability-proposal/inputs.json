@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "kind": "current_journey_budget_static_proof_inputs",
+  "invocation": "eval(checker)(H, rawByGitBlob)",
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "checker": {
+    "size_bytes": 4360,
+    "sha256": "acc501b00ab2a51260e7774d8c15cc36ed71f0830aed3e3e11be217eec71c05b",
+    "git_blob": "97029b0348bbd4aa0dc5b80921b96f2200d2b662"
+  },
+  "items": [
+    {
+      "role": "whole current original report",
+      "size_bytes": 1509423,
+      "sha256": "9b42b88f2ff9f543df5007696d78c8266b117746d376d50e6b2d2f7b20d0f278",
+      "git_blob": "b82e18e0264134183dc032c0ffa3aa0257d36a34"
+    },
+    {
+      "role": "exact source/recorded operands",
+      "size_bytes": 45406,
+      "sha256": "5a801588b5212e674c2b7c3d020e300e77a16390c457c21f4ea06f4f571c6735",
+      "git_blob": "43042118a219b59b7b18368a8c11027dcb7b6baa"
+    },
+    {
+      "key": "bound",
+      "path": "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java",
+      "size_bytes": 4103,
+      "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+      "git_blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31"
+    },
+    {
+      "key": "transit",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 150748,
+      "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+      "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+    },
+    {
+      "key": "quote",
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java",
+      "size_bytes": 46829,
+      "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+      "git_blob": "c681aea7bfafe7a831542920ef127a9958396632"
+    },
+    {
+      "key": "planner",
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+      "size_bytes": 43980,
+      "sha256": "e0840eda46a160d5aa0f28faa67a710e9a4b62b048c8549224f3409c9e10b9a2",
+      "git_blob": "b376f083beac7e0ae854833910c9247dadfb500c"
+    },
+    {
+      "key": "offer",
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "size_bytes": 16823,
+      "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+      "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e"
+    },
+    {
+      "key": "air",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeAirTimetableObservation.java",
+      "size_bytes": 12882,
+      "sha256": "db6825e4c3e6fb9a3e39cc4bec56162f2e74d45ab915e1b41eb658d407e16591",
+      "git_blob": "0ecd16a661aa1f3554c35043f1de980e54eb01d4"
+    },
+    {
+      "role": "actual testSupport directory",
+      "size_bytes": 4280,
+      "sha256": "f3f58f2e304a9ee0bc78b4d9783ca647101e18c0892840b1ffba6117bd2e6592",
+      "git_blob": "28b1c59463b6f010a9c85ba07da5ca6eacba8a49"
+    },
+    {
+      "role": "actual service directory",
+      "size_bytes": 52376,
+      "sha256": "e61e4dbc79358e44cc638d7f5e10419d306368c9add2792c828c0f4f7b0181b2",
+      "git_blob": "de48ad3c5e6d4d5053087b42072a4620b8ac9411"
+    }
+  ],
+  "scope": "All saved immutable inputs; no original endpoints or native execution."
+}

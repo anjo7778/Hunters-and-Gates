@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "modern_retained_failure_reader_concrete_peer_evidence_map",
+  "candidate_commit": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+  "candidate_tree": "345cd54dc1b6d2b6da151543451f6affc5b37e26",
+  "sole_parent": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+  "disposition": "CLEAR for independent root-composition verification; separate source peers remain authoritative",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-failure-records/concrete-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9699,
+      "sha256": "f27dfcb6b950bf27ba4ea031862c26a032bcc29aaf835862422bc6613f805b61",
+      "git_blob": "021e7cf0e62b62fd94d8557056b03b11ba035f68",
+      "role": "checker",
+      "complete_readback_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-failure-records/concrete-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9090,
+      "sha256": "38c0d506e30171459004ba2abaeb98b4969151cf8f6a9d545905b7afa20ed0f4",
+      "git_blob": "3bb18c91ccf2835545456f7718b7f0e6a9852f28",
+      "role": "proof",
+      "complete_readback_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-failure-records/concrete-peer/input-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 13297,
+      "sha256": "8f82317cc8892f4c144c0baa8bb8c5bc1e5835773129f54a6e2fe4d4db86038f",
+      "git_blob": "05c915179d09344cebeec52b757f36283dd5c25e",
+      "role": "binding",
+      "complete_readback_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-modern-failure-records/concrete-peer/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4110,
+      "sha256": "58dc8694385363fc5cd78191cc0821cd24d159950286c7c3da9e4e36ec1aab4d",
+      "git_blob": "facb2d63b917ee6f261e262a38802e755c5eab58",
+      "role": "review",
+      "complete_readback_verified": true
+    }
+  ],
+  "map_excludes_itself": true,
+  "large_tree_copies_cleared": true,
+  "original_or_copy_requests": 0,
+  "ref_actions": 0,
+  "native_execution": false
+}

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "kind": "arsenal_player_lifecycle_source_map",
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f83841722d02ace5e6eff2f61b0b6f55d64fef3",
+      "size": 8648,
+      "sha256": "6994269993d669969dd033e4ea7e0f7af591b60d50344bb0ac1149f851d481c0",
+      "baseline": {
+        "size_bytes": 7780,
+        "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+        "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5"
+      },
+      "role": "fixture"
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00f43adb0e418fc21370b70de1be23529d382140",
+      "size": 71418,
+      "sha256": "6272bf5798aef000d72f2c31649bbffa4ead7e697280344525aa6414d96a27d6",
+      "baseline": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "role": "build"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ca89a2327418b6b302e056ed69753dd2e38a6a5",
+      "size": 1331,
+      "sha256": "6b50b1dd0967b8b3f8647ceb243479f04753cc2c714a6e712a712da6717cbf2d",
+      "baseline": {
+        "size_bytes": 1238,
+        "sha256": "9565b3080419db17eeefabee324ef0e36653462b471207637eaed35e9b018677",
+        "git_blob": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b"
+      },
+      "role": "toml"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a811b3a2f177fa701878133aeb32063139b599b",
+      "size": 29195,
+      "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+      "baseline": null,
+      "role": "helper"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerDeathObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9070aaf11e51d753cb792fbafc0034da1c578477",
+      "size": 2143,
+      "sha256": "3568ffe7cc38fb39b49a9d347a771b7e57c94d53d39f85c6c3940eee5d63e804",
+      "baseline": null,
+      "role": "death_mixin"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerRemovalObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "154df4da275d26715847bea7499edda0a6b76301",
+      "size": 1234,
+      "sha256": "97cc41d602481275db1918a35967aad10feb5a1ca1c6ff2a893935b4beff3f26",
+      "baseline": null,
+      "role": "removal_mixin"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerTestFinishObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf3762b43a9d1386c79b8eda0f67ad32d455667e",
+      "size": 861,
+      "sha256": "b6fa78f6f24c806bbd0f5c6642af169db02530f44135bfb377d1f158d0f8f1d5",
+      "baseline": null,
+      "role": "finish_mixin"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerLifecycleObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9b2337617c4b4e28a1575b95bc1cc1331fbb6b1",
+      "size": 977,
+      "sha256": "ea24b2b139e0f31839f8ee60c25abff7ec07346c8efcd432dcda2bbea00fd6f4",
+      "baseline": null,
+      "role": "plugin"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8385c143e875fbee3b187bf94caed346e097e525",
+      "size": 411,
+      "sha256": "ce0496101a1c5fc36e54d0381784f4dd8b0d005cee3a2a6ca724818ae0c8376c",
+      "baseline": null,
+      "role": "config"
+    }
+  ],
+  "shared_composition": [
+    "addon/build.gradle and addon/src/gameTest/resources/META-INF/neoforge.mods.toml each contain this component's append only against e417/37c2; root must compose both disjoint opt-ins and config entries."
+  ]
+}

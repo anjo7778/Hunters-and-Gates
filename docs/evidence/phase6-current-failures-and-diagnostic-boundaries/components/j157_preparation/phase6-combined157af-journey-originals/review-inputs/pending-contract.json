@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "pending_current_pr_journey_original_reader_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "helper": {
+    "branch": "diagnostic/phase6-combined157af-journey-originals-20261205",
+    "path": ".github/workflows/phase6-combined157af-journey-originals.yml",
+    "sole_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "commit": null,
+    "tree": null,
+    "run_id": null,
+    "job_id": null,
+    "terminal_metadata": null,
+    "original_helper_log": null
+  },
+  "original_spec": {
+    "size_bytes": 2205,
+    "sha256": "27e93fd58f0443a204701f396927eb07a5044502c21e5e22d8a49e2d490ac12a",
+    "git_blob": "3189411b368ad7e9686d0107e2640acb01355c4f"
+  },
+  "source_binding": {
+    "size_bytes": 30714,
+    "sha256": "4d001646072a2c6146a258883983329683fb125979f1f62a3726a9f1be227920",
+    "git_blob": "e70c16838de72299abb38ba7a37390458e371734"
+  },
+  "frozen_pair": {
+    "producer": {
+      "size_bytes": 30753,
+      "sha256": "d2e341ee3e4e2635ff9ccc9d0a34cd25148f76c3036572c67d0dc26da85cc220",
+      "git_blob": "4fb3a82df92d3705ed05a8c0c6eef516e528b666"
+    },
+    "workflow": {
+      "size_bytes": 39789,
+      "sha256": "36985d3cae839abd24ef47b95b810cf287ffec4777fd44e5f98f024ff2ff6265",
+      "git_blob": "f9b7166f0be34b7e67fe25dd680cd49290c864c6"
+    },
+    "spec": {
+      "size_bytes": 2205,
+      "sha256": "27e93fd58f0443a204701f396927eb07a5044502c21e5e22d8a49e2d490ac12a",
+      "git_blob": "3189411b368ad7e9686d0107e2640acb01355c4f"
+    },
+    "decoder": {
+      "size_bytes": 32051,
+      "sha256": "e7acffd87185d09b56f06c0d661c8ce2a3b563e407927e097f23ef9fbe44c592",
+      "git_blob": "36558f1cf77011477a52625456774b91f703127b"
+    }
+  },
+  "derivation": {
+    "size_bytes": 114459,
+    "sha256": "ff7e3e884ced0f9a95dcc77f630b696366eccabd3ca737067e93ddc0f341226e",
+    "git_blob": "9445c886341dae614d55be7a0adde47b7ed3d975"
+  },
+  "patch": {
+    "size_bytes": 47865,
+    "sha256": "98f0b98694ab2e9da08e19df5ec74d91b7e9173fdcd7fc9c63b078df6c37c1f9",
+    "git_blob": "8515f9bbeb683191319356cb1b3e8801810e0651"
+  },
+  "author_checker": {
+    "size_bytes": 14391,
+    "sha256": "ab4f79a4291fd297e7f554de19d84c3fcf16d94376b6c810eb38d796a6b3550c",
+    "git_blob": "9a911abed151302f2db13d0ebc7ccef0e8024f6f"
+  },
+  "author_proof": {
+    "size_bytes": 37735,
+    "sha256": "b8c71315c427aa5c61def9484afa136bdae0bdd09d26d191d992b3172b0a1321",
+    "git_blob": "ca416bd62fd71b6b1e371afd4fd877829034c1f9"
+  },
+  "author_inputs": {
+    "size_bytes": 11441,
+    "sha256": "7c78dd2a83788ef240e898b18a01660ae81e369168561a9c48a5246fd0226631",
+    "git_blob": "658f3d316c7585a5d446d15542c1ca1a1e8e3dd5"
+  },
+  "independent_producer_peer": null,
+  "independent_decoder_peer": null,
+  "concrete_tree_peer": null,
+  "original_artifact_budget": {
+    "id": 15927887128,
+    "owner": "/root",
+    "allocation": null,
+    "requests_by_author": 0,
+    "prohibited_retries": true,
+    "one_new_original_zip_only": true,
+    "original_job_log_already_spent": true
+  },
+  "requirements_before_any_launch": [
+    "Independent frozen producer/custody and decoder/pairing peers",
+    "Root reviewed ready-only spec/workflow fill with complete producer equality",
+    "Concrete actual tree/parents/source-preservation peer",
+    "Root durable exclusive original-artifact allocation before branch/run",
+    "Caller binds actual helper run/job terminal and complete original helper log saved before decoding"
+  ],
+  "retention_days": 90,
+  "native_acceptance_granted": false,
+  "limits": {
+    "zip": 134217728,
+    "member": 16777216,
+    "expanded": 536870912,
+    "member_count": 512,
+    "portable_payload_aggregate": 4194304,
+    "receipt": 1048576,
+    "reader_log": 16777216,
+    "gzip_wrapper_ceiling": 33554432,
+    "selected_original_report": 16777216,
+    "watchdog": 1048576,
+    "helper_minutes": 15,
+    "retention_days": 90
+  },
+  "scope": "Preparation only. No workflow ref, archive, verifier, native runtime or decoder factory action by author. Final21 or another reader must not reacquire this artifact after root consumes its one allocated request."
+}

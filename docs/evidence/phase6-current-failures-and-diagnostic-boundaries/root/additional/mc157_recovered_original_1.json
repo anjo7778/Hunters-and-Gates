@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "kind": "arsenal_native_cast_failure_v1",
+  "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "frozen_guard_pass": false,
+  "original_assertion": "Each survival weapon technique pays its single native initial cost: arsenal_pinning_lances outcome\u003d8 mana\u003d11000.0 -\u003e 11000.0 cost\u003d440 position\u003d(-2963552.5, -58.0, 1.00733675E7) mastery\u003dADVANCED constructs\u003d0",
+  "scope": "Actual original cast return and short-circuit guard operands; remaining fields are passive post-guard state after original message evaluation, not replayed admission or a refusal trace",
+  "original_test_timeout_ticks": 25000,
+  "original_outcome_delay_ticks": 110,
+  "original_quiet_delay_ticks": 590,
+  "game_test_tick": 5600,
+  "game_time": 22290,
+  "server_tick": 22290,
+  "ability": "arsenal_pinning_lances",
+  "completed_outcome_callbacks": 8,
+  "precast_learning_and_expired_cooldown_guard_passed": true,
+  "native_cast_returned": true,
+  "original_postcast_cooldown": false,
+  "original_payment_operands_evaluated": false,
+  "mana_before_cast": 11000.0,
+  "original_checked_mana": null,
+  "original_checked_cost": null,
+  "actor": {
+    "uuid": "2e5b92a4-f1c9-4553-b329-e4262cbbed7d",
+    "id": 175,
+    "class": "net.minecraft.server.level.ServerPlayer",
+    "dimension": "minecraft:overworld",
+    "tick_count": 5089,
+    "removed": true,
+    "alive": false,
+    "added_to_level": false,
+    "position": [
+      -2963552.5,
+      -58.0,
+      1.00733675E7
+    ],
+    "bounds": [
+      -2963552.800000012,
+      -58.0,
+      1.0073367199999988E7,
+      -2963552.199999988,
+      -56.200000047683716,
+      1.0073367800000012E7
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "on_ground": false,
+    "health": 0.0,
+    "eye": [
+      -2963552.5,
+      -56.37999999523163,
+      1.00733675E7
+    ],
+    "spectator": false,
+    "connection_present": true,
+    "same_native_uuid_body": false
+  },
+  "witness": {
+    "uuid": "22f8b52e-7154-439b-8d61-256080555655",
+    "id": 218,
+    "class": "net.minecraft.world.entity.monster.Husk",
+    "dimension": "minecraft:overworld",
+    "tick_count": 0,
+    "removed": false,
+    "alive": true,
+    "added_to_level": true,
+    "position": [
+      -2963552.5,
+      -58.0,
+      1.00733705E7
+    ],
+    "bounds": [
+      -2963552.800000012,
+      -58.0,
+      1.0073370199999988E7,
+      -2963552.199999988,
+      -56.049999952316284,
+      1.0073370800000012E7
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "on_ground": false,
+    "health": 1000.0,
+    "eye": [
+      -2963552.5,
+      -56.25999999046326,
+      1.00733705E7
+    ],
+    "same_native_uuid_body": true
+  },
+  "existing_combat_state": {
+    "session": "1a13f9ca-d695-4393-8ef5-b730a99835c6",
+    "retiring": false,
+    "tracked_counts_after_original_message": {
+      "constructs": 0,
+      "effects": 0,
+      "formations": 0,
+      "fields": 0,
+      "armaments": 0,
+      "decoys": 0
+    },
+    "armament_examples": [],
+    "armament_entries_scanned": 0,
+    "armament_scan_limit": 16,
+    "armament_scan_truncated": false
+  },
+  "shared_constructs": {
+    "set_size": 1,
+    "scan_limit": 512,
+    "scanned": 1,
+    "scan_truncated": false,
+    "live_same_level_intersecting_region": 0,
+    "observed_armament_nodes": 0,
+    "region": [
+      -2963680.800000012,
+      -186.0,
+      1.0073239199999988E7,
+      -2963424.199999988,
+      71.79999995231628,
+      1.0073495800000012E7
+    ],
+    "armament_examples": [],
+    "example_limit": 16
+  },
+  "inventory_scope": "Existing tracked sets only; no native world query, no validity/lease/capacity reevaluation; counts may include removed entries except where the original assertion message already pruned them"
+}

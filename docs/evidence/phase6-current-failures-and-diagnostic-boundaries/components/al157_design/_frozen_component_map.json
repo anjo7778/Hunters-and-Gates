@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "arsenal_exact_player_lifecycle_design_evidence_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-design/proposal.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 12726,
+      "sha256": "767aa4d58688da18d66d7849d88af0aa4072b000a3d1de9403bd8090d0b9296e",
+      "git_blob": "6ba371d39068ade0dc7bda90de01be76636246e5"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-design/literal-source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 34104,
+      "sha256": "184e85fbdb2d5325726d0d3d07127e7e46f4787ffc6efb6a59f5eb8f07c09e98",
+      "git_blob": "b0be10024f336f29deddcf2257b49e3435e2e397"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-design/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4377,
+      "sha256": "e91252aa67ba97cfa0cfa1aecb33be85875002fbfeb8a63f6a503d402328286b",
+      "git_blob": "9a0569791f76094d198a023c2b8d957081d15ee6"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-design/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6486,
+      "sha256": "ccffb6088604f80ce6d0426448da1d0785716086993f20836e81c57138816180",
+      "git_blob": "8844df369f45b67fc8203396aeb9e8bab69bb36d"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-design/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6978,
+      "sha256": "5ddc0199d99e7b72a1832397f23fde4b46a9fc8748e552bad7f9e350db8b79fa",
+      "git_blob": "e26fd8954201a4602c74840cbf0ae4202d82568c"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-design/original-arsenal-snapshot.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3755,
+      "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+      "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-design/root-actual-boundary.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5332,
+      "sha256": "19fdeef7f5746453af0e56c5c6955126c22823a2af6c98f6a3e70f24a97b475a",
+      "git_blob": "6cb963a985ddc5b9c6fac0d072dd49537cb68183"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-design/release-linked-api-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9862,
+      "sha256": "7da40ec578abcc71899f327d2c7b8e00c8690841203f5d11790830434d245436",
+      "git_blob": "81e333581dc92e0e7aa8841d230f933e4d12f8f8"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-design/upstream/CommonHooks.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 80544,
+      "sha256": "6239d5436eed6a6f8631a3029a6a4e8408bb7ee28295ea2d9bb3df814bfb88d2",
+      "git_blob": "16fc3d92044fe5b759a3bdfd161dc055b7323739"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-design/upstream/LivingDeathEvent.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1516,
+      "sha256": "9a54e3c7f7fa1b4dc49d9df7aef6f10ce8296c75719b74e32d5482ed3b7f75e0",
+      "git_blob": "e9a29ac54f02e90327249744a46d5d7311d96bdb"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-design/upstream/ServerPlayer.java.patch",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 16318,
+      "sha256": "4d35d50b12daac0b3d75a1b6e5740cc59abba97493d8a5afd08b87a6f59d9aa1",
+      "git_blob": "dcf6f24226c815393bdd08360550beedb91472a8"
+    },
+    {
+      "path": "docs/evidence/phase6-arsenal-player-lifecycle-design/upstream/LivingEntity.java.patch",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 39783,
+      "sha256": "3b2bd4404291a91e33ea656f85a91084bb0ce6f288d78a8310fe11c299e2e141",
+      "git_blob": "56a087a75b0478dccd5a60371c01b55791da3678"
+    }
+  ],
+  "count": 12,
+  "status": "design_only_root_review_pending",
+  "source_implementation_authored": false,
+  "original_requests": 0,
+  "ref_actions": 0,
+  "native_execution": false
+}

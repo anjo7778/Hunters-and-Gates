@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "arsenal_sidecar_path_metadata_correction",
+  "prior_author_review": {
+    "size_bytes": 6749,
+    "sha256": "7f3e070d66578a3f125ce56da5d9929d3fd48dcb453950db8a198db7e17ea2a7",
+    "git_blob": "93b5aae8a7d0ec44ed14ca70213f3afc27b23284"
+  },
+  "corrected_author_review": {
+    "size_bytes": 7412,
+    "sha256": "8cac8db0d8845292c2ae166b2cbbc0076717e45ca63f4151eeda36c1ead940a4",
+    "git_blob": "afce99a4692297e0ae8c8e3e83b7817eb2115b97"
+  },
+  "prior_contract": {
+    "size_bytes": 1896,
+    "sha256": "062859311af33a23d1f782382b59510131ddce085d473abf058e9ed6c6a83175",
+    "git_blob": "5887468651c7748a92b71956e87ebd9e8ce42037"
+  },
+  "prior_map": {
+    "size_bytes": 8002,
+    "sha256": "4e48941013fdc602d219384e58d82ce6f33c3b1f1f9f7aa8954353edd1cfbd9d",
+    "git_blob": "8f403f7aaa77aed6b88e0ede18c255a52d3fc920"
+  },
+  "prior_handoff": {
+    "size_bytes": 2048,
+    "sha256": "c778ba4be0f99c632c8d106895bfe9211225712112f170075e597b32d1a16c0a",
+    "git_blob": "51c9ff93ea1b222880faf2a7beeb8b36673ea95e"
+  },
+  "actual_paths": [
+    "addon/build/modern-native-evidence/full-arsenal-player-lifecycle-observation.json",
+    "addon/build/modern-native-evidence/without-society-arsenal-player-lifecycle-observation.json"
+  ],
+  "proof": {
+    "base_build": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+    "build_candidate": "00f43adb0e418fc21370b70de1be23529d382140",
+    "helper": "8a811b3a2f177fa701878133aeb32063139b599b",
+    "working_directory_expression": "layout.buildDirectory.dir(gameTestDirectoryName).get().asFile",
+    "helper_expression": "cwd.getParent().resolve(\"modern-native-evidence\")"
+  },
+  "changes": "Only metadata path wording and references to the corrected metadata. All nine sources, manifest, source map, indexed/unified derivation, checker, 2,885-check proof, API source spans and projection remain unchanged.",
+  "supersedes_scope": "Prior author review/handoff/contract integration path labels; historical artifacts remain immutable.",
+  "native_execution": false,
+  "original_requests": 0,
+  "ref_actions": 0
+}

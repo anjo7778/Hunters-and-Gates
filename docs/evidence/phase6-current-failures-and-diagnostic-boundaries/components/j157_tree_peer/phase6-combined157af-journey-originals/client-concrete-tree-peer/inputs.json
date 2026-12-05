@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "kind": "current_journey_reader_root_composition_peer_inputs",
+  "plan": {
+    "size_bytes": 3292183,
+    "sha256": "a330f3d67c856237c0f34681a6cb81dcb7321f737521aa0b06a58620046ca5ea",
+    "git_blob": "48e07267e7d7c457b6e2655b82e566679812a232"
+  },
+  "hash_utility": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "author_inputs_manifest": {
+    "size_bytes": 11441,
+    "sha256": "7c78dd2a83788ef240e898b18a01660ae81e369168561a9c48a5246fd0226631",
+    "git_blob": "658f3d316c7585a5d446d15542c1ca1a1e8e3dd5"
+  },
+  "canonical_source_bytes": 525664,
+  "canonical_source_count": 21,
+  "pendingWorkflow": {
+    "size_bytes": 39789,
+    "sha256": "36985d3cae839abd24ef47b95b810cf287ffec4777fd44e5f98f024ff2ff6265",
+    "git_blob": "f9b7166f0be34b7e67fe25dd680cd49290c864c6"
+  },
+  "pendingSpec": {
+    "size_bytes": 2205,
+    "sha256": "27e93fd58f0443a204701f396927eb07a5044502c21e5e22d8a49e2d490ac12a",
+    "git_blob": "3189411b368ad7e9686d0107e2640acb01355c4f"
+  },
+  "producer": {
+    "size_bytes": 30753,
+    "sha256": "d2e341ee3e4e2635ff9ccc9d0a34cd25148f76c3036572c67d0dc26da85cc220",
+    "git_blob": "4fb3a82df92d3705ed05a8c0c6eef516e528b666"
+  },
+  "decoder": {
+    "size_bytes": 32051,
+    "sha256": "e7acffd87185d09b56f06c0d661c8ce2a3b563e407927e097f23ef9fbe44c592",
+    "git_blob": "36558f1cf77011477a52625456774b91f703127b"
+  },
+  "contract": {
+    "size_bytes": 6695,
+    "sha256": "83cbde53a02f22f2ff561360d105c5e5bb22db33d0b6bbd31851f4e1ae404a32",
+    "git_blob": "b6ad52855e5292975f9fa81334f43f04257da4a9"
+  },
+  "readyWorkflow": {
+    "size_bytes": 39788,
+    "sha256": "1720069bafb65f5ea7b3cafa22f510fa3e753ebc6f2701d866595aac21e46ea2",
+    "git_blob": "10d03bc8f4a892759dc0469e257f1795dac167a2"
+  },
+  "readySpec": {
+    "size_bytes": 2204,
+    "sha256": "ed204534adb2cd18de40080f2c3e7aea889fb20f384b57ff574076718f063287",
+    "git_blob": "767b72377a54657cbe718ad2ff02c32690175e52"
+  },
+  "readyFill": {
+    "size_bytes": 2377,
+    "sha256": "9d961d2be6d604e17844073f316a882e031d5484514bff3c1c5bd8ba1e7c4662",
+    "git_blob": "ab5af705924b7d1d5db70c3839422df9873851c7"
+  },
+  "actual_API_requests": [
+    {
+      "key": "parentCommit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "complete_received_identity": {
+        "size_bytes": 1239,
+        "sha256": "33db53fc071ea71d149b220d37f1621b56c3dc6360b6f0f96edfe463492abd65",
+        "git_blob": "71c04696af833fd120abf2f2dbb165b4b345a306"
+      },
+      "identity_is_not_a_separate_saved_blob_claim": true
+    },
+    {
+      "key": "candidateCommit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/e0fc0856029c9d52ed297ef1cfaca9f423f85ce4",
+      "complete_received_identity": {
+        "size_bytes": 1247,
+        "sha256": "8d9fbf49b390132931a0a5e1d9f075e321a521ddfc033d48c9b0e7cac0165942",
+        "git_blob": "96c04d7827e59edb29a702db29ea98a9bd1131be"
+      },
+      "identity_is_not_a_separate_saved_blob_claim": true
+    },
+    {
+      "key": "parentTree",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/ca4794a21569a009b603cb62645822dd3f20840b?recursive=1",
+      "complete_received_identity": {
+        "size_bytes": 2429610,
+        "sha256": "4c5c0ce4da0b4d2021521bfaa8a234d7ac3ab54c26f7ca336a4651edbb7a4077",
+        "git_blob": "7125ffd0df271e8bdea80a921e247ed3ad876940"
+      },
+      "identity_is_not_a_separate_saved_blob_claim": true
+    },
+    {
+      "key": "candidateTree",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/b43620fd575aa19d8d580af685d2dcd048271193?recursive=1",
+      "complete_received_identity": {
+        "size_bytes": 2429889,
+        "sha256": "458424d9ce15cf5d9f06562ae2ec34be5843b415814d8247656f1c3ed6d2a87e",
+        "git_blob": "e8964afd16590f819be8f051e0e461875e6c1113"
+      },
+      "identity_is_not_a_separate_saved_blob_claim": true
+    }
+  ],
+  "invocation": "eval(checkerText)(GitHelpers, I): I.plan and I.parentCommit/candidateCommit/parentTree/candidateTree are complete raw strings; other input keys match the names above. I.sources maps every exact decoder CANONICAL path to its complete saved raw body from the author input manifest. No reader factory/log/native execution.",
+  "composition_role": "Root authored candidate and full plan; source author independently checked actual complete composition. Two other agents supplied immutable content peers.",
+  "full_actual_tuple_and_directory_vectors_preserved_in_authenticated_plan": true
+}

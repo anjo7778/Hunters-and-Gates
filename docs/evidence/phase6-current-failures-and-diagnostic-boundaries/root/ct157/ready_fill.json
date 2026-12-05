@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "root_core_guard_diagnostic_ready_only_fill",
+  "at": "2026-12-05 10:50:34 UTC",
+  "frozen_manifest": {
+    "size_bytes": 3076,
+    "sha256": "43df94c1240d25198ba6919bfd50cc1004474267ef8a0225f66aa488b3075dbd",
+    "git_blob": "36008f9af682156bc031d4db36900f0e6e704034"
+  },
+  "pending_contract": {
+    "size_bytes": 3512,
+    "sha256": "d66fab415b453d995b96a7a9f89b5474e94141286233c935de8a01b8c707df2c",
+    "git_blob": "fd836045993b3eb20bc373322a5136787b8adc19"
+  },
+  "source_peer": {
+    "size_bytes": 5899,
+    "sha256": "fd85c426d83114a0efccf108f5deca0eafd500d5576ee17b257173f473f2b447",
+    "git_blob": "145fa9dd1433e5d945646c5ef99755e2c4f112eb"
+  },
+  "source_peer_proof": {
+    "size_bytes": 19688,
+    "sha256": "ad8c6cdf3af21ccdf7e6b57545fa091024b4d9683985c31f7ac4651997636309",
+    "git_blob": "c8c0b45e251cb2797fb00c5f158687a765256575"
+  },
+  "root_author_reexecution": {
+    "size_bytes": 4071,
+    "sha256": "63424be0c9a765e7ba58ccf3ea39182afe02826ec62353c93ca04ef86602b3c3",
+    "git_blob": "bc22565028e8847e3b3dd57e360c8452623b2c6b"
+  },
+  "original_workflow": {
+    "size_bytes": 2423,
+    "sha256": "f429ca16545f173ffdc2c9d135d4c714fad2282a9ab8f2d614bdcac760b11303",
+    "git_blob": "99f5b1bd49d29edf01b44b8e787c4566a9f4713e"
+  },
+  "ready_workflow": {
+    "size_bytes": 2422,
+    "sha256": "eeedb4d32fc1eb4f9a89cb1b7d42d2cf8a2c041006ebd1c4eb4e04197803ada2",
+    "git_blob": "ceb8f5ebde42030cb98693bb5fe52aba5aeb7bf3"
+  },
+  "sole_replacement": {
+    "before": "    if: ${{ false }}",
+    "after": "    if: ${{ true }}",
+    "occurrences": 1
+  },
+  "whole_byte_reverse_exact": true,
+  "fixture_unchanged": {
+    "size_bytes": 19016,
+    "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+    "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+  },
+  "collector_unchanged": {
+    "size_bytes": 12165,
+    "sha256": "4d6dda322ca9c45c29855f4a37317a4e74ce13bcbe1f3510a90541c9e1b64fcc",
+    "git_blob": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a"
+  },
+  "root_preflight_note": "An earlier root-only preflight used the peer checks array as a numeric count and stopped before any ready blob or candidate was created; corrected against the actual check_count=468 and all468 rows. Frozen source/proof unchanged.",
+  "production_behavior_changed": false,
+  "qualifying_run": false,
+  "source_ref_change": false
+}

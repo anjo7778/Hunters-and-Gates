@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "independent_current_pr_journey_decoder_peer_evidence_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-current-pr-journey-decoder-peer/review.json",
+      "size_bytes": 9361,
+      "sha256": "5537418d49fbdb66615ce16197e84fda6c80e08ccef3636127fbb128eae5c5db",
+      "git_blob": "baf7d10871c83caf873feaec13b96747468095c9"
+    },
+    {
+      "path": "docs/evidence/phase6-current-pr-journey-decoder-peer/proof.json",
+      "size_bytes": 60200,
+      "sha256": "9499a1e688074df0baa2a685b49f94f1a33acc885271687da6917aeaabf24eda",
+      "git_blob": "5e71eaf29d22d9b7f3dce853d97456d7ae31512d"
+    },
+    {
+      "path": "docs/evidence/phase6-current-pr-journey-decoder-peer/checker.js",
+      "size_bytes": 14532,
+      "sha256": "38dba4fff1cb2f206161d12c1305d1861815acdd6ce495bdd4d2e43692ea6b6a",
+      "git_blob": "0f4a834ab63232e445a3166424d36ecaae4a1b56"
+    },
+    {
+      "path": "docs/evidence/phase6-current-pr-journey-decoder-peer/inputs.json",
+      "size_bytes": 12109,
+      "sha256": "476d0ea3cced6dd70b08e781e86e656f5ad25dd477037e4db8bc0f0e1eb61bcb",
+      "git_blob": "a9c793275a4b2b6eaaa7cc8c8a7e6709bd88b7d3"
+    }
+  ],
+  "scope": "Four complete immutable peer artifacts; source files unchanged."
+}

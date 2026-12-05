@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "kind": "root_complete_modern_three_failure_record_recovery",
+  "at": "2026-12-05 10:41:25 UTC",
+  "native_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "native_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "native_run": 47501304718,
+  "native_job": 145615714937,
+  "forbidden_original_artifact": 15925531482,
+  "retained_copy": {
+    "id": 15926916846,
+    "requests": 1,
+    "consumed": "e258ab21e0dd0d74db81db86c2d97779b1547455",
+    "physical_acquisition_observed": true,
+    "retry_allowed": false
+  },
+  "reader": {
+    "commit": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+    "run": 47510368837,
+    "job": 145643995802,
+    "terminal": {
+      "size_bytes": 18830,
+      "sha256": "96d399242b62e4d26c271ed2f207356b5d4942ef4cc2209d1525d6024754d95f",
+      "git_blob": "5988c1d9e49a4a476c75efa1cb5e03557f4b7213"
+    },
+    "source_binding": {
+      "size_bytes": 4552,
+      "sha256": "95d3e6614691c63d04e5907a7403e1e82cb72ffdfab59a06297cf557360d145a",
+      "git_blob": "abb88fdd634fa5c279f759f0c522d3e61020669c"
+    },
+    "original_log": {
+      "size_bytes": 210667,
+      "sha256": "41c102d704304226c5e709c920566812a4b8526ab6cc208b12f4ecd42945455f",
+      "git_blob": "4b8f2cd8862272beca2520199df26f57dc661ed8"
+    },
+    "original_log_custody": {
+      "size_bytes": 1111,
+      "sha256": "49b4fe661e1fb0a6e201f60bf6a4feccae1d499da490971e04039e66f3d73b2f",
+      "git_blob": "ce6771fb9ffea3b2442b76b0589b497c4e91fcdd"
+    }
+  },
+  "decoder_binding": {
+    "size_bytes": 8462,
+    "sha256": "ecd8ab02c5da90ffa5f13273704e99e6bce58141ff8a35304a15f31e557fa53e",
+    "git_blob": "31d65908ea0634b0d171e012dd260808b3ccd347"
+  },
+  "inspection": {
+    "size_bytes": 24060,
+    "sha256": "876e12219487ee69332e8ddb5e5207746acc803bbadc8dca817142598fe90ed3",
+    "git_blob": "2449793f28703b4fdc13cb4aa007f75b894c9f3a"
+  },
+  "frames": 6,
+  "omissions": 0,
+  "payload_bytes": 73404,
+  "all_declared_exports_accounted_for": true,
+  "all_transported_original_gzip_bytes_verified": true,
+  "first_inspection_exact_to_saved_original": true,
+  "complete_first_receipt_and_inner_manifest_replayed": true,
+  "retained_inner_original_zip_bytes_verified": true,
+  "outer_zip_bytes_independently_verified_by_this_parser": false,
+  "selected_originals": {
+    "size_bytes": 3127,
+    "sha256": "ae7c6138a3452418ea1fb2befdb47ac95d6d1e35aeabf24f6414d2ee3cfb9f23",
+    "git_blob": "5c1e6771add75d9cc8ff9829511811654d366c26"
+  },
+  "retained_output": {
+    "artifact_id": 15928094823,
+    "metadata": {
+      "size_bytes": 1002,
+      "sha256": "bb17f1d1b2637877a2367a08443e76a2a9e61bb8e1285c532030a748c1c59383",
+      "git_blob": "29378a0101a852ee36c74ff6511764e09fef0db1"
+    },
+    "budget_consumed": false
+  },
+  "scope": "Complete historical failure evidence recovery only. Actual causal interpretation follows after all complete originals are saved and read back. No native run, fix, rerun or acceptance is claimed.",
+  "native_acceptance": false
+}

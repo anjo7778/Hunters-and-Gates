@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "root_current_failed_journey_original_report_watchdog_recovery",
+  "at": "2026-12-05 11:05:56 UTC",
+  "actual_native_source": {
+    "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "run": 47501304718,
+    "job": 145615714970
+  },
+  "original_artifact": {
+    "id": 15927887128,
+    "budget_consumed": {
+      "size_bytes": 740,
+      "sha256": "ddb7b81bb2163a0ad0b14ada1a25e358342e6e1268f40c9bff9a34be32a02613",
+      "git_blob": "b959ac2a42eddf73d8948dd9711f97d56de6dac4"
+    },
+    "requests": 1,
+    "physical_acquisition_observed": true,
+    "retry_allowed": false
+  },
+  "reader": {
+    "commit": "e0fc0856029c9d52ed297ef1cfaca9f423f85ce4",
+    "run": 47512412780,
+    "job": 145650457960,
+    "terminal": {
+      "size_bytes": 18839,
+      "sha256": "f35630e9c031cdadb730acb0d90debc8fc7a860dd53e34345fddc7fd4395f33a",
+      "git_blob": "56d81a5e5e80a330eeec10d478affca652ee5246"
+    },
+    "source_binding": {
+      "size_bytes": 2912,
+      "sha256": "492466c05dfaeb5389e4ff192daa61a9038c1e0f5431756f36192957535524f9",
+      "git_blob": "c9ddad7b65d34a0bca918ba86fba203374bb8046"
+    },
+    "original_log": {
+      "size_bytes": 308938,
+      "sha256": "2825e4d778b83b46f0d9e9b4db7b2322eb4328b31e698d2d7586e883adb38b52",
+      "git_blob": "4752674c3ae88abe06765ab5f94447275069b92d"
+    },
+    "original_log_custody": {
+      "size_bytes": 1111,
+      "sha256": "7d8fd0fb8db9f4fac1736322757f70e96e07399970fab6f91fbcfbc74c6bf6cd",
+      "git_blob": "e0ff809ea6ddb1a525e3d228b1c1c70731caee18"
+    }
+  },
+  "frozen_decoder": {
+    "size_bytes": 32051,
+    "sha256": "e7acffd87185d09b56f06c0d661c8ce2a3b563e407927e097f23ef9fbe44c592",
+    "git_blob": "36558f1cf77011477a52625456774b91f703127b"
+  },
+  "decoder_binding": {
+    "size_bytes": 4191,
+    "sha256": "cffb56a2b5504c91fc8f3a82da0e64ee70f37c73e3b76971d6f4173493d1f6bb",
+    "git_blob": "b687d3660f00157475eb7f4e1096290f5d466527"
+  },
+  "inspection": {
+    "size_bytes": 32520,
+    "sha256": "222883a67495ae2db8ab54bcae2e93f639e324755b852dcf3cdc80710eacf40a",
+    "git_blob": "c0edea98e7d70c03ae60bf1b659524c3311e944c"
+  },
+  "originals_and_derivation": {
+    "size_bytes": 1441,
+    "sha256": "b94e66e7715a1155690e449f630fb4597a667469e3320cba5f5450aa9454ee8e",
+    "git_blob": "59b7caa807543e8ae4ea8ed48d16828ac05a95bf"
+  },
+  "frames": 4,
+  "omissions": 0,
+  "payload_bytes": 162184,
+  "gzip_original_bytes_verified": true,
+  "all_declared_exports_accounted_for": true,
+  "original_zip_bytes_independently_verified_by_this_parser": false,
+  "capture_binding_replay": [],
+  "raw_report_parse": {
+    "state": "strict_utf8_json_parsed",
+    "gzip_original_bytes_verified": true,
+    "unrelated_numbers_rewritten": false
+  },
+  "derived_observer_section_replay": {
+    "derived_document_bytes_verified": true,
+    "raw_original_report_available": true,
+    "section_key": "journey_movement_chunk_observation",
+    "section_present": false,
+    "whole_value_replayed_from_original": true,
+    "native_acceptance_granted": false,
+    "scope": "Derived JSON is separate from the authoritative complete original report. Missing, stale, capped or unavailable original observer evidence is not absence of native calls.",
+    "parse": {
+      "state": "strict_utf8_json_parsed",
+      "gzip_uncompressed_bytes_verified": true,
+      "raw_report_values_not_rewritten": true
+    }
+  },
+  "retained_copy": {
+    "id": 15929755301,
+    "metadata": {
+      "size_bytes": 988,
+      "sha256": "6d751cd85bea303bb4eb6cfe963f3efdd45107c2eb54405f23ceeec307261d4f",
+      "git_blob": "3f3a36334c1ebb32f81a1e5a32d899345ea0f78c"
+    },
+    "budget_consumed": false
+  },
+  "scope": "Complete selected original report and watchdog preserved before interpretation. Derived section is separate. ZIP CRC/member/source custody facts are hosted receipts, not a second original download. No verifier, visual acceptance, later-leg completion or qualifying result is inferred.",
+  "native_acceptance": false
+}

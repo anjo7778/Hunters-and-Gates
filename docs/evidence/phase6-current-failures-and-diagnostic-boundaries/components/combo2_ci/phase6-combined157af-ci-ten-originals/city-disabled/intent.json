@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "original_job_log_single_request_intent",
+  "owner": "/root/phase6_ci_audit",
+  "lane": "city-disabled",
+  "allocation": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "source_binding": "77158b1674e1a0a82a0f285717992994f5e3434c",
+  "terminal_metadata": "59ba20f937193cdd024f1e30655e05c25688858f",
+  "run_id": 47501304718,
+  "job_id": 145615714879,
+  "attempt": 1,
+  "event": "pull_request",
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "checkout_role": "merge",
+  "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "expected_base": null,
+  "request_tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "arguments": {
+    "repo_full_name": "anjo7778/Hunters-and-Gates",
+    "job_id": 145615714879
+  },
+  "allowed_requests": 1,
+  "no_retry_or_alternate": true,
+  "no_zip_request": true,
+  "complete_save_before_analysis": true,
+  "response_guard": "6bd0074dee492c0b95f5f98aab49c0882bf8b438",
+  "created_at": "2026-12-05 09:02:01 UTC"
+}

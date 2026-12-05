@@ -1,0 +1,715 @@
+ger]: Missing subtitle translation{key='sounds.wukong.xuli_level_done01', args=[]} for sound event: wukong:xuli_level_done01
+2026-12-05T09:03:20.0224068Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.xuli_level_done02', args=[]} for sound event: wukong:xuli_level_done02
+2026-12-05T09:03:20.0225215Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.xuli_level_done03', args=[]} for sound event: wukong:xuli_level_done03
+2026-12-05T09:03:20.0226366Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.xuli_level_done04', args=[]} for sound event: wukong:xuli_level_done04
+2026-12-05T09:03:20.0227743Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.adaptive_skin_decrease', args=[]} for sound event: epicfight:skill.adaptive_skin_decrease
+2026-12-05T09:03:20.0228922Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.hypervitality', args=[]} for sound event: epicfight:skill.hypervitality
+2026-12-05T09:03:20.0230053Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.start_charge', args=[]} for sound event: wukong:start_charge
+2026-12-05T09:03:20.0231163Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.xuli_ding_sou', args=[]} for sound event: wukong:xuli_ding_sou
+2026-12-05T09:03:20.0232257Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sfx.slam_light', args=[]} for sound event: epicfight:sfx.slam_light
+2026-12-05T09:03:20.0233420Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sfx.antitheus_blackhole_chargeup', args=[]} for sound event: wom:sfx.antitheus_blackhole_chargeup
+2026-12-05T09:03:20.0234594Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.fashu_ass', args=[]} for sound event: wukong:fashu_ass
+2026-12-05T09:03:20.0235685Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.endurance', args=[]} for sound event: epicfight:skill.endurance
+2026-12-05T09:03:20.0236925Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.adaptive_skin_increase', args=[]} for sound event: epicfight:skill.adaptive_skin_increase
+2026-12-05T09:03:20.0238836Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.shenfa_tttb', args=[]} for sound event: wukong:shenfa_tttb
+2026-12-05T09:03:20.0239991Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='simpleplanes.subtitle.plane_loop', args=[]} for sound event: simpleplanes:plane_loop
+2026-12-05T09:03:20.0241113Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sfx.time_travel', args=[]} for sound event: wom:sfx.time_travel
+2026-12-05T09:03:20.0242161Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.tttbyx', args=[]} for sound event: wukong:tttbyx
+2026-12-05T09:03:20.0243244Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.staff_auto4', args=[]} for sound event: wukong:staff_auto4
+2026-12-05T09:03:20.0244349Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.staff_auto2', args=[]} for sound event: wukong:staff_auto2
+2026-12-05T09:03:20.0245453Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.staff_auto1', args=[]} for sound event: wukong:staff_auto1
+2026-12-05T09:03:20.0246641Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.staff_auto5', args=[]} for sound event: wukong:staff_auto5
+2026-12-05T09:03:20.0248055Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sfx.napoleon_reload', args=[]} for sound event: wom:sfx.napoleon_reload
+2026-12-05T09:03:20.0249183Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='entity.lupus_aureum_howl', args=[]} for sound event: wom:entity.lupus_aureum_howl
+2026-12-05T09:03:20.0250290Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sfx.napoleon_shoot', args=[]} for sound event: wom:sfx.napoleon_shoot
+2026-12-05T09:03:20.0251352Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.xuli_attack_4', args=[]} for sound event: wukong:xuli_attack_4
+2026-12-05T09:03:20.0252437Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.hit_ground', args=[]} for sound event: wukong:hit_ground
+2026-12-05T09:03:20.0253587Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.vengeance', args=[]} for sound event: epicfight:skill.vengeance
+2026-12-05T09:03:20.0254664Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sfx.enderblaster_reload', args=[]} for sound event: wom:sfx.enderblaster_reload
+2026-12-05T09:03:20.0255817Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sfx.solar_hit', args=[]} for sound event: wom:sfx.solar_hit
+2026-12-05T09:03:20.0256933Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.fashu_anshenfa', args=[]} for sound event: wukong:fashu_anshenfa
+2026-12-05T09:03:20.0257981Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.catharsis', args=[]} for sound event: epicfight:skill.catharsis
+2026-12-05T09:03:20.0259039Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='entity.hit.old_fall', args=[]} for sound event: epicfight:entity.hit.old_fall
+2026-12-05T09:03:20.0287391Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sfx.antitheus_blackhole', args=[]} for sound event: wom:sfx.antitheus_blackhole
+2026-12-05T09:03:20.0299175Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='entity.wither.wither_spell_armor', args=[]} for sound event: epicfight:entity.wither.wither_spell_armor
+2026-12-05T09:03:20.0327342Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.fengchuanhua', args=[]} for sound event: wukong:fengchuanhua
+2026-12-05T09:03:20.0343025Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.perfect_dodge', args=[]} for sound event: wukong:perfect_dodge
+2026-12-05T09:03:20.0367211Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.fashu_ding2', args=[]} for sound event: wukong:fashu_ding2
+2026-12-05T09:03:20.0387291Z [09:03:19] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sounds.wukong.fashu_ding1', args=[]} for sound event: wukong:fashu_ding1
+2026-12-05T09:03:20.0417058Z [09:03:19] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+2026-12-05T09:03:20.0440738Z [09:03:19] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+2026-12-05T09:03:20.0457065Z [09:03:19] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: epicfight:sfx.no_sound
+2026-12-05T09:03:20.0486965Z [09:03:19] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device No Output
+2026-12-05T09:03:20.0497045Z [09:03:19] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+2026-12-05T09:03:20.4078646Z [09:03:20] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+2026-12-05T09:03:20.6082069Z [09:03:20] [Render thread/ERROR] [MinecraftTransitRailway/]: [mtr:textures/block/transparent.png] Invalid model!
+2026-12-05T09:03:24.2088109Z [09:03:24] [Render thread/INFO] [MinecraftTransitRailway/]: Loaded 423 vehicles and completed door movement validation in 0.0 ms
+2026-12-05T09:03:24.2132034Z [09:03:24] [Render thread/INFO] [MinecraftTransitRailway/]: Loaded 135 signs
+2026-12-05T09:03:24.2147379Z [09:03:24] [Render thread/INFO] [MinecraftTransitRailway/]: Loaded 3 rails
+2026-12-05T09:03:24.2148107Z [09:03:24] [Render thread/INFO] [MinecraftTransitRailway/]: Loaded 1 objects
+2026-12-05T09:03:24.2148711Z [09:03:24] [Render thread/INFO] [MinecraftTransitRailway/]: Loaded 1 lifts
+2026-12-05T09:03:24.5090091Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+2026-12-05T09:03:24.5091706Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+2026-12-05T09:03:24.5093433Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+2026-12-05T09:03:24.5094265Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+2026-12-05T09:03:24.5095215Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+2026-12-05T09:03:24.5096093Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+2026-12-05T09:03:24.5097184Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+2026-12-05T09:03:24.5098290Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+2026-12-05T09:03:24.7088907Z [09:03:24] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the resource is not belong to you)
+2026-12-05T09:03:24.7090802Z [09:03:24] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the resource is not belong to you)
+2026-12-05T09:03:24.7092601Z [09:03:24] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the resource is not belong to you)
+2026-12-05T09:03:24.7093877Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x0 minecraft:textures/atlas/particles.png-atlas
+2026-12-05T09:03:24.8088207Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/paintings.png-atlas
+2026-12-05T09:03:24.8117448Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/mob_effects.png-atlas
+2026-12-05T09:03:24.8137320Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+2026-12-05T09:03:24.8138009Z [09:03:24] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+2026-12-05T09:03:24.9079368Z [09:03:24] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+2026-12-05T09:03:27.0079383Z [09:03:26] [Render thread/INFO] [ne.ne.ne.cl.en.an.js.AnimationLoader/]: Loaded 0 entity animations
+2026-12-05T09:03:27.1079500Z [09:03:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: displaying native MTR beta warning
+2026-12-05T09:03:48.2083483Z [09:03:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: lighting-free A320 geometry matches the original native renderer
+2026-12-05T09:03:48.2084035Z [09:03:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: title screen ready
+2026-12-05T09:03:48.2084496Z [09:03:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open ordinary new-world screen with exact native runtimes
+2026-12-05T09:03:48.8079967Z [09:03:48] [Worker-Main-1/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:parcool:grant_parcool_guide - No component with type: 'patchouli:book'; No component with type: 'patchouli:book' missed input: {"patchouli:book":"parcool:parcool_guide"}; Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: patchouli:guide_book
+2026-12-05T09:03:48.9105503Z [09:03:48] [Worker-Main-2/ERROR] [minecraft/TagLoader]: Couldn't load tag simpleplanes:fireproof_materials as it is missing following references: 
+2026-12-05T09:03:48.9134834Z 	#minecraft:non_flammable_wood (from mod/simpleplanes)
+2026-12-05T09:03:49.0087995Z [09:03:48] [Worker-Main-1/INFO] [epicfight/]: Generated conditional modifier: epicfight:bokken/generated/modifier/ochs
+2026-12-05T09:03:49.0097262Z [09:03:48] [Worker-Main-1/INFO] [epicfight/]: Generated moveset modifier: epicfight:bokken/generated/modifier/ochs
+2026-12-05T09:03:49.3081838Z [09:03:49] [Render thread/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe parcool:parcool_guide
+2026-12-05T09:03:49.3098043Z com.google.gson.JsonParseException: No component with type: 'patchouli:book'; No component with type: 'patchouli:book' missed input: {"patchouli:book":"parcool:parcool_guide"}; Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: patchouli:guide_book
+2026-12-05T09:03:49.3127843Z 	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287) ~[datafixerupper-8.0.16.jar%23107!/:?] {}
+2026-12-05T09:03:49.3145883Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.crafting.RecipeManager.apply(RecipeManager.java:60) ~[neoforge-21.1.259.jar%23178!/:?] {re:classloading}
+2026-12-05T09:03:49.3164226Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.crafting.RecipeManager.apply(RecipeManager.java:36) ~[neoforge-21.1.259.jar%23178!/:?] {re:classloading}
+2026-12-05T09:03:49.3165083Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[neoforge-21.1.259.jar%23178!/:?] {re:classloading}
+2026-12-05T09:03:49.3165709Z 	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?] {}
+2026-12-05T09:03:49.3166131Z 	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+2026-12-05T09:03:49.3166935Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[neoforge-21.1.259.jar%23178!/:?] {re:classloading}
+2026-12-05T09:03:49.3168302Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:03:49.3170297Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,re:computing_frames,re:classloading}
+2026-12-05T09:03:49.3171748Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:03:49.3174013Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:132) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:03:49.3176259Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.openFresh(CreateWorldScreen.java:139) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.sololeveling.json:CreateWorldScreenMixin from mod sololeveling,pl:mixin:APP:huntersgates.client.mixins.json:CreateWorldScreenMixin from mod huntersgates,pl:mixin:A,pl:runtimedistcleaner:A}
+2026-12-05T09:03:49.3178511Z 	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernWorldSmoke.lambda$plan$2(RenderedModernWorldSmoke.java:193) ~[%23180!/:?] {re:classloading}
+2026-12-05T09:03:49.3179743Z 	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernWorldSmoke.tick(RenderedModernWorldSmoke.java:551) ~[%23180!/:?] {re:classloading}
+2026-12-05T09:03:49.3180797Z 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27) ~[bus-8.0.5.jar%23138!/:?] {}
+2026-12-05T09:03:49.3181570Z 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23138!/:?] {}
+2026-12-05T09:03:49.3182272Z 	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328) ~[bus-8.0.5.jar%23138!/:?] {}
+2026-12-05T09:03:49.3183172Z 	at TRANSFORMER/neoforge@21.1.259/net.neoforged.neoforge.client.ClientHooks.fireClientTickPost(ClientHooks.java:1077) ~[neoforge-21.1.259.jar%23179!/:?] {re:classloading}
+2026-12-05T09:03:49.3185545Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.tick(Minecraft.java:1915) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.sololeveling.json:SungIlHwanAttackMixin from mod sololeveling,pl:mixin:APP:mixins.sololeveling.json:EntityHighlightVisibilityMixin from mod sololeveling,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:mixins.sololeveling.json:VesselCombatAttackMixin from mod sololeveling,pl:mixin:A,pl:runtimedistcleaner:A}
+2026-12-05T09:03:49.3189345Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1161) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.sololeveling.json:SungIlHwanAttackMixin from mod sololeveling,pl:mixin:APP:mixins.sololeveling.json:EntityHighlightVisibilityMixin from mod sololeveling,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:mixins.sololeveling.json:VesselCombatAttackMixin from mod sololeveling,pl:mixin:A,pl:runtimedistcleaner:A}
+2026-12-05T09:03:49.3192943Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.sololeveling.json:SungIlHwanAttackMixin from mod sololeveling,pl:mixin:APP:mixins.sololeveling.json:EntityHighlightVisibilityMixin from mod sololeveling,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:mixins.sololeveling.json:VesselCombatAttackMixin from mod sololeveling,pl:mixin:A,pl:runtimedistcleaner:A}
+2026-12-05T09:03:49.3195168Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.259.jar%23178!/:?] {re:classloading,pl:runtimedistcleaner:A}
+2026-12-05T09:03:49.3196017Z 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+2026-12-05T09:03:49.3197261Z 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+2026-12-05T09:03:49.3198013Z 	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:03:49.3199035Z 	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:03:49.3200169Z 	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:03:49.3201341Z 	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:03:49.3202505Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:03:49.3203596Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:03:49.3204503Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:03:49.3205398Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:03:49.3206203Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:03:49.3207260Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:03:49.3208342Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:03:49.3209348Z 	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+2026-12-05T09:03:49.3210293Z 	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+2026-12-05T09:03:49.3211197Z 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+2026-12-05T09:03:49.3211812Z 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+2026-12-05T09:03:49.3212286Z 	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+2026-12-05T09:03:49.3212755Z [09:03:49] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 2771 recipes
+2026-12-05T09:03:49.4108908Z [09:03:49] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 1570 advancements
+2026-12-05T09:03:49.5093768Z [09:03:49] [Render thread/INFO] [Curios API/]: Loaded 10 curio slots
+2026-12-05T09:03:49.5100265Z [09:03:49] [Render thread/INFO] [Curios API/]: Loaded 1 curio entities
+2026-12-05T09:03:49.5100978Z [09:03:49] [Render thread/WARN] [epicfight/]: Skill epicfight:air_slash doesn't exist in the registry.
+2026-12-05T09:03:49.5101707Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:axe from register
+2026-12-05T09:03:49.5102320Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:solar from register
+2026-12-05T09:03:49.5102932Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:blackstar from register
+2026-12-05T09:03:49.5103552Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:moonless from register
+2026-12-05T09:03:49.5104188Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:longsword from register
+2026-12-05T09:03:49.5105387Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:napoleon from register
+2026-12-05T09:03:49.5106027Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:torment from register
+2026-12-05T09:03:49.5106803Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:shovel from register
+2026-12-05T09:03:49.5107452Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:ender_blaster from register
+2026-12-05T09:03:49.5108081Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:bokken from register
+2026-12-05T09:03:49.5108708Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:map from register
+2026-12-05T09:03:49.5109342Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:sword from register
+2026-12-05T09:03:49.5109958Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:gesetz from register
+2026-12-05T09:03:49.5110577Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:uchigatana from register
+2026-12-05T09:03:49.5111220Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:evil_tachi from register
+2026-12-05T09:03:49.5111833Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:agony from register
+2026-12-05T09:03:49.5112424Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:trident from register
+2026-12-05T09:03:49.5113037Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:herrscher from register
+2026-12-05T09:03:49.5113645Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling slrforge:bone_bow from register
+2026-12-05T09:03:49.5114269Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:crossbow from register
+2026-12-05T09:03:49.5114896Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:armor from register
+2026-12-05T09:03:49.5115529Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:pickaxe from register
+2026-12-05T09:03:49.5116154Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:hoe from register
+2026-12-05T09:03:49.5116911Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:orbit from register
+2026-12-05T09:03:49.5117523Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:bow from register
+2026-12-05T09:03:49.5118155Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:greatsword from register
+2026-12-05T09:03:49.5118776Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:nova from register
+2026-12-05T09:03:49.5119357Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:staff from register
+2026-12-05T09:03:49.5119972Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:clawed_gauntle from register
+2026-12-05T09:03:49.5120604Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:shield from register
+2026-12-05T09:03:49.5121212Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:satsujin from register
+2026-12-05T09:03:49.5121831Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:spear from register
+2026-12-05T09:03:49.5122459Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:antitheus from register
+2026-12-05T09:03:49.5123102Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:dagger from register
+2026-12-05T09:03:49.5123723Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:tachi from register
+2026-12-05T09:03:49.5124339Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling epicfight:fist from register
+2026-12-05T09:03:49.5124924Z [09:03:49] [Render thread/INFO] [epicfight/]: Pulling wom:ruine from register
+2026-12-05T09:03:49.5125665Z [09:03:49] [Render thread/WARN] [epicfight/]: Error while deserializing datapack for minecraft:wooden_sword: No value present
+2026-12-05T09:03:49.5126804Z [09:03:49] [Render thread/INFO] [ne.so.SololevelingMod/]: Loaded SLR dungeon data revision 1: 624 rooms, 58 dungeons, 124 mob pools (0 errors, 104 warnings)
+2026-12-05T09:03:49.5128002Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:abyssal_prison_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5129672Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:abyssal_prison_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5131057Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:blood_catacombs_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5132386Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:blood_catacombs_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5133678Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:blood_moon_forest_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5134977Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:blood_moon_forest_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5136278Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:chaos_cathedral_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5137736Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:chaos_cathedral_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5139075Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:corrupted_celestial_citadel_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5142701Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:corrupted_celestial_citadel_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5144092Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:corrupted_sewers_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5145423Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:corrupted_sewers_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5146878Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:cursed_desert_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5148194Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:cursed_desert_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5149465Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:cursed_forest_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5150746Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:cursed_forest_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5152000Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:death_marsh_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5153235Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:death_marsh_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5157723Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_city_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5159337Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_city_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5160836Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_kingdom_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5162118Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_kingdom_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5163603Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_kingdoms_deep_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5164948Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_kingdoms_deep_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5166413Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:dimensional_prison_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5167931Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:dimensional_prison_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5169247Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:dragon_realm_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5176282Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:dragon_realm_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5177793Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:eternal_ice_realm_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5179116Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:eternal_ice_realm_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5180409Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:fallen_god_temple_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5181693Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:fallen_god_temple_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5183023Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:forbidden_library_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5184345Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:forbidden_library_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5185663Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:forgotten_crypt_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5187063Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:forgotten_crypt_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5188388Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:frozen_valley_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5189986Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:frozen_valley_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5191288Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:giant_bastion_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5192590Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:giant_bastion_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5193870Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:giant_canyon_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5195128Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:giant_canyon_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5196379Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:goblin_ruins_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5197773Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:goblin_ruins_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5199101Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:grey_fang_cave_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5200384Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:grey_fang_cave_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5201660Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:harpy_nest_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5202943Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:harpy_nest_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5204224Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:infernal_forge_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5205591Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:infernal_forge_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5206992Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:infernal_warzone_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5208335Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:infernal_warzone_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5210583Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:infested_mine_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5211841Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:infested_mine_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5215727Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:kamishs_ember_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5217345Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:kamishs_ember_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5218782Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:kobold_fortress_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5220076Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:kobold_fortress_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5221342Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:legion_of_the_dead_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5222636Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:legion_of_the_dead_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5223939Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:lost_jungle_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5225214Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:lost_jungle_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5226474Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:orc_citadel_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5229728Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:orc_citadel_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5231037Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:primordial_dragon_tomb_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5232421Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:primordial_dragon_tomb_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5233753Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:royal_necropolis_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5235078Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:royal_necropolis_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5236366Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:serpent_temple_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5237805Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:serpent_temple_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5239077Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:spider_realm_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5240337Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:spider_realm_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5241600Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:spore_forest_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5242871Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:spore_forest_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5244521Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:storm_highway_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5245859Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:storm_highway_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5247250Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:sunken_palace_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5248523Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:sunken_palace_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5249811Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_absolute_being_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5251102Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_absolute_being_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5252398Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_brilliant_fragment_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5253773Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_brilliant_fragment_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5255073Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_endless_muster_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5256376Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_endless_muster_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5257795Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_hour_of_the_blade_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5259131Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_hour_of_the_blade_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5260472Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_iron_body_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5261958Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_iron_body_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5263269Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_rulers_vigil_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5264686Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_rulers_vigil_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5266015Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_shifting_sanctum_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5267415Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_shifting_sanctum_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5269032Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_unending_front_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5270333Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_unending_front_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5271635Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_widening_rift_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5272927Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_widening_rift_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5274263Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:throne_of_the_fallen_monarch_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5275627Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:throne_of_the_fallen_monarch_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5277060Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:vampire_castle_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5278361Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:vampire_castle_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5279627Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:void_city_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5280885Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:void_city_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5282105Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:worlds_end_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5283356Z [09:03:49] [Render thread/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:worlds_end_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+2026-12-05T09:03:49.5284677Z [09:03:49] [Render thread/INFO] [ne.sl.SlrForgeMod/]: 3 material_drops mappings name mobs that are not registered (namespaces: [sololeveling]). Expected if that mod is not installed; check for typos otherwise.
+2026-12-05T09:03:49.5285803Z [09:03:49] [Render thread/INFO] [ne.sl.SlrForgeMod/]: Loaded drop chances for 6 material families and mappings for 311 mobs
+2026-12-05T09:03:50.5099207Z [09:03:50] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native world settings ready
+2026-12-05T09:03:50.6148073Z [09:03:50] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: choose reproducible normal terrain and disposable observation rules
+2026-12-05T09:03:50.7079331Z [09:03:50] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open Hunters and Gates creation tab
+2026-12-05T09:03:50.8079255Z [09:03:50] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open creation settings
+2026-12-05T09:03:51.0098003Z [09:03:50] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: creation settings ready
+2026-12-05T09:03:51.0126990Z [09:03:50] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open country editor
+2026-12-05T09:03:51.1079028Z [09:03:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: country editor ready
+2026-12-05T09:03:51.1079707Z [09:03:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: choose the declared countries with capitals and regional cities
+2026-12-05T09:03:51.2079315Z [09:03:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: enable the actual physical city creation option
+2026-12-05T09:03:51.2080416Z [09:03:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: apply the native creation draft
+2026-12-05T09:03:51.3079237Z [09:03:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request creation screenshot
+2026-12-05T09:03:51.3079744Z [09:03:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: creation screenshot captured
+2026-12-05T09:03:51.4079189Z [09:03:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern framebuffer creation: 1280x720, sampled colors=112
+2026-12-05T09:03:51.5079181Z [09:03:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return from country editor
+2026-12-05T09:03:51.5080294Z [09:03:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return to native world creation
+2026-12-05T09:03:51.6095820Z [09:03:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: create the real modern world
+2026-12-05T09:03:51.7079554Z [09:03:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: fresh world joined
+2026-12-05T09:03:52.0107500Z [09:03:51] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.21.1
+2026-12-05T09:03:52.0108198Z [09:03:51] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+2026-12-05T09:03:53.8118352Z [09:03:53] [Server thread/INFO] [co.hu.wo.WorldCityServer/]: Surveyed 4 city sites: 2 admitted, 83 paired samples, 166 native height calls, geography 22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882, survey ac21297e73eb4c73cc53f1975d1099f9f6a5bcc563482cad5574fc7ee51c5ec9.
+2026-12-05T09:03:53.9099524Z [09:03:53] [Server thread/INFO] [co.hu.tr.RoadNetworkServer/]: Created road planning graph 3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95: 4 city sites, 25 nodes, 27 corridors, 93 native anchor queries. No physical road construction.
+2026-12-05T09:04:00.1079881Z [09:04:00] [Server thread/INFO] [co.hu.ci.in.ModernWorldServer/]: Modern-world policy active: infrastructure f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19, construction 096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0
+2026-12-05T09:04:26.8088868Z [09:04:26] [Server thread/INFO] [co.hu.wo.CityGenerationCoordinator/]: Preparing native city generation domain bec6d565bb8322ff3a003f4be09eedf6fceb56e4cc703a9b84a2e8d0ac2f86ae: 169 writers, 841 terrain chunks.
+2026-12-05T09:04:48.4088578Z [09:04:48] [Server thread/INFO] [co.hu.wo.CityGenerationCoordinator/]: Completed native city generation domain bec6d565bb8322ff3a003f4be09eedf6fceb56e4cc703a9b84a2e8d0ac2f86ae: 169 original FEATURES operations.
+2026-12-05T09:04:51.5088671Z [09:04:51] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+2026-12-05T09:04:51.8088263Z [09:04:51] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+2026-12-05T09:04:52.2088175Z [09:04:52] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 18%
+2026-12-05T09:04:52.7079643Z [09:04:52] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 18%
+2026-12-05T09:04:53.1087300Z [09:04:53] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:04:53.6128002Z [09:04:53] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:04:54.1108734Z [09:04:54] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:04:54.6088542Z [09:04:54] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:04:55.1107876Z [09:04:55] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:04:55.8079306Z [09:04:55] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:04:56.2079436Z [09:04:56] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:04:56.6087849Z [09:04:56] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:00.2088355Z [09:05:00] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:00.2117656Z [09:05:00] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:00.2144818Z [09:05:00] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:00.2152386Z [09:05:00] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:00.2267818Z [09:05:00] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:00.2291755Z [09:05:00] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:00.4087925Z [09:05:00] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:00.8079600Z [09:05:00] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:01.1084842Z [09:05:01] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:01.6107210Z [09:05:01] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:02.1088000Z [09:05:02] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:02.6088033Z [09:05:02] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 36%
+2026-12-05T09:05:03.1118304Z [09:05:03] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 42%
+2026-12-05T09:05:03.6079181Z [09:05:03] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 42%
+2026-12-05T09:05:04.1128000Z [09:05:04] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 42%
+2026-12-05T09:05:04.6147835Z [09:05:04] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 42%
+2026-12-05T09:05:05.1097927Z [09:05:05] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 42%
+2026-12-05T09:05:05.7087838Z [09:05:05] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 42%
+2026-12-05T09:05:06.1091034Z [09:05:06] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 48%
+2026-12-05T09:05:06.6079584Z [09:05:06] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 67%
+2026-12-05T09:05:07.1088859Z [09:05:07] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 79%
+2026-12-05T09:05:07.5080238Z [09:05:07] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+2026-12-05T09:05:07.5097882Z [09:05:07] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 15938 ms
+2026-12-05T09:05:07.5127764Z [09:05:07] [Server thread/INFO] [MinecraftTransitRailway/]: Starting server as a non-dedicated server
+2026-12-05T09:05:07.7080268Z [09:05:07] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Hunter Society background population bootstrap started: 5 active guild(s), 195 queued, 0 independent Hunters. Menus remain available while this completes.
+2026-12-05T09:05:07.7082985Z [09:05:07] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Hunter Society integrity reconcile: 122 profile(s) checked, 244 repair(s) [dead roster 0, duplicate/invalid roster 0, identity 0, state 0, presence 0, affiliation 0, power 0, economy 0, loadout 122, combat 122, transfers 0].
+2026-12-05T09:05:07.7084454Z [09:05:07] [Server thread/INFO] [co.ne.hu.HunterSociety/]: [SLHS Compat] Dungeon Expansion has no legacy GateReservation API; using native 0.34+ Gate/party access plus SLHS raid occupancy.
+2026-12-05T09:05:07.7085452Z [09:05:07] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Dungeon Expansion compatibility enabled (9 gate ranks detected).
+2026-12-05T09:05:07.7086477Z [09:05:07] [Server thread/INFO] [co.ne.hu.HunterSociety/]: [SLHS Compat] Dungeon Expansion 0.34.1-beta detected | Gate rank API: OK | Reservation API: NATIVE / NOT REQUIRED | Entry API: OK | Instance repair: OK
+2026-12-05T09:05:07.8079826Z [09:05:07] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Hunter Society integrity reconcile: 175 profile(s) checked, 106 repair(s) [dead roster 0, duplicate/invalid roster 0, identity 0, state 0, presence 0, affiliation 0, power 0, economy 0, loadout 53, combat 53, transfers 0].
+2026-12-05T09:05:07.9088327Z [09:05:07] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 5, from 10
+2026-12-05T09:05:07.9107584Z [09:05:07] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+2026-12-05T09:05:09.2081703Z [09:05:09] [Render thread/INFO] [ne.sl.SlrForgeMod/]: Received material drop table from server: 311 mobs, 6 families
+2026-12-05T09:05:09.8118026Z [09:05:09] [Server thread/INFO] [minecraft/PlayerList]: HG_Modern_Test[local:E:1426269a] logged in with entity id 17 at (-1.5, 75.0, 10.5)
+2026-12-05T09:05:10.1084980Z [09:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Modern_Test joined the game
+2026-12-05T09:05:10.2079684Z [09:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Modern_Test has made the advancement [Hunter Awakening]
+2026-12-05T09:05:10.5082283Z [09:05:10] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2025ms or 40 ticks behind
+2026-12-05T09:05:10.6080308Z [09:05:10] [Render thread/INFO] [MinecraftTransitRailway/]: Transport System Map and Resource Pack Creator disabled
+2026-12-05T09:05:10.6097647Z [09:05:10] [Server thread/INFO] [co.al.pa.ParCool/]: Limitation of 2c6c04d7-358b-3034-a651-77d6014b06da was loaded
+2026-12-05T09:05:10.7130357Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/astralite_halberd_shaft
+2026-12-05T09:05:10.7221800Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_bone_sword
+2026-12-05T09:05:10.7234126Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/abyssium_reaver
+2026-12-05T09:05:10.7307835Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/primordium_horizonbow_tension_frame
+2026-12-05T09:05:10.7339370Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/frost_ward_focus
+2026-12-05T09:05:10.7355836Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_gem_dagger
+2026-12-05T09:05:10.7361086Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/hunters_mark_focus
+2026-12-05T09:05:10.7364545Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_crystal_alloy_helmet
+2026-12-05T09:05:10.7438369Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_carapace_chestplate
+2026-12-05T09:05:10.7461470Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/runefrost_boots
+2026-12-05T09:05:10.7568053Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_bone_leggings
+2026-12-05T09:05:10.7610526Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/mithril_repeater
+2026-12-05T09:05:10.7672534Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_fang_bow
+2026-12-05T09:05:10.7730754Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/argentite_katana_wrapped_grip
+2026-12-05T09:05:10.7767714Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/dimensional_ring_focus
+2026-12-05T09:05:10.7768873Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/winters_grasp_focus
+2026-12-05T09:05:10.7810523Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/dragon_scale_matrix
+2026-12-05T09:05:10.7830620Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_carapace_leggings
+2026-12-05T09:05:10.7858051Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/voidsteel_voidcaster_tension_core
+2026-12-05T09:05:10.7879101Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/argentite_shortbow_tension_core
+2026-12-05T09:05:10.7920056Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/lifeweaver_pendant
+2026-12-05T09:05:10.7935191Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/guardian_pendant
+2026-12-05T09:05:10.7957700Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/mercy_pendant
+2026-12-05T09:05:10.7977875Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/mithril_warhammer_impact_core
+2026-12-05T09:05:10.7978892Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_bone_chestplate
+2026-12-05T09:05:10.8007302Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_carapace_helmet
+2026-12-05T09:05:10.8033406Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/argentite_dagger
+2026-12-05T09:05:10.8034589Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/truthseeker_eye_focus
+2026-12-05T09:05:10.8057368Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/abyss_diver_pendant
+2026-12-05T09:05:10.8092951Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/abyssium_boltcaster_tension_core
+2026-12-05T09:05:10.8097078Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/voidsteel_dreadhammer_impact_core
+2026-12-05T09:05:10.8098168Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_horn_sword
+2026-12-05T09:05:10.8099123Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/mithril_warhammer_balanced_haft
+2026-12-05T09:05:10.8100173Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/adamantite_guardian_leggings
+2026-12-05T09:05:10.8101086Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/miners_seal
+2026-12-05T09:05:10.8102031Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/lifeweaver_pendant_focus
+2026-12-05T09:05:10.8103025Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_crystal_alloy_boots
+2026-12-05T09:05:10.8103927Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_crystal_alloy_leggings
+2026-12-05T09:05:10.8104908Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/adamantite_guardian_lining
+2026-12-05T09:05:10.8105879Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_horn_dagger
+2026-12-05T09:05:10.8106917Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/abyssium_bastion_boots
+2026-12-05T09:05:10.8107798Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_carapace_leggings
+2026-12-05T09:05:10.8108700Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/mercy_pendant_focus
+2026-12-05T09:05:10.8109712Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/orichalcum_arbalest_tension_frame
+2026-12-05T09:05:10.8110749Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/aetherium_spear
+2026-12-05T09:05:10.8111538Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/ember_ward_focus
+2026-12-05T09:05:10.8112389Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/astral_compass
+2026-12-05T09:05:10.8113251Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/skyfall_cloak_focus
+2026-12-05T09:05:10.8114171Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_crystal_alloy_chestplate
+2026-12-05T09:05:10.8114989Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_bone_boots
+2026-12-05T09:05:10.8115700Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/feather_charm
+2026-12-05T09:05:10.8116407Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_fang_sword
+2026-12-05T09:05:10.8117317Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/aetherium_blade_focus
+2026-12-05T09:05:10.8118578Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/hunters_mark
+2026-12-05T09:05:10.8119481Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/runeblaze_lining
+2026-12-05T09:05:10.8120364Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/mana_heart
+2026-12-05T09:05:10.8121181Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/argentite_mace
+2026-12-05T09:05:10.8121981Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_fang_dagger
+2026-12-05T09:05:10.8122826Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/astralite_strider_leggings
+2026-12-05T09:05:10.8123796Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/argentite_mace_impact_core
+2026-12-05T09:05:10.8124741Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_crystal_alloy_dagger
+2026-12-05T09:05:10.8125580Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_bone_helmet
+2026-12-05T09:05:10.8126446Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/suppression_bracelet_focus
+2026-12-05T09:05:10.8142361Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_crystal_alloy_dagger
+2026-12-05T09:05:10.8143083Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/skyrunner_band
+2026-12-05T09:05:10.8143897Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_crystal_alloy_sword
+2026-12-05T09:05:10.8144648Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_bone_bow
+2026-12-05T09:05:10.8145501Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/scouts_beacon_focus
+2026-12-05T09:05:10.8146385Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/spatial_compass
+2026-12-05T09:05:10.8147373Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/kinetic_gauntlet
+2026-12-05T09:05:10.8148210Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/inferno_ward
+2026-12-05T09:05:10.8149081Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/astralite_halberd_tip_focus
+2026-12-05T09:05:10.8150056Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/aetherium_windbow_tension_core
+2026-12-05T09:05:10.8151000Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/adamantite_cleaver_haft
+2026-12-05T09:05:10.8151964Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/orichalcum_sun_mace_balanced_haft
+2026-12-05T09:05:10.8152855Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_carapace_boots
+2026-12-05T09:05:10.8154158Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_fang_sword
+2026-12-05T09:05:10.8155010Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/adamantite_guardian_chestplate
+2026-12-05T09:05:10.8155912Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/abyssium_lance_shaft
+2026-12-05T09:05:10.8156912Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_horn_bow
+2026-12-05T09:05:10.8157667Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_bone_bow
+2026-12-05T09:05:10.8158471Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_crystal_alloy_chestplate
+2026-12-05T09:05:10.8159296Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_carapace_boots
+2026-12-05T09:05:10.8160064Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_bone_boots
+2026-12-05T09:05:10.8160815Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_crystal_alloy_bow
+2026-12-05T09:05:10.8161686Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/adamantite_longbow_tension_frame
+2026-12-05T09:05:10.8162493Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/abyssal_lung
+2026-12-05T09:05:10.8163301Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/abyssium_bastion_leggings
+2026-12-05T09:05:10.8164258Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/abyssium_gravity_maul_balanced_haft
+2026-12-05T09:05:10.8165187Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/gale_strider_ring
+2026-12-05T09:05:10.8166002Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/runefrost_chestplate
+2026-12-05T09:05:10.8166958Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/mithril_sword
+2026-12-05T09:05:10.8167804Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/nightglass_charm_focus
+2026-12-05T09:05:10.8168655Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/soul_anchor
+2026-12-05T09:05:10.8169530Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/aetherium_storm_katana_wrap_focus
+2026-12-05T09:05:10.8170410Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_bone_leggings
+2026-12-05T09:05:10.8171214Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/abyssium_nightfang
+2026-12-05T09:05:10.8172138Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/primordium_heavens_edge_wrap_focus
+2026-12-05T09:05:10.8173547Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/mithril_repeater_tension_core
+2026-12-05T09:05:10.8174427Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/ashen_refuge
+2026-12-05T09:05:10.8175206Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_carapace_helmet
+2026-12-05T09:05:10.8176034Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/gale_strider_ring_focus
+2026-12-05T09:05:10.8207362Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/primordium_earthshaker_balanced_haft
+2026-12-05T09:05:10.8208291Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/citadel_ring
+2026-12-05T09:05:10.8209103Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_bone_leggings
+2026-12-05T09:05:10.8209941Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/orichalcum_arcanist_leggings
+2026-12-05T09:05:10.8210841Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_crystal_alloy_bow
+2026-12-05T09:05:10.8211775Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/primordium_worldsplitter_haft
+2026-12-05T09:05:10.8212753Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/primordium_greatblade
+2026-12-05T09:05:10.8213768Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/voidsteel_eclipse_wrap_focus
+2026-12-05T09:05:10.8214702Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_bone_sword
+2026-12-05T09:05:10.8215482Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_fang_sword
+2026-12-05T09:05:10.8216318Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/pathfinder_standard
+2026-12-05T09:05:10.8217241Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/adamantite_crimson_edge
+2026-12-05T09:05:10.8218140Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/astralite_edge
+2026-12-05T09:05:10.8249385Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/voidsteel_aegis_helmet
+2026-12-05T09:05:10.8250374Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/astralite_cleaver
+2026-12-05T09:05:10.8251322Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/tidal_pendant_focus
+2026-12-05T09:05:10.8252253Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_bone_bow
+2026-12-05T09:05:10.8253190Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/orichalcum_arcanist_boots
+2026-12-05T09:05:10.8254133Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/adamantite_maul
+2026-12-05T09:05:10.8255584Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/gravitic_binding_focus
+2026-12-05T09:05:10.8256655Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_bone_chestplate
+2026-12-05T09:05:10.8257485Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/adamantite_maul_balanced_haft
+2026-12-05T09:05:10.8258397Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/adamantite_crimson_edge_wrap_focus
+2026-12-05T09:05:10.8259342Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/springheel_ring_focus
+2026-12-05T09:05:10.8260319Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/ember_ward
+2026-12-05T09:05:10.8261251Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/aetherium_vanguard_chestplate
+2026-12-05T09:05:10.8262141Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_horn_sword
+2026-12-05T09:05:10.8263002Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_bone_dagger
+2026-12-05T09:05:10.8263878Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_crystal_alloy_leggings
+2026-12-05T09:05:10.8264795Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/phantom_cloak
+2026-12-05T09:05:10.8265755Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/emberfang_seal_focus
+2026-12-05T09:05:10.8266830Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/argentite_katana
+2026-12-05T09:05:10.8267821Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/bulwark_emblem_focus
+2026-12-05T09:05:10.8268847Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/breathstone_focus
+2026-12-05T09:05:10.8269855Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_crystal_alloy_chestplate
+2026-12-05T09:05:10.8270783Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/springheel_ring
+2026-12-05T09:05:10.8271713Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/mithril_waraxe
+2026-12-05T09:05:10.8272668Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/abyssium_bastion_chestplate
+2026-12-05T09:05:10.8273587Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_gem_dagger
+2026-12-05T09:05:10.8274563Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/adamantite_maul_impact_core
+2026-12-05T09:05:10.8275573Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/lifebond_pendant
+2026-12-05T09:05:10.8387467Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/aetherium_windbow_tension_frame
+2026-12-05T09:05:10.8389078Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_carapace_leggings
+2026-12-05T09:05:10.8390086Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/mithril_lance_shaft
+2026-12-05T09:05:10.8391053Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_crystal_alloy_bow
+2026-12-05T09:05:10.8391990Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/primordium_warden_helmet
+2026-12-05T09:05:10.8392927Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/abyssium_waraxe
+2026-12-05T09:05:10.8393867Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/astralite_strider_helmet
+2026-12-05T09:05:10.8394842Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/snare_seal_focus
+2026-12-05T09:05:10.8395885Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/orichalcum_glaive_tip_focus
+2026-12-05T09:05:10.8396955Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_crystal_alloy_chestplate
+2026-12-05T09:05:10.8397932Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/orichalcum_sunblade_wrapped_grip
+2026-12-05T09:05:10.8398878Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_fang_dagger
+2026-12-05T09:05:10.8399909Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/primordium_skyspike_tip_focus
+2026-12-05T09:05:10.8400921Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/purity_seal_focus
+2026-12-05T09:05:10.8401833Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_crystal_alloy_dagger
+2026-12-05T09:05:10.8402692Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/suppression_bracelet
+2026-12-05T09:05:10.8403556Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/voidsteel_saber
+2026-12-05T09:05:10.8404404Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_fang_dagger
+2026-12-05T09:05:10.8405216Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_horn_bow
+2026-12-05T09:05:10.8406126Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/astralite_cleaver_haft
+2026-12-05T09:05:10.8407142Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_bone_helmet
+2026-12-05T09:05:10.8408080Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/voidsteel_dreadhammer_balanced_haft
+2026-12-05T09:05:10.8409095Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_carapace_leggings
+2026-12-05T09:05:10.8410226Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_bone_helmet
+2026-12-05T09:05:10.8411025Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_fang_bow
+2026-12-05T09:05:10.8411856Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/argentite_battleaxe
+2026-12-05T09:05:10.8412726Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/nightglass_charm
+2026-12-05T09:05:10.8413680Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/aetherium_battleaxe_haft
+2026-12-05T09:05:10.8414679Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/aetherium_blade
+2026-12-05T09:05:10.8415661Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/astralite_starcleaver_wrapped_grip
+2026-12-05T09:05:10.8477228Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/scouts_beacon
+2026-12-05T09:05:10.8478410Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_horn_sword
+2026-12-05T09:05:10.8479297Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_carapace_boots
+2026-12-05T09:05:10.8480259Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/aetherium_blade_core
+2026-12-05T09:05:10.8481201Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_bone_sword
+2026-12-05T09:05:10.8482230Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/primordium_earthshaker_impact_core
+2026-12-05T09:05:10.8483233Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_gem_sword
+2026-12-05T09:05:10.8484153Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/voidsteel_aegis_boots
+2026-12-05T09:05:10.8485098Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/orichalcum_arbalest
+2026-12-05T09:05:10.8486034Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/voidsteel_dreadhammer
+2026-12-05T09:05:10.8487050Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/adamantite_guardian_helmet
+2026-12-05T09:05:10.8487930Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/astralite_comet_mace_impact_core
+2026-12-05T09:05:10.8488808Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/iron_covenant_focus
+2026-12-05T09:05:10.8489634Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_carapace_leggings
+2026-12-05T09:05:10.8490474Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/primordium_warden_leggings
+2026-12-05T09:05:10.8491244Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_gem_sword
+2026-12-05T09:05:10.8492773Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/aetherium_thunderhammer_impact_core
+2026-12-05T09:05:10.8493810Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/astralite_comet_mace
+2026-12-05T09:05:10.8494744Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_bone_leggings
+2026-12-05T09:05:10.8495605Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_gem_sword
+2026-12-05T09:05:10.8496675Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/bastion_ring_focus
+2026-12-05T09:05:10.8497585Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_horn_bow
+2026-12-05T09:05:10.8498437Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_horn_bow
+2026-12-05T09:05:10.8499365Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/nullstrike_bracelet_focus
+2026-12-05T09:05:10.8500346Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/bastion_ring
+2026-12-05T09:05:10.8501319Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/runefrost_lining
+2026-12-05T09:05:10.8502295Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/adamantite_cleaver
+2026-12-05T09:05:10.8503317Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/pathfinder_standard_focus
+2026-12-05T09:05:10.8504314Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_horn_dagger
+2026-12-05T09:05:10.8505182Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_bone_dagger
+2026-12-05T09:05:10.8506050Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_gem_dagger
+2026-12-05T09:05:10.8551733Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/primordium_worldsplitter
+2026-12-05T09:05:10.8552559Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_bone_chestplate
+2026-12-05T09:05:10.8553383Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/voidsteel_voidcaster
+2026-12-05T09:05:10.8554181Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_carapace_helmet
+2026-12-05T09:05:10.8555056Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/orichalcum_runeblade_core
+2026-12-05T09:05:10.8587574Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/astralite_starcleaver
+2026-12-05T09:05:10.8588616Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/argentite_spear_shaft
+2026-12-05T09:05:10.8589579Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_horn_sword
+2026-12-05T09:05:10.8591139Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/primordium_horizonbow_tension_core
+2026-12-05T09:05:10.8592216Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/astralite_strider_boots
+2026-12-05T09:05:10.8593047Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/snare_seal
+2026-12-05T09:05:10.8593860Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/purifying_amulet_focus
+2026-12-05T09:05:10.8594726Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/aetherium_windbow
+2026-12-05T09:05:10.8595545Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_crystal_alloy_dagger
+2026-12-05T09:05:10.8596437Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/voidstep_ring_focus
+2026-12-05T09:05:10.8597471Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_bone_boots
+2026-12-05T09:05:10.8598355Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_crystal_alloy_boots
+2026-12-05T09:05:10.8599417Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/abyssium_boltcaster_tension_frame
+2026-12-05T09:05:10.8600446Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_crystal_alloy_leggings
+2026-12-05T09:05:10.8601495Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/aetherium_storm_katana_wrapped_grip
+2026-12-05T09:05:10.8602491Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/dimensional_ring
+2026-12-05T09:05:10.8603419Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/citadel_ring_focus
+2026-12-05T09:05:10.8604385Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/abyssium_bastion_helmet
+2026-12-05T09:05:10.8605347Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/miners_seal_focus
+2026-12-05T09:05:10.8606251Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_gem_dagger
+2026-12-05T09:05:10.8624058Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/voidsteel_aegis_leggings
+2026-12-05T09:05:10.8625012Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/orichalcum_executioner
+2026-12-05T09:05:10.8625934Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_crystal_alloy_helmet
+2026-12-05T09:05:10.8637817Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_horn_dagger
+2026-12-05T09:05:10.8638701Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_crystal_alloy_boots
+2026-12-05T09:05:10.8639566Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_horn_dagger
+2026-12-05T09:05:10.8643594Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_horn_dagger
+2026-12-05T09:05:10.8644442Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/purity_seal
+2026-12-05T09:05:10.8645318Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/primordium_heavens_edge
+2026-12-05T09:05:10.8646343Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/adamantite_halberd_tip_focus
+2026-12-05T09:05:10.8678511Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/sanctum_relic
+2026-12-05T09:05:10.8679516Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/voidsteel_eclipse_wrapped_grip
+2026-12-05T09:05:10.8680544Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/dragonfire_signet_focus
+2026-12-05T09:05:10.8681557Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/astralite_starbow_tension_core
+2026-12-05T09:05:10.8682532Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/adamantite_greatsword
+2026-12-05T09:05:10.8683481Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/argentite_mace_balanced_haft
+2026-12-05T09:05:10.8684522Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/astralite_comet_mace_balanced_haft
+2026-12-05T09:05:10.8685464Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_fang_bow
+2026-12-05T09:05:10.8686376Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/argentite_shortbow_tension_frame
+2026-12-05T09:05:10.8687382Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/warheart_band
+2026-12-05T09:05:10.8688240Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/argentite_sword
+2026-12-05T09:05:10.8689081Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/warheart_band_focus
+2026-12-05T09:05:10.8689911Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_bone_sword
+2026-12-05T09:05:10.8690692Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_carapace_helmet
+2026-12-05T09:05:10.8691508Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_bone_chestplate
+2026-12-05T09:05:10.8692440Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/argentite_battleaxe_haft
+2026-12-05T09:05:10.8693371Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_bone_chestplate
+2026-12-05T09:05:10.8694273Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/orichalcum_arcanist_helmet
+2026-12-05T09:05:10.8695493Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/mana_crystal_sss
+2026-12-05T09:05:10.8696418Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/runeblaze_boots
+2026-12-05T09:05:10.8727730Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/cinderbreak_seal_focus
+2026-12-05T09:05:10.8728709Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_carapace_chestplate
+2026-12-05T09:05:10.8729598Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/adamantite_halberd
+2026-12-05T09:05:10.8730550Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/adamantite_halberd_shaft
+2026-12-05T09:05:10.8731491Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_crystal_alloy_sword
+2026-12-05T09:05:10.8732317Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_bone_leggings
+2026-12-05T09:05:10.8733156Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_carapace_chestplate
+2026-12-05T09:05:10.8734111Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/abyssium_nightfang_wrap_focus
+2026-12-05T09:05:10.8735136Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/orichalcum_arcanist_lining
+2026-12-05T09:05:10.8736046Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_bone_bow
+2026-12-05T09:05:10.8736997Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/aetherium_vanguard_boots
+2026-12-05T09:05:10.8737943Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/abyssium_reaver_focus
+2026-12-05T09:05:10.8738816Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_horn_bow
+2026-12-05T09:05:10.8739613Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_carapace_boots
+2026-12-05T09:05:10.8740438Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/mana_crystal_x
+2026-12-05T09:05:10.8741288Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_crystal_alloy_bow
+2026-12-05T09:05:10.8742181Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/primordium_warden_boots
+2026-12-05T09:05:10.8743085Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_crystal_alloy_boots
+2026-12-05T09:05:10.8743907Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_gem_dagger
+2026-12-05T09:05:10.8744779Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/resonant_a_core
+2026-12-05T09:05:10.8745745Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/ashen_refuge_focus
+2026-12-05T09:05:10.8747343Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/dragonfire_signet
+2026-12-05T09:05:10.8748305Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/primordium_warden_chestplate
+2026-12-05T09:05:10.8749269Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_crystal_alloy_dagger
+2026-12-05T09:05:10.8750149Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_fang_dagger
+2026-12-05T09:05:10.8751005Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_bone_helmet
+2026-12-05T09:05:10.8751949Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/astral_compass_focus
+2026-12-05T09:05:10.8753013Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/inferno_ward_focus
+2026-12-05T09:05:10.8754120Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/adamantite_crimson_edge_wrapped_grip
+2026-12-05T09:05:10.8755159Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/iron_covenant
+2026-12-05T09:05:10.8756073Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/orichalcum_runeblade
+2026-12-05T09:05:10.8771740Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_bone_bow
+2026-12-05T09:05:10.8772765Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/primordium_greatblade_tempered_blade
+2026-12-05T09:05:10.8773801Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_carapace_chestplate
+2026-12-05T09:05:10.8774696Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_bone_boots
+2026-12-05T09:05:10.8775580Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/skyfall_cloak
+2026-12-05T09:05:10.8776454Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_fang_sword
+2026-12-05T09:05:10.8777449Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_carapace_leggings
+2026-12-05T09:05:10.8778309Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/aetherium_battleaxe
+2026-12-05T09:05:10.8779194Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/orichalcum_sun_mace_impact_core
+2026-12-05T09:05:10.8780078Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_crystal_alloy_bow
+2026-12-05T09:05:10.8780991Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/orichalcum_executioner_haft
+2026-12-05T09:05:10.8781962Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/orichalcum_sun_mace
+2026-12-05T09:05:10.8782853Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/mithril_moonblade
+2026-12-05T09:05:10.8784186Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/voidsteel_glaive_shaft
+2026-12-05T09:05:10.8785217Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/deepforge_seal_focus
+2026-12-05T09:05:10.8786194Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/abyssium_boltcaster
+2026-12-05T09:05:10.8787268Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/lifebond_pendant_focus
+2026-12-05T09:05:10.8788224Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/cinderbreak_seal
+2026-12-05T09:05:10.8789118Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/primordium_horizonbow
+2026-12-05T09:05:10.8790048Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/runeblaze_chestplate
+2026-12-05T09:05:10.8790983Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/mithril_waraxe_haft
+2026-12-05T09:05:10.8791899Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_crystal_alloy_leggings
+2026-12-05T09:05:10.8792917Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/voidsteel_saber_tempered_blade
+2026-12-05T09:05:10.8793894Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_horn_dagger
+2026-12-05T09:05:10.8794814Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/titan_gauntlet_focus
+2026-12-05T09:05:10.8795789Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_crystal_alloy_bow
+2026-12-05T09:05:10.8907335Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/abyssium_reaver_core
+2026-12-05T09:05:10.8908647Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/abyssium_waraxe_haft
+2026-12-05T09:05:10.8909693Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/astralite_edge_core
+2026-12-05T09:05:10.8910843Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/voidsteel_voidcaster_tension_frame
+2026-12-05T09:05:10.8911836Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/bulwark_emblem
+2026-12-05T09:05:10.8912739Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/emberfang_seal
+2026-12-05T09:05:10.8913631Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/windstep_ring
+2026-12-05T09:05:10.8914601Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/deepforge_seal
+2026-12-05T09:05:10.8915492Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_bone_chestplate
+2026-12-05T09:05:10.8917127Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/mithril_lance_tip_focus
+2026-12-05T09:05:10.8917998Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/regeneration_ring
+2026-12-05T09:05:10.8918809Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_crystal_alloy_helmet
+2026-12-05T09:05:10.8919609Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_fang_sword
+2026-12-05T09:05:10.8920511Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/aetherium_thunderhammer_balanced_haft
+2026-12-05T09:05:10.8921539Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/abyssium_gravity_maul_impact_core
+2026-12-05T09:05:10.8922547Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/tidal_pendant
+2026-12-05T09:05:10.8923482Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/eclipse_lens_focus
+2026-12-05T09:05:10.8924297Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_fang_bow
+2026-12-05T09:05:10.8925146Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_crystal_alloy_helmet
+2026-12-05T09:05:10.8926025Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_crystal_alloy_sword
+2026-12-05T09:05:10.8927072Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/mithril_repeater_tension_frame
+2026-12-05T09:05:10.8928020Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_crystal_alloy_boots
+2026-12-05T09:05:10.8928879Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/aegis_frame
+2026-12-05T09:05:10.8929758Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/skyrunner_band_focus
+2026-12-05T09:05:10.8930633Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_bone_dagger
+2026-12-05T09:05:10.8931541Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/primordium_skyspike
+2026-12-05T09:05:10.8932500Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_crystal_alloy_dagger
+2026-12-05T09:05:10.8933466Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/primordium_heavens_edge_wrapped_grip
+2026-12-05T09:05:10.8934372Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_carapace_helmet
+2026-12-05T09:05:10.8935174Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/abyssal_lung_focus
+2026-12-05T09:05:10.8936058Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/orichalcum_glaive_shaft
+2026-12-05T09:05:10.8988120Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/primordium_skyspike_shaft
+2026-12-05T09:05:10.8989194Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_a_bone_dagger
+2026-12-05T09:05:10.8989975Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/runefrost_helmet
+2026-12-05T09:05:10.8990750Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_bone_dagger
+2026-12-05T09:05:10.8991608Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/aetherium_spear_shaft
+2026-12-05T09:05:10.8992450Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/adamantite_longbow
+2026-12-05T09:05:10.8993218Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_horn_bow
+2026-12-05T09:05:10.8994015Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/aetherium_storm_katana
+2026-12-05T09:05:10.8994828Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/field_medic_charm
+2026-12-05T09:05:10.8995608Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_b_crystal_alloy_helmet
+2026-12-05T09:05:10.8996391Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/runefrost_leggings
+2026-12-05T09:05:10.8997387Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/soul_anchor_focus
+2026-12-05T09:05:10.8998265Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/argentite_shortbow
+2026-12-05T09:05:10.8999069Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_c_bone_sword
+2026-12-05T09:05:10.8999848Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/astralite_starbow
+2026-12-05T09:05:10.9000618Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/winters_grasp
+2026-12-05T09:05:10.9001392Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_e_crystal_alloy_sword
+2026-12-05T09:05:10.9002202Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/clarity_pendant
+2026-12-05T09:05:10.9003074Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/kinetic_gauntlet_focus
+2026-12-05T09:05:10.9003903Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_s_fang_bow
+2026-12-05T09:05:10.9004670Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/aetherium_vanguard_helmet
+2026-12-05T09:05:10.9005557Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/huntersgates:forgeworks/preparation/mithril_moonblade_wrapped_grip
+2026-12-05T09:05:10.9006442Z [09:05:10] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: slrforge:assembly/slrforge:assembly_d_crystal_alloy_boots
+2026-12-05T09:05:10.9007441Z [09:

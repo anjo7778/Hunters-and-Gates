@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "root_review_of_passive_native_entity_promotion_design",
+  "at": "2026-12-05 11:18:40 UTC",
+  "result": "PROCEED_TO_SOURCE_IMPLEMENTATION_AND_INDEPENDENT_REVIEW",
+  "proposal": {
+    "size_bytes": 14979,
+    "sha256": "21ff51f8433b7b15b9b7f71743f72465cf052deb7c596d2d7565b96b5ed509a9",
+    "git_blob": "e038d93be37c081737fac1f90b27f67c1f29de78"
+  },
+  "source_rationale": {
+    "size_bytes": 59139,
+    "sha256": "df7eb4c1906dfe09a577e9f0e0230c52abd5cac65242c1e1542043b0e0871c5f",
+    "git_blob": "c108e92af8644c53e9ec7812a3075a6d63a97f75"
+  },
+  "design_proof": {
+    "size_bytes": 8647,
+    "sha256": "135ba7f0035459349148c9a9e053de4a076f69b52f76832852ea559f7a164fe6",
+    "git_blob": "3e8ebb6ecf2356cb21ddadd90912e58ee60e2102"
+  },
+  "actual_failure_recovery": {
+    "size_bytes": 2974,
+    "sha256": "9c2511cfc7b733067c5dd77c1cf0ebb8ba9c07513a74af78197998b6e7079e7f",
+    "git_blob": "07cd99da5221f4f3280f438db22eb677b1127a37"
+  },
+  "source_analysis": {
+    "size_bytes": 15386,
+    "sha256": "53b80c845b8856735695389ba2577a00c3e108cc36006f21adf8a2dd816824ca",
+    "git_blob": "e810defcc61fc728d384c72743658c940b30a75a"
+  },
+  "accepted_scope": [
+    "Retain original native range inputs and stage references by forwarding original calls/arguments/results/exceptions once; do not install new completion work.",
+    "Keep early missing-holder branches, nested masks, pre-arm state, unassigned/replaced candidates and ambiguous ownership explicit.",
+    "Present a chain as current only after actual original entity-future assignment and the exact existing failure-observer visible holder/future bridge match the original first-false predicate key.",
+    "Snapshot only isDone/isCancelled/isCompletedExceptionally once per unique held reference, with later non-atomic timing and no successful ChunkResult inference.",
+    "Preserve original force/setup loops, authored keys, readiness conjunction/allMatch order,180/240 waits, actor identity, native clocks, assertions and cleanup.",
+    "Use the fixed two-scope/64-key/25-input/current-chain/32KiB bounds; clear native references before output and in no-throw original cleanup/finish paths."
+  ],
+  "implementation_review_requirements": [
+    "All wrapper bookkeeping and predicate passthrough helpers must be no-throw; native original calls and exception propagation remain exact.",
+    "No new world/holder lookup, force/load, get/getNow/join, completion callback, executor substitution, task, yield, sleep, tick or deadline change.",
+    "Preserve every original readiness-observer row and call count. Its existing future-label evaluation is passed through once, not repeated.",
+    "Use exact source-bound injection descriptors/site counts and existing pinned Mixin tooling; application is a hosted runtime gate, not a source-proof claim.",
+    "Submit disjoint whole changed files and shared build/TOML append snippets from their exact bases. Both new properties default false and are forwarded to the actual gameTestServer JVM.",
+    "Provide complete reversible edits, original-call/predicate/lifecycle proof, full serializer bounds assessment and independent source peer before root composition/launch."
+  ],
+  "native_cause_established": false,
+  "gameplay_repair_authorized_by_this_receipt": false,
+  "runtime_or_ref_or_original_request_authorized_to_author": false,
+  "native_acceptance": false
+}

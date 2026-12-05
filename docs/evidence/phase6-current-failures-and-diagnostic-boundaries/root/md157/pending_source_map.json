@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "kind": "root_combined_modern_diagnostic_sources",
+  "ready": false,
+  "base_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "base_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "branch": "diagnostic/phase6-combined157af-modern-lifecycle-promotion-20261205",
+  "workflow": ".github/workflows/phase6-combined157af-modern-lifecycle-promotion.yml",
+  "files": [
+    {
+      "path": ".github/workflows/phase6-combined157af-modern-lifecycle-promotion.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6c766cbed103675e45778b644be46a0f44a9639",
+      "size_bytes": 6791,
+      "sha256": "7439a837df496f038f8b09d1489c0c9fe53df71927b23e2b804ee5e8b1360f31",
+      "git_blob": "f6c766cbed103675e45778b644be46a0f44a9639",
+      "beforeSha": null,
+      "component": "root_isolated_wrapper"
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5652d3d1030f4bb172713dfebfbd7a58a428e1f",
+      "size_bytes": 71574,
+      "sha256": "ced61f1eb60bb0184ad6cfc00b5039f3226e5e569fb4a14e59a5b79655f8c26c",
+      "git_blob": "b5652d3d1030f4bb172713dfebfbd7a58a428e1f",
+      "beforeSha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "component": "root_shared_composition"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f83841722d02ace5e6eff2f61b0b6f55d64fef3",
+      "size_bytes": 8648,
+      "sha256": "6994269993d669969dd033e4ea7e0f7af591b60d50344bb0ac1149f851d481c0",
+      "beforeSha": "d05eede9efab8818eb9575598444271dc5bc8de5",
+      "component": "arsenal"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a811b3a2f177fa701878133aeb32063139b599b",
+      "size_bytes": 29195,
+      "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+      "beforeSha": null,
+      "component": "arsenal"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292",
+      "size_bytes": 38003,
+      "sha256": "584278b35a96b516dc13e4db969d98dbb6506463211f12403ca140d11cfbd655",
+      "beforeSha": null,
+      "component": "promotion"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0851ffd7b57baad114b7b1b2d737fa742922a559",
+      "size_bytes": 16503,
+      "sha256": "a82092e2e61428945f563253bd7be8b14495bf8cb9d32854369edb1d91682673",
+      "beforeSha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+      "component": "promotion"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2b645c622770d208a8ca27c3478cd37f5789078",
+      "size_bytes": 123480,
+      "sha256": "5024b1efd1f4f7baeb8a2fc0fccf5439500e63a1e2f559d644787fb31969c085",
+      "beforeSha": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+      "component": "promotion"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b50f040b57b192378a0ccea568cc4aa75fe09a7d",
+      "size_bytes": 24153,
+      "sha256": "54313aca035bbb4207a9e4cacfb2b75ac838af3860e9b11ecb4b66f98d9e01d6",
+      "beforeSha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+      "component": "promotion"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerDeathObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9070aaf11e51d753cb792fbafc0034da1c578477",
+      "size_bytes": 2143,
+      "sha256": "3568ffe7cc38fb39b49a9d347a771b7e57c94d53d39f85c6c3940eee5d63e804",
+      "beforeSha": null,
+      "component": "arsenal"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerLifecycleObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9b2337617c4b4e28a1575b95bc1cc1331fbb6b1",
+      "size_bytes": 977,
+      "sha256": "ea24b2b139e0f31839f8ee60c25abff7ec07346c8efcd432dcda2bbea00fd6f4",
+      "beforeSha": null,
+      "component": "arsenal"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerRemovalObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "154df4da275d26715847bea7499edda0a6b76301",
+      "size_bytes": 1234,
+      "sha256": "97cc41d602481275db1918a35967aad10feb5a1ca1c6ff2a893935b4beff3f26",
+      "beforeSha": null,
+      "component": "arsenal"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerTestFinishObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf3762b43a9d1386c79b8eda0f67ad32d455667e",
+      "size_bytes": 861,
+      "sha256": "b6fa78f6f24c806bbd0f5c6642af169db02530f44135bfb377d1f158d0f8f1d5",
+      "beforeSha": null,
+      "component": "arsenal"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3d726341199622f83c718324a8e929ee473a8e4",
+      "size_bytes": 3621,
+      "sha256": "f039872cc1dc1de598e2c4d008db2c858ce4a745f7453e37e833c827e25b2eae",
+      "beforeSha": null,
+      "component": "promotion"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a6c4aa6e78ddc24f37491aafa9efee9732adcb3",
+      "size_bytes": 5477,
+      "sha256": "d68b6ba0e2a1e5f792ec1846b5271cba44f0c3fb45b05b86e41354d7e7f43c81",
+      "beforeSha": null,
+      "component": "promotion"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "716b9b99561d6b4d019669072f37db75797f9833",
+      "size_bytes": 834,
+      "sha256": "7acdfd9ff15a264b4c8ddf479b812d540a50336b3b4c506f59ca46fde9c93e16",
+      "beforeSha": null,
+      "component": "promotion"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d449125dd4f20fc7f7b37874c5ff315baa6f4d99",
+      "size_bytes": 963,
+      "sha256": "2c1a47031a4c700bb4b5c839e5a14ef32d81f3c714c158361eec1cc5a3336ae3",
+      "beforeSha": null,
+      "component": "promotion"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "facef59822613d4d08cf13a72a7c09bf4346b382",
+      "size_bytes": 1416,
+      "sha256": "31f527f9c55605ecb281526d4d5c8a60864c0057f79a2a1df96888b96c725442",
+      "git_blob": "facef59822613d4d08cf13a72a7c09bf4346b382",
+      "beforeSha": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+      "component": "root_shared_composition"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8385c143e875fbee3b187bf94caed346e097e525",
+      "size_bytes": 411,
+      "sha256": "ce0496101a1c5fc36e54d0381784f4dd8b0d005cee3a2a6ca724818ae0c8376c",
+      "beforeSha": null,
+      "component": "arsenal"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c380b4a5583ee511489e636d101c4e1d14c6bdb",
+      "size_bytes": 393,
+      "sha256": "61eb55df405936f8603cf4c860016f8b721225205754a016618ca0cd92fc28e0",
+      "beforeSha": null,
+      "component": "promotion"
+    }
+  ],
+  "count": 19,
+  "replacements": 6,
+  "additions": 13,
+  "arsenal_source_manifest": "b27860cf508fcf378c5795d5f4e398646552d747",
+  "promotion_source_manifest": "422df4509182acfba714f224c61aa97d045238d7",
+  "root_composition_derivation": "9507db2fc09e4d613bfcb0cd1ce40df03ddc9dff",
+  "arsenal_root_author_replay": "d20ae3518ed1fffa8cc802f1a6ef1f5c6a032513",
+  "independent_source_and_composition_peers_pending": true,
+  "candidate": null,
+  "native_execution": false,
+  "original_requests": 0,
+  "ref_actions": 0,
+  "scope": "Isolated original full-profile diagnosis. No behavioral correction, canonical qualification, merge, release or activation is claimed."
+}

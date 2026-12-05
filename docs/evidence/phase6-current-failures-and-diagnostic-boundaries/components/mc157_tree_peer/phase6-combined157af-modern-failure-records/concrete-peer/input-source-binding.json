@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "kind": "modern_retained_failure_reader_concrete_peer_input_and_source_binding",
+  "source_author_vs_composition_scope": "This agent authored the reader source, separately cleared by CI and client. This peer independently checks root's actual concrete commit/tree/ready fill and does not self-certify source semantics.",
+  "candidate": {
+    "candidate": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+    "tree": "345cd54dc1b6d2b6da151543451f6affc5b37e26",
+    "parent": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "parent_tree": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+    "grandparent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "plan": "27501e5c763cdac92ddce74bd0483d5a453a071c",
+    "plan_bytes": 3291945,
+    "plan_sha256": "e111b2d0c56577de1306d52862e6a993594f98a139ff72e741d64186def8b386",
+    "workflow_path": ".github/workflows/phase6-combined157af-modern-failure-records.yml",
+    "workflow": "3f4aad163b5f6270eb09fb2fb736e0774c05457e",
+    "spec": "cc72fd9e956746ce9b0e0988eece17b305187848",
+    "readyfill": "8a4fbb39655e648ee1cef730477bafd65c88709b"
+  },
+  "full_plan": {
+    "size_bytes": 3291945,
+    "sha256": "e111b2d0c56577de1306d52862e6a993594f98a139ff72e741d64186def8b386",
+    "git_blob": "27501e5c763cdac92ddce74bd0483d5a453a071c",
+    "single_complete_saved_blob_fetch": true,
+    "actual_body_hash_verified": true,
+    "transient_copy_cleared": true
+  },
+  "fresh_actual_api_reads": [
+    {
+      "key": "base_commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/8ca363e3909e987d0d7e70c0f703fa570c597792",
+      "response_identity": {
+        "size_bytes": 1226,
+        "sha256": "4d7c62d0bfa7af5b7120309c0d2092c9a565b8e1b88c1cda131c077858a208eb",
+        "git_blob": "3e8e1bcb26306fc1b61e4a2dc3364c498ca3369a"
+      },
+      "complete_response": true,
+      "truncated": null,
+      "response_storage_scope": "Exact response identity records the actual fetched metadata; this receipt does not claim a standalone uploaded response blob."
+    },
+    {
+      "key": "candidate_commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+      "response_identity": {
+        "size_bytes": 1239,
+        "sha256": "5c0729d4508cb4959d46ce04c65ae8d2e34d9cca5250b8a2d439ea9411001beb",
+        "git_blob": "26678ba214adba236189d62942632907354630f6"
+      },
+      "complete_response": true,
+      "truncated": null,
+      "response_storage_scope": "Exact response identity records the actual fetched metadata; this receipt does not claim a standalone uploaded response blob."
+    },
+    {
+      "key": "base_tree",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/539a6baac5b2741e1cd797aff92e45b96bd4bb5d?recursive=1",
+      "response_identity": {
+        "size_bytes": 2429888,
+        "sha256": "a1241eb6ba79b6c095319d875013eca49c2ac009f39e07f0a9343f1351990965",
+        "git_blob": "61698b96a50cc0b9066b2411fac73de4eee8b62d"
+      },
+      "complete_response": true,
+      "truncated": false,
+      "response_storage_scope": "Exact response identity records the actual fetched metadata; this receipt does not claim a standalone uploaded response blob."
+    },
+    {
+      "key": "candidate_tree",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/345cd54dc1b6d2b6da151543451f6affc5b37e26?recursive=1",
+      "response_identity": {
+        "size_bytes": 2430172,
+        "sha256": "673a3952b2705a812af89c386c6a5b85a293218760d679a6e35211cd5d08e646",
+        "git_blob": "66fcbfe0a5b6c20eba5c73e20554105219c5f7c4"
+      },
+      "complete_response": true,
+      "truncated": false,
+      "response_storage_scope": "Exact response identity records the actual fetched metadata; this receipt does not claim a standalone uploaded response blob."
+    }
+  ],
+  "actual_commit_metadata": {
+    "base": {
+      "sha": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+      "node_id": "C_kwDOWB8r6NoAKDhjYTM2M2UzOTA5ZTk4N2QwZDdlNzBjMGY3MDNmYTU3MGM1OTc3OTI",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/8ca363e3909e987d0d7e70c0f703fa570c597792",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/8ca363e3909e987d0d7e70c0f703fa570c597792",
+      "author": {
+        "name": "Jonatan",
+        "email": "58578469+anjo7778@users.noreply.github.com",
+        "date": "2026-12-05T09:47:56Z"
+      },
+      "committer": {
+        "name": "Jonatan",
+        "email": "58578469+anjo7778@users.noreply.github.com",
+        "date": "2026-12-05T09:47:56Z"
+      },
+      "tree": {
+        "sha": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/539a6baac5b2741e1cd797aff92e45b96bd4bb5d"
+      },
+      "message": "Inspect original Modern evidence for combined Phase 6 qualification",
+      "parents": [
+        {
+          "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+          "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "candidate": {
+      "sha": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+      "node_id": "C_kwDOWB8r6NoAKDI1MmU3NmI3YzA0YjI4NDJmY2YzYmIzZmM0NDA2YjZlMWQ2NGE3ZjQ",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+      "author": {
+        "name": "Jonatan",
+        "email": "58578469+anjo7778@users.noreply.github.com",
+        "date": "2026-12-05T10:30:15Z"
+      },
+      "committer": {
+        "name": "Jonatan",
+        "email": "58578469+anjo7778@users.noreply.github.com",
+        "date": "2026-12-05T10:30:15Z"
+      },
+      "tree": {
+        "sha": "345cd54dc1b6d2b6da151543451f6affc5b37e26",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/345cd54dc1b6d2b6da151543451f6affc5b37e26"
+      },
+      "message": "Recover retained Modern failure snapshots without repeating the original request",
+      "parents": [
+        {
+          "sha": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/8ca363e3909e987d0d7e70c0f703fa570c597792",
+          "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/8ca363e3909e987d0d7e70c0f703fa570c597792"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  },
+  "ready_fill_inputs": {
+    "pending_workflow": {
+      "size_bytes": 46429,
+      "sha256": "6b2e08f1ccfde095051faeb9d2a2c5cf90df8338ce933f0dd78cada215a78017",
+      "git_blob": "b2ef6345e01257a51de067f428eefdcc40af0373"
+    },
+    "pending_spec": {
+      "size_bytes": 6050,
+      "sha256": "8d7a34574b24a965f925d36a31785a64b19f56e0250c6c8dd9403fa0edbc5ac0",
+      "git_blob": "74670af55906888a273e8a23e9fbdab0494b6533"
+    },
+    "ready_workflow": {
+      "size_bytes": 46428,
+      "sha256": "ab4c269cac067be8b4411f14c17750425bf50c107a456e70a3675db13a4636ac",
+      "git_blob": "3f4aad163b5f6270eb09fb2fb736e0774c05457e"
+    },
+    "ready_spec": {
+      "size_bytes": 6049,
+      "sha256": "c6873a9900d62b893a9488c7ca5eeea9ec5e5024f26d9c3e4ef3b103fa2e3624",
+      "git_blob": "cc72fd9e956746ce9b0e0988eece17b305187848"
+    },
+    "root_fill": {
+      "size_bytes": 1656,
+      "sha256": "72a8ad6c9d111ef0a6bda8d21033f1af7e4ab12c1c3dd0d0f3c92606562ff6cf",
+      "git_blob": "8a4fbb39655e648ee1cef730477bafd65c88709b"
+    }
+  },
+  "canonical_pins": {
+    ".github/workflows/modern-world.yml": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+    ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+    "addon/build.gradle": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+    "tools/fetch_addon_dependencies.py": "33684b91aefb377c85268b5c0960a96a8ef04549",
+    ".github/workflows/phase6-combined157af-modern-originals.yml": "05e1b1ad86a47bbf56d42d4b855af7d8f28e6574",
+    "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArmamentGameTests.java": "8d4b4545f9ce509e5ad00f8d2c0017070882920a",
+    "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java": "d05eede9efab8818eb9575598444271dc5bc8de5",
+    "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java": "79fbb873de8f9ac2d9eb601c8a9026edef743526",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+  },
+  "checker": {
+    "size_bytes": 9699,
+    "sha256": "f27dfcb6b950bf27ba4ea031862c26a032bcc29aaf835862422bc6613f805b61",
+    "git_blob": "021e7cf0e62b62fd94d8557056b03b11ba035f68"
+  },
+  "proof": {
+    "size_bytes": 9090,
+    "sha256": "38c0d506e30171459004ba2abaeb98b4969151cf8f6a9d545905b7afa20ed0f4",
+    "git_blob": "3bb18c91ccf2835545456f7718b7f0e6a9852f28"
+  },
+  "hash_helper": {
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "rerun_recipe": "Read the complete immutable plan and exact pending/ready bodies by their saved Git blob IDs. Use fresh untruncated recursive tree responses from the two exact URLs and the actual commit objects recorded here. Construct input keys plan_raw, base, candidate, base_tree, candidate_tree, pending_workflow, pending_spec, ready_workflow, ready_spec, canonical_pins and root_fill; invoke checkModernRetainedConcrete(input,H). Immutable API response formatting may differ while the exact complete checked tuples and directory/root hashes must agree.",
+  "code_peers": {
+    "producer_review": "135dc724ef6caa3ba859f7abb88eb0ae0084d74a",
+    "producer_proof": "80f706c3875ec4e34eff88556651b735888198a2",
+    "decoder_review": "f039f3db5ac3916d482b453f0bd4f4d6004426ad",
+    "decoder_proof": "2bee90acf3c03565c22a6b6a9583fd32e5a8cd67"
+  },
+  "frozen_source_handoff": "26438bf734f5467eba07be0cdd7f11d30ecfb684",
+  "frozen_source_map": "ee8bdc9c25a95b6778f4446644d685b1a3b08436",
+  "pending_contract": "398ed9b4ed4acbd4afb506ed868f62880e307762",
+  "full_plan_summary": {
+    "schema": 1,
+    "kind": "combined157af_modern_failure_records_retained_copy_single_workflow_candidate",
+    "base_commit": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "base_tree": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+    "base_ordered_parents": [
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "candidate_commit": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+    "candidate_tree": "345cd54dc1b6d2b6da151543451f6affc5b37e26",
+    "ordered_parents": [
+      "8ca363e3909e987d0d7e70c0f703fa570c597792"
+    ],
+    "proposed_branch": "diagnostic/phase6-combined157af-modern-failure-records-20261205",
+    "workflow_path": ".github/workflows/phase6-combined157af-modern-failure-records.yml",
+    "changes": [
+      {
+        "path": ".github/workflows/phase6-combined157af-modern-failure-records.yml",
+        "mode": "100644",
+        "type": "blob",
+        "before_sha": null,
+        "sha": "3f4aad163b5f6270eb09fb2fb736e0774c05457e"
+      }
+    ],
+    "counts": {
+      "base_leaves": 7533,
+      "candidate_leaves": 7534,
+      "base_directories": 941,
+      "candidate_directories": 941,
+      "preserved": 7533,
+      "replacements": 0,
+      "additions": 1,
+      "deletions": 0
+    },
+    "bindings": {
+      "reviewed_pending_contract": "398ed9b4ed4acbd4afb506ed868f62880e307762",
+      "producer_peer": "135dc724ef6caa3ba859f7abb88eb0ae0084d74a",
+      "decoder_peer": "f039f3db5ac3916d482b453f0bd4f4d6004426ad",
+      "root_author_reexecution": "cbbd7de310c7958039701ce6a696e2dfafce4812",
+      "ready_fill": "8a4fbb39655e648ee1cef730477bafd65c88709b",
+      "first_recovery": "40ce76f69aa6172e2df2b54894212d3a3dbb3501",
+      "first_inspection": "b18d8729855b853cd7c85818f4c15a29164caf85",
+      "retained_copy_artifact": 15926916846,
+      "forbidden_original_artifact": 15925531482
+    },
+    "all_actual_leaf_tuples_and_directories_verified": true,
+    "ref_actions": 0,
+    "original_requests": 0,
+    "native_acceptance": false,
+    "scope": "One read-only retained-copy recovery workflow addition. Every parent leaf and spent original reader preserved. No native runtime, source fix, ref, original or retained-copy acquisition occurs in composition."
+  },
+  "large_tree_transients_cleared": true,
+  "original_requests": 0,
+  "copy_requests": 0,
+  "ref_actions": 0,
+  "native_execution": false,
+  "acquisition_allocation": false
+}

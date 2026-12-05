@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "authorized_one_shot_core_guard_diagnostic_launch_intent",
+  "at": "2026-12-05 10:55:50 UTC",
+  "contract": {
+    "size_bytes": 3598,
+    "sha256": "d1b90b6baeeb9531627d78ad6c3a115be7bd211e6c54493c8d1e8efeed912cde",
+    "git_blob": "4c9ab512a38659eaabbcd9ec8c4811cd4da100fc"
+  },
+  "fresh_binding": {
+    "size_bytes": 4261,
+    "sha256": "d5bef5b0d9922980d7ecde987e6444671a7ba28242955a7a0e1596b4ccf09b26",
+    "git_blob": "072ede5733c5fbdbd4d3daa7ee2d6bb34d0ca9e7"
+  },
+  "branch": "diagnostic/phase6-combined157af-tournament-return-observation-20261205",
+  "commit": "0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+  "tree": "8db651ddf89d7f3c54899d0b9dfac6d72e5e3211",
+  "sole_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "required_order": "fresh branch absence; atomic creation; exact ref readback; register exact run/job and one root-owned original-log budget",
+  "maximum_native_launches": 1,
+  "rerun_allowed": false,
+  "original_requests": 0,
+  "source_or_main_ref_change": false,
+  "native_acceptance": false
+}

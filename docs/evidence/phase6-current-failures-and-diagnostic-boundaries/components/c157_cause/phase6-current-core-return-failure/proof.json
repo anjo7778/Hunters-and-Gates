@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "current_core_compound_failure_static_literal_proof",
+  "passed": true,
+  "checks": 1705,
+  "absence": {
+    "records": 595,
+    "unique_pairs": 586,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "duplicate_pairs": [
+      [
+        "[\"huntersgates:empty\",\"allsixstagesareearnedthroughauthorednativeoutcomes\"]",
+        8
+      ],
+      [
+        "[\"huntersgates:empty\",\"allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows\"]",
+        3
+      ]
+    ]
+  },
+  "full": {
+    "records": 1011,
+    "unique_pairs": 1002,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicate_pairs": [
+      [
+        "[\"huntersgates:empty\",\"allsixstagesareearnedthroughauthorednativeoutcomes\"]",
+        8
+      ],
+      [
+        "[\"huntersgates:empty\",\"allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows\"]",
+        3
+      ]
+    ]
+  },
+  "exact_failure_bytes": 284,
+  "source_spans": 7,
+  "failing_conjunct": "unknown",
+  "existing_observer_output": "not recovered yet; may be in the complete retained absence file log",
+  "patch_authored": false,
+  "native_or_reader_execution": false,
+  "original_or_artifact_request": false,
+  "limitations": [
+    "Testcase counts are complete lexical record/pair counts checked against every testcase opening, not an unrelated XML schema-validation claim.",
+    "The compound assertion false does not identify which conjunct failed; observer snapshot is later and non-atomic.",
+    "No complete absence file-log bytes were available to this analysis; its Git identity is computed first-receipt evidence only."
+  ]
+}

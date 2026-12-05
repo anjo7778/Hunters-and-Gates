@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "kind": "independent_root_composed_current_journey_reader_actual_tree_proof",
+  "passed": true,
+  "check_count": 87503,
+  "review_roles": {
+    "reader_source_author": "/root/merge_client_acceptance",
+    "reader_content_peers": [
+      "/root/merge_native_systems",
+      "/root/phase6_ci_audit"
+    ],
+    "candidate_plan_and_Git_composer": "/root",
+    "independent_actual_composition_reviewer": "/root/merge_client_acceptance"
+  },
+  "plan": {
+    "size_bytes": 3292183,
+    "sha256": "a330f3d67c856237c0f34681a6cb81dcb7321f737521aa0b06a58620046ca5ea",
+    "git_blob": "48e07267e7d7c457b6e2655b82e566679812a232"
+  },
+  "plan_fetched_once_complete_identity_verified": true,
+  "base": {
+    "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "ordered_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ],
+    "leaves": 7532,
+    "directories_including_root": 941
+  },
+  "candidate": {
+    "commit": "e0fc0856029c9d52ed297ef1cfaca9f423f85ce4",
+    "tree": "b43620fd575aa19d8d580af685d2dcd048271193",
+    "ordered_parents": [
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "leaves": 7533,
+    "directories_including_root": 941
+  },
+  "changes": [
+    {
+      "path": ".github/workflows/phase6-combined157af-journey-originals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "10d03bc8f4a892759dc0469e257f1795dac167a2"
+    }
+  ],
+  "preserved": 7532,
+  "replacements": 0,
+  "additions": 1,
+  "deletions": 0,
+  "all_production_leaves_preserved": 2654,
+  "all_preexisting_workflow_leaves_preserved": 19,
+  "all_actual_leaf_tuples_directory_roots_and_reencoding_verified": true,
+  "ready_only_forward_reverse_exact": true,
+  "complete_producer_embedding_exact": true,
+  "canonical_pins": 21,
+  "whole_canonical_bytes": 525664,
+  "api_received_identities": {
+    "parentCommit": {
+      "size_bytes": 1239,
+      "sha256": "33db53fc071ea71d149b220d37f1621b56c3dc6360b6f0f96edfe463492abd65",
+      "git_blob": "71c04696af833fd120abf2f2dbb165b4b345a306"
+    },
+    "candidateCommit": {
+      "size_bytes": 1247,
+      "sha256": "8d9fbf49b390132931a0a5e1d9f075e321a521ddfc033d48c9b0e7cac0165942",
+      "git_blob": "96c04d7827e59edb29a702db29ea98a9bd1131be"
+    },
+    "parentTree": {
+      "size_bytes": 2429610,
+      "sha256": "4c5c0ce4da0b4d2021521bfaa8a234d7ac3ab54c26f7ca336a4651edbb7a4077",
+      "git_blob": "7125ffd0df271e8bdea80a921e247ed3ad876940"
+    },
+    "candidateTree": {
+      "size_bytes": 2429889,
+      "sha256": "458424d9ce15cf5d9f06562ae2ec34be5843b415814d8247656f1c3ed6d2a87e",
+      "git_blob": "e8964afd16590f819be8f051e0e461875e6c1113"
+    }
+  },
+  "api_identity_scope": "Hashes of complete received Git API response text; no separate upload of these response bodies is asserted.",
+  "source_runtime_changes": 0,
+  "original_or_artifact_or_hosted_log_requests": 0,
+  "ref_actions": 0,
+  "producer_execution": false,
+  "decoder_factory_or_log_execution": false,
+  "native_acceptance": false
+}

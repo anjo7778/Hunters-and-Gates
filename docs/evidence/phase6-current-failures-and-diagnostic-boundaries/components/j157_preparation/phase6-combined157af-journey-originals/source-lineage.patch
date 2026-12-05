@@ -1,0 +1,419 @@
+--- a/producer.py
++++ b/producer.py
+@@ -1,4 +1,4 @@
+-"""Inspect one fixed failed ED600 Journey movement/vehicle report and watchdog; custody only, never native qualification."""
++"""Inspect one fixed failed current-PR Journey whole report and watchdog; custody only, never native qualification."""
+ import base64
+ import gzip
+ import hashlib
+@@ -42,7 +42,7 @@
+     "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java": "0467fbbc1320e8741163a9eba3f68f0bad69aa84",
+     "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java": "db62b4a2760f7733440885617efed90b10d65ea3",
+     "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad",
+-    ".github/workflows/phase6-journey-vehicle-ticking-observation.yml": "58f4434726ae98f714bb6f289074399b48f154d2"
++    ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+ }
+ 
+ class InspectionError(ValueError):
+@@ -104,29 +104,34 @@
+ FIXED = {
+     "schema": 1,
+     "repository": "anjo7778/Hunters-and-Gates",
+-    "source_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+-    "source_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+-    "event_head": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+-    "source_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+-    "source_role": "push_head",
+-    "source_event": "push",
+-    "source_branch": "diagnostic/phase6-journey-vehicle-ticking-observation-20261205",
+-    "source_workflow": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+-    "run_id": 47490471534,
++    "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++    "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
++    "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
++    "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
++    "pull_request": 206,
++    "source_parents": [
++        "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
++        "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
++    ],
++    "source_checkout_role": "pull_request_test_merge",
++    "source_event": "pull_request",
++    "source_branch": "integration/phase6-native-closeout-20261204",
++    "source_workflow": ".github/workflows/powers.yml",
++    "run_id": 47501304718,
+     "run_attempt": 1,
+     "run_terminal_required": True,
+     "run_conclusion": "failure",
+-    "job_id": 145581813559,
+-    "job_name": "rendered-journeys",
++    "job_id": 145615714970,
++    "job_name": "modern-smoke / rendered-journeys",
+     "job_conclusion": "failure",
+-    "artifact_id": 15923260384,
+-    "artifact_name": "huntersgates-modern-journeys-ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+-    "artifact_bytes": 14840247,
+-    "artifact_sha256": "c0291037d66fa3a0b0bba00ed24207a20567baf5591a830a7c2f151114a8a411",
++    "artifact_id": 15927887128,
++    "artifact_name": "huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++    "artifact_bytes": 13365829,
++    "artifact_sha256": "2bf374b41e61cce1356efd6d58558699ccf52864c9bdbc1b24bcbd294d004d3a",
+     "expected_seed": 24,
+     "expected_country_size": 1024,
+-    "helper_branch": "diagnostic/phase6-journey-vehicle-ticking-originals-20261205",
+-    "helper_parent": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4"
++    "helper_branch": "diagnostic/phase6-combined157af-journey-originals-20261205",
++    "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+ }
+ 
+ def validate_spec():
+@@ -313,15 +318,18 @@
+     validate_spec()
+     source_rows = source_proof()
+     original_commit = api("/git/commits/" + SPEC["source_commit"])
++    event_head = api("/git/commits/" + SPEC["event_head"])
+     helper = api("/git/commits/" + os.environ["GITHUB_SHA"])
+-    require(SPEC["source_role"] == "push_head" and SPEC["source_commit"] == SPEC["event_head"],
+-            "Original source is not the fixed push head")
+     require(original_commit["sha"] == SPEC["source_commit"] and original_commit["tree"]["sha"] == SPEC["source_tree"],
+-            "Original push-source API tree differs")
+-    require([p["sha"] for p in original_commit["parents"]] == [SPEC["source_parent"]],
+-            "Original push-source sole parent differs")
++            "Original API merge tree differs")
++    require(SPEC["source_checkout_role"] == "pull_request_test_merge"
++            and SPEC["source_parents"] == [SPEC["base_commit"], SPEC["event_head"]]
++            and [p["sha"] for p in original_commit["parents"]] == SPEC["source_parents"],
++            "Original test-merge ordered parents differ")
++    require(event_head["sha"] == SPEC["event_head"] and event_head["tree"]["sha"] == SPEC["source_tree"],
++            "Original head and tested merge trees differ")
+     require(helper["sha"] == os.environ["GITHUB_SHA"] and [p["sha"] for p in helper["parents"]] == [SPEC["helper_parent"]],
+-            "Inspector is not an exact single-parent child of the original push source")
++            "Inspector is not an exact single-parent child of the original event head")
+     run = api("/actions/runs/" + str(SPEC["run_id"]))
+     job = api("/actions/jobs/" + str(SPEC["job_id"]))
+     artifact = api("/actions/artifacts/" + str(SPEC["artifact_id"]))
+@@ -329,7 +337,10 @@
+             and run["run_attempt"] == SPEC["run_attempt"] and run["head_branch"] == SPEC["source_branch"]
+             and run["path"] == SPEC["source_workflow"] and SPEC["run_terminal_required"] is True
+             and run["status"] == "completed" and run["conclusion"] == SPEC["run_conclusion"],
+-            "Original terminal push run identity or conclusion differs")
++            "Original terminal PR run identity or conclusion differs")
++    require(any(p.get("number") == SPEC["pull_request"] and p.get("head", {}).get("sha") == SPEC["event_head"]
++                and p.get("base", {}).get("sha") == SPEC["base_commit"] for p in run.get("pull_requests", [])),
++            "Original run pull-request source binding differs")
+     require(job["id"] == SPEC["job_id"] and job["run_id"] == SPEC["run_id"] and job["name"] == SPEC["job_name"]
+             and job["status"] == "completed" and job["conclusion"] == SPEC["job_conclusion"]
+             and job["head_sha"] == SPEC["event_head"] and job["run_attempt"] == SPEC["run_attempt"],
+@@ -341,7 +352,7 @@
+             and artifact["workflow_run"]["head_branch"] == SPEC["source_branch"], "Original artifact metadata differs")
+     for name, value in (("original-run-api.json", run), ("original-job-api.json", job),
+                         ("original-artifact-api.json", artifact), ("original-source-api.json", original_commit),
+-                        ("inspection-commit-api.json", helper)):
++                        ("original-head-api.json", event_head), ("inspection-commit-api.json", helper)):
+         write_json(name, value)
+     zip_identity = download_original(OUT / "original.zip")  # Exactly one attempt; no retry loop.
+     destination = WORK / "original-members"
+@@ -402,10 +413,11 @@
+     summary = {"schema": 1, "kind": "original_failed_journey_movement_chunk_report_custody_only",
+                "inspection_complete": True, "native_acceptance_granted": False,
+                "source": SPEC["source_commit"], "source_tree": SPEC["source_tree"],
+-               "event_head": SPEC["event_head"], "source_parent": SPEC["source_parent"], "source_role": SPEC["source_role"],
++               "event_head": SPEC["event_head"], "base_commit": SPEC["base_commit"],
++               "source_parents": SPEC["source_parents"], "source_checkout_role": SPEC["source_checkout_role"],
+                "inspection_commit": os.environ["GITHUB_SHA"], "fixed_original_spec": SPEC,
+                "original_run_snapshot": {"status": run["status"], "conclusion": run["conclusion"],
+-                                         "terminal_required": True, "scope": "The fixed original push run and exact journey job are terminal failures."},
++                                         "terminal_required": True, "scope": "The fixed original PR run and exact journey job are terminal failures; the job remains the native outcome."},
+                "original_job_conclusion": job["conclusion"], "original_steps": job.get("steps", []),
+                "original_zip": zip_identity, "original_zip_retained_in_inspection_artifact": "original.zip",
+                "members": members, "all_member_crcs_checked": True,
+@@ -424,7 +436,9 @@
+                          "The complete original report is transported as lossless gzip with original and compressed identities kept separate.",
+                          "The existing journey_movement_chunk_observation value is exported whole as separately identified derived JSON; no field or event is truncated.",
+                          "No PNG payload is requested. All original PNG members still receive complete ZIP CRC/hash custody and remain in the retained original ZIP.",
+-                         "Original native step7 failure and strict step8 skipped remain separate in original_steps. Root's saved ED600 log records a total deadline while waiting for a real empty charter aircraft with open doors. This reader preserves the complete report, watchdog and whole movement/vehicle observations without transferring the prior286 taxi-timeout cause or inferring a new runtime cause.",
++                         "Original native step7 failure and strict step8 skipped remain separate in original_steps. The current157af/e364 saved original records a total deadline while waiting for a real empty charter aircraft with open doors. This reader preserves the complete report and watchdog without transferring earlier isolated timing or causes.",
++                         "The original checkout is the ordered PR test merge [base86bfb,head157af], whose tree equals the event head. This inspection helper must be a sole child of head157af.",
++                         "The unchanged canonical job does not enable journeyMovementChunkObservation. Any missing section, disabled state or original omission remains explicit; no observer is executed or synthesized.",
+                          "The complete raw report retains native_waits, runtime_cost, memory and movement observation values exactly as published; snapshot staleness and omissions remain authoritative.",
+                          "The optional watchdog is the exact CityFixtureWatchdog MODERN output path. Its absence remains explicit; no diagnostic is synthesized.",
+                          "Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.",
+--- a/workflow.yml
++++ b/workflow.yml
+@@ -1,14 +1,14 @@
+-name: Phase 6 fixed Journey vehicle-ticking original report inspection
++name: Phase 6 fixed combined157af Journey original report inspection
+ 
+ # FIXED ORIGINAL FAILURE: read-only custody and observations; no verifier replay or native execution.
+ on:
+   push:
+-    branches: ['diagnostic/phase6-journey-vehicle-ticking-originals-20261205']
++    branches: ['diagnostic/phase6-combined157af-journey-originals-20261205']
+ permissions:
+   contents: read
+   actions: read
+ concurrency:
+-  group: phase6-journey-vehicle-ticking-originals-${{ github.ref }}
++  group: phase6-combined157af-journey-originals-${{ github.ref }}
+   cancel-in-progress: false
+ jobs:
+   inspect-original-journey-movement:
+@@ -17,7 +17,7 @@
+     env:
+       PYTHONDONTWRITEBYTECODE: '1'
+       TERMINAL_SPEC_JSON: >-
+-        {"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","source_commit":"ed600a3db3aa4094b83d755060bef2c96b2bcdf4","source_tree":"c81d0623d471cf68404e5cababeb5fb76612e10e","event_head":"ed600a3db3aa4094b83d755060bef2c96b2bcdf4","source_parent":"286959d27d47b25adcb912190cd5af2ab163de9c","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-journey-vehicle-ticking-observation-20261205","source_workflow":".github/workflows/phase6-journey-vehicle-ticking-observation.yml","run_id":47490471534,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"failure","job_id":145581813559,"job_name":"rendered-journeys","job_conclusion":"failure","artifact_id":15923260384,"artifact_name":"huntersgates-modern-journeys-ed600a3db3aa4094b83d755060bef2c96b2bcdf4","artifact_bytes":14840247,"artifact_sha256":"c0291037d66fa3a0b0bba00ed24207a20567baf5591a830a7c2f151114a8a411","expected_seed":24,"expected_country_size":1024,"helper_branch":"diagnostic/phase6-journey-vehicle-ticking-originals-20261205","helper_parent":"ed600a3db3aa4094b83d755060bef2c96b2bcdf4","original_full_job_log":{"git_blob":"b2220f06cdd30bb0c5f2de8ead424d7d6d5af2f7","bytes":4844572,"sha256":"3d98170b4be70c0dd7e3783e85f1cf64c35700859263d0dd11b82ea765196144","scope":"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.","retrieval_receipt_blob":"9662fd576c2500cf44bedb23cb29b131064e4df8"}}
++        {"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","source_commit":"e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","source_tree":"ca4794a21569a009b603cb62645822dd3f20840b","event_head":"157af49f3f8073843c6bb5a89d70df3dc34ec2a5","base_commit":"86bfb6838065cc5703cf5fb989d1bc70b76e7c15","pull_request":206,"source_parents":["86bfb6838065cc5703cf5fb989d1bc70b76e7c15","157af49f3f8073843c6bb5a89d70df3dc34ec2a5"],"source_checkout_role":"pull_request_test_merge","source_event":"pull_request","source_branch":"integration/phase6-native-closeout-20261204","source_workflow":".github/workflows/powers.yml","run_id":47501304718,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"failure","job_id":145615714970,"job_name":"modern-smoke / rendered-journeys","job_conclusion":"failure","artifact_id":15927887128,"artifact_name":"huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","artifact_bytes":13365829,"artifact_sha256":"2bf374b41e61cce1356efd6d58558699ccf52864c9bdbc1b24bcbd294d004d3a","expected_seed":24,"expected_country_size":1024,"helper_branch":"diagnostic/phase6-combined157af-journey-originals-20261205","helper_parent":"157af49f3f8073843c6bb5a89d70df3dc34ec2a5","original_full_job_log":{"git_blob":"3d247c54022142eb176142462fa9a66d558c1e1a","bytes":5163158,"sha256":"c4c0640cf7272ff002f3a1027ba1f6991e02376106b197322a4fc47e9e82db8f","scope":"Already retrieved exactly once and preserved before analysis through 40 complete lossless chunk readbacks and exact whole reconstruction, including BOM. Direct whole saved-blob readback did not complete exactly. This inspector never requests that log or an alternate original endpoint.","retrieval_receipt_blob":"d07abc549f2fbf3799f28e4c1be915b677018279","lossless_chunk_manifest":"645e8cbe2575a6eeb0d0484dda7dd764d850736a","whole_reconstruction_proof":"9cf4f97dca1700ad2d6e0eae3ed79b209633495c"},"terminal_metadata_blob":"6d1173ab0caba7249193e48f30b440906505855c","artifact_metadata_blob":"e46e132496b83b7ffdd59e8367330caf013b9fec"}
+     steps:
+       - name: Validate the fixed terminal-evidence specification
+         shell: python {0}
+@@ -26,7 +26,7 @@
+           spec = json.loads(os.environ['TERMINAL_SPEC_JSON'])
+           assert spec.get('ready') is True, 'UNFILLED_TEMPLATE_NOT_RUNNABLE'
+           assert spec.get('repository') == 'anjo7778/Hunters-and-Gates'
+-          for key in ('source_commit', 'source_tree', 'event_head', 'source_parent'):
++          for key in ('source_commit', 'source_tree', 'event_head', 'base_commit'):
+               assert isinstance(spec.get(key), str) and re.fullmatch(r'[0-9a-f]{40}', spec[key])
+           for key in ('run_id', 'run_attempt', 'job_id', 'artifact_id', 'artifact_bytes'):
+               assert type(spec.get(key)) is int and spec[key] > 0
+@@ -45,7 +45,7 @@
+         env:
+           GH_TOKEN: ${{ github.token }}
+         run: |
+-          """Inspect one fixed failed ED600 Journey movement/vehicle report and watchdog; custody only, never native qualification."""
++          """Inspect one fixed failed current-PR Journey whole report and watchdog; custody only, never native qualification."""
+           import base64
+           import gzip
+           import hashlib
+@@ -89,7 +89,7 @@
+               "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java": "0467fbbc1320e8741163a9eba3f68f0bad69aa84",
+               "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java": "db62b4a2760f7733440885617efed90b10d65ea3",
+               "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad",
+-              ".github/workflows/phase6-journey-vehicle-ticking-observation.yml": "58f4434726ae98f714bb6f289074399b48f154d2"
++              ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+           }
+           
+           class InspectionError(ValueError):
+@@ -151,29 +151,34 @@
+           FIXED = {
+               "schema": 1,
+               "repository": "anjo7778/Hunters-and-Gates",
+-              "source_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+-              "source_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+-              "event_head": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+-              "source_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+-              "source_role": "push_head",
+-              "source_event": "push",
+-              "source_branch": "diagnostic/phase6-journey-vehicle-ticking-observation-20261205",
+-              "source_workflow": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+-              "run_id": 47490471534,
++              "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++              "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
++              "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
++              "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
++              "pull_request": 206,
++              "source_parents": [
++                  "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
++                  "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
++              ],
++              "source_checkout_role": "pull_request_test_merge",
++              "source_event": "pull_request",
++              "source_branch": "integration/phase6-native-closeout-20261204",
++              "source_workflow": ".github/workflows/powers.yml",
++              "run_id": 47501304718,
+               "run_attempt": 1,
+               "run_terminal_required": True,
+               "run_conclusion": "failure",
+-              "job_id": 145581813559,
+-              "job_name": "rendered-journeys",
++              "job_id": 145615714970,
++              "job_name": "modern-smoke / rendered-journeys",
+               "job_conclusion": "failure",
+-              "artifact_id": 15923260384,
+-              "artifact_name": "huntersgates-modern-journeys-ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+-              "artifact_bytes": 14840247,
+-              "artifact_sha256": "c0291037d66fa3a0b0bba00ed24207a20567baf5591a830a7c2f151114a8a411",
++              "artifact_id": 15927887128,
++              "artifact_name": "huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++              "artifact_bytes": 13365829,
++              "artifact_sha256": "2bf374b41e61cce1356efd6d58558699ccf52864c9bdbc1b24bcbd294d004d3a",
+               "expected_seed": 24,
+               "expected_country_size": 1024,
+-              "helper_branch": "diagnostic/phase6-journey-vehicle-ticking-originals-20261205",
+-              "helper_parent": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4"
++              "helper_branch": "diagnostic/phase6-combined157af-journey-originals-20261205",
++              "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+           }
+           
+           def validate_spec():
+@@ -360,15 +365,18 @@
+               validate_spec()
+               source_rows = source_proof()
+               original_commit = api("/git/commits/" + SPEC["source_commit"])
++              event_head = api("/git/commits/" + SPEC["event_head"])
+               helper = api("/git/commits/" + os.environ["GITHUB_SHA"])
+-              require(SPEC["source_role"] == "push_head" and SPEC["source_commit"] == SPEC["event_head"],
+-                      "Original source is not the fixed push head")
+               require(original_commit["sha"] == SPEC["source_commit"] and original_commit["tree"]["sha"] == SPEC["source_tree"],
+-                      "Original push-source API tree differs")
+-              require([p["sha"] for p in original_commit["parents"]] == [SPEC["source_parent"]],
+-                      "Original push-source sole parent differs")
++                      "Original API merge tree differs")
++              require(SPEC["source_checkout_role"] == "pull_request_test_merge"
++                      and SPEC["source_parents"] == [SPEC["base_commit"], SPEC["event_head"]]
++                      and [p["sha"] for p in original_commit["parents"]] == SPEC["source_parents"],
++                      "Original test-merge ordered parents differ")
++              require(event_head["sha"] == SPEC["event_head"] and event_head["tree"]["sha"] == SPEC["source_tree"],
++                      "Original head and tested merge trees differ")
+               require(helper["sha"] == os.environ["GITHUB_SHA"] and [p["sha"] for p in helper["parents"]] == [SPEC["helper_parent"]],
+-                      "Inspector is not an exact single-parent child of the original push source")
++                      "Inspector is not an exact single-parent child of the original event head")
+               run = api("/actions/runs/" + str(SPEC["run_id"]))
+               job = api("/actions/jobs/" + str(SPEC["job_id"]))
+               artifact = api("/actions/artifacts/" + str(SPEC["artifact_id"]))
+@@ -376,7 +384,10 @@
+                       and run["run_attempt"] == SPEC["run_attempt"] and run["head_branch"] == SPEC["source_branch"]
+                       and run["path"] == SPEC["source_workflow"] and SPEC["run_terminal_required"] is True
+                       and run["status"] == "completed" and run["conclusion"] == SPEC["run_conclusion"],
+-                      "Original terminal push run identity or conclusion differs")
++                      "Original terminal PR run identity or conclusion differs")
++              require(any(p.get("number") == SPEC["pull_request"] and p.get("head", {}).get("sha") == SPEC["event_head"]
++                          and p.get("base", {}).get("sha") == SPEC["base_commit"] for p in run.get("pull_requests", [])),
++                      "Original run pull-request source binding differs")
+               require(job["id"] == SPEC["job_id"] and job["run_id"] == SPEC["run_id"] and job["name"] == SPEC["job_name"]
+                       and job["status"] == "completed" and job["conclusion"] == SPEC["job_conclusion"]
+                       and job["head_sha"] == SPEC["event_head"] and job["run_attempt"] == SPEC["run_attempt"],
+@@ -388,7 +399,7 @@
+                       and artifact["workflow_run"]["head_branch"] == SPEC["source_branch"], "Original artifact metadata differs")
+               for name, value in (("original-run-api.json", run), ("original-job-api.json", job),
+                                   ("original-artifact-api.json", artifact), ("original-source-api.json", original_commit),
+-                                  ("inspection-commit-api.json", helper)):
++                                  ("original-head-api.json", event_head), ("inspection-commit-api.json", helper)):
+                   write_json(name, value)
+               zip_identity = download_original(OUT / "original.zip")  # Exactly one attempt; no retry loop.
+               destination = WORK / "original-members"
+@@ -449,10 +460,11 @@
+               summary = {"schema": 1, "kind": "original_failed_journey_movement_chunk_report_custody_only",
+                          "inspection_complete": True, "native_acceptance_granted": False,
+                          "source": SPEC["source_commit"], "source_tree": SPEC["source_tree"],
+-                         "event_head": SPEC["event_head"], "source_parent": SPEC["source_parent"], "source_role": SPEC["source_role"],
++                         "event_head": SPEC["event_head"], "base_commit": SPEC["base_commit"],
++                         "source_parents": SPEC["source_parents"], "source_checkout_role": SPEC["source_checkout_role"],
+                          "inspection_commit": os.environ["GITHUB_SHA"], "fixed_original_spec": SPEC,
+                          "original_run_snapshot": {"status": run["status"], "conclusion": run["conclusion"],
+-                                                   "terminal_required": True, "scope": "The fixed original push run and exact journey job are terminal failures."},
++                                                   "terminal_required": True, "scope": "The fixed original PR run and exact journey job are terminal failures; the job remains the native outcome."},
+                          "original_job_conclusion": job["conclusion"], "original_steps": job.get("steps", []),
+                          "original_zip": zip_identity, "original_zip_retained_in_inspection_artifact": "original.zip",
+                          "members": members, "all_member_crcs_checked": True,
+@@ -471,7 +483,9 @@
+                                    "The complete original report is transported as lossless gzip with original and compressed identities kept separate.",
+                                    "The existing journey_movement_chunk_observation value is exported whole as separately identified derived JSON; no field or event is truncated.",
+                                    "No PNG payload is requested. All original PNG members still receive complete ZIP CRC/hash custody and remain in the retained original ZIP.",
+-                                   "Original native step7 failure and strict step8 skipped remain separate in original_steps. Root's saved ED600 log records a total deadline while waiting for a real empty charter aircraft with open doors. This reader preserves the complete report, watchdog and whole movement/vehicle observations without transferring the prior286 taxi-timeout cause or inferring a new runtime cause.",
++                                   "Original native step7 failure and strict step8 skipped remain separate in original_steps. The current157af/e364 saved original records a total deadline while waiting for a real empty charter aircraft with open doors. This reader preserves the complete report and watchdog without transferring earlier isolated timing or causes.",
++                                   "The original checkout is the ordered PR test merge [base86bfb,head157af], whose tree equals the event head. This inspection helper must be a sole child of head157af.",
++                                   "The unchanged canonical job does not enable journeyMovementChunkObservation. Any missing section, disabled state or original omission remains explicit; no observer is executed or synthesized.",
+                                    "The complete raw report retains native_waits, runtime_cost, memory and movement observation values exactly as published; snapshot staleness and omissions remain authoritative.",
+                                    "The optional watchdog is the exact CityFixtureWatchdog MODERN output path. Its absence remains explicit; no diagnostic is synthesized.",
+                                    "Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.",
+--- a/spec.json
++++ b/spec.json
+@@ -2,34 +2,43 @@
+   "schema": 1,
+   "ready": false,
+   "repository": "anjo7778/Hunters-and-Gates",
+-  "source_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+-  "source_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+-  "event_head": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+-  "source_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+-  "source_role": "push_head",
+-  "source_event": "push",
+-  "source_branch": "diagnostic/phase6-journey-vehicle-ticking-observation-20261205",
+-  "source_workflow": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+-  "run_id": 47490471534,
++  "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++  "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
++  "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
++  "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
++  "pull_request": 206,
++  "source_parents": [
++    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
++    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
++  ],
++  "source_checkout_role": "pull_request_test_merge",
++  "source_event": "pull_request",
++  "source_branch": "integration/phase6-native-closeout-20261204",
++  "source_workflow": ".github/workflows/powers.yml",
++  "run_id": 47501304718,
+   "run_attempt": 1,
+   "run_terminal_required": true,
+   "run_conclusion": "failure",
+-  "job_id": 145581813559,
+-  "job_name": "rendered-journeys",
++  "job_id": 145615714970,
++  "job_name": "modern-smoke / rendered-journeys",
+   "job_conclusion": "failure",
+-  "artifact_id": 15923260384,
+-  "artifact_name": "huntersgates-modern-journeys-ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+-  "artifact_bytes": 14840247,
+-  "artifact_sha256": "c0291037d66fa3a0b0bba00ed24207a20567baf5591a830a7c2f151114a8a411",
++  "artifact_id": 15927887128,
++  "artifact_name": "huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++  "artifact_bytes": 13365829,
++  "artifact_sha256": "2bf374b41e61cce1356efd6d58558699ccf52864c9bdbc1b24bcbd294d004d3a",
+   "expected_seed": 24,
+   "expected_country_size": 1024,
+-  "helper_branch": "diagnostic/phase6-journey-vehicle-ticking-originals-20261205",
+-  "helper_parent": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
++  "helper_branch": "diagnostic/phase6-combined157af-journey-originals-20261205",
++  "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+   "original_full_job_log": {
+-    "git_blob": "b2220f06cdd30bb0c5f2de8ead424d7d6d5af2f7",
+-    "bytes": 4844572,
+-    "sha256": "3d98170b4be70c0dd7e3783e85f1cf64c35700859263d0dd11b82ea765196144",
+-    "scope": "Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.",
+-    "retrieval_receipt_blob": "9662fd576c2500cf44bedb23cb29b131064e4df8"
+-  }
++    "git_blob": "3d247c54022142eb176142462fa9a66d558c1e1a",
++    "bytes": 5163158,
++    "sha256": "c4c0640cf7272ff002f3a1027ba1f6991e02376106b197322a4fc47e9e82db8f",
++    "scope": "Already retrieved exactly once and preserved before analysis through 40 complete lossless chunk readbacks and exact whole reconstruction, including BOM. Direct whole saved-blob readback did not complete exactly. This inspector never requests that log or an alternate original endpoint.",
++    "retrieval_receipt_blob": "d07abc549f2fbf3799f28e4c1be915b677018279",
++    "lossless_chunk_manifest": "645e8cbe2575a6eeb0d0484dda7dd764d850736a",
++    "whole_reconstruction_proof": "9cf4f97dca1700ad2d6e0eae3ed79b209633495c"
++  },
++  "terminal_metadata_blob": "6d1173ab0caba7249193e48f30b440906505855c",
++  "artifact_metadata_blob": "e46e132496b83b7ffdd59e8367330caf013b9fec"
+ }
+--- a/decoder.js
++++ b/decoder.js
+@@ -1,4 +1,4 @@
+-/* Pure V8 fixed Journey ED600 whole-report, retained-watchdog and opaque whole movement/vehicle-section transport decoder. No I/O or native execution.
++/* Pure V8 fixed current-PR Journey whole-report, retained-watchdog and opaque optional movement/vehicle-section transport decoder. No I/O or native execution.
+  * Dependency: exact reviewed utility blob 7852e040beff662ebf95dbcabb83d4003375c934.
+  * Verify that source with Git helper28038, eval it, then pass the returned U here.
+  * Only U strict byte/base64/UTF-8/JSON/hash methods are used; its old rail parser is NOT called.
+@@ -8,8 +8,8 @@
+ (function createJourneyMovementReportDecoder(U, decodeGzipBounded) {
+ "use strict";
+ const LIMITS=Object.freeze({logBytes:16*1024*1024,logLines:150000,headerChars:16384,payloadTotal:4*1024*1024,summaryBytes:1024*1024,reportBytes:16*1024*1024,pngBytes:2*1024*1024,memberBytes:16*1024*1024,members:512,zipBytes:128*1024*1024,expandedBytes:512*1024*1024});
+-const FIXED_SPEC={"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","source_commit":"ed600a3db3aa4094b83d755060bef2c96b2bcdf4","source_tree":"c81d0623d471cf68404e5cababeb5fb76612e10e","event_head":"ed600a3db3aa4094b83d755060bef2c96b2bcdf4","source_parent":"286959d27d47b25adcb912190cd5af2ab163de9c","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-journey-vehicle-ticking-observation-20261205","source_workflow":".github/workflows/phase6-journey-vehicle-ticking-observation.yml","run_id":47490471534,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"failure","job_id":145581813559,"job_name":"rendered-journeys","job_conclusion":"failure","artifact_id":15923260384,"artifact_name":"huntersgates-modern-journeys-ed600a3db3aa4094b83d755060bef2c96b2bcdf4","artifact_bytes":14840247,"artifact_sha256":"c0291037d66fa3a0b0bba00ed24207a20567baf5591a830a7c2f151114a8a411","expected_seed":24,"expected_country_size":1024,"helper_branch":"diagnostic/phase6-journey-vehicle-ticking-originals-20261205","helper_parent":"ed600a3db3aa4094b83d755060bef2c96b2bcdf4","original_full_job_log":{"git_blob":"b2220f06cdd30bb0c5f2de8ead424d7d6d5af2f7","bytes":4844572,"sha256":"3d98170b4be70c0dd7e3783e85f1cf64c35700859263d0dd11b82ea765196144","scope":"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.","retrieval_receipt_blob":"9662fd576c2500cf44bedb23cb29b131064e4df8"}};
+-const CANONICAL={"addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java":{"bytes":33933,"sha256":"f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef","git_blob":"78508af7bbdd063e65d55f117c8c87765bef8a77"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java":{"bytes":1397,"sha256":"20bd24953e0ac3745025b9b22c79ba4e43434debb2f9ad93c710c95fb5cd565c","git_blob":"8921f0c7e015d27d747836f179f98815dfe116da"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java":{"bytes":1336,"sha256":"0bdd8d52621845fe80384fdc5ef711038c2f7c42d16540d7f598d0fd0d5f53ca","git_blob":"9c718fc6d39fbd24c9424425a83d78b4e0d5ba69"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java":{"bytes":1504,"sha256":"fe40921ceb01395500749ba884a6ccde44f7d1473b62e29168be1d7e9feef399","git_blob":"65f30a16bcf6f5fcc80e9c9680e3777954dee294"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java":{"bytes":6532,"sha256":"294c84dba2ecc8320fcc1bb803f70dc6274b8e349eb0415abab8fadc4ef0bea6","git_blob":"7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java":{"bytes":1379,"sha256":"889740246c4a439229769434dfbb5b235c492f27f959ad4396c5cafd05bbadae","git_blob":"d5b1f091577e4aabc40fbaf5f23a3ca89350d659"},"addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json":{"bytes":522,"sha256":"5d82e13af9c62434734c78783720e21e05af722e46c0a8e5a2839cf2efd335b8","git_blob":"8c8f220af1f898e49f019323e84520fa8dc1c65e"},"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java":{"bytes":57019,"sha256":"676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580","git_blob":"32691ce2c487a3d8863e2427fa7ea91bdb2c398a"},"addon/src/clientTest/resources/META-INF/neoforge.mods.toml":{"bytes":976,"sha256":"8d9a6a2f5253dfdde32862953b494b1c95ff8732e2a70cd4b3039b40c7d218b4","git_blob":"f314147760e6c2dace66646de329a5962b8b41d1"},".github/workflows/modern-world.yml":{"bytes":14277,"sha256":"461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f","git_blob":"84b0c23d80a6663a253d389ebda7ca4f2ba0026d"},"tools/verify_modern_journeys.py":{"bytes":42972,"sha256":"59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840","git_blob":"1f477cf9b994b527462edb7785f4c31883420d8d"},"tools/verify_modern_smoke.py":{"bytes":15951,"sha256":"5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04","git_blob":"ae496a0200738c546a8c8483b4f865632c81ba1b"},"tools/verify_client_smoke.py":{"bytes":154563,"sha256":"7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3","git_blob":"bed659d55236c1bc7afaf86a434a92ac7ca7a156"},"addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java":{"bytes":18713,"sha256":"07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917","git_blob":"9f45488951617244f11d0ed01b9bdb815af89581"},"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java":{"bytes":57359,"sha256":"58d00508c534c35c696bac965376e526b5770cbfc8f165f36ae80f58708cc566","git_blob":"9522db4133bb700a66edba92a4c1aa8e70c7b3f4"},"addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java":{"bytes":70719,"sha256":"fafd4d13fe8647de2ff883b789376f67e52cb91fe0c0f0e4c0065d1d3c89ec41","git_blob":"33be2c873a69e71acb3f0742ea6096b9e16545f8"},"addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java":{"bytes":24402,"sha256":"5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c","git_blob":"949faf4d027e983e7953ed5072405f9d0c8f87d4"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java":{"bytes":6094,"sha256":"1628e1ee19a3066658d6db95cb121512b9a7c2c117b4723af3294992cbdf1d44","git_blob":"0467fbbc1320e8741163a9eba3f68f0bad69aa84"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java":{"bytes":1725,"sha256":"c7cca8ab441ccfa775deb08d95e087a7e345ed7cbe3ee19ae8c4c997dd91237a","git_blob":"db62b4a2760f7733440885617efed90b10d65ea3"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java":{"bytes":1577,"sha256":"6626fff402292d144254d1d65ccf53b41180bf784a021d3e06096c2fd99e72f2","git_blob":"7ab644243ccd4fd865a0d1a2942b9e4553cb34ad"},".github/workflows/phase6-journey-vehicle-ticking-observation.yml":{"bytes":2330,"sha256":"df4380d63524990311637c04cf8440fddd900bb199d17137add3f3dd1a70c193","git_blob":"58f4434726ae98f714bb6f289074399b48f154d2"}};
++const FIXED_SPEC={"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","source_commit":"e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","source_tree":"ca4794a21569a009b603cb62645822dd3f20840b","event_head":"157af49f3f8073843c6bb5a89d70df3dc34ec2a5","base_commit":"86bfb6838065cc5703cf5fb989d1bc70b76e7c15","pull_request":206,"source_parents":["86bfb6838065cc5703cf5fb989d1bc70b76e7c15","157af49f3f8073843c6bb5a89d70df3dc34ec2a5"],"source_checkout_role":"pull_request_test_merge","source_event":"pull_request","source_branch":"integration/phase6-native-closeout-20261204","source_workflow":".github/workflows/powers.yml","run_id":47501304718,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"failure","job_id":145615714970,"job_name":"modern-smoke / rendered-journeys","job_conclusion":"failure","artifact_id":15927887128,"artifact_name":"huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","artifact_bytes":13365829,"artifact_sha256":"2bf374b41e61cce1356efd6d58558699ccf52864c9bdbc1b24bcbd294d004d3a","expected_seed":24,"expected_country_size":1024,"helper_branch":"diagnostic/phase6-combined157af-journey-originals-20261205","helper_parent":"157af49f3f8073843c6bb5a89d70df3dc34ec2a5","original_full_job_log":{"git_blob":"3d247c54022142eb176142462fa9a66d558c1e1a","bytes":5163158,"sha256":"c4c0640cf7272ff002f3a1027ba1f6991e02376106b197322a4fc47e9e82db8f","scope":"Already retrieved exactly once and preserved before analysis through 40 complete lossless chunk readbacks and exact whole reconstruction, including BOM. Direct whole saved-blob readback did not complete exactly. This inspector never requests that log or an alternate original endpoint.","retrieval_receipt_blob":"d07abc549f2fbf3799f28e4c1be915b677018279","lossless_chunk_manifest":"645e8cbe2575a6eeb0d0484dda7dd764d850736a","whole_reconstruction_proof":"9cf4f97dca1700ad2d6e0eae3ed79b209633495c"},"terminal_metadata_blob":"6d1173ab0caba7249193e48f30b440906505855c","artifact_metadata_blob":"e46e132496b83b7ffdd59e8367330caf013b9fec"};
++const CANONICAL={"addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java":{"bytes":33933,"sha256":"f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef","git_blob":"78508af7bbdd063e65d55f117c8c87765bef8a77"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java":{"bytes":1397,"sha256":"20bd24953e0ac3745025b9b22c79ba4e43434debb2f9ad93c710c95fb5cd565c","git_blob":"8921f0c7e015d27d747836f179f98815dfe116da"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java":{"bytes":1336,"sha256":"0bdd8d52621845fe80384fdc5ef711038c2f7c42d16540d7f598d0fd0d5f53ca","git_blob":"9c718fc6d39fbd24c9424425a83d78b4e0d5ba69"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java":{"bytes":1504,"sha256":"fe40921ceb01395500749ba884a6ccde44f7d1473b62e29168be1d7e9feef399","git_blob":"65f30a16bcf6f5fcc80e9c9680e3777954dee294"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java":{"bytes":6532,"sha256":"294c84dba2ecc8320fcc1bb803f70dc6274b8e349eb0415abab8fadc4ef0bea6","git_blob":"7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java":{"bytes":1379,"sha256":"889740246c4a439229769434dfbb5b235c492f27f959ad4396c5cafd05bbadae","git_blob":"d5b1f091577e4aabc40fbaf5f23a3ca89350d659"},"addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json":{"bytes":522,"sha256":"5d82e13af9c62434734c78783720e21e05af722e46c0a8e5a2839cf2efd335b8","git_blob":"8c8f220af1f898e49f019323e84520fa8dc1c65e"},"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java":{"bytes":57019,"sha256":"676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580","git_blob":"32691ce2c487a3d8863e2427fa7ea91bdb2c398a"},"addon/src/clientTest/resources/META-INF/neoforge.mods.toml":{"bytes":976,"sha256":"8d9a6a2f5253dfdde32862953b494b1c95ff8732e2a70cd4b3039b40c7d218b4","git_blob":"f314147760e6c2dace66646de329a5962b8b41d1"},".github/workflows/modern-world.yml":{"bytes":14277,"sha256":"461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f","git_blob":"84b0c23d80a6663a253d389ebda7ca4f2ba0026d"},"tools/verify_modern_journeys.py":{"bytes":42972,"sha256":"59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840","git_blob":"1f477cf9b994b527462edb7785f4c31883420d8d"},"tools/verify_modern_smoke.py":{"bytes":15951,"sha256":"5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04","git_blob":"ae496a0200738c546a8c8483b4f865632c81ba1b"},"tools/verify_client_smoke.py":{"bytes":154563,"sha256":"7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3","git_blob":"bed659d55236c1bc7afaf86a434a92ac7ca7a156"},"addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java":{"bytes":18713,"sha256":"07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917","git_blob":"9f45488951617244f11d0ed01b9bdb815af89581"},"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java":{"bytes":57359,"sha256":"58d00508c534c35c696bac965376e526b5770cbfc8f165f36ae80f58708cc566","git_blob":"9522db4133bb700a66edba92a4c1aa8e70c7b3f4"},"addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java":{"bytes":70719,"sha256":"fafd4d13fe8647de2ff883b789376f67e52cb91fe0c0f0e4c0065d1d3c89ec41","git_blob":"33be2c873a69e71acb3f0742ea6096b9e16545f8"},"addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java":{"bytes":24402,"sha256":"5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c","git_blob":"949faf4d027e983e7953ed5072405f9d0c8f87d4"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java":{"bytes":6094,"sha256":"1628e1ee19a3066658d6db95cb121512b9a7c2c117b4723af3294992cbdf1d44","git_blob":"0467fbbc1320e8741163a9eba3f68f0bad69aa84"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java":{"bytes":1725,"sha256":"c7cca8ab441ccfa775deb08d95e087a7e345ed7cbe3ee19ae8c4c997dd91237a","git_blob":"db62b4a2760f7733440885617efed90b10d65ea3"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java":{"bytes":1577,"sha256":"6626fff402292d144254d1d65ccf53b41180bf784a021d3e06096c2fd99e72f2","git_blob":"7ab644243ccd4fd865a0d1a2942b9e4553cb34ad"},".github/workflows/powers.yml":{"bytes":12714,"sha256":"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb","git_blob":"f66285dab3a0d8aa2d68dff32a2492df31d11fdb"}};
+ const SELECTED=[["result.json","original-result.json.gz",16777216,"original_report",null],["diagnostic-watchdog-modern-smoke.txt","original-watchdog-modern-smoke.txt",1048576,"original_watchdog",null]];
+ const ORDER=["inspection.json",...SELECTED.map(x=>x[1]),"derived-movement-sections.json.gz"];
+ const SHA1=/^[0-9a-f]{40}$/,SHA256=/^[0-9a-f]{64}$/;
+@@ -101,9 +101,9 @@
+ }
+ function validateReceipt(r,s,e,frames,omissions,scope,observed){
+  need(obj(r)&&r.schema===1&&r.kind==="original_failed_journey_movement_chunk_report_custody_only"&&r.inspection_complete===true&&r.native_acceptance_granted===false,"RECEIPT_KIND");
+- need(r.source===s.source_commit&&r.source_tree===s.source_tree&&r.event_head===s.event_head&&r.source_parent===s.source_parent&&r.source_role==="push_head"&&s.source_commit===s.event_head&&r.inspection_commit===e.inspectionCommit&&same(r.fixed_original_spec,s),"RECEIPT_SOURCE");
++ need(r.source===s.source_commit&&r.source_tree===s.source_tree&&r.event_head===s.event_head&&r.base_commit===s.base_commit&&same(r.source_parents,s.source_parents)&&same(r.source_parents,[s.base_commit,s.event_head])&&r.source_checkout_role==="pull_request_test_merge"&&r.source_checkout_role===s.source_checkout_role&&r.inspection_commit===e.inspectionCommit&&same(r.fixed_original_spec,s),"RECEIPT_SOURCE");
+  need(r.original_job_conclusion==="failure"&&r.strict_replay?.status==="not_requested"&&r.strict_replay.executed===false,"ORIGINAL_FAILURE_NO_REPLAY");
+- need(obj(r.original_run_snapshot)&&r.original_run_snapshot.terminal_required===true&&r.original_run_snapshot.status==="completed"&&r.original_run_snapshot.conclusion===s.run_conclusion,"TERMINAL_PUSH_RUN_SCOPE");
++ need(obj(r.original_run_snapshot)&&r.original_run_snapshot.terminal_required===true&&r.original_run_snapshot.status==="completed"&&r.original_run_snapshot.conclusion===s.run_conclusion,"TERMINAL_PR_RUN_SCOPE");
+  for(const k of ["all_member_crcs_checked","all_original_member_hashes_unchanged_after_inspection","original_zip_hash_unchanged_after_inspection","source_checkout_clean_before_and_after"])need(r[k]===true,"CUSTODY_"+k);
+  checkId(r.original_zip,LIMITS.zipBytes,"ZIP_ID");need(r.original_zip.bytes===s.artifact_bytes&&r.original_zip.sha256===s.artifact_sha256&&r.original_zip_retained_in_inspection_artifact==="original.zip","FIXED_ZIP");
+  need(r.portable_aggregate_payload_limit===LIMITS.payloadTotal,"PAYLOAD_LIMIT");

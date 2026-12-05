@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "current_journey_report_analysis_document_map_check",
+  "payloads_before_this_proof": 21,
+  "all_unique_paths": true,
+  "all_docs_evidence": true,
+  "all_listed_bodies_rehashed": true,
+  "mapped_bytes_before_this_proof": 1330981,
+  "analysis": {
+    "size_bytes": 13938,
+    "sha256": "cfd796a2be99c9393ae1a2434f0a2ac38be838fb0fab2f32a7a408bce3519d84",
+    "git_blob": "8d8bc090f62920774bbc950b7f4dabcb17da2888"
+  },
+  "proof": {
+    "size_bytes": 2313,
+    "sha256": "90d266b2b69455d7ab8127474c37a46c06acc157caaa94f0e017350a55969269",
+    "git_blob": "b971b208cea0d900dfa5953d366af45156751547"
+  },
+  "limits": "Document composition check only; no tree/ref/source changes. Authoritative report/watchdog/job-log inputs remain separately preserved, not duplicated or substituted by selected literals."
+}

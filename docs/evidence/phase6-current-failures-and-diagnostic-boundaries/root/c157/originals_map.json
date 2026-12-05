@@ -1,0 +1,517 @@
+{
+  "schema": 1,
+  "kind": "core157af_complete_selected_originals_saved_map",
+  "original_artifact": 15925202216,
+  "source_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "source_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "inspection": "9893ed06219efaa59eeb860bca31a454f7a34fd7",
+  "decoder_binding": "d98f297771e61b007d27f6fb590168537d41bb32",
+  "reader_log": {
+    "size_bytes": 1116589,
+    "sha256": "45d9af61ea438123acc4d4b00f5865580728678f94e950ec94939361e82294b6",
+    "git_blob": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+  },
+  "files": [
+    {
+      "output": "original-core-without-society.xml.gz",
+      "key": "c157.original.without-society.xml",
+      "size_bytes": 71973,
+      "sha256": "52b8162751e07fd4b8355f8123706488019d2e22a61e795e2c94b6c9aef6cfe0",
+      "git_blob": "28026bb50867d089ee3fa2a647b31bfe1afc44bc",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 15021,
+        "git_blob": "b3d9a4df4c04cb0e0fce981de569dda83e39bc5a",
+        "sha256": "8ef68594cad8c3a5cb5771e8d877f56fc66144b59ba51a093d4f44126333d0cd"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    },
+    {
+      "output": "original-core-result.json.gz",
+      "key": "c157.original.result.json",
+      "size_bytes": 16364,
+      "sha256": "024f7d8f44ae4a4baa20fcb3a73f6a3a7810ba92c8d3828de2d4969cc563fa7d",
+      "git_blob": "d15dbdfa2497022fec830eddf7b33a24612610f3",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 4578,
+        "git_blob": "ab74279015cd1c2cf9ddff93cea072cedc191152",
+        "sha256": "bf9c86b69609a091384a1e230c0470e73d9f9239abfd00702464276c6d00c6fd"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    },
+    {
+      "output": "original-core-god-source-manifest.json.gz",
+      "key": "c157.original.god-source-manifest.json",
+      "size_bytes": 1050872,
+      "sha256": "4d0abfc1f0717509a7927f5e83948cc930c474c26ab75116712611ceccbe4b9e",
+      "git_blob": "bd710a512daf079ca8009db6bd0c2170fa10332f",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 285022,
+        "git_blob": "82adf77e64b9ffaf8287051573bb631dc5834063",
+        "sha256": "db9d56c1580404119ca014915b4263ceec5d28dbeefc066bfdff7b77885db432"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    },
+    {
+      "output": "original-core-npc-source-manifest.json.gz",
+      "key": "c157.original.npc-source-manifest.json",
+      "size_bytes": 1050975,
+      "sha256": "30b328d3d4dce985ceaf49ca3c3d348325f42afeaa42c0aede703042d212ece2",
+      "git_blob": "51644c1f4671fdb9c81cf5e866a0ce1cde1b0cd6",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 285076,
+        "git_blob": "66062b2c6a252f7d99b3942f26e9873518a7c26c",
+        "sha256": "21c96152f9fa2be0fe2f1173c000580795698cc0676248eb31b2fe16e353a20c"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    },
+    {
+      "output": "original-core-full-native.xml.gz",
+      "key": "c157.original.full-native.xml",
+      "size_bytes": 120419,
+      "sha256": "dfc3b67e6fb84c3b7b69948a7d1c033d1a3a41caa1fce09db39fe456c629a3c5",
+      "git_blob": "958483c2fc62fae1ac94b5071e776bb60e107769",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 24127,
+        "git_blob": "2ac7a8c3061266f72515962b59d7da9beff91c45",
+        "sha256": "df0c486be65d3290b684e6896d13871918a5531ec662b6d1dee2f700752d4881"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    },
+    {
+      "output": "original-core-god-native.xml.gz",
+      "key": "c157.original.god-native.xml",
+      "size_bytes": 254,
+      "sha256": "0fc9643c2e70bf0008905313ebdd4709678fc1bbc73698f6238dcaf63e469aec",
+      "git_blob": "1bcd00e35b936f3528599397cc9e2c47e8a3f6a9",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 194,
+        "git_blob": "63cd357deb5ebe1a2602a8648b3a06506703fd0e",
+        "sha256": "a97aefbb1e54d2ccdca25dc550dac0eba09f282d8df6c5015de02945ded91a3c"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    },
+    {
+      "output": "original-core-npc-native.xml.gz",
+      "key": "c157.original.npc-native.xml",
+      "size_bytes": 262,
+      "sha256": "6b3fa6144a779d87b6371ad449007d8775bb4a1961c5d71fd9a6df0fa8d89d44",
+      "git_blob": "c7209361c47c1c5e2ff67aa4d91000f252637a0f",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 201,
+        "git_blob": "596be3aa82c4e3aa525dcbedc46c87c46e93e2d4",
+        "sha256": "318e6217a32af1cf61d25d68699a9b1720670a14ffd1a935e449c18345265e71"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    },
+    {
+      "output": "original-core-family-without-society.json.gz",
+      "key": "c157.original.family-without-society.json",
+      "size_bytes": 10854,
+      "sha256": "3d0d7096420428a5e926e22bfb7bd9e54bb4447d07eb86e0e4e6373e315483b8",
+      "git_blob": "ca4718783fc19cb52fa4a34954c52bc300a87b07",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 2329,
+        "git_blob": "b3e186c2b000861573b057b4400e0baf63387404",
+        "sha256": "469d4edf46da08d83e2f102be912c2073f4b53a957a1d309b44a1b3c7c1bf814"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    },
+    {
+      "output": "original-core-npc-diagnostics.json.gz",
+      "key": "c157.original.npc-diagnostics.json",
+      "size_bytes": 1699,
+      "sha256": "5045d7cdf3c3730800bf3e9ed388e8db2468e0644bf1fc8e1f4fa1183a0421dc",
+      "git_blob": "e69af44658e69742846ca363779828e0c5ada8ba",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 780,
+        "git_blob": "a2e09e5816a41f29c3112f9e1d669296fba1fa5d",
+        "sha256": "6a84fc5d647225963d59a1db7e210fd6e7f35626dd7eecda31d87f0ea24b0b49"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    },
+    {
+      "output": "original-core-npc-latest.scrubbed.log.gz",
+      "key": "c157.original.npc-latest.scrubbed.log",
+      "size_bytes": 121401,
+      "sha256": "ae2e7c860a7ec9ac54cb18cb435fdbccdc913c3906e9ee0d53d9d66c5e89791f",
+      "git_blob": "e741afe086e30ea555578b09d551fa004dc979c9",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 15188,
+        "git_blob": "45d4423721d6d669ec58c8dbf25c06f84b58094a",
+        "sha256": "8e0265ff0eb0dc5dda1162905660cdfbb0d9042b7bb0b13da7970040f28f1dae"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    },
+    {
+      "output": "original-core-god-evidence.json.gz",
+      "key": "c157.original.god-evidence.json",
+      "size_bytes": 2845,
+      "sha256": "4d098859f34e2c67cf49f53c44a80f6031114aad6a1982b805e01fc18bf0dba7",
+      "git_blob": "6e74b37685bfeaf1dd090ace2734f3ec9a845bb8",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 1285,
+        "git_blob": "25f4dbfdcbe65beca5997d8638642619547db1f7",
+        "sha256": "c7bcbc32c8b36065531ec5c3368f5aac44e09b31a579c75c72a8e0195f7f4a1a"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    },
+    {
+      "output": "original-core-npc-evidence.json.gz",
+      "key": "c157.original.npc-evidence.json",
+      "size_bytes": 5759,
+      "sha256": "42c84ff2d9ad9057853cc66429897ba1ba365c90ef96e4001ec8cd868e4949bb",
+      "git_blob": "c679030950dae6dfca885f4f3fa2f1eb7a792e8b",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 2174,
+        "git_blob": "7c7fe8b7cc0d75489fe30413656e3221603d8cb2",
+        "sha256": "928d45e56d108fe70c68c9766f8c03789c66ebdbda081663863718584994ff02"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    },
+    {
+      "output": "original-core-family-full.json.gz",
+      "key": "c157.original.family-full.json",
+      "size_bytes": 20048,
+      "sha256": "1f9d6afbfb66ac122b79476890458b8f12c00cd462874ef9b74c462914c0b1c7",
+      "git_blob": "c135fc53ba32172a0f8ea66198b5779a55967d83",
+      "full_saved_readback_exact": true,
+      "compressed_payload": {
+        "bytes": 2584,
+        "git_blob": "5221a058536afac727e7552d5bdf1b92cabdc359",
+        "sha256": "542b8f6dfbb072d3af6dd1727fa121e5b735ee062d6f608e1707b46a8649d55e"
+      },
+      "compressed_bytes_carried_by_complete_saved_reader_log": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+    }
+  ],
+  "complete_original_count": 13,
+  "portable_frames": 14,
+  "portable_omissions": 0,
+  "all_transported_original_gzip_bytes_verified": true,
+  "all_declared_exports_accounted_for": true,
+  "limits_and_member_presence": [
+    {
+      "name": "gametest-without-society/gametest-results.xml",
+      "output": "original-core-without-society.xml.gz",
+      "role": "original_collected_society_absence_native_report",
+      "content_kind": "utf8_xml",
+      "limit": 8388608,
+      "original": {
+        "bytes": 71973,
+        "sha256": "52b8162751e07fd4b8355f8123706488019d2e22a61e795e2c94b6c9aef6cfe0",
+        "git_blob": "28026bb50867d089ee3fa2a647b31bfe1afc44bc"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 15021,
+        "sha256": "8ef68594cad8c3a5cb5771e8d877f56fc66144b59ba51a093d4f44126333d0cd",
+        "git_blob": "b3d9a4df4c04cb0e0fce981de569dda83e39bc5a"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "result.json",
+      "output": "original-core-result.json.gz",
+      "role": "original_collector_result_and_source_commit",
+      "content_kind": "utf8_json",
+      "limit": 8388608,
+      "original": {
+        "bytes": 16364,
+        "sha256": "024f7d8f44ae4a4baa20fcb3a73f6a3a7810ba92c8d3828de2d4969cc563fa7d",
+        "git_blob": "d15dbdfa2497022fec830eddf7b33a24612610f3"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 4578,
+        "sha256": "bf9c86b69609a091384a1e230c0470e73d9f9239abfd00702464276c6d00c6fd",
+        "git_blob": "ab74279015cd1c2cf9ddff93cea072cedc191152"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "gametest-without-society/logs/latest.log",
+      "output": "original-core-without-society-latest.log.gz",
+      "role": "original_collected_scrubbed_absence_file_log",
+      "content_kind": "utf8_text",
+      "limit": 8388608,
+      "original": {
+        "bytes": 9740984,
+        "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+        "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+      },
+      "retained_in_original_zip": true,
+      "status": "portable_omitted",
+      "reason": "individual_export_bound"
+    },
+    {
+      "name": "god-acquisition/source-manifest.json",
+      "output": "original-core-god-source-manifest.json.gz",
+      "role": "original_god_acquisition_source_manifest",
+      "content_kind": "utf8_json",
+      "limit": 8388608,
+      "original": {
+        "bytes": 1050872,
+        "sha256": "4d0abfc1f0717509a7927f5e83948cc930c474c26ab75116712611ceccbe4b9e",
+        "git_blob": "bd710a512daf079ca8009db6bd0c2170fa10332f"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 285022,
+        "sha256": "db9d56c1580404119ca014915b4263ceec5d28dbeefc066bfdff7b77885db432",
+        "git_blob": "82adf77e64b9ffaf8287051573bb631dc5834063"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "npc-aegis-acquisition/source-manifest.json",
+      "output": "original-core-npc-source-manifest.json.gz",
+      "role": "original_npc_acquisition_source_manifest",
+      "content_kind": "utf8_json",
+      "limit": 8388608,
+      "original": {
+        "bytes": 1050975,
+        "sha256": "30b328d3d4dce985ceaf49ca3c3d348325f42afeaa42c0aede703042d212ece2",
+        "git_blob": "51644c1f4671fdb9c81cf5e866a0ce1cde1b0cd6"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 285076,
+        "sha256": "21c96152f9fa2be0fe2f1173c000580795698cc0676248eb31b2fe16e353a20c",
+        "git_blob": "66062b2c6a252f7d99b3942f26e9873518a7c26c"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "gametest-world/gametest-results.xml",
+      "output": "original-core-full-native.xml.gz",
+      "role": "original_collected_full_profile_native_report",
+      "content_kind": "utf8_xml",
+      "limit": 8388608,
+      "original": {
+        "bytes": 120419,
+        "sha256": "dfc3b67e6fb84c3b7b69948a7d1c033d1a3a41caa1fce09db39fe456c629a3c5",
+        "git_blob": "958483c2fc62fae1ac94b5071e776bb60e107769"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 24127,
+        "sha256": "df0c486be65d3290b684e6896d13871918a5531ec662b6d1dee2f700752d4881",
+        "git_blob": "2ac7a8c3061266f72515962b59d7da9beff91c45"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "god-acquisition/native.xml",
+      "output": "original-core-god-native.xml.gz",
+      "role": "original_god_acquisition_native_report",
+      "content_kind": "utf8_xml",
+      "limit": 8388608,
+      "original": {
+        "bytes": 254,
+        "sha256": "0fc9643c2e70bf0008905313ebdd4709678fc1bbc73698f6238dcaf63e469aec",
+        "git_blob": "1bcd00e35b936f3528599397cc9e2c47e8a3f6a9"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 194,
+        "sha256": "a97aefbb1e54d2ccdca25dc550dac0eba09f282d8df6c5015de02945ded91a3c",
+        "git_blob": "63cd357deb5ebe1a2602a8648b3a06506703fd0e"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "npc-aegis-acquisition/native.xml",
+      "output": "original-core-npc-native.xml.gz",
+      "role": "original_npc_acquisition_native_report",
+      "content_kind": "utf8_xml",
+      "limit": 8388608,
+      "original": {
+        "bytes": 262,
+        "sha256": "6b3fa6144a779d87b6371ad449007d8775bb4a1961c5d71fd9a6df0fa8d89d44",
+        "git_blob": "c7209361c47c1c5e2ff67aa4d91000f252637a0f"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 201,
+        "sha256": "318e6217a32af1cf61d25d68699a9b1720670a14ffd1a935e449c18345265e71",
+        "git_blob": "596be3aa82c4e3aa525dcbedc46c87c46e93e2d4"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "family-evidence-without-society.json",
+      "output": "original-core-family-without-society.json.gz",
+      "role": "original_collector_absence_family_evidence",
+      "content_kind": "utf8_json",
+      "limit": 8388608,
+      "original": {
+        "bytes": 10854,
+        "sha256": "3d0d7096420428a5e926e22bfb7bd9e54bb4447d07eb86e0e4e6373e315483b8",
+        "git_blob": "ca4718783fc19cb52fa4a34954c52bc300a87b07"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 2329,
+        "sha256": "469d4edf46da08d83e2f102be912c2073f4b53a957a1d309b44a1b3c7c1bf814",
+        "git_blob": "b3e186c2b000861573b057b4400e0baf63387404"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "npc-aegis-acquisition/diagnostics.json",
+      "output": "original-core-npc-diagnostics.json.gz",
+      "role": "original_npc_receipt_and_scrubbed_log_retention_record",
+      "content_kind": "utf8_json",
+      "limit": 1048576,
+      "original": {
+        "bytes": 1699,
+        "sha256": "5045d7cdf3c3730800bf3e9ed388e8db2468e0644bf1fc8e1f4fa1183a0421dc",
+        "git_blob": "e69af44658e69742846ca363779828e0c5ada8ba"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 780,
+        "sha256": "6a84fc5d647225963d59a1db7e210fd6e7f35626dd7eecda31d87f0ea24b0b49",
+        "git_blob": "a2e09e5816a41f29c3112f9e1d669296fba1fa5d"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "npc-aegis-acquisition/latest.scrubbed.log",
+      "output": "original-core-npc-latest.scrubbed.log.gz",
+      "role": "original_bounded_scrubbed_npc_file_log",
+      "content_kind": "utf8_text",
+      "limit": 2097152,
+      "original": {
+        "bytes": 121401,
+        "sha256": "ae2e7c860a7ec9ac54cb18cb435fdbccdc913c3906e9ee0d53d9d66c5e89791f",
+        "git_blob": "e741afe086e30ea555578b09d551fa004dc979c9"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 15188,
+        "sha256": "8e0265ff0eb0dc5dda1162905660cdfbb0d9042b7bb0b13da7970040f28f1dae",
+        "git_blob": "45d4423721d6d669ec58c8dbf25c06f84b58094a"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "god-acquisition/evidence.json",
+      "output": "original-core-god-evidence.json.gz",
+      "role": "original_god_acquisition_evidence",
+      "content_kind": "utf8_json",
+      "limit": 8388608,
+      "original": {
+        "bytes": 2845,
+        "sha256": "4d098859f34e2c67cf49f53c44a80f6031114aad6a1982b805e01fc18bf0dba7",
+        "git_blob": "6e74b37685bfeaf1dd090ace2734f3ec9a845bb8"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 1285,
+        "sha256": "c7bcbc32c8b36065531ec5c3368f5aac44e09b31a579c75c72a8e0195f7f4a1a",
+        "git_blob": "25f4dbfdcbe65beca5997d8638642619547db1f7"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "npc-aegis-acquisition/evidence.json",
+      "output": "original-core-npc-evidence.json.gz",
+      "role": "original_npc_acquisition_evidence",
+      "content_kind": "utf8_json",
+      "limit": 8388608,
+      "original": {
+        "bytes": 5759,
+        "sha256": "42c84ff2d9ad9057853cc66429897ba1ba365c90ef96e4001ec8cd868e4949bb",
+        "git_blob": "c679030950dae6dfca885f4f3fa2f1eb7a792e8b"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 2174,
+        "sha256": "928d45e56d108fe70c68c9766f8c03789c66ebdbda081663863718584994ff02",
+        "git_blob": "7c7fe8b7cc0d75489fe30413656e3221603d8cb2"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "family-evidence.json",
+      "output": "original-core-family-full.json.gz",
+      "role": "original_collector_full_profile_family_evidence",
+      "content_kind": "utf8_json",
+      "limit": 8388608,
+      "original": {
+        "bytes": 20048,
+        "sha256": "1f9d6afbfb66ac122b79476890458b8f12c00cd462874ef9b74c462914c0b1c7",
+        "git_blob": "c135fc53ba32172a0f8ea66198b5779a55967d83"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 2584,
+        "sha256": "542b8f6dfbb072d3af6dd1727fa121e5b735ee062d6f608e1707b46a8649d55e",
+        "git_blob": "5221a058536afac727e7552d5bdf1b92cabdc359"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "gametest-world/logs/latest.log",
+      "output": "original-core-full-latest.log.gz",
+      "role": "original_collected_scrubbed_full_profile_file_log",
+      "content_kind": "utf8_text",
+      "limit": 8388608,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    }
+  ],
+  "scope": "Complete uncompressed authoritative original text bytes fully saved/read back. Exact gzip frame bytes remain in the complete saved original reader log; no second ZIP acquisition or collector-log restoration is claimed.",
+  "native_acceptance": false
+}

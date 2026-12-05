@@ -1,0 +1,55 @@
+function checkArsenalLinkage(bundle,authorInputs,G){
+ const checks=[];function ok(n,v){if(!v)throw Error(n);checks.push(n);}
+ const s=Object.fromEntries(bundle.sources.map(x=>[x.key,x.content]));
+ for(const x of bundle.sources){const got=G.identity(x.content);for(const k of ["size_bytes","sha256","git_blob"])ok(x.key+" full "+k,got[k]===x.identity[k]);ok(x.key+" immutable URL",x.url.includes("b78912113b5b037dfd27d4b651231fd6895243bb")||x.url.includes("5c563d94c8612b8cdaa876dc6c7b47d51cd59b97"));}
+ const a=Object.fromEntries(authorInputs.map(x=>[x.key,x.content]));
+ const fixed={new_death_mixin:"9070aaf11e51d753cb792fbafc0034da1c578477",new_removal_mixin:"154df4da275d26715847bea7499edda0a6b76301",new_finish_mixin:"cf3762b43a9d1386c79b8eda0f67ad32d455667e",new_helper:"8a811b3a2f177fa701878133aeb32063139b599b",source_entity:"3680e17fdbe119e06740cfb16dd2d36ec62fae11",source_game_test_info:"53fd80e72a8f371c56a5a0aeaec2a33f4fa02a32",source_serverplayer_patch:"dcf6f24226c815393bdd08360550beedb91472a8",source_common_hooks:"16fc3d92044fe5b759a3bdfd161dc055b7323739",source_test_hunters:"61bd8ce2b1ea75b71840b552dfc318a398d0e0c6"};
+ for(const[k,sha]of Object.entries(fixed))ok("unchanged authenticated target/input "+k,G.identity(a[k]).git_blob===sha);
+ const tag=JSON.parse(bundle.fresh_mixinextras_tag_response);ok("exact MixinExtras0.5.5 immutable commit",tag.ref==="refs/tags/0.5.5"&&tag.object.sha==="b78912113b5b037dfd27d4b651231fd6895243bb"&&tag.object.type==="commit");
+ ok("exact Fabric Mixin0.8.7 tag",bundle.tags[0].parsed[0].ref==="refs/tags/0.16.4+mixin.0.8.7"&&bundle.tags[0].parsed[0].object.sha==="5c563d94c8612b8cdaa876dc6c7b47d51cd59b97");
+ const rt=bundle.saved_current_runtime;
+ ok("current generation existing saved log",rt.identity.git_blob==="de02e2fbd7e0bbfdca616272f54341f0cce0b593"&&rt.row.run_id===47501304718&&rt.row.job_id===145615714879&&rt.row.original_log_consumed===true&&rt.row.full_readback.complete===true);
+ ok("literal current runtime Mixin version",rt.hits.some(x=>x.content.includes("Subsystem Version=0.8.7")&&x.content.includes("0.16.4+mixin.0.8.7")));
+ ok("literal current runtime MixinExtras version",rt.hits.some(x=>x.content.includes("MixinExtrasServiceImpl(version=0.5.5)")));
+ for(const k of ["wrap_method","wrap_operation"])for(const f of ["String[] method();","boolean remap() default true;","int require() default -1;","int expect() default 1;","int allow() default -1;","int order() default 1000;"])ok(k+" exact annotation field "+f,s[k].includes(f));
+ ok("operation INVOKE supports At and exact arguments",s.wrap_operation.includes("At[] at() default {};")&&s.wrap_operation.includes("Static method call")&&s.wrap_operation.includes("params of the original call"));
+ ok("operation generic varargs declaration",s.operation.includes("R call(Object... args);"));
+ ok("method handler source argument rule",s.wrap_method.includes("target method's arguments")&&s.wrap_method.includes("same type as the wrapped method"));
+ ok("method injector checks target modifiers/signature",s.wrap_method_injector.includes("this.checkTargetModifiers(target, true);")&&s.wrap_method_injector.includes("this.checkSignature(target);"));
+ ok("method injector checks every target argument",s.wrap_method_injector.includes("argIndex < target.arguments.length")&&s.wrap_method_injector.includes("checkCoerce(argIndex, theirType, description, true);"));
+ ok("method injector exact Operation argument",s.wrap_method_injector.includes("methodArgs[argIndex++].equals(operationType)"));
+ ok("method injector rejects excess or missing arguments",s.wrap_method_injector.includes("doesn't have enough parameters")&&s.wrap_method_injector.includes("has an excess parameter"));
+ ok("method whole point does not depend on return count",s.wrap_method_point.includes("nodes.add(insns.getFirst())"));
+ ok("method abstract targets rejected",s.wrap_method_point.includes("Cannot use @WrapMethod on an abstract method!"));
+ ok("declared method selector scan",s.TargetSelectors.includes("for (MethodNode target : this.targetClassNode.methods)"));
+ ok("required count actual application validation",s.InjectionInfo.includes("this.injectedCallbackCount < this.requiredCallbackCount"));
+ ok("allowed count actual application validation",s.InjectionInfo.includes("this.injectedCallbackCount > this.maxCallbackCount"));
+ ok("require/allow1 produce maximum1",s.InjectionInfo.includes("Math.max(Math.max(this.requiredCallbackCount, 1), allow)"));
+ ok("ServerPlayer die declared in exact patch context",a.source_serverplayer_patch.includes("     public void die(DamageSource p_9035_) {"));
+ ok("ServerPlayer exact callsite",a.source_serverplayer_patch.includes("+        if (net.neoforged.neoforge.common.CommonHooks.onLivingDeath(this, p_9035_)) return;"));
+ ok("held fixture is directly constructed ServerPlayer",a.source_test_hunters.includes("player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());"));
+ ok("Entity owns final setRemoved declaration",a.source_entity.includes("public final void setRemoved(Entity.RemovalReason p_146876_)"));
+ ok("Entity owns actual private removal field",a.source_entity.includes("private Entity.RemovalReason removalReason;"));
+ ok("GameTestInfo owns private finish declaration",a.source_game_test_info.includes("private void finish()"));
+ ok("CommonHooks owns static declared boolean method",a.source_common_hooks.includes("public static boolean onLivingDeath(LivingEntity entity, DamageSource src)"));
+ ok("actual CommonHooks cancellation Boolean",a.source_common_hooks.includes("return NeoForge.EVENT_BUS.post(new LivingDeathEvent(entity, src)).isCanceled();"));
+ ok("die wrapper exact declared owner",a.new_death_mixin.includes("@Mixin(ServerPlayer.class)")&&a.new_death_mixin.includes('method="die(Lnet/minecraft/world/damagesource/DamageSource;)V"'));
+ ok("die whole handler excludes separate receiver argument",a.new_death_mixin.includes("huntersgates$arsenalDeath(DamageSource source,Operation<Void> original)"));
+ ok("event handler exact static parameter list",a.new_death_mixin.includes("huntersgates$arsenalDeathEvent(LivingEntity entity,DamageSource source,Operation<Boolean> original)"));
+ ok("event invocation exact descriptor/nonremapped API",a.new_death_mixin.includes('target="Lnet/neoforged/neoforge/common/CommonHooks;onLivingDeath(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;)Z",remap=false'));
+ ok("removal target is declaring Entity not inherited ServerPlayer",a.new_removal_mixin.includes("@Mixin(Entity.class)")&&a.new_removal_mixin.includes('method="setRemoved(Lnet/minecraft/world/entity/Entity$RemovalReason;)V"'));
+ ok("finish target declared GameTestInfo",a.new_finish_mixin.includes("@Mixin(GameTestInfo.class)")&&a.new_finish_mixin.includes('@Inject(method="finish()V",at=@At("RETURN"),require=1,allow=1)'));
+ ok("original source forwards exact arguments",a.new_death_mixin.includes("original.call(source)")&&a.new_death_mixin.includes("original.call(entity,source)")&&a.new_removal_mixin.includes("original.call(reason)"));
+ ok("WrapOperation uses late injection info",s.wrap_operation_info.includes("extends MixinExtrasLateInjectionInfo"));
+ ok("late injection is queued",s.late_info.includes("LateInjectionApplicatorExtension.offerInjection(this.mixin.getTarget(), injectionInfoToQueue);"));
+ ok("late extension executes queued injections at postApply",s.late_extension.includes("public void postApply")&&s.late_extension.includes("injection[0].run();")&&s.late_extension.includes("injection[1].run();"));
+ ok("service lists late extension before wrap method extension",s.service_impl.indexOf("new LateInjectionApplicatorExtension()")<s.service_impl.indexOf("new WrapMethodApplicatorExtension()"));
+ ok("service registers extensions in listed order",s.service_impl.includes("ownExtensions.forEach(it -> {")&&s.service_impl.includes("MixinInternals.registerExtension(it, it instanceof ServiceInitializationExtension || it instanceof MixinTransformerExtension);"));
+ ok("nonpriority registration appends",s.mixin_internals.includes("extensions.add(newExtension);"));
+ ok("Mixin processes active extensions in list order",s.mixin_extensions.includes("for (IExtension extension : this.activeExtensions) {\n            extension.postApply(context);"));
+ ok("whole method transformation is postApply",s.wrap_method_extension.includes("public void postApply")&&s.wrap_method_extension.includes("wrapper.apply(targetClass, new LinkedHashSet<>());"));
+ ok("whole method captures current modified body",s.wrap_method_stage.includes("newMethod.instructions = original.instructions;")&&s.wrap_method_stage.includes("original.instructions = new InsnList();"));
+ ok("whole method preserves current try/catch body",s.wrap_method_stage.includes("newMethod.tryCatchBlocks = original.tryCatchBlocks;"));
+ ok("whole method move retains declared access then private inner",s.wrap_method_stage.includes("original.access,")&&s.wrap_method_stage.includes("Bytecode.setVisibility(newMethod, Bytecode.Visibility.PRIVATE);"));
+ return {schema:1,kind:"arsenal_runtime_linkage_static_proof",status:"SOURCE_SUPPORTED_HOSTED_APPLICATION_PENDING",checks:checks.length,checks_passed:checks,source_files:bundle.sources.map(x=>({key:x.key,identity:x.identity,url:x.url})),saved_runtime_version_rows:rt.hits,source_unchanged:true,installed_bytecode_equivalence:false,compiler_or_mixin_execution:false,original_requests:0,ref_actions:0};
+}

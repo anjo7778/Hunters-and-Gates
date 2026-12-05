@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "core_absence_original_guard_diagnostic_indexed_derivation",
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "checkout_evidence": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "role": "passive original-guard operand capture",
+      "base": {
+        "size_bytes": 18450,
+        "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+        "git_blob": "4be061794c037345f35c520408aed7abbe61ceac"
+      },
+      "candidate": {
+        "size_bytes": 19016,
+        "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+        "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+      },
+      "indexing": "UTF-16 code-unit offsets, sequential forward application; reverse in reverse order",
+      "edits": [
+        {
+          "label": "Capture only the original normal-return guard operands",
+          "at": 6878,
+          "before": "                    boolean safeReturn = f.actor.position().distanceToSqr(destination) < .001\n                                    && !f.actor.getPersistentData().contains(\"huntersgates:tournament_return\")\n                                    && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health\n                                    && witnesses.stream().noneMatch(Entity::isRemoved);\n                    try {\n                        if (!safeReturn) observeTournamentReturnFailure(f, start, destination, health, witnesses);",
+          "after": "                    boolean distanceEvaluated = false, returnTagEvaluated = false, pendingEvaluated = false;\n                    boolean healthEvaluated = false, witnessesEvaluated = false;\n                    double guardDistanceSquared = Double.NaN;\n                    boolean guardReturnTagPresent = false, guardPending = false, guardWitnessesPresent = false;\n                    float guardHealth = Float.NaN;\n                    // Flags are consumed only after this expression returned normally. Every flag factor is true.\n                    boolean safeReturn = (distanceEvaluated = true)\n                                    && (guardDistanceSquared = f.actor.position().distanceToSqr(destination)) < .001\n                                    && (returnTagEvaluated = true)\n                                    && !(guardReturnTagPresent = f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"))\n                                    && (pendingEvaluated = true) && !(guardPending = EntityDepartureCleanup.pending(f.actor))\n                                    && (healthEvaluated = true) && (guardHealth = f.actor.getHealth()) <= health\n                                    && (witnessesEvaluated = true)\n                                    && (guardWitnessesPresent = witnesses.stream().noneMatch(Entity::isRemoved));\n                    try {\n                        if (!safeReturn) observeTournamentReturnFailure(start, destination, health,\n                                distanceEvaluated, guardDistanceSquared, returnTagEvaluated, guardReturnTagPresent,\n                                pendingEvaluated, guardPending, healthEvaluated, guardHealth,\n                                witnessesEvaluated, guardWitnessesPresent);"
+        },
+        {
+          "label": "Replace post-predicate rereads with bounded captured operands and logger/file retention",
+          "at": 9478,
+          "before": "    /** Terminal held-reference reads only; the original frozen assertion still fails. */\n    private static void observeTournamentReturnFailure(Fixture f, Vec3 start, Vec3 destination,\n            float originalHealth, List<Entity> witnesses) {\n        try {\n            var actor = f.actor;\n            var position = actor.position();\n            float currentHealth = actor.getHealth();\n            boolean pending = EntityDepartureCleanup.pending(actor);\n            var data = actor.getPersistentData();\n            boolean returnPresent = data.contains(\"huntersgates:tournament_return\");\n            var report = new java.util.LinkedHashMap<String, Object>();\n            report.put(\"kind\", \"read_only_tournament_return_failure_v1\");\n            report.put(\"source_commit\", boundedObservationText(System.getenv(\"GITHUB_SHA\")));\n            report.put(\"frozen_original_guard_pass\", false);\n            report.put(\"scope\", \"Held original actor, destination, witnesses and existing tag/queue scalars after the unchanged one-delay assertion failed\");\n            report.put(\"snapshot_reads_are_not_atomic\", true);\n            report.put(\"snapshot_conjuncts_are_post_predicate_reads\", true);\n            report.put(\"original_test_timeout_ticks\", 100);\n            report.put(\"original_observation_delay_ticks\", 1);\n            report.put(\"original_start\", observationPosition(start));\n            report.put(\"saved_destination\", observationPosition(destination));\n            report.put(\"actor_uuid\", actor.getUUID().toString());\n            report.put(\"actor_tick_count\", actor.tickCount);\n            report.put(\"actor_position\", observationPosition(position));\n            report.put(\"actor_removed\", actor.isRemoved());\n            report.put(\"actor_removal_reason\", String.valueOf(actor.getRemovalReason()));\n            report.put(\"actor_health\", observationNumber(currentHealth));\n            report.put(\"actor_max_health\", observationNumber(actor.getMaxHealth()));\n            report.put(\"original_health\", observationNumber(originalHealth));\n            report.put(\"destination_distance_squared\", observationNumber(position.distanceToSqr(destination)));\n            report.put(\"return_tag_present\", returnPresent);\n            if (returnPresent) {\n                var tag = data.getCompound(\"huntersgates:tournament_return\");\n                report.put(\"remaining_return\", java.util.Map.of(\n                        \"dimension\", boundedObservationText(tag.getString(\"dimension\")),\n                        \"position\", List.of(observationNumber(tag.getDouble(\"x\")),\n                                observationNumber(tag.getDouble(\"y\")), observationNumber(tag.getDouble(\"z\")))));\n            }\n            report.put(\"pending_any\", pending);\n            report.put(\"pending_combat\", EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.COMBAT));\n            report.put(\"pending_tournament\", EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.TOURNAMENT));\n            var rows = new ArrayList<java.util.Map<String, Object>>();\n            boolean witnessesPresent = true;\n            for (int i = 0; i < Math.min(2, witnesses.size()); i++) {\n                Entity witness = witnesses.get(i);\n                boolean removed = witness.isRemoved();\n                witnessesPresent &= !removed;\n                rows.add(java.util.Map.of(\"uuid\", witness.getUUID().toString(), \"removed\", removed,\n                        \"removal_reason\", String.valueOf(witness.getRemovalReason()),\n                        \"tick_count\", witness.tickCount, \"position\", observationPosition(witness.position())));\n            }\n            report.put(\"witness_count\", witnesses.size());\n            report.put(\"witnesses\", rows);\n            report.put(\"witnesses_omitted\", Math.max(0, witnesses.size() - rows.size()));\n            report.put(\"snapshot_conjuncts\", java.util.Map.of(\n                    \"at_saved_destination\", position.distanceToSqr(destination) < .001,\n                    \"return_tag_absent\", !returnPresent, \"pending_absent\", !pending,\n                    \"no_health_increase\", currentHealth <= originalHealth,\n                    \"original_witnesses_not_removed\", witnesses.size() == rows.size() && witnessesPresent));\n            report.put(\"not_measured\", List.of(\"destination load/collision/liquid/support at restoration\",\n                    \"actor pose or health at the earlier Post drain\", \"intermediate actor changes\"));\n            String json = new com.google.gson.GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report) + \"\\n\";\n            byte[] bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8);\n            if (bytes.length > 8192 || json.lines().anyMatch(line -> line.length() > 512)) {\n                System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE payload_bound\"); return;\n            }\n            var cwd = java.nio.file.Path.of(\"\").toAbsolutePath().normalize();\n            String profile = switch (cwd.getFileName().toString()) {\n                case \"gametest-world\" -> \"full\";\n                case \"gametest-without-society\" -> \"without-society\";\n                default -> null;\n            };\n            if (profile != null) {\n                var directory = cwd.getParent().resolve(\"modern-native-evidence\");\n                java.nio.file.Files.createDirectories(directory);\n                java.nio.file.Files.write(directory.resolve(profile + \"-tournament-return-failure-observation.json\"), bytes);\n            } else System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_FILE_UNAVAILABLE unexpected_working_directory\");\n            System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_FAILURE_BEGIN\");\n            System.out.print(json);\n            System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_FAILURE_END\");\n        } catch (Exception | LinkageError unavailable) {\n            System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE \" + unavailable.getClass().getSimpleName());\n        }\n    }\n\n",
+          "after": "    /** Original normal-return operands only; later short-circuited operands remain unobserved. */\n    private static void observeTournamentReturnFailure(Vec3 start, Vec3 destination, float originalHealth,\n            boolean distanceEvaluated, double distanceSquared, boolean returnTagEvaluated, boolean returnTagPresent,\n            boolean pendingEvaluated, boolean pending, boolean healthEvaluated, float currentHealth,\n            boolean witnessesEvaluated, boolean witnessesPresent) {\n        try {\n            var report = new java.util.LinkedHashMap<String, Object>();\n            report.put(\"kind\", \"read_only_tournament_return_guard_failure_v2\");\n            report.put(\"source_commit\", boundedObservationText(System.getenv(\"GITHUB_SHA\")));\n            report.put(\"frozen_original_guard_pass\", false);\n            report.put(\"scope\", \"Original returned guard operands from the held fixture actor and original witness stream; no diagnostic entity queries\");\n            report.put(\"guard_completed_normally\", true);\n            report.put(\"operand_reads_are_not_atomic\", true);\n            report.put(\"later_short_circuited_operands_are_unobserved\", true);\n            report.put(\"original_test_timeout_ticks\", 100);\n            report.put(\"original_observation_delay_ticks\", 1);\n            report.put(\"original_start\", observationPosition(start));\n            report.put(\"saved_destination\", observationPosition(destination));\n            report.put(\"original_health\", observationNumber(originalHealth));\n            var operands = new java.util.LinkedHashMap<String, Object>();\n            operands.put(\"destination_distance_squared\", observedGuardOperand(distanceEvaluated,\n                    distanceEvaluated ? observationNumber(distanceSquared) : null));\n            operands.put(\"return_tag_present\", observedGuardOperand(returnTagEvaluated,\n                    returnTagEvaluated ? returnTagPresent : null));\n            operands.put(\"cleanup_pending\", observedGuardOperand(pendingEvaluated,\n                    pendingEvaluated ? pending : null));\n            operands.put(\"actor_health\", observedGuardOperand(healthEvaluated,\n                    healthEvaluated ? observationNumber(currentHealth) : null));\n            operands.put(\"original_witness_stream_none_removed\", observedGuardOperand(witnessesEvaluated,\n                    witnessesEvaluated ? witnessesPresent : null));\n            report.put(\"original_guard_operands\", operands);\n            report.put(\"original_predicates\", List.of(\"distance_squared < 0.001\", \"return_tag_present == false\",\n                    \"cleanup_pending == false\", \"actor_health <= original_health\", \"witness_stream_none_removed == true\"));\n            report.put(\"not_measured\", List.of(\"later short-circuited guard operands\",\n                    \"individual witness predicate calls\", \"destination load/collision/liquid/support at restoration\",\n                    \"actor pose or health at the earlier Post drain\", \"intermediate actor changes\"));\n            String json = new com.google.gson.GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report) + \"\\n\";\n            byte[] bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8);\n            if (bytes.length > 8192 || json.lines().anyMatch(line -> line.length() > 512)) {\n                com.mojang.logging.LogUtils.getLogger().error(\"HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE payload_bound\"); return;\n            }\n            try {\n                var cwd = java.nio.file.Path.of(\"\").toAbsolutePath().normalize();\n                String profile = switch (cwd.getFileName().toString()) {\n                    case \"gametest-world\" -> \"full\";\n                    case \"gametest-without-society\" -> \"without-society\";\n                    default -> null;\n                };\n                if (profile != null) {\n                    var directory = cwd.getParent().resolve(\"modern-native-evidence\");\n                    java.nio.file.Files.createDirectories(directory);\n                    java.nio.file.Files.write(directory.resolve(profile + \"-tournament-return-failure-observation.json\"), bytes);\n                } else com.mojang.logging.LogUtils.getLogger().error(\n                        \"HG_NATIVE_TOURNAMENT_RETURN_FILE_UNAVAILABLE unexpected_working_directory\");\n            } catch (Exception | LinkageError unavailable) {\n                com.mojang.logging.LogUtils.getLogger().error(\"HG_NATIVE_TOURNAMENT_RETURN_FILE_UNAVAILABLE {}\",\n                        unavailable.getClass().getSimpleName());\n            }\n            var logger = com.mojang.logging.LogUtils.getLogger();\n            logger.error(\"HG_NATIVE_TOURNAMENT_RETURN_FAILURE_BEGIN\");\n            json.lines().forEach(line -> logger.error(\"{}\", line));\n            logger.error(\"HG_NATIVE_TOURNAMENT_RETURN_FAILURE_END\");\n        } catch (Exception | LinkageError unavailable) {\n            com.mojang.logging.LogUtils.getLogger().error(\"HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE {}\",\n                    unavailable.getClass().getSimpleName());\n        }\n    }\n\n    private static java.util.Map<String, Object> observedGuardOperand(boolean evaluated, Object value) {\n        var row = new java.util.LinkedHashMap<String, Object>();\n        row.put(\"evaluated\", evaluated);\n        row.put(\"value\", evaluated ? value : null);\n        return row;\n    }\n\n"
+        }
+      ]
+    },
+    {
+      "path": "tools/collect_addon_results.py",
+      "role": "exact diagnostic-file custody only",
+      "base": {
+        "size_bytes": 10550,
+        "sha256": "ca24316a95807048c72524dc6c8b667d96d0f858a1e6bd32a87e9aba2d049925",
+        "git_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6"
+      },
+      "candidate": {
+        "size_bytes": 12165,
+        "sha256": "4d6dda322ca9c45c29855f4a37317a4e74ce13bcbe1f3510a90541c9e1b64fcc",
+        "git_blob": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a"
+      },
+      "indexing": "UTF-16 code-unit offsets, sequential forward application; reverse in reverse order",
+      "edits": [
+        {
+          "label": "Retain only the two fixed bounded tournament-return diagnostic files",
+          "at": 8959,
+          "before": "",
+          "after": "    # Failure-only passive observations are separate from native acceptance.\n    # Keep these two exact source-written files; never glob worlds or enlarge log bounds.\n    diagnostic_files = {}\n    for profile in (\"full\", \"without-society\"):\n        relative = Path(\"modern-native-evidence\") / f\"{profile}-tournament-return-failure-observation.json\"\n        source = build / relative\n        record = {\"status\": \"missing\", \"path\": str(relative)}\n        try:\n            if source.is_file():\n                original_bytes = source.stat().st_size\n                record[\"original_bytes\"] = original_bytes\n                if original_bytes > 8192:\n                    record.update(status=\"omitted\", reason=\"original_diagnostic_bound\")\n                else:\n                    clean = scrub(source.read_text(encoding=\"utf-8\", errors=\"replace\")).encode(\"utf-8\")\n                    if len(clean) > 8192:\n                        record.update(status=\"omitted\", reason=\"scrubbed_diagnostic_bound\")\n                    else:\n                        target = output / relative\n                        target.parent.mkdir(parents=True, exist_ok=True)\n                        target.write_bytes(clean)\n                        record.update(status=\"copied_scrubbed\", copied_bytes=len(clean))\n        except (OSError, UnicodeError) as error:\n            record.update(status=\"unavailable\", error_type=type(error).__name__)\n        diagnostic_files[profile] = record\n    result[\"tournament_return_diagnostics\"] = {\n        \"scope\": \"diagnostic_only_not_acceptance\", \"member_limit_bytes\": 8192, \"files\": diagnostic_files\n    }\n"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-tournament-return-observation.yml",
+      "role": "ready-false isolated absence-profile diagnostic",
+      "base": null,
+      "candidate": {
+        "size_bytes": 2423,
+        "sha256": "f429ca16545f173ffdc2c9d135d4c714fad2282a9ab8f2d614bdcac760b11303",
+        "git_blob": "99f5b1bd49d29edf01b44b8e787c4566a9f4713e"
+      },
+      "indexing": "UTF-16 code-unit offsets, sequential forward application; reverse in reverse order",
+      "edits": [
+        {
+          "label": "Add isolated ready-false diagnostic workflow from exact canonical sections",
+          "at": 0,
+          "before": "",
+          "after": "name: Phase6 Core absence return diagnostic\n\non:\n  push:\n    branches: [diagnostic/phase6-combined157af-tournament-return-observation-20261205]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: phase6-core-absence-return-diagnostic-${{ github.ref }}\n  cancel-in-progress: false\n\njobs:\n  observe-original-absence-profile:\n    if: ${{ false }}\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n          fetch-depth: 0\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5\n        with:\n          distribution: temurin\n          java-version: '21'\n      - name: Require deterministic family source and generated catalogues\n        run: python tools/family_content.py generate --check\n      - name: Validate pack definition\n        run: python -m unittest discover -s tests -v\n      - name: Verify NPC acquisition evidence negative controls\n        run: python -m unittest discover -s tests -p test_npc_aegis_evidence.py -v\n      - name: Prepare verified native dependencies\n        run: python tools/fetch_addon_dependencies.py --full-pack\n      - name: Audit exact native gate and Forgeworks resource contracts\n        run: python tools/audit_phase6_native_resources.py\n      - name: Verify asset permissions, source hashes and required notices\n        run: python tools/verify_asset_library.py\n      - name: Build addon and run unit tests\n        id: build\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true :build\n      - name: Verify player powers with optional Hunter Society absent\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer\n      - name: Collect scrubbed test evidence\n        if: always()\n        run: python tools/collect_addon_results.py\n      - name: Upload test results\n        if: always()\n        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        with:\n          name: huntersgates-core-absence-return-diagnostic-${{ github.sha }}\n          path: test-results/powers/\n          if-no-files-found: warn\n          retention-days: 7\n"
+        }
+      ]
+    }
+  ],
+  "workflow_derivation": {
+    "base": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+    "header": "name: Phase6 Core absence return diagnostic\n\non:\n  push:\n    branches: [diagnostic/phase6-combined157af-tournament-return-observation-20261205]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: phase6-core-absence-return-diagnostic-${{ github.ref }}\n  cancel-in-progress: false\n\njobs:\n  observe-original-absence-profile:\n    if: ${{ false }}\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    steps:\n",
+    "sections": [
+      {
+        "label": "Canonical checkout and Python setup",
+        "start_line": 87,
+        "end_line": 93
+      },
+      {
+        "label": "Canonical Java setup",
+        "start_line": 97,
+        "end_line": 100
+      },
+      {
+        "label": "Canonical unconditional static/build gates and native dependency preparation",
+        "start_line": 117,
+        "end_line": 132
+      },
+      {
+        "label": "Exact original complete absence-profile invocation and always collector",
+        "start_line": 217,
+        "end_line": 222
+      },
+      {
+        "label": "Original test artifact upload with diagnostic-specific artifact name",
+        "start_line": 234,
+        "end_line": 241
+      }
+    ],
+    "artifact_name_change": {
+      "before": "          name: huntersgates-test-results-${{ github.sha }}",
+      "after": "          name: huntersgates-core-absence-return-diagnostic-${{ github.sha }}"
+    },
+    "omitted": "Other reusable jobs, PR/release-only metadata steps, full native profile, God/NPC native acquisition and release packaging; this is an isolated diagnostic absence profile."
+  },
+  "scope": "No gameplay correction. Production return/cleanup source is outside the changed set."
+}

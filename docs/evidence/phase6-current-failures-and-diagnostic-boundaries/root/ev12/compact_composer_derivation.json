@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "full_plan_serialization_only_compact_derivation",
+  "original_function": {
+    "size_bytes": 5224,
+    "sha256": "af15047b1ca6bc7fd9c39803ebb230a14751382ebcd1601970fbb31ba015e10d",
+    "git_blob": "db740308909f1f4208131af51ea3cdc5634bac66"
+  },
+  "candidate_function": {
+    "size_bytes": 5217,
+    "sha256": "6cfe3a8eac169a58849b4fd0cb01a7ea032fd8e0f876b9f294b4d37919ab1f79",
+    "git_blob": "dde7e8c051045943593a7e62c87a006a8f67853c"
+  },
+  "one_indexed_span": {
+    "offset_utf16": 4433,
+    "before": "JSON.stringify(plan,null,2)+\"\\n\"",
+    "after": "JSON.stringify(plan)+\"\\n\""
+  },
+  "reverse_exact": true,
+  "unchanged_all_other_source": true,
+  "purpose": "Keep complete plan bodies within reliable single Git text readback size without omitting any tuple, directory hash, parent or binding.",
+  "semantic_replay": {
+    "input": {
+      "size_bytes": 3292879,
+      "sha256": "396a088c8ec7328c9be99c11ad4ef400015dba221542ce9b7ec3888f676bfe63",
+      "git_blob": "ce0c3cb9885b4ee44fcdfd826764aa3a4c9688c5"
+    },
+    "complete_parsed_value_equality": true,
+    "pretty_bytes": 3292879,
+    "compact_bytes": 2648288
+  },
+  "full_actual_tree_checks_unchanged": true,
+  "original_requests": 0,
+  "native_execution": false,
+  "ref_actions": 0
+}

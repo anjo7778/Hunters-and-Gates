@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "kind": "root_complete_core_absence_file_log_recovery_from_fixed_retained_copy",
+  "at": "2026-12-05 10:39:33 UTC",
+  "native_source": {
+    "pr_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "failed_run": 47501304718,
+    "failed_job": 145615714735,
+    "forbidden_original_artifact": 15925202216
+  },
+  "first_custody_reader": {
+    "commit": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+    "run": 47506073178,
+    "job": 145630525250,
+    "first_inspection": {
+      "size_bytes": 112937,
+      "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
+      "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
+    }
+  },
+  "retained_copy": {
+    "artifact": 15927006543,
+    "budget_consumed": "0aa3beb9adc74a533f6b4818100eb07f72e24ace",
+    "physical_acquisition_observed": true,
+    "requests": 1,
+    "retry_allowed": false
+  },
+  "reader": {
+    "commit": "2786674341941aba3e95801310f30eb64a465c82",
+    "tree": "edd87b3b6689c7cfeaa3cf975d52de8f9c9cbf3f",
+    "ordered_parents": [
+      "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619"
+    ],
+    "run": 47508410942,
+    "job": 145637865564,
+    "conclusion": "success",
+    "terminal": {
+      "size_bytes": 18809,
+      "sha256": "8dc0fd4d0041f4978e7429fc51a198c08adc4f9493eb48ec7bc9605337c5955f",
+      "git_blob": "6bbe42724611a252fa4410e97b1d9c1aea78a462"
+    },
+    "source_tree_binding": "86892a1cd05956ac2e8f46498d7b19c97c2d6c06",
+    "original_log": {
+      "size_bytes": 4393952,
+      "sha256": "99cbfc9eb38f1a33c00bc7c6658275c67c95cb101851124fa6ac30faa56eb82a",
+      "git_blob": "209b41ff62e2f215753a15403d4da580418b3147"
+    },
+    "original_log_custody": "951be776d9b8d519f52bbe3edf2e62ba910ecd6c",
+    "original_log_complete_saved_readback": true
+  },
+  "decoder": {
+    "source": {
+      "size_bytes": 26125,
+      "sha256": "16cc3a4329f5935f22ab9c8a36a7bb7131ac9608e174758423cc2a75265c06dd",
+      "git_blob": "e72a639de82282d5cb7a5df418905aa8010754f1"
+    },
+    "binding": {
+      "size_bytes": 5975,
+      "sha256": "b61b74ac979a4507fd69364d8e791ef177f1203d71f493688a1e607ecb31b5ae",
+      "git_blob": "147079d8779258f338fbb361c2f1e366e1e118f2"
+    },
+    "frames": 4,
+    "omissions": 0,
+    "payload_bytes": 3131092,
+    "all_transported_original_gzip_bytes_verified": true,
+    "all_declared_exports_accounted_for": true,
+    "complete_first_receipt_and_inner_manifest_replayed": true,
+    "retained_inner_original_zip_bytes_verified": true,
+    "outer_zip_bytes_independently_verified_by_this_parser": false
+  },
+  "current_inspection": {
+    "size_bytes": 104414,
+    "sha256": "11da49cb14a235e143dd8a0a629e30fb6546f3dacb9c184a985f37284a61f2ae",
+    "git_blob": "d506c754746c66888b0b4dbcaa4ae7f213e1d828"
+  },
+  "first_inspection_exact_saved_original": true,
+  "absence_file_log": {
+    "identity": {
+      "size_bytes": 9740984,
+      "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+      "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+    },
+    "whole_original_blob_created": true,
+    "single_direct_whole_blob_readback_exact": false,
+    "whole_original_content_readback_exact": true,
+    "readback_method": "21 individually saved/read-back exact UTF8 chunks, joined losslessly; complete bytes/SHA256/Git identity match untouched original",
+    "chunk_manifest": "c0b652d9c78f55de9bf5698592433d3a8224eb38",
+    "chunk_reconstruction_proof": "b9f40ac253f50a7d9b6645b9f70b8103082d7bd8",
+    "original_source_member": "gametest-without-society/logs/latest.log",
+    "bytes": 9740984
+  },
+  "lossless_gzip_transports": {
+    "size_bytes": 3053,
+    "sha256": "6eb132c512df1e8316c9ceb5abef0aaa92663e06d697590e7ba96b85c2b4fb1b",
+    "git_blob": "dc55416be546625f01a8400e59129faa12853351"
+  },
+  "inner_original_zip": {
+    "identity": {
+      "bytes": 3024222,
+      "sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
+      "git_blob": "2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"
+    },
+    "whole_original_bytes_verified": true,
+    "durable_lossless_gzip_transport": true,
+    "direct_uncompressed_git_blob_readback": false
+  },
+  "new_retained_output": {
+    "artifact": 15928036501,
+    "metadata": {
+      "size_bytes": 1313,
+      "sha256": "90d401800817a1fbd21d426fad0dc051694a1a4d3b790e1b036a8d41f3b15615",
+      "git_blob": "6390c42cff6c67516afcae47ad3473f05df3c399"
+    },
+    "budget_consumed": false
+  },
+  "scope": "Complete historical file recovery only. The original failed native ZIP remains permanently spent. This reader does not diagnose the failing conjunction or grant native acceptance.",
+  "native_acceptance": false
+}

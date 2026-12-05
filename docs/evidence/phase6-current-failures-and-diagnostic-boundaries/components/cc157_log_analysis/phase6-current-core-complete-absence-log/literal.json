@@ -1,0 +1,555 @@
+{
+  "schema": 1,
+  "kind": "current_core_complete_absence_log_and_writer_routing_literal_evidence",
+  "original": {
+    "size_bytes": 9740984,
+    "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+    "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+  },
+  "chunk_manifest": "c0b652d9c78f55de9bf5698592433d3a8224eb38",
+  "whole_direct_readback": false,
+  "complete_readback_from_21_chunks": true,
+  "whole_log_scan": [
+    {
+      "pattern": "HG_NATIVE_TOURNAMENT_RETURN",
+      "count": 0
+    },
+    {
+      "pattern": "HG_NATIVE_TOURNAMENT_RETURN_FAILURE_BEGIN",
+      "count": 0
+    },
+    {
+      "pattern": "HG_NATIVE_TOURNAMENT_RETURN_FAILURE_END",
+      "count": 0
+    },
+    {
+      "pattern": "HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE",
+      "count": 0
+    },
+    {
+      "pattern": "HG_NATIVE_TOURNAMENT_RETURN_FILE_UNAVAILABLE",
+      "count": 0
+    },
+    {
+      "pattern": "read_only_tournament_return_failure_v1",
+      "count": 0
+    },
+    {
+      "pattern": "frozen_original_guard_pass",
+      "count": 0
+    },
+    {
+      "pattern": "snapshot_conjuncts",
+      "count": 0
+    },
+    {
+      "pattern": "destination_distance_squared",
+      "count": 0
+    },
+    {
+      "pattern": "pending_tournament",
+      "count": 0
+    },
+    {
+      "pattern": "tournament_return",
+      "count": 0
+    },
+    {
+      "pattern": "payload_bound",
+      "count": 0
+    },
+    {
+      "pattern": "unexpected_working_directory",
+      "count": 0
+    },
+    {
+      "pattern": "modern-native-evidence",
+      "count": 0
+    },
+    {
+      "pattern": "STDOUT",
+      "count": 0
+    },
+    {
+      "pattern": "UNAVAILABLE",
+      "count": 0
+    }
+  ],
+  "error_headlines": [
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 3604,
+      "end_utf16_exclusive": 3813,
+      "start_byte": 3604,
+      "end_byte_exclusive": 3813,
+      "start_line": 36,
+      "end_line": 36,
+      "text": "[05Dec2026 09:04:01.209] [main/ERROR] [net.neoforged.fml.common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/alrex/parcool/common/attachment/client/Animation for invalid dist DEDICATED_SERVER",
+      "text_identity": {
+        "size_bytes": 209,
+        "sha256": "43a498ac400f73fbdd2df153ff76c3820431880cf40ce9142592413b071477da",
+        "git_blob": "ec34d1b622400110e28554d22c415a447cefce58"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 23312,
+      "end_utf16_exclusive": 23750,
+      "start_byte": 23312,
+      "end_byte_exclusive": 23750,
+      "start_line": 133,
+      "end_line": 133,
+      "text": "[05Dec2026 09:04:10.294] [Worker-Main-3/ERROR] [net.minecraft.world.level.storage.loot.LootDataType/]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:parcool:grant_parcool_guide - No component with type: 'patchouli:book'; No component with type: 'patchouli:book' missed input: {\"patchouli:book\":\"parcool:parcool_guide\"}; Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: patchouli:guide_book",
+      "text_identity": {
+        "size_bytes": 438,
+        "sha256": "deb1defc2ea1eaad58b57c340e07dd9b5e51a4ee71fa48f11113125c0d5f9057",
+        "git_blob": "7382f26f1a4ed9ba7f98457de131039335cc377f"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 24013,
+      "end_utf16_exclusive": 24153,
+      "start_byte": 24013,
+      "end_byte_exclusive": 24153,
+      "start_line": 136,
+      "end_line": 136,
+      "text": "[05Dec2026 09:04:10.897] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe parcool:parcool_guide",
+      "text_identity": {
+        "size_bytes": 140,
+        "sha256": "a6b331470ac49a8a37cfa23d7c5829ba5e287729af37deeca652be4c5f6299d0",
+        "git_blob": "70a599cd1da80e7a2f592a65785c1839fb037f50"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 7449001,
+      "end_utf16_exclusive": 7449169,
+      "start_byte": 7449001,
+      "end_byte_exclusive": 7449169,
+      "start_line": 11189,
+      "end_line": 11189,
+      "text": "[05Dec2026 09:05:10.923] [Server thread/ERROR] [com.huntersandgates.test.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE nativetournamentreturnmovesonlyaftersectiontraversal",
+      "text_identity": {
+        "size_bytes": 168,
+        "sha256": "317e66fc23a4d91932924bbdfb549ad625b4aafdedd1ca02418c897c96051149",
+        "git_blob": "11b674c97ae5a4bec4aaf31bc77ef983490fe3bd"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8655838,
+      "end_utf16_exclusive": 8655999,
+      "start_byte": 8655838,
+      "end_byte_exclusive": 8655999,
+      "start_line": 12965,
+      "end_line": 12965,
+      "text": "[05Dec2026 09:05:24.365] [Server thread/ERROR] [net.minecraft.world.item.ItemStack/]: Tried to load invalid item: 'No key id in MapLike[{invalid:\"unparseable\"}]'",
+      "text_identity": {
+        "size_bytes": 161,
+        "sha256": "387a4f5d7e11eef636cfd341e5414f23f9db5a5588e1bb7c9cd0e0ab2ae72ccf",
+        "git_blob": "5def3aa1e096bf5b7b86f78e4e5462e138c1dd72"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8700375,
+      "end_utf16_exclusive": 8700544,
+      "start_byte": 8700375,
+      "end_byte_exclusive": 8700544,
+      "start_line": 13038,
+      "end_line": 13038,
+      "text": "[05Dec2026 09:05:29.463] [Server thread/ERROR] [com.huntersandgates.country.CountrySavedData/]: Hunters & Gates preserved unreadable country data: Unknown country schema",
+      "text_identity": {
+        "size_bytes": 169,
+        "sha256": "de5aeb0523b4716f4855a422e18b2ce063bc76196ad7da5125146a90ad7f0c7f",
+        "git_blob": "6e9b75af830c329e7ccc28ed6911a0d6e80d4f3b"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8700545,
+      "end_utf16_exclusive": 8700708,
+      "start_byte": 8700545,
+      "end_byte_exclusive": 8700708,
+      "start_line": 13039,
+      "end_line": 13039,
+      "text": "[05Dec2026 09:05:29.467] [Server thread/ERROR] [com.huntersandgates.country.CountrySavedData/]: Hunters & Gates preserved unreadable country data: Input length = 1",
+      "text_identity": {
+        "size_bytes": 163,
+        "sha256": "eea11f67e5caefd8350385741f92d8f176a10342bf459521938699f04c99cad8",
+        "git_blob": "6e233fa210ceeb907b2c4d552b22a40134109bcf"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8700709,
+      "end_utf16_exclusive": 8700878,
+      "start_byte": 8700709,
+      "end_byte_exclusive": 8700878,
+      "start_line": 13040,
+      "end_line": 13040,
+      "text": "[05Dec2026 09:05:29.467] [Server thread/ERROR] [com.huntersandgates.country.CountrySavedData/]: Hunters & Gates preserved unreadable country data: Unknown country schema",
+      "text_identity": {
+        "size_bytes": 169,
+        "sha256": "121f95c62f8db626bbf0cb3960deaa2429ffe8de968261c3b3d36d27f1013ae6",
+        "git_blob": "718d09078c900fcdb72bdf1f8c82ed81850d5261"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8701781,
+      "end_utf16_exclusive": 8701948,
+      "start_byte": 8701781,
+      "end_byte_exclusive": 8701948,
+      "start_line": 13045,
+      "end_line": 13045,
+      "text": "[05Dec2026 09:05:29.765] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: Intentional native executor failure fixture",
+      "text_identity": {
+        "size_bytes": 167,
+        "sha256": "ed7ad3d0ae6c156a7a048e2cad0fa0b030d3c7253a7a47524c7246a04abc7965",
+        "git_blob": "7922dd3cc57cbebf660a09840b03c949705db0ef"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8727192,
+      "end_utf16_exclusive": 8727326,
+      "start_byte": 8727192,
+      "end_byte_exclusive": 8727326,
+      "start_line": 13216,
+      "end_line": 13216,
+      "text": "[05Dec2026 09:05:29.766] [Server thread/ERROR] [net.solocraft.SololevelingMod/]: Contributed ability huntersgates:arc_lightning failed",
+      "text_identity": {
+        "size_bytes": 134,
+        "sha256": "00e704a158ac54caf23e39c990d16240be40ee27eb903514fd978c45b5dc6af2",
+        "git_blob": "1ab6de84817432b638aeecc5094e4b665e3d2765"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8739275,
+      "end_utf16_exclusive": 8739496,
+      "start_byte": 8739275,
+      "end_byte_exclusive": 8739496,
+      "start_line": 13273,
+      "end_line": 13273,
+      "text": "[05Dec2026 09:05:32.065] [Server thread/ERROR] [com.huntersandgates.policy.PowerPolicySavedData/]: Hunters & Gates preserved unreadable world power data and disabled policy changes/acquisition: Unknown world policy schema",
+      "text_identity": {
+        "size_bytes": 221,
+        "sha256": "60e77af5dde893b8c2e57dad3479764b8ef9abd243f49a45d21b0177f7d7fb2c",
+        "git_blob": "d02ed3ef10642aac5a5a66a593094fb1714a918a"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8739497,
+      "end_utf16_exclusive": 8739713,
+      "start_byte": 8739497,
+      "end_byte_exclusive": 8739713,
+      "start_line": 13274,
+      "end_line": 13274,
+      "text": "[05Dec2026 09:05:32.066] [Server thread/ERROR] [com.huntersandgates.policy.PowerPolicySavedData/]: Hunters & Gates preserved unreadable world power data and disabled policy changes/acquisition: Duplicate power holder",
+      "text_identity": {
+        "size_bytes": 216,
+        "sha256": "8dbd61ee2151a7dbf25f61b679d29b82e359c4bf15dba9b523ef69c730598e20",
+        "git_blob": "295569acc5b5237a48a6c0479c0ab2476a1a335f"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8739714,
+      "end_utf16_exclusive": 8739943,
+      "start_byte": 8739714,
+      "end_byte_exclusive": 8739943,
+      "start_line": 13275,
+      "end_line": 13275,
+      "text": "[05Dec2026 09:05:32.066] [Server thread/ERROR] [com.huntersandgates.policy.PowerPolicySavedData/]: Hunters & Gates preserved unreadable world power data and disabled policy changes/acquisition: Invalid world power field: revision",
+      "text_identity": {
+        "size_bytes": 229,
+        "sha256": "a753f0a17b47349eac1537eecde65fe89d5f8bd67a5729c3ee67b774aa49524b",
+        "git_blob": "6dad4923407107a853fbe1932ff3b4f494918ad0"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8739944,
+      "end_utf16_exclusive": 8740157,
+      "start_byte": 8739944,
+      "end_byte_exclusive": 8740157,
+      "start_line": 13276,
+      "end_line": 13276,
+      "text": "[05Dec2026 09:05:32.066] [Server thread/ERROR] [com.huntersandgates.policy.PowerPolicySavedData/]: Hunters & Gates preserved unreadable world power data and disabled policy changes/acquisition: Invalid policy JSON",
+      "text_identity": {
+        "size_bytes": 213,
+        "sha256": "5fbd7672b390069eb586df3e7a7f6d21cf621647446fee122817f8eb58bd463e",
+        "git_blob": "73cf7ad221f70b8dabb09227e72ddc5807d6e3ae"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8746419,
+      "end_utf16_exclusive": 8746637,
+      "start_byte": 8746419,
+      "end_byte_exclusive": 8746637,
+      "start_line": 13290,
+      "end_line": 13290,
+      "text": "[05Dec2026 09:05:33.896] [Server thread/ERROR] [com.huntersandgates.policy.PowerPolicySavedData/]: Hunters & Gates preserved unreadable world power data and disabled policy changes/acquisition: Too many family settings",
+      "text_identity": {
+        "size_bytes": 218,
+        "sha256": "ab596fa0795e1891bf3390f32fd5ef7bd96821051005df92010ca8864515e228",
+        "git_blob": "8454b165a59c1a41cbba26b55f72241205100ec8"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8746638,
+      "end_utf16_exclusive": 8746866,
+      "start_byte": 8746638,
+      "end_byte_exclusive": 8746866,
+      "start_line": 13291,
+      "end_line": 13291,
+      "text": "[05Dec2026 09:05:33.896] [Server thread/ERROR] [com.huntersandgates.policy.PowerPolicySavedData/]: Hunters & Gates preserved unreadable world power data and disabled policy changes/acquisition: World policy revision is exhausted",
+      "text_identity": {
+        "size_bytes": 228,
+        "sha256": "9f54ae463a9d33e804e29b43723bd9348da193ed04ee291e4c2300e589838089",
+        "git_blob": "98a40489bea007f0f8e4da4f640d5d8c5d8818f7"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8746867,
+      "end_utf16_exclusive": 8747048,
+      "start_byte": 8746867,
+      "end_byte_exclusive": 8747048,
+      "start_line": 13292,
+      "end_line": 13292,
+      "text": "[05Dec2026 09:05:33.946] [Server thread/ERROR] [com.huntersandgates.monster.MonsterSocietySavedData/]: Hunters & Gates preserved invalid monster society data: Unknown ecology schema",
+      "text_identity": {
+        "size_bytes": 181,
+        "sha256": "99c090732bcbebd3af1e963933bf31aba31ae0987a66b8e48b0a5d061ad32c30",
+        "git_blob": "72cfc91473beb020de74188bf41098051ed71260"
+      }
+    },
+    {
+      "label": "Literal ERROR/FATAL headline; no causal attribution",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 8761254,
+      "end_utf16_exclusive": 8761442,
+      "start_byte": 8761254,
+      "end_byte_exclusive": 8761442,
+      "start_line": 13315,
+      "end_line": 13315,
+      "text": "[05Dec2026 09:05:36.235] [Server thread/ERROR] [net.minecraft.Util/]: Detected setBlock in a far chunk [23458, -34567], pos: BlockPos{x=375331, y=80, z=-553067}, status: minecraft:features",
+      "text_identity": {
+        "size_bytes": 188,
+        "sha256": "16c52fb17e2dc1cc1ca2d74e5d982b7cca36a67f4887b095aba02cd322517ca0",
+        "git_blob": "9013e9eb6ed63dda5108c35b4706192e522841e4"
+      }
+    }
+  ],
+  "spans": [
+    {
+      "label": "Complete native-entity-departure batch start and original assertion stack",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 7448147,
+      "end_utf16_exclusive": 7451168,
+      "start_byte": 7448147,
+      "end_byte_exclusive": 7451168,
+      "start_line": 11187,
+      "end_line": 11204,
+      "text": "[05Dec2026 09:05:10.887] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'native_entity_departure:0' (2 tests)...\n[05Dec2026 09:05:10.900] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ]\n[05Dec2026 09:05:10.923] [Server thread/ERROR] [com.huntersandgates.test.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE nativetournamentreturnmovesonlyaftersectiontraversal\nnet.minecraft.gametest.framework.GameTestAssertException: Safe departure restores only the owned return, grants no health and preserves other section occupants\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:909) ~[neoforge-21.1.259.jar%23126!/:?]\n\tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.EntityDepartureGameTests.lambda$nativeTournamentReturnMovesOnlyAfterSectionTraversal$1(EntityDepartureGameTests.java:109) ~[%23129!/:?]\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:133) ~[neoforge-21.1.259.jar%23126!/:?]\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107) ~[neoforge-21.1.259.jar%23126!/:?]\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?]\n\tat java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891) ~[?:?]\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?]\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055) ~[neoforge-21.1.259.jar%23126!/:?]\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.259.jar%23126!/:?]\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168) ~[neoforge-21.1.259.jar%23126!/:?]\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.259.jar%23126!/:?]\n\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.259.jar%23126!/:?]\n\tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?]\n",
+      "text_identity": {
+        "size_bytes": 3021,
+        "sha256": "772bdcf4e397d7c990ec940330832beb89de5282b7e23a343783cc816096a745",
+        "git_blob": "a6c8d0c67b60d368b74f333f20c6435428368998"
+      }
+    },
+    {
+      "label": "Terminal original test count and exact sole named failure",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 9738597,
+      "end_utf16_exclusive": 9739300,
+      "start_byte": 9738597,
+      "end_byte_exclusive": 9739300,
+      "start_line": 14797,
+      "end_line": 14802,
+      "text": "[05Dec2026 09:05:47.233] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ========= 595 GAME TESTS COMPLETE IN 1.549 min ======================\n[05Dec2026 09:05:47.234] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 1 required tests failed :(\n[05Dec2026 09:05:47.234] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]:    - nativetournamentreturnmovesonlyaftersectiontraversal\n[05Dec2026 09:05:47.234] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ====================================================\n[05Dec2026 09:05:47.245] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server\n",
+      "text_identity": {
+        "size_bytes": 703,
+        "sha256": "cd07339b2488112dbaae6e1703979e9e1416f25ccffdfbb82a26b09602002766",
+        "git_blob": "b982c953224f2a9df5dcbe5fb350208d792f4b09"
+      }
+    },
+    {
+      "label": "Original launch header and runtime versions",
+      "source_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9",
+      "start_utf16": 0,
+      "end_utf16_exclusive": 1117,
+      "start_byte": 0,
+      "end_byte_exclusive": 1117,
+      "start_line": 1,
+      "end_line": 5,
+      "text": "[05Dec2026 09:03:59.785] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.259, --fml.neoFormVersion, 20240808.144430]\n[05Dec2026 09:03:59.787] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM [IP]+2-LTS\n[05Dec2026 09:03:59.788] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version [IP] by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure\n[05Dec2026 09:03:59.870] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev\n[05Dec2026 09:03:59.905] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER",
+      "text_identity": {
+        "size_bytes": 1117,
+        "sha256": "3c664c406d354fe51b6370e5af73800f7166b7ddfab89c41d2af505937349c54",
+        "git_blob": "e29b9762bad6a502f3e6fc57bb0e2d42ef0b0103"
+      }
+    },
+    {
+      "label": "Original five-conjunct predicate, diagnostic try and unconditional finally assertion",
+      "source_blob": "4be061794c037345f35c520408aed7abbe61ceac",
+      "start_utf16": 5202,
+      "end_utf16_exclusive": 8273,
+      "start_byte": 5202,
+      "end_byte_exclusive": 8273,
+      "start_line": 81,
+      "end_line": 121,
+      "text": "    @GameTest(template = \"formation_arena\", batch = \"native_entity_departure\", timeoutTicks = 100)\n    public static void nativeTournamentReturnMovesOnlyAfterSectionTraversal(GameTestHelper h) {\n        var f = new Fixture(h);\n        try {\n            var start = f.actor.position();\n            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);\n            h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), \"Saved native return crosses a real section boundary\");\n            var floor = BlockPos.containing(destination).below();\n            f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);\n            var saved = new CompoundTag(); saved.putString(\"dimension\", f.level.dimension().location().toString());\n            saved.putDouble(\"x\", destination.x); saved.putDouble(\"y\", destination.y); saved.putDouble(\"z\", destination.z);\n            f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved);\n            var witnesses = List.of(f.witness(), f.witness());\n            float health = f.actor.getHealth();\n            f.visibility(Visibility.HIDDEN);\n            h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)\n                            && f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                    \"The native leave callback retains the saved return without moving its current section entry\");\n            f.visibility(Visibility.TICKING);\n            h.runAfterDelay(1, () -> {\n                try {\n                    boolean safeReturn = f.actor.position().distanceToSqr(destination) < .001\n                                    && !f.actor.getPersistentData().contains(\"huntersgates:tournament_return\")\n                                    && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health\n                                    && witnesses.stream().noneMatch(Entity::isRemoved);\n                    try {\n                        if (!safeReturn) observeTournamentReturnFailure(f, start, destination, health, witnesses);\n                    } finally {\n                        h.assertTrue(safeReturn,\n                                \"Safe departure restores only the owned return, grants no health and preserves other section occupants\");\n                    }\n                    f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved.copy());\n                    TournamentService.departed(f.actor);\n                    h.assertTrue(!f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                            \"Explicit tournament departure remains synchronous outside native traversal\");\n                    f.close(); h.succeed();\n                } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n            });\n        } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n    }\n",
+      "text_identity": {
+        "size_bytes": 3071,
+        "sha256": "b07b5d8e58ab54d15deca34fe3e73199b38f266225e76e79c2c9a7c111937846",
+        "git_blob": "c121ef1ecc969bf4e61d19e874b52d8dc91f7f91"
+      }
+    },
+    {
+      "label": "Complete existing observer, bounded serialization and all output channels",
+      "source_blob": "4be061794c037345f35c520408aed7abbe61ceac",
+      "start_utf16": 8274,
+      "end_utf16_exclusive": 14276,
+      "start_byte": 8274,
+      "end_byte_exclusive": 14276,
+      "start_line": 122,
+      "end_line": 206,
+      "text": "    /** Terminal held-reference reads only; the original frozen assertion still fails. */\n    private static void observeTournamentReturnFailure(Fixture f, Vec3 start, Vec3 destination,\n            float originalHealth, List<Entity> witnesses) {\n        try {\n            var actor = f.actor;\n            var position = actor.position();\n            float currentHealth = actor.getHealth();\n            boolean pending = EntityDepartureCleanup.pending(actor);\n            var data = actor.getPersistentData();\n            boolean returnPresent = data.contains(\"huntersgates:tournament_return\");\n            var report = new java.util.LinkedHashMap<String, Object>();\n            report.put(\"kind\", \"read_only_tournament_return_failure_v1\");\n            report.put(\"source_commit\", boundedObservationText(System.getenv(\"GITHUB_SHA\")));\n            report.put(\"frozen_original_guard_pass\", false);\n            report.put(\"scope\", \"Held original actor, destination, witnesses and existing tag/queue scalars after the unchanged one-delay assertion failed\");\n            report.put(\"snapshot_reads_are_not_atomic\", true);\n            report.put(\"snapshot_conjuncts_are_post_predicate_reads\", true);\n            report.put(\"original_test_timeout_ticks\", 100);\n            report.put(\"original_observation_delay_ticks\", 1);\n            report.put(\"original_start\", observationPosition(start));\n            report.put(\"saved_destination\", observationPosition(destination));\n            report.put(\"actor_uuid\", actor.getUUID().toString());\n            report.put(\"actor_tick_count\", actor.tickCount);\n            report.put(\"actor_position\", observationPosition(position));\n            report.put(\"actor_removed\", actor.isRemoved());\n            report.put(\"actor_removal_reason\", String.valueOf(actor.getRemovalReason()));\n            report.put(\"actor_health\", observationNumber(currentHealth));\n            report.put(\"actor_max_health\", observationNumber(actor.getMaxHealth()));\n            report.put(\"original_health\", observationNumber(originalHealth));\n            report.put(\"destination_distance_squared\", observationNumber(position.distanceToSqr(destination)));\n            report.put(\"return_tag_present\", returnPresent);\n            if (returnPresent) {\n                var tag = data.getCompound(\"huntersgates:tournament_return\");\n                report.put(\"remaining_return\", java.util.Map.of(\n                        \"dimension\", boundedObservationText(tag.getString(\"dimension\")),\n                        \"position\", List.of(observationNumber(tag.getDouble(\"x\")),\n                                observationNumber(tag.getDouble(\"y\")), observationNumber(tag.getDouble(\"z\")))));\n            }\n            report.put(\"pending_any\", pending);\n            report.put(\"pending_combat\", EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.COMBAT));\n            report.put(\"pending_tournament\", EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.TOURNAMENT));\n            var rows = new ArrayList<java.util.Map<String, Object>>();\n            boolean witnessesPresent = true;\n            for (int i = 0; i < Math.min(2, witnesses.size()); i++) {\n                Entity witness = witnesses.get(i);\n                boolean removed = witness.isRemoved();\n                witnessesPresent &= !removed;\n                rows.add(java.util.Map.of(\"uuid\", witness.getUUID().toString(), \"removed\", removed,\n                        \"removal_reason\", String.valueOf(witness.getRemovalReason()),\n                        \"tick_count\", witness.tickCount, \"position\", observationPosition(witness.position())));\n            }\n            report.put(\"witness_count\", witnesses.size());\n            report.put(\"witnesses\", rows);\n            report.put(\"witnesses_omitted\", Math.max(0, witnesses.size() - rows.size()));\n            report.put(\"snapshot_conjuncts\", java.util.Map.of(\n                    \"at_saved_destination\", position.distanceToSqr(destination) < .001,\n                    \"return_tag_absent\", !returnPresent, \"pending_absent\", !pending,\n                    \"no_health_increase\", currentHealth <= originalHealth,\n                    \"original_witnesses_not_removed\", witnesses.size() == rows.size() && witnessesPresent));\n            report.put(\"not_measured\", List.of(\"destination load/collision/liquid/support at restoration\",\n                    \"actor pose or health at the earlier Post drain\", \"intermediate actor changes\"));\n            String json = new com.google.gson.GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report) + \"\\n\";\n            byte[] bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8);\n            if (bytes.length > 8192 || json.lines().anyMatch(line -> line.length() > 512)) {\n                System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE payload_bound\"); return;\n            }\n            var cwd = java.nio.file.Path.of(\"\").toAbsolutePath().normalize();\n            String profile = switch (cwd.getFileName().toString()) {\n                case \"gametest-world\" -> \"full\";\n                case \"gametest-without-society\" -> \"without-society\";\n                default -> null;\n            };\n            if (profile != null) {\n                var directory = cwd.getParent().resolve(\"modern-native-evidence\");\n                java.nio.file.Files.createDirectories(directory);\n                java.nio.file.Files.write(directory.resolve(profile + \"-tournament-return-failure-observation.json\"), bytes);\n            } else System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_FILE_UNAVAILABLE unexpected_working_directory\");\n            System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_FAILURE_BEGIN\");\n            System.out.print(json);\n            System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_FAILURE_END\");\n        } catch (Exception | LinkageError unavailable) {\n            System.out.println(\"HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE \" + unavailable.getClass().getSimpleName());\n        }\n    }\n",
+      "text_identity": {
+        "size_bytes": 6002,
+        "sha256": "419b7598951bbd3b865a15720647542f73803d9313122fcd3dcfded66318316c",
+        "git_blob": "211f92da39c9e8eeec07e1b02638b697e07716c2"
+      }
+    },
+    {
+      "label": "Complete Core collector file-selection and scrub-copy path",
+      "source_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6",
+      "start_utf16": 6340,
+      "end_utf16_exclusive": 10256,
+      "start_byte": 6340,
+      "end_byte_exclusive": 10256,
+      "start_line": 122,
+      "end_line": 182,
+      "text": "def collect(root: Path) -> dict:\n    build = root / \"addon\" / \"build\"\n    output = root / \"test-results\" / \"powers\"\n    output.mkdir(parents=True, exist_ok=True)\n    unit = sorted((build / \"test-results\" / \"test\").glob(\"TEST-*.xml\"))\n    native = [p for p in [build / \"gametest-world\" / \"gametest-results.xml\"] if p.is_file()]\n    without_society = [p for p in [build / \"gametest-without-society\" / \"gametest-results.xml\"] if p.is_file()]\n    result = {\n        \"schema\": 1,\n        \"commit\": os.environ.get(\"GITHUB_SHA\"),\n        \"unit_tests\": counts(unit),\n        \"native_integration\": counts(native),\n        \"without_optional_society\": counts(without_society),\n        \"society_coverage\": society_coverage(root, native, without_society),\n        \"client_visuals\": \"not_tested_in_this_job\",\n        \"rendered_client_evidence\": \"Separate required rendered-client job and artifact; do not infer its outcome from this report.\",\n    }\n    family_path=build / \"gametest-world/family-evidence.json\"\n    try:\n        family=json.loads(family_path.read_text(encoding=\"utf-8\"))\n        result[\"family_coverage\"]=verify_gameplay(catalog_at(root),family,os.environ.get(\"GITHUB_SHA\",\"local\"),catalog_hash_at(root))\n        (output / \"family-evidence.json\").write_text(json.dumps(family,indent=2)+\"\\n\",encoding=\"utf-8\")\n    except (OSError,ValueError,KeyError,TypeError) as error:\n        result[\"family_coverage\"]={\"status\":\"fail\",\"error\":str(error)}\n    try:\n        family=json.loads((build / \"gametest-without-society/family-evidence.json\").read_text(encoding=\"utf-8\"))\n        result[\"family_coverage_without_society\"]=verify_gameplay(catalog_at(root),family,os.environ.get(\"GITHUB_SHA\",\"local\"),catalog_hash_at(root),with_npcs=False)\n        (output / \"family-evidence-without-society.json\").write_text(json.dumps(family,indent=2)+\"\\n\",encoding=\"utf-8\")\n    except (OSError,ValueError,KeyError,TypeError) as error:\n        result[\"family_coverage_without_society\"]={\"status\":\"fail\",\"error\":str(error)}\n    files = unit + native + without_society\n    for directory, pattern in [(\"logs\", \"*.log\"), (\"crash-reports\", \"*.txt\")]:\n        files.extend((build / \"gametest-world\" / directory).glob(pattern))\n        files.extend((build / \"gametest-without-society\" / directory).glob(pattern))\n    for source in files:\n        if source.stat().st_size <= 16 * 1024 * 1024:\n            relative = source.relative_to(build)\n            target = output / relative\n            target.parent.mkdir(parents=True, exist_ok=True)\n            target.write_text(scrub(source.read_text(encoding=\"utf-8\", errors=\"replace\")), encoding=\"utf-8\")\n    # Preserve the actual bounded population measurement as a small standalone\n    # artifact as well as in its scrubbed native log. Never infer it from counts.\n    native_log = build / \"gametest-world\" / \"logs\" / \"latest.log\"\n    if native_log.is_file() and native_log.stat().st_size <= 16 * 1024 * 1024:\n        for line in native_log.read_text(encoding=\"utf-8\", errors=\"replace\").splitlines():\n            if \"HG_POPULATION_BENCH \" not in line:\n                continue\n            try:\n                benchmark = json.loads(line.split(\"HG_POPULATION_BENCH \", 1)[1])\n            except (ValueError, IndexError):\n                continue\n            if benchmark.get(\"schema\") == 1 and benchmark.get(\"fixture\") == \"native_phase3_population\":\n                result[\"population_benchmark\"] = benchmark\n                (output / \"population-benchmark.json\").write_text(\n                    json.dumps({\"commit\": result[\"commit\"], **benchmark}, indent=2) + \"\\n\", encoding=\"utf-8\")\n    text = json.dumps(result, indent=2) + \"\\n\"\n    (output / \"result.json\").write_text(text, encoding=\"utf-8\")\n    if summary := os.environ.get(\"GITHUB_STEP_SUMMARY\"):\n        with open(summary, \"a\", encoding=\"utf-8\") as stream:\n            stream.write(\"### Hunter powers verification\\n```json\\n\" + text + \"```\\n\")\n",
+      "text_identity": {
+        "size_bytes": 3916,
+        "sha256": "5594c1e2f92b11749985bf7e6f7033aa06f0f28edb63ab5a0c5182b0b1fb9577",
+        "git_blob": "779d362b60d3a6c04db3d8f9b8b5bc4a8c09149a"
+      }
+    },
+    {
+      "label": "Complete collector scrub function",
+      "source_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+      "start_utf16": 323,
+      "end_utf16_exclusive": 797,
+      "start_byte": 323,
+      "end_byte_exclusive": 797,
+      "start_line": 20,
+      "end_line": 27,
+      "text": "def scrub(text):\n    text=re.sub(r'(?i)(authorization|access_token|refresh_token|password|secret|api[_-]?key)(\\s*[=:]\\s*)\\S+',r'\\1\\2[REDACTED]',text)\n    text=re.sub(r'(?i)[A-Z]:[\\\\/]Users[\\\\/][^\\\\/\\s]+',r'C:/Users/[REDACTED]',text)\n    text=re.sub(r'[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}', '[EMAIL]', text)\n    text=re.sub(r'\\b(?:[0-9]{1,3}\\.){3}[0-9]{1,3}\\b','[IP]',text)\n    text=re.sub(r'\\b[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}\\b','[UUID]',text)\n    return text\n",
+      "text_identity": {
+        "size_bytes": 474,
+        "sha256": "064feee605ef24b7369e5cbf4a4c8c3d35557cf84143c86095865b53eebb9bac",
+        "git_blob": "5bf256eec8190bb30444ef5af29a85683b5c521c"
+      }
+    },
+    {
+      "label": "LOGGER-based failure reporter",
+      "source_blob": "dfb780e85dab1487fa76e3613e6c5976aa529807",
+      "start_utf16": 1017,
+      "end_utf16_exclusive": 2142,
+      "start_byte": 1017,
+      "end_byte_exclusive": 2142,
+      "start_line": 24,
+      "end_line": 41,
+      "text": "    public HuntersGatesTestMod(IEventBus bus) {\n        try {\n            GlobalTestReporter.replaceWith(new JUnitLikeTestReporter(new File(\"gametest-results.xml\")) {\n                @Override public void onTestFailed(net.minecraft.gametest.framework.GameTestInfo test) {\n                    super.onTestFailed(test);\n                    com.mojang.logging.LogUtils.getLogger().error(\"HG_NATIVE_FAILURE {}\", test.getTestName(), test.getError());\n                    // A later native crash must not hide earlier concrete failures.\n                    // The partial file is diagnostic only; release gates consume the final report.\n                    try { save(new File(\"gametest-results.partial.xml\")); }\n                    catch (javax.xml.transform.TransformerException error) {\n                        throw new IllegalStateException(\"Could not retain the native failure report\", error);\n                    }\n                }\n            });\n        } catch (ParserConfigurationException exception) {\n            throw new IllegalStateException(\"Cannot initialize native GameTest XML reporter\", exception);\n        }\n",
+      "text_identity": {
+        "size_bytes": 1125,
+        "sha256": "ff92c68bb7a4532d8839b1702eae53d1329df4d205ef3573300bf12a541c0c7f",
+        "git_blob": "b98c0bc6365cd613cd611a99548722a82d6f618b"
+      }
+    },
+    {
+      "label": "Actual profile-directory selection",
+      "source_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "start_utf16": 5924,
+      "end_utf16_exclusive": 6819,
+      "start_byte": 5924,
+      "end_byte_exclusive": 6819,
+      "start_line": 99,
+      "end_line": 110,
+      "text": "def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?\n        (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :\n        (withoutSociety ? 'gametest-without-society' : 'gametest-world')\n// Test holders are discovered from compiled mod output, not from Gradle's source\n// filters. Keep every optional-runtime combination in its own output directory\n// so a full-runtime compilation cannot leak stale holders into a later absence\n// run (or make that run silently inherit the previous classpath).\ndef gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +\n        (cityRuntime ? '-cities' : '-no-cities') +\n        (transportRuntime ? '-transport' : '-no-transport') +\n        (withoutSociety ? '-no-society' : '-society') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')\n",
+      "text_identity": {
+        "size_bytes": 895,
+        "sha256": "ce18255469df737c4a2c7b93b6d3748ab49ea83c18a8cca213863199ddd7ebe6",
+        "git_blob": "2a3c2d98bfc3bf0216cb07f9b06c85ecf84b614a"
+      }
+    },
+    {
+      "label": "Actual GameTest runtime directory configuration",
+      "source_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "start_utf16": 13131,
+      "end_utf16_exclusive": 13821,
+      "start_byte": 13131,
+      "end_byte_exclusive": 13821,
+      "start_line": 237,
+      "end_line": 247,
+      "text": "        gameTestServer {\n            type = 'gameTestServer'\n            sourceSet = sourceSets.gameTest\n            loadedMods = [mods.huntersgates, mods.huntersgates_test]\n            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'\n            systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')\n            systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')\n            systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)\n            gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile\n        }\n",
+      "text_identity": {
+        "size_bytes": 690,
+        "sha256": "c53dc203a1f4c62c25770c87b9efd0c5baaf20c54111e82d0c8b3e5a3fad57ca",
+        "git_blob": "51e8ad67e543a5732c8df4f81ef7a859830b04dc"
+      }
+    },
+    {
+      "label": "Original absence command, always collector and artifact upload",
+      "source_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "start_utf16": 10297,
+      "end_utf16_exclusive": 11377,
+      "start_byte": 10297,
+      "end_byte_exclusive": 11377,
+      "start_line": 217,
+      "end_line": 242,
+      "text": "      - name: Verify player powers with optional Hunter Society absent\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer\n      - name: Collect scrubbed test evidence\n        if: always()\n        run: python tools/collect_addon_results.py\n      - name: Package verified first-party addon and checksums\n        id: release-bundle\n        run: python tools/publish_power_release.py package\n      - name: Upload addon\n        id: addon-artifact\n        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        with:\n          name: huntersgates-${{ github.sha }}\n          path: addon/build/release/\n          if-no-files-found: error\n          retention-days: 7\n      - name: Upload test results\n        if: always()\n        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        with:\n          name: huntersgates-test-results-${{ github.sha }}\n          path: test-results/powers/\n          if-no-files-found: warn\n          retention-days: 7\n",
+      "text_identity": {
+        "size_bytes": 1080,
+        "sha256": "c33c81f2dfb9a304562c850704a39d300630820179a1747b780646eeda520072",
+        "git_blob": "440ce5b4a55e7c369a70cd50d0470a51d6a46039"
+      }
+    }
+  ],
+  "prior_xml_and_compound_assertion_bundle": "8d5e405b46be22b941faf2cb2139808bfe125f94",
+  "source_path_binding": "fcf90009ba18f3111d540087c4257668f4eb1f11",
+  "interpretation_limits": [
+    "The fully recovered artifact member is the collector-written scrubbed file log, not the unavailable Actions console log.",
+    "Zero diagnostic tokens are exact facts about the complete file member only. They do not prove no System.out emission or no diagnostic file creation.",
+    "The finally assertion preserves the original failed safeReturn and can replace an exception from the preceding diagnostic call.",
+    "The existing observer rereads after the failed short-circuit predicate. No snapshot or original failed-conjunct value is present here.",
+    "Original archive contains no separate tournament snapshot member; Core collector does not select the observer's modern-native-evidence directory."
+  ]
+}

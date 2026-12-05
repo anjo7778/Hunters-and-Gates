@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "root_core_guard_diagnostic_terminal_immutable_tree_binding",
+  "at": "2026-12-05 11:09:13 UTC",
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-combined157af-tournament-return-observation-20261205",
+    "node_id": "REF_kwDOWB8r6NoAUXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtY29tYmluZWQxNTdhZi10b3VybmFtZW50LXJldHVybi1vYnNlcnZhdGlvbi0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-combined157af-tournament-return-observation-20261205",
+    "object": {
+      "sha": "0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0cc1c41f7aa546daf2376edcbe628e600a788ae8"
+    }
+  },
+  "commit": {
+    "sha": "0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+    "node_id": "C_kwDOWB8r6NoAKDBjYzFjNDFmN2FhNTQ2ZGFmMjM3NmVkY2JlNjI4ZTYwMGE3ODhhZTg",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T10:50:38Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T10:50:38Z"
+    },
+    "tree": {
+      "sha": "8db651ddf89d7f3c54899d0b9dfac6d72e5e3211",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/8db651ddf89d7f3c54899d0b9dfac6d72e5e3211"
+    },
+    "message": "Observe original tournament return guard and retain bounded failure evidence",
+    "parents": [
+      {
+        "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "exact": true,
+  "complete_actual_tree_peer": {
+    "size_bytes": 3489,
+    "sha256": "c34a446a70cdd07058a52b0f0fdb44e24c3de80215369cd90075d8676b4c5524",
+    "git_blob": "5c21bc7a7497926d5d5a12b966d723a4107e56c3"
+  },
+  "complete_plan": {
+    "size_bytes": 3292879,
+    "sha256": "396a088c8ec7328c9be99c11ad4ef400015dba221542ce9b7ec3888f676bfe63",
+    "git_blob": "ce0c3cb9885b4ee44fcdfd826764aa3a4c9688c5"
+  },
+  "run": 47511856391,
+  "job": 145648717549,
+  "qualifying_run": false,
+  "native_acceptance": false
+}

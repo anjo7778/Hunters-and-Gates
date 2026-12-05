@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "arsenal_linkage_checker_inputs",
+  "primary_bundle": {
+    "size_bytes": 128941,
+    "sha256": "ab75273554bd4786790258cf726f6b3927f68096839d215c5d9edff62890d66e",
+    "git_blob": "8ca9b43ac0ce1e583bcd3ce8868ad80925c5112f"
+  },
+  "author_inputs": "461d64cd6c54e7a1bbcf75866adeeeb842055340",
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "call": "checkArsenalLinkage(JSON.parse(primaryBundleText), completeAuthorInputArray, G)",
+  "no_runtime": true
+}

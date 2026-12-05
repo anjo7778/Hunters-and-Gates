@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "current_core_compound_failure_analysis_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-current-core-return-failure/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4a234f2903bbea765169e34f22afd2d8c558897",
+      "size_bytes": 4927,
+      "sha256": "366ba9edca4ebb36088cc9d849726fe50161cc3914dccda77d2f39ab775383c4",
+      "git_blob": "d4a234f2903bbea765169e34f22afd2d8c558897"
+    },
+    {
+      "path": "docs/evidence/phase6-current-core-return-failure/literal-source-evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d5e405b46be22b941faf2cb2139808bfe125f94",
+      "size_bytes": 31645,
+      "sha256": "83070dab5b92ed34560ec2280090aa162090508c18be1d59b323de6ee301bfbd",
+      "git_blob": "8d5e405b46be22b941faf2cb2139808bfe125f94"
+    },
+    {
+      "path": "docs/evidence/phase6-current-core-return-failure/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36e99091bc5a5227ae605f9802fefe95d849da9d",
+      "size_bytes": 6959,
+      "sha256": "1b0b063a505def11eaa41b5f8d7b78aa3f8dde103fe125b33b6520de9e1906a6",
+      "git_blob": "36e99091bc5a5227ae605f9802fefe95d849da9d"
+    },
+    {
+      "path": "docs/evidence/phase6-current-core-return-failure/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e93aaf63924e425be4a71b5b6a74ac2c5b0c9959",
+      "size_bytes": 1626,
+      "sha256": "c5b7eca90280cfc3ce28771a48d743a78f8358bd0fbcf58acf374e55b21177b6",
+      "git_blob": "e93aaf63924e425be4a71b5b6a74ac2c5b0c9959"
+    },
+    {
+      "path": "docs/evidence/phase6-current-core-return-failure/source-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcf90009ba18f3111d540087c4257668f4eb1f11",
+      "size_bytes": 4600,
+      "sha256": "8fd63ffadb52d49aebd8411c9f4861883f6612a85aa9d4ecee001201590b128e",
+      "git_blob": "fcf90009ba18f3111d540087c4257668f4eb1f11"
+    }
+  ],
+  "files_count": 5,
+  "scope": "Exact saved XML and source proof only; original absence file-log contents and failing conjunct remain unknown."
+}

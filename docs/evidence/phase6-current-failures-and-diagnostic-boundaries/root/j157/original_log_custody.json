@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "root_single_original_reader_log_complete_custody",
+  "owner": "/root",
+  "run_id": 47512412780,
+  "job_id": 145650457960,
+  "source_commit": "e0fc0856029c9d52ed297ef1cfaca9f423f85ce4",
+  "terminal": "56d81a5e5e80a330eeec10d478affca652ee5246",
+  "source_binding": "c9ddad7b65d34a0bca918ba86fba203374bb8046",
+  "intent": "0743cbbc21c1e83aafc50c7e58f57cacfe232f45",
+  "consumed_marker": "cfeef8c61af71afde437bdec5b9d1a9e9edc2c46",
+  "requests": 1,
+  "classification": {
+    "kind": "candidate_original_timestamped_job_log",
+    "original_log_available": true,
+    "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+  },
+  "complete_original": {
+    "size_bytes": 308938,
+    "sha256": "2825e4d778b83b46f0d9e9b4db7b2322eb4328b31e698d2d7586e883adb38b52",
+    "git_blob": "4752674c3ae88abe06765ab5f94447275069b92d"
+  },
+  "full_original_UTF8_and_BOM_preserved": true,
+  "full_Git_readback_exact": true,
+  "analysis_before_save": false,
+  "retry_allowed": false,
+  "native_acceptance": false
+}

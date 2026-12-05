@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "kind": "retained_core_absence_log_exact_source_and_chain_binding",
+  "proposed_branch": "diagnostic/phase6-combined157af-core-absence-log-20261205",
+  "proposed_workflow": ".github/workflows/phase6-combined157af-core-absence-log.yml",
+  "source_commit": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+  "source_tree": "dbc761736a5849722f130fad26b00f6d31a50eb6",
+  "source_ordered_parents": [
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "source_role": "Successful retained-custody reader push head; new helper must be its sole child.",
+  "original_native_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "original_checkout_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "original_merge_ordered_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "original_native_job_conclusion": "failure",
+  "original_native_actions_log": "unavailable; permanently consumed retrieval failure; no retry or alternate",
+  "first_inspection": {
+    "bytes": 112937,
+    "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
+    "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
+  },
+  "first_inspection_kind": "original_failed_combined157af_core_custody_only",
+  "first_recovery": "76f5665d4af4c784512d502c78c91d0d4be2eea3",
+  "first_helper_terminal": "1dc3ca511ff3bdc61b81b80ae8e4b7f52581b684",
+  "first_helper_log_custody": "ec1e0d1eba9b43e2826ddfcbe967053cefc93120",
+  "retained_artifact_metadata": "cf857192384b29cdbe29caf3739b128963017d89",
+  "forbidden_original_artifact_id": 15925202216,
+  "only_new_retained_copy_artifact_id": 15927006543,
+  "exact_inner_zip": {
+    "bytes": 3024222,
+    "sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
+    "git_blob": "2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"
+  },
+  "exact_selected_absence_log": {
+    "bytes": 9740984,
+    "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+    "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+  },
+  "member_path": "gametest-without-society/logs/latest.log",
+  "historical_original_member_computed_git_identity_is_not_a_saved_body": true,
+  "first_original_member_count": 262,
+  "first_selection_state": {
+    "limit": 8388608,
+    "status": "portable_omitted",
+    "reason": "individual_export_bound"
+  },
+  "new_selection": {
+    "limit": 9740984,
+    "identity_fixed": true,
+    "changed_only_in_new_reader": true,
+    "not_a_generic_limit_widening": true
+  },
+  "inherited_bounds": {
+    "outer_zip": 134217728,
+    "member_and_gzip_output": 33554432,
+    "combined_expansion": 536870912,
+    "members_each_layer": 1024,
+    "portable_payload_total": 4194304,
+    "receipt": 1048576,
+    "hosted_log": 16777216,
+    "workflow_minutes": 15,
+    "retention_days": 90
+  },
+  "new_export_order": [
+    "inspection.json",
+    "original-first-inspection.json.gz",
+    "original-core-without-society-latest.log.gz",
+    "original-core-native.zip.gz"
+  ],
+  "portable_binary_archive_may_be_omitted_but_complete_outer_and_inner_remain_retained": true,
+  "source_proof": {
+    "complete_nine_bodies": [
+      {
+        "path": ".github/workflows/powers.yml",
+        "bytes": 12714,
+        "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+        "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+      },
+      {
+        "path": "addon/build.gradle",
+        "bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      {
+        "path": "tools/fetch_addon_dependencies.py",
+        "bytes": 3247,
+        "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+        "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+      },
+      {
+        "path": "tools/collect_addon_results.py",
+        "bytes": 10550,
+        "sha256": "ca24316a95807048c72524dc6c8b667d96d0f858a1e6bd32a87e9aba2d049925",
+        "git_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6"
+      },
+      {
+        "path": "tools/compatibility.py",
+        "bytes": 7475,
+        "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+        "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+      },
+      {
+        "path": "tools/family_evidence.py",
+        "bytes": 4892,
+        "sha256": "e5fc3f20ac4336be4c6615ebf976b52819a262244b4b83b0e89f4b0c4320b266",
+        "git_blob": "66226773f280865247c120dda8bdcb38a4597a50"
+      },
+      {
+        "path": "tools/verify_god_acquisition.py",
+        "bytes": 15558,
+        "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f",
+        "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b"
+      },
+      {
+        "path": "tools/verify_npc_aegis_acquisition.py",
+        "bytes": 24023,
+        "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+        "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+      },
+      {
+        "path": ".github/workflows/phase6-combined157af-core-originals.yml",
+        "bytes": 33462,
+        "sha256": "2a297fbd87b8fa7e349e26d6ebadc6f6ec19c238896a5f17a70a9fe0ce0410d0",
+        "git_blob": "6e20aeccde92fb9b820b9e3b46da2b82709727a9"
+      }
+    ],
+    "complete_bytes": 183181,
+    "fresh_commit_api": {
+      "size_bytes": 1224,
+      "sha256": "5441ec8de5ce620839a617881f3911add9d52802a22534941de6b2c073a584f5",
+      "git_blob": "73355d38fc821f5164a2663684c1263b1223e4db"
+    },
+    "fresh_directory_apis": [
+      {
+        "path": ".github/workflows",
+        "size_bytes": 23305,
+        "sha256": "1316f8a517eab56bf3877cd46be6ab4cb09bfd821547b98832fc782416926d46",
+        "git_blob": "502db989c94f0e29bcf932c5223abb617e1841f6"
+      },
+      {
+        "path": "addon",
+        "size_bytes": 11222,
+        "sha256": "a53256eea2945c9cf182f6f15e9f95ad4e992c4ddb58066e2ec700f34ada6bfa",
+        "git_blob": "f1b2ddbce37bd2f96ff596945cdb9c636aefb009"
+      },
+      {
+        "path": "tools",
+        "size_bytes": 103083,
+        "sha256": "831dfb39fad497b9f87823f7bf9b734dc457f6b2edaf03eb3513b0fa94a6aee9",
+        "git_blob": "a77075d00b838331f9ec4870b79768bce2628aed"
+      }
+    ],
+    "scope": "Fresh narrow contents bindings at exact2f55 source, not a new recursive full-tree peer."
+  },
+  "archive_chain": "Hash exact outer ZIP; inspect all outer CRC/hash rows; require exact first receipt and inner ZIP; precheck combined expansion before inner extraction; inspect all inner CRC/hash rows; require full inner manifest equality to first receipt; require exact log identity; full postchecks and unchanged clean source.",
+  "decoding_scope": "Whole archived bytes only. The file log is already collector-scrubbed and may include prior UTF-8 replacement. No snapshot interpretation, native-log restoration, cause inference, verifier replay or native acceptance occurs in producer/decoder.",
+  "native_failure_evidence": {
+    "absence_xml": "28026bb50867d089ee3fa2a647b31bfe1afc44bc",
+    "full_xml": "958483c2fc62fae1ac94b5071e776bb60e107769",
+    "fixture": "4be061794c037345f35c520408aed7abbe61ceac",
+    "compound_failure": "nativetournamentreturnmovesonlyaftersectiontraversal; failing conjunct remains unknown",
+    "existing_observer": "HG_NATIVE_TOURNAMENT_RETURN_FAILURE_BEGIN/END is emitted to the existing file log if its bounded serialization succeeds; no output availability is assumed."
+  },
+  "inherited_error_label": "The unchanged validate_spec function retains its historical native-modern error text. All actual fixed identities, receipt kinds and selected member bindings are Core-specific.",
+  "runtime_or_original_requests_by_author": 0,
+  "ref_actions_by_author": 0
+}

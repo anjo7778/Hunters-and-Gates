@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "kind": "current_journey_budget_and_selection_source_review",
+  "base_factual_analysis": "8d8bc090f62920774bbc950b7f4dabcb17da2888",
+  "whole_original_report": "b82e18e0264134183dc032c0ffa3aa0257d36a34",
+  "report_literal": "9aac882761ef6f426cbcde23e342d6753856d022",
+  "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "source_selections": [
+    {
+      "key": "bound",
+      "path": "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java",
+      "size_bytes": 4103,
+      "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+      "git_blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31",
+      "selections": [
+        {
+          "first_line": 1,
+          "last_line": 65,
+          "start_utf16": 0,
+          "end_utf16": 4103,
+          "size_bytes": 4103,
+          "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+          "git_blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31",
+          "literal": "package com.huntersandgates.test;\n\nimport java.util.HashSet;\nimport java.util.List;\n\n/** Test-only bound derived from a frozen, finite native single-track timetable.\n * It does not advance a clock, reserve a turn, or predict an unadmitted departure. */\npublic final class NativeTimetableBound {\n    public static final String POLICY=\"finite_native_ferry_rotation_v1\";\n    public static final String TRAIN_POLICY=\"finite_native_train_rotation_v1\";\n    public static final long QUANTUM_MILLIS=50,STOP_GRACE_MILLIS=10_000,MAX_BUDGET_MILLIS=2_700_000;\n    public static final int MAX_SIDINGS=64,MAX_DEPARTURES=65_536;\n    public record Schedule(long siding,long circuitMillis,long repeatMillis,List<Long> departures,\n                           boolean active,boolean servesItinerary) {\n        public Schedule {\n            if(departures==null||departures.isEmpty()||departures.size()>MAX_DEPARTURES)\n                throw new IllegalArgumentException(\"Missing or oversized native departure table\");\n            departures=List.copyOf(departures);\n        }\n    }\n    public record Bound(long entryMillis,long residualMillis,long rotationMillis,long budgetMillis,long deadlineMillis) {\n        public long budgetTicks(){return budgetMillis/QUANTUM_MILLIS;}\n    }\n    private NativeTimetableBound(){}\n\n    public static long maximumGap(Schedule schedule){\n        if(schedule.circuitMillis()<=0||schedule.repeatMillis()<=0)\n            throw new IllegalArgumentException(\"Native circuit and finite repeat must be positive\");\n        var slots=schedule.departures();long first=slots.getFirst(),last=slots.getLast();\n        if(first<0)throw new IllegalArgumentException(\"Negative native departure\");\n        long gap=Math.subtractExact(Math.addExact(first,schedule.repeatMillis()),last);\n        if(gap<=0)throw new IllegalArgumentException(\"Native slots do not form a finite cycle\");\n        for(int index=1;index<slots.size();index++){\n            long distance=Math.subtractExact(slots.get(index),slots.get(index-1));\n            if(distance<=0)throw new IllegalArgumentException(\"Native slots are not strictly increasing\");\n            gap=Math.max(gap,distance);\n        }\n        return gap;\n    }\n\n    public static Bound calculate(long entryMillis,List<Schedule> schedules){\n        if(entryMillis<0||schedules==null||schedules.isEmpty()||schedules.size()>MAX_SIDINGS)\n            throw new IllegalArgumentException(\"Missing or oversized native component\");\n        long residual=0,rotation=0;int slots=0,active=0;boolean serves=false;var ids=new HashSet<Long>();\n        for(var schedule:schedules){\n            if(!ids.add(schedule.siding()))throw new IllegalArgumentException(\"Duplicate native siding\");\n            slots=Math.addExact(slots,schedule.departures().size());\n            if(slots>MAX_DEPARTURES)throw new IllegalArgumentException(\"Native component departure bound exceeded\");\n            long circuitWithGrace=Math.addExact(schedule.circuitMillis(),STOP_GRACE_MILLIS+QUANTUM_MILLIS);\n            rotation=Math.addExact(rotation,Math.addExact(maximumGap(schedule),circuitWithGrace));\n            if(schedule.active()){active++;residual=circuitWithGrace;}\n            serves|=schedule.servesItinerary();\n        }\n        if(active>1||!serves)throw new IllegalArgumentException(\"Component is occupied by opposing vehicles or does not serve the itinerary\");\n        // The currently active vehicle may already have passed the boarding\n        // platform. Allow its remaining circuit, then one complete fair siding\n        // rotation, including its own next opportunity. This is deliberately\n        // independent of incidental native ID order and first-departure phase.\n        long sum=Math.addExact(rotation,residual);\n        long budget=Math.multiplyExact(Math.floorDiv(Math.addExact(sum,QUANTUM_MILLIS-1),QUANTUM_MILLIS),QUANTUM_MILLIS);\n        if(budget>MAX_BUDGET_MILLIS)throw new IllegalArgumentException(\"Finite native wait exceeds the unchanged whole-client bound\");\n        return new Bound(entryMillis,residual,rotation,budget,Math.addExact(entryMillis,budget));\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "key": "transit",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 150748,
+      "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+      "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+      "selections": [
+        {
+          "first_line": 57,
+          "last_line": 103,
+          "start_utf16": 2894,
+          "end_utf16": 5421,
+          "size_bytes": 2527,
+          "sha256": "1c2f213bb3c5ac56c30200f0c1708fd7b74533c72ea96ad8bd13cde1445d4b95",
+          "git_blob": "a59bd6ccd37dc32f9e2adb2a023c2a8417c6e2a2",
+          "literal": "    private static final TicketType<UUID> ENDPOINT_TICKET=TicketType.create(\n            \"huntersgates_client_endpoint\",Comparator.<UUID>naturalOrder());\n    private static final Set<Mode> RAIL=EnumSet.of(Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,Mode.INTERNATIONAL_RAIL);\n    private final RenderedModernRoadJourneys.Harness h;\n    private final RenderedModernRoadJourneys ui;\n    private final Minecraft mc;\n    private final Queue<ChunkPos> exploration=new ArrayDeque<>();\n    private EndpointRequest pendingEndpoint;\n    private final List<Ride> completed=new ArrayList<>();\n    private final Ride train=new Ride(\"international_train\",\"RAIL\",RAIL,1,false);\n    private final Ride returnTrain=new Ride(\"return_train\",\"RAIL\",RAIL,1,false);\n    private final Ride metro=new Ride(\"metro_transfer\",\"METRO\",Set.of(Mode.METRO),2,false);\n    private final Ride flight=new Ride(\"passenger_flight\",\"FLIGHT\",Set.of(Mode.FLIGHT),1,false);\n    private final Ride charter=new Ride(\"private_charter\",\"CHARTER\",Set.of(Mode.FLIGHT),1,true);\n    private final Ride ferry=new Ride(\"coastal_ferry\",\"FERRY\",Set.of(Mode.FERRY),1,false);\n    private final Ride returnFerry=new Ride(\"return_ferry\",\"FERRY\",Set.of(Mode.FERRY),1,false);\n    private int expectedJourneys;\n    private int explicitRequests;\n    private volatile Vec3 viewpoint;\n    private volatile boolean inJourney;\n    private boolean railWaitingCrouch;\n\n    private static final class Ride {\n        final String name,filter;\n        final Set<Mode> modes;\n        final int expectedLegs;\n        final boolean charter;\n        volatile InfrastructurePlan.Facility origin,destination;\n        volatile UUID ticket;\n        volatile CityTerminalNetwork.Snapshot ticketReply;\n        volatile long charterAircraft;\n        CompletableFuture<PrivateAirService.Offer> charterOfferPending;\n        List<Route> routes=List.of();\n        List<Leg> legs=List.of();\n        Set<UUID> ticketsBefore=Set.of();\n        Trip saved;\n        long before,after,paid,startTick,endTick;\n        int requestsBefore;\n        Ride(String name,String filter,Set<Mode> modes,int expectedLegs,boolean charter){\n            this.name=name;this.filter=filter;this.modes=Set.copyOf(modes);this.expectedLegs=expectedLegs;this.charter=charter;\n        }\n    }\n    private static final class Leg {\n        final Route route;\n        final RailInfrastructurePlan.Stop origin,destination;\n        final long originPlatform,destinationPlatform,nativeRoute;\n        final Set<Integer> countries=new LinkedHashSet<>();\n"
+        },
+        {
+          "first_line": 279,
+          "last_line": 287,
+          "start_utf16": 15754,
+          "end_utf16": 16238,
+          "size_bytes": 484,
+          "sha256": "7c1b39a5aad4d9721895c476a2b611793a6c7e907414c616f9a9aadf97296418",
+          "git_blob": "bb837c4493662ee3eb74a5b2d9886092d477e7b1",
+          "literal": "            }\n        require(cases==54,\"All finite native A320 geometry comparison cases must run\");\n        h.receipt(\"air_pose_math\",Map.of(\"cases\",cases,\"points_per_case\",3,\"maximum_error\",maximumError,\"tolerance\",1e-5,\n                \"scope\",\"Geometry equivalence only; no native journey or movement acceptance\"));\n    }\n\n    public void appendJourneys(){\n        append(train,null);append(returnTrain,train);append(metro,null);append(flight,null);append(charter,flight);\n    }\n"
+        },
+        {
+          "first_line": 420,
+          "last_line": 450,
+          "start_utf16": 29475,
+          "end_utf16": 32336,
+          "size_bytes": 2861,
+          "sha256": "a60a922da8552f11c0d0b2c4f1afcccb5261ef53ba7889c8f3326a059dfbc74b",
+          "git_blob": "710ce82e19b22152c59717c5c0f3498f8431115c",
+          "literal": "    private void select(ServerPlayer p,Ride ride,Ride reverse){\n        require(!inJourney,\"A prior native journey remains active\");\n        require(pendingEndpoint==null&&exploration.isEmpty(),\"A prior endpoint request remains active\");\n        var facilities=InfrastructureServer.planFor(p.serverLevel()).orElseThrow();\n        List<Candidate> pairs=new ArrayList<>();\n        if(reverse!=null)pairs.add(new Candidate(reverse.destination,reverse.origin,1));\n        else{\n            FacilityKind kind=ride.filter.equals(\"FERRY\")?FacilityKind.PORT:ride.filter.equals(\"METRO\")?FacilityKind.METRO_STATION:ride.filter.equals(\"FLIGHT\")?FacilityKind.AIRPORT:FacilityKind.RAIL_STATION;\n            var stops=facilities.facilities().stream().filter(f->kind==FacilityKind.PORT?com.huntersandgates.transport.service.WaterwayPlan.ferryFacility(f):f.kind()==kind).toList();\n            for(var from:stops)for(var to:stops)if(from.id().compareTo(to.id())<0&&(kind==FacilityKind.PORT|| (kind==FacilityKind.METRO_STATION?from.site().equals(to.site()):from.countryId()!=to.countryId())))\n                pairs.add(new Candidate(from,to,(long)from.entrance().distSqr(to.entrance())));\n        }\n        pairs.sort(Comparator.comparingLong(Candidate::distance).thenComparing(c->c.from.id()));\n        for(var pair:pairs.stream().limit(128).toList()){\n            var quote=TransportService.quote(p.server,pair.from.id(),pair.to.id(),TransportState.MAX_MONEY,ride.modes);\n            if(quote.available()&&quote.legs().size()==ride.expectedLegs&&quote.legs().stream().allMatch(r->r.distance()<=MAX_CHECKPOINTS*CHECKPOINT_METRES)){\n                ride.origin=pair.from;ride.destination=pair.to;ride.routes=quote.legs();break;\n            }\n        }\n        require(ride.origin!=null,\"No bounded native itinerary satisfies \"+ride.name);\n        var plan=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();var legs=new ArrayList<Leg>();\n        var chunks=new LinkedHashSet<ChunkPos>();\n        for(var route:ride.routes){var from=plan.stop(route.origin()).orElseThrow();var to=plan.stop(route.destination()).orElseThrow();\n            Platform origin=platform(simulator,from),destination=platform(simulator,to);require(origin!=null&&destination!=null,\"A quoted itinerary has no native platforms\");\n            legs.add(new Leg(route,from,to,origin.getId(),destination.getId()));\n            for(var f:List.of(from.facility(),to.facility())){var box=f.footprint();\n                for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new ChunkPos(x,z));\n            }\n        }\n        ride.legs=List.copyOf(legs);ride.requestsBefore=explicitRequests;exploration.addAll(chunks);\n    }\n"
+        },
+        {
+          "first_line": 1567,
+          "last_line": 1650,
+          "start_utf16": 117292,
+          "end_utf16": 124263,
+          "size_bytes": 6971,
+          "sha256": "0e64b59024fa249da8a1a1e885ca1964f02d33e5ed0cb3df7e9b9384ac02b137",
+          "git_blob": "34f3d1104ca617a616589931f86841e0077060eb",
+          "literal": "    private boolean charterOffer(Ride ride) {\n        Leg leg=ride.legs.getFirst();leg.boardingStep=\"wait for a real empty charter aircraft with open doors\";\n        // This is the same native open-door window needed to board. Begin the\n        // approved immutable AIR observation before purchase, then retain its\n        // exact entry/deadline/history through actual ticketing and boarding.\n        nativeWait(ride,leg);\n        if(leg.nativeReading==null)return false;\n        if(ride.charterOfferPending!=null&&ride.charterOfferPending.isDone()) {\n            var offer=ride.charterOfferPending.join();ride.charterOfferPending=null;\n            if(offer.available()){ride.charterAircraft=offer.aircraft();return true;}\n        }\n        if(ride.charterOfferPending==null) {\n            var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,\"Charter availability lost its actual native player/server\");\n            UUID playerId=mc.player.getUUID();\n            ride.charterOfferPending=server.submit(()->{\n                var player=server.getPlayerList().getPlayer(playerId);require(player!=null,\"Actual charter customer absent\");\n                return PrivateAirService.offer(player,ride.origin.id(),ride.destination.id());\n            });\n        }\n        return false;\n    }\n    private boolean nativeWait(Ride ride,Leg leg){\n        if(!Objects.equals(leg.nativeObservationStep,leg.boardingStep)) {\n            // An old read may finish after the intervening ordinary menu steps.\n            // Drop only its future handle; the read has no mutations. Preserve\n            // the original observer, entry, deadline, wall start and history,\n            // then obtain a fresh timestamp for this new exact watchdog step.\n            leg.nativeObservationStep=leg.boardingStep;leg.nativePending=null;leg.nativeRequestedAt=0;\n        }\n        if(airMode(ride)){\n            long now=System.nanoTime();if(leg.nativeAirWaitStartedAt==0)leg.nativeAirWaitStartedAt=now;\n            require(now-leg.nativeAirWaitStartedAt<2_700_000_000_000L,\"Approved AIR boarding 45-minute wall limit exceeded\");\n        }\n        if(leg.nativePending!=null&&leg.nativePending.isDone()){\n            var reading=leg.nativePending.join();leg.nativePending=null;\n            long entryTick=((Number)reading.entry().get(\"entry_server_tick\")).longValue();\n            long elapsed=reading.nativeMillis()-reading.bound().entryMillis();\n            require(elapsed>=0&&elapsed%50==0&&Math.abs(elapsed-Math.multiplyExact(reading.serverTick()-entryTick,50))<=50,\n                    \"Native surface clock is not the actual 50ms server-tick simulation\");\n            if(leg.nativeReading!=null)require(reading.serverTick()>=leg.nativeReading.serverTick()&&reading.nativeMillis()>=leg.nativeReading.nativeMillis(),\"Native surface observation moved backwards\");\n            require(leg.nativeProgress.size()<4096,\"Native surface wait observation bound exceeded\");\n            if(leg.nativeFirstObservedAt==0)leg.nativeFirstObservedAt=reading.observedAtNanos();\n            var progress=new LinkedHashMap<String,Object>();progress.put(\"server_tick\",reading.serverTick());progress.put(\"native_millis\",reading.nativeMillis());\n            progress.put(\"wall_elapsed_millis\",(reading.observedAtNanos()-leg.nativeFirstObservedAt)/1_000_000L);progress.put(\"riding_native_vehicle\",reading.ridingVehicle());\n            if(airMode(ride))progress.put(\"native_fleet\",reading.fleet().stream().map(body->{\n                var compact=new LinkedHashMap<String,Object>();for(String key:List.of(\"vehicle\",\"siding\",\"on_route\",\"path_sections\",\"models\"))compact.put(key,body.get(key));return Map.copyOf(compact);\n            }).toList());\n            leg.nativeProgress.add(Map.copyOf(progress));\n            leg.nativeReading=reading;var facts=new LinkedHashMap<>(reading.entry());facts.put(\"progress\",List.copyOf(leg.nativeProgress));\n            if(airMode(ride)){\n                if(leg.nativeProgress.size()==1)leg.nativeAirEntryDelayMillis=(reading.observedAtNanos()-leg.nativeAirWaitStartedAt)/1_000_000L;\n                facts.put(\"boarding_wall_limit_millis\",2_700_000L);facts.put(\"entry_wall_delay_millis\",leg.nativeAirEntryDelayMillis);\n                facts.put(\"boarding_wall_elapsed_millis\",(reading.observedAtNanos()-leg.nativeAirWaitStartedAt)/1_000_000L);\n            }\n            facts.put(\"schedule_revalidations\",leg.nativeProgress.size());facts.put(\"final_schedules\",reading.schedules());\n            facts.put(\"final_fleet\",reading.fleet());facts.put(\"final_client_visibility\",reading.clientVisibility());\n            if(!reading.ridingVehicle().isEmpty()){\n                facts.put(\"boarded_native_vehicle\",reading.ridingVehicle());facts.put(\"boarded_server_tick\",reading.serverTick());facts.put(\"boarded_native_millis\",reading.nativeMillis());\n            }\n            leg.nativeWait=Map.copyOf(facts);h.nativeWaitEvidence(ride.name,leg.nativeWait);\n            if(leg.nativeProgress.size()==1)LOG.info(\"Native passenger frozen timetable {}\",new com.google.gson.Gson().toJson(leg.nativeWait));\n            if(!h.nativeWaitProgress(leg.boardingStep,reading.bound().entryMillis(),reading.bound().deadlineMillis(),reading.nativeMillis(),reading.observedAtNanos())){stopWalking();return false;}\n        }\n        // The first authoritative riding read closes the native wait. Keep the\n        // existing client acknowledgement check, without leaving another\n        // server read queued after this fixture step completes.\n        if(leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))return true;\n        long now=System.nanoTime();\n        if(leg.nativePending==null&&(leg.nativeReading==null||now-leg.nativeRequestedAt>=(airMode(ride)?5_000_000_000L:2_000_000_000L))){\n            var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,\"Native surface wait lost its actual server/player\");\n            var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;\n            leg.nativePending=server.submit(()->{\n                var player=server.getPlayerList().getPlayer(playerId);require(player!=null,\"Native surface passenger left during wait\");\n                if(airMode(ride)){\n                    if(leg.airWaitObserver==null)leg.airWaitObserver=new NativeAirTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);\n                    return leg.airWaitObserver.read(player,requested);\n                }\n                if(leg.nativeObserver==null)leg.nativeObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,\n                        ride.filter.equals(\"FERRY\")?org.mtr.core.data.TransportMode.BOAT:org.mtr.core.data.TransportMode.TRAIN);\n                return leg.nativeObserver.read(player,requested);\n            });\n        }\n        return leg.nativeReading!=null;\n    }\n"
+        }
+      ]
+    },
+    {
+      "key": "quote",
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java",
+      "size_bytes": 46829,
+      "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+      "git_blob": "c681aea7bfafe7a831542920ef127a9958396632",
+      "selections": [
+        {
+          "first_line": 32,
+          "last_line": 70,
+          "start_utf16": 1342,
+          "end_utf16": 4742,
+          "size_bytes": 3400,
+          "sha256": "bf3d8d797c7b8c80a18067398f6364b47d0b305d4d5bed07ecb01d2727d1bc93",
+          "git_blob": "e6e2d13cf45fe1f73d883ab7f9e18534a715dd29",
+          "literal": "/** Tickets, native gold, offscreen trips and actual boarding share one authoritative service ledger. */\npublic final class TransportService {\n    public record TripResult(boolean ok, String message, UUID tripId) {}\n    public record Quote(boolean available, String message, long fare, long departure, long arrival, List<Route> legs) {}\n    public record Offer(String model, String name, long price, int seats) {}\n    public static final List<Offer> OFFERS = List.of(\n            new Offer(\"huntersgates:city_car\", \"City car\", 1200, 4),\n            new Offer(\"huntersgates:city_taxi\", \"Passenger sedan\", 1600, 4),\n            new Offer(\"huntersgates:delivery_van\", \"Delivery van\", 2400, 2),\n            new Offer(\"huntersgates:freight_truck\", \"Freight truck\", 4800, 2),\n            new Offer(\"huntersgates:city_bus\", \"City bus\", 6400, 11),\n            new Offer(\"huntersgates:ambulance\", \"Medical transport\", 5200, 4));\n    private record Geometry(String fingerprint, RoadVehicleRoute router, Map<String, RoadVehicleRoute.Path> paths) {}\n    private static final Map<ServerLevel, Geometry> GEOMETRY = new WeakHashMap<>();\n    private TransportService() {}\n\n    public static TransportState state(MinecraftServer server) {\n        CountryServer.requireThread(server);\n        if (!ModList.get().isLoaded(\"hunter_society\")) return null;\n        var services = SocietyServices.state(server); return services == null ? null : services.transport();\n    }\n    public static Trip trip(MinecraftServer server, UUID id) { var state = state(server); return state == null ? null : state.trip(id); }\n\n    public static Quote quote(MinecraftServer server, String origin, String destination, long budget, Set<Mode> modes) {\n        var state = state(server); if (state == null) return unavailable(\"Transport records are unavailable.\");\n        var facilities = InfrastructureServer.planFor(server.overworld()).orElse(null);\n        if (facilities == null) return unavailable(\"This world has no active modern infrastructure.\");\n        var from = facilities.facility(origin).orElse(null); var to = facilities.facility(destination).orElse(null);\n        if (from == null || to == null) return unavailable(\"Both stops must belong to the saved infrastructure plan.\");\n        if (!state.options().internationalTravel() && from.countryId() != to.countryId()) return unavailable(\"International public travel is currently closed by the world policy.\");\n        ensureRoadServices(server.overworld(), state, from, to);\n        long cycle = clock(server);\n        List<Route> routes = state.itinerary(origin, destination, cycle, Math.clamp(budget, 0, TransportState.MAX_MONEY), modes);\n        if (routes.isEmpty()) return unavailable(\"No verified operational service connects those entrances yet.\");\n        long total = 0, arrival = cycle, departure = TransportState.departure(cycle, routes.getFirst().interval());\n        for (Route route : routes) { total = Math.addExact(total, route.fare()); arrival = TransportState.departure(arrival, route.interval()) + route.duration(); }\n        String message = routes.size() == 1 ? \"Direct service\" : routes.size() - 1 + \" transfer(s)\";\n        if (routes.stream().anyMatch(r -> r.status() == ServiceStatus.PROVISIONED)) message += \"; reserved corridor continues construction as passengers approach\";\n        return new Quote(true, message, total, departure, arrival, routes);\n"
+        }
+      ]
+    },
+    {
+      "key": "planner",
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+      "size_bytes": 43980,
+      "sha256": "e0840eda46a160d5aa0f28faa67a710e9a4b62b048c8549224f3409c9e10b9a2",
+      "git_blob": "b376f083beac7e0ae854833910c9247dadfb500c",
+      "selections": [
+        {
+          "first_line": 25,
+          "last_line": 48,
+          "start_utf16": 1277,
+          "end_utf16": 3310,
+          "size_bytes": 2033,
+          "sha256": "ca23c21f268078395e0029fcb366c7f83bdc66a085f7e740d01ebf6878375286",
+          "git_blob": "e0961e1dfe4844246a2cfdf8822f90e799a4e76c",
+          "literal": "    public record Actor(ActorKind kind, UUID id) {\n        public Actor { Objects.requireNonNull(kind); Objects.requireNonNull(id); }\n    }\n    public record Route(String id, String origin, String destination, Mode mode, int country,\n                        long distance, long fare, long duration, long interval,\n                        ServiceStatus status, String verification, List<String> roadEdges) {\n        public Route {\n            id = identifier(id); origin = identifier(origin); destination = identifier(destination);\n            Objects.requireNonNull(mode); Objects.requireNonNull(status);\n            if (origin.equals(destination) || country < 0 || country > 31 || distance < 1 || distance > 16_000_000\n                    || fare < 0 || fare > MAX_MONEY || duration < 1 || duration > 4_000_000\n                    || interval < 1 || interval > 10_000) throw new IllegalArgumentException(\"Invalid transport route\");\n            verification = Objects.requireNonNull(verification);\n            if (verification.length() > 128 || (status == ServiceStatus.READY || status == ServiceStatus.PROVISIONED) && verification.isBlank())\n                throw new IllegalArgumentException(\"Ready route requires verified physical/native identity\");\n            roadEdges = List.copyOf(roadEdges);\n            if (roadEdges.size() > 512 || new LinkedHashSet<>(roadEdges).size() != roadEdges.size())\n                throw new IllegalArgumentException(\"Invalid road references\");\n            roadEdges.forEach(TransportState::identifier);\n            if(MedicalPickup.privateRoute(id)||MedicalPickup.endpoint(origin)||MedicalPickup.endpoint(destination)){\n                if(!MedicalPickup.validRouteId(id)||MedicalPickup.endpoint(origin)==MedicalPickup.endpoint(destination)\n                        ||MedicalPickup.parse(MedicalPickup.endpoint(origin)?origin:destination)==null\n                        ||mode!=Mode.TAXI||distance>512||fare<1)\n                    throw new IllegalArgumentException(\"Invalid private medical road\");\n"
+        },
+        {
+          "first_line": 166,
+          "last_line": 244,
+          "start_utf16": 11340,
+          "end_utf16": 16762,
+          "size_bytes": 5422,
+          "sha256": "5c4ece6ce53f8d81054adfdc490543e7a2fcce1f8c5a415cd021fa04949a1c34",
+          "git_blob": "1c8d763652e956507d05c74099610e3d78b9aa12",
+          "literal": "    public boolean available(Route route) {\n        return route != null && (route.status == ServiceStatus.READY || route.status == ServiceStatus.PROVISIONED)\n                && route.roadEdges.stream().noneMatch(closedRoadEdges()::contains)\n                && (options.internationalTravel || route.mode != Mode.INTERNATIONAL_RAIL);\n    }\n\n    /** Public passenger routes cannot borrow a private vehicle reservation,\n     * a rescue subsidy, or another customer's exclusive charter. Generated MTR\n     * services retain PROVISIONED: native network and endpoint readiness is\n     * checked by their callers, independently of unexplored corridor terrain.\n     * Unfinished road services still require READY. */\n    public static boolean publicPassengerRoute(Route r){\n        return r!=null&&(r.status()==ServiceStatus.READY||provisionedNativePassengerRoute(r))\n                &&Set.of(Mode.TAXI,Mode.BUS,Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,\n                        Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT).contains(r.mode())\n                &&!r.id().startsWith(\"rescue/\")&&!r.id().startsWith(\"charter/\")\n                &&!r.id().startsWith(\"owned/\")&&!r.id().startsWith(\"ownedwalk/\")\n                &&!MedicalPickup.privateRoute(r.id());\n    }\n    private static boolean provisionedNativePassengerRoute(Route r){\n        if(r.status()!=ServiceStatus.PROVISIONED\n                ||!Set.of(Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,\n                        Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT).contains(r.mode())\n                ||r.roadEdges().size()!=1)return false;\n        String link=r.roadEdges().getFirst();\n        return link.startsWith(\"mtr/\")&&link.length()>4\n                &&(r.id().equals(link+\"/0\")||r.id().equals(link+\"/1\"));\n    }\n    /** Earliest-arrival planning on registered services. Ties are stable by ID; transfers are explicit legs. */\n    public List<Route> itinerary(String origin, String destination, long now, long budget, Set<Mode> allowed) {\n        return itinerary(origin,destination,now,budget,allowed,r->true,MAX_LEGS);\n    }\n    /** The same native planner can restrict a consumer to a bounded subset of\n     * actual services, without inserting any speculative roads or tickets. */\n    public List<Route> itinerary(String origin,String destination,long now,long budget,Set<Mode> allowed,\n                                 java.util.function.Predicate<Route> admitted,int maximumLegs){\n        identifier(origin); identifier(destination);\n        if(admitted==null||maximumLegs<1||maximumLegs>MAX_LEGS)return List.of();\n        if (now < 0 || now > Long.MAX_VALUE - 1_000_000 || budget < 0 || allowed==null||origin.equals(destination)) return List.of();\n        record Label(String stop, long arrival, long fare, List<Route> path) {}\n        Comparator<Label> order = Comparator.comparingLong(Label::arrival).thenComparingLong(Label::fare)\n                .thenComparing(l -> l.path.stream().map(Route::id).reduce(\"\", (a,b) -> a + \"/\" + b));\n        var queue = new java.util.PriorityQueue<>(order);\n        Map<String, List<Label>> labels = new HashMap<>();\n        queue.add(new Label(origin, now, 0, List.of()));\n        var outgoing=new HashMap<String,List<Route>>();\n        routes.values().stream().filter(this::available).filter(r -> !MedicalPickup.privateRoute(r.id()))\n                .filter(r -> allowed.contains(r.mode)).filter(admitted).sorted(Comparator.comparing(Route::id))\n                .forEach(r->outgoing.computeIfAbsent(r.origin,k->new ArrayList<>()).add(r));\n        int expanded = 0;\n        while (!queue.isEmpty() && expanded++ < MAX_ROUTES * 16) {\n            Label current = queue.remove();\n            if (current.stop.equals(destination)) return current.path;\n            if (current.path.size() >= maximumLegs) continue;\n            for (Route route : outgoing.getOrDefault(current.stop,List.of())) {\n                if (current.path.stream().anyMatch(r -> r.origin.equals(route.destination))) continue;\n                long cost = current.fare + route.fare;\n                if (cost < 0 || cost > budget) continue;\n                if(current.arrival>Long.MAX_VALUE-route.interval-route.duration)continue;\n                long departure = departure(current.arrival, route.interval);\n                long arrival = departure + route.duration;\n                if (arrival < 0) continue;\n                var existing = labels.computeIfAbsent(route.destination, x -> new ArrayList<>());\n                // With an explicit smaller leg cap, a cheaper/faster path\n                // that has already used more legs cannot dominate a shorter\n                // path that still has enough transfers to reach the goal.\n                int used=current.path.size()+1;\n                if (existing.stream().anyMatch(l -> l.arrival <= arrival && l.fare <= cost\n                        &&(maximumLegs==MAX_LEGS||l.path.size()<=used))) continue;\n                existing.removeIf(l -> l.arrival >= arrival && l.fare >= cost\n                        &&(maximumLegs==MAX_LEGS||l.path.size()>=used));\n                if (existing.size() >= 16) continue;\n                var path = new ArrayList<>(current.path); path.add(route);\n                Label next = new Label(route.destination, arrival, cost, List.copyOf(path));\n                existing.add(next); queue.add(next);\n            }\n        }\n        return List.of();\n    }\n"
+        }
+      ]
+    },
+    {
+      "key": "offer",
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "size_bytes": 16823,
+      "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+      "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e",
+      "selections": [
+        {
+          "first_line": 19,
+          "last_line": 69,
+          "start_utf16": 811,
+          "end_utf16": 5258,
+          "size_bytes": 4447,
+          "sha256": "8944ea4bf94fe5e24c6db0acc7988894002640a01092229801d6103a1ece0546",
+          "git_blob": "863ac67c8ad27126b9f85faf1a79ec611124d416",
+          "literal": " * permanent title to a public siding's replaceable fleet ID. */\npublic final class PrivateAirService {\n    private static final String PREFIX=\"charter/\";\n    public record Offer(boolean available,String message,long fare,long aircraft,String route) {}\n    private PrivateAirService() {}\n\n    public static Offer offer(ServerPlayer player,String origin,String destination){\n        var level=player.serverLevel();var state=TransportService.state(player.server);\n        var from=InfrastructureServer.facility(level,origin).orElse(null);\n        var to=InfrastructureServer.facility(level,destination).orElse(null);\n        if(state==null||from==null||to==null||from.kind()!=FacilityKind.AIRPORT||to.kind()!=FacilityKind.AIRPORT\n                ||!RailInfrastructureServer.nativeReady(level)||!InfrastructureServer.isReady(level,origin))\n            return unavailable(\"Private departures open at completed airports with operating flights.\");\n        // Inspect only real registered public flights. Do not generate taxi\n        // routes or accidentally reuse a prior exclusive reservation as stock.\n        var route=state.routes().stream().filter(TransportState::publicPassengerRoute)\n                .filter(r->r.mode()==Mode.FLIGHT&&r.origin().equals(origin)&&r.destination().equals(destination)&&state.available(r))\n                .sorted(Comparator.comparingLong(Route::fare).thenComparing(Route::id)).findFirst().orElse(null);\n        if(route==null||!InfrastructureServer.isReady(level,destination)\n                ||!state.options().internationalTravel()&&from.countryId()!=to.countryId())\n            return unavailable(\"A charter requires a direct operating public flight to this airport.\");\n        if(route.fare()>TransportState.MAX_MONEY/8)return unavailable(\"This aircraft's charter fare exceeds the account limit.\");\n        var plan=RailInfrastructureServer.planFor(level).orElseThrow();\n        var simulator=MtrNativeAdapter.simulator(level).orElse(null);\n        if(simulator==null)return unavailable(\"The native aircraft fleet is starting.\");\n        var originStop=plan.stop(origin).orElse(null);var targetStop=plan.stop(destination).orElse(null);\n        Platform platform=platform(simulator,originStop),target=platform(simulator,targetStop);\n        String link=route.roadEdges().stream().filter(id->id.startsWith(\"mtr/\")).findFirst().orElse(\"\");\n        if(platform==null||target==null||link.isEmpty())return unavailable(\"The aircraft's departure or arrival gate is unavailable.\");\n        long nativeRoute=MtrNativeAdapter.stableId(\"route/\"+link);\n        for(var entry:MtrJourneyServer.fleet(simulator,plan).entrySet().stream().sorted(Map.Entry.comparingByKey()).toList()){\n            Vehicle aircraft=entry.getValue();UUID record=recordId(level,aircraft.getId());\n            if(aircraft.vehicleExtraData.getThisPlatformId()!=platform.getId()\n                    ||aircraft.vehicleExtraData.getNextPlatformId()!=target.getId()\n                    ||aircraft.vehicleExtraData.getDoorMultiplier()<=0\n                    ||aircraft.vehicleExtraData.getThisRouteId()!=nativeRoute&&aircraft.vehicleExtraData.getNextRouteId()!=nativeRoute\n                    ||riders(aircraft)!=0||!state.passengers(record).isEmpty()||reservation(state,aircraft.getId())!=null)continue;\n            var old=state.vehicle(record);\n            if(old==null&&state.vehicles().size()>=TransportState.MAX_VEHICLES)continue;\n            return new Offer(true,\"Exclusive aircraft; invited guests may use matching flight tickets.\",Math.max(500,route.fare()*8),aircraft.getId(),route.id());\n        }\n        return unavailable(\"Wait for an empty aircraft at this airport with open doors for the selected destination.\");\n    }\n\n    public static TransportService.TripResult reserve(ServerPlayer player,String origin,String destination,long aircraftId,long maximumFare){\n        var level=player.serverLevel();var from=InfrastructureServer.facility(level,origin).orElse(null);\n        if(from==null||level!=player.server.overworld()||player.distanceToSqr(Vec3.atCenterOf(from.entrance()))>24*24)\n            return fail(\"Reserve private air travel at the departure airport terminal.\");\n        Offer offer=offer(player,origin,destination);\n        if(!offer.available())return fail(offer.message());\n        if(offer.aircraft()!=aircraftId||offer.fare()>maximumFare)return fail(\"The available aircraft or fare changed. Refresh the departure list.\");\n"
+        }
+      ]
+    },
+    {
+      "key": "air",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeAirTimetableObservation.java",
+      "size_bytes": 12882,
+      "sha256": "db6825e4c3e6fb9a3e39cc4bec56162f2e74d45ab915e1b41eb658d407e16591",
+      "git_blob": "0ecd16a661aa1f3554c35043f1de980e54eb01d4",
+      "selections": [
+        {
+          "first_line": 107,
+          "last_line": 123,
+          "start_utf16": 10440,
+          "end_utf16": 12765,
+          "size_bytes": 2325,
+          "sha256": "2d98333e56d0ac0139f250610695c2c1a34072fa130d725bbe784655db2d8d87",
+          "git_blob": "baa4a98aaa8ac7a4ea5198f6bffe364717802d35",
+          "literal": "        if(bound==null){\n            frozen=normalized;bound=NativeTimetableBound.calculate(now,schedules);var facts=new LinkedHashMap<String,Object>();facts.put(\"schema\",1);facts.put(\"policy\",POLICY);facts.put(\"native_transport_mode\",\"AIRPLANE\");\n            facts.put(\"quantum_millis\",50);facts.put(\"stop_grace_millis\",10000);facts.put(\"stall_wall_limit_millis\",240000);facts.put(\"fixture_total_limit_millis\",2700000);\n            facts.put(\"origin_platform\",Long.toString(origin));facts.put(\"destination_platform\",Long.toString(destination));facts.put(\"native_route\",Long.toString(route));facts.put(\"plan_fingerprint\",fingerprint);\n            facts.put(\"entry_server_tick\",snapshot.get(\"server_tick\"));facts.put(\"entry_native_millis\",now);facts.put(\"component_section_count\",sectionCount);\n            facts.put(\"schedules\",rows.stream().map(row->{var value=new LinkedHashMap<>(row);value.put(\"active_at_entry\",value.remove(\"active_at_capture\"));return Map.copyOf(value);}).toList());\n            facts.put(\"rotation_millis\",bound.rotationMillis());facts.put(\"residual_millis\",bound.residualMillis());facts.put(\"budget_millis\",bound.budgetMillis());facts.put(\"budget_ticks\",bound.budgetTicks());facts.put(\"deadline_native_millis\",bound.deadlineMillis());facts.put(\"entry_fleet\",List.copyOf(fleet));entry=Map.copyOf(facts);\n        }else require(frozen.equals(normalized),\"Frozen AIR schedules, model definitions, topology or capacities changed\");\n        String riding=requestedVehicle!=0&&simulator.isRiding(player.getUUID(),requestedVehicle)?Long.toString(requestedVehicle):\"\";\n        if(!riding.isEmpty()){\n            require(currentIds.contains(riding),\"Boarded aircraft not in actual native component\");\n            var boarded=fleet.stream().filter(body->riding.equals(body.get(\"vehicle\"))).findFirst().orElseThrow();\n            require(Long.toString(destination).equals(boarded.get(\"next_platform\"))\n                    &&(Long.toString(route).equals(boarded.get(\"current_route\"))||Long.toString(route).equals(boarded.get(\"next_route\"))),\"Boarded AIR body differs from paid native route/destination\");\n        }\n        return new NativeTimetableObservation.Reading(((Number)snapshot.get(\"server_tick\")).longValue(),now,System.nanoTime(),bound,entry,List.copyOf(rows),List.copyOf(fleet),Map.of(),riding);\n    }\n"
+        }
+      ]
+    }
+  ],
+  "actual_support_directory": {
+    "size_bytes": 4280,
+    "sha256": "f3f58f2e304a9ee0bc78b4d9783ca647101e18c0892840b1ffba6117bd2e6592",
+    "git_blob": "28b1c59463b6f010a9c85ba07da5ca6eacba8a49"
+  },
+  "actual_service_directory": {
+    "size_bytes": 52376,
+    "sha256": "e61e4dbc79358e44cc638d7f5e10419d306368c9add2792c828c0f4f7b0181b2",
+    "git_blob": "de48ad3c5e6d4d5053087b42072a4620b8ac9411"
+  },
+  "all_six_recorded_budget_recalculations": [
+    {
+      "name": "private_charter",
+      "rows": [
+        {
+          "siding": "-5229014111296408033",
+          "maximum_gap": 566667,
+          "circuit_with_grace": 584814,
+          "active_at_entry": true,
+          "serves": true
+        },
+        {
+          "siding": "-4683649434015818471",
+          "maximum_gap": 283334,
+          "circuit_with_grace": 307712,
+          "active_at_entry": false,
+          "serves": true
+        }
+      ],
+      "rotation": 1742527,
+      "residual": 584814,
+      "budget": 2327350,
+      "deadline": 1796467404836
+    },
+    {
+      "name": "passenger_flight_journey/0",
+      "rows": [
+        {
+          "siding": "-5229014111296408033",
+          "maximum_gap": 566667,
+          "circuit_with_grace": 584814,
+          "active_at_entry": false,
+          "serves": true
+        },
+        {
+          "siding": "-4683649434015818471",
+          "maximum_gap": 283334,
+          "circuit_with_grace": 307712,
+          "active_at_entry": false,
+          "serves": true
+        }
+      ],
+      "rotation": 1742527,
+      "residual": 0,
+      "budget": 1742550,
+      "deadline": 1796466458236
+    },
+    {
+      "name": "international_train_journey/0",
+      "rows": [
+        {
+          "siding": "-7864931648728248149",
+          "maximum_gap": 200000,
+          "circuit_with_grace": 199830,
+          "active_at_entry": false,
+          "serves": true
+        },
+        {
+          "siding": "4449942400606666660",
+          "maximum_gap": 600000,
+          "circuit_with_grace": 603634,
+          "active_at_entry": true,
+          "serves": true
+        }
+      ],
+      "rotation": 1603464,
+      "residual": 603634,
+      "budget": 2207100,
+      "deadline": 1796464390086
+    },
+    {
+      "name": "metro_transfer_journey/0",
+      "rows": [
+        {
+          "siding": "-7864931648728248149",
+          "maximum_gap": 200000,
+          "circuit_with_grace": 199830,
+          "active_at_entry": false,
+          "serves": false
+        },
+        {
+          "siding": "4449942400606666660",
+          "maximum_gap": 600000,
+          "circuit_with_grace": 603634,
+          "active_at_entry": true,
+          "serves": true
+        }
+      ],
+      "rotation": 1603464,
+      "residual": 603634,
+      "budget": 2207100,
+      "deadline": 1796465310036
+    },
+    {
+      "name": "metro_transfer_journey/1",
+      "rows": [
+        {
+          "siding": "-7864931648728248149",
+          "maximum_gap": 200000,
+          "circuit_with_grace": 199830,
+          "active_at_entry": false,
+          "serves": false
+        },
+        {
+          "siding": "4449942400606666660",
+          "maximum_gap": 600000,
+          "circuit_with_grace": 603634,
+          "active_at_entry": true,
+          "serves": true
+        }
+      ],
+      "rotation": 1603464,
+      "residual": 603634,
+      "budget": 2207100,
+      "deadline": 1796466796886
+    },
+    {
+      "name": "return_train_journey/0",
+      "rows": [
+        {
+          "siding": "-7864931648728248149",
+          "maximum_gap": 200000,
+          "circuit_with_grace": 199830,
+          "active_at_entry": true,
+          "serves": true
+        },
+        {
+          "siding": "4449942400606666660",
+          "maximum_gap": 600000,
+          "circuit_with_grace": 603634,
+          "active_at_entry": false,
+          "serves": true
+        }
+      ],
+      "rotation": 1603464,
+      "residual": 199830,
+      "budget": 1803300,
+      "deadline": 1796464302736
+    }
+  ],
+  "qualification": "Exact arithmetic on recorded original schedule operands using source formula; not a native scheduling simulation, fairness proof, terminal Offer observation or a promise that the fixed global total can accommodate every leg."
+}

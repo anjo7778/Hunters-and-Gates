@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+  "candidate_tree": "dbc761736a5849722f130fad26b00f6d31a50eb6",
+  "ordered_parents": [
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "base_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "base_ordered_parents": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "full_plan": {
+    "size_bytes": 3291394,
+    "sha256": "2c1f8c4a555cbfa182e017d29da4605e83d335083894f869f5145f168d73fe8b",
+    "git_blob": "1818c0912b042e913a27d5cc3be2a38394a6f8d6"
+  },
+  "counts": {
+    "base_leaves": 7532,
+    "candidate_leaves": 7533,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7532,
+    "replacements": 0,
+    "additions": 1,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": ".github/workflows/phase6-combined157af-core-originals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6e20aeccde92fb9b820b9e3b46da2b82709727a9"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "One reviewed diagnostic workflow addition; preserve every source leaf and canonical workflow, no native execution, original allocation, original request or ref action in composition."
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "kind": "allocated_original_journey_log_complete_chunk_custody",
+  "recorded_at": "2026-12-05 10:27:06 UTC",
+  "owner": "/root/merge_client_acceptance",
+  "allocation_registry": {
+    "size_bytes": 25045,
+    "sha256": "0e77936e2959c1678cc58dda228eaa77125e211c795d98571a9b739bde5b6b35",
+    "git_blob": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7"
+  },
+  "source_binding": {
+    "size_bytes": 130453,
+    "sha256": "f301fd793512b6dd31aa99d8b7ba5c79ef1d52f9575190667ec9ddbda1be0927",
+    "git_blob": "77158b1674e1a0a82a0f285717992994f5e3434c"
+  },
+  "source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "event": "pull_request",
+    "attempt": 1
+  },
+  "run_id": 47501304718,
+  "job_id": 145615714970,
+  "job_name": "modern-smoke / rendered-journeys",
+  "terminal_metadata": {
+    "size_bytes": 23147,
+    "sha256": "514007872ccdc09e6d551ce04b8700bbee1e168a6d82704e7597c571bfb12a47",
+    "git_blob": "6d1173ab0caba7249193e48f30b440906505855c"
+  },
+  "intent": {
+    "size_bytes": 1930,
+    "sha256": "46c6f1e88ffac784d61bb8a5a6a2d50bc4ac4f84d3d2a306511bcadcda0e0647",
+    "git_blob": "50b2fd0ee3b0524b480c9e7756815413924b777f"
+  },
+  "consumed_before_call_ledger": {
+    "size_bytes": 13193,
+    "sha256": "3886215ffabd02a5a4313d7fc1693c0fa0438d6b360b685192198b2187239156",
+    "git_blob": "87a9a4dd3ae1e9559ca3d7a47b81d8337b24aa33"
+  },
+  "original_endpoint_request_count": 1,
+  "request_started_at": "2026-12-05 10:21:08 UTC",
+  "response_received_at": "2026-12-05 10:21:09 UTC",
+  "response_extraction": {
+    "complete_tool_response_cached_before_extraction": true,
+    "reported_tool_error": false,
+    "structured_content_keys": [
+      "content"
+    ],
+    "selected_field": "structuredContent.content",
+    "untouched_body": true,
+    "classification": {
+      "kind": "candidate_original_timestamped_job_log",
+      "original_log_available": true,
+      "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+    },
+    "guard": {
+      "size_bytes": 965,
+      "sha256": "d44b576f11eb3fd132dd210bc83887e9c3b21dfd675fc43611c809db338ecce1",
+      "git_blob": "6bd0074dee492c0b95f5f98aab49c0882bf8b438"
+    }
+  },
+  "complete_returned_original": {
+    "size_bytes": 5163158,
+    "sha256": "c4c0640cf7272ff002f3a1027ba1f6991e02376106b197322a4fc47e9e82db8f",
+    "git_blob": "3d247c54022142eb176142462fa9a66d558c1e1a"
+  },
+  "leading_bom_preserved": true,
+  "whole_git_blob_created": true,
+  "direct_full_saved_blob_readback_verified": false,
+  "direct_full_saved_blob_readback_attempts": 1,
+  "lossless_chunk_readback": {
+    "manifest": {
+      "size_bytes": 17503,
+      "sha256": "9c74e6b5dfce52b76ee15415727cd6f3403401eb1a0b8e0cbfa05e18076e24f4",
+      "git_blob": "645e8cbe2575a6eeb0d0484dda7dd764d850736a"
+    },
+    "checker": {
+      "size_bytes": 1702,
+      "sha256": "70283665907311ba8ead86bc4755449864db744f6983357aed5469219cf27c98",
+      "git_blob": "e63b4c8244f94bdaccf213d836954548e9d796d9"
+    },
+    "proof": {
+      "size_bytes": 703,
+      "sha256": "e9196db40cffad9be63325613d56961edf0f98f740484b2dc2829d02b1d2bde4",
+      "git_blob": "9cf4f97dca1700ad2d6e0eae3ed79b209633495c"
+    },
+    "chunks": 40,
+    "all_full_saved_readbacks_exact": true,
+    "concatenation_equals_held_original_string": true,
+    "complete_whole_byte_and_git_identity_verified": true
+  },
+  "original_body_normalization": false,
+  "analysis_before_preservation": false,
+  "original_endpoint_retry_allowed": false,
+  "original_artifact_budget_allocated": false,
+  "native_cause_or_acceptance_inferred": false,
+  "scope": "The whole returned decoded UTF-8 log including BOM was created at its exact Git SHA. Its single direct whole saved-Git readback was not exact, so 40 bounded saved chunks were independently read back and reconstructed to the exact complete original string, byte count, SHA256 and Git SHA before any content analysis. No direct whole-body readback claim or original retry is made."
+}

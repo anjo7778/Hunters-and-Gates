@@ -1,0 +1,638 @@
+{
+  "schema": 1,
+  "kind": "combined157af_modern_retained_failure_source_and_custody_binding",
+  "source_role": {
+    "current_native_source_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "current_native_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "current_native_source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "current_native_ordered_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "custody_source": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "custody_tree": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+    "custody_sole_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "new_helper_sole_parent": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "new_helper_commit": null,
+    "new_helper_tree": null,
+    "new_helper_run": null,
+    "new_helper_job": null
+  },
+  "prior_original_log": {
+    "state": "permanently_spent_unavailable",
+    "receipt": "5ca2c6a565d00d6f5a74ab603b602ee2a8af320e",
+    "consumed": "99b8b1184ccda20bee92b61a6a51c137f4a532b5",
+    "retry_permitted": false
+  },
+  "original_ZIP": {
+    "artifact_id": 15925531482,
+    "state": "spent",
+    "identity": {
+      "bytes": 37932,
+      "sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+      "git_blob": "f2ddbcccef1064d9776c68f430f61ea97b789587"
+    },
+    "new_request_permitted": false
+  },
+  "one_new_retained_copy": {
+    "artifact_id": 15926916846,
+    "bytes": 82959,
+    "sha256": "9cd24ec9050dd9220b8c5f967074084ed642b077ce40ccf885d4404fb3fd8f6a",
+    "metadata": {
+      "size_bytes": 1307,
+      "sha256": "fb25b2e3e9688686a75ca5fdb9b60c32c4813ba46635ba8773d71dd9d5898046",
+      "git_blob": "8ef58dccf365cb412afc197f3e0dffa97dc1f601"
+    },
+    "allocation_state_at_authoring": "unallocated; root alone may allocate after content/whole-wrapper/full-tree review",
+    "original_requests_by_author": 0
+  },
+  "first_inspection": {
+    "identity": {
+      "bytes": 27652,
+      "sha256": "4d1d306aaf724851c718d8ec8a98f63e9a0649210fc6b0190722e6317c125ccd",
+      "git_blob": "b18d8729855b853cd7c85818f4c15a29164caf85"
+    },
+    "kind": "original_failed_combined157af_native_modern_custody_only",
+    "complete": true,
+    "original_manifest": [
+      {
+        "name": "full-coarse-survey-cost.json",
+        "directory": false,
+        "crc32": "993fdbe6",
+        "bytes": 1069,
+        "sha256": "4eac2c1466143125a68e893ddd49ae3105bc92003817620334070b216ed357ca",
+        "git_blob": "b46991fd06b84f3236ca9aefdb6d87d1953d2284"
+      },
+      {
+        "name": "full-arsenal-cast-failure-observation.json",
+        "directory": false,
+        "crc32": "d6399d50",
+        "bytes": 3755,
+        "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+        "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+      },
+      {
+        "name": "full-native.xml",
+        "directory": false,
+        "crc32": "043ce74b",
+        "bytes": 133748,
+        "sha256": "f72e63ccd8ca181aa077c5994ea0c1159c74831b0e6841cde6344c5e0ba4c959",
+        "git_blob": "a6bd855166f005aa339488d9cfe17283853db4e7"
+      },
+      {
+        "name": "full-residence--2963563_-60_10076705-readiness-failure.json",
+        "directory": false,
+        "crc32": "4226b9a6",
+        "bytes": 28779,
+        "sha256": "49d20b4c1de8dee281884f2bfef30156ca2a9a434f1954dcb0369a027d4f091a",
+        "git_blob": "cc29a51aa190ad0be0c30616f6fce4edc610fb36"
+      },
+      {
+        "name": "full-roadside-recovery--2963550_-60_10076667-readiness-failure.json",
+        "directory": false,
+        "crc32": "e37b15bf",
+        "bytes": 33364,
+        "sha256": "c35fd3d37691806ddc65f3e2fc8a2077876fa7bbc553ba22ee366437f3523d7f",
+        "git_blob": "730f9c561857dc11711a7fa35a2f61cc4578cee9"
+      },
+      {
+        "name": "full-terrain-cost.json",
+        "directory": false,
+        "crc32": "ee1a0a22",
+        "bytes": 301,
+        "sha256": "04c6eeab3fa1043ebc90e09c6e7128e47c8822f08b0e48b8e4cde29e000dbef9",
+        "git_blob": "ce8db54a7f9069f84847b95af15c137dfa460cb9"
+      },
+      {
+        "name": "full-weapon-funds-observations.log",
+        "directory": false,
+        "crc32": "f125aa9f",
+        "bytes": 65169,
+        "sha256": "5b89048a7ca9682db717ac3602489035b7835a1c8e699d1b7b6bd2eae3756f56",
+        "git_blob": "2aa5da31357e8cf3597ccfff029b9bfee19d08ed"
+      },
+      {
+        "name": "source.json",
+        "directory": false,
+        "crc32": "3a494d08",
+        "bytes": 167,
+        "sha256": "4662bff7e5770452526886145078d675268994d55ed636c1359338984ea1f2b9",
+        "git_blob": "ef3c3818f03ca84a55238794855be843a61e7454"
+      },
+      {
+        "name": "weapon-funds-retention.json",
+        "directory": false,
+        "crc32": "f6900cc9",
+        "bytes": 1305,
+        "sha256": "5be0fbbb4ad2f7b66561fef0a9e148dd56c05d2fe168e035e46cc61ae7eaaf94",
+        "git_blob": "9c17ec3e7a5b7c1bd83ba9a6c2b538351acf445e"
+      }
+    ],
+    "unselected_regular_members": [
+      "full-arsenal-cast-failure-observation.json",
+      "full-residence--2963563_-60_10076705-readiness-failure.json",
+      "full-roadside-recovery--2963550_-60_10076667-readiness-failure.json"
+    ],
+    "spec_exactly_copied": {
+      "schema": 1,
+      "ready": true,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+      "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "pull_request": 206,
+      "source_event": "pull_request",
+      "source_branch": "integration/phase6-native-closeout-20261204",
+      "source_workflow": ".github/workflows/powers.yml",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "run_terminal_required": false,
+      "job_id": 145615714937,
+      "job_name": "modern-smoke / native-modern",
+      "job_conclusion": "failure",
+      "artifact_id": 15925531482,
+      "artifact_name": "huntersgates-modern-native-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "artifact_bytes": 37932,
+      "artifact_sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+      "helper_branch": "diagnostic/phase6-combined157af-modern-originals-20261205",
+      "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "original_full_job_log": {
+        "state": "retrieval_failed",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "original_request_count": 1,
+        "endpoint_consumed": true,
+        "retry_allowed": false,
+        "retrieval_receipt_blob": "5ca2c6a565d00d6f5a74ab603b602ee2a8af320e",
+        "scope": "The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint.",
+        "consumed_receipt_blob": "99b8b1184ccda20bee92b61a6a51c137f4a532b5"
+      },
+      "source_parents": [
+        "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      ],
+      "source_checkout_role": "pull_request_test_merge",
+      "required_job_steps": [
+        {
+          "number": 6,
+          "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "number": 7,
+          "name": "Reject stale transport test holders when switching to the city-only runtime",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 8,
+          "name": "Verify optional Society absence with city and transport engines installed",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 9,
+          "name": "Restore the full test profile without inheriting absence-run outputs",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 10,
+          "name": "Preserve exact-source native acceptance records",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "terminal_metadata_blob": "440b6db779759dae1f9ab435ceebffe9bd2d9347",
+      "artifact_metadata_blob": "7169269e1676b5e8b7acacc37fba04b1eabfd117"
+    }
+  },
+  "prior_recovery": {
+    "size_bytes": 5384,
+    "sha256": "0d208fdcff1396ce29332953f9067d92c12d8d64bc01430e9551f2c719b56472",
+    "git_blob": "40ce76f69aa6172e2df2b54894212d3a3dbb3501"
+  },
+  "prior_successful_custody_terminal": {
+    "identity": {
+      "size_bytes": 18801,
+      "sha256": "fd24da5c7c574f2abca24034a729862719c4016fc762f0ae5f721ab79ec036c4",
+      "git_blob": "7335565fef2f7ade0b5fbdd4b8b5239eb5f619e8"
+    },
+    "source_commit": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "source_tree": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+    "ordered_parents": [
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "run": {
+      "id": 47506750258,
+      "head_sha": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+      "event": "push",
+      "path": ".github/workflows/phase6-combined157af-modern-originals.yml",
+      "branch": "diagnostic/phase6-combined157af-modern-originals-20261205",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1
+    },
+    "job": {
+      "id": 145632653573,
+      "run_id": 47506750258,
+      "head_sha": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+      "name": "inspect-original-failed-native-modern",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1
+    }
+  },
+  "fresh_custody_commit": {
+    "sha": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "node_id": "C_kwDOWB8r6NoAKDhjYTM2M2UzOTA5ZTk4N2QwZDdlNzBjMGY3MDNmYTU3MGM1OTc3OTI",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T09:47:56Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T09:47:56Z"
+    },
+    "tree": {
+      "sha": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/539a6baac5b2741e1cd797aff92e45b96bd4bb5d"
+    },
+    "message": "Inspect original Modern evidence for combined Phase 6 qualification",
+    "parents": [
+      {
+        "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "fresh_run_metadata_identity": {
+    "size_bytes": 13012,
+    "sha256": "0e3137a8ef0e54c58d9b9713570cbea133c0863ef85a76a91d21a55a4eb1f124",
+    "git_blob": "0ccf7773f22e45559607630423a4bdeda74d3434"
+  },
+  "metadata_read_limit": "One single-job metadata URL yielded no usable text response; no retry or original request was made. Complete already-saved terminal7335565 provides the exact job binding, corroborated by the fresh successful run and commit.",
+  "canonical_sources": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "actual_custody_source_tuple": {
+        "path": ".github/workflows/modern-world.yml",
+        "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+        "size": 14277,
+        "type": "file"
+      }
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "actual_custody_source_tuple": {
+        "path": ".github/workflows/powers.yml",
+        "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+        "size": 12714,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "actual_custody_source_tuple": {
+        "path": "addon/build.gradle",
+        "sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+        "size": 71260,
+        "type": "file"
+      }
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549",
+      "actual_custody_source_tuple": {
+        "path": "tools/fetch_addon_dependencies.py",
+        "sha": "33684b91aefb377c85268b5c0960a96a8ef04549",
+        "size": 3247,
+        "type": "file"
+      }
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-modern-originals.yml",
+      "bytes": 38748,
+      "sha256": "6b7874d1fd3fc1864a5cfde11a9d42e2a45f3116369b96916cf7d55bbb702300",
+      "git_blob": "05e1b1ad86a47bbf56d42d4b855af7d8f28e6574",
+      "actual_custody_source_tuple": {
+        "path": ".github/workflows/phase6-combined157af-modern-originals.yml",
+        "sha": "05e1b1ad86a47bbf56d42d4b855af7d8f28e6574",
+        "size": 38748,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArmamentGameTests.java",
+      "bytes": 11146,
+      "sha256": "f16b5252e6452251dec89537af7adbe22b978f83511292a3f83d780c8d38c9e8",
+      "git_blob": "8d4b4545f9ce509e5ad00f8d2c0017070882920a",
+      "actual_custody_source_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArmamentGameTests.java",
+        "sha": "8d4b4545f9ce509e5ad00f8d2c0017070882920a",
+        "size": 11146,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "bytes": 7780,
+      "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+      "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5",
+      "actual_custody_source_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "sha": "d05eede9efab8818eb9575598444271dc5bc8de5",
+        "size": 7780,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "bytes": 9771,
+      "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15",
+      "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526",
+      "actual_custody_source_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+        "sha": "79fbb873de8f9ac2d9eb601c8a9026edef743526",
+        "size": 9771,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "bytes": 22079,
+      "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+      "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+      "actual_custody_source_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+        "size": 22079,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "bytes": 122134,
+      "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+      "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+      "actual_custody_source_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "sha": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+        "size": 122134,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "bytes": 16009,
+      "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+      "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+      "actual_custody_source_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+        "size": 16009,
+        "type": "file"
+      }
+    }
+  ],
+  "source_selection": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "source": {
+        "bytes": 7780,
+        "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+        "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5"
+      },
+      "start_line": 22,
+      "end_line": 53,
+      "start_utf8_byte": 980,
+      "selection": {
+        "size_bytes": 3566,
+        "sha256": "2ef12c4a979757accaf449cf50a011f610af31417518d06e7ed79bc34d2185ff",
+        "git_blob": "b5e27b1d4deab202e8661cc4987e2a3c0a70fb89"
+      },
+      "purpose": "Original survival cast predicate and failure-only observer call; no result interpretation",
+      "text": "    @GameTest(template=\"formation_arena\",batch=\"arsenal_mastery_playthrough\",setupTicks=4,timeoutTicks=25000)\n    public static void earnedWeaponRolesLeadToPaidReturningAutonomyWithoutRankOrSystemGrants(GameTestHelper helper){\n        var trial=new Trial(helper);try{trial.start();}catch(RuntimeException|Error failure){trial.close();throw failure;}\n    }\n    private static final class Trial {\n        final GameTestHelper h;FamilyTestFixture fixture;Husk witness;PowerArmamentEntity dominion;\n        int outcomes;boolean closed,system;double level,manaAfterTranscendence;String rank;\n        net.minecraft.world.phys.Vec3 origin;\n        Trial(GameTestHelper h){this.h=h;}\n        void later(int delay,Runnable action){h.runAfterDelay(delay,()->{if(closed)return;try{action.run();}catch(RuntimeException|Error failure){close();throw failure;}});}\n        FamilyProgress progress(){return PowerProgression.get(fixture.player).orElseThrow().families().get(\"spirit_arsenal\");}\n        void start(){\n            fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId(\"spirit_arsenal\").orElseThrow());\n            h.assertTrue(progress().equals(FamilyProgress.BEGINNER),\"Arsenal begins without seeded stages, challenge witnesses or legacy grants\");\n            fixture.state().Intelligence=100;net.solocraft.util.CooldownManager.set(fixture.player,\"mana_refresh\",1000000);\n            origin=fixture.player.position();\n            h.onEachTick(()->{if(!closed){fixture.player.tick();fixture.player.doTick();}});\n            level=fixture.state().Level;rank=NativeHunterAccess.rank(fixture.player);system=fixture.state().Player;next();\n        }\n        void reserve(){fixture.state().MP=HunterMana.maximum(fixture.player);}\n        void opponent(){witness=EntityType.HUSK.create(h.getLevel());witness.setNoAi(true);witness.setNoGravity(true);witness.setPos(fixture.player.position().add(0,0,3));witness.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);witness.setHealth(1000);h.assertTrue(h.getLevel().addFreshEntity(witness),\"A fresh eligible combat witness enters the loaded arena\");}\n        void cast(String id){\n            var skill=PowerAbilities.byId(id);double before=HunterMana.current(fixture.player);\n            h.assertTrue(!AbilityCooldowns.isOnCooldown(fixture.player,\"huntersgates\",id)&&NativeHunterAccess.hasLearned(fixture.player,skill.name()),\"Native learning and elapsed cooldown admit the earned weapon technique: \"+id);\n            boolean nativeCastReturned=HunterAbilityRegistry.cast(fixture.player,skill.name());\n            boolean nativeCooldown=AbilityCooldowns.isOnCooldown(fixture.player,\"huntersgates\",id);\n            double checkedMana=Double.NaN,checkedCost=Double.NaN;\n            boolean paid=nativeCooldown&&(checkedMana=HunterMana.current(fixture.player))==before-(checkedCost=HunterMana.cost(fixture.player,skill.cost()));\n            String originalMessage=\"Each survival weapon technique pays its single native initial cost: \"+id+\" outcome=\"+outcomes+\" mana=\"+before+\" -> \"+HunterMana.current(fixture.player)+\" cost=\"+HunterMana.cost(fixture.player,skill.cost())+\" position=\"+fixture.player.position()+\" mastery=\"+progress().earned()+\" constructs=\"+PowerCombat.activeConstructs(fixture.player);\n            try {if(!paid)ArsenalCastFailureObservation.failed(h,fixture.player,witness,id,outcomes,before,nativeCastReturned,nativeCooldown,checkedMana,checkedCost,originalMessage);}\n            finally {h.assertTrue(paid,originalMessage);}\n        }\n"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "source": {
+        "bytes": 9771,
+        "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15",
+        "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+      },
+      "start_line": 25,
+      "end_line": 55,
+      "start_utf8_byte": 920,
+      "selection": {
+        "size_bytes": 2434,
+        "sha256": "89ad138dfe9229290b21ccf146e295fe7e842468aebf57fdd301245d2f814670",
+        "git_blob": "a091e0a3c3cd516b832922c822fda976bbd6267e"
+      },
+      "purpose": "Bounded arsenal failure capture inputs",
+      "text": "    private static final int MAX_BYTES=32*1024, MAX_SHARED=512, MAX_EXAMPLES=16;\n    private ArsenalCastFailureObservation() {}\n\n    static void failed(GameTestHelper h, ServerPlayer actor, LivingEntity witness, String ability,\n            int outcomes, double before, boolean nativeCastReturned, boolean cooldown,\n            double checkedMana, double checkedCost, String originalMessage) {\n        try {\n            var row=new LinkedHashMap<String,Object>();\n            row.put(\"schema\",1);row.put(\"kind\",\"arsenal_native_cast_failure_v1\");\n            row.put(\"source_commit\",text(System.getenv(\"GITHUB_SHA\")));\n            row.put(\"frozen_guard_pass\",false);row.put(\"original_assertion\",originalMessage);\n            row.put(\"scope\",\"Actual original cast return and short-circuit guard operands; remaining fields are passive post-guard state after original message evaluation, not replayed admission or a refusal trace\");\n            row.put(\"original_test_timeout_ticks\",25000);\n            row.put(\"original_outcome_delay_ticks\",110);row.put(\"original_quiet_delay_ticks\",590);\n            row.put(\"game_test_tick\",h.getTick());row.put(\"game_time\",h.getLevel().getGameTime());\n            row.put(\"server_tick\",h.getLevel().getServer().getTickCount());\n            row.put(\"ability\",ability);row.put(\"completed_outcome_callbacks\",outcomes);\n            row.put(\"precast_learning_and_expired_cooldown_guard_passed\",true);\n            row.put(\"native_cast_returned\",nativeCastReturned);row.put(\"original_postcast_cooldown\",cooldown);\n            row.put(\"original_payment_operands_evaluated\",cooldown);\n            row.put(\"mana_before_cast\",number(before));\n            row.put(\"original_checked_mana\",cooldown?number(checkedMana):null);\n            row.put(\"original_checked_cost\",cooldown?number(checkedCost):null);\n            row.put(\"actor\",entity(actor));row.put(\"witness\",entity(witness));\n            row.put(\"existing_combat_state\",read(()->combatState(actor)));\n            row.put(\"shared_constructs\",read(()->shared(actor)));\n            row.put(\"inventory_scope\",\"Existing tracked sets only; no native world query, no validity/lease/capacity reevaluation; counts may include removed entries except where the original assertion message already pruned them\");\n            emit(row);\n        } catch (Exception failure) {\n            System.out.println(\"HG_ARSENAL_CAST_FAILURE_UNAVAILABLE \"+text(failure));\n        }\n"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "source": {
+        "bytes": 9771,
+        "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15",
+        "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+      },
+      "start_line": 136,
+      "end_line": 154,
+      "start_utf8_byte": 8311,
+      "selection": {
+        "size_bytes": 1461,
+        "sha256": "31bf49d09fa3dfe6e9682cc96b4f1aede6f1352bee69181d84c35904527b8c70",
+        "git_blob": "23a5afd049dc09ac352b05fe92de1967731fbf26"
+      },
+      "purpose": "Exact full-profile failure filename and output directory",
+      "text": "    @FunctionalInterface private interface Read {Object get()throws Exception;}\n    private static Object read(Read reader){try{return reader.get();}catch(Exception failure){return Map.of(\"read_error\",text(failure));}}\n\n    private static void emit(Map<String,Object> row)throws Exception {\n        String json=new GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(row)+\"\\n\";\n        byte[] bytes=json.getBytes(StandardCharsets.UTF_8);\n        if(bytes.length>MAX_BYTES){System.out.println(\"HG_ARSENAL_CAST_FAILURE_UNAVAILABLE byte_limit=\"+MAX_BYTES+\" actual_bytes=\"+bytes.length);return;}\n        try {\n            Path cwd=Path.of(\"\").toAbsolutePath().normalize();\n            String profile=switch(cwd.getFileName().toString()) {case \"gametest-world\"->\"full\";case \"gametest-without-society\"->\"without-society\";default->null;};\n            if(profile!=null) {\n                Path output=cwd.getParent().resolve(\"modern-native-evidence\");Files.createDirectories(output);\n                Files.write(output.resolve(profile+\"-arsenal-cast-failure-observation.json\"),bytes);\n            } else System.out.println(\"HG_ARSENAL_CAST_FAILURE_FILE_UNAVAILABLE unexpected_working_directory\");\n        } catch(Exception failure){System.out.println(\"HG_ARSENAL_CAST_FAILURE_FILE_UNAVAILABLE \"+text(failure));}\n        System.out.println(\"HG_ARSENAL_CAST_FAILURE_BEGIN\");System.out.print(json);System.out.println(\"HG_ARSENAL_CAST_FAILURE_END\");\n    }\n}\n\n"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "source": {
+        "bytes": 22079,
+        "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+        "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+      },
+      "start_line": 44,
+      "end_line": 64,
+      "start_utf8_byte": 2093,
+      "selection": {
+        "size_bytes": 1342,
+        "sha256": "ac1a8a01829a1dbf40690bf76f36652be5df190b446afb831cf2ebc7a535fff2",
+        "git_blob": "dd7533d2402b968be921aae0ac8ea21c10f52f40"
+      },
+      "purpose": "Existing original roadside readiness boundary and exact failure scope",
+      "text": "    @GameTest(template = \"empty\", timeoutTicks = 2200, batch = \"huntersgates_native_transport_recovery\")\n    public static void nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection(GameTestHelper helper) throws Exception {\n        var fixture = new Fixture(helper); boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};\n        helper.onEachTick(() -> {\n            if (finished[0]) return;\n            try {\n                if (!published[0]) {\n                    if (!fixture.entityChunksReady()) {\n                        if (++readyTicks[0] >= 180) {\n                            try {\n                                NativeEntityReadinessFailureObservation.failed(helper, \"roadside-recovery\", fixture.chunks,\n                                        fixture.garage.groundY() + 1, readyTicks[0], 180, List.of(fixture.owner.player, fixture.intruder.player));\n                            } finally {\n                                helper.fail(\"Native recovery fixture entity chunks did not become ready\");\n                            }\n                        }\n                        return;\n                    }\n                    fixture.publish(helper); published[0] = true;\n                }\n                ticks[0]++;\n"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "source": {
+        "bytes": 122134,
+        "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+        "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+      },
+      "start_line": 618,
+      "end_line": 654,
+      "start_utf8_byte": 64298,
+      "selection": {
+        "size_bytes": 2964,
+        "sha256": "e738a1f12b1c1c780f361713aec151d72fbc54fc5854509956a92346ef93da57",
+        "git_blob": "8d12ecf6626205a8370cb3c05d4ccb6e0bff6435"
+      },
+      "purpose": "Existing original residence readiness boundary and exact failure scope",
+      "text": "    static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{\n        var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);\n        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};\n        Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();\n            for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};\n        try{\n            fixture.buildResidence();fixture.state.density(0);\n            // Entity IO is asynchronous, so keep this disposable cohort out of ordinary commute\n            // selection while it prepares. Otherwise a real failed booking advances its retry\n            // throttle before the test issues the explicit trip below.\n            var routine=CityLifeState.Civilian.class.getDeclaredField(\"routine\");routine.setAccessible(true);\n            for(var person:fixture.state.civilians())routine.set(person,CityLifeState.Routine.SHELTERED);\n            var bounds=fixture.apartment.footprint();\n            for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)\n                for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){\n                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}\n                }\n            observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);\n            helper.onEachTick(()->{\n                if(done[0])return;\n                try{\n                    boolean ready=forced.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())\n                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));\n                    if(!ready){\n                        boolean withinOriginalBound=++ticks[0]<240;\n                        try{\n                            if(!withinOriginalBound)NativeEntityReadinessFailureObservation.failed(helper,\"residence\",forced.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),\n                                    81,ticks[0],240,List.of(observer.player));\n                        }finally{\n                            helper.assertTrue(withinOriginalBound,\"The explicit residence fixture must finish native entity IO and enter ticking status\");\n                        }\n                        return;\n                    }\n                    assertion.check(fixture,observer);cleanup.run();helper.succeed();\n                }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}\n            });\n        }catch(Exception|Error error){cleanup.run();throw error;}\n"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "source": {
+        "bytes": 16009,
+        "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+        "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+      },
+      "start_line": 39,
+      "end_line": 70,
+      "start_utf8_byte": 1600,
+      "selection": {
+        "size_bytes": 2413,
+        "sha256": "fcc53169eb476ed9e1eb25c3c157c21c7083837ce9a3616d9fff3d0e1d2116b3",
+        "git_blob": "e7c38f124f99e9eb44b4802fc19b76f8b338c62b"
+      },
+      "purpose": "Bounded failure-only snapshot and original-assertion limits",
+      "text": "final class NativeEntityReadinessFailureObservation {\n    private static final int MAX_CHUNKS = 64, MAX_QUEUE_SCAN = 256, MAX_TICKETS = 8;\n    private static final int MAX_ACTORS = 4, MAX_BYTES = 128 * 1024;\n    private NativeEntityReadinessFailureObservation() {}\n\n    static void failed(GameTestHelper helper, String scope, Collection<Long> watchedChunks,\n            int y, int observations, int originalBound, List<? extends Entity> heldActors) {\n        try {\n            long started = System.nanoTime();\n            ServerLevel level = helper.getLevel();\n            BlockPos origin = helper.absolutePos(BlockPos.ZERO);\n            var report = new LinkedHashMap<String, Object>();\n            report.put(\"kind\", \"read_only_native_entity_readiness_failure_v1\");\n            report.put(\"source_commit\", bounded(System.getenv(\"GITHUB_SHA\")));\n            report.put(\"fixture\", scope);\n            report.put(\"fixture_origin\", List.of(origin.getX(), origin.getY(), origin.getZ()));\n            report.put(\"dimension\", level.dimension().location().toString());\n            report.put(\"original_readiness_result\", false);\n            report.put(\"original_bound_already_failed\", true);\n            report.put(\"original_observation_bound\", originalBound);\n            report.put(\"failed_readiness_observations\", observations);\n            report.put(\"game_test_tick\", helper.getTick());\n            report.put(\"native_game_time\", level.getGameTime());\n            report.put(\"native_server_tick\", level.getServer().getTickCount());\n            report.put(\"scope\", \"Failure-only reads after the original predicate was frozen; no actors, requests, tickets, waits, clocks or native state are changed\");\n            report.put(\"snapshot_reads_are_not_atomic\", true);\n            report.put(\"predicate_scope\", \"Readiness operands below are later diagnostic reads, not a reconstruction of the original short-circuit evaluation\");\n            report.put(\"future_scope\", \"Only existing futures are inspected without waiting; target status is not completion\");\n            report.put(\"native_io_scope\", \"Existing load-status maps, completed-load inbox and shared storage queues; no per-chunk read future is retained by the native entity manager\");\n            report.put(\"chunk_limit\", MAX_CHUNKS);\n            report.put(\"queue_scan_limit\", MAX_QUEUE_SCAN);\n            report.put(\"ticket_limit_per_chunk\", MAX_TICKETS);\n"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "source": {
+        "bytes": 16009,
+        "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+        "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+      },
+      "start_line": 121,
+      "end_line": 147,
+      "start_utf8_byte": 7797,
+      "selection": {
+        "size_bytes": 1761,
+        "sha256": "8c280249df9c21243fa37599afa0bf18a78e8290aac931595b44ed33822946d9",
+        "git_blob": "1981c9648e94c3c75f6c6139e5b3e64ace7b1ee8"
+      },
+      "purpose": "Exact profile/scope/origin-based existing readiness filenames",
+      "text": "            report.put(\"watched_chunks\", chunks);\n            report.put(\"capture_nanos\", System.nanoTime() - started);\n            report.put(\"capture_timing_scope\", \"Failure-only reads, excluding serialization and output; no admission or wait-start timestamp was added\");\n            byte[] bytes = (new GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report) + \"\\n\")\n                    .getBytes(StandardCharsets.UTF_8);\n            if (bytes.length > MAX_BYTES) {\n                System.out.println(\"HG_NATIVE_ENTITY_READINESS_UNAVAILABLE byte_bound fixture=\" + scope);\n                return;\n            }\n            Path cwd = Path.of(\"\").toAbsolutePath().normalize();\n            String profile = switch (cwd.getFileName().toString()) {\n                case \"gametest-world\" -> \"full\";\n                case \"gametest-without-society\" -> \"without-society\";\n                default -> null;\n            };\n            if (profile == null) {\n                System.out.println(\"HG_NATIVE_ENTITY_READINESS_UNAVAILABLE unexpected_working_directory fixture=\" + scope);\n                return;\n            }\n            Path output = cwd.getParent().resolve(\"modern-native-evidence\");\n            Files.createDirectories(output);\n            String name = profile + \"-\" + scope + \"-\" + origin.getX() + \"_\" + origin.getY() + \"_\" + origin.getZ() + \"-readiness-failure.json\";\n            Files.write(output.resolve(name), bytes);\n            System.out.println(\"HG_NATIVE_ENTITY_READINESS_FILE fixture=\" + scope + \" bytes=\" + bytes.length + \" file=\" + name);\n        } catch (Exception | LinkageError unavailable) {\n            System.out.println(\"HG_NATIVE_ENTITY_READINESS_UNAVAILABLE \" + unavailable.getClass().getSimpleName());\n        }\n"
+    }
+  ],
+  "exact_selected_originals": [
+    [
+      "inspection.json",
+      "original-first-inspection.json.gz",
+      1048576,
+      "first_custody_inspection",
+      "utf8_json",
+      "outer",
+      {
+        "bytes": 27652,
+        "sha256": "4d1d306aaf724851c718d8ec8a98f63e9a0649210fc6b0190722e6317c125ccd",
+        "git_blob": "b18d8729855b853cd7c85818f4c15a29164caf85"
+      }
+    ],
+    [
+      "original.zip",
+      "original-native-modern.zip.gz",
+      33554432,
+      "retained_original_native_archive",
+      "binary_zip",
+      "outer",
+      {
+        "bytes": 37932,
+        "sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+        "git_blob": "f2ddbcccef1064d9776c68f430f61ea97b789587"
+      }
+    ],
+    [
+      "full-arsenal-cast-failure-observation.json",
+      "original-arsenal-cast-failure-observation.json.gz",
+      8388608,
+      "original_full_arsenal_cast_failure_observation",
+      "utf8_json",
+      "inner",
+      {
+        "bytes": 3755,
+        "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+        "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+      }
+    ],
+    [
+      "full-residence--2963563_-60_10076705-readiness-failure.json",
+      "original-residence-readiness-failure.json.gz",
+      8388608,
+      "original_full_residence_readiness_failure_observation",
+      "utf8_json",
+      "inner",
+      {
+        "bytes": 28779,
+        "sha256": "49d20b4c1de8dee281884f2bfef30156ca2a9a434f1954dcb0369a027d4f091a",
+        "git_blob": "cc29a51aa190ad0be0c30616f6fce4edc610fb36"
+      }
+    ],
+    [
+      "full-roadside-recovery--2963550_-60_10076667-readiness-failure.json",
+      "original-roadside-recovery-readiness-failure.json.gz",
+      8388608,
+      "original_full_roadside_recovery_readiness_failure_observation",
+      "utf8_json",
+      "inner",
+      {
+        "bytes": 33364,
+        "sha256": "c35fd3d37691806ddc65f3e2fc8a2077876fa7bbc553ba22ee366437f3523d7f",
+        "git_blob": "730f9c561857dc11711a7fa35a2f61cc4578cee9"
+      }
+    ]
+  ],
+  "five_original_raw_bytes": 131482,
+  "selection_identity_limit": "The three selected failure member hashes were computed and retained by the first complete ZIP inspection. Their bodies have not been requested or accepted as saved Git bodies. The second reader must recover unchanged bytes through the fixed nested custody chain.",
+  "preservation": {
+    "original_observers_unchanged": true,
+    "source_modified_by_reader": false,
+    "native_runtime_executed": false,
+    "no_original_or_helper_job_logs_requested": true,
+    "all15_nonmain_python_functions_and_both_classes_unchanged": true,
+    "dual_ZIP_CRC_hash_paths_and_boundaries_unchanged": true,
+    "complete_first_receipt_hash_and_inner_manifest_equality": true,
+    "entire_inner_ZIP_export_retained": true
+  },
+  "remaining_unknown": "The exact failed cast and readiness conditions remain unknown until the existing complete original snapshots are recovered and interpreted against source. No gameplay or fixture correction, bound change, native rerun or qualification outcome is claimed."
+}

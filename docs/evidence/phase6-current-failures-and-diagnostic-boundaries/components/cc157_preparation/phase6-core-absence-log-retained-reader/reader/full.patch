@@ -1,0 +1,830 @@
+--- a/core-absence-log-reader.py
++++ b/core-absence-log-reader.py
+@@ -16,17 +16,21 @@
+ REPO = "anjo7778/Hunters-and-Gates"
+ API = "https://api.github.com/repos/" + REPO
+ ROOT = Path("tested-source").resolve()
+-OUT = Path("saved-modern-landmark-inspection").resolve()
+-WORK = Path(os.environ["RUNNER_TEMP"]) / "phase6-saved-modern-landmark-inspection"
++OUT = Path("saved-core-absence-log-inspection").resolve()
++WORK = Path(os.environ["RUNNER_TEMP"]) / "phase6-saved-core-absence-log-inspection"
+ MAX_ZIP, MAX_MEMBER, MAX_TOTAL, MAX_MEMBERS = 128 << 20, 32 << 20, 512 << 20, 1024
+ PORTABLE_TOTAL = 4 << 20
+ TOKEN = os.environ["GH_TOKEN"]
+ CANONICAL_SOURCES = {
+-    ".github/workflows/modern-world.yml": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+     ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+     "addon/build.gradle": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+     "tools/fetch_addon_dependencies.py": "33684b91aefb377c85268b5c0960a96a8ef04549",
+-    ".github/workflows/phase6-0dba-modern-absence-inspection.yml": "02deeb225c07900d67cf33957197599569713196"
++    "tools/collect_addon_results.py": "51bfa843c00751b05250c4a5889e7e6470ee90e6",
++    "tools/compatibility.py": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
++    "tools/family_evidence.py": "66226773f280865247c120dda8bdcb38a4597a50",
++    "tools/verify_god_acquisition.py": "405dbc355ed605e84317968eeff733f3a09c7e4b",
++    "tools/verify_npc_aegis_acquisition.py": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
++    ".github/workflows/phase6-combined157af-core-originals.yml": "6e20aeccde92fb9b820b9e3b46da2b82709727a9"
+ }
+ 
+ class InspectionError(ValueError):
+@@ -88,69 +92,71 @@
+ FIXED = {
+     "schema": 1,
+     "repository": "anjo7778/Hunters-and-Gates",
+-    "source_commit": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+-    "source_tree": "64d6788538b2d4d1a2118a21e6ebc6b904e64d8c",
+-    "event_head": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+-    "base_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+-    "source_parents": ["0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],
++    "source_commit": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
++    "source_tree": "dbc761736a5849722f130fad26b00f6d31a50eb6",
++    "event_head": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
++    "base_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
++    "source_parents": [
++        "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
++    ],
+     "source_checkout_role": "custody_reader_push_head",
+     "source_event": "push",
+-    "source_branch": "diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+-    "source_workflow": ".github/workflows/phase6-0dba-modern-absence-inspection.yml",
+-    "run_id": 47441479594,
++    "source_branch": "diagnostic/phase6-combined157af-core-originals-20261205",
++    "source_workflow": ".github/workflows/phase6-combined157af-core-originals.yml",
++    "run_id": 47506073178,
+     "run_attempt": 1,
+     "run_terminal_required": True,
+     "run_conclusion": "success",
+-    "job_id": 145420051090,
+-    "job_name": "inspect-original-failed-native-modern",
++    "job_id": 145630525250,
++    "job_name": "inspect-original-failed-core",
+     "job_conclusion": "success",
+-    "artifact_id": 15898779197,
+-    "artifact_name": "phase6-original-native-modern-47441479594",
+-    "artifact_bytes": 117366,
+-    "artifact_sha256": "0037afca9f699d026f3783ef92d6c568cb2ca7d81f55bf6255d9fa9d9540b8f8",
+-    "helper_branch": "diagnostic/phase6-saved-modern-landmark-inspection-20261204",
+-    "helper_parent": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+-    "forbidden_original_artifact_id": 15894166469,
++    "artifact_id": 15927006543,
++    "artifact_name": "phase6-original-combined157af-core-47506073178",
++    "artifact_bytes": 3564668,
++    "artifact_sha256": "a3d980ac8f815450d3c4ddd63495cb8ae9bb1147a25437c0576bc32dadf3f80e",
++    "helper_branch": "diagnostic/phase6-combined157af-core-absence-log-20261205",
++    "helper_parent": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
++    "forbidden_original_artifact_id": 15925202216,
+     "retained_original_zip_identity": {
+-        "bytes": 55515,
+-        "sha256": "7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b",
+-        "git_blob": "9ebdad07ad85483219e84769242f64de397102dd"
++        "bytes": 3024222,
++        "sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
++        "git_blob": "2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"
+     },
+     "retained_first_inspection_identity": {
+-        "bytes": 21093,
+-        "sha256": "6d006c734771dc53006a025097ccb2db70b351396d3d6ecf64e1085a513f013f",
+-        "git_blob": "215367795f52bb8b41e29e130068bd7f590d5db9"
++        "bytes": 112937,
++        "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
++        "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
+     },
+-    "retained_member_name": "without-society-landmark-failure-observation.json",
++    "retained_member_name": "gametest-without-society/logs/latest.log",
+     "retained_member_identity": {
+-        "bytes": 86529,
+-        "sha256": "70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180",
+-        "git_blob": "19d7b7141793c962fa7162d307b501f4468dffb5"
++        "bytes": 9740984,
++        "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
++        "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+     },
+     "first_inspection_spec": {
+         "schema": 1,
+         "ready": True,
+         "repository": "anjo7778/Hunters-and-Gates",
+-        "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+-        "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+-        "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
++        "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++        "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
++        "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+         "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+         "pull_request": 206,
+         "source_event": "pull_request",
+         "source_branch": "integration/phase6-native-closeout-20261204",
+         "source_workflow": ".github/workflows/powers.yml",
+-        "run_id": 47420134157,
++        "run_id": 47501304718,
+         "run_attempt": 1,
+         "run_terminal_required": False,
+-        "job_id": 145346175797,
+-        "job_name": "modern-smoke / native-modern",
++        "job_id": 145615714735,
++        "job_name": "build-and-test",
+         "job_conclusion": "failure",
+-        "artifact_id": 15894166469,
+-        "artifact_name": "huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+-        "artifact_bytes": 55515,
+-        "artifact_sha256": "7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b",
+-        "helper_branch": "diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+-        "helper_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
++        "artifact_id": 15925202216,
++        "artifact_name": "huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++        "artifact_bytes": 3024222,
++        "artifact_sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
++        "helper_branch": "diagnostic/phase6-combined157af-core-originals-20261205",
++        "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+         "original_full_job_log": {
+             "state": "retrieval_failed",
+             "git_blob": None,
+@@ -159,14 +165,17 @@
+             "original_request_count": 1,
+             "endpoint_consumed": True,
+             "retry_allowed": False,
+-            "retrieval_receipt_blob": "ad5a3c07c41073d7b1633967c0561cde751a3053",
+-            "scope": "The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint."
++            "retrieval_receipt_blob": "2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379",
++            "scope": "The core evidence owner's sole original full-job-log request returned Transport closed with no original log body and is permanently consumed. The saved 114-byte tool error is not a native log. This inspector never requests that log or an alternate endpoint."
+         },
+-        "source_parents": ["86bfb6838065cc5703cf5fb989d1bc70b76e7c15", "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],
++        "source_parents": [
++            "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
++            "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
++        ],
+         "source_checkout_role": "pull_request_test_merge"
+     },
+-    "first_recovery_proof": "0fe6d31ba051c43505b3195e54d846e57c174f0d",
+-    "acquisition_scope": "Only the never-acquired retained-copy artifact15898779197 is requested. Original artifact15894166469 and all original/helper log endpoints are forbidden."
++    "first_recovery_proof": "76f5665d4af4c784512d502c78c91d0d4be2eea3",
++    "acquisition_scope": "Only the never-acquired retained-copy artifact 15927006543 is requested. Original artifact 15925202216 and all original/helper log endpoints remain forbidden."
+ }
+ 
+ def validate_spec():
+@@ -269,21 +278,45 @@
+                     {key: row[key] for key in ("bytes", "sha256", "git_blob")}, "Original member changed during inspection")
+ 
+ SELECTED = (
+-    ("inspection.json", "original-first-inspection.json.gz", 1048576, "first_custody_inspection", "utf8_json", "outer", {
+-        "bytes": 21093,
+-        "sha256": "6d006c734771dc53006a025097ccb2db70b351396d3d6ecf64e1085a513f013f",
+-        "git_blob": "215367795f52bb8b41e29e130068bd7f590d5db9"
+-    }),
+-    ("original.zip", "original-native-modern.zip.gz", 33554432, "retained_original_native_archive", "binary_zip", "outer", {
+-        "bytes": 55515,
+-        "sha256": "7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b",
+-        "git_blob": "9ebdad07ad85483219e84769242f64de397102dd"
+-    }),
+-    ("without-society-landmark-failure-observation.json", "original-landmark-failure-observation.json.gz", 8388608, "original_absence_landmark_failure_observation", "utf8_json", "inner", {
+-        "bytes": 86529,
+-        "sha256": "70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180",
+-        "git_blob": "19d7b7141793c962fa7162d307b501f4468dffb5"
+-    }),
++    [
++        "inspection.json",
++        "original-first-inspection.json.gz",
++        1048576,
++        "first_custody_inspection",
++        "utf8_json",
++        "outer",
++        {
++            "bytes": 112937,
++            "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
++            "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
++        }
++    ],
++    [
++        "gametest-without-society/logs/latest.log",
++        "original-core-without-society-latest.log.gz",
++        9740984,
++        "original_collected_scrubbed_absence_file_log",
++        "utf8_text",
++        "inner",
++        {
++            "bytes": 9740984,
++            "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
++            "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
++        }
++    ],
++    [
++        "original.zip",
++        "original-core-native.zip.gz",
++        33554432,
++        "retained_original_native_archive",
++        "binary_zip",
++        "outer",
++        {
++            "bytes": 3024222,
++            "sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
++            "git_blob": "2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"
++        }
++    ],
+ )
+ 
+ def export_frames(items):
+@@ -306,7 +339,7 @@
+ 
+ def main():
+     validate_spec()
+-    require(SPEC["artifact_id"] == 15898779197 and SPEC["forbidden_original_artifact_id"] == 15894166469
++    require(SPEC["artifact_id"] == 15927006543 and SPEC["forbidden_original_artifact_id"] == 15925202216
+             and SPEC["artifact_id"] != SPEC["forbidden_original_artifact_id"],
+             "Only the fixed retained-copy artifact may be acquired")
+     source_rows = source_proof()
+@@ -364,7 +397,7 @@
+     first_raw = read_bounded(outer_destination / "inspection.json", 1 << 20)
+     first = decode(first_raw.decode("utf-8"))
+     require(type(first) is dict and first.get("schema") == 1
+-            and first.get("kind") == "original_failed_native_modern_absence_custody_only"
++            and first.get("kind") == "original_failed_combined157af_core_custody_only"
+             and first.get("inspection_complete") is True and first.get("native_acceptance_granted") is False
+             and first.get("inspection_commit") == SPEC["source_commit"]
+             and first.get("fixed_original_spec") == SPEC["first_inspection_spec"]
+@@ -399,7 +432,7 @@
+     member = inner_by_name.get(SPEC["retained_member_name"])
+     require(member is not None and not member["directory"]
+             and {key: member[key] for key in ("bytes", "sha256", "git_blob")} == SPEC["retained_member_identity"],
+-            "Pinned omitted landmark member differs")
++            "Pinned omitted absence file-log member differs")
+     items, selected = [], []
+     for name, output, limit, role, content_kind, layer, expected in SELECTED:
+         destination, members_by_name = (outer_destination, outer_by_name) if layer == "outer" else (inner_destination, inner_by_name)
+@@ -432,7 +465,7 @@
+     require(combined_expanded <= MAX_TOTAL, "Combined expansion changed")
+     limits = {"zip": MAX_ZIP, "member": MAX_MEMBER, "expanded": MAX_TOTAL, "members": MAX_MEMBERS}
+     summary = {
+-        "schema": 1, "kind": "saved_copy_native_modern_landmark_custody_only",
++        "schema": 1, "kind": "saved_copy_combined157af_core_absence_log_custody_only",
+         "inspection_complete": True, "native_acceptance_granted": False,
+         "source": SPEC["source_commit"], "source_tree": SPEC["source_tree"], "event_head": SPEC["event_head"],
+         "base_commit": SPEC["base_commit"], "source_parents": SPEC["source_parents"],
+@@ -459,8 +492,10 @@
+             "One new retained-copy custody artifact is acquired; the spent native original endpoint and all log endpoints are never requested.",
+             "Both ZIP layers are bounded and completely CRC/hash checked in separate directories; combined expansion is bounded before inner extraction.",
+             "The entire first inspection receipt and retained original ZIP are bound to their pre-existing complete identities. The complete inner member manifest must equal that first receipt.",
+-            "The missing portable landmark observation is recovered as unchanged original bytes, not regenerated, summarized or rewritten.",
+-            "All three fixed original selections are gzip transported losslessly; binary ZIP bytes are never decoded as text.",
++            "The exact 9,740,984-byte collected absence file log is recovered unchanged. Its fixed selection cap is 9,740,984 bytes, replacing only this new reader selection; the spent original reader stays unchanged.",
++            "The first receipt and complete log are prioritized before the binary inner ZIP within the unchanged 4 MiB portable budget; every omission remains explicit.",
++            "The existing collector had already scrubbed file-log text and may have replaced invalid UTF-8 before archiving it. This reader preserves the exact archived bytes and does not restore earlier losses or the unavailable native Actions log.",
++            "All three fixed original selections are gzip transported losslessly; binary ZIP bytes are never decoded as text, and the whole file log is not interpreted or summarized.",
+             "The original native job remains failed. Custody-reader success is not native acceptance, a verifier replay, causal attribution or qualification.",
+             "The complete outer custody ZIP is retained for 90 days, including on a later error; portable omissions remain explicit."
+         ]
+--- a/.github/workflows/phase6-combined157af-core-absence-log.yml
++++ b/.github/workflows/phase6-combined157af-core-absence-log.yml
+@@ -1,23 +1,23 @@
+-name: Phase 6 saved-copy native-modern landmark inspection
++name: Phase 6 combined157af retained core absence-log inspection
+ 
+ # FIXED RETAINED COPY ONLY: original native artifact/log endpoints are spent and forbidden; no native execution.
+ on:
+   push:
+-    branches: ['diagnostic/phase6-saved-modern-landmark-inspection-20261204']
++    branches: ['diagnostic/phase6-combined157af-core-absence-log-20261205']
+ permissions:
+   contents: read
+   actions: read
+ concurrency:
+-  group: phase6-saved-modern-landmark-inspection-${{ github.ref }}
++  group: phase6-combined157af-core-absence-log-${{ github.ref }}
+   cancel-in-progress: false
+ jobs:
+-  inspect-saved-modern-landmark:
++  inspect-saved-core-absence-log:
+     runs-on: ubuntu-latest
+     timeout-minutes: 15
+     env:
+       PYTHONDONTWRITEBYTECODE: '1'
+       TERMINAL_SPEC_JSON: >-
+-        {"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","source_commit":"20456e643643a5f2f8cc6779d2e295c9e45225b3","source_tree":"64d6788538b2d4d1a2118a21e6ebc6b904e64d8c","event_head":"20456e643643a5f2f8cc6779d2e295c9e45225b3","base_commit":"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b","source_parents":["0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],"source_checkout_role":"custody_reader_push_head","source_event":"push","source_branch":"diagnostic/phase6-0dba-modern-absence-inspection-20261204","source_workflow":".github/workflows/phase6-0dba-modern-absence-inspection.yml","run_id":47441479594,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"success","job_id":145420051090,"job_name":"inspect-original-failed-native-modern","job_conclusion":"success","artifact_id":15898779197,"artifact_name":"phase6-original-native-modern-47441479594","artifact_bytes":117366,"artifact_sha256":"0037afca9f699d026f3783ef92d6c568cb2ca7d81f55bf6255d9fa9d9540b8f8","helper_branch":"diagnostic/phase6-saved-modern-landmark-inspection-20261204","helper_parent":"20456e643643a5f2f8cc6779d2e295c9e45225b3","forbidden_original_artifact_id":15894166469,"retained_original_zip_identity":{"bytes":55515,"sha256":"7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b","git_blob":"9ebdad07ad85483219e84769242f64de397102dd"},"retained_first_inspection_identity":{"bytes":21093,"sha256":"6d006c734771dc53006a025097ccb2db70b351396d3d6ecf64e1085a513f013f","git_blob":"215367795f52bb8b41e29e130068bd7f590d5db9"},"retained_member_name":"without-society-landmark-failure-observation.json","retained_member_identity":{"bytes":86529,"sha256":"70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180","git_blob":"19d7b7141793c962fa7162d307b501f4468dffb5"},"first_inspection_spec":{"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_tree":"86a2c743b6e956c8dd612bd84610eecc2d14b7ae","event_head":"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b","base_commit":"86bfb6838065cc5703cf5fb989d1bc70b76e7c15","pull_request":206,"source_event":"pull_request","source_branch":"integration/phase6-native-closeout-20261204","source_workflow":".github/workflows/powers.yml","run_id":47420134157,"run_attempt":1,"run_terminal_required":false,"job_id":145346175797,"job_name":"modern-smoke / native-modern","job_conclusion":"failure","artifact_id":15894166469,"artifact_name":"huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c","artifact_bytes":55515,"artifact_sha256":"7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b","helper_branch":"diagnostic/phase6-0dba-modern-absence-inspection-20261204","helper_parent":"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b","original_full_job_log":{"state":"retrieval_failed","git_blob":null,"bytes":null,"sha256":null,"original_request_count":1,"endpoint_consumed":true,"retry_allowed":false,"retrieval_receipt_blob":"ad5a3c07c41073d7b1633967c0561cde751a3053","scope":"The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint."},"source_parents":["86bfb6838065cc5703cf5fb989d1bc70b76e7c15","0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],"source_checkout_role":"pull_request_test_merge"},"first_recovery_proof":"0fe6d31ba051c43505b3195e54d846e57c174f0d","acquisition_scope":"Only the never-acquired retained-copy artifact15898779197 is requested. Original artifact15894166469 and all original/helper log endpoints are forbidden."}
++        {"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","source_commit":"2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619","source_tree":"dbc761736a5849722f130fad26b00f6d31a50eb6","event_head":"2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619","base_commit":"157af49f3f8073843c6bb5a89d70df3dc34ec2a5","source_parents":["157af49f3f8073843c6bb5a89d70df3dc34ec2a5"],"source_checkout_role":"custody_reader_push_head","source_event":"push","source_branch":"diagnostic/phase6-combined157af-core-originals-20261205","source_workflow":".github/workflows/phase6-combined157af-core-originals.yml","run_id":47506073178,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"success","job_id":145630525250,"job_name":"inspect-original-failed-core","job_conclusion":"success","artifact_id":15927006543,"artifact_name":"phase6-original-combined157af-core-47506073178","artifact_bytes":3564668,"artifact_sha256":"a3d980ac8f815450d3c4ddd63495cb8ae9bb1147a25437c0576bc32dadf3f80e","helper_branch":"diagnostic/phase6-combined157af-core-absence-log-20261205","helper_parent":"2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619","forbidden_original_artifact_id":15925202216,"retained_original_zip_identity":{"bytes":3024222,"sha256":"c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d","git_blob":"2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"},"retained_first_inspection_identity":{"bytes":112937,"sha256":"303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021","git_blob":"9893ed06219efaa59eeb860bca31a454f7a34fd7"},"retained_member_name":"gametest-without-society/logs/latest.log","retained_member_identity":{"bytes":9740984,"sha256":"994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac","git_blob":"ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"},"first_inspection_spec":{"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","source_tree":"ca4794a21569a009b603cb62645822dd3f20840b","event_head":"157af49f3f8073843c6bb5a89d70df3dc34ec2a5","base_commit":"86bfb6838065cc5703cf5fb989d1bc70b76e7c15","pull_request":206,"source_event":"pull_request","source_branch":"integration/phase6-native-closeout-20261204","source_workflow":".github/workflows/powers.yml","run_id":47501304718,"run_attempt":1,"run_terminal_required":false,"job_id":145615714735,"job_name":"build-and-test","job_conclusion":"failure","artifact_id":15925202216,"artifact_name":"huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","artifact_bytes":3024222,"artifact_sha256":"c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d","helper_branch":"diagnostic/phase6-combined157af-core-originals-20261205","helper_parent":"157af49f3f8073843c6bb5a89d70df3dc34ec2a5","original_full_job_log":{"state":"retrieval_failed","git_blob":null,"bytes":null,"sha256":null,"original_request_count":1,"endpoint_consumed":true,"retry_allowed":false,"retrieval_receipt_blob":"2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379","scope":"The core evidence owner's sole original full-job-log request returned Transport closed with no original log body and is permanently consumed. The saved 114-byte tool error is not a native log. This inspector never requests that log or an alternate endpoint."},"source_parents":["86bfb6838065cc5703cf5fb989d1bc70b76e7c15","157af49f3f8073843c6bb5a89d70df3dc34ec2a5"],"source_checkout_role":"pull_request_test_merge"},"first_recovery_proof":"76f5665d4af4c784512d502c78c91d0d4be2eea3","acquisition_scope":"Only the never-acquired retained-copy artifact 15927006543 is requested. Original artifact 15925202216 and all original/helper log endpoints remain forbidden."}
+     steps:
+       - name: Validate the fixed terminal-evidence specification
+         shell: python {0}
+@@ -32,8 +32,8 @@
+               assert type(spec.get(key)) is int and spec[key] > 0
+           assert isinstance(spec.get('artifact_sha256'), str) and re.fullmatch(r'[0-9a-f]{64}', spec['artifact_sha256'])
+           assert spec.get('source_parents') == [spec['base_commit']]
+-          assert spec.get('artifact_id') == 15898779197
+-          assert spec.get('forbidden_original_artifact_id') == 15894166469
++          assert spec.get('artifact_id') == 15927006543
++          assert spec.get('forbidden_original_artifact_id') == 15925202216
+           assert spec.get('source_commit') == spec.get('event_head') == spec.get('helper_parent')
+       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+         with:
+@@ -44,7 +44,7 @@
+           path: tested-source
+           persist-credentials: false
+           fetch-depth: 1
+-      - name: Recover the original landmark member from the retained custody copy
++      - name: Recover the complete original absence file log from the retained custody copy
+         shell: python {0}
+         env:
+           GH_TOKEN: ${{ github.token }}
+@@ -67,17 +67,21 @@
+           REPO = "anjo7778/Hunters-and-Gates"
+           API = "https://api.github.com/repos/" + REPO
+           ROOT = Path("tested-source").resolve()
+-          OUT = Path("saved-modern-landmark-inspection").resolve()
+-          WORK = Path(os.environ["RUNNER_TEMP"]) / "phase6-saved-modern-landmark-inspection"
++          OUT = Path("saved-core-absence-log-inspection").resolve()
++          WORK = Path(os.environ["RUNNER_TEMP"]) / "phase6-saved-core-absence-log-inspection"
+           MAX_ZIP, MAX_MEMBER, MAX_TOTAL, MAX_MEMBERS = 128 << 20, 32 << 20, 512 << 20, 1024
+           PORTABLE_TOTAL = 4 << 20
+           TOKEN = os.environ["GH_TOKEN"]
+           CANONICAL_SOURCES = {
+-              ".github/workflows/modern-world.yml": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+               ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+               "addon/build.gradle": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+               "tools/fetch_addon_dependencies.py": "33684b91aefb377c85268b5c0960a96a8ef04549",
+-              ".github/workflows/phase6-0dba-modern-absence-inspection.yml": "02deeb225c07900d67cf33957197599569713196"
++              "tools/collect_addon_results.py": "51bfa843c00751b05250c4a5889e7e6470ee90e6",
++              "tools/compatibility.py": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
++              "tools/family_evidence.py": "66226773f280865247c120dda8bdcb38a4597a50",
++              "tools/verify_god_acquisition.py": "405dbc355ed605e84317968eeff733f3a09c7e4b",
++              "tools/verify_npc_aegis_acquisition.py": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
++              ".github/workflows/phase6-combined157af-core-originals.yml": "6e20aeccde92fb9b820b9e3b46da2b82709727a9"
+           }
+           
+           class InspectionError(ValueError):
+@@ -139,69 +143,71 @@
+           FIXED = {
+               "schema": 1,
+               "repository": "anjo7778/Hunters-and-Gates",
+-              "source_commit": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+-              "source_tree": "64d6788538b2d4d1a2118a21e6ebc6b904e64d8c",
+-              "event_head": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+-              "base_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+-              "source_parents": ["0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],
++              "source_commit": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
++              "source_tree": "dbc761736a5849722f130fad26b00f6d31a50eb6",
++              "event_head": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
++              "base_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
++              "source_parents": [
++                  "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
++              ],
+               "source_checkout_role": "custody_reader_push_head",
+               "source_event": "push",
+-              "source_branch": "diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+-              "source_workflow": ".github/workflows/phase6-0dba-modern-absence-inspection.yml",
+-              "run_id": 47441479594,
++              "source_branch": "diagnostic/phase6-combined157af-core-originals-20261205",
++              "source_workflow": ".github/workflows/phase6-combined157af-core-originals.yml",
++              "run_id": 47506073178,
+               "run_attempt": 1,
+               "run_terminal_required": True,
+               "run_conclusion": "success",
+-              "job_id": 145420051090,
+-              "job_name": "inspect-original-failed-native-modern",
++              "job_id": 145630525250,
++              "job_name": "inspect-original-failed-core",
+               "job_conclusion": "success",
+-              "artifact_id": 15898779197,
+-              "artifact_name": "phase6-original-native-modern-47441479594",
+-              "artifact_bytes": 117366,
+-              "artifact_sha256": "0037afca9f699d026f3783ef92d6c568cb2ca7d81f55bf6255d9fa9d9540b8f8",
+-              "helper_branch": "diagnostic/phase6-saved-modern-landmark-inspection-20261204",
+-              "helper_parent": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+-              "forbidden_original_artifact_id": 15894166469,
++              "artifact_id": 15927006543,
++              "artifact_name": "phase6-original-combined157af-core-47506073178",
++              "artifact_bytes": 3564668,
++              "artifact_sha256": "a3d980ac8f815450d3c4ddd63495cb8ae9bb1147a25437c0576bc32dadf3f80e",
++              "helper_branch": "diagnostic/phase6-combined157af-core-absence-log-20261205",
++              "helper_parent": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
++              "forbidden_original_artifact_id": 15925202216,
+               "retained_original_zip_identity": {
+-                  "bytes": 55515,
+-                  "sha256": "7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b",
+-                  "git_blob": "9ebdad07ad85483219e84769242f64de397102dd"
++                  "bytes": 3024222,
++                  "sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
++                  "git_blob": "2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"
+               },
+               "retained_first_inspection_identity": {
+-                  "bytes": 21093,
+-                  "sha256": "6d006c734771dc53006a025097ccb2db70b351396d3d6ecf64e1085a513f013f",
+-                  "git_blob": "215367795f52bb8b41e29e130068bd7f590d5db9"
++                  "bytes": 112937,
++                  "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
++                  "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
+               },
+-              "retained_member_name": "without-society-landmark-failure-observation.json",
++              "retained_member_name": "gametest-without-society/logs/latest.log",
+               "retained_member_identity": {
+-                  "bytes": 86529,
+-                  "sha256": "70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180",
+-                  "git_blob": "19d7b7141793c962fa7162d307b501f4468dffb5"
++                  "bytes": 9740984,
++                  "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
++                  "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+               },
+               "first_inspection_spec": {
+                   "schema": 1,
+                   "ready": True,
+                   "repository": "anjo7778/Hunters-and-Gates",
+-                  "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+-                  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+-                  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
++                  "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++                  "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
++                  "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+                   "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+                   "pull_request": 206,
+                   "source_event": "pull_request",
+                   "source_branch": "integration/phase6-native-closeout-20261204",
+                   "source_workflow": ".github/workflows/powers.yml",
+-                  "run_id": 47420134157,
++                  "run_id": 47501304718,
+                   "run_attempt": 1,
+                   "run_terminal_required": False,
+-                  "job_id": 145346175797,
+-                  "job_name": "modern-smoke / native-modern",
++                  "job_id": 145615714735,
++                  "job_name": "build-and-test",
+                   "job_conclusion": "failure",
+-                  "artifact_id": 15894166469,
+-                  "artifact_name": "huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+-                  "artifact_bytes": 55515,
+-                  "artifact_sha256": "7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b",
+-                  "helper_branch": "diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+-                  "helper_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
++                  "artifact_id": 15925202216,
++                  "artifact_name": "huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++                  "artifact_bytes": 3024222,
++                  "artifact_sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
++                  "helper_branch": "diagnostic/phase6-combined157af-core-originals-20261205",
++                  "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+                   "original_full_job_log": {
+                       "state": "retrieval_failed",
+                       "git_blob": None,
+@@ -210,14 +216,17 @@
+                       "original_request_count": 1,
+                       "endpoint_consumed": True,
+                       "retry_allowed": False,
+-                      "retrieval_receipt_blob": "ad5a3c07c41073d7b1633967c0561cde751a3053",
+-                      "scope": "The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint."
++                      "retrieval_receipt_blob": "2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379",
++                      "scope": "The core evidence owner's sole original full-job-log request returned Transport closed with no original log body and is permanently consumed. The saved 114-byte tool error is not a native log. This inspector never requests that log or an alternate endpoint."
+                   },
+-                  "source_parents": ["86bfb6838065cc5703cf5fb989d1bc70b76e7c15", "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],
++                  "source_parents": [
++                      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
++                      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
++                  ],
+                   "source_checkout_role": "pull_request_test_merge"
+               },
+-              "first_recovery_proof": "0fe6d31ba051c43505b3195e54d846e57c174f0d",
+-              "acquisition_scope": "Only the never-acquired retained-copy artifact15898779197 is requested. Original artifact15894166469 and all original/helper log endpoints are forbidden."
++              "first_recovery_proof": "76f5665d4af4c784512d502c78c91d0d4be2eea3",
++              "acquisition_scope": "Only the never-acquired retained-copy artifact 15927006543 is requested. Original artifact 15925202216 and all original/helper log endpoints remain forbidden."
+           }
+           
+           def validate_spec():
+@@ -320,21 +329,45 @@
+                               {key: row[key] for key in ("bytes", "sha256", "git_blob")}, "Original member changed during inspection")
+           
+           SELECTED = (
+-              ("inspection.json", "original-first-inspection.json.gz", 1048576, "first_custody_inspection", "utf8_json", "outer", {
+-                  "bytes": 21093,
+-                  "sha256": "6d006c734771dc53006a025097ccb2db70b351396d3d6ecf64e1085a513f013f",
+-                  "git_blob": "215367795f52bb8b41e29e130068bd7f590d5db9"
+-              }),
+-              ("original.zip", "original-native-modern.zip.gz", 33554432, "retained_original_native_archive", "binary_zip", "outer", {
+-                  "bytes": 55515,
+-                  "sha256": "7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b",
+-                  "git_blob": "9ebdad07ad85483219e84769242f64de397102dd"
+-              }),
+-              ("without-society-landmark-failure-observation.json", "original-landmark-failure-observation.json.gz", 8388608, "original_absence_landmark_failure_observation", "utf8_json", "inner", {
+-                  "bytes": 86529,
+-                  "sha256": "70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180",
+-                  "git_blob": "19d7b7141793c962fa7162d307b501f4468dffb5"
+-              }),
++              [
++                  "inspection.json",
++                  "original-first-inspection.json.gz",
++                  1048576,
++                  "first_custody_inspection",
++                  "utf8_json",
++                  "outer",
++                  {
++                      "bytes": 112937,
++                      "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
++                      "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
++                  }
++              ],
++              [
++                  "gametest-without-society/logs/latest.log",
++                  "original-core-without-society-latest.log.gz",
++                  9740984,
++                  "original_collected_scrubbed_absence_file_log",
++                  "utf8_text",
++                  "inner",
++                  {
++                      "bytes": 9740984,
++                      "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
++                      "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
++                  }
++              ],
++              [
++                  "original.zip",
++                  "original-core-native.zip.gz",
++                  33554432,
++                  "retained_original_native_archive",
++                  "binary_zip",
++                  "outer",
++                  {
++                      "bytes": 3024222,
++                      "sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
++                      "git_blob": "2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"
++                  }
++              ],
+           )
+           
+           def export_frames(items):
+@@ -357,7 +390,7 @@
+           
+           def main():
+               validate_spec()
+-              require(SPEC["artifact_id"] == 15898779197 and SPEC["forbidden_original_artifact_id"] == 15894166469
++              require(SPEC["artifact_id"] == 15927006543 and SPEC["forbidden_original_artifact_id"] == 15925202216
+                       and SPEC["artifact_id"] != SPEC["forbidden_original_artifact_id"],
+                       "Only the fixed retained-copy artifact may be acquired")
+               source_rows = source_proof()
+@@ -415,7 +448,7 @@
+               first_raw = read_bounded(outer_destination / "inspection.json", 1 << 20)
+               first = decode(first_raw.decode("utf-8"))
+               require(type(first) is dict and first.get("schema") == 1
+-                      and first.get("kind") == "original_failed_native_modern_absence_custody_only"
++                      and first.get("kind") == "original_failed_combined157af_core_custody_only"
+                       and first.get("inspection_complete") is True and first.get("native_acceptance_granted") is False
+                       and first.get("inspection_commit") == SPEC["source_commit"]
+                       and first.get("fixed_original_spec") == SPEC["first_inspection_spec"]
+@@ -450,7 +483,7 @@
+               member = inner_by_name.get(SPEC["retained_member_name"])
+               require(member is not None and not member["directory"]
+                       and {key: member[key] for key in ("bytes", "sha256", "git_blob")} == SPEC["retained_member_identity"],
+-                      "Pinned omitted landmark member differs")
++                      "Pinned omitted absence file-log member differs")
+               items, selected = [], []
+               for name, output, limit, role, content_kind, layer, expected in SELECTED:
+                   destination, members_by_name = (outer_destination, outer_by_name) if layer == "outer" else (inner_destination, inner_by_name)
+@@ -483,7 +516,7 @@
+               require(combined_expanded <= MAX_TOTAL, "Combined expansion changed")
+               limits = {"zip": MAX_ZIP, "member": MAX_MEMBER, "expanded": MAX_TOTAL, "members": MAX_MEMBERS}
+               summary = {
+-                  "schema": 1, "kind": "saved_copy_native_modern_landmark_custody_only",
++                  "schema": 1, "kind": "saved_copy_combined157af_core_absence_log_custody_only",
+                   "inspection_complete": True, "native_acceptance_granted": False,
+                   "source": SPEC["source_commit"], "source_tree": SPEC["source_tree"], "event_head": SPEC["event_head"],
+                   "base_commit": SPEC["base_commit"], "source_parents": SPEC["source_parents"],
+@@ -510,8 +543,10 @@
+                       "One new retained-copy custody artifact is acquired; the spent native original endpoint and all log endpoints are never requested.",
+                       "Both ZIP layers are bounded and completely CRC/hash checked in separate directories; combined expansion is bounded before inner extraction.",
+                       "The entire first inspection receipt and retained original ZIP are bound to their pre-existing complete identities. The complete inner member manifest must equal that first receipt.",
+-                      "The missing portable landmark observation is recovered as unchanged original bytes, not regenerated, summarized or rewritten.",
+-                      "All three fixed original selections are gzip transported losslessly; binary ZIP bytes are never decoded as text.",
++                      "The exact 9,740,984-byte collected absence file log is recovered unchanged. Its fixed selection cap is 9,740,984 bytes, replacing only this new reader selection; the spent original reader stays unchanged.",
++                      "The first receipt and complete log are prioritized before the binary inner ZIP within the unchanged 4 MiB portable budget; every omission remains explicit.",
++                      "The existing collector had already scrubbed file-log text and may have replaced invalid UTF-8 before archiving it. This reader preserves the exact archived bytes and does not restore earlier losses or the unavailable native Actions log.",
++                      "All three fixed original selections are gzip transported losslessly; binary ZIP bytes are never decoded as text, and the whole file log is not interpreted or summarized.",
+                       "The original native job remains failed. Custody-reader success is not native acceptance, a verifier replay, causal attribution or qualification.",
+                       "The complete outer custody ZIP is retained for 90 days, including on a later error; portable omissions remain explicit."
+                   ]
+@@ -538,11 +573,11 @@
+               write_json("inspection-error.json", failure)
+               print("HG_RAIL_INSPECTION_FAILED " + json.dumps(failure, sort_keys=True))
+               raise SystemExit(1)
+-      - name: Retain complete custody ZIP, original inner archive and landmark bytes
++      - name: Retain complete custody ZIP, original inner archive and absence file-log bytes
+         if: always()
+         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+         with:
+-          name: phase6-saved-modern-landmark-${{ github.run_id }}
+-          path: saved-modern-landmark-inspection/
++          name: phase6-saved-core-absence-log-${{ github.run_id }}
++          path: saved-core-absence-log-inspection/
+           retention-days: 90
+           if-no-files-found: warn
+--- a/core-absence-log-spec.json
++++ b/core-absence-log-spec.json
+@@ -2,71 +2,71 @@
+   "schema": 1,
+   "ready": false,
+   "repository": "anjo7778/Hunters-and-Gates",
+-  "source_commit": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+-  "source_tree": "64d6788538b2d4d1a2118a21e6ebc6b904e64d8c",
+-  "event_head": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+-  "base_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
++  "source_commit": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
++  "source_tree": "dbc761736a5849722f130fad26b00f6d31a50eb6",
++  "event_head": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
++  "base_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+   "source_parents": [
+-    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
++    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+   ],
+   "source_checkout_role": "custody_reader_push_head",
+   "source_event": "push",
+-  "source_branch": "diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+-  "source_workflow": ".github/workflows/phase6-0dba-modern-absence-inspection.yml",
+-  "run_id": 47441479594,
++  "source_branch": "diagnostic/phase6-combined157af-core-originals-20261205",
++  "source_workflow": ".github/workflows/phase6-combined157af-core-originals.yml",
++  "run_id": 47506073178,
+   "run_attempt": 1,
+   "run_terminal_required": true,
+   "run_conclusion": "success",
+-  "job_id": 145420051090,
+-  "job_name": "inspect-original-failed-native-modern",
++  "job_id": 145630525250,
++  "job_name": "inspect-original-failed-core",
+   "job_conclusion": "success",
+-  "artifact_id": 15898779197,
+-  "artifact_name": "phase6-original-native-modern-47441479594",
+-  "artifact_bytes": 117366,
+-  "artifact_sha256": "0037afca9f699d026f3783ef92d6c568cb2ca7d81f55bf6255d9fa9d9540b8f8",
+-  "helper_branch": "diagnostic/phase6-saved-modern-landmark-inspection-20261204",
+-  "helper_parent": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+-  "forbidden_original_artifact_id": 15894166469,
++  "artifact_id": 15927006543,
++  "artifact_name": "phase6-original-combined157af-core-47506073178",
++  "artifact_bytes": 3564668,
++  "artifact_sha256": "a3d980ac8f815450d3c4ddd63495cb8ae9bb1147a25437c0576bc32dadf3f80e",
++  "helper_branch": "diagnostic/phase6-combined157af-core-absence-log-20261205",
++  "helper_parent": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
++  "forbidden_original_artifact_id": 15925202216,
+   "retained_original_zip_identity": {
+-    "bytes": 55515,
+-    "sha256": "7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b",
+-    "git_blob": "9ebdad07ad85483219e84769242f64de397102dd"
++    "bytes": 3024222,
++    "sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
++    "git_blob": "2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"
+   },
+   "retained_first_inspection_identity": {
+-    "bytes": 21093,
+-    "sha256": "6d006c734771dc53006a025097ccb2db70b351396d3d6ecf64e1085a513f013f",
+-    "git_blob": "215367795f52bb8b41e29e130068bd7f590d5db9"
++    "bytes": 112937,
++    "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
++    "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
+   },
+-  "retained_member_name": "without-society-landmark-failure-observation.json",
++  "retained_member_name": "gametest-without-society/logs/latest.log",
+   "retained_member_identity": {
+-    "bytes": 86529,
+-    "sha256": "70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180",
+-    "git_blob": "19d7b7141793c962fa7162d307b501f4468dffb5"
++    "bytes": 9740984,
++    "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
++    "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+   },
+   "first_inspection_spec": {
+     "schema": 1,
+     "ready": true,
+     "repository": "anjo7778/Hunters-and-Gates",
+-    "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+-    "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+-    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
++    "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++    "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
++    "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+     "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+     "pull_request": 206,
+     "source_event": "pull_request",
+     "source_branch": "integration/phase6-native-closeout-20261204",
+     "source_workflow": ".github/workflows/powers.yml",
+-    "run_id": 47420134157,
++    "run_id": 47501304718,
+     "run_attempt": 1,
+     "run_terminal_required": false,
+-    "job_id": 145346175797,
+-    "job_name": "modern-smoke / native-modern",
++    "job_id": 145615714735,
++    "job_name": "build-and-test",
+     "job_conclusion": "failure",
+-    "artifact_id": 15894166469,
+-    "artifact_name": "huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+-    "artifact_bytes": 55515,
+-    "artifact_sha256": "7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b",
+-    "helper_branch": "diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+-    "helper_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
++    "artifact_id": 15925202216,
++    "artifact_name": "huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++    "artifact_bytes": 3024222,
++    "artifact_sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
++    "helper_branch": "diagnostic/phase6-combined157af-core-originals-20261205",
++    "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+     "original_full_job_log": {
+       "state": "retrieval_failed",
+       "git_blob": null,
+@@ -75,15 +75,15 @@
+       "original_request_count": 1,
+       "endpoint_consumed": true,
+       "retry_allowed": false,
+-      "retrieval_receipt_blob": "ad5a3c07c41073d7b1633967c0561cde751a3053",
+-      "scope": "The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint."
++      "retrieval_receipt_blob": "2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379",
++      "scope": "The core evidence owner's sole original full-job-log request returned Transport closed with no original log body and is permanently consumed. The saved 114-byte tool error is not a native log. This inspector never requests that log or an alternate endpoint."
+     },
+     "source_parents": [
+       "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+-      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
++      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+     ],
+     "source_checkout_role": "pull_request_test_merge"
+   },
+-  "first_recovery_proof": "0fe6d31ba051c43505b3195e54d846e57c174f0d",
+-  "acquisition_scope": "Only the never-acquired retained-copy artifact15898779197 is requested. Original artifact15894166469 and all original/helper log endpoints are forbidden."
++  "first_recovery_proof": "76f5665d4af4c784512d502c78c91d0d4be2eea3",
++  "acquisition_scope": "Only the never-acquired retained-copy artifact 15927006543 is requested. Original artifact 15925202216 and all original/helper log endpoints remain forbidden."
+ }
+--- a/core-absence-log-decoder.js
++++ b/core-absence-log-decoder.js
+@@ -1,18 +1,18 @@
+-/* Pure V8 fixed SAVED-COPY native-modern landmark transport decoder. No I/O or native execution.
++/* Pure V8 fixed SAVED-COPY combined157af core absence-file-log transport decoder. No I/O or native execution.
+  * Reuses strict utility7852; never invokes its old parseHostedLog.
+  * Gzip is unchanged reviewed32MiB wrapperf4d735 with pinned pako1a98.
+  * Only the new custody artifact is represented. The spent native original endpoint is forbidden.
+  * Binary inner ZIP bytes remain binary; all selected original bytes/hashes are authoritative.
+  */
+-(function createSavedModernLandmarkDecoder(U, decodeGzipBounded) {
++(function createSavedCoreAbsenceLogDecoder(U, decodeGzipBounded) {
+ "use strict";
+ const LIMITS=Object.freeze({logBytes:16*1024*1024,logLines:150000,headerChars:16384,payloadTotal:4*1024*1024,summaryBytes:1024*1024,memberBytes:32*1024*1024,members:1024,zipBytes:128*1024*1024,expandedBytes:512*1024*1024});
+-const FIXED_SPEC={"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","source_commit":"20456e643643a5f2f8cc6779d2e295c9e45225b3","source_tree":"64d6788538b2d4d1a2118a21e6ebc6b904e64d8c","event_head":"20456e643643a5f2f8cc6779d2e295c9e45225b3","base_commit":"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b","source_parents":["0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],"source_checkout_role":"custody_reader_push_head","source_event":"push","source_branch":"diagnostic/phase6-0dba-modern-absence-inspection-20261204","source_workflow":".github/workflows/phase6-0dba-modern-absence-inspection.yml","run_id":47441479594,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"success","job_id":145420051090,"job_name":"inspect-original-failed-native-modern","job_conclusion":"success","artifact_id":15898779197,"artifact_name":"phase6-original-native-modern-47441479594","artifact_bytes":117366,"artifact_sha256":"0037afca9f699d026f3783ef92d6c568cb2ca7d81f55bf6255d9fa9d9540b8f8","helper_branch":"diagnostic/phase6-saved-modern-landmark-inspection-20261204","helper_parent":"20456e643643a5f2f8cc6779d2e295c9e45225b3","forbidden_original_artifact_id":15894166469,"retained_original_zip_identity":{"bytes":55515,"sha256":"7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b","git_blob":"9ebdad07ad85483219e84769242f64de397102dd"},"retained_first_inspection_identity":{"bytes":21093,"sha256":"6d006c734771dc53006a025097ccb2db70b351396d3d6ecf64e1085a513f013f","git_blob":"215367795f52bb8b41e29e130068bd7f590d5db9"},"retained_member_name":"without-society-landmark-failure-observation.json","retained_member_identity":{"bytes":86529,"sha256":"70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180","git_blob":"19d7b7141793c962fa7162d307b501f4468dffb5"},"first_inspection_spec":{"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_tree":"86a2c743b6e956c8dd612bd84610eecc2d14b7ae","event_head":"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b","base_commit":"86bfb6838065cc5703cf5fb989d1bc70b76e7c15","pull_request":206,"source_event":"pull_request","source_branch":"integration/phase6-native-closeout-20261204","source_workflow":".github/workflows/powers.yml","run_id":47420134157,"run_attempt":1,"run_terminal_required":false,"job_id":145346175797,"job_name":"modern-smoke / native-modern","job_conclusion":"failure","artifact_id":15894166469,"artifact_name":"huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c","artifact_bytes":55515,"artifact_sha256":"7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b","helper_branch":"diagnostic/phase6-0dba-modern-absence-inspection-20261204","helper_parent":"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b","original_full_job_log":{"state":"retrieval_failed","git_blob":null,"bytes":null,"sha256":null,"original_request_count":1,"endpoint_consumed":true,"retry_allowed":false,"retrieval_receipt_blob":"ad5a3c07c41073d7b1633967c0561cde751a3053","scope":"The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint."},"source_parents":["86bfb6838065cc5703cf5fb989d1bc70b76e7c15","0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],"source_checkout_role":"pull_request_test_merge"},"first_recovery_proof":"0fe6d31ba051c43505b3195e54d846e57c174f0d","acquisition_scope":"Only the never-acquired retained-copy artifact15898779197 is requested. Original artifact15894166469 and all original/helper log endpoints are forbidden."};
+-const CANONICAL={".github/workflows/modern-world.yml":{"bytes":14277,"sha256":"461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f","git_blob":"84b0c23d80a6663a253d389ebda7ca4f2ba0026d"},".github/workflows/powers.yml":{"bytes":12714,"sha256":"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb","git_blob":"f66285dab3a0d8aa2d68dff32a2492df31d11fdb"},"addon/build.gradle":{"bytes":71260,"sha256":"17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29","git_blob":"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"},"tools/fetch_addon_dependencies.py":{"bytes":3247,"sha256":"32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf","git_blob":"33684b91aefb377c85268b5c0960a96a8ef04549"},".github/workflows/phase6-0dba-modern-absence-inspection.yml":{"bytes":31247,"sha256":"bb22f4db3aca5d8cdbaba60f2a27e9ea1afa246cb5523c78ddeafcfa59cfa37d","git_blob":"02deeb225c07900d67cf33957197599569713196"}};
+-const SELECTED=[["inspection.json","original-first-inspection.json.gz",1048576,"first_custody_inspection","utf8_json","outer",{"bytes":21093,"sha256":"6d006c734771dc53006a025097ccb2db70b351396d3d6ecf64e1085a513f013f","git_blob":"215367795f52bb8b41e29e130068bd7f590d5db9"}],["original.zip","original-native-modern.zip.gz",33554432,"retained_original_native_archive","binary_zip","outer",{"bytes":55515,"sha256":"7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b","git_blob":"9ebdad07ad85483219e84769242f64de397102dd"}],["without-society-landmark-failure-observation.json","original-landmark-failure-observation.json.gz",8388608,"original_absence_landmark_failure_observation","utf8_json","inner",{"bytes":86529,"sha256":"70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180","git_blob":"19d7b7141793c962fa7162d307b501f4468dffb5"}]];
++const FIXED_SPEC={"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","source_commit":"2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619","source_tree":"dbc761736a5849722f130fad26b00f6d31a50eb6","event_head":"2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619","base_commit":"157af49f3f8073843c6bb5a89d70df3dc34ec2a5","source_parents":["157af49f3f8073843c6bb5a89d70df3dc34ec2a5"],"source_checkout_role":"custody_reader_push_head","source_event":"push","source_branch":"diagnostic/phase6-combined157af-core-originals-20261205","source_workflow":".github/workflows/phase6-combined157af-core-originals.yml","run_id":47506073178,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"success","job_id":145630525250,"job_name":"inspect-original-failed-core","job_conclusion":"success","artifact_id":15927006543,"artifact_name":"phase6-original-combined157af-core-47506073178","artifact_bytes":3564668,"artifact_sha256":"a3d980ac8f815450d3c4ddd63495cb8ae9bb1147a25437c0576bc32dadf3f80e","helper_branch":"diagnostic/phase6-combined157af-core-absence-log-20261205","helper_parent":"2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619","forbidden_original_artifact_id":15925202216,"retained_original_zip_identity":{"bytes":3024222,"sha256":"c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d","git_blob":"2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"},"retained_first_inspection_identity":{"bytes":112937,"sha256":"303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021","git_blob":"9893ed06219efaa59eeb860bca31a454f7a34fd7"},"retained_member_name":"gametest-without-society/logs/latest.log","retained_member_identity":{"bytes":9740984,"sha256":"994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac","git_blob":"ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"},"first_inspection_spec":{"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","source_tree":"ca4794a21569a009b603cb62645822dd3f20840b","event_head":"157af49f3f8073843c6bb5a89d70df3dc34ec2a5","base_commit":"86bfb6838065cc5703cf5fb989d1bc70b76e7c15","pull_request":206,"source_event":"pull_request","source_branch":"integration/phase6-native-closeout-20261204","source_workflow":".github/workflows/powers.yml","run_id":47501304718,"run_attempt":1,"run_terminal_required":false,"job_id":145615714735,"job_name":"build-and-test","job_conclusion":"failure","artifact_id":15925202216,"artifact_name":"huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","artifact_bytes":3024222,"artifact_sha256":"c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d","helper_branch":"diagnostic/phase6-combined157af-core-originals-20261205","helper_parent":"157af49f3f8073843c6bb5a89d70df3dc34ec2a5","original_full_job_log":{"state":"retrieval_failed","git_blob":null,"bytes":null,"sha256":null,"original_request_count":1,"endpoint_consumed":true,"retry_allowed":false,"retrieval_receipt_blob":"2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379","scope":"The core evidence owner's sole original full-job-log request returned Transport closed with no original log body and is permanently consumed. The saved 114-byte tool error is not a native log. This inspector never requests that log or an alternate endpoint."},"source_parents":["86bfb6838065cc5703cf5fb989d1bc70b76e7c15","157af49f3f8073843c6bb5a89d70df3dc34ec2a5"],"source_checkout_role":"pull_request_test_merge"},"first_recovery_proof":"76f5665d4af4c784512d502c78c91d0d4be2eea3","acquisition_scope":"Only the never-acquired retained-copy artifact 15927006543 is requested. Original artifact 15925202216 and all original/helper log endpoints remain forbidden."};
++const CANONICAL={".github/workflows/powers.yml":{"bytes":12714,"sha256":"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb","git_blob":"f66285dab3a0d8aa2d68dff32a2492df31d11fdb"},"addon/build.gradle":{"bytes":71260,"sha256":"17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29","git_blob":"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"},"tools/fetch_addon_dependencies.py":{"bytes":3247,"sha256":"32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf","git_blob":"33684b91aefb377c85268b5c0960a96a8ef04549"},"tools/collect_addon_results.py":{"bytes":10550,"sha256":"ca24316a95807048c72524dc6c8b667d96d0f858a1e6bd32a87e9aba2d049925","git_blob":"51bfa843c00751b05250c4a5889e7e6470ee90e6"},"tools/compatibility.py":{"bytes":7475,"sha256":"b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d","git_blob":"a0b8837c2bd983e88f77b5c51f0abb7febec9206"},"tools/family_evidence.py":{"bytes":4892,"sha256":"e5fc3f20ac4336be4c6615ebf976b52819a262244b4b83b0e89f4b0c4320b266","git_blob":"66226773f280865247c120dda8bdcb38a4597a50"},"tools/verify_god_acquisition.py":{"bytes":15558,"sha256":"cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f","git_blob":"405dbc355ed605e84317968eeff733f3a09c7e4b"},"tools/verify_npc_aegis_acquisition.py":{"bytes":24023,"sha256":"3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94","git_blob":"fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"},".github/workflows/phase6-combined157af-core-originals.yml":{"bytes":33462,"sha256":"2a297fbd87b8fa7e349e26d6ebadc6f6ec19c238896a5f17a70a9fe0ce0410d0","git_blob":"6e20aeccde92fb9b820b9e3b46da2b82709727a9"}};
++const SELECTED=[["inspection.json","original-first-inspection.json.gz",1048576,"first_custody_inspection","utf8_json","outer",{"bytes":112937,"sha256":"303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021","git_blob":"9893ed06219efaa59eeb860bca31a454f7a34fd7"}],["gametest-without-society/logs/latest.log","original-core-without-society-latest.log.gz",9740984,"original_collected_scrubbed_absence_file_log","utf8_text","inner",{"bytes":9740984,"sha256":"994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac","git_blob":"ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"}],["original.zip","original-core-native.zip.gz",33554432,"retained_original_native_archive","binary_zip","outer",{"bytes":3024222,"sha256":"c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d","git_blob":"2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"}]];
+ const ORDER=["inspection.json",...SELECTED.map(x=>x[1])];
+ const SHA1=/^[0-9a-f]{40}$/,SHA256=/^[0-9a-f]{64}$/;
+-function fail(code){throw new Error("SAVED_MODERN_LANDMARK_FRAME_"+code);}
++function fail(code){throw new Error("SAVED_CORE_ABSENCE_LOG_FRAME_"+code);}
+ function need(x,c){if(!x)fail(c);}
+ function obj(x){return x!==null&&typeof x==="object"&&!Array.isArray(x);}
+ function keys(x,expected,c){need(obj(x),c+"_OBJECT");const a=Object.keys(x).sort(),b=expected.slice().sort();need(a.length===b.length&&a.every((x,i)=>x===b[i]),c+"_KEYS");}
+@@ -66,9 +66,9 @@
+ }
+ function memberIdentity(m){return m?{bytes:m.bytes,sha256:m.sha256,git_blob:m.git_blob}:null;}
+ function validateReceipt(r,s,e,frames,omissions,scope,observed){
+- need(obj(r)&&r.schema===1&&r.kind==="saved_copy_native_modern_landmark_custody_only"&&r.inspection_complete===true&&r.native_acceptance_granted===false,"RECEIPT_KIND");
++ need(obj(r)&&r.schema===1&&r.kind==="saved_copy_combined157af_core_absence_log_custody_only"&&r.inspection_complete===true&&r.native_acceptance_granted===false,"RECEIPT_KIND");
+  need(r.source===s.source_commit&&r.source_tree===s.source_tree&&r.event_head===s.event_head&&r.base_commit===s.base_commit&&same(r.source_parents,s.source_parents)&&same(r.source_parents,[s.base_commit])&&r.source_checkout_role==="custody_reader_push_head"&&r.source_checkout_role===s.source_checkout_role&&r.inspection_commit===e.inspectionCommit&&same(r.fixed_saved_copy_spec,s),"RECEIPT_CUSTODY_SOURCE");
+- need(s.source_commit===s.event_head&&s.helper_parent===s.source_commit&&s.artifact_id===15898779197&&s.forbidden_original_artifact_id===15894166469&&s.artifact_id!==s.forbidden_original_artifact_id,"SAVED_COPY_ONLY");
++ need(s.source_commit===s.event_head&&s.helper_parent===s.source_commit&&s.artifact_id===15927006543&&s.forbidden_original_artifact_id===15925202216&&s.artifact_id!==s.forbidden_original_artifact_id,"SAVED_COPY_ONLY");
+  need(r.custody_job_conclusion==="success"&&r.original_native_job_conclusion==="failure"&&r.strict_replay?.status==="not_requested"&&r.strict_replay.executed===false,"NO_NATIVE_ACCEPTANCE_OR_REPLAY");
+  need(obj(r.custody_run_snapshot)&&r.custody_run_snapshot.terminal_required===true&&r.custody_run_snapshot.status==="completed"&&r.custody_run_snapshot.conclusion==="success","TERMINAL_CUSTODY_RUN");
+  for(const k of ["inner_manifest_matches_first_inspection","all_outer_member_crcs_checked","all_inner_member_crcs_checked","all_outer_members_unchanged_after_inspection","all_inner_members_unchanged_after_inspection","outer_zip_hash_unchanged_after_inspection","inner_zip_hash_unchanged_after_inspection","source_checkout_clean_before_and_after"])need(r[k]===true,"CUSTODY_"+k);
+@@ -84,7 +84,7 @@
+  const expanded=outer.expanded+inner.expanded;need(expanded<=LIMITS.expandedBytes&&expanded===r.combined_expanded_bytes,"COMBINED_EXPANSION");
+  need(same(memberIdentity(outer.members.get("inspection.json")),s.retained_first_inspection_identity)&&outer.members.get("inspection.json").directory===false,"FIRST_INSPECTION_OUTER_MEMBER");
+  need(same(memberIdentity(outer.members.get("original.zip")),s.retained_original_zip_identity)&&outer.members.get("original.zip").directory===false,"INNER_ZIP_OUTER_MEMBER");
+- need(same(memberIdentity(inner.members.get(s.retained_member_name)),s.retained_member_identity)&&inner.members.get(s.retained_member_name).directory===false,"EXACT_LANDMARK_INNER_MEMBER");
++ need(same(memberIdentity(inner.members.get(s.retained_member_name)),s.retained_member_identity)&&inner.members.get(s.retained_member_name).directory===false,"EXACT_ABSENCE_FILE_LOG_INNER_MEMBER");
+  need(Array.isArray(r.canonical_custody_sources)&&r.canonical_custody_sources.length===Object.keys(CANONICAL).length,"CANONICAL_COUNT");
+  const seenSources=new Set();for(const x of r.canonical_custody_sources){need(obj(x)&&typeof x.path==="string"&&!seenSources.has(x.path)&&CANONICAL[x.path]&&same({bytes:x.bytes,sha256:x.sha256,git_blob:x.git_blob},CANONICAL[x.path]),"CANONICAL_SOURCE_HASH");seenSources.add(x.path);}
+  need(Array.isArray(r.selected_original_exports)&&r.selected_original_exports.length===SELECTED.length,"SELECTED_COUNT");
+@@ -100,7 +100,7 @@
+   if(frames.has(output)){
+    const raw=selectedBytesFromFrame(f);f.header_original_bytes_verified=true;
+    if(output==="original-first-inspection.json.gz")firstBytes=raw;
+-   if(output==="original-native-modern.zip.gz")innerZipVerified=true;
++   if(output==="original-core-native.zip.gz")innerZipVerified=true;
+    originals.push({name,output,layer,content_kind:contentKind,state:"complete_original_bytes_verified",original:expectedId});
+   }else originals.push({name,output,layer,content_kind:contentKind,state:"aggregate_payload_omitted",original:expectedId});
+  }
+@@ -108,7 +108,7 @@
+  let firstReceiptReplayed=false;
+  if(firstBytes!==null){
+   const first=U.strictJson(U.decodeUtf8Strict(firstBytes,1024*1024),1024*1024),original=s.first_inspection_spec;
+-  need(obj(first)&&first.schema===1&&first.kind==="original_failed_native_modern_absence_custody_only"&&first.inspection_complete===true&&first.native_acceptance_granted===false,"ORIGINAL_FIRST_RECEIPT_KIND");
++  need(obj(first)&&first.schema===1&&first.kind==="original_failed_combined157af_core_custody_only"&&first.inspection_complete===true&&first.native_acceptance_granted===false,"ORIGINAL_FIRST_RECEIPT_KIND");
+   need(first.inspection_commit===s.source_commit&&same(first.fixed_original_spec,original)&&first.original_job_conclusion==="failure"&&same(first.original_zip,s.retained_original_zip_identity)&&first.original_zip_retained_in_inspection_artifact==="original.zip","ORIGINAL_FIRST_RECEIPT_CHAIN");
+   need(first.source===original.source_commit&&first.source_tree===original.source_tree&&same(first.source_parents,original.source_parents)&&first.source_checkout_role==="pull_request_test_merge"&&first.event_head===original.event_head&&first.base_commit===original.base_commit,"ORIGINAL_NATIVE_SOURCE_ROLE");
+   for(const k of ["all_member_crcs_checked","all_original_member_hashes_unchanged_after_inspection","original_zip_hash_unchanged_after_inspection","source_checkout_clean_before_and_after"])need(first[k]===true,"ORIGINAL_FIRST_CUSTODY_"+k);
+@@ -149,7 +149,7 @@
+  need(current===null&&scope!==null&&frames.has("inspection.json"),"INCOMPLETE_REQUIRED_TRANSPORT");
+  const receipt=U.strictJson(U.decodeUtf8Strict(rawFrame(frames.get("inspection.json")),LIMITS.summaryBytes),LIMITS.summaryBytes);
+  const facts=validateReceipt(receipt,s,expected,frames,omissions,scope,observed);
+- return {schema:1,kind:"verified_saved_copy_native_modern_landmark_transport",native_acceptance_granted:false,
++ return {schema:1,kind:"verified_saved_copy_combined157af_core_absence_log_transport",native_acceptance_granted:false,
+   inspection:receipt,scope,scope_line:scopeLine,reader_log_identity:expected.readerLog,inspection_commit:expected.inspectionCommit,
+   reader_run_id:expected.inspectionRun,reader_job_id:expected.inspectionJob,
+   reader_job_binding_scope:"Actual helper terminal metadata and original-log custody are supplied and independently bound by the caller; numeric helper job IDs do not occur in the framed payload.",
+@@ -158,10 +158,10 @@
+   outer_zip_bytes_independently_verified_by_this_parser:false,
+   retained_inner_original_zip_bytes_verified:facts.innerZipVerified,
+   complete_first_receipt_and_inner_manifest_replayed:facts.firstReceiptReplayed,
+-  limitations:["Outer/inner CRC and extraction checks are hosted custody facts, not ZIP execution or decompression by this V8 parser.","The retained inner ZIP is independently full-hash checked only when its gzip original is transported; the outer custody ZIP is not exported here.","The first complete custody receipt is replayed against the inner member manifest only when its original bytes are transported.","All three exact originals retain raw bytes. Binary ZIP is never passed to the text accessor; landmark JSON is not interpreted or normalized.","Compressed and aggregate portable omissions remain explicit; required chain members missing or hash-mismatched make hosted inspection fail.","The original native job remains failed. No landmark cause, native success, verifier replay, original endpoint retry or Phase6 qualification is inferred."]};
++  limitations:["Outer/inner CRC and extraction checks are hosted custody facts, not ZIP execution or decompression by this V8 parser.","The retained inner ZIP is independently full-hash checked only when its gzip original is transported; the outer custody ZIP is not exported here.","The first complete custody receipt is replayed against the inner member manifest only when its original bytes are transported.","All three exact originals retain raw bytes. The exact 9,740,984-byte archived absence file log is prioritized before the binary ZIP; no log interpretation, normalization or restoration of prior collector scrubbing/UTF-8 replacement occurs.","Compressed and aggregate portable omissions remain explicit; required chain members missing or hash-mismatched make hosted inspection fail.","The original native Core job remains failed. No failing conjunct, native success, verifier replay, original endpoint retry or Phase6 qualification is inferred."]};
+ }
+ function originalBytes(parsed,output){
+- need(obj(parsed)&&parsed.kind==="verified_saved_copy_native_modern_landmark_transport","PARSED_RESULT_REQUIRED");
++ need(obj(parsed)&&parsed.kind==="verified_saved_copy_combined157af_core_absence_log_transport","PARSED_RESULT_REQUIRED");
+  need(SELECTED.some(x=>x[1]===output),"FIXED_ORIGINAL_OUTPUT");
+  const frame=parsed.frames.find(x=>x.header.name===output);need(frame,"ORIGINAL_NOT_TRANSPORTED");
+  return selectedBytesFromFrame(frame);

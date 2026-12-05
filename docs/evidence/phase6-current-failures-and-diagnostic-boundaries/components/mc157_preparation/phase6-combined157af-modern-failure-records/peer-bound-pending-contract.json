@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "kind": "peer_bound_pending_combined157af_modern_retained_failure_reader_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "intended_helper": {
+    "sole_parent": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "branch": "diagnostic/phase6-combined157af-modern-failure-records-20261205",
+    "workflow_path": ".github/workflows/phase6-combined157af-modern-failure-records.yml",
+    "commit": null,
+    "tree": null,
+    "run_id": null,
+    "job_id": null,
+    "run_attempt": null,
+    "original_helper_log": null
+  },
+  "immutable_artifacts": {
+    "producer": {
+      "size_bytes": 33139,
+      "sha256": "ab40954c9c54c622313c2ff33dbcec85c664b494b3603dd23a2e6653bb69f366",
+      "git_blob": "7620305206c3cdf1b41968371682b06d4da72b66"
+    },
+    "workflow": {
+      "size_bytes": 46429,
+      "sha256": "6b2e08f1ccfde095051faeb9d2a2c5cf90df8338ce933f0dd78cada215a78017",
+      "git_blob": "b2ef6345e01257a51de067f428eefdcc40af0373"
+    },
+    "spec": {
+      "size_bytes": 6050,
+      "sha256": "8d7a34574b24a965f925d36a31785a64b19f56e0250c6c8dd9403fa0edbc5ac0",
+      "git_blob": "74670af55906888a273e8a23e9fbdab0494b6533"
+    },
+    "decoder": {
+      "size_bytes": 28998,
+      "sha256": "dbdfaf96bac7615f7b8906bed003864519f48dd524f9067eddac4206cdf87baa",
+      "git_blob": "721e3143d776b6713fa7e2d28f64a6043204b542"
+    },
+    "derivation": {
+      "size_bytes": 141736,
+      "sha256": "35f2b43289da520496765f5e63c29811327e4ea682b00ae9b475e2905115258f",
+      "git_blob": "7f70f8faeca5e4f11a719fd9aa6cc8a460824d3e"
+    },
+    "patch": {
+      "size_bytes": 85283,
+      "sha256": "edb85e01eba0f90500f6dbe3542f48f38d2b4120ee02b069268ef74cd1f9cf8b",
+      "git_blob": "2f7a5d1df061f0b3b17592adb85db98885c5d6e2"
+    },
+    "checker": {
+      "size_bytes": 16427,
+      "sha256": "0d621f4413a2cf431c68ed8b32fad76549c45ec875a4fd46c9895e621f7dbd83",
+      "git_blob": "09c5902babe1336469c343b178e83e80d5ef87b2"
+    },
+    "proof": {
+      "size_bytes": 17128,
+      "sha256": "f1c0cfda48f61ac3fa51eeae40a6d4eb4d8bca815eff725dce757cad1422e9a7",
+      "git_blob": "cbbd7de310c7958039701ce6a696e2dfafce4812"
+    },
+    "input_manifest": {
+      "size_bytes": 12240,
+      "sha256": "c43bf8eb9932d7474368e60683bcc0e83559c67261124585ac104bdee99779d9",
+      "git_blob": "8f3463cc73de0ecfd7bfbb98a847591725efed18"
+    },
+    "source_binding": {
+      "size_bytes": 41986,
+      "sha256": "95bd9bd09ee9199e53e9437a9d6caf5077fca86920fbaa4863df610f869dc980",
+      "git_blob": "48159f73e2a519b51b3c6b079df4f4dd35aa3152"
+    }
+  },
+  "exact_custody_source": {
+    "commit": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "tree": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+    "ordered_parents": [
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "event": "push",
+    "branch": "diagnostic/phase6-combined157af-modern-originals-20261205",
+    "workflow_path": ".github/workflows/phase6-combined157af-modern-originals.yml",
+    "workflow_blob": "05e1b1ad86a47bbf56d42d4b855af7d8f28e6574",
+    "run_id": 47506750258,
+    "run_attempt": 1,
+    "job_id": 145632653573,
+    "job_name": "inspect-original-failed-native-modern",
+    "run_conclusion": "success",
+    "job_conclusion": "success",
+    "saved_terminal_blob": "7335565fef2f7ade0b5fbdd4b8b5239eb5f619e8"
+  },
+  "one_new_retained_copy": {
+    "artifact_id": 15926916846,
+    "name": "phase6-original-native-modern-47506750258",
+    "bytes": 82959,
+    "sha256": "9cd24ec9050dd9220b8c5f967074084ed642b077ce40ccf885d4404fb3fd8f6a",
+    "saved_metadata_blob": "8ef58dccf365cb412afc197f3e0dffa97dc1f601",
+    "budget_owner": "root",
+    "budget_state_at_preparation": "unallocated and unrequested",
+    "maximum_original_zip_requests": 1
+  },
+  "preserved_prior_custody": {
+    "first_inspection": {
+      "bytes": 27652,
+      "sha256": "4d1d306aaf724851c718d8ec8a98f63e9a0649210fc6b0190722e6317c125ccd",
+      "git_blob": "b18d8729855b853cd7c85818f4c15a29164caf85"
+    },
+    "original_inner_zip": {
+      "bytes": 37932,
+      "sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+      "git_blob": "f2ddbcccef1064d9776c68f430f61ea97b789587"
+    },
+    "first_recovery_blob": "40ce76f69aa6172e2df2b54894212d3a3dbb3501",
+    "native_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "native_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "native_ordered_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "native_run_id": 47501304718,
+    "native_job_id": 145615714937,
+    "native_conclusion": "failure"
+  },
+  "exact_complete_original_selections": [
+    [
+      "inspection.json",
+      "original-first-inspection.json.gz",
+      1048576,
+      "first_custody_inspection",
+      "utf8_json",
+      "outer",
+      {
+        "bytes": 27652,
+        "sha256": "4d1d306aaf724851c718d8ec8a98f63e9a0649210fc6b0190722e6317c125ccd",
+        "git_blob": "b18d8729855b853cd7c85818f4c15a29164caf85"
+      }
+    ],
+    [
+      "original.zip",
+      "original-native-modern.zip.gz",
+      33554432,
+      "retained_original_native_archive",
+      "binary_zip",
+      "outer",
+      {
+        "bytes": 37932,
+        "sha256": "207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6",
+        "git_blob": "f2ddbcccef1064d9776c68f430f61ea97b789587"
+      }
+    ],
+    [
+      "full-arsenal-cast-failure-observation.json",
+      "original-arsenal-cast-failure-observation.json.gz",
+      8388608,
+      "original_full_arsenal_cast_failure_observation",
+      "utf8_json",
+      "inner",
+      {
+        "bytes": 3755,
+        "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+        "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+      }
+    ],
+    [
+      "full-residence--2963563_-60_10076705-readiness-failure.json",
+      "original-residence-readiness-failure.json.gz",
+      8388608,
+      "original_full_residence_readiness_failure_observation",
+      "utf8_json",
+      "inner",
+      {
+        "bytes": 28779,
+        "sha256": "49d20b4c1de8dee281884f2bfef30156ca2a9a434f1954dcb0369a027d4f091a",
+        "git_blob": "cc29a51aa190ad0be0c30616f6fce4edc610fb36"
+      }
+    ],
+    [
+      "full-roadside-recovery--2963550_-60_10076667-readiness-failure.json",
+      "original-roadside-recovery-readiness-failure.json.gz",
+      8388608,
+      "original_full_roadside_recovery_readiness_failure_observation",
+      "utf8_json",
+      "inner",
+      {
+        "bytes": 33364,
+        "sha256": "c35fd3d37691806ddc65f3e2fc8a2077876fa7bbc553ba22ee366437f3523d7f",
+        "git_blob": "730f9c561857dc11711a7fa35a2f61cc4578cee9"
+      }
+    ]
+  ],
+  "member_identity_scope": "The three complete JSON member identities and binary inner ZIP identity are fixed by the saved first inspection. Their body Git identities are computed pins, not current saved-body or recovery claims. Whole first-inspection bytes are already saved.",
+  "forbidden_actions": [
+    "Re-request original native artifact15925531482",
+    "Request or retry original native job-log145615714937 or any alternate log endpoint",
+    "Rerun source materialization, GameTest, JVM, native gameplay or acceptance",
+    "Relax source/ZIP/member/transport identity or bounds",
+    "Modify source behavior, clocks, deadlines, actors, room/reach, tickets or cleanup",
+    "Launch or allocate the retained copy outside root ownership"
+  ],
+  "inherited_transport": {
+    "outer_zip_max_bytes": 134217728,
+    "inner_zip_max_bytes": 134217728,
+    "member_max_bytes": 33554432,
+    "combined_expanded_max_bytes": 536870912,
+    "max_archive_members": 1024,
+    "selected_failure_json_max_bytes": 8388608,
+    "receipt_max_bytes": 1048576,
+    "portable_aggregate_max_bytes": 4194304,
+    "hosted_log_max_bytes": 16777216,
+    "hosted_log_max_lines": 150000,
+    "workflow_minutes": 15,
+    "custody_retention_days": 90,
+    "whole_selected_raw_bytes": 131482,
+    "conservative_raw_plus_per_export_allowance_and_receipt_bytes": 1507738,
+    "projection_scope": "Static finite-size projection only. All inherited runtime omission/refusal checks remain authoritative."
+  },
+  "preservation": {
+    "indexed_spans": 38,
+    "unified_hunks": 33,
+    "python_functions_unchanged": 15,
+    "python_classes_unchanged": 2,
+    "js_helpers_unchanged": 14,
+    "parser_prefix_bytes": 3781,
+    "canonical_source_count": 11,
+    "canonical_source_bytes": 329165,
+    "author_grouped_checks": 132,
+    "full_forward_reverse": true,
+    "original_zip_requests": 0,
+    "decoder_factory_invocations": 0,
+    "native_execution": false
+  },
+  "independent_peers": {
+    "producer_source_custody": {
+      "state": "clear",
+      "review": "135dc724ef6caa3ba859f7abb88eb0ae0084d74a",
+      "proof": "80f706c3875ec4e34eff88556651b735888198a2",
+      "checker": "5790d8a6568c8b393e66312fe016227c2b5db211",
+      "inputs": "05aef5098559074df6a008af39450e4b4f91f20c",
+      "binding": "43cbc9ce942789f93bbe31d3ce12ca236ec921d3",
+      "map": "fa4d3225d969cacadf3ad32c54f63eec39adb9f9",
+      "static_checks": 3359
+    },
+    "decoder_pairing": {
+      "state": "clear",
+      "review": "f039f3db5ac3916d482b453f0bd4f4d6004426ad",
+      "proof": "2bee90acf3c03565c22a6b6a9583fd32e5a8cd67",
+      "checker": "6fae560c84bff5845c3ee2077984a9dcc3d72351",
+      "map": "5f8ba62491f9c897f356f5b764f77911f479d830",
+      "static_checks": 1532
+    }
+  },
+  "remaining_root_gates": [
+    "Read source and complete author/independent proofs; both content peers are now clear",
+    "Apply only the exact ready boolean in spec/embedded workflow",
+    "Compose and independently verify the complete concrete tree and sole parent",
+    "Freshly bind retained-copy metadata; allocate exactly one request and sole helper original log",
+    "Fresh absence/atomic branch/readback and root launch",
+    "Save complete helper original log before parsing, bind helper source/run/job/terminal, then decode and save recovered complete original bytes"
+  ],
+  "interpretation": "This package recovers already-produced current failure snapshots. It does not diagnose a refusal/readiness cause, repair behavior, reproduce gameplay, or qualify combined157af. Current failed qualification and spent native original remain unchanged.",
+  "supersedes_pending_contract": "8ff5170e7e4c9e50929ee40da0fb595b4f0654fa",
+  "code_artifacts_unchanged": true
+}

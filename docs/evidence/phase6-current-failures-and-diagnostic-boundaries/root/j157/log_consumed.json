@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "original_job_log_budget_consumed_before_endpoint",
+  "at": "2026-12-05 11:04:15 UTC",
+  "owner": "/root",
+  "job_id": 145650457960,
+  "run_id": 47512412780,
+  "source_commit": "e0fc0856029c9d52ed297ef1cfaca9f423f85ce4",
+  "intent": "0743cbbc21c1e83aafc50c7e58f57cacfe232f45",
+  "budget": 1,
+  "consumed": true,
+  "endpoint_called_yet": false,
+  "retry_allowed": false
+}

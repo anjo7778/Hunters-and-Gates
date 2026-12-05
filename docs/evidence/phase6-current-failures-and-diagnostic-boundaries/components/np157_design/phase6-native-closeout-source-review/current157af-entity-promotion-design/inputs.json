@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "entity_promotion_design_saved_inputs",
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "inputs": {
+    "literal": {
+      "size_bytes": 59139,
+      "sha256": "df7eb4c1906dfe09a577e9f0e0230c52abd5cac65242c1e1542043b0e0871c5f",
+      "git_blob": "c108e92af8644c53e9ec7812a3075a6d63a97f75"
+    },
+    "historical_map": {
+      "size_bytes": 26543,
+      "sha256": "582cbc58f7efc72edba0a61158db4c011bdcef29ec5fbfa99edfee0ed0f4ba4f",
+      "git_blob": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513"
+    },
+    "contemporary_map": {
+      "size_bytes": 9302,
+      "sha256": "0680b1da7cdd50addb654615615f8b436fd0b0d54f53a2080451826eb7d398cf",
+      "git_blob": "73639ab3ecc2c337bfc7eb56a8cd8be19422b40d"
+    },
+    "project_binding": {
+      "size_bytes": 41986,
+      "sha256": "95bd9bd09ee9199e53e9437a9d6caf5077fca86920fbaa4863df610f869dc980",
+      "git_blob": "48159f73e2a519b51b3c6b079df4f4dd35aa3152"
+    },
+    "ChunkMap": {
+      "size_bytes": 60373,
+      "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+      "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+    },
+    "ChunkHolder": {
+      "size_bytes": 14918,
+      "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+      "git_blob": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe"
+    },
+    "GenerationChunkHolder": {
+      "size_bytes": 13192,
+      "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+      "git_blob": "fa22a330ac97eeeba5335a648c43008f6b50cbfd"
+    },
+    "GameTestInfo": {
+      "size_bytes": 12018,
+      "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57",
+      "git_blob": "53fd80e72a8f371c56a5a0aeaec2a33f4fa02a32"
+    },
+    "Util": {
+      "size_bytes": 38789,
+      "sha256": "bf7105b1e651b7c93b1806b0b935bda060d668fb24f7c9813992c52f308a0471",
+      "git_blob": "e2b2462c2cee2b3bd71f891d200950daf667aea4"
+    },
+    "ExistingAsync": {
+      "size_bytes": 42643,
+      "sha256": "3202d1ab2e1539ce1687fd07888cbe48867b904b0b4b440c7ada05bec909304d",
+      "git_blob": "419f10b24c478b08056392b79614a76c10df41c4"
+    },
+    "Roadside": {
+      "size_bytes": 22079,
+      "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+      "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+    },
+    "Residence": {
+      "size_bytes": 122134,
+      "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+      "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+    },
+    "Build": {
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    "ExistingReadiness": {
+      "size_bytes": 16009,
+      "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+      "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+    }
+  },
+  "scope": "Pure saved-source/design binding; no implementation or native/decoder execution"
+}

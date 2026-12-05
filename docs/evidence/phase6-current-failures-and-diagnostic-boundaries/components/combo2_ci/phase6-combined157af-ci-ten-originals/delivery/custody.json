@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "combined157af_ci_original_log_custody_receipt",
+  "lane": "delivery",
+  "allocation": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "terminal_metadata": "a640ffc9ae61e1faceb987ac2fadb4b439149d03",
+  "intent": "8091bc97972b83e362d92bbac3ee815aac1e57ed",
+  "consumed_before_endpoint": "c95740fc51256e3f1a8066127c5560e5e0dcf1b7",
+  "original_endpoint_calls": 1,
+  "retry_or_alternate_calls": 0,
+  "original_log": {
+    "size_bytes": 49199,
+    "sha256": "8f5a0f98bf60191f9045cc6114f274430d94bc213594c10518e24f7c086ff718",
+    "git_blob": "9018de4745ff2d20dae0d22aace1563d5168ef9a"
+  },
+  "transport_error": null,
+  "response_classification": {
+    "kind": "candidate_original_timestamped_job_log",
+    "original_log_available": true,
+    "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+  },
+  "full_readback": {
+    "complete": true,
+    "exact_string": true,
+    "utf8_hash_verified": true,
+    "bom_preserved": true
+  },
+  "analysis_started": false,
+  "checkout_role": "head_and_base",
+  "expected_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+}

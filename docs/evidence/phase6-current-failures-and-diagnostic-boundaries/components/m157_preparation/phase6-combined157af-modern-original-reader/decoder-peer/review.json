@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "independent_current_combined157af_modern_reader_decoder_pairing_review",
+  "result": "CLEAR",
+  "reviewer": "/root/merge_client_acceptance",
+  "reviewed_at": "2026-12-05 09:40:33 UTC",
+  "frozen_artifacts": {
+    "producer": {
+      "size_bytes": 29272,
+      "sha256": "3df1e756f6e18c952b7686ff65343598ee6487b8dbbf8693f76c1287553cdaa2",
+      "git_blob": "46547b535e74c4be2539210117314ccf4bac7793"
+    },
+    "workflow": {
+      "size_bytes": 38749,
+      "sha256": "8c20ef65ff9ed6be0f1b8ef8a9ef11d46fcbed98621b35c9319a1b2e6bb42f20",
+      "git_blob": "0a067a64fe43cbd8cdb081b7949d9750eaf35b5e"
+    },
+    "spec": {
+      "size_bytes": 3034,
+      "sha256": "1308b7a824c8b5eef6c5997f732f2eab3fcf0275554ae7be03ff51ff005259b7",
+      "git_blob": "3d1368777c1374e1c5fe7e5137f99a532622acb1"
+    },
+    "decoder": {
+      "size_bytes": 25641,
+      "sha256": "d211f327597b17529b84c3be244992ccdd839bb7a2331df5c1dd3afcabb92d34",
+      "git_blob": "0f1f3a0d135b914cbe6cdb6792266ce612859dd4"
+    }
+  },
+  "proof": {
+    "size_bytes": 105958,
+    "sha256": "e29c63fc6920d50e683f560d79710a25406d1c56bf1d0d7719d119b1614247cb",
+    "git_blob": "be3321348b7c8228221ccc0d6b01aca564384a49"
+  },
+  "checker": {
+    "size_bytes": 20993,
+    "sha256": "3938d0fc567cacd56ee472ec48e22931e407e25d039406546bfb5e6fd6c82941",
+    "git_blob": "4870a990b401c9150624118cfe1c59a3ed0812e6"
+  },
+  "reproducible_inputs": {
+    "size_bytes": 10378,
+    "sha256": "fd726e21e507c6be24fbcd6cb3d1129914e9f2f3217d80e716c2698670dc601a",
+    "git_blob": "c75875c98f587248873c41381f952f9e3028286e"
+  },
+  "scope": "Independent decoder/source/transport pairing review; CI supplies the complementary producer/archive peer. This is source preparation, not acquisition, log interpretation, native acceptance or launch authority.",
+  "findings": [
+    "All four complete artifacts reconstruct in both directions from exact reviewed 5d0b/5110/04830/b009 baselines: 30 indexed spans and 28 unified hunks. All 1,968 independent source and saved-metadata checks passed.",
+    "The eleven decoder edits contain current fixed metadata,18 canonical tuples,16 fixed selectors,paired provenance/error/receipt/result labels,and two exact pre-reviewed D216 checks. Complete source normalization, including removal of only those two copied checks, returns every baseline decoder byte.",
+    "The two added decoder blocks are byte-exact copies from42db: complete required original-step validation and complete unselected regular-member accounting. Their two corresponding producer blocks are byte-exact copies fromb998. No new parser algorithm, permissive parse or native replay was introduced.",
+    "Eleven complete JS functions are byte-identical. The remaining four retain their processing except paired labels and the two exact reused checks. The full3,781-byte parseHostedLog framing/control through strict receipt parsing and validateReceipt invocation is unchanged, including timestamp/BOM handling, strict framing/end markers, byte/SHA256/Git identities and omission accounting.",
+    "The sixteen ordered whole original selectors are exact copies of reviewed D216, with the same original bounds. Producer and decoder selectors agree. Complete embedded Python equals the frozen producer; standalone, producer FIXED and workflow compact specs agree.",
+    "All18 complete current canonical source bodies were independently rehashed (215,948 UTF-8 bytes). Fifteen were freshly fetched in this review; three already independently fetched exact immutable bodies were rehashed again. Fresh current-merge gameTest/mixin/resource directories and previously saved exact current-merge workflow/addon/tools directories bind every path.",
+    "Current source role is PR event head157af, ordered tested merge[base86bfb,head157af], treeca479; the helper is a sole child of the event head. The selected native-modern job145615714937 is failed in shared run47501304718. The shared run need not be terminal.",
+    "Saved terminal metadata exactly matches the six required original steps: full-native step6 failed,absence/profile steps7–9 skipped,collector10 and upload11 succeeded. Both producer and decoder enforce the full fixed step records. Neither a failed testcase nor an older isolated cause is inferred.",
+    "Saved original artifact metadata matches15925531482,37,932bytes,SHA256207a479c8c3c117e32de7510b2c1b76471b4640412e37647a3caf88235ffa7b6,and the exact merge artifact name/current event head. The sole original job-log request is permanently consumed after Transport closed; fixed original-log identities stay null and both failure/consumed receipts are bound.",
+    "The canonical reusable Modern workflow and powers parent contain no async-readiness property opt-in. The actual helper and plugin require that property. Optional observer member presence is determined only by the original archive manifest; source registration alone does not assert that an observer ran or produced a file.",
+    "The producer and decoder retain explicit missing,individual-bound,compressed-bound,aggregate-omitted and unselected states. Full original XML and JSON bytes are preserved losslessly, with text decoding only through the explicit accessor. No testcase sampling or observer-field truncation is added.",
+    "Bounds remain16MiB hosted log/150000 lines,1MiB receipt,4MiB aggregate,128MiB ZIP/32MiB member/512MiB expansion/1024 members,15-minute helper and90-day retained ZIP. Async originals remain32KiB,landmark failure originals128KiB,funds logs256KiB,retention record1MiB,and other selected originals8MiB; the unchanged gzip wrapper retains its32MiB ceiling with each narrower selector checked."
+  ],
+  "limitations": [
+    "ready=false remains a preparation gate. Root must separately approve/fill the concrete helper tree, retire overlapping all-lane acquisition scope as applicable, allocate the one original ZIP and preserve actual helper terminal/log custody before any future authorized decode.",
+    "Original archive, helper log and selected reports have not been acquired or parsed by this peer. No reader factory, actual or synthetic accepted log, JVM/native task, verifier, original endpoint or ref action was executed.",
+    "The decoder authenticates raw transported original bytes and the exact hosted receipt. It does not independently download the ZIP or repeat CRC/member/source checks; those remain hosted receipt claims.",
+    "The whole ZIP/member manifest preserves non-selected content. The fixed16 outputs do not claim every possible archive member or reconstruct earlier scrubbed/omitted logs.",
+    "Canonical source has no new opt-in. A missing async or failure observation cannot be relabeled as a successful run, zero observed events, or evidence that its source does not exist.",
+    "Native acceptance remains false; the current failed qualification and all older source outcomes remain distinct."
+  ],
+  "changes_requested": [],
+  "actions": {
+    "original_requests": 0,
+    "artifact_requests": 0,
+    "decoder_factory_executed": false,
+    "actual_or_synthetic_log_parsed": false,
+    "native_execution": false,
+    "ref_writes": 0
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "kind": "independent_current_core_tournament_return_challenge_review",
+  "conclusion": "NO_BEHAVIOR_CORRECTION_SUPPORTED_BY_THE_RECOVERED_XML_ALONE",
+  "source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "event": "pull_request",
+    "run_id": 47501304718,
+    "job_id": 145615714735
+  },
+  "inputs": {
+    "absenceXml": {
+      "size_bytes": 71973,
+      "sha256": "52b8162751e07fd4b8355f8123706488019d2e22a61e795e2c94b6c9aef6cfe0",
+      "git_blob": "28026bb50867d089ee3fa2a647b31bfe1afc44bc"
+    },
+    "fullXml": {
+      "size_bytes": 120419,
+      "sha256": "dfc3b67e6fb84c3b7b69948a7d1c033d1a3a41caa1fce09db39fe456c629a3c5",
+      "git_blob": "958483c2fc62fae1ac94b5071e776bb60e107769"
+    },
+    "originalMap": {
+      "size_bytes": 21643,
+      "sha256": "ec9ea7a55df97b2b5e627e87293cf2637aec9d1efbed2ea1253807eb1912e247",
+      "git_blob": "9707a63538403a4d7f8fe1552840b6ef5149b5b7"
+    },
+    "inspection": {
+      "size_bytes": 112937,
+      "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
+      "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
+    },
+    "recovery": {
+      "size_bytes": 3493,
+      "sha256": "237970345bf1d18c38c4472819b78041203df77ca8b90b04da8368dc780cef1a",
+      "git_blob": "76f5665d4af4c784512d502c78c91d0d4be2eea3"
+    },
+    "fixture": {
+      "size_bytes": 18450,
+      "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+      "git_blob": "4be061794c037345f35c520408aed7abbe61ceac"
+    },
+    "cleanup": {
+      "size_bytes": 4170,
+      "sha256": "46ec96b1ff2a9d4cbd32ac1a58544c29cb4c2a54ea6908362f431638e3f5fe91",
+      "git_blob": "6fac6258331d6a768b2cd1adbe2effe68f266b73"
+    },
+    "service": {
+      "size_bytes": 66933,
+      "sha256": "f993d562ca27d95d325b06097ee9db1fa6ec9947998953192eec824e48f47d16",
+      "git_blob": "fb059a033900815af2e840c31cce582f92faf576"
+    },
+    "powerTargets": {
+      "size_bytes": 10106,
+      "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+      "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176"
+    },
+    "collector": {
+      "size_bytes": 10550,
+      "sha256": "ca24316a95807048c72524dc6c8b667d96d0f858a1e6bd32a87e9aba2d049925",
+      "git_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6"
+    },
+    "platformDirectory": {
+      "size_bytes": 18469,
+      "sha256": "6ddb8ed45a55d04cba245683a5ba0dc3c7f44414c4538c62d1d59de532dd04f6",
+      "git_blob": "78935144043d852f0657b1e69cb0c80988629f46"
+    },
+    "tournamentDirectory": {
+      "size_bytes": 13470,
+      "sha256": "a64f17932c6f4dba62eae4121fa7622928cba112a9102878ce9402568dc49dca",
+      "git_blob": "fb47e65ef6e75fe8f48bb27d5c1ab7fb30450e58"
+    },
+    "fixtureDirectory": {
+      "size_bytes": 347448,
+      "sha256": "674d892ff6188fe6c243a89ee5f3bb2b3a3e4b333c45c0540df6de02256f5060",
+      "git_blob": "46f8252b073a397529081e87a85c7e713886324d"
+    }
+  },
+  "literal": {
+    "size_bytes": 33972,
+    "sha256": "8516c9f45cb4596e955d5171ad8075201c1104ce8e5ffa017748bfa167453d66",
+    "git_blob": "e6e08dc7dbb66db17a873254b0d59213775f8bb1"
+  },
+  "checker": {
+    "size_bytes": 8248,
+    "sha256": "48a6b5201ee313293868e39408636d84fa1fbc9dd6feaa2a323eafdd807a595e",
+    "git_blob": "fd0a9e3b887029585381730ec2c5bae14602aa97"
+  },
+  "proof": {
+    "size_bytes": 10453,
+    "sha256": "4e92c4407bef205287db1b401698e53a21615753ada17a1227aaf1544d5ea3e9",
+    "git_blob": "63dadb9b75860ae97aae08262e5262443bfa484c"
+  },
+  "findings": [
+    {
+      "finding": "The absence profile has exactly one failure among 595 complete testcase elements, at the unchanged tournament-return assertion.",
+      "evidence": "absenceXml selected complete testcase; fixture lines 81–120",
+      "limits": "The compound assertion is five sequential conjuncts; its failure message does not identify the false conjunct or establish that every later conjunct was evaluated."
+    },
+    {
+      "finding": "The same named testcase is recorded without a failure element in the separate full-profile XML (1,011 testcase elements).",
+      "evidence": "fullXml complete selected testcase",
+      "limits": "The distinct profile outcome does not isolate the causal condition, prove determinism, or make either execution interchangeable."
+    },
+    {
+      "finding": "The original test crosses a chunk boundary, restores a stone support block for the destination, holds the original actor and two witnesses, and checks after the original one-tick delay within a 100-tick timeout.",
+      "evidence": "fixture lines 81–120 and 225–272",
+      "limits": "It does not record the actual destination collision/liquid/loading state when restoreReturn executes. The construction of a support block alone does not prove every standability condition."
+    },
+    {
+      "finding": "The original guarded restore attempts movement only with the same dimension, finite destination, squared distance below 128*128 and PowerTargets.standable; it removes the return tag after the dimension guard whether movement occurred or was refused.",
+      "evidence": "service lines 449–457; powerTargets lines 63–67",
+      "limits": "A later absent return tag is not evidence that the actor was moved, nor evidence that a particular safety predicate failed. No such later snapshot has been recovered in this challenge yet."
+    },
+    {
+      "finding": "The owned cleanup uses actor-reference identity, admits at most one action per COMBAT/TOURNAMENT owner, and drains in ServerTickEvent.Post while keeping the pending fence through its owned callbacks.",
+      "evidence": "cleanup lines 21–78; service lines 573–618",
+      "limits": "These source facts do not establish the actual Post ordering, callback completion, actor state or queue state in the failing episode."
+    },
+    {
+      "finding": "The existing diagnostic is explicitly a bounded, non-atomic post-predicate reread. It preserves the original frozen failure, reports five snapshot conjuncts, and writes a separate JSON plus a BEGIN/END log record when those output operations complete.",
+      "evidence": "fixture lines 122–205",
+      "limits": "Its values, if recovered, must not be promoted into atomic original-assertion operands or earlier restoration-time state. It explicitly does not measure intermediate actor changes or restoration-time load/collision/liquid/support."
+    },
+    {
+      "finding": "The archive inspection has no separate tournament observation JSON, while its existing collected absence latest.log is 9,740,984 bytes and was explicitly omitted from portable export by the prior 8,388,608-byte selection ceiling.",
+      "evidence": "inspection exact member and selected_export rows; collector lines 152–178",
+      "limits": "The canonical Core collector does not select modern-native-evidence. Absence of that JSON in this archive therefore does not prove that the writer failed or that the observation was absent from the retained file log. The computed member Git SHA is not a saved remote body."
+    }
+  ],
+  "next_evidence": {
+    "status": "CI is authoring the root-authorized fixed retained-copy reader; no original endpoint retry is authorized or needed.",
+    "purpose": "Recover the complete existing collected absence latest.log under its exact member identity and inspect the real failure observation or its explicit unavailable marker.",
+    "member": {
+      "name": "gametest-without-society/logs/latest.log",
+      "directory": false,
+      "crc32": "b0059423",
+      "bytes": 9740984,
+      "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+      "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+    },
+    "preserve": "Interpret the observed snapshot at its recorded read point, keep original actor/return/health/witness requirements and original delay/timeout unchanged.",
+    "not_inferred": [
+      "destination not standable",
+      "queue failed to drain",
+      "health increased",
+      "witness removed",
+      "actor replaced",
+      "profile absence itself caused the failure"
+    ]
+  },
+  "scope": {
+    "read_only": true,
+    "original_endpoint_requests": 0,
+    "native_runtime_calls": 0,
+    "source_mutations": 0,
+    "refs_changed": 0,
+    "no_native_acceptance_claim": true
+  },
+  "caveat": "This is a bounded independent challenge of the current recovered evidence and inspected exact source. It is not a runtime diagnosis or a patch proposal."
+}

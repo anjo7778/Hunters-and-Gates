@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "modern157af_original_reader_terminal_immutable_source_binding",
+  "observed_at_utc": "2026-12-05 09:56:33 UTC",
+  "actual_commit": {
+    "sha": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "node_id": "C_kwDOWB8r6NoAKDhjYTM2M2UzOTA5ZTk4N2QwZDdlNzBjMGY3MDNmYTU3MGM1OTc3OTI",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/8ca363e3909e987d0d7e70c0f703fa570c597792",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T09:47:56Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T09:47:56Z"
+    },
+    "tree": {
+      "sha": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/539a6baac5b2741e1cd797aff92e45b96bd4bb5d"
+    },
+    "message": "Inspect original Modern evidence for combined Phase 6 qualification",
+    "parents": [
+      {
+        "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "workflow": ".github/workflows/phase6-combined157af-modern-originals.yml",
+  "ready_workflow": {
+    "size_bytes": 38748,
+    "sha256": "6b7874d1fd3fc1864a5cfde11a9d42e2a45f3116369b96916cf7d55bbb702300",
+    "git_blob": "05e1b1ad86a47bbf56d42d4b855af7d8f28e6574"
+  },
+  "full_plan": {
+    "size_bytes": 3291404,
+    "sha256": "89e4e5149d57a6a309e73d22e3bd5345b57d23ffaf51c8e89658037801cbb51a",
+    "git_blob": "c46609eff5f457150ba06a214a212219401dee68"
+  },
+  "root_complete_tree_proof": "c0cad46d0f765b7644923a451aeb97ae1a0f259f",
+  "independent_complete_tree_peer": "c78c6a6976d9cb51b33259729203fd09896c77e5",
+  "independent_complete_tree_proof": "db28c73cdd7a6f7b26400a73477f6bf16685a5fa",
+  "terminal": "7335565fef2f7ade0b5fbdd4b8b5239eb5f619e8",
+  "all_source_tuples_bound_by_immutable_verified_commit": true,
+  "new_recursive_tree_fetch": false,
+  "scope": "Fresh terminal immutable commit/tree/ordered parents with the complete root/peer tuple and directory proofs; no new recursive fetch or native inference."
+}

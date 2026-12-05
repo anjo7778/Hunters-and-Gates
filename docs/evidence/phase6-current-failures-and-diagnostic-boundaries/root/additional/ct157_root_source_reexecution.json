@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "root_complete_core_guard_observation_static_reexecution",
+  "at": "2026-12-05 10:47:54 UTC",
+  "checker": {
+    "size_bytes": 12706,
+    "sha256": "a145687285e897e3c5e90b6dc32f9013265f9a4bf6ad4396995cf10ba2c21112",
+    "git_blob": "612c504b7cc3c3ef51d1eb8eef7b4fa9bacaa112"
+  },
+  "input_manifest": {
+    "size_bytes": 3545,
+    "sha256": "e8b1b01fbf4b301082c695251f344762206c8c2b50ce7f1f4f0d927a06637793",
+    "git_blob": "3bee7486e47030206dd5c44ff22f2e5966650608"
+  },
+  "complete_inputs": [
+    {
+      "size_bytes": 19016,
+      "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+      "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+    },
+    {
+      "size_bytes": 18450,
+      "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+      "git_blob": "4be061794c037345f35c520408aed7abbe61ceac"
+    },
+    {
+      "size_bytes": 12165,
+      "sha256": "4d6dda322ca9c45c29855f4a37317a4e74ce13bcbe1f3510a90541c9e1b64fcc",
+      "git_blob": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a"
+    },
+    {
+      "size_bytes": 10550,
+      "sha256": "ca24316a95807048c72524dc6c8b667d96d0f858a1e6bd32a87e9aba2d049925",
+      "git_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6"
+    },
+    {
+      "size_bytes": 2423,
+      "sha256": "f429ca16545f173ffdc2c9d135d4c714fad2282a9ab8f2d614bdcac760b11303",
+      "git_blob": "99f5b1bd49d29edf01b44b8e787c4566a9f4713e"
+    },
+    {
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "size_bytes": 22889,
+      "sha256": "30e5d1fd924c1bb2e18573ed45373c6baca1f586a59164d92c5af5ffa4491608",
+      "git_blob": "e28c7ded7d5e68aa190b02ddb4738b974f63c961"
+    },
+    {
+      "size_bytes": 18756,
+      "sha256": "5284c64d1d21289f0030f924d6d3502f9a7d63a9e17ae6095e3a4fe9ac951f94",
+      "git_blob": "196368334cbb61608d83b4f271ba477b421fdcd9"
+    },
+    {
+      "size_bytes": 1447,
+      "sha256": "cc0d10afcd2ec2f21f2870fa3d6ec3db17d39e72e9c792929e04e93bb544a149",
+      "git_blob": "570a1f3b3f7ed83a1a08d83ae277d735e480c10b"
+    },
+    {
+      "size_bytes": 2564,
+      "sha256": "6298d13ad415a0c9c54abab6b7f14d4eab3b565e6bf37edb1a7a6d998e2aa771",
+      "git_blob": "de95432b0014b101fdf372a4d8423b8b7ee7083f"
+    },
+    {
+      "size_bytes": 4996,
+      "sha256": "e4320972adc3379af804f6a09baaefab20cc41ddee5329a332054a70a06acf35",
+      "git_blob": "4267a7ef367c63e03ed33e0ebe7ff825505a2c97"
+    },
+    {
+      "size_bytes": 2790,
+      "sha256": "76f43982db2a3830d97a8ad3b38c4ca055e9b71553acb2b736d0f8bf29fe25f8",
+      "git_blob": "dfb780e85dab1487fa76e3613e6c5976aa529807"
+    },
+    {
+      "size_bytes": 347448,
+      "sha256": "fdcaf17b4a1dfc0ff9937a769b5d9c42c2bd8275d4836acb409d79a9847d31fe",
+      "git_blob": "5f2a04088731022ff3ce23b3a8a92b2a4cebe150"
+    },
+    {
+      "size_bytes": 103083,
+      "sha256": "903080f0c0629470a6cf341d358b51d208530e99834823a4b6f38df44c46a12a",
+      "git_blob": "afe5a38b5afd4000b4f8ca09e63c4f81f71d590b"
+    },
+    {
+      "size_bytes": 22014,
+      "sha256": "53f0b3f7c092d549251bf072257f1738bcf7ac98b1bf8299ba548f24a2a084d8",
+      "git_blob": "8ce8399c16cc024e842755035aff5f3377bfe818"
+    },
+    {
+      "size_bytes": 1239,
+      "sha256": "33db53fc071ea71d149b220d37f1621b56c3dc6360b6f0f96edfe463492abd65",
+      "git_blob": "71c04696af833fd120abf2f2dbb165b4b345a306"
+    }
+  ],
+  "result": {
+    "size_bytes": 3253,
+    "sha256": "569a6670c8763bfce77cd4cfc633f604135088e49394a02fe2deb93971ce75a3",
+    "git_blob": "2c8dac4029596cce98214880b94c682e0967b4a1"
+  },
+  "exact_author_proof_bytes": true,
+  "checks": 1053,
+  "original_guard_unwrap_exact": true,
+  "whole_original_assertion_finally_cleanup_suffix_exact": true,
+  "collector_original_body_exact_after_single_addition": true,
+  "original_native_profile_command_unchanged": true,
+  "execution": "Pure V8 text and identity verification only; no JVM/Java/Python/native execution.",
+  "native_acceptance": false
+}

@@ -1,0 +1,344 @@
+{
+  "schema": 1,
+  "kind": "independent_combined157af_modern_reader_source_custody_binding",
+  "reviewer": "/root/phase6_ci_audit",
+  "source_rows": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "actual_tuple": {
+        "path": ".github/workflows/modern-world.yml",
+        "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+        "size": 14277,
+        "type": "file"
+      }
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "actual_tuple": {
+        "path": ".github/workflows/powers.yml",
+        "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+        "size": 12714,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/build.gradle",
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "actual_tuple": {
+        "path": "addon/build.gradle",
+        "sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+        "size": 71260,
+        "type": "file"
+      }
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "size_bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549",
+      "actual_tuple": {
+        "path": "tools/fetch_addon_dependencies.py",
+        "sha": "33684b91aefb377c85268b5c0960a96a8ef04549",
+        "size": 3247,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "size_bytes": 10880,
+      "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+      "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "sha": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+        "size": 10880,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "size_bytes": 16120,
+      "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+      "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+        "sha": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+        "size": 16120,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "size_bytes": 1238,
+      "sha256": "9565b3080419db17eeefabee324ef0e36653462b471207637eaed35e9b018677",
+      "git_blob": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "sha": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+        "size": 1238,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "size_bytes": 42643,
+      "sha256": "3202d1ab2e1539ce1687fd07888cbe48867b904b0b4b440c7ada05bec909304d",
+      "git_blob": "419f10b24c478b08056392b79614a76c10df41c4",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+        "sha": "419f10b24c478b08056392b79614a76c10df41c4",
+        "size": 42643,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "size_bytes": 961,
+      "sha256": "35c1c4c2b4da347a648227d73cebf127f14c7932ef7a77d4d6e619c26c0544bb",
+      "git_blob": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+        "sha": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+        "size": 961,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "size_bytes": 3740,
+      "sha256": "de1fe73c59d2374c101dfa0c89ecb85ac362e894d4e8f21072259e4922afb024",
+      "git_blob": "83fedfaf89216647143e41d13b3dd7f277d553a1",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+        "sha": "83fedfaf89216647143e41d13b3dd7f277d553a1",
+        "size": 3740,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "size_bytes": 828,
+      "sha256": "413aae43b270d17a71a311f42c75d1aad496a5c11538dec336e4e5f4b89a962a",
+      "git_blob": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+        "sha": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+        "size": 828,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "size_bytes": 1256,
+      "sha256": "2e3a1ccf69ea7ed0ed8f29c62a539b66ddffd2d3d81aa00400d12824c2191df1",
+      "git_blob": "a44a90c6169682fe1cfcb3d2e52e393c18072497",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+        "sha": "a44a90c6169682fe1cfcb3d2e52e393c18072497",
+        "size": 1256,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "size_bytes": 1208,
+      "sha256": "4f67fd562994cb23db85ce6a0068283d8d3725648aed268653e092102372ef42",
+      "git_blob": "a47148f4ed632f888073a31084cc15a34b665c95",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+        "sha": "a47148f4ed632f888073a31084cc15a34b665c95",
+        "size": 1208,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "size_bytes": 2053,
+      "sha256": "1d2dbd36e943a083584a9ffbdf1fedca13b3c20fc29ad8c2e725e609c9413c7e",
+      "git_blob": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+        "sha": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+        "size": 2053,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "size_bytes": 944,
+      "sha256": "24afbe5a6d0d595eebff3de56b2c534b938177ffba89d0a9234ed838e9a8f39c",
+      "git_blob": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+        "sha": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+        "size": 944,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "size_bytes": 565,
+      "sha256": "df364f025acb5e10806f20b16a4194b4be95ba3cb1c880076cdda5b07ebf350a",
+      "git_blob": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+        "sha": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56",
+        "size": 565,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "size_bytes": 30661,
+      "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+      "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "sha": "76945f869378d096109fae6f1a0b21c89fe42b10",
+        "size": 30661,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "size_bytes": 1353,
+      "sha256": "d5a6784e15b55a382bceb3c3f1e45017bba2d43a91be2bceed1706d7dbcb81fb",
+      "git_blob": "394a8e826c907358a592bf35f45dbc555b2d4857",
+      "actual_tuple": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+        "sha": "394a8e826c907358a592bf35f45dbc555b2d4857",
+        "size": 1353,
+        "type": "file"
+      }
+    }
+  ],
+  "source_count": 18,
+  "source_bytes": 215948,
+  "metadata_refs": {
+    "directories": {
+      "workflow_dir": {
+        "size_bytes": 22014,
+        "sha256": "566166717278de51de2e85f70b007827dbf86395863816576e4cd5a6fd235267",
+        "git_blob": "62cf148c1b30ee62c84bb885f97e0001f8677637",
+        "path": ".github/workflows",
+        "ref": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      },
+      "tools_dir": {
+        "size_bytes": 103083,
+        "sha256": "2b5a5874a126507efe4a30d83e99e4fedb17a5f88742d3c3ee5b5e5c92f6701b",
+        "git_blob": "77ff8b8c95601187ebea6bcfc9c263826419941e",
+        "path": "tools",
+        "ref": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      },
+      "addon_dir": {
+        "size_bytes": 11222,
+        "sha256": "c620318757ebd69f3f14d47612f3ac82d14ca0d1efbeb280985aff4009509846",
+        "git_blob": "e5367bce42a9c1b26e37906d8d087b71b6716f0e",
+        "path": "addon",
+        "ref": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      },
+      "fixture_dir": {
+        "size_bytes": 347448,
+        "sha256": "674d892ff6188fe6c243a89ee5f3bb2b3a3e4b333c45c0540df6de02256f5060",
+        "git_blob": "46f8252b073a397529081e87a85c7e713886324d",
+        "path": "addon/src/gameTest/java/com/huntersandgates/test",
+        "ref": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      },
+      "mixin_dir": {
+        "size_bytes": 34815,
+        "sha256": "38fe1e37721656a57f5a935e457d70eb7014e3865df8e56fd34dcfe563503697",
+        "git_blob": "472dc9453ec359f8659b82de36415108e5cb3510",
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin",
+        "ref": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      },
+      "resources_dir": {
+        "size_bytes": 15803,
+        "sha256": "604faae2af89a15680039b163ec2441077e11cf761dbc2cb8acabda261fd6561",
+        "git_blob": "8d0ac30522555c9195ef56ce7de6910ea9bc7d09",
+        "path": "addon/src/gameTest/resources",
+        "ref": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      },
+      "meta_dir": {
+        "size_bytes": 1264,
+        "sha256": "fea57172e8e9ffa425bbabb530c3c08ab3c57d36c59765ed844afb3f240a7af7",
+        "git_blob": "c624a1831d0caf4031ca8747a02956910d034b83",
+        "path": "addon/src/gameTest/resources/META-INF",
+        "ref": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      }
+    },
+    "commits": {
+      "head": {
+        "actual_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "size_bytes": 1239,
+        "sha256": "33db53fc071ea71d149b220d37f1621b56c3dc6360b6f0f96edfe463492abd65",
+        "git_blob": "71c04696af833fd120abf2f2dbb165b4b345a306"
+      },
+      "merge": {
+        "actual_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_bytes": 2703,
+        "sha256": "9c1b609cc6d25f20e65f0579d5f243020e3c9a6d80f430cbd7323aa406e7f588",
+        "git_blob": "ea9b9906a3dd4a0a27014ac1f42ce69e3f985887"
+      },
+      "base": {
+        "actual_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "size_bytes": 3109,
+        "sha256": "d760b9ed3de51fe48ba5c952c6be3365564717ad2842463a07e6fe1503722ae8",
+        "git_blob": "76c9d296f7fcfd59a5302f065ce46061a839a53b"
+      }
+    }
+  },
+  "original_artifact_metadata": {
+    "size_bytes": 15645,
+    "sha256": "57f01997661b65217df04233bf32a5e2c21bc8cfa309b587e2f4fb011a548961",
+    "git_blob": "7169269e1676b5e8b7acacc37fba04b1eabfd117"
+  },
+  "terminal_metadata": {
+    "size_bytes": 23416,
+    "sha256": "33e8d449369a97bc46d31cc13356f2a0e1ffe641a8979fae680eeb6c90a56ed1",
+    "git_blob": "440b6db779759dae1f9ab435ceebffe9bd2d9347"
+  },
+  "original_log_failure": {
+    "size_bytes": 1896,
+    "sha256": "fc9f86d82b015ec08919a9d268506525e5f36244c9234af556957308da838cd8",
+    "git_blob": "5ca2c6a565d00d6f5a74ab603b602ee2a8af320e"
+  },
+  "author_binding": {
+    "size_bytes": 51266,
+    "sha256": "e0d109b4ed9ebe1af3a7d39146b650bffcd3d0f7599516310701ec95233305d6",
+    "git_blob": "6368727cc68f226cc16ab3808f0b97c2cecb2116"
+  },
+  "collector_whole_job": {
+    "source_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+    "start_utf16": 111,
+    "end_utf16_exclusive": 7170,
+    "text": "  native-modern:\n    runs-on: ubuntu-latest\n    timeout-minutes: 35\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5\n        with:\n          distribution: temurin\n          java-version: '21'\n      - name: Verify pinned complete native city and transport dependencies\n        run: python tools/fetch_addon_dependencies.py --full-pack\n      - name: Test physical roads, native engines, aircraft, ownership and civilian integration\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer\n      - name: Reject stale transport test holders when switching to the city-only runtime\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation\n      - name: Verify optional Society absence with city and transport engines installed\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer\n      - name: Restore the full test profile without inheriting absence-run outputs\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation\n      - name: Preserve exact-source native acceptance records\n        if: always()\n        run: |\n          mkdir -p addon/build/modern-native-evidence\n          python -c 'import json,os,pathlib; pathlib.Path(\"addon/build/modern-native-evidence/source.json\").write_text(json.dumps({\"source_commit\":os.environ[\"GITHUB_SHA\"],\"scope\":\"Native tests only; rendered passenger and independent generation gates remain separate\"},indent=2)+\"\\n\")'\n          if test -f addon/build/gametest-world/gametest-results.xml; then\n            cp addon/build/gametest-world/gametest-results.xml addon/build/modern-native-evidence/full-native.xml\n          fi\n          if test -f addon/build/gametest-without-society/gametest-results.xml; then\n            cp addon/build/gametest-without-society/gametest-results.xml addon/build/modern-native-evidence/without-society.xml\n          fi\n          python - <<'PY'\n          from pathlib import Path\n          import shutil\n          import json\n          def retain_weapon_funds(source, destination):\n              limits = {\"scan_bytes\": 128 * 1024 * 1024, \"line_bytes\": 32768,\n                        \"retained_bytes\": 256 * 1024, \"retained_lines\": 64}\n              report = {\"source\": str(source), \"source_present\": source.is_file(),\n                        \"limits\": limits, \"source_bytes\": 0, \"scanned_bytes\": 0,\n                        \"matched_lines\": 0, \"retained_lines\": 0, \"retained_bytes\": 0,\n                        \"oversized_matches_dropped\": 0, \"capacity_matches_dropped\": 0,\n                        \"partial_line_dropped\": False, \"scan_limit_reached\": False}\n              if not source.is_file():\n                  return report\n              report[\"source_bytes\"] = source.stat().st_size\n              retained = []\n              with source.open(\"rb\") as stream:\n                  while report[\"scanned_bytes\"] < min(report[\"source_bytes\"], limits[\"scan_bytes\"]):\n                      size = min(limits[\"line_bytes\"] + 1, limits[\"scan_bytes\"] - report[\"scanned_bytes\"])\n                      line = stream.readline(size)\n                      if not line:\n                          break\n                      report[\"scanned_bytes\"] += len(line)\n                      matched = b\"HG_NATIVE_WEAPON_FUNDS \" in line or b\"HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE \" in line\n                      oversized = len(line) > limits[\"line_bytes\"]\n                      complete = line.endswith(b\"\\n\") or report[\"scanned_bytes\"] >= report[\"source_bytes\"]\n                      while not complete and report[\"scanned_bytes\"] < limits[\"scan_bytes\"]:\n                          size = min(limits[\"line_bytes\"] + 1, limits[\"scan_bytes\"] - report[\"scanned_bytes\"])\n                          rest = stream.readline(size)\n                          if not rest:\n                              complete = True\n                              break\n                          oversized = True\n                          report[\"scanned_bytes\"] += len(rest)\n                          complete = rest.endswith(b\"\\n\") or report[\"scanned_bytes\"] >= report[\"source_bytes\"]\n                      if not complete:\n                          report[\"partial_line_dropped\"] = True\n                          break\n                      if not matched:\n                          continue\n                      report[\"matched_lines\"] += 1\n                      if oversized:\n                          report[\"oversized_matches_dropped\"] += 1\n                      elif (report[\"retained_lines\"] >= limits[\"retained_lines\"]\n                            or report[\"retained_bytes\"] + len(line) > limits[\"retained_bytes\"]):\n                          report[\"capacity_matches_dropped\"] += 1\n                      else:\n                          retained.append(line)\n                          report[\"retained_lines\"] += 1\n                          report[\"retained_bytes\"] += len(line)\n              report[\"scan_limit_reached\"] = report[\"scanned_bytes\"] < report[\"source_bytes\"]\n              if retained:\n                  destination.write_bytes(b\"\".join(retained))\n              return report\n\n          destination = Path('addon/build/modern-native-evidence')\n          funds_retention = {}\n          for profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):\n              for name in ('terrain-cost.json', 'coarse-survey-cost.json'):\n                  source = Path('addon/build') / folder / 'road-evidence' / name\n                  if source.is_file():\n                      shutil.copyfile(source, destination / (profile + '-' + name))\n              funds_retention[profile] = retain_weapon_funds(\n                  Path('addon/build') / folder / 'logs/latest.log',\n                  destination / (profile + '-weapon-funds-observations.log'))\n          (destination / 'weapon-funds-retention.json').write_text(json.dumps({\n              'kind': 'bounded_native_weapon_funds_log_retention_v1',\n              'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',\n              'profiles': funds_retention}, indent=2) + '\\n')\n          PY\n      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-native-${{ github.sha }}\n          path: addon/build/modern-native-evidence/\n          if-no-files-found: warn\n          retention-days: 14\n\n",
+    "identity": {
+      "size_bytes": 7059,
+      "sha256": "99cdfdd63dd0a8ffe26d5103cc86eaf72f5c8fd6384571446116dd079360674c",
+      "git_blob": "5576687b043138cd9c213d9ab2c78050632b6403"
+    }
+  },
+  "selector_reuse": "Complete sixteen tuple block equals reviewed D216 b9986cad540290428010816872ecb997fa1be5d9. Its existing step predicate and explicit unselected-member expression are reused; PR source-role validation remains the reviewed 5d0b baseline, not D216 push semantics.",
+  "source_roles": {
+    "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tested_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "parent_run_terminal_required": false
+  },
+  "limits_scope": "All original ZIP/CRC/full-hash/source postchecks and 128/32/512 MiB +1024 members +4 MiB portable +90-day retention are preserved. Whole selected originals are lossless gzip; missing and unselected members remain explicit.",
+  "optional_diagnostics": "The canonical native-modern job contains no async-readiness opt-in. The original archive alone determines whether optional async JSON exists. Missing absence outputs after skipped steps are not synthesized.",
+  "acquisition": false,
+  "original_endpoint_requests": 0,
+  "reader_factory_execution": false,
+  "native_acceptance_granted": false
+}

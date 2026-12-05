@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "current_journey_recorded_bound_source_arithmetic_proof",
+  "checks": 167,
+  "all_checks_passed": true,
+  "source_files": 6,
+  "source_spans": 10,
+  "calculations": [
+    {
+      "name": "private_charter",
+      "rotation": "1742527",
+      "residual": "584814",
+      "budget": "2327350",
+      "deadline": "1796467404836"
+    },
+    {
+      "name": "passenger_flight_journey/0",
+      "rotation": "1742527",
+      "residual": "0",
+      "budget": "1742550",
+      "deadline": "1796466458236"
+    },
+    {
+      "name": "international_train_journey/0",
+      "rotation": "1603464",
+      "residual": "603634",
+      "budget": "2207100",
+      "deadline": "1796464390086"
+    },
+    {
+      "name": "metro_transfer_journey/0",
+      "rotation": "1603464",
+      "residual": "603634",
+      "budget": "2207100",
+      "deadline": "1796465310036"
+    },
+    {
+      "name": "metro_transfer_journey/1",
+      "rotation": "1603464",
+      "residual": "603634",
+      "budget": "2207100",
+      "deadline": "1796466796886"
+    },
+    {
+      "name": "return_train_journey/0",
+      "rotation": "1603464",
+      "residual": "199830",
+      "budget": "1803300",
+      "deadline": "1796464302736"
+    }
+  ],
+  "conclusion": "All six recorded bounds exactly reconstruct; no actual selection mismatch is established. Ranking policies differ in source, but the current original Offer/inner selection is unrecorded. No Java/native execution, modeled scheduling success, new query or source mutation."
+}

@@ -1,0 +1,1867 @@
+{
+  "kind": "native_entity_promotion_source_static_proof_v1",
+  "passed": 461,
+  "failed": 0,
+  "checks": [
+    {
+      "label": "full_input_identity:source_map",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:binding",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:derivation",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:patch",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:wrap_method_api",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:projection_normal",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:projection_error",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:projection_escaped",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:projection_script",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:hash_support",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:source:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:source:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:source:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:source:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:source:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:source:addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:source:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:source:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:source:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:source:addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:source:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:base:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:base:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:base:addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:base:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:base:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:native:ChunkMap",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:native:ChunkHolder",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:native:GenerationChunkHolder",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:native:GameTestInfo",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:native:Util",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:native:ExistingAsync",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:native:Roadside",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:native:Residence",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:native:Build",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:native:ExistingReadiness",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:directory:test_dir",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:directory:mixin_dir",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:directory:resource_dir",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:directory:meta_dir",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:directory:addon_dir",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:pattern:plugin",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:pattern:ticking_mixin",
+      "pass": true
+    },
+    {
+      "label": "full_input_identity:pattern:dependency_mixin",
+      "pass": true
+    },
+    {
+      "label": "eleven_complete_sources",
+      "pass": true
+    },
+    {
+      "label": "twenty_eight_exact_indexed_spans",
+      "pass": true
+    },
+    {
+      "label": "base_identity:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "pass": true
+    },
+    {
+      "label": "candidate_identity:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java:new_disjoint_source",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java:new_disjoint_source",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "pass": true
+    },
+    {
+      "label": "source_map_tuple:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "pass": true
+    },
+    {
+      "label": "complete_java_brace_parse:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "pass": true
+    },
+    {
+      "label": "base_identity:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "pass": true
+    },
+    {
+      "label": "candidate_identity:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java:new_disjoint_source",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java:new_disjoint_source",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "pass": true
+    },
+    {
+      "label": "source_map_tuple:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "pass": true
+    },
+    {
+      "label": "complete_java_brace_parse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "pass": true
+    },
+    {
+      "label": "base_identity:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "pass": true
+    },
+    {
+      "label": "candidate_identity:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java:new_disjoint_source",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java:new_disjoint_source",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "pass": true
+    },
+    {
+      "label": "source_map_tuple:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "pass": true
+    },
+    {
+      "label": "complete_java_brace_parse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "pass": true
+    },
+    {
+      "label": "base_identity:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "pass": true
+    },
+    {
+      "label": "candidate_identity:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java:new_disjoint_source",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java:new_disjoint_source",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "pass": true
+    },
+    {
+      "label": "source_map_tuple:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "pass": true
+    },
+    {
+      "label": "complete_java_brace_parse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "pass": true
+    },
+    {
+      "label": "base_identity:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "candidate_identity:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java:new_disjoint_source",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java:new_disjoint_source",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "source_map_tuple:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "complete_java_brace_parse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "base_identity:addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "pass": true
+    },
+    {
+      "label": "candidate_identity:addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json:new_disjoint_source",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_forward:addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json:new_disjoint_source",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_reverse:addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "pass": true
+    },
+    {
+      "label": "source_map_tuple:addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "pass": true
+    },
+    {
+      "label": "base_identity:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "candidate_identity:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:arm_and_original_constructor",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:close_after_old_failure_snapshot",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:close_before_original_publish",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:optional_fixture_scope",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:watch_original_authored_keys",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:same_original_short_circuit_operands",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:cleanup_before_original_actor_cleanup",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:cleanup_before_original_actor_cleanup",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:same_original_short_circuit_operands",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:watch_original_authored_keys",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:optional_fixture_scope",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:close_before_original_publish",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:close_after_old_failure_snapshot",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:arm_and_original_constructor",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "source_map_tuple:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "complete_java_brace_parse:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "base_identity:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "candidate_identity:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:unobserved_other_caller",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:arm_only_original_hidden_fixture",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:optional_preparation_scope",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:cleanup_before_original_release",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:watch_only_original_newly_forced_keys",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:same_original_short_circuit_operands",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:close_after_original_failure_snapshot",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:close_before_original_assertions",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:close_before_original_assertions",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:close_after_original_failure_snapshot",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:same_original_short_circuit_operands",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:watch_only_original_newly_forced_keys",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:cleanup_before_original_release",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:optional_preparation_scope",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:arm_only_original_hidden_fixture",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:unobserved_other_caller",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "source_map_tuple:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "complete_java_brace_parse:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "base_identity:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "candidate_identity:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:visible_reference_passthrough",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:updating_reference_passthrough",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:formatter_scope_parameters",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:actual_absent_holder_bridge",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:original_future_and_label_single_read",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:original_future_and_label_single_read",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:actual_absent_holder_bridge",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:formatter_scope_parameters",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:updating_reference_passthrough",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:visible_reference_passthrough",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "source_map_tuple:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "complete_java_brace_parse:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "base_identity:addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "candidate_identity:addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/build.gradle:standalone_default_off_GameTest_property_append",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_forward:addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/build.gradle:standalone_default_off_GameTest_property_append",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_reverse:addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "source_map_tuple:addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "base_identity:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "candidate_identity:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "indexed_forward_span:addon/src/gameTest/resources/META-INF/neoforge.mods.toml:standalone_config_append",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_forward:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "indexed_reverse_span:addon/src/gameTest/resources/META-INF/neoforge.mods.toml:standalone_config_append",
+      "pass": true
+    },
+    {
+      "label": "indexed_whole_reverse:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "source_map_tuple:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "eleven_patch_files",
+      "pass": true
+    },
+    {
+      "label": "twenty_one_unified_hunks",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_forward:addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_reverse:addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_forward:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_reverse:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_forward:addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_reverse:addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_forward:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "unified_whole_reverse:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:publish:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:publish:1",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:visibility:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:assertCargo:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java:assertNoDrops:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:actualNativeSaveKeepsCivilianWalletsAndMigratesExactLegacyEnvelope:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:malformedCityModuleQuarantinesWholeNativeExtensionWithoutErasingOriginal:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:finishedDeedPurchaseUsesNativeGoldAndPreventsStaleOrUnreadyTransactions:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:realPlayerEntryEnforcesDeedAndRevokedGuestsCanExitSafely:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:ownedIslandKeepsItsFerryCounterAndPierPublicWhileItsHomeRemainsPrivate:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:physicalPracticeContainsTargetsSuppressesDropsAndCleansGravityAtExit:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:realExplosionReconstructionNeverOverwritesPrivateInventoryOrReplacementBlocks:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:discoveredBossReplayContainsNativeEffectsProjectilesAndPaysNoRealLoot:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:laboratoryUsesNativeLearnedAbilitiesManaAndSharedEffectCleanup:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:medicalDispatchCodecPreservesCrewPrivatePickupAndVehicleThroughBothLegs:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:ambulanceAdmissionRejectsHealthyAndUnverifiedRequestsWithoutCharging:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:phoneFixedPriceCheckoutSharesNativeStockAndRejectsStaleQuotes:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:physicalPressCounterSellsExactExistingConsignmentOnce:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:nativeFreightEscrowMovesExactItemOnlyAfterMatchingTripArrivalAndSurvivesReload:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:load:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:localSupplierFundsSeveralNativeRecipesAndActualForgePresentation:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:staffedEquipmentCounterUsesOneRealLocalConsignmentAndNativeSettlement:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:emergencyWorkersAndEvacueesTakeRealTripsAndResolutionClearsOnlyItsOwnClosure:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:historicalMemorialUsesRealParkBlocksAndDoesNotOverwrite:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:individualHunterMemorialKeepsExactNameAndSeparateParkSlots:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:sponsoredReconstructionPaysActualWorkshopAndRestoresOneBlock:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:sponsoredCivilianTreatmentPaysActualClinicAndPreservesEvacuation:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:rescueUsesExactNativeCivilianJourneyAndSafeArrival:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:setCityField:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:Fixture:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:Fixture:1",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:facility:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:buildArena:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:buildResidence:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:registerPlayer:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java:close:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:NativeEntityReadinessFailureObservation:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:tickets:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:inbox:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:storage:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:emptyCached:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:mailbox:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:future:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:field:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:read:0",
+      "pass": true
+    },
+    {
+      "label": "protected_complete_definition:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java:bounded:0",
+      "pass": true
+    },
+    {
+      "label": "forty_seven_protected_complete_definitions",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:ChunkMap:Held owner level/map fields",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:ChunkMap:Complete original range factory; early missing-holder and actual input list",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:ChunkMap:Original entity-ticking factory and main-thread continuation",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:ChunkHolder:Exact private future and confirmation fields",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:ChunkHolder:Complete status-future assignment and confirmation-registration methods",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:GenerationChunkHolder:Held final pos and original generation schedule return semantics",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:GenerationChunkHolder:Pure final-position getter and target-status distinction",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:GameTestInfo:Exact native finish/succeed/fail cleanup boundary",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:Util:Original sequence allOf/thenApply; original join calls remain inside original invocation",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:ExistingAsync:Already-reviewed nonblocking future-state labels, with no get/getNow/join",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:Roadside:Original failed readiness callback and immutable180 bound",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:Roadside:Original authored key set and force/setup/publication order",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:Roadside:Original cleanup",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:Residence:Only exact failed hidden-sections caller is opted into scope",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:Residence:Original residence key/force/readiness/cleanup body",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:Build:Exact GameTest JVM systemProperty forwarding site",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:ExistingReadiness:Exact existing visible/updating holder reads; new bridge must use these original references",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:ExistingReadiness:Original future getter called once; local passthrough can preserve the exact current future",
+      "pass": true
+    },
+    {
+      "label": "primary_literal:ExistingReadiness:Existing state conversion remains unchanged; new observer does not duplicate its getNow",
+      "pass": true
+    },
+    {
+      "label": "nineteen_complete_primary_spans",
+      "pass": true
+    },
+    {
+      "label": "actual_head_narrow_path:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "pass": true
+    },
+    {
+      "label": "actual_head_narrow_path:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "pass": true
+    },
+    {
+      "label": "actual_head_narrow_path:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "pass": true
+    },
+    {
+      "label": "actual_head_narrow_path:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "pass": true
+    },
+    {
+      "label": "actual_head_narrow_path:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "pass": true
+    },
+    {
+      "label": "actual_head_narrow_path:addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "pass": true
+    },
+    {
+      "label": "actual_head_narrow_path:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "actual_head_narrow_path:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "pass": true
+    },
+    {
+      "label": "actual_head_narrow_path:addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "pass": true
+    },
+    {
+      "label": "actual_head_narrow_path:addon/build.gradle",
+      "pass": true
+    },
+    {
+      "label": "actual_head_narrow_path:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:roadside:areEntitiesLoaded(",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:roadside:isPositionEntityTicking(",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:roadside:setChunkForced(",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:roadside:helper.onEachTick(",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:roadside:helper.assertTrue(",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:roadside:helper.succeed(",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:roadside:helper.fail(",
+      "pass": true
+    },
+    {
+      "label": "all_original_GameTest_annotations:roadside",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:residence:areEntitiesLoaded(",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:residence:isPositionEntityTicking(",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:residence:setChunkForced(",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:residence:helper.onEachTick(",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:residence:helper.assertTrue(",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:residence:helper.succeed(",
+      "pass": true
+    },
+    {
+      "label": "original_callsite_count:residence:helper.fail(",
+      "pass": true
+    },
+    {
+      "label": "all_original_GameTest_annotations:residence",
+      "pass": true
+    },
+    {
+      "label": "roadside_original_180_bound",
+      "pass": true
+    },
+    {
+      "label": "residence_original_240_bound",
+      "pass": true
+    },
+    {
+      "label": "original_loaded_short_circuit_before_ticking:roadside",
+      "pass": true
+    },
+    {
+      "label": "original_primitive_values_only:roadside",
+      "pass": true
+    },
+    {
+      "label": "guarded_loaded_and_ticking_hooks:roadside",
+      "pass": true
+    },
+    {
+      "label": "original_loaded_short_circuit_before_ticking:residence",
+      "pass": true
+    },
+    {
+      "label": "original_primitive_values_only:residence",
+      "pass": true
+    },
+    {
+      "label": "guarded_loaded_and_ticking_hooks:residence",
+      "pass": true
+    },
+    {
+      "label": "road_arm_precedes_only_original_construction",
+      "pass": true
+    },
+    {
+      "label": "road_original_footprint_watched_before_force",
+      "pass": true
+    },
+    {
+      "label": "residence_other_caller_null",
+      "pass": true
+    },
+    {
+      "label": "residence_arm_only_hidden",
+      "pass": true
+    },
+    {
+      "label": "residence_only_existing_new_force",
+      "pass": true
+    },
+    {
+      "label": "old_observer_original_read_count:holder.getEntityTickingChunkFuture()",
+      "pass": true
+    },
+    {
+      "label": "old_observer_original_read_count:holder.getTickingChunkFuture()",
+      "pass": true
+    },
+    {
+      "label": "old_observer_original_read_count:holder.getFullChunkFuture()",
+      "pass": true
+    },
+    {
+      "label": "old_observer_original_read_count:map.getVisibleChunkIfPresent(key)",
+      "pass": true
+    },
+    {
+      "label": "old_observer_original_read_count:method.invoke(map, key)",
+      "pass": true
+    },
+    {
+      "label": "old_future_label_conversion_exact",
+      "pass": true
+    },
+    {
+      "label": "old_observer_fields_preserved",
+      "pass": true
+    },
+    {
+      "label": "old_observer_same_128KiB_cap",
+      "pass": true
+    },
+    {
+      "label": "old_returned_future_and_label_passthrough",
+      "pass": true
+    },
+    {
+      "label": "no_native_work_or_future_result_reads_in_helper",
+      "pass": true
+    },
+    {
+      "label": "single_terminal_flag_read:.isDone()",
+      "pass": true
+    },
+    {
+      "label": "single_terminal_flag_read:.isCancelled()",
+      "pass": true
+    },
+    {
+      "label": "single_terminal_flag_read:.isCompletedExceptionally()",
+      "pass": true
+    },
+    {
+      "label": "identity_deduplicated_terminal_state",
+      "pass": true
+    },
+    {
+      "label": "terminal_reference_gate:scope.helper != helper",
+      "pass": true
+    },
+    {
+      "label": "terminal_reference_gate:scope.info != helper.testInfo",
+      "pass": true
+    },
+    {
+      "label": "terminal_reference_gate:found.firstFalse.longValue() != key",
+      "pass": true
+    },
+    {
+      "label": "terminal_reference_gate:chain.holder != holder",
+      "pass": true
+    },
+    {
+      "label": "terminal_reference_gate:chain.entity != future",
+      "pass": true
+    },
+    {
+      "label": "terminal_reference_gate:chain.map != found.map || !chain.assigned",
+      "pass": true
+    },
+    {
+      "label": "no_snapshot_before_reference_match",
+      "pass": true
+    },
+    {
+      "label": "no_coordinate_or_identity_hash_equality_ownership",
+      "pass": true
+    },
+    {
+      "label": "scope cap",
+      "pass": true
+    },
+    {
+      "label": "key cap",
+      "pass": true
+    },
+    {
+      "label": "frame cap",
+      "pass": true
+    },
+    {
+      "label": "input cap",
+      "pass": true
+    },
+    {
+      "label": "state cap",
+      "pass": true
+    },
+    {
+      "label": "byte cap",
+      "pass": true
+    },
+    {
+      "label": "text cap",
+      "pass": true
+    },
+    {
+      "label": "bounded_reference_storage:new Chain[MAX_FRAMES]",
+      "pass": true
+    },
+    {
+      "label": "bounded_reference_storage:scope.keys.size() >= MAX_KEYS",
+      "pass": true
+    },
+    {
+      "label": "bounded_reference_storage:scope.ownedFrames >= MAX_FRAMES",
+      "pass": true
+    },
+    {
+      "label": "bounded_reference_storage:chain.children.size() >= MAX_INPUTS",
+      "pass": true
+    },
+    {
+      "label": "bounded_reference_storage:values.size() > MAX_INPUTS",
+      "pass": true
+    },
+    {
+      "label": "bounded_reference_storage:ids.size() >= MAX_STATES",
+      "pass": true
+    },
+    {
+      "label": "field_assignment_requires_original_return_reference",
+      "pass": true
+    },
+    {
+      "label": "original_sequence_list_association_requires_25",
+      "pass": true
+    },
+    {
+      "label": "child_holder_references_released_on_range_exit",
+      "pass": true
+    },
+    {
+      "label": "scope_restoration:CALL.remove()",
+      "pass": true
+    },
+    {
+      "label": "scope_restoration:CALL.set(frame.previous)",
+      "pass": true
+    },
+    {
+      "label": "scope_restoration:frame.chain = null; frame.previous = null",
+      "pass": true
+    },
+    {
+      "label": "scope_restoration:CONSTRUCTION.remove()",
+      "pass": true
+    },
+    {
+      "label": "scope_restoration:CONSTRUCTION.set(token.previous)",
+      "pass": true
+    },
+    {
+      "label": "scope_restoration:token.scope = null; token.previous = null",
+      "pass": true
+    },
+    {
+      "label": "all_begin_failure_paths_mask",
+      "pass": true
+    },
+    {
+      "label": "close_before_serialization",
+      "pass": true
+    },
+    {
+      "label": "native_reference_cleanup:scope.helper = null",
+      "pass": true
+    },
+    {
+      "label": "native_reference_cleanup:scope.info = null",
+      "pass": true
+    },
+    {
+      "label": "native_reference_cleanup:scope.level = null",
+      "pass": true
+    },
+    {
+      "label": "native_reference_cleanup:scope.map = null",
+      "pass": true
+    },
+    {
+      "label": "native_reference_cleanup:scope.thread = null",
+      "pass": true
+    },
+    {
+      "label": "native_reference_cleanup:scope.keys.clear()",
+      "pass": true
+    },
+    {
+      "label": "native_reference_cleanup:scope.candidates[i] = null",
+      "pass": true
+    },
+    {
+      "label": "finish_no_future_poll",
+      "pass": true
+    },
+    {
+      "label": "same_uploaded_sidecar_directory",
+      "pass": true
+    },
+    {
+      "label": "whole_output_guard_before_write",
+      "pass": true
+    },
+    {
+      "label": "known_current_working_directory_profiles",
+      "pass": true
+    },
+    {
+      "label": "single_original_forward:huntersgates$entityPromotion",
+      "pass": true
+    },
+    {
+      "label": "normal_return_recorded_after_original:huntersgates$entityPromotion",
+      "pass": true
+    },
+    {
+      "label": "single_original_forward:huntersgates$entityRange",
+      "pass": true
+    },
+    {
+      "label": "normal_return_recorded_after_original:huntersgates$entityRange",
+      "pass": true
+    },
+    {
+      "label": "single_original_forward:huntersgates$originalDependencyHolder",
+      "pass": true
+    },
+    {
+      "label": "normal_return_recorded_after_original:huntersgates$originalDependencyHolder",
+      "pass": true
+    },
+    {
+      "label": "single_original_forward:huntersgates$originalDependencyStatus",
+      "pass": true
+    },
+    {
+      "label": "normal_return_recorded_after_original:huntersgates$originalDependencyStatus",
+      "pass": true
+    },
+    {
+      "label": "single_original_forward:huntersgates$originalDependencyList",
+      "pass": true
+    },
+    {
+      "label": "normal_return_recorded_after_original:huntersgates$originalDependencyList",
+      "pass": true
+    },
+    {
+      "label": "single_original_forward:huntersgates$originalPromotion",
+      "pass": true
+    },
+    {
+      "label": "normal_return_recorded_after_original:huntersgates$originalPromotion",
+      "pass": true
+    },
+    {
+      "label": "single_original_forward:huntersgates$originalConfirmationDelivery",
+      "pass": true
+    },
+    {
+      "label": "normal_return_recorded_after_original:huntersgates$originalConfirmationDelivery",
+      "pass": true
+    },
+    {
+      "label": "all_seven_original_forward_handlers",
+      "pass": true
+    },
+    {
+      "label": "actual_two_field_writes_observed",
+      "pass": true
+    },
+    {
+      "label": "noncancellable_finish_head",
+      "pass": true
+    },
+    {
+      "label": "native_range_lookup_one_site",
+      "pass": true
+    },
+    {
+      "label": "native_range_mapper_two_sites",
+      "pass": true
+    },
+    {
+      "label": "native_range_sequence_one_site",
+      "pass": true
+    },
+    {
+      "label": "native_entity_assignment_two_sites",
+      "pass": true
+    },
+    {
+      "label": "native_confirmation_one_thenRunAsync_site",
+      "pass": true
+    },
+    {
+      "label": "original_radius_two_full_inputs",
+      "pass": true
+    },
+    {
+      "label": "pinned_WrapMethod_field:require",
+      "pass": true
+    },
+    {
+      "label": "pinned_WrapMethod_field:expect",
+      "pass": true
+    },
+    {
+      "label": "pinned_WrapMethod_field:allow",
+      "pass": true
+    },
+    {
+      "label": "only_default_off_build_append",
+      "pass": true
+    },
+    {
+      "label": "only_config_TOML_append",
+      "pass": true
+    },
+    {
+      "label": "plugin_and_helper_same_default_off_property",
+      "pass": true
+    },
+    {
+      "label": "only_three_new_mixins",
+      "pass": true
+    },
+    {
+      "label": "projection_complete_generator_replay",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:ordinal",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:map_identity_label",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:holder_identity_label",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:factory_entered_nano",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:factory_returned_nano",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:field_assigned_nano",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:snapshot_started_nano",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:original_factory_returned",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:actual_assignment_matched",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:range_entries_returns_abrupt",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:lookup_returns_or_abrupt_count",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:lookup_abrupt",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:status_returns_or_abrupt_count",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:status_abrupt",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:early_null_holder_observed",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:source_order_capture_exact",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:actual_sequence_list_size",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:input_holder_status_association_complete",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:sequence_entries_returns_abrupt",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:promotion_entries_returns_abrupt",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:thenRunAsync_returns_abrupt",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:actual_lookup_status_prefix",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:actual_sequence_inputs",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:sequence_future_id",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:range_future_id",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:assigned_entity_future_id",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:confirmation_bridge_id",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:registered_delivery_future_id",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:unique_future_states",
+      "pass": true
+    },
+    {
+      "label": "projection_full_chain_field:snapshot_finished_nano",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:kind",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:source_commit",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:fixture",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:fixture_origin",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:close_reason",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:armed_nano",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:closed_nano",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:limits",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:predicate_starts",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:predicate_observed",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:first_false_key",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:first_false_entities_loaded",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:first_false_ticking_operand_invoked",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:first_false_position_entity_ticking",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:terminal_coverage",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:current_chain_snapshot",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:visible_holder_bridges",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:updating_holder_bridges",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:snapshot_attempts",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:snapshot_refusals",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:omitted_authored_keys",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:ambiguous_scope_refusals",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:owned_frame_refusals",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:nested_unowned_masks",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:unassigned_candidate_replacements",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:capture_errors",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:shared_hook_errors_since_arm",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:shared_unbound_assignments_since_arm",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:shared_counters_are_not_per_fixture_causality",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:future_state_scope",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:identity_scope",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:coverage_scope",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:key_counter_columns",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:authored_key_coverage",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:unassigned_candidates_at_close",
+      "pass": true
+    },
+    {
+      "label": "projection_full_top_field:owned_frames_at_close",
+      "pass": true
+    },
+    {
+      "label": "projection_future_state_union:id",
+      "pass": true
+    },
+    {
+      "label": "projection_future_state_union:identity_label",
+      "pass": true
+    },
+    {
+      "label": "projection_future_state_union:read_started_nano",
+      "pass": true
+    },
+    {
+      "label": "projection_future_state_union:state",
+      "pass": true
+    },
+    {
+      "label": "projection_future_state_union:state",
+      "pass": true
+    },
+    {
+      "label": "projection_future_state_union:error",
+      "pass": true
+    },
+    {
+      "label": "projection_future_state_union:read_finished_nano",
+      "pass": true
+    },
+    {
+      "label": "projection_all_declared_caps",
+      "pass": true
+    },
+    {
+      "label": "whole_populated_ascii_projection_fits",
+      "pass": true
+    },
+    {
+      "label": "max_error_and_escape_refusal_remains_explicit",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "files": 11,
+    "indexed_spans": 28,
+    "unified_hunks": 21,
+    "protected_definitions": 47,
+    "primary_spans": 19,
+    "original_forward_handlers": 7,
+    "projection_bytes": {
+      "normal": 29235,
+      "all_error_ascii": 34335,
+      "escaping": 59135
+    },
+    "no_java_native_runtime_or_factory_execution": true,
+    "installed_application_pending": true,
+    "shared_composition_pending": true
+  }
+}

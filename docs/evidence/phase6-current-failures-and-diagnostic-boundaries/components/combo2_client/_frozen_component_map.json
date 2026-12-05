@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "kind": "immutable_additive_evidence_file_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89110eced1314628c5eab1a1678a65a38d5544ff",
+      "size_bytes": 1817,
+      "sha256": "d68ccecee511f436ddacab0df5b885b1ca55f6569fb27a2f1ae1d13aef3146b8",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/client-ferry-log-only-outcome.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7ff58b2168a82c55d19ac91fc45d5bf86a6e5ba",
+      "size_bytes": 8625,
+      "sha256": "a835572a6d00f9e9c7a8a6f9805f3e10163c2534eac1c5f665b93bfd37f6caa2",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/literal-source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba04bf2e4f33d1965073c4c0f0538402f2b5108d",
+      "size_bytes": 243131,
+      "sha256": "c4958632df2b9be1e55fc3b34fa590c00fb6a7f8bd0812500d705ee01ebd74a4",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c9ba6a8ab91b03c8324529d0ca45d6ac8059020",
+      "size_bytes": 12706,
+      "sha256": "4a06817767534a018bc8a982b1f06bad513c5fcfdc9f7b3e561e7cdf32a28176",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23318172edf1bbdef61e0234f088b120440800fc",
+      "size_bytes": 8263,
+      "sha256": "85dae30be259fd2de2f6cbffcd222b46fcdd74efc6705fb76fa12f9a94a2fc36",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/originals/client-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d897b2f628177d8c8eb74c1972672eda75d68aa6",
+      "size_bytes": 2343046,
+      "sha256": "325fd79850ce2516ddd4dfa69af0b37992a8b7e9e7dfee3e16527a5180f27bb4",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/originals/ferry-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b156e1b3d3eee1ef1cc33da8d84668455f8d342",
+      "size_bytes": 1260295,
+      "sha256": "91812a0c3ae76ea354d455d080b03d14556ee56d40d28c3459068cb9cb4e8302",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/client.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "daceda5f91e3ad9db507e3f3957070202a34a6da",
+      "size_bytes": 3008,
+      "sha256": "39dc5869e9083224e933a0668faf8698a9c7c9bb8430de667e83f970fdfaec49",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/ferry.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f38ecea5bbad8d1c624f56a56df2cfdf09dfcd8",
+      "size_bytes": 3014,
+      "sha256": "2c1b890417855f7a03bdcc3db04275f40868a00785b264b5938195610f934ad1",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/client-ferry-terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fc6b1be12dee79c07feb014761aa0e5c215f0b5",
+      "size_bytes": 31264,
+      "sha256": "d6fd4e35298410c53225848ebfb038e0e7a88c894162762596604f177f69e39c",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/client-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "515795a2730dd10705e7580e15633c91ba7a0674",
+      "size_bytes": 1927,
+      "sha256": "e9d76af2fd7ca0ede88ff474e3f9cfcc2a08b1ba727d472213f845fb5d10aeee",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/ferry-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04673dfadf3317d7b284e9f5c4c308a900aedb5a",
+      "size_bytes": 1933,
+      "sha256": "182f32cdc794c918a848e9b27d4a2f8df8a95767b5af97dd4fc7279dd8366f23",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/city-terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "459732832219898c87c436c65f434192613f4d3d",
+      "size_bytes": 22491,
+      "sha256": "a2ddd4ff58e6f081f09526c24e68a66fc4e4c8422da7979008d5ff2e12128b11",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/city-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63cb1cd77bae816f6d1323d497bfad078f8db962",
+      "size_bytes": 1859,
+      "sha256": "5276a49a2e731eca3833ebf1acd68d4c56a43de221fc5cb7c7c68b9283753ec3",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/city-whole-error-response.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40cc0f45fb44afde8d277e65826882d9b5dc5e1e",
+      "size_bytes": 779,
+      "sha256": "19e3abbeb4ebc989f8716dc8ac2314a08d00f8611ba262a534ab7e701905c9bd",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/city-error-body.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f782bfb971579da3526777e7554adc7c339d860",
+      "size_bytes": 114,
+      "sha256": "638662db8c5347c77a12603f4be7a9cd9456cd77d44923cbd06bc5addd59ae2a",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/city-retrieval-failure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff6058ac5df458133f3761ac5aa819b0fc52d510",
+      "size_bytes": 2955,
+      "sha256": "4f48a62b8273ff3d1ff22bfc9b6eecb74b4a3b79cc1aa1de1276e4c27be1bc53",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/owner-ledger-after-city-failure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51f4c79906cb32d8c2d6912ac0357e465a14865b",
+      "size_bytes": 12611,
+      "sha256": "39a0d50cd81c0891ff9663bb9a6af2c64bd3ab601b6236a81d571fe9c78c7f97",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/client-consumed-before-request.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8719daf3c62277053a7157b8668725eadd72550",
+      "size_bytes": 10458,
+      "sha256": "5130f3644c78dbaad7003c2a65a67c308c4b6995002a8f12decd91fe260a7bcc",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/ferry-consumed-before-request.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc4dd7be19e9a279c2487e106797cdcc4a4e9b79",
+      "size_bytes": 11315,
+      "sha256": "cd3eeac4113a7ab707ec6b8077f227f80d19aa958884e9c32b29162026e5b95f",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/custody/city-consumed-before-request.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d52b810f612e082823629450c7ea8107cd0b752f",
+      "size_bytes": 12357,
+      "sha256": "d75b864870e62d0d7a76db88c207d47871fe19242414a0f0d612e5e911ebc299",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/sources/tools/verify_client_smoke.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "provenance": "Exact whole saved source bytes rehashed and matched to the actual e364 tools directory; no verifier execution."
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/sources/tools/verify_modern_ferry.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "size_bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "provenance": "Exact whole saved source bytes rehashed and matched to the actual e364 tools directory; no verifier execution."
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/sources/tools/verify_history_client.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d61809042fc5c2762b2742131d8af5ed7139bae0",
+      "size_bytes": 5336,
+      "sha256": "f302123afa8dcafacaef6a2a24ea6c633453ef7939d2c179e4e00ec1258ab580",
+      "provenance": "Exact whole saved source bytes rehashed and matched to the actual e364 tools directory; no verifier execution."
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/sources/tools/verify_phase2_appearance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "824b3582ca784a42cccb338f97566e90632f6764",
+      "size_bytes": 24705,
+      "sha256": "e2bc1245c75c6cdd36f4f7be60414ece6f9db1f19568149d8e7d560e2d089c29",
+      "provenance": "Exact whole saved source bytes rehashed and matched to the actual e364 tools directory; no verifier execution."
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/sources/tools/verify_native_clock_pause.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696",
+      "size_bytes": 3981,
+      "sha256": "f34347e5be85ad63c17afaff34b8f996691f468ebb104378c29c4ddb0d8989e4",
+      "provenance": "Exact whole saved source bytes rehashed and matched to the actual e364 tools directory; no verifier execution."
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/sources/tools/sans_eye_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b9aab9d68e4367d657715aa98258a7c897e14fc",
+      "size_bytes": 19335,
+      "sha256": "389fbc3ddac37441ddda8d2fa89d79981309aac9df74799ec924b52b68b955cf",
+      "provenance": "Exact whole saved source bytes rehashed and matched to the actual e364 tools directory; no verifier execution."
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-current-client-outcomes/sources/current-tools-directory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77ff8b8c95601187ebea6bcfc9c263826419941e",
+      "size_bytes": 103083,
+      "sha256": "2b5a5874a126507efe4a30d83e99e4fedb17a5f88742d3c3ee5b5e5c92f6701b",
+      "provenance": "complete bytes independently saved/read back or rehashed in this session"
+    }
+  ],
+  "counts": {
+    "files": 28,
+    "bytes": 4316560
+  },
+  "scope": "Current 157af/e364 client and ferry whole original custody and log-only outcomes, plus permanently failed city original custody. All paths are documents/evidence. No ZIP acquisition, source/ref change, runtime or full-21 acceptance. The map excludes itself."
+}

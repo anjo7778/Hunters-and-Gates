@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "at": "2026-12-05 09:47:46 UTC",
+  "branch": "diagnostic/phase6-combined157af-core-originals-20261205",
+  "observed": {
+    "ref": "refs/heads/diagnostic/phase6-combined157af-core-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAQnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtY29tYmluZWQxNTdhZi1jb3JlLW9yaWdpbmFscy0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-combined157af-core-originals-20261205",
+    "object": {
+      "sha": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619"
+    }
+  },
+  "expected_commit": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+  "expected_tree": "dbc761736a5849722f130fad26b00f6d31a50eb6",
+  "sole_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "exact": true,
+  "creation": "2fee2bb15d7d3e8043f5066516ef928a2f64dbc2",
+  "original_budget_consumed": "6a63f522bb239e929a8141839515456acefbf53d",
+  "main_or_release_mutation": false,
+  "native_acceptance": false
+}

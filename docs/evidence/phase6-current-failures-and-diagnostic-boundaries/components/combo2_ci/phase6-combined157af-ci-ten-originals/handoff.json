@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "combined157af_ten_ci_originals_complete_handoff",
+  "owner": "/root/phase6_ci_audit",
+  "source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "allocation_registry": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+    "source_binding": "77158b1674e1a0a82a0f285717992994f5e3434c",
+    "generated_merge_proof": "cc0a27748b31857b230f65adaa618e95b129b634"
+  },
+  "counts": {
+    "owned_original_requests_consumed": 10,
+    "complete_originals_saved_and_read_back": 10,
+    "retrieval_failures": 0,
+    "remaining_owned_original_requests": 0,
+    "complete_original_utf8_bytes": 4111356,
+    "successful_named_jobs": 10
+  },
+  "analysis": {
+    "size_bytes": 6210,
+    "sha256": "5ddd7e53a74ae88029a74aec6f0c9e983f01ac8a4287413def013b59b09fa773",
+    "git_blob": "f0c1a4c25fd5f49084720a2da7b2f29817e6d3ab"
+  },
+  "literal_bundle": {
+    "size_bytes": 212227,
+    "sha256": "c4cd34971810262fdd5885546443adbb90c978a4e4e3a8053169837078c0514c",
+    "git_blob": "94212a9054c2ad7c0337eac893ec9c7b93d79629"
+  },
+  "checker": {
+    "size_bytes": 13869,
+    "sha256": "f54ea03e7596e48e84d826c9abfc75eec245478f04dc052c403657b0ed150be7",
+    "git_blob": "ec0bc9c8cd70f3ee30f3bc7bf39572c726c738dd"
+  },
+  "proof": {
+    "size_bytes": 50387,
+    "sha256": "b29291c5ba7e72c0609c46fabb3a99b1ec1af59ba8dc722f263ea456c6b5ea02",
+    "git_blob": "d679fbc98bace36da4dab7a467372ca5947f922d"
+  },
+  "input_manifest": {
+    "size_bytes": 11706,
+    "sha256": "9bc13e1937c15e95113d9fbf4c9e09eefba3523f0f3737c1d93b9cbb933967cf",
+    "git_blob": "0541b1ca90763599fd5c061c56903a63537bbd69"
+  },
+  "completed_ledger": {
+    "size_bytes": 25628,
+    "sha256": "d7707a54d4dd53e8bd4ef094c1f1b7b6b54c92ffc09d958b9f332fc5bee5168c",
+    "git_blob": "9c58a32923d0362567da2a530acc3a19f5ba0de3"
+  },
+  "ledger_delta": {
+    "size_bytes": 5409,
+    "sha256": "db5ab1cc354273353f671a1715c68f6c4fba373a9fe55528537b13ee09ca88fe",
+    "git_blob": "d6d7616667ce4444b34a7bd367c867fe4a0cd88c"
+  },
+  "whole_head_qualified": false,
+  "important_limits": [
+    "City-disabled diagnostic_completed does not grant city acceptance.",
+    "Currency is exactly one filtered native case; compatibility does not test client gameplay.",
+    "All seven canonical workflow bodies are the prior verified source bodies, rehashed here; checkout roles and complete terminal metadata are bound per original.",
+    "Six retained upload records are log claims only; no ZIP or artifact body request.",
+    "Root separately owns all current archive allocations; no old or new original budget reopens."
+  ]
+}

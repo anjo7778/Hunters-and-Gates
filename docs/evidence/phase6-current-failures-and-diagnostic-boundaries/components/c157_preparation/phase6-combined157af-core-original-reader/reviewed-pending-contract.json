@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "kind": "combined157af_core_original_reader_reviewed_pending_contract",
+  "ready": false,
+  "native_acceptance_granted": false,
+  "helper": {
+    "branch": "diagnostic/phase6-combined157af-core-originals-20261205",
+    "path": ".github/workflows/phase6-combined157af-core-originals.yml",
+    "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "ready": false,
+    "commit": null,
+    "tree": null,
+    "run_id": null,
+    "job_id": null,
+    "attempt": null
+  },
+  "original_source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "ordered_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "pull_request": 206,
+    "source_event": "pull_request"
+  },
+  "original_job": {
+    "run_id": 47501304718,
+    "job_id": 145615714735,
+    "run_attempt": 1,
+    "name": "build-and-test",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_terminal_required": false
+  },
+  "original_artifact": {
+    "id": 15925202216,
+    "name": "huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "bytes": 3024222,
+    "sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
+    "metadata_blob": "7332df78d3f10af8ea79795e32c79531918ceacd",
+    "allocation": null,
+    "request_count": 0,
+    "acquisition_status": "unallocated_unrequested"
+  },
+  "original_log": {
+    "state": "retrieval_failed",
+    "git_blob": null,
+    "bytes": null,
+    "sha256": null,
+    "original_request_count": 1,
+    "endpoint_consumed": true,
+    "retry_allowed": false,
+    "retrieval_receipt_blob": "2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379",
+    "scope": "The core evidence owner's sole original full-job-log request returned Transport closed with no original log body and is permanently consumed. The saved 114-byte tool error is not a native log. This inspector never requests that log or an alternate endpoint.",
+    "terminal_metadata": "be3aee81a44fb54290819405bc46929cd66b93dc",
+    "tool_error_bytes_are_not_native_log": true
+  },
+  "artifacts": {
+    "producer": {
+      "size_bytes": 25623,
+      "sha256": "ed051bf641cac445a5b5d747742f78f9096274745502392df237bc297bb0ef45",
+      "git_blob": "1a221de2084376e773840fe7d50c9b54114ea23e"
+    },
+    "workflow": {
+      "size_bytes": 33463,
+      "sha256": "246028e0ed57510ed23ac4cc6672299c86a1b404d5f7f4c85c0869213f040aae",
+      "git_blob": "c0b53420bb0829a51ba7d4c5e66f13324fd5f305"
+    },
+    "spec": {
+      "size_bytes": 1791,
+      "sha256": "970a437aaeb7dc7ecc7f9711727b09e85f440a3a277d5624fd8a9902bffc39c0",
+      "git_blob": "ecc9a2e51e8076f6e83304bc716af751c1f4c9b3"
+    },
+    "decoder": {
+      "size_bytes": 21012,
+      "sha256": "bc7e6321b903e244a79d4913e134520ea32dcd023eccac0a41538317d7f2aafb",
+      "git_blob": "7309ce3c819fe977de66ed85145d03db801ce701"
+    },
+    "derivation": {
+      "size_bytes": 101236,
+      "sha256": "a923c2c13df0b4443dcb26ad7ec2379cfa01b12effa3dabfe3a3d58315f13564",
+      "git_blob": "8d18594d74b7a25ae7624286e2eed27c49845be4"
+    },
+    "patch": {
+      "size_bytes": 58034,
+      "sha256": "5ff4bccda91ea77b64d35a7c507be878d3d69cf04c1943feb51ccbe47a650c94",
+      "git_blob": "d4ff4fac67618fc65b574231f60a19d065aebfe7"
+    },
+    "binding": {
+      "size_bytes": 23773,
+      "sha256": "0931e32cb8a4471ecfb94cf705bf680bbd2ed3a3080033dc63463eb52beada3a",
+      "git_blob": "750c7a6223e48c6f39d36f279cde82e4b1c7eef7"
+    },
+    "checker": {
+      "size_bytes": 19421,
+      "sha256": "298d5851ae0b76afe1deb9fcedef33a5238aa32eb437d0857796ab30ad75a126",
+      "git_blob": "a64422ed311ecd4756e3a7b0990d2e360e9bd6ea"
+    },
+    "proof": {
+      "size_bytes": 167044,
+      "sha256": "6564e7527b5518fea20131ea888d48b58dfd334d0ad2532f7fb90f03416a4186",
+      "git_blob": "c506b9c21a201f080947dea7130c067026b97f90"
+    },
+    "inputs": {
+      "size_bytes": 6379,
+      "sha256": "59f00c78deb44121c2b24cdc5489bbfde50338bcfde0ff6584c59a3f157bd0af",
+      "git_blob": "86103f2c09d17c856848222fd9f0fc40efcb9aad"
+    }
+  },
+  "author_checks": 1709,
+  "producer_content_peer": {
+    "verdict": "CLEAR",
+    "checks": 908,
+    "review": {
+      "size_bytes": 5048,
+      "sha256": "09c287d69ad7d663ff9624f867d76f45b31bf434ca154ca70b4a6fd44816b6d5",
+      "git_blob": "31a329190517c639f980ce0975247d14e1017803"
+    },
+    "proof": {
+      "size_bytes": 103904,
+      "sha256": "dd5c82c436ed303365b134886b24f1768a9ff3eb4a051afc5ca20b5634d4ebe8",
+      "git_blob": "e6973a9ee0a9d82d2a494c55b1c3a3c476b76d66"
+    },
+    "checker": {
+      "size_bytes": 11136,
+      "sha256": "23fa0279bdc27cce95299ceaf2f93aa29a9d5569a09ec12f3e9eaa9b7e930c14",
+      "git_blob": "1571b79933b73dbdac1ac438169663348d1dc66c"
+    },
+    "binding": {
+      "size_bytes": 30374,
+      "sha256": "342cb9d26d449bd89fe082b0df4db4593c1b8d4a6b2e27b344eac41065535768",
+      "git_blob": "c11c491dc10a16d0a78d3861ca18c155b6c084f3"
+    }
+  },
+  "decoder_content_peer": {
+    "verdict": "CLEAR",
+    "checks": 1705,
+    "review": {
+      "size_bytes": 6836,
+      "sha256": "d8be15d1a8bc446f761b499dbb1ba4d5192b05b5772c41d8eb4713b1110dd509",
+      "git_blob": "5f999b3afefe09423b5067624905fdf1c512f8f4"
+    },
+    "proof": {
+      "size_bytes": 88111,
+      "sha256": "53931504f1a24cb20665a6e869fee60817a9a8beac28af6645652b3dca88db04",
+      "git_blob": "9c1f8615f9af2c7ac01fc8307c6fcfab2f164853"
+    },
+    "checker": {
+      "size_bytes": 18951,
+      "sha256": "b58884088a2dc59ff0fe7fcd74e9925c4e1c53f1f3dbaee3d69a2cd0a30bccbc",
+      "git_blob": "781ceb8e01ad4bffd600e723f563e94a505a8506"
+    },
+    "inputs": {
+      "size_bytes": 5978,
+      "sha256": "fb49cc74401198d3f611befb1060cfb66e256e87e62f6366c6d3475abfdd2f8b",
+      "git_blob": "792577df8c2eaae1250ea3f262100dc585f9bb81"
+    }
+  },
+  "concrete_tree_peer": null,
+  "root_ready_fill": null,
+  "helper_original_log_allocation": null,
+  "baseline": {
+    "producer": "5d0b4adb18febf61031e665c933e535b796e9692",
+    "workflow": "5110c1bcb868cb27a0ac7a01cab78ea41e6abd74",
+    "spec": "04830e6f4f935c6ffd1975f95db5da8e5f5e133a",
+    "decoder": "b0095d200902a70c5073fee79535d9f596326a54",
+    "peer": "4ad67595e2bc85a65ca613f9529aefdf079bc50a",
+    "proof": "c13b5680106e178a35f36280ec4434856c4dd290"
+  },
+  "decoder_dependencies": {
+    "strict_utility": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "gzip32_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "custody_gate": "Root owns any helper tree/ref/launch and must durably allocate and consume this single artifact budget before its one hosted ZIP attempt. No allocation or request is made by source preparation.",
+  "whole21_overlap": "The frozen combined157af final21 reader remains unchanged and cannot overlap this archive. Root must explicitly retire it for this head when allocating this core artifact. No earlier reader or original budget is reopened.",
+  "qualification_scope": "Static byte preservation and exact source/metadata binding only. No case, cause, native acceptance, verifier replay, installation equivalence, qualification or release is claimed.",
+  "limits": {
+    "zip": 134217728,
+    "member": 33554432,
+    "expanded": 536870912,
+    "members": 1024,
+    "portable": 4194304,
+    "selected_max": 8388608
+  },
+  "selected_original_paths": [
+    "gametest-without-society/gametest-results.xml",
+    "result.json",
+    "gametest-without-society/logs/latest.log",
+    "god-acquisition/source-manifest.json",
+    "npc-aegis-acquisition/source-manifest.json",
+    "gametest-world/gametest-results.xml",
+    "god-acquisition/native.xml",
+    "npc-aegis-acquisition/native.xml",
+    "family-evidence-without-society.json",
+    "npc-aegis-acquisition/diagnostics.json",
+    "npc-aegis-acquisition/latest.scrubbed.log",
+    "god-acquisition/evidence.json",
+    "npc-aegis-acquisition/evidence.json",
+    "family-evidence.json",
+    "gametest-world/logs/latest.log"
+  ],
+  "unknowns": "Actual member presence and original native absence failure contents remain unknown until root's reviewed acquisition and complete saved reader-log recovery. Missing/unselected/individual/aggregate losses remain explicit.",
+  "source_record_correction": "The actual core collector writes result.json; acquisition source-manifest.json files retain original source records. No root source.json is synthesized or selected.",
+  "prior_author_contract": "63876929cd79b3acabc6bec1c41c96f698de0930"
+}

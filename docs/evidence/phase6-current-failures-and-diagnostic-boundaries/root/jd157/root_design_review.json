@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "root_journey_charter_passive_witness_design_review",
+  "status": "APPROVED_FOR_SOURCE_IMPLEMENTATION_ONLY",
+  "ready": false,
+  "parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "proposal": {
+    "size_bytes": 12277,
+    "sha256": "0817519d60cdc3b002f28b0b69090c6b7e8db73b14647c7217f765a0b74babbc",
+    "git_blob": "9e844d322e0d7621e20e5c980c5289cb4be618b1"
+  },
+  "source_arithmetic_proof": {
+    "size_bytes": 1518,
+    "sha256": "f26b3635527335561d765aa3a50f1a896fd61997a17e94ad887939248a1fd526",
+    "git_blob": "6eced33ca8223a3f4234492029d3590a3a187f5e"
+  },
+  "root_read_complete_proposal": true,
+  "decision": "Implement the minimum actual original-return and completion/freshness witness. Current evidence supports no behavior correction and no widened bound.",
+  "implementation_clarifications": [
+    "Use explicit default-off JVM property forwarding in the existing modernClientSmoke run configuration. A standalone addon/build.gradle append to e4172ae4e3eb149f5d0996e7318ea86e73e56ac3 is an additional wiring-only file; root will compose shared changes. Do not assume a Gradle daemon -D reaches the client JVM.",
+    "The watchdog accepts only already-frozen bounded JSON plus exact owner/context identity. No Supplier, native helper dependency, original future polling, report lock acquisition on a world call, or scheduled work may be introduced.",
+    "Existing selected Quote/Offer/Reading objects and original guards remain authoritative; uninvoked operands are unobserved. Original isDone/join/submit/lookup/call counts and order must be preserved. Observation exceptions must never alter original returns or exceptions.",
+    "Carry each original submission context through its existing lambda. Old-step, closed and stale completions cannot overwrite current-step observations or reactivate a closed scope.",
+    "Record actual returned fields without adding an internal Offer/fleet/route probe. Generic unavailable Offer still cannot identify an aircraft gate or internal selected route.",
+    "Keep the proposed8192-byte/512-line supplement cap and fixed bounded record set. Verify the complete worst-case field union and preserve explicit serialization refusal. All long native identities/timestamps remain exact.",
+    "All original total/step/native clocks, deadlines, progress calls,5-second request cadence,4096-row native history,actors,tickets,ownership,geometry,boarding,cleanup and expected check counts are preserved.",
+    "Release native bodies, Reading/future/Throwable references on close; remaining output is immutable scalar data only. Existing in-flight original work finishes unchanged."
+  ],
+  "required_before_launch": [
+    "Complete indexed and unified source reversal",
+    "Whole-source call/guard/ownership/error-flow peer",
+    "Complete output projection with refusal behavior",
+    "Root shared-file/wrapper composition and concrete full tree/parent verification"
+  ],
+  "no_native_execution": true,
+  "no_original_requests": true,
+  "no_ref_actions": true,
+  "no_acceptance_claim": true
+}

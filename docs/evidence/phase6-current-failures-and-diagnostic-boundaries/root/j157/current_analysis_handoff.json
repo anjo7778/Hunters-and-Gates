@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "current_combined157af_journey_report_analysis_handoff",
+  "status": "complete_actual_evidence_review_no_behavior_correction_supported",
+  "map": {
+    "size_bytes": 11415,
+    "sha256": "fc51aa7f921b484f7f386fb62eaba079c90ed4a27f40a6d31677e464e9e74e5c",
+    "git_blob": "7acf5d449ee72606cf274c4c550751841a13b1a2"
+  },
+  "analysis": {
+    "size_bytes": 13938,
+    "sha256": "cfd796a2be99c9393ae1a2434f0a2ac38be838fb0fab2f32a7a408bce3519d84",
+    "git_blob": "8d8bc090f62920774bbc950b7f4dabcb17da2888"
+  },
+  "literal": {
+    "size_bytes": 755344,
+    "sha256": "33386a0695521f100f295b6af1519c423d6a622105d0801e884ada5bf8d6d539",
+    "git_blob": "9aac882761ef6f426cbcde23e342d6753856d022"
+  },
+  "binding": {
+    "size_bytes": 9646,
+    "sha256": "d207588aa8d6f722e4f542557bd25393eac146244cdeacd3fbb024bbe23ea8d5",
+    "git_blob": "d4df8c5db33b79688e9834cd5fe09e82b67b57d5"
+  },
+  "proof": {
+    "size_bytes": 2313,
+    "sha256": "90d266b2b69455d7ab8127474c37a46c06acc157caaa94f0e017350a55969269",
+    "git_blob": "b971b208cea0d900dfa5953d366af45156751547"
+  },
+  "checker": {
+    "size_bytes": 10315,
+    "sha256": "51aee84ca4e52d2de25d97cac60c676302b41733ea11e09cafe921859d9a5c28",
+    "git_blob": "60fda5e7d21d01f04f5f98bee265c439b829ec27"
+  },
+  "indexer": {
+    "size_bytes": 1301,
+    "sha256": "0e6d15d47a4b2e2c12c2ecdbaaed2960522f6465dcd158f4cc7e5e3ba7f88e19",
+    "git_blob": "b2c37a926cb2e9b9e3ad9fd7c0ef5de310abeda7"
+  },
+  "result": "TOTAL 4500046/4500000ms during first charter Offer wait; 5 retained charter reads have 2307200ms native deadline remainder at the last read. No current original Offer result recorded. All1177 retained native-wait rows pass original clock/budget checks.",
+  "next": "Separately review exact existing budget/selection path and smallest passive retention of already-returned Offer/probe values; no implementation or native run is included."
+}

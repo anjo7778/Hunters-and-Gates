@@ -1,0 +1,667 @@
+{
+  "schema": 1,
+  "kind": "proposed_current157af_native_entity_promotion_passive_source_rationale",
+  "ready": false,
+  "implementation_written": false,
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "observed_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "actual_analysis": "e810defcc61fc728d384c72743658c940b30a75a",
+  "source_selections": [
+    {
+      "source_key": "ChunkMap",
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "source": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "source_role": "individual_historical_member",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 115,
+      "end_line": 134,
+      "start_utf16": 5586,
+      "start_utf8_byte": 5586,
+      "purpose": "Held owner level/map fields",
+      "text": "    public static final int FORCED_TICKET_LEVEL = ChunkLevel.byStatus(FullChunkStatus.ENTITY_TICKING);\n    private final Long2ObjectLinkedOpenHashMap<ChunkHolder> updatingChunkMap = new Long2ObjectLinkedOpenHashMap<>();\n    private volatile Long2ObjectLinkedOpenHashMap<ChunkHolder> visibleChunkMap = this.updatingChunkMap.clone();\n    private final Long2ObjectLinkedOpenHashMap<ChunkHolder> pendingUnloads = new Long2ObjectLinkedOpenHashMap<>();\n    private final List<ChunkGenerationTask> pendingGenerationTasks = new ArrayList<>();\n    final ServerLevel level;\n    private final ThreadedLevelLightEngine lightEngine;\n    private final BlockableEventLoop<Runnable> mainThreadExecutor;\n    private final RandomState randomState;\n    private final ChunkGeneratorStructureState chunkGeneratorState;\n    private final Supplier<DimensionDataStorage> overworldDataStorage;\n    private final PoiManager poiManager;\n    final LongSet toDrop = new LongOpenHashSet();\n    private boolean modified;\n    private final ChunkTaskPriorityQueueSorter queueSorter;\n    private final ProcessorHandle<ChunkTaskPriorityQueueSorter.Message<Runnable>> worldgenMailbox;\n    private final ProcessorHandle<ChunkTaskPriorityQueueSorter.Message<Runnable>> mainThreadMailbox;\n    private final ChunkProgressListener progressListener;\n    private final ChunkStatusUpdateListener chunkStatusListener;\n    private final ChunkMap.DistanceManager distanceManager;",
+      "selection_identity": {
+        "size_bytes": 1432,
+        "sha256": "963e0f094bbea4d0a2be06b851a82de7361aa2e2c5abe82a3523f9510bc8e83b",
+        "git_blob": "86b05cd6bf218e76b43c93ef777ecc7d06ea4a27"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "ChunkMap",
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "source": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "source_role": "individual_historical_member",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 293,
+      "end_line": 334,
+      "start_utf16": 14012,
+      "start_utf8_byte": 14012,
+      "purpose": "Complete original range factory; early missing-holder and actual input list",
+      "text": "    private CompletableFuture<ChunkResult<List<ChunkAccess>>> getChunkRangeFuture(ChunkHolder p_281446_, int p_282030_, IntFunction<ChunkStatus> p_282923_) {\n        if (p_282030_ == 0) {\n            ChunkStatus chunkstatus1 = p_282923_.apply(0);\n            return p_281446_.scheduleChunkGenerationTask(chunkstatus1, this).thenApply(p_329931_ -> p_329931_.map(List::of));\n        } else {\n            List<CompletableFuture<ChunkResult<ChunkAccess>>> list = new ArrayList<>();\n            ChunkPos chunkpos = p_281446_.getPos();\n\n            for (int i = -p_282030_; i <= p_282030_; i++) {\n                for (int j = -p_282030_; j <= p_282030_; j++) {\n                    int k = Math.max(Math.abs(j), Math.abs(i));\n                    long l = ChunkPos.asLong(chunkpos.x + j, chunkpos.z + i);\n                    ChunkHolder chunkholder = this.getUpdatingChunkIfPresent(l);\n                    if (chunkholder == null) {\n                        return UNLOADED_CHUNK_LIST_FUTURE;\n                    }\n\n                    ChunkStatus chunkstatus = p_282923_.apply(k);\n                    list.add(chunkholder.scheduleChunkGenerationTask(chunkstatus, this));\n                }\n            }\n\n            return Util.sequence(list).thenApply(p_347038_ -> {\n                List<ChunkAccess> list1 = Lists.newArrayList();\n\n                for (ChunkResult<ChunkAccess> chunkresult : p_347038_) {\n                    if (chunkresult == null) {\n                        throw this.debugFuturesAndCreateReportedException(new IllegalStateException(\"At least one of the chunk futures were null\"), \"n/a\");\n                    }\n\n                    ChunkAccess chunkaccess = chunkresult.orElse(null);\n                    if (chunkaccess == null) {\n                        return UNLOADED_CHUNK_LIST_RESULT;\n                    }\n\n                    list1.add(chunkaccess);\n                }\n\n                return ChunkResult.of(list1);\n            });\n        }\n    }",
+      "selection_identity": {
+        "size_bytes": 1965,
+        "sha256": "732b36b7c3b437dfc73437d59327221d1f247a21c92a2566ccda8bbebb54385f",
+        "git_blob": "aa413f0df6331589c2728c1780bdfe24174a0cf9"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "ChunkMap",
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "source": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "source_role": "individual_historical_member",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 364,
+      "end_line": 367,
+      "start_utf16": 17653,
+      "start_utf8_byte": 17653,
+      "purpose": "Original entity-ticking factory and main-thread continuation",
+      "text": "    public CompletableFuture<ChunkResult<LevelChunk>> prepareEntityTickingChunk(ChunkHolder p_281455_) {\n        return this.getChunkRangeFuture(p_281455_, 2, p_329942_ -> ChunkStatus.FULL)\n            .thenApplyAsync(p_329945_ -> p_329945_.map(p_214939_ -> (LevelChunk)p_214939_.get(p_214939_.size() / 2)), this.mainThreadExecutor);\n    }",
+      "selection_identity": {
+        "size_bytes": 339,
+        "sha256": "c6ce369accf0986188cefa1ec163d028ef9d7cd92eed046470cb35131b9cf3ec",
+        "git_blob": "c86ce0395711e1d13f4f05b0b4566dd0790c6687"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "ChunkHolder",
+      "path": "net/minecraft/server/level/ChunkHolder.java",
+      "source": {
+        "size_bytes": 14918,
+        "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+        "git_blob": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe"
+      },
+      "source_role": "individual_historical_member",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 32,
+      "end_line": 52,
+      "start_utf16": 1380,
+      "start_utf8_byte": 1380,
+      "purpose": "Exact private future and confirmation fields",
+      "text": "public class ChunkHolder extends GenerationChunkHolder {\n    public static final ChunkResult<LevelChunk> UNLOADED_LEVEL_CHUNK = ChunkResult.error(\"Unloaded level chunk\");\n    private static final CompletableFuture<ChunkResult<LevelChunk>> UNLOADED_LEVEL_CHUNK_FUTURE = CompletableFuture.completedFuture(UNLOADED_LEVEL_CHUNK);\n    private final LevelHeightAccessor levelHeightAccessor;\n    private volatile CompletableFuture<ChunkResult<LevelChunk>> fullChunkFuture = UNLOADED_LEVEL_CHUNK_FUTURE;\n    private volatile CompletableFuture<ChunkResult<LevelChunk>> tickingChunkFuture = UNLOADED_LEVEL_CHUNK_FUTURE;\n    private volatile CompletableFuture<ChunkResult<LevelChunk>> entityTickingChunkFuture = UNLOADED_LEVEL_CHUNK_FUTURE;\n    private int oldTicketLevel;\n    private int ticketLevel;\n    private int queueLevel;\n    private boolean hasChangedSections;\n    private final ShortSet[] changedBlocksPerSection;\n    private final BitSet blockChangedLightSectionFilter = new BitSet();\n    private final BitSet skyChangedLightSectionFilter = new BitSet();\n    private final LevelLightEngine lightEngine;\n    private final ChunkHolder.LevelChangeListener onLevelChange;\n    private final ChunkHolder.PlayerProvider playerProvider;\n    private boolean wasAccessibleSinceLastSave;\n    private CompletableFuture<?> pendingFullStateConfirmation = CompletableFuture.completedFuture(null);\n    private CompletableFuture<?> sendSync = CompletableFuture.completedFuture(null);\n    private CompletableFuture<?> saveSync = CompletableFuture.completedFuture(null);",
+      "selection_identity": {
+        "size_bytes": 1551,
+        "sha256": "41a5a156cb21a9523d81a663d0a2c9a7aac1d3d73f1169754305de7b93587e70",
+        "git_blob": "9480166fa35d6470669ae0e9ec2ed4fa05d34d52"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "ChunkHolder",
+      "path": "net/minecraft/server/level/ChunkHolder.java",
+      "source": {
+        "size_bytes": 14918,
+        "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+        "git_blob": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe"
+      },
+      "source_role": "individual_historical_member",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 245,
+      "end_line": 313,
+      "start_utf16": 10813,
+      "start_utf8_byte": 10813,
+      "purpose": "Complete status-future assignment and confirmation-registration methods",
+      "text": "    private void scheduleFullChunkPromotion(\n        ChunkMap p_142999_, CompletableFuture<ChunkResult<LevelChunk>> p_143000_, Executor p_143001_, FullChunkStatus p_287621_\n    ) {\n        this.pendingFullStateConfirmation.cancel(false);\n        CompletableFuture<Void> completablefuture = new CompletableFuture<>();\n        completablefuture.thenRunAsync(() -> p_142999_.onFullChunkStatusChange(this.pos, p_287621_), p_143001_);\n        this.pendingFullStateConfirmation = completablefuture;\n        p_143000_.thenAccept(p_329909_ -> p_329909_.ifSuccess(p_200424_ -> completablefuture.complete(null)));\n    }\n\n    private void demoteFullChunk(ChunkMap p_287599_, FullChunkStatus p_287649_) {\n        this.pendingFullStateConfirmation.cancel(false);\n        p_287599_.onFullChunkStatusChange(this.pos, p_287649_);\n    }\n\n    protected void updateFutures(ChunkMap p_143004_, Executor p_143005_) {\n        FullChunkStatus fullchunkstatus = ChunkLevel.fullStatus(this.oldTicketLevel);\n        FullChunkStatus fullchunkstatus1 = ChunkLevel.fullStatus(this.ticketLevel);\n        boolean flag = fullchunkstatus.isOrAfter(FullChunkStatus.FULL);\n        boolean flag1 = fullchunkstatus1.isOrAfter(FullChunkStatus.FULL);\n        this.wasAccessibleSinceLastSave |= flag1;\n        if (!flag && flag1) {\n            this.fullChunkFuture = p_143004_.prepareAccessibleChunk(this);\n            this.scheduleFullChunkPromotion(p_143004_, this.fullChunkFuture, p_143005_, FullChunkStatus.FULL);\n            this.addSaveDependency(this.fullChunkFuture);\n        }\n\n        if (flag && !flag1) {\n            this.fullChunkFuture.complete(UNLOADED_LEVEL_CHUNK);\n            this.fullChunkFuture = UNLOADED_LEVEL_CHUNK_FUTURE;\n        }\n\n        boolean flag2 = fullchunkstatus.isOrAfter(FullChunkStatus.BLOCK_TICKING);\n        boolean flag3 = fullchunkstatus1.isOrAfter(FullChunkStatus.BLOCK_TICKING);\n        if (!flag2 && flag3) {\n            this.tickingChunkFuture = p_143004_.prepareTickingChunk(this);\n            this.scheduleFullChunkPromotion(p_143004_, this.tickingChunkFuture, p_143005_, FullChunkStatus.BLOCK_TICKING);\n            this.addSaveDependency(this.tickingChunkFuture);\n        }\n\n        if (flag2 && !flag3) {\n            this.tickingChunkFuture.complete(UNLOADED_LEVEL_CHUNK);\n            this.tickingChunkFuture = UNLOADED_LEVEL_CHUNK_FUTURE;\n        }\n\n        boolean flag4 = fullchunkstatus.isOrAfter(FullChunkStatus.ENTITY_TICKING);\n        boolean flag5 = fullchunkstatus1.isOrAfter(FullChunkStatus.ENTITY_TICKING);\n        if (!flag4 && flag5) {\n            if (this.entityTickingChunkFuture != UNLOADED_LEVEL_CHUNK_FUTURE) {\n                throw (IllegalStateException)Util.pauseInIde(new IllegalStateException());\n            }\n\n            this.entityTickingChunkFuture = p_143004_.prepareEntityTickingChunk(this);\n            this.scheduleFullChunkPromotion(p_143004_, this.entityTickingChunkFuture, p_143005_, FullChunkStatus.ENTITY_TICKING);\n            this.addSaveDependency(this.entityTickingChunkFuture);\n        }\n\n        if (flag4 && !flag5) {\n            this.entityTickingChunkFuture.complete(UNLOADED_LEVEL_CHUNK);\n            this.entityTickingChunkFuture = UNLOADED_LEVEL_CHUNK_FUTURE;\n        }\n\n        if (!fullchunkstatus1.isOrAfter(fullchunkstatus)) {\n            this.demoteFullChunk(p_143004_, fullchunkstatus1);\n        }\n\n        this.onLevelChange.onLevelChange(this.pos, this::getQueueLevel, this.ticketLevel, this::setQueueLevel);\n        this.oldTicketLevel = this.ticketLevel;\n    }",
+      "selection_identity": {
+        "size_bytes": 3527,
+        "sha256": "af8b6854a07eea9b9af636b6b07e0bc460eef7713dd91e1bf1f70c681dc5e391",
+        "git_blob": "c8210b8909e24742878431a52c2dfc9845c4203b"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "GenerationChunkHolder",
+      "path": "net/minecraft/server/level/GenerationChunkHolder.java",
+      "source": {
+        "size_bytes": 13192,
+        "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+        "git_blob": "fa22a330ac97eeeba5335a648c43008f6b50cbfd"
+      },
+      "source_role": "individual_historical_member",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 24,
+      "end_line": 58,
+      "start_utf16": 919,
+      "start_utf8_byte": 919,
+      "purpose": "Held final pos and original generation schedule return semantics",
+      "text": "public abstract class GenerationChunkHolder {\n    private static final List<ChunkStatus> CHUNK_STATUSES = ChunkStatus.getStatusList();\n    private static final ChunkResult<ChunkAccess> NOT_DONE_YET = ChunkResult.error(\"Not done yet\");\n    public static final ChunkResult<ChunkAccess> UNLOADED_CHUNK = ChunkResult.error(\"Unloaded chunk\");\n    public static final CompletableFuture<ChunkResult<ChunkAccess>> UNLOADED_CHUNK_FUTURE = CompletableFuture.completedFuture(UNLOADED_CHUNK);\n    protected final ChunkPos pos;\n    @Nullable\n    private volatile ChunkStatus highestAllowedStatus;\n    private final AtomicReference<ChunkStatus> startedWork = new AtomicReference<>();\n    private final AtomicReferenceArray<CompletableFuture<ChunkResult<ChunkAccess>>> futures = new AtomicReferenceArray<>(CHUNK_STATUSES.size());\n    private final AtomicReference<ChunkGenerationTask> task = new AtomicReference<>();\n    private final AtomicInteger generationRefCount = new AtomicInteger();\n    public net.minecraft.world.level.chunk.LevelChunk currentlyLoading; // Forge: Used to bypass future chain when loading chunks.\n\n    public GenerationChunkHolder(ChunkPos p_347689_) {\n        this.pos = p_347689_;\n    }\n\n    public CompletableFuture<ChunkResult<ChunkAccess>> scheduleChunkGenerationTask(ChunkStatus p_347666_, ChunkMap p_347681_) {\n        if (this.isStatusDisallowed(p_347666_)) {\n            return UNLOADED_CHUNK_FUTURE;\n        } else {\n            CompletableFuture<ChunkResult<ChunkAccess>> completablefuture = this.getOrCreateFuture(p_347666_);\n            if (completablefuture.isDone()) {\n                return completablefuture;\n            } else {\n                ChunkGenerationTask chunkgenerationtask = this.task.get();\n                if (chunkgenerationtask == null || p_347666_.isAfter(chunkgenerationtask.targetStatus)) {\n                    this.rescheduleChunkTask(p_347681_, p_347666_);\n                }\n\n                return completablefuture;\n            }\n        }\n    }",
+      "selection_identity": {
+        "size_bytes": 1996,
+        "sha256": "02dfe8a54e7259e1603e7bf5ab418429b1991bb1a1501731b20128ecfa1a74f7",
+        "git_blob": "52f2051096e69bfd5fb11d462be6350423e384c8"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "GenerationChunkHolder",
+      "path": "net/minecraft/server/level/GenerationChunkHolder.java",
+      "source": {
+        "size_bytes": 13192,
+        "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+        "git_blob": "fa22a330ac97eeeba5335a648c43008f6b50cbfd"
+      },
+      "source_role": "individual_historical_member",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 276,
+      "end_line": 282,
+      "start_utf16": 12121,
+      "start_utf8_byte": 12121,
+      "purpose": "Pure final-position getter and target-status distinction",
+      "text": "    public ChunkPos getPos() {\n        return this.pos;\n    }\n\n    public FullChunkStatus getFullStatus() {\n        return ChunkLevel.fullStatus(this.getTicketLevel());\n    }",
+      "selection_identity": {
+        "size_bytes": 174,
+        "sha256": "b9187ea8e494e13e459e131db262f29d2c0c7263ee0f919ed446937ed5df544a",
+        "git_blob": "4cfd89be4729f48c7e4a1beb09041a22dbb4195c"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "GameTestInfo",
+      "path": "net/minecraft/gametest/framework/GameTestInfo.java",
+      "source": {
+        "size_bytes": 12018,
+        "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57",
+        "git_blob": "53fd80e72a8f371c56a5a0aeaec2a33f4fa02a32"
+      },
+      "source_role": "individual_historical_member",
+      "source_provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "start_line": 226,
+      "end_line": 249,
+      "start_utf16": 8113,
+      "start_utf8_byte": 8113,
+      "purpose": "Exact native finish/succeed/fail cleanup boundary",
+      "text": "    private void finish() {\n        if (!this.done) {\n            this.done = true;\n            if (this.timer.isRunning()) {\n                this.timer.stop();\n            }\n        }\n    }\n\n    public void succeed() {\n        if (this.error == null) {\n            this.finish();\n            AABB aabb = this.getStructureBounds();\n            List<Entity> list = this.getLevel().getEntitiesOfClass(Entity.class, aabb.inflate(1.0), p_305655_ -> !(p_305655_ instanceof Player));\n            list.forEach(p_305656_ -> p_305656_.remove(Entity.RemovalReason.DISCARDED));\n        }\n    }\n\n    public void fail(Throwable p_127623_) {\n        this.error = p_127623_;\n        this.finish();\n    }\n\n    @Nullable",
+      "selection_identity": {
+        "size_bytes": 703,
+        "sha256": "8e3f4b1a02f78a4d06b9c015b7518bdfb41b0a3842ad78dba0a4d5a7ca3dc94a",
+        "git_blob": "c1e1bcc6dc57e1a6095ea635d5fe896498b25c95"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "Util",
+      "path": "net/minecraft/Util.java",
+      "source": {
+        "size_bytes": 38789,
+        "sha256": "bf7105b1e651b7c93b1806b0b935bda060d668fb24f7c9813992c52f308a0471",
+        "git_blob": "e2b2462c2cee2b3bd71f891d200950daf667aea4"
+      },
+      "source_role": "contemporary_regenerated_member",
+      "source_provenance": "73639ab3ecc2c337bfc7eb56a8cd8be19422b40d",
+      "start_line": 465,
+      "end_line": 474,
+      "start_utf16": 17051,
+      "start_utf8_byte": 17051,
+      "purpose": "Original sequence allOf/thenApply; original join calls remain inside original invocation",
+      "text": "    public static <V> CompletableFuture<List<V>> sequence(List<? extends CompletableFuture<V>> p_137568_) {\n        if (p_137568_.isEmpty()) {\n            return CompletableFuture.completedFuture(List.of());\n        } else if (p_137568_.size() == 1) {\n            return p_137568_.get(0).thenApply(List::of);\n        } else {\n            CompletableFuture<Void> completablefuture = CompletableFuture.allOf(p_137568_.toArray(new CompletableFuture[0]));\n            return completablefuture.thenApply(p_203746_ -> p_137568_.stream().map(CompletableFuture::join).toList());\n        }\n    }",
+      "selection_identity": {
+        "size_bytes": 586,
+        "sha256": "94ea9bbae27bb56e1416699cb8a9dd7e1afd397e7d93ed79d5c7452e50f25c79",
+        "git_blob": "5a185a5a4ebbdbe4506e38885b8f2094d2d9c212"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "ExistingAsync",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "source": {
+        "size_bytes": 42643,
+        "sha256": "3202d1ab2e1539ce1687fd07888cbe48867b904b0b4b440c7ada05bec909304d",
+        "git_blob": "419f10b24c478b08056392b79614a76c10df41c4"
+      },
+      "source_role": "existing_project_observer_pattern",
+      "source_provenance": "8ca363e3909e987d0d7e70c0f703fa570c597792 narrow test directory",
+      "start_line": 185,
+      "end_line": 190,
+      "start_utf16": 10086,
+      "start_utf8_byte": 10086,
+      "purpose": "Already-reviewed nonblocking future-state labels, with no get/getNow/join",
+      "text": "    private static String state(CompletableFuture<?> future){\n        if(future==null)return \"no_returned_future\";\n        if(!future.isDone())return \"pending_at_read\";\n        if(future.isCancelled())return \"cancelled_at_read\";\n        if(future.isCompletedExceptionally())return \"exceptional_at_read\";\n        return \"completed_normally_at_read\";",
+      "selection_identity": {
+        "size_bytes": 348,
+        "sha256": "de72c8a160d56d4bd3e569495150fca925ee0b19533c26644733309c6bdc08f3",
+        "git_blob": "468801472ae3c9c71873333a74d6fb773c2fa644"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "Roadside",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "source": {
+        "size_bytes": 22079,
+        "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+        "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+      },
+      "source_role": "executed_current_project_source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 44,
+      "end_line": 64,
+      "start_utf16": 2093,
+      "start_utf8_byte": 2093,
+      "purpose": "Original failed readiness callback and immutable180 bound",
+      "text": "    @GameTest(template = \"empty\", timeoutTicks = 2200, batch = \"huntersgates_native_transport_recovery\")\n    public static void nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection(GameTestHelper helper) throws Exception {\n        var fixture = new Fixture(helper); boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};\n        helper.onEachTick(() -> {\n            if (finished[0]) return;\n            try {\n                if (!published[0]) {\n                    if (!fixture.entityChunksReady()) {\n                        if (++readyTicks[0] >= 180) {\n                            try {\n                                NativeEntityReadinessFailureObservation.failed(helper, \"roadside-recovery\", fixture.chunks,\n                                        fixture.garage.groundY() + 1, readyTicks[0], 180, List.of(fixture.owner.player, fixture.intruder.player));\n                            } finally {\n                                helper.fail(\"Native recovery fixture entity chunks did not become ready\");\n                            }\n                        }\n                        return;\n                    }\n                    fixture.publish(helper); published[0] = true;\n                }\n                ticks[0]++;",
+      "selection_identity": {
+        "size_bytes": 1341,
+        "sha256": "37bf7e0ff052e3f743e8cd11c76bcf43b5b6899a81a447a0e7697661974d527c",
+        "git_blob": "6d1976b5d03f80d75c2fd4d0e620893a5171b4a3"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "Roadside",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "source": {
+        "size_bytes": 22079,
+        "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+        "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+      },
+      "source_role": "executed_current_project_source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 153,
+      "end_line": 208,
+      "start_utf16": 12838,
+      "start_utf8_byte": 12838,
+      "purpose": "Original authored key set and force/setup/publication order",
+      "text": "    static final class Fixture implements AutoCloseable {\n        final NativeSocietyCityLifeGameTests.Fixture society; final TestHunters owner, intruder; final ServerLevel level;\n        final InfrastructurePlan.Facility garage; final UUID vehicle = UUID.randomUUID(), entity = UUID.randomUUID(), guest;\n        AutomobileEntity original; CompoundTag originalData; final Set<Long> chunks; final Map<ServerLevel, Object> roads; final Object previousRoads;\n        final ItemStack cargo; final String closedCell; final AABB pickupBox, destinationBox; final Vec3 pickup;\n        boolean closed;\n        @SuppressWarnings(\"unchecked\") Fixture(GameTestHelper helper) throws Exception {\n            society = new NativeSocietyCityLifeGameTests.Fixture(helper, false); level = society.level;\n            owner = TestHunters.unawakened(helper); intruder = TestHunters.unawakened(helper); society.registerPlayer(owner.player); society.registerPlayer(intruder.player);\n            guest = intruder.player.getUUID();\n            owner.state().golds = 10_000; intruder.state().golds = 10_000;\n            var f = RoadFurnitureGameTests.fixture(23, 805376, 800000);\n            garage = f.infrastructure().facilities().stream().filter(facility -> facility.kind() == FacilityKind.PARKING).findFirst().orElseThrow();\n            var junction = f.graph().snapshot().anchors().getFirst().anchors().junction().point();\n            var path = new RoadVehicleRoute(f.road()).route(junction, new Point(garage.entrance().getX(), garage.entrance().getZ())).orElseThrow();\n            closedCell = \"incident/\" + UUID.randomUUID() + \"/\" + path.cells().getFirst();\n            chunks = new TreeSet<>(RoadConstructionServer.requiredChunks(path.points()));\n            for (int x = garage.footprint().minX() >> 4; x <= garage.footprint().maxX() >> 4; x++)\n                for (int z = garage.footprint().minZ() >> 4; z <= garage.footprint().maxZ() >> 4; z++) chunks.add(ChunkPos.asLong(x, z));\n            var constructor = InfrastructurePlan.class.getDeclaredConstructor(long.class, String.class, String.class, List.class, List.class, List.class); constructor.setAccessible(true);\n            var parkingOnly = (InfrastructurePlan) constructor.newInstance(23L, f.cities().fingerprint(), f.graph().fingerprint(), List.of(garage), List.of(), List.of());\n            var infrastructure = InfrastructureSavedData.create(f.infrastructure()); var roadData = RoadConstructionSavedData.create(f.road());\n            for (long key : chunks) {\n                var position = new ChunkPos(key); level.setChunkForced(position.x, position.z, true); var chunk = RoadFurnitureGameTests.chunk(level, position);\n                for (int x = position.getMinBlockX(); x <= position.getMaxBlockX(); x++) for (int z = position.getMinBlockZ(); z <= position.getMaxBlockZ(); z++)\n                    for (int y = 64; y < 70; y++) chunk.setBlockState(new BlockPos(x, y, z), Blocks.STONE.defaultBlockState(), false);\n                RoadConstruction.build(chunk, f.road()); InfrastructureGeneration.build(chunk, parkingOnly);\n                for (int x = position.getMinBlockX(); x <= position.getMaxBlockX(); x++) for (int z = position.getMinBlockZ(); z <= position.getMaxBlockZ(); z++)\n                    if (f.road().surface(x, z).isPresent() || garage.footprint().contains(x, z)) for (int y = 64; y <= garage.maximumY(); y++) {\n                        var at = new BlockPos(x, y, z); level.setBlock(at, chunk.getBlockState(at), 2);\n                        var source = chunk.getBlockEntity(at); var live = level.getBlockEntity(at);\n                        if (source != null && live != null) live.loadWithComponents(source.saveWithFullMetadata(level.registryAccess()), level.registryAccess());\n                    }\n                if (f.road().reservesChunk(position.x, position.z)) { roadData.markComplete(position.x, position.z, f.road()); level.getChunk(position.x, position.z).setData(RoadConstructionServer.CHUNK_PROOF, f.road().fingerprint()); }\n                if (parkingOnly.reservesChunk(position.x, position.z)) infrastructure.markComplete(position.x, position.z);\n            }\n            society.active.put(level, infrastructure); society.state.bind(f.infrastructure().fingerprint());\n            society.state.registerFacility(garage.id(), garage.kind().name(), garage.countryId(), garage.cityId(), garage.address());\n            var field = RoadConstructionServer.class.getDeclaredField(\"ACTIVE\"); field.setAccessible(true); roads = (Map<ServerLevel, Object>) field.get(null);\n            var active = Class.forName(RoadConstructionServer.class.getName() + \"$Active\").getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class); active.setAccessible(true);\n            previousRoads = roads.put(level, active.newInstance(f.road(), roadData, new RoadConstructionServer.Diagnostics(true, 0, 0)));\n            pickup = new Vec3(junction.x() + .5, f.road().surface(junction.x(), junction.z()).orElseThrow().surfaceY(), junction.z() + .5);\n            owner.player.setPos(pickup.add(4, 0, 0)); intruder.player.setPos(pickup.add(5, 0, 0));\n            cargo = new ItemStack(Items.DIAMOND, 7); cargo.set(DataComponents.CUSTOM_NAME, Component.literal(\"Serialized recovery cargo\"));\n            pickupBox = new AABB(pickup, pickup).inflate(24); destinationBox = new AABB(Vec3.atCenterOf(garage.entrance()), Vec3.atCenterOf(garage.entrance())).inflate(32);\n        }\n        boolean entityChunksReady() {\n            return chunks.stream().allMatch(key -> level.areEntitiesLoaded(key)\n                    && level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key) * 16 + 8, garage.groundY() + 1, ChunkPos.getZ(key) * 16 + 8)));\n        }\n        void publish(GameTestHelper helper) {\n            publish(helper, \"huntersgates:delivery_van\", new Actor(ActorKind.PLAYER, owner.player.getUUID()));\n        }\n        void publish(GameTestHelper helper, String model, Actor account) {\n            helper.assertTrue(original == null && entityChunksReady(), \"Publish only after actual native entity-chunk readiness\");\n            original = AutomobilityAdapter.create(level, entity, model, pickup, 0, false);",
+      "selection_identity": {
+        "size_bytes": 6234,
+        "sha256": "7dab37dc6487ba815a35b6306a199b9f24b1fdebefbe883c35fcdb97867b0bb1",
+        "git_blob": "94b6819a3b641575e870dda3afedf94cfcc3ba6e"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "Roadside",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "source": {
+        "size_bytes": 22079,
+        "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+        "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+      },
+      "source_role": "executed_current_project_source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 236,
+      "end_line": 242,
+      "start_utf16": 21558,
+      "start_utf8_byte": 21558,
+      "purpose": "Original cleanup",
+      "text": "        @Override public void close() {\n            if (closed) return; closed = true; var live = level.getEntity(entity);\n            if (live instanceof AutomobileEntity auto) { auto.hitboxes.forEach(Entity::discard); auto.discard(); }\n            if (previousRoads == null) roads.remove(level); else roads.put(level, previousRoads);\n            for (long key : chunks) level.setChunkForced(ChunkPos.getX(key), ChunkPos.getZ(key), false);\n            owner.close(); intruder.close(); society.close();\n        }",
+      "selection_identity": {
+        "size_bytes": 512,
+        "sha256": "f19cd3899bbebee2ccae9d6be5b8ed9e5063f7eed90883f20a0b6912b500573e",
+        "git_blob": "233b522d6c20a02f475adda0d5167451e939bed0"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "Residence",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "source": {
+        "size_bytes": 122134,
+        "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+        "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+      },
+      "source_role": "executed_current_project_source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 577,
+      "end_line": 580,
+      "start_utf16": 60152,
+      "start_utf8_byte": 60152,
+      "purpose": "Only exact failed hidden-sections caller is opted into scope",
+      "text": "    @GameTest(template=\"empty\",batch=\"huntersgates_citylife_hidden_views\",timeoutTicks=260)\n    public static void hiddenNativeSectionsKeepCivilianIdentityWithoutAllocationOrChunkCopy(GameTestHelper helper)throws Exception{\n        whenResidenceReady(helper,(fixture,observer)->{\n            fixture.state.density(1);var person=fixture.state.civilians().iterator().next();",
+      "selection_identity": {
+        "size_bytes": 372,
+        "sha256": "3b22a3718ec5c95e55e07b6543f27ab485bffae361db2cf7516798b7b920bd94",
+        "git_blob": "698934499d04a08c99e79845e0b2ad353085ceca"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "Residence",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "source": {
+        "size_bytes": 122134,
+        "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+        "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+      },
+      "source_role": "executed_current_project_source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 618,
+      "end_line": 654,
+      "start_utf16": 64298,
+      "start_utf8_byte": 64298,
+      "purpose": "Original residence key/force/readiness/cleanup body",
+      "text": "    static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{\n        var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);\n        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};\n        Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();\n            for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};\n        try{\n            fixture.buildResidence();fixture.state.density(0);\n            // Entity IO is asynchronous, so keep this disposable cohort out of ordinary commute\n            // selection while it prepares. Otherwise a real failed booking advances its retry\n            // throttle before the test issues the explicit trip below.\n            var routine=CityLifeState.Civilian.class.getDeclaredField(\"routine\");routine.setAccessible(true);\n            for(var person:fixture.state.civilians())routine.set(person,CityLifeState.Routine.SHELTERED);\n            var bounds=fixture.apartment.footprint();\n            for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)\n                for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){\n                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}\n                }\n            observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);\n            helper.onEachTick(()->{\n                if(done[0])return;\n                try{\n                    boolean ready=forced.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())\n                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));\n                    if(!ready){\n                        boolean withinOriginalBound=++ticks[0]<240;\n                        try{\n                            if(!withinOriginalBound)NativeEntityReadinessFailureObservation.failed(helper,\"residence\",forced.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),\n                                    81,ticks[0],240,List.of(observer.player));\n                        }finally{\n                            helper.assertTrue(withinOriginalBound,\"The explicit residence fixture must finish native entity IO and enter ticking status\");\n                        }\n                        return;\n                    }\n                    assertion.check(fixture,observer);cleanup.run();helper.succeed();\n                }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}\n            });\n        }catch(Exception|Error error){cleanup.run();throw error;}",
+      "selection_identity": {
+        "size_bytes": 2963,
+        "sha256": "8cfa4685845d97215d7ff8f6780d7c5944af4101b402cb16ab206bcbd1e07cf6",
+        "git_blob": "338f15d308f12501d1f1038f6a4d3cf40da27da4"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "Build",
+      "path": "addon/build.gradle",
+      "source": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "source_role": "executed_current_project_source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 237,
+      "end_line": 246,
+      "start_utf16": 13131,
+      "start_utf8_byte": 13131,
+      "purpose": "Exact GameTest JVM systemProperty forwarding site",
+      "text": "        gameTestServer {\n            type = 'gameTestServer'\n            sourceSet = sourceSets.gameTest\n            loadedMods = [mods.huntersgates, mods.huntersgates_test]\n            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'\n            systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')\n            systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')\n            systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)\n            gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile\n        }",
+      "selection_identity": {
+        "size_bytes": 689,
+        "sha256": "db0ab5cd02552d32b4131ff1cff0b8d631e9d9bbc8b9e806aba8f57f3b9e35ec",
+        "git_blob": "745a026a80247ba1c2ca438295968bcae6172b7e"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "ExistingReadiness",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "source": {
+        "size_bytes": 16009,
+        "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+        "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+      },
+      "source_role": "executed_current_project_source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 94,
+      "end_line": 123,
+      "start_utf16": 5536,
+      "start_utf8_byte": 5536,
+      "purpose": "Exact existing visible/updating holder reads; new bridge must use these original references",
+      "text": "            DistanceManager distance = level.getChunkSource().chunkMap.getDistanceManager();\n            var chunks = new ArrayList<Map<String, Object>>();\n            for (long key : keys) {\n                int x = ChunkPos.getX(key), z = ChunkPos.getZ(key);\n                BlockPos position = new BlockPos(x * 16 + 8, y, z * 16 + 8);\n                var row = new LinkedHashMap<String, Object>();\n                row.put(\"x\", x); row.put(\"z\", z); row.put(\"tested_y\", y);\n                row.put(\"entities_loaded\", level.areEntitiesLoaded(key));\n                row.put(\"position_entity_ticking\", level.isPositionEntityTicking(position));\n                row.put(\"entity_manager_load_status\", read(() -> String.valueOf(((Long2ObjectMap<?>)field(PersistentEntitySectionManager.class, \"chunkLoadStatuses\").get(manager)).get(key))));\n                row.put(\"entity_manager_visibility\", read(() -> String.valueOf(((Long2ObjectMap<?>)field(PersistentEntitySectionManager.class, \"chunkVisibility\").get(manager)).get(key))));\n                row.put(\"entity_manager_position_can_tick\", ((PersistentEntitySectionManager<?>)manager).canPositionTick(position));\n                row.put(\"distance_manager_entity_ticking_range\", distance.inEntityTickingRange(key));\n                row.put(\"entity_unload_pending\", read(() -> ((LongSet)field(PersistentEntitySectionManager.class, \"chunksToUnload\").get(manager)).contains(key)));\n                row.put(\"entity_storage_empty_chunk_cache\", read(() -> emptyCached(manager, key)));\n                row.put(\"existing_tickets\", read(() -> tickets(distance, key)));\n                ChunkMap map = level.getChunkSource().chunkMap;\n                ChunkHolder visible = map.getVisibleChunkIfPresent(key);\n                row.put(\"visible_holder\", holder(visible));\n                row.put(\"updating_holder\", read(() -> {\n                    var method = ChunkMap.class.getDeclaredMethod(\"getUpdatingChunkIfPresent\", long.class);\n                    method.setAccessible(true);\n                    ChunkHolder updating = (ChunkHolder)method.invoke(map, key);\n                    return Map.of(\"same_as_visible\", updating == visible, \"state\", holder(updating));\n                }));\n                chunks.add(row);\n            }\n            report.put(\"watched_chunks\", chunks);\n            report.put(\"capture_nanos\", System.nanoTime() - started);\n            report.put(\"capture_timing_scope\", \"Failure-only reads, excluding serialization and output; no admission or wait-start timestamp was added\");",
+      "selection_identity": {
+        "size_bytes": 2534,
+        "sha256": "7fd556e289603069d089dbff3f259d2832b9c4ab00015d36cf046a5edba5e008",
+        "git_blob": "2943b84de6fbc2801e0503587edf4fbf3ba8936b"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "ExistingReadiness",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "source": {
+        "size_bytes": 16009,
+        "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+        "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+      },
+      "source_role": "executed_current_project_source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 150,
+      "end_line": 164,
+      "start_utf16": 9565,
+      "start_utf8_byte": 9565,
+      "purpose": "Original future getter called once; local passthrough can preserve the exact current future",
+      "text": "    private static Map<String, Object> holder(ChunkHolder holder) {\n        var row = new LinkedHashMap<String, Object>();\n        row.put(\"present\", holder != null);\n        if (holder == null) return row;\n        row.put(\"ticket_level\", holder.getTicketLevel());\n        row.put(\"queue_level\", holder.getQueueLevel());\n        row.put(\"generation_references\", holder.getGenerationRefCount());\n        row.put(\"ticket_target_full_status\", String.valueOf(holder.getFullStatus()));\n        row.put(\"latest_completed_generation_status\", read(() -> String.valueOf(holder.getLatestStatus())));\n        row.put(\"persisted_status\", read(() -> String.valueOf(holder.getPersistedStatus())));\n        row.put(\"full_future\", future(holder.getFullChunkFuture()));\n        row.put(\"ticking_future\", future(holder.getTickingChunkFuture()));\n        row.put(\"entity_ticking_future\", future(holder.getEntityTickingChunkFuture()));\n        return row;\n    }",
+      "selection_identity": {
+        "size_bytes": 941,
+        "sha256": "9c6d505cc95dfa89132818fae6f734b9a2e8208dd62271be067a654816b3e4ae",
+        "git_blob": "8b0bf7b51b3a8fd9c33b7e9dc443d875da69ef78"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    },
+    {
+      "source_key": "ExistingReadiness",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "source": {
+        "size_bytes": 16009,
+        "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+        "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+      },
+      "source_role": "executed_current_project_source",
+      "source_provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152",
+      "start_line": 229,
+      "end_line": 236,
+      "start_utf16": 14858,
+      "start_utf8_byte": 14858,
+      "purpose": "Existing state conversion remains unchanged; new observer does not duplicate its getNow",
+      "text": "    private static String future(CompletableFuture<? extends ChunkResult<?>> future) {\n        if (future == null) return \"absent\";\n        if (!future.isDone()) return \"pending\";\n        try {\n            ChunkResult<?> result = future.getNow(null);\n            return result == null ? \"completed_null\" : result.isSuccess() ? \"completed_success\" : \"completed_unavailable\";\n        } catch (RuntimeException failure) { return \"completed_exception:\" + failure.getClass().getSimpleName(); }\n    }",
+      "selection_identity": {
+        "size_bytes": 494,
+        "sha256": "b53085ab169583cc4647410397fe3533a85a54c0e0a63af6c9edf2cd0bbb123c",
+        "git_blob": "244397c5931442f77f7befae30f57fb2b0208d17"
+      },
+      "selection_identity_scope": "Computed exact slice, not separately uploaded native source."
+    }
+  ],
+  "source_identities": {
+    "ChunkMap": {
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "identity": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "role": "individual_historical_member",
+      "provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513"
+    },
+    "ChunkHolder": {
+      "path": "net/minecraft/server/level/ChunkHolder.java",
+      "identity": {
+        "size_bytes": 14918,
+        "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+        "git_blob": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe"
+      },
+      "role": "individual_historical_member",
+      "provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513"
+    },
+    "GenerationChunkHolder": {
+      "path": "net/minecraft/server/level/GenerationChunkHolder.java",
+      "identity": {
+        "size_bytes": 13192,
+        "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+        "git_blob": "fa22a330ac97eeeba5335a648c43008f6b50cbfd"
+      },
+      "role": "individual_historical_member",
+      "provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513"
+    },
+    "GameTestInfo": {
+      "path": "net/minecraft/gametest/framework/GameTestInfo.java",
+      "identity": {
+        "size_bytes": 12018,
+        "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57",
+        "git_blob": "53fd80e72a8f371c56a5a0aeaec2a33f4fa02a32"
+      },
+      "role": "individual_historical_member",
+      "provenance": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513"
+    },
+    "Util": {
+      "path": "net/minecraft/Util.java",
+      "identity": {
+        "size_bytes": 38789,
+        "sha256": "bf7105b1e651b7c93b1806b0b935bda060d668fb24f7c9813992c52f308a0471",
+        "git_blob": "e2b2462c2cee2b3bd71f891d200950daf667aea4"
+      },
+      "role": "contemporary_regenerated_member",
+      "provenance": "73639ab3ecc2c337bfc7eb56a8cd8be19422b40d"
+    },
+    "ExistingAsync": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "identity": {
+        "size_bytes": 42643,
+        "sha256": "3202d1ab2e1539ce1687fd07888cbe48867b904b0b4b440c7ada05bec909304d",
+        "git_blob": "419f10b24c478b08056392b79614a76c10df41c4"
+      },
+      "role": "existing_project_observer_pattern",
+      "provenance": "8ca363e3909e987d0d7e70c0f703fa570c597792 narrow test directory"
+    },
+    "Roadside": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "identity": {
+        "size_bytes": 22079,
+        "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+        "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+      },
+      "role": "executed_current_project_source",
+      "provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152"
+    },
+    "Residence": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "identity": {
+        "size_bytes": 122134,
+        "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+        "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+      },
+      "role": "executed_current_project_source",
+      "provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152"
+    },
+    "Build": {
+      "path": "addon/build.gradle",
+      "identity": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "role": "executed_current_project_source",
+      "provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152"
+    },
+    "ExistingReadiness": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "identity": {
+        "size_bytes": 16009,
+        "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+        "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+      },
+      "role": "executed_current_project_source",
+      "provenance": "48159f73e2a519b51b3c6b079df4f4dd35aa3152"
+    }
+  },
+  "proposed_hooks": [
+    {
+      "target": "ChunkMap.prepareEntityTickingChunk(Lnet/minecraft/server/level/ChunkHolder;)Ljava/util/concurrent/CompletableFuture;",
+      "form": "original-once WrapMethod",
+      "scope": "same held level/thread; exact watched holder final position; retain original holder argument and returned entity future"
+    },
+    {
+      "target": "ChunkMap.getChunkRangeFuture(Lnet/minecraft/server/level/ChunkHolder;ILjava/util/function/IntFunction;)Ljava/util/concurrent/CompletableFuture;",
+      "form": "original-once WrapMethod",
+      "scope": "only exact active parent map/holder and radius2; mask nested/unscoped calls; retain original range return"
+    },
+    {
+      "target": "ChunkMap.getUpdatingChunkIfPresent(J)Lnet/minecraft/server/level/ChunkHolder;",
+      "within": "getChunkRangeFuture",
+      "form": "original-once WrapOperation",
+      "expected_source_sites": 1,
+      "scope": "actual native lookup operand/result; no additional lookup; explicit first-null early return"
+    },
+    {
+      "target": "java/util/function/IntFunction.apply(I)Ljava/lang/Object;",
+      "within": "getChunkRangeFuture",
+      "form": "original-once WrapOperation",
+      "expected_source_sites": 2,
+      "scope": "capture actual distance and status result only for the already-scoped radius2 call; preserve mapper identity and invocation"
+    },
+    {
+      "target": "net/minecraft/Util.sequence(Ljava/util/List;)Ljava/util/concurrent/CompletableFuture;",
+      "within": "getChunkRangeFuture",
+      "form": "original-once WrapOperation",
+      "expected_source_sites": 1,
+      "scope": "capture actual supplied up-to25 future references and original sequence return; same list forwarded untouched"
+    },
+    {
+      "target": "ChunkHolder.entityTickingChunkFuture:Ljava/util/concurrent/CompletableFuture;",
+      "within": "updateFutures(Lnet/minecraft/server/level/ChunkMap;Ljava/util/concurrent/Executor;)V",
+      "form": "noncancellable AFTER PUTFIELD observation",
+      "expected_source_sites": 2,
+      "scope": "read exact just-assigned field; adopt candidate only if actual holder/map/future references match; demotion/replacement invalidates old chain"
+    },
+    {
+      "target": "ChunkHolder.scheduleFullChunkPromotion(Lnet/minecraft/server/level/ChunkMap;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/Executor;Lnet/minecraft/server/level/FullChunkStatus;)V",
+      "form": "original-once WrapMethod",
+      "scope": "only exact assigned holder/map/entity future and supplied ENTITY_TICKING; otherwise mask"
+    },
+    {
+      "target": "java/util/concurrent/CompletableFuture.thenRunAsync(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;",
+      "within": "scheduleFullChunkPromotion",
+      "form": "original-once WrapOperation",
+      "expected_source_sites": 1,
+      "scope": "retain actual confirmation receiver and original returned delivery stage; pass original Runnable and Executor unchanged"
+    },
+    {
+      "target": "GameTestInfo.finish()V",
+      "form": "noncancellable HEAD cleanup only",
+      "expected_source_declarations": 1,
+      "scope": "same held testInfo only; no future polling or outcome claim; clear refs if explicit terminal/cleanup bridge did not already do so"
+    },
+    {
+      "target": "NativeEntityReadinessFailureObservation.holder and its two existing callers",
+      "form": "additive reference passthrough only",
+      "scope": "Use actual original helper/key/visible holder/current returned entity future and already-computed future label. Preserve the original getter/state conversion once and all row/output bytes in the existing report. The new chain is eligible only on exact holder/future reference match for the original first-false predicate key; no current-holder requery."
+    }
+  ],
+  "bounds": {
+    "active_scopes": 2,
+    "authored_watched_keys_per_scope": 64,
+    "current_assigned_chain_per_key": 1,
+    "inflight_owned_frames": 2,
+    "actual_input_futures_per_chain": 25,
+    "extra_stage_futures_per_chain": 5,
+    "completed_history": 0,
+    "full_terminal_chain_count": 1,
+    "output_bytes": 32768,
+    "scope_string_characters": 160,
+    "unique_future_state_reads_in_one_terminal_chain_maximum": 30
+  },
+  "snapshot_rules": {
+    "new_future_callbacks": 0,
+    "replacement_callbacks": 0,
+    "new_tasks": 0,
+    "new_joins": 0,
+    "new_get_or_getNow": 0,
+    "new_chunk_or_holder_lookups": 0,
+    "one_terminal_state_read_per_unique_retained_future": true,
+    "state_api": [
+      "isDone",
+      "isCancelled",
+      "isCompletedExceptionally"
+    ],
+    "normal_completion_is_not_ChunkResult_success": true,
+    "non_atomic": true
+  },
+  "property": {
+    "jvm": "huntersgates.nativeEntityPromotionObservation",
+    "gradle": "nativeEntityPromotionObservation",
+    "default": "false",
+    "shared_build_baseline": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+    "proposed_line": "systemProperty 'huntersgates.nativeEntityPromotionObservation', providers.gradleProperty('nativeEntityPromotionObservation').getOrElse('false')",
+    "isolated_arg": "-PnativeEntityPromotionObservation=true",
+    "shared_toml_baseline": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+    "owner": "root composes both independent flags and TOML entries"
+  },
+  "source_limits": {
+    "historical_archive_recovered": false,
+    "Util_historical_member_identity_claimed": false,
+    "installed_native_class_equivalence": false,
+    "descriptor_counts_are_source_requirements_not_runtime_gate_success": true
+  },
+  "scope_limits": [
+    "Normal source path has25inputs; early missing updating holder is explicit and does not fabricate a25memberlist.",
+    "Only current assigned chains qualify. Pre-arm or missed/replaced chains are unavailable, not recovered from a later same-coordinate future.",
+    "No synthetic-lambda method name, JDK mixin, callback/executor substitution or added completion observer is required.",
+    "Actual first-false predicate key must be captured through original boolean passthrough, preserving the original && and allMatch order.",
+    "The one terminal snapshot can localize pending stages; it cannot prove a deadlock, permanent loss, service fairness or eventual completion.",
+    "This is a design only. Root source approval, full reversible source proof, independent peers, complete wrapper/tree and runtime ABI gate remain pending.",
+    "Current assignment alone is insufficient: original visible-holder/current-future passthrough must match before any retained chain is presented as the current failed-key chain."
+  ]
+}

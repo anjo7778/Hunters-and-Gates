@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "current_source_final_custody_summary_reconciliation",
+  "at": "2026-12-05 10:54:00 UTC",
+  "source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "prior_descriptive_field": "Known18success2failure, Journeycontinues. Coreabsence21 andNativeModernfullnative6failed. BothfailurelogsandCitysuccesslogunavailable/spent.20of21owneroriginalrequestsconsumed17saved3retrievalfailed; onlyJourneyunconsumed. Noqualification/merge.",
+  "corrected_descriptive_field": "Final current157af qualification: 21 completed, 18 success and 3 failure (Core, native Modern, rendered Journey), all attempt1. All21 canonical original-log budgets are permanently consumed:18 complete originals saved,3 retrieval failures,0 unconsumed. The failed source is not qualified or merged; further diagnostics do not replace a fresh corrected-source qualification.",
+  "reason": "An older descriptive status field still said Journey running although separate final metadata/counts and current owner ledgers had already been updated. Reconcile description to those immutable final receipts; no original budgets or outcomes are changed.",
+  "terminal_metadata": {
+    "size_bytes": 128328,
+    "sha256": "c81757be45dd14e3a4362febf3d026fdf00b8311e652f842f7d1252d32df4af6",
+    "git_blob": "d1d6fce0fbb7f8880a0b574182897420e2bcc6a9"
+  },
+  "owner_ledgers": {
+    "native": "2bb6000d3875b9ab397eb4294f3b643aef3d9fec",
+    "client": "8a74841127db0ef432c965ec145261e3cabdf0a3",
+    "ci": "9c58a32923d0362567da2a530acc3a19f5ba0de3"
+  },
+  "counts": {
+    "consumed": 21,
+    "complete_originals_saved": 18,
+    "retrieval_failures": 3,
+    "unconsumed": 0,
+    "original_requests_may_repeat": false
+  },
+  "native_acceptance": false
+}

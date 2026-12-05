@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "checkpoint12_component_path_policy",
+  "original_attempt": "Dropping each docs/evidence group would collide on proof.json in Journey's multiple independently named proof groups. Preflight stopped before a map, tree, commit or ref action.",
+  "corrected_policy": "Retain the complete original path below docs/evidence/ (including every group) inside components/<component>/; non-evidence source paths remain complete.",
+  "all_original_entries_preserved": true,
+  "all_paths_unique": true,
+  "source_bytes_unchanged": true,
+  "original_requests": 0,
+  "native_execution": false,
+  "ref_actions": 0
+}

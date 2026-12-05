@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "current_combined157af_modern_originals_concrete_peer_map",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "candidate_commit": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+  "candidate_tree": "539a6baac5b2741e1cd797aff92e45b96bd4bb5d",
+  "sole_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "disposition": "clear_for_exact_root_composition_and_ready_only_fill",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/combined157af-modern-originals/concrete-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d52be471d2cab3392fb7630a1996af3676cc812e",
+      "size_bytes": 7579,
+      "sha256": "38ae85ceab792da454c41f2cb0f248f0d485fa75f59aa3bacad701dd1c00f546"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/combined157af-modern-originals/concrete-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "db28c73cdd7a6f7b26400a73477f6bf16685a5fa",
+      "size_bytes": 8805,
+      "sha256": "56651c864ca119530cde6aaf4668d83b5157b10771a2504b573bfb5ded48b767"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/combined157af-modern-originals/concrete-peer/input-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "4f68498b69381f745510ee0a53de6d49a198195d",
+      "size_bytes": 8175,
+      "sha256": "ebdd85cd8b9ca3cd6d6ff76f26415b88e5586b6c108aa43f8e71db9a7d8d3fb7"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/combined157af-modern-originals/concrete-peer/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c78c6a6976d9cb51b33259729203fd09896c77e5",
+      "size_bytes": 4533,
+      "sha256": "8f00a920f5484405846dcf49ddeac34582da7b6326a08132c5eb444ceb039037"
+    }
+  ],
+  "original_requests": 0,
+  "ref_actions": 0,
+  "native_execution": false,
+  "large_tree_copies_cleared": true
+}

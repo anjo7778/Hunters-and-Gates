@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "core157af_independent_decoder_peer_reproducible_input_manifest",
+  "checker": {
+    "size_bytes": 18951,
+    "sha256": "b58884088a2dc59ff0fe7fcd74e9925c4e1c53f1f3dbaee3d69a2cd0a30bccbc",
+    "git_blob": "781ceb8e01ad4bffd600e723f563e94a505a8506"
+  },
+  "hash_implementation": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "before": {
+    "producer": {
+      "size_bytes": 23545,
+      "sha256": "175f2885012c6e478c0d9f96646aa2e803c50dffeae9b745a74d17e8e80ef288",
+      "git_blob": "5d0b4adb18febf61031e665c933e535b796e9692"
+    },
+    "workflow": {
+      "size_bytes": 31248,
+      "sha256": "7600b2e0d5782bfca09385d56f2d7ebee93562de30322b9ba00dce69a90ba9a4",
+      "git_blob": "5110c1bcb868cb27a0ac7a01cab78ea41e6abd74"
+    },
+    "spec": {
+      "size_bytes": 1719,
+      "sha256": "c630d93cd75a452b4eb5819a2eb579d4c5b79ad7cdcb1c595d3ef42dcde68bd4",
+      "git_blob": "04830e6f4f935c6ffd1975f95db5da8e5f5e133a"
+    },
+    "decoder": {
+      "size_bytes": 19497,
+      "sha256": "60ead681d4741b84a057ecb27ab7f69225bb8dbef13aeb90abac416b6d3417db",
+      "git_blob": "b0095d200902a70c5073fee79535d9f596326a54"
+    }
+  },
+  "after": {
+    "producer": {
+      "size_bytes": 25623,
+      "sha256": "ed051bf641cac445a5b5d747742f78f9096274745502392df237bc297bb0ef45",
+      "git_blob": "1a221de2084376e773840fe7d50c9b54114ea23e"
+    },
+    "workflow": {
+      "size_bytes": 33463,
+      "sha256": "246028e0ed57510ed23ac4cc6672299c86a1b404d5f7f4c85c0869213f040aae",
+      "git_blob": "c0b53420bb0829a51ba7d4c5e66f13324fd5f305"
+    },
+    "spec": {
+      "size_bytes": 1791,
+      "sha256": "970a437aaeb7dc7ecc7f9711727b09e85f440a3a277d5624fd8a9902bffc39c0",
+      "git_blob": "ecc9a2e51e8076f6e83304bc716af751c1f4c9b3"
+    },
+    "decoder": {
+      "size_bytes": 21012,
+      "sha256": "bc7e6321b903e244a79d4913e134520ea32dcd023eccac0a41538317d7f2aafb",
+      "git_blob": "7309ce3c819fe977de66ed85145d03db801ce701"
+    }
+  },
+  "other": {
+    "derivation": {
+      "size_bytes": 101236,
+      "sha256": "a923c2c13df0b4443dcb26ad7ec2379cfa01b12effa3dabfe3a3d58315f13564",
+      "git_blob": "8d18594d74b7a25ae7624286e2eed27c49845be4"
+    },
+    "patch": {
+      "size_bytes": 58034,
+      "sha256": "5ff4bccda91ea77b64d35a7c507be878d3d69cf04c1943feb51ccbe47a650c94",
+      "git_blob": "d4ff4fac67618fc65b574231f60a19d065aebfe7"
+    },
+    "registry": {
+      "size_bytes": 25045,
+      "sha256": "0e77936e2959c1678cc58dda228eaa77125e211c795d98571a9b739bde5b6b35",
+      "git_blob": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7"
+    },
+    "binding": {
+      "size_bytes": 130453,
+      "sha256": "f301fd793512b6dd31aa99d8b7ba5c79ef1d52f9575190667ec9ddbda1be0927",
+      "git_blob": "77158b1674e1a0a82a0f285717992994f5e3434c"
+    },
+    "workflowDirectory": {
+      "size_bytes": 22014,
+      "sha256": "566166717278de51de2e85f70b007827dbf86395863816576e4cd5a6fd235267",
+      "git_blob": "62cf148c1b30ee62c84bb885f97e0001f8677637"
+    },
+    "addonDirectory": {
+      "size_bytes": 11222,
+      "sha256": "c620318757ebd69f3f14d47612f3ac82d14ca0d1efbeb280985aff4009509846",
+      "git_blob": "e5367bce42a9c1b26e37906d8d087b71b6716f0e"
+    },
+    "toolsDirectory": {
+      "size_bytes": 103083,
+      "sha256": "2b5a5874a126507efe4a30d83e99e4fedb17a5f88742d3c3ee5b5e5c92f6701b",
+      "git_blob": "77ff8b8c95601187ebea6bcfc9c263826419941e"
+    },
+    "terminal": {
+      "size_bytes": 27143,
+      "sha256": "07683f8eb1c6d4b68533c6802a9f8a3d2c20439de8ee37a3fcdb02c5cb10396c",
+      "git_blob": "be3aee81a44fb54290819405bc46929cd66b93dc"
+    },
+    "artifactListing": {
+      "size_bytes": 11833,
+      "sha256": "d3890a2477436335c4da97bdda8f8a9a843fa1b2d316456598781c498d022571",
+      "git_blob": "7332df78d3f10af8ea79795e32c79531918ceacd"
+    },
+    "originalLogFailure": {
+      "size_bytes": 1794,
+      "sha256": "a4197c90ac73f6a3979c332ce9a69d5dee981a48132cbef1ff42d819ed5d174b",
+      "git_blob": "2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379"
+    }
+  },
+  "sources": {
+    ".github/workflows/powers.yml": {
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    "addon/build.gradle": {
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    "tools/fetch_addon_dependencies.py": {
+      "size_bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+    },
+    "tools/collect_addon_results.py": {
+      "size_bytes": 10550,
+      "sha256": "ca24316a95807048c72524dc6c8b667d96d0f858a1e6bd32a87e9aba2d049925",
+      "git_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6"
+    },
+    "tools/compatibility.py": {
+      "size_bytes": 7475,
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+    },
+    "tools/family_evidence.py": {
+      "size_bytes": 4892,
+      "sha256": "e5fc3f20ac4336be4c6615ebf976b52819a262244b4b83b0e89f4b0c4320b266",
+      "git_blob": "66226773f280865247c120dda8bdcb38a4597a50"
+    },
+    "tools/verify_god_acquisition.py": {
+      "size_bytes": 15558,
+      "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f",
+      "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b"
+    },
+    "tools/verify_npc_aegis_acquisition.py": {
+      "size_bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+      "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+    }
+  },
+  "replay": "Fetch every listed immutable text blob and supply the named properties to core157DecoderIndependentPeer(input,H). This invokes only the static checker, never the reader factory or a log parser.",
+  "original_requests": 0,
+  "ref_writes": 0
+}

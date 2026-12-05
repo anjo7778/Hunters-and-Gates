@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "independent_combined157af_core_reader_decoder_pairing_review",
+  "result": "CLEAR",
+  "reviewer": "/root/merge_client_acceptance",
+  "reviewed_at": "2026-12-05 09:32:21 UTC",
+  "exact_candidate": {
+    "producer": {
+      "size_bytes": 25623,
+      "sha256": "ed051bf641cac445a5b5d747742f78f9096274745502392df237bc297bb0ef45",
+      "git_blob": "1a221de2084376e773840fe7d50c9b54114ea23e"
+    },
+    "workflow": {
+      "size_bytes": 33463,
+      "sha256": "246028e0ed57510ed23ac4cc6672299c86a1b404d5f7f4c85c0869213f040aae",
+      "git_blob": "c0b53420bb0829a51ba7d4c5e66f13324fd5f305"
+    },
+    "spec": {
+      "size_bytes": 1791,
+      "sha256": "970a437aaeb7dc7ecc7f9711727b09e85f440a3a277d5624fd8a9902bffc39c0",
+      "git_blob": "ecc9a2e51e8076f6e83304bc716af751c1f4c9b3"
+    },
+    "decoder": {
+      "size_bytes": 21012,
+      "sha256": "bc7e6321b903e244a79d4913e134520ea32dcd023eccac0a41538317d7f2aafb",
+      "git_blob": "7309ce3c819fe977de66ed85145d03db801ce701"
+    }
+  },
+  "proof": {
+    "size_bytes": 88111,
+    "sha256": "53931504f1a24cb20665a6e869fee60817a9a8beac28af6645652b3dca88db04",
+    "git_blob": "9c1f8615f9af2c7ac01fc8307c6fcfab2f164853"
+  },
+  "checker": {
+    "size_bytes": 18951,
+    "sha256": "b58884088a2dc59ff0fe7fcd74e9925c4e1c53f1f3dbaee3d69a2cd0a30bccbc",
+    "git_blob": "781ceb8e01ad4bffd600e723f563e94a505a8506"
+  },
+  "reproducible_inputs": {
+    "size_bytes": 5978,
+    "sha256": "fb49cc74401198d3f611befb1060cfb66e256e87e62f6366c6d3475abfdd2f8b",
+    "git_blob": "792577df8c2eaae1250ea3f262100dc585f9bb81"
+  },
+  "scope": "Complementary independent full decoder/source pairing and preservation review. Native peer owns the producer/archive acquisition audit. This receipt grants no launch, original endpoint, runtime acceptance, ref or release authority.",
+  "findings": [
+    "The complete four artifacts reconstruct in both directions from the exact reviewed 5d0b/5110/04830/b009 baselines: 32 sequential indexed spans and 26 unified hunks; 1,705 independent static checks passed.",
+    "The ten decoder changes are fixed metadata, eight canonical source tuples, fifteen selected original tuples, and paired provenance/error/receipt/result labels. Reversing only those exact substitutions restores every decoder byte. Eleven full JS functions are byte-identical; the other four preserve their processing with only paired label substitutions.",
+    "The entire 3,781-byte parseHostedLog control and framing span through strict receipt parsing/validateReceipt is byte-identical. Timestamp/BOM treatment, strict JSON/base64/UTF-8, byte/SHA256/Git checks, end markers, export order, absence/omission accounting and original-byte gzip authentication are unchanged. No reader factory or parser was invoked.",
+    "All eight complete canonical source bodies were independently fetched from saved Git and rehashed (149,719 UTF-8 bytes). Fresh immutable-merge workflow/addon directory responses and the already-preserved exact merge tools directory bind the same paths and full identities. The producer map, decoder map and complete embedded Python agree; standalone and workflow compact specifications agree.",
+    "The fifteen paths match the core collector/acquisition output layout. result.json carries its original commit field; the two source-manifest.json files are under their acquisition directories. No root source.json is invented. The production workflow itself writes the bounded NPC diagnostics.json and latest.scrubbed.log selection.",
+    "Freshly rehashed saved terminal/artifact/failure receipts agree with PR head157af, ordered test merge [base86bfb,head157af], treeca479, shared powers run47501304718, terminal failed core job145615714735, and original artifact15925202216/3,024,222 bytes/SHA256 c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d.",
+    "The shared workflow-run snapshot was in progress while the selected core job was completed/failure. run_terminal_required=false is deliberate; no whole-run failure is invented. Saved steps identify absence step21 failure and collector22/upload25 success. This source review does not identify a failed testcase or runtime cause.",
+    "The original core job-log request is permanently spent after Transport closed. Its fixed spec has null original-log byte/hash identities and binds the unavailable receipt2b6cd4cb. The retained114-byte error is not a native job log and this reader has no retry/alternate-log path.",
+    "Bounds are unchanged:16MiB hosted log/150000 lines,1MiB receipt,4MiB aggregate portable payload,128MiB ZIP/32MiB member/512MiB expansion/1024 members,15-minute helper and90-day retained original ZIP. Original selected limits are8MiB except the1MiB NPC diagnostic and2MiB scrubbed log. The gzip wrapper retains its32MiB outer ceiling while each narrower selected original limit remains enforced.",
+    "Content-kind labels identify roles; XML/JSON/text is not normalized or semantically replayed by transport. The main collector already scrubs copied XML/logs and skips source files over16MiB; the separate NPC log is already bounded and filtered. Lossless gzip preserves those original collected bytes and cannot restore earlier scrubbed or omitted content."
+  ],
+  "limitations": [
+    "The ready=false source remains a preparation template. Root must bind the concrete helper tree and filled spec, separately allocate the original artifact, and preserve the actual helper terminal metadata/full original log before a later authorized decode.",
+    "The decoder independently authenticates transported original bytes and the hosted receipt. It does not independently download the ZIP or repeat its CRC/member verification; those remain hosted receipt claims.",
+    "Missing members, individually oversized originals, compressed outputs above the portable bound, and aggregate omissions remain explicit. The complete retained ZIP/member manifest covers unselected outputs; fifteen selections do not claim every possible collector output.",
+    "Existing consumer behavior accepts only the fixed framing, exact source/receipt metadata and selected identities. No actual artifact, helper log, native report, testcase counts, custody outcome, gameplay acceptance, or qualification result has been decoded or inferred by this peer.",
+    "The previously reviewed all-lane final21 reader remains a distinct preparation artifact. Any core ZIP budget allocated to this standalone reader must not be duplicated through that earlier preparation."
+  ],
+  "changes_requested": [],
+  "actions": {
+    "saved_git_source_reads": true,
+    "immutable_evidence_blobs_written": true,
+    "decoder_factory_executed": false,
+    "actual_or_synthetic_log_parsed": false,
+    "original_requests": 0,
+    "artifact_requests": 0,
+    "native_execution": false,
+    "ref_writes": 0
+  }
+}

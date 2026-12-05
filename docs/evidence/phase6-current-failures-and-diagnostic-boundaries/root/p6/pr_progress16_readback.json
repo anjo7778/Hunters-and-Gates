@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "at": "2026-12-05 09:45:46 UTC",
+  "pr": 206,
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "updated_at": "2026-12-05T09:45:45Z",
+  "body_identity": {
+    "size_bytes": 24665,
+    "sha256": "793294969741890caff8f1bc74d547661bb3cb6c2339bf1fdcc2eaabc2dad314",
+    "git_blob": "1942b39c6e7782d315d14a3e3ede7b4e82cae115"
+  },
+  "body_exact": true,
+  "title_unchanged": true,
+  "protected_suffix_exact": true,
+  "protected_tail_exact": true,
+  "intent": "803ff4526339e2ae5a89297cc90a1f5605037830"
+}

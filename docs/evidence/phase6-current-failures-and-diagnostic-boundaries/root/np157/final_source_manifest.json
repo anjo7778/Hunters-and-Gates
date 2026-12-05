@@ -1,0 +1,141 @@
+{
+  "kind": "native_entity_promotion_source_manifest_v1",
+  "ready": false,
+  "expected_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "design": "e038d93be37c081737fac1f90b27f67c1f29de78",
+  "approval": "f45287db016f7c5b212430accdf86db2a1abe85f",
+  "source_map": "48a5d243bc314cf5167915d8162f3d1939524f15",
+  "changes": "Three fixture/failure-observer source replacements, six new observation/helper/config files, and two standalone shared-file appends for root composition.",
+  "source_paths": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "sha": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292",
+      "base_sha": null,
+      "composition": "disjoint_source"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "sha": "2a6c4aa6e78ddc24f37491aafa9efee9732adcb3",
+      "base_sha": null,
+      "composition": "disjoint_source"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "sha": "c3d726341199622f83c718324a8e929ee473a8e4",
+      "base_sha": null,
+      "composition": "disjoint_source"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "sha": "716b9b99561d6b4d019669072f37db75797f9833",
+      "base_sha": null,
+      "composition": "disjoint_source"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "sha": "d449125dd4f20fc7f7b37874c5ff315baa6f4d99",
+      "base_sha": null,
+      "composition": "disjoint_source"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "sha": "1c380b4a5583ee511489e636d101c4e1d14c6bdb",
+      "base_sha": null,
+      "composition": "disjoint_source"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "sha": "b50f040b57b192378a0ccea568cc4aa75fe09a7d",
+      "base_sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+      "composition": "disjoint_source"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "sha": "b2b645c622770d208a8ca27c3478cd37f5789078",
+      "base_sha": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+      "composition": "disjoint_source"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "sha": "0851ffd7b57baad114b7b1b2d737fa742922a559",
+      "base_sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+      "composition": "disjoint_source"
+    },
+    {
+      "path": "addon/build.gradle",
+      "sha": "d3af6bb4713535b29e2c42409c939e9508f56a46",
+      "base_sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "composition": "standalone_append_root_composes_with_Arsenal"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "sha": "08730553d868f3720cd263eb5cae62098d844ee2",
+      "base_sha": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+      "composition": "standalone_append_root_composes_with_Arsenal"
+    }
+  ],
+  "limits": {
+    "scopes": 2,
+    "authored_keys_per_scope": 64,
+    "owned_frames": 2,
+    "unassigned_candidate_slots": 2,
+    "current_assigned_chains_per_key": 1,
+    "sequence_inputs": 25,
+    "unique_terminal_future_states": 30,
+    "completed_history": 0,
+    "full_terminal_chains": 1,
+    "bytes": 32768,
+    "text_chars": 160
+  },
+  "preserved": {
+    "roadside_readiness_observations": 180,
+    "residence_readiness_observations": 240,
+    "existing_failure_bytes": 131072,
+    "no_new_native_load_lookup_callback_task_join_get_getNow": true,
+    "original_predicate_calls_order_and_short_circuit": true,
+    "actors_footprint_clocks_deadlines_cleanup": true,
+    "canonical_opt_in_default": false
+  },
+  "scope_limits": [
+    "Native descriptors and source site counts are source-derived; installed application remains unproved.",
+    "Only exact first-false-key and current visible holder/future reference matches permit terminal future-state reads.",
+    "Terminal state reads are later and non-atomic; normal CompletableFuture completion is not a successful ChunkResult assertion.",
+    "Pre-arm, unassigned, replaced, ambiguous, capped, abrupt and capture-error coverage remains explicit.",
+    "One current chain per authored key plus two bounded unassigned candidate slots; no completed chain history.",
+    "Original failure-observer getter/getNow/native lookup count is unchanged; only its already-returned references and label are passed through.",
+    "All native observer entry/exit and fixture bridges guard Throwable; original operands, results and exceptions are forwarded unchanged.",
+    "The complete declared-cap ASCII projection is 29235 bytes. Maximum-length error or escaping projections exceed 32768 and correctly remain subject to explicit runtime byte refusal."
+  ],
+  "shared_append_snippets": {
+    "build": {
+      "base": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "anchor": "            systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')",
+      "append": "\n            systemProperty 'huntersgates.nativeEntityPromotionObservation', providers.gradleProperty('nativeEntityPromotionObservation').getOrElse('false')",
+      "property": "nativeEntityPromotionObservation",
+      "jvm_property": "huntersgates.nativeEntityPromotionObservation",
+      "default": "false"
+    },
+    "toml": {
+      "base": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+      "append": "\n[[mixins]]\nconfig=\"huntersgates.game_test.entity_promotion_observation.mixins.json\"\n"
+    },
+    "composition": "standalone append alternatives; root composes with the independently reviewed Arsenal appends"
+  },
+  "pending": [
+    "independent peers",
+    "root shared-file/wrapper composition",
+    "concrete candidate and hosted runtime"
+  ],
+  "source_binding": "e86f2c8210810b244c7efe06840ea72b4c49a150",
+  "full_derivation": "5f0cda431e37c3d508e5c8967cfcf962d3edaff9",
+  "full_patch": "2b36e0872f7c4bd4d25c7ec50fed1230bd988907",
+  "author_checker": "6a8d533bb856376e802205ec318e7b3c337b3cb7",
+  "author_proof": "12d809af59b6beca394c4257615dd1a54f19cdf9",
+  "checker_inputs": "491ac36c16a4d4cc365f01f4f62dfc13a7db573b",
+  "serialization_assessment": "a1a9e763e7344fb7e9b3a86ed135036668722b5f",
+  "static_checks": 461
+}

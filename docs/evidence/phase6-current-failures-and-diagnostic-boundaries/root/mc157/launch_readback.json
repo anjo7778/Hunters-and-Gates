@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "at": "2026-12-05 10:37:57 UTC",
+  "branch": "diagnostic/phase6-combined157af-modern-failure-records-20261205",
+  "observed": {
+    "ref": "refs/heads/diagnostic/phase6-combined157af-modern-failure-records-20261205",
+    "node_id": "REF_kwDOWB8r6NoASnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtY29tYmluZWQxNTdhZi1tb2Rlcm4tZmFpbHVyZS1yZWNvcmRzLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-combined157af-modern-failure-records-20261205",
+    "object": {
+      "sha": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4"
+    }
+  },
+  "expected_commit": "252e76b7c04b2842fcf3bb3fc4406b6e1d64a7f4",
+  "expected_tree": "345cd54dc1b6d2b6da151543451f6affc5b37e26",
+  "sole_parent": "8ca363e3909e987d0d7e70c0f703fa570c597792",
+  "exact": true,
+  "creation": "db09e34060ebabb999415fad77a1a8ca04155da5",
+  "copy_consumed_receipt": "e258ab21e0dd0d74db81db86c2d97779b1547455",
+  "original_native_requests": 0,
+  "native_acceptance": false
+}

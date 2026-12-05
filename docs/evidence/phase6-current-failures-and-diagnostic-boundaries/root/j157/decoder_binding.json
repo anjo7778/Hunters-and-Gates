@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "root_current_journey_fixed_decoder_invocation_binding",
+  "decoder": {
+    "size_bytes": 32051,
+    "sha256": "e7acffd87185d09b56f06c0d661c8ce2a3b563e407927e097f23ef9fbe44c592",
+    "git_blob": "36558f1cf77011477a52625456774b91f703127b"
+  },
+  "decoder_peer": {
+    "size_bytes": 9361,
+    "sha256": "5537418d49fbdb66615ce16197e84fda6c80e08ccef3636127fbb128eae5c5db",
+    "git_blob": "baf7d10871c83caf873feaec13b96747468095c9"
+  },
+  "strict_decoder": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "gzip_decoder": {
+    "size_bytes": 4394,
+    "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+    "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+  },
+  "pako": {
+    "size_bytes": 111926,
+    "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+    "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "original_log_custody": {
+    "size_bytes": 1111,
+    "sha256": "7d8fd0fb8db9f4fac1736322757f70e96e07399970fab6f91fbcfbc74c6bf6cd",
+    "git_blob": "e0ff809ea6ddb1a525e3d228b1c1c70731caee18"
+  },
+  "terminal": {
+    "size_bytes": 18839,
+    "sha256": "f35630e9c031cdadb730acb0d90debc8fc7a860dd53e34345fddc7fd4395f33a",
+    "git_blob": "56d81a5e5e80a330eeec10d478affca652ee5246"
+  },
+  "expected": {
+    "originalSpec": {
+      "schema": 1,
+      "ready": true,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+      "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "pull_request": 206,
+      "source_parents": [
+        "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      ],
+      "source_checkout_role": "pull_request_test_merge",
+      "source_event": "pull_request",
+      "source_branch": "integration/phase6-native-closeout-20261204",
+      "source_workflow": ".github/workflows/powers.yml",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "run_terminal_required": true,
+      "run_conclusion": "failure",
+      "job_id": 145615714970,
+      "job_name": "modern-smoke / rendered-journeys",
+      "job_conclusion": "failure",
+      "artifact_id": 15927887128,
+      "artifact_name": "huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "artifact_bytes": 13365829,
+      "artifact_sha256": "2bf374b41e61cce1356efd6d58558699ccf52864c9bdbc1b24bcbd294d004d3a",
+      "expected_seed": 24,
+      "expected_country_size": 1024,
+      "helper_branch": "diagnostic/phase6-combined157af-journey-originals-20261205",
+      "helper_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "original_full_job_log": {
+        "git_blob": "3d247c54022142eb176142462fa9a66d558c1e1a",
+        "bytes": 5163158,
+        "sha256": "c4c0640cf7272ff002f3a1027ba1f6991e02376106b197322a4fc47e9e82db8f",
+        "scope": "Already retrieved exactly once and preserved before analysis through 40 complete lossless chunk readbacks and exact whole reconstruction, including BOM. Direct whole saved-blob readback did not complete exactly. This inspector never requests that log or an alternate original endpoint.",
+        "retrieval_receipt_blob": "d07abc549f2fbf3799f28e4c1be915b677018279",
+        "lossless_chunk_manifest": "645e8cbe2575a6eeb0d0484dda7dd764d850736a",
+        "whole_reconstruction_proof": "9cf4f97dca1700ad2d6e0eae3ed79b209633495c"
+      },
+      "terminal_metadata_blob": "6d1173ab0caba7249193e48f30b440906505855c",
+      "artifact_metadata_blob": "e46e132496b83b7ffdd59e8367330caf013b9fec"
+    },
+    "inspectionCommit": "e0fc0856029c9d52ed297ef1cfaca9f423f85ce4",
+    "inspectionRun": 47512412780,
+    "inspectionJob": 145650457960,
+    "readerLog": {
+      "bytes": 308938,
+      "sha256": "2825e4d778b83b46f0d9e9b4db7b2322eb4328b31e698d2d7586e883adb38b52",
+      "git_blob": "4752674c3ae88abe06765ab5f94447275069b92d"
+    }
+  },
+  "native_acceptance": false
+}

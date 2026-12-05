@@ -1,0 +1,1141 @@
+﻿2026-12-05T09:00:33.2940840Z Current runner version: '2.338.2'
+2026-12-05T09:00:33.2959010Z ##[group]Runner Image Provisioner
+2026-12-05T09:00:33.2959587Z Hosted Compute Agent
+2026-12-05T09:00:33.2959935Z Version: 20261111.635
+2026-12-05T09:00:33.2960415Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T09:00:33.2960854Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T09:00:33.2961288Z Worker ID: {788795ee-9b9f-493b-9a75-5e5266c1a71f}
+2026-12-05T09:00:33.2961721Z Region: centralus
+2026-12-05T09:00:33.2962064Z Cloud: Azure
+2026-12-05T09:00:33.2962463Z ##[endgroup]
+2026-12-05T09:00:33.2963219Z ##[group]Operating System
+2026-12-05T09:00:33.2963646Z Ubuntu
+2026-12-05T09:00:33.2963982Z 26.04.1
+2026-12-05T09:00:33.2964300Z LTS
+2026-12-05T09:00:33.2964693Z ##[endgroup]
+2026-12-05T09:00:33.2965029Z ##[group]Runner Image
+2026-12-05T09:00:33.2965382Z Image: ubuntu-26.04
+2026-12-05T09:00:33.2965776Z Version: 20261129.15.1
+2026-12-05T09:00:33.2966730Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T09:00:33.2967723Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T09:00:33.2968284Z ##[endgroup]
+2026-12-05T09:00:33.2969013Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T09:00:33.2970412Z Contents: read
+2026-12-05T09:00:33.2970829Z Metadata: read
+2026-12-05T09:00:33.2971176Z ##[endgroup]
+2026-12-05T09:00:33.2972580Z Secret source: Actions
+2026-12-05T09:00:33.2973118Z Cache mode: write
+2026-12-05T09:00:33.2973791Z Prepare workflow directory
+2026-12-05T09:00:33.3235728Z Prepare all required actions
+2026-12-05T09:00:33.3289592Z Getting action download info
+2026-12-05T09:00:33.5884505Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-05T09:00:33.6512498Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-05T09:00:33.7150687Z Download action repository 'actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+2026-12-05T09:00:34.2250088Z Download action repository 'actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-05T09:00:34.5382154Z Uses: anjo7778/Hunters-and-Gates/.github/workflows/modern-world.yml@refs/pull/206/merge (e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f)
+2026-12-05T09:00:34.5386083Z Complete job name: modern-smoke / rendered-journeys
+2026-12-05T09:00:34.6114878Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-05T09:00:34.6115930Z with:
+2026-12-05T09:00:34.6116473Z   persist-credentials: false
+2026-12-05T09:00:34.6117378Z   repository: anjo7778/Hunters-and-Gates
+2026-12-05T09:00:34.6123572Z   token: ***
+2026-12-05T09:00:34.6124100Z   ssh-strict: true
+2026-12-05T09:00:34.6124640Z   ssh-user: git
+2026-12-05T09:00:34.6125166Z   clean: true
+2026-12-05T09:00:34.6125731Z   sparse-checkout-cone-mode: true
+2026-12-05T09:00:34.6126411Z   fetch-depth: 1
+2026-12-05T09:00:34.6127091Z   fetch-tags: false
+2026-12-05T09:00:34.6127666Z   show-progress: true
+2026-12-05T09:00:34.6128253Z   lfs: false
+2026-12-05T09:00:34.6128780Z   submodules: false
+2026-12-05T09:00:34.6129357Z   set-safe-directory: true
+2026-12-05T09:00:34.6130016Z   allow-unsafe-pr-checkout: false
+2026-12-05T09:00:34.6130804Z env:
+2026-12-05T09:00:34.6131322Z   LIBGL_ALWAYS_SOFTWARE: true
+2026-12-05T09:00:34.6131957Z   ALSOFT_DRIVERS: null
+2026-12-05T09:00:34.6132554Z ##[endgroup]
+2026-12-05T09:00:34.8468864Z Syncing repository: anjo7778/Hunters-and-Gates
+2026-12-05T09:00:34.8470629Z ##[group]Getting Git version info
+2026-12-05T09:00:34.8471146Z Working directory is '/home/runner/work/Hunters-and-Gates/Hunters-and-Gates'
+2026-12-05T09:00:34.8472018Z [command]/usr/bin/git version
+2026-12-05T09:00:34.8472430Z git version 2.56.1
+2026-12-05T09:00:34.8473563Z ##[endgroup]
+2026-12-05T09:00:34.8477684Z Temporarily overriding HOME='/home/runner/work/_temp/dc77bc8d-5ee8-4597-8a39-f5d48c1d1e61' before making global git config changes
+2026-12-05T09:00:34.8478967Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T09:00:34.8479691Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Hunters-and-Gates/Hunters-and-Gates
+2026-12-05T09:00:34.8512571Z Deleting the contents of '/home/runner/work/Hunters-and-Gates/Hunters-and-Gates'
+2026-12-05T09:00:34.8517624Z ##[group]Determining repository object format
+2026-12-05T09:00:34.8518599Z ##[endgroup]
+2026-12-05T09:00:34.8519441Z ##[group]Initializing the repository
+2026-12-05T09:00:34.8521899Z [command]/usr/bin/git init /home/runner/work/Hunters-and-Gates/Hunters-and-Gates
+2026-12-05T09:00:34.8609053Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T09:00:34.8609835Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T09:00:34.8610615Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T09:00:34.8611230Z hint: call:
+2026-12-05T09:00:34.8611615Z hint:
+2026-12-05T09:00:34.8612114Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T09:00:34.8612621Z hint:
+2026-12-05T09:00:34.8613111Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T09:00:34.8613790Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T09:00:34.8614358Z hint:
+2026-12-05T09:00:34.8614773Z hint: 	git branch -m <name>
+2026-12-05T09:00:34.8624884Z hint:
+2026-12-05T09:00:34.8625471Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T09:00:34.8626250Z Initialized empty Git repository in /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/
+2026-12-05T09:00:34.8645060Z [command]/usr/bin/git remote add origin https://github.com/anjo7778/Hunters-and-Gates
+2026-12-05T09:00:34.8715804Z ##[endgroup]
+2026-12-05T09:00:34.8716786Z ##[group]Disabling automatic garbage collection
+2026-12-05T09:00:34.8717536Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T09:00:34.8776714Z ##[endgroup]
+2026-12-05T09:00:34.8778096Z ##[group]Setting up auth
+2026-12-05T09:00:34.8778868Z Removing SSH command configuration
+2026-12-05T09:00:34.8782741Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T09:00:34.8821227Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T09:00:34.9228485Z Removing HTTP extra header
+2026-12-05T09:00:34.9233575Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T09:00:34.9265690Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T09:00:34.9502287Z Removing includeIf entries pointing to credentials config files
+2026-12-05T09:00:34.9507008Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T09:00:34.9539902Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T09:00:34.9765139Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T09:00:34.9795852Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git.path /home/runner/work/_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config
+2026-12-05T09:00:34.9821169Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config
+2026-12-05T09:00:34.9849552Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config
+2026-12-05T09:00:34.9873604Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config
+2026-12-05T09:00:34.9896292Z ##[endgroup]
+2026-12-05T09:00:34.9896896Z ##[group]Fetching the repository
+2026-12-05T09:00:34.9901573Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f:refs/remotes/pull/206/merge
+2026-12-05T09:00:39.1543984Z From https://github.com/anjo7778/Hunters-and-Gates
+2026-12-05T09:00:39.1545088Z  * [new ref]         e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f -> pull/206/merge
+2026-12-05T09:00:39.1567577Z ##[endgroup]
+2026-12-05T09:00:39.1568284Z ##[group]Determining the checkout info
+2026-12-05T09:00:39.1578117Z ##[endgroup]
+2026-12-05T09:00:39.1578890Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T09:00:39.1609613Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T09:00:39.1639332Z ##[group]Checking out the ref
+2026-12-05T09:00:39.1642698Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/206/merge
+2026-12-05T09:00:39.9616394Z Note: switching to 'refs/remotes/pull/206/merge'.
+2026-12-05T09:00:39.9616866Z 
+2026-12-05T09:00:39.9617211Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T09:00:39.9617722Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T09:00:39.9618053Z state without impacting any branches by switching back to a branch.
+2026-12-05T09:00:39.9618332Z 
+2026-12-05T09:00:39.9618539Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T09:00:39.9618948Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T09:00:39.9619210Z 
+2026-12-05T09:00:39.9619309Z   git switch -c <new-branch-name>
+2026-12-05T09:00:39.9619474Z 
+2026-12-05T09:00:39.9619574Z Or undo this operation with:
+2026-12-05T09:00:39.9619725Z 
+2026-12-05T09:00:39.9619808Z   git switch -
+2026-12-05T09:00:39.9619960Z 
+2026-12-05T09:00:39.9620148Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T09:00:39.9620409Z 
+2026-12-05T09:00:39.9621103Z HEAD is now at e364ce3 Merge 157af49f3f8073843c6bb5a89d70df3dc34ec2a5 into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15
+2026-12-05T09:00:39.9681447Z ##[endgroup]
+2026-12-05T09:00:39.9722304Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T09:00:39.9743790Z e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f
+2026-12-05T09:00:39.9751204Z ##[group]Removing auth
+2026-12-05T09:00:39.9751409Z Removing SSH command configuration
+2026-12-05T09:00:39.9755203Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T09:00:39.9781111Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T09:00:40.0004664Z Removing HTTP extra header
+2026-12-05T09:00:40.0008249Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T09:00:40.0033524Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T09:00:40.0259831Z Removing includeIf entries pointing to credentials config files
+2026-12-05T09:00:40.0262929Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T09:00:40.0282861Z includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git.path
+2026-12-05T09:00:40.0283401Z includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/worktrees/*.path
+2026-12-05T09:00:40.0284146Z includeif.gitdir:/github/workspace/.git.path
+2026-12-05T09:00:40.0284482Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-05T09:00:40.0290145Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git.path
+2026-12-05T09:00:40.0309131Z /home/runner/work/_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config
+2026-12-05T09:00:40.0318005Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git.path /home/runner/work/_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config
+2026-12-05T09:00:40.0349066Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/worktrees/*.path
+2026-12-05T09:00:40.0369128Z /home/runner/work/_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config
+2026-12-05T09:00:40.0374704Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config
+2026-12-05T09:00:40.0402366Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-05T09:00:40.0420474Z /github/runner_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config
+2026-12-05T09:00:40.0425583Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config
+2026-12-05T09:00:40.0453975Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-05T09:00:40.0473609Z /github/runner_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config
+2026-12-05T09:00:40.0479384Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config
+2026-12-05T09:00:40.0505099Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T09:00:40.0735583Z Removing credentials config '/home/runner/work/_temp/git-credentials-2e9e8870-73d9-4124-bb51-fe2104b26968.config'
+2026-12-05T09:00:40.0742031Z ##[endgroup]
+2026-12-05T09:00:40.0979186Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+2026-12-05T09:00:40.0979427Z with:
+2026-12-05T09:00:40.0979554Z   python-version: 3.12
+2026-12-05T09:00:40.0979689Z   check-latest: false
+2026-12-05T09:00:40.0980924Z   token: ***
+2026-12-05T09:00:40.0981056Z   update-environment: true
+2026-12-05T09:00:40.0981205Z   allow-prereleases: false
+2026-12-05T09:00:40.0981346Z   freethreaded: false
+2026-12-05T09:00:40.0981474Z env:
+2026-12-05T09:00:40.0981595Z   LIBGL_ALWAYS_SOFTWARE: true
+2026-12-05T09:00:40.0981736Z   ALSOFT_DRIVERS: null
+2026-12-05T09:00:40.0981868Z ##[endgroup]
+2026-12-05T09:00:40.1818145Z ##[group]Installed versions
+2026-12-05T09:00:40.1895543Z Successfully set up CPython (3.12.16)
+2026-12-05T09:00:40.1896022Z ##[endgroup]
+2026-12-05T09:00:40.2090274Z ##[group]Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+2026-12-05T09:00:40.2090733Z with:
+2026-12-05T09:00:40.2091004Z   distribution: temurin
+2026-12-05T09:00:40.2091269Z   java-version: 21
+2026-12-05T09:00:40.2091516Z   java-package: jdk
+2026-12-05T09:00:40.2091794Z   check-latest: false
+2026-12-05T09:00:40.2092047Z   set-default: true
+2026-12-05T09:00:40.2092258Z   verify-signature: false
+2026-12-05T09:00:40.2092480Z   server-id: github
+2026-12-05T09:00:40.2092692Z   server-username: GITHUB_ACTOR
+2026-12-05T09:00:40.2092946Z   server-password: GITHUB_TOKEN
+2026-12-05T09:00:40.2093216Z   overwrite-settings: true
+2026-12-05T09:00:40.2093446Z   job-status: success
+2026-12-05T09:00:40.2095571Z   token: ***
+2026-12-05T09:00:40.2095779Z   show-download-progress: false
+2026-12-05T09:00:40.2096193Z env:
+2026-12-05T09:00:40.2096383Z   LIBGL_ALWAYS_SOFTWARE: true
+2026-12-05T09:00:40.2096776Z   ALSOFT_DRIVERS: null
+2026-12-05T09:00:40.2097077Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:40.2097503Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T09:00:40.2097833Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:40.2098090Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:40.2098312Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:40.2098537Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T09:00:40.2098735Z ##[endgroup]
+2026-12-05T09:00:40.3110550Z ##[group]Installed distributions
+2026-12-05T09:00:40.3148633Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-05T09:00:40.3148953Z Setting Java 21.0.13+2 as the default
+2026-12-05T09:00:40.3154653Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-05T09:00:40.3197429Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-05T09:00:40.3197966Z 
+2026-12-05T09:00:40.3198119Z Java configuration:
+2026-12-05T09:00:40.3198378Z   Distribution: temurin
+2026-12-05T09:00:40.3198643Z   Version: 21.0.13+2
+2026-12-05T09:00:40.3198954Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T09:00:40.3199217Z 
+2026-12-05T09:00:40.3199494Z ##[endgroup]
+2026-12-05T09:00:40.3220783Z Creating settings.xml with server-id: github
+2026-12-05T09:00:40.3221136Z Writing to /home/runner/.m2/settings.xml
+2026-12-05T09:00:40.3221719Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-05T09:00:40.3440387Z ##[group]Run sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+2026-12-05T09:00:40.3441097Z [36;1msudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1[0m
+2026-12-05T09:00:40.3658470Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:00:40.3658656Z env:
+2026-12-05T09:00:40.3658784Z   LIBGL_ALWAYS_SOFTWARE: true
+2026-12-05T09:00:40.3658929Z   ALSOFT_DRIVERS: null
+2026-12-05T09:00:40.3659108Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:40.3659363Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T09:00:40.3659604Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:40.3659826Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:40.3660045Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:40.3660264Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T09:00:40.3660543Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T09:00:40.3660814Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T09:00:40.3661030Z   MAVEN_ARGS: -ntp
+2026-12-05T09:00:40.3661156Z ##[endgroup]
+2026-12-05T09:00:40.4502615Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-05T09:00:40.4806240Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-05T09:00:40.4893475Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-05T09:00:40.4950353Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-05T09:00:40.5249407Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [184 kB]
+2026-12-05T09:00:40.5437403Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-05T09:00:40.5583617Z Get:16 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [199 kB]
+2026-12-05T09:00:40.5857314Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-05T09:00:40.6367923Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [958 kB]
+2026-12-05T09:00:40.6824458Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [212 kB]
+2026-12-05T09:00:40.6847415Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [440 kB]
+2026-12-05T09:00:40.7333130Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+2026-12-05T09:00:40.7833837Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [687 kB]
+2026-12-05T09:00:40.8229557Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [141 kB]
+2026-12-05T09:00:40.8240484Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+2026-12-05T09:00:40.8728374Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+2026-12-05T09:00:40.8741735Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [780 kB]
+2026-12-05T09:00:40.8763062Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [170 kB]
+2026-12-05T09:00:41.0257734Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [250 kB]
+2026-12-05T09:00:41.0730417Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [83.9 kB]
+2026-12-05T09:00:41.0744153Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+2026-12-05T09:00:41.0771288Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+2026-12-05T09:00:41.0781279Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-05T09:00:41.0788501Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-05T09:00:43.0820615Z Fetched 5509 kB in 1s (7862 kB/s)
+2026-12-05T09:00:43.5003441Z Reading package lists...
+2026-12-05T09:00:43.5285988Z Reading package lists...
+2026-12-05T09:00:43.6354384Z Building dependency tree...
+2026-12-05T09:00:43.6359834Z Reading state information...
+2026-12-05T09:00:43.6595612Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-05T09:00:43.7013028Z Solving dependencies...
+2026-12-05T09:00:43.7698238Z The following additional packages will be installed:
+2026-12-05T09:00:43.7698678Z   libasyncns0 libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm2
+2026-12-05T09:00:43.7698987Z   libfftw3-single3 libflac14 libgbm1 libmp3lame0 libmpg123-0t64 libopenal-data
+2026-12-05T09:00:43.7701172Z   libopus0 libpipewire-0.3-0t64 libpipewire-0.3-common libpulse0 libsndfile1
+2026-12-05T09:00:43.7707237Z   libspa-0.2-modules libvorbisenc2 libwebrtc-audio-processing-1-3
+2026-12-05T09:00:43.7707732Z   mesa-libgallium
+2026-12-05T09:00:43.7710180Z Suggested packages:
+2026-12-05T09:00:43.7710512Z   libfftw3-bin libfftw3-dev libjack-jackd2-0 libportaudio2 opus-tools pipewire
+2026-12-05T09:00:43.7710905Z   pulseaudio
+2026-12-05T09:00:43.7907759Z The following NEW packages will be installed:
+2026-12-05T09:00:43.7908325Z   libasyncns0 libfftw3-single3 libflac14 libmp3lame0 libmpg123-0t64
+2026-12-05T09:00:43.7908827Z   libopenal-data libopenal1 libopus0 libpipewire-0.3-0t64
+2026-12-05T09:00:43.7909309Z   libpipewire-0.3-common libpulse0 libsndfile1 libspa-0.2-modules
+2026-12-05T09:00:43.7910273Z   libvorbisenc2 libwebrtc-audio-processing-1-3
+2026-12-05T09:00:43.7912562Z The following packages will be upgraded:
+2026-12-05T09:00:43.7913038Z   libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm2 libgbm1 libgl1-mesa-dri
+2026-12-05T09:00:43.7915381Z   libglx-mesa0 mesa-libgallium
+2026-12-05T09:00:43.8081583Z 8 upgraded, 15 newly installed, 0 to remove and 55 not upgraded.
+2026-12-05T09:00:43.8081953Z Need to get 21.1 MB of archives.
+2026-12-05T09:00:43.8082222Z After this operation, 22.8 MB of additional disk space will be used.
+2026-12-05T09:00:43.8082469Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-05T09:00:43.8291115Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+2026-12-05T09:00:43.8303721Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+2026-12-05T09:00:43.8317662Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libasyncns0 amd64 0.8-7 [12.5 kB]
+2026-12-05T09:00:43.8326774Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+2026-12-05T09:00:43.8336689Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+2026-12-05T09:00:43.8349590Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libfftw3-single3 amd64 3.3.10-2fakesync1build3 [865 kB]
+2026-12-05T09:00:43.8395768Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libflac14 amd64 1.5.0+ds-5 [172 kB]
+2026-12-05T09:00:43.8412965Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+2026-12-05T09:00:43.8422410Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+2026-12-05T09:00:43.8435893Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+2026-12-05T09:00:43.8449973Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+2026-12-05T09:00:43.9448347Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libmpg123-0t64 amd64 1.33.3-2 [180 kB]
+2026-12-05T09:00:43.9462523Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libmp3lame0 amd64 3.101~svn6525+dfsg-2ubuntu0.1 [123 kB]
+2026-12-05T09:00:43.9474991Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libopenal-data all 1:1.25.1-2 [163 kB]
+2026-12-05T09:00:43.9490271Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libopus0 amd64 1.6.1-1 [3557 kB]
+2026-12-05T09:00:43.9629047Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libvorbisenc2 amd64 1.3.7-3build2 [79.9 kB]
+2026-12-05T09:00:43.9639937Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libsndfile1 amd64 1.2.2-4ubuntu0.26.04.1 [227 kB]
+2026-12-05T09:00:43.9656276Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libwebrtc-audio-processing-1-3 amd64 1.3-3build2 [416 kB]
+2026-12-05T09:00:44.0117632Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libspa-0.2-modules amd64 1.6.2-1ubuntu1.3 [1163 kB]
+2026-12-05T09:00:44.0261032Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpipewire-0.3-0t64 amd64 1.6.2-1ubuntu1.3 [302 kB]
+2026-12-05T09:00:44.0294809Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpipewire-0.3-common all 1.6.2-1ubuntu1.3 [12.3 kB]
+2026-12-05T09:00:44.0303655Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libpulse0 amd64 1:17.0+dfsg1-2ubuntu4 [295 kB]
+2026-12-05T09:00:44.0340724Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libopenal1 amd64 1:1.25.1-2 [775 kB]
+2026-12-05T09:00:44.2656431Z Fetched 21.1 MB in 0s (86.5 MB/s)
+2026-12-05T09:00:44.3006687Z (Reading database ... 
+2026-12-05T09:00:44.3006938Z (Reading database ... 5%
+2026-12-05T09:00:44.3007168Z (Reading database ... 10%
+2026-12-05T09:00:44.3007385Z (Reading database ... 15%
+2026-12-05T09:00:44.3007595Z (Reading database ... 20%
+2026-12-05T09:00:44.3007806Z (Reading database ... 25%
+2026-12-05T09:00:44.3008036Z (Reading database ... 30%
+2026-12-05T09:00:44.3008256Z (Reading database ... 35%
+2026-12-05T09:00:44.3008486Z (Reading database ... 40%
+2026-12-05T09:00:44.3008726Z (Reading database ... 45%
+2026-12-05T09:00:44.3008934Z (Reading database ... 50%
+2026-12-05T09:00:44.3196381Z (Reading database ... 55%
+2026-12-05T09:00:44.3587459Z (Reading database ... 60%
+2026-12-05T09:00:44.3811666Z (Reading database ... 65%
+2026-12-05T09:00:44.4040751Z (Reading database ... 70%
+2026-12-05T09:00:44.4308561Z (Reading database ... 75%
+2026-12-05T09:00:44.4990467Z (Reading database ... 80%
+2026-12-05T09:00:44.6187707Z (Reading database ... 85%
+2026-12-05T09:00:44.7551563Z (Reading database ... 90%
+2026-12-05T09:00:44.9170686Z (Reading database ... 95%
+2026-12-05T09:00:44.9170955Z (Reading database ... 100%
+2026-12-05T09:00:44.9171281Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-05T09:00:44.9205964Z Preparing to unpack .../00-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+2026-12-05T09:00:44.9424110Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-05T09:00:44.9773388Z Preparing to unpack .../01-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-05T09:00:44.9800831Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-05T09:00:45.0017957Z Selecting previously unselected package libasyncns0:amd64.
+2026-12-05T09:00:45.0120562Z Preparing to unpack .../02-libasyncns0_0.8-7_amd64v3.deb ...
+2026-12-05T09:00:45.0127038Z Unpacking libasyncns0:amd64 (0.8-7) ...
+2026-12-05T09:00:45.0417813Z Preparing to unpack .../03-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-05T09:00:45.0439290Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-05T09:00:45.0763413Z Preparing to unpack .../04-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-05T09:00:45.0785560Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-05T09:00:45.1014889Z Selecting previously unselected package libfftw3-single3:amd64.
+2026-12-05T09:00:45.1115780Z Preparing to unpack .../05-libfftw3-single3_3.3.10-2fakesync1build3_amd64v3.deb ...
+2026-12-05T09:00:45.1320991Z Unpacking libfftw3-single3:amd64 (3.3.10-2fakesync1build3) ...
+2026-12-05T09:00:45.1646913Z Selecting previously unselected package libflac14:amd64.
+2026-12-05T09:00:45.1749241Z Preparing to unpack .../06-libflac14_1.5.0+ds-5_amd64v3.deb ...
+2026-12-05T09:00:45.1756181Z Unpacking libflac14:amd64 (1.5.0+ds-5) ...
+2026-12-05T09:00:45.2067754Z Preparing to unpack .../07-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-05T09:00:45.2230686Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-05T09:00:45.2679327Z Preparing to unpack .../08-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-05T09:00:45.2700154Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-05T09:00:45.3029308Z Preparing to unpack .../09-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-05T09:00:45.3225311Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-05T09:00:45.3550512Z Preparing to unpack .../10-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-05T09:00:45.3569951Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-05T09:00:45.7467364Z Selecting previously unselected package libmpg123-0t64:amd64.
+2026-12-05T09:00:45.7575759Z Preparing to unpack .../11-libmpg123-0t64_1.33.3-2_amd64v3.deb ...
+2026-12-05T09:00:45.7581899Z Unpacking libmpg123-0t64:amd64 (1.33.3-2) ...
+2026-12-05T09:00:45.7794646Z Selecting previously unselected package libmp3lame0:amd64.
+2026-12-05T09:00:45.7901792Z Preparing to unpack .../12-libmp3lame0_3.101~svn6525+dfsg-2ubuntu0.1_amd64v3.deb ...
+2026-12-05T09:00:45.7909222Z Unpacking libmp3lame0:amd64 (3.101~svn6525+dfsg-2ubuntu0.1) ...
+2026-12-05T09:00:45.8109830Z Selecting previously unselected package libopenal-data.
+2026-12-05T09:00:45.8212299Z Preparing to unpack .../13-libopenal-data_1%3a1.25.1-2_all.deb ...
+2026-12-05T09:00:45.8218221Z Unpacking libopenal-data (1:1.25.1-2) ...
+2026-12-05T09:00:45.8572731Z Selecting previously unselected package libopus0:amd64.
+2026-12-05T09:00:45.8673047Z Preparing to unpack .../14-libopus0_1.6.1-1_amd64v3.deb ...
+2026-12-05T09:00:45.8680187Z Unpacking libopus0:amd64 (1.6.1-1) ...
+2026-12-05T09:00:45.9172302Z Selecting previously unselected package libvorbisenc2:amd64.
+2026-12-05T09:00:45.9272808Z Preparing to unpack .../15-libvorbisenc2_1.3.7-3build2_amd64v3.deb ...
+2026-12-05T09:00:45.9279662Z Unpacking libvorbisenc2:amd64 (1.3.7-3build2) ...
+2026-12-05T09:00:45.9485782Z Selecting previously unselected package libsndfile1:amd64.
+2026-12-05T09:00:45.9584249Z Preparing to unpack .../16-libsndfile1_1.2.2-4ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-05T09:00:45.9590638Z Unpacking libsndfile1:amd64 (1.2.2-4ubuntu0.26.04.1) ...
+2026-12-05T09:00:45.9798674Z Selecting previously unselected package libwebrtc-audio-processing-1-3:amd64.
+2026-12-05T09:00:45.9897473Z Preparing to unpack .../17-libwebrtc-audio-processing-1-3_1.3-3build2_amd64v3.deb ...
+2026-12-05T09:00:45.9904140Z Unpacking libwebrtc-audio-processing-1-3:amd64 (1.3-3build2) ...
+2026-12-05T09:00:46.0116508Z Selecting previously unselected package libspa-0.2-modules:amd64.
+2026-12-05T09:00:46.0218351Z Preparing to unpack .../18-libspa-0.2-modules_1.6.2-1ubuntu1.3_amd64v3.deb ...
+2026-12-05T09:00:46.0271707Z Unpacking libspa-0.2-modules:amd64 (1.6.2-1ubuntu1.3) ...
+2026-12-05T09:00:46.0721890Z Selecting previously unselected package libpipewire-0.3-0t64:amd64.
+2026-12-05T09:00:46.0829860Z Preparing to unpack .../19-libpipewire-0.3-0t64_1.6.2-1ubuntu1.3_amd64v3.deb ...
+2026-12-05T09:00:46.0837301Z Unpacking libpipewire-0.3-0t64:amd64 (1.6.2-1ubuntu1.3) ...
+2026-12-05T09:00:46.1055129Z Selecting previously unselected package libpipewire-0.3-common.
+2026-12-05T09:00:46.1161902Z Preparing to unpack .../20-libpipewire-0.3-common_1.6.2-1ubuntu1.3_all.deb ...
+2026-12-05T09:00:46.1169090Z Unpacking libpipewire-0.3-common (1.6.2-1ubuntu1.3) ...
+2026-12-05T09:00:46.1368491Z Selecting previously unselected package libpulse0:amd64.
+2026-12-05T09:00:46.1473449Z Preparing to unpack .../21-libpulse0_1%3a17.0+dfsg1-2ubuntu4_amd64v3.deb ...
+2026-12-05T09:00:46.1480394Z Unpacking libpulse0:amd64 (1:17.0+dfsg1-2ubuntu4) ...
+2026-12-05T09:00:46.1713516Z Selecting previously unselected package libopenal1:amd64.
+2026-12-05T09:00:46.1816458Z Preparing to unpack .../22-libopenal1_1%3a1.25.1-2_amd64v3.deb ...
+2026-12-05T09:00:46.1823830Z Unpacking libopenal1:amd64 (1:1.25.1-2) ...
+2026-12-05T09:00:46.2434547Z Setting up libpipewire-0.3-common (1.6.2-1ubuntu1.3) ...
+2026-12-05T09:00:46.2453527Z Setting up libfftw3-single3:amd64 (3.3.10-2fakesync1build3) ...
+2026-12-05T09:00:46.2471392Z Setting up libmpg123-0t64:amd64 (1.33.3-2) ...
+2026-12-05T09:00:46.2487443Z Setting up libwebrtc-audio-processing-1-3:amd64 (1.3-3build2) ...
+2026-12-05T09:00:46.2503482Z Setting up libopus0:amd64 (1.6.1-1) ...
+2026-12-05T09:00:46.2520761Z Setting up libflac14:amd64 (1.5.0+ds-5) ...
+2026-12-05T09:00:46.2538215Z Setting up libasyncns0:amd64 (0.8-7) ...
+2026-12-05T09:00:46.2554614Z Setting up libopenal-data (1:1.25.1-2) ...
+2026-12-05T09:00:46.2576915Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-05T09:00:46.2594650Z Setting up libmp3lame0:amd64 (3.101~svn6525+dfsg-2ubuntu0.1) ...
+2026-12-05T09:00:46.2614285Z Setting up libvorbisenc2:amd64 (1.3.7-3build2) ...
+2026-12-05T09:00:46.2630952Z Setting up libopenal1:amd64 (1:1.25.1-2) ...
+2026-12-05T09:00:46.2649838Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-05T09:00:46.2668892Z Setting up libsndfile1:amd64 (1.2.2-4ubuntu0.26.04.1) ...
+2026-12-05T09:00:46.2687625Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-05T09:00:46.2706393Z Setting up libpulse0:amd64 (1:17.0+dfsg1-2ubuntu4) ...
+2026-12-05T09:00:46.2729981Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-05T09:00:46.2747908Z Setting up libspa-0.2-modules:amd64 (1.6.2-1ubuntu1.3) ...
+2026-12-05T09:00:46.2763687Z Setting up libpipewire-0.3-0t64:amd64 (1.6.2-1ubuntu1.3) ...
+2026-12-05T09:00:46.2782335Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-05T09:00:46.2800595Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-05T09:00:46.2817842Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-05T09:00:46.2895008Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-05T09:00:46.2914566Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-05T09:00:46.8923702Z 
+2026-12-05T09:00:46.8924234Z Running kernel seems to be up-to-date.
+2026-12-05T09:00:46.8924458Z 
+2026-12-05T09:00:46.8924530Z Restarting services...
+2026-12-05T09:00:46.8995941Z 
+2026-12-05T09:00:46.8996247Z Service restarts being deferred:
+2026-12-05T09:00:46.8998517Z  systemctl restart hosted-compute-agent.service
+2026-12-05T09:00:46.8998745Z 
+2026-12-05T09:00:46.8999396Z No containers need to be restarted.
+2026-12-05T09:00:46.8999586Z 
+2026-12-05T09:00:46.8999707Z No user sessions are running outdated binaries.
+2026-12-05T09:00:46.8999829Z 
+2026-12-05T09:00:46.8999950Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-05T09:00:47.5195939Z ##[group]Run python tools/fetch_addon_dependencies.py --full-pack
+2026-12-05T09:00:47.5196254Z [36;1mpython tools/fetch_addon_dependencies.py --full-pack[0m
+2026-12-05T09:00:47.5224165Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:00:47.5224317Z env:
+2026-12-05T09:00:47.5224443Z   LIBGL_ALWAYS_SOFTWARE: true
+2026-12-05T09:00:47.5224586Z   ALSOFT_DRIVERS: null
+2026-12-05T09:00:47.5224758Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:47.5225000Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T09:00:47.5225236Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:47.5225462Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:47.5225682Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:47.5225905Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T09:00:47.5226176Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T09:00:47.5226449Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T09:00:47.5226812Z   MAVEN_ARGS: -ntp
+2026-12-05T09:00:47.5226941Z ##[endgroup]
+2026-12-05T09:00:55.1549035Z Verified geckolib-neoforge-1.21.1-4.9.5.jar (a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca)
+2026-12-05T09:00:55.1549496Z Verified SLR1.3.3.jar (06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb)
+2026-12-05T09:00:55.1549845Z Verified sls-1.2.2.jar (04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b)
+2026-12-05T09:00:55.1550203Z Verified slrforge-1.0.0.jar (2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79)
+2026-12-05T09:00:55.1550590Z Verified slrdungeons-0.34.1-beta.jar (e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197)
+2026-12-05T09:00:55.1550963Z Verified SLHS-1.0.11.jar (f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd)
+2026-12-05T09:00:55.1551387Z Verified epic-fight-21.17.3.1-mc1.21.1-neoforge.jar (8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526)
+2026-12-05T09:00:55.1551828Z Verified WeaponsOfMiracles-2.0.178.jar (0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc)
+2026-12-05T09:00:55.1552232Z Verified ParCool-1.21.1-3.4.3.3-NF.jar (023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db)
+2026-12-05T09:00:55.1552651Z Verified epic x parcool-neoforge-21.0.0-1.21.1.jar (cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d)
+2026-12-05T09:00:55.1553063Z Verified lostcities-1.21-8.4.8.jar (b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b)
+2026-12-05T09:00:55.1553483Z Verified automobility-0.5.0.b+1.21.1-neoforge-hg1.jar (ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e)
+2026-12-05T09:00:55.1553916Z Verified MTR-neoforge-4.1.0-beta.2+1.21.1.jar (ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa)
+2026-12-05T09:00:55.1554321Z Verified simpleplanes-1.21.1-5.3.9.jar (7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1)
+2026-12-05T09:00:55.1554886Z Verified curios-neoforge-9.5.1+1.21.1.jar (a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde)
+2026-12-05T09:00:55.1705335Z ##[group]Run timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
+2026-12-05T09:00:55.1706699Z [36;1mtimeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke[0m
+2026-12-05T09:00:55.1735077Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:00:55.1735222Z env:
+2026-12-05T09:00:55.1735346Z   LIBGL_ALWAYS_SOFTWARE: true
+2026-12-05T09:00:55.1735497Z   ALSOFT_DRIVERS: null
+2026-12-05T09:00:55.1735672Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:55.1735948Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T09:00:55.1736191Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:55.1736411Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:55.1736768Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T09:00:55.1736991Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T09:00:55.1737236Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T09:00:55.1737507Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T09:00:55.1737730Z   MAVEN_ARGS: -ntp
+2026-12-05T09:00:55.1737860Z ##[endgroup]
+2026-12-05T09:00:55.3757906Z Downloading https://services.gradle.org/distributions/gradle-9.2.1-bin.zip
+2026-12-05T09:00:58.6136274Z ............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+2026-12-05T09:00:59.6083891Z 
+2026-12-05T09:00:59.6084607Z Welcome to Gradle 9.2.1!
+2026-12-05T09:00:59.6085002Z 
+2026-12-05T09:00:59.6085396Z Here are the highlights of this release:
+2026-12-05T09:00:59.6085705Z  - Windows ARM support
+2026-12-05T09:00:59.6085945Z  - Improved publishing APIs
+2026-12-05T09:00:59.6086249Z  - Better guidance for dependency verification failures
+2026-12-05T09:00:59.6086477Z 
+2026-12-05T09:00:59.6086839Z For more details see https://docs.gradle.org/9.2.1/release-notes.html
+2026-12-05T09:00:59.6087102Z 
+2026-12-05T09:00:59.7095266Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-05T09:01:00.4099381Z Daemon will be stopped at the end of the build 
+2026-12-05T09:01:10.0085472Z 
+2026-12-05T09:01:10.0100159Z > Configure project :wukongProvider
+2026-12-05T09:01:10.0100926Z Creating Minecraft artifacts without recompilation.
+2026-12-05T09:01:10.0101317Z 
+2026-12-05T09:01:10.0101561Z > Configure project :
+2026-12-05T09:01:10.0101969Z Creating Minecraft artifacts without recompilation.
+2026-12-05T09:01:38.6080670Z 
+2026-12-05T09:01:38.6099997Z > Task :createMinecraftArtifacts
+2026-12-05T09:01:38.6100931Z Loaded 131 artifacts from /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+2026-12-05T09:01:38.8079804Z [1m*** Started working on [4mdownloadJson[23;0m[23;0m
+2026-12-05T09:01:38.8080207Z   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+2026-12-05T09:01:39.1080575Z   ↓ https://piston-meta.mojang.com/v1/packages/c2edce3f2e7ea75b0bb0cdf778c6876aa00f2b14/1.21.1.json
+2026-12-05T09:01:39.1081411Z  [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.30s
+2026-12-05T09:01:39.1082670Z [1m*** Started working on [4mdownloadServer[23;0m[23;0m
+2026-12-05T09:01:39.1083390Z [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+2026-12-05T09:01:39.1083795Z [1m*** Started working on [4mdownloadClient[23;0m[23;0m
+2026-12-05T09:01:39.1085010Z   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+2026-12-05T09:01:39.1085640Z   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+2026-12-05T09:01:39.1086136Z   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
+2026-12-05T09:01:39.4084629Z  [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.27s
+2026-12-05T09:01:39.4107418Z [1m*** Started working on [4mmergeMappings[23;0m[23;0m
+2026-12-05T09:01:39.5088246Z  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
+2026-12-05T09:01:39.7108743Z  [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.62s
+2026-12-05T09:01:39.8085680Z [1m*** Started working on [4mstripClient[23;0m[23;0m
+2026-12-05T09:01:39.9118333Z  [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.81s
+2026-12-05T09:01:40.1126741Z [1m*** Started working on [4mextractServer[23;0m[23;0m
+2026-12-05T09:01:40.1149882Z  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
+2026-12-05T09:01:40.6084111Z  [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.57s
+2026-12-05T09:01:40.7085399Z [1m*** Started working on [4mstripServer[23;0m[23;0m
+2026-12-05T09:01:42.2080598Z  [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 2.39s
+2026-12-05T09:01:42.2081473Z  [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 2.79s
+2026-12-05T09:01:42.4087283Z  [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 1.74s
+2026-12-05T09:01:42.5110969Z [1m*** Started working on [4mmerge[23;0m[23;0m
+2026-12-05T09:01:42.5117678Z  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
+2026-12-05T09:01:44.7079835Z  [1m[92m✓[23;0m Completed [4mmerge[23;0m in 2.28s
+2026-12-05T09:01:44.8108382Z [1m*** Started working on [4mrename[23;0m[23;0m
+2026-12-05T09:01:44.8117262Z  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
+2026-12-05T09:01:49.4079435Z  [1m[92m✓[23;0m Completed [4mrename[23;0m in 4.59s
+2026-12-05T09:01:49.4079766Z [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
+2026-12-05T09:01:49.4080152Z   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
+2026-12-05T09:01:49.4080667Z   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
+2026-12-05T09:01:50.0080547Z  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
+2026-12-05T09:01:53.2079329Z  [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 3.85s
+2026-12-05T09:01:53.2079682Z [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
+2026-12-05T09:01:54.4092181Z  [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.10s
+2026-12-05T09:01:54.4093935Z [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
+2026-12-05T09:01:54.4095012Z  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
+2026-12-05T09:01:55.9088221Z  [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 1.48s
+2026-12-05T09:01:55.9088805Z [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
+2026-12-05T09:01:58.8079947Z  [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 2.82s
+2026-12-05T09:01:58.8080227Z Total runtime: 20.68s
+2026-12-05T09:01:58.8080320Z 
+2026-12-05T09:01:59.1079067Z 
+2026-12-05T09:01:59.1079693Z > Task :verifyFamilySources
+2026-12-05T09:01:59.1080057Z {
+2026-12-05T09:01:59.1080484Z   "status": "passed",
+2026-12-05T09:01:59.1080811Z   "families": 74,
+2026-12-05T09:01:59.1081124Z   "abilities": 322,
+2026-12-05T09:01:59.1081339Z   "selected_family": null,
+2026-12-05T09:01:59.1081543Z   "outputs": [
+2026-12-05T09:01:59.1082218Z     "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+2026-12-05T09:01:59.1083068Z     "addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json",
+2026-12-05T09:01:59.1083486Z     "addon/src/main/resources/data/huntersgates/powers/visuals.json",
+2026-12-05T09:01:59.1083812Z     "docs/power-designs/catalogue.json",
+2026-12-05T09:01:59.1084074Z     "asset-library/manifest.json",
+2026-12-05T09:01:59.1084481Z     "addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java",
+2026-12-05T09:01:59.1085043Z     "addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java",
+2026-12-05T09:01:59.1085676Z     "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java",
+2026-12-05T09:01:59.1086327Z     "addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java",
+2026-12-05T09:01:59.1086891Z     "asset-library/research.json"
+2026-12-05T09:01:59.1087122Z   ],
+2026-12-05T09:01:59.1087295Z   "changed": [],
+2026-12-05T09:01:59.1087655Z   "commit_policy": "Derived aggregates/provider indexes are lead-owned; workers do not stage them."
+2026-12-05T09:01:59.1088049Z }
+2026-12-05T09:01:59.3079535Z 
+2026-12-05T09:01:59.3080198Z > Task :verifyPinnedDependencies
+2026-12-05T09:02:28.9079349Z 
+2026-12-05T09:02:28.9126811Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/SansRemoteCues.java:234: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:28.9133432Z > Task :compileJava
+2026-12-05T09:02:28.9134094Z     @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:28.9136923Z                                               ^
+2026-12-05T09:02:28.9138402Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/SansRemoteCues.java:234: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:28.9139897Z     @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:28.9140311Z                                                                     ^
+2026-12-05T09:02:29.1126256Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:29.1155636Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:29.1157269Z                                           ^
+2026-12-05T09:02:29.1159023Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:29.1167428Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:29.1167898Z                                                                 ^
+2026-12-05T09:02:29.3116762Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java:16: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:29.3147531Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:29.3175272Z                                           ^
+2026-12-05T09:02:29.3228610Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java:16: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:29.3238670Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:29.3265872Z                                                                 ^
+2026-12-05T09:02:29.5082301Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportNativeClockNetwork.java:21: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:29.5104333Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:29.5120355Z                                           ^
+2026-12-05T09:02:29.5122102Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportNativeClockNetwork.java:21: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:29.5130623Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:29.5139446Z                                                                 ^
+2026-12-05T09:02:29.6081958Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:29.6093861Z @EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:29.6094522Z                                                             ^
+2026-12-05T09:02:29.6102527Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:29.6104856Z @EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:29.6108217Z                                                                                   ^
+2026-12-05T09:02:29.6110043Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportEngineSetup.java:10: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:29.6112026Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:29.6139491Z                                           ^
+2026-12-05T09:02:29.6141559Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportEngineSetup.java:10: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:29.6143457Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:29.6150455Z                                                                 ^
+2026-12-05T09:02:31.4099447Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansTechniqueClientRegistration.java:12: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.4117327Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.4147060Z                                           ^
+2026-12-05T09:02:31.4178249Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansTechniqueClientRegistration.java:12: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.4179947Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.4180416Z                                                                 ^
+2026-12-05T09:02:31.4181692Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansRemoteCuesClient.java:26: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.4183636Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.4184085Z                                           ^
+2026-12-05T09:02:31.4185267Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansRemoteCuesClient.java:26: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.4186836Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.4187300Z                                                                 ^
+2026-12-05T09:02:31.4188536Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/OsteoforgeKeys.java:15: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.4189931Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.4190365Z                                           ^
+2026-12-05T09:02:31.4191504Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/OsteoforgeKeys.java:15: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.4192905Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.4193350Z                                                                 ^
+2026-12-05T09:02:31.4194590Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/ColossusClientRegistration.java:12: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.4196044Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.4196491Z                                           ^
+2026-12-05T09:02:31.4197792Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/ColossusClientRegistration.java:12: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.4199252Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.4199767Z                                                                 ^
+2026-12-05T09:02:31.4228158Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansCastClient.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.4257099Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.4267300Z                                           ^
+2026-12-05T09:02:31.4269158Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansCastClient.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.4270970Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.4275670Z                                                                 ^
+2026-12-05T09:02:31.5081241Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/ColossusMenuClient.java:12: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.5105452Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.5106508Z                                           ^
+2026-12-05T09:02:31.5108398Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/ColossusMenuClient.java:12: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.5110325Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.5114229Z                                                                 ^
+2026-12-05T09:02:31.5115776Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansNativeCombatClientRegistration.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.5117666Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.5118251Z                                           ^
+2026-12-05T09:02:31.5119653Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansNativeCombatClientRegistration.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.5147147Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.5147848Z                                                                 ^
+2026-12-05T09:02:31.5159767Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansControlScreen.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.5161557Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.5166837Z                                           ^
+2026-12-05T09:02:31.5168384Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansControlScreen.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.5170186Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:31.5170797Z                                                                 ^
+2026-12-05T09:02:31.5172136Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/SansMenuNetwork.java:141: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.5181261Z     @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:31.5181865Z                                               ^
+2026-12-05T09:02:31.5183329Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/SansMenuNetwork.java:141: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:31.5184915Z     @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:31.5192652Z                                                                     ^
+2026-12-05T09:02:32.2082491Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/immersion/OptionalTaczImmunity.java:21: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.2107608Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:32.2117250Z                                              ^
+2026-12-05T09:02:32.2128812Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/immersion/OptionalTaczImmunity.java:21: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.2130910Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:32.2151247Z                                                                      ^
+2026-12-05T09:02:32.3081103Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/immersion/ImmersionItems.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.3083124Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:32.3086060Z                                              ^
+2026-12-05T09:02:32.3087536Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/immersion/ImmersionItems.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.3089059Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:32.3089657Z                                                                      ^
+2026-12-05T09:02:32.5080893Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/ClientEyeCues.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.5082847Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
+2026-12-05T09:02:32.5083707Z                                           ^
+2026-12-05T09:02:32.5111430Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/ClientEyeCues.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.5125433Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
+2026-12-05T09:02:32.5147036Z                                                                 ^
+2026-12-05T09:02:32.5148638Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/VisualQualityCommands.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.5150286Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
+2026-12-05T09:02:32.5150885Z                                           ^
+2026-12-05T09:02:32.5152216Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/VisualQualityCommands.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.5153755Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
+2026-12-05T09:02:32.5154349Z                                                                 ^
+2026-12-05T09:02:32.5155683Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/AppearanceControls.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.5157340Z     @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:32.5157954Z                                                                       ^
+2026-12-05T09:02:32.5159264Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/AppearanceControls.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.5160740Z     @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:32.5161365Z                                                                                               ^
+2026-12-05T09:02:32.5162994Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/SansPlayerEyeLayer.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.5164740Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:32.5165325Z                                           ^
+2026-12-05T09:02:32.5166750Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/SansPlayerEyeLayer.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.5168536Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:32.5169135Z                                                                 ^
+2026-12-05T09:02:32.5170474Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/AppearanceClient.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.5172058Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+2026-12-05T09:02:32.5172653Z                                              ^
+2026-12-05T09:02:32.5173956Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/AppearanceClient.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.5175467Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+2026-12-05T09:02:32.5176085Z                                                                      ^
+2026-12-05T09:02:32.7080765Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/ArtifactClientKeys.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.7108293Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:32.7108961Z                                           ^
+2026-12-05T09:02:32.7110466Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/ArtifactClientKeys.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.7112113Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:32.7112722Z                                                                 ^
+2026-12-05T09:02:32.7114050Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/MonsterGuardRenderer.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.7115606Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:32.7116204Z                                           ^
+2026-12-05T09:02:32.7117630Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/MonsterGuardRenderer.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.7119435Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:32.7120038Z                                                                 ^
+2026-12-05T09:02:32.9101494Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/ProfessionWardrobeLayer.java:37: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.9127540Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:32.9156968Z                                           ^
+2026-12-05T09:02:32.9178802Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/ProfessionWardrobeLayer.java:37: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:32.9207080Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:32.9216988Z                                                                 ^
+2026-12-05T09:02:33.2089427Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/settings/CityTerminalClient.java:9: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:33.2127471Z @EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:33.2157088Z                                                             ^
+2026-12-05T09:02:33.2188333Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/settings/CityTerminalClient.java:9: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:33.2207366Z @EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:33.2216998Z                                                                                   ^
+2026-12-05T09:02:33.6081242Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/RangedWeaponModels.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:33.6101200Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:33.6129078Z                                           ^
+2026-12-05T09:02:33.6142142Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/RangedWeaponModels.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:33.6148673Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-05T09:02:33.6149593Z                                                                 ^
+2026-12-05T09:02:33.6150997Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/PowerClient.java:12: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:33.6152533Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+2026-12-05T09:02:33.6153134Z                                              ^
+2026-12-05T09:02:33.6154396Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/PowerClient.java:12: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:33.6155869Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+2026-12-05T09:02:33.6156485Z                                                                      ^
+2026-12-05T09:02:34.4082066Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/monster/MonsterEntities.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:34.4092933Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:34.4093351Z                                              ^
+2026-12-05T09:02:34.4094893Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/monster/MonsterEntities.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:34.4096843Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:34.4097594Z                                                                      ^
+2026-12-05T09:02:34.4097933Z Note: Some input files use or override a deprecated API.
+2026-12-05T09:02:34.4098275Z Note: Recompile with -Xlint:deprecation for details.
+2026-12-05T09:02:34.4099020Z Note: /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/SansEpicFightAnimations.java uses unchecked or unsafe operations.
+2026-12-05T09:02:34.4099745Z Note: Recompile with -Xlint:unchecked for details.
+2026-12-05T09:02:34.4099994Z 58 warnings
+2026-12-05T09:02:42.6080231Z 
+2026-12-05T09:02:42.6081028Z > Task :processResources
+2026-12-05T09:02:42.6081742Z > Task :classes
+2026-12-05T09:02:45.5080260Z Note: Some input files use or override a deprecated API.
+2026-12-05T09:02:45.5080551Z Note: Recompile with -Xlint:deprecation for details.
+2026-12-05T09:02:45.5080733Z 
+2026-12-05T09:02:45.5080839Z > Task :compileClientTestJava
+2026-12-05T09:02:45.8093545Z 
+2026-12-05T09:02:45.8124947Z > Task :processClientTestResources
+2026-12-05T09:02:45.8128423Z > Task :clientTestClasses
+2026-12-05T09:02:47.8078437Z 
+2026-12-05T09:02:47.8078993Z > Task :downloadAssets
+2026-12-05T09:02:47.8079639Z Loaded 131 artifacts from /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+2026-12-05T09:02:47.8080068Z Downloading asset index 17
+2026-12-05T09:02:47.8080288Z Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+2026-12-05T09:02:47.8080939Z   ↓ https://piston-meta.mojang.com/v1/packages/4fd1f3eecfa1a60f70a8825f3c5bf65ec54b55b2/17.json
+2026-12-05T09:02:47.8081222Z 100/3890 downloads
+2026-12-05T09:02:47.8081343Z 200/3890 downloads
+2026-12-05T09:02:47.8081459Z 300/3890 downloads
+2026-12-05T09:02:47.8081574Z 400/3890 downloads
+2026-12-05T09:02:48.0084149Z 500/3890 downloads
+2026-12-05T09:02:48.1078753Z 600/3890 downloads
+2026-12-05T09:02:48.3099291Z 700/3890 downloads
+2026-12-05T09:02:48.4078533Z 800/3890 downloads
+2026-12-05T09:02:48.5078466Z 900/3890 downloads
+2026-12-05T09:02:48.7078686Z 1000/3890 downloads
+2026-12-05T09:02:48.8078537Z 1100/3890 downloads
+2026-12-05T09:02:48.9078079Z 1200/3890 downloads
+2026-12-05T09:02:49.0078061Z 1300/3890 downloads
+2026-12-05T09:02:49.2078819Z 1400/3890 downloads
+2026-12-05T09:02:49.3078476Z 1500/3890 downloads
+2026-12-05T09:02:49.4078405Z 1600/3890 downloads
+2026-12-05T09:02:49.5077797Z 1700/3890 downloads
+2026-12-05T09:02:49.7078422Z 1800/3890 downloads
+2026-12-05T09:02:49.8078228Z 1900/3890 downloads
+2026-12-05T09:02:49.9078026Z 2000/3890 downloads
+2026-12-05T09:02:50.0078298Z 2100/3890 downloads
+2026-12-05T09:02:50.1078481Z 2200/3890 downloads
+2026-12-05T09:02:50.3078597Z 2300/3890 downloads
+2026-12-05T09:02:50.4077749Z 2400/3890 downloads
+2026-12-05T09:02:50.6078372Z 2500/3890 downloads
+2026-12-05T09:02:50.7097986Z 2600/3890 downloads
+2026-12-05T09:02:50.8078643Z 2700/3890 downloads
+2026-12-05T09:02:50.9079461Z 2800/3890 downloads
+2026-12-05T09:02:51.0078674Z 2900/3890 downloads
+2026-12-05T09:02:51.1077958Z 3000/3890 downloads
+2026-12-05T09:02:51.3078203Z 3100/3890 downloads
+2026-12-05T09:02:51.4077763Z 3200/3890 downloads
+2026-12-05T09:02:51.5078914Z 3300/3890 downloads
+2026-12-05T09:02:51.6077852Z 3400/3890 downloads
+2026-12-05T09:02:51.8078559Z 3500/3890 downloads
+2026-12-05T09:02:51.9078456Z 3600/3890 downloads
+2026-12-05T09:02:53.2079609Z 3700/3890 downloads
+2026-12-05T09:02:53.6080638Z 3800/3890 downloads
+2026-12-05T09:02:53.9077958Z Downloaded 3890 files with a total size of 790 MiB
+2026-12-05T09:02:54.5081052Z 
+2026-12-05T09:02:54.5081933Z > Task :writeModernClientSmokeLegacyClasspath
+2026-12-05T09:02:54.8080032Z > Task :prepareModernClientSmokeRun
+2026-12-05T09:02:54.8080751Z > Task :prepareModernSmokeEnvironment
+2026-12-05T09:02:56.8079267Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T09:02:56.8081187Z 
+2026-12-05T09:02:56.8081308Z > Task :prepareWukongProvider
+2026-12-05T09:02:56.8081930Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T09:02:56.8082367Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T09:02:56.8082694Z hint: call:
+2026-12-05T09:02:56.8082861Z hint:
+2026-12-05T09:02:56.8083094Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T09:02:56.8083353Z hint:
+2026-12-05T09:02:56.8083603Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T09:02:56.8084009Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T09:02:56.8084326Z hint:
+2026-12-05T09:02:56.8084502Z hint: 	git branch -m <name>
+2026-12-05T09:02:56.8084699Z hint:
+2026-12-05T09:02:56.8084974Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T09:02:56.8085358Z From https://github.com/genkiproject/WukongCompact
+2026-12-05T09:02:56.8085716Z  * branch            8fabccd3e2753907cbb102a8c0d6e84aa150f65c -> FETCH_HEAD
+2026-12-05T09:02:56.8086020Z HEAD is now at 8fabccd Separate TAOA compatibility from public release
+2026-12-05T09:02:56.8086384Z Initialized empty Git repository in /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-upstream/.git/
+2026-12-05T09:02:56.8087001Z Prepared 93 source files; migrated ten native combat registrations, omitted spell grants/inputs. This is NOT a compilable or playable port yet.
+2026-12-05T09:02:56.9078447Z Prepared native staff candidate: 61 Java files, 80 original native keys, 284 source-pinned assets; runtime acceptance required.
+2026-12-05T09:02:57.0137946Z Verified and generated native Wukong staff source 8fabccd3e2753907cbb102a8c0d6e84aa150f65c
+2026-12-05T09:02:57.9078258Z 
+2026-12-05T09:02:57.9097527Z > Task :wukongProvider:createMinecraftArtifacts
+2026-12-05T09:02:57.9098495Z Loaded 131 artifacts from /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/wukong-port-compile/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+2026-12-05T09:02:57.9099663Z [1m*** Started working on [4mdownloadJson[23;0m[23;0m
+2026-12-05T09:02:57.9100242Z  [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.01s
+2026-12-05T09:02:57.9100869Z [1m*** Started working on [4mdownloadServer[23;0m[23;0m
+2026-12-05T09:02:57.9101390Z [1m*** Started working on [4mdownloadClient[23;0m[23;0m
+2026-12-05T09:02:57.9101928Z [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+2026-12-05T09:02:57.9102463Z  [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.02s
+2026-12-05T09:02:57.9102967Z  [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.02s
+2026-12-05T09:02:57.9103489Z  [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.02s
+2026-12-05T09:02:57.9103997Z [1m*** Started working on [4mstripClient[23;0m[23;0m
+2026-12-05T09:02:57.9104497Z  [1m[92m♻[23;0m Used cache of [4mstripClient[23;0m in 0.00s
+2026-12-05T09:02:57.9104984Z [1m*** Started working on [4mmergeMappings[23;0m[23;0m
+2026-12-05T09:02:57.9105495Z  [1m[92m♻[23;0m Used cache of [4mmergeMappings[23;0m in 0.00s
+2026-12-05T09:02:57.9105994Z [1m*** Started working on [4mextractServer[23;0m[23;0m
+2026-12-05T09:02:57.9106487Z  [1m[92m♻[23;0m Used cache of [4mextractServer[23;0m in 0.00s
+2026-12-05T09:02:57.9107189Z [1m*** Started working on [4mstripServer[23;0m[23;0m
+2026-12-05T09:02:57.9107559Z  [1m[92m♻[23;0m Used cache of [4mstripServer[23;0m in 0.00s
+2026-12-05T09:02:57.9107914Z [1m*** Started working on [4mmerge[23;0m[23;0m
+2026-12-05T09:02:57.9108251Z  [1m[92m♻[23;0m Used cache of [4mmerge[23;0m in 0.00s
+2026-12-05T09:02:57.9108582Z [1m*** Started working on [4mrename[23;0m[23;0m
+2026-12-05T09:02:57.9108922Z  [1m[92m♻[23;0m Used cache of [4mrename[23;0m in 0.00s
+2026-12-05T09:02:57.9109267Z [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
+2026-12-05T09:02:57.9109626Z  [1m[92m♻[23;0m Used cache of [4mbinaryPatch[23;0m in 0.00s
+2026-12-05T09:02:57.9110444Z [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
+2026-12-05T09:02:57.9111036Z  [1m[92m♻[23;0m Used cache of [4mcopyUnpatchedClasses[23;0m in 0.00s
+2026-12-05T09:02:57.9111498Z [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
+2026-12-05T09:02:57.9111912Z  [1m[92m♻[23;0m Used cache of [4mapplyDevTransforms[23;0m in 0.00s
+2026-12-05T09:02:57.9112325Z [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
+2026-12-05T09:02:57.9112747Z  [1m[92m♻[23;0m Used cache of [4mbinaryWithNeoForge[23;0m in 0.00s
+2026-12-05T09:02:57.9113064Z Total runtime: 0.61s
+2026-12-05T09:02:57.9113184Z 
+2026-12-05T09:02:58.7079401Z 
+2026-12-05T09:02:58.7118071Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:29: warning: [removal] styleProvider(Function<LivingEntityPatch<?>,Style>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7137591Z                     .styleProvider((livingEntityPatch) -> {
+2026-12-05T09:02:58.7137972Z > Task :wukongProvider:compileJava
+2026-12-05T09:02:58.7170008Z                     ^
+2026-12-05T09:02:58.7179029Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:43: warning: [removal] hitSound(SoundEvent) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7183123Z             .hitSound(EpicFightSounds.BLUNT_HIT.get())
+2026-12-05T09:02:58.7183592Z             ^
+2026-12-05T09:02:58.7184956Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:47: warning: [removal] passiveSkill(Skill) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7186378Z             .passiveSkill(WukongSkills.STAFF_SPIN)
+2026-12-05T09:02:58.7186932Z             ^
+2026-12-05T09:02:58.7188781Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:48: warning: [removal] newStyleCombo(Style,AnimationAccessor<? extends AttackAnimation>...) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7190651Z             .newStyleCombo(WukongStyles.SMASH,//劈棍
+2026-12-05T09:02:58.7217198Z             ^
+2026-12-05T09:02:58.7248278Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:55: warning: [removal] innateSkill(Style,Function<ItemStack,Skill>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7264070Z             .innateSkill(WukongStyles.SMASH, (itemstack) -> WukongSkills.SMASH_HEAVY_ATTACK)
+2026-12-05T09:02:58.7298571Z             ^
+2026-12-05T09:02:58.7300619Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:56: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7302543Z             .livingMotionModifier(WukongStyles.SMASH, LivingMotions.IDLE, WukongAnimations.IDLE)
+2026-12-05T09:02:58.7303154Z             ^
+2026-12-05T09:02:58.7304767Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:57: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7306415Z             .livingMotionModifier(WukongStyles.SMASH, LivingMotions.WALK, WukongAnimations.RUN)
+2026-12-05T09:02:58.7306965Z             ^
+2026-12-05T09:02:58.7308870Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:58: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7310631Z             .livingMotionModifier(WukongStyles.SMASH, LivingMotions.CHASE, WukongAnimations.DASH)
+2026-12-05T09:02:58.7315654Z             ^
+2026-12-05T09:02:58.7317559Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:59: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7319332Z             .livingMotionModifier(WukongStyles.SMASH, LivingMotions.RUN, WukongAnimations.DASH)
+2026-12-05T09:02:58.7319878Z             ^
+2026-12-05T09:02:58.7321674Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:60: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7323493Z             .livingMotionModifier(WukongStyles.SMASH, LivingMotions.SWIM, WukongAnimations.WALK)
+2026-12-05T09:02:58.7324030Z             ^
+2026-12-05T09:02:58.7325840Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:61: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7327763Z             .livingMotionModifier(WukongStyles.SMASH, LivingMotions.JUMP, WukongAnimations.JUMP)
+2026-12-05T09:02:58.7328306Z             ^
+2026-12-05T09:02:58.7330141Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:62: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7331914Z             .livingMotionModifier(WukongStyles.SMASH, LivingMotions.FALL, WukongAnimations.FALL)
+2026-12-05T09:02:58.7332441Z             ^
+2026-12-05T09:02:58.7334023Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:63: warning: [removal] newStyleCombo(Style,AnimationAccessor<? extends AttackAnimation>...) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7335899Z             .newStyleCombo(WukongStyles.THRUST,      //戳棍
+2026-12-05T09:02:58.7336316Z             ^
+2026-12-05T09:02:58.7337892Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:70: warning: [removal] innateSkill(Style,Function<ItemStack,Skill>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7339530Z             .innateSkill(WukongStyles.THRUST, (itemstack) -> WukongSkills.THRUST_HEAVY_ATTACK)
+2026-12-05T09:02:58.7340053Z             ^
+2026-12-05T09:02:58.7341847Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:71: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7343634Z             .livingMotionModifier(WukongStyles.THRUST, LivingMotions.IDLE, WukongAnimations.IDLE)
+2026-12-05T09:02:58.7344167Z             ^
+2026-12-05T09:02:58.7346299Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:72: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7348151Z             .livingMotionModifier(WukongStyles.THRUST, LivingMotions.WALK, WukongAnimations.RUN)
+2026-12-05T09:02:58.7348671Z             ^
+2026-12-05T09:02:58.7350383Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:73: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7352751Z             .livingMotionModifier(WukongStyles.THRUST, LivingMotions.CHASE, WukongAnimations.DASH)
+2026-12-05T09:02:58.7353322Z             ^
+2026-12-05T09:02:58.7355112Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:74: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7357093Z             .livingMotionModifier(WukongStyles.THRUST, LivingMotions.RUN, WukongAnimations.DASH)
+2026-12-05T09:02:58.7357670Z             ^
+2026-12-05T09:02:58.7359450Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:75: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7361212Z             .livingMotionModifier(WukongStyles.THRUST, LivingMotions.SWIM, WukongAnimations.WALK)
+2026-12-05T09:02:58.7361771Z             ^
+2026-12-05T09:02:58.7363517Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:76: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7365299Z             .livingMotionModifier(WukongStyles.THRUST, LivingMotions.JUMP, WukongAnimations.JUMP)
+2026-12-05T09:02:58.7365859Z             ^
+2026-12-05T09:02:58.7367782Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:77: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7369571Z             .livingMotionModifier(WukongStyles.THRUST, LivingMotions.FALL, WukongAnimations.FALL)
+2026-12-05T09:02:58.7370134Z             ^
+2026-12-05T09:02:58.7371777Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:78: warning: [removal] newStyleCombo(Style,AnimationAccessor<? extends AttackAnimation>...) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7373607Z             .newStyleCombo(WukongStyles.PILLAR,//立棍
+2026-12-05T09:02:58.7374063Z             ^
+2026-12-05T09:02:58.7375489Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:87: warning: [removal] innateSkill(Style,Function<ItemStack,Skill>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7377316Z             .innateSkill(WukongStyles.PILLAR, (itemstack) -> WukongSkills.PILLAR_HEAVY_ATTACK)
+2026-12-05T09:02:58.7378195Z             ^
+2026-12-05T09:02:58.7380371Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:88: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7382240Z             .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.IDLE, WukongAnimations.IDLE)
+2026-12-05T09:02:58.7382814Z             ^
+2026-12-05T09:02:58.7384609Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:89: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7386422Z             .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.WALK, WukongAnimations.RUN)
+2026-12-05T09:02:58.7387149Z             ^
+2026-12-05T09:02:58.7388912Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:90: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7390664Z             .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.CHASE, WukongAnimations.DASH)
+2026-12-05T09:02:58.7391220Z             ^
+2026-12-05T09:02:58.7392956Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:91: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7394868Z             .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.RUN, WukongAnimations.DASH)
+2026-12-05T09:02:58.7397444Z             ^
+2026-12-05T09:02:58.7399331Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:92: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7401104Z             .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.SWIM, WukongAnimations.WALK)
+2026-12-05T09:02:58.7401665Z             ^
+2026-12-05T09:02:58.7403391Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:93: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7405119Z             .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.JUMP, WukongAnimations.JUMP)
+2026-12-05T09:02:58.7405693Z             ^
+2026-12-05T09:02:58.7407523Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:94: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7409354Z             .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.FALL, WukongAnimations.FALL)
+2026-12-05T09:02:58.7409922Z             ^
+2026-12-05T09:02:58.7411592Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:95: warning: [removal] newStyleCombo(Style,AnimationAccessor<? extends AttackAnimation>...) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7413324Z             .newStyleCombo(WukongStyles.GREATSAGE,//大圣模型
+2026-12-05T09:02:58.7413935Z             ^
+2026-12-05T09:02:58.7415492Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:103: warning: [removal] innateSkill(Style,Function<ItemStack,Skill>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7417261Z             .innateSkill(WukongStyles.GREATSAGE, (itemstack) -> WukongSkills.GREATSAGE_HEAVY_ATTACK)
+2026-12-05T09:02:58.7417800Z             ^
+2026-12-05T09:02:58.7419551Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:104: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7421360Z             .livingMotionModifier(WukongStyles.GREATSAGE, LivingMotions.IDLE, WukongAnimations.IDLE)
+2026-12-05T09:02:58.7421922Z             ^
+2026-12-05T09:02:58.7423657Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:105: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7425449Z             .livingMotionModifier(WukongStyles.GREATSAGE, LivingMotions.WALK, WukongAnimations.RUN)
+2026-12-05T09:02:58.7425998Z             ^
+2026-12-05T09:02:58.7427804Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:106: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7429590Z             .livingMotionModifier(WukongStyles.GREATSAGE, LivingMotions.CHASE, WukongAnimations.DASH)
+2026-12-05T09:02:58.7430133Z             ^
+2026-12-05T09:02:58.7431858Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:107: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7433643Z             .livingMotionModifier(WukongStyles.GREATSAGE, LivingMotions.RUN, WukongAnimations.DASH)
+2026-12-05T09:02:58.7434174Z             ^
+2026-12-05T09:02:58.7435879Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:108: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7437786Z             .livingMotionModifier(WukongStyles.GREATSAGE, LivingMotions.SWIM, WukongAnimations.WALK)
+2026-12-05T09:02:58.7438330Z             ^
+2026-12-05T09:02:58.7440041Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:109: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7441796Z             .livingMotionModifier(WukongStyles.GREATSAGE, LivingMotions.JUMP, WukongAnimations.JUMP)
+2026-12-05T09:02:58.7442330Z             ^
+2026-12-05T09:02:58.7444137Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:110: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7446279Z             .livingMotionModifier(WukongStyles.GREATSAGE, LivingMotions.FALL, WukongAnimations.FALL);
+2026-12-05T09:02:58.7446944Z             ^
+2026-12-05T09:02:58.7448434Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:119: warning: [removal] styleProvider(Function<LivingEntityPatch<?>,Style>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7449936Z                     .styleProvider((livingEntityPatch) -> {
+2026-12-05T09:02:58.7450339Z                     ^
+2026-12-05T09:02:58.7451660Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:133: warning: [removal] hitSound(SoundEvent) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7453109Z                     .hitSound(EpicFightSounds.BLUNT_HIT.get())
+2026-12-05T09:02:58.7453523Z                     ^
+2026-12-05T09:02:58.7454849Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:137: warning: [removal] passiveSkill(Skill) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7456255Z                     .passiveSkill(WukongSkills.STAFF_SPIN)
+2026-12-05T09:02:58.7456791Z                     ^
+2026-12-05T09:02:58.7458385Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:139: warning: [removal] newStyleCombo(Style,AnimationAccessor<? extends AttackAnimation>...) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7459909Z                     .newStyleCombo(WukongStyles.SMASH,
+2026-12-05T09:02:58.7460291Z                     ^
+2026-12-05T09:02:58.7461708Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:147: warning: [removal] innateSkill(Style,Function<ItemStack,Skill>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7463273Z                     .innateSkill(WukongStyles.SMASH, (itemstack) -> WukongSkills.SMASH_HEAVY_ATTACK)
+2026-12-05T09:02:58.7463768Z                     ^
+2026-12-05T09:02:58.7465467Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:148: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7467343Z                     .livingMotionModifier(WukongStyles.SMASH, LivingMotions.IDLE, WukongAnimations.IDLE)
+2026-12-05T09:02:58.7467869Z                     ^
+2026-12-05T09:02:58.7469619Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:149: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7471377Z                     .livingMotionModifier(WukongStyles.SMASH, LivingMotions.WALK, WukongAnimations.RUN)
+2026-12-05T09:02:58.7471906Z                     ^
+2026-12-05T09:02:58.7473627Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:150: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7475391Z                     .livingMotionModifier(WukongStyles.SMASH, LivingMotions.CHASE, WukongAnimations.DASH)
+2026-12-05T09:02:58.7476110Z                     ^
+2026-12-05T09:02:58.7478318Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:151: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7480092Z                     .livingMotionModifier(WukongStyles.SMASH, LivingMotions.RUN, WukongAnimations.DASH)
+2026-12-05T09:02:58.7480610Z                     ^
+2026-12-05T09:02:58.7482331Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:152: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7484090Z                     .livingMotionModifier(WukongStyles.SMASH, LivingMotions.SWIM, WukongAnimations.WALK)
+2026-12-05T09:02:58.7484618Z                     ^
+2026-12-05T09:02:58.7486848Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:153: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7488802Z                     .livingMotionModifier(WukongStyles.SMASH, LivingMotions.JUMP, WukongAnimations.JUMP)
+2026-12-05T09:02:58.7489481Z                     ^
+2026-12-05T09:02:58.7491359Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:154: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7516152Z                     .livingMotionModifier(WukongStyles.SMASH, LivingMotions.FALL, WukongAnimations.FALL)
+2026-12-05T09:02:58.7516861Z                     ^
+2026-12-05T09:02:58.7518580Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:156: warning: [removal] newStyleCombo(Style,AnimationAccessor<? extends AttackAnimation>...) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7520167Z                     .newStyleCombo(WukongStyles.THRUST,
+2026-12-05T09:02:58.7520543Z                     ^
+2026-12-05T09:02:58.7522008Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:164: warning: [removal] innateSkill(Style,Function<ItemStack,Skill>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7523637Z                     .innateSkill(WukongStyles.THRUST, (itemstack) -> WukongSkills.THRUST_HEAVY_ATTACK)
+2026-12-05T09:02:58.7524156Z                     ^
+2026-12-05T09:02:58.7525932Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:165: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7527817Z                     .livingMotionModifier(WukongStyles.THRUST, LivingMotions.IDLE, WukongAnimations.IDLE)
+2026-12-05T09:02:58.7528342Z                     ^
+2026-12-05T09:02:58.7530085Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:166: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7532157Z                     .livingMotionModifier(WukongStyles.THRUST, LivingMotions.WALK, WukongAnimations.RUN)
+2026-12-05T09:02:58.7532715Z                     ^
+2026-12-05T09:02:58.7534509Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:167: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7536307Z                     .livingMotionModifier(WukongStyles.THRUST, LivingMotions.CHASE, WukongAnimations.DASH)
+2026-12-05T09:02:58.7536942Z                     ^
+2026-12-05T09:02:58.7538684Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:168: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7540482Z                     .livingMotionModifier(WukongStyles.THRUST, LivingMotions.RUN, WukongAnimations.DASH)
+2026-12-05T09:02:58.7541015Z                     ^
+2026-12-05T09:02:58.7542781Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:169: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7544599Z                     .livingMotionModifier(WukongStyles.THRUST, LivingMotions.SWIM, WukongAnimations.WALK)
+2026-12-05T09:02:58.7545138Z                     ^
+2026-12-05T09:02:58.7547058Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:170: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7548834Z                     .livingMotionModifier(WukongStyles.THRUST, LivingMotions.JUMP, WukongAnimations.JUMP)
+2026-12-05T09:02:58.7549355Z                     ^
+2026-12-05T09:02:58.7551198Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:171: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7553047Z                     .livingMotionModifier(WukongStyles.THRUST, LivingMotions.FALL, WukongAnimations.FALL)
+2026-12-05T09:02:58.7553587Z                     ^
+2026-12-05T09:02:58.7555184Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:173: warning: [removal] newStyleCombo(Style,AnimationAccessor<? extends AttackAnimation>...) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7556857Z                     .newStyleCombo(WukongStyles.PILLAR,
+2026-12-05T09:02:58.7557251Z                     ^
+2026-12-05T09:02:58.7558732Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:182: warning: [removal] innateSkill(Style,Function<ItemStack,Skill>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7560267Z                     .innateSkill(WukongStyles.PILLAR, (itemstack) -> WukongSkills.PILLAR_HEAVY_ATTACK)
+2026-12-05T09:02:58.7560766Z                     ^
+2026-12-05T09:02:58.7562697Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:183: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7564592Z                     .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.IDLE, WukongAnimations.IDLE)
+2026-12-05T09:02:58.7565117Z                     ^
+2026-12-05T09:02:58.7567027Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:184: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7568822Z                     .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.WALK, WukongAnimations.RUN)
+2026-12-05T09:02:58.7569343Z                     ^
+2026-12-05T09:02:58.7571111Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:185: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7572913Z                     .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.CHASE, WukongAnimations.DASH)
+2026-12-05T09:02:58.7573428Z                     ^
+2026-12-05T09:02:58.7575190Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:186: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7577133Z                     .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.RUN, WukongAnimations.DASH)
+2026-12-05T09:02:58.7577666Z                     ^
+2026-12-05T09:02:58.7579439Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:187: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7581210Z                     .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.SWIM, WukongAnimations.WALK)
+2026-12-05T09:02:58.7581748Z                     ^
+2026-12-05T09:02:58.7583485Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:188: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7585231Z                     .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.JUMP, WukongAnimations.JUMP)
+2026-12-05T09:02:58.7585768Z                     ^
+2026-12-05T09:02:58.7587692Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java:189: warning: [removal] livingMotionModifier(Style,LivingMotion,AnimationAccessor<? extends StaticAnimation>) in Builder has been deprecated and marked for removal
+2026-12-05T09:02:58.7589454Z                     .livingMotionModifier(WukongStyles.PILLAR, LivingMotions.FALL, WukongAnimations.FALL)
+2026-12-05T09:02:58.7589997Z                     ^
+2026-12-05T09:02:58.7591707Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/skill/custom/wukong/StaffPassive.java:207: warning: [removal] setKeyBind(KeyMapping,boolean) in ControlEngine has been deprecated and marked for removal
+2026-12-05T09:02:58.7593247Z             ControlEngine.setKeyBind(Minecraft.getInstance().options.keySprint,false);
+2026-12-05T09:02:58.7593928Z                          ^
+2026-12-05T09:02:58.7595446Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/skill/custom/wukong/PillarHeavyAttack.java:294: warning: [removal] setKeyBind(KeyMapping,boolean) in ControlEngine has been deprecated and marked for removal
+2026-12-05T09:02:58.7597263Z                 ControlEngine.setKeyBind(mc.options.keySprint, false);
+2026-12-05T09:02:58.7597686Z                              ^
+2026-12-05T09:02:58.7599009Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/animation/WukongAnimations.java:61: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:58.7600482Z @EventBusSubscriber(modid = WukongMoveset.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:58.7600998Z                                                   ^
+2026-12-05T09:02:58.7602266Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/animation/WukongAnimations.java:61: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:58.7603713Z @EventBusSubscriber(modid = WukongMoveset.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:58.7604245Z                                                                           ^
+2026-12-05T09:02:58.7605434Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/Config.java:20: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:58.7606894Z @EventBusSubscriber(modid = WukongMoveset.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
+2026-12-05T09:02:58.7607403Z                                                   ^
+2026-12-05T09:02:58.7608557Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/Config.java:20: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:58.7609907Z @EventBusSubscriber(modid = WukongMoveset.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
+2026-12-05T09:02:58.7610442Z                                                                           ^
+2026-12-05T09:02:58.7611922Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/client/event/CameraAnim.java:72: warning: [removal] getPlayerPatch() in ClientEngine has been deprecated and marked for removal
+2026-12-05T09:02:58.7613325Z         if (ClientEngine.getInstance().getPlayerPatch() == null) {
+2026-12-05T09:02:58.7613775Z                                       ^
+2026-12-05T09:02:58.7615010Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/client/event/CameraAnim.java:92: warning: [removal] getPlayerPatch() in ClientEngine has been deprecated and marked for removal
+2026-12-05T09:02:58.7616654Z             OpenMatrix4f rotationMatrix = ClientEngine.getInstance().getPlayerPatch().getMatrix((float)partialTicks);
+2026-12-05T09:02:58.7617267Z                                                                     ^
+2026-12-05T09:02:58.7618648Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/client/keymapping/WukongKeyMappings.java:41: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:58.7620075Z @EventBusSubscriber(value = {Dist.CLIENT},bus = EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:58.7620555Z                                           ^
+2026-12-05T09:02:58.7621799Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/client/keymapping/WukongKeyMappings.java:41: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-05T09:02:58.7623411Z @EventBusSubscriber(value = {Dist.CLIENT},bus = EventBusSubscriber.Bus.MOD)
+2026-12-05T09:02:58.7624027Z                                                                   ^
+2026-12-05T09:02:58.7624945Z Note: /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.wukong-port-work/src/main/java/com/p1nero/wukong/epicfight/weapon/WukongWeaponCapabilityPresets.java uses or overrides a deprecated API.
+2026-12-05T09:02:58.7625868Z Note: Recompile with -Xlint:deprecation for details.
+2026-12-05T09:02:58.7626350Z Note: Some input files use unchecked or unsafe operations.
+2026-12-05T09:02:58.7626928Z Note: Recompile with -Xlint:unchecked for details.
+2026-12-05T09:02:58.7627314Z 79 warnings
+2026-12-05T09:02:58.8078747Z 
+2026-12-05T09:02:58.8079228Z > Task :wukongProvider:processResources
+2026-12-05T09:02:58.8079667Z > Task :wukongProvider:classes
+2026-12-05T09:02:58.8080041Z > Task :wukongProvider:jarJar NO-SOURCE
+2026-12-05T09:02:59.2078467Z > Task :wukongProvider:jar
+2026-12-05T09:03:01.1078469Z 
+2026-12-05T09:03:01.1078920Z > Task :runModernClientSmoke
+2026-12-05T09:03:01.1079313Z WARN StatusConsoleListener Advanced terminal features are not available in this environment
+2026-12-05T09:03:01.1080270Z [09:03:00] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.259, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.259, --fml.neoFormVersion, 20240808.144430, --username, HG_Modern_Test, --width, 1280, --height, 720]
+2026-12-05T09:03:01.1081214Z [09:03:00] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+2026-12-05T09:03:01.1081751Z [09:03:00] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+2026-12-05T09:03:01.1082266Z [09:03:00] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+2026-12-05T09:03:01.1082579Z [09:03:01] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+2026-12-05T09:03:01.3087935Z [09:03:01] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+2026-12-05T09:03:01.3107868Z [09:03:01] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%23126!/ Service=ModLauncher Env=CLIENT
+2026-12-05T09:03:01.4078742Z [09:03:01] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 22.1.2, 256 bits) GL version 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1, Mesa
+2026-12-05T09:03:01.6105742Z [09:03:01] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 4 dependencies adding them to mods collection
+2026-12-05T09:03:01.6117679Z [09:03:01] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+2026-12-05T09:03:01.6118200Z      Mod List:
+2026-12-05T09:03:01.6118565Z 		Name Version (Mod Id)
+2026-12-05T09:03:01.6118832Z 
+2026-12-05T09:03:01.6119066Z 		Automobility 0.5.0.b (automobility)
+2026-12-05T09:03:01.6119453Z 		Curios API 9.5.1+1.21.1 (curios)
+2026-12-05T09:03:01.6119832Z 		Epic Fight 21.17.3.1 (epicfight)
+2026-12-05T09:03:01.6120205Z 		Epic Parcool 21.0.0 (epicparcool)
+2026-12-05T09:03:01.6120584Z 		GeckoLib 4 4.9.5 (geckolib)
+2026-12-05T09:03:01.6120973Z 		Hunters and Gates 0.6.0-alpha.2 (huntersgates)
+2026-12-05T09:03:01.6121494Z 		Hunters and Gates Rendered Client Tests 0.6.0-alpha.2 (huntersgates_client_test)
+2026-12-05T09:03:01.6122010Z 		LostCities 1.21-8.4.8 (lostcities)
+2026-12-05T09:03:01.6122386Z 		Minecraft 1.21.1 (minecraft)
+2026-12-05T09:03:01.6122766Z 		Minecraft Transit Railway 4.1.0-beta.2 (mtr)
+2026-12-05T09:03:01.6123166Z 		NeoForge 21.1.259 (neoforge)
+2026-12-05T09:03:01.6123520Z 		ParCool! 3.4.3.3 (pa

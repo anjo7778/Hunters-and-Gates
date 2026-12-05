@@ -1,0 +1,707 @@
+","route":"1752635760023450680","counts":[1,1,0,0,0,0],"counts_order":["visible_vehicles","at_origin","matching_itinerary","open_stopped_fleet","native_door_boxes","platform_valid_boxes"],"fleet":[{"origin":"-7812872963428855120","destination":"-7812872963428855120","door_multiplier":-1,"vehicle":"-6480117377567904094","route":"0","native_doors_open":false,"next_route":"9105535374381168281","head":[423.5,84.0,-132.44036593212462],"moving":true}],"doors":[],"selected":"none","on_ground":true,"horizontal_collision":false,"below_player":"Block{mtr:platform}[door_type\u003dnone,facing\u003dnorth,side\u003d0]","actual_waiting_input":{"velocity":[0.0,-0.0784000015258789,0.0],"forward_key":false,"shift_down":true,"jump_key":false,"position":[426.5,85.0,-126.5],"crouching":true,"client_tick":30221,"on_ground":true,"crouch_key":true},"last_server_tick":30181,"last_native_millis":1796463016536,"last_native_fleet":[{"current_platform":"-2288079186907173150","door_multiplier":-1,"vehicle":"899720151542820203","on_route":false,"next_route":"1752635760023450680","head":[-653.0,84.0,-191.5],"next_platform":"-2288079186907173150","current_route":"0","siding":"-7864931648728248149"},{"current_platform":"-7812872963428855120","door_multiplier":-1,"vehicle":"-6480117377567904094","on_route":true,"next_route":"9105535374381168281","head":[423.43027590013185,84.0,-108.54862847603984],"next_platform":"-7812872963428855120","current_route":"0","siding":"4449942400606666660"}]}
+2026-12-05T09:32:49.2093170Z [09:32:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native passenger timetable diagnostic {"server_tick":30181,"journey":"return_train","deadline_native_millis":1796464302736,"native_millis":1796463016536,"fleet":[{"current_platform":"-2288079186907173150","door_multiplier":-1,"vehicle":"899720151542820203","on_route":false,"next_route":"1752635760023450680","head":[-653.0,84.0,-191.5],"next_platform":"-2288079186907173150","current_route":"0","siding":"-7864931648728248149"},{"current_platform":"-7812872963428855120","door_multiplier":-1,"vehicle":"-6480117377567904094","on_route":true,"next_route":"9105535374381168281","head":[423.43027590013185,84.0,-108.54862847603984],"next_platform":"-7812872963428855120","current_route":"0","siding":"4449942400606666660"}]}
+2026-12-05T09:32:51.2093242Z [09:32:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native passenger boarding diagnostic {"journey":"return_train","sample":258,"client_tick":30260,"player":[426.5,85.0,-126.5],"origin_platform":"-7812872963428855120","destination_platform":"-2288079186907173150","route":"1752635760023450680","counts":[1,1,1,0,0,0],"counts_order":["visible_vehicles","at_origin","matching_itinerary","open_stopped_fleet","native_door_boxes","platform_valid_boxes"],"fleet":[{"origin":"-7812872963428855120","destination":"-2288079186907173150","door_multiplier":-1,"vehicle":"-6480117377567904094","route":"9105535374381168281","native_doors_open":false,"next_route":"1752635760023450680","head":[423.5,84.0,-140.4969523271019],"moving":true}],"doors":[],"selected":"none","on_ground":true,"horizontal_collision":false,"below_player":"Block{mtr:platform}[door_type\u003dnone,facing\u003dnorth,side\u003d0]","actual_waiting_input":{"velocity":[0.0,-0.0784000015258789,0.0],"forward_key":false,"shift_down":true,"jump_key":false,"position":[426.5,85.0,-126.5],"crouching":true,"client_tick":30260,"on_ground":true,"crouch_key":true},"last_server_tick":30221,"last_native_millis":1796463018536,"last_native_fleet":[{"current_platform":"-2288079186907173150","door_multiplier":-1,"vehicle":"899720151542820203","on_route":false,"next_route":"1752635760023450680","head":[-653.0,84.0,-191.5],"next_platform":"-2288079186907173150","current_route":"0","siding":"-7864931648728248149"},{"current_platform":"-7812872963428855120","door_multiplier":-1,"vehicle":"-6480117377567904094","on_route":true,"next_route":"1752635760023450680","head":[423.5,84.0,-132.7398499388791],"next_platform":"-2288079186907173150","current_route":"9105535374381168281","siding":"4449942400606666660"}]}
+2026-12-05T09:32:51.2129567Z [09:32:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native passenger timetable diagnostic {"server_tick":30221,"journey":"return_train","deadline_native_millis":1796464302736,"native_millis":1796463018536,"fleet":[{"current_platform":"-2288079186907173150","door_multiplier":-1,"vehicle":"899720151542820203","on_route":false,"next_route":"1752635760023450680","head":[-653.0,84.0,-191.5],"next_platform":"-2288079186907173150","current_route":"0","siding":"-7864931648728248149"},{"current_platform":"-7812872963428855120","door_multiplier":-1,"vehicle":"-6480117377567904094","on_route":true,"next_route":"1752635760023450680","head":[423.5,84.0,-132.7398499388791],"next_platform":"-2288079186907173150","current_route":"9105535374381168281","siding":"4449942400606666660"}]}
+2026-12-05T09:32:51.7082016Z [09:32:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic return_train {"client_visible_vehicles":1,"sample":54,"client_posture":{"velocity":[0.0,-0.0784000015258789,0.0],"forward_key":false,"shift_down":true,"jump_key":false,"position":[426.5,85.0,-126.5],"crouching":true,"client_tick":30269,"on_ground":true,"crouch_key":true},"server_player":{"no_gravity":false,"no_physics":false,"uuid":"2c6c04d7-358b-3034-a651-77d6014b06da","pose":"CROUCHING","on_ground":true,"crouching":true,"entity_invulnerable":false,"position":[426.5,85.0,-126.5],"shift_down":true,"flying":false,"server_tick":30269,"velocity":[0.0,-0.0784000015258789,0.0],"game_mode":"survival"},"native_millis":1796463020936,"observation_reason":"periodic_wait_posture","fleet":[{"current_platform":"-2288079186907173150","door_multiplier":-1,"vehicle":"899720151542820203","on_route":false,"next_route":"1752635760023450680","head":[-653.0,84.0,-191.5],"next_platform":"-2288079186907173150","current_route":"0","siding":"-7864931648728248149"},{"current_platform":"-7812872963428855120","door_multiplier":-1,"vehicle":"-6480117377567904094","on_route":true,"next_route":"1752635760023450680","head":[423.5,84.0,-140.5],"next_platform":"-2288079186907173150","current_route":"9105535374381168281","siding":"4449942400606666660"}],"server_tick":30269,"client_tick":30269,"native_client":{"registered":true,"update_radius":80.0,"component_vehicle_visibility":[{"pending_native_update":false,"vehicle":"899720151542820203","kept_this_native_frame":false,"in_server_existing_view":false},{"pending_native_update":false,"vehicle":"-6480117377567904094","kept_this_native_frame":false,"in_server_existing_view":true}],"scope":"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.","position":[422,86,-127]},"client_vehicle_ids":["-6480117377567904094"],"client_player":[426.5,85.0,-126.5]}
+2026-12-05T09:32:52.4079078Z [09:32:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_RAIL_SUPPORTED_APPROACH {
+2026-12-05T09:32:52.4079619Z   "actual_body_box": [
+2026-12-05T09:32:52.4079854Z     426.19999998807907,
+2026-12-05T09:32:52.4080099Z     85.0,
+2026-12-05T09:32:52.4080295Z     -126.80000001192093,
+2026-12-05T09:32:52.4080527Z     426.80000001192093,
+2026-12-05T09:32:52.4080731Z     86.5,
+2026-12-05T09:32:52.4080911Z     -126.19999998807907
+2026-12-05T09:32:52.4081110Z   ],
+2026-12-05T09:32:52.4081301Z   "journey": "return_train",
+2026-12-05T09:32:52.4081533Z   "schema": 1,
+2026-12-05T09:32:52.4081743Z   "native_model": "light_rail_3r_rht",
+2026-12-05T09:32:52.4082013Z   "native_route": "1752635760023450680",
+2026-12-05T09:32:52.4082276Z   "native_vehicle": "-6480117377567904094",
+2026-12-05T09:32:52.4082541Z   "native_door_box": [
+2026-12-05T09:32:52.4082740Z     1.25,
+2026-12-05T09:32:52.4082919Z     1.0,
+2026-12-05T09:32:52.4083095Z     -0.875,
+2026-12-05T09:32:52.4083282Z     1.5,
+2026-12-05T09:32:52.4083459Z     1.0,
+2026-12-05T09:32:52.4083624Z     0.875
+2026-12-05T09:32:52.4083788Z   ],
+2026-12-05T09:32:52.4083999Z   "ticket": "5d13f9a2-f670-4bb7-8746-4f820c527915",
+2026-12-05T09:32:52.4084322Z   "origin_platform": "-7812872963428855120",
+2026-12-05T09:32:52.4085133Z   "leg": 1,
+2026-12-05T09:32:52.4085517Z   "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+2026-12-05T09:32:52.4085790Z   "car": 0,
+2026-12-05T09:32:52.4085970Z   "client_posture": {
+2026-12-05T09:32:52.4089297Z     "velocity": [
+2026-12-05T09:32:52.4089528Z       0.0,
+2026-12-05T09:32:52.4089714Z       -0.0784000015258789,
+2026-12-05T09:32:52.4089908Z       0.0
+2026-12-05T09:32:52.4090108Z     ],
+2026-12-05T09:32:52.4090301Z     "forward_key": false,
+2026-12-05T09:32:52.4090558Z     "shift_down": true,
+2026-12-05T09:32:52.4090802Z     "jump_key": false,
+2026-12-05T09:32:52.4091007Z     "position": [
+2026-12-05T09:32:52.4091220Z       426.5,
+2026-12-05T09:32:52.4091389Z       85.0,
+2026-12-05T09:32:52.4091559Z       -126.5
+2026-12-05T09:32:52.4091782Z     ],
+2026-12-05T09:32:52.4091955Z     "crouching": true,
+2026-12-05T09:32:52.4092189Z     "client_tick": 30284,
+2026-12-05T09:32:52.4092425Z     "on_ground": true,
+2026-12-05T09:32:52.4092651Z     "crouch_key": true
+2026-12-05T09:32:52.4093277Z   },
+2026-12-05T09:32:52.4093470Z   "phase": "selected_door_observed",
+2026-12-05T09:32:52.4093786Z   "overlapping_loaded_support": [
+2026-12-05T09:32:52.4094046Z     {
+2026-12-05T09:32:52.4094219Z       "block": [
+2026-12-05T09:32:52.4094447Z         426,
+2026-12-05T09:32:52.4094617Z         84,
+2026-12-05T09:32:52.4094826Z         -127
+2026-12-05T09:32:52.4095006Z       ],
+2026-12-05T09:32:52.4095229Z       "center": [
+2026-12-05T09:32:52.4095457Z         426.5,
+2026-12-05T09:32:52.4095671Z         85.0,
+2026-12-05T09:32:52.4095882Z         -126.5
+2026-12-05T09:32:52.4096105Z       ],
+2026-12-05T09:32:52.4096304Z       "actual_collision_box": [
+2026-12-05T09:32:52.4096693Z         426.0,
+2026-12-05T09:32:52.4096921Z         84.0,
+2026-12-05T09:32:52.4097138Z         -127.0,
+2026-12-05T09:32:52.4097353Z         427.0,
+2026-12-05T09:32:52.4097571Z         85.0,
+2026-12-05T09:32:52.4097771Z         -126.0
+2026-12-05T09:32:52.4097986Z       ]
+2026-12-05T09:32:52.4098165Z     }
+2026-12-05T09:32:52.4098352Z   ],
+2026-12-05T09:32:52.4098528Z   "world_target": [
+2026-12-05T09:32:52.4098719Z     424.875,
+2026-12-05T09:32:52.4098897Z     85.05,
+2026-12-05T09:32:52.4099074Z     -129.0
+2026-12-05T09:32:52.4099242Z   ]
+2026-12-05T09:32:52.4099407Z }
+2026-12-05T09:32:52.4099790Z [09:32:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_RAIL_SUPPORTED_APPROACH {
+2026-12-05T09:32:52.4100238Z   "actual_body_box": [
+2026-12-05T09:32:52.4100449Z     426.19999998807907,
+2026-12-05T09:32:52.4100636Z     85.0,
+2026-12-05T09:32:52.4100805Z     -126.80000001192093,
+2026-12-05T09:32:52.4100997Z     426.80000001192093,
+2026-12-05T09:32:52.4101175Z     86.5,
+2026-12-05T09:32:52.4101339Z     -126.19999998807907
+2026-12-05T09:32:52.4101517Z   ],
+2026-12-05T09:32:52.4101691Z   "journey": "return_train",
+2026-12-05T09:32:52.4101897Z   "schema": 1,
+2026-12-05T09:32:52.4102092Z   "native_model": "light_rail_3r_rht",
+2026-12-05T09:32:52.4102339Z   "native_route": "1752635760023450680",
+2026-12-05T09:32:52.4102578Z   "native_vehicle": "-6480117377567904094",
+2026-12-05T09:32:52.4102810Z   "native_door_box": [
+2026-12-05T09:32:52.4102999Z     1.25,
+2026-12-05T09:32:52.4103165Z     1.0,
+2026-12-05T09:32:52.4103334Z     -0.875,
+2026-12-05T09:32:52.4103515Z     1.5,
+2026-12-05T09:32:52.4103673Z     1.0,
+2026-12-05T09:32:52.4103838Z     0.875
+2026-12-05T09:32:52.4104005Z   ],
+2026-12-05T09:32:52.4104196Z   "ticket": "5d13f9a2-f670-4bb7-8746-4f820c527915",
+2026-12-05T09:32:52.4104461Z   "origin_platform": "-7812872963428855120",
+2026-12-05T09:32:52.4104682Z   "leg": 1,
+2026-12-05T09:32:52.4104876Z   "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+2026-12-05T09:32:52.4105113Z   "car": 0,
+2026-12-05T09:32:52.4105292Z   "client_posture": {
+2026-12-05T09:32:52.4105482Z     "velocity": [
+2026-12-05T09:32:52.4105658Z       0.0,
+2026-12-05T09:32:52.4105835Z       -0.0784000015258789,
+2026-12-05T09:32:52.4106036Z       0.0
+2026-12-05T09:32:52.4106206Z     ],
+2026-12-05T09:32:52.4106398Z     "forward_key": false,
+2026-12-05T09:32:52.4106992Z     "shift_down": true,
+2026-12-05T09:32:52.4107180Z     "jump_key": false,
+2026-12-05T09:32:52.4107508Z     "position": [
+2026-12-05T09:32:52.4107687Z       426.5,
+2026-12-05T09:32:52.4107863Z       85.0,
+2026-12-05T09:32:52.4108022Z       -126.5
+2026-12-05T09:32:52.4108182Z     ],
+2026-12-05T09:32:52.4108350Z     "crouching": true,
+2026-12-05T09:32:52.4108549Z     "client_tick": 30284,
+2026-12-05T09:32:52.4108715Z     "on_ground": true,
+2026-12-05T09:32:52.4108843Z     "crouch_key": true
+2026-12-05T09:32:52.4108964Z   },
+2026-12-05T09:32:52.4109095Z   "phase": "firm_support_before_path_release",
+2026-12-05T09:32:52.4109276Z   "overlapping_loaded_support": [
+2026-12-05T09:32:52.4109421Z     {
+2026-12-05T09:32:52.4109536Z       "block": [
+2026-12-05T09:32:52.4109653Z         426,
+2026-12-05T09:32:52.4109762Z         84,
+2026-12-05T09:32:52.4109872Z         -127
+2026-12-05T09:32:52.4110086Z       ],
+2026-12-05T09:32:52.4110249Z       "center": [
+2026-12-05T09:32:52.4110431Z         426.5,
+2026-12-05T09:32:52.4110606Z         85.0,
+2026-12-05T09:32:52.4110778Z         -126.5
+2026-12-05T09:32:52.4110952Z       ],
+2026-12-05T09:32:52.4111124Z       "actual_collision_box": [
+2026-12-05T09:32:52.4111325Z         426.0,
+2026-12-05T09:32:52.4111493Z         84.0,
+2026-12-05T09:32:52.4111660Z         -127.0,
+2026-12-05T09:32:52.4111840Z         427.0,
+2026-12-05T09:32:52.4112005Z         85.0,
+2026-12-05T09:32:52.4112170Z         -126.0
+2026-12-05T09:32:52.4112344Z       ]
+2026-12-05T09:32:52.4112500Z     }
+2026-12-05T09:32:52.4112655Z   ],
+2026-12-05T09:32:52.4112830Z   "world_target": [
+2026-12-05T09:32:52.4113015Z     424.875,
+2026-12-05T09:32:52.4113179Z     85.05,
+2026-12-05T09:32:52.4113341Z     -129.0
+2026-12-05T09:32:52.4113514Z   ]
+2026-12-05T09:32:52.4113687Z }
+2026-12-05T09:32:52.5093304Z [09:32:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_RAIL_SUPPORTED_APPROACH {
+2026-12-05T09:32:52.5093822Z   "actual_body_box": [
+2026-12-05T09:32:52.5094081Z     426.19999998807907,
+2026-12-05T09:32:52.5094297Z     85.0,
+2026-12-05T09:32:52.5094498Z     -126.80000001192093,
+2026-12-05T09:32:52.5094737Z     426.80000001192093,
+2026-12-05T09:32:52.5094957Z     86.79999995231628,
+2026-12-05T09:32:52.5095175Z     -126.19999998807907
+2026-12-05T09:32:52.5095383Z   ],
+2026-12-05T09:32:52.5095592Z   "journey": "return_train",
+2026-12-05T09:32:52.5095804Z   "schema": 1,
+2026-12-05T09:32:52.5096000Z   "native_model": "light_rail_3r_rht",
+2026-12-05T09:32:52.5096295Z   "native_route": "1752635760023450680",
+2026-12-05T09:32:52.5096679Z   "native_vehicle": "-6480117377567904094",
+2026-12-05T09:32:52.5096940Z   "native_door_box": [
+2026-12-05T09:32:52.5097133Z     1.25,
+2026-12-05T09:32:52.5097313Z     1.0,
+2026-12-05T09:32:52.5097655Z     -0.875,
+2026-12-05T09:32:52.5097844Z     1.5,
+2026-12-05T09:32:52.5098076Z     1.0,
+2026-12-05T09:32:52.5098252Z     0.875
+2026-12-05T09:32:52.5098460Z   ],
+2026-12-05T09:32:52.5098674Z   "ticket": "5d13f9a2-f670-4bb7-8746-4f820c527915",
+2026-12-05T09:32:52.5098950Z   "origin_platform": "-7812872963428855120",
+2026-12-05T09:32:52.5099260Z   "leg": 1,
+2026-12-05T09:32:52.5099476Z   "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+2026-12-05T09:32:52.5099724Z   "car": 0,
+2026-12-05T09:32:52.5099903Z   "client_posture": {
+2026-12-05T09:32:52.5100100Z     "velocity": [
+2026-12-05T09:32:52.5100281Z       0.0,
+2026-12-05T09:32:52.5100460Z       -0.0784000015258789,
+2026-12-05T09:32:52.5100659Z       0.0
+2026-12-05T09:32:52.5100822Z     ],
+2026-12-05T09:32:52.5101006Z     "forward_key": true,
+2026-12-05T09:32:52.5101217Z     "shift_down": false,
+2026-12-05T09:32:52.5101420Z     "jump_key": false,
+2026-12-05T09:32:52.5101616Z     "position": [
+2026-12-05T09:32:52.5101799Z       426.5,
+2026-12-05T09:32:52.5101973Z       85.0,
+2026-12-05T09:32:52.5102136Z       -126.5
+2026-12-05T09:32:52.5102304Z     ],
+2026-12-05T09:32:52.5102474Z     "crouching": false,
+2026-12-05T09:32:52.5102612Z     "client_tick": 30286,
+2026-12-05T09:32:52.5102753Z     "on_ground": true,
+2026-12-05T09:32:52.5103317Z     "crouch_key": false
+2026-12-05T09:32:52.5103444Z   },
+2026-12-05T09:32:52.5103700Z   "phase": "ordinary_path_input_requested",
+2026-12-05T09:32:52.5103879Z   "overlapping_loaded_support": [
+2026-12-05T09:32:52.5104022Z     {
+2026-12-05T09:32:52.5104131Z       "block": [
+2026-12-05T09:32:52.5104246Z         426,
+2026-12-05T09:32:52.5104357Z         84,
+2026-12-05T09:32:52.5104470Z         -127
+2026-12-05T09:32:52.5104580Z       ],
+2026-12-05T09:32:52.5104688Z       "center": [
+2026-12-05T09:32:52.5104808Z         426.5,
+2026-12-05T09:32:52.5104919Z         85.0,
+2026-12-05T09:32:52.5105033Z         -126.5
+2026-12-05T09:32:52.5105144Z       ],
+2026-12-05T09:32:52.5105261Z       "actual_collision_box": [
+2026-12-05T09:32:52.5105398Z         426.0,
+2026-12-05T09:32:52.5105581Z         84.0,
+2026-12-05T09:32:52.5105753Z         -127.0,
+2026-12-05T09:32:52.5105940Z         427.0,
+2026-12-05T09:32:52.5106104Z         85.0,
+2026-12-05T09:32:52.5106278Z         -126.0
+2026-12-05T09:32:52.5106463Z       ]
+2026-12-05T09:32:52.5106731Z     }
+2026-12-05T09:32:52.5106895Z   ],
+2026-12-05T09:32:52.5107080Z   "world_target": [
+2026-12-05T09:32:52.5107262Z     424.875,
+2026-12-05T09:32:52.5107434Z     85.05,
+2026-12-05T09:32:52.5107607Z     -129.0
+2026-12-05T09:32:52.5107780Z   ]
+2026-12-05T09:32:52.5107949Z }
+2026-12-05T09:32:53.0086164Z [09:32:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_RAIL_SUPPORTED_APPROACH {
+2026-12-05T09:32:53.0086791Z   "actual_body_box": [
+2026-12-05T09:32:53.0086997Z     425.0911715461997,
+2026-12-05T09:32:53.0087188Z     85.0,
+2026-12-05T09:32:53.0087376Z     -127.60747410104325,
+2026-12-05T09:32:53.0087577Z     425.69117157004155,
+2026-12-05T09:32:53.0087767Z     86.79999995231628,
+2026-12-05T09:32:53.0087955Z     -127.0074740772014
+2026-12-05T09:32:53.0088141Z   ],
+2026-12-05T09:32:53.0088333Z   "journey": "return_train",
+2026-12-05T09:32:53.0088552Z   "schema": 1,
+2026-12-05T09:32:53.0088756Z   "native_model": "light_rail_3r_rht",
+2026-12-05T09:32:53.0089044Z   "native_route": "1752635760023450680",
+2026-12-05T09:32:53.0089301Z   "native_vehicle": "-6480117377567904094",
+2026-12-05T09:32:53.0089547Z   "native_door_box": [
+2026-12-05T09:32:53.0089742Z     1.25,
+2026-12-05T09:32:53.0089906Z     1.0,
+2026-12-05T09:32:53.0090069Z     -0.875,
+2026-12-05T09:32:53.0090234Z     1.5,
+2026-12-05T09:32:53.0090401Z     1.0,
+2026-12-05T09:32:53.0090568Z     0.875
+2026-12-05T09:32:53.0090731Z   ],
+2026-12-05T09:32:53.0090936Z   "ticket": "5d13f9a2-f670-4bb7-8746-4f820c527915",
+2026-12-05T09:32:53.0091218Z   "origin_platform": "-7812872963428855120",
+2026-12-05T09:32:53.0091458Z   "leg": 1,
+2026-12-05T09:32:53.0091666Z   "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+2026-12-05T09:32:53.0091912Z   "car": 0,
+2026-12-05T09:32:53.0092090Z   "client_posture": {
+2026-12-05T09:32:53.0092290Z     "velocity": [
+2026-12-05T09:32:53.0092480Z       0.030412537056747672,
+2026-12-05T09:32:53.0092707Z       -0.0784000015258789,
+2026-12-05T09:32:53.0092921Z       -0.10564262766579875
+2026-12-05T09:32:53.0093114Z     ],
+2026-12-05T09:32:53.0093293Z     "forward_key": true,
+2026-12-05T09:32:53.0093512Z     "shift_down": false,
+2026-12-05T09:32:53.0093717Z     "jump_key": false,
+2026-12-05T09:32:53.0093912Z     "position": [
+2026-12-05T09:32:53.0094099Z       425.3911715581206,
+2026-12-05T09:32:53.0094283Z       85.0,
+2026-12-05T09:32:53.0094458Z       -127.30747408912232
+2026-12-05T09:32:53.0094656Z     ],
+2026-12-05T09:32:53.0094829Z     "crouching": false,
+2026-12-05T09:32:53.0095033Z     "client_tick": 30297,
+2026-12-05T09:32:53.0095236Z     "on_ground": true,
+2026-12-05T09:32:53.0095434Z     "crouch_key": false
+2026-12-05T09:32:53.0095617Z   },
+2026-12-05T09:32:53.0095804Z   "phase": "standing_forward_requested",
+2026-12-05T09:32:53.0096066Z   "overlapping_loaded_support": [
+2026-12-05T09:32:53.0096285Z     {
+2026-12-05T09:32:53.0096450Z       "block": [
+2026-12-05T09:32:53.0096737Z         425,
+2026-12-05T09:32:53.0096902Z         84,
+2026-12-05T09:32:53.0097569Z         -128
+2026-12-05T09:32:53.0097736Z       ],
+2026-12-05T09:32:53.0097900Z       "center": [
+2026-12-05T09:32:53.0098590Z         425.5,
+2026-12-05T09:32:53.0098762Z         85.0,
+2026-12-05T09:32:53.0098934Z         -127.5
+2026-12-05T09:32:53.0099105Z       ],
+2026-12-05T09:32:53.0099284Z       "actual_collision_box": [
+2026-12-05T09:32:53.0099499Z         425.0,
+2026-12-05T09:32:53.0099675Z         84.0,
+2026-12-05T09:32:53.0099845Z         -128.0,
+2026-12-05T09:32:53.0100019Z         426.0,
+2026-12-05T09:32:53.0100191Z         85.0,
+2026-12-05T09:32:53.0100363Z         -127.0
+2026-12-05T09:32:53.0100538Z       ]
+2026-12-05T09:32:53.0100701Z     }
+2026-12-05T09:32:53.0100862Z   ],
+2026-12-05T09:32:53.0101033Z   "world_target": [
+2026-12-05T09:32:53.0101219Z     424.875,
+2026-12-05T09:32:53.0101394Z     85.05,
+2026-12-05T09:32:53.0101562Z     -129.0
+2026-12-05T09:32:53.0101729Z   ]
+2026-12-05T09:32:53.0101893Z }
+2026-12-05T09:32:53.3087392Z [09:32:53] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native passenger boarding diagnostic {"journey":"return_train","sample":259,"client_tick":30302,"player":[425.1712713635834,85.0,-128.31155437057492],"origin_platform":"-7812872963428855120","destination_platform":"-2288079186907173150","route":"1752635760023450680","counts":[1,1,1,1,3,3],"counts_order":["visible_vehicles","at_origin","matching_itinerary","open_stopped_fleet","native_door_boxes","platform_valid_boxes"],"fleet":[{"origin":"-7812872963428855120","destination":"-2288079186907173150","door_multiplier":1,"vehicle":"-6480117377567904094","route":"9105535374381168281","native_doors_open":true,"next_route":"1752635760023450680","head":[423.5,84.0,-140.5],"moving":false}],"doors":[{"platform_valid":true,"target":[424.875,85.05,-135.0],"vertical_difference":0.04999999999999716,"model":"light_rail_3r_rht","vehicle":"-6480117377567904094","native_bounds":[1.25,1.0,-6.875,1.5,1.0,-5.125],"distance_squared":44.825581658654954,"below_target":"Block{minecraft:air}"},{"platform_valid":true,"target":[424.875,85.05,-129.0],"vertical_difference":0.04999999999999716,"model":"light_rail_3r_rht","vehicle":"-6480117377567904094","native_bounds":[1.25,1.0,-0.875,1.5,1.0,0.875],"distance_squared":0.5642341055540555,"below_target":"Block{minecraft:air}"},{"platform_valid":true,"target":[424.875,85.05,-123.0],"vertical_difference":0.04999999999999716,"model":"light_rail_3r_rht","vehicle":"-6480117377567904094","native_bounds":[1.25,1.0,5.125,1.5,1.0,6.875],"distance_squared":28.302886552453153,"below_target":"Block{minecraft:air}"}],"selected":"-6480117377567904094","on_ground":true,"horizontal_collision":false,"below_player":"Block{mtr:platform}[door_type\u003dnone,facing\u003dnorth,side\u003d0]","actual_waiting_input":{"velocity":[-0.03980388407502962,-0.0784000015258789,-0.10939101802985605],"forward_key":true,"shift_down":false,"jump_key":false,"position":[425.1712713635834,85.0,-128.31155437057492],"crouching":false,"client_tick":30302,"on_ground":true,"crouch_key":false},"last_server_tick":30262,"last_native_millis":1796463020586,"last_native_fleet":[{"current_platform":"-2288079186907173150","door_multiplier":-1,"vehicle":"899720151542820203","on_route":false,"next_route":"1752635760023450680","head":[-653.0,84.0,-191.5],"next_platform":"-2288079186907173150","current_route":"0","siding":"-7864931648728248149"},{"current_platform":"-7812872963428855120","door_multiplier":-1,"vehicle":"-6480117377567904094","on_route":true,"next_route":"1752635760023450680","head":[423.5,84.0,-140.5],"next_platform":"-2288079186907173150","current_route":"9105535374381168281","siding":"4449942400606666660"}]}
+2026-12-05T09:32:53.3098912Z [09:32:53] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native passenger timetable diagnostic {"server_tick":30262,"journey":"return_train","deadline_native_millis":1796464302736,"native_millis":1796463020586,"fleet":[{"current_platform":"-2288079186907173150","door_multiplier":-1,"vehicle":"899720151542820203","on_route":false,"next_route":"1752635760023450680","head":[-653.0,84.0,-191.5],"next_platform":"-2288079186907173150","current_route":"0","siding":"-7864931648728248149"},{"current_platform":"-7812872963428855120","door_multiplier":-1,"vehicle":"-6480117377567904094","on_route":true,"next_route":"1752635760023450680","head":[423.5,84.0,-140.5],"next_platform":"-2288079186907173150","current_route":"9105535374381168281","siding":"4449942400606666660"}]}
+2026-12-05T09:32:53.5079583Z [09:32:53] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_RAIL_RIDER_INPUT {
+2026-12-05T09:32:53.5080094Z   "phase": "client_riding_unacknowledged",
+2026-12-05T09:32:53.5080365Z   "journey": "return_train",
+2026-12-05T09:32:53.5080629Z   "ticket": "5d13f9a2-f670-4bb7-8746-4f820c527915",
+2026-12-05T09:32:53.5080915Z   "native_vehicle": "-6480117377567904094",
+2026-12-05T09:32:53.5081148Z   "car": 0,
+2026-12-05T09:32:53.5081348Z   "native_model": "light_rail_3r_rht",
+2026-12-05T09:32:53.5081599Z   "selected_native_door": {
+2026-12-05T09:32:53.5081787Z     "car": 0,
+2026-12-05T09:32:53.5081941Z     "world_target": [
+2026-12-05T09:32:53.5082070Z       424.875,
+2026-12-05T09:32:53.5082194Z       85.05,
+2026-12-05T09:32:53.5082315Z       -129.0
+2026-12-05T09:32:53.5082434Z     ],
+2026-12-05T09:32:53.5082561Z     "native_platform_validation": true,
+2026-12-05T09:32:53.5082750Z     "native_door_box": [
+2026-12-05T09:32:53.5082878Z       1.25,
+2026-12-05T09:32:53.5093940Z       1.0,
+2026-12-05T09:32:53.5094200Z       -0.875,
+2026-12-05T09:32:53.5094385Z       1.5,
+2026-12-05T09:32:53.5094557Z       1.0,
+2026-12-05T09:32:53.5094729Z       0.875
+2026-12-05T09:32:53.5094891Z     ],
+2026-12-05T09:32:53.5095092Z     "native_model": "light_rail_3r_rht"
+2026-12-05T09:32:53.5095352Z   },
+2026-12-05T09:32:53.5095530Z   "client_posture": {
+2026-12-05T09:32:53.5095741Z     "velocity": [
+2026-12-05T09:32:53.5095925Z       0.0,
+2026-12-05T09:32:53.5096091Z       0.0,
+2026-12-05T09:32:53.5096253Z       0.0
+2026-12-05T09:32:53.5096414Z     ],
+2026-12-05T09:32:53.5096707Z     "forward_key": false,
+2026-12-05T09:32:53.5096947Z     "shift_down": false,
+2026-12-05T09:32:53.5097159Z     "jump_key": false,
+2026-12-05T09:32:53.5097379Z     "position": [
+2026-12-05T09:32:53.5097572Z       424.6308569448584,
+2026-12-05T09:32:53.5097770Z       85.0,
+2026-12-05T09:32:53.5097950Z       -129.47011376820035
+2026-12-05T09:32:53.5098149Z     ],
+2026-12-05T09:32:53.5098320Z     "crouching": false,
+2026-12-05T09:32:53.5098520Z     "client_tick": 30307,
+2026-12-05T09:32:53.5098726Z     "on_ground": true,
+2026-12-05T09:32:53.5098929Z     "crouch_key": false
+2026-12-05T09:32:53.5099119Z   },
+2026-12-05T09:32:53.5099298Z   "ordinary_input_requests": 0,
+2026-12-05T09:32:53.5099531Z   "actual_forward_input": 0.0,
+2026-12-05T09:32:53.5099762Z   "native_relative_position": [
+2026-12-05T09:32:53.5099978Z     1.2230327568539323,
+2026-12-05T09:32:53.5100169Z     1.0,
+2026-12-05T09:32:53.5100345Z     -0.4508900359081789
+2026-12-05T09:32:53.5100532Z   ],
+2026-12-05T09:32:53.5100712Z   "native_floor_target": [],
+2026-12-05T09:32:53.5100962Z   "last_authoritative_riding_vehicle": ""
+2026-12-05T09:32:53.5101209Z }
+2026-12-05T09:32:53.5101615Z [09:32:53] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_RAIL_RIDER_INPUT {
+2026-12-05T09:32:53.5102088Z   "phase": "ordinary_native_rider_input_requested",
+2026-12-05T09:32:53.5102426Z   "journey": "return_train",
+2026-12-05T09:32:53.5102667Z   "ticket": "5d13f9a2-f670-4bb7-8746-4f820c527915",
+2026-12-05T09:32:53.5102940Z   "native_vehicle": "-6480117377567904094",
+2026-12-05T09:32:53.5103194Z   "car": 0,
+2026-12-05T09:32:53.5103377Z   "native_model": "light_rail_3r_rht",
+2026-12-05T09:32:53.5103628Z   "selected_native_door": {
+2026-12-05T09:32:53.5103837Z     "car": 0,
+2026-12-05T09:32:53.5104018Z     "world_target": [
+2026-12-05T09:32:53.5104212Z       424.875,
+2026-12-05T09:32:53.5104371Z       85.05,
+2026-12-05T09:32:53.5104537Z       -129.0
+2026-12-05T09:32:53.5104701Z     ],
+2026-12-05T09:32:53.5104826Z     "native_platform_validation": true,
+2026-12-05T09:32:53.5105380Z     "native_door_box": [
+2026-12-05T09:32:53.5105510Z       1.25,
+2026-12-05T09:32:53.5105616Z       1.0,
+2026-12-05T09:32:53.5105857Z       -0.875,
+2026-12-05T09:32:53.5106045Z       1.5,
+2026-12-05T09:32:53.5106186Z       1.0,
+2026-12-05T09:32:53.5106297Z       0.875
+2026-12-05T09:32:53.5106405Z     ],
+2026-12-05T09:32:53.5106635Z     "native_model": "light_rail_3r_rht"
+2026-12-05T09:32:53.5106808Z   },
+2026-12-05T09:32:53.5106924Z   "client_posture": {
+2026-12-05T09:32:53.5107132Z     "velocity": [
+2026-12-05T09:32:53.5107300Z       0.0,
+2026-12-05T09:32:53.5107454Z       0.0,
+2026-12-05T09:32:53.5107612Z       0.0
+2026-12-05T09:32:53.5107776Z     ],
+2026-12-05T09:32:53.5107943Z     "forward_key": true,
+2026-12-05T09:32:53.5108145Z     "shift_down": false,
+2026-12-05T09:32:53.5108340Z     "jump_key": false,
+2026-12-05T09:32:53.5108527Z     "position": [
+2026-12-05T09:32:53.5108699Z       424.6308569448584,
+2026-12-05T09:32:53.5108873Z       85.0,
+2026-12-05T09:32:53.5109046Z       -129.47011376820035
+2026-12-05T09:32:53.5109230Z     ],
+2026-12-05T09:32:53.5109401Z     "crouching": false,
+2026-12-05T09:32:53.5109629Z     "client_tick": 30307,
+2026-12-05T09:32:53.5109843Z     "on_ground": true,
+2026-12-05T09:32:53.5110055Z     "crouch_key": false
+2026-12-05T09:32:53.5110267Z   },
+2026-12-05T09:32:53.5110461Z   "ordinary_input_requests": 1,
+2026-12-05T09:32:53.5110730Z   "actual_forward_input": 0.0,
+2026-12-05T09:32:53.5110990Z   "native_relative_position": [
+2026-12-05T09:32:53.5111216Z     1.2230327568539323,
+2026-12-05T09:32:53.5111408Z     1.0,
+2026-12-05T09:32:53.5111581Z     -0.4508900359081789
+2026-12-05T09:32:53.5111771Z   ],
+2026-12-05T09:32:53.5111952Z   "native_floor_target": [
+2026-12-05T09:32:53.5112171Z     0.8248999880790711,
+2026-12-05T09:32:53.5112365Z     1.0,
+2026-12-05T09:32:53.5112538Z     -0.4508900359081789
+2026-12-05T09:32:53.5112728Z   ],
+2026-12-05T09:32:53.5112921Z   "last_authoritative_riding_vehicle": ""
+2026-12-05T09:32:53.5113175Z }
+2026-12-05T09:32:53.6128169Z [09:32:53] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_RAIL_RIDER_INPUT {
+2026-12-05T09:32:53.6150887Z   "phase": "native_relative_motion_observed",
+2026-12-05T09:32:53.6151425Z   "journey": "return_train",
+2026-12-05T09:32:53.6151807Z   "ticket": "5d13f9a2-f670-4bb7-8746-4f820c527915",
+2026-12-05T09:32:53.6152233Z   "native_vehicle": "-6480117377567904094",
+2026-12-05T09:32:53.6152602Z   "car": 0,
+2026-12-05T09:32:53.6152914Z   "native_model": "light_rail_3r_rht",
+2026-12-05T09:32:53.6153346Z   "selected_native_door": {
+2026-12-05T09:32:53.6153682Z     "car": 0,
+2026-12-05T09:32:53.6153984Z     "world_target": [
+2026-12-05T09:32:53.6154291Z       424.875,
+2026-12-05T09:32:53.6154584Z       85.05,
+2026-12-05T09:32:53.6154884Z       -129.0
+2026-12-05T09:32:53.6155191Z     ],
+2026-12-05T09:32:53.6155512Z     "native_platform_validation": true,
+2026-12-05T09:32:53.6155891Z     "native_door_box": [
+2026-12-05T09:32:53.6156215Z       1.25,
+2026-12-05T09:32:53.6156505Z       1.0,
+2026-12-05T09:32:53.6157035Z       -0.875,
+2026-12-05T09:32:53.6157233Z       1.5,
+2026-12-05T09:32:53.6157414Z       1.0,
+2026-12-05T09:32:53.6157603Z       0.875
+2026-12-05T09:32:53.6157787Z     ],
+2026-12-05T09:32:53.6157997Z     "native_model": "light_rail_3r_rht"
+2026-12-05T09:32:53.6158256Z   },
+2026-12-05T09:32:53.6158447Z   "client_posture": {
+2026-12-05T09:32:53.6158667Z     "velocity": [
+2026-12-05T09:32:53.6158860Z       0.0,
+2026-12-05T09:32:53.6159027Z       0.0,
+2026-12-05T09:32:53.6159177Z       0.0
+2026-12-05T09:32:53.6159331Z     ],
+2026-12-05T09:32:53.6159503Z     "forward_key": false,
+2026-12-05T09:32:53.6159772Z     "shift_down": false,
+2026-12-05T09:32:53.6159972Z     "jump_key": false,
+2026-12-05T09:32:53.6160165Z     "position": [
+2026-12-05T09:32:53.6160362Z       424.6308569448584,
+2026-12-05T09:32:53.6160556Z       85.0,
+2026-12-05T09:32:53.6160760Z       -129.47011376820035
+2026-12-05T09:32:53.6160961Z     ],
+2026-12-05T09:32:53.6161137Z     "crouching": false,
+2026-12-05T09:32:53.6161914Z     "client_tick": 30308,
+2026-12-05T09:32:53.6162126Z     "on_ground": false,
+2026-12-05T09:32:53.6162487Z     "crouch_key": false
+2026-12-05T09:32:53.6162654Z   },
+2026-12-05T09:32:53.6162835Z   "ordinary_input_requests": 1,
+2026-12-05T09:32:53.6163077Z   "actual_forward_input": 0.98,
+2026-12-05T09:32:53.6163286Z   "native_relative_position": [
+2026-12-05T09:32:53.6163487Z     1.1308569448584151,
+2026-12-05T09:32:53.6163657Z     1.0,
+2026-12-05T09:32:53.6163817Z     -0.6283826081268007
+2026-12-05T09:32:53.6163989Z   ],
+2026-12-05T09:32:53.6164160Z   "native_floor_target": [],
+2026-12-05T09:32:53.6164408Z   "last_authoritative_riding_vehicle": ""
+2026-12-05T09:32:53.6164655Z }
+2026-12-05T09:32:55.4091052Z [09:32:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_RAIL_RIDER_INPUT {
+2026-12-05T09:32:55.4091925Z   "phase": "server_riding_acknowledged",
+2026-12-05T09:32:55.4092407Z   "journey": "return_train",
+2026-12-05T09:32:55.4092883Z   "ticket": "5d13f9a2-f670-4bb7-8746-4f820c527915",
+2026-12-05T09:32:55.4093357Z   "native_vehicle": "-6480117377567904094",
+2026-12-05T09:32:55.4093742Z   "car": 0,
+2026-12-05T09:32:55.4094123Z   "native_model": "light_rail_3r_rht",
+2026-12-05T09:32:55.4094523Z   "selected_native_door": {
+2026-12-05T09:32:55.4094889Z     "car": 0,
+2026-12-05T09:32:55.4095208Z     "world_target": [
+2026-12-05T09:32:55.4095535Z       424.875,
+2026-12-05T09:32:55.4095849Z       85.05,
+2026-12-05T09:32:55.4096163Z       -129.0
+2026-12-05T09:32:55.4096484Z     ],
+2026-12-05T09:32:55.4096920Z     "native_platform_validation": true,
+2026-12-05T09:32:55.4097326Z     "native_door_box": [
+2026-12-05T09:32:55.4097662Z       1.25,
+2026-12-05T09:32:55.4097966Z       1.0,
+2026-12-05T09:32:55.4098290Z       -0.875,
+2026-12-05T09:32:55.4098600Z       1.5,
+2026-12-05T09:32:55.4098900Z       1.0,
+2026-12-05T09:32:55.4099196Z       0.875
+2026-12-05T09:32:55.4099498Z     ],
+2026-12-05T09:32:55.4099827Z     "native_model": "light_rail_3r_rht"
+2026-12-05T09:32:55.4100200Z   },
+2026-12-05T09:32:55.4100518Z   "client_posture": {
+2026-12-05T09:32:55.4100873Z     "velocity": [
+2026-12-05T09:32:55.4101198Z       0.0,
+2026-12-05T09:32:55.4101498Z       0.0,
+2026-12-05T09:32:55.4101799Z       0.0
+2026-12-05T09:32:55.4102111Z     ],
+2026-12-05T09:32:55.4102443Z     "forward_key": false,
+2026-12-05T09:32:55.4102809Z     "shift_down": false,
+2026-12-05T09:32:55.4103170Z     "jump_key": false,
+2026-12-05T09:32:55.4103516Z     "position": [
+2026-12-05T09:32:55.4103852Z       424.32499998807907,
+2026-12-05T09:32:55.4104188Z       85.0,
+2026-12-05T09:32:55.4104521Z       -129.47011376820035
+2026-12-05T09:32:55.4104867Z     ],
+2026-12-05T09:32:55.4105186Z     "crouching": false,
+2026-12-05T09:32:55.4105548Z     "client_tick": 30344,
+2026-12-05T09:32:55.4105906Z     "on_ground": false,
+2026-12-05T09:32:55.4106263Z     "crouch_key": false
+2026-12-05T09:32:55.4106686Z   },
+2026-12-05T09:32:55.4107016Z   "ordinary_input_requests": 1,
+2026-12-05T09:32:55.4107414Z   "actual_forward_input": 0.0,
+2026-12-05T09:32:55.4107816Z   "native_relative_position": [],
+2026-12-05T09:32:55.4108204Z   "native_floor_target": [],
+2026-12-05T09:32:55.4108629Z   "last_authoritative_riding_vehicle": "-6480117377567904094"
+2026-12-05T09:32:55.4108936Z }
+2026-12-05T09:32:55.4109370Z [09:32:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify authenticated native boarding for return_train leg 1
+2026-12-05T09:32:55.5109481Z [09:32:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show actual native passenger view for return_train leg 1
+2026-12-05T09:32:55.5167702Z [09:32:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request return_train_leg1_boarded screenshot
+2026-12-05T09:32:55.6078890Z [09:32:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_leg1_boarded screenshot captured
+2026-12-05T09:32:56.4078780Z [09:32:56] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern framebuffer return_train_leg1_boarded: 1280x720, sampled colors=445
+2026-12-05T09:32:56.4079858Z [09:32:56] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe continuous native movement for return_train leg 1
+2026-12-05T09:32:56.5120739Z [09:32:56] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {"allowed_step":272,"ticket_leg":0,"ticket_materialized":true,"native_vehicle":"-6480117377567904094","travelled_metres":0.0,"journey":"return_train","selected_native_state":{"moving":false,"manual":false,"door_multiplier":-1,"departure_index":1,"path_sections":108,"native_serialized_state":{"nextStoppingIndexAto":3,"nextStoppingIndexManual":3,"speed":0.0,"railProgress":402.7654632224264,"elapsedDwellTime":6273,"sidingDepartureTime":600000},"on_route":true,"stopping_point":402.7654632224264,"head":[423.5,84.0,-140.5],"current_route":"9105535374381168281","siding":"4449942400606666660","current_platform":"-7812872963428855120","speed_target":0.0,"stop_index":0,"reversed":false,"vehicle":"-6480117377567904094","next_route":"1752635760023450680","next_platform":"-2288079186907173150"},"allowed_distance":55.0,"native_simulator_present":true,"native_plan_present":true,"recorded_at":"2026-12-05T09:32:56.445953201Z","player_health":20.0,"ticket":"5d13f9a2-f670-4bb7-8746-4f820c527915","server_position":[424.32499998807907,85.0,-129.47011376820035],"leg":1,"player_uuid":"2c6c04d7-358b-3034-a651-77d6014b06da","player_alive":true,"server_tick":30367,"arrived_observed":false,"native_admission_ready":true,"native_fleet":[{"on_route":true,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-7812872963428855120","moving":false,"siding":"4449942400606666660","head":[423.5,84.0,-140.5],"current_route":"9105535374381168281","vehicle":"-6480117377567904094"},{"on_route":false,"next_route":"0","next_platform":"0","door_multiplier":-1,"current_platform":"0","moving":false,"siding":"-4683649434015818471","head":[-801.5,72.0,-79.5],"current_route":"0","vehicle":"-4928663970654352621"},{"on_route":true,"next_route":"-6821857069838878450","next_platform":"3443099749344520154","door_multiplier":-1,"current_platform":"8867832515351551287","moving":true,"siding":"-4683649434015818471","head":[-1068.7430039999995,77.41363620951277,-79.5],"current_route":"-6821857069838878450","vehicle":"-3034632470214742873"},{"on_route":false,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-2288079186907173150","moving":false,"siding":"-7864931648728248149","head":[-653.0,84.0,-191.5],"current_route":"0","vehicle":"899720151542820203"},{"on_route":false,"next_route":"-1400202229149188948","next_platform":"3443099749344520154","door_multiplier":-1,"current_platform":"3443099749344520154","moving":false,"siding":"-5229014111296408033","head":[513.5,72.0,240.5],"current_route":"0","vehicle":"7187504796414480500"}],"destination_platform_present":true,"ticket_completed_cycle":-1,"native_passenger_records":[{"car":0,"on_vehicle":true,"on_gangway":false,"relative_position":[0.824999988079071,1.0,-0.6283826081268007],"uuid":"2c6c04d7-358b-3034-a651-77d6014b06da"}],"elapsed_ticks":22,"destination_platform":"-2288079186907173150","native_car_pose_inputs":[{"bogie1_position":-7.5,"bogie2_position":7.5,"length":23.0,"model":"light_rail_3r_rht","car":0,"reversed":false,"bogies":[{"first_position":[423.5,84.0,-137.5],"second_tilt":-0.0,"second_position":[423.5,84.0,-135.5],"first_tilt":-0.0},{"first_position":[423.5,84.0,-122.5],"second_tilt":-0.0,"second_position":[423.5,84.0,-120.5],"first_tilt":-0.0}]}],"ticket_present":true,"ticket_vehicle":"4493c13f-c3a0-326d-b405-dc81fd7b259d","native_riding":true,"observation":1,"ticket_last_cycle":1516,"destination_platform_matches_stop":true,"native_fleet_size":5,"ticket_status":"TRAVELLING","previous_tick":30345,"native_millis":1796463025836,"transport_cycle":1518,"native_vehicle_present":true,"sample_distance":0.0,"passenger_head_distance_squared":123.33901526677397,"fleet_snapshot_limit":32,"destination_exit":{"arrival_player_distance_squared":1523009.3230011957,"arrival_facility_ready":true,"exit_facility_ready":true,"chunk_loaded":false,"position":[-772.5,85.0,-430.5]},"ticket_departure_cycle":990,"previous_position":[424.32499998807907,85.0,-129.47011376820035],"ticket_route":"mtr/7a80bb1c-6564-3362-852a-3c931b1f5acb/1"}
+2026-12-05T09:33:02.4082650Z [09:33:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request return_train_leg1_moving screenshot
+2026-12-05T09:33:02.5078887Z [09:33:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_leg1_moving screenshot captured
+2026-12-05T09:33:02.8078673Z [09:33:02] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+2026-12-05T09:33:02.8079227Z com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+2026-12-05T09:33:02.8080038Z 	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:69) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8080910Z 	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8081711Z 	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8082539Z 	at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.client.IDrawing.narrateOrAnnounce(IDrawing.java:206) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8083817Z 	at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.data.VehicleExtension.lambda$simulate$3(VehicleExtension.java:191) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:mixin,re:classloading,pl:mixin:APP:huntersgates.transport.mixins.json:MtrClientVehicleClockMixin from mod huntersgates,pl:mixin:A}
+2026-12-05T09:33:02.8085336Z 	at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.packet.PacketCheckRouteIdHasDisabledAnnouncements.runClient(PacketCheckRouteIdHasDisabledAnnouncements.java:61) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8086508Z 	at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.registry.RegistryClient.lambda$setupPackets$4(RegistryClient.java:97) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8087732Z 	at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.packet.PacketBufferReceiver.receive(PacketBufferReceiver.java:79) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8088678Z 	at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.packet.PacketBufferReceiver.lambda$receive$1(PacketBufferReceiver.java:92) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8089960Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:33:02.8091400Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,re:computing_frames,re:classloading}
+2026-12-05T09:33:02.8092884Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:33:02.8094505Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:33:02.8097745Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.sololeveling.json:SungIlHwanAttackMixin from mod sololeveling,pl:mixin:APP:mixins.sololeveling.json:EntityHighlightVisibilityMixin from mod sololeveling,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:mixins.sololeveling.json:VesselCombatAttackMixin from mod sololeveling,pl:mixin:A,pl:runtimedistcleaner:A}
+2026-12-05T09:33:02.8101710Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.sololeveling.json:SungIlHwanAttackMixin from mod sololeveling,pl:mixin:APP:mixins.sololeveling.json:EntityHighlightVisibilityMixin from mod sololeveling,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:mixins.sololeveling.json:VesselCombatAttackMixin from mod sololeveling,pl:mixin:A,pl:runtimedistcleaner:A}
+2026-12-05T09:33:02.8103982Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.259.jar%23178!/:?] {re:classloading,pl:runtimedistcleaner:A}
+2026-12-05T09:33:02.8104810Z 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+2026-12-05T09:33:02.8105425Z 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+2026-12-05T09:33:02.8106182Z 	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8107312Z 	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8108483Z 	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8109683Z 	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8110861Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8111973Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8112997Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8113920Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8114691Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8115600Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8116741Z 	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8117622Z 	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+2026-12-05T09:33:02.8118460Z 	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+2026-12-05T09:33:02.8119650Z 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+2026-12-05T09:33:02.8120232Z 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+2026-12-05T09:33:02.8120688Z 	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+2026-12-05T09:33:02.8121156Z Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+2026-12-05T09:33:02.8121593Z libflite.so: cannot open shared object file: No such file or directory
+2026-12-05T09:33:02.8122012Z libflite.so: cannot open shared object file: No such file or directory
+2026-12-05T09:33:02.8173151Z Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/classes/java/clientTest:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/resources/clientTest:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/geckolib-neoforge-1.21.1-4.9.5.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/SLR1.3.3.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/sls-1.2.2.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/slrforge-1.0.0.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/slrdungeons-0.34.1-beta.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/SLHS-1.0.11.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/WeaponsOfMiracles-2.0.178.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/ParCool-1.21.1-3.4.3.3-NF.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/epic x parcool-neoforge-21.0.0-1.21.1.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/lostcities-1.21-8.4.8.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/automobility-0.5.0.b+1.21.1-neoforge-hg1.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/MTR-neoforge-4.1.0-beta.2+1.21.1.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/simpleplanes-1.21.1-5.3.9.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/curios-neoforge-9.5.1+1.21.1.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/wukong-port-compile/build/libs/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/moddev/artifacts/neoforge-21.1.259.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/moddev/artifacts/neoforge-21.1.259-client-extra-aka-minecraft-resources.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/DevLaunch/1.0.2/2e0e9a67793d5bfdedee4f9ea00934dbf3f2e22d/DevLaunch-1.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/4.0.45/dc7a8b1370054dd0e2d70c1db4ddf4092793c115/earlydisplay-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/4.0.45/4a0968c2ec6234d58e0a9ed97acafc08cc8f33b5/loader-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.accesstransformers/at-modlauncher/10.0.1/5aba50202aceead086bc09fbc2751c9f05cb4890/at-modlauncher-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/accesstransformers/10.0.1/fd83b5725f76eae9115e9355fa1c456a6a441400/accesstransformers-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/bus/8.0.5/5b2d33285ab5d1554e9798ad98c40d6ea3868bd5/bus-8.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/coremods/7.0.3/9147e6f638b4272b3bd5fc8f92ad37802512c6c/coremods-7.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/11.0.5/b8f0d49294f733fdb6173931b263553e943dc950/modlauncher-11.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/mergetool/2.0.0/52fe1949be64e3303aabaaa21e315f551db9c9f4/mergetool-2.0.0-api.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/toml/3.8.3/90b2fd6efcb4a7d5b9810cf78f9d824994d717f2/toml-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/core/3.8.3/b442a95f09e349927f5a945ecb594455870fcf4f/core-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarSelector/0.4.1/fb3cc7a58af22ad2880adb98af6d518128c47dae/JarJarSelector-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarMetadata/0.4.1/f8da03683dc81694556dc3e177c5e3bb77ae6fcb/JarJarMetadata-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.8.5/4433f50c07debefaed0553bd0068f4f48d449313/maven-artifact-3.8.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.jodah/typetools/0.6.3/a01aaa6ddaea9ec07ec4f209487b7a46a526283a/typetools-0.6.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.3.0/b562e9bb61235c9520e26282cdee71f8f802d1fc/terminalconsoleappender-1.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.openjdk.nashorn/nashorn-core/15.4/f67f5ffaa5f5130cf6fb9b133da00c7df3b532a5/nashorn-core-15.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/bootstraplauncher/2.0.2/1a2d076cbc33b0520cbacd591224427b2a20047d/bootstraplauncher-2.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/securejarhandler/3.0.8/c0ef95cecd8699a0449053ac7d9c160748d902cd/securejarhandler-3.0.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarFileSystems/0.4.1/78f59f89defcd032ed788b151ca6a0d40ace796a/JarJarFileSystems-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.13.1/17125bae1d965624e265ef49552f6465a2bfa307/antlr4-runtime-4.13.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/srgutils/0.4.15/ca408b131759478f164e010fae0d73997e125fb5/srgutils-0.4.15.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-utils/3.3.0/cf43b5391de623b36fe066a21127baef82c64022/plexus-utils-3.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.20.0/8f15415b022a25b473e8e16c28ae913186ffb9c4/jline-reader-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.machinezoo.noexception/noexception/1.7.1/b65330c98e38a1f915fa54a6e5eca496505e3f0a/noexception-1.7.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.20.0/d0ddcc708ddf527a3454c941b7b9225cc83a15ff/jline-terminal-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.33.0/de2b60b62da487644fc11f734e73c8b0b431238f/checker-qual-3.33.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/2.8/c85270e307e7b822f1086b93689124b89768e273/j2objc-annotations-2.8.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/classes/java/main:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/resources/main)
+2026-12-05T09:33:02.8223359Z 	at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:325) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8224161Z 	at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8224951Z 	at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8225826Z 	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8226407Z 	... 33 more
+2026-12-05T09:33:02.8226928Z 	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+2026-12-05T09:33:02.8227595Z 		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8228306Z 		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:213) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8229090Z 		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8229618Z 		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8230161Z 		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8230805Z 		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8231332Z 		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8231869Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.client.IDrawing.narrateOrAnnounce(IDrawing.java:206) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8232781Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.data.VehicleExtension.lambda$simulate$3(VehicleExtension.java:191) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:mixin,re:classloading,pl:mixin:APP:huntersgates.transport.mixins.json:MtrClientVehicleClockMixin from mod huntersgates,pl:mixin:A}
+2026-12-05T09:33:02.8233735Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.packet.PacketCheckRouteIdHasDisabledAnnouncements.runClient(PacketCheckRouteIdHasDisabledAnnouncements.java:61) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8234580Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.registry.RegistryClient.lambda$setupPackets$4(RegistryClient.java:97) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8235207Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.packet.PacketBufferReceiver.receive(PacketBufferReceiver.java:79) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8235922Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.packet.PacketBufferReceiver.lambda$receive$1(PacketBufferReceiver.java:92) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8237141Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:33:02.8238354Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,re:computing_frames,re:classloading}
+2026-12-05T09:33:02.8239302Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:33:02.8240244Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:33:02.8241882Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.sololeveling.json:SungIlHwanAttackMixin from mod sololeveling,pl:mixin:APP:mixins.sololeveling.json:EntityHighlightVisibilityMixin from mod sololeveling,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:mixins.sololeveling.json:VesselCombatAttackMixin from mod sololeveling,pl:mixin:A,pl:runtimedistcleaner:A}
+2026-12-05T09:33:02.8244144Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.sololeveling.json:SungIlHwanAttackMixin from mod sololeveling,pl:mixin:APP:mixins.sololeveling.json:EntityHighlightVisibilityMixin from mod sololeveling,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:mixins.sololeveling.json:VesselCombatAttackMixin from mod sololeveling,pl:mixin:A,pl:runtimedistcleaner:A}
+2026-12-05T09:33:02.8245539Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.259.jar%23178!/:?] {re:classloading,pl:runtimedistcleaner:A}
+2026-12-05T09:33:02.8246052Z 		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+2026-12-05T09:33:02.8246423Z 		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+2026-12-05T09:33:02.8247024Z 		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8247650Z 		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8248418Z 		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8249116Z 		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8249783Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8250518Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8251109Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8251946Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8252427Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8252981Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8253689Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8254285Z 		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+2026-12-05T09:33:02.8254940Z 		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+2026-12-05T09:33:02.8255459Z 		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+2026-12-05T09:33:02.8255826Z 		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+2026-12-05T09:33:02.8256116Z 		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+2026-12-05T09:33:02.8256658Z 	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+2026-12-05T09:33:02.8257080Z 		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8257517Z 		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:226) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8258124Z 		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8258608Z 		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8259141Z 		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8259765Z 		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8260261Z 		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8260794Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.client.IDrawing.narrateOrAnnounce(IDrawing.java:206) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8261758Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.data.VehicleExtension.lambda$simulate$3(VehicleExtension.java:191) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:mixin,re:classloading,pl:mixin:APP:huntersgates.transport.mixins.json:MtrClientVehicleClockMixin from mod huntersgates,pl:mixin:A}
+2026-12-05T09:33:02.8262710Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.packet.PacketCheckRouteIdHasDisabledAnnouncements.runClient(PacketCheckRouteIdHasDisabledAnnouncements.java:61) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8263538Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.registry.RegistryClient.lambda$setupPackets$4(RegistryClient.java:97) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8264165Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.packet.PacketBufferReceiver.receive(PacketBufferReceiver.java:79) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8265089Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.packet.PacketBufferReceiver.lambda$receive$1(PacketBufferReceiver.java:92) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8266031Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:33:02.8267037Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,re:computing_frames,re:classloading}
+2026-12-05T09:33:02.8268014Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:33:02.8268959Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:33:02.8270565Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.sololeveling.json:SungIlHwanAttackMixin from mod sololeveling,pl:mixin:APP:mixins.sololeveling.json:EntityHighlightVisibilityMixin from mod sololeveling,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:mixins.sololeveling.json:VesselCombatAttackMixin from mod sololeveling,pl:mixin:A,pl:runtimedistcleaner:A}
+2026-12-05T09:33:02.8272820Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.sololeveling.json:SungIlHwanAttackMixin from mod sololeveling,pl:mixin:APP:mixins.sololeveling.json:EntityHighlightVisibilityMixin from mod sololeveling,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:mixins.sololeveling.json:VesselCombatAttackMixin from mod sololeveling,pl:mixin:A,pl:runtimedistcleaner:A}
+2026-12-05T09:33:02.8274215Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.259.jar%23178!/:?] {re:classloading,pl:runtimedistcleaner:A}
+2026-12-05T09:33:02.8274718Z 		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+2026-12-05T09:33:02.8275083Z 		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+2026-12-05T09:33:02.8275531Z 		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8276245Z 		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8277067Z 		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8277987Z 		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8278658Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8279589Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8280702Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8281241Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8281719Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8282366Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8282991Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8283655Z 		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+2026-12-05T09:33:02.8284244Z 		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+2026-12-05T09:33:02.8284751Z 		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+2026-12-05T09:33:02.8285116Z 		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+2026-12-05T09:33:02.8285482Z 		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+2026-12-05T09:33:02.8316926Z 	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/classes/java/clientTest:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/resources/clientTest:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/geckolib-neoforge-1.21.1-4.9.5.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/SLR1.3.3.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/sls-1.2.2.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/slrforge-1.0.0.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/slrdungeons-0.34.1-beta.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/SLHS-1.0.11.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/WeaponsOfMiracles-2.0.178.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/ParCool-1.21.1-3.4.3.3-NF.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/epic x parcool-neoforge-21.0.0-1.21.1.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/lostcities-1.21-8.4.8.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/automobility-0.5.0.b+1.21.1-neoforge-hg1.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/MTR-neoforge-4.1.0-beta.2+1.21.1.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/simpleplanes-1.21.1-5.3.9.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/.runtime-libs/curios-neoforge-9.5.1+1.21.1.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/wukong-port-compile/build/libs/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/moddev/artifacts/neoforge-21.1.259.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/moddev/artifacts/neoforge-21.1.259-client-extra-aka-minecraft-resources.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/DevLaunch/1.0.2/2e0e9a67793d5bfdedee4f9ea00934dbf3f2e22d/DevLaunch-1.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/4.0.45/dc7a8b1370054dd0e2d70c1db4ddf4092793c115/earlydisplay-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/4.0.45/4a0968c2ec6234d58e0a9ed97acafc08cc8f33b5/loader-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.accesstransformers/at-modlauncher/10.0.1/5aba50202aceead086bc09fbc2751c9f05cb4890/at-modlauncher-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/accesstransformers/10.0.1/fd83b5725f76eae9115e9355fa1c456a6a441400/accesstransformers-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/bus/8.0.5/5b2d33285ab5d1554e9798ad98c40d6ea3868bd5/bus-8.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/coremods/7.0.3/9147e6f638b4272b3bd5fc8f92ad37802512c6c/coremods-7.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/11.0.5/b8f0d49294f733fdb6173931b263553e943dc950/modlauncher-11.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/mergetool/2.0.0/52fe1949be64e3303aabaaa21e315f551db9c9f4/mergetool-2.0.0-api.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/toml/3.8.3/90b2fd6efcb4a7d5b9810cf78f9d824994d717f2/toml-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/core/3.8.3/b442a95f09e349927f5a945ecb594455870fcf4f/core-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarSelector/0.4.1/fb3cc7a58af22ad2880adb98af6d518128c47dae/JarJarSelector-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarMetadata/0.4.1/f8da03683dc81694556dc3e177c5e3bb77ae6fcb/JarJarMetadata-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.8.5/4433f50c07debefaed0553bd0068f4f48d449313/maven-artifact-3.8.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.jodah/typetools/0.6.3/a01aaa6ddaea9ec07ec4f209487b7a46a526283a/typetools-0.6.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.3.0/b562e9bb61235c9520e26282cdee71f8f802d1fc/terminalconsoleappender-1.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.openjdk.nashorn/nashorn-core/15.4/f67f5ffaa5f5130cf6fb9b133da00c7df3b532a5/nashorn-core-15.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/bootstraplauncher/2.0.2/1a2d076cbc33b0520cbacd591224427b2a20047d/bootstraplauncher-2.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/securejarhandler/3.0.8/c0ef95cecd8699a0449053ac7d9c160748d902cd/securejarhandler-3.0.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarFileSystems/0.4.1/78f59f89defcd032ed788b151ca6a0d40ace796a/JarJarFileSystems-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.13.1/17125bae1d965624e265ef49552f6465a2bfa307/antlr4-runtime-4.13.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/srgutils/0.4.15/ca408b131759478f164e010fae0d73997e125fb5/srgutils-0.4.15.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-utils/3.3.0/cf43b5391de623b36fe066a21127baef82c64022/plexus-utils-3.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.20.0/8f15415b022a25b473e8e16c28ae913186ffb9c4/jline-reader-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.machinezoo.noexception/noexception/1.7.1/b65330c98e38a1f915fa54a6e5eca496505e3f0a/noexception-1.7.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.20.0/d0ddcc708ddf527a3454c941b7b9225cc83a15ff/jline-terminal-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.33.0/de2b60b62da487644fc11f734e73c8b0b431238f/checker-qual-3.33.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/2.8/c85270e307e7b822f1086b93689124b89768e273/j2objc-annotations-2.8.jar:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/classes/java/main:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/resources/main)
+2026-12-05T09:33:02.8353650Z 		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.extractFromResourcePath(Native.java:1141) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8354420Z 		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8355152Z 		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8355912Z 		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+2026-12-05T09:33:02.8356872Z 		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8357738Z 		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8358286Z 		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?] {}
+2026-12-05T09:33:02.8358830Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.client.IDrawing.narrateOrAnnounce(IDrawing.java:206) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8359790Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.data.VehicleExtension.lambda$simulate$3(VehicleExtension.java:191) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:mixin,re:classloading,pl:mixin:APP:huntersgates.transport.mixins.json:MtrClientVehicleClockMixin from mod huntersgates,pl:mixin:A}
+2026-12-05T09:33:02.8360946Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.packet.PacketCheckRouteIdHasDisabledAnnouncements.runClient(PacketCheckRouteIdHasDisabledAnnouncements.java:61) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8361694Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.registry.RegistryClient.lambda$setupPackets$4(RegistryClient.java:97) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8362417Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.packet.PacketBufferReceiver.receive(PacketBufferReceiver.java:79) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8363263Z 		at TRANSFORMER/mtr@4.1.0-beta.2/org.mtr.packet.PacketBufferReceiver.lambda$receive$1(PacketBufferReceiver.java:92) ~[MTR-neoforge-4.1.0-beta.2+1.21.1.jar%23194!/:?] {re:classloading}
+2026-12-05T09:33:02.8364278Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:33:02.8365156Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,re:computing_frames,re:classloading}
+2026-12-05T09:33:02.8366102Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:33:02.8367200Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-05T09:33:02.8369177Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.sololeveling.json:SungIlHwanAttackMixin from mod sololeveling,pl:mixin:APP:mixins.sololeveling.json:EntityHighlightVisibilityMixin from mod sololeveling,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:mixins.sololeveling.json:VesselCombatAttackMixin from mod sololeveling,pl:mixin:A,pl:runtimedistcleaner:A}
+2026-12-05T09:33:02.8373749Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.sololeveling.json:SungIlHwanAttackMixin from mod sololeveling,pl:mixin:APP:mixins.sololeveling.json:EntityHighlightVisibilityMixin from mod sololeveling,pl:mixin:APP:epicfight.mixins.json:client.MixinMinecraft from mod epicfight,pl:mixin:APP:mixins.sololeveling.json:VesselCombatAttackMixin from mod sololeveling,pl:mixin:A,pl:runtimedistcleaner:A}
+2026-12-05T09:33:02.8375178Z 		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.259.jar%23178!/:?] {re:classloading,pl:runtimedistcleaner:A}
+2026-12-05T09:33:02.8375786Z 		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+2026-12-05T09:33:02.8376160Z 		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+2026-12-05T09:33:02.8376776Z 		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8377413Z 		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8378100Z 		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8379015Z 		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+2026-12-05T09:33:02.8379691Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8380421Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8381242Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8381873Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8382357Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8382907Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8383619Z 		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+2026-12-05T09:33:02.8384226Z 		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+2026-12-05T09:33:02.8384874Z 		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+2026-12-05T09:33:02.8385392Z 		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+2026-12-05T09:33:02.8385762Z 		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+2026-12-05T09:33:02.8386054Z 		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+2026-12-05T09:33:02.8386477Z [09:33:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Next station: Railway station 0-1.
+2026-12-05T09:33:02.8387039Z [09:33:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] * This train will be changed to the 0-1 / 1-0 to Railway station 0-1.
+2026-12-05T09:33:03.4083969Z [09:33:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern framebuffer return_train_leg1_moving: 1280x720, sampled colors=627
+2026-12-05T09:33:03.4085237Z [09:33:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 256m
+2026-12-05T09:33:06.5098718Z [09:33:06] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {"allowed_step":32,"ticket_leg":0,"ticket_materialized":true,"native_vehicle":"-6480117377567904094","travelled_metres":74.79695521074203,"journey":"return_train","selected_native_state":{"moving":true,"manual":false,"door_multiplier":-1,"departure_index":1,"path_sections":108,"native_serialized_state":{"nextStoppingIndexAto":14,"nextStoppingIndexManual":14,"speed":0.024803999999999958,"railProgress":503.29026722242634,"elapsedDwellTime":50,"sidingDepartureTime":600000},"on_route":true,"stopping_point":1987.718683618214,"head":[400.82766099777785,84.24567423567972,-44.938406023347284],"current_route":"9105535374381168281","siding":"4449942400606666660","current_platform":"-7812872963428855120","speed_target":0.027777777777777776,"stop_index":0,"reversed":true,"vehicle":"-6480117377567904094","next_route":"1752635760023450680","next_platform":"-2288079186907173150"},"allowed_distance":55.0,"native_simulator_present":true,"native_plan_present":true,"recorded_at":"2026-12-05T09:33:06.453907409Z","player_health":20.0,"ticket":"5d13f9a2-f670-4bb7-8746-4f820c527915","server_position":[408.51851124500786,85.16845900125232,-55.40627347438115],"leg":1,"player_uuid":"2c6c04d7-358b-3034-a651-77d6014b06da","player_alive":true,"server_tick":30567,"arrived_observed":false,"native_admission_ready":true,"native_fleet":[{"on_route":true,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-7812872963428855120","moving":true,"siding":"4449942400606666660","head":[400.82766099777785,84.24567423567972,-44.938406023347284],"current_route":"9105535374381168281","vehicle":"-6480117377567904094"},{"on_route":false,"next_route":"0","next_platform":"0","door_multiplier":-1,"current_platform":"0","moving":false,"siding":"-4683649434015818471","head":[-801.5,72.0,-79.5],"current_route":"0","vehicle":"-4928663970654352621"},{"on_route":true,"next_route":"-6821857069838878450","next_platform":"3443099749344520154","door_multiplier":-1,"current_platform":"8867832515351551287","moving":true,"siding":"-4683649434015818471","head":[-1699.7830039999985,283.5522796140763,-79.5],"current_route":"-6821857069838878450","vehicle":"-3034632470214742873"},{"on_route":false,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-2288079186907173150","moving":false,"siding":"-7864931648728248149","head":[-653.0,84.0,-191.5],"current_route":"0","vehicle":"899720151542820203"},{"on_route":false,"next_route":"-1400202229149188948","next_platform":"3443099749344520154","door_multiplier":-1,"current_platform":"3443099749344520154","moving":false,"siding":"-5229014111296408033","head":[513.5,72.0,240.5],"current_route":"0","vehicle":"7187504796414480500"}],"destination_platform_present":true,"ticket_completed_cycle":-1,"native_passenger_records":[{"car":0,"on_vehicle":true,"on_gangway":false,"relative_position":[0.824999988079071,1.0,-0.6283826081268007],"uuid":"2c6c04d7-358b-3034-a651-77d6014b06da"}],"elapsed_ticks":2,"destination_platform":"-2288079186907173150","native_car_pose_inputs":[{"bogie1_position":-7.5,"bogie2_position":7.5,"length":23.0,"model":"light_rail_3r_rht","car":0,"reversed":true,"bogies":[{"first_position":[411.40776613928165,84.1288591810703,-61.87946794966881],"second_tilt":-0.0,"second_position":[410.48794735850106,84.13885921705956,-60.10356617334892],"first_tilt":-0.0},{"first_position":[403.75380228366197,84.21296741062804,-48.99223697683086],"second_tilt":-0.0,"second_position":[402.6050869148704,84.22576989573676,-47.35506053242578],"first_tilt":-0.0}]}],"ticket_present":true,"ticket_vehicle":"4493c13f-c3a0-326d-b405-dc81fd7b259d","native_riding":true,"observation":2,"ticket_last_cycle":1516,"destination_platform_matches_stop":true,"native_fleet_size":5,"ticket_status":"TRAVELLING","previous_tick":30565,"native_millis":1796463035836,"transport_cycle":1528,"native_vehicle_present":true,"sample_distance":2.3711388502934403,"passenger_head_distance_squared":169.57695822130498,"fleet_snapshot_limit":32,"destination_exit":{"arrival_player_distance_squared":1535500.1375016845,"arrival_facility_ready":true,"exit_facility_ready":true,"chunk_loaded":false,"position":[-772.5,85.0,-430.5]},"ticket_departure_cycle":990,"previous_position":[409.69953292888766,85.15557147783213,-57.46231849852744],"ticket_route":"mtr/7a80bb1c-6564-3362-852a-3c931b1f5acb/1"}
+2026-12-05T09:33:13.1084617Z [09:33:13] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 512m
+2026-12-05T09:33:16.5140979Z [09:33:16] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {"allowed_step":32,"ticket_leg":0,"ticket_materialized":true,"native_vehicle":"-6480117377567904094","travelled_metres":351.96418340466573,"journey":"return_train","selected_native_state":{"moving":true,"manual":false,"door_multiplier":-1,"departure_index":1,"path_sections":108,"native_serialized_state":{"nextStoppingIndexAto":14,"nextStoppingIndexManual":14,"speed":0.027777777777777776,"railProgress":780.0364005557641,"elapsedDwellTime":50,"sidingDepartureTime":600000},"on_route":true,"stopping_point":1987.718683618214,"head":[138.15825126769073,91.82947680743513,-0.5],"current_route":"9105535374381168281","siding":"4449942400606666660","current_platform":"-7812872963428855120","speed_target":0.027777777777777776,"stop_index":0,"reversed":true,"vehicle":"-6480117377567904094","next_route":"1752635760023450680","next_platform":"-2288079186907173150"},"allowed_distance":55.0,"native_simulator_present":true,"native_plan_present":true,"recorded_at":"2026-12-05T09:33:16.456261094Z","player_health":20.0,"ticket":"5d13f9a2-f670-4bb7-8746-4f820c527915","server_position":[151.09676301629958,92.45752632773682,0.32499998807907104],"leg":1,"player_uuid":"2c6c04d7-358b-3034-a651-77d6014b06da","player_alive":true,"server_tick":30767,"arrived_observed":false,"native_admission_ready":true,"native_fleet":[{"on_route":true,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-7812872963428855120","moving":true,"siding":"4449942400606666660","head":[138.15825126769073,91.82947680743513,-0.5],"current_route":"9105535374381168281","vehicle":"-6480117377567904094"},{"on_route":false,"next_route":"0","next_platform":"0","door_multiplier":-1,"current_platform":"0","moving":false,"siding":"-4683649434015818471","head":[-801.5,72.0,-79.5],"current_route":"0","vehicle":"-4928663970654352621"},{"on_route":true,"next_route":"-6821857069838878450","next_platform":"3443099749344520154","door_multiplier":-1,"current_platform":"8867832515351551287","moving":true,"siding":"-4683649434015818471","head":[-2479.056934490546,384.0,74.96906961874654],"current_route":"-6821857069838878450","vehicle":"-3034632470214742873"},{"on_route":false,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-2288079186907173150","moving":false,"siding":"-7864931648728248149","head":[-653.0,84.0,-191.5],"current_route":"0","vehicle":"899720151542820203"},{"on_route":false,"next_route":"-1400202229149188948","next_platform":"3443099749344520154","door_multiplier":-1,"current_platform":"3443099749344520154","moving":false,"siding":"-5229014111296408033","head":[513.5,72.0,240.5],"current_route":"0","vehicle":"7187504796414480500"}],"destination_platform_present":true,"ticket_completed_cycle":-1,"native_passenger_records":[{"car":0,"on_vehicle":true,"on_gangway":false,"relative_position":[0.824999988079071,1.0,-0.6283826081268007],"uuid":"2c6c04d7-358b-3034-a651-77d6014b06da"}],"elapsed_ticks":2,"destination_platform":"-2288079186907173150","native_car_pose_inputs":[{"bogie1_position":-7.5,"bogie2_position":7.5,"length":23.0,"model":"light_rail_3r_rht","car":0,"reversed":true,"bogies":[{"first_position":[158.15825126769073,91.2244525609544,-0.5],"second_tilt":-0.0,"second_position":[156.15825126769073,91.30464248560247,-0.5],"first_tilt":-0.0},{"first_position":[143.15825126769073,91.71923637081495,-0.5],"second_tilt":-0.0,"second_position":[141.15825126769073,91.76661379546302,-0.5],"first_tilt":-0.0}]}],"ticket_present":true,"ticket_vehicle":"4493c13f-c3a0-326d-b405-dc81fd7b259d","native_riding":true,"observation":3,"ticket_last_cycle":1516,"destination_platform_matches_stop":true,"native_fleet_size":5,"ticket_status":"TRAVELLING","previous_tick":30765,"native_millis":1796463045836,"transport_cycle":1538,"native_vehicle_present":true,"sample_distance":2.754584969850297,"passenger_head_distance_squared":168.48015744917078,"fleet_snapshot_limit":32,"destination_exit":{"arrival_player_distance_squared":1038689.5684415161,"arrival_facility_ready":true,"exit_facility_ready":true,"chunk_loaded":false,"position":[-772.5,85.0,-430.5]},"ticket_departure_cycle":990,"previous_position":[153.84966954283746,92.36138054119222,0.32499998807907104],"ticket_route":"mtr/7a80bb1c-6564-3362-852a-3c931b1f5acb/1"}
+2026-12-05T09:33:22.3085523Z [09:33:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 768m
+2026-12-05T09:33:26.5091335Z [09:33:26] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {"allowed_step":32,"ticket_leg":0,"ticket_materialized":true,"native_vehicle":"-6480117377567904094","travelled_metres":631.0236290302904,"journey":"return_train","selected_native_state":{"moving":true,"manual":false,"door_multiplier":-1,"departure_index":1,"path_sections":108,"native_serialized_state":{"nextStoppingIndexAto":14,"nextStoppingIndexManual":14,"speed":0.027777777777777776,"railProgress":1057.8141783335468,"elapsedDwellTime":50,"sidingDepartureTime":600000},"on_route":true,"stopping_point":1987.718683618214,"head":[-139.61952651009187,80.0,-0.5],"current_route":"9105535374381168281","siding":"4449942400606666660","current_platform":"-7812872963428855120","speed_target":0.027777777777777776,"stop_index":0,"reversed":true,"vehicle":"-6480117377567904094","next_route":"1752635760023450680","next_platform":"-2288079186907173150"},"allowed_distance":55.0,"native_simulator_present":true,"native_plan_present":true,"recorded_at":"2026-12-05T09:33:26.478028222Z","player_health":20.0,"ticket":"5d13f9a2-f670-4bb7-8746-4f820c527915","server_position":[-127.60753711139196,81.04347789620064,0.32499998807907104],"leg":1,"player_uuid":"2c6c04d7-358b-3034-a651-77d6014b06da","player_alive":true,"server_tick":30967,"arrived_observed":false,"native_admission_ready":true,"native_fleet":[{"on_route":true,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-7812872963428855120","moving":true,"siding":"4449942400606666660","head":[-139.61952651009187,80.0,-0.5],"current_route":"9105535374381168281","vehicle":"-6480117377567904094"},{"on_route":false,"next_route":"0","next_platform":"0","door_multiplier":-1,"current_platform":"0","moving":false,"siding":"-4683649434015818471","head":[-801.5,72.0,-79.5],"current_route":"0","vehicle":"-4928663970654352621"},{"on_route":true,"next_route":"-6821857069838878450","next_platform":"3443099749344520154","door_multiplier":-1,"current_platform":"8867832515351551287","moving":true,"siding":"-4683649434015818471","head":[-2065.3916157121744,384.0,574.4763730988234],"current_route":"-6821857069838878450","vehicle":"-3034632470214742873"},{"on_route":false,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-2288079186907173150","moving":false,"siding":"-7864931648728248149","head":[-653.0,84.0,-191.5],"current_route":"0","vehicle":"899720151542820203"},{"on_route":false,"next_route":"-1400202229149188948","next_platform":"3443099749344520154","door_multiplier":-1,"current_platform":"3443099749344520154","moving":false,"siding":"-5229014111296408033","head":[513.5,72.0,240.5],"current_route":"0","vehicle":"7187504796414480500"}],"destination_platform_present":true,"ticket_completed_cycle":-1,"native_passenger_records":[{"car":0,"on_vehicle":true,"on_gangway":false,"relative_position":[0.824999988079071,1.0,-0.6283826081268007],"uuid":"2c6c04d7-358b-3034-a651-77d6014b06da"}],"elapsed_ticks":2,"destination_platform":"-2288079186907173150","native_car_pose_inputs":[{"bogie1_position":-7.5,"bogie2_position":7.5,"length":23.0,"model":"light_rail_3r_rht","car":0,"reversed":true,"bogies":[{"first_position":[-119.61952651009199,80.09235453061413,-0.5],"second_tilt":-0.0,"second_position":[-121.61952651009199,80.0705569620254,-0.5],"first_tilt":-0.0},{"first_position":[-134.619526510092,80.00028389901114,-0.5],"second_tilt":-0.0,"second_position":[-136.61952651009187,80.0,-0.5],"first_tilt":-0.0}]}],"ticket_present":true,"ticket_vehicle":"4493c13f-c3a0-326d-b405-dc81fd7b259d","native_riding":true,"observation":4,"ticket_last_cycle":1516,"destination_platform_matches_stop":true,"native_fleet_size":5,"ticket_status":"TRAVELLING","previous_tick":30965,"native_millis":1796463055836,"transport_cycle":1548,"native_vehicle_present":true,"sample_distance":2.775821484370471,"passenger_head_distance_squared":146.0573604146688,"fleet_snapshot_limit":32,"destination_exit":{"arrival_player_distance_squared":601516.3298945246,"arrival_facility_ready":true,"exit_facility_ready":true,"chunk_loaded":false,"position":[-772.5,85.0,-430.5]},"ticket_departure_cycle":990,"previous_position":[-124.8317806961954,81.06248412117513,0.32499998807907104],"ticket_route":"mtr/7a80bb1c-6564-3362-852a-3c931b1f5acb/1"}
+2026-12-05T09:33:31.5079029Z [09:33:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 1024m
+2026-12-05T09:33:36.6102631Z [09:33:36] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {"allowed_step":32,"ticket_leg":0,"ticket_materialized":true,"native_vehicle":"-6480117377567904094","travelled_metres":910.8845439895678,"journey":"return_train","selected_native_state":{"moving":true,"manual":false,"door_multiplier":-1,"departure_index":1,"path_sections":108,"native_serialized_state":{"nextStoppingIndexAto":14,"nextStoppingIndexManual":14,"speed":0.027777777777777776,"railProgress":1338.3697338891075,"elapsedDwellTime":50,"sidingDepartureTime":600000},"on_route":true,"stopping_point":1987.718683618214,"head":[-415.5781777287525,80.0,-11.14756713231395],"current_route":"9105535374381168281","siding":"4449942400606666660","current_platform":"-7812872963428855120","speed_target":0.027777777777777776,"stop_index":0,"reversed":true,"vehicle":"-6480117377567904094","next_route":"1752635760023450680","next_platform":"-2288079186907173150"},"allowed_distance":55.0,"native_simulator_present":true,"native_plan_present":true,"recorded_at":"2026-12-05T09:33:36.572161440Z","player_health":20.0,"ticket":"5d13f9a2-f670-4bb7-8746-4f820c527915","server_position":[-407.2047810453242,81.0,-2.9858955067471005],"leg":1,"player_uuid":"2c6c04d7-358b-3034-a651-77d6014b06da","player_alive":true,"server_tick":31169,"arrived_observed":false,"native_admission_ready":true,"native_fleet":[{"on_route":true,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-7812872963428855120","moving":true,"siding":"4449942400606666660","head":[-415.5781777287525,80.0,-11.14756713231395],"current_route":"9105535374381168281","vehicle":"-6480117377567904094"},{"on_route":false,"next_route":"0","next_platform":"0","door_multiplier":-1,"current_platform":"0","moving":false,"siding":"-4683649434015818471","head":[-801.5,72.0,-79.5],"current_route":"0","vehicle":"-4928663970654352621"},{"on_route":true,"next_route":"-6821857069838878450","next_platform":"3443099749344520154","door_multiplier":-1,"current_platform":"8867832515351551287","moving":true,"siding":"-4683649434015818471","head":[-1231.3191866090415,384.0,471.1636805417684],"current_route":"-6821857069838878450","vehicle":"-3034632470214742873"},{"on_route":false,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-2288079186907173150","moving":false,"siding":"-7864931648728248149","head":[-653.0,84.0,-191.5],"current_route":"0","vehicle":"899720151542820203"},{"on_route":false,"next_route":"-1400202229149188948","next_platform":"3443099749344520154","door_multiplier":-1,"current_platform":"3443099749344520154","moving":false,"siding":"-5229014111296408033","head":[513.5,72.0,240.5],"current_route":"0","vehicle":"7187504796414480500"}],"destination_platform_present":true,"ticket_completed_cycle":-1,"native_passenger_records":[{"car":0,"on_vehicle":true,"on_gangway":false,"relative_position":[0.824999988079071,1.0,-0.6283826081268007],"uuid":"2c6c04d7-358b-3034-a651-77d6014b06da"}],"elapsed_ticks":2,"destination_platform":"-2288079186907173150","native_car_pose_inputs":[{"bogie1_position":-7.5,"bogie2_position":7.5,"length":23.0,"model":"light_rail_3r_rht","car":0,"reversed":true,"bogies":[{"first_position":[-400.17508206565253,80.0,-0.5000101847539016],"second_tilt":-0.0,"second_position":[-402.1720238248643,80.0,-0.5876134890060047],"first_tilt":-0.0},{"first_position":[-413.20236518942414,80.0,-6.771184479942711],"second_tilt":-0.0,"second_position":[-414.3161953118809,80.0,-8.430755758998716],"first_tilt":-0.0}]}],"ticket_present":true,"ticket_vehicle":"4493c13f-c3a0-326d-b405-dc81fd7b259d","native_riding":true,"observation":5,"ticket_last_cycle":1516,"destination_platform_matches_stop":true,"native_fleet_size":5,"ticket_status":"TRAVELLING","previous_tick":31167,"native_millis":1796463065936,"transport_cycle":1558,"native_vehicle_present":true,"sample_distance":2.994732517621182,"passenger_head_distance_squared":137.7266557416315,"fleet_snapshot_limit":32,"destination_exit":{"arrival_player_distance_squared":316229.1565318125,"arrival_facility_ready":true,"exit_facility_ready":true,"chunk_loaded":false,"position":[-772.5,85.0,-430.5]},"ticket_departure_cycle":990,"previous_position":[-404.44905635433366,81.0,-1.8135456103582657],"ticket_route":"mtr/7a80bb1c-6564-3362-852a-3c931b1f5acb/1"}
+2026-12-05T09:33:40.8098149Z [09:33:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 1280m
+2026-12-05T09:33:46.6108839Z [09:33:46] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {"allowed_step":32,"ticket_leg":0,"ticket_materialized":true,"native_vehicle":"-6480117377567904094","travelled_metres":1186.7799354385347,"journey":"return_train","selected_native_state":{"moving":true,"manual":false,"door_multiplier":-1,"departure_index":1,"path_sections":108,"native_serialized_state":{"nextStoppingIndexAto":14,"nextStoppingIndexManual":14,"speed":0.027777777777777776,"railProgress":1616.1475116668903,"elapsedDwellTime":50,"sidingDepartureTime":600000},"on_route":true,"stopping_point":1987.718683618214,"head":[-537.4477041146022,81.45007557410987,-246.8414649434],"current_route":"9105535374381168281","siding":"4449942400606666660","current_platform":"-7812872963428855120","speed_target":0.027777777777777776,"stop_index":0,"reversed":true,"vehicle":"-6480117377567904094","next_route":"1752635760023450680","next_platform":"-2288079186907173150"},"allowed_distance":55.0,"native_simulator_present":true,"native_plan_present":true,"recorded_at":"2026-12-05T09:33:46.580683955Z","player_health":20.0,"ticket":"5d13f9a2-f670-4bb7-8746-4f820c527915","server_position":[-530.7028538717335,82.34773894648221,-237.0226229030994],"leg":1,"player_uuid":"2c6c04d7-358b-3034-a651-77d6014b06da","player_alive":true,"server_tick":31369,"arrived_observed":false,"native_admission_ready":true,"native_fleet":[{"on_route":true,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-7812872963428855120","moving":true,"siding":"4449942400606666660","head":[-537.4477041146022,81.45007557410987,-246.8414649434],"current_route":"9105535374381168281","vehicle":"-6480117377567904094"},{"on_route":false,"next_route":"0","next_platform":"0","door_multiplier":-1,"current_platform":"0","moving":false,"siding":"-4683649434015818471","head":[-801.5,72.0,-79.5],"current_route":"0","vehicle":"-4928663970654352621"},{"on_route":true,"next_route":"-6821857069838878450","next_platform":"3443099749344520154","door_multiplier":-1,"current_platform":"8867832515351551287","moving":true,"siding":"-4683649434015818471","head":[-438.5525669618862,384.0,218.19505874799506],"current_route":"-6821857069838878450","vehicle":"-3034632470214742873"},{"on_route":false,"next_route":"1752635760023450680","next_platform":"-2288079186907173150","door_multiplier":-1,"current_platform":"-2288079186907173150","moving":false,"siding":"-7864931648728248149","head":[-653.0,84.0,-191.5],"current_route":"0","vehicle":"899720151542820203"},{"on_route":false,"next_route":"-1400202229149188948","next_platform":"3443099749344520154","door_multiplier":-1,"current_platform":"3443099749344520154","moving":false,"siding":"-5229014111296408033","head":[513.5,72.0,240.5],"current_route":"0","vehicle":"7187504796414480500"}],"destination_platform_present":true,"ticket_completed_cycle":-1,"native_passenger_records":[{"car":0,"on_vehicle":true,"on_gangway":false,"relative_position":[0.824999988079071,1.0,-0.6283826081268007],"uuid":"2c6c04d7-358b-3034-a651-77d6014b06da"}],"elapsed_ticks":2,"destination_platform":"-2288079186907173150","native_car_pose_inputs":[{"bogie1_position":-7.5,"bogie2_position":7.5,"length":23.0,"model":"light_rail_3r_rht","car":0,"reversed":true,"bogies":[{"first_position":[-525.2274274916538,81.28143232093349,-231.03517334743822],"second_tilt":-0.0,"second_position":[-5

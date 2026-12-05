@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "ready_false_entity_promotion_design_evidence_map",
+  "ready": false,
+  "implementation_written": false,
+  "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/current157af-entity-promotion-design/README.md",
+      "role": "proposal",
+      "identity": {
+        "size_bytes": 14979,
+        "sha256": "21ff51f8433b7b15b9b7f71743f72465cf052deb7c596d2d7565b96b5ed509a9",
+        "git_blob": "e038d93be37c081737fac1f90b27f67c1f29de78",
+        "full_git_readback_exact": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/current157af-entity-promotion-design/literal.json",
+      "role": "literal",
+      "identity": {
+        "size_bytes": 59139,
+        "sha256": "df7eb4c1906dfe09a577e9f0e0230c52abd5cac65242c1e1542043b0e0871c5f",
+        "git_blob": "c108e92af8644c53e9ec7812a3075a6d63a97f75",
+        "full_git_readback_exact": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/current157af-entity-promotion-design/checker.js",
+      "role": "checker",
+      "identity": {
+        "size_bytes": 7603,
+        "sha256": "808b5d902a47916a4e0fd9c81a426c7c8852e5118d46a76713ffe4e50edc09b2",
+        "git_blob": "56fa9d0d3b33af8a6e979e8d2c13feed1e24db0f",
+        "full_git_readback_exact": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/current157af-entity-promotion-design/proof.json",
+      "role": "proof",
+      "identity": {
+        "size_bytes": 8647,
+        "sha256": "135ba7f0035459349148c9a9e053de4a076f69b52f76832852ea559f7a164fe6",
+        "git_blob": "3e8ebb6ecf2356cb21ddadd90912e58ee60e2102",
+        "full_git_readback_exact": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/current157af-entity-promotion-design/inputs.json",
+      "role": "inputs",
+      "identity": {
+        "size_bytes": 3047,
+        "sha256": "9fc5c24ab00e5144984909377fdd137bfefb5a69442433cdfbe6812d33c6a8bc",
+        "git_blob": "a6d418c672d5c2d2c7fac5c259d5ac5aeaebf45f",
+        "full_git_readback_exact": true
+      }
+    }
+  ],
+  "source_changes": 0,
+  "original_requests": 0,
+  "native_executions": 0,
+  "root_review_pending": true
+}

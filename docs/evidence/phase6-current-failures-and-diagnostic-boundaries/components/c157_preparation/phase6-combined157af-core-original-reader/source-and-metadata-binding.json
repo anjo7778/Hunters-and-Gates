@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "kind": "combined157af_core_original_reader_source_and_metadata_binding",
+  "scope": "Static preparation only. Whole bodies rehashed and narrow actual tested-merge directory tuples verified; no archive, original log, reader factory, verifier or native execution.",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "metadata_refs": {
+    "directories": {
+      "workflow_dir": {
+        "path": ".github/workflows",
+        "ref": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_bytes": 22014,
+        "sha256": "566166717278de51de2e85f70b007827dbf86395863816576e4cd5a6fd235267",
+        "git_blob": "62cf148c1b30ee62c84bb885f97e0001f8677637"
+      },
+      "tools_dir": {
+        "path": "tools",
+        "ref": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_bytes": 103083,
+        "sha256": "2b5a5874a126507efe4a30d83e99e4fedb17a5f88742d3c3ee5b5e5c92f6701b",
+        "git_blob": "77ff8b8c95601187ebea6bcfc9c263826419941e"
+      },
+      "addon_dir": {
+        "path": "addon",
+        "ref": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_bytes": 11222,
+        "sha256": "c620318757ebd69f3f14d47612f3ac82d14ca0d1efbeb280985aff4009509846",
+        "git_blob": "e5367bce42a9c1b26e37906d8d087b71b6716f0e"
+      }
+    },
+    "commits": {
+      "head": {
+        "actual_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "size_bytes": 1239,
+        "sha256": "33db53fc071ea71d149b220d37f1621b56c3dc6360b6f0f96edfe463492abd65",
+        "git_blob": "71c04696af833fd120abf2f2dbb165b4b345a306"
+      },
+      "merge": {
+        "actual_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "size_bytes": 2703,
+        "sha256": "9c1b609cc6d25f20e65f0579d5f243020e3c9a6d80f430cbd7323aa406e7f588",
+        "git_blob": "ea9b9906a3dd4a0a27014ac1f42ce69e3f985887"
+      },
+      "base": {
+        "actual_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "size_bytes": 3109,
+        "sha256": "d760b9ed3de51fe48ba5c952c6be3365564717ad2842463a07e6fe1503722ae8",
+        "git_blob": "76c9d296f7fcfd59a5302f065ce46061a839a53b"
+      }
+    }
+  },
+  "registry": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "prior_complete_merge_proof": "cc0a27748b31857b230f65adaa618e95b129b634",
+  "original_artifact_metadata": {
+    "size_bytes": 11833,
+    "sha256": "d3890a2477436335c4da97bdda8f8a9a843fa1b2d316456598781c498d022571",
+    "git_blob": "7332df78d3f10af8ea79795e32c79531918ceacd"
+  },
+  "original_terminal_metadata": {
+    "size_bytes": 27143,
+    "sha256": "07683f8eb1c6d4b68533c6802a9f8a3d2c20439de8ee37a3fcdb02c5cb10396c",
+    "git_blob": "be3aee81a44fb54290819405bc46929cd66b93dc"
+  },
+  "original_log_failure_receipt": {
+    "size_bytes": 1794,
+    "sha256": "a4197c90ac73f6a3979c332ce9a69d5dee981a48132cbef1ff42d819ed5d174b",
+    "git_blob": "2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379"
+  },
+  "original_log_error_is_not_native_log": true,
+  "artifact_zip_allocated": false,
+  "artifact_zip_requests": 0,
+  "canonical_source_rows": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "actual_tuple": {
+        "path": ".github/workflows/powers.yml",
+        "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+        "size": 12714,
+        "type": "file"
+      }
+    },
+    {
+      "path": "addon/build.gradle",
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "actual_tuple": {
+        "path": "addon/build.gradle",
+        "sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+        "size": 71260,
+        "type": "file"
+      }
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "size_bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549",
+      "actual_tuple": {
+        "path": "tools/fetch_addon_dependencies.py",
+        "sha": "33684b91aefb377c85268b5c0960a96a8ef04549",
+        "size": 3247,
+        "type": "file"
+      }
+    },
+    {
+      "path": "tools/collect_addon_results.py",
+      "size_bytes": 10550,
+      "sha256": "ca24316a95807048c72524dc6c8b667d96d0f858a1e6bd32a87e9aba2d049925",
+      "git_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6",
+      "actual_tuple": {
+        "path": "tools/collect_addon_results.py",
+        "sha": "51bfa843c00751b05250c4a5889e7e6470ee90e6",
+        "size": 10550,
+        "type": "file"
+      }
+    },
+    {
+      "path": "tools/compatibility.py",
+      "size_bytes": 7475,
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+      "actual_tuple": {
+        "path": "tools/compatibility.py",
+        "sha": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+        "size": 7475,
+        "type": "file"
+      }
+    },
+    {
+      "path": "tools/family_evidence.py",
+      "size_bytes": 4892,
+      "sha256": "e5fc3f20ac4336be4c6615ebf976b52819a262244b4b83b0e89f4b0c4320b266",
+      "git_blob": "66226773f280865247c120dda8bdcb38a4597a50",
+      "actual_tuple": {
+        "path": "tools/family_evidence.py",
+        "sha": "66226773f280865247c120dda8bdcb38a4597a50",
+        "size": 4892,
+        "type": "file"
+      }
+    },
+    {
+      "path": "tools/verify_god_acquisition.py",
+      "size_bytes": 15558,
+      "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f",
+      "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+      "actual_tuple": {
+        "path": "tools/verify_god_acquisition.py",
+        "sha": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+        "size": 15558,
+        "type": "file"
+      }
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "size_bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+      "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "actual_tuple": {
+        "path": "tools/verify_npc_aegis_acquisition.py",
+        "sha": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+        "size": 24023,
+        "type": "file"
+      }
+    }
+  ],
+  "canonical_source_complete_bytes": 149719,
+  "selected": [
+    [
+      "gametest-without-society/gametest-results.xml",
+      "original-core-without-society.xml.gz",
+      8388608,
+      "original_collected_society_absence_native_report",
+      "utf8_xml"
+    ],
+    [
+      "result.json",
+      "original-core-result.json.gz",
+      8388608,
+      "original_collector_result_and_source_commit",
+      "utf8_json"
+    ],
+    [
+      "gametest-without-society/logs/latest.log",
+      "original-core-without-society-latest.log.gz",
+      8388608,
+      "original_collected_scrubbed_absence_file_log",
+      "utf8_text"
+    ],
+    [
+      "god-acquisition/source-manifest.json",
+      "original-core-god-source-manifest.json.gz",
+      8388608,
+      "original_god_acquisition_source_manifest",
+      "utf8_json"
+    ],
+    [
+      "npc-aegis-acquisition/source-manifest.json",
+      "original-core-npc-source-manifest.json.gz",
+      8388608,
+      "original_npc_acquisition_source_manifest",
+      "utf8_json"
+    ],
+    [
+      "gametest-world/gametest-results.xml",
+      "original-core-full-native.xml.gz",
+      8388608,
+      "original_collected_full_profile_native_report",
+      "utf8_xml"
+    ],
+    [
+      "god-acquisition/native.xml",
+      "original-core-god-native.xml.gz",
+      8388608,
+      "original_god_acquisition_native_report",
+      "utf8_xml"
+    ],
+    [
+      "npc-aegis-acquisition/native.xml",
+      "original-core-npc-native.xml.gz",
+      8388608,
+      "original_npc_acquisition_native_report",
+      "utf8_xml"
+    ],
+    [
+      "family-evidence-without-society.json",
+      "original-core-family-without-society.json.gz",
+      8388608,
+      "original_collector_absence_family_evidence",
+      "utf8_json"
+    ],
+    [
+      "npc-aegis-acquisition/diagnostics.json",
+      "original-core-npc-diagnostics.json.gz",
+      1048576,
+      "original_npc_receipt_and_scrubbed_log_retention_record",
+      "utf8_json"
+    ],
+    [
+      "npc-aegis-acquisition/latest.scrubbed.log",
+      "original-core-npc-latest.scrubbed.log.gz",
+      2097152,
+      "original_bounded_scrubbed_npc_file_log",
+      "utf8_text"
+    ],
+    [
+      "god-acquisition/evidence.json",
+      "original-core-god-evidence.json.gz",
+      8388608,
+      "original_god_acquisition_evidence",
+      "utf8_json"
+    ],
+    [
+      "npc-aegis-acquisition/evidence.json",
+      "original-core-npc-evidence.json.gz",
+      8388608,
+      "original_npc_acquisition_evidence",
+      "utf8_json"
+    ],
+    [
+      "family-evidence.json",
+      "original-core-family-full.json.gz",
+      8388608,
+      "original_collector_full_profile_family_evidence",
+      "utf8_json"
+    ],
+    [
+      "gametest-world/logs/latest.log",
+      "original-core-full-latest.log.gz",
+      8388608,
+      "original_collected_scrubbed_full_profile_file_log",
+      "utf8_text"
+    ]
+  ],
+  "literal_source_spans": [
+    {
+      "label": "Complete collector: exact source commit/result/family/XML/scrubbed-log paths and 16 MiB source copy ceiling",
+      "source_blob": "51bfa843c00751b05250c4a5889e7e6470ee90e6",
+      "start_utf16": 6340,
+      "end_utf16_exclusive": 10472,
+      "start_line": 122,
+      "end_line": 185,
+      "identity": {
+        "size_bytes": 4132,
+        "sha256": "751388dfda3eadd0bdc408d717804fea6fb2e2419b97701405c00f22fb27311a",
+        "git_blob": "682765a4303a2f681ac4fdc5f5cbd83147ba1276"
+      },
+      "text": "def collect(root: Path) -> dict:\n    build = root / \"addon\" / \"build\"\n    output = root / \"test-results\" / \"powers\"\n    output.mkdir(parents=True, exist_ok=True)\n    unit = sorted((build / \"test-results\" / \"test\").glob(\"TEST-*.xml\"))\n    native = [p for p in [build / \"gametest-world\" / \"gametest-results.xml\"] if p.is_file()]\n    without_society = [p for p in [build / \"gametest-without-society\" / \"gametest-results.xml\"] if p.is_file()]\n    result = {\n        \"schema\": 1,\n        \"commit\": os.environ.get(\"GITHUB_SHA\"),\n        \"unit_tests\": counts(unit),\n        \"native_integration\": counts(native),\n        \"without_optional_society\": counts(without_society),\n        \"society_coverage\": society_coverage(root, native, without_society),\n        \"client_visuals\": \"not_tested_in_this_job\",\n        \"rendered_client_evidence\": \"Separate required rendered-client job and artifact; do not infer its outcome from this report.\",\n    }\n    family_path=build / \"gametest-world/family-evidence.json\"\n    try:\n        family=json.loads(family_path.read_text(encoding=\"utf-8\"))\n        result[\"family_coverage\"]=verify_gameplay(catalog_at(root),family,os.environ.get(\"GITHUB_SHA\",\"local\"),catalog_hash_at(root))\n        (output / \"family-evidence.json\").write_text(json.dumps(family,indent=2)+\"\\n\",encoding=\"utf-8\")\n    except (OSError,ValueError,KeyError,TypeError) as error:\n        result[\"family_coverage\"]={\"status\":\"fail\",\"error\":str(error)}\n    try:\n        family=json.loads((build / \"gametest-without-society/family-evidence.json\").read_text(encoding=\"utf-8\"))\n        result[\"family_coverage_without_society\"]=verify_gameplay(catalog_at(root),family,os.environ.get(\"GITHUB_SHA\",\"local\"),catalog_hash_at(root),with_npcs=False)\n        (output / \"family-evidence-without-society.json\").write_text(json.dumps(family,indent=2)+\"\\n\",encoding=\"utf-8\")\n    except (OSError,ValueError,KeyError,TypeError) as error:\n        result[\"family_coverage_without_society\"]={\"status\":\"fail\",\"error\":str(error)}\n    files = unit + native + without_society\n    for directory, pattern in [(\"logs\", \"*.log\"), (\"crash-reports\", \"*.txt\")]:\n        files.extend((build / \"gametest-world\" / directory).glob(pattern))\n        files.extend((build / \"gametest-without-society\" / directory).glob(pattern))\n    for source in files:\n        if source.stat().st_size <= 16 * 1024 * 1024:\n            relative = source.relative_to(build)\n            target = output / relative\n            target.parent.mkdir(parents=True, exist_ok=True)\n            target.write_text(scrub(source.read_text(encoding=\"utf-8\", errors=\"replace\")), encoding=\"utf-8\")\n    # Preserve the actual bounded population measurement as a small standalone\n    # artifact as well as in its scrubbed native log. Never infer it from counts.\n    native_log = build / \"gametest-world\" / \"logs\" / \"latest.log\"\n    if native_log.is_file() and native_log.stat().st_size <= 16 * 1024 * 1024:\n        for line in native_log.read_text(encoding=\"utf-8\", errors=\"replace\").splitlines():\n            if \"HG_POPULATION_BENCH \" not in line:\n                continue\n            try:\n                benchmark = json.loads(line.split(\"HG_POPULATION_BENCH \", 1)[1])\n            except (ValueError, IndexError):\n                continue\n            if benchmark.get(\"schema\") == 1 and benchmark.get(\"fixture\") == \"native_phase3_population\":\n                result[\"population_benchmark\"] = benchmark\n                (output / \"population-benchmark.json\").write_text(\n                    json.dumps({\"commit\": result[\"commit\"], **benchmark}, indent=2) + \"\\n\", encoding=\"utf-8\")\n    text = json.dumps(result, indent=2) + \"\\n\"\n    (output / \"result.json\").write_text(text, encoding=\"utf-8\")\n    if summary := os.environ.get(\"GITHUB_STEP_SUMMARY\"):\n        with open(summary, \"a\", encoding=\"utf-8\") as stream:\n            stream.write(\"### Hunter powers verification\\n```json\\n\" + text + \"```\\n\")\n            stream.write(\"Rendered-client evidence is in the separate required job. Physical input, subjective visuals and the user's Windows graphics remain separate playtests.\\n\")\n    print(text)\n    return result\n"
+    },
+    {
+      "label": "Complete full/God/NPC/absence execution and bounded retention/collection sequence; inspected as source only",
+      "source_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "start_utf16": 5387,
+      "end_utf16_exclusive": 10617,
+      "start_line": 133,
+      "end_line": 223,
+      "identity": {
+        "size_bytes": 5230,
+        "sha256": "f8655276f7dba66e041fc019ee68c6e3e8014d463022fa093069fe7ee9d662fe",
+        "git_blob": "10235662dfddaf6f58502ab8f166c633c84192c0"
+      },
+      "text": "      - name: Test native System integration in a disposable game world\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true :runGameTestServer\n      - name: Earn the authentic God discovery in a separate always-fresh native world\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true :runGodAcquisitionGameTest\n      - name: Require exactly one genuine God acquisition and original saved receipts\n        if: always()\n        run: python tools/verify_god_acquisition.py --source \"${{ github.sha }}\" --output test-results/powers/god-acquisition\n      - name: Acquire the NPC-first Aegis through its separate always-fresh native world\n        if: always() && steps.build.outcome == 'success'\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true :runNpcAegisAcquisitionGameTest\n      - name: Require exactly one genuine NPC acquisition and original custody receipts\n        if: always()\n        run: python tools/verify_npc_aegis_acquisition.py --source \"${{ github.sha }}\" --output test-results/powers/npc-aegis-acquisition\n      - name: Retain bounded original NPC acquisition receipts and scrubbed failure log\n        if: always()\n        shell: python {0}\n        env:\n          NPC_EVIDENCE_OUTPUT: test-results/powers/npc-aegis-acquisition\n        run: |\n          import hashlib\n          import json\n          import os\n          from pathlib import Path\n          import sys\n          sys.path.insert(0, 'tools')\n          from compatibility import scrub\n\n          run = Path('addon/build/gametest-npc-aegis-acquisition')\n          output = Path(os.environ['NPC_EVIDENCE_OUTPUT'])\n          output.mkdir(parents=True, exist_ok=True)\n          files = {\n              'native.xml': 'gametest-results.xml',\n              'evidence.json': 'npc-aegis-acquisition-evidence.json',\n              'fresh-world.marker': 'fresh-world.marker',\n              'source-manifest.json': 'npc-aegis-acquisition-source.json',\n              'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',\n              'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',\n              'native-data/npc-aegis-restored-escrow.nbt': 'npc-aegis-restored-escrow.nbt',\n              'native-data/npc-aegis-restored-ledger.dat': 'npc-aegis-restored-ledger.dat',\n              'native-data/huntersgates_unique_aegis.dat': 'world/data/huntersgates_unique_aegis.dat',\n          }\n          retained, unavailable = {}, {}\n          for name, relative in files.items():\n              path = run / relative\n              if not path.is_file() or path.is_symlink():\n                  unavailable[name] = 'missing_or_linked'\n                  continue\n              with path.open('rb') as stream:\n                  data = stream.read(8 * 1024 * 1024 + 1)\n              if len(data) > 8 * 1024 * 1024:\n                  unavailable[name] = 'exceeds_8_MiB_diagnostic_bound'\n                  continue\n              target = output / name\n              target.parent.mkdir(parents=True, exist_ok=True)\n              target.write_bytes(data)\n              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}\n          log = run / 'logs/latest.log'\n          log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}\n          if log.is_file() and not log.is_symlink():\n              size = log.stat().st_size\n              with log.open('rb') as stream:\n                  stream.seek(max(0, size - 2 * 1024 * 1024))\n                  tail = stream.read(2 * 1024 * 1024)\n              lines, omitted_overlong_lines = [], 0\n              for line in tail.decode('utf-8', errors='replace').splitlines(keepends=True):\n                  length = len(line.rstrip('\\r\\n'))\n                  if length > 1024:\n                      lines.append(f'[omitted diagnostic log line: {length} retained characters; limit 1024]\\n')\n                      omitted_overlong_lines += 1\n                  else:\n                      lines.append(line)\n              clean = scrub(''.join(lines)).encode('utf-8')[-2 * 1024 * 1024:].decode('utf-8', errors='ignore')\n              (output / 'latest.scrubbed.log').write_text(clean, encoding='utf-8')\n              log_info = {'status': 'scrubbed_diagnostic', 'original_bytes': size,\n                          'retained_tail_bytes': len(tail), 'scrubbed_bytes': len(clean.encode('utf-8')),\n                          'omitted_overlong_lines': omitted_overlong_lines}\n          (output / 'diagnostics.json').write_text(json.dumps({\n              'schema': 1, 'status': 'diagnostic_only',\n              'source_commit': os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA'],\n              'original_receipts': retained, 'unavailable': unavailable, 'log': log_info,\n          }, indent=2) + '\\n', encoding='utf-8')\n      - name: Verify player powers with optional Hunter Society absent\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer\n      - name: Collect scrubbed test evidence\n        if: always()\n        run: python tools/collect_addon_results.py\n"
+    },
+    {
+      "label": "Original God acquisition output mappings",
+      "source_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+      "start_utf16": 13331,
+      "end_utf16_exclusive": 13710,
+      "start_line": 219,
+      "end_line": 226,
+      "identity": {
+        "size_bytes": 379,
+        "sha256": "96b9c30dc8f08928e8bac7395d7cd3f07990c4e0afe313ed5674991bf444e1b8",
+        "git_blob": "0d1915b8f716126545b16e7429a62c6b1f7823b4"
+      },
+      "text": "    files = {\n        \"native.xml\": directory / \"gametest-results.xml\",\n        \"evidence.json\": directory / \"god-acquisition-evidence.json\",\n        \"fresh-world.marker\": directory / \"fresh-world.marker\",\n        \"source-manifest.json\": directory / \"god-acquisition-source.json\",\n        \"native-data/god-acquired-inventory.nbt\": directory / \"god-acquired-inventory.nbt\",\n    }\n"
+    },
+    {
+      "label": "Original NPC acquisition output mappings",
+      "source_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "start_utf16": 20974,
+      "end_utf16_exclusive": 21742,
+      "start_line": 288,
+      "end_line": 299,
+      "identity": {
+        "size_bytes": 768,
+        "sha256": "c00b7eb3ac7340c17fe1f9d16b195243275a42a4f22a57f52038a030c097140e",
+        "git_blob": "baf883e10bc2bcf1a23e30225ee65b9d323a4059"
+      },
+      "text": "    files = {\n        \"native.xml\": directory / \"gametest-results.xml\",\n        \"evidence.json\": directory / \"npc-aegis-acquisition-evidence.json\",\n        \"fresh-world.marker\": directory / \"fresh-world.marker\",\n        \"source-manifest.json\": manifest_path,\n        \"native-data/npc-aegis-acquired-inventory.nbt\": directory / \"npc-aegis-acquired-inventory.nbt\",\n        \"native-data/huntersgates_unique_aegis.dat\": directory / \"world/data/huntersgates_unique_aegis.dat\",\n        \"native-data/npc-aegis-funded-escrow.nbt\": directory / \"npc-aegis-funded-escrow.nbt\",\n        \"native-data/npc-aegis-restored-escrow.nbt\": directory / \"npc-aegis-restored-escrow.nbt\",\n        \"native-data/npc-aegis-restored-ledger.dat\": directory / \"npc-aegis-restored-ledger.dat\",\n    }\n"
+    }
+  ],
+  "selection_notes": [
+    "The exact core collector writes result.json, not root source.json. Original God/NPC source manifests provide separate original source records; no root source.json is synthesized.",
+    "Copied core XML/log files were already scrubbed and may have been omitted by the original collector. The exact archive member bytes remain authoritative.",
+    "The NPC inline collector retains the last 2 MiB, removes overlong lines and scrubs the file log. Its diagnostics.json is retained so these pre-existing losses remain explicit.",
+    "Fifteen fixed complete originals are selected; this is not an exhaustive output list. Other members, including unit XML, variable crash-report names and native binary data, remain under the original archive/full manifest.",
+    "Missing, individually over-limit, compressed over-limit and aggregate-omitted members remain explicit. No selected source JSON is rewritten or substituted for a missing member.",
+    "Saved job metadata independently identifies absence step21 as failed, full native15/God16-17/NPC18-19 as succeeded and collection22 as succeeded. The reader validates the exact terminal failed job and retains original steps, but does not newly enforce a particular step-number outcome.",
+    "No failed case, runtime cause, acceptance, installed-source equivalence or qualification outcome is inferred from the transport failure or this preparation."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "kind": "root_core157af_original_report_recovery",
+  "source_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "source_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "source_job": 145615714735,
+  "source_run": 47501304718,
+  "original_archive": 15925202216,
+  "reader_commit": "2f55bbd39bd1bc94c6801091b17ec2b9d2c8a619",
+  "reader_run": 47506073178,
+  "reader_job": 145630525250,
+  "reader_log": {
+    "size_bytes": 1116589,
+    "sha256": "45d9af61ea438123acc4d4b00f5865580728678f94e950ec94939361e82294b6",
+    "git_blob": "42c4b01233a5f361df38be3e872fcd7792334e1c"
+  },
+  "reader_log_custody": "ec1e0d1eba9b43e2826ddfcbe967053cefc93120",
+  "decoder_binding": "d98f297771e61b007d27f6fb590168537d41bb32",
+  "inspection": {
+    "size_bytes": 112937,
+    "sha256": "303ab3d31f0d0e701f4545081fa2a28353e6fd7abc90489cf561d9f16a043021",
+    "git_blob": "9893ed06219efaa59eeb860bca31a454f7a34fd7"
+  },
+  "complete_originals_map": {
+    "size_bytes": 21643,
+    "sha256": "ec9ea7a55df97b2b5e627e87293cf2637aec9d1efbed2ea1253807eb1912e247",
+    "git_blob": "9707a63538403a4d7f8fe1552840b6ef5149b5b7"
+  },
+  "complete_originals": 13,
+  "portable_frames": 14,
+  "missing_selected_members": [
+    {
+      "name": "gametest-world/logs/latest.log",
+      "output": "original-core-full-latest.log.gz",
+      "role": "original_collected_scrubbed_full_profile_file_log",
+      "content_kind": "utf8_text",
+      "limit": 8388608,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    }
+  ],
+  "all_transported_original_gzip_bytes_verified": true,
+  "all_declared_exports_accounted_for": true,
+  "hosted_original_ZIP_identity_receipt": {
+    "bytes": 3024222,
+    "sha256": "c1ef0fa54de5376b7b5e6e803f728f5b78d9255bf2980850840478660ef2923d",
+    "git_blob": "2f7e644ecd8fabf48e01205610d64ab4eba3c1e2"
+  },
+  "root_did_not_reacquire_original_ZIP": true,
+  "retained_copy_metadata": "cf857192384b29cdbe29caf3739b128963017d89",
+  "retained_copy_budget_consumed": false,
+  "native_acceptance": false,
+  "supersedes_scope_label_receipt": "360d64f2cd682f74a884746cb1389c527873cd69",
+  "portable_frame_omissions": 0,
+  "selected_originals_expected": 15,
+  "selected_originals_recovered": 13,
+  "selected_originals_not_exported": [
+    {
+      "name": "gametest-without-society/logs/latest.log",
+      "output": "original-core-without-society-latest.log.gz",
+      "role": "original_collected_scrubbed_absence_file_log",
+      "content_kind": "utf8_text",
+      "limit": 8388608,
+      "original": {
+        "bytes": 9740984,
+        "sha256": "994a265b5a597c9bcabbd08f1e301b9a10013524e7f75e11d202c0f69e14e5ac",
+        "git_blob": "ef2d89628bf3bb9ee319a8cea94f1f79bbea7fd9"
+      },
+      "retained_in_original_zip": true,
+      "status": "portable_omitted",
+      "reason": "individual_export_bound"
+    },
+    {
+      "name": "gametest-world/logs/latest.log",
+      "output": "original-core-full-latest.log.gz",
+      "role": "original_collected_scrubbed_full_profile_file_log",
+      "content_kind": "utf8_text",
+      "limit": 8388608,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    }
+  ],
+  "omission_scope": "Zero aggregate portable frame omissions does not mean every selected archive member was exported. Thirteen complete selected originals were recovered; the absence file log was individually omitted by its fixed transport bound, and the full-profile file log was missing."
+}

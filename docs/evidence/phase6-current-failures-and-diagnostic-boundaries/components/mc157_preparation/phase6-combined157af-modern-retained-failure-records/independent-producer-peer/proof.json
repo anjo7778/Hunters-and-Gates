@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "kind": "independent_modern_retained_failure_producer_static_proof",
+  "passed": true,
+  "checks": 3359,
+  "scope": "Producer/workflow/spec only; decoder pairing belongs to independent client review.",
+  "whole_reversals": [
+    {
+      "file": "producer.py",
+      "indexed_spans": 12,
+      "unified_hunks": 11
+    },
+    {
+      "file": "workflow.yml",
+      "indexed_spans": 12,
+      "unified_hunks": 14
+    },
+    {
+      "file": "spec.json",
+      "indexed_spans": 1,
+      "unified_hunks": 2
+    }
+  ],
+  "source_count": 11,
+  "source_bytes": 329165,
+  "source_rows": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": "addon/build.gradle",
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "size_bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-modern-originals.yml",
+      "size_bytes": 38748,
+      "sha256": "6b7874d1fd3fc1864a5cfde11a9d42e2a45f3116369b96916cf7d55bbb702300",
+      "git_blob": "05e1b1ad86a47bbf56d42d4b855af7d8f28e6574"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArmamentGameTests.java",
+      "size_bytes": 11146,
+      "sha256": "f16b5252e6452251dec89537af7adbe22b978f83511292a3f83d780c8d38c9e8",
+      "git_blob": "8d4b4545f9ce509e5ad00f8d2c0017070882920a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "size_bytes": 7780,
+      "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+      "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "size_bytes": 9771,
+      "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15",
+      "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "size_bytes": 22079,
+      "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+      "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "size_bytes": 122134,
+      "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+      "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "size_bytes": 16009,
+      "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+      "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+    }
+  ],
+  "non_main_functions": [
+    "require",
+    "unique",
+    "invalid_constant",
+    "decode",
+    "identity",
+    "write_json",
+    "read_bounded",
+    "api",
+    "validate_spec",
+    "git",
+    "source_proof",
+    "download_original",
+    "inspect_zip",
+    "check_originals",
+    "export_frames"
+  ],
+  "classes": [
+    "InspectionError",
+    "NoRedirect"
+  ],
+  "first_receipt_member_count": 9,
+  "fixed_new_failure_members": [
+    {
+      "name": "full-arsenal-cast-failure-observation.json",
+      "identity": {
+        "bytes": 3755,
+        "sha256": "5bb42e504cb79a7042a487264aa4e6dc039de599c1c02a5c5839004bd3b63b60",
+        "git_blob": "dd941236051b813c1c106c0f98ee844dc4c4e70e"
+      }
+    },
+    {
+      "name": "full-residence--2963563_-60_10076705-readiness-failure.json",
+      "identity": {
+        "bytes": 28779,
+        "sha256": "49d20b4c1de8dee281884f2bfef30156ca2a9a434f1954dcb0369a027d4f091a",
+        "git_blob": "cc29a51aa190ad0be0c30616f6fce4edc610fb36"
+      }
+    },
+    {
+      "name": "full-roadside-recovery--2963550_-60_10076667-readiness-failure.json",
+      "identity": {
+        "bytes": 33364,
+        "sha256": "c35fd3d37691806ddc65f3e2fc8a2077876fa7bbc553ba22ee366437f3523d7f",
+        "git_blob": "730f9c561857dc11711a7fa35a2f61cc4578cee9"
+      }
+    }
+  ],
+  "originals_bytes": 131482,
+  "first_native_steps_bound_from_pinned_receipt": [
+    {
+      "number": 6,
+      "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "number": 7,
+      "name": "Reject stale transport test holders when switching to the city-only runtime",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 8,
+      "name": "Verify optional Society absence with city and transport engines installed",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 9,
+      "name": "Restore the full test profile without inheriting absence-run outputs",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 10,
+      "name": "Preserve exact-source native acceptance records",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 11,
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "source_changed": false,
+  "reader_or_factory_or_native_execution": false,
+  "original_or_copy_endpoint_requests": 0,
+  "ref_actions": 0,
+  "limitations": [
+    "Selected failure bodies remain unavailable until fixed retained-copy recovery; first-receipt hashes are not standalone body recovery.",
+    "Full raw records remain uninterpreted; no cause, correction, native acceptance or prior absent-profile result is inferred.",
+    "Custody reader and new helper push roles remain distinct from the original e364 PR merge and157af event head.",
+    "Fresh narrow directory/commit bindings do not constitute a complete candidate-tree peer. Root owns future concrete, fresh-metadata, allocation and launch gates."
+  ]
+}

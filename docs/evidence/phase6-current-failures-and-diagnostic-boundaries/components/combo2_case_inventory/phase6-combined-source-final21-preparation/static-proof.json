@@ -1,0 +1,4250 @@
+{
+  "schema": 1,
+  "kind": "fresh_final21_candidate_inventory_static_proof",
+  "decision": "CLEAR for the reviewed immutable candidate's static inventory; future head/merge/event binding and runtime qualification remain pending",
+  "inputs": {
+    "size_bytes": 57596,
+    "sha256": "3f19e41f571acee994ebedcc97fc18c98241f33de10b39dc6b85da19f776c63e",
+    "git_blob": "7c7fb2355bed683fc3468ce13fff26f7a3e66c6a"
+  },
+  "candidate": {
+    "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "ordered_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ],
+    "publication_or_PR_head_binding": null,
+    "qualification": null
+  },
+  "complete_tree_composition_peer": {
+    "size_bytes": 8505,
+    "sha256": "7d54c80668be63adc473284bbe820d0ae39dc8233578f0a8919a6038d1777fb0",
+    "git_blob": "1c3783bd9d126603094ae44f3ec66e8740060443"
+  },
+  "full_bodies_rehashed": 76,
+  "full_body_bytes": 1637645,
+  "body_identities": [
+    {
+      "size_bytes": 39128,
+      "sha256": "99a76ff0d801d4017f6d3b493401b98b8fb47c184b0954b11a8681562a01086d",
+      "git_blob": "0597ed27137b00a82cbf9babba13a37749328d29",
+      "role": "parser"
+    },
+    {
+      "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "size_bytes": 1592,
+      "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+      "role": ".github/workflows/currency-candidate.yml"
+    },
+    {
+      "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      "size_bytes": 7185,
+      "sha256": "6e56929601066e01400bd546358246094ef1c561caab52f1545ee6803a775bd9",
+      "role": ".github/workflows/city-client.yml"
+    },
+    {
+      "git_blob": "11f89db4f9526aaaffe936e50b771527a3ee7b2c",
+      "size_bytes": 1017,
+      "sha256": "71a2ef793cff905e4170400875c60a24c9d602ef9abc10d95a7c44a3e5ba9103",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java"
+    },
+    {
+      "git_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+      "size_bytes": 6967,
+      "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+      "role": ".github/workflows/delivery-smoke.yml"
+    },
+    {
+      "git_blob": "134c79894f968a1298a06d906a3276fd9855858a",
+      "size_bytes": 2127,
+      "sha256": "71c82053dc5acb0da776b175ddb0633835b9adac626c09fcf4d03066722c4663",
+      "role": "addon/src/test/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpointTest.java"
+    },
+    {
+      "git_blob": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56",
+      "size_bytes": 565,
+      "sha256": "df364f025acb5e10806f20b16a4194b4be95ba3cb1c880076cdda5b07ebf350a",
+      "role": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json"
+    },
+    {
+      "size_bytes": 8505,
+      "sha256": "7d54c80668be63adc473284bbe820d0ae39dc8233578f0a8919a6038d1777fb0",
+      "git_blob": "1c3783bd9d126603094ae44f3ec66e8740060443",
+      "role": "composition_peer"
+    },
+    {
+      "git_blob": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a",
+      "size_bytes": 376,
+      "sha256": "b3daa536d747a14c86e405cd5c77dd14d131a34fbbbfa9718c7282c329088dfb",
+      "role": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json"
+    },
+    {
+      "git_blob": "25074473744e00f55d64fafc54136238db8408f6",
+      "size_bytes": 3442,
+      "sha256": "4258cb4eec94423a06e23d06f2769d4bda19d9ce07b8be7322dafc23658a30db",
+      "role": ".github/workflows/phase6-workshop-restart.yml"
+    },
+    {
+      "size_bytes": 105040,
+      "sha256": "416ddec2f015f54161b200893e6f87cecc8d534e69ee59971d49b4bb46e55e43",
+      "git_blob": "27ee32e001b31b0b00d448fe63e7cc632be7ce1c",
+      "role": "reader_workflow"
+    },
+    {
+      "git_blob": "2ca6d33961e2bcf853e29e2e50e936796711209e",
+      "size_bytes": 21902,
+      "sha256": "df9dac7484449ea3f12eb05cbfe8e32db89ec7516a3afc7a21798eadbc7b7ea7",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/SocietyWireGameTests.java"
+    },
+    {
+      "git_blob": "2cd55715b578025001812cf6becd6f935ffe7ba1",
+      "size_bytes": 32583,
+      "sha256": "e49ab3882735596994b66755fa47451e5423af75d601104db7c591dd2ba63f57",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.java"
+    },
+    {
+      "git_blob": "2fd46a0e0987bccd8ecdf3a6bf80d53fdd4bc263",
+      "size_bytes": 16026,
+      "sha256": "0aec2609611a426f3ec5b9b54163d04c252f22e48023f63d78061f61e6530b7c",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java"
+    },
+    {
+      "git_blob": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+      "size_bytes": 961,
+      "sha256": "35c1c4c2b4da347a648227d73cebf127f14c7932ef7a77d4d6e619c26c0544bb",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java"
+    },
+    {
+      "git_blob": "34faf891138d1a9f88209863124f8557547c0f4a",
+      "size_bytes": 13754,
+      "sha256": "712dbf19137ca2191fb0fde2103d1b3ec964f0545ebde448e41de3b5a40375b3",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGatePreparationGameTests.java"
+    },
+    {
+      "git_blob": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+      "size_bytes": 1238,
+      "sha256": "9565b3080419db17eeefabee324ef0e36653462b471207637eaed35e9b018677",
+      "role": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml"
+    },
+    {
+      "size_bytes": 34920,
+      "sha256": "5aa4980384f866f711351870f15ad2e73812732fc82d538fe232be1ceeb71f01",
+      "git_blob": "382f6ebcdedfa7a8c97a341e3290e42818a587af",
+      "role": "overlay"
+    },
+    {
+      "git_blob": "394a8e826c907358a592bf35f45dbc555b2d4857",
+      "size_bytes": 1353,
+      "sha256": "d5a6784e15b55a382bceb3c3f1e45017bba2d43a91be2bceed1706d7dbcb81fb",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java"
+    },
+    {
+      "size_bytes": 16042,
+      "sha256": "07a8917c7cd96392c0d92bdbfb03ccaea784347bf9afe836e7872f092904f2d2",
+      "git_blob": "3b3d78cfde90b1a86ed019aca764aa0d6bb53e60",
+      "role": "inventory_proof"
+    },
+    {
+      "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "size_bytes": 3293,
+      "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+      "role": ".github/workflows/history-rules.yml"
+    },
+    {
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "size_bytes": 4561,
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+      "role": ".github/workflows/client.yml"
+    },
+    {
+      "git_blob": "419f10b24c478b08056392b79614a76c10df41c4",
+      "size_bytes": 42643,
+      "sha256": "3202d1ab2e1539ce1687fd07888cbe48867b904b0b4b440c7ada05bec909304d",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java"
+    },
+    {
+      "git_blob": "4542abe7e51b282355c8a795f489791f5776d9e8",
+      "size_bytes": 415,
+      "sha256": "f209c45298b9f7e2164f141582a108181416c721bd43f991c515f4978f3b15cd",
+      "role": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json"
+    },
+    {
+      "git_blob": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+      "size_bytes": 828,
+      "sha256": "413aae43b270d17a71a311f42c75d1aad496a5c11538dec336e4e5f4b89a962a",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java"
+    },
+    {
+      "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "size_bytes": 2769,
+      "sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239",
+      "role": ".github/workflows/curios-dependency-audit.yml"
+    },
+    {
+      "git_blob": "5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+      "size_bytes": 18342,
+      "sha256": "237b7e6c5affd369d5b4782afc935b785b1d8270a639d0114c8654d4e0dcf6e9",
+      "role": "restart-verifier"
+    },
+    {
+      "git_blob": "594dc574171dbcfe68581420c06d2d889f150ec0",
+      "size_bytes": 2658,
+      "sha256": "437ee354013061791dbc7ba3a982347a025bfd47c0cbf61d3bba570167496b61",
+      "role": "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveTest.java"
+    },
+    {
+      "git_blob": "5a8edbf6afb883758439fd82180f24b4938ef502",
+      "size_bytes": 2662,
+      "sha256": "d4c3941e65ea52c090dcb1101db5ed6a0f0f93f20da3863b135bec62e0359dfd",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java"
+    },
+    {
+      "git_blob": "5b9ee552b3c172286b60c064f788e1eca2ceae4a",
+      "size_bytes": 19026,
+      "sha256": "3a876d86b81b3ffe5777236cc8edc5927e24c02a57f652d37152a81de4c782fa",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/UniqueAegisGameTests.java"
+    },
+    {
+      "git_blob": "5c09bf57d660875c0d702573c232d19e635ede5b",
+      "size_bytes": 237675,
+      "sha256": "b7b5dfce7b8bdcf6c37820959926d8f68532839c1c5672a4acd746c685cee849",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java"
+    },
+    {
+      "git_blob": "5f9da3bad81599cdb22eedc02c4ca8f818082c45",
+      "size_bytes": 75945,
+      "sha256": "8459e74661ace7b2f49b87e9b5bc25b9b81f47fb7246e6e0fbbdee9a166bebbb",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java"
+    },
+    {
+      "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+      "size_bytes": 85947,
+      "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java"
+    },
+    {
+      "git_blob": "658a091371d7eadc1222fadc5422b056d8f87e2b",
+      "size_bytes": 3898,
+      "sha256": "972a2b55baaf1a195a62b9fc74291a7bf4aee42bc5115107fe318108234198be",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedMeleeGameTests.java"
+    },
+    {
+      "git_blob": "66ebfe6e1cf997f74af0f61d9f50ab59cd2f6173",
+      "size_bytes": 23649,
+      "sha256": "26026982036192d6e7c0f7aa424d97da75f9c4fd149cc40469b07ec5fdc11728",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java"
+    },
+    {
+      "git_blob": "6a4ac376ddc2f78cd6c999688727f267dbdba56c",
+      "size_bytes": 8295,
+      "sha256": "2454797103f5f53a580bda5347ebb983a76ad051802216cbd1c4df84ec747415",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java"
+    },
+    {
+      "git_blob": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+      "size_bytes": 944,
+      "sha256": "24afbe5a6d0d595eebff3de56b2c534b938177ffba89d0a9234ed838e9a8f39c",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java"
+    },
+    {
+      "git_blob": "6c01e10fb00c79e44a663bc809554217785e98b8",
+      "size_bytes": 1435,
+      "sha256": "9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java"
+    },
+    {
+      "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "size_bytes": 85575,
+      "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+      "role": "baseline:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java"
+    },
+    {
+      "git_blob": "74088fa5c6efdd6afbac3fda48e0ae1256c4a9b7",
+      "size_bytes": 15240,
+      "sha256": "b2054eb62be9ec9c060a1055bce6a2c2969cff0b6b647bd6e582f628db8d94b4",
+      "role": "baseline:addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java"
+    },
+    {
+      "git_blob": "790d6e254dd7590cf6164e051850d9d7e9387e27",
+      "size_bytes": 12125,
+      "sha256": "37d19a8609f1de7c1bbe542b3936d324152b0ea2362a46ba73dc96a5434f9e62",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/GateDepositGameTests.java"
+    },
+    {
+      "size_bytes": 52996,
+      "sha256": "b327ad44e11259c639c5f42eb3abc831e344081bef9c4a2f869187515e618c43",
+      "git_blob": "7b58ccb0c32c868698d7a29ecfba07f271e0a784",
+      "role": "overlay_root_proof"
+    },
+    {
+      "git_blob": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+      "size_bytes": 7715,
+      "sha256": "461937b66b1dac0780e3efd754816191bc8d9625cdb5837ee1791565d18b12e8",
+      "role": ".github/workflows/wukong-staff-port.yml"
+    },
+    {
+      "git_blob": "7f3acd7a523120803f3f5a0013336ad83df485e6",
+      "size_bytes": 5156,
+      "sha256": "e79f049157eb71046eb8633f5b4cc2e8fda129f4523372c88f9407f0c9a8dbd6",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeLevelCapGameTests.java"
+    },
+    {
+      "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "size_bytes": 10880,
+      "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java"
+    },
+    {
+      "git_blob": "83fedfaf89216647143e41d13b3dd7f277d553a1",
+      "size_bytes": 3740,
+      "sha256": "de1fe73c59d2374c101dfa0c89ecb85ac362e894d4e8f21072259e4922afb024",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java"
+    },
+    {
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "role": ".github/workflows/modern-world.yml"
+    },
+    {
+      "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078",
+      "size_bytes": 41247,
+      "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java"
+    },
+    {
+      "git_blob": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+      "size_bytes": 10115,
+      "sha256": "01bba86f3b372d9d3f06e88220db6e35063dac1ffeadaf3966feea88d189a82c",
+      "role": "baseline:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java"
+    },
+    {
+      "size_bytes": 32551,
+      "sha256": "37e6bcc5dcac1f83a2dfd1caf2c8d88614a2ec83f9e0de67ef9cc62c1b34bc20",
+      "git_blob": "9252b5256bcbe4c3960099f1707e06cd69aa8975",
+      "role": "readiness_template"
+    },
+    {
+      "git_blob": "9a52736c4dacc94ca317cf6ea0892f3e51304931",
+      "size_bytes": 27896,
+      "sha256": "3a3f30f376435ec5bbe115b63f09f84988623517ee9eb0ef3d788bd9e24451bb",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeManaAnvilGameTests.java"
+    },
+    {
+      "git_blob": "a44a90c6169682fe1cfcb3d2e52e393c18072497",
+      "size_bytes": 1256,
+      "sha256": "2e3a1ccf69ea7ed0ed8f29c62a539b66ddffd2d3d81aa00400d12824c2191df1",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java"
+    },
+    {
+      "git_blob": "a47148f4ed632f888073a31084cc15a34b665c95",
+      "size_bytes": 1208,
+      "sha256": "4f67fd562994cb23db85ce6a0068283d8d3725648aed268653e092102372ef42",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java"
+    },
+    {
+      "git_blob": "a7bcbecfb11d4622da28ff16916a44a144f499c4",
+      "size_bytes": 12267,
+      "sha256": "5f5927d098832ce8cefbe5c898c50911e820df699fe3cf4eacbb7a77c5ea486a",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeForgePowerGameTests.java"
+    },
+    {
+      "git_blob": "aa18535b8385f21794527f995e9ddcc28d6342b3",
+      "size_bytes": 22506,
+      "sha256": "82cc73258a038702786b751023780904295ce26cb40d99cebdd05ed535b7fbe2",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopCityGameTests.java"
+    },
+    {
+      "git_blob": "ad6544cb9e897e73835369a9e3b25016a76a444c",
+      "size_bytes": 2850,
+      "sha256": "c5ff13a7eee49cf91e38b0ca9f6d57e8aa90a5116fd901def6801871899274fb",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java"
+    },
+    {
+      "git_blob": "b0844d2888d8368dca805f6834d5566b3deb6648",
+      "size_bytes": 17252,
+      "sha256": "6a59da2c6ba2cb984e7cab2fd53ceab0f0fcd3569646a30830f524f1345cfab7",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java"
+    },
+    {
+      "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+      "size_bytes": 16120,
+      "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java"
+    },
+    {
+      "size_bytes": 78372,
+      "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39",
+      "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+      "role": "writer"
+    },
+    {
+      "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "size_bytes": 17435,
+      "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "role": ".github/workflows/phase6-workshop-preflight.yml"
+    },
+    {
+      "git_blob": "b57530cb1f810ed432606cca89f7e962241cee23",
+      "size_bytes": 22854,
+      "sha256": "6ddcfafd478f4b8496cd6fbec5c16f7101d197836d17e38460dd3e7c2b84cc3e",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMaterialResearchGameTests.java"
+    },
+    {
+      "size_bytes": 18210,
+      "sha256": "6a51db1edfd1b534773ec224a7b241c09dcb44b73aa30235ec24d00cd83f5a9e",
+      "git_blob": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+      "role": "old_spec"
+    },
+    {
+      "git_blob": "ba35ddbcd7cb8cbc2d6fbd0f84046b3029a9ce4e",
+      "size_bytes": 15053,
+      "sha256": "cd48a828b8cdfc27faecd541ffcf27645443b755cef9c1ab9d0f6137f86f161a",
+      "role": "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveProviderTest.java"
+    },
+    {
+      "git_blob": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+      "size_bytes": 2053,
+      "sha256": "1d2dbd36e943a083584a9ffbdf1fedca13b3c20fc29ad8c2e725e609c9413c7e",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java"
+    },
+    {
+      "size_bytes": 20188,
+      "sha256": "d7b001c8809c36c2a4dcf1d73d7705e9cee61f4e10058caed2eef44866caafd6",
+      "git_blob": "c30f0b58ff930b7712cea81c9cd7c7ca0fd7976d",
+      "role": "fill_contract"
+    },
+    {
+      "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "size_bytes": 75821,
+      "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+      "role": "baseline:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java"
+    },
+    {
+      "git_blob": "cb83f109aece0cb52f18f4237261f51cba0bf07b",
+      "size_bytes": 1248,
+      "sha256": "a89ee8fe86a24264b35e892b28fcb6a19c215f2f7c27306b3e0244ac2a6aa52c",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java"
+    },
+    {
+      "git_blob": "d60ee61124a1914326b87b836acc55a21f88d374",
+      "size_bytes": 2311,
+      "sha256": "50d92c98a441e9418e9567a4221d78320f28918e000fe357965ad8f516a6304e",
+      "role": ".github/workflows/compatibility.yml"
+    },
+    {
+      "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212",
+      "size_bytes": 1035,
+      "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+      "role": "baseline:gameTest TOML"
+    },
+    {
+      "size_bytes": 7980,
+      "sha256": "b43770b58625c87d1e109e498154e5efa2f19ba06b306c03f9224ff98a681e04",
+      "git_blob": "de7f0ef99ede12552f6bf7bd80ca4c41ed03ec6a",
+      "role": "overlay_review"
+    },
+    {
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "role": "build.gradle"
+    },
+    {
+      "git_blob": "f13b8d3777744cb619ff05633cbc9e308af3a117",
+      "size_bytes": 25037,
+      "sha256": "918010c2f009ed98d7fbba4bc727e285afd48cb1c0dfaf4e6fa8bdc9ad693853",
+      "role": "addon/src/gameTest/java/com/huntersandgates/test/TournamentExpandedWeaponGameTests.java"
+    },
+    {
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "role": ".github/workflows/powers.yml"
+    },
+    {
+      "size_bytes": 7914,
+      "sha256": "2f7afa4cf79cd08c828b06653e2c434297aaf8038828747d69696d7317eea7c4",
+      "git_blob": "f7521ca40637a712a39c445e92af42ebcb1deec5",
+      "role": "old_inventory"
+    },
+    {
+      "git_blob": "fa833cdff410db72f37397105ffa53f116e2cdb9",
+      "size_bytes": 8088,
+      "sha256": "2428c95abd7fabfaf8b219f95d6a236008a6c81f5ed5c2a4f9a27d701728303e",
+      "role": "workshop-verifier"
+    },
+    {
+      "git_blob": "ff071835fe65d190c18e6490257e317d37f07ed7",
+      "size_bytes": 7392,
+      "sha256": "1fd8f71c7f49c33a7e08ad11c7f382f4c1d5d49d7f04445aebabd74dc8e0fe52",
+      "role": "windows-verifier"
+    }
+  ],
+  "registration_proof": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "baseline": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "current": "5f9da3bad81599cdb22eedc02c4ca8f818082c45",
+      "class_and_property_lines": [
+        "@GameTestHolder(\"huntersgates\")",
+        "@PrefixGameTestTemplate(false)",
+        "    public static final String PROPERTY = \"huntersgates.godAcquisition\";",
+        "    public static final String TEST = \"huntersgates:god_native_acquisition\";",
+        "    private static final String BATCH = \"huntersgates_god_native_acquisition\";"
+      ],
+      "registrations": [
+        {
+          "kind": "GameTestGenerator",
+          "name": "actualGodAcquisition",
+          "header_identical": true,
+          "complete_method_identical": true,
+          "current_header": {
+            "start_utf16": 7909,
+            "end_utf16": 7999,
+            "start_line": 151,
+            "end_line": 152,
+            "identity": {
+              "size_bytes": 90,
+              "sha256": "8cfe0a47c4782b62dbf2e0d08504fcf575afad527bae707acf12ca28ecca4642",
+              "git_blob": "fe1428ef8a137bf5e237e8925ac05b8f17eae2c8"
+            },
+            "text": "    @GameTestGenerator\n    public static Collection<TestFunction> actualGodAcquisition() {"
+          },
+          "complete_generator_or_batch": {
+            "start_utf16": 7909,
+            "end_utf16": 8219,
+            "start_line": 151,
+            "end_line": 156,
+            "identity": {
+              "size_bytes": 310,
+              "sha256": "d6977f3defaf5dab5a55890944c05e2805b13cdd1c69c4831f7c4926ca5c5910",
+              "git_blob": "265cd9e5699db1eedd97db5e2a43147aca8969dd"
+            },
+            "text": "    @GameTestGenerator\n    public static Collection<TestFunction> actualGodAcquisition() {\n        if (!Boolean.getBoolean(PROPERTY)) return List.of();\n        return List.of(new TestFunction(BATCH, TEST, \"huntersgates:empty\", 12_000, 0, true,\n                NativeSocietyGodAcquisitionGameTests::run));\n    }"
+          },
+          "baseline_header_identity": {
+            "size_bytes": 90,
+            "sha256": "8cfe0a47c4782b62dbf2e0d08504fcf575afad527bae707acf12ca28ecca4642",
+            "git_blob": "fe1428ef8a137bf5e237e8925ac05b8f17eae2c8"
+          },
+          "baseline_complete_identity": {
+            "size_bytes": 310,
+            "sha256": "d6977f3defaf5dab5a55890944c05e2805b13cdd1c69c4831f7c4926ca5c5910",
+            "git_blob": "265cd9e5699db1eedd97db5e2a43147aca8969dd"
+          }
+        },
+        {
+          "kind": "BeforeBatch",
+          "name": "prepareActualCapital",
+          "header_identical": true,
+          "complete_method_identical": true,
+          "current_header": {
+            "start_utf16": 8221,
+            "end_utf16": 8317,
+            "start_line": 158,
+            "end_line": 159,
+            "identity": {
+              "size_bytes": 96,
+              "sha256": "9ad50a51cb82d650e3e4b2418da03475f979aacbc5bae82dfd8e9ddd65c91c55",
+              "git_blob": "f8c39278f56a8b8029edcfd86dfc0f3623634d97"
+            },
+            "text": "    @BeforeBatch(batch = BATCH)\n    public static void prepareActualCapital(ServerLevel level) {"
+          },
+          "complete_generator_or_batch": {
+            "start_utf16": 8221,
+            "end_utf16": 8404,
+            "start_line": 158,
+            "end_line": 161,
+            "identity": {
+              "size_bytes": 183,
+              "sha256": "a0cae0422853e3943d633bdb112923a59c0770d87ac8afe61564dc6cd7c28ca4",
+              "git_blob": "556e17ac1633daebd6cde20f0352ee97ad8f236c"
+            },
+            "text": "    @BeforeBatch(batch = BATCH)\n    public static void prepareActualCapital(ServerLevel level) {\n        NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level);\n    }"
+          },
+          "baseline_header_identity": {
+            "size_bytes": 96,
+            "sha256": "9ad50a51cb82d650e3e4b2418da03475f979aacbc5bae82dfd8e9ddd65c91c55",
+            "git_blob": "f8c39278f56a8b8029edcfd86dfc0f3623634d97"
+          },
+          "baseline_complete_identity": {
+            "size_bytes": 183,
+            "sha256": "a0cae0422853e3943d633bdb112923a59c0770d87ac8afe61564dc6cd7c28ca4",
+            "git_blob": "556e17ac1633daebd6cde20f0352ee97ad8f236c"
+          }
+        },
+        {
+          "kind": "AfterBatch",
+          "name": "restoreActualCapital",
+          "header_identical": true,
+          "complete_method_identical": true,
+          "current_header": {
+            "start_utf16": 8406,
+            "end_utf16": 8501,
+            "start_line": 163,
+            "end_line": 164,
+            "identity": {
+              "size_bytes": 95,
+              "sha256": "cebfe8d9ae615284a39c52180eb0d984551be51937be7b0d59d9d114f0ef7316",
+              "git_blob": "233a0bf7dabbdd935ba56c369b8f8f0855cfd1ae"
+            },
+            "text": "    @AfterBatch(batch = BATCH)\n    public static void restoreActualCapital(ServerLevel level) {"
+          },
+          "complete_generator_or_batch": {
+            "start_utf16": 8406,
+            "end_utf16": 8587,
+            "start_line": 163,
+            "end_line": 166,
+            "identity": {
+              "size_bytes": 181,
+              "sha256": "01cc65e721618d69f0cec90308797ac507b58102d6c576667cff1bee1bacf259",
+              "git_blob": "4700e947de67c40f25e83f1e142c815f172ecbd9"
+            },
+            "text": "    @AfterBatch(batch = BATCH)\n    public static void restoreActualCapital(ServerLevel level) {\n        NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level);\n    }"
+          },
+          "baseline_header_identity": {
+            "size_bytes": 95,
+            "sha256": "cebfe8d9ae615284a39c52180eb0d984551be51937be7b0d59d9d114f0ef7316",
+            "git_blob": "233a0bf7dabbdd935ba56c369b8f8f0855cfd1ae"
+          },
+          "baseline_complete_identity": {
+            "size_bytes": 181,
+            "sha256": "01cc65e721618d69f0cec90308797ac507b58102d6c576667cff1bee1bacf259",
+            "git_blob": "4700e947de67c40f25e83f1e142c815f172ecbd9"
+          }
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "baseline": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "current": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+      "class_and_property_lines": [
+        "@GameTestHolder(\"huntersgates\")",
+        "@PrefixGameTestTemplate(false)",
+        "    public static final String PROPERTY=\"huntersgates.npcAegisAcquisition\";",
+        "    public static final String TEST=\"huntersgates:npc_aegis_native_acquisition\";",
+        "    private static final String BATCH=\"huntersgates_npc_aegis_native_acquisition\";"
+      ],
+      "registrations": [
+        {
+          "kind": "GameTestGenerator",
+          "name": "actualNpcAcquisition",
+          "header_identical": true,
+          "complete_method_identical": true,
+          "current_header": {
+            "start_utf16": 4610,
+            "end_utf16": 4695,
+            "start_line": 96,
+            "end_line": 96,
+            "identity": {
+              "size_bytes": 85,
+              "sha256": "1549e0a698a1dc65b119acf97bef5ef256f9d3b2de13b259134ee0d10d0fef3b",
+              "git_blob": "fa280b22c560b982a991e6cd258d44c83c1be4dd"
+            },
+            "text": "    @GameTestGenerator public static Collection<TestFunction> actualNpcAcquisition(){"
+          },
+          "complete_generator_or_batch": {
+            "start_utf16": 4610,
+            "end_utf16": 4889,
+            "start_line": 96,
+            "end_line": 99,
+            "identity": {
+              "size_bytes": 279,
+              "sha256": "fa4d54775ecc270e74fcbcf269b278060bf18e84fb6c14c03b96edeba40aa8fa",
+              "git_blob": "62942ca9cbb97b30d5712a255aec99a4ba20ec6d"
+            },
+            "text": "    @GameTestGenerator public static Collection<TestFunction> actualNpcAcquisition(){\n        return Boolean.getBoolean(PROPERTY)?List.of(new TestFunction(BATCH,TEST,\"huntersgates:empty\",16_000,0,true,\n            NativeSocietyNpcAegisAcquisitionGameTests::run)):List.of();\n    }"
+          },
+          "baseline_header_identity": {
+            "size_bytes": 85,
+            "sha256": "1549e0a698a1dc65b119acf97bef5ef256f9d3b2de13b259134ee0d10d0fef3b",
+            "git_blob": "fa280b22c560b982a991e6cd258d44c83c1be4dd"
+          },
+          "baseline_complete_identity": {
+            "size_bytes": 279,
+            "sha256": "fa4d54775ecc270e74fcbcf269b278060bf18e84fb6c14c03b96edeba40aa8fa",
+            "git_blob": "62942ca9cbb97b30d5712a255aec99a4ba20ec6d"
+          }
+        },
+        {
+          "kind": "BeforeBatch",
+          "name": "prepareCapital",
+          "header_identical": true,
+          "complete_method_identical": true,
+          "current_header": {
+            "start_utf16": 4890,
+            "end_utf16": 4973,
+            "start_line": 100,
+            "end_line": 100,
+            "identity": {
+              "size_bytes": 83,
+              "sha256": "ec5bacd75158a6f2bda87579919d559b0dd727f6b514ee95e97f20bbbc6161c9",
+              "git_blob": "fb5486513663c28c05c7c497bdb09ff95b5ae5e2"
+            },
+            "text": "    @BeforeBatch(batch=BATCH) public static void prepareCapital(ServerLevel level){"
+          },
+          "complete_generator_or_batch": {
+            "start_utf16": 4890,
+            "end_utf16": 5060,
+            "start_line": 100,
+            "end_line": 102,
+            "identity": {
+              "size_bytes": 170,
+              "sha256": "4470b98f76b60b366498e786554ed04e5afa6ffb19aa9d4c428e0816c2ea4f6c",
+              "git_blob": "eb39a63ae467464b5d42fd8140c0a101357c8b03"
+            },
+            "text": "    @BeforeBatch(batch=BATCH) public static void prepareCapital(ServerLevel level){\n        NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level);\n    }"
+          },
+          "baseline_header_identity": {
+            "size_bytes": 83,
+            "sha256": "ec5bacd75158a6f2bda87579919d559b0dd727f6b514ee95e97f20bbbc6161c9",
+            "git_blob": "fb5486513663c28c05c7c497bdb09ff95b5ae5e2"
+          },
+          "baseline_complete_identity": {
+            "size_bytes": 170,
+            "sha256": "4470b98f76b60b366498e786554ed04e5afa6ffb19aa9d4c428e0816c2ea4f6c",
+            "git_blob": "eb39a63ae467464b5d42fd8140c0a101357c8b03"
+          }
+        },
+        {
+          "kind": "AfterBatch",
+          "name": "restoreCapital",
+          "header_identical": true,
+          "complete_method_identical": true,
+          "current_header": {
+            "start_utf16": 5061,
+            "end_utf16": 5143,
+            "start_line": 103,
+            "end_line": 103,
+            "identity": {
+              "size_bytes": 82,
+              "sha256": "4849122d5e8c21630734bc67709d0e2c5f3a8476ea3129b6ed0504729e63e38a",
+              "git_blob": "68f223e4c1594b3cb7499956e4e838211b48218b"
+            },
+            "text": "    @AfterBatch(batch=BATCH) public static void restoreCapital(ServerLevel level){"
+          },
+          "complete_generator_or_batch": {
+            "start_utf16": 5061,
+            "end_utf16": 5229,
+            "start_line": 103,
+            "end_line": 105,
+            "identity": {
+              "size_bytes": 168,
+              "sha256": "c9c9b2d8630681ee3d215e5b99143e629ca6438dac8700d57c0f004dfef77d1f",
+              "git_blob": "1995aae0c15b6fb662167d2748e112ee0fb3bac4"
+            },
+            "text": "    @AfterBatch(batch=BATCH) public static void restoreCapital(ServerLevel level){\n        NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level);\n    }"
+          },
+          "baseline_header_identity": {
+            "size_bytes": 82,
+            "sha256": "4849122d5e8c21630734bc67709d0e2c5f3a8476ea3129b6ed0504729e63e38a",
+            "git_blob": "68f223e4c1594b3cb7499956e4e838211b48218b"
+          },
+          "baseline_complete_identity": {
+            "size_bytes": 168,
+            "sha256": "c9c9b2d8630681ee3d215e5b99143e629ca6438dac8700d57c0f004dfef77d1f",
+            "git_blob": "1995aae0c15b6fb662167d2748e112ee0fb3bac4"
+          }
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "baseline": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+      "current": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "class_and_property_lines": [
+        "@GameTestHolder(\"huntersgates\")"
+      ],
+      "registrations": [
+        {
+          "kind": "GameTestGenerator",
+          "name": "landmarks",
+          "header_identical": true,
+          "complete_method_identical": true,
+          "current_header": {
+            "start_utf16": 1072,
+            "end_utf16": 1151,
+            "start_line": 27,
+            "end_line": 28,
+            "identity": {
+              "size_bytes": 79,
+              "sha256": "f0be283e746bed41215eec73e5aeceaf4690ccb806dc11b017b77f9a47be8dec",
+              "git_blob": "cc88ae6f760d3a79a46e8aed535181f30b272dcd"
+            },
+            "text": "    @GameTestGenerator\n    public static Collection<TestFunction> landmarks() {"
+          },
+          "complete_generator_or_batch": {
+            "start_utf16": 1072,
+            "end_utf16": 1465,
+            "start_line": 27,
+            "end_line": 32,
+            "identity": {
+              "size_bytes": 393,
+              "sha256": "d221a1d501f285d2a20f364dbac1cf03724bd82c6062f0847d8a4efb8d78c239",
+              "git_blob": "3f7848f5dd7ea3fba83f45579bf2ee78709f0bb9"
+            },
+            "text": "    @GameTestGenerator\n    public static Collection<TestFunction> landmarks() {\n        if (!ModList.get().isLoaded(\"slrdungeons\")) return List.of();\n        return List.of(new TestFunction(\"native_landmark_ticket\", \"huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket\",\n                \"huntersgates:empty\", 2400, 0, true, NativeTransportLandmarkGameTests::start));\n    }"
+          },
+          "baseline_header_identity": {
+            "size_bytes": 79,
+            "sha256": "f0be283e746bed41215eec73e5aeceaf4690ccb806dc11b017b77f9a47be8dec",
+            "git_blob": "cc88ae6f760d3a79a46e8aed535181f30b272dcd"
+          },
+          "baseline_complete_identity": {
+            "size_bytes": 393,
+            "sha256": "d221a1d501f285d2a20f364dbac1cf03724bd82c6062f0847d8a4efb8d78c239",
+            "git_blob": "3f7848f5dd7ea3fba83f45579bf2ee78709f0bb9"
+          }
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "baseline": "74088fa5c6efdd6afbac3fda48e0ae1256c4a9b7",
+      "current": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+      "class_and_property_lines": [
+        "@GameTestHolder(\"huntersgates\")",
+        "@PrefixGameTestTemplate(false)"
+      ],
+      "registrations": [
+        {
+          "kind": "GameTest",
+          "name": "nativeSignsAndMarkedCrossingsAreActualRoadBlocksWithClearCarriageways",
+          "header_identical": true,
+          "complete_method_identical": null,
+          "current_header": {
+            "start_utf16": 1741,
+            "end_utf16": 1912,
+            "start_line": 36,
+            "end_line": 37,
+            "identity": {
+              "size_bytes": 171,
+              "sha256": "4c25b63ee57ff216cacb84f9ed21352c0bc8da9c6350cd3c160674b108c1006f",
+              "git_blob": "ab04cc9069ce821381cf06bf37cbf0ef2a11c0ae"
+            },
+            "text": "    @GameTest(template = \"empty\", timeoutTicks = 200)\n    public static void nativeSignsAndMarkedCrossingsAreActualRoadBlocksWithClearCarriageways(GameTestHelper helper) {"
+          },
+          "complete_generator_or_batch": null,
+          "baseline_header_identity": {
+            "size_bytes": 171,
+            "sha256": "4c25b63ee57ff216cacb84f9ed21352c0bc8da9c6350cd3c160674b108c1006f",
+            "git_blob": "ab04cc9069ce821381cf06bf37cbf0ef2a11c0ae"
+          },
+          "baseline_complete_identity": null
+        },
+        {
+          "kind": "GameTest",
+          "name": "frozenSignsSignalGeometryAndLabelsSurviveNativeCheckpointAndCosmeticRenames",
+          "header_identical": true,
+          "complete_method_identical": null,
+          "current_header": {
+            "start_utf16": 5866,
+            "end_utf16": 6043,
+            "start_line": 79,
+            "end_line": 80,
+            "identity": {
+              "size_bytes": 177,
+              "sha256": "a70911546043bb1b2d760e3f2c89939d8b51ab8a566ef148a8729dd316a121c6",
+              "git_blob": "e4a5aea2ce291316a46d5f6afc6296eb6d1a4870"
+            },
+            "text": "    @GameTest(template = \"empty\", timeoutTicks = 100)\n    public static void frozenSignsSignalGeometryAndLabelsSurviveNativeCheckpointAndCosmeticRenames(GameTestHelper helper) {"
+          },
+          "complete_generator_or_batch": null,
+          "baseline_header_identity": {
+            "size_bytes": 177,
+            "sha256": "a70911546043bb1b2d760e3f2c89939d8b51ab8a566ef148a8729dd316a121c6",
+            "git_blob": "e4a5aea2ce291316a46d5f6afc6296eb6d1a4870"
+          },
+          "baseline_complete_identity": null
+        },
+        {
+          "kind": "GameTest",
+          "name": "coldFullSignalHeadsStayGeneratedUntilNativeEntityTickingThenCycleNormally",
+          "header_identical": true,
+          "complete_method_identical": null,
+          "current_header": {
+            "start_utf16": 7925,
+            "end_utf16": 8188,
+            "start_line": 99,
+            "end_line": 101,
+            "identity": {
+              "size_bytes": 263,
+              "sha256": "a1a069bc694e1cce95836e61c1e02913e460df10e042eb9882be6825082d1432",
+              "git_blob": "ae131aedd1bf5a297f6580a337385a21aa45423f"
+            },
+            "text": "    @GameTest(template=\"empty\",batch=\"huntersgates_road_signals_ticking\",timeoutTicks=6000)\n    @SuppressWarnings(\"unchecked\")\n    public static void coldFullSignalHeadsStayGeneratedUntilNativeEntityTickingThenCycleNormally(GameTestHelper helper)throws Exception{"
+          },
+          "complete_generator_or_batch": null,
+          "baseline_header_identity": {
+            "size_bytes": 263,
+            "sha256": "a1a069bc694e1cce95836e61c1e02913e460df10e042eb9882be6825082d1432",
+            "git_blob": "ae131aedd1bf5a297f6580a337385a21aa45423f"
+          },
+          "baseline_complete_identity": null
+        }
+      ]
+    }
+  ],
+  "added_gameTest_Java_without_registration": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "git_blob": "a47148f4ed632f888073a31084cc15a34b665c95"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "git_blob": "a44a90c6169682fe1cfcb3d2e52e393c18072497"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "git_blob": "83fedfaf89216647143e41d13b3dd7f277d553a1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "git_blob": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "git_blob": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "git_blob": "394a8e826c907358a592bf35f45dbc555b2d4857"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "git_blob": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "git_blob": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "git_blob": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "git_blob": "ad6544cb9e897e73835369a9e3b25016a76a444c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "git_blob": "5a8edbf6afb883758439fd82180f24b4938ef502"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "git_blob": "11f89db4f9526aaaffe936e50b771527a3ee7b2c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "git_blob": "419f10b24c478b08056392b79614a76c10df41c4"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+      "git_blob": "b0844d2888d8368dca805f6834d5566b3deb6648"
+    }
+  ],
+  "source_groups_supported_by_historical_inventory_plus_exact_composition": [
+    {
+      "group": "addon unit source/resource entries",
+      "baseline_count": 253,
+      "candidate_expected": 253,
+      "unchanged": true
+    },
+    {
+      "group": "shared testSupport",
+      "baseline_count": 3,
+      "candidate_expected": 3,
+      "unchanged": true
+    },
+    {
+      "group": "shared nativeTestSupport",
+      "baseline_count": 3,
+      "candidate_expected": 3,
+      "unchanged": true
+    },
+    {
+      "group": "gameTest Java",
+      "baseline_count": 293,
+      "candidate_expected": 307,
+      "added": 14,
+      "replaced": 7,
+      "preserved": 286
+    },
+    {
+      "group": "gameTest resources",
+      "baseline_count": 15,
+      "candidate_expected": 17,
+      "added": 2,
+      "replaced": 2,
+      "preserved": 13
+    },
+    {
+      "group": "main resources",
+      "baseline_count": 1545,
+      "candidate_expected": 1545,
+      "unchanged": true
+    },
+    {
+      "group": "staff module entries",
+      "baseline_count": 17,
+      "candidate_expected": 17,
+      "unchanged": true
+    },
+    {
+      "group": "canonical repository workflows",
+      "baseline_count": 19,
+      "candidate_expected": 19,
+      "unchanged": true
+    },
+    {
+      "group": "tools entries",
+      "baseline_count": 139,
+      "candidate_expected": 139,
+      "unchanged": true
+    }
+  ],
+  "expected_original_XML_groups": [
+    {
+      "call": "native-city",
+      "patterns": [
+        "native-city-tests.xml"
+      ],
+      "expected_records": 1052,
+      "derived_receipt": "native-city-xml-facts.json",
+      "actual_records": null
+    },
+    {
+      "call": "staff-native",
+      "patterns": [
+        "gametest-results.xml"
+      ],
+      "expected_records": 5,
+      "derived_receipt": "staff-native-xml-facts.json",
+      "actual_records": null
+    },
+    {
+      "call": "units",
+      "patterns": [
+        "test-results/test/TEST-*.xml"
+      ],
+      "expected_records": 951,
+      "derived_receipt": "unit-xml-facts.json",
+      "actual_records": null
+    },
+    {
+      "call": "full-native",
+      "patterns": [
+        "gametest-world/gametest-results.xml"
+      ],
+      "expected_records": 1011,
+      "derived_receipt": "full-native-xml-facts.json",
+      "actual_records": null
+    },
+    {
+      "call": "society-absence",
+      "patterns": [
+        "gametest-without-society/gametest-results.xml"
+      ],
+      "expected_records": 595,
+      "derived_receipt": "absence-xml-facts.json",
+      "actual_records": null
+    },
+    {
+      "call": "full-native",
+      "patterns": [
+        "full-native.xml"
+      ],
+      "expected_records": 1111,
+      "derived_receipt": "full-native-xml-facts.json",
+      "actual_records": null
+    },
+    {
+      "call": "society-absence",
+      "patterns": [
+        "without-society.xml"
+      ],
+      "expected_records": 681,
+      "derived_receipt": "absence-xml-facts.json",
+      "actual_records": null
+    },
+    {
+      "call": "compatibility-original-xml",
+      "patterns": [
+        "junit.xml"
+      ],
+      "expected_records": 1,
+      "derived_receipt": "compatibility-xml-facts.json",
+      "actual_records": null
+    }
+  ],
+  "archive_profiles": {
+    "standard": {
+      "zip_bytes_max": 134217728,
+      "member_bytes_max": 33554432,
+      "expanded_bytes_max": 536870912,
+      "members_max": 1024
+    },
+    "client": {
+      "zip_bytes_max": 268435456,
+      "member_bytes_max": 33554432,
+      "expanded_bytes_max": 1073741824,
+      "members_max": 2048
+    },
+    "restart": {
+      "zip_bytes_max": 134217728,
+      "member_bytes_max": 134217728,
+      "expanded_bytes_max": 536870912,
+      "members_max": 1024
+    }
+  },
+  "archive_profile_slots": {
+    "standard": 15,
+    "client": 1,
+    "restart": 2
+  },
+  "parser_limit_literal": "{logBytes:16*1024*1024,logLines:150000,headerChars:16384,payloadTotal:4*1024*1024,metadataBytes:1024*1024,pngBytes:2*1024*1024,frames:512,inventoryItems:4120,originalBytes:32*1024*1024,jsonDepth:64,jsonNodes:100000}",
+  "workshop55": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SocietyWireGameTests.java",
+      "git_blob": "2ca6d33961e2bcf853e29e2e50e936796711209e",
+      "required": [
+        {
+          "name": "nativeWorkshopActivationHonorsDefaultsAndOptOut",
+          "line": 25,
+          "header": "@GameTest(template = \"empty\", timeoutTicks = 40)\n    public static void nativeWorkshopActivationHonorsDefaultsAndOptOut("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeManaAnvilGameTests.java",
+      "git_blob": "9a52736c4dacc94ca317cf6ea0892f3e51304931",
+      "required": [
+        {
+          "name": "nativeTwoSlotAnvilProducesSwordAndInfusedArmor",
+          "line": 282,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_content\",timeoutTicks=1100)\n    public static void nativeTwoSlotAnvilProducesSwordAndInfusedArmor("
+        },
+        {
+          "name": "nativeWorkshopIsolationRejectsSharedPylonNetwork",
+          "line": 290,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_workshop_isolation\",timeoutTicks=500)\n    public static void nativeWorkshopIsolationRejectsSharedPylonNetwork("
+        },
+        {
+          "name": "nativeAnvilManufacturesVoidsteelSaber",
+          "line": 332,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_endgame_anvil\",timeoutTicks=2400)\n    public static void nativeAnvilManufacturesVoidsteelSaber("
+        },
+        {
+          "name": "nativeAnvilManufacturesPrimordiumGreatblade",
+          "line": 337,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_endgame_anvil\",timeoutTicks=3000)\n    public static void nativeAnvilManufacturesPrimordiumGreatblade("
+        },
+        {
+          "name": "nativeAnvilManufacturesRegenerationRing",
+          "line": 343,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_artifact_anvil\",timeoutTicks=1700)\n    public static void nativeAnvilManufacturesRegenerationRing("
+        },
+        {
+          "name": "nativeAnvilManufacturesUniqueAegisPrecursor",
+          "line": 351,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_artifact_anvil\",timeoutTicks=1700)\n    public static void nativeAnvilManufacturesUniqueAegisPrecursor("
+        },
+        {
+          "name": "nativeDonorAnvilAssemblesCrystalAlloySword",
+          "line": 361,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_anvil_controls\",timeoutTicks=1100)\n    public static void nativeDonorAnvilAssemblesCrystalAlloySword("
+        },
+        {
+          "name": "nativeDonorAnvilAssemblesPackedCrystalAlloyBow",
+          "line": 369,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_anvil_controls\",timeoutTicks=1100)\n    public static void nativeDonorAnvilAssemblesPackedCrystalAlloyBow("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeForgePowerGameTests.java",
+      "git_blob": "a7bcbecfb11d4622da28ff16916a44a144f499c4",
+      "required": [
+        {
+          "name": "nativePylonPowersRealTimedForgeAlloying",
+          "line": 107,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_content\",timeoutTicks=500)\n    public static void nativePylonPowersRealTimedForgeAlloying("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/GateDepositGameTests.java",
+      "git_blob": "790d6e254dd7590cf6164e051850d9d7e9387e27",
+      "required": [
+        {
+          "name": "depositReceiptsSurviveCompressedSaveAndDenyDuplicateClaims",
+          "line": 26,
+          "header": "@GameTest(template=\"empty\",batch=\"gate_deposit\",timeoutTicks=40)\n    public static void depositReceiptsSurviveCompressedSaveAndDenyDuplicateClaims("
+        },
+        {
+          "name": "exactConfirmedOreCellsPersistWithoutGrantingLegacyOrReplay",
+          "line": 52,
+          "header": "@GameTest(template=\"empty\",batch=\"gate_deposit\",timeoutTicks=40)\n    public static void exactConfirmedOreCellsPersistWithoutGrantingLegacyOrReplay("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+      "git_blob": "5c09bf57d660875c0d702573c232d19e635ede5b",
+      "required": [
+        {
+          "name": "cachedNativeWorkshopHandlersObeySavedStockReservation",
+          "line": 2352,
+          "header": "@GameTest(template=\"empty\",batch=BATCH,timeoutTicks=60)\n    public static void cachedNativeWorkshopHandlersObeySavedStockReservation("
+        },
+        {
+          "name": "nativeWorkshopCheckpointCollectsAndReopensRealStation",
+          "line": 2472,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_workshop_checkpoint\",timeoutTicks=500)\n    public static void nativeWorkshopCheckpointCollectsAndReopensRealStation("
+        },
+        {
+          "name": "nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness",
+          "line": 2621,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_workshop_fuel\",timeoutTicks=160)\n    public static void nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness("
+        },
+        {
+          "name": "npcRecoveryArtifactsDebitRealOwnedLotAndShareSavedFamilyDeadline",
+          "line": 1105,
+          "header": "@GameTest(template=\"empty\",batch=BATCH,timeoutTicks=100)\n    public static void npcRecoveryArtifactsDebitRealOwnedLotAndShareSavedFamilyDeadline("
+        },
+        {
+          "name": "npcSoulAnchorPaysForOneNativeFatalHitWard",
+          "line": 1347,
+          "header": "@GameTest(template=\"empty\",batch=BATCH,timeoutTicks=100)\n    public static void npcSoulAnchorPaysForOneNativeFatalHitWard("
+        },
+        {
+          "name": "npcNavigationJumpUsesOriginalAccessoryAndNativeVelocity",
+          "line": 1604,
+          "header": "@GameTest(template=\"empty\",batch=BATCH,timeoutTicks=100)\n    public static void npcNavigationJumpUsesOriginalAccessoryAndNativeVelocity("
+        },
+        {
+          "name": "npcNightVisionPaysOnlyForActualDarkApproachingNativeThreat",
+          "line": 1475,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_npc_vision\",timeoutTicks=160)\n    public static void npcNightVisionPaysOnlyForActualDarkApproachingNativeThreat("
+        },
+        {
+          "name": "autonomousRefiningLocksActualMaterialAndFuelUntilCompletedNativeWork",
+          "line": 2060,
+          "header": "@GameTest(template=\"empty\",batch=BATCH,timeoutTicks=120)\n    public static void autonomousRefiningLocksActualMaterialAndFuelUntilCompletedNativeWork("
+        },
+        {
+          "name": "autonomousRefiningConsumesOneUnitFromMultistackOwnedLots",
+          "line": 2210,
+          "header": "@GameTest(template=\"empty\",batch=BATCH,timeoutTicks=120)\n    public static void autonomousRefiningConsumesOneUnitFromMultistackOwnedLots("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopCityGameTests.java",
+      "git_blob": "aa18535b8385f21794527f995e9ddcc28d6342b3",
+      "required": [
+        {
+          "name": "assignedPublicCityWorkshopFurnishesRealNativePairOnlyOnce",
+          "line": 50,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_workshop_city\",timeoutTicks=200)\n    public static void assignedPublicCityWorkshopFurnishesRealNativePairOnlyOnce("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.java",
+      "git_blob": "2cd55715b578025001812cf6becd6f935ffe7ba1",
+      "required": [
+        {
+          "name": "autonomousCityWorkshopCompletesPaidStockThroughRealNativeTicks",
+          "line": 81,
+          "header": "@GameTest(template = \"empty\", batch = \"equipment_workshop_autonomy\", timeoutTicks = 2400)\n    public static void autonomousCityWorkshopCompletesPaidStockThroughRealNativeTicks("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGatePreparationGameTests.java",
+      "git_blob": "34faf891138d1a9f88209863124f8557547c0f4a",
+      "required": [
+        {
+          "name": "nativePreparedGateEntrySurvivesActualOverworldBiomePoll",
+          "line": 53,
+          "header": "@GameTest(template = \"empty\", batch = ACCEPTED, timeoutTicks = 12_000)\n    public static void nativePreparedGateEntrySurvivesActualOverworldBiomePoll("
+        },
+        {
+          "name": "invalidatedNativeEntryTokenCannotRetainPreparedDungeonState",
+          "line": 58,
+          "header": "@GameTest(template = \"empty\", batch = CANCELLED, timeoutTicks = 12_000)\n    public static void invalidatedNativeEntryTokenCannotRetainPreparedDungeonState("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLevelCapGameTests.java",
+      "git_blob": "7f3acd7a523120803f3f5a0013336ad83df485e6",
+      "required": [
+        {
+          "name": "newNativeWorldRulesDefaultToUnlimitedPlayerLevels",
+          "line": 25,
+          "header": "@GameTest(template = \"empty\", batch = \"native_level_cap_rules\", timeoutTicks = 40)\n    public static void newNativeWorldRulesDefaultToUnlimitedPlayerLevels("
+        },
+        {
+          "name": "explicitNativeLevelCapsSurviveCompressedSaveAndReload",
+          "line": 50,
+          "header": "@GameTest(template = \"empty\", batch = \"native_level_cap_rules\", timeoutTicks = 40)\n    public static void explicitNativeLevelCapsSurviveCompressedSaveAndReload("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java",
+      "git_blob": "66ebfe6e1cf997f74af0f61d9f50ab59cd2f6173",
+      "required": [
+        {
+          "name": "nativeFighterUsesPaidWornBattleaxeWithoutReplacingItsCustody",
+          "line": 50,
+          "header": "@GameTest(template = \"empty\", batch = \"native_axe_fighter_d\", timeoutTicks = 800)\n    public static void nativeFighterUsesPaidWornBattleaxeWithoutReplacingItsCustody("
+        },
+        {
+          "name": "nativeFighterUsesPaidWornXGradeBattleaxeWithoutRankGrant",
+          "line": 55,
+          "header": "@GameTest(template = \"empty\", batch = \"native_axe_fighter_x\", timeoutTicks = 800)\n    public static void nativeFighterUsesPaidWornXGradeBattleaxeWithoutRankGrant("
+        },
+        {
+          "name": "nativeTankerUsesPaidWornBattleaxeWithoutReplacingItsCustody",
+          "line": 60,
+          "header": "@GameTest(template = \"empty\", batch = \"native_axe_tanker_d\", timeoutTicks = 800)\n    public static void nativeTankerUsesPaidWornBattleaxeWithoutReplacingItsCustody("
+        },
+        {
+          "name": "nativeTankerUsesPaidWornXGradeBattleaxeWithoutRankGrant",
+          "line": 65,
+          "header": "@GameTest(template = \"empty\", batch = \"native_axe_tanker_x\", timeoutTicks = 800)\n    public static void nativeTankerUsesPaidWornXGradeBattleaxeWithoutRankGrant("
+        },
+        {
+          "name": "paidExpandedMeleeOwnershipPreservesUnsupportedNativeLoadouts",
+          "line": 70,
+          "header": "@GameTest(template = \"empty\", batch = \"native_axe_roles\", timeoutTicks = 80)\n    public static void paidExpandedMeleeOwnershipPreservesUnsupportedNativeLoadouts("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedMeleeGameTests.java",
+      "git_blob": "658a091371d7eadc1222fadc5422b056d8f87e2b",
+      "required": [
+        {
+          "name": "nativeFighterUsesPaidWornPolearmThroughNativeMelee",
+          "line": 15,
+          "header": "@GameTest(template=\"empty\",batch=\"native_polearm_fighter_d\",timeoutTicks=800)\n    public static void nativeFighterUsesPaidWornPolearmThroughNativeMelee("
+        },
+        {
+          "name": "nativeFighterUsesPaidWornHighPolearmWithoutRankGrant",
+          "line": 19,
+          "header": "@GameTest(template=\"empty\",batch=\"native_polearm_fighter_x\",timeoutTicks=800)\n    public static void nativeFighterUsesPaidWornHighPolearmWithoutRankGrant("
+        },
+        {
+          "name": "nativeTankerUsesPaidWornPolearmThroughNativeMelee",
+          "line": 23,
+          "header": "@GameTest(template=\"empty\",batch=\"native_polearm_tanker_d\",timeoutTicks=800)\n    public static void nativeTankerUsesPaidWornPolearmThroughNativeMelee("
+        },
+        {
+          "name": "nativeTankerUsesPaidWornHighPolearmWithoutRankGrant",
+          "line": 27,
+          "header": "@GameTest(template=\"empty\",batch=\"native_polearm_tanker_x\",timeoutTicks=800)\n    public static void nativeTankerUsesPaidWornHighPolearmWithoutRankGrant("
+        },
+        {
+          "name": "nativeFighterUsesPaidWornKatanaThroughNativeMelee",
+          "line": 31,
+          "header": "@GameTest(template=\"empty\",batch=\"native_katana_fighter_d\",timeoutTicks=800)\n    public static void nativeFighterUsesPaidWornKatanaThroughNativeMelee("
+        },
+        {
+          "name": "nativeFighterUsesPaidWornHighKatanaWithoutRankGrant",
+          "line": 35,
+          "header": "@GameTest(template=\"empty\",batch=\"native_katana_fighter_x\",timeoutTicks=800)\n    public static void nativeFighterUsesPaidWornHighKatanaWithoutRankGrant("
+        },
+        {
+          "name": "nativeTankerUsesPaidWornKatanaThroughNativeMelee",
+          "line": 39,
+          "header": "@GameTest(template=\"empty\",batch=\"native_katana_tanker_d\",timeoutTicks=800)\n    public static void nativeTankerUsesPaidWornKatanaThroughNativeMelee("
+        },
+        {
+          "name": "nativeTankerUsesPaidWornHighKatanaWithoutRankGrant",
+          "line": 43,
+          "header": "@GameTest(template=\"empty\",batch=\"native_katana_tanker_x\",timeoutTicks=800)\n    public static void nativeTankerUsesPaidWornHighKatanaWithoutRankGrant("
+        },
+        {
+          "name": "nativeFighterUsesPaidWornMaceThroughNativeMelee",
+          "line": 47,
+          "header": "@GameTest(template=\"empty\",batch=\"native_blunt_fighter_d\",timeoutTicks=800)\n    public static void nativeFighterUsesPaidWornMaceThroughNativeMelee("
+        },
+        {
+          "name": "nativeFighterUsesPaidWornWarhammerWithoutRankGrant",
+          "line": 51,
+          "header": "@GameTest(template=\"empty\",batch=\"native_blunt_fighter_x\",timeoutTicks=800)\n    public static void nativeFighterUsesPaidWornWarhammerWithoutRankGrant("
+        },
+        {
+          "name": "nativeTankerUsesPaidWornMaceThroughNativeMelee",
+          "line": 55,
+          "header": "@GameTest(template=\"empty\",batch=\"native_blunt_tanker_d\",timeoutTicks=800)\n    public static void nativeTankerUsesPaidWornMaceThroughNativeMelee("
+        },
+        {
+          "name": "nativeTankerUsesPaidWornWarhammerWithoutRankGrant",
+          "line": 59,
+          "header": "@GameTest(template=\"empty\",batch=\"native_blunt_tanker_x\",timeoutTicks=800)\n    public static void nativeTankerUsesPaidWornWarhammerWithoutRankGrant("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TournamentExpandedWeaponGameTests.java",
+      "git_blob": "f13b8d3777744cb619ff05633cbc9e308af3a117",
+      "required": [
+        {
+          "name": "expandedBattleaxesKeepNativeDivisionCapsAndResources",
+          "line": 47,
+          "header": "@GameTest(template = \"empty\", batch = \"tournament_expanded_axe\", timeoutTicks = 800)\n    public static void expandedBattleaxesKeepNativeDivisionCapsAndResources("
+        },
+        {
+          "name": "expandedPolearmsKeepNativeDivisionCapsAndResources",
+          "line": 51,
+          "header": "@GameTest(template = \"empty\", batch = \"tournament_expanded_polearm\", timeoutTicks = 800)\n    public static void expandedPolearmsKeepNativeDivisionCapsAndResources("
+        },
+        {
+          "name": "expandedKatanasKeepNativeDivisionCapsAndResources",
+          "line": 55,
+          "header": "@GameTest(template = \"empty\", batch = \"tournament_expanded_katana\", timeoutTicks = 800)\n    public static void expandedKatanasKeepNativeDivisionCapsAndResources("
+        },
+        {
+          "name": "expandedBluntWeaponsKeepNativeDivisionCapsAndResources",
+          "line": 59,
+          "header": "@GameTest(template = \"empty\", batch = \"tournament_expanded_blunt\", timeoutTicks = 800)\n    public static void expandedBluntWeaponsKeepNativeDivisionCapsAndResources("
+        },
+        {
+          "name": "paidExpandedMeleeReinforcementRetainsCapsAndExactCosts",
+          "line": 63,
+          "header": "@GameTest(template = \"empty\", batch = \"tournament_expanded_paid\", timeoutTicks = 400)\n    public static void paidExpandedMeleeReinforcementRetainsCapsAndExactCosts("
+        },
+        {
+          "name": "expandedMeleeRejectsUnreviewedEnhancementsAndSpecialFamilies",
+          "line": 68,
+          "header": "@GameTest(template = \"empty\", batch = \"tournament_expanded_denial\", timeoutTicks = 80)\n    public static void expandedMeleeRejectsUnreviewedEnhancementsAndSpecialFamilies("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java",
+      "git_blob": "2fd46a0e0987bccd8ecdf3a6bf80d53fdd4bc263",
+      "required": [
+        {
+          "name": "exceptionalIndividualPursuesObservedThreatThroughRealNativeCombatAndReload",
+          "line": 34,
+          "header": "@GameTest(template=\"empty\",timeoutTicks=12_000,batch=\"native_individual_objective\")\n    public static void exceptionalIndividualPursuesObservedThreatThroughRealNativeCombatAndReload("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMaterialResearchGameTests.java",
+      "git_blob": "b57530cb1f810ed432606cca89f7e962241cee23",
+      "required": [
+        {
+          "name": "paidMaterialAssayConsumesOriginalsAndArchivesOnceAfterNativeWork",
+          "line": 41,
+          "header": "@GameTest(template=\"empty\",batch=\"native_material_research\",timeoutTicks=160)\n    public static void paidMaterialAssayConsumesOriginalsAndArchivesOnceAfterNativeWork("
+        },
+        {
+          "name": "unfundedCancelledAndInvalidRecipeAssaysPreserveOriginalCustody",
+          "line": 141,
+          "header": "@GameTest(template=\"empty\",batch=\"native_material_research\",timeoutTicks=160)\n    public static void unfundedCancelledAndInvalidRecipeAssaysPreserveOriginalCustody("
+        },
+        {
+          "name": "privateResearchArchiveMigratesClearsAndQuarantinesDuplicateOrForeignReceipts",
+          "line": 192,
+          "header": "@GameTest(template=\"empty\",batch=\"native_material_research\",timeoutTicks=60)\n    public static void privateResearchArchiveMigratesClearsAndQuarantinesDuplicateOrForeignReceipts("
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/UniqueAegisGameTests.java",
+      "git_blob": "5b9ee552b3c172286b60c064f788e1eca2ceae4a",
+      "required": [
+        {
+          "name": "worldUniqueAegisHasOneIdentityAndGuardedPaidTokenTransitions",
+          "line": 18,
+          "header": "@GameTest(template=\"empty\",batch=\"equipment_unique_artifact\",timeoutTicks=80)\n    public static void worldUniqueAegisHasOneIdentityAndGuardedPaidTokenTransitions("
+        }
+      ]
+    }
+  ],
+  "windows9": [
+    {
+      "path": "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveTest.java",
+      "git_blob": "594dc574171dbcfe68581420c06d2d889f150ec0",
+      "methods": [
+        "completeNativeNbtIsAtomicallyReplacedWithoutSidecarLedger()",
+        "failedAtomicReplacementDoesNotDeleteExistingDestination()",
+        "validStrictCheckpointMatchesNativeCompressedBytesAndReader()"
+      ]
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveProviderTest.java",
+      "git_blob": "ba35ddbcd7cb8cbc2d6fbd0f84046b3029a9ce4e",
+      "methods": [
+        "failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry()",
+        "realHostFileLockNeverExposesPartialReplacementAndAllowsRetry()",
+        "nativeDeleteSharingPolicyPreservesOriginalAndAllowsRetry()",
+        "failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry()"
+      ]
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpointTest.java",
+      "git_blob": "134c79894f968a1298a06d906a3276fd9855858a",
+      "methods": [
+        "exactSocietyFileReadbackRejectsOlderOrMissingCommerce()",
+        "physicalReadbackRequiresExactControllerAndRejectsDuplicateOrStaleTags()"
+      ]
+    }
+  ],
+  "restart6": [
+    "furnishing_intent",
+    "fuel_witness",
+    "staged_witness",
+    "collecting_intent",
+    "capture_witness",
+    "released_markers"
+  ],
+  "staff5": [
+    "exactstaffregistryhasnoplayablespells",
+    "originalstaffanimationclipsloadondedicatedserver",
+    "nativestancerequestspreservefocusandrejectinvalidinput",
+    "originalnativepacketguardallowsonlymatchingphysicalinput",
+    "stancehandoffusestheactuallytickednativedecaykey"
+  ],
+  "dedicated_generator_scope": "Original God and NPC generators each emit zero cases without their original dedicated property and one original case when enabled; complete generator and batch methods are byte-identical.",
+  "runtime_inventory_verified": false,
+  "native_acceptance_granted": false,
+  "count_scope": "Expected XML records are carried from the prior source-reviewed contract because registration/profile/source-set inputs remain exact. They are not newly observed XML records or a deduplicated unique-case enumeration.",
+  "retarget_scope": "No new producer, parser, workflow, executable spec, reader helper or budget was authored. New source/event bindings and coordinated old branch/writer-identity literal replacements still require independent review; every processing and replay contract remains the reviewed baseline.",
+  "checks": [
+    {
+      "name": "fixed input identity",
+      "passed": true
+    },
+    {
+      "name": "body present 382f6ebcdedfa7a8c97a341e3290e42818a587af",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 382f6ebcdedfa7a8c97a341e3290e42818a587af",
+      "passed": true,
+      "detail": "overlay"
+    },
+    {
+      "name": "body present de7f0ef99ede12552f6bf7bd80ca4c41ed03ec6a",
+      "passed": true
+    },
+    {
+      "name": "whole body identity de7f0ef99ede12552f6bf7bd80ca4c41ed03ec6a",
+      "passed": true,
+      "detail": "overlay_review"
+    },
+    {
+      "name": "body present 7b58ccb0c32c868698d7a29ecfba07f271e0a784",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 7b58ccb0c32c868698d7a29ecfba07f271e0a784",
+      "passed": true,
+      "detail": "overlay_root_proof"
+    },
+    {
+      "name": "body present 9252b5256bcbe4c3960099f1707e06cd69aa8975",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 9252b5256bcbe4c3960099f1707e06cd69aa8975",
+      "passed": true,
+      "detail": "readiness_template"
+    },
+    {
+      "name": "body present 0597ed27137b00a82cbf9babba13a37749328d29",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 0597ed27137b00a82cbf9babba13a37749328d29",
+      "passed": true,
+      "detail": "parser"
+    },
+    {
+      "name": "body present b714cbc19d98585f8da5529c114a0c9da3b493f8",
+      "passed": true
+    },
+    {
+      "name": "whole body identity b714cbc19d98585f8da5529c114a0c9da3b493f8",
+      "passed": true,
+      "detail": "old_spec"
+    },
+    {
+      "name": "body present f7521ca40637a712a39c445e92af42ebcb1deec5",
+      "passed": true
+    },
+    {
+      "name": "whole body identity f7521ca40637a712a39c445e92af42ebcb1deec5",
+      "passed": true,
+      "detail": "old_inventory"
+    },
+    {
+      "name": "body present b374fad0495a0d0f21d2b159e6f771e65bae1123",
+      "passed": true
+    },
+    {
+      "name": "whole body identity b374fad0495a0d0f21d2b159e6f771e65bae1123",
+      "passed": true,
+      "detail": "writer"
+    },
+    {
+      "name": "body present c30f0b58ff930b7712cea81c9cd7c7ca0fd7976d",
+      "passed": true
+    },
+    {
+      "name": "whole body identity c30f0b58ff930b7712cea81c9cd7c7ca0fd7976d",
+      "passed": true,
+      "detail": "fill_contract"
+    },
+    {
+      "name": "body present 3b3d78cfde90b1a86ed019aca764aa0d6bb53e60",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 3b3d78cfde90b1a86ed019aca764aa0d6bb53e60",
+      "passed": true,
+      "detail": "inventory_proof"
+    },
+    {
+      "name": "body present 27ee32e001b31b0b00d448fe63e7cc632be7ce1c",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 27ee32e001b31b0b00d448fe63e7cc632be7ce1c",
+      "passed": true,
+      "detail": "reader_workflow"
+    },
+    {
+      "name": "body present 1c3783bd9d126603094ae44f3ec66e8740060443",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 1c3783bd9d126603094ae44f3ec66e8740060443",
+      "passed": true,
+      "detail": "composition_peer"
+    },
+    {
+      "name": "body present 0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "passed": true,
+      "detail": ".github/workflows/currency-candidate.yml"
+    },
+    {
+      "name": "body present 0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      "passed": true,
+      "detail": ".github/workflows/city-client.yml"
+    },
+    {
+      "name": "body present 11f89db4f9526aaaffe936e50b771527a3ee7b2c",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 11f89db4f9526aaaffe936e50b771527a3ee7b2c",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java"
+    },
+    {
+      "name": "body present 124576414498e24cf13942f2387e35ca65e62f61",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 124576414498e24cf13942f2387e35ca65e62f61",
+      "passed": true,
+      "detail": ".github/workflows/delivery-smoke.yml"
+    },
+    {
+      "name": "body present 134c79894f968a1298a06d906a3276fd9855858a",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 134c79894f968a1298a06d906a3276fd9855858a",
+      "passed": true,
+      "detail": "addon/src/test/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpointTest.java"
+    },
+    {
+      "name": "body present 1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56",
+      "passed": true,
+      "detail": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json"
+    },
+    {
+      "name": "body present 1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a",
+      "passed": true,
+      "detail": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json"
+    },
+    {
+      "name": "body present 25074473744e00f55d64fafc54136238db8408f6",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 25074473744e00f55d64fafc54136238db8408f6",
+      "passed": true,
+      "detail": ".github/workflows/phase6-workshop-restart.yml"
+    },
+    {
+      "name": "body present 2ca6d33961e2bcf853e29e2e50e936796711209e",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 2ca6d33961e2bcf853e29e2e50e936796711209e",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/SocietyWireGameTests.java"
+    },
+    {
+      "name": "body present 2cd55715b578025001812cf6becd6f935ffe7ba1",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 2cd55715b578025001812cf6becd6f935ffe7ba1",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.java"
+    },
+    {
+      "name": "body present 2fd46a0e0987bccd8ecdf3a6bf80d53fdd4bc263",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 2fd46a0e0987bccd8ecdf3a6bf80d53fdd4bc263",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java"
+    },
+    {
+      "name": "body present 3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java"
+    },
+    {
+      "name": "body present 34faf891138d1a9f88209863124f8557547c0f4a",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 34faf891138d1a9f88209863124f8557547c0f4a",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGatePreparationGameTests.java"
+    },
+    {
+      "name": "body present 37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+      "passed": true,
+      "detail": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml"
+    },
+    {
+      "name": "body present 394a8e826c907358a592bf35f45dbc555b2d4857",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 394a8e826c907358a592bf35f45dbc555b2d4857",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java"
+    },
+    {
+      "name": "body present 3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "passed": true,
+      "detail": ".github/workflows/history-rules.yml"
+    },
+    {
+      "name": "body present 4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "passed": true,
+      "detail": ".github/workflows/client.yml"
+    },
+    {
+      "name": "body present 419f10b24c478b08056392b79614a76c10df41c4",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 419f10b24c478b08056392b79614a76c10df41c4",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java"
+    },
+    {
+      "name": "body present 4542abe7e51b282355c8a795f489791f5776d9e8",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 4542abe7e51b282355c8a795f489791f5776d9e8",
+      "passed": true,
+      "detail": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json"
+    },
+    {
+      "name": "body present 46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java"
+    },
+    {
+      "name": "body present 5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "passed": true,
+      "detail": ".github/workflows/curios-dependency-audit.yml"
+    },
+    {
+      "name": "body present 5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+      "passed": true,
+      "detail": "restart-verifier"
+    },
+    {
+      "name": "body present 594dc574171dbcfe68581420c06d2d889f150ec0",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 594dc574171dbcfe68581420c06d2d889f150ec0",
+      "passed": true,
+      "detail": "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveTest.java"
+    },
+    {
+      "name": "body present 5a8edbf6afb883758439fd82180f24b4938ef502",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 5a8edbf6afb883758439fd82180f24b4938ef502",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java"
+    },
+    {
+      "name": "body present 5b9ee552b3c172286b60c064f788e1eca2ceae4a",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 5b9ee552b3c172286b60c064f788e1eca2ceae4a",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/UniqueAegisGameTests.java"
+    },
+    {
+      "name": "body present 5c09bf57d660875c0d702573c232d19e635ede5b",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 5c09bf57d660875c0d702573c232d19e635ede5b",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java"
+    },
+    {
+      "name": "body present 5f9da3bad81599cdb22eedc02c4ca8f818082c45",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 5f9da3bad81599cdb22eedc02c4ca8f818082c45",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java"
+    },
+    {
+      "name": "body present 64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java"
+    },
+    {
+      "name": "body present 658a091371d7eadc1222fadc5422b056d8f87e2b",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 658a091371d7eadc1222fadc5422b056d8f87e2b",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedMeleeGameTests.java"
+    },
+    {
+      "name": "body present 66ebfe6e1cf997f74af0f61d9f50ab59cd2f6173",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 66ebfe6e1cf997f74af0f61d9f50ab59cd2f6173",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java"
+    },
+    {
+      "name": "body present 6a4ac376ddc2f78cd6c999688727f267dbdba56c",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 6a4ac376ddc2f78cd6c999688727f267dbdba56c",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java"
+    },
+    {
+      "name": "body present 6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java"
+    },
+    {
+      "name": "body present 6c01e10fb00c79e44a663bc809554217785e98b8",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 6c01e10fb00c79e44a663bc809554217785e98b8",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java"
+    },
+    {
+      "name": "body present 72762d42e0120b09d013023c5249879dd668b4c2",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 72762d42e0120b09d013023c5249879dd668b4c2",
+      "passed": true,
+      "detail": "baseline:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java"
+    },
+    {
+      "name": "body present 74088fa5c6efdd6afbac3fda48e0ae1256c4a9b7",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 74088fa5c6efdd6afbac3fda48e0ae1256c4a9b7",
+      "passed": true,
+      "detail": "baseline:addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java"
+    },
+    {
+      "name": "body present 790d6e254dd7590cf6164e051850d9d7e9387e27",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 790d6e254dd7590cf6164e051850d9d7e9387e27",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/GateDepositGameTests.java"
+    },
+    {
+      "name": "body present 7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+      "passed": true,
+      "detail": ".github/workflows/wukong-staff-port.yml"
+    },
+    {
+      "name": "body present 7f3acd7a523120803f3f5a0013336ad83df485e6",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 7f3acd7a523120803f3f5a0013336ad83df485e6",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeLevelCapGameTests.java"
+    },
+    {
+      "name": "body present 803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java"
+    },
+    {
+      "name": "body present 83fedfaf89216647143e41d13b3dd7f277d553a1",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 83fedfaf89216647143e41d13b3dd7f277d553a1",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java"
+    },
+    {
+      "name": "body present 84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "passed": true,
+      "detail": ".github/workflows/modern-world.yml"
+    },
+    {
+      "name": "body present 8d8ade910ad0403b3910a8525416ce17e0cb0078",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 8d8ade910ad0403b3910a8525416ce17e0cb0078",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java"
+    },
+    {
+      "name": "body present 8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+      "passed": true,
+      "detail": "baseline:addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java"
+    },
+    {
+      "name": "body present 9a52736c4dacc94ca317cf6ea0892f3e51304931",
+      "passed": true
+    },
+    {
+      "name": "whole body identity 9a52736c4dacc94ca317cf6ea0892f3e51304931",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeManaAnvilGameTests.java"
+    },
+    {
+      "name": "body present a44a90c6169682fe1cfcb3d2e52e393c18072497",
+      "passed": true
+    },
+    {
+      "name": "whole body identity a44a90c6169682fe1cfcb3d2e52e393c18072497",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java"
+    },
+    {
+      "name": "body present a47148f4ed632f888073a31084cc15a34b665c95",
+      "passed": true
+    },
+    {
+      "name": "whole body identity a47148f4ed632f888073a31084cc15a34b665c95",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java"
+    },
+    {
+      "name": "body present a7bcbecfb11d4622da28ff16916a44a144f499c4",
+      "passed": true
+    },
+    {
+      "name": "whole body identity a7bcbecfb11d4622da28ff16916a44a144f499c4",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeForgePowerGameTests.java"
+    },
+    {
+      "name": "body present aa18535b8385f21794527f995e9ddcc28d6342b3",
+      "passed": true
+    },
+    {
+      "name": "whole body identity aa18535b8385f21794527f995e9ddcc28d6342b3",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopCityGameTests.java"
+    },
+    {
+      "name": "body present ad6544cb9e897e73835369a9e3b25016a76a444c",
+      "passed": true
+    },
+    {
+      "name": "whole body identity ad6544cb9e897e73835369a9e3b25016a76a444c",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java"
+    },
+    {
+      "name": "body present b0844d2888d8368dca805f6834d5566b3deb6648",
+      "passed": true
+    },
+    {
+      "name": "whole body identity b0844d2888d8368dca805f6834d5566b3deb6648",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java"
+    },
+    {
+      "name": "body present b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+      "passed": true
+    },
+    {
+      "name": "whole body identity b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java"
+    },
+    {
+      "name": "body present b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "passed": true
+    },
+    {
+      "name": "whole body identity b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "passed": true,
+      "detail": ".github/workflows/phase6-workshop-preflight.yml"
+    },
+    {
+      "name": "body present b57530cb1f810ed432606cca89f7e962241cee23",
+      "passed": true
+    },
+    {
+      "name": "whole body identity b57530cb1f810ed432606cca89f7e962241cee23",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMaterialResearchGameTests.java"
+    },
+    {
+      "name": "body present ba35ddbcd7cb8cbc2d6fbd0f84046b3029a9ce4e",
+      "passed": true
+    },
+    {
+      "name": "whole body identity ba35ddbcd7cb8cbc2d6fbd0f84046b3029a9ce4e",
+      "passed": true,
+      "detail": "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveProviderTest.java"
+    },
+    {
+      "name": "body present c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+      "passed": true
+    },
+    {
+      "name": "whole body identity c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java"
+    },
+    {
+      "name": "body present c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "passed": true
+    },
+    {
+      "name": "whole body identity c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "passed": true,
+      "detail": "baseline:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java"
+    },
+    {
+      "name": "body present cb83f109aece0cb52f18f4237261f51cba0bf07b",
+      "passed": true
+    },
+    {
+      "name": "whole body identity cb83f109aece0cb52f18f4237261f51cba0bf07b",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java"
+    },
+    {
+      "name": "body present d60ee61124a1914326b87b836acc55a21f88d374",
+      "passed": true
+    },
+    {
+      "name": "whole body identity d60ee61124a1914326b87b836acc55a21f88d374",
+      "passed": true,
+      "detail": ".github/workflows/compatibility.yml"
+    },
+    {
+      "name": "body present d77935f0d686ff0f1598fc3884906e591ee06212",
+      "passed": true
+    },
+    {
+      "name": "whole body identity d77935f0d686ff0f1598fc3884906e591ee06212",
+      "passed": true,
+      "detail": "baseline:gameTest TOML"
+    },
+    {
+      "name": "body present e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "passed": true
+    },
+    {
+      "name": "whole body identity e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "passed": true,
+      "detail": "build.gradle"
+    },
+    {
+      "name": "body present f13b8d3777744cb619ff05633cbc9e308af3a117",
+      "passed": true
+    },
+    {
+      "name": "whole body identity f13b8d3777744cb619ff05633cbc9e308af3a117",
+      "passed": true,
+      "detail": "addon/src/gameTest/java/com/huntersandgates/test/TournamentExpandedWeaponGameTests.java"
+    },
+    {
+      "name": "body present f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "passed": true
+    },
+    {
+      "name": "whole body identity f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "passed": true,
+      "detail": ".github/workflows/powers.yml"
+    },
+    {
+      "name": "body present fa833cdff410db72f37397105ffa53f116e2cdb9",
+      "passed": true
+    },
+    {
+      "name": "whole body identity fa833cdff410db72f37397105ffa53f116e2cdb9",
+      "passed": true,
+      "detail": "workshop-verifier"
+    },
+    {
+      "name": "body present ff071835fe65d190c18e6490257e317d37f07ed7",
+      "passed": true
+    },
+    {
+      "name": "whole body identity ff071835fe65d190c18e6490257e317d37f07ed7",
+      "passed": true,
+      "detail": "windows-verifier"
+    },
+    {
+      "name": "candidate commit",
+      "passed": true
+    },
+    {
+      "name": "candidate tree",
+      "passed": true
+    },
+    {
+      "name": "candidate sole parent",
+      "passed": true
+    },
+    {
+      "name": "separate complete-tree peer candidate",
+      "passed": true
+    },
+    {
+      "name": "complete-tree peer inventory",
+      "passed": true
+    },
+    {
+      "name": "separate complete-tree peer counts",
+      "passed": true
+    },
+    {
+      "name": "complete-tree peer qualification hold",
+      "passed": true
+    },
+    {
+      "name": "overlay remains preparation",
+      "passed": true
+    },
+    {
+      "name": "canonical source count",
+      "passed": true
+    },
+    {
+      "name": "canonical map unchanged from historical source boundary",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/main/resources/data/huntersgates/powers/catalog.json",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay addon/src/main/resources/data/huntersgates/powers/catalog.json",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path asset-library/modern-infrastructure.json",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay asset-library/modern-infrastructure.json",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/city_physical_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/city_physical_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/city_terrain_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/city_terrain_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/compatibility.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/compatibility.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/family_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/family_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/osteoforge_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/osteoforge_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/packlib.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/packlib.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/road_topology_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/road_topology_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/sans_eye_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/sans_eye_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/sans_menu_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/sans_menu_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/sans_remote_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/sans_remote_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_air_timetable.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_air_timetable.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_city_smoke.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_city_smoke.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_city_terrain_audit.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_city_terrain_audit.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_client_smoke.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_client_smoke.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_history_client.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_history_client.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_interface_journeys.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_interface_journeys.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_modern_costs.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_modern_costs.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_modern_ferry.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_modern_ferry.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_modern_journeys.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_modern_journeys.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_modern_smoke.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_modern_smoke.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_native_clock_pause.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_native_clock_pause.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_native_gui_text.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_native_gui_text.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_native_timetable.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_native_timetable.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_phase2_appearance.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_phase2_appearance.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_phase2_controls.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_phase2_controls.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_phase2_render_budget.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_phase2_render_budget.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_tournament_enrollment.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_tournament_enrollment.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path .github/workflows/currency-candidate.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay .github/workflows/currency-candidate.yml",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path .github/workflows/history-rules.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay .github/workflows/history-rules.yml",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path .github/workflows/delivery-smoke.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay .github/workflows/delivery-smoke.yml",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path .github/workflows/compatibility.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay .github/workflows/compatibility.yml",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path .github/workflows/curios-dependency-audit.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay .github/workflows/curios-dependency-audit.yml",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path .github/workflows/city-client.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay .github/workflows/city-client.yml",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path .github/workflows/modern-world.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay .github/workflows/modern-world.yml",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path .github/workflows/powers.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay .github/workflows/powers.yml",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path .github/workflows/phase6-workshop-preflight.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay .github/workflows/phase6-workshop-preflight.yml",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path .github/workflows/phase6-workshop-restart.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay .github/workflows/phase6-workshop-restart.yml",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/compare_city_order_control.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/compare_city_order_control.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/compare_modern_generation_order.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/compare_modern_generation_order.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path .github/workflows/client.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay .github/workflows/client.yml",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path .github/workflows/wukong-staff-port.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay .github/workflows/wukong-staff-port.yml",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/shader-test.lock.json",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay addon/shader-test.lock.json",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_god_acquisition.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_god_acquisition.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_npc_aegis_acquisition.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_npc_aegis_acquisition.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_phase6_workshop_preflight.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_phase6_workshop_preflight.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_phase6_workshop_windows.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_phase6_workshop_windows.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_workshop_restart.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_workshop_restart.py",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path tools/verify_wukong_staff_client.py",
+      "passed": true
+    },
+    {
+      "name": "canonical path outside source overlay tools/verify_wukong_staff_client.py",
+      "passed": true
+    },
+    {
+      "name": "canonical qualifying workflow bodies",
+      "passed": true
+    },
+    {
+      "name": "canonical workflow template binding .github/workflows/powers.yml",
+      "passed": true
+    },
+    {
+      "name": "complete workflow read .github/workflows/powers.yml",
+      "passed": true
+    },
+    {
+      "name": "no new diagnostic opt-in in canonical workflow .github/workflows/powers.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical workflow template binding .github/workflows/wukong-staff-port.yml",
+      "passed": true
+    },
+    {
+      "name": "complete workflow read .github/workflows/wukong-staff-port.yml",
+      "passed": true
+    },
+    {
+      "name": "no new diagnostic opt-in in canonical workflow .github/workflows/wukong-staff-port.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical workflow template binding .github/workflows/client.yml",
+      "passed": true
+    },
+    {
+      "name": "complete workflow read .github/workflows/client.yml",
+      "passed": true
+    },
+    {
+      "name": "no new diagnostic opt-in in canonical workflow .github/workflows/client.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical workflow template binding .github/workflows/city-client.yml",
+      "passed": true
+    },
+    {
+      "name": "complete workflow read .github/workflows/city-client.yml",
+      "passed": true
+    },
+    {
+      "name": "no new diagnostic opt-in in canonical workflow .github/workflows/city-client.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical workflow template binding .github/workflows/modern-world.yml",
+      "passed": true
+    },
+    {
+      "name": "complete workflow read .github/workflows/modern-world.yml",
+      "passed": true
+    },
+    {
+      "name": "no new diagnostic opt-in in canonical workflow .github/workflows/modern-world.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical workflow template binding .github/workflows/phase6-workshop-preflight.yml",
+      "passed": true
+    },
+    {
+      "name": "complete workflow read .github/workflows/phase6-workshop-preflight.yml",
+      "passed": true
+    },
+    {
+      "name": "no new diagnostic opt-in in canonical workflow .github/workflows/phase6-workshop-preflight.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical workflow template binding .github/workflows/phase6-workshop-restart.yml",
+      "passed": true
+    },
+    {
+      "name": "complete workflow read .github/workflows/phase6-workshop-restart.yml",
+      "passed": true
+    },
+    {
+      "name": "no new diagnostic opt-in in canonical workflow .github/workflows/phase6-workshop-restart.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical workflow template binding .github/workflows/compatibility.yml",
+      "passed": true
+    },
+    {
+      "name": "complete workflow read .github/workflows/compatibility.yml",
+      "passed": true
+    },
+    {
+      "name": "no new diagnostic opt-in in canonical workflow .github/workflows/compatibility.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical workflow template binding .github/workflows/currency-candidate.yml",
+      "passed": true
+    },
+    {
+      "name": "complete workflow read .github/workflows/currency-candidate.yml",
+      "passed": true
+    },
+    {
+      "name": "no new diagnostic opt-in in canonical workflow .github/workflows/currency-candidate.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical workflow template binding .github/workflows/history-rules.yml",
+      "passed": true
+    },
+    {
+      "name": "complete workflow read .github/workflows/history-rules.yml",
+      "passed": true
+    },
+    {
+      "name": "no new diagnostic opt-in in canonical workflow .github/workflows/history-rules.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical workflow template binding .github/workflows/delivery-smoke.yml",
+      "passed": true
+    },
+    {
+      "name": "complete workflow read .github/workflows/delivery-smoke.yml",
+      "passed": true
+    },
+    {
+      "name": "no new diagnostic opt-in in canonical workflow .github/workflows/delivery-smoke.yml",
+      "passed": true
+    },
+    {
+      "name": "canonical workflow template binding .github/workflows/curios-dependency-audit.yml",
+      "passed": true
+    },
+    {
+      "name": "complete workflow read .github/workflows/curios-dependency-audit.yml",
+      "passed": true
+    },
+    {
+      "name": "no new diagnostic opt-in in canonical workflow .github/workflows/curios-dependency-audit.yml",
+      "passed": true
+    },
+    {
+      "name": "gameTest overlay paths",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "passed": true
+    },
+    {
+      "name": "whole changed gameTest source addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "passed": true
+    },
+    {
+      "name": "gameTest Java overlay count",
+      "passed": true
+    },
+    {
+      "name": "new gameTest Java count",
+      "passed": true
+    },
+    {
+      "name": "modified gameTest Java count",
+      "passed": true
+    },
+    {
+      "name": "new gameTest resource count",
+      "passed": true
+    },
+    {
+      "name": "modified gameTest resource count",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "passed": true
+    },
+    {
+      "name": "no test registration in added Java addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+      "passed": true
+    },
+    {
+      "name": "full fixture baseline NativeSocietyGodAcquisitionGameTests",
+      "passed": true
+    },
+    {
+      "name": "fixture baseline narrow path NativeSocietyGodAcquisitionGameTests",
+      "passed": true
+    },
+    {
+      "name": "same registered methods NativeSocietyGodAcquisitionGameTests",
+      "passed": true
+    },
+    {
+      "name": "same registration annotation and signature NativeSocietyGodAcquisitionGameTests.actualGodAcquisition",
+      "passed": true
+    },
+    {
+      "name": "same complete generator/batch method NativeSocietyGodAcquisitionGameTests.actualGodAcquisition",
+      "passed": true
+    },
+    {
+      "name": "same registration annotation and signature NativeSocietyGodAcquisitionGameTests.prepareActualCapital",
+      "passed": true
+    },
+    {
+      "name": "same complete generator/batch method NativeSocietyGodAcquisitionGameTests.prepareActualCapital",
+      "passed": true
+    },
+    {
+      "name": "same registration annotation and signature NativeSocietyGodAcquisitionGameTests.restoreActualCapital",
+      "passed": true
+    },
+    {
+      "name": "same complete generator/batch method NativeSocietyGodAcquisitionGameTests.restoreActualCapital",
+      "passed": true
+    },
+    {
+      "name": "same fixture names/profile properties NativeSocietyGodAcquisitionGameTests",
+      "passed": true
+    },
+    {
+      "name": "full fixture baseline NativeSocietyNpcAegisAcquisitionGameTests",
+      "passed": true
+    },
+    {
+      "name": "fixture baseline narrow path NativeSocietyNpcAegisAcquisitionGameTests",
+      "passed": true
+    },
+    {
+      "name": "same registered methods NativeSocietyNpcAegisAcquisitionGameTests",
+      "passed": true
+    },
+    {
+      "name": "same registration annotation and signature NativeSocietyNpcAegisAcquisitionGameTests.actualNpcAcquisition",
+      "passed": true
+    },
+    {
+      "name": "same complete generator/batch method NativeSocietyNpcAegisAcquisitionGameTests.actualNpcAcquisition",
+      "passed": true
+    },
+    {
+      "name": "same registration annotation and signature NativeSocietyNpcAegisAcquisitionGameTests.prepareCapital",
+      "passed": true
+    },
+    {
+      "name": "same complete generator/batch method NativeSocietyNpcAegisAcquisitionGameTests.prepareCapital",
+      "passed": true
+    },
+    {
+      "name": "same registration annotation and signature NativeSocietyNpcAegisAcquisitionGameTests.restoreCapital",
+      "passed": true
+    },
+    {
+      "name": "same complete generator/batch method NativeSocietyNpcAegisAcquisitionGameTests.restoreCapital",
+      "passed": true
+    },
+    {
+      "name": "same fixture names/profile properties NativeSocietyNpcAegisAcquisitionGameTests",
+      "passed": true
+    },
+    {
+      "name": "full fixture baseline NativeTransportLandmarkGameTests",
+      "passed": true
+    },
+    {
+      "name": "fixture baseline narrow path NativeTransportLandmarkGameTests",
+      "passed": true
+    },
+    {
+      "name": "same registered methods NativeTransportLandmarkGameTests",
+      "passed": true
+    },
+    {
+      "name": "same registration annotation and signature NativeTransportLandmarkGameTests.landmarks",
+      "passed": true
+    },
+    {
+      "name": "same complete generator/batch method NativeTransportLandmarkGameTests.landmarks",
+      "passed": true
+    },
+    {
+      "name": "same fixture names/profile properties NativeTransportLandmarkGameTests",
+      "passed": true
+    },
+    {
+      "name": "full fixture baseline RoadFurnitureGameTests",
+      "passed": true
+    },
+    {
+      "name": "fixture baseline narrow path RoadFurnitureGameTests",
+      "passed": true
+    },
+    {
+      "name": "same registered methods RoadFurnitureGameTests",
+      "passed": true
+    },
+    {
+      "name": "same registration annotation and signature RoadFurnitureGameTests.nativeSignsAndMarkedCrossingsAreActualRoadBlocksWithClearCarriageways",
+      "passed": true
+    },
+    {
+      "name": "same registration annotation and signature RoadFurnitureGameTests.frozenSignsSignalGeometryAndLabelsSurviveNativeCheckpointAndCosmeticRenames",
+      "passed": true
+    },
+    {
+      "name": "same registration annotation and signature RoadFurnitureGameTests.coldFullSignalHeadsStayGeneratedUntilNativeEntityTickingThenCycleNormally",
+      "passed": true
+    },
+    {
+      "name": "same fixture names/profile properties RoadFurnitureGameTests",
+      "passed": true
+    },
+    {
+      "name": "total selected registration methods including batch hooks",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "remaining changed helper has no test registration addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+      "passed": true
+    },
+    {
+      "name": "actual candidate path addon/build.gradle",
+      "passed": true
+    },
+    {
+      "name": "same complete build profile baseline",
+      "passed": true
+    },
+    {
+      "name": "preserved profile rule java.exclude '**/NativeSociety*GameTests.java'",
+      "passed": true
+    },
+    {
+      "name": "preserved profile rule if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'",
+      "passed": true
+    },
+    {
+      "name": "preserved profile rule if (!transportRuntime) java.exclude '**/NativeTransport*GameTests.java'",
+      "passed": true
+    },
+    {
+      "name": "preserved profile rule systemProperty 'huntersgates.godAcquisition', 'true'",
+      "passed": true
+    },
+    {
+      "name": "preserved profile rule systemProperty 'huntersgates.npcAegisAcquisition', 'true'",
+      "passed": true
+    },
+    {
+      "name": "same current baseline profile pin addon/dependencies.lock.json",
+      "passed": true
+    },
+    {
+      "name": "same current baseline profile pin addon/gradle.properties",
+      "passed": true
+    },
+    {
+      "name": "same current baseline profile pin addon/settings.gradle",
+      "passed": true
+    },
+    {
+      "name": "same current baseline profile pin manifest.json",
+      "passed": true
+    },
+    {
+      "name": "same current baseline profile pin pack.lock.json",
+      "passed": true
+    },
+    {
+      "name": "entire base gameTest TOML prefix preserved",
+      "passed": true
+    },
+    {
+      "name": "only reviewed two appended registrations",
+      "passed": true
+    },
+    {
+      "name": "core existing and optional property gates retained",
+      "passed": true
+    },
+    {
+      "name": "async registration remains explicit opt-in",
+      "passed": true
+    },
+    {
+      "name": "no case-count profile/support/verifier/workflow overlay",
+      "passed": true
+    },
+    {
+      "name": "workshop owner classes",
+      "passed": true
+    },
+    {
+      "name": "workshop required case count",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/SocietyWireGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/SocietyWireGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeWorkshopActivationHonorsDefaultsAndOptOut",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/NativeManaAnvilGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/NativeManaAnvilGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeTwoSlotAnvilProducesSwordAndInfusedArmor",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeWorkshopIsolationRejectsSharedPylonNetwork",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeAnvilManufacturesVoidsteelSaber",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeAnvilManufacturesPrimordiumGreatblade",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeAnvilManufacturesRegenerationRing",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeAnvilManufacturesUniqueAegisPrecursor",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeDonorAnvilAssemblesCrystalAlloySword",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeDonorAnvilAssemblesPackedCrystalAlloyBow",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/NativeForgePowerGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/NativeForgePowerGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativePylonPowersRealTimedForgeAlloying",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/GateDepositGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/GateDepositGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once depositReceiptsSurviveCompressedSaveAndDenyDuplicateClaims",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once exactConfirmedOreCellsPersistWithoutGrantingLegacyOrReplay",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once cachedNativeWorkshopHandlersObeySavedStockReservation",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeWorkshopCheckpointCollectsAndReopensRealStation",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once npcRecoveryArtifactsDebitRealOwnedLotAndShareSavedFamilyDeadline",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once npcSoulAnchorPaysForOneNativeFatalHitWard",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once npcNavigationJumpUsesOriginalAccessoryAndNativeVelocity",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once npcNightVisionPaysOnlyForActualDarkApproachingNativeThreat",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once autonomousRefiningLocksActualMaterialAndFuelUntilCompletedNativeWork",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once autonomousRefiningConsumesOneUnitFromMultistackOwnedLots",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopCityGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopCityGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once assignedPublicCityWorkshopFurnishesRealNativePairOnlyOnce",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once autonomousCityWorkshopCompletesPaidStockThroughRealNativeTicks",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGatePreparationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGatePreparationGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativePreparedGateEntrySurvivesActualOverworldBiomePoll",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once invalidatedNativeEntryTokenCannotRetainPreparedDungeonState",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/NativeLevelCapGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/NativeLevelCapGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once newNativeWorldRulesDefaultToUnlimitedPlayerLevels",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once explicitNativeLevelCapsSurviveCompressedSaveAndReload",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeFighterUsesPaidWornBattleaxeWithoutReplacingItsCustody",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeFighterUsesPaidWornXGradeBattleaxeWithoutRankGrant",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeTankerUsesPaidWornBattleaxeWithoutReplacingItsCustody",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeTankerUsesPaidWornXGradeBattleaxeWithoutRankGrant",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once paidExpandedMeleeOwnershipPreservesUnsupportedNativeLoadouts",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedMeleeGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedMeleeGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeFighterUsesPaidWornPolearmThroughNativeMelee",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeFighterUsesPaidWornHighPolearmWithoutRankGrant",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeTankerUsesPaidWornPolearmThroughNativeMelee",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeTankerUsesPaidWornHighPolearmWithoutRankGrant",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeFighterUsesPaidWornKatanaThroughNativeMelee",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeFighterUsesPaidWornHighKatanaWithoutRankGrant",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeTankerUsesPaidWornKatanaThroughNativeMelee",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeTankerUsesPaidWornHighKatanaWithoutRankGrant",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeFighterUsesPaidWornMaceThroughNativeMelee",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeFighterUsesPaidWornWarhammerWithoutRankGrant",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeTankerUsesPaidWornMaceThroughNativeMelee",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once nativeTankerUsesPaidWornWarhammerWithoutRankGrant",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/TournamentExpandedWeaponGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/TournamentExpandedWeaponGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once expandedBattleaxesKeepNativeDivisionCapsAndResources",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once expandedPolearmsKeepNativeDivisionCapsAndResources",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once expandedKatanasKeepNativeDivisionCapsAndResources",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once expandedBluntWeaponsKeepNativeDivisionCapsAndResources",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once paidExpandedMeleeReinforcementRetainsCapsAndExactCosts",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once expandedMeleeRejectsUnreviewedEnhancementsAndSpecialFamilies",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once exceptionalIndividualPursuesObservedThreatThroughRealNativeCombatAndReload",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMaterialResearchGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMaterialResearchGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once paidMaterialAssayConsumesOriginalsAndArchivesOnceAfterNativeWork",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once unfundedCancelledAndInvalidRecipeAssaysPreserveOriginalCustody",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once privateResearchArchiveMigratesClearsAndQuarantinesDuplicateOrForeignReceipts",
+      "passed": true
+    },
+    {
+      "name": "workshop source identical to baseline addon/src/gameTest/java/com/huntersandgates/test/UniqueAegisGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "whole workshop owner read addon/src/gameTest/java/com/huntersandgates/test/UniqueAegisGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "workshop declaration exactly once worldUniqueAegisHasOneIdentityAndGuardedPaidTokenTransitions",
+      "passed": true
+    },
+    {
+      "name": "Windows exact selected unit cases",
+      "passed": true
+    },
+    {
+      "name": "whole Windows unit source addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveTest.java",
+      "passed": true
+    },
+    {
+      "name": "Windows unit declaration completeNativeNbtIsAtomicallyReplacedWithoutSidecarLedger()",
+      "passed": true
+    },
+    {
+      "name": "Windows unit declaration failedAtomicReplacementDoesNotDeleteExistingDestination()",
+      "passed": true
+    },
+    {
+      "name": "Windows unit declaration validStrictCheckpointMatchesNativeCompressedBytesAndReader()",
+      "passed": true
+    },
+    {
+      "name": "whole Windows unit source addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveProviderTest.java",
+      "passed": true
+    },
+    {
+      "name": "Windows unit declaration failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry()",
+      "passed": true
+    },
+    {
+      "name": "Windows unit declaration realHostFileLockNeverExposesPartialReplacementAndAllowsRetry()",
+      "passed": true
+    },
+    {
+      "name": "Windows unit declaration nativeDeleteSharingPolicyPreservesOriginalAndAllowsRetry()",
+      "passed": true
+    },
+    {
+      "name": "Windows unit declaration failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry()",
+      "passed": true
+    },
+    {
+      "name": "whole Windows unit source addon/src/test/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpointTest.java",
+      "passed": true
+    },
+    {
+      "name": "Windows unit declaration exactSocietyFileReadbackRejectsOlderOrMissingCommerce()",
+      "passed": true
+    },
+    {
+      "name": "Windows unit declaration physicalReadbackRequiresExactControllerAndRejectsDuplicateOrStaleTags()",
+      "passed": true
+    },
+    {
+      "name": "unchanged six native restart cuts",
+      "passed": true
+    },
+    {
+      "name": "one exact native XML record per restart cut",
+      "passed": true
+    },
+    {
+      "name": "staff exact canonical workflow case set",
+      "passed": true
+    },
+    {
+      "name": "unchanged eight original XML record groups",
+      "passed": true
+    },
+    {
+      "name": "record count is not deduplicated pair count",
+      "passed": true
+    },
+    {
+      "name": "exact original record count gate retained",
+      "passed": true
+    },
+    {
+      "name": "producer/parser lane roles and selectors identical",
+      "passed": true
+    },
+    {
+      "name": "fixed lane count",
+      "passed": true
+    },
+    {
+      "name": "template exact21 lanes",
+      "passed": true
+    },
+    {
+      "name": "original job name core",
+      "passed": true
+    },
+    {
+      "name": "original checkout role core",
+      "passed": true
+    },
+    {
+      "name": "original job name staff",
+      "passed": true
+    },
+    {
+      "name": "original checkout role staff",
+      "passed": true
+    },
+    {
+      "name": "original job name client",
+      "passed": true
+    },
+    {
+      "name": "original checkout role client",
+      "passed": true
+    },
+    {
+      "name": "original job name city",
+      "passed": true
+    },
+    {
+      "name": "original checkout role city",
+      "passed": true
+    },
+    {
+      "name": "original job name journey",
+      "passed": true
+    },
+    {
+      "name": "original checkout role journey",
+      "passed": true
+    },
+    {
+      "name": "original job name ferry",
+      "passed": true
+    },
+    {
+      "name": "original checkout role ferry",
+      "passed": true
+    },
+    {
+      "name": "original job name city-order-3",
+      "passed": true
+    },
+    {
+      "name": "original checkout role city-order-3",
+      "passed": true
+    },
+    {
+      "name": "original job name city-order-23",
+      "passed": true
+    },
+    {
+      "name": "original checkout role city-order-23",
+      "passed": true
+    },
+    {
+      "name": "original job name modern-order-24",
+      "passed": true
+    },
+    {
+      "name": "original checkout role modern-order-24",
+      "passed": true
+    },
+    {
+      "name": "original job name modern-order-29",
+      "passed": true
+    },
+    {
+      "name": "original checkout role modern-order-29",
+      "passed": true
+    },
+    {
+      "name": "original job name city-disabled",
+      "passed": true
+    },
+    {
+      "name": "original checkout role city-disabled",
+      "passed": true
+    },
+    {
+      "name": "original job name native-modern",
+      "passed": true
+    },
+    {
+      "name": "original checkout role native-modern",
+      "passed": true
+    },
+    {
+      "name": "original job name preflight-linux",
+      "passed": true
+    },
+    {
+      "name": "original checkout role preflight-linux",
+      "passed": true
+    },
+    {
+      "name": "original job name preflight-windows",
+      "passed": true
+    },
+    {
+      "name": "original checkout role preflight-windows",
+      "passed": true
+    },
+    {
+      "name": "original job name restart-linux",
+      "passed": true
+    },
+    {
+      "name": "original checkout role restart-linux",
+      "passed": true
+    },
+    {
+      "name": "original job name restart-windows",
+      "passed": true
+    },
+    {
+      "name": "original checkout role restart-windows",
+      "passed": true
+    },
+    {
+      "name": "original job name compatibility",
+      "passed": true
+    },
+    {
+      "name": "original checkout role compatibility",
+      "passed": true
+    },
+    {
+      "name": "original job name currency",
+      "passed": true
+    },
+    {
+      "name": "original checkout role currency",
+      "passed": true
+    },
+    {
+      "name": "original job name history",
+      "passed": true
+    },
+    {
+      "name": "original checkout role history",
+      "passed": true
+    },
+    {
+      "name": "original job name delivery",
+      "passed": true
+    },
+    {
+      "name": "original checkout role delivery",
+      "passed": true
+    },
+    {
+      "name": "original job name curios",
+      "passed": true
+    },
+    {
+      "name": "original checkout role curios",
+      "passed": true
+    },
+    {
+      "name": "original source-role counts",
+      "passed": true
+    },
+    {
+      "name": "eight run groups",
+      "passed": true
+    },
+    {
+      "name": "run group total21",
+      "passed": true
+    },
+    {
+      "name": "eighteen artifact slots",
+      "passed": true
+    },
+    {
+      "name": "old spec only a shape baseline with18 slots",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector core",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector staff",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector client",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector city",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector journey",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector ferry",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector city-order-3",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector city-order-23",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector modern-order-24",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector modern-order-29",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector city-disabled",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector native-modern",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector preflight-linux",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector preflight-windows",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector restart-linux",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector restart-windows",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector compatibility",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector currency",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector history",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector delivery",
+      "passed": true
+    },
+    {
+      "name": "fixed optional PNG selector curios",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds core/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds core/candidate-package",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds staff/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds client/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds city/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds journey/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds ferry/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds city-order-3/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds city-order-23/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds modern-order-24/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds modern-order-29/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds city-disabled/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds native-modern/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds preflight-linux/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds preflight-windows/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds restart-linux/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds restart-windows/evidence",
+      "passed": true
+    },
+    {
+      "name": "fixed archive slot bounds compatibility/evidence",
+      "passed": true
+    },
+    {
+      "name": "all18 unchanged archive bound profiles",
+      "passed": true
+    },
+    {
+      "name": "all fixed parser structural limits",
+      "passed": true
+    },
+    {
+      "name": "fixed writer/spec limits",
+      "passed": true
+    },
+    {
+      "name": "template same fixed limits",
+      "passed": true
+    },
+    {
+      "name": "fixed processing values",
+      "passed": true
+    },
+    {
+      "name": "retained replay/custody boundary TOTAL_ZIP_MAX = 2 << 30",
+      "passed": true
+    },
+    {
+      "name": "retained replay/custody boundary original_file_keys",
+      "passed": true
+    },
+    {
+      "name": "retained replay/custody boundary hosted_workspace_bytes_verified",
+      "passed": true
+    },
+    {
+      "name": "retained replay/custody boundary replay_workspace_bytes_verified",
+      "passed": true
+    },
+    {
+      "name": "retained replay/custody boundary No collector, JVM, Gradle, Minecraft, display, publishing or ref action.",
+      "passed": true
+    },
+    {
+      "name": "unchanged whole ZIP custody workflow requirements",
+      "passed": true
+    },
+    {
+      "name": "producer old branch hardcodes identified",
+      "passed": true
+    },
+    {
+      "name": "parser old branch hardcodes identified",
+      "passed": true
+    },
+    {
+      "name": "parser old producer identity identified",
+      "passed": true
+    },
+    {
+      "name": "ordered merge and helper parent roles stay exact",
+      "passed": true
+    },
+    {
+      "name": "retired source reader forbidden",
+      "passed": true
+    },
+    {
+      "name": "new runtime/allocation binding remains null qualified_head",
+      "passed": true
+    },
+    {
+      "name": "new runtime/allocation binding remains null actual_test_merge",
+      "passed": true
+    },
+    {
+      "name": "new runtime/allocation binding remains null actual_base",
+      "passed": true
+    },
+    {
+      "name": "new runtime/allocation binding remains null PR_registration",
+      "passed": true
+    },
+    {
+      "name": "new runtime/allocation binding remains null run_ids",
+      "passed": true
+    },
+    {
+      "name": "new runtime/allocation binding remains null job_ids",
+      "passed": true
+    },
+    {
+      "name": "new runtime/allocation binding remains null original_log_allocations",
+      "passed": true
+    },
+    {
+      "name": "new runtime/allocation binding remains null original_artifact_allocations",
+      "passed": true
+    },
+    {
+      "name": "new runtime/allocation binding remains null original_log_outcomes",
+      "passed": true
+    },
+    {
+      "name": "new runtime/allocation binding remains null original_artifact_outcomes",
+      "passed": true
+    },
+    {
+      "name": "new runtime/allocation binding remains null reader_helper",
+      "passed": true
+    },
+    {
+      "name": "new runtime/allocation binding remains null case_inventory_runtime_records",
+      "passed": true
+    },
+    {
+      "name": "pre-review actions remain bounded",
+      "passed": true
+    }
+  ]
+}

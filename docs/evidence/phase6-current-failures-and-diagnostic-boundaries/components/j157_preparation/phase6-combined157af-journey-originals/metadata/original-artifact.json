@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "combined157af_original_journey_artifact_metadata_only",
+  "observed_at": "2026-12-05 10:29:56 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47501304718,
+  "job_id": 145615714970,
+  "run_attempt": 1,
+  "event": "pull_request",
+  "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "test_merge_sha": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "base_sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "terminal_receipt": "6d1173ab0caba7249193e48f30b440906505855c",
+  "original_log_custody": {
+    "size_bytes": 4206,
+    "sha256": "429ad5f184a09c7ac2797b1c986002118b7cf8578ffc6141d06eea4b77377952",
+    "git_blob": "d07abc549f2fbf3799f28e4c1be915b677018279"
+  },
+  "artifact": {
+    "id": 15927887128,
+    "name": "huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "size_in_bytes": 13365829,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15927887128",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15927887128/zip",
+    "expired": false,
+    "created_at": "2026-12-05T10:18:15Z",
+    "expires_at": "2026-12-19T10:18:13Z",
+    "updated_at": "2026-12-05T10:18:15Z",
+    "digest": "sha256:2bf374b41e61cce1356efd6d58558699ccf52864c9bdbc1b24bcbd294d004d3a",
+    "workflow_run": {
+      "id": 47501304718,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "head_sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    }
+  },
+  "original_zip_requested": false,
+  "original_zip_budget_allocated_by_this_agent": false,
+  "owner_of_future_artifact_budget": "/root",
+  "metadata_route": "github_fetch_workflow_run_artifacts, run 47501304718",
+  "claims": "Metadata only; no artifact or ZIP body acquired."
+}

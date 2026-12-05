@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "original_artifact_ZIP_budget_consumed_before_reader_launch",
+  "at": "2026-12-05 11:02:29 UTC",
+  "owner": "/root",
+  "artifact_id": 15927887128,
+  "run_id": 47501304718,
+  "job_id": 145615714970,
+  "event_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "actual_checkout": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "expected_bytes": 13365829,
+  "expected_sha256": "2bf374b41e61cce1356efd6d58558699ccf52864c9bdbc1b24bcbd294d004d3a",
+  "maximum_requests": 1,
+  "consumed": true,
+  "retry_allowed": false,
+  "physical_original_acquisition": "not_yet_observed",
+  "intent": "8efc2d99dcf1ee7a66ff0cb892810aa2a0e9a687",
+  "overlapping_reader_permanently_retired": "2cbf9e802dd647030a270de766ccb09aa7651a45"
+}

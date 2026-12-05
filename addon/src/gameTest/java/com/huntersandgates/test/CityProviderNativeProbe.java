@@ -192,7 +192,7 @@ public final class CityProviderNativeProbe {
             // A directed visitor has no job assignment. Use vanilla's nonworking
             // adult profession so job-site acquisition cannot replace its visit.
             // Ordinary brain, body, gravity, door handling and tick budgets remain.
-            walker.setVillagerData(walker.getVillagerData().withProfession(net.minecraft.world.entity.npc.VillagerProfession.NITWIT));
+            walker.setVillagerData(walker.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.NITWIT));
             require(city.addFreshEntity(walker),"Actual native walker world admission failed");
             walkStart=walker.position();walkCandidates=List.copyOf(beds);
             architectureObservation=Map.of("schematic",lot.schematicName(),"materials",census,"entrance",List.of(door.getX(),door.getY(),door.getZ()));

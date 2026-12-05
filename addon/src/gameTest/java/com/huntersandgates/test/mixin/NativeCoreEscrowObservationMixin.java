@@ -75,13 +75,13 @@ public abstract class NativeCoreEscrowObservationMixin {
     private static List<Entity> huntersgates$query(ServerLevel level,Class<Entity> type,AABB bounds,Predicate<Entity> predicate,Operation<List<Entity>> original){
         var value=original.call(level,type,bounds,predicate);NativeCoreCollectionObservation.query(bounds,value);return value;
     }
-    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;"),require=4)
+    @WrapOperation(method="tick",at=@At(value="INVOKE",target="Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;"),require=2)
     private static LivingEntity huntersgates$target(HunterEntity hunter,Operation<LivingEntity> original){
         var value=original.call(hunter);NativeCoreCollectionObservation.target(value);return value;
     }
-    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/LivingEntity;isAlive()Z"),require=2)
+    @WrapOperation(method="tick",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/LivingEntity;isAlive()Z"),require=1)
     private static boolean huntersgates$targetAlive(LivingEntity target,Operation<Boolean> original){
-        boolean value=original.call(target);NativeCoreCollectionObservation.result("target_alive",value);return value;
+        boolean value=original.call(target);NativeCoreCollectionObservation.targetAlive(target,value);return value;
     }
     @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lnet/solocraft/entity/HunterEntity;distanceToSqr(Lnet/minecraft/world/entity/Entity;)D"),require=2)
     private static double huntersgates$distance(HunterEntity hunter,Entity drop,Operation<Double> original){

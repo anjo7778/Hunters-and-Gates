@@ -8,7 +8,7 @@ import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
-/** Explicit opt-in for the pinned complete-journey diagnostic only. */
+/** Explicit opt-in for the pinned complete-journey or complete-ferry diagnostic. */
 public final class RailProtocolObservationPlugin implements IMixinConfigPlugin {
     private static final String PREFIX="com.huntersandgates.test.client.mixin.";
     private static final Map<String,String> TARGETS=Map.of(
@@ -19,9 +19,10 @@ public final class RailProtocolObservationPlugin implements IMixinConfigPlugin {
             PREFIX+"RailExitObservationMixin","com.huntersandgates.transport.service.TransportPassengerNetwork");
     private boolean enabled;
     @Override public void onLoad(String packageName){
-        if(!Boolean.getBoolean("huntersgates.railProtocolObservation")
-                ||!Boolean.getBoolean("huntersgates.modernSmoke")
-                ||Boolean.getBoolean("huntersgates.modernFerrySmoke")
+        boolean ferry=Boolean.getBoolean("huntersgates.modernFerrySmoke");
+        boolean selected=ferry?Boolean.getBoolean("huntersgates.ferryProtocolObservation"):
+                Boolean.getBoolean("huntersgates.railProtocolObservation");
+        if(!selected||!Boolean.getBoolean("huntersgates.modernSmoke")
                 ||!System.getProperty("huntersgates.modernOrder","").isEmpty())return;
         var mods=FMLLoader.getLoadingModList();if(mods==null)return;
         var nativeMod=mods.getMods().stream().filter(mod->"mtr".equals(mod.getModId())).findFirst();

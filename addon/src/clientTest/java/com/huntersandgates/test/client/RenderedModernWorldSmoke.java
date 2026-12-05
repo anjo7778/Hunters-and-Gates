@@ -277,7 +277,7 @@ public final class RenderedModernWorldSmoke {
         serverAction("stop training through its production cleanup",p->check(TrainingService.stop(p,false,"Disposable rendered acceptance stop").ok(),"Training stop failed"));
 
         action("begin observed journey cost window",()->ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.JOURNEYS));
-        serverAction("protect the disposable noncombat journey observer from mob attacks",observerProtection::begin);
+        serverAction("protect the disposable noncombat journey observer from mob attacks",p->{observerProtection.begin(p);JourneyMovementChunkObservation.arm(p);});
         roadJourneys.appendJourneysAndGallery();
         serverAction("require complete generated native rail connections",p->check(RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().omissions().isEmpty(),"Native rail geometry was omitted: "+RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().omissions()));
         serverAwait("automatic native rail registration and depot paths ready",p->{
@@ -292,7 +292,7 @@ public final class RenderedModernWorldSmoke {
         });
         transitJourneys.appendJourneys();
         privateAircraftJourneys.appendJourneysAndGallery();
-        serverAction("remove the disposable observer guard before the real checkpoint",observerProtection::end);
+        serverAction("remove the disposable observer guard before the real checkpoint",p->{observerProtection.end(p);JourneyMovementChunkObservation.close();});
         serverAction("checkpoint the original wallet deed and native fleet",p->{
             walletSaved=PlayerGuildFunds.balance(p);savedGameTime=p.serverLevel().getGameTime();
             var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();savedNativeClock=simulator.getCurrentMillis();
@@ -593,6 +593,8 @@ public final class RenderedModernWorldSmoke {
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
         if("passed".equals(status)||"failed".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
+        Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?"startup":step.name,"passed".equals(status)||"failed".equals(status));
+        if(!movementChunks.isEmpty())evidence.put("journey_movement_chunk_observation",movementChunks);
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));
         if(!nativeJourneyObservations.isEmpty())evidence.put("native_journey_observations",Map.copyOf(nativeJourneyObservations));
         if(!railProtocol.isEmpty())evidence.put("native_rail_protocol_observation",railProtocol);

@@ -475,7 +475,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         record MeleeApproach(Vec3 npc,Vec3 player){}
         MeleeApproach npcMeleeApproach(){
             var candidates=new ArrayList<MeleeApproach>();
-            int[] counts=new int[7];
+            int[] counts=new int[8];
             for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
                     new Vec3(2.2,0,0),new Vec3(-2.2,0,0),new Vec3(0,0,2.2),new Vec3(0,0,-2.2),
                     new Vec3(1.55,0,1.55),new Vec3(-1.55,0,1.55),new Vec3(1.55,0,-1.55),new Vec3(-1.55,0,-1.55))){
@@ -491,6 +491,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                         new Vec3(.71,0,.71),new Vec3(-.71,0,.71),new Vec3(.71,0,-.71),new Vec3(-.71,0,-.71))){
                     var player=npc.add(playerOffset);
                     if(!lair.bounds().contains(BlockPos.containing(player))){counts[5]++;continue;}
+                    // Keep the supporting entrant outboard of this authored NPC/boss pair.
+                    // This changes no native pickup rule or later custody requirement.
+                    if(playerOffset.x*offset.x+playerOffset.z*offset.z<=0){counts[7]++;continue;}
                     if(!dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(player.subtract(hunter.player.position())))){counts[6]++;continue;}
                     candidates.add(new MeleeApproach(npc,player));
                 }
@@ -514,7 +517,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     facts.put("native_protected",GodDominion.refuses((DungeonMobEntity)boss,raidBody.damageSources().mobAttack(raidBody)));
                     facts.put("candidates",java.util.Map.of("npc_positions",24,"npc_outside_room",counts[0],"npc_outside_reach",counts[1],
                         "npc_collision",counts[2],"npc_eye_ray_blocked",counts[3],"npc_positions_clear",counts[4],
-                        "player_outside_room",counts[5],"player_collision",counts[6],"candidate_pairs",0));
+                        "player_outside_room",counts[5],"player_collision",counts[6],
+                        "player_not_outboard",counts[7],"candidate_pairs",0));
                     firstUnavailableMeleeGeometry=java.util.Map.copyOf(facts);
                     LogUtils.getLogger().info("HG_NPC_FIRST_UNAVAILABLE_MELEE_GEOMETRY {}",
                         new GsonBuilder().setPrettyPrinting().create().toJson(firstUnavailableMeleeGeometry));
@@ -687,9 +691,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     active.put("hs_active_gate_npcs",exact);
                     helper.assertTrue(copiedDropDenied&&missingRosterDenied&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
                         "Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority");
-                    coreCollectionWatch=NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now);
+                    coreCollectionWatch=NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now,boss,hunter.player,nativeHelpers);
+                    raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());
                 }
-                raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());
                 core=commerce.lot(originalDrop);
                 if(core==null){
                     observePhase0Wait(Phase0Wait.MISSING_CORE_LOT,now,drop,-1);

@@ -300,12 +300,26 @@ public final class SansEyeClientProbe {
         host.serverAwait("owner Eye settings saved "+expected.encode(),player->{
             if(!AppearanceProfiles.eyeSettings(player).equals(expected))return false;appliedSettings=player.getData(AppearanceProfiles.SANS_EYE);return true;
         });
-        host.await("decoded Eye settings synchronize "+expected.encode(),()->matches(expected,nativeCombat));
+        host.await("decoded Eye settings synchronize "+expected.encode(),()->matches(expected,nativeCombat)
+                &&(mode!=SansEyeSettings.Mode.COMBAT_ONLY||!nativeCombat||currentSteadyDrawReady()));
     }
     private boolean matches(SansEyeSettings expected,boolean nativeCombat){
         if(wire==null||wire.sequence()<=wireBefore||wire.epoch()!=epoch||!appliedSettings.equals(expected.encode()))return false;
         var state=wire.state();return state.side()==expected.side()&&state.pulses()==expected.mode().allowsPulse(nativeCombat)
                 &&state.steady()==expected.mode().steady(nativeCombat,mastery.equals("TRANSCENDENT"));
+    }
+    /** Prepare from actual submitted geometry before the next window; never reset a started window. */
+    private boolean currentSteadyDrawReady(){
+        var draw=lastDraw;var received=wire;
+        if(!view||received==null||received.epoch()!=epoch||draw==null||draw.frame!=SansCastClient.frame()
+                ||draw.layerCalls<1||draw.quads<1||!draw.cast.isEmpty()||draw.tick<received.tick())return false;
+        var state=received.state();
+        return state.steady()&&draw.steady&&draw.kind.equals("BONE")
+                &&draw.player.equals(state.owner().toString())&&draw.sourceId==state.entityId()
+                &&draw.side.equals(state.side().name().toLowerCase(Locale.ROOT))
+                &&draw.coreArgb>>>24!=0&&(draw.coreArgb&0xFFFFFF)==(state.argb()&0xFFFFFF)
+                &&(draw.coreArgb>>>24)<=(state.argb()>>>24)&&draw.center.size()==3&&draw.head.length==16
+                &&draw.opacity>=.749999&&draw.opacity<=1;
     }
     private void beginWindow(Host host,String reason){host.action("begin rendered Eye window "+reason,()->{
         window=new Window(reason);pulseWindow=reason.equals("cast-only native pulse");

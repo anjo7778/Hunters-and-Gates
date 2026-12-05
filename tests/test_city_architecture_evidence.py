@@ -18,6 +18,9 @@ class CityArchitectureEvidenceTests(unittest.TestCase):
         for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01","hg_market_lane_homes_01"):
             checks+=[{"name":"native_original_building_blocks_and_access_path_"+name,"schematic":name,"materials":{"minecraft:polished_andesite_stairs":20,"minecraft:light_blue_bed":12,"minecraft:barrel":6},"native_path_nodes":len(initial)+len(room),"native_initial_path":initial,"native_room_path":room,"landing_goal":[7,69,0],"goal":[10,69,10],"native_path_end":[10,69,10]},
                      {"name":"native_villager_enters_and_reaches_upper_home_"+name,"server_ticks":100,"actor_ticks":98,"no_ai":False,"native_visitor":{"profession":"minecraft:nitwit","adult":True},"landing_on_ground":True,"landing_arrival":[7.5,69,.5],"start":[0.5,64,0.5],"end":[10.5,69,10.5],"goal":[10,69,10]}]
+        for row in checks:
+            if row["name"].startswith("native_original_building_blocks_and_access_path_"):
+                row.update(entrance=[0,64,0],entrance_facing="north",entrance_exterior_sample=[0,65,-3],entrance_sky_visible=True,entrance_native_block="minecraft:birch_door")
         checks[-2]["materials"]["minecraft:light_blue_bed"]=16
         checks[-1]["native_intact_bed_pairs"]=8;checks[-1]["native_bed_feet"]=[[i,69,0] for i in range(8)]
         return {"schema":1,"status":"passed","source":"expected","checks":checks}
@@ -31,6 +34,11 @@ class CityArchitectureEvidenceTests(unittest.TestCase):
     def test_earlier_two_building_receipt_cannot_certify_the_expanded_library(self):
         data=self.sample();data["checks"]=data["checks"][:8]
         with self.assertRaises(ValueError):self.verify(data)
+
+    def test_internal_or_unobserved_door_cannot_claim_public_entrance(self):
+        for key,value in (("entrance_sky_visible",False),("entrance_exterior_sample",[0,65,3]),("entrance_facing","up"),("entrance_native_block","minecraft:air")):
+            data=self.sample();data["checks"][4][key]=value
+            with self.assertRaises(ValueError):self.verify(data)
 
     def test_authored_beds_cannot_substitute_for_actual_post_walk_pairs(self):
         for value in (None,0,6,7,8.0,True):

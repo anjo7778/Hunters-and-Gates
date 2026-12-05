@@ -211,7 +211,8 @@ public final class CityProviderNativeProbe {
             var at=new BlockPos(x,yy,z);var state=city.getBlockState(at);String id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
             if(id.equals("minecraft:polished_andesite_stairs"))observedSteps.add(at);
             if(id.equals("minecraft:polished_andesite_stairs")||id.equals("minecraft:light_blue_bed")||id.equals("minecraft:birch_door")||id.equals("minecraft:furnace")||id.equals("minecraft:barrel"))census.merge(id,1,Integer::sum);
-            if(state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock&&state.getValue(net.minecraft.world.level.block.DoorBlock.HALF)==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER&&yy<=y+2)doors.add(at);
+            if(state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock&&state.getValue(net.minecraft.world.level.block.DoorBlock.HALF)==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER&&yy<=y+2
+                    &&city.canSeeSky(at.relative(state.getValue(net.minecraft.world.level.block.DoorBlock.FACING),3).above()))doors.add(at);
             if(state.is(net.minecraft.world.level.block.Blocks.LIGHT_BLUE_BED)&&state.getValue(net.minecraft.world.level.block.BedBlock.PART)==net.minecraft.world.level.block.state.properties.BedPart.FOOT)bedFeet.add(at.immutable());
             if(state.getBlock() instanceof net.minecraft.world.level.block.BedBlock&&yy>=y+5)for(var direction:net.minecraft.core.Direction.Plane.HORIZONTAL){
                 var beside=at.relative(direction);if(clearStanding(beside))beds.add(beside);
@@ -263,6 +264,9 @@ public final class CityProviderNativeProbe {
             require(city.addFreshEntity(walker),"Actual native walker world admission failed");
             walkStart=walker.position();walkCandidates=List.copyOf(beds);
             architectureObservation.put("entrance",List.of(door.getX(),door.getY(),door.getZ()));
+            var exterior=door.relative(facing,3).above();
+            architectureObservation.put("entrance_facing",facing.toString());architectureObservation.put("entrance_exterior_sample",List.of(exterior.getX(),exterior.getY(),exterior.getZ()));
+            architectureObservation.put("entrance_sky_visible",city.canSeeSky(exterior));architectureObservation.put("entrance_native_block",BuiltInRegistries.BLOCK.getKey(city.getBlockState(door).getBlock()).toString());
             return;
         }
         throw new IllegalStateException("No actual supported native sidewalk beside original entrance: "+lot.schematicName());

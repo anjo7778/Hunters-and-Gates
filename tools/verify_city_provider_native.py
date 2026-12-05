@@ -47,6 +47,15 @@ def verify_architecture(checks):
         building=records["native_original_building_blocks_and_access_path_"+name]
         if building.get("schematic") != name:
             raise ValueError("A different building cannot stand in for original HG architecture")
+        entrance=building.get("entrance");sample=building.get("entrance_exterior_sample");facing=building.get("entrance_facing")
+        directions={"north":(0,-1),"south":(0,1),"east":(1,0),"west":(-1,0)}
+        if (facing not in directions or building.get("entrance_sky_visible") is not True
+                or building.get("entrance_native_block")!="minecraft:birch_door"
+                or any(not isinstance(at,list) or len(at)!=3 or any(type(v) is not int for v in at) for at in [entrance,sample])):
+            raise ValueError("The actual native visit must begin at a real exterior door")
+        dx,dz=directions[facing]
+        if sample!=[entrance[0]+3*dx,entrance[1]+1,entrance[2]+3*dz]:
+            raise ValueError("The native exterior-door sample is not outside its actual facing")
         materials=building.get("materials",{})
         for material_id,minimum in {"minecraft:polished_andesite_stairs":20,"minecraft:light_blue_bed":16 if name=="hg_market_lane_homes_01" else 12,"minecraft:barrel":6}.items():
             if type(materials.get(material_id)) is not int or not minimum<=materials[material_id]<=10000:
@@ -100,6 +109,9 @@ def verify_street_access(checks):
     for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01","hg_market_lane_homes_01"):
         entry=records["native_villager_reaches_original_door_from_native_road_"+name]
         home=records["native_villager_enters_and_reaches_upper_home_"+name]
+        building=records["native_original_building_blocks_and_access_path_"+name]
+        if entry.get("door")!=building.get("entrance"):
+            raise ValueError("The actual street door and upstairs entrance must be the same exterior door")
         actor=entry.get("actor_uuid")
         if not isinstance(actor,str) or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",actor) or actor in seen or home.get("actor_uuid")!=actor:
             raise ValueError("Each street and upper-home journey needs the same actual distinct native actor")

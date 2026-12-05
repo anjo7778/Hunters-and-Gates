@@ -7,7 +7,7 @@ class PrimaryMarketStorefrontTests(unittest.TestCase):
     def bounds(self):return {'footprint_chunks':[[0,0],[1,0],[0,1],[1,1]],'minimum_surface_y':69,'maximum_surface_y':84}
     def sample(self):
         fronts=[{'block':'minecraft:'+color+'_terracotta','native_hit_block':'minecraft:'+color+'_terracotta','native_hit':[x,73,2],'target_contact':[x+.5,73.5,2.5],'door':[x,70,4],'facing':'north','awning_block_count':14} for color,x in [('green',7),('blue',15),('red',23)]]
-        return {'checks':[{'step':'observed native primary storefronts','policy':'native_three_awnings_v1','schematic':'hg_market_lane_homes_01','camera_foot':[15.5,70,-20.5],'look':[15.5,73.5,2.5],'fronts':fronts},{'step':'observed native residential facade','camera_foot':[15.5,70,-20.5],'look':[15.5,73.5,2.5]}],'frames':[{'name':'residential-street','player_position':[15.5,70,-20.5],'camera_position':[15.5,71.62,-20.5]}]}
+        return {'checks':[{'step':'observed native primary storefronts','policy':'native_three_awnings_v2','schematic':'hg_market_lane_homes_01','camera_foot':[15.5,70,-20.5],'look':[15.5,73.5,2.5],'fronts':fronts},{'step':'observed native residential facade','camera_foot':[15.5,70,-20.5],'look':[15.5,73.5,2.5]}],'frames':[{'name':'residential-street','player_position':[15.5,70,-20.5],'camera_position':[15.5,71.62,-20.5]}]}
     def verify(self,data):verify_primary_market_storefront(data,self.bounds())
     def test_three_actual_fronts_at_the_captured_camera(self):self.verify(self.sample())
     def test_missing_or_duplicate_observation_is_rejected(self):
@@ -25,6 +25,11 @@ class PrimaryMarketStorefrontTests(unittest.TestCase):
         d=self.sample()
         for row in d['checks']:row['camera_foot']=[15.5,70,20.5]
         d['frames'][0].update(player_position=[15.5,70,20.5],camera_position=[15.5,71.62,20.5])
+        with self.assertRaises(ValueError):self.verify(d)
+    def test_glancing_front_contacts_do_not_certify_clear_storefronts(self):
+        d=self.sample()
+        for row in d['checks']:row['camera_foot']=[60.5,70,-1.5]
+        d['frames'][0].update(player_position=[60.5,70,-1.5],camera_position=[60.5,71.62,-1.5])
         with self.assertRaises(ValueError):self.verify(d)
     def test_wrong_native_hit_or_other_building_is_rejected(self):
         for key,value in [('native_hit_block','minecraft:white_concrete'),('native_hit',[65,73,2]),('door',[7,80,4]),('target_contact',[7.5,float('nan'),2.5])]:

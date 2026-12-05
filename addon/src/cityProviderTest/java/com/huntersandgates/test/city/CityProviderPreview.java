@@ -753,6 +753,13 @@ public final class CityProviderPreview {
     }
     private void positionResidentialStreet(boolean captureObservation){
         var house=lots.getFirst();var level=player().serverLevel();
+        if(!captureObservation&&"hg_market_lane_homes_01".equals(house.schematicName())){
+            if(residenceFootprint.isEmpty()||residenceFootprint.size()>9)throw new IllegalStateException("Reopened storefront loading requires the bounded original footprint");
+            // The player rejoined at the saved rural view. Restore only the same
+            // previously generated residence chunks through the native owner.
+            for(long cell:residenceFootprint){var at=new net.minecraft.world.level.ChunkPos(cell);level.getChunk(at.x,at.z,net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);}
+            checks.add(Map.of("step","restored original residence chunks before primary storefront parking","actual_chunk_count",residenceFootprint.size()));
+        }
         Vec3 chosen=null,look=null;BlockPos observedHit=null;double best=Double.MAX_VALUE;int candidates=0;
         var fronts=architecture&&"hg_market_lane_homes_01".equals(house.schematicName())?nativeMarketStorefronts(level):List.<Storefront>of();
         var frontLook=fronts.isEmpty()?null:new Vec3(fronts.stream().mapToDouble(f->f.target().getX()+.5).average().orElseThrow(),fronts.stream().mapToDouble(f->f.target().getY()+.5).average().orElseThrow(),fronts.stream().mapToDouble(f->f.target().getZ()+.5).average().orElseThrow());
@@ -763,12 +770,14 @@ public final class CityProviderPreview {
             double centerX=house.chunk().getMinBlockX()+8,centerZ=house.chunk().getMinBlockZ()+8;
             double distance=Math.hypot(foot.x-centerX,foot.z-centerZ);if(distance<(civilization?20:8)||distance>60)continue;
             candidates++;
-            var frontHits=new ArrayList<BlockPos>();
+            var frontHits=new ArrayList<BlockPos>();double frontScore=0;
             if(!fronts.isEmpty()){
                 var eye=foot.add(0,player().getEyeHeight(),0);var forward=frontLook.subtract(eye).normalize();boolean visible=true;
                 for(var front:fronts){
                     var target=Vec3.atCenterOf(front.target());var out=Vec3.atLowerCornerOf(front.facing().getNormal());
-                    if(foot.subtract(Vec3.atCenterOf(front.door())).dot(out)<=4||target.subtract(eye).normalize().dot(forward)<Math.cos(Math.toRadians(40))){visible=false;break;}
+                    var exterior=foot.subtract(Vec3.atCenterOf(front.door())).multiply(1,0,1);double alignment=exterior.normalize().dot(out);
+                    if(exterior.dot(out)<=4||alignment<Math.cos(Math.toRadians(60))||target.subtract(eye).normalize().dot(forward)<Math.cos(Math.toRadians(40))){visible=false;break;}
+                    frontScore+=32*(1-alignment)/fronts.size();
                     var contact=level.clip(new ClipContext(eye,target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
                     if(contact.getType()!=HitResult.Type.BLOCK||!front.blocks().contains(contact.getBlockPos())){visible=false;break;}
                     frontHits.add(contact.getBlockPos().immutable());
@@ -790,7 +799,7 @@ public final class CityProviderPreview {
                             ||level.getBlockState(contact).is(net.minecraft.tags.BlockTags.LEAVES)||level.getBlockState(contact).is(net.minecraft.tags.BlockTags.LOGS))continue;
                 }else if(contact.getX()<house.chunk().getMinBlockX()-2||contact.getX()>house.chunk().getMaxBlockX()+2
                         ||contact.getZ()<house.chunk().getMinBlockZ()-2||contact.getZ()>house.chunk().getMaxBlockZ()+2)continue;
-                double score=(civilization?Math.abs(distance-32):distance)+rise*.15+(Math.abs(offsetX)+Math.abs(offsetZ))*.02;
+                double score=(civilization?Math.abs(distance-32):distance)+rise*.15+(Math.abs(offsetX)+Math.abs(offsetZ))*.02+frontScore;
                 if(score<best){best=score;chosen=foot;look=target;observedHit=contact.immutable();chosenFrontHits=List.copyOf(frontHits);}
             }
         }
@@ -802,7 +811,7 @@ public final class CityProviderPreview {
                 var front=fronts.get(index);var hit=chosenFrontHits.get(index);var target=Vec3.atCenterOf(front.target());
                 observations.add(Map.of("block",front.block(),"native_hit_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(hit).getBlock()).toString(),"native_hit",List.of(hit.getX(),hit.getY(),hit.getZ()),"target_contact",List.of(target.x,target.y,target.z),"door",List.of(front.door().getX(),front.door().getY(),front.door().getZ()),"facing",front.facing().toString(),"awning_block_count",front.blocks().size()));
             }
-            checks.add(Map.of("step",captureObservation?"observed native primary storefronts":"observed reopened native primary storefront parking","policy","native_three_awnings_v1","schematic",house.schematicName(),"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"look",List.of(look.x,look.y,look.z),"fronts",observations));
+            checks.add(Map.of("step",captureObservation?"observed native primary storefronts":"observed reopened native primary storefront parking","policy","native_three_awnings_v2","schematic",house.schematicName(),"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"look",List.of(look.x,look.y,look.z),"fronts",observations));
         }
         setView(chosen,look);
     }

@@ -15,6 +15,7 @@ class StreetAccessEvidenceTests(unittest.TestCase):
         for i,name in enumerate(names):
             actor=f'00000000-0000-4000-8000-{i:012d}'
             home=data['checks'][5+i*2];home['start']=[-8.5,64,.5];home['actor_uuid']=actor
+            data['checks'][4+i*2].update(entrance=[0,64,-1],entrance_exterior_sample=[0,65,-4])
             data['checks'].append(dict(name='native_villager_reaches_original_door_from_native_road_'+name,actor_uuid=actor,server_ticks=30,actor_ticks=28,start=list(home['start']),end=[.5,64,.5],goal=[0,64,0],door=[0,64,-1],path=[[x,64,0] for x in range(-9,1)],start_road_block='roads:asphalt',native_road_lot=True,native_road_id='test/lot/-1/0',door_block='minecraft:birch_door',body_box=[.2,64,.2,.8,65.95,.8],no_ai=False,no_gravity=False,on_ground=True))
         return data
     def verify(self,data,street=True):

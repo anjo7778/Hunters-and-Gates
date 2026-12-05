@@ -305,7 +305,7 @@ def verify_primary_market_storefront(result,bounds):
     if len(rows)!=1 or len(frames)!=1:
         raise ValueError("Missing/duplicate actual primary storefront observation or frame")
     row,frame=rows[0],frames[0]
-    if row.get("policy")!="native_three_awnings_v1" or row.get("schematic")!="hg_market_lane_homes_01":
+    if row.get("policy")!="native_three_awnings_v2" or row.get("schematic")!="hg_market_lane_homes_01":
         raise ValueError("Unrecognized native primary storefront policy or building")
     def point(value,integer=False):
         if (not isinstance(value,list) or len(value)!=3
@@ -338,8 +338,10 @@ def verify_primary_market_storefront(result,bounds):
         if facing not in directions or door in doors or not bounds["minimum_surface_y"]<=door[1]<=bounds["minimum_surface_y"]+2:
             raise ValueError("Separate actual ground-floor shop doors are required")
         dx,dz=directions[facing]
-        if (foot[0]-door[0]-.5)*dx+(foot[2]-door[2]-.5)*dz<=4:
-            raise ValueError("The rear facade cannot substitute for a primary storefront")
+        normal=(foot[0]-door[0]-.5)*dx+(foot[2]-door[2]-.5)*dz
+        distance=math.hypot(foot[0]-door[0]-.5,foot[2]-door[2]-.5)
+        if normal<=4 or distance<=0 or normal/distance<math.cos(math.radians(60))-1e-8:
+            raise ValueError("Rear or glancing views cannot substitute for clear primary storefronts")
         vector=[target[i]-eye[i] for i in range(3)];norm=math.sqrt(sum(v*v for v in vector))
         if norm<=0 or sum(a*b for a,b in zip(vector,forward))/(norm*length)<math.cos(math.radians(40))-1e-8:
             raise ValueError("A required shop front lies outside the captured native view")

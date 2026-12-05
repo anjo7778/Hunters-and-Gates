@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "kind": "root_combined_source_decision_before_first_canonical21",
+  "candidate": {
+    "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "ordered_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ]
+  },
+  "case_inventory": "25543de8ce5a51f359c325554925d499d9f0e567",
+  "case_inventory_proof": "e0ddfd19b0c82036f1e540a227aaf240af774047",
+  "composition_inventory": "382f6ebcdedfa7a8c97a341e3290e42818a587af",
+  "composition_review": "de7f0ef99ede12552f6bf7bd80ca4c41ed03ec6a",
+  "complete_tree_root_proof": "66cbfb930f057baaf86006602d12dad16b5c15ac",
+  "complete_tree_peer": "1c3783bd9d126603094ae44f3ec66e8740060443",
+  "decision": "Proceed with the first complete canonical21 qualification of the genuinely new combined source. Do not amend source based on unsupported causal inference, reuse isolated passes as qualification, or weaken acceptance.",
+  "modern": {
+    "source": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+    "outcome": "failed",
+    "complete_analysis": "ad0ff5c19504c2dc54785c398734b6f90114a8c6",
+    "hold": "5102c70cfe1537d23f402e5519a1c3d158efd91c",
+    "source_decision": "No further production or fixture change is supported by the retained original evidence. Failure remains."
+  },
+  "journey": {
+    "source": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "outcome": "failed",
+    "recovery": "dfb7c5dde45275b8bb3e34c1ccff3685da30577c",
+    "report": "6b4fd4e9cbeeb78589b7c910c4a3b43d35e1c02f",
+    "watchdog": "84ff4731010678a53e4a253f0b867055f676ef00",
+    "derived_movement": "f7a447d197998ce196d5b68db60fd6f341394bf5",
+    "inspection": "ed3f015bdbd98ff8c9204c9beda83560f94a3362",
+    "source_order_audit": "27d2e805fdc3cc7a52f3a3fbf128388d31dc3db3",
+    "source_order_binding": "6385a8295b49217b4f1a5b9ff2c946d0c6ecc7a2",
+    "saved_log_timeline": "75e4c7370d10c749f25405b7ada1193209493aff",
+    "watchdog_reason": "total",
+    "total_elapsed_ms": 4500017,
+    "total_limit_ms": 4500000,
+    "step_refresh_age_ms": 5049,
+    "actual_private_charter_read_count": 78,
+    "first_retained_read": {
+      "native_millis": 1796456559621,
+      "riding_native_vehicle": "",
+      "native_fleet": [
+        {
+          "vehicle": "-2479461735817620047",
+          "models": [
+            "a320"
+          ],
+          "on_route": false,
+          "siding": "-7306206902515584093",
+          "path_sections": 50
+        },
+        {
+          "vehicle": "1843768212570896771",
+          "models": [
+            "a320"
+          ],
+          "on_route": true,
+          "siding": "-7306206902515584093",
+          "path_sections": 50
+        },
+        {
+          "vehicle": "4516317081074735297",
+          "models": [
+            "a320"
+          ],
+          "on_route": false,
+          "siding": "6393544837639928368",
+          "path_sections": 96
+        }
+      ],
+      "server_tick": 65143,
+      "wall_elapsed_millis": 0
+    },
+    "last_retained_read": {
+      "native_millis": 1796456947871,
+      "riding_native_vehicle": "",
+      "native_fleet": [
+        {
+          "vehicle": "-2479461735817620047",
+          "models": [
+            "a320"
+          ],
+          "on_route": false,
+          "siding": "-7306206902515584093",
+          "path_sections": 50
+        },
+        {
+          "vehicle": "4516317081074735297",
+          "models": [
+            "a320"
+          ],
+          "on_route": false,
+          "siding": "6393544837639928368",
+          "path_sections": 96
+        }
+      ],
+      "server_tick": 72908,
+      "wall_elapsed_millis": 388279
+    },
+    "native_deadline_millis": 1796458609871,
+    "last_read_native_deadline_remaining_millis": 1662000,
+    "source_decision": "No supported additional behavior or ordering correction. The native clock advanced; the short watchdog step age is time since native progress refreshed the step clock. The total clock stayed fixed. Aircraft offer predicates were not satisfied by the retained last native read, but no captured Offer result or continuous availability history establishes a particular production rejection or ordering defect. The vehicle subsection retains the completed road subject, not a charter aircraft. No new diagnostic, pacing, timeout, ticket, actor or pose change is justified."
+  },
+  "ferry": {
+    "source": "fbb9308de9db38fe532d00929ce31304e0123bad",
+    "outcome": "isolated success",
+    "recovery": "67776f43f4d02494bf42a08112351e897a44a7ff",
+    "analysis": "9c1a79cb901028928d7d2a1184d0e55b71a13d25",
+    "proof": "e823136c88951a0f232a5aadf973cca6f6913ba8",
+    "scope": "The complete successful original report corroborates both paid journeys, save/reopen and clock pause. It preserves the earlier failed F174 episode; passive observation is not a proven repair."
+  },
+  "supported_new_source_changes": {
+    "windows": "Isolated native Windows success supports the reviewed local collection change. Player pickup guard remains unexercised in that successful episode.",
+    "eye": "Isolated continuous Eye cast/save-rejoin success supports the reviewed steady-draw preparation.",
+    "composition": "46 source/resource changes plus 2 genuine source-review documents, 20 replacements and 28 additions; all 19 canonical workflows unchanged."
+  },
+  "protected_scope": "Original actors, bosses, drops, items, funds, custody, bounds, clocks, deadlines and cleanup remain unchanged. No forced boarding/pose, revival, immunity, culling, preload, fake success, widened bounds or arbitrary pacing.",
+  "next_gate": {
+    "head_branch": "integration/phase6-native-closeout-20261204",
+    "fresh_PR_test_merge": null,
+    "expected_runs": 8,
+    "required_jobs": 21,
+    "attempt": 1,
+    "isolated_results_replace_required_jobs": false,
+    "merge_or_release_authorized_by_this_record": false
+  },
+  "original_budgets": {
+    "root_logs_consumed": 49,
+    "pending_root_logs": 0,
+    "original_ZIPs_consumed": 20,
+    "retained_copy_ZIPs_consumed": 2,
+    "reopened": 0,
+    "new_original_requests": 0
+  },
+  "native_acceptance_granted": false,
+  "scope": "Root source launch decision, not a qualifying runtime result. Native/client reviewers separately corroborated no supported Journey correction; their detailed immutable packages may follow without mutating this frozen decision."
+}

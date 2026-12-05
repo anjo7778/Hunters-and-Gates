@@ -1,0 +1,1026 @@
+{
+  "schema": 1,
+  "kind": "ed600_saved_job_log_timeline_derivation_proof",
+  "passed": true,
+  "checks_count": 85,
+  "checks": [
+    {
+      "label": "whole saved log exact bytes SHA256 Git blob and BOM",
+      "ok": true
+    },
+    {
+      "label": "eleven exact contiguous saved chunks reassembled without delimiters",
+      "ok": true
+    },
+    {
+      "label": "whole raw line inventory",
+      "ok": true
+    },
+    {
+      "label": "complete Modern verification marker count includes one beta notice",
+      "ok": true,
+      "details": {
+        "marker_rows": 994,
+        "non_arm_beta_notice": 1,
+        "other_step_entry_rows": 993,
+        "not_completed_checks": true
+      }
+    },
+    {
+      "label": "six frozen whole JSON records",
+      "ok": true
+    },
+    {
+      "label": "all1135 boarding/timetable pairs plus5alighting records",
+      "ok": true
+    },
+    {
+      "label": "complete log native diagnostic badPair",
+      "ok": true
+    },
+    {
+      "label": "complete log native diagnostic badClock",
+      "ok": true
+    },
+    {
+      "label": "complete log native diagnostic badDeadline",
+      "ok": true
+    },
+    {
+      "label": "complete log native diagnostic regressions",
+      "ok": true
+    },
+    {
+      "label": "literal log range 451-452",
+      "ok": true,
+      "details": {
+        "bytes": 702,
+        "sha256": "643734cb777306a47ee4bc6c49a17fc9742d25111a563e9db7c6b502e8f3cf46"
+      }
+    },
+    {
+      "label": "literal log range 1187-1191",
+      "ok": true,
+      "details": {
+        "bytes": 315,
+        "sha256": "73908eea2ada145a987ef702e7d390316449b7d6079e52065aa2d2bc2cd5eaf9"
+      }
+    },
+    {
+      "label": "literal log range 1812-1814",
+      "ok": true,
+      "details": {
+        "bytes": 488,
+        "sha256": "343cf316490d86ccd9fc1b0296ad18bad6e637dfab1fd24bdab8eec8bf770f48"
+      }
+    },
+    {
+      "label": "literal log range 2028-2029",
+      "ok": true,
+      "details": {
+        "bytes": 294,
+        "sha256": "e02df2242f7cfccf1da70e1a4076e69b2f93e865c4086652293cb09150fc378a"
+      }
+    },
+    {
+      "label": "literal log range 2791-2791",
+      "ok": true,
+      "details": {
+        "bytes": 159,
+        "sha256": "4aef13221cf61204a04cabb77b1ac7de1fa9352921d241e89dc8a39f46a9c7bc"
+      }
+    },
+    {
+      "label": "literal log range 2793-2793",
+      "ok": true,
+      "details": {
+        "bytes": 161,
+        "sha256": "d324e082da49ebfa3a80f0845409b681b8c4c9ad0cbc706ab6705ff89f8338f0"
+      }
+    },
+    {
+      "label": "literal log range 2993-2993",
+      "ok": true,
+      "details": {
+        "bytes": 168,
+        "sha256": "e14bda6131f76fb22ad05e1155301e05364dec119e9a93b483d6a64ce434efe0"
+      }
+    },
+    {
+      "label": "literal log range 3131-3131",
+      "ok": true,
+      "details": {
+        "bytes": 180,
+        "sha256": "44692445f5f1764b05a6107fa932f3b40af486babe65f20dc3fdffe250b898d3"
+      }
+    },
+    {
+      "label": "literal log range 3133-3133",
+      "ok": true,
+      "details": {
+        "bytes": 176,
+        "sha256": "c474b0bda4e3c018a0cb8f49079ca116e50c6af5fce27d4c8e79df01f1d58764"
+      }
+    },
+    {
+      "label": "literal log range 3297-3297",
+      "ok": true,
+      "details": {
+        "bytes": 188,
+        "sha256": "8342b0a14b6035f0b69c4dcf6fe64abec1d359d8c7736a0f96ab0adef79736f9"
+      }
+    },
+    {
+      "label": "literal log range 3299-3299",
+      "ok": true,
+      "details": {
+        "bytes": 180,
+        "sha256": "e90d761ad8b3868277cb999d7586f552d6dd3bf6648ff6025c0640ef9c74e02d"
+      }
+    },
+    {
+      "label": "literal log range 3722-3722",
+      "ok": true,
+      "details": {
+        "bytes": 175,
+        "sha256": "f128190d4b75d2f5202a568292cfb530dc23ccb54422567c953fc91f426526da"
+      }
+    },
+    {
+      "label": "literal log range 3766-3766",
+      "ok": true,
+      "details": {
+        "bytes": 195,
+        "sha256": "4b13a8066ddc9d731fc0ce259d665a1fc7a9c64747685d756f99d4368b6a8639"
+      }
+    },
+    {
+      "label": "literal log range 3768-3768",
+      "ok": true,
+      "details": {
+        "bytes": 5657,
+        "sha256": "824e8b7a0ee5e88525c58a5ea39c1f3dd1c72045501968270b4f875458f70d82"
+      }
+    },
+    {
+      "label": "literal log range 3949-3950",
+      "ok": true,
+      "details": {
+        "bytes": 2632,
+        "sha256": "afed2e32440f2eed15e563ffa334e495c79519532bb9e3477be3b1c904475c23"
+      }
+    },
+    {
+      "label": "literal log range 4254-4254",
+      "ok": true,
+      "details": {
+        "bytes": 190,
+        "sha256": "c7d21bbae5176e4422215e3f09a9a091b8db272c3582ffb12b49aac0e89e4694"
+      }
+    },
+    {
+      "label": "literal log range 4472-4472",
+      "ok": true,
+      "details": {
+        "bytes": 735,
+        "sha256": "f8aba7a6b8d89133465e9970b498ddccbaf2c3bef21ab5912bffc3dcc3c4f0b7"
+      }
+    },
+    {
+      "label": "literal log range 4476-4476",
+      "ok": true,
+      "details": {
+        "bytes": 170,
+        "sha256": "287deb92ebb3b7139c45f2e7a43f6dc41059a77cddb9d3fa9b3dd244364d509c"
+      }
+    },
+    {
+      "label": "literal log range 4478-4478",
+      "ok": true,
+      "details": {
+        "bytes": 168,
+        "sha256": "5f3199a2780f1d784f44048f00cb06fa20b6a201d868c8dde3819134e2e403be"
+      }
+    },
+    {
+      "label": "literal log range 4522-4522",
+      "ok": true,
+      "details": {
+        "bytes": 188,
+        "sha256": "aca2621187d73e1778180c8d07812e50a9cad752ceb84ab8fa8f992af1500605"
+      }
+    },
+    {
+      "label": "literal log range 4524-4524",
+      "ok": true,
+      "details": {
+        "bytes": 5697,
+        "sha256": "de0867b2dbeb7acea09e284cd8bfb63f05770ffca4c01b3a7630cba6896bd1ce"
+      }
+    },
+    {
+      "label": "literal log range 5402-5403",
+      "ok": true,
+      "details": {
+        "bytes": 3593,
+        "sha256": "15bb893480663df29fa9000b2cc4c1b52c3f25a98b3aa220410c39259d6a05dc"
+      }
+    },
+    {
+      "label": "literal log range 5620-5620",
+      "ok": true,
+      "details": {
+        "bytes": 183,
+        "sha256": "48e14bbab0587a38ea5aad1664146bceb142a44f5a0aa4346c052295377e2b28"
+      }
+    },
+    {
+      "label": "literal log range 5838-5838",
+      "ok": true,
+      "details": {
+        "bytes": 731,
+        "sha256": "5dadfe8cb3adc7c414ed90ad5954ecd9fde470e944e8d96e5a7eb603a851b1f4"
+      }
+    },
+    {
+      "label": "literal log range 5842-5842",
+      "ok": true,
+      "details": {
+        "bytes": 163,
+        "sha256": "7a4a08f3c154d4149f706cea6608de3cdeb544d95770dfb4302f8cf99ef5c40c"
+      }
+    },
+    {
+      "label": "literal log range 5844-5844",
+      "ok": true,
+      "details": {
+        "bytes": 170,
+        "sha256": "58851db1c1b42d8893780ce1ece30688ea98847e9b485d410119a0d544c4d1dc"
+      }
+    },
+    {
+      "label": "literal log range 5893-5893",
+      "ok": true,
+      "details": {
+        "bytes": 190,
+        "sha256": "bc198eaa9fdb75aea2c0bd2785299e55e0937b5b73d5198276b07427f77b271f"
+      }
+    },
+    {
+      "label": "literal log range 5895-5895",
+      "ok": true,
+      "details": {
+        "bytes": 5765,
+        "sha256": "913243f1a8f3ebeeb94304816697282772f86f308da8acde6ea64639d4ecb224"
+      }
+    },
+    {
+      "label": "literal log range 7860-7861",
+      "ok": true,
+      "details": {
+        "bytes": 2696,
+        "sha256": "e6d05a446ae05875425f49deb03e011dbd0e0ae2d043e67f5c329289b4d88b91"
+      }
+    },
+    {
+      "label": "literal log range 8154-8154",
+      "ok": true,
+      "details": {
+        "bytes": 185,
+        "sha256": "9d393c661e4df6ad3945f2b6d18749a128f8c817010b5270e6a74c932c02efae"
+      }
+    },
+    {
+      "label": "literal log range 8370-8370",
+      "ok": true,
+      "details": {
+        "bytes": 730,
+        "sha256": "a57d95da7ab9ae63ce666982f7e295774e773b72f8414a3a536ab74b0717e02d"
+      }
+    },
+    {
+      "label": "literal log range 8375-8375",
+      "ok": true,
+      "details": {
+        "bytes": 190,
+        "sha256": "171ae0e463dd913a00d07d1e170046d3a1a9792914edd1576a48f39f356f4c10"
+      }
+    },
+    {
+      "label": "literal log range 8377-8377",
+      "ok": true,
+      "details": {
+        "bytes": 5740,
+        "sha256": "6c6a242c1d81c3cfc2c816766950bf07fd5a6eaf77b708641ffa1f478de19400"
+      }
+    },
+    {
+      "label": "literal log range 8456-8457",
+      "ok": true,
+      "details": {
+        "bytes": 2654,
+        "sha256": "3195ab0c7ea1cf68048bf2095d6a63fea28f9fe2f86c9c980759c455683d0131"
+      }
+    },
+    {
+      "label": "literal log range 8758-8758",
+      "ok": true,
+      "details": {
+        "bytes": 185,
+        "sha256": "c8989adf4455e729746a14caa46bbbc2a70c972ad54b14d4ad9dd11be617cbe6"
+      }
+    },
+    {
+      "label": "literal log range 8970-8970",
+      "ok": true,
+      "details": {
+        "bytes": 730,
+        "sha256": "9ed2b003a8585033d9ca405cf917ea349b42c5a1c50d06b8146e6a8230c00fc9"
+      }
+    },
+    {
+      "label": "literal log range 8974-8974",
+      "ok": true,
+      "details": {
+        "bytes": 165,
+        "sha256": "cf02e29230c96a9da618c5dec02583f89c25d863c624b88997fec0344a9df1b4"
+      }
+    },
+    {
+      "label": "literal log range 8976-8976",
+      "ok": true,
+      "details": {
+        "bytes": 172,
+        "sha256": "1e9156b4cbe4dda0e69bf7058fdc7351c710300ed4853efe82402e2b7708cee4"
+      }
+    },
+    {
+      "label": "literal log range 9155-9156",
+      "ok": true,
+      "details": {
+        "bytes": 5799,
+        "sha256": "9144ae2fe5d5f994d92ade44e62e9ce9970b3be36d384b9f76ca923578531127"
+      }
+    },
+    {
+      "label": "literal log range 9248-9249",
+      "ok": true,
+      "details": {
+        "bytes": 2958,
+        "sha256": "8fb6ffec7d4241144e42ae54f3a2774eabb9be1c33727fd82c6f0bb02afcda22"
+      }
+    },
+    {
+      "label": "literal log range 9251-9251",
+      "ok": true,
+      "details": {
+        "bytes": 187,
+        "sha256": "073a138f822b39f70f69b04cd5dadfff3666839d2d6932285b17521e2c2fc115"
+      }
+    },
+    {
+      "label": "literal log range 9428-9428",
+      "ok": true,
+      "details": {
+        "bytes": 178,
+        "sha256": "772c9594bccca54c7747517302fe556baef841b501fcc5ee0a2df564cfcd5bfb"
+      }
+    },
+    {
+      "label": "literal log range 9433-9433",
+      "ok": true,
+      "details": {
+        "bytes": 208,
+        "sha256": "edd0c343ef23c402625f4f6e350f6107e00cef09f1a6ad244c397b59123863a1"
+      }
+    },
+    {
+      "label": "literal log range 9512-9512",
+      "ok": true,
+      "details": {
+        "bytes": 179,
+        "sha256": "9461b7d4fa665046b56d0a02bef8bc5a28502cc6cfafb0aff432d121b0cf60a2"
+      }
+    },
+    {
+      "label": "literal log range 9514-9514",
+      "ok": true,
+      "details": {
+        "bytes": 209,
+        "sha256": "cd3e62c8c6364b50e3845f0e89a7c6f6f338a66d22c36d3815d2ade972308694"
+      }
+    },
+    {
+      "label": "literal log range 9528-9528",
+      "ok": true,
+      "details": {
+        "bytes": 189,
+        "sha256": "c234db92da3ea0cf8ee4967d66709313c9c1d5bf60707bde79da85dc89daa156"
+      }
+    },
+    {
+      "label": "literal log range 9534-9534",
+      "ok": true,
+      "details": {
+        "bytes": 172,
+        "sha256": "0d9e76cc2fcc1631cd284be3c60eacec814fe82e2762a3e30088f6d70db8f49c"
+      }
+    },
+    {
+      "label": "literal log range 9536-9536",
+      "ok": true,
+      "details": {
+        "bytes": 726,
+        "sha256": "44209150a760cbddd77413dcf486bad058abb0bca1c128704fdb3e7fedaa6f98"
+      }
+    },
+    {
+      "label": "literal log range 9540-9540",
+      "ok": true,
+      "details": {
+        "bytes": 167,
+        "sha256": "7d1175382c285b032ed9010c49e254aacee2415ba15609845d9df10b9ecaece4"
+      }
+    },
+    {
+      "label": "literal log range 9542-9542",
+      "ok": true,
+      "details": {
+        "bytes": 171,
+        "sha256": "2a28701625d46f4162e32ffd2eb5696255fc9276c35a3cca389cd6a22aff6e68"
+      }
+    },
+    {
+      "label": "literal log range 9691-9691",
+      "ok": true,
+      "details": {
+        "bytes": 166,
+        "sha256": "56ad6705cd611c6b2e2852c33c8d711858b0234a09033dbee5b4c8698700f807"
+      }
+    },
+    {
+      "label": "literal log range 9705-9743",
+      "ok": true,
+      "details": {
+        "bytes": 9548,
+        "sha256": "78b5ef8b77f9bc3a4ad4c7df54fccb95498a6cf2fbedf0946147c7bd8b5b2403"
+      }
+    },
+    {
+      "label": "literal source range worldsmoke:69-84",
+      "ok": true,
+      "details": {
+        "bytes": 1378,
+        "sha256": "c7d2babb517e87ee31df08a0502724d4d6b47cdcb162dc8b09e3b7d9442e69c5"
+      }
+    },
+    {
+      "label": "literal source range worldsmoke:122-133",
+      "ok": true,
+      "details": {
+        "bytes": 793,
+        "sha256": "cc78b735939562d55c0ee56c9ce89510679f4880d7c0c5dacd4dc7792e47027b"
+      }
+    },
+    {
+      "label": "literal source range worldsmoke:154-164",
+      "ok": true,
+      "details": {
+        "bytes": 1041,
+        "sha256": "e1572701fbb413b6ea2c2617e5b271ab067766be9ea88f7329fb5eb4f88cec39"
+      }
+    },
+    {
+      "label": "literal source range worldsmoke:530-565",
+      "ok": true,
+      "details": {
+        "bytes": 3143,
+        "sha256": "196a279d51c14e8769aa5568ffb44bd4f13bd920c8e1ccea92917e16485af667"
+      }
+    },
+    {
+      "label": "literal source range worldsmoke:572-606",
+      "ok": true,
+      "details": {
+        "bytes": 4487,
+        "sha256": "c7c2e088fb0a964f18df15b86627770308136902a16917af581fd3dd7f5eded9"
+      }
+    },
+    {
+      "label": "literal source range transit:251-282",
+      "ok": true,
+      "details": {
+        "bytes": 3132,
+        "sha256": "77fa728c843d2cf6270318d1ae8e0f0e0f4f33588b8797f1f195a32b1684d89e"
+      }
+    },
+    {
+      "label": "literal source range transit:1202-1284",
+      "ok": true,
+      "details": {
+        "bytes": 6965,
+        "sha256": "93c438bae699b3064386bb55a49eef161306bb39eb7fe2b647a63921428ed134"
+      }
+    },
+    {
+      "label": "literal source range watchdog:86-105",
+      "ok": true,
+      "details": {
+        "bytes": 861,
+        "sha256": "ddd177fad3b6ca0db5fbdfe8c2b091028c573dedc2f65656f04f3d2cfedf5881"
+      }
+    },
+    {
+      "label": "literal source range watchdog:107-154",
+      "ok": true,
+      "details": {
+        "bytes": 3074,
+        "sha256": "fb9c9a01e61b9b406023ce5c1a8eb6f1b9b2145031d30cb0d5cb43c347621e71"
+      }
+    },
+    {
+      "label": "literal source range watchdog:238-310",
+      "ok": true,
+      "details": {
+        "bytes": 5125,
+        "sha256": "787fe57ec256865f100b61dc681cb4fe890eef7a8e90a237d1c3a23593aab960"
+      }
+    },
+    {
+      "label": "literal source range bound:6-23",
+      "ok": true,
+      "details": {
+        "bytes": 1174,
+        "sha256": "631a30059a9318a74de5b24aaee33c29d99d7c2983c182a9ff8ae43a69bfc08b"
+      }
+    },
+    {
+      "label": "literal source range bound:26-63",
+      "ok": true,
+      "details": {
+        "bytes": 2804,
+        "sha256": "e038ccfaaae0656cf67f53c7f4e8dfbb9c8e3814d123780d562115b0eaaa100e"
+      }
+    },
+    {
+      "label": "literal source range air_timetable:13-24",
+      "ok": true,
+      "details": {
+        "bytes": 598,
+        "sha256": "8dbe0aac6c04010f63ae11eb4cc9590a9ed69447f85111c23c8bfc4ad8cfde23"
+      }
+    },
+    {
+      "label": "literal source range air_timetable:56-64",
+      "ok": true,
+      "details": {
+        "bytes": 922,
+        "sha256": "4a3115c2a505afa746ae3f1f2c4130a00bae21ab2bfca9c27f8c96250e32af4c"
+      }
+    },
+    {
+      "label": "literal source range air_timetable:106-123",
+      "ok": true,
+      "details": {
+        "bytes": 2479,
+        "sha256": "5f414382a911adbcf7eb1bd7b83a20e4b6609bf50ee15897efc221b1f71713de"
+      }
+    },
+    {
+      "label": "charter frozen entry exact",
+      "ok": true
+    },
+    {
+      "label": "charter frozen schedule algebra exact original formula",
+      "ok": true
+    },
+    {
+      "label": "no later charter native diagnostic logged",
+      "ok": true
+    },
+    {
+      "label": "final milestone exactly unresolved charter availability",
+      "ok": true
+    },
+    {
+      "label": "one TOTAL marker and no overall pass marker",
+      "ok": true
+    },
+    {
+      "label": "watchdog and process failure records exact",
+      "ok": true
+    },
+    {
+      "label": "all52 log selections independently byte-compared to complete original at declared offsets",
+      "ok": true
+    },
+    {
+      "label": "all15 source selections independently byte-compared to complete source bodies at declared offsets",
+      "ok": true
+    }
+  ],
+  "original": {
+    "size_bytes": 4844572,
+    "sha256": "3d98170b4be70c0dd7e3783e85f1cf64c35700859263d0dd11b82ea765196144",
+    "git_blob": "b2220f06cdd30bb0c5f2de8ead424d7d6d5af2f7"
+  },
+  "literal": {
+    "size_bytes": 140888,
+    "sha256": "c1a311f1ed86e8b882fa8a33da8d8f914851b10ccd74824def0f1065126c830f",
+    "git_blob": "ba54d06679982361ff7bbb771f7682e587e9ba75"
+  },
+  "counts": {
+    "raw_timestamped_lines": 9808,
+    "modern_verification_rows": 994,
+    "beta_notice_rows": 1,
+    "other_step_entry_rows": 993,
+    "completed_check_count_not_inferred": true,
+    "frozen_timetable_rows": 6,
+    "boarding_rows": 1135,
+    "timetable_rows": 1135,
+    "alighting_rows": 5,
+    "charter_post_entry_timetable_diagnostic_rows": 0
+  },
+  "intervals": [
+    {
+      "name": "bus segment through next selection",
+      "start_line": 2993,
+      "end_line": 3133,
+      "start_utc": "2026-12-05T06:51:46.7265227Z",
+      "end_utc": "2026-12-05T06:53:57.0265180Z",
+      "elapsed_nanoseconds": "130299995300",
+      "elapsed_seconds": 130.2999953,
+      "scope": "Logged select-to-next-select interval; includes all intervening setup, ride and assertions."
+    },
+    {
+      "name": "border taxi segment through next selection",
+      "start_line": 3133,
+      "end_line": 3299,
+      "start_utc": "2026-12-05T06:53:57.0265180Z",
+      "end_utc": "2026-12-05T06:58:45.9265033Z",
+      "elapsed_nanoseconds": "288899985300",
+      "elapsed_seconds": 288.8999853,
+      "scope": "Logged select-to-next-select interval; this episode advances past actual taxi alighting."
+    },
+    {
+      "name": "international train segment through next selection",
+      "start_line": 3722,
+      "end_line": 4478,
+      "start_utc": "2026-12-05T06:59:58.0264605Z",
+      "end_utc": "2026-12-05T07:04:01.3276871Z",
+      "elapsed_nanoseconds": "243301226600",
+      "elapsed_seconds": 243.3012266,
+      "scope": "Logged select-to-next-select interval."
+    },
+    {
+      "name": "return train segment through next selection",
+      "start_line": 4478,
+      "end_line": 5844,
+      "start_utc": "2026-12-05T07:04:01.3276871Z",
+      "end_utc": "2026-12-05T07:14:03.3265181Z",
+      "elapsed_nanoseconds": "601998831000",
+      "elapsed_seconds": 601.998831,
+      "scope": "Logged select-to-next-select interval."
+    },
+    {
+      "name": "metro transfer segment through next selection",
+      "start_line": 5844,
+      "end_line": 8976,
+      "start_utc": "2026-12-05T07:14:03.3265181Z",
+      "end_utc": "2026-12-05T07:40:37.7264091Z",
+      "elapsed_nanoseconds": "1594399891000",
+      "elapsed_seconds": 1594.399891,
+      "scope": "Logged select-to-next-select interval, including both legs."
+    },
+    {
+      "name": "passenger flight segment through charter selection",
+      "start_line": 8976,
+      "end_line": 9542,
+      "start_utc": "2026-12-05T07:40:37.7264091Z",
+      "end_utc": "2026-12-05T07:54:34.5277438Z",
+      "elapsed_nanoseconds": "836801334700",
+      "elapsed_seconds": 836.8013347,
+      "scope": "Logged select-to-next-select interval; following selection establishes prior itinerary check advanced."
+    },
+    {
+      "name": "international train ordinary boarding wait",
+      "start_line": 3766,
+      "end_line": 4254,
+      "start_utc": "2026-12-05T07:00:02.5271422Z",
+      "end_utc": "2026-12-05T07:02:48.7266339Z",
+      "elapsed_nanoseconds": "166199491700",
+      "elapsed_seconds": 166.1994917,
+      "scope": "Walk-step entry to following authenticated-board verification entry."
+    },
+    {
+      "name": "return train ordinary boarding wait",
+      "start_line": 4522,
+      "end_line": 5620,
+      "start_utc": "2026-12-05T07:04:04.7277037Z",
+      "end_utc": "2026-12-05T07:12:49.8316375Z",
+      "elapsed_nanoseconds": "525103933800",
+      "elapsed_seconds": 525.1039338,
+      "scope": "Walk-step entry to following authenticated-board verification entry."
+    },
+    {
+      "name": "metro first-leg ordinary boarding wait",
+      "start_line": 5893,
+      "end_line": 8154,
+      "start_utc": "2026-12-05T07:14:07.1287096Z",
+      "end_utc": "2026-12-05T07:38:16.0279612Z",
+      "elapsed_nanoseconds": "1448899251600",
+      "elapsed_seconds": 1448.8992516,
+      "scope": "Walk-step entry to following authenticated-board verification entry."
+    },
+    {
+      "name": "metro second-leg ordinary boarding wait",
+      "start_line": 8375,
+      "end_line": 8758,
+      "start_utc": "2026-12-05T07:38:55.0267164Z",
+      "end_utc": "2026-12-05T07:40:10.4264732Z",
+      "elapsed_nanoseconds": "75399756800",
+      "elapsed_seconds": 75.3997568,
+      "scope": "Walk-step entry to following authenticated-board verification entry."
+    },
+    {
+      "name": "passenger flight ordinary boarding wait",
+      "start_line": 9155,
+      "end_line": 9251,
+      "start_utc": "2026-12-05T07:40:59.7278870Z",
+      "end_utc": "2026-12-05T07:42:35.3278612Z",
+      "elapsed_nanoseconds": "95599974200",
+      "elapsed_seconds": 95.5999742,
+      "scope": "Walk-step entry to following authenticated-board verification entry."
+    },
+    {
+      "name": "charter preparation",
+      "start_line": 9542,
+      "end_line": 9706,
+      "start_utc": "2026-12-05T07:54:34.5277438Z",
+      "end_utc": "2026-12-05T07:54:46.0265457Z",
+      "elapsed_nanoseconds": "11498801900",
+      "elapsed_seconds": 11.4988019,
+      "scope": "Select-stop entry to availability-wait entry."
+    },
+    {
+      "name": "flight itinerary assertion entry to charter wait",
+      "start_line": 9540,
+      "end_line": 9706,
+      "start_utc": "2026-12-05T07:54:34.3278367Z",
+      "end_utc": "2026-12-05T07:54:46.0265457Z",
+      "elapsed_nanoseconds": "11698709000",
+      "elapsed_seconds": 11.698709,
+      "scope": "Previous assertion completion occurs before later step; these are exact entry timestamps."
+    },
+    {
+      "name": "charter wait to first native timetable log",
+      "start_line": 9706,
+      "end_line": 9707,
+      "start_utc": "2026-12-05T07:54:46.0265457Z",
+      "end_utc": "2026-12-05T07:54:46.2283209Z",
+      "elapsed_nanoseconds": "201775200",
+      "elapsed_seconds": 0.2017752,
+      "scope": "Actual first native read completion is logged; does not prove Offer completion."
+    },
+    {
+      "name": "charter wait to total deadline",
+      "start_line": 9706,
+      "end_line": 9715,
+      "start_utc": "2026-12-05T07:54:46.0265457Z",
+      "end_utc": "2026-12-05T08:01:30.4264386Z",
+      "elapsed_nanoseconds": "404399892900",
+      "elapsed_seconds": 404.3998929,
+      "scope": "Exact outer watchdog marker; no final native clock value is logged."
+    },
+    {
+      "name": "flight first native timetable to charter first native timetable",
+      "start_line": 9156,
+      "end_line": 9707,
+      "start_utc": "2026-12-05T07:40:59.7295869Z",
+      "end_utc": "2026-12-05T07:54:46.2283209Z",
+      "elapsed_nanoseconds": "826498734000",
+      "elapsed_seconds": 826.498734,
+      "scope": "Wall-clock log interval only; observed entry ticks/native values advance4907ticks/245350ms."
+    }
+  ],
+  "complete_frozen_timetable_summary": [
+    {
+      "freeze_line": 3768,
+      "policy": "finite_native_train_rotation_v1",
+      "entry_server_tick": 11093,
+      "entry_native": 1796453857121,
+      "deadline": 1796456064221,
+      "budget": 2207100,
+      "rotation": 1603464,
+      "residual": 603634,
+      "timetable_rows": 81,
+      "boarding_rows": 81,
+      "selected_rows": 0,
+      "last_timetable": {
+        "line": 3950,
+        "timestamp": "2026-12-05T07:02:45.0271958Z",
+        "journey": "international_train",
+        "server_tick": 14335,
+        "native_millis": 1796454019221,
+        "remaining_millis": 2045000
+      }
+    },
+    {
+      "freeze_line": 4524,
+      "policy": "finite_native_train_rotation_v1",
+      "entry_server_tick": 15937,
+      "entry_native": 1796454099321,
+      "deadline": 1796455902621,
+      "budget": 1803300,
+      "rotation": 1603464,
+      "residual": 199830,
+      "timetable_rows": 259,
+      "boarding_rows": 259,
+      "selected_rows": 1,
+      "last_timetable": {
+        "line": 5403,
+        "timestamp": "2026-12-05T07:12:47.7284155Z",
+        "journey": "return_train",
+        "server_tick": 26355,
+        "native_millis": 1796454620221,
+        "remaining_millis": 1282400
+      }
+    },
+    {
+      "freeze_line": 5895,
+      "policy": "finite_native_train_rotation_v1",
+      "entry_server_tick": 27985,
+      "entry_native": 1796454701721,
+      "deadline": 1796456908821,
+      "budget": 2207100,
+      "rotation": 1603464,
+      "residual": 603634,
+      "timetable_rows": 713,
+      "boarding_rows": 713,
+      "selected_rows": 1,
+      "last_timetable": {
+        "line": 7861,
+        "timestamp": "2026-12-05T07:38:11.9272205Z",
+        "journey": "metro_transfer",
+        "server_tick": 56840,
+        "native_millis": 1796456144471,
+        "remaining_millis": 764350
+      }
+    },
+    {
+      "freeze_line": 8377,
+      "policy": "finite_native_train_rotation_v1",
+      "entry_server_tick": 57743,
+      "entry_native": 1796456189621,
+      "deadline": 1796458396721,
+      "budget": 2207100,
+      "rotation": 1603464,
+      "residual": 603634,
+      "timetable_rows": 36,
+      "boarding_rows": 36,
+      "selected_rows": 0,
+      "last_timetable": {
+        "line": 8457,
+        "timestamp": "2026-12-05T07:40:06.4309397Z",
+        "journey": "metro_transfer",
+        "server_tick": 59128,
+        "native_millis": 1796456258871,
+        "remaining_millis": 2137850
+      }
+    },
+    {
+      "freeze_line": 9156,
+      "policy": "finite_native_air_rotation_v1",
+      "entry_server_tick": 60236,
+      "entry_native": 1796456314271,
+      "deadline": 1796458641621,
+      "budget": 2327350,
+      "rotation": 1742527,
+      "residual": 584814,
+      "timetable_rows": 46,
+      "boarding_rows": 46,
+      "selected_rows": 0,
+      "last_timetable": {
+        "line": 9249,
+        "timestamp": "2026-12-05T07:42:30.7272097Z",
+        "journey": "passenger_flight",
+        "server_tick": 62046,
+        "native_millis": 1796456404771,
+        "remaining_millis": 2236850
+      }
+    },
+    {
+      "freeze_line": 9707,
+      "policy": "finite_native_air_rotation_v1",
+      "entry_server_tick": 65143,
+      "entry_native": 1796456559621,
+      "deadline": 1796458609871,
+      "budget": 2050250,
+      "rotation": 1742527,
+      "residual": 307712,
+      "timetable_rows": 0,
+      "boarding_rows": 0,
+      "selected_rows": 0,
+      "last_timetable": null
+    }
+  ],
+  "first_air_to_charter_entry": {
+    "wall_seconds": 826.498734,
+    "server_tick_difference": 4907,
+    "native_millis_difference": 245350,
+    "scope": "These are two actual frozen entry observations separated by completed flight activity. Their difference does not identify a delay cause or substitute for final charter progress."
+  },
+  "all_marker_vector_identity": {
+    "size_bytes": 115656,
+    "sha256": "c84c3757424d9a87c14224c8f8b76cd5990e1082b61a79f5a7794413185ac16f",
+    "git_blob": "259efa8729592d30e75f3ea8b192bfb082605ee1"
+  },
+  "native_diagnostic_metadata_vector_identity": {
+    "size_bytes": 346761,
+    "sha256": "1e4a55644884f0d558a33a11f15fe17ecf74dc30571109eef92d08db5147958d",
+    "git_blob": "a23585fdf665b0c02c5a52932c419009660786ad"
+  },
+  "source_identities": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 57019,
+      "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+      "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+      "actual_source_directory_row": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "type": "file",
+        "sha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+        "size": 57019
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 124586,
+      "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b",
+      "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+      "actual_source_directory_row": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "type": "file",
+        "sha": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+        "size": 124586
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "size_bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581",
+      "actual_source_directory_row": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+        "type": "file",
+        "sha": "9f45488951617244f11d0ed01b9bdb815af89581",
+        "size": 18713
+      }
+    },
+    {
+      "path": "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java",
+      "size_bytes": 4103,
+      "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+      "git_blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31",
+      "actual_source_directory_row": {
+        "path": "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java",
+        "type": "file",
+        "sha": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31",
+        "size": 4103
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeAirTimetableObservation.java",
+      "size_bytes": 12882,
+      "sha256": "db6825e4c3e6fb9a3e39cc4bec56162f2e74d45ab915e1b41eb658d407e16591",
+      "git_blob": "0ecd16a661aa1f3554c35043f1de980e54eb01d4",
+      "actual_source_directory_row": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeAirTimetableObservation.java",
+        "type": "file",
+        "sha": "0ecd16a661aa1f3554c35043f1de980e54eb01d4",
+        "size": 12882
+      }
+    }
+  ],
+  "reproduction": {
+    "log_reassembly": "Concatenate the11 exact UTF-8 chunk bodies in the saved map order with no delimiter/newline; validate the complete identity including BOM before line extraction.",
+    "line_extraction": "Split only on LF; retain any original CR in text. Compute each UTF-8 line-start byte offset cumulatively, including original LF. For a range a..b, join exact lines plus its existing finalLF, and rehash.",
+    "marker_count": "Match each complete line ending `Modern verification: (.*)`. The exact beta-warning notice is separately excluded from step-entry interpretation.",
+    "native_count_and_binding": "Parse only complete JSON suffixes after the three exact Native passenger boarding/timetable/alighting diagnostic markers. Pair every boarding row with the following timetable row, bind equal journey/last tick/native millis; bind each timetable to the most recent full frozen row and original50ms tick relation. All1135 passed, with zero regressions/deadline mismatches.",
+    "time_arithmetic": "Use the Actions UTC timestamps as written, parse fractional seconds into nanoseconds without rounding, and subtract interval endpoints. These are log emission intervals, not reconstructed server wall time or every native operation.",
+    "source_proof": "Rehash each complete saved source body and compare its actual ED600 narrow directory path/SHA/type/size. Literal source ranges are exact slices; no native/JVM execution."
+  },
+  "limitations": [
+    "The complete original report/watchdog/movement payloads were not available to this log-only interpretation; JR2 remains the designated recovery route.",
+    "Frozen fields named final_fleet/final_schedules occur in the first logged read and are not terminal values.",
+    "No Offer result, unavailable reason, later charter native clock, frame, or decisive vehicle_ticking field is inferred.",
+    "The recorded TOTAL reason is evaluated before native-schedule and stall predicates; it does not logically prove those later predicates were false.",
+    "No cause is transferred from prior286 or any Ferry episode; no repair, new timer, pacing or acceptance is proposed."
+  ],
+  "actions": {
+    "original_endpoint_requests": 0,
+    "artifact_requests": 0,
+    "refs": 0,
+    "native_execution": 0
+  }
+}

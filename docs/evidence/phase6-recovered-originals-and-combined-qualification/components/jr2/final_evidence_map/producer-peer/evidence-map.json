@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "ed600_jr2_original_reader_producer_peer_evidence",
+  "scope": "Pending producer/workflow/spec and exact source/archive custody only; decoder complementary CI review.",
+  "files": [
+    {
+      "key": "checker",
+      "path": "jr2-producer-peer-checker.js",
+      "size_bytes": 10637,
+      "sha256": "3ce100c81e3731c3e320171a07627576c724f5da85cce36dceba3167a550e3e8",
+      "git_blob": "de158c09b662852861d0bedbc3c4b40c9890d85a"
+    },
+    {
+      "key": "proof",
+      "path": "jr2-producer-peer-proof.json",
+      "size_bytes": 67352,
+      "sha256": "b3e2e955615fb60c2d13b8204b420c322f709c21c10b06befd73ad5cbb5cc14a",
+      "git_blob": "46cb3b5c905d491d48c70932c7fa474e6f5cc3b2"
+    },
+    {
+      "key": "binding",
+      "path": "jr2-producer-peer-binding.json",
+      "size_bytes": 49337,
+      "sha256": "0e4ca56736ecb96ebc74339ac4df20826349a62e229865867973f9b98cebb682",
+      "git_blob": "41d08b0f4148525a8a270c0bfaf2536baecb6f89"
+    },
+    {
+      "key": "review",
+      "path": "jr2-producer-peer.md",
+      "size_bytes": 6445,
+      "sha256": "74e1c29fb8f817cd7abe255751370a2e2d3200f74591bc8668eb9e96968b85c5",
+      "git_blob": "1de68ac49392ac43f2bc403a115e6122a3855a74"
+    }
+  ]
+}

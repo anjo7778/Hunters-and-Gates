@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "modern_529b_primary_diagnosis_five_file_evidence_map",
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "ready": false,
+  "files": [
+    {
+      "path": "phase6/modern-529b-primary-diagnosis/analysis.md",
+      "size_bytes": 16445,
+      "sha256": "7dccb6167e825434b2bef17d4ebb62ab062e18d4a5a2bdf28b588af578a60af9",
+      "git_blob": "ad0ff5c19504c2dc54785c398734b6f90114a8c6"
+    },
+    {
+      "path": "phase6/modern-529b-primary-diagnosis/input-and-source-binding.json",
+      "size_bytes": 96467,
+      "sha256": "f0b501ac61ee4ff07e37007dcb9142ebb641d6526fc1554a9723c7a9d3765a62",
+      "git_blob": "713e1a01df941c3fc961220dabdd8b560974aab5"
+    },
+    {
+      "path": "phase6/modern-529b-primary-diagnosis/remaining-discriminator.json",
+      "size_bytes": 4959,
+      "sha256": "8d35136330f3f28c5a3f4900c93863528c0a5c7fe31faaac9466bffcc575a1a2",
+      "git_blob": "5102c70cfe1537d23f402e5519a1c3d158efd91c"
+    },
+    {
+      "path": "phase6/modern-529b-primary-diagnosis/verify-diagnosis.js",
+      "size_bytes": 16938,
+      "sha256": "bd227f797340156954b0e75b54844f37033cc2a6b87637e4c294e76e60e2f79b",
+      "git_blob": "870c725e056ae6394cba6dd992a323a91f86b4b2"
+    },
+    {
+      "path": "phase6/modern-529b-primary-diagnosis/verification-proof.json",
+      "size_bytes": 19853,
+      "sha256": "beaf1a05da931d8e6b556ccdb3c38190edf2accce88ca2c9c4d737953bab0c3f",
+      "git_blob": "d11c8c6534985494f44749de6e389316614fafb4"
+    }
+  ],
+  "all_five_uploaded_and_exact_readback": true,
+  "static_checks": 2577,
+  "original_requests_performed": 0,
+  "runtime_executions_performed": 0,
+  "source_or_ref_mutations_performed": 0,
+  "decision": "Both failures preserved; no supported scheduling/behavior correction found; root holds further Modern diagnostics pending combined-source decision.",
+  "independent_ci_analysis": "405150a7e8aa7d084e5ce6dc5c7de0d3b844a845"
+}

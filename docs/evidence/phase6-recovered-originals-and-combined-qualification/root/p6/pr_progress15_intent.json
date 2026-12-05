@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "phase6_progress15_PR_body_intent",
+  "observed_at": "2026-12-05 08:57:57 UTC",
+  "pull_request": 206,
+  "expected_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "title": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "old_body": "204ed3798c38ddf92150261e0419c77ad9638d52",
+  "new_body": "fc7d32159a5c890410d23c01249b97438b9083eb",
+  "protected_suffix_characters": 13217,
+  "protected_tail_characters": 6179,
+  "protected_suffix_exact": true,
+  "protected_tail_exact": true,
+  "scope": "Progress-body update for actual combined-source launch and complete FBB/JR2 recoveries; no acceptance, title, source or ref change."
+}

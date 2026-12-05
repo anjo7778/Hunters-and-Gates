@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "kind": "fresh_combined_candidate_case_inventory_review",
+  "status": "clear_static_source_inventory",
+  "ready": false,
+  "native_acceptance_granted": false,
+  "scope": "Current-source case-registration and fixed-reader inventory review for the exact immutable combined candidate. This is sufficient as a static inventory input for that unchanged source, not a registration or outcome of a new PR run, an original-request allocation, a reader launch, or release acceptance.",
+  "candidate": {
+    "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "ordered_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ],
+    "publication_binding": null,
+    "actual_PR_test_merge": null
+  },
+  "baseline": {
+    "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "historical_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "historical_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "scope": "Prior reviewed source baseline only; these are not newly qualified event identities."
+  },
+  "current_source_inventory": {
+    "size_bytes": 34920,
+    "sha256": "5aa4980384f866f711351870f15ad2e73812732fc82d538fe232be1ceeb71f01",
+    "git_blob": "382f6ebcdedfa7a8c97a341e3290e42818a587af"
+  },
+  "independent_complete_composition_peer": {
+    "size_bytes": 8505,
+    "sha256": "7d54c80668be63adc473284bbe820d0ae39dc8233578f0a8919a6038d1777fb0",
+    "git_blob": "1c3783bd9d126603094ae44f3ec66e8740060443"
+  },
+  "independent_static_proof": {
+    "size_bytes": 155652,
+    "sha256": "6691797d2117267c7bf4fb4d506fffcf60fccb590e31a149427a002e9dc6c286",
+    "git_blob": "e0ddfd19b0c82036f1e540a227aaf240af774047"
+  },
+  "reproducible_checker": {
+    "size_bytes": 21998,
+    "sha256": "109c4b6b2c95eeea1f144d11366640d4c75c5c6a6ae6e829e2c46bd997244575",
+    "git_blob": "654727b5f582a2f54f3ac3067ea623ed94164520"
+  },
+  "exact_static_inputs": {
+    "size_bytes": 57596,
+    "sha256": "3f19e41f571acee994ebedcc97fc18c98241f33de10b39dc6b85da19f776c63e",
+    "git_blob": "7c7fb2355bed683fc3468ce13fff26f7a3e66c6a"
+  },
+  "static_validation": {
+    "checks": 662,
+    "complete_source_and_contract_bodies_rehashed": 76,
+    "complete_body_bytes": 1637645,
+    "actual_narrow_candidate_tuples": 99,
+    "canonical_current_source_pins": 50,
+    "complete_canonical_qualifying_workflow_bodies": 12,
+    "all_repository_workflows_preserved": 19,
+    "changed_gameTest_files": 25,
+    "changed_gameTest_Java": 21,
+    "added_gameTest_Java_without_test_registration": 14,
+    "modified_registration_owners": 4,
+    "protected_registration_and_batch_methods": 10,
+    "new_registered_testcases": 0,
+    "whole_tree_or_plan_read_in_this_review": false
+  },
+  "registration_owners": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "baseline": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "current": "5f9da3bad81599cdb22eedc02c4ca8f818082c45",
+      "registered_methods": [
+        {
+          "kind": "GameTestGenerator",
+          "name": "actualGodAcquisition",
+          "annotation_and_signature_identical": true,
+          "complete_generator_or_batch_identical": true
+        },
+        {
+          "kind": "BeforeBatch",
+          "name": "prepareActualCapital",
+          "annotation_and_signature_identical": true,
+          "complete_generator_or_batch_identical": true
+        },
+        {
+          "kind": "AfterBatch",
+          "name": "restoreActualCapital",
+          "annotation_and_signature_identical": true,
+          "complete_generator_or_batch_identical": true
+        }
+      ],
+      "class_and_property_lines": [
+        "@GameTestHolder(\"huntersgates\")",
+        "@PrefixGameTestTemplate(false)",
+        "    public static final String PROPERTY = \"huntersgates.godAcquisition\";",
+        "    public static final String TEST = \"huntersgates:god_native_acquisition\";",
+        "    private static final String BATCH = \"huntersgates_god_native_acquisition\";"
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "baseline": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "current": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+      "registered_methods": [
+        {
+          "kind": "GameTestGenerator",
+          "name": "actualNpcAcquisition",
+          "annotation_and_signature_identical": true,
+          "complete_generator_or_batch_identical": true
+        },
+        {
+          "kind": "BeforeBatch",
+          "name": "prepareCapital",
+          "annotation_and_signature_identical": true,
+          "complete_generator_or_batch_identical": true
+        },
+        {
+          "kind": "AfterBatch",
+          "name": "restoreCapital",
+          "annotation_and_signature_identical": true,
+          "complete_generator_or_batch_identical": true
+        }
+      ],
+      "class_and_property_lines": [
+        "@GameTestHolder(\"huntersgates\")",
+        "@PrefixGameTestTemplate(false)",
+        "    public static final String PROPERTY=\"huntersgates.npcAegisAcquisition\";",
+        "    public static final String TEST=\"huntersgates:npc_aegis_native_acquisition\";",
+        "    private static final String BATCH=\"huntersgates_npc_aegis_native_acquisition\";"
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "baseline": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+      "current": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "registered_methods": [
+        {
+          "kind": "GameTestGenerator",
+          "name": "landmarks",
+          "annotation_and_signature_identical": true,
+          "complete_generator_or_batch_identical": true
+        }
+      ],
+      "class_and_property_lines": [
+        "@GameTestHolder(\"huntersgates\")"
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "baseline": "74088fa5c6efdd6afbac3fda48e0ae1256c4a9b7",
+      "current": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+      "registered_methods": [
+        {
+          "kind": "GameTest",
+          "name": "nativeSignsAndMarkedCrossingsAreActualRoadBlocksWithClearCarriageways",
+          "annotation_and_signature_identical": true,
+          "complete_generator_or_batch_identical": null
+        },
+        {
+          "kind": "GameTest",
+          "name": "frozenSignsSignalGeometryAndLabelsSurviveNativeCheckpointAndCosmeticRenames",
+          "annotation_and_signature_identical": true,
+          "complete_generator_or_batch_identical": null
+        },
+        {
+          "kind": "GameTest",
+          "name": "coldFullSignalHeadsStayGeneratedUntilNativeEntityTickingThenCycleNormally",
+          "annotation_and_signature_identical": true,
+          "complete_generator_or_batch_identical": null
+        }
+      ],
+      "class_and_property_lines": [
+        "@GameTestHolder(\"huntersgates\")",
+        "@PrefixGameTestTemplate(false)"
+      ]
+    }
+  ],
+  "source_set_and_profile_boundary": {
+    "build_gradle": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+    "full_source_identical_to_0dba": true,
+    "profile_pins": [
+      {
+        "path": "addon/dependencies.lock.json",
+        "type": "file",
+        "sha": "71de719ce7de35145f0f7fd5ba6851dca62ded3b",
+        "size_bytes": 5113
+      },
+      {
+        "path": "addon/gradle.properties",
+        "type": "file",
+        "sha": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+        "size_bytes": 252
+      },
+      {
+        "path": "addon/settings.gradle",
+        "type": "file",
+        "sha": "76ec4f65d627eb1c8282dca33231c1dd2af9da59",
+        "size_bytes": 270
+      },
+      {
+        "path": "manifest.json",
+        "type": "file",
+        "sha": "d94f8a243f0aac7908213597e0fe888dfcebd6e0",
+        "size_bytes": 1236
+      },
+      {
+        "path": "pack.lock.json",
+        "type": "file",
+        "sha": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+        "size_bytes": 5864
+      }
+    ],
+    "exact_rules": [
+      "Existing withoutSociety exclusions, cityRuntime and transportRuntime conditions, gameTest/clientTest/test source-set separation and dedicated God/NPC property filters remain byte-identical.",
+      "The gameTest TOML is the complete original d779 prefix plus the reviewed two mixin registrations. They add no test declaration; the original requiredMods and explicit opt-in plugin gates remain in force.",
+      "All 19 canonical workflows are unchanged. No target/damage/async/Ferry/Journey diagnostic opt-in is added to the 12 qualifying workflow bodies.",
+      "Two production replacements and 19 clientTest entries do not add a unit/gameTest source set or a new registered XML case. Their runtime effects still require fresh canonical qualification."
+    ]
+  },
+  "supported_source_group_counts": [
+    {
+      "group": "addon unit source/resource entries",
+      "baseline_count": 253,
+      "candidate_expected": 253,
+      "unchanged": true
+    },
+    {
+      "group": "shared testSupport",
+      "baseline_count": 3,
+      "candidate_expected": 3,
+      "unchanged": true
+    },
+    {
+      "group": "shared nativeTestSupport",
+      "baseline_count": 3,
+      "candidate_expected": 3,
+      "unchanged": true
+    },
+    {
+      "group": "gameTest Java",
+      "baseline_count": 293,
+      "candidate_expected": 307,
+      "added": 14,
+      "replaced": 7,
+      "preserved": 286
+    },
+    {
+      "group": "gameTest resources",
+      "baseline_count": 15,
+      "candidate_expected": 17,
+      "added": 2,
+      "replaced": 2,
+      "preserved": 13
+    },
+    {
+      "group": "main resources",
+      "baseline_count": 1545,
+      "candidate_expected": 1545,
+      "unchanged": true
+    },
+    {
+      "group": "staff module entries",
+      "baseline_count": 17,
+      "candidate_expected": 17,
+      "unchanged": true
+    },
+    {
+      "group": "canonical repository workflows",
+      "baseline_count": 19,
+      "candidate_expected": 19,
+      "unchanged": true
+    },
+    {
+      "group": "tools entries",
+      "baseline_count": 139,
+      "candidate_expected": 139,
+      "unchanged": true
+    }
+  ],
+  "expected_original_XML_records": [
+    {
+      "lane": "core",
+      "group": "units",
+      "expected_records": 951,
+      "original_XML_patterns": [
+        "test-results/test/TEST-*.xml"
+      ],
+      "actual_new_qualification_records": null,
+      "actual_failures_errors_skips_disabled": null
+    },
+    {
+      "lane": "core",
+      "group": "full-native",
+      "expected_records": 1011,
+      "original_XML_patterns": [
+        "gametest-world/gametest-results.xml"
+      ],
+      "actual_new_qualification_records": null,
+      "actual_failures_errors_skips_disabled": null
+    },
+    {
+      "lane": "core",
+      "group": "society-absence",
+      "expected_records": 595,
+      "original_XML_patterns": [
+        "gametest-without-society/gametest-results.xml"
+      ],
+      "actual_new_qualification_records": null,
+      "actual_failures_errors_skips_disabled": null
+    },
+    {
+      "lane": "native-modern",
+      "group": "full-native",
+      "expected_records": 1111,
+      "original_XML_patterns": [
+        "full-native.xml"
+      ],
+      "actual_new_qualification_records": null,
+      "actual_failures_errors_skips_disabled": null
+    },
+    {
+      "lane": "native-modern",
+      "group": "society-absence",
+      "expected_records": 681,
+      "original_XML_patterns": [
+        "without-society.xml"
+      ],
+      "actual_new_qualification_records": null,
+      "actual_failures_errors_skips_disabled": null
+    },
+    {
+      "lane": "city",
+      "group": "native-city",
+      "expected_records": 1052,
+      "original_XML_patterns": [
+        "native-city-tests.xml"
+      ],
+      "actual_new_qualification_records": null,
+      "actual_failures_errors_skips_disabled": null
+    },
+    {
+      "lane": "staff",
+      "group": "staff-native",
+      "expected_records": 5,
+      "original_XML_patterns": [
+        "gametest-results.xml"
+      ],
+      "actual_new_qualification_records": null,
+      "actual_failures_errors_skips_disabled": null
+    },
+    {
+      "lane": "compatibility",
+      "group": "compatibility-original-xml",
+      "expected_records": 1,
+      "original_XML_patterns": [
+        "junit.xml"
+      ],
+      "actual_new_qualification_records": null,
+      "actual_failures_errors_skips_disabled": null
+    }
+  ],
+  "record_semantics": "These are exact original testcase records, not deduplicated classname/name pairs. The fixed reader counts every record and independently rejects failures, errors, skips, disabled records or nonzero suite counters. Historical unique-pair counts are not substituted for these record expectations.",
+  "additional_exact_inventories": {
+    "god": {
+      "case": "huntersgates:god_native_acquisition",
+      "expected_per_dedicated_run": 1,
+      "enabled_property": "huntersgates.godAcquisition",
+      "disabled_generator_count": 0,
+      "original_generator_timeout_ticks": 12000,
+      "actual_new_records": null,
+      "verifier": "405dbc355ed605e84317968eeff733f3a09c7e4b"
+    },
+    "npc": {
+      "case": "huntersgates:npc_aegis_native_acquisition",
+      "expected_per_dedicated_run": 1,
+      "enabled_property": "huntersgates.npcAegisAcquisition",
+      "disabled_generator_count": 0,
+      "original_generator_timeout_ticks": 16000,
+      "actual_new_records": null,
+      "verifier": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+    },
+    "workshop": {
+      "required_methods": 55,
+      "source_owner_classes": 15,
+      "each_current_source_declaration_exactly_once": true,
+      "all_15_owner_bodies_unchanged_from_0dba": true,
+      "verifier": "fa833cdff410db72f37397105ffa53f116e2cdb9",
+      "actual_new_records": null
+    },
+    "windows_units": {
+      "required_cases": 9,
+      "source_owner_classes": 3,
+      "exact_methods": [
+        {
+          "path": "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveTest.java",
+          "git_blob": "594dc574171dbcfe68581420c06d2d889f150ec0",
+          "methods": [
+            "completeNativeNbtIsAtomicallyReplacedWithoutSidecarLedger()",
+            "failedAtomicReplacementDoesNotDeleteExistingDestination()",
+            "validStrictCheckpointMatchesNativeCompressedBytesAndReader()"
+          ]
+        },
+        {
+          "path": "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveProviderTest.java",
+          "git_blob": "ba35ddbcd7cb8cbc2d6fbd0f84046b3029a9ce4e",
+          "methods": [
+            "failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry()",
+            "realHostFileLockNeverExposesPartialReplacementAndAllowsRetry()",
+            "nativeDeleteSharingPolicyPreservesOriginalAndAllowsRetry()",
+            "failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry()"
+          ]
+        },
+        {
+          "path": "addon/src/test/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpointTest.java",
+          "git_blob": "134c79894f968a1298a06d906a3276fd9855858a",
+          "methods": [
+            "exactSocietyFileReadbackRejectsOlderOrMissingCommerce()",
+            "physicalReadbackRequiresExactControllerAndRejectsDuplicateOrStaleTags()"
+          ]
+        }
+      ],
+      "verifier": "ff071835fe65d190c18e6490257e317d37f07ed7",
+      "actual_new_records": null
+    },
+    "restart": {
+      "required_cuts": [
+        "furnishing_intent",
+        "fuel_witness",
+        "staged_witness",
+        "collecting_intent",
+        "capture_witness",
+        "released_markers"
+      ],
+      "expected_per_OS": 6,
+      "expected_XML_per_cut": 1,
+      "XML_case": "huntersgates:workshop_restart_resume",
+      "verifier": "5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+      "actual_new_records": null
+    },
+    "staff": {
+      "expected_cases": [
+        "exactstaffregistryhasnoplayablespells",
+        "originalstaffanimationclipsloadondedicatedserver",
+        "nativestancerequestspreservefocusandrejectinvalidinput",
+        "originalnativepacketguardallowsonlymatchingphysicalinput",
+        "stancehandoffusestheactuallytickednativedecaykey"
+      ],
+      "expected_records": 5,
+      "actual_new_records": null
+    }
+  },
+  "current_reader_inventory_result": "No change to any of the eight fixed XML record counts, dedicated God/NPC case identities, 55-method workshop set, nine-case Windows unit set, six native restart cuts, or five staff names is supported or needed for this exact source overlay.",
+  "future_binding_requirements": [
+    "If the qualified head is exactly 157af49f3f8073843c6bb5a89d70df3dc34ec2a5 with tree ca4794a21569a009b603cb62645822dd3f20840b, root may use this new receipt as its static case-inventory input. Publication/PR-head binding and the generated merge's exact ordered parents and equal tree still require fresh metadata; this receipt does not provide them.",
+    "If the eventual source, profile, registrations or relevant canonical inputs differ, rebind and review that actual source. No old 0dba inventory receipt is silently promoted to a new head.",
+    "Every future runtime count, failure/skip/missing result and original outcome remains unknown until complete new source-bound originals are preserved and inspected. No isolated diagnostic pass or historical record count qualifies the combined candidate."
+  ],
+  "historical_inventory": {
+    "review": "f7521ca40637a712a39c445e92af42ebcb1deec5",
+    "proof": "3b3d78cfde90b1a86ed019aca764aa0d6bb53e60",
+    "scope": "Historical source/count basis only. This fresh candidate review supplies the newly checked registration/profile delta and actual candidate path bindings."
+  },
+  "retired_reader_boundary": "The old 0dba/D285 reader remains retired. Its 21 original-log budgets stay permanently spent, including failed retrievals; all existing ZIP and retained-copy ledgers remain root-owned and unchanged. This review grants no new budget.",
+  "qualification_hold": "Modern and Journey diagnosis/decision holds remain root-owned. JR2 recovery has completed according to root; its actual interpretation and decision are separate from this static inventory. No head/ref update or acceptance is authorized here.",
+  "actions": {
+    "source_edits": 0,
+    "canonical_workflow_edits": 0,
+    "full_tree_or_plan_requests": 0,
+    "original_endpoint_requests": 0,
+    "ref_actions": 0,
+    "native_or_project_execution": 0,
+    "reader_or_decoder_factory_execution": 0,
+    "immutable_evidence_blobs_created": true
+  }
+}

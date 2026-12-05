@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "phase6_ed600_original_reader_terminal_tree_binding",
+  "observed_at_utc": "2026-12-05 08:38:28 UTC",
+  "source": "4c960e1c92387357b9cbff57024a5d415d3ae9f4",
+  "tree": "67f9552f67be33bfe3e96abc1f8fafceb49bd7da",
+  "ordered_parents": [
+    "ed600a3db3aa4094b83d755060bef2c96b2bcdf4"
+  ],
+  "full_plan": {
+    "size_bytes": 3285681,
+    "sha256": "ab09f7b475b82d826d99e5e6429ccdd8cb6aa3af72839932b28214ada5cc90d1",
+    "git_blob": "c25a53f41358eb67f5c275aac3368a6afb229ec1"
+  },
+  "leaves": 7518,
+  "directories": 941,
+  "all_leaf_tuples_exact": true,
+  "all_directories_and_root_exact": true,
+  "actual_run": 47499551557,
+  "actual_job": 145610246657,
+  "analysis_started": false
+}

@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kind": "independent_ed600_original_reader_concrete_tree_peer",
+  "verdict": "CLEAR",
+  "candidate": {
+    "commit": "4c960e1c92387357b9cbff57024a5d415d3ae9f4",
+    "tree": "67f9552f67be33bfe3e96abc1f8fafceb49bd7da",
+    "ordered_parents": [
+      "ed600a3db3aa4094b83d755060bef2c96b2bcdf4"
+    ]
+  },
+  "parent": {
+    "commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+    "ordered_parents": [
+      "286959d27d47b25adcb912190cd5af2ab163de9c"
+    ]
+  },
+  "proof": {
+    "size_bytes": 19955,
+    "sha256": "50fb0721f7e5afca198650732e81d906561a86c2adabbb3b2741c3e11fb9fcc9",
+    "git_blob": "2e546b2afdb80f98cac6536cc63a540daac2099d"
+  },
+  "checker": {
+    "size_bytes": 12894,
+    "sha256": "12014d05e355d88e83ac7a5b44b4ca58d338e6333594ee4769cb54b9c7c456bd",
+    "git_blob": "a4eb1976d7a4fd077f5c266b6243681e2cd85a66"
+  },
+  "full_plan": {
+    "size_bytes": 3285681,
+    "sha256": "ab09f7b475b82d826d99e5e6429ccdd8cb6aa3af72839932b28214ada5cc90d1",
+    "git_blob": "c25a53f41358eb67f5c275aac3368a6afb229ec1",
+    "fetch_count": 1,
+    "full_body_fetched_and_independently_rehashed": true,
+    "fallback_used": false
+  },
+  "findings": [
+    "Fresh complete recursive parent and candidate APIs were independently compared with the full authenticated plan and an independently constructed one-workflow addition.",
+    "All 7,517 original parent leaf tuples are preserved exactly. The candidate has 7,518 leaves, no replacements or deletions, and exactly the requested workflow addition.",
+    "Every one of the 941 parent directories and 941 candidate directories was independently re-encoded with Git tree modes, UTF-8 ordering and raw object IDs; all actual API hashes, full-plan hashes and both roots match.",
+    "The candidate has ED600 as its sole ordered parent. ED600's actual sole ordered parent is 286959d27d47b25adcb912190cd5af2ab163de9c.",
+    "The complete pending/ready standalone specs and workflows reverse through exactly one false-to-true ready property each, preserving all other original bytes and whitespace.",
+    "The full frozen producer is embedded unchanged in both pending and ready workflows. The exact fixed decoder specification agrees with the ready spec after only ready=true.",
+    "All 21 current source pins bind exact parent/candidate leaves and full rehashed source bodies, totaling 515,280 bytes. All prior production, clientTest, gameTest, native support, workflows, tools, docs and remaining source/resource tuples are preserved."
+  ],
+  "sole_addition": {
+    "path": ".github/workflows/phase6-journey-vehicle-ticking-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "34ee79282c55ed54c87e11ef2937bf7ea977d5a7"
+  },
+  "counts": {
+    "base_leaves": 7517,
+    "candidate_leaves": 7518,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7517,
+    "replacements": 0,
+    "additions": 1,
+    "deletions": 0
+  },
+  "protected_areas": {
+    "addon/src/main/": 2654,
+    "addon/src/clientTest/": 135,
+    "addon/src/gameTest/": 308,
+    "addon/src/nativeTestSupport/": 3,
+    ".github/workflows/": 21,
+    "tools/": 139,
+    "docs/": 3183
+  },
+  "ready_workflow": {
+    "size_bytes": 37977,
+    "sha256": "c658307a354f684ad1665299f0215a0d741a652d5c6439a4604edb5a6d684a6a",
+    "git_blob": "34ee79282c55ed54c87e11ef2937bf7ea977d5a7"
+  },
+  "ready_spec": {
+    "size_bytes": 1600,
+    "sha256": "5db183fb7fd6a7718dbf827f95bae2cea8d3f7bb8d40eef4ec47576d313159b1",
+    "git_blob": "0ec7fb9c24d29359e094501ff1e95213e59da89c"
+  },
+  "pending_workflow": {
+    "size_bytes": 37978,
+    "sha256": "6757d88b55ada5e5599db9ea9ebadfe6c534282398966dc449ff36b05881fd47",
+    "git_blob": "ac07306dc94be5060717cc6e26f805c809f8e998"
+  },
+  "pending_spec": {
+    "size_bytes": 1601,
+    "sha256": "ff41a6ecfee7db7e05ae716f81f350f906ceac27741fe0d88b18a9227e4d841c",
+    "git_blob": "15649d229b66ad2bf8e66f6e0d412489633b39f7"
+  },
+  "producer": {
+    "size_bytes": 29637,
+    "sha256": "1be111982967105670414156a9855e5684963d47d032e96a5305bdeb1467e7fc",
+    "git_blob": "485469de463d32850503f3a17e6bd266317984d3"
+  },
+  "decoder": {
+    "size_bytes": 31387,
+    "sha256": "4f8d39b9e5d7ad5da930674f5f2359d437c2a3516ca565f63277974f60b68b83",
+    "git_blob": "ea0a08d92d107a94302e3d1e6055b6cd97defea4"
+  },
+  "ready_fill": {
+    "size_bytes": 1821,
+    "sha256": "5b672866d5967b7d85699009e1b65f81a4f2e1cc7117ce2844cd044da33c2888",
+    "git_blob": "76e4954c2d8d2438313b1601fbd74a6fb952ac3d"
+  },
+  "pending_contract": {
+    "size_bytes": 8905,
+    "sha256": "7536d33dfc360b7b432698c3b11f5f495a2cb3eb01ddac3e1f91ee4573bbe201",
+    "git_blob": "32ef9777ef27de4582cbec297e41a803bf3f9082"
+  },
+  "source_peers": {
+    "producer": "1de68ac49392ac43f2bc403a115e6122a3855a74",
+    "decoder": "bb63c822ac3221bba15031ed2318d0fc3122ad62"
+  },
+  "api_provenance": {
+    "base_commit": {
+      "size_bytes": 1231,
+      "sha256": "81b360ec845d0dacd90e54f0bf4f254708dcd78e4167ff06291a6c96d2d67fe9",
+      "git_blob": "b016cf66ac967c6bc6f5bc273062da2cfb60f166"
+    },
+    "candidate_commit": {
+      "size_bytes": 1235,
+      "sha256": "69cf421651631f3ba7ca9538632f500b439b63b8cbe0b7162247a2298c19464f",
+      "git_blob": "f5295e2b1161123e6b5e6b2fe3a39dc97b2d9d58"
+    },
+    "base_tree": {
+      "size_bytes": 2424881,
+      "sha256": "b715b8a9ab7757d65e8065b90307445cba8589e50145403e3355ce263c309710",
+      "git_blob": "aa192c458c5c2ef970a7e4fe478dbab43e2dbb6a"
+    },
+    "candidate_tree": {
+      "size_bytes": 2425162,
+      "sha256": "7fd6c2ee76ecfde8e50f3fc5e8f7314679c510e412625e6f486962a91d95849a",
+      "git_blob": "9f8b46cbd23162a7479cffc61c7e6886e0808129"
+    }
+  },
+  "reproduction": "Use the full immutable plan, fresh complete recursive APIs normalized to leaves/directories with root entry, actual commit API data, the exact pending/ready four artifacts, ready-fill proof and all 21 current source bodies. Execute the saved pure V8 checker with exact hash helper 28038afa3843be48e4a18ebed257a9790242d5a4. The proof's API JSON identities identify observed texts; those raw API responses were not separately uploaded by this peer.",
+  "boundaries": {
+    "source_author_role_separate_from_root_git_composition": true,
+    "source_and_decoder_semantic_peers_already_separate": true,
+    "static_checks": 120,
+    "reader_factory_invoked": false,
+    "actual_or_synthetic_transport_parsed": false,
+    "python_or_native_executed": false,
+    "original_requests": 0,
+    "ref_actions": 0,
+    "launch_actions": 0,
+    "native_acceptance_granted": false,
+    "large_tree_arrays_cleared": true
+  },
+  "remaining_root_scope": "Root owns the fresh branch/budget and eventual actual helper terminal metadata, original artifact acquisition and complete saved helper-log custody. This source/tree peer does not infer any report member, frame or native outcome."
+}

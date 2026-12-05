@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "phase6_ed600_journey_reader_decoder_pairing_independent_peer",
+  "verdict": "CLEAR",
+  "fixed_source": {
+    "commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+    "ordered_parents": [
+      "286959d27d47b25adcb912190cd5af2ab163de9c"
+    ],
+    "run_id": 47490471534,
+    "job_id": 145581813559,
+    "attempt": 1,
+    "original_conclusion": "failure",
+    "artifact_id": 15923260384
+  },
+  "code": {
+    "producer": {
+      "size_bytes": 29637,
+      "sha256": "1be111982967105670414156a9855e5684963d47d032e96a5305bdeb1467e7fc",
+      "git_blob": "485469de463d32850503f3a17e6bd266317984d3"
+    },
+    "workflow": {
+      "size_bytes": 37978,
+      "sha256": "6757d88b55ada5e5599db9ea9ebadfe6c534282398966dc449ff36b05881fd47",
+      "git_blob": "ac07306dc94be5060717cc6e26f805c809f8e998"
+    },
+    "spec": {
+      "size_bytes": 1601,
+      "sha256": "ff41a6ecfee7db7e05ae716f81f350f906ceac27741fe0d88b18a9227e4d841c",
+      "git_blob": "15649d229b66ad2bf8e66f6e0d412489633b39f7"
+    },
+    "decoder": {
+      "size_bytes": 31387,
+      "sha256": "4f8d39b9e5d7ad5da930674f5f2359d437c2a3516ca565f63277974f60b68b83",
+      "git_blob": "ea0a08d92d107a94302e3d1e6055b6cd97defea4"
+    }
+  },
+  "proof": {
+    "size_bytes": 41036,
+    "sha256": "55c8e86663e46c14b0647f1e27940c730711406f8c34ebe7e2804d089ccc630d",
+    "git_blob": "f0308ff407307a31450a441586969b3c9b3e6524"
+  },
+  "checker": {
+    "size_bytes": 17071,
+    "sha256": "06d6b9f1f8ba6a8f7df268ddc8434095581134de73afcda5ce9251fc2ff10744",
+    "git_blob": "c880dff721995774d7d1abc70520b6f67539a2ed"
+  },
+  "verification": {
+    "checks": 171,
+    "indexed_spans": 13,
+    "unified_hunks": 13,
+    "whole_forward_reverse": true,
+    "decoder_edits": 3,
+    "complete_decoder_function_segments_unchanged": 19,
+    "complete_selectors_through_footer": {
+      "from": "const SELECTED=",
+      "to": "end of decoder including final closure and LF",
+      "identity": {
+        "size_bytes": 24192,
+        "sha256": "7d1662a02c29394f1dab3b6633e742136705ca88ce5fbe033f727827159afe78",
+        "git_blob": "a4ef7d8e0ba29acf7de4cf6fa95a34168b4cfdd0"
+      }
+    },
+    "whole_inherited_python_functions_unchanged": 17,
+    "main_prose_delta_only": true,
+    "canonical_source_count": 21,
+    "fresh_narrow_directories": 7,
+    "fresh_changed_or_added_source_bodies": 8,
+    "baseline_unchanged_source_tuples": 13
+  },
+  "findings": [
+    "The decoder retarget changes only its first comment line, exact FIXED_SPEC and CANONICAL source tuples. Every executable decoder function, selector, cap, framing rule, omission accounting, strict JSON/UTF-8/Base64/hash check, gzip call and result accessor remains byte-identical to the reviewed Journey286 decoder.",
+    "The whole24192-byte preservation slice begins at `const SELECTED=` and continues through the final closure and LF. It includes all19 top-level named function segments. This is a complete executable-suffix claim, not a measurement of the shorter framing prefix.",
+    "Complete producer/spec/workflow embedding is exact. All13 indexed spans and13 unified hunks reconstruct all four original and candidate files in both directions. The producer's17 inherited definitions are byte-identical; main changes one explanatory current-episode string.",
+    "The existing `journey_movement_chunk_observation` value is copied whole into separately labeled derived JSON and recursively compared with the original report when both strictly parse. Current movement source actually includes `vehicle_ticking`; the reader adds no subsection schema, event selection, truncation or fabricated observation.",
+    "The complete raw original report remains authoritative for native_waits, runtime_cost, memory and observation timestamps. The optional watchdog is an independent exact member. Missing, stale, individually oversized, compressed-bound, aggregate-omitted or strict-parse-unavailable data remains explicit and cannot prove absent native calls.",
+    "Saved terminal metadata independently establishes native step7 failure and strict step8 skipped. The numbered step outcomes are not new decoder gates. The saved job summary omits head/attempt fields; those are bound here through its exact run association and saved full run metadata. The hosted producer still requires the full current job API head and attempt checks.",
+    "Actual ED600 chronology differs from the prior286 episode. The producer truthfully attributes the total-deadline charter-wait statement to root's saved log, and does not turn it into a report result or transfer the earlier taxi cause.",
+    "The fixed pending spec remains ready=false, with helper commit/tree/run/job/log fields null in its author contract. Actual helper composition, fresh metadata, once-only archive custody and later complete report interpretation remain root-owned gates."
+  ],
+  "source_binding_scope": "All21 current paths are independently bound by fresh narrow ED600 directory APIs. Eight changed/new source bodies are freshly rehashed; thirteen unchanged complete identity tuples match the retained prior decoder and declared closure. This is not a fresh re-fetch of every unchanged source body or a full-tree review.",
+  "custody_scope": "Original log provenance is checked against root's saved custody record, without any original endpoint. Artifact metadata binds14840247 bytes/SHA256c0291037d66fa3a0b0bba00ed24207a20567baf5591a830a7c2f151114a8a411. Producer archive/one-request behavior has the complementary native peer1de68ac49392ac43f2bc403a115e6122a3855a74.",
+  "runtime_scope": {
+    "decoder_factory_executed": false,
+    "actual_or_synthetic_reader_log_parsed": false,
+    "native_execution": false,
+    "original_requests": 0,
+    "refs": 0,
+    "acceptance_granted": false
+  }
+}

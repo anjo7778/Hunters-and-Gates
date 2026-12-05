@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "independent_fbb_reader_producer_peer_evidence",
+  "scope": "Frozen pending producer/workflow/spec; CI separately owns decoder. No original acquisition.",
+  "files": [
+    {
+      "key": "checker",
+      "path": "fbb-reader-producer-peer-checker.js",
+      "size_bytes": 10598,
+      "sha256": "b4cdf93ecb6dea9fb3f3bc127b1569ccb0fa2104232c604a315d6e1cc0ce84c8",
+      "git_blob": "54010f18fad68be94c604cd189626942c9278b34"
+    },
+    {
+      "key": "proof",
+      "path": "fbb-reader-producer-peer-proof.json",
+      "size_bytes": 62305,
+      "sha256": "3fe49e7385ed92e585ec010cb1431debab3e623fcecc57d6c5bf75035628b2a1",
+      "git_blob": "0d69a85e273f18ecc15adac7d453ee1b60bc99ad"
+    },
+    {
+      "key": "binding",
+      "path": "fbb-reader-producer-peer-binding.json",
+      "size_bytes": 38658,
+      "sha256": "9eef4e3e6ecdc3a8d5d468f7ae2a14daef636924afde198f4066252d6361da99",
+      "git_blob": "a68a5915326ed92c3e67915e519150b02f005f93"
+    },
+    {
+      "key": "review",
+      "path": "fbb-reader-producer-peer.md",
+      "size_bytes": 5605,
+      "sha256": "4a7ee831bb4a1f49ff4c08207fd8da08b52491f542e0cbeaa9ec4f669df31bcc",
+      "git_blob": "86099d3bbd303e73cd1b0794a46dbd90e2e8cb24"
+    }
+  ]
+}

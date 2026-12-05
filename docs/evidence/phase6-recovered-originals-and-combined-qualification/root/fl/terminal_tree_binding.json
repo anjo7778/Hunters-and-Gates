@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "phase6_ferry_floor_clamp_terminal_tree_binding",
+  "observed_at_utc": "2026-12-05 07:52:52 UTC",
+  "source": "fbb9308de9db38fe532d00929ce31304e0123bad",
+  "tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+  "ordered_parents": [
+    "f17427ed6250b529999c92a4d1f3759df0da42cc"
+  ],
+  "full_plan": {
+    "size_bytes": 3282548,
+    "sha256": "1370cb187ca6a3d9427b4ebe0daa0bd7d496c876fa818fe978110b7994a81c80",
+    "git_blob": "44449a7803b3173087dfcc42447359ca292088d2"
+  },
+  "leaves": 7510,
+  "directories": 941,
+  "all_leaf_tuples_exact": true,
+  "all_directories_and_root_exact": true,
+  "actual_run": 47493625394,
+  "actual_job": 145591691133,
+  "native_outcome_analysis_started": false
+}

@@ -1,0 +1,602 @@
+{
+  "schema": 1,
+  "kind": "phase6_fbb_reader_independent_actual_complete_tree_proof",
+  "passed": true,
+  "checks_count": 54,
+  "checks": [
+    {
+      "label": "full body exact plan",
+      "ok": true
+    },
+    {
+      "label": "full body exact pending_workflow",
+      "ok": true
+    },
+    {
+      "label": "full body exact ready_workflow",
+      "ok": true
+    },
+    {
+      "label": "full body exact pending_spec",
+      "ok": true
+    },
+    {
+      "label": "full body exact ready_spec",
+      "ok": true
+    },
+    {
+      "label": "full body exact producer",
+      "ok": true
+    },
+    {
+      "label": "full body exact decoder",
+      "ok": true
+    },
+    {
+      "label": "complete single-fetch plan full byte/hash identity",
+      "ok": true
+    },
+    {
+      "label": "fresh candidate commit/root/sole ordered parent",
+      "ok": true
+    },
+    {
+      "label": "fresh parent commit/root/sole ordered parent",
+      "ok": true
+    },
+    {
+      "label": "complete plan ancestry agrees with both actual commits",
+      "ok": true
+    },
+    {
+      "label": "fixed workflow path/branch and one exact change",
+      "ok": true
+    },
+    {
+      "label": "plan exact counts and no acceptance",
+      "ok": true
+    },
+    {
+      "label": "parent_tree fresh complete untruncated recursive API",
+      "ok": true
+    },
+    {
+      "label": "parent_tree exact all leaf/directory counts",
+      "ok": true,
+      "detail": {
+        "leaves": 7510,
+        "directories_including_root": 941
+      }
+    },
+    {
+      "label": "parent_tree all directory/root hashes independently encoded",
+      "ok": true,
+      "detail": {
+        "directories_compared": 941
+      }
+    },
+    {
+      "label": "candidate_tree fresh complete untruncated recursive API",
+      "ok": true
+    },
+    {
+      "label": "candidate_tree exact all leaf/directory counts",
+      "ok": true,
+      "detail": {
+        "leaves": 7511,
+        "directories_including_root": 941
+      }
+    },
+    {
+      "label": "candidate_tree all directory/root hashes independently encoded",
+      "ok": true,
+      "detail": {
+        "directories_compared": 941
+      }
+    },
+    {
+      "label": "every parent plan leaf tuple equals actual",
+      "ok": true,
+      "detail": {
+        "compared": 7510
+      }
+    },
+    {
+      "label": "every candidate plan leaf tuple equals actual",
+      "ok": true,
+      "detail": {
+        "compared": 7511
+      }
+    },
+    {
+      "label": "every parent plan directory/root equals actual",
+      "ok": true,
+      "detail": {
+        "compared": 941
+      }
+    },
+    {
+      "label": "every candidate plan directory/root equals actual",
+      "ok": true,
+      "detail": {
+        "compared": 941
+      }
+    },
+    {
+      "label": "new exact workflow path absent from actual parent",
+      "ok": true
+    },
+    {
+      "label": "full expected parent-plus-one vector equals actual candidate",
+      "ok": true,
+      "detail": {
+        "compared": 7511
+      }
+    },
+    {
+      "label": "reconstructed full candidate all directories/root exact",
+      "ok": true,
+      "detail": {
+        "compared": 941
+      }
+    },
+    {
+      "label": "all7510 preserved zero replacement/delete and sole addition",
+      "ok": true
+    },
+    {
+      "label": "workflow API full size matches exact readback",
+      "ok": true
+    },
+    {
+      "label": "every inherited leaf size metadata preserved",
+      "ok": true,
+      "detail": {
+        "compared": 7510
+      }
+    },
+    {
+      "label": "no directory added or deleted",
+      "ok": true
+    },
+    {
+      "label": "ready spec boolean only semantic change",
+      "ok": true
+    },
+    {
+      "label": "ready standalone full text forward/reverse exact",
+      "ok": true
+    },
+    {
+      "label": "ready workflow exact single compact boolean edit",
+      "ok": true
+    },
+    {
+      "label": "complete workflow and standalone spec JSON equality with formatting distinction",
+      "ok": true
+    },
+    {
+      "label": "complete embedded Python producer unchanged",
+      "ok": true
+    },
+    {
+      "label": "exact pending decoder FIXED and producer/decoder13source map",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf .github/workflows/powers.yml",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf .github/workflows/modern-world.yml",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf tools/verify_modern_ferry.py",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf tools/verify_modern_smoke.py",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf tools/verify_client_smoke.py",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "ok": true
+    },
+    {
+      "label": "actual parent and candidate canonical leaf .github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+      "ok": true
+    },
+    {
+      "label": "filled source roles/run outcome and root-only acquisition exact",
+      "ok": true
+    },
+    {
+      "label": "workflow does not broaden checkout or permissions on ready fill",
+      "ok": true
+    },
+    {
+      "label": "plan bound exact body producer",
+      "ok": true
+    },
+    {
+      "label": "plan bound exact body decoder",
+      "ok": true
+    },
+    {
+      "label": "plan bound exact body ready_spec",
+      "ok": true
+    }
+  ],
+  "inputs": {
+    "plan": {
+      "size_bytes": 3282078,
+      "sha256": "54043df8d38f018ef4391ede95cca612be2c818c0788198e616dba51a8b8a00d",
+      "git_blob": "051d3ae14345bc08f75c12f8d60270b3e5145771"
+    },
+    "pending_workflow": {
+      "size_bytes": 36622,
+      "sha256": "7db1c693bc8fe76af769f5c2281206a003e288370d1431a70d13e3cc11d83343",
+      "git_blob": "532c7b84615f34b7098af559d4840612477f2f35"
+    },
+    "ready_workflow": {
+      "size_bytes": 36621,
+      "sha256": "b1803f22846cf5ef312e6e947b2e95f943ef5d3de34ffedd4da2a88dc362704b",
+      "git_blob": "7e918d888db8d4ea03d5519234a03aae507cefb9"
+    },
+    "pending_spec": {
+      "size_bytes": 1600,
+      "sha256": "4e289571e25464c423bda5d6af75b974d4ad64172d626bc1ab688cd8855d9fc9",
+      "git_blob": "cc13faf9ecf39c52f5894336650122a4f5b63689"
+    },
+    "ready_spec": {
+      "size_bytes": 1599,
+      "sha256": "672f62afe1ae655e944fea05befbbbbaa3529ea2e2c0c6990b9801112e47d62e",
+      "git_blob": "9957ada43f3bf486579375040e01a18a3321e72c"
+    },
+    "producer": {
+      "size_bytes": 28391,
+      "sha256": "30fb3a5224ba01a7c67fc5b1084cb026efb66b1a50245aa82dd36b3d2d5f1ba6",
+      "git_blob": "3f42ea2e26be80877aeaca1b055c8fc53373f5d3"
+    },
+    "decoder": {
+      "size_bytes": 29367,
+      "sha256": "1672bd8e28e99b0260ef9eec858aa360371cf1bbaae6b9fb5974d81ed6c070d5",
+      "git_blob": "755ecf538775e93305e257c54b5e5c50b7174224"
+    }
+  },
+  "candidate": {
+    "commit": "138c9520872a36a6a99cb189a690e37de5d80d68",
+    "tree": "dc2f5e5bf854141fed63e219439a1c64f78f2742",
+    "ordered_parents": [
+      "fbb9308de9db38fe532d00929ce31304e0123bad"
+    ]
+  },
+  "parent": {
+    "commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+    "tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+    "ordered_parents": [
+      "f17427ed6250b529999c92a4d1f3759df0da42cc"
+    ]
+  },
+  "commit_api_responses": {
+    "parent": {
+      "size_bytes": 1236,
+      "sha256": "bae13a570bac6f0b97985ca746c1ef1edaaaf668aed0db16ed8af01e2568b015",
+      "git_blob": "87315ac10adcd3d3afccd0733a30d3f218a96132"
+    },
+    "candidate": {
+      "size_bytes": 1234,
+      "sha256": "c9560976637ef61e755a09930e2b112bd8e003533a4f6374eb47fd10f2a80d57",
+      "git_blob": "b15507ae8bd728edfac9427eb88fbe57c9d8c807"
+    }
+  },
+  "actual_complete_trees": {
+    "parent": {
+      "endpoint": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/38fdc7ce988efdb282c933ab0b5924b55cf6601f?recursive=1",
+      "response_identity": {
+        "size_bytes": 2422508,
+        "sha256": "1a007b4a939ccebbcf43d37ae828b08d1a459d3fa039713fd0d1b4e2e33286d8",
+        "git_blob": "123643b9585791ea775418c40340be1995bab87a"
+      },
+      "response_identity_scope": "Computed identity of this complete fresh API response; it is not separately uploaded by this peer.",
+      "truncated": false,
+      "entries": 8450,
+      "leaves": 7510,
+      "directories_including_root": 941,
+      "root": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+      "leaf_tuple_vector_identity": {
+        "size_bytes": 1226315,
+        "sha256": "208507d94e5d97c0a1fa7ce174773f91ad15690e73711b4a0c57c3cc78364e4b",
+        "git_blob": "3d62ea62e9bf4669a42bc4158ab2676f4532f6d1"
+      },
+      "directory_vector_identity": {
+        "size_bytes": 93850,
+        "sha256": "8b0136e9c3f5354a4de9f55594809b7e75ca2223c86535ac047d7ef80a48edf6",
+        "git_blob": "46d08bbf4fb1aa4d6feacf609b703b2d9585b199"
+      }
+    },
+    "candidate": {
+      "endpoint": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/dc2f5e5bf854141fed63e219439a1c64f78f2742?recursive=1",
+      "response_identity": {
+        "size_bytes": 2422777,
+        "sha256": "477e03492a5f0063055d19c57b820ffe7d24ae8578a683b60abbbfcfe37eeb88",
+        "git_blob": "8f44541fa339fd1f0e391caa7164b147227bc649"
+      },
+      "response_identity_scope": "Computed identity of this complete fresh API response; it is not separately uploaded by this peer.",
+      "truncated": false,
+      "entries": 8451,
+      "leaves": 7511,
+      "directories_including_root": 941,
+      "root": "dc2f5e5bf854141fed63e219439a1c64f78f2742",
+      "leaf_tuple_vector_identity": {
+        "size_bytes": 1226456,
+        "sha256": "cbd0c40917f37f0bf41989bae1afc9d3d2b1a5b64541a40ceb6ce1e82ab9bcdb",
+        "git_blob": "8c19f81d11301b4eec1e29219ac7c54b8357b9d5"
+      },
+      "directory_vector_identity": {
+        "size_bytes": 93850,
+        "sha256": "d333267d1d7295fa8ade52e94c78ad11a98a57ddb68652fecde3e3acccb74a50",
+        "git_blob": "7b91dbc9b69f83365d88d1986689aab0fce2e415"
+      }
+    }
+  },
+  "plan": {
+    "complete_body_verified": true,
+    "single_fetch": true,
+    "retry": false,
+    "identity": {
+      "size_bytes": 3282078,
+      "sha256": "54043df8d38f018ef4391ede95cca612be2c818c0788198e616dba51a8b8a00d",
+      "git_blob": "051d3ae14345bc08f75c12f8d60270b3e5145771"
+    },
+    "every_base_and_candidate_leaf_and_directory_compared": true
+  },
+  "counts": {
+    "parent_leaves": 7510,
+    "candidate_leaves": 7511,
+    "parent_directories_including_root": 941,
+    "candidate_directories_including_root": 941,
+    "preserved": 7510,
+    "additions": 1,
+    "replacements": 0,
+    "deletions": 0
+  },
+  "sole_addition": {
+    "path": ".github/workflows/phase6-ferry-clamp-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7e918d888db8d4ea03d5519234a03aae507cefb9",
+    "size_bytes": 36621,
+    "sha256": "b1803f22846cf5ef312e6e947b2e95f943ef5d3de34ffedd4da2a88dc362704b"
+  },
+  "ready_fill": {
+    "standalone_exact_single_boolean_reversal": true,
+    "compact_workflow_exact_single_boolean_reversal": true,
+    "whole_spec_semantic_equality": true,
+    "standalone_and_compact_formatting_differ": true,
+    "whole_embedded_python": {
+      "size_bytes": 28391,
+      "sha256": "30fb3a5224ba01a7c67fc5b1084cb026efb66b1a50245aa82dd36b3d2d5f1ba6",
+      "git_blob": "3f42ea2e26be80877aeaca1b055c8fc53373f5d3"
+    },
+    "decoder_unchanged": {
+      "size_bytes": 29367,
+      "sha256": "1672bd8e28e99b0260ef9eec858aa360371cf1bbaae6b9fb5974d81ed6c070d5",
+      "git_blob": "755ecf538775e93305e257c54b5e5c50b7174224"
+    }
+  },
+  "canonical_sources": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "actual_parent_and_candidate_tuple": {
+        "path": ".github/workflows/powers.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+      },
+      "actual_api_size": 12714,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "actual_parent_and_candidate_tuple": {
+        "path": ".github/workflows/modern-world.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      },
+      "actual_api_size": 14277,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "actual_parent_and_candidate_tuple": {
+        "path": "tools/verify_modern_ferry.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a75ed2c14028cc387798c2728211822ee15dbff2"
+      },
+      "actual_api_size": 11589,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "actual_parent_and_candidate_tuple": {
+        "path": "tools/verify_modern_smoke.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+      },
+      "actual_api_size": 15951,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "actual_parent_and_candidate_tuple": {
+        "path": "tools/verify_client_smoke.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+      },
+      "actual_api_size": 154563,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "actual_parent_and_candidate_tuple": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "actual_api_size": 56655,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "bytes": 150748,
+      "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+      "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+      "actual_parent_and_candidate_tuple": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+      },
+      "actual_api_size": 150748,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+      "bytes": 1556,
+      "sha256": "7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154",
+      "git_blob": "146cb14e51966dfe467262ddb5ec0d3722a20c76",
+      "actual_parent_and_candidate_tuple": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "146cb14e51966dfe467262ddb5ec0d3722a20c76"
+      },
+      "actual_api_size": 1556,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "bytes": 59216,
+      "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+      "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1",
+      "actual_parent_and_candidate_tuple": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      },
+      "actual_api_size": 59216,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "bytes": 10289,
+      "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976",
+      "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba",
+      "actual_parent_and_candidate_tuple": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+      },
+      "actual_api_size": 10289,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "bytes": 2703,
+      "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+      "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31",
+      "actual_parent_and_candidate_tuple": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "69947259eb21e97670531d2ce70f5a6081900d31"
+      },
+      "actual_api_size": 2703,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581",
+      "actual_parent_and_candidate_tuple": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      "actual_api_size": 18713,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    },
+    {
+      "path": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+      "bytes": 2757,
+      "sha256": "30950c86cdea30f737716a1eac1f15e70321b52d800495d8c4a99465373caba7",
+      "git_blob": "5edc59260b60c10c67cfd71adde8630f5ed07acc",
+      "actual_parent_and_candidate_tuple": {
+        "path": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+      },
+      "actual_api_size": 2757,
+      "scope": "Fresh actual Git tuple and size binding; this tree peer does not independently fetch all13 source bodies or recompute each SHA256."
+    }
+  ],
+  "scope": "Complete actual Git leaves/modes/types/SHAs, size metadata, every directory/root, ordered parents, exact ready-only fill and13 source bindings. No original log/ZIP request, ref, launch, parser/factory/native execution or acceptance assertion. Existing semantic source and decoder reviews remain separate; this gate verifies root's concrete composition."
+}

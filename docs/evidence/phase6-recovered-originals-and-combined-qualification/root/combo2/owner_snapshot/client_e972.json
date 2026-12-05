@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "kind": "combined157af_client_owner_original_log_ledger",
+  "revision": 1,
+  "recorded_at": "2026-12-05 09:02:32 UTC",
+  "owner": "/root/merge_client_acceptance",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "allocation_registry": {
+    "size_bytes": 25045,
+    "sha256": "0e77936e2959c1678cc58dda228eaa77125e211c795d98571a9b739bde5b6b35",
+    "git_blob": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7"
+  },
+  "source_binding": {
+    "size_bytes": 130453,
+    "sha256": "f301fd793512b6dd31aa99d8b7ba5c79ef1d52f9575190667ec9ddbda1be0927",
+    "git_blob": "77158b1674e1a0a82a0f285717992994f5e3434c"
+  },
+  "original_response_guard": {
+    "size_bytes": 965,
+    "sha256": "d44b576f11eb3fd132dd210bc83887e9c3b21dfd675fc43611c809db338ecce1",
+    "git_blob": "6bd0074dee492c0b95f5f98aab49c0882bf8b438"
+  },
+  "source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "event": "pull_request",
+    "attempt": 1
+  },
+  "prior_ledger": {
+    "size_bytes": 8701,
+    "sha256": "485031a126c716330d5e9cc11cb2860ca21497ade8bd839e5d6e7b1a92f19283",
+    "git_blob": "115c2ea103c1cb74ec1fb8358d7be7e1e51c8433"
+  },
+  "original_log_requests": 0,
+  "original_logs_saved": 0,
+  "original_log_retrieval_failures": 0,
+  "unconsumed_original_logs": 4,
+  "jobs": [
+    {
+      "lane": "client",
+      "owner": "client",
+      "run_id": 47501304718,
+      "job_id": 145615714938,
+      "job_name": "client-smoke / rendered-client",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-rendered-client-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_budget": 1,
+      "original_log_consumed": false,
+      "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+      "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+      "owner_agent": "/root/merge_client_acceptance",
+      "state": "in_progress_unconsumed",
+      "registration_observed_at": "2026-12-05 08:55:34 UTC",
+      "last_fresh_metadata": {
+        "receipt": "137fe1068131b2ca1fde66c5c09a8cd638f5b883",
+        "observed_at": "2026-12-05 09:02:32 UTC",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "terminal_metadata": null,
+      "intent": null,
+      "consumption_marker": null,
+      "original_endpoint_requests": 0,
+      "original_log": null,
+      "retrieval_failure": null,
+      "original_artifact_budget_allocated": false
+    },
+    {
+      "lane": "city",
+      "owner": "client",
+      "run_id": 47501304718,
+      "job_id": 145615715028,
+      "job_name": "city-smoke / rendered-cities",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-rendered-cities-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_budget": 1,
+      "original_log_consumed": false,
+      "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+      "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+      "owner_agent": "/root/merge_client_acceptance",
+      "state": "in_progress_unconsumed",
+      "registration_observed_at": "2026-12-05 08:55:34 UTC",
+      "last_fresh_metadata": {
+        "receipt": "137fe1068131b2ca1fde66c5c09a8cd638f5b883",
+        "observed_at": "2026-12-05 09:02:32 UTC",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "terminal_metadata": null,
+      "intent": null,
+      "consumption_marker": null,
+      "original_endpoint_requests": 0,
+      "original_log": null,
+      "retrieval_failure": null,
+      "original_artifact_budget_allocated": false
+    },
+    {
+      "lane": "journey",
+      "owner": "client",
+      "run_id": 47501304718,
+      "job_id": 145615714970,
+      "job_name": "modern-smoke / rendered-journeys",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_budget": 1,
+      "original_log_consumed": false,
+      "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+      "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+      "owner_agent": "/root/merge_client_acceptance",
+      "state": "in_progress_unconsumed",
+      "registration_observed_at": "2026-12-05 08:55:34 UTC",
+      "last_fresh_metadata": {
+        "receipt": "137fe1068131b2ca1fde66c5c09a8cd638f5b883",
+        "observed_at": "2026-12-05 09:02:32 UTC",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "terminal_metadata": null,
+      "intent": null,
+      "consumption_marker": null,
+      "original_endpoint_requests": 0,
+      "original_log": null,
+      "retrieval_failure": null,
+      "original_artifact_budget_allocated": false
+    },
+    {
+      "lane": "ferry",
+      "owner": "client",
+      "run_id": 47501304718,
+      "job_id": 145615714932,
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-coastal-ferry-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_budget": 1,
+      "original_log_consumed": false,
+      "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+      "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+      "owner_agent": "/root/merge_client_acceptance",
+      "state": "in_progress_unconsumed",
+      "registration_observed_at": "2026-12-05 08:55:34 UTC",
+      "last_fresh_metadata": {
+        "receipt": "137fe1068131b2ca1fde66c5c09a8cd638f5b883",
+        "observed_at": "2026-12-05 09:02:32 UTC",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      "terminal_metadata": null,
+      "intent": null,
+      "consumption_marker": null,
+      "original_endpoint_requests": 0,
+      "original_log": null,
+      "retrieval_failure": null,
+      "original_artifact_budget_allocated": false
+    }
+  ],
+  "acquisition_rules": {
+    "fresh_exact_run_and_job_terminal_metadata_required": true,
+    "durable_terminal_intent_and_consumed_marker_before_call": true,
+    "one_call_per_original_job_id": true,
+    "error_body_is_not_log": true,
+    "failed_request_remains_consumed": true,
+    "no_retry_or_alternate_original_endpoint": true,
+    "preserve_complete_utf8_including_bom": true,
+    "save_and_full_readback_before_analysis": true,
+    "unavailable_large_saved_copy_requires_lossless_saved_chunks_not_original_retry": true
+  },
+  "scope": "Only these four newly allocated originals on this new source are available. Historical 0dba/D285 and isolated-source budgets remain spent. No ZIP is allocated here. Metadata may be polled in minutes; no original request until exact terminal conditions and durable consumption.",
+  "prohibited_actions": [
+    "original ZIP acquisition",
+    "rerun",
+    "cancel",
+    "source mutation",
+    "ref mutation",
+    "native/JVM execution"
+  ],
+  "native_acceptance_granted": false,
+  "last_metadata_poll": {
+    "size_bytes": 30366,
+    "sha256": "52002b57d7f7d7e8e7969ecc9947d72075dff056d52d7c9cc04ef74cd94460bc",
+    "git_blob": "137fe1068131b2ca1fde66c5c09a8cd638f5b883"
+  }
+}

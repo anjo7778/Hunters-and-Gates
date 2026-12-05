@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "kind": "fixed_ed600_journey_original_reader_pending_contract",
+  "ready": false,
+  "helper": {
+    "branch": "diagnostic/phase6-journey-vehicle-ticking-originals-20261205",
+    "workflow_path": ".github/workflows/phase6-journey-vehicle-ticking-originals.yml",
+    "ordered_parents": [
+      "ed600a3db3aa4094b83d755060bef2c96b2bcdf4"
+    ],
+    "commit": null,
+    "tree": null,
+    "run_id": null,
+    "job_id": null,
+    "log_identity": null
+  },
+  "code": {
+    "producer": {
+      "size_bytes": 29637,
+      "sha256": "1be111982967105670414156a9855e5684963d47d032e96a5305bdeb1467e7fc",
+      "git_blob": "485469de463d32850503f3a17e6bd266317984d3"
+    },
+    "workflow": {
+      "size_bytes": 37978,
+      "sha256": "6757d88b55ada5e5599db9ea9ebadfe6c534282398966dc449ff36b05881fd47",
+      "git_blob": "ac07306dc94be5060717cc6e26f805c809f8e998"
+    },
+    "spec": {
+      "size_bytes": 1601,
+      "sha256": "ff41a6ecfee7db7e05ae716f81f350f906ceac27741fe0d88b18a9227e4d841c",
+      "git_blob": "15649d229b66ad2bf8e66f6e0d412489633b39f7"
+    },
+    "decoder": {
+      "size_bytes": 31387,
+      "sha256": "4f8d39b9e5d7ad5da930674f5f2359d437c2a3516ca565f63277974f60b68b83",
+      "git_blob": "ea0a08d92d107a94302e3d1e6055b6cd97defea4"
+    }
+  },
+  "source_binding": {
+    "size_bytes": 29906,
+    "sha256": "52b123c23bdfcc2d6209d0f07f0c9a762a9c465a7e6c80647f1bd2d9f7c4147b",
+    "git_blob": "55ee9b731f71cfbc1a10db2fd996241a148b3d65"
+  },
+  "derivation": {
+    "size_bytes": 103622,
+    "sha256": "1fd352dd4c5eb82be82d56a24c191fbcf2e9173976b67e28adcc4e30f1a35da8",
+    "git_blob": "9f3a1676a438c713a09b0e15111212d717baed05"
+  },
+  "patch": {
+    "size_bytes": 36401,
+    "sha256": "cfee851d0c75621b24780efb5747eba0eec82d14cf8e5e56933b015d8d61510e",
+    "git_blob": "e4115f106353347b82820967a3f429f46963bd26"
+  },
+  "checker": {
+    "size_bytes": 20103,
+    "sha256": "594398c6ebd41a44fb637ea67ea0a69c2e762929f739fb066d8fa47f75bcd007",
+    "git_blob": "23b0b77982eafe1a1a803f06f0881770f31a08b9"
+  },
+  "proof": {
+    "size_bytes": 64607,
+    "sha256": "0f61ee5d725ec997b0d7e4c7e43ea8888eda6ce62d7b17fcc72747d6475f75d4",
+    "git_blob": "83b47347e4dbaa2e6a6f4756af9a2a77b38cc606"
+  },
+  "original": {
+    "source_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "source_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+    "source_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+    "event_head": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "source_role": "push_head",
+    "event": "push",
+    "source_branch": "diagnostic/phase6-journey-vehicle-ticking-observation-20261205",
+    "source_workflow": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+    "run_id": 47490471534,
+    "run_attempt": 1,
+    "job_id": 145581813559,
+    "job_name": "rendered-journeys",
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "terminal_metadata": {
+      "size_bytes": 18017,
+      "sha256": "9018b0002220a13e01b9dbdf6f8fc9d20a15decc7e5d4941ea3326732420aac8",
+      "git_blob": "c4151ed4ff8ec067f019b8f85d461bfc2d49ccc9"
+    },
+    "artifact_id": 15923260384,
+    "artifact_name": "huntersgates-modern-journeys-ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "artifact_bytes": 14840247,
+    "artifact_sha256": "c0291037d66fa3a0b0bba00ed24207a20567baf5591a830a7c2f151114a8a411",
+    "artifact_metadata": {
+      "size_bytes": 1178,
+      "sha256": "9240ad1bf2adb3521282aceecf3281a64d72c43895416d3c2aae53d5949b86d7",
+      "git_blob": "e473fdf20c9857e0e633a40f0f3dff9f7b34b389"
+    },
+    "root_original_log_custody": {
+      "size_bytes": 1051,
+      "sha256": "9b393cdfc48b380e723016bde82e88faa0b75d3a9a504c37092fa315f941c836",
+      "git_blob": "9662fd576c2500cf44bedb23cb29b131064e4df8"
+    }
+  },
+  "acquisition": {
+    "owner": "/root",
+    "planned_original_artifact_request_limit": 1,
+    "artifact_requests_by_author": 0,
+    "original_job_log_requests_by_reader": 0,
+    "no_retry_or_alternate_acquisition": true,
+    "physical_acquisition_observed": false,
+    "root_future_budget_required": true,
+    "source_checkout_is_original_push_head": true,
+    "whole_zip_retention_days": 90
+  },
+  "unchanged_bounds": {
+    "zip_bytes": 134217728,
+    "member_bytes": 16777216,
+    "expanded_bytes": 536870912,
+    "members": 512,
+    "original_report_bytes": 16777216,
+    "derived_document_bytes": 16777216,
+    "watchdog_bytes": 1048576,
+    "receipt_bytes": 1048576,
+    "aggregate_portable_payload_bytes": 4194304,
+    "helper_log_bytes": 16777216,
+    "helper_log_lines": 150000,
+    "header_characters": 16384,
+    "job_minutes": 15,
+    "source_whole_movement_json_bytes": 65536,
+    "source_whole_movement_json_lines": 2048
+  },
+  "exports": [
+    {
+      "name": "inspection.json",
+      "kind": "derived custody receipt",
+      "present": null
+    },
+    {
+      "name": "original-result.json.gz",
+      "kind": "lossless whole original report",
+      "present": null
+    },
+    {
+      "name": "original-watchdog-modern-smoke.txt",
+      "kind": "conditional exact original watchdog member",
+      "present": null
+    },
+    {
+      "name": "derived-movement-sections.json.gz",
+      "kind": "whole original journey_movement_chunk_observation value, including vehicle_ticking if present; separately labeled derived JSON",
+      "present": null
+    }
+  ],
+  "decoder_preservation": {
+    "executable_tail_bytes": 24192,
+    "unchanged_top_level_functions": 19,
+    "changes_are_only_comment_spec_and_source_pins": true,
+    "original_literal_failure_checks_unchanged": true,
+    "whole_recursive_comparison_unchanged": true,
+    "factory_invoked": false,
+    "actual_or_synthetic_log_parsed": false
+  },
+  "dependencies": {
+    "strict_utilities": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "git_hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "gzip32_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "independent_peers": {
+    "producer": null,
+    "decoder": null
+  },
+  "native_acceptance_granted": false,
+  "remaining_gates": [
+    "Independent producer/source/custody and decoder pairing peers.",
+    "Root exact helper full-tree/sole-parent review, ready-only fill and new one-shot original ZIP budget before branch launch.",
+    "Actual helper terminal/source/run/job and complete saved-log identity must be bound by caller.",
+    "Every original/derived declared frame or omission is accounted for, preserving refusal and unavailable evidence."
+  ],
+  "limitations": [
+    "No observed report or future frame is claimed. Raw bytes remain authoritative even when strict parsing is unavailable.",
+    "Current total-deadline charter-wait wording is root's saved-log finding, not a reinspection of the4.8MB log by this author.",
+    "No prior286 taxi timeout cause, absent native work, later-leg completion or combined qualification is inferred.",
+    "No new semantic decoder for vehicle state; whole parent preservation retains the writer's existing scope and limits."
+  ]
+}

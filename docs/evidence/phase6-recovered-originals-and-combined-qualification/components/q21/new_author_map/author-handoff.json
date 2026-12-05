@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "combined157af_final21_reader_author_preparation_handoff",
+  "status": "source_frozen_ready_false_peer_pending",
+  "source_files": {
+    "producer": {
+      "size_bytes": 78380,
+      "sha256": "c1dda4c397b20a752187fdd389cf4a1ac7c936ccc3b2c35e505f42d801eb9832",
+      "git_blob": "88f78fb911834bae4c2d89296c137b60fa1982fe"
+    },
+    "parser": {
+      "size_bytes": 39136,
+      "sha256": "400d1e7a4c2afd59e9d8eb7f566a88b682153149b45fd5bcb71b709091f472ed",
+      "git_blob": "80467f1270c2bad5faee91e280a947956e5d5485"
+    },
+    "specification": {
+      "size_bytes": 18432,
+      "sha256": "35cc8b1da06e2fd408d26a37c5bdeffea43ed3b2ea2cfb28d1a8f57f3b18b04b",
+      "git_blob": "c78693590908187f398594c365eeb233b9eb4d49"
+    },
+    "workflow": {
+      "size_bytes": 107143,
+      "sha256": "96f2221df8bb86dfd426cb007ad63864b9f0247f2a782da155a8dae863b94edc",
+      "git_blob": "5890e228a1cddc4fa5a89ef87f298dc112457b63"
+    }
+  },
+  "derivation": {
+    "size_bytes": 72446,
+    "sha256": "b8212e7e29455e9d3c34bbfed9fed5f04286f1814bf8c22cdc26aca729d5ac02",
+    "git_blob": "c633188bd8db54675d855408f8c7d37cb788f737"
+  },
+  "patch": {
+    "size_bytes": 47267,
+    "sha256": "5133ea8e030c69ba4fb58939365bb3eb1fdba81552d050d190122b9615507319",
+    "git_blob": "97da563534791d151ecec26bf29b5510c9e475c0"
+  },
+  "checker": {
+    "size_bytes": 19224,
+    "sha256": "f65a4aa7bca136d2b97366ffb6354884f016855ec7ea67b42ce2b94f1d71a0ba",
+    "git_blob": "84a220b4a28ed8fc77a3fe944ba10435f616649a"
+  },
+  "proof": {
+    "size_bytes": 232173,
+    "sha256": "f48e66c42bb50da5aa61fdf07187ddd2f585836b752fc8f75cfc99028c864eb3",
+    "git_blob": "e92e809a7d473ee71af95b2efdaffcc24e1e5fde"
+  },
+  "inputs": {
+    "size_bytes": 15951,
+    "sha256": "4c3385a7bfc13476da4ed604dfe23d1d5b7ef71645084013f7bb2cda372456ff",
+    "git_blob": "85d2b2df25c24e4036eb6df360b68cba87a94960"
+  },
+  "source_binding": {
+    "size_bytes": 32669,
+    "sha256": "27be94b4a4db0de7590cfdce38ae55db35339391f08fdb1fefe4655e1eae3fd1",
+    "git_blob": "59e8f2b96471b085b09b069924a4e873989f2167"
+  },
+  "contract": {
+    "size_bytes": 5399,
+    "sha256": "9091d8c4b527b94fd884febc293c6e9d922d4c0fd22a32011d43027bf97c2b77",
+    "git_blob": "bde056e6ece72b552bd17804a152aef2d8906b3c"
+  },
+  "readme": {
+    "size_bytes": 4798,
+    "sha256": "ff4771c545f1fee0a96d754112cdbd6c661e99d8d8d2c2a10b8377c447fe5dd2",
+    "git_blob": "47448f58f0f89e3ef32ff11dd91dd73b507875dc"
+  },
+  "checks": 2560,
+  "review_requests": {
+    "producer_owner": "/root/merge_native_systems",
+    "parser_owner": "/root/merge_client_acceptance",
+    "producer_peer": null,
+    "parser_peer": null
+  },
+  "root_next_steps": "Keep all archive allocations pending. Independently review source, exact final terminal/custody fill and complete actual helper tree before any ref or one-time original request. A separate scoped core diagnosis can require permanent retirement of this whole21 preparation for157af; no current or earlier budget may overlap.",
+  "actions": {
+    "reader_execution": false,
+    "parser_factory_execution": false,
+    "replay_execution": false,
+    "native_execution": false,
+    "archive_request": false,
+    "ref_action": false
+  },
+  "source_case_inventory": "458146b521f41b9875473efeef67863835265ef4",
+  "launch_inventory": "25543de8ce5a51f359c325554925d499d9f0e567",
+  "spacing_delta": "32dc2db3beff9da745e8911ed792ee150ab00620"
+}

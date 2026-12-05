@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "root_one_shot_fbb_original_reader_launch_intent",
+  "at_utc": "2026-12-05 08:18:48 UTC",
+  "branch": "diagnostic/phase6-ferry-clamp-originals-20261205",
+  "candidate": "138c9520872a36a6a99cb189a690e37de5d80d68",
+  "tree": "dc2f5e5bf854141fed63e219439a1c64f78f2742",
+  "sole_parent": "fbb9308de9db38fe532d00929ce31304e0123bad",
+  "contract": {
+    "size_bytes": 10827,
+    "sha256": "c42b5fe4ab67068245f79887c21e10f8079fdd775b5e88d1416c20e440895b8a",
+    "git_blob": "74bca49258f57ffe9200022121c7df03833f714a"
+  },
+  "fresh_original_metadata": {
+    "size_bytes": 20720,
+    "sha256": "0b8bc48bca3c46bb3e9f428044ade35e9265d61c1a192bedbd04f6e1024e052c",
+    "git_blob": "6cc4f8f3ca93dc88c2413502993ffbd94c6de236"
+  },
+  "original_artifact_id": 15922023894,
+  "original_ZIP_requests_before": 0,
+  "maximum_original_ZIP_attempts": 1,
+  "required_order": "durable consumed budget; fresh absence; atomic branch create; exact ref/source readback; original helper log only after terminal and separate durable log-budget consumption",
+  "original_owner": "/root",
+  "retry_allowed": false,
+  "main_or_release_mutation": false,
+  "native_acceptance": false
+}

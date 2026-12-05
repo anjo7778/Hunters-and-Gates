@@ -1,0 +1,1463 @@
+{
+  "schema": 1,
+  "kind": "fresh_final21_source_and_metadata_retarget_requirements",
+  "ready": false,
+  "prepared_only": true,
+  "executable_reader_authored": false,
+  "native_acceptance_granted": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 206,
+  "static_source_input": {
+    "candidate": {
+      "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+      "ordered_parents": [
+        "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ],
+      "publication_binding": null,
+      "actual_PR_test_merge": null
+    },
+    "case_inventory_review": {
+      "size_bytes": 18679,
+      "sha256": "705e1ef39dafa71d4582d514c416f82c889b5c407a910c9c875956a88788227e",
+      "git_blob": "458146b521f41b9875473efeef67863835265ef4"
+    },
+    "source_inventory": {
+      "size_bytes": 34920,
+      "sha256": "5aa4980384f866f711351870f15ad2e73812732fc82d538fe232be1ceeb71f01",
+      "git_blob": "382f6ebcdedfa7a8c97a341e3290e42818a587af"
+    },
+    "complete_composition_peer": {
+      "size_bytes": 8505,
+      "sha256": "7d54c80668be63adc473284bbe820d0ae39dc8233578f0a8919a6038d1777fb0",
+      "git_blob": "1c3783bd9d126603094ae44f3ec66e8740060443"
+    },
+    "static_proof": {
+      "size_bytes": 155652,
+      "sha256": "6691797d2117267c7bf4fb4d506fffcf60fccb590e31a149427a002e9dc6c286",
+      "git_blob": "e0ddfd19b0c82036f1e540a227aaf240af774047"
+    }
+  },
+  "reviewed_reuse_basis": {
+    "readiness_template": {
+      "size_bytes": 32551,
+      "sha256": "37e6bcc5dcac1f83a2dfd1caf2c8d88614a2ec83f9e0de67ef9cc62c1b34bc20",
+      "git_blob": "9252b5256bcbe4c3960099f1707e06cd69aa8975"
+    },
+    "writer": {
+      "size_bytes": 78372,
+      "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39",
+      "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123"
+    },
+    "parser": {
+      "size_bytes": 39128,
+      "sha256": "99a76ff0d801d4017f6d3b493401b98b8fb47c184b0954b11a8681562a01086d",
+      "git_blob": "0597ed27137b00a82cbf9babba13a37749328d29"
+    },
+    "workflow": {
+      "size_bytes": 105040,
+      "sha256": "416ddec2f015f54161b200893e6f87cecc8d534e69ee59971d49b4bb46e55e43",
+      "git_blob": "27ee32e001b31b0b00d448fe63e7cc632be7ce1c"
+    },
+    "historical_shape_spec": {
+      "size_bytes": 18210,
+      "sha256": "6a51db1edfd1b534773ec224a7b241c09dcb44b73aa30235ec24d00cd83f5a9e",
+      "git_blob": "b714cbc19d98585f8da5529c114a0c9da3b493f8"
+    },
+    "historical_fill_contract": {
+      "size_bytes": 20188,
+      "sha256": "d7b001c8809c36c2a4dcf1d73d7705e9cee61f4e10058caed2eef44866caafd6",
+      "git_blob": "c30f0b58ff930b7712cea81c9cd7c7ca0fd7976d"
+    },
+    "scope": "Read-only source/shape baselines. No old helper or original source request is reactivated."
+  },
+  "future_qualification_binding": {
+    "head": {
+      "commit": null,
+      "tree": null,
+      "ref": null
+    },
+    "base": {
+      "commit": null,
+      "tree": null,
+      "ref": "main"
+    },
+    "test_merge": {
+      "commit": null,
+      "tree": null,
+      "ordered_parents": null
+    },
+    "fresh_PR_metadata_blob": null,
+    "head_source_equality_to_reviewed_candidate_blob": null,
+    "generated_merge_equals_head_tree_proof": null,
+    "actual_current_main_preservation_review_blob": null,
+    "current_case_inventory_review_binding_blob": null,
+    "canonical_workflow_and_trigger_review_blob": null
+  },
+  "source_roles": {
+    "merge_jobs": 15,
+    "head_jobs": 4,
+    "head_and_base_jobs": 1,
+    "no_checkout_jobs": 1,
+    "actual_role_bindings": null
+  },
+  "required_runs": [
+    {
+      "key": "powers",
+      "workflow": ".github/workflows/powers.yml",
+      "required_event": "pull_request",
+      "required_first_attempt": 1,
+      "required_jobs": 12,
+      "current_job_gate": null,
+      "actual_run_id": null,
+      "actual_attempt": null,
+      "actual_head": null,
+      "actual_base": null,
+      "actual_PR_binding": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "metadata_blob": null
+    },
+    {
+      "key": "preflight",
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "required_event": "pull_request",
+      "required_first_attempt": 1,
+      "required_jobs": 2,
+      "current_job_gate": "same repository and head ref starts integration/phase6-",
+      "actual_run_id": null,
+      "actual_attempt": null,
+      "actual_head": null,
+      "actual_base": null,
+      "actual_PR_binding": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "metadata_blob": null
+    },
+    {
+      "key": "restart",
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "required_event": "pull_request",
+      "required_first_attempt": 1,
+      "required_jobs": 2,
+      "current_job_gate": "same repository and head ref starts integration/phase6-",
+      "actual_run_id": null,
+      "actual_attempt": null,
+      "actual_head": null,
+      "actual_base": null,
+      "actual_PR_binding": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "metadata_blob": null
+    },
+    {
+      "key": "compatibility",
+      "workflow": ".github/workflows/compatibility.yml",
+      "required_event": "pull_request",
+      "required_first_attempt": 1,
+      "required_jobs": 1,
+      "current_job_gate": null,
+      "actual_run_id": null,
+      "actual_attempt": null,
+      "actual_head": null,
+      "actual_base": null,
+      "actual_PR_binding": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "metadata_blob": null
+    },
+    {
+      "key": "currency",
+      "workflow": ".github/workflows/currency-candidate.yml",
+      "required_event": "pull_request",
+      "required_first_attempt": 1,
+      "required_jobs": 1,
+      "current_job_gate": null,
+      "actual_run_id": null,
+      "actual_attempt": null,
+      "actual_head": null,
+      "actual_base": null,
+      "actual_PR_binding": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "metadata_blob": null
+    },
+    {
+      "key": "history",
+      "workflow": ".github/workflows/history-rules.yml",
+      "required_event": "pull_request",
+      "required_first_attempt": 1,
+      "required_jobs": 1,
+      "current_job_gate": null,
+      "actual_run_id": null,
+      "actual_attempt": null,
+      "actual_head": null,
+      "actual_base": null,
+      "actual_PR_binding": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "metadata_blob": null
+    },
+    {
+      "key": "delivery",
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "required_event": "pull_request",
+      "required_first_attempt": 1,
+      "required_jobs": 1,
+      "current_job_gate": null,
+      "actual_run_id": null,
+      "actual_attempt": null,
+      "actual_head": null,
+      "actual_base": null,
+      "actual_PR_binding": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "metadata_blob": null
+    },
+    {
+      "key": "curios",
+      "workflow": ".github/workflows/curios-dependency-audit.yml",
+      "required_event": "pull_request",
+      "required_first_attempt": 1,
+      "required_jobs": 1,
+      "current_job_gate": null,
+      "actual_run_id": null,
+      "actual_attempt": null,
+      "actual_head": null,
+      "actual_base": null,
+      "actual_PR_binding": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "metadata_blob": null
+    }
+  ],
+  "required_jobs": [
+    {
+      "lane": "core",
+      "run_group": "powers",
+      "job_name": "build-and-test",
+      "reusable_workflow": null,
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-test-results-{test_merge}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        },
+        {
+          "role": "candidate-package",
+          "name_template": "huntersgates-{test_merge}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": []
+    },
+    {
+      "lane": "staff",
+      "run_group": "powers",
+      "job_name": "native-staff / native-staff-candidate",
+      "reusable_workflow": ".github/workflows/wukong-staff-port.yml",
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "wukong-native-staff-diagnostics",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": [
+        "client-evidence/staff_idle.png",
+        "client-evidence/staff_dodge.png",
+        "client-evidence/staff_heavy_scaled.png"
+      ]
+    },
+    {
+      "lane": "client",
+      "run_group": "powers",
+      "job_name": "client-smoke / rendered-client",
+      "reusable_workflow": ".github/workflows/client.yml",
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-rendered-client-{test_merge}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 268435456,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 1073741824,
+            "members_max": 2048
+          }
+        }
+      ],
+      "portable_png_members": [
+        "phone_identity.png",
+        "sanctuary_vault_rejoined.png"
+      ]
+    },
+    {
+      "lane": "city",
+      "run_group": "powers",
+      "job_name": "city-smoke / rendered-cities",
+      "reusable_workflow": ".github/workflows/city-client.yml",
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-rendered-cities-{test_merge}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": [
+        "cities_creation.png",
+        "city_rejoined.png"
+      ]
+    },
+    {
+      "lane": "journey",
+      "run_group": "powers",
+      "job_name": "modern-smoke / rendered-journeys",
+      "reusable_workflow": ".github/workflows/modern-world.yml",
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-modern-journeys-{test_merge}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": [
+        "passenger_flight_leg1_arrival.png",
+        "private_charter_leg1_arrival.png",
+        "reopened_property.png"
+      ]
+    },
+    {
+      "lane": "ferry",
+      "run_group": "powers",
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "reusable_workflow": ".github/workflows/modern-world.yml",
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-modern-coastal-ferry-{test_merge}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": [
+        "coastal_ferry_leg1_arrival.png",
+        "return_ferry_leg1_arrival.png"
+      ]
+    },
+    {
+      "lane": "city-order-3",
+      "run_group": "powers",
+      "job_name": "city-smoke / independent-city-orders (3)",
+      "reusable_workflow": ".github/workflows/city-client.yml",
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-city-order-3-{test_merge}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": [
+        "forward_creation.png",
+        "reverse_creation.png"
+      ]
+    },
+    {
+      "lane": "city-order-23",
+      "run_group": "powers",
+      "job_name": "city-smoke / independent-city-orders (23)",
+      "reusable_workflow": ".github/workflows/city-client.yml",
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-city-order-23-{test_merge}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": [
+        "forward_creation.png",
+        "reverse_creation.png"
+      ]
+    },
+    {
+      "lane": "modern-order-24",
+      "run_group": "powers",
+      "job_name": "modern-smoke / independent-modern-orders (24)",
+      "reusable_workflow": ".github/workflows/modern-world.yml",
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-modern-order-24-{test_merge}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": [
+        "modern-order-24-forward/modern-evidence/creation.png",
+        "modern-order-24-reverse/modern-evidence/creation.png"
+      ]
+    },
+    {
+      "lane": "modern-order-29",
+      "run_group": "powers",
+      "job_name": "modern-smoke / independent-modern-orders (29)",
+      "reusable_workflow": ".github/workflows/modern-world.yml",
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-modern-order-29-{test_merge}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": [
+        "modern-order-29-forward/modern-evidence/creation.png",
+        "modern-order-29-reverse/modern-evidence/creation.png"
+      ]
+    },
+    {
+      "lane": "city-disabled",
+      "run_group": "powers",
+      "job_name": "city-smoke / city-disabled-order-control",
+      "reusable_workflow": ".github/workflows/city-client.yml",
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-city-disabled-order-control-{test_merge}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": []
+    },
+    {
+      "lane": "native-modern",
+      "run_group": "powers",
+      "job_name": "modern-smoke / native-modern",
+      "reusable_workflow": ".github/workflows/modern-world.yml",
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-modern-native-{test_merge}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": []
+    },
+    {
+      "lane": "preflight-linux",
+      "run_group": "preflight",
+      "job_name": "exact-workshop-preflight",
+      "reusable_workflow": null,
+      "checkout_role": "head",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "phase6-workshop-diagnostic-{head}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": []
+    },
+    {
+      "lane": "preflight-windows",
+      "run_group": "preflight",
+      "job_name": "windows-workshop-qualification",
+      "reusable_workflow": null,
+      "checkout_role": "head",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "phase6-workshop-windows-{head}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": []
+    },
+    {
+      "lane": "restart-linux",
+      "run_group": "restart",
+      "job_name": "native-process-restart (ubuntu-latest, Linux)",
+      "reusable_workflow": null,
+      "checkout_role": "head",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "phase6-workshop-restart-Linux-{head}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 134217728,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": []
+    },
+    {
+      "lane": "restart-windows",
+      "run_group": "restart",
+      "job_name": "native-process-restart (windows-latest, Windows)",
+      "reusable_workflow": null,
+      "checkout_role": "head",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "phase6-workshop-restart-Windows-{head}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 134217728,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": []
+    },
+    {
+      "lane": "compatibility",
+      "run_group": "compatibility",
+      "job_name": "compatibility",
+      "reusable_workflow": null,
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "neoforge-1.21.1-results-{run_id}",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "metadata_blob": null,
+          "original_allocation_receipt": null,
+          "custody_copy_identity": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "portable_png_members": []
+    },
+    {
+      "lane": "currency",
+      "run_group": "currency",
+      "job_name": "currency-trial",
+      "reusable_workflow": null,
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [],
+      "portable_png_members": []
+    },
+    {
+      "lane": "history",
+      "run_group": "history",
+      "job_name": "history-rules",
+      "reusable_workflow": null,
+      "checkout_role": "merge",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [],
+      "portable_png_members": []
+    },
+    {
+      "lane": "delivery",
+      "run_group": "delivery",
+      "job_name": "upgrade",
+      "reusable_workflow": null,
+      "checkout_role": "head_and_base",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [],
+      "portable_png_members": []
+    },
+    {
+      "lane": "curios",
+      "run_group": "curios",
+      "job_name": "audit",
+      "reusable_workflow": null,
+      "checkout_role": "no_checkout",
+      "run_id": null,
+      "attempt": null,
+      "job_id": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "executed_checkout_commit": null,
+      "base_checkout_commit": null,
+      "terminal_metadata_blob": null,
+      "original_log": {
+        "owner": null,
+        "allocation_receipt": null,
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "artifacts": [],
+      "portable_png_members": []
+    }
+  ],
+  "required_counts": {
+    "PR_runs": 8,
+    "jobs": 21,
+    "qualifying_workflow_bodies": 12,
+    "artifact_slots": 18,
+    "artifact_producing_lanes": 17,
+    "log_only_lanes": 4
+  },
+  "retarget_matrix": [
+    {
+      "surface": "Source and branch contract",
+      "changes": "Fill actual new head/base/test-merge commit and tree identities, PR head/base refs, ordered merge parents, new source inventory binding and the new helper branch. Head branch hardcodes change only if the actual qualifying branch changes; the retired helper branch must not be reused.",
+      "preserve": "PR206/repository, ordered [base,head], merge tree equals head, helper's sole parent is the reviewed qualifying head."
+    },
+    {
+      "surface": "Producer b374 source literals",
+      "changes": "Retarget the fixed helper-branch literal in validate_spec and, only if needed, the fixed head-branch literal. Any corresponding provenance prose must name the new episode honestly. Rebuild the embedded workflow from the complete exact new producer.",
+      "preserve": "All Python custody/API/ZIP/CRC/post-hash/source/selection/XML/replay/export logic, 50 canonical path pins, 21 lane roles/names, original verifier calls and processing limits."
+    },
+    {
+      "surface": "Parser 0597 source literals",
+      "changes": "Retarget the same fixed helper/head-branch bindings and update WRITER_SCRIPT to the actual reviewed new producer Git blob. Review full indexed forward/reverse derivation against the complete retained parser.",
+      "preserve": "Framing/strict JSON/UTF-8/base64/hash/source/header/summary/index/error/omission logic; lane maps, selectors, all structural and byte caps, gzip-original and PNG byte-verification semantics."
+    },
+    {
+      "surface": "Workflow metadata and embedding",
+      "changes": "Use a fresh root-selected helper path and branch, matching push and job-ref predicate, truthfully named metadata and the exact final spec/producer embedding. Resolve actual head/merge from the fixed spec.",
+      "preserve": "Pinned actions, read-only permissions, disabled checkout credentials, 120-minute helper limit, explicit unfilled refusal, complete 90-day custody with always-upload/compression-level0, no original Actions-log endpoint."
+    },
+    {
+      "surface": "Eight runs and 21 jobs",
+      "changes": "Bind exactly the fresh PR attempt1 run identities and named job membership, exact event/head/base/PR/workflow and terminal job outcomes. Four reusable workflow bodies are not extra workflow runs.",
+      "preserve": "All canonical commands/profiles/resources/limits/strict verifiers; 12 powers jobs, two preflight, two restart and five singleton groups. Isolated diagnostic pushes cannot substitute."
+    },
+    {
+      "surface": "Eighteen original artifact slots",
+      "changes": "Bind exact new artifact names using each actual checkout role or compatibility run ID; then metadata-proven present/absent and full ID/size/SHA. Separate original ZIP identity from any later custody-copy artifact.",
+      "preserve": "Two distinct core slots, four log-only lanes, per-slot archive bounds and 2GiB aggregate. A successful carrier cannot silently lack its required artifact."
+    },
+    {
+      "surface": "21 original logs",
+      "changes": "Root separately assigns/records each new once-only request and actual present/retrieval_failed/not_requested outcome as allowed. Preserve full UTF-8/BOM plus byte/Git/SHA readback before interpretation.",
+      "preserve": "Failed retrieval remains final; no retry/alternate endpoint. Four log-only lanes require an explicit retrieval outcome. The reader only authenticates already-saved Git logs."
+    },
+    {
+      "surface": "Case inventory and qualification",
+      "changes": "Bind this new static review to the eventual unchanged candidate source and actual generated merge; later compare actual original records against all fixed counts/sets.",
+      "preserve": "Original XML records are not deduplicated. Preserve every actual failure/error/skip/disabled/missing record, and keep replay completion separate from native qualification, source21, release12+publisher, activation and released-pack operations."
+    }
+  ],
+  "unchanged_limits": {
+    "writer": {
+      "portable_payload_bytes": 4194304,
+      "portable_png_total_bytes": 2097152,
+      "portable_png_member_bytes": 4000000,
+      "original_logs_max_bytes": 16777216,
+      "selected_text_member_bytes": 33554432,
+      "replay_seconds_per_lane": 300
+    },
+    "aggregate_original_ZIP_bytes": 2147483648,
+    "archive_profiles": {
+      "standard": {
+        "zip_bytes_max": 134217728,
+        "member_bytes_max": 33554432,
+        "expanded_bytes_max": 536870912,
+        "members_max": 1024
+      },
+      "client": {
+        "zip_bytes_max": 268435456,
+        "member_bytes_max": 33554432,
+        "expanded_bytes_max": 1073741824,
+        "members_max": 2048
+      },
+      "restart": {
+        "zip_bytes_max": 134217728,
+        "member_bytes_max": 134217728,
+        "expanded_bytes_max": 536870912,
+        "members_max": 1024
+      }
+    },
+    "archive_profile_slots": {
+      "standard": 15,
+      "client": 1,
+      "restart": 2
+    },
+    "producer_hard_ceiling": {
+      "zip_bytes_max": 536870912,
+      "member_bytes_max": 134217728,
+      "expanded_bytes_max": 4294967296,
+      "members_max": 8192
+    },
+    "parser_literal": "{logBytes:16*1024*1024,logLines:150000,headerChars:16384,payloadTotal:4*1024*1024,metadataBytes:1024*1024,pngBytes:2*1024*1024,frames:512,inventoryItems:4120,originalBytes:32*1024*1024,jsonDepth:64,jsonNodes:100000}",
+    "helper_minutes": 120,
+    "custody_days": 90,
+    "per_original_verifier_CLI_seconds": 240,
+    "scope": "Hard ceilings do not authorize enlarging the actual per-slot bounds. Preserve the narrower exact 18 slot profiles, same full-byte streaming and explicit portable omissions."
+  },
+  "decoder_completeness": "The retained parser authenticates compressed payload bytes and framing. Gzip original bytes still require the separately reviewed bounded decoder followed by exact original length/SHA/Git verification. Preserve that separation; a framed compressed payload alone does not prove recovered originals or native acceptance.",
+  "trigger_and_source_checks": [
+    "Recheck actual PR changed paths, same-repository integration/phase6- predicates and the actual fresh eight-run set. The reviewed candidate has a substantive closeout README/inventory under the existing shared four-workflow path filter, but a planned path is not a run registration.",
+    "Freshly bind all 50 canonical path pins at the actual qualified head and generated merge. This pre-review directly bound all 50 at candidate157af only, with full bodies for the 12 qualifying workflows.",
+    "Preserve current main as well as the reviewed source baseline. If the generated merge tree differs from the reviewed head, the retained reader gate stops; do not disable it or overwrite main to manufacture equality.",
+    "Reader preparation can overlap the first canonical run. A launch-ready helper still requires exact terminal metadata, original-log outcomes, original-artifact metadata/absence, all source roles, paired source/decoder review and actual whole helper tree review."
+  ],
+  "future_reader": {
+    "source_parent": null,
+    "branch": null,
+    "path": null,
+    "producer_blob": null,
+    "parser_blob": null,
+    "workflow_blob": null,
+    "filled_spec_blob": null,
+    "source_peer_blob": null,
+    "whole_tree_peer_blob": null,
+    "commit": null,
+    "tree": null,
+    "launch_receipt": null,
+    "run_id": null,
+    "job_id": null,
+    "original_artifact_allocation_receipt": null,
+    "original_helper_log_allocation_receipt": null
+  },
+  "historical_spent_boundary": {
+    "retired_source_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "retired_source_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "retired_helper_branch": "diagnostic/phase6-final21-evidence-reader-20261204",
+    "retired_original_log_pairs": [
+      {
+        "lane": "core",
+        "run_id": 47420134157,
+        "job_id": 145346174984,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "staff",
+        "run_id": 47420134157,
+        "job_id": 145346176022,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "client",
+        "run_id": 47420134157,
+        "job_id": 145346175787,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "city",
+        "run_id": 47420134157,
+        "job_id": 145346176074,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "journey",
+        "run_id": 47420134157,
+        "job_id": 145346176085,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "ferry",
+        "run_id": 47420134157,
+        "job_id": 145346175476,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "city-order-3",
+        "run_id": 47420134157,
+        "job_id": 145346175875,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "city-order-23",
+        "run_id": 47420134157,
+        "job_id": 145346176172,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "modern-order-24",
+        "run_id": 47420134157,
+        "job_id": 145346176091,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "modern-order-29",
+        "run_id": 47420134157,
+        "job_id": 145346175998,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "city-disabled",
+        "run_id": 47420134157,
+        "job_id": 145346176099,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "native-modern",
+        "run_id": 47420134157,
+        "job_id": 145346175797,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "preflight-linux",
+        "run_id": 47420134195,
+        "job_id": 145346175180,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "preflight-windows",
+        "run_id": 47420134195,
+        "job_id": 145346175975,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "restart-linux",
+        "run_id": 47420134137,
+        "job_id": 145346174685,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "restart-windows",
+        "run_id": 47420134137,
+        "job_id": 145346175217,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "compatibility",
+        "run_id": 47420134127,
+        "job_id": 145346174888,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "currency",
+        "run_id": 47420134106,
+        "job_id": 145346173527,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "history",
+        "run_id": 47420134186,
+        "job_id": 145346174982,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "delivery",
+        "run_id": 47420134180,
+        "job_id": 145346175042,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      },
+      {
+        "lane": "curios",
+        "run_id": 47420134134,
+        "job_id": 145346173443,
+        "attempt": 1,
+        "state": "spent_final_no_retry",
+        "basis": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+      }
+    ],
+    "authority": "Readiness template9252 preserves root's closed budget instruction for all 21 old original run/job pairs. Existing original ZIP and retained-copy ledgers remain root-owned and unchanged; no old source or reader budget is reopened.",
+    "new_budget_granted": false,
+    "new_allocations": null,
+    "known_old_run_or_job_ids_may_fill_new_spec": false
+  },
+  "current_decision_scope": "Static inventory for candidate157af is clear. Root retains the publication decision and the Modern/Journey diagnosis holds. Newly recovered JR2 originals are being interpreted separately. No outcome, proposed correction or combined-source qualification is inferred here.",
+  "actions": {
+    "source_or_workflow_edits": 0,
+    "refs": 0,
+    "original_endpoint_requests": 0,
+    "root_like_allocations": 0,
+    "native_or_project_execution": 0,
+    "reader_or_decoder_factory_execution": 0,
+    "full_tree_or_big_plan_requests": 0
+  }
+}

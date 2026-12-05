@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "root_ed600_original_reader_atomic_branch_readback",
+  "at_utc": "2026-12-05 08:31:29 UTC",
+  "branch": "diagnostic/phase6-journey-vehicle-ticking-originals-20261205",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-journey-vehicle-ticking-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAR3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtam91cm5leS12ZWhpY2xlLXRpY2tpbmctb3JpZ2luYWxzLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-journey-vehicle-ticking-originals-20261205",
+    "object": {
+      "sha": "4c960e1c92387357b9cbff57024a5d415d3ae9f4",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/4c960e1c92387357b9cbff57024a5d415d3ae9f4"
+    }
+  },
+  "actual_commit": {
+    "sha": "4c960e1c92387357b9cbff57024a5d415d3ae9f4",
+    "node_id": "C_kwDOWB8r6NoAKDRjOTYwZTFjOTIzODczNTdiOWNiZmY1NzAyNGE1ZDQxNWQzYWU5ZjQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/4c960e1c92387357b9cbff57024a5d415d3ae9f4",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/4c960e1c92387357b9cbff57024a5d415d3ae9f4",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T08:25:58Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T08:25:58Z"
+    },
+    "tree": {
+      "sha": "67f9552f67be33bfe3e96abc1f8fafceb49bd7da",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/67f9552f67be33bfe3e96abc1f8fafceb49bd7da"
+    },
+    "message": "Preserve original ED600 Journey report and whole native vehicle observations",
+    "parents": [
+      {
+        "sha": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/ed600a3db3aa4094b83d755060bef2c96b2bcdf4"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "contract": "51ac36e7725604b864032f62e88afd03299cdc28",
+  "intent": "ee89db8fe85c87f48f61b8b1809529f71041382e",
+  "original_artifact_budget_consumed": "e43e4e4ae28ab7050a750a998847ce22bcd40816",
+  "fresh_absence": "66049762684ffcf66943414577f17ae65f0b27c8",
+  "one_new_workflow_only": true,
+  "source_tree_peer": "034f0b911e23c11e278498c58771eb53daa97841",
+  "original_log_owner": "/root",
+  "original_log_requests": 0,
+  "native_acceptance": false
+}

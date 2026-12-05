@@ -1,0 +1,2751 @@
+{
+  "schema": 1,
+  "kind": "checkpoint11_frozen_root_saved_object_inventory",
+  "frozen_at_utc": "2026-12-05 09:22:52 UTC",
+  "base_evidence_head": "3d6f3f45e55fa3fd3fbf371180d596c60db4fdcb",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev10/composition_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ab8d97d33819c73d89fd484e4342abcc162d7d5",
+      "size_bytes": 13454,
+      "sha256": "74559757268481bab6a0376692185ff383e074702080afd34b2aa9576e59bcb8",
+      "role": "ev10.composition_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev10/composition_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cf842e40db91b87c333d50d971e04a5360e690d",
+      "size_bytes": 104139,
+      "sha256": "42a81a1f70369ec395cf38e58b89a43e912ed3f46e99b2b2a163e7d789f1392f",
+      "role": "ev10.composition_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev10/concrete_peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fde6897ba5b9b407716edc0d24d8df3ef9bd081",
+      "size_bytes": 4138,
+      "sha256": "15d03a1dc7aef718a0a0c990b9464a88d4216cbf82a9af8bdf6394c7aa0576f8",
+      "role": "ev10.concrete_peer",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev10/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7260e95c513d30297c9bbfcdf33a14eadd417fc7",
+      "size_bytes": 51481,
+      "sha256": "b302bdf3f4504d5b32bb71756c66b7f6f9fb2377be6e647e53282785e51ce603",
+      "role": "ev10.concrete_peer_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev10/concrete_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "630a24341fea34c9a833caf209527784c7bfbcfe",
+      "size_bytes": 10268,
+      "sha256": "1ac1ba964ed6fa64d003b1d6d4f700a3572e9221c25abad52c633a0591a607ba",
+      "role": "ev10.concrete_peer_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev10/root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfd782bbf287b44e85f55435e7ef1621c03c76b9",
+      "size_bytes": 45578,
+      "sha256": "01d0ae8c5299467cf8194d4e5a3071237aa6981df324484e775ce71384762947",
+      "role": "ev10.root_tree_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev10/cas_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "133aeb671fe13bb86319d01dd344c7d6caa7819c",
+      "size_bytes": 2115,
+      "sha256": "efa4585ebe8463619267cfde9a65bc3bd42f1d299773e3d724c39cb28f7ae2c0",
+      "role": "ev10.cas_intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev10/cas_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb4458037dc5c12a7d4259410e04eef0b91871fe",
+      "size_bytes": 1252,
+      "sha256": "8ad6a20b787722f71a7ee5f6b285cf73517cd18c973e915fd474e2adc128362e",
+      "role": "ev10.cas_readback",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/fl/original_log.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cf41a4f7ec5b2ca599e94fb7fd2868d2b7183c6",
+      "size_bytes": 1694498,
+      "sha256": "4a56bd5c6c421922e84825a6b6ced587ee25dbed7c2fbfd42f5bc0a7d5f40df9",
+      "role": "fl.original_log",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/fl/original_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1faee4612e544ddf97dc04977249024a61e5a421",
+      "size_bytes": 1051,
+      "sha256": "ce1363e4493a28a8e5b0922e02784a216eca7db84050ae643bec7560137e5389",
+      "role": "fl.original_custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/fl/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2557e542ff37dae347777d79f4c511da270182a0",
+      "size_bytes": 18060,
+      "sha256": "f8879bc817508c4f07bb72b55388e52be7b1189220983f9bda6a612cddb48b81",
+      "role": "fl.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/fl/terminal_tree_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e828120be2bd9151ad338b7475a164a7d13943a",
+      "size_bytes": 719,
+      "sha256": "f7ebaec309092b2d984ad02ab9c508ae003ad51472f28d23e079df45ffdcde1d",
+      "role": "fl.terminal_tree_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/fl/root_log_outcome.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "753a39dff0b691b4b540e056cae5dd69ec5ed3f3",
+      "size_bytes": 4649,
+      "sha256": "a6ac0df4190b338710aa4a3f596bc55bf1c9c4e5f735e357002316304f02c5c5",
+      "role": "fl.root_log_outcome",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/original_log.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2220f06cdd30bb0c5f2de8ead424d7d6d5af2f7",
+      "size_bytes": 4844572,
+      "sha256": "3d98170b4be70c0dd7e3783e85f1cf64c35700859263d0dd11b82ea765196144",
+      "role": "jv.original_log",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/original_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9662fd576c2500cf44bedb23cb29b131064e4df8",
+      "size_bytes": 1051,
+      "sha256": "9b393cdfc48b380e723016bde82e88faa0b75d3a9a504c37092fa315f941c836",
+      "role": "jv.original_custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4151ed4ff8ec067f019b8f85d461bfc2d49ccc9",
+      "size_bytes": 18017,
+      "sha256": "9018b0002220a13e01b9dbdf6f8fc9d20a15decc7e5d4941ea3326732420aac8",
+      "role": "jv.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/terminal_tree_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "971c1a4e6ee661bc69ed790011d2ea4f1ed46b9b",
+      "size_bytes": 725,
+      "sha256": "b4596dea1ad32f5aa0fd3cf47a2d8d69c14db22387b379761af57ed25eedfc8e",
+      "role": "jv.terminal_tree_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/root_log_outcome.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "379754da813c41aa185970a49723ecc876d2230b",
+      "size_bytes": 2895,
+      "sha256": "8ad14ffb8f8893a3ae48badf997fd2fbf9c96ee97700ff185ec34009333071c7",
+      "role": "jv.root_log_outcome",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/charter_source_analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27d2e805fdc3cc7a52f3a3fbf128388d31dc3db3",
+      "size_bytes": 11540,
+      "sha256": "cfb3f8a772f68271f9132c1aaa7ef5146a53be7226125ab2acd86172ab141998",
+      "role": "jv.charter_source_analysis",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/charter_source_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6385a8295b49217b4f1a5b9ff2c946d0c6ecc7a2",
+      "size_bytes": 113815,
+      "sha256": "562b39b1be73ebabae1ee7e1f7f0b9ae1a77e0fefd788a31616bcb1794ef2c46",
+      "role": "jv.charter_source_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/charter_source_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d0e72701f6004a43e04c44174c708717a1792ea",
+      "size_bytes": 15706,
+      "sha256": "e4e26912b2efdf650f8bf773bc10a2b9ed799a285417caef3ca122b783393538",
+      "role": "jv.charter_source_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/charter_source_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e36da69e0b80febc3d50793ebf6d83c55b856a9d",
+      "size_bytes": 6721,
+      "sha256": "454c90cbb51277366de0aac909f048c1a2f8bd83454a161e2194b954920830e0",
+      "role": "jv.charter_source_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/charter_source_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fc0f5612224ae3bb4c0461aff55045b8a8d1af8",
+      "size_bytes": 1252,
+      "sha256": "5c47b32ef10b3fe9fd1a9be7aa50c635e7ebc87c78642c755163090277dbbe43",
+      "role": "jv.charter_source_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/timeline_analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75e4c7370d10c749f25405b7ada1193209493aff",
+      "size_bytes": 9642,
+      "sha256": "bfb9fbfd6fad6fb97260001cb1d8813d0530984fc7148e582ecc8d049bccd43f",
+      "role": "jv.timeline_analysis",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/timeline_literal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba54d06679982361ff7bbb771f7682e587e9ba75",
+      "size_bytes": 140888,
+      "sha256": "c1a311f1ed86e8b882fa8a33da8d8f914851b10ccd74824def0f1065126c830f",
+      "role": "jv.timeline_literal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/timeline_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a9178ce774de9c176c30f061fdb32faa1c65e36",
+      "size_bytes": 32731,
+      "sha256": "560604d27b16bb8ec50d96d89b61d8ba7f316ad5b60a756621bc7174723c7c26",
+      "role": "jv.timeline_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/saved_log_chunk_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a237aa1aaf0161909095cd3a376beedd2bd920e",
+      "size_bytes": 4563,
+      "sha256": "dbda2dc24161a1896e241f9d72bfc27d7b2b8dfce0e05da8f8a4c59502e72c33",
+      "role": "jv.saved_log_chunk_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/final_evidence_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46a84b606ec709d89f126a8f9e3cae78c91af2e5",
+      "size_bytes": 19929,
+      "sha256": "0a5754af6a9920c22a3bb2f192583150cf07b1cdd5c237f4c860c60319327f2d",
+      "role": "flr.final_evidence_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/final_handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1b40f9ba4d8e61a90340252c31d8c7314077700",
+      "size_bytes": 7554,
+      "sha256": "b5285b2746b393ccab663c910868a43305c6ee247618eb7b58a163b614622639",
+      "role": "flr.final_handoff",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/composition_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00379efd01d0d8b4977f88d1380a1308c80f8833",
+      "size_bytes": 19502,
+      "sha256": "d9f0bb2604b96958a2c5209bc36f5d4f7d41b0c984cf36086c55a30e094974f5",
+      "role": "flr.composition_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/composition_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14b9d56157a9713d4ca1a4612db769d21566cf78",
+      "size_bytes": 1277,
+      "sha256": "c561a994b31a8d4677faef33c5324603be0952cd1018bc86a6f5f832d1614386",
+      "role": "flr.composition_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/root_source_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "338a9bc0b8b25dd3d193cd376874074aaf171ea8",
+      "size_bytes": 1982,
+      "sha256": "561e843af4db25622112e6afa6c04a813f5b2a01f5b72345252c2f4f0bb48eb1",
+      "role": "flr.root_source_review",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/root_static_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cb45c6d2bcbe26db168d5ea55c62269599ec1ea",
+      "size_bytes": 76482,
+      "sha256": "4de5309caf6a752b7e5a95e3969bbb72a67fce0642d902a857b81bdcf0e6bb1e",
+      "role": "flr.root_static_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/decoder_peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4715fc751b4adc7962cb4d24737ee5a268fb48dd",
+      "size_bytes": 6319,
+      "sha256": "34d97a6315c3459ed644b6e37f29e8ab142054953c050d8e77bd658217285bd7",
+      "role": "flr.decoder_peer",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/ready_fill.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1570a7022f9224e179fce61b1fe676f4cc9e9ca3",
+      "size_bytes": 1859,
+      "sha256": "2529eb647a6bd4f367ef83437a82173c7e8cc1ed3a58c969675c4ab9ba9d8235",
+      "role": "flr.ready_fill",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/ready_spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9957ada43f3bf486579375040e01a18a3321e72c",
+      "size_bytes": 1599,
+      "sha256": "672f62afe1ae655e944fea05befbbbbaa3529ea2e2c0c6990b9801112e47d62e",
+      "role": "flr.ready_spec",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/ready_workflow.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e918d888db8d4ea03d5519234a03aae507cefb9",
+      "size_bytes": 36621,
+      "sha256": "b1803f22846cf5ef312e6e947b2e95f943ef5d3de34ffedd4da2a88dc362704b",
+      "role": "flr.ready_workflow",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "051d3ae14345bc08f75c12f8d60270b3e5145771",
+      "size_bytes": 3282078,
+      "sha256": "54043df8d38f018ef4391ede95cca612be2c818c0788198e616dba51a8b8a00d",
+      "role": "flr.full_plan",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a8d838945c8f50e80cc829161fa8991dcf44eb3",
+      "size_bytes": 1619,
+      "sha256": "5cafda47333bdd17535c0193e83276660d386fc4df8dfa73527467a046e6bf22",
+      "role": "flr.root_tree_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/concrete_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cecbe6b9e0efd54b2285683bd5b153b3db1f096",
+      "size_bytes": 4036,
+      "sha256": "7e7ff2641f004063d1580bc78440f83699c137a6786147ee0696d0a80db5fce7",
+      "role": "flr.concrete_peer",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bcbeefe55fe125a10cca03ade572c7eb960db998",
+      "size_bytes": 22235,
+      "sha256": "c18a59ef8063d8bc398d33c8c4a25ced61bcbb502c222be0c14fbaf3af1440eb",
+      "role": "flr.concrete_peer_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/concrete_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4593bdcc6268be2d5e7320b3573c358013cfac0f",
+      "size_bytes": 11934,
+      "sha256": "8f265d89e75e6d5dc7bfe546c6a17dc20d5998c79f71baf66b8840730449f4dc",
+      "role": "flr.concrete_peer_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/root_actual_source_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97f3c50044e381b07ee1eda0ae5c2fe29efcca1d",
+      "size_bytes": 4192,
+      "sha256": "887104e9ebf039eae20a52a8001bb632b8d4b2074b52cb676307c2248701b186",
+      "role": "flr.root_actual_source_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/fresh_original_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cc4f8f3ca93dc88c2413502993ffbd94c6de236",
+      "size_bytes": 20720,
+      "sha256": "0b8bc48bca3c46bb3e9f428044ade35e9265d61c1a192bedbd04f6e1024e052c",
+      "role": "flr.fresh_original_metadata",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74bca49258f57ffe9200022121c7df03833f714a",
+      "size_bytes": 10827,
+      "sha256": "c42b5fe4ab67068245f79887c21e10f8079fdd775b5e88d1416c20e440895b8a",
+      "role": "flr.filled_contract",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00c3d38405f465f9d61448bfa4f96f5528c93d0d",
+      "size_bytes": 1177,
+      "sha256": "a84b5abffd61944d9228c23343d293eebdcb162266c44e390ca7740122e81164",
+      "role": "flr.launch_intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/artifact_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "354f44f1f4ed28298c478994f7839cd8b1e178f5",
+      "size_bytes": 531,
+      "sha256": "c7a60bca5b1947f80cc3ba3a826d9a424147f040ef5a57f3ba83e0c6f7073ab9",
+      "role": "flr.artifact_consumed",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/absence_receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1fc25c5a5de62960a2654537a5a7938d3f74352",
+      "size_bytes": 669,
+      "sha256": "07f83269513d2304fc78cca22ad769d0e51844855a176dcfb86dcb4a5aa3b9ca",
+      "role": "flr.absence_receipt",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d85f724e6644235c347c07437becdb361d6c91ee",
+      "size_bytes": 2698,
+      "sha256": "62c17c5a8e439c34911f65e3f8915e0cd31fc7c81a75a2870d0214703175e640",
+      "role": "flr.launch_readback",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2850195f6cd6afb0cda21b204d58ad95f42d051",
+      "size_bytes": 17512,
+      "sha256": "fe840368da4f5dea0a4d3cb212e749219f33f32930841e7d28938bddab60cdec",
+      "role": "flr.registration",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1637a1da13a55512aadd63b3a5c3aa6c26c13f2",
+      "size_bytes": 17013,
+      "sha256": "0a267446154b21a909189faed112ec502652a23eae2aef8ee46dc74a758c56b3",
+      "role": "flr.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/terminal_tree_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44af64e0b6b755020d8385341dbfd50c916d170a",
+      "size_bytes": 706,
+      "sha256": "c40b1ad716888bfae7898cedbf5649a74248dd66fe4ef922e0a9a68e225c45d0",
+      "role": "flr.terminal_tree_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/log_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e662004ac0f552a80f0d0bea575f6d808276558",
+      "size_bytes": 818,
+      "sha256": "b638def137f553518ec98f66dd76475240072a11d6060ace0942dee204f10633",
+      "role": "flr.log_intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/log_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b376c165a9f67fc6e7d085a746312ac6485b7c2e",
+      "size_bytes": 308,
+      "sha256": "c30aaa84b37679a5ba7b1774ca72e36b81cbb7710b96d75f061ecf375c5abb3f",
+      "role": "flr.log_consumed",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/original_log.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a5ee18943833c16bdcdd335ef2489985ae6f8eb",
+      "size_bytes": 163498,
+      "sha256": "4d1d265adae708a28b7661e493b9a353bad0c252f066b73f4e417c9f1d467e00",
+      "role": "flr.original_log",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/original_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a9318e360c97bc61afd420bdf8755d462a394f1",
+      "size_bytes": 1050,
+      "sha256": "6e1a974faeebc3533f993b86852c993b7f88fe7739c22c157fe5d6b90832610a",
+      "role": "flr.original_custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/decoder_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23bd1cc8102e5438601e9938016dd1689d803ac4",
+      "size_bytes": 3279,
+      "sha256": "f5afd5cf6d76fcd2bbb9e4a145bf83e5479262ca781d8eb9c8d3ec2805ed6712",
+      "role": "flr.decoder_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cbe502aeb4b6f0e62fda9acac1bcad2b730f4f4",
+      "size_bytes": 17987,
+      "sha256": "06b319749e93b757280cdf44a7b75e00631c43aa3aa250f9f9fd54503c1442d5",
+      "role": "flr.inspection",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/original_report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7104b92916f6221094ab2dfa84956f044062b0c9",
+      "size_bytes": 425468,
+      "sha256": "8480f9b35686ef2a80f26ef87a2690cad48e70444263ed808c05cc903d22850b",
+      "role": "flr.original_report",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/derived_protocol.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d376ad779dc844b5ee76be966f99c6a0ab6d900",
+      "size_bytes": 89939,
+      "sha256": "5a51a5408f50959a9dc70ccbeab4ab560d0f731d02a17538a51506c5bbdb223a",
+      "role": "flr.derived_protocol",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67776f43f4d02494bf42a08112351e897a44a7ff",
+      "size_bytes": 6853,
+      "sha256": "6237a70182bd21f2b6a47a4a2a43281ddd57670cce3892462488eb6bd532accf",
+      "role": "flr.recovery",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/native_analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c1a79cb901028928d7d2a1184d0e55b71a13d25",
+      "size_bytes": 12128,
+      "sha256": "cd36d262bb59c17ed8b0f6fe5dcd3e8301d416774ebc5d5fb815b7b0a687742c",
+      "role": "flr.native_analysis",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/native_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afe21eddf9ef3a07692ca3eb5a88e84ee5ab1cc0",
+      "size_bytes": 364665,
+      "sha256": "a21de4fec0ce27defebe7605bf3b92313dd0e797b46d2ca978eb5c104bb78e97",
+      "role": "flr.native_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/native_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e823136c88951a0f232a5aadf973cca6f6913ba8",
+      "size_bytes": 97309,
+      "sha256": "c72437b5498d2d0580b79bea0ef1a8640340ca63eb6a4f967c8d3660c09a839e",
+      "role": "flr.native_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/native_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a58fb29e86cb79e2c57f819637699233b420c59a",
+      "size_bytes": 22224,
+      "sha256": "6fe017c8786f7dfcdfff53d06d42b6bf9b5be7ce846aa04ad0626cc195c627fe",
+      "role": "flr.native_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/native_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9feeca577b54baf36af3ec1028a18ff5ac38d432",
+      "size_bytes": 1966,
+      "sha256": "399bb06c361919a857eed2230c51d879c8a777f552e4217b446942a3751d588a",
+      "role": "flr.native_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/final_evidence_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fcfbe80d786188130793a6c02e8fc733cf719a0",
+      "size_bytes": 25281,
+      "sha256": "a4ef74c0c64d32a801fef7cf9e7e1a121fe3b0c7f0e92f09fc3a84278c3c8131",
+      "role": "jr2.final_evidence_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/final_handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68fea34e520f83afdbc4d5310ef2c3e4c30300d9",
+      "size_bytes": 7496,
+      "sha256": "70238c894ed8933ead1737a59e2581a2148bf1e96208ba371019b103c17ea03f",
+      "role": "jr2.final_handoff",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/composition_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e85876f15583a340502f36b103e1081b878280ad",
+      "size_bytes": 24847,
+      "sha256": "a6240d02db42cefc56c44e2e80834781ea1cd9bdc595dc3fd63a5ff6fff76df1",
+      "role": "jr2.composition_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/composition_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bff824e04694e9db705a956e55076dd7f665f6d",
+      "size_bytes": 1293,
+      "sha256": "21bb18fcd06ebdc46cd7efa1376e91e9ee5c09adb4ed48574acc73ce0545a8f9",
+      "role": "jr2.composition_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/root_source_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c5a9ed77f45091bc274412c647515f31b0ddb44",
+      "size_bytes": 2251,
+      "sha256": "06b780721ab48ef06cced3428d8749c90de6fe0ea8fedd5147db35b10a18198d",
+      "role": "jr2.root_source_review",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/root_static_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ead4fad563fd2ca2009bc31404d8ef395e70e64b",
+      "size_bytes": 67998,
+      "sha256": "f110b3730c1e8c1ced900070e70f86dfafc86c30ba8015930573299967e2afdb",
+      "role": "jr2.root_static_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/decoder_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb63c822ac3221bba15031ed2318d0fc3122ad62",
+      "size_bytes": 5829,
+      "sha256": "a1c7b8f52faee965d94d70eb8107bf3583340996e223c33c9d316b43a2f0cc54",
+      "role": "jr2.decoder_peer",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/ready_fill.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76e4954c2d8d2438313b1601fbd74a6fb952ac3d",
+      "size_bytes": 1821,
+      "sha256": "5b672866d5967b7d85699009e1b65f81a4f2e1cc7117ce2844cd044da33c2888",
+      "role": "jr2.ready_fill",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/ready_spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ec7fb9c24d29359e094501ff1e95213e59da89c",
+      "size_bytes": 1600,
+      "sha256": "5db183fb7fd6a7718dbf827f95bae2cea8d3f7bb8d40eef4ec47576d313159b1",
+      "role": "jr2.ready_spec",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/ready_workflow.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34ee79282c55ed54c87e11ef2937bf7ea977d5a7",
+      "size_bytes": 37977,
+      "sha256": "c658307a354f684ad1665299f0215a0d741a652d5c6439a4604edb5a6d684a6a",
+      "role": "jr2.ready_workflow",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c25a53f41358eb67f5c275aac3368a6afb229ec1",
+      "size_bytes": 3285681,
+      "sha256": "ab09f7b475b82d826d99e5e6429ccdd8cb6aa3af72839932b28214ada5cc90d1",
+      "role": "jr2.full_plan",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9115aaf4e299a365a739ef66104a58eb442403cc",
+      "size_bytes": 1628,
+      "sha256": "87fb4606bc365da32e2f3ada172b433a4395bd42caa6ffb743951e168679f26d",
+      "role": "jr2.root_tree_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/concrete_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "034f0b911e23c11e278498c58771eb53daa97841",
+      "size_bytes": 6893,
+      "sha256": "0b899e335dc7abf0ab7e47b2a7ceffeaac75c8b387f88ea8d489b0b10b2d9549",
+      "role": "jr2.concrete_peer",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e546b2afdb80f98cac6536cc63a540daac2099d",
+      "size_bytes": 19955,
+      "sha256": "50fb0721f7e5afca198650732e81d906561a86c2adabbb3b2741c3e11fb9fcc9",
+      "role": "jr2.concrete_peer_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/concrete_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4eb1976d7a4fd077f5c266b6243681e2cd85a66",
+      "size_bytes": 12894,
+      "sha256": "12014d05e355d88e83ac7a5b44b4ca58d338e6333594ee4769cb54b9c7c456bd",
+      "role": "jr2.concrete_peer_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/root_actual_source_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de5e4e515fd45f2ec5673413c432a3cf9fe5a169",
+      "size_bytes": 6546,
+      "sha256": "6bb5ab970e12229cbdd411c190dd147d992e85446f6537b2c6f99f46174cf965",
+      "role": "jr2.root_actual_source_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/fresh_original_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "455e4b64ed3f4f58dea2f33c9fc905cb92877906",
+      "size_bytes": 20673,
+      "sha256": "727107ce5e7cc68ac2a7bda6cf1ab6dffec817bc0667347b0471c153f165b6ed",
+      "role": "jr2.fresh_original_metadata",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51ac36e7725604b864032f62e88afd03299cdc28",
+      "size_bytes": 10747,
+      "sha256": "9cb5036a09488c9d5b07e2de0fb3d88c3083747d5f355352f794b3e3baa541af",
+      "role": "jr2.filled_contract",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee89db8fe85c87f48f61b8b1809529f71041382e",
+      "size_bytes": 1191,
+      "sha256": "5a02e27ffa97d6a10442a8c452ce623f328881d20e3385504e336c626a7762c3",
+      "role": "jr2.launch_intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/artifact_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e43e4e4ae28ab7050a750a998847ce22bcd40816",
+      "size_bytes": 531,
+      "sha256": "285491cb1d4f45b7843753560c0ca58b2a3b6a142f5ee9057cfd5a1516aa2576",
+      "role": "jr2.artifact_consumed",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/absence_receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66049762684ffcf66943414577f17ae65f0b27c8",
+      "size_bytes": 681,
+      "sha256": "76e9064e0d45bb1ccc18ba27edd1acacb7fed085e38fd2813c22ddef040b34a7",
+      "role": "jr2.absence_receipt",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3d9acd5b43b47fc8abaee26255c03ba360d17e9",
+      "size_bytes": 2753,
+      "sha256": "14ad7bd54fe4af27c3374f92694dba1b949a12e7dae2248e74fc2c3c20b4655d",
+      "role": "jr2.launch_readback",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89e11939bf95928318ce46b2658fa598e1f817f8",
+      "size_bytes": 17550,
+      "sha256": "3e5cdefe5e2a0c3d9a8350b6ba069bfc42181d1c580887586202514d8c923bd4",
+      "role": "jr2.registration",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c556dde49eb5ab00489af418df9c4023b39bc488",
+      "size_bytes": 17049,
+      "sha256": "1409d488807fda51d5d33684ac780c3fe3f91af35e40667ae320e6c2137ffe8a",
+      "role": "jr2.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/terminal_tree_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c254c983a8055b87c386399a57be4c5f72f9bfd9",
+      "size_bytes": 708,
+      "sha256": "bc6fd416140a4ef5568bf16a2e74afaeb9bf20c95a6c243b9c307aabb6341ad9",
+      "role": "jr2.terminal_tree_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/log_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d02ef60736187522cba15681219b7f716c29923",
+      "size_bytes": 818,
+      "sha256": "d2c5218c293305f151e9df4332dbcbb3aa530026671fae492ecb606a2c4f443b",
+      "role": "jr2.log_intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/log_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d7dcadea0a8d5f5cfa25f37a428196b0dfe0095",
+      "size_bytes": 308,
+      "sha256": "4d0224e453251cf11e7a3890ef0a84f79dabf86a9e94ffbdd8d234a742855a42",
+      "role": "jr2.log_consumed",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/original_log.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efcc03eafc171ee15fef00ed11e4c2b9d99ee35e",
+      "size_bytes": 306861,
+      "sha256": "1ebd7b807371739f1c02c65ca9264a089989e93838e0b126bb6bb86b086021b3",
+      "role": "jr2.original_log",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/original_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f068c20f1ce17d5e6940ff4afe3bac7370d6327",
+      "size_bytes": 1050,
+      "sha256": "15dea9148b229ed58f3ee0d2db29602e5760a341b1b96f69712d01191752d0c4",
+      "role": "jr2.original_custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/decoder_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b2c58758526bbbd5b9791b6371f655ae1e62ac5",
+      "size_bytes": 3282,
+      "sha256": "e7e2df61b001edf133bdf659c9ec4bf6ca927c10b63d2014f322b3f87df7df4e",
+      "role": "jr2.decoder_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed3f015bdbd98ff8c9204c9beda83560f94a3362",
+      "size_bytes": 31442,
+      "sha256": "45fee4d69be41255d42e56abbc3e2b8fdded596c473c918f337bfe42d1e78219",
+      "role": "jr2.inspection",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/original_report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b4fd4e9cbeeb78589b7c910c4a3b43d35e1c02f",
+      "size_bytes": 1536975,
+      "sha256": "81b56c6775a489783dceb0f41ed4ad7c21693851396f4e6447c44951b0e704f9",
+      "role": "jr2.original_report",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/original_watchdog.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84ff4731010678a53e4a253f0b867055f676ef00",
+      "size_bytes": 18018,
+      "sha256": "d2d6c02f973fe62a136cef30efa89c4f25ef7d42eb86511a64a3cf3fe8e0aff5",
+      "role": "jr2.original_watchdog",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/derived_movement.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7a447d197998ce196d5b68db60fd6f341394bf5",
+      "size_bytes": 30453,
+      "sha256": "4675af07714678a711496e7b1c1b0d6ed4ba02699075aa2bb4999d08f9e1e9ba",
+      "role": "jr2.derived_movement",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfb7c5dde45275b8bb3e34c1ccff3685da30577c",
+      "size_bytes": 7598,
+      "sha256": "8cf6fe9a0c34330527d33367e174a33187ab7b9d57a32bf50e1a42b504e3c269",
+      "role": "jr2.recovery",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/integration/composition_inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "382f6ebcdedfa7a8c97a341e3290e42818a587af",
+      "size_bytes": 34920,
+      "sha256": "5aa4980384f866f711351870f15ad2e73812732fc82d538fe232be1ceeb71f01",
+      "role": "integration.composition_inventory",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/integration/composition_review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de7f0ef99ede12552f6bf7bd80ca4c41ed03ec6a",
+      "size_bytes": 7980,
+      "sha256": "b43770b58625c87d1e109e498154e5efa2f19ba06b306c03f9224ff98a681e04",
+      "role": "integration.composition_review",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/integration/composition_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dae7e752abeef740e6333b92a36416f8b2c6664",
+      "size_bytes": 88856,
+      "sha256": "46615c4d46b253129976f17694bddc3ad262281c40b68a916ffe901445085ed3",
+      "role": "integration.composition_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/integration/composition_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d42292708dd5e4a063d4945c6510e44625df22d7",
+      "size_bytes": 11334,
+      "sha256": "fad8e5ef304977cee17873a473a050fa04ab551522bb1a4f0f8b9c7b4153edcf",
+      "role": "integration.composition_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/integration/composition_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "918cbb484cc73c87ea744a7cea7260ddfcc743a4",
+      "size_bytes": 51291,
+      "sha256": "07becc977f4ba18c7b83467234646d47bbf01bd9a8df2a3ec20ffd1f513a91c3",
+      "role": "integration.composition_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/integration/composition_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "594d8bf2265c89b98de32e81c67b4dc45d70f20a",
+      "size_bytes": 2942,
+      "sha256": "81c10290e217cbc16fc2ddd093b3077e433219ecf33159a49e68517cf48b62fa",
+      "role": "integration.composition_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/integration/closeout_readme.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d07ca1da561272fb786c2766bec78c99511721ea",
+      "size_bytes": 6040,
+      "sha256": "dc6a0ffeb57d00cc72feeba44271f95b0715fd1908c0f1083db756dbe0bb3ca5",
+      "role": "integration.closeout_readme",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/integration/root_composition_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b58ccb0c32c868698d7a29ecfba07f271e0a784",
+      "size_bytes": 52996,
+      "sha256": "b327ad44e11259c639c5f42eb3abc831e344081bef9c4a2f869187515e618c43",
+      "role": "integration.root_composition_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13fd0e6c3ef3f5fe4bc1aaedd0cb2ae945352472",
+      "size_bytes": 3299612,
+      "sha256": "319fbaf3eac1d4a2b3be4c6032f5aa604e30faa4791e54920ab140120819d09b",
+      "role": "combo2.full_plan",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66cbfb930f057baaf86006602d12dad16b5c15ac",
+      "size_bytes": 14402,
+      "sha256": "34942f1907ab24b598e25d0e84b42ade923afa2bbaf331950b7e18c17ecf9d6e",
+      "role": "combo2.root_tree_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/concrete_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c3783bd9d126603094ae44f3ec66e8740060443",
+      "size_bytes": 8505,
+      "sha256": "7d54c80668be63adc473284bbe820d0ae39dc8233578f0a8919a6038d1777fb0",
+      "role": "combo2.concrete_peer",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37242176b5dc3bbe229891cd5d508be22f68a235",
+      "size_bytes": 22058,
+      "sha256": "5376aa09c8b14576e842a025dadcd6f4901534f48140d0eb6f0ca75e79ae9e6f",
+      "role": "combo2.concrete_peer_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/concrete_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c95e7ede97873fa5634ee937c354ece353752a8",
+      "size_bytes": 17111,
+      "sha256": "d51b12121b4d53c808b688f83daacc3d8e0e2e0f42cbddd1ca9298cb4ea58753",
+      "role": "combo2.concrete_peer_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/source_decision.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d2ebbb91c9736f4e0928d27cb74726545318efb",
+      "size_bytes": 6319,
+      "sha256": "97a4cba3e113aea9ac87ebc44f6504044abb4c0453a3e46e316032637d002d98",
+      "role": "combo2.source_decision",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/qualification_launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5aeae8ac907a9d3510a63bf9600f9161e9bb9389",
+      "size_bytes": 46062,
+      "sha256": "4e712a546c72501f8ffd6163e31b4abaf61bb66edcbf0bafcaf28aef83c6729d",
+      "role": "combo2.qualification_launch_intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/qualification_ref_update_receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21b511059335c69aabfa101ec4b3c56e3feed77f",
+      "size_bytes": 178,
+      "sha256": "69a4a9020995eeb265e549fa2d0dc7b5bea458c81f6d36c5b239898a518f430a",
+      "role": "combo2.qualification_ref_update_receipt",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/qualification_launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aeb4b0053dcc92dfdeca54fda3d5f8649f644fe9",
+      "size_bytes": 5420,
+      "sha256": "de22cb1f07deffea171fcd31c894a779d7b04993cb676e1fb5ee4e5dfa81cd29",
+      "role": "combo2.qualification_launch_readback",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/merge_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc0a27748b31857b230f65adaa618e95b129b634",
+      "size_bytes": 5034,
+      "sha256": "187b08fc7d44f62706758a05d950d0acc68be7b4a9cf4f503e241b997ec66e62",
+      "role": "combo2.merge_tree_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/source_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77158b1674e1a0a82a0f285717992994f5e3434c",
+      "size_bytes": 130453,
+      "sha256": "f301fd793512b6dd31aa99d8b7ba5c79ef1d52f9575190667ec9ddbda1be0927",
+      "role": "combo2.source_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/required21_registry.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+      "size_bytes": 25045,
+      "sha256": "0e77936e2959c1678cc58dda228eaa77125e211c795d98571a9b739bde5b6b35",
+      "role": "combo2.required21_registry",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/owner_initial/native.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e087b70477131bc7dd48956542b63157596ab1c",
+      "size_bytes": 11496,
+      "sha256": "b47d8d1c2a2d2bc2f0375d79964de4cbb33b79c7e7e62e003da56068805a4072",
+      "role": "combo2.owner_initial.native",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/owner_initial/client.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "115c2ea103c1cb74ec1fb8358d7be7e1e51c8433",
+      "size_bytes": 8701,
+      "sha256": "485031a126c716330d5e9cc11cb2860ca21497ade8bd839e5d6e7b1a92f19283",
+      "role": "combo2.owner_initial.client",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/owner_initial/ci.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc92a7847e1496758053864d6d4983797689cedc",
+      "size_bytes": 15671,
+      "sha256": "352f415d2d57a16fc1f30c5bc3f16559c872c8382bf3f83268bd596aaf24add4",
+      "role": "combo2.owner_initial.ci",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/status_001.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f20328b2a23a6ed7068edf61e4719d146067c23",
+      "size_bytes": 75522,
+      "sha256": "f349f2eaaa7db0ad51322c32f04a305b66057414fdb5dbdceae2e8c36b3bdb2e",
+      "role": "combo2.status_001",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/case_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25543de8ce5a51f359c325554925d499d9f0e567",
+      "size_bytes": 18677,
+      "sha256": "33182ab54a3d06125df08446a310787ee29396bb8245e09af954f6263d602ad6",
+      "role": "q21.case_review",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/case_review_final.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "458146b521f41b9875473efeef67863835265ef4",
+      "size_bytes": 18679,
+      "sha256": "705e1ef39dafa71d4582d514c416f82c889b5c407a910c9c875956a88788227e",
+      "role": "q21.case_review_final",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/case_prose_delta.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32dc2db3beff9da745e8911ed792ee150ab00620",
+      "size_bytes": 1422,
+      "sha256": "572914d5c68373c424b6333bc3d42b1120514cd8c0c508314bd3d2459e2aa003",
+      "role": "q21.case_prose_delta",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/case_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0ddfd19b0c82036f1e540a227aaf240af774047",
+      "size_bytes": 155652,
+      "sha256": "6691797d2117267c7bf4fb4d506fffcf60fccb590e31a149427a002e9dc6c286",
+      "role": "q21.case_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/case_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "654727b5f582a2f54f3ac3067ea623ed94164520",
+      "size_bytes": 21998,
+      "sha256": "109c4b6b2c95eeea1f144d11366640d4c75c5c6a6ae6e829e2c46bd997244575",
+      "role": "q21.case_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/case_inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c7fb2355bed683fc3468ce13fff26f7a3e66c6a",
+      "size_bytes": 57596,
+      "sha256": "3f19e41f571acee994ebedcc97fc18c98241f33de10b39dc6b85da19f776c63e",
+      "role": "q21.case_inputs",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/case_handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69c0a5812e69d6c574fb5b6448fba2f96ba6e78f",
+      "size_bytes": 7587,
+      "sha256": "4516f555e3c4a398552da9d311587d2f14a01647bd9aee7621e5ffcbd3250066",
+      "role": "q21.case_handoff",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/case_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d51bfb7d1581a8fe4e6eb28bcb9109a74cfb9ec",
+      "size_bytes": 4062,
+      "sha256": "0540a9ba12b7f8fe5741712aa09b62815a15baf5e3829a024da924e501cc87ba",
+      "role": "q21.case_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/retarget_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe5705a74604a6c2858612bd8b7c0b77f563454c",
+      "size_bytes": 47844,
+      "sha256": "3513ad64b9a8d99592d95ea964a5a18aadbb68123484a7b789e9c5772a883394",
+      "role": "q21.retarget_contract",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/p6/pr_progress13_body.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "faff11486a868f8351af3a8b80ed1570c580fe15",
+      "size_bytes": 20734,
+      "sha256": "72390f35ff666c86822434b33f0333b52b680ae06375896a0e3eb238e0eeed26",
+      "role": "p6.pr_progress13_body",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/p6/pr_progress13_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52d879a004935e6530586beb0a39cf76595e43ea",
+      "size_bytes": 908,
+      "sha256": "8f2f186564e3f084708f6b6aece7520b6660f6a1dfdc227df99a69f6e51547b9",
+      "role": "p6.pr_progress13_intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/p6/pr_progress13_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bb24d132ae0d00f095f6ddbc67a5576c2cfb9ef",
+      "size_bytes": 801,
+      "sha256": "757688902957250099d019c7027626127cb7d486911f1e741e357b13eaad53e0",
+      "role": "p6.pr_progress13_readback",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/p6/pr_progress14_body.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "204ed3798c38ddf92150261e0419c77ad9638d52",
+      "size_bytes": 21675,
+      "sha256": "623466fd941268f99ced810c52a3e227fcef10b196201f8ee393073e8fff3970",
+      "role": "p6.pr_progress14_body",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/p6/pr_progress14_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f90ec028a0f1b587c128cc7d913aeca3be44c564",
+      "size_bytes": 844,
+      "sha256": "43838019ccf9a7dce0c7521c67287cb83c155bc6c5a40d65080ad115bfe9500d",
+      "role": "p6.pr_progress14_intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/p6/pr_progress14_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7676e46e8b36e16c640da5d6386f21138561da67",
+      "size_bytes": 801,
+      "sha256": "7953c8a15cde7ea813cc1de25fb6b3914d84ce300561bcc6248235fdac11c11e",
+      "role": "p6.pr_progress14_readback",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/p6/pr_progress15_body.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc7d32159a5c890410d23c01249b97438b9083eb",
+      "size_bytes": 21684,
+      "sha256": "e4213bb50b28e82c6a2fc01fedfb0d64dccda6d25fe29b817930b266b54689ba",
+      "role": "p6.pr_progress15_body",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/p6/pr_progress15_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dde0015ba108ffab150fa5714a28fc11ec1ddfbd",
+      "size_bytes": 745,
+      "sha256": "963303ad61cafe8f6000a7f07522ef2c6a0e5b7d385a883ad8e6682ffc2ea642",
+      "role": "p6.pr_progress15_intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/p6/pr_progress15_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c0a573d48a6b79298ba2e27fd66f246adec7783",
+      "size_bytes": 765,
+      "sha256": "e1f95700d267da847cd2619392577a4e70c40ddef4f0dd14370420919520e149",
+      "role": "p6.pr_progress15_readback",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev10/final_additions_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c74194cd57f2651fc99ce39bb48bae8300d448cd",
+      "size_bytes": 178637,
+      "sha256": "094a3c3097bfcfe76fc9e79bf0c221efc05294934de5aca58a797cc0e43213a3",
+      "role": "ev10.final_additions_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev10/root_reexecution.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a62364d8b9dcd25657189d6687a6836972c70097",
+      "size_bytes": 3056,
+      "sha256": "9217661e8e68ff86a25befe9e599bd51d9524fe4485573866ceb25159e2831c7",
+      "role": "ev10.root_reexecution",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/fl/artifact_metadata_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "757f4693a083228619df4102eea05e4388ac17de",
+      "size_bytes": 1183,
+      "sha256": "b707919b8527255bc0ebe9b92d1310d08b24e3933629f0a98703eec58bb5f748",
+      "role": "fl.artifact_metadata_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/artifact_metadata_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e473fdf20c9857e0e633a40f0f3dff9f7b34b389",
+      "size_bytes": 1178,
+      "sha256": "9240ad1bf2adb3521282aceecf3281a64d72c43895416d3c2aae53d5949b86d7",
+      "role": "jv.artifact_metadata_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/source_peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86099d3bbd303e73cd1b0794a46dbd90e2e8cb24",
+      "size_bytes": 5605,
+      "sha256": "4a7ee831bb4a1f49ff4c08207fd8da08b52491f542e0cbeaa9ec4f669df31bcc",
+      "role": "flr.source_peer",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/artifact_metadata_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e31a2ff633164ad9016a70f422df2dab8e123e04",
+      "size_bytes": 1142,
+      "sha256": "f60c732af5c8428f7f2779fcec47ebbf7253783c3762f074dd31970545ed5285",
+      "role": "flr.artifact_metadata_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/source_peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1de68ac49392ac43f2bc403a115e6122a3855a74",
+      "size_bytes": 6445,
+      "sha256": "74e1c29fb8f817cd7abe255751370a2e2d3200f74591bc8668eb9e96968b85c5",
+      "role": "jr2.source_peer",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/artifact_metadata_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78b21251ecaa744aac0db5f2db42eacfe13da93b",
+      "size_bytes": 1152,
+      "sha256": "1adb093eb9a638efd5dd655df1c98a461614b3799f48c7ad94da0aa4a1c0ad34",
+      "role": "jr2.artifact_metadata_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/client_analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0e8485dc3376b9988fc058ad40525f4808a7933",
+      "size_bytes": 14081,
+      "sha256": "d950f04beab81fd9ea20f1bfb2f46366107941ddcdbca367127e6c6c4bfed69c",
+      "role": "jr2.client_analysis",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/client_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de91d64b4135ea35a7942dc2ba904e01ec128220",
+      "size_bytes": 135994,
+      "sha256": "06c07b08b28bf119665d9791a648aee2ea2eb95152ea2782be2020e699b88495",
+      "role": "jr2.client_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/client_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49959ae7d9c939c1ad739474c354cde87685e184",
+      "size_bytes": 11174,
+      "sha256": "baa3aa07c60f09b5ad29cb8b6742043a781cbe369bd2e2e43943b328b5ce4ee1",
+      "role": "jr2.client_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/client_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d538776c2f3c46b7179fced90187558bc1f9e44",
+      "size_bytes": 17229,
+      "sha256": "77c5341af65874af09fbae19e9e08d66e8e26ed6a294cad47e46f34c9f8efa11",
+      "role": "jr2.client_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/client_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d647bd9877d02f112c07b93a5a51964718a0fc8d",
+      "size_bytes": 2018,
+      "sha256": "bb1174ca5f909f2188146340b22201ffa1f2720b9c4dce2e0ae85e2aba243d94",
+      "role": "jr2.client_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/city-disabled/terminal_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59ba20f937193cdd024f1e30655e05c25688858f",
+      "size_bytes": 60720,
+      "sha256": "07405b13941eee55a0b19985f206044cf5caa05b1565a531e7a46af64bdf8175",
+      "role": "combo2.ci_saved.city-disabled.terminal_metadata",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/city-disabled/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27b8778c4ea0d21d770265651b6cab541dfd296e",
+      "size_bytes": 1061,
+      "sha256": "8fdb56bda950913cdc5d123ae3de51efb0c3479a4cc401749be2bed6efcb4f8c",
+      "role": "combo2.ci_saved.city-disabled.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/city-disabled/consumed_marker.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f966701548458a59a7787ce5a8558d99ef067fe",
+      "size_bytes": 19969,
+      "sha256": "ad571a2f52caf28dfab2295cb50e18cc0e52d7da8043910c03142cfac7528c01",
+      "role": "combo2.ci_saved.city-disabled.consumed_marker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/city-disabled/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dece66e390628302d6bd465a01b4f7a91382a2cd",
+      "size_bytes": 1210,
+      "sha256": "0566c065d4a0fcd52a413e6cdfc5b88d06923766f5b1030854ab1778688443b8",
+      "role": "combo2.ci_saved.city-disabled.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/compatibility/terminal_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53da64a3dd06d5332022cade3d87c9ce1855d00d",
+      "size_bytes": 21669,
+      "sha256": "d3777865fb8e7abd065a328d9d903220cf754f82cdfed1337e3296380384fde4",
+      "role": "combo2.ci_saved.compatibility.terminal_metadata",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/compatibility/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5d2e65d52451f15fd30f32155aded314a078744",
+      "size_bytes": 1061,
+      "sha256": "965260a0555053b99559cdb29a09de8defa20eb54ec843f62b731354cca5d518",
+      "role": "combo2.ci_saved.compatibility.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/compatibility/consumed_marker.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d00cac8eb3f66ff5c2b1d0c4166ff4b8c3f3467e",
+      "size_bytes": 19152,
+      "sha256": "8bdf12b0195b88e84c0f2e5918de48dd96052ce3160e93158492cf7d94da5466",
+      "role": "combo2.ci_saved.compatibility.consumed_marker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/compatibility/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "422faf1a6baf164f0b2b890836eeb6a15d896ac4",
+      "size_bytes": 1210,
+      "sha256": "215098ef164dc7cc0e26840ffa2309adee85b1837db88e45040f4f810031f6e8",
+      "role": "combo2.ci_saved.compatibility.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/currency/terminal_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8941b7a371e2b12d5933b1205158393ca25762ea",
+      "size_bytes": 20590,
+      "sha256": "f6f8de8ffe9e68600fc83d22aa257b87f6824618dedbd933096128233107f1f1",
+      "role": "combo2.ci_saved.currency.terminal_metadata",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/currency/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc77f7251a77204ff0f5f13c5ddb9433a648273f",
+      "size_bytes": 1056,
+      "sha256": "6ac7d9066758bec0b11d1e395a84352adcc54e98efd812699b924a11ccc73094",
+      "role": "combo2.ci_saved.currency.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/currency/consumed_marker.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e1665bf142ad2a9c555795ded117ecf59f3f24c",
+      "size_bytes": 16703,
+      "sha256": "16e325e45cb01a491ca25410255cbc4c11105d5617ac0bac4866ec94040ba7b2",
+      "role": "combo2.ci_saved.currency.consumed_marker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/currency/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "184ca4f3da7e8840f5eb22f7e1c9a7f07144d44f",
+      "size_bytes": 1205,
+      "sha256": "255105219910adb7620ccad576a209e5ce4d3952fd755370cb1546aa669cd4be",
+      "role": "combo2.ci_saved.currency.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/history/terminal_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cdce6c0911a14956649c4a35a928406519d86ed7",
+      "size_bytes": 19069,
+      "sha256": "1f1a5507ce1877be1b244f0c91992ddc658e3d2a01144a80ed87722e06f5bc8d",
+      "role": "combo2.ci_saved.history.terminal_metadata",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/history/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48cdc985717ae0920db3db2b21b0aec9965fcaf3",
+      "size_bytes": 1055,
+      "sha256": "cd0ee5b74d43a505d892d7964a3988ef702cfc5186502575984b1cc0db55d4e1",
+      "role": "combo2.ci_saved.history.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/history/consumed_marker.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8dd7668f2090d221064eda283dbd70038be5529b",
+      "size_bytes": 17520,
+      "sha256": "7e3cb51f1dec78a657a1b6516510d5fbcbdc9d9df77bc3ff2127815c33af9131",
+      "role": "combo2.ci_saved.history.consumed_marker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/history/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fd00dd1670b256b908a911ba939995820920e38",
+      "size_bytes": 1203,
+      "sha256": "939b9c5184646c65eb4073a0abb4ec54ae7758df3f2ae0b29f715be8e03e6be3",
+      "role": "combo2.ci_saved.history.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/delivery/terminal_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a640ffc9ae61e1faceb987ac2fadb4b439149d03",
+      "size_bytes": 19941,
+      "sha256": "ac951d12d9af33e202822ba16c0c8042d70a2666d2fc64650f300b5d2b03912a",
+      "role": "combo2.ci_saved.delivery.terminal_metadata",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/delivery/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8091bc97972b83e362d92bbac3ee815aac1e57ed",
+      "size_bytes": 1102,
+      "sha256": "7a319564ce86c79871a5546959af3fd5fbf7b0c0994f8bbb6850d908323d9be6",
+      "role": "combo2.ci_saved.delivery.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/delivery/consumed_marker.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c95740fc51256e3f1a8066127c5560e5e0dcf1b7",
+      "size_bytes": 18336,
+      "sha256": "338d71ede12a7eb5e25186c362268f6a58a0bb767caa6616c2a9c4e2550a2d84",
+      "role": "combo2.ci_saved.delivery.consumed_marker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/delivery/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07e8a64965bfc124ca998318b21761bce884d004",
+      "size_bytes": 1250,
+      "sha256": "7aadd9b988a0943a2346f9b4a0fb9916c813a54cb0b40f97d107d66e810dda20",
+      "role": "combo2.ci_saved.delivery.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/curios/terminal_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc4d6c953f5738adc91fb846d34da64046900491",
+      "size_bytes": 17445,
+      "sha256": "51205578294f57463605e42a03a1a2809a144fbf449c9bfe99a966116fa9101c",
+      "role": "combo2.ci_saved.curios.terminal_metadata",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/curios/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "beb00b61d643eb5b1814f0de68fbfe40a46db3e4",
+      "size_bytes": 997,
+      "sha256": "ac89528d00e78d10d828339b5f6cd537bcd4d0ac784a50096b7b40c542bbd03b",
+      "role": "combo2.ci_saved.curios.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/curios/consumed_marker.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3854f49e18744f0ea48e26fb0dfbee55a690746e",
+      "size_bytes": 15888,
+      "sha256": "a17028627be925f78201c3911c9ee623834409e9ba493e7d3dccb714cb88d694",
+      "role": "combo2.ci_saved.curios.consumed_marker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/curios/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f740ce9ab14079524050534629456861e8fdc40a",
+      "size_bytes": 1147,
+      "sha256": "9866aad641c32417b67d3250e9733ce4c8abb9d7ff7609ecf40ec95cc47c9d8b",
+      "role": "combo2.ci_saved.curios.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/owner_latest/client.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51f4c79906cb32d8c2d6912ac0357e465a14865b",
+      "size_bytes": 12611,
+      "sha256": "39a0d50cd81c0891ff9663bb9a6af2c64bd3ab601b6236a81d571fe9c78c7f97",
+      "role": "combo2.owner_latest.client",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/client_metadata_poll.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "137fe1068131b2ca1fde66c5c09a8cd638f5b883",
+      "size_bytes": 30366,
+      "sha256": "52002b57d7f7d7e8e7969ecc9947d72075dff056d52d7c9cc04ef74cd94460bc",
+      "role": "combo2.client_metadata_poll",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/mr2/primary_analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad0ff5c19504c2dc54785c398734b6f90114a8c6",
+      "size_bytes": 16445,
+      "sha256": "7dccb6167e825434b2bef17d4ebb62ab062e18d4a5a2bdf28b588af578a60af9",
+      "role": "mr2.primary_analysis",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/mr2/primary_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "713e1a01df941c3fc961220dabdd8b560974aab5",
+      "size_bytes": 96467,
+      "sha256": "f0b501ac61ee4ff07e37007dcb9142ebb641d6526fc1554a9723c7a9d3765a62",
+      "role": "mr2.primary_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/mr2/primary_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d11c8c6534985494f44749de6e389316614fafb4",
+      "size_bytes": 19853,
+      "sha256": "beaf1a05da931d8e6b556ccdb3c38190edf2accce88ca2c9c4d737953bab0c3f",
+      "role": "mr2.primary_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/mr2/primary_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "870c725e056ae6394cba6dd992a323a91f86b4b2",
+      "size_bytes": 16938,
+      "sha256": "bd227f797340156954b0e75b54844f37033cc2a6b87637e4c294e76e60e2f79b",
+      "role": "mr2.primary_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/mr2/primary_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0c1f186e64c119d0cfb072b0356a1ee703cf50a",
+      "size_bytes": 1917,
+      "sha256": "c315421c73e8b5fcc48b6277091c251cbae4702ecae642f6fe6eaca5d81ba209",
+      "role": "mr2.primary_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/mr2/primary_hold.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5102c70cfe1537d23f402e5519a1c3d158efd91c",
+      "size_bytes": 4959,
+      "sha256": "8d35136330f3f28c5a3f4900c93863528c0a5c7fe31faaac9466bffcc575a1a2",
+      "role": "mr2.primary_hold",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/status_002.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d1eac3d3d55e829ddd57c4eb2eda897925d9d36",
+      "size_bytes": 79435,
+      "sha256": "496f41bd64dd96a6897c006e19505d90948be03ad6628da090ffd13169f1cc38",
+      "role": "combo2.status_002",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/primary_analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "871bcc45c73d95920778ea3e13e5fcd9d72689b5",
+      "size_bytes": 15717,
+      "sha256": "d09b755abb1c7d12246a760982fa7955137ae5085f456b39085072d1905ad55c",
+      "role": "jr2.primary_analysis",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/primary_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77586867105e71ce3ff1052f1a034f6939769b8a",
+      "size_bytes": 257696,
+      "sha256": "36ba9bd5de2e270d7711df1943079bbd963d362757c32635000e98e596595afd",
+      "role": "jr2.primary_binding",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/primary_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fac9d311daa47dda511f1fd669262feb8b4a19b",
+      "size_bytes": 14559,
+      "sha256": "20300a32b4a2a7d9af967760b390e331022fe4f0cb837821d199d8dc54cc0788",
+      "role": "jr2.primary_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/primary_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0f93fa5f2a5166a18363dec657958ff989b21ce",
+      "size_bytes": 85187,
+      "sha256": "7b289763535fbd026c59caa7af2e16645196b739c329231822e174e531456988",
+      "role": "jr2.primary_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/primary_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "163be549206afd51a99c5f3840b61ec49131d64b",
+      "size_bytes": 2244,
+      "sha256": "73a02f90702730a727277e3638471be5812305cf35aa97fdb6ed4889404e4867",
+      "role": "jr2.primary_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/owner_latest/ci.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7dddedad3cc74ff7753f1c851c54f78459f6c995",
+      "size_bytes": 22268,
+      "sha256": "83bc43ed3f07a9cb935d0272a38eb94c1d4a65725faffddd52e2a0c881e3aef7",
+      "role": "combo2.owner_latest.ci",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/saved_log_chunk/000.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ababb0ab43d0c8910bbc6e60222323d0803b0738",
+      "size_bytes": 480000,
+      "sha256": "71a9d6c4e02a102ccb2620f783301c21bfc4602c98074bfd353bda712463c446",
+      "role": "jv.saved_log_chunk.000",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/saved_log_chunk/001.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21620089dc2acb35c741c064edac366bd7ac2465",
+      "size_bytes": 480000,
+      "sha256": "60c4e7778ea66edaea442db7332d716d6811d1382b6ffde488f42c7aee1dc7ca",
+      "role": "jv.saved_log_chunk.001",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/saved_log_chunk/002.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b77a0bd0178338cf1411a370e07e71a1a0d39b5e",
+      "size_bytes": 480000,
+      "sha256": "9f5bd0bc17a97dc91b5b5911cc33dbe3a9cca0a3da9487f6222fd9f62a20ae4b",
+      "role": "jv.saved_log_chunk.002",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/saved_log_chunk/003.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60020aec6f3eee6a495f8066c4c591e447e5e43f",
+      "size_bytes": 480000,
+      "sha256": "9a55d51edb713292c23ef73dd9b5555998860d754fd80f2e25e330e6ab7e4b2c",
+      "role": "jv.saved_log_chunk.003",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/saved_log_chunk/004.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06bd1bb0d4f3d05309d1b190c164f662510d5cbe",
+      "size_bytes": 480000,
+      "sha256": "340bd03e95cb940ba45ff8dfd2bd73d87a79660520661287f729941b3db9d00c",
+      "role": "jv.saved_log_chunk.004",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/saved_log_chunk/005.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cec30f5a9e94f350160bc1486d0ba83b3d92f45a",
+      "size_bytes": 480000,
+      "sha256": "4f5ad213410b8cc8a0bdc00b049f21f1d205494ec5ee79734b7a4406e0b98512",
+      "role": "jv.saved_log_chunk.005",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/saved_log_chunk/006.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a77f19459ec0dc69f93424c91145f045dd36453e",
+      "size_bytes": 480000,
+      "sha256": "aed741ff4ddc594154b6f81175b8aea23c149c58a9264bfdcce59ddabcb31182",
+      "role": "jv.saved_log_chunk.006",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/saved_log_chunk/007.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7655b2e69c7359cb2af38ed49c3dd28b5cbf897",
+      "size_bytes": 480000,
+      "sha256": "77fd3750dc96a53c9f2db35f5f5c31661da8a5f18fb0370a91face82299d3ada",
+      "role": "jv.saved_log_chunk.007",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/saved_log_chunk/008.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3271678812065a71b58944ebd19e5b74bb9bd973",
+      "size_bytes": 480000,
+      "sha256": "4a3ea744dac73723101c4383328c2c75fe98814b4c2e184842aef4f9df366a7a",
+      "role": "jv.saved_log_chunk.008",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/saved_log_chunk/009.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ef281c7568e1e2d8e8764214baaeea296e6feb1",
+      "size_bytes": 480000,
+      "sha256": "4059c36de2dfaded44e45f01bed947d3e23acea4a43f5db7900bce970c41a463",
+      "role": "jv.saved_log_chunk.009",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jv/saved_log_chunk/010.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95f2c14f2c8ba2105c70ebc47063f45be96e9fcd",
+      "size_bytes": 44572,
+      "sha256": "535bf27ab00c7ff5434cebe4caa3e9738dc76d8c1a03277c63658782b631cdba",
+      "role": "jv.saved_log_chunk.010",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/base64/original-result.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1320b765a2020c2407ead523652d916886681f2",
+      "size_bytes": 47236,
+      "sha256": "be6826daed4cea51ec2f16d33b942b459432a1fff71e6212361dc096a0173d17",
+      "role": "flr.base64.original-result.json.gz",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/flr/base64/derived-protocol-sections.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25edd6e937d8e0ece37876e21343f896579171d0",
+      "size_bytes": 9904,
+      "sha256": "65ddaafd9bc2e04c971a714d11004d3e9fd0c62684734a467be96de9bb3a6280",
+      "role": "flr.base64.derived-protocol-sections.json.gz",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/base64/original-result.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "761809aeecccc3a5f75451f3ad4c11c03e92cee0",
+      "size_bytes": 146420,
+      "sha256": "c33c11fda042cf4608cdaf7208312849569cccaeec85bab52cbbd7d8d2b58964",
+      "role": "jr2.base64.original-result.json.gz",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/jr2/base64/derived-movement-sections.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e73d6e0f91f9687aa7fc87ebbe8fe82755b389d",
+      "size_bytes": 6272,
+      "sha256": "b166bfa164c4a97e46d3924ed42f382759f4398bf8db69e0e23ca39839d21f87",
+      "role": "jr2.base64.derived-movement-sections.json.gz",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/owner_latest/native.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bb6000d3875b9ab397eb4294f3b643aef3d9fec",
+      "size_bytes": 16620,
+      "sha256": "a9d62134dcb06b0b064705b54116a7f4ffb8498c44f430d27ce2ae8a5eec5b74",
+      "role": "combo2.owner_latest.native",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/c157/artifact_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7332df78d3f10af8ea79795e32c79531918ceacd",
+      "size_bytes": 11833,
+      "sha256": "d3890a2477436335c4da97bdda8f8a9a843fa1b2d316456598781c498d022571",
+      "role": "c157.artifact_metadata",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/owner_snapshot/native_d942.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d942010dc550b70053560e9e0c30bb038d84ca09",
+      "size_bytes": 13199,
+      "sha256": "861709b218d62cd81aadefb0b9a19918c464f797de9d861a5606c767616b08f0",
+      "role": "combo2.owner_snapshot.native_d942",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/owner_snapshot/ci_d4ac.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4ac582449f43690f248fc2fc4bfab54bdb8cb1a",
+      "size_bytes": 20634,
+      "sha256": "d50c799d4f5e4225b212842ec75694c759eee3773352504e58953f6992954683",
+      "role": "combo2.owner_snapshot.ci_d4ac",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/status_003.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efb85efd3de70e77f4eb7fae5a4b876b5f0af838",
+      "size_bytes": 80677,
+      "sha256": "908e899cc2d345a86bce129aca8572e7add841b1768129fb3dd315e158519a21",
+      "role": "combo2.status_003",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/core/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be3aee81a44fb54290819405bc46929cd66b93dc",
+      "size_bytes": 27143,
+      "sha256": "07683f8eb1c6d4b68533c6802a9f8a3d2c20439de8ee37a3fcdb02c5cb10396c",
+      "role": "combo2.native_saved.core.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/core/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "072ee6bc2f158f2d2b7206522c195e45bc65cb37",
+      "size_bytes": 1855,
+      "sha256": "512db051993e4d2b141bfdc86ab083bcd00225e206d198abdce9c268186399c8",
+      "role": "combo2.native_saved.core.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/core/failure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379",
+      "size_bytes": 1794,
+      "sha256": "a4197c90ac73f6a3979c332ce9a69d5dee981a48132cbef1ff42d819ed5d174b",
+      "role": "combo2.native_saved.core.failure",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/staff/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24d43cb13d9d98f5954c99a3eb071654d2a74d2d",
+      "size_bytes": 24357,
+      "sha256": "d3f4cc34c96deac1b6a96463ff8a56e611ffaa6e32fe18e77e4dc84e1298bb62",
+      "role": "combo2.native_saved.staff.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/staff/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27f8471ef6bd8617bdf72e28c71915542cabe98f",
+      "size_bytes": 1806,
+      "sha256": "98ec767ac1a03c8b7dd8e7fac0722f2ebd9c6fc3c81aec47f21720696b9bf2fe",
+      "role": "combo2.native_saved.staff.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/staff/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9ada3c6518226c5acb7cdccaa7eea98c2d54769",
+      "size_bytes": 1575,
+      "sha256": "663a4d5b3aae64558684a50b594f0e91a2923be22ed56d54ba8ce72b09d57b10",
+      "role": "combo2.native_saved.staff.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/preflight-linux/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e6a1ec8cf14ef80bde8a49f9b0b67b660c2fce7",
+      "size_bytes": 30255,
+      "sha256": "0644aea04d648795bce40b685bbca85f5c06d282e245bf99a526a03b318c5f33",
+      "role": "combo2.native_saved.preflight-linux.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/preflight-linux/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "109aa3df3acfeb7dfb8cb9435a651a4ec8a53ac6",
+      "size_bytes": 1960,
+      "sha256": "8e4a77f1fec472d62ebb8ae11d792d7c5f29c89240924843f8ffd0b7bd1a7749",
+      "role": "combo2.native_saved.preflight-linux.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/preflight-linux/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cededae2acdedb7293af74e6ee796ad5fb51a4b",
+      "size_bytes": 1505,
+      "sha256": "fc2db2ef1c25e2ae95c7dc1e4131d24429b8671bbc8abcf37e75d7b6d5be3efa",
+      "role": "combo2.native_saved.preflight-linux.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/preflight-windows/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9de39ce1ddfc11c75659a99b2870f8b32bf6cae0",
+      "size_bytes": 22176,
+      "sha256": "fd1610d0f4ac8ae6a77b7ff5a4fc058a6461c58d4d1c54fbf15b9cba35886aa6",
+      "role": "combo2.native_saved.preflight-windows.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/preflight-windows/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ecaf9db51614967caf3dfffe8435151063a2cc2",
+      "size_bytes": 1899,
+      "sha256": "678f002b1525266986b4cb2a0d04fad66f6191fd626e314c78ad5bd2c0c2ab45",
+      "role": "combo2.native_saved.preflight-windows.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/preflight-windows/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0085e65e6fee1bb71edf73f5f4c15cc2fc080fc",
+      "size_bytes": 1574,
+      "sha256": "38dc7d6220c38e8cd99dcae7ec40313150c6fe631eb93b9288dbfd11636dcc5b",
+      "role": "combo2.native_saved.preflight-windows.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/restart-linux/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03d18d276956170a922dd81fd8ec5b91abe073b9",
+      "size_bytes": 22239,
+      "sha256": "d6f2d4ec7badef8b4e274ca758ae19b4fd57dfbd38db379b167f332ac5e62742",
+      "role": "combo2.native_saved.restart-linux.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/restart-linux/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d22003f856aac441b7fa9ff22dd9da7b1b88370e",
+      "size_bytes": 1877,
+      "sha256": "228192f94d4424c8be11c65b8ee86c6a0d8fb060ece42bef7d813526f96d7e20",
+      "role": "combo2.native_saved.restart-linux.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/restart-linux/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c30dede4579cd4a1991eb5199f965f875cd22be9",
+      "size_bytes": 1573,
+      "sha256": "102546c4d959e5c6945b7f72cd47730bbcec7468a89ea2494986eae52d32af34",
+      "role": "combo2.native_saved.restart-linux.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/restart-windows/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d99942a967383a5f7789664eb1fe219549382bc",
+      "size_bytes": 22302,
+      "sha256": "19ff6705582802f2681bee99961d262ea9c4112cdd6caabf5ad5cfe72905ae1e",
+      "role": "combo2.native_saved.restart-windows.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/restart-windows/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31d3a089a262961b059b181c8b6046d612b72704",
+      "size_bytes": 1884,
+      "sha256": "37599c1c42f4a166ab132e6cac0c928c1358c09bf8c3015ade2a0aa5a2f79953",
+      "role": "combo2.native_saved.restart-windows.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/restart-windows/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d12611b77d4131a148367d47711dbc4a0060a17",
+      "size_bytes": 1573,
+      "sha256": "f342af8291ae89c4f6b918beb4b40173dd004b1f8292f7681a14ad806af7840d",
+      "role": "combo2.native_saved.restart-windows.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/city-order-3/terminal_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ecac1de68cd7badb06dc87199fed05da57e080a",
+      "size_bytes": 61699,
+      "sha256": "dbc47edea6f7757c021e30f0ee9b4cd3103d85ef61306762e5e23f4c527f9788",
+      "role": "combo2.ci_saved.city-order-3.terminal_metadata",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/city-order-3/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56ec0207646276c20d15747bc9a37af5d2eab7ca",
+      "size_bytes": 1060,
+      "sha256": "41a3238bfbdb0c63a720591e1f84f36ebe9941463db92089eac8eaa2f15093e6",
+      "role": "combo2.ci_saved.city-order-3.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/city-order-3/consumed_marker.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c77521b53a1d67f3be75822d784de4a4f13a0de",
+      "size_bytes": 20786,
+      "sha256": "51b7724e0c80eb54a86a73eebf09339d634aedce2d0047366cbeb9ef766874f3",
+      "role": "combo2.ci_saved.city-order-3.consumed_marker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/city-order-3/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "326272525bd437e6d637de93f59bbd5973ee2eca",
+      "size_bytes": 1209,
+      "sha256": "e756029e960e1c73decf50d7770c159352448192696f16bdbd6308b1f4462fae",
+      "role": "combo2.ci_saved.city-order-3.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/city-order-23/terminal_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fec73cd05d218671f1a5d97fc28725c86ab5f48",
+      "size_bytes": 61700,
+      "sha256": "dc0003d4f24deec37ed600d66ce4146f503c8c9d8581de9e6dea98d921175278",
+      "role": "combo2.ci_saved.city-order-23.terminal_metadata",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/city-order-23/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08f4213e57ff605281d29e5edfb1bf213c923cb1",
+      "size_bytes": 1061,
+      "sha256": "63bdb31a57672623e29bc01c95818bb0c9af702209a151fa6ca9d84ebe2e6cb2",
+      "role": "combo2.ci_saved.city-order-23.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/city-order-23/consumed_marker.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93e0b1a7dc3251631a8b61babcd19f63001bca75",
+      "size_bytes": 21603,
+      "sha256": "2bd0d39264d5aa002b8f6bf46f3a080b97ac9d1a2a7204619f3f725e591519c9",
+      "role": "combo2.ci_saved.city-order-23.consumed_marker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/ci_saved/city-order-23/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "671f1354a54587676b285e9c23857d07be72e02a",
+      "size_bytes": 1210,
+      "sha256": "ef1a72118a66e2d9c3ea091aae999cc2fe098c8a9816242044722b228d8aa969",
+      "role": "combo2.ci_saved.city-order-23.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/core_original_error_envelope.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f22f521d72e30cdfcfe73a73f7ed4910504c836",
+      "size_bytes": 288,
+      "sha256": "73c6197571bd4ec135c84475db34c73ba9a9ff574637f6d5750fe9b4035f29cc",
+      "role": "combo2.core_original_error_envelope",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/core_initial_error_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36905d19c8e6f003bb5811a315f91d3c18f89f71",
+      "size_bytes": 1444,
+      "sha256": "38d6ba5089eeb92860ea8cd31bbacad6f3efce1eae931dde60a941371a194d08",
+      "role": "combo2.core_initial_error_custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/core_original_error_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f782bfb971579da3526777e7554adc7c339d860",
+      "size_bytes": 114,
+      "sha256": "638662db8c5347c77a12603f4be7a9cd9456cd77d44923cbd06bc5addd59ae2a",
+      "role": "combo2.core_original_error_text",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/owner_snapshot/client_e972.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e97272bbdd09bd35cbeafed01b07a30af99bdf5a",
+      "size_bytes": 9652,
+      "sha256": "34d68fb1863d207e9fbaca507c2bdadd15a092a2c09f91ba74e99b0312e03034",
+      "role": "combo2.owner_snapshot.client_e972",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/native-modern/failure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ca2c6a565d00d6f5a74ab603b602ee2a8af320e",
+      "size_bytes": 1896,
+      "sha256": "fc9f86d82b015ec08919a9d268506525e5f36244c9234af556957308da838cd8",
+      "role": "combo2.native_saved.native-modern.failure",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_saved/native-modern/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "440b6db779759dae1f9ab435ceebffe9bd2d9347",
+      "size_bytes": 23416,
+      "sha256": "33e8d449369a97bc46d31cc13356f2a0e1ffe641a8979fae680eeb6c90a56ed1",
+      "role": "combo2.native_saved.native-modern.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_success_outcome.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68381e797c503c7c729fd8d69e68dc9d1f1a6bc4",
+      "size_bytes": 103728,
+      "sha256": "5f3ef5372d3f34945f1dc14ff1a805866ffa70bf0c8ea587822cf0a6a205d66d",
+      "role": "combo2.native_success_outcome",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_success_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0262b32f9ef862a3ef4e0e46888b54bad091b4d1",
+      "size_bytes": 12535,
+      "sha256": "faf25030e529a036d4e67e05296ac28012da2ee60105c9e09a57548e417410a8",
+      "role": "combo2.native_success_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_success_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e29e3e2441d07109cc01f3fa985b2ad7fdb2bcf6",
+      "size_bytes": 6488,
+      "sha256": "2cca8884cc7f5b8c0cff66e58de08596a7b050492fba4707cb791f145e54648e",
+      "role": "combo2.native_success_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/owner_snapshot/native_7b5.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b5ec93fc88e7b55aa6f16861df46824105379bc",
+      "size_bytes": 14856,
+      "sha256": "345b1f70c7e0db8e38fdc84128ab32e5fe4dbcfe0be3ae010fdd88b40401a2e2",
+      "role": "combo2.owner_snapshot.native_7b5",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/m157/artifact_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7169269e1676b5e8b7acacc37fba04b1eabfd117",
+      "size_bytes": 15645,
+      "sha256": "57f01997661b65217df04233bf32a5e2c21bc8cfa309b587e2f4fb011a548961",
+      "role": "m157.artifact_metadata",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_evidence_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ad2bebfad2affd2ae3751a77d2482a4cb0c1338",
+      "size_bytes": 19405,
+      "sha256": "e503590c08ecd7063f2906b8e302dc31f53cd9a4723e131d75e5d3af4e157980",
+      "role": "combo2.native_evidence_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/native_evidence_readme.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28bbc88bef4165b0e1b1d5695489bfc6a00b2091",
+      "size_bytes": 3341,
+      "sha256": "b813f4f90e930d0b3891d77c77651fd7f7d918783a5afa0d9b684b7f69c83d6f",
+      "role": "combo2.native_evidence_readme",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/client_saved/city/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "459732832219898c87c436c65f434192613f4d3d",
+      "size_bytes": 22491,
+      "sha256": "a2ddd4ff58e6f081f09526c24e68a66fc4e4c8422da7979008d5ff2e12128b11",
+      "role": "combo2.client_saved.city.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/client_saved/city/failure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff6058ac5df458133f3761ac5aa819b0fc52d510",
+      "size_bytes": 2955,
+      "sha256": "4f48a62b8273ff3d1ff22bfc9b6eecb74b4a3b79cc1aa1de1276e4c27be1bc53",
+      "role": "combo2.client_saved.city.failure",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/client_saved/city/error_envelope.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40cc0f45fb44afde8d277e65826882d9b5dc5e1e",
+      "size_bytes": 779,
+      "sha256": "19e3abbeb4ebc989f8716dc8ac2314a08d00f8611ba262a534ab7e701905c9bd",
+      "role": "combo2.client_saved.city.error_envelope",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/new_author_handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75e0990889943a3171063feb39bbdcc3baca3f8b",
+      "size_bytes": 3405,
+      "sha256": "ef4a11d091ffa8839aa3e5c1cc04001d6eba67f97fb42f3bdd77bea7f86688cb",
+      "role": "q21.new_author_handoff",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/new_author_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d14b2d47a54a42890c256f6c63f5468cc1a63f59",
+      "size_bytes": 4041,
+      "sha256": "68987f1b1fec0b444372c9b011ac96c675cf080077670ec2c04918b8c900bd81",
+      "role": "q21.new_author_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/new_pending_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bde056e6ece72b552bd17804a152aef2d8906b3c",
+      "size_bytes": 5399,
+      "sha256": "9091d8c4b527b94fd884febc293c6e9d922d4c0fd22a32011d43027bf97c2b77",
+      "role": "q21.new_pending_contract",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/new_parser_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95884bed4c98b695cbe6b6d8e2cd2f20ddf3b9bc",
+      "size_bytes": 7306,
+      "sha256": "9ff8bab3d1b20480b21c89dd21fd68357457729703f866f02dbd3c24b5b3778a",
+      "role": "q21.new_parser_peer",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/new_parser_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "322038e9f7d56f7e12e5184de69c65ba5902ca9b",
+      "size_bytes": 92031,
+      "sha256": "fae5d6f0a2342b9d6817de9db3b3c2892f441e8b08107e4ee3fab6f8b0c4d55f",
+      "role": "q21.new_parser_peer_proof",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/new_parser_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4cb7e67faa39da1890bd34248c9d958978065e4",
+      "size_bytes": 14192,
+      "sha256": "bc2bd992e22e8628e4ea731b4570e17f57f81ef702c92d48c5ced06e063d5e31",
+      "role": "q21.new_parser_peer_checker",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/q21/new_parser_peer_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91986b0779be1188396c61d585987cc4407dd96d",
+      "size_bytes": 1161,
+      "sha256": "6f4d89db25aadff327194429cdca6aa33845b7717b3581d81ec7cab0345a7b53",
+      "role": "q21.new_parser_peer_map",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/owner_snapshot/client_74b1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74b1eb161e8521f2b98b79bfdc50025629bbbe7d",
+      "size_bytes": 11775,
+      "sha256": "ea46c320102e181ad7f4adf9a1da49a118b9a9e3a40be85b2a389d2c19b6f200",
+      "role": "combo2.owner_snapshot.client_74b1",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/client_saved/client/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fc6b1be12dee79c07feb014761aa0e5c215f0b5",
+      "size_bytes": 31264,
+      "sha256": "d6fd4e35298410c53225848ebfb038e0e7a88c894162762596604f177f69e39c",
+      "role": "combo2.client_saved.client.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/client_saved/client/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "515795a2730dd10705e7580e15633c91ba7a0674",
+      "size_bytes": 1927,
+      "sha256": "e9d76af2fd7ca0ede88ff474e3f9cfcc2a08b1ba727d472213f845fb5d10aeee",
+      "role": "combo2.client_saved.client.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/client_saved/client/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "daceda5f91e3ad9db507e3f3957070202a34a6da",
+      "size_bytes": 3008,
+      "sha256": "39dc5869e9083224e933a0668faf8698a9c7c9bb8430de667e83f970fdfaec49",
+      "role": "combo2.client_saved.client.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/client_saved/ferry/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fc6b1be12dee79c07feb014761aa0e5c215f0b5",
+      "size_bytes": 31264,
+      "sha256": "d6fd4e35298410c53225848ebfb038e0e7a88c894162762596604f177f69e39c",
+      "role": "combo2.client_saved.ferry.terminal",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/client_saved/ferry/intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04673dfadf3317d7b284e9f5c4c308a900aedb5a",
+      "size_bytes": 1933,
+      "sha256": "182f32cdc794c918a848e9b27d4a2f8df8a95767b5af97dd4fc7279dd8366f23",
+      "role": "combo2.client_saved.ferry.intent",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/combo2/client_saved/ferry/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f38ecea5bbad8d1c624f56a56df2cfdf09dfcd8",
+      "size_bytes": 3014,
+      "sha256": "2c1b890417855f7a03bdcc3db04275f40868a00785b264b5938195610f934ad1",
+      "role": "combo2.client_saved.ferry.custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev11/custody_field_reconciliation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "240a06435b0b89f9873f6863036ff3c36340444f",
+      "size_bytes": 983,
+      "sha256": "50f6157134f9462f26ccb8d2a2b3149dc64f91a226413086ba3ef55315b02a40",
+      "role": "ev11.custody_field_reconciliation",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev11/frozen_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f5f303981d98cf26ed03be75ad8faefd85a423b",
+      "size_bytes": 96471,
+      "sha256": "8fd084ea47190c15dc240dbd5d5c91c305d0c9f69b9fe03e019af283d3162d21",
+      "role": "ev11.frozen_custody",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-originals-and-combined-qualification/root/ev11/frozen_state.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9f05a7f4f5479aff7576f3e85e3f684674c21af",
+      "size_bytes": 7578,
+      "sha256": "97adcb6f96f78a28d130b59616a9380fbc35bda0d5a4060ad9b47df8e5ff8af1",
+      "role": "ev11.frozen_state",
+      "identity_verification": "Complete saved UTF-8 Git body rehashed and full readback by root. Original textual bytes, including any BOM, are unchanged."
+    }
+  ],
+  "count": 274,
+  "scope": "Metadata/evidence copies only. Freeze records complete saved bodies known to root. No native source overlay, new original acquisition, runtime acceptance or later-outcome backfill.",
+  "native_acceptance": false
+}

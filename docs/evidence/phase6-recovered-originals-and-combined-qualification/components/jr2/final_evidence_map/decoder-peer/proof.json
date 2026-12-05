@@ -1,0 +1,1318 @@
+{
+  "schema": 1,
+  "kind": "phase6_ed600_journey_reader_independent_decoder_pairing_proof",
+  "passed": true,
+  "checks_count": 171,
+  "checks": [
+    {
+      "label": "complete immutable body producer",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body workflow",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body spec",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body decoder",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body baseline_producer",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body baseline_workflow",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body baseline_spec",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body baseline_decoder",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body derivation",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body patch",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body source_closure",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body source_binding",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body contract",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body artifact_metadata",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body terminal",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body original_custody",
+      "ok": true
+    },
+    {
+      "label": "four exact artifacts fixed source and pending helper",
+      "ok": true
+    },
+    {
+      "label": "producer base/candidate complete identities",
+      "ok": true
+    },
+    {
+      "label": "producer span count",
+      "ok": true
+    },
+    {
+      "label": "producer forward span 0",
+      "ok": true
+    },
+    {
+      "label": "producer forward span 1",
+      "ok": true
+    },
+    {
+      "label": "producer forward span 2",
+      "ok": true
+    },
+    {
+      "label": "producer forward span 3",
+      "ok": true
+    },
+    {
+      "label": "producer complete indexed forward",
+      "ok": true
+    },
+    {
+      "label": "producer reverse span 3",
+      "ok": true
+    },
+    {
+      "label": "producer reverse span 2",
+      "ok": true
+    },
+    {
+      "label": "producer reverse span 1",
+      "ok": true
+    },
+    {
+      "label": "producer reverse span 0",
+      "ok": true
+    },
+    {
+      "label": "producer complete indexed reverse",
+      "ok": true
+    },
+    {
+      "label": "workflow base/candidate complete identities",
+      "ok": true
+    },
+    {
+      "label": "workflow span count",
+      "ok": true
+    },
+    {
+      "label": "workflow forward span 0",
+      "ok": true
+    },
+    {
+      "label": "workflow forward span 1",
+      "ok": true
+    },
+    {
+      "label": "workflow forward span 2",
+      "ok": true
+    },
+    {
+      "label": "workflow forward span 3",
+      "ok": true
+    },
+    {
+      "label": "workflow forward span 4",
+      "ok": true
+    },
+    {
+      "label": "workflow complete indexed forward",
+      "ok": true
+    },
+    {
+      "label": "workflow reverse span 4",
+      "ok": true
+    },
+    {
+      "label": "workflow reverse span 3",
+      "ok": true
+    },
+    {
+      "label": "workflow reverse span 2",
+      "ok": true
+    },
+    {
+      "label": "workflow reverse span 1",
+      "ok": true
+    },
+    {
+      "label": "workflow reverse span 0",
+      "ok": true
+    },
+    {
+      "label": "workflow complete indexed reverse",
+      "ok": true
+    },
+    {
+      "label": "spec base/candidate complete identities",
+      "ok": true
+    },
+    {
+      "label": "spec span count",
+      "ok": true
+    },
+    {
+      "label": "spec forward span 0",
+      "ok": true
+    },
+    {
+      "label": "spec complete indexed forward",
+      "ok": true
+    },
+    {
+      "label": "spec reverse span 0",
+      "ok": true
+    },
+    {
+      "label": "spec complete indexed reverse",
+      "ok": true
+    },
+    {
+      "label": "decoder base/candidate complete identities",
+      "ok": true
+    },
+    {
+      "label": "decoder span count",
+      "ok": true
+    },
+    {
+      "label": "decoder forward span 0",
+      "ok": true
+    },
+    {
+      "label": "decoder forward span 1",
+      "ok": true
+    },
+    {
+      "label": "decoder forward span 2",
+      "ok": true
+    },
+    {
+      "label": "decoder complete indexed forward",
+      "ok": true
+    },
+    {
+      "label": "decoder reverse span 2",
+      "ok": true
+    },
+    {
+      "label": "decoder reverse span 1",
+      "ok": true
+    },
+    {
+      "label": "decoder reverse span 0",
+      "ok": true
+    },
+    {
+      "label": "decoder complete indexed reverse",
+      "ok": true
+    },
+    {
+      "label": "four exact unified paths",
+      "ok": true
+    },
+    {
+      "label": "producer unified hunk count",
+      "ok": true
+    },
+    {
+      "label": "producer complete unified forward",
+      "ok": true
+    },
+    {
+      "label": "producer complete unified reverse",
+      "ok": true
+    },
+    {
+      "label": "workflow unified hunk count",
+      "ok": true
+    },
+    {
+      "label": "workflow complete unified forward",
+      "ok": true
+    },
+    {
+      "label": "workflow complete unified reverse",
+      "ok": true
+    },
+    {
+      "label": "spec unified hunk count",
+      "ok": true
+    },
+    {
+      "label": "spec complete unified forward",
+      "ok": true
+    },
+    {
+      "label": "spec complete unified reverse",
+      "ok": true
+    },
+    {
+      "label": "decoder unified hunk count",
+      "ok": true
+    },
+    {
+      "label": "decoder complete unified forward",
+      "ok": true
+    },
+    {
+      "label": "decoder complete unified reverse",
+      "ok": true
+    },
+    {
+      "label": "decoder changes only comment FIXED_SPEC CANONICAL declarations",
+      "ok": true
+    },
+    {
+      "label": "complete24192-byte SELECTED-through-footer executable suffix exact",
+      "ok": true
+    },
+    {
+      "label": "nineteen complete named decoder segments",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment fail",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment need",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment obj",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment keys",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment int",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment same",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment checkId",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment rawFrame",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment pngFacts",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment validateExpected",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment headerCheck",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment reportBytesFromFrame",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment derivedSectionBytesFromFrame",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment replayWholeSection",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment replayCaptureBinding",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment validateReceipt",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment parseHostedLog",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment originalReportBytes",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete decoder segment derivedObserverBytes",
+      "ok": true
+    },
+    {
+      "label": "all18 producer definitions retained",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function require",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function unique",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function invalid_constant",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function decode",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function identity",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function write_json",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function read_bounded",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function api",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function validate_spec",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function git",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function source_proof",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function download_original",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function inspect_zip",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function check_originals",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function capture_binding",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function derive_protocol_export",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete inherited Python function export_frames",
+      "ok": true
+    },
+    {
+      "label": "whole main function only current episode prose changed",
+      "ok": true
+    },
+    {
+      "label": "whole pending FIXED_SPEC equals standalone",
+      "ok": true
+    },
+    {
+      "label": "producer and decoder exact21 source map",
+      "ok": true
+    },
+    {
+      "label": "every producer fixed scalar matches exact standalone spec",
+      "ok": true
+    },
+    {
+      "label": "complete compact workflow spec JSON identical",
+      "ok": true
+    },
+    {
+      "label": "whole embedded producer exact",
+      "ok": true
+    },
+    {
+      "label": "fresh actual original commit tree and sole parent",
+      "ok": true
+    },
+    {
+      "label": "fresh narrow source directory 0",
+      "ok": true
+    },
+    {
+      "label": "fresh narrow source directory 1",
+      "ok": true
+    },
+    {
+      "label": "fresh narrow source directory 2",
+      "ok": true
+    },
+    {
+      "label": "fresh narrow source directory 3",
+      "ok": true
+    },
+    {
+      "label": "fresh narrow source directory 4",
+      "ok": true
+    },
+    {
+      "label": "fresh narrow source directory 5",
+      "ok": true
+    },
+    {
+      "label": "fresh narrow source directory 6",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "ok": true
+    },
+    {
+      "label": "fresh complete changed/new source addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "ok": true
+    },
+    {
+      "label": "fresh complete changed/new source addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size .github/workflows/modern-world.yml",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size tools/verify_modern_journeys.py",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size tools/verify_modern_smoke.py",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size tools/verify_client_smoke.py",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "ok": true
+    },
+    {
+      "label": "fresh complete changed/new source addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "ok": true
+    },
+    {
+      "label": "fresh complete changed/new source addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "ok": true
+    },
+    {
+      "label": "fresh complete changed/new source addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "ok": true
+    },
+    {
+      "label": "fresh complete changed/new source addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "ok": true
+    },
+    {
+      "label": "fresh complete changed/new source addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "ok": true
+    },
+    {
+      "label": "actual canonical path/hash/size .github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+      "ok": true
+    },
+    {
+      "label": "fresh complete changed/new source .github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+      "ok": true
+    },
+    {
+      "label": "thirteen unchanged tuples and eight freshly rehashed changes/additions",
+      "ok": true
+    },
+    {
+      "label": "all21 declaration tuples agree complete author closure",
+      "ok": true
+    },
+    {
+      "label": "whole movement writer retains nested vehicle_ticking",
+      "ok": true
+    },
+    {
+      "label": "whole parent key and recursive value replay preserved",
+      "ok": true
+    },
+    {
+      "label": "complete selectors order and caps unchanged",
+      "ok": true
+    },
+    {
+      "label": "whole-section omission and strict parse refusal preserved",
+      "ok": true
+    },
+    {
+      "label": "fixed failure identity remains failure without inferred report acceptance",
+      "ok": true
+    },
+    {
+      "label": "strict/gzip dependency IDs unchanged",
+      "ok": true
+    },
+    {
+      "label": "saved exact terminal run failure binding",
+      "ok": true
+    },
+    {
+      "label": "saved exact terminal job failure binding",
+      "ok": true
+    },
+    {
+      "label": "independent saved metadata actual native7failure strict8skipped",
+      "ok": true
+    },
+    {
+      "label": "saved exact unrequested artifact identity",
+      "ok": true
+    },
+    {
+      "label": "saved original log provenance only full identity",
+      "ok": true
+    },
+    {
+      "label": "pending helper contract contains no invented candidate/run/log",
+      "ok": true
+    },
+    {
+      "label": "actual episode prose attributes root observation and preserves prior-cause boundary",
+      "ok": true
+    },
+    {
+      "label": "unchanged retained fullZIP90day and no replay",
+      "ok": true
+    }
+  ],
+  "identities": {
+    "producer": {
+      "size_bytes": 29637,
+      "sha256": "1be111982967105670414156a9855e5684963d47d032e96a5305bdeb1467e7fc",
+      "git_blob": "485469de463d32850503f3a17e6bd266317984d3"
+    },
+    "workflow": {
+      "size_bytes": 37978,
+      "sha256": "6757d88b55ada5e5599db9ea9ebadfe6c534282398966dc449ff36b05881fd47",
+      "git_blob": "ac07306dc94be5060717cc6e26f805c809f8e998"
+    },
+    "spec": {
+      "size_bytes": 1601,
+      "sha256": "ff41a6ecfee7db7e05ae716f81f350f906ceac27741fe0d88b18a9227e4d841c",
+      "git_blob": "15649d229b66ad2bf8e66f6e0d412489633b39f7"
+    },
+    "decoder": {
+      "size_bytes": 31387,
+      "sha256": "4f8d39b9e5d7ad5da930674f5f2359d437c2a3516ca565f63277974f60b68b83",
+      "git_blob": "ea0a08d92d107a94302e3d1e6055b6cd97defea4"
+    },
+    "baseline_producer": {
+      "size_bytes": 28892,
+      "sha256": "6a44131f67aa8b70d4dd8896adf78960673c75a5904a6040697ee9c8e1d2995a",
+      "git_blob": "664dd8e89578aed3ddc2db70605c567f5f456da3"
+    },
+    "baseline_workflow": {
+      "size_bytes": 37161,
+      "sha256": "e847508e183d919f28a211177eceb94e64d202f009cc57befb4e0ac6ceafe211",
+      "git_blob": "48cbcf3410e9686365fd71986a66728c17f0694f"
+    },
+    "baseline_spec": {
+      "size_bytes": 1590,
+      "sha256": "ad0dbc8848b09c00037e542de8df02e24afcc806022817da6c3cb045237964bc",
+      "git_blob": "6728b330d09787e97211c6335489f6ae87dd4c14"
+    },
+    "baseline_decoder": {
+      "size_bytes": 30382,
+      "sha256": "e465639af48ffa345e5dddf21dc053bf73b9582e816aab263c30544d21c8904f",
+      "git_blob": "69d6530cba77a84ca5b676af1a0f1d20f46366f0"
+    },
+    "derivation": {
+      "size_bytes": 103622,
+      "sha256": "1fd352dd4c5eb82be82d56a24c191fbcf2e9173976b67e28adcc4e30f1a35da8",
+      "git_blob": "9f3a1676a438c713a09b0e15111212d717baed05"
+    },
+    "patch": {
+      "size_bytes": 36401,
+      "sha256": "cfee851d0c75621b24780efb5747eba0eec82d14cf8e5e56933b015d8d61510e",
+      "git_blob": "e4115f106353347b82820967a3f429f46963bd26"
+    },
+    "source_closure": {
+      "size_bytes": 22815,
+      "sha256": "206e2d5d7467056fd264dba46dcc208655e83513111e51946231f3bd300feddf",
+      "git_blob": "b359d22684d118b39baa04b1d89cef6308fb0311"
+    },
+    "source_binding": {
+      "size_bytes": 29906,
+      "sha256": "52b123c23bdfcc2d6209d0f07f0c9a762a9c465a7e6c80647f1bd2d9f7c4147b",
+      "git_blob": "55ee9b731f71cfbc1a10db2fd996241a148b3d65"
+    },
+    "contract": {
+      "size_bytes": 7044,
+      "sha256": "35166eaec0317643736d96266272fef4fb838a026fd7bdd1e006734646a6e9f3",
+      "git_blob": "2280fb13a2cb11ebb01e107d8a9cbecb225151a4"
+    },
+    "artifact_metadata": {
+      "size_bytes": 1178,
+      "sha256": "9240ad1bf2adb3521282aceecf3281a64d72c43895416d3c2aae53d5949b86d7",
+      "git_blob": "e473fdf20c9857e0e633a40f0f3dff9f7b34b389"
+    },
+    "terminal": {
+      "size_bytes": 18017,
+      "sha256": "9018b0002220a13e01b9dbdf6f8fc9d20a15decc7e5d4941ea3326732420aac8",
+      "git_blob": "c4151ed4ff8ec067f019b8f85d461bfc2d49ccc9"
+    },
+    "original_custody": {
+      "size_bytes": 1051,
+      "sha256": "9b393cdfc48b380e723016bde82e88faa0b75d3a9a504c37092fa315f941c836",
+      "git_blob": "9662fd576c2500cf44bedb23cb29b131064e4df8"
+    }
+  },
+  "reconstruction": [
+    {
+      "key": "producer",
+      "path": "reader.py",
+      "indexed_spans": 4,
+      "unified_hunks": 4
+    },
+    {
+      "key": "workflow",
+      "path": "reader-workflow.yml",
+      "indexed_spans": 5,
+      "unified_hunks": 6
+    },
+    {
+      "key": "spec",
+      "path": "fixed-spec.json",
+      "indexed_spans": 1,
+      "unified_hunks": 1
+    },
+    {
+      "key": "decoder",
+      "path": "decoder.js",
+      "indexed_spans": 3,
+      "unified_hunks": 2
+    }
+  ],
+  "decoder_change_scope": "Exactly three first-line-comment/FIXED_SPEC/CANONICAL spans; no executable decoder logic changed.",
+  "complete_unchanged_suffix": {
+    "from": "const SELECTED=",
+    "to": "end of decoder including final closure and LF",
+    "identity": {
+      "size_bytes": 24192,
+      "sha256": "7d1662a02c29394f1dab3b6633e742136705ca88ce5fbe033f727827159afe78",
+      "git_blob": "a4ef7d8e0ba29acf7de4cf6fa95a34168b4cfdd0"
+    }
+  },
+  "complete_named_decoder_segments": [
+    {
+      "name": "fail",
+      "size_bytes": 71,
+      "sha256": "5f008880e026f341a5f482c7a552580832c625fefb341fa06b55db9aeb2dba42",
+      "git_blob": "a091b5ae2b43e8bdb1266d34314a998ec5b00774"
+    },
+    {
+      "name": "need",
+      "size_bytes": 35,
+      "sha256": "19b2c25b43609d2c240b8b18826705f632dee9427fb4ba94712a1aaa119b13b2",
+      "git_blob": "3fc407b6d09b5632290b7f75801db162c5bf19f0"
+    },
+    {
+      "name": "obj",
+      "size_bytes": 74,
+      "sha256": "41d23a8aaf75362d8d68ec853abd7feaabddf9d6c9f31ffbf6873576b91cf4ae",
+      "git_blob": "7b78ecf6d8a064acbe6032d388a7ea8bf8ac0929"
+    },
+    {
+      "name": "keys",
+      "size_bytes": 173,
+      "sha256": "6e2a9fa49d4634e5f9876478cefcb6a3a5bbec1f787cb5de34fe35f8ffaa637e",
+      "git_blob": "62960e88e48467dc30ecd8a39293c16f731b8ae9"
+    },
+    {
+      "name": "int",
+      "size_bytes": 76,
+      "sha256": "0e21a7ea25c5af8ee4a9c9230970e78334c16b41e0eed3eca37d36ef17062347",
+      "git_blob": "76451ef568f17bb73f0b7cd216c697c5059f6b35"
+    },
+    {
+      "name": "same",
+      "size_bytes": 330,
+      "sha256": "c3436cde9c60f3037f5de2132080be317a9f108c3d140b1ecf1295246bf7e411",
+      "git_blob": "66ee3e4a567301828a040f705bd1447a20efea28"
+    },
+    {
+      "name": "checkId",
+      "size_bytes": 420,
+      "sha256": "fb33cdc66b0fba2557a7d41e6ecb01166922bcfada8078f9e79b725c17ebcfd1",
+      "git_blob": "ca61103a5cf1d0b3a6bc844ae47e39885dd1644b"
+    },
+    {
+      "name": "rawFrame",
+      "size_bytes": 298,
+      "sha256": "c37463473c1eed3d925a024402cdff37fb59346cbb3bc3b61c6ad49f3c8ceda4",
+      "git_blob": "10fbef06f357c3679d3f331183668fad668814a6"
+    },
+    {
+      "name": "pngFacts",
+      "size_bytes": 325,
+      "sha256": "939380b72bb2124961a825b9017a3edda2f053857596bd9312bd888643539e69",
+      "git_blob": "2f66bfc2e50d998ab692516357ca8879024b3358"
+    },
+    {
+      "name": "validateExpected",
+      "size_bytes": 475,
+      "sha256": "e6e6a6ad3471bfaa3e59f27351e1801488451dce4740f19779ce18d99d20818c",
+      "git_blob": "5c70be967e2da27972cdfa8c63fa2b2fb7856c55"
+    },
+    {
+      "name": "headerCheck",
+      "size_bytes": 900,
+      "sha256": "20d6040498668012f582c712299ccecebfcf0bc1f2baf2664d259f87027eb358",
+      "git_blob": "5e28bfe55507c11241c35a4022077e8980a44355"
+    },
+    {
+      "name": "reportBytesFromFrame",
+      "size_bytes": 380,
+      "sha256": "8df0b124668d445ce3158fff8cb2c8fc3d989ee65724332ca006a51a0b8c5c22",
+      "git_blob": "60a03ce23d6867b9e02430be34a93bee920bc808"
+    },
+    {
+      "name": "derivedSectionBytesFromFrame",
+      "size_bytes": 400,
+      "sha256": "49a8cde00b87bf305e25837965885b62dfd90951f378d92137c6299bf8729ae2",
+      "git_blob": "270376851d6388184c1bc1df59ef7ed293a85ac4"
+    },
+    {
+      "name": "replayWholeSection",
+      "size_bytes": 2049,
+      "sha256": "152245715db45dad7e1b5eb8719af68a9a7feadbed2bcd1d9a0c31cc9e7c418e",
+      "git_blob": "028aa5fc96d4fca443492695d22afd5e5195fd0a"
+    },
+    {
+      "name": "replayCaptureBinding",
+      "size_bytes": 2176,
+      "sha256": "21fdcab7036ebc4468171a0c30f41390d3df14ed0c65bd36abb8c9ec955c0f09",
+      "git_blob": "47bff309e5ef0c85072dcb82644454cd525140d4"
+    },
+    {
+      "name": "validateReceipt",
+      "size_bytes": 9239,
+      "sha256": "347d6f51434982a12f30b7d3b0606c405c7548957ac530811966fef3ef537ba6",
+      "git_blob": "3ac225c37d15d048f02a27e43158777c4f8142bb"
+    },
+    {
+      "name": "parseHostedLog",
+      "size_bytes": 5530,
+      "sha256": "ba948d77dd0f85d0ff35d29bd05e03f94cb2aaf0568f92f5978613999b6f7ff4",
+      "git_blob": "5db05d6836fdcd97af96e97b9744ac34bbde6478"
+    },
+    {
+      "name": "originalReportBytes",
+      "size_bytes": 314,
+      "sha256": "82ab00c3d5330126e8ad477a4b6511956278aeed4c0c494ed18955c8e948189e",
+      "git_blob": "cc91578340f0caba723995fcc2eb19d5bad20b04"
+    },
+    {
+      "name": "derivedObserverBytes",
+      "size_bytes": 577,
+      "sha256": "3a6aa4f24d9d2bdb165ce28e3950b70fc3fd4ea316ed8f3e66e7c642c11710b5",
+      "git_blob": "42d65d02f963e796a7cac048942d168f6e09a361"
+    }
+  ],
+  "unchanged_python_functions": 17,
+  "main_change_scope": "One current-episode explanatory string; complete remaining function bytes exact.",
+  "sources": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "bytes": 33933,
+      "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+      "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77",
+      "actual_api": {
+        "type": "file",
+        "sha": "78508af7bbdd063e65d55f117c8c87765bef8a77",
+        "size": 33933
+      },
+      "unchanged_baseline_tuple": false,
+      "fresh_full_body": {
+        "size_bytes": 33933,
+        "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+        "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "bytes": 1397,
+      "sha256": "20bd24953e0ac3745025b9b22c79ba4e43434debb2f9ad93c710c95fb5cd565c",
+      "git_blob": "8921f0c7e015d27d747836f179f98815dfe116da",
+      "actual_api": {
+        "type": "file",
+        "sha": "8921f0c7e015d27d747836f179f98815dfe116da",
+        "size": 1397
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "bytes": 1336,
+      "sha256": "0bdd8d52621845fe80384fdc5ef711038c2f7c42d16540d7f598d0fd0d5f53ca",
+      "git_blob": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69",
+      "actual_api": {
+        "type": "file",
+        "sha": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69",
+        "size": 1336
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "bytes": 1504,
+      "sha256": "fe40921ceb01395500749ba884a6ccde44f7d1473b62e29168be1d7e9feef399",
+      "git_blob": "65f30a16bcf6f5fcc80e9c9680e3777954dee294",
+      "actual_api": {
+        "type": "file",
+        "sha": "65f30a16bcf6f5fcc80e9c9680e3777954dee294",
+        "size": 1504
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "bytes": 6532,
+      "sha256": "294c84dba2ecc8320fcc1bb803f70dc6274b8e349eb0415abab8fadc4ef0bea6",
+      "git_blob": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb",
+      "actual_api": {
+        "type": "file",
+        "sha": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb",
+        "size": 6532
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "bytes": 1379,
+      "sha256": "889740246c4a439229769434dfbb5b235c492f27f959ad4396c5cafd05bbadae",
+      "git_blob": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659",
+      "actual_api": {
+        "type": "file",
+        "sha": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659",
+        "size": 1379
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "bytes": 522,
+      "sha256": "5d82e13af9c62434734c78783720e21e05af722e46c0a8e5a2839cf2efd335b8",
+      "git_blob": "8c8f220af1f898e49f019323e84520fa8dc1c65e",
+      "actual_api": {
+        "type": "file",
+        "sha": "8c8f220af1f898e49f019323e84520fa8dc1c65e",
+        "size": 522
+      },
+      "unchanged_baseline_tuple": false,
+      "fresh_full_body": {
+        "size_bytes": 522,
+        "sha256": "5d82e13af9c62434734c78783720e21e05af722e46c0a8e5a2839cf2efd335b8",
+        "git_blob": "8c8f220af1f898e49f019323e84520fa8dc1c65e"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "bytes": 57019,
+      "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+      "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+      "actual_api": {
+        "type": "file",
+        "sha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+        "size": 57019
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "bytes": 976,
+      "sha256": "8d9a6a2f5253dfdde32862953b494b1c95ff8732e2a70cd4b3039b40c7d218b4",
+      "git_blob": "f314147760e6c2dace66646de329a5962b8b41d1",
+      "actual_api": {
+        "type": "file",
+        "sha": "f314147760e6c2dace66646de329a5962b8b41d1",
+        "size": 976
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "actual_api": {
+        "type": "file",
+        "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+        "size": 14277
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d",
+      "actual_api": {
+        "type": "file",
+        "sha": "1f477cf9b994b527462edb7785f4c31883420d8d",
+        "size": 42972
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "actual_api": {
+        "type": "file",
+        "sha": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+        "size": 15951
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "actual_api": {
+        "type": "file",
+        "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+        "size": 154563
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581",
+      "actual_api": {
+        "type": "file",
+        "sha": "9f45488951617244f11d0ed01b9bdb815af89581",
+        "size": 18713
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "bytes": 57359,
+      "sha256": "58d00508c534c35c696bac965376e526b5770cbfc8f165f36ae80f58708cc566",
+      "git_blob": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4",
+      "actual_api": {
+        "type": "file",
+        "sha": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4",
+        "size": 57359
+      },
+      "unchanged_baseline_tuple": false,
+      "fresh_full_body": {
+        "size_bytes": 57359,
+        "sha256": "58d00508c534c35c696bac965376e526b5770cbfc8f165f36ae80f58708cc566",
+        "git_blob": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4"
+      }
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+      "bytes": 70719,
+      "sha256": "fafd4d13fe8647de2ff883b789376f67e52cb91fe0c0f0e4c0065d1d3c89ec41",
+      "git_blob": "33be2c873a69e71acb3f0742ea6096b9e16545f8",
+      "actual_api": {
+        "type": "file",
+        "sha": "33be2c873a69e71acb3f0742ea6096b9e16545f8",
+        "size": 70719
+      },
+      "unchanged_baseline_tuple": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "bytes": 24402,
+      "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+      "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4",
+      "actual_api": {
+        "type": "file",
+        "sha": "949faf4d027e983e7953ed5072405f9d0c8f87d4",
+        "size": 24402
+      },
+      "unchanged_baseline_tuple": false,
+      "fresh_full_body": {
+        "size_bytes": 24402,
+        "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+        "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "bytes": 6094,
+      "sha256": "1628e1ee19a3066658d6db95cb121512b9a7c2c117b4723af3294992cbdf1d44",
+      "git_blob": "0467fbbc1320e8741163a9eba3f68f0bad69aa84",
+      "actual_api": {
+        "type": "file",
+        "sha": "0467fbbc1320e8741163a9eba3f68f0bad69aa84",
+        "size": 6094
+      },
+      "unchanged_baseline_tuple": false,
+      "fresh_full_body": {
+        "size_bytes": 6094,
+        "sha256": "1628e1ee19a3066658d6db95cb121512b9a7c2c117b4723af3294992cbdf1d44",
+        "git_blob": "0467fbbc1320e8741163a9eba3f68f0bad69aa84"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "bytes": 1725,
+      "sha256": "c7cca8ab441ccfa775deb08d95e087a7e345ed7cbe3ee19ae8c4c997dd91237a",
+      "git_blob": "db62b4a2760f7733440885617efed90b10d65ea3",
+      "actual_api": {
+        "type": "file",
+        "sha": "db62b4a2760f7733440885617efed90b10d65ea3",
+        "size": 1725
+      },
+      "unchanged_baseline_tuple": false,
+      "fresh_full_body": {
+        "size_bytes": 1725,
+        "sha256": "c7cca8ab441ccfa775deb08d95e087a7e345ed7cbe3ee19ae8c4c997dd91237a",
+        "git_blob": "db62b4a2760f7733440885617efed90b10d65ea3"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "bytes": 1577,
+      "sha256": "6626fff402292d144254d1d65ccf53b41180bf784a021d3e06096c2fd99e72f2",
+      "git_blob": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad",
+      "actual_api": {
+        "type": "file",
+        "sha": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad",
+        "size": 1577
+      },
+      "unchanged_baseline_tuple": false,
+      "fresh_full_body": {
+        "size_bytes": 1577,
+        "sha256": "6626fff402292d144254d1d65ccf53b41180bf784a021d3e06096c2fd99e72f2",
+        "git_blob": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad"
+      }
+    },
+    {
+      "path": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+      "bytes": 2330,
+      "sha256": "df4380d63524990311637c04cf8440fddd900bb199d17137add3f3dd1a70c193",
+      "git_blob": "58f4434726ae98f714bb6f289074399b48f154d2",
+      "actual_api": {
+        "type": "file",
+        "sha": "58f4434726ae98f714bb6f289074399b48f154d2",
+        "size": 2330
+      },
+      "unchanged_baseline_tuple": false,
+      "fresh_full_body": {
+        "size_bytes": 2330,
+        "sha256": "df4380d63524990311637c04cf8440fddd900bb199d17137add3f3dd1a70c193",
+        "git_blob": "58f4434726ae98f714bb6f289074399b48f154d2"
+      }
+    }
+  ],
+  "source_binding": {
+    "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "actual_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+    "ordered_parents": [
+      "286959d27d47b25adcb912190cd5af2ab163de9c"
+    ],
+    "fresh_commit_response": {
+      "size_bytes": 1231,
+      "sha256": "81b360ec845d0dacd90e54f0bf4f254708dcd78e4167ff06291a6c96d2d67fe9",
+      "git_blob": "b016cf66ac967c6bc6f5bc273062da2cfb60f166"
+    },
+    "fresh_narrow_directories": [
+      {
+        "key": "directory0",
+        "response_identity": {
+          "size_bytes": 110490,
+          "sha256": "92e8f1f461ccf9304b7eb26b349276e94c487183c30a707f48611cc509e17dc8",
+          "git_blob": "77aecbd09336ead26a34405571699233e465b2d2"
+        },
+        "scope": "Complete fresh narrow directory API; raw API text not separately uploaded by this peer."
+      },
+      {
+        "key": "directory1",
+        "response_identity": {
+          "size_bytes": 42614,
+          "sha256": "3488cb5a579c639b4d6485d349f6c8c50133ef0b4053a44688f4fcc7e54d7314",
+          "git_blob": "d9fea1e54c331318640e5ebeab0629a71dc20f52"
+        },
+        "scope": "Complete fresh narrow directory API; raw API text not separately uploaded by this peer."
+      },
+      {
+        "key": "directory2",
+        "response_identity": {
+          "size_bytes": 11054,
+          "sha256": "6fd20771829d1ef49ebd531dd148d3f1f6c4fc10588aaa18bac0823603a56929",
+          "git_blob": "d64f109717f1b1ca3889e0d72a0a1c21594ebcc7"
+        },
+        "scope": "Complete fresh narrow directory API; raw API text not separately uploaded by this peer."
+      },
+      {
+        "key": "directory3",
+        "response_identity": {
+          "size_bytes": 1275,
+          "sha256": "7b48615310b06a32942d0aa9913e0044f6038df386466f56df855f99398700cd",
+          "git_blob": "d474014dbf5a17077271710ec49124879cd398f7"
+        },
+        "scope": "Complete fresh narrow directory API; raw API text not separately uploaded by this peer."
+      },
+      {
+        "key": "directory4",
+        "response_identity": {
+          "size_bytes": 24685,
+          "sha256": "7c09a9eb552181dc6fd580731da8c6d4e28e045775e012050c32443c651b21ee",
+          "git_blob": "11f70b84765720c7a56539bb7776b42caeeec66c"
+        },
+        "scope": "Complete fresh narrow directory API; raw API text not separately uploaded by this peer."
+      },
+      {
+        "key": "directory5",
+        "response_identity": {
+          "size_bytes": 103083,
+          "sha256": "32abeb9c0b5943014afd22f8b6a66675ed7ce07109e0ed65bf7e2e95b4ec0c23",
+          "git_blob": "742e8346eb2219697e27865764d7438a11f55500"
+        },
+        "scope": "Complete fresh narrow directory API; raw API text not separately uploaded by this peer."
+      },
+      {
+        "key": "directory6",
+        "response_identity": {
+          "size_bytes": 5423,
+          "sha256": "685c4b2493a59b1a78b4207945ae7a9b778272f5b048e90b68b07fff49e865a1",
+          "git_blob": "8eedf796d048855d7abf7351b8a87ca675a1ca5e"
+        },
+        "scope": "Complete fresh narrow directory API; raw API text not separately uploaded by this peer."
+      }
+    ],
+    "unchanged_tuple_count": 13,
+    "fresh_changed_or_added_body_count": 8,
+    "canonical_count": 21
+  },
+  "custody_boundary": {
+    "original_run": 47490471534,
+    "original_job": 145581813559,
+    "source": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "artifact": 15923260384,
+    "original_steps_independently_saved": {
+      "native7": "failure",
+      "strict8": "skipped"
+    },
+    "numbered_steps_not_new_decoder_gate": true,
+    "saved_job_summary_does_not_repeat_head_or_attempt": true,
+    "source_and_attempt_bound_by_saved_run": true,
+    "hosted_full_job_API_checks_remain_required": true,
+    "original_log_provenance_only": true
+  },
+  "scope": "Static source/pairing/reversal/identity review. No decoder factory, accepted/synthetic log parser, native runtime, original log/ZIP, ref or launch was executed. Actual full report/watchdog availability, transported bytes, nested snapshot freshness and runtime meaning remain pending."
+}

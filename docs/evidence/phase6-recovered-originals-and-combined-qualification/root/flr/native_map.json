@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "fbb_actual_success_independent_analysis_evidence_map",
+  "source_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+  "original_report": "7104b92916f6221094ab2dfa84956f044062b0c9",
+  "original_protocol": "1d376ad779dc844b5ee76be966f99c6a0ab6d900",
+  "root_recovery": "67776f43f4d02494bf42a08112351e897a44a7ff",
+  "root_helper_custody": "4a9318e360c97bc61afd420bdf8755d462a394f1",
+  "files": [
+    {
+      "key": "analysis",
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261205-fbb-actual-success/analysis.md",
+      "size_bytes": 12128,
+      "sha256": "cd36d262bb59c17ed8b0f6fe5dcd3e8301d416774ebc5d5fb815b7b0a687742c",
+      "git_blob": "9c1a79cb901028928d7d2a1184d0e55b71a13d25"
+    },
+    {
+      "key": "literal",
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261205-fbb-actual-success/literal-and-source.json",
+      "size_bytes": 364665,
+      "sha256": "a21de4fec0ce27defebe7605bf3b92313dd0e797b46d2ca978eb5c104bb78e97",
+      "git_blob": "afe21eddf9ef3a07692ca3eb5a88e84ee5ab1cc0"
+    },
+    {
+      "key": "checker",
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261205-fbb-actual-success/check-static.js",
+      "size_bytes": 22224,
+      "sha256": "6fe017c8786f7dfcdfff53d06d42b6bf9b5be7ce846aa04ad0626cc195c627fe",
+      "git_blob": "a58fb29e86cb79e2c57f819637699233b420c59a"
+    },
+    {
+      "key": "proof",
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261205-fbb-actual-success/static-proof.json",
+      "size_bytes": 97309,
+      "sha256": "c72437b5498d2d0580b79bea0ef1a8640340ca63eb6a4f967c8d3660c09a839e",
+      "git_blob": "e823136c88951a0f232a5aadf973cca6f6913ba8"
+    }
+  ],
+  "all_created_and_fully_read_back": true,
+  "checks": 1714,
+  "scope": "Independent original-report/source interpretation. Isolated native pass preserved, no prior-failure repair claim, no combined-source acceptance, original or runtime action."
+}

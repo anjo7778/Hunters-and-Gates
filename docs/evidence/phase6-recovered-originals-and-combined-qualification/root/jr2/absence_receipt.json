@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "branch": "diagnostic/phase6-journey-vehicle-ticking-originals-20261205",
+  "observed_at_utc": "2026-12-05 08:31:27 UTC",
+  "absence_response": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "expected_absent": true,
+  "atomic_creation_sha": "4c960e1c92387357b9cbff57024a5d415d3ae9f4",
+  "intent": "ee89db8fe85c87f48f61b8b1809529f71041382e"
+}

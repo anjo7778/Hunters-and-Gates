@@ -1,0 +1,670 @@
+{
+  "schema": 1,
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 206,
+  "source": {
+    "head": {
+      "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "tree": "ca4794a21569a009b603cb62645822dd3f20840b"
+    },
+    "merge": {
+      "commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "tree": "ca4794a21569a009b603cb62645822dd3f20840b"
+    },
+    "base": {
+      "commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47"
+    }
+  },
+  "head_branch": "integration/phase6-native-closeout-20261204",
+  "base_branch": "main",
+  "require_merge_tree_equals_head": true,
+  "case_inventory_review_blob": "458146b521f41b9875473efeef67863835265ef4",
+  "helper_branch": "diagnostic/phase6-combined157af-final21-originals-20261205",
+  "lanes": [
+    {
+      "key": "core",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "job_id": 145615714735,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        },
+        {
+          "role": "candidate-package",
+          "state": null,
+          "id": null,
+          "name": "huntersgates-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "staff",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "job_id": 145615714842,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "wukong-native-staff-diagnostics",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "client-evidence/staff_idle.png",
+        "client-evidence/staff_dodge.png",
+        "client-evidence/staff_heavy_scaled.png"
+      ]
+    },
+    {
+      "key": "client",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "job_id": 145615714938,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "huntersgates-rendered-client-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 268435456,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 1073741824,
+            "members_max": 2048
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "phone_identity.png",
+        "sanctuary_vault_rejoined.png"
+      ]
+    },
+    {
+      "key": "city",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "job_id": 145615715028,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "huntersgates-rendered-cities-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "cities_creation.png",
+        "city_rejoined.png"
+      ]
+    },
+    {
+      "key": "journey",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "job_id": 145615714970,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "passenger_flight_leg1_arrival.png",
+        "private_charter_leg1_arrival.png",
+        "reopened_property.png"
+      ]
+    },
+    {
+      "key": "ferry",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "job_id": 145615714932,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "huntersgates-modern-coastal-ferry-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "coastal_ferry_leg1_arrival.png",
+        "return_ferry_leg1_arrival.png"
+      ]
+    },
+    {
+      "key": "city-order-3",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "job_id": 145615714876,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "huntersgates-city-order-3-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "forward_creation.png",
+        "reverse_creation.png"
+      ]
+    },
+    {
+      "key": "city-order-23",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "job_id": 145615714864,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "huntersgates-city-order-23-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "forward_creation.png",
+        "reverse_creation.png"
+      ]
+    },
+    {
+      "key": "modern-order-24",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "job_id": 145615714977,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "huntersgates-modern-order-24-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "modern-order-24-forward/modern-evidence/creation.png",
+        "modern-order-24-reverse/modern-evidence/creation.png"
+      ]
+    },
+    {
+      "key": "modern-order-29",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "job_id": 145615714874,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "huntersgates-modern-order-29-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "modern-order-29-forward/modern-evidence/creation.png",
+        "modern-order-29-reverse/modern-evidence/creation.png"
+      ]
+    },
+    {
+      "key": "city-disabled",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "job_id": 145615714879,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "huntersgates-city-disabled-order-control-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "native-modern",
+      "run_id": 47501304718,
+      "run_attempt": 1,
+      "job_id": 145615714937,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "huntersgates-modern-native-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "preflight-linux",
+      "run_id": 47501304568,
+      "run_attempt": 1,
+      "job_id": 145615714325,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "phase6-workshop-diagnostic-157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "preflight-windows",
+      "run_id": 47501304568,
+      "run_attempt": 1,
+      "job_id": 145615714407,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "phase6-workshop-windows-157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "restart-linux",
+      "run_id": 47501304700,
+      "run_attempt": 1,
+      "job_id": 145615714844,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "phase6-workshop-restart-Linux-157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 134217728,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "restart-windows",
+      "run_id": 47501304700,
+      "run_attempt": 1,
+      "job_id": 145615715006,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "phase6-workshop-restart-Windows-157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 134217728,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "compatibility",
+      "run_id": 47501304584,
+      "run_attempt": 1,
+      "job_id": 145615714070,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": "neoforge-1.21.1-results-47501304584",
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "currency",
+      "run_id": 47501304603,
+      "run_attempt": 1,
+      "job_id": 145615714279,
+      "job_conclusion": null,
+      "artifacts": [],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "history",
+      "run_id": 47501304621,
+      "run_attempt": 1,
+      "job_id": 145615714694,
+      "job_conclusion": null,
+      "artifacts": [],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "delivery",
+      "run_id": 47501304624,
+      "run_attempt": 1,
+      "job_id": 145615714398,
+      "job_conclusion": null,
+      "artifacts": [],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "curios",
+      "run_id": 47501304560,
+      "run_attempt": 1,
+      "job_id": 145615713833,
+      "job_conclusion": null,
+      "artifacts": [],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    }
+  ],
+  "limits": {
+    "portable_payload_bytes": 4194304,
+    "portable_png_total_bytes": 2097152,
+    "portable_png_member_bytes": 4000000,
+    "original_logs_max_bytes": 16777216,
+    "selected_text_member_bytes": 33554432,
+    "replay_seconds_per_lane": 300
+  },
+  "scope": "UNLAUNCHED ready=false preparation for the first registered combined157af canonical PR qualification. Exact head, generated merge, base, eight run IDs, 21 job IDs, 18 expected artifact names and current source case-inventory review are bound. Terminal conclusions, artifact existence/IDs/sizes/digests and original-log states/identities/receipts remain null pending root's separate complete terminal and custody fill. No original ZIP request, replay, native execution, collection or acceptance is implied. Earlier final21 readers and every earlier consumed original allocation remain permanently retired; this new helper must never request an earlier original."
+}

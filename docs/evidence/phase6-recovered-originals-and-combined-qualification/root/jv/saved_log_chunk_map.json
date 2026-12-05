@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "kind": "lossless_saved_ED600_original_log_text_chunk_map",
+  "original_log": {
+    "size_bytes": 4844572,
+    "sha256": "3d98170b4be70c0dd7e3783e85f1cf64c35700859263d0dd11b82ea765196144",
+    "git_blob": "b2220f06cdd30bb0c5f2de8ead424d7d6d5af2f7"
+  },
+  "original_custody": "9662fd576c2500cf44bedb23cb29b131064e4df8",
+  "source_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "run_id": 47490471534,
+  "job_id": 145581813559,
+  "scope": "Transport of an already fully preserved and read-back original Git text only. No new original request, no log edit, no added delimiter or newline. Concatenate chunk UTF-8 bytes in index order and verify the complete original identity before analysis.",
+  "encoding": "UTF-8",
+  "chunk_byte_cap": 480000,
+  "chunks": [
+    {
+      "index": 0,
+      "byte_start_inclusive": 0,
+      "byte_end_exclusive": 480000,
+      "size_bytes": 480000,
+      "sha256": "71a9d6c4e02a102ccb2620f783301c21bfc4602c98074bfd353bda712463c446",
+      "git_blob": "ababb0ab43d0c8910bbc6e60222323d0803b0738",
+      "whole_saved_utf8_readback_exact": true
+    },
+    {
+      "index": 1,
+      "byte_start_inclusive": 480000,
+      "byte_end_exclusive": 960000,
+      "size_bytes": 480000,
+      "sha256": "60c4e7778ea66edaea442db7332d716d6811d1382b6ffde488f42c7aee1dc7ca",
+      "git_blob": "21620089dc2acb35c741c064edac366bd7ac2465",
+      "whole_saved_utf8_readback_exact": true
+    },
+    {
+      "index": 2,
+      "byte_start_inclusive": 960000,
+      "byte_end_exclusive": 1440000,
+      "size_bytes": 480000,
+      "sha256": "9f5bd0bc17a97dc91b5b5911cc33dbe3a9cca0a3da9487f6222fd9f62a20ae4b",
+      "git_blob": "b77a0bd0178338cf1411a370e07e71a1a0d39b5e",
+      "whole_saved_utf8_readback_exact": true
+    },
+    {
+      "index": 3,
+      "byte_start_inclusive": 1440000,
+      "byte_end_exclusive": 1920000,
+      "size_bytes": 480000,
+      "sha256": "9a55d51edb713292c23ef73dd9b5555998860d754fd80f2e25e330e6ab7e4b2c",
+      "git_blob": "60020aec6f3eee6a495f8066c4c591e447e5e43f",
+      "whole_saved_utf8_readback_exact": true
+    },
+    {
+      "index": 4,
+      "byte_start_inclusive": 1920000,
+      "byte_end_exclusive": 2400000,
+      "size_bytes": 480000,
+      "sha256": "340bd03e95cb940ba45ff8dfd2bd73d87a79660520661287f729941b3db9d00c",
+      "git_blob": "06bd1bb0d4f3d05309d1b190c164f662510d5cbe",
+      "whole_saved_utf8_readback_exact": true
+    },
+    {
+      "index": 5,
+      "byte_start_inclusive": 2400000,
+      "byte_end_exclusive": 2880000,
+      "size_bytes": 480000,
+      "sha256": "4f5ad213410b8cc8a0bdc00b049f21f1d205494ec5ee79734b7a4406e0b98512",
+      "git_blob": "cec30f5a9e94f350160bc1486d0ba83b3d92f45a",
+      "whole_saved_utf8_readback_exact": true
+    },
+    {
+      "index": 6,
+      "byte_start_inclusive": 2880000,
+      "byte_end_exclusive": 3360000,
+      "size_bytes": 480000,
+      "sha256": "aed741ff4ddc594154b6f81175b8aea23c149c58a9264bfdcce59ddabcb31182",
+      "git_blob": "a77f19459ec0dc69f93424c91145f045dd36453e",
+      "whole_saved_utf8_readback_exact": true
+    },
+    {
+      "index": 7,
+      "byte_start_inclusive": 3360000,
+      "byte_end_exclusive": 3840000,
+      "size_bytes": 480000,
+      "sha256": "77fd3750dc96a53c9f2db35f5f5c31661da8a5f18fb0370a91face82299d3ada",
+      "git_blob": "b7655b2e69c7359cb2af38ed49c3dd28b5cbf897",
+      "whole_saved_utf8_readback_exact": true
+    },
+    {
+      "index": 8,
+      "byte_start_inclusive": 3840000,
+      "byte_end_exclusive": 4320000,
+      "size_bytes": 480000,
+      "sha256": "4a3ea744dac73723101c4383328c2c75fe98814b4c2e184842aef4f9df366a7a",
+      "git_blob": "3271678812065a71b58944ebd19e5b74bb9bd973",
+      "whole_saved_utf8_readback_exact": true
+    },
+    {
+      "index": 9,
+      "byte_start_inclusive": 4320000,
+      "byte_end_exclusive": 4800000,
+      "size_bytes": 480000,
+      "sha256": "4059c36de2dfaded44e45f01bed947d3e23acea4a43f5db7900bce970c41a463",
+      "git_blob": "3ef281c7568e1e2d8e8764214baaeea296e6feb1",
+      "whole_saved_utf8_readback_exact": true
+    },
+    {
+      "index": 10,
+      "byte_start_inclusive": 4800000,
+      "byte_end_exclusive": 4844572,
+      "size_bytes": 44572,
+      "sha256": "535bf27ab00c7ff5434cebe4caa3e9738dc76d8c1a03277c63658782b631cdba",
+      "git_blob": "95f2c14f2c8ba2105c70ebc47063f45be96e9fcd",
+      "whole_saved_utf8_readback_exact": true
+    }
+  ],
+  "chunk_count": 11,
+  "total_bytes": 4844572,
+  "root_full_text_reassembly_exact": true,
+  "root_full_original_identity_exact": true,
+  "original_endpoint_requests_for_this_transport": 0
+}

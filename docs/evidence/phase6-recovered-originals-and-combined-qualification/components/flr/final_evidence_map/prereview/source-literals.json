@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "kind": "fbb_report_reader_compatibility_exact_source_selections",
+  "selections": [
+    {
+      "input": "prior_producer",
+      "label": "whole original parent extraction",
+      "source_identity": {
+        "size_bytes": 28388,
+        "sha256": "2d371dea39215414f019eb61f5f031629bcabac82645bd94ea43e5453753b9f8",
+        "git_blob": "b559dd772624301269aa3ca93fa6b7ba63a80620"
+      },
+      "start_character": 13542,
+      "end_character": 15679,
+      "start_line": 256,
+      "text": "def derive_protocol_export(original, result_summary):\n    \"\"\"Preserve the whole existing observer value; never choose, cap or rewrite its fields.\"\"\"\n    key = \"native_rail_protocol_observation\"\n    parsed = type(original) is dict\n    present = key in original if parsed else None\n    source_report = result_summary.get(\"original_report_identity\")\n    document = {\"schema\": 1, \"kind\": \"derived_whole_ferry_protocol_report_section\",\n                \"source_commit\": SPEC[\"source_commit\"], \"original_report\": source_report,\n                \"report_parse_available\": parsed, \"section_key\": key, \"section_present\": present,\n                \"scope\": \"Whole value from the original report, with no event/field selection or truncation. This is derived JSON, not an original archive member. Missing or unavailable observer data does not prove absent native calls; original snapshot age, caps and fallback fields remain authoritative.\"}\n    if present:\n        document[\"section\"] = original[key]\n    raw = (json.dumps(document, indent=2, allow_nan=False) + \"\\n\").encode(\"utf-8\")\n    output = \"derived-protocol-sections.json.gz\"\n    row = {\"output\": output, \"role\": \"derived_whole_original_report_section\",\n           \"section_key\": key, \"source_report\": source_report, \"report_parse_available\": parsed,\n           \"section_present\": present, \"limit\": REPORT_LIMIT, \"original\": identity(raw)}\n    if len(raw) > REPORT_LIMIT:\n        row.update(status=\"portable_omitted\", reason=\"derived_export_bound\")\n        return row, None\n    payload = gzip.compress(raw, compresslevel=9, mtime=0)\n    require(gzip.decompress(payload) == raw, \"Derived section compression is not lossless\")\n    (OUT / output).write_bytes(payload)\n    row.update(payload=identity(payload), payload_format=\"gzip\", retained_in_inspection_artifact=True)\n    if len(payload) > PORTABLE_TOTAL:\n        row.update(status=\"portable_omitted\", reason=\"compressed_export_bound\", compressed_limit=PORTABLE_TOTAL)\n        return row, None\n    row.update(status=\"retained_in_inspection_artifact\", portable_completion_requires_end_marker=True)\n    return row, (output, payload, raw, \"gzip\")\n",
+      "selection_identity": {
+        "size_bytes": 2137,
+        "sha256": "0f2bb914ec0d827f66a9ef3e4ff852f3bc998016db7cd3bc7530d7af0989d235",
+        "git_blob": "30eb23a0e1b59b2e7aac075d8999cac09c172b95"
+      }
+    },
+    {
+      "input": "prior_producer",
+      "label": "original report parse then independent raw export",
+      "source_identity": {
+        "size_bytes": 28388,
+        "sha256": "2d371dea39215414f019eb61f5f031629bcabac82645bd94ea43e5453753b9f8",
+        "git_blob": "b559dd772624301269aa3ca93fa6b7ba63a80620"
+      },
+      "start_character": 19830,
+      "end_character": 23208,
+      "start_line": 342,
+      "text": "    report_path = destination / \"result.json\"\n    original = None\n    result_summary = {\"present\": \"result.json\" in by_name and not by_name[\"result.json\"][\"directory\"]}\n    if result_summary[\"present\"]:\n        result_summary[\"original_report_identity\"] = {key: by_name[\"result.json\"][key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n        try:\n            original = decode(read_bounded(report_path, REPORT_LIMIT).decode(\"utf-8\"))\n            require(type(original) is dict, \"Original result is not an object\")\n            result_summary.update({key: original.get(key) for key in (\"schema\", \"status\", \"source_commit\", \"recorded_at\", \"current_step\", \"error\", \"fixture\")})\n            result_summary[\"source_matches\"] = original.get(\"source_commit\") == SPEC[\"source_commit\"]\n            result_summary[\"fixture_matches\"] = original.get(\"fixture\") == \"coastal_ferry\"\n            result_summary[\"failure_status_matches\"] = original.get(\"status\") == \"failed\"\n        except (ValueError, TypeError, UnicodeError):\n            original = None\n            result_summary[\"summary_unavailable\"] = \"Invalid original UTF-8 JSON or explicit16MiB report bound exceeded; complete original remains in retained ZIP.\"\n    items, selected = [], []\n    for original_name, output_name, limit, role, pointer, compress in SELECTED:\n        row = {\"name\": original_name, \"output\": output_name, \"role\": role, \"report_pointer\": pointer, \"limit\": limit}\n        member = by_name.get(original_name)\n        if member is None or member[\"directory\"]:\n            row.update({\"status\": \"missing\", \"reason\": \"No exact regular member at the fixed original path\"})\n            selected.append(row)\n            continue\n        original_id = {key: member[key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n        row[\"original\"] = original_id\n        row[\"retained_in_original_zip\"] = True\n        if member[\"bytes\"] > limit:\n            row.update({\"status\": \"portable_omitted\", \"reason\": \"individual_export_bound\"})\n            selected.append(row)\n            continue\n        raw = read_bounded(destination / original_name, limit)\n        require(identity(raw) == original_id, \"Selected member differs from original manifest\")\n        payload = gzip.compress(raw, compresslevel=9, mtime=0) if compress else raw\n        require(not compress or gzip.decompress(payload) == raw, \"Report compression is not lossless\")\n        (OUT / output_name).write_bytes(payload)\n        row.update({\"payload\": identity(payload), \"payload_format\": \"gzip\" if compress else \"raw\",\n                    \"retained_in_inspection_artifact\": True})\n        if compress and len(payload) > PORTABLE_TOTAL:\n            row.update({\"status\": \"portable_omitted\", \"reason\": \"compressed_export_bound\", \"compressed_limit\": PORTABLE_TOTAL})\n            selected.append(row)\n            continue\n        row.update({\"status\": \"retained_in_inspection_artifact\", \"portable_completion_requires_end_marker\": True})\n        if pointer is not None:\n            row[\"capture_binding\"] = capture_binding(original, original_name, raw, pointer)\n        selected.append(row)\n        items.append((output_name, payload, raw, \"gzip\" if compress else \"raw\"))\n    derived_observer, derived_item = derive_protocol_export(original, result_summary)\n    if derived_item is not None:\n        items.append(derived_item)\n    check_originals(destination, members)\n",
+      "selection_identity": {
+        "size_bytes": 3378,
+        "sha256": "8aa3f215e9410c82d72c4395cae7150639932a3b9cf0d55ea1e31611b60363fc",
+        "git_blob": "698fd46949d00246c7de41b485ce5a6a7c1ccdec"
+      }
+    },
+    {
+      "input": "prior_producer",
+      "label": "run and job conclusions use fixed spec",
+      "source_identity": {
+        "size_bytes": 28388,
+        "sha256": "2d371dea39215414f019eb61f5f031629bcabac82645bd94ea43e5453753b9f8",
+        "git_blob": "b559dd772624301269aa3ca93fa6b7ba63a80620"
+      },
+      "start_character": 17711,
+      "end_character": 18763,
+      "start_line": 317,
+      "text": "    run = api(\"/actions/runs/\" + str(SPEC[\"run_id\"]))\n    job = api(\"/actions/jobs/\" + str(SPEC[\"job_id\"]))\n    artifact = api(\"/actions/artifacts/\" + str(SPEC[\"artifact_id\"]))\n    require(run[\"id\"] == SPEC[\"run_id\"] and run[\"head_sha\"] == SPEC[\"event_head\"] and run[\"event\"] == SPEC[\"source_event\"]\n            and run[\"run_attempt\"] == SPEC[\"run_attempt\"] and run[\"head_branch\"] == SPEC[\"source_branch\"]\n            and run[\"path\"] == SPEC[\"source_workflow\"] and SPEC[\"run_terminal_required\"] is True\n            and run[\"status\"] == \"completed\" and run[\"conclusion\"] == SPEC[\"run_conclusion\"],\n            \"Original terminal push run identity or conclusion differs\")\n    require(job[\"id\"] == SPEC[\"job_id\"] and job[\"run_id\"] == SPEC[\"run_id\"] and job[\"name\"] == SPEC[\"job_name\"]\n            and job[\"status\"] == \"completed\" and job[\"conclusion\"] == SPEC[\"job_conclusion\"]\n            and job[\"head_sha\"] == SPEC[\"event_head\"] and job[\"run_attempt\"] == SPEC[\"run_attempt\"],\n            \"Original job identity, source, attempt or conclusion differs\")\n",
+      "selection_identity": {
+        "size_bytes": 1052,
+        "sha256": "603613f362736c6332a887ec065c31d1c987003e285ef7e10cefe1f63327e388",
+        "git_blob": "1d3b08d0702d2d457adaa68c074634d34eaea4ab"
+      }
+    },
+    {
+      "input": "prior_decoder",
+      "label": "generic equality",
+      "source_identity": {
+        "size_bytes": 29373,
+        "sha256": "21c26011aa0cbb06236c268bc8cb9f4209e6125d4b2ef0f72c448602a42d5379",
+        "git_blob": "ab24c7792ca185731af94d8cbd5c90a5dbc3cc70"
+      },
+      "start_character": 6470,
+      "end_character": 6639,
+      "start_line": 23,
+      "text": "for(const key of [\"encodeUtf8Strict\",\"decodeUtf8Strict\",\"decodeBase64Strict\",\"identityBytes\",\"strictJson\"])need(typeof U?.[key]===\"function\",\"PINNED_UTILITY_REQUIRED\");\n",
+      "selection_identity": {
+        "size_bytes": 169,
+        "sha256": "a7192c6ad8545d9594a183a6b8d1ae478511d56275fdaeabc3e7959184c3a2d8",
+        "git_blob": "520b7373374bdbadcf56bdfc93973d9a9f76b573"
+      }
+    },
+    {
+      "input": "prior_decoder",
+      "label": "complete whole-parent replay",
+      "source_identity": {
+        "size_bytes": 29373,
+        "sha256": "21c26011aa0cbb06236c268bc8cb9f4209e6125d4b2ef0f72c448602a42d5379",
+        "git_blob": "ab24c7792ca185731af94d8cbd5c90a5dbc3cc70"
+      },
+      "start_character": 8719,
+      "end_character": 11546,
+      "start_line": 46,
+      "text": "function reportBytesFromFrame(frame){\n need(frame?.header?.name===\"original-result.json.gz\"&&frame.header.payload_format===\"gzip\",\"REPORT_GZIP_FRAME\");\n const raw=decodeGzipBounded(rawFrame(frame),frame.header.original);\n need(raw instanceof Uint8Array&&raw.length<=LIMITS.reportBytes&&same(U.identityBytes(raw),frame.header.original),\"REPORT_GZIP_ORIGINAL_HASH\");\n return raw;\n}\nfunction derivedSectionBytesFromFrame(frame){\n need(frame?.header?.name===\"derived-protocol-sections.json.gz\"&&frame.header.payload_format===\"gzip\",\"DERIVED_GZIP_FRAME\");\n const raw=decodeGzipBounded(rawFrame(frame),frame.header.original);\n need(raw instanceof Uint8Array&&raw.length<=LIMITS.reportBytes&&same(U.identityBytes(raw),frame.header.original),\"DERIVED_GZIP_ORIGINAL_HASH\");\n return raw;\n}\nfunction replayWholeSection(row,frame,report,source){\n const out={derived_document_bytes_verified:false,raw_original_report_available:report!==null,\n  section_key:row.section_key,section_present:row.section_present,whole_value_replayed_from_original:false,native_acceptance_granted:false,\n  scope:\"Derived JSON is separate from the authoritative complete original report. Missing, stale, capped or unavailable original observer evidence is not absence of native calls.\"};\n if(!frame){out.parse={state:\"not_transported\"};return out;}\n const raw=derivedSectionBytesFromFrame(frame);out.derived_document_bytes_verified=true;\n let document;\n try{document=U.strictJson(U.decodeUtf8Strict(raw,LIMITS.reportBytes),LIMITS.reportBytes);}\n catch(error){out.parse={state:\"strict_parse_unavailable\",reason:String(error.message).slice(0,180),gzip_uncompressed_bytes_verified:true};return out;}\n need(obj(document),\"DERIVED_DOCUMENT_OBJECT\");\n keys(document,[\"schema\",\"kind\",\"source_commit\",\"original_report\",\"report_parse_available\",\"section_key\",\"section_present\",\"scope\"].concat(row.section_present===true?[\"section\"]:[]),\"DERIVED_DOCUMENT\");\n need(document.schema===1&&document.kind===\"derived_whole_ferry_protocol_report_section\"&&document.source_commit===source,\"DERIVED_DOCUMENT_SOURCE\");\n need(same(document.original_report,row.source_report)&&document.report_parse_available===row.report_parse_available&&document.section_key===row.section_key&&document.section_present===row.section_present&&typeof document.scope===\"string\",\"DERIVED_DOCUMENT_METADATA\");\n if(report!==null){\n  const present=Object.prototype.hasOwnProperty.call(report,row.section_key);\n  need(document.report_parse_available===true&&document.section_present===present,\"WHOLE_SECTION_PRESENCE_REPLAY\");\n  if(present)need(same(document.section,report[row.section_key]),\"WHOLE_SECTION_VALUE_REPLAY\");\n  out.whole_value_replayed_from_original=true;\n }\n out.parse={state:\"strict_utf8_json_parsed\",gzip_uncompressed_bytes_verified:true,raw_report_values_not_rewritten:true};\n return out;\n}\n",
+      "selection_identity": {
+        "size_bytes": 2827,
+        "sha256": "7a3e6cdc110cc75b8e6573f7911d7d2419071ed2e8b1525a32e4ad731225cb5a",
+        "git_blob": "d178ca9f6c540f77ee1bfdf56ba3ca5d48954858"
+      }
+    },
+    {
+      "input": "prior_decoder",
+      "label": "two failure-only receipt/scope guards",
+      "source_identity": {
+        "size_bytes": 29373,
+        "sha256": "21c26011aa0cbb06236c268bc8cb9f4209e6125d4b2ef0f72c448602a42d5379",
+        "git_blob": "ab24c7792ca185731af94d8cbd5c90a5dbc3cc70"
+      },
+      "start_character": 13722,
+      "end_character": 15705,
+      "start_line": 102,
+      "text": "function validateReceipt(r,s,e,frames,omissions,scope,observed){\n need(obj(r)&&r.schema===1&&r.kind===\"original_failed_ferry_fresh_opening_report_custody_only\"&&r.inspection_complete===true&&r.native_acceptance_granted===false,\"RECEIPT_KIND\");\n need(r.source===s.source_commit&&r.source_tree===s.source_tree&&r.event_head===s.event_head&&r.source_parent===s.source_parent&&r.source_role===\"push_head\"&&s.source_commit===s.event_head&&r.inspection_commit===e.inspectionCommit&&same(r.fixed_original_spec,s),\"RECEIPT_SOURCE\");\n need(r.original_job_conclusion===\"failure\"&&r.strict_replay?.status===\"not_requested\"&&r.strict_replay.executed===false,\"ORIGINAL_FAILURE_NO_REPLAY\");\n need(obj(r.original_run_snapshot)&&r.original_run_snapshot.terminal_required===true&&r.original_run_snapshot.status===\"completed\"&&r.original_run_snapshot.conclusion===s.run_conclusion,\"TERMINAL_PUSH_RUN_SCOPE\");\n for(const k of [\"all_member_crcs_checked\",\"all_original_member_hashes_unchanged_after_inspection\",\"original_zip_hash_unchanged_after_inspection\",\"source_checkout_clean_before_and_after\"])need(r[k]===true,\"CUSTODY_\"+k);\n checkId(r.original_zip,LIMITS.zipBytes,\"ZIP_ID\");need(r.original_zip.bytes===s.artifact_bytes&&r.original_zip.sha256===s.artifact_sha256&&r.original_zip_retained_in_inspection_artifact===\"original.zip\",\"FIXED_ZIP\");\n need(r.portable_aggregate_payload_limit===LIMITS.payloadTotal,\"PAYLOAD_LIMIT\");\n need(same(r.archive_limits,{zip:LIMITS.zipBytes,member:LIMITS.memberBytes,expanded:LIMITS.expandedBytes,members:LIMITS.members}),\"REVIEWED_FERRY_ARCHIVE_LIMITS\");\n keys(scope,[\"native_acceptance_granted\",\"original_job\",\"strict_replay\",\"archive\",\"members\"],\"SCOPE\");\n need(scope.native_acceptance_granted===false&&scope.original_job===\"failure\"&&scope.strict_replay===\"not_requested\"&&same(scope.archive,r.original_zip),\"SCOPE_BINDING\");\n need(Array.isArray(r.members)&&r.members.length>0&&r.members.length<=LIMITS.members&&scope.members===r.members.length,\"MEMBER_COUNT\");\n",
+      "selection_identity": {
+        "size_bytes": 1983,
+        "sha256": "fa504d2ba185151378129cf6c4e6bd350b8477f0d61d4e4419e49536c8a5dceb",
+        "git_blob": "c64b896291f01568df6d7dbd50edf32358d01949"
+      }
+    },
+    {
+      "input": "prior_decoder",
+      "label": "truthful report failure Boolean replay",
+      "source_identity": {
+        "size_bytes": 29373,
+        "sha256": "21c26011aa0cbb06236c268bc8cb9f4209e6125d4b2ef0f72c448602a42d5379",
+        "git_blob": "ab24c7792ca185731af94d8cbd5c90a5dbc3cc70"
+      },
+      "start_character": 20888,
+      "end_character": 22556,
+      "start_line": 165,
+      "text": " let report=null,reportOriginalVerified=false,reportParse={state:\"not_transported\",scope:\"Raw report remains authoritative in the original ZIP or explicitly omitted gzip payload.\"};\n const reportFrame=frames.get(\"original-result.json.gz\");\n if(reportFrame){\n  const raw=reportBytesFromFrame(reportFrame);reportOriginalVerified=true;\n  try{report=U.strictJson(U.decodeUtf8Strict(raw,LIMITS.reportBytes),LIMITS.reportBytes);need(obj(report),\"REPORT_OBJECT\");reportParse={state:\"strict_utf8_json_parsed\",gzip_original_bytes_verified:true,unrelated_numbers_rewritten:false};}\n  catch(error){report=null;reportParse={state:\"strict_parse_unavailable\",reason:String(error.message).slice(0,180),gzip_original_bytes_verified:true,raw_bytes_retained:true,scope:\"Lossless decompression and all original hashes passed. No permissive JSON/text conversion was substituted; report-membership replay remains unavailable.\"};}\n }\n const summary=r.original_result_summary;need(obj(summary),\"RESULT_SUMMARY\");\n const rm=members.get(\"result.json\");need(summary.present===!!(rm&&!rm.directory),\"RESULT_PRESENCE\");\n if(rm&&!rm.directory)need(same(summary.original_report_identity,{bytes:rm.bytes,sha256:rm.sha256,git_blob:rm.git_blob}),\"RESULT_ORIGINAL_IDENTITY\");\n if(report!==null){\n  for(const k of [\"schema\",\"status\",\"source_commit\",\"recorded_at\",\"current_step\",\"error\",\"fixture\"])need(same(summary[k],report[k]??null),\"RESULT_SUMMARY_\"+k);\n  need(summary.source_matches===(report.source_commit===s.source_commit)&&summary.fixture_matches===(report.fixture===\"coastal_ferry\")&&summary.failure_status_matches===(report.status===\"failed\"),\"RESULT_SUMMARY_MATCHES\");\n }\n const captures=[];\n",
+      "selection_identity": {
+        "size_bytes": 1668,
+        "sha256": "1c443a0c127186fa19dd2c87cddd2abd381f8ca2c327b341e0fae11b75354e22",
+        "git_blob": "1e7472a3a1277abb09f1e0a40788a9febc7c8c88"
+      }
+    },
+    {
+      "input": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "label": "addFerryStartSnapshot",
+      "source_identity": {
+        "size_bytes": 59216,
+        "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+        "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      },
+      "start_character": 18107,
+      "end_character": 20255,
+      "start_line": 297,
+      "text": "    private static void addFerryStartSnapshot(Map<String,Object> out){\n        if(!FERRY_ENABLED)return;\n        List<Map<String,Object>> rows=new ArrayList<>();\n        for(Starts calls:STARTS.values()){\n            Map<Long,Map<String,Object>> retained=new LinkedHashMap<>();\n            for(var row:List.of(calls.first,calls.latest,calls.firstFloorMatch))\n                if(!row.isEmpty())retained.put(((Number)row.get(\"start_call\")).longValue(),row);\n            Map<String,Object> row=new LinkedHashMap<>();row.put(\"context\",calls.context);row.put(\"session\",calls.session);\n            row.put(\"returns_observed\",calls.returns);row.put(\"exceptional_returns\",calls.exceptions);\n            row.put(\"can_mount_returns\",calls.canMountReturns);row.put(\"can_mount_true_calls\",calls.canMountTrue);\n            row.put(\"box_contains_returns\",calls.boxReturns);row.put(\"box_contains_true\",calls.boxTrue);\n            row.put(\"first_call\",calls.first.get(\"start_call\"));row.put(\"latest_call\",calls.latest.get(\"start_call\"));\n            row.put(\"first_floor_match_call\",calls.firstFloorMatch.isEmpty()?\"not_observed\":calls.firstFloorMatch.get(\"start_call\"));\n            row.put(\"retained_calls\",List.copyOf(retained.values()));\n            row.put(\"intermediate_call_details_omitted\",calls.returns-retained.size());rows.add(Map.copyOf(row));\n        }\n        out.put(\"observation_profile\",\"FERRY\");out.put(\"local_start_context_limit\",START_CONTEXT_LIMIT);\n        out.put(\"local_start_calls_total\",startCallsCreated);out.put(\"local_start_returns_observed\",startReturnsObserved);\n        out.put(\"local_start_contexts_dropped\",startContextsDropped);out.put(\"local_start_observations\",List.copyOf(rows));\n        out.put(\"local_start_scope\",\"Actual startRiding calls for the armed actor and selected vehicle/car only. First/latest/first floor-match return per retained context; first/first matching original box calls within each. Counts include other observed returns, not unevaluated predicates. Native field snapshots are not an authority acknowledgement. In-flight or omitted calls cannot prove absence.\");\n        addFerryMoveSnapshot(out);\n    }",
+      "selection_identity": {
+        "size_bytes": 2148,
+        "sha256": "d5f0fb0decd34f78608c551a5199c25c11da05dd2abbbcf6dd815b213c47175a",
+        "git_blob": "b9e88088a6e2f104d60b047a016df90122bde5c6"
+      }
+    },
+    {
+      "input": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "label": "addFerryMoveSnapshot",
+      "source_identity": {
+        "size_bytes": 59216,
+        "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+        "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      },
+      "start_character": 31621,
+      "end_character": 34724,
+      "start_line": 487,
+      "text": "    private static void addFerryMoveSnapshot(Map<String,Object> out){\n        if(!FERRY_ENABLED)return;\n        List<Map<String,Object>> rows=new ArrayList<>();\n        for(Moves calls:MOVES.values()){\n            Map<Long,Map<String,Object>> retained=new LinkedHashMap<>();\n            for(var row:List.of(calls.first,calls.latest,calls.firstEmptyClear))\n                if(!row.isEmpty())retained.put(((Number)row.get(\"move_call\")).longValue(),row);\n            Map<String,Object> row=new LinkedHashMap<>();\n            row.put(\"context\",calls.context);row.put(\"session\",calls.session);row.put(\"returns_observed\",calls.returns);\n            row.put(\"exceptional_returns\",calls.exceptions);row.put(\"clamp_calls_observed\",calls.clampCalls);\n            row.put(\"clamp_returns_observed\",calls.clampReturns);row.put(\"clamp_exceptional_returns\",calls.clampThrows);\n            row.put(\"actual_empty_clear_returns\",calls.emptyClears);\n            row.put(\"first_call\",calls.first.get(\"move_call\"));row.put(\"latest_call\",calls.latest.get(\"move_call\"));\n            row.put(\"first_empty_clear_call\",calls.firstEmptyClear.isEmpty()?\"not_observed\":calls.firstEmptyClear.get(\"move_call\"));\n            row.put(\"retained_calls\",List.copyOf(retained.values()));\n            row.put(\"intermediate_call_details_omitted\",calls.returns-retained.size());rows.add(Map.copyOf(row));\n        }\n        out.put(\"local_move_context_limit\",MOVE_CONTEXT_LIMIT);out.put(\"local_move_calls_total\",moveCallsCreated);\n        out.put(\"local_move_returns_observed\",moveReturnsObserved);out.put(\"local_move_contexts_dropped\",moveContextsDropped);\n        out.put(\"local_move_observations\",List.copyOf(rows));out.put(\"clamp_call_limit\",CLAMP_CALL_LIMIT);\n        out.put(\"clamp_floor_limit\",CLAMP_FLOOR_LIMIT);out.put(\"clamp_floor_snapshot_limit\",CLAMP_FLOOR_SNAPSHOT_LIMIT);\n        out.put(\"clamp_offset_limit\",CLAMP_OFFSET_LIMIT);\n        out.put(\"clamp_floor_row_format\",\"index|original_boolean_tag|min_x,min_y,min_z,max_x,max_y,max_z\");\n        out.put(\"clamp_offset_row_format\",\"index|x,y,z\");\n        out.put(\"clamp_scalar_format\",\"Finite doubles use Java Double.toString round-trip text; nonfinite values are explicitly marked. Unsupported rows name their unavailable type; they are not coordinate tuples. Prefix equality compares only retained Vec3 values, not object identity or unretained suffixes.\");\n        out.put(\"local_move_scope\",\"Current armed FERRY actor/vehicle/car and already-attached native fields at original move entry. No independent current-visit/door authority query. Supplied list snapshots are taken at each observed original clamp call, deduplicated by retained values; truncation is explicit. Unsupported pair/offset types stay unclassified. No private bestPosition/containment replay, installed-resource identity or appended-only semantics inferred. First/latest/first actual empty-clear return per retained context; in-flight and omitted calls remain unknown. Context/times correlate with separately retained controller visit records. Whole output can refuse under the original 128 KiB cap.\");\n    }",
+      "selection_identity": {
+        "size_bytes": 3103,
+        "sha256": "492f1ff7044dfff218e4be7357972733d3f3d32994077359338cf00d6b713804",
+        "git_blob": "2e53753b26e21abb0ae3e788615a6990ab08a03b"
+      }
+    },
+    {
+      "input": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "label": "currentSnapshot",
+      "source_identity": {
+        "size_bytes": 59216,
+        "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+        "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      },
+      "start_character": 49061,
+      "end_character": 54483,
+      "start_line": 741,
+      "text": "    public static Map<String,Object> currentSnapshot(){\n        if(!ENABLED)return Map.of();\n        try{\n            Map<String,Object> out;\n            synchronized(LOCK){\n                if(closed)return Map.of(\"schema\",1,\"kind\",\"bounded_original_rail_protocol_observation_v1\",\n                        \"snapshot_kind\",\"current_retained_nonterminal_state\",\"observation_closed\",true,\n                        \"observer_snapshot_unavailable\",true);\n                List<Map<String,Object>> contexts=new ArrayList<>();\n                for(Context context:CONTEXTS){\n                    Map<String,Object> row=new LinkedHashMap<>();row.put(\"id\",context.id);row.put(\"player\",context.player);\n                    row.put(\"session\",context.session.id);row.put(\"actual_client_object_identity\",context.session.clientIdentity);\n                    row.put(\"first_actual_server_object_identity\",context.session.serverIdentity);\n                    row.put(\"ticket\",context.ticket);row.put(\"journey\",context.journey);row.put(\"leg\",context.leg);\n                    row.put(\"selected_vehicle\",Long.toString(context.selectedVehicle));row.put(\"selected_car\",context.selectedCar);\n                    row.put(\"selected_model\",context.model);contexts.add(row);\n                }\n                out=new LinkedHashMap<>();out.put(\"schema\",1);\n                out.put(\"kind\",\"bounded_original_rail_protocol_observation_v1\");out.put(\"contexts\",contexts);\n                out.put(\"contexts_total\",contextsCreated);out.put(\"contexts_dropped\",contextsDropped);\n                out.put(\"context_limit\",CONTEXT_LIMIT);out.put(\"calls_total\",callsCreated);\n                out.put(\"sessions_total\",sessionsCreated);out.put(\"different_server_object_calls_omitted\",differentServerActors);\n                out.put(\"server_reference_scope\",\"First actual ServerPlayer argument matching the armed client UUID; subsequent observations require that same object. This is not another authority validation.\");\n                out.put(\"already_zero_native_calls_omitted\",zeroNativeNoops);out.put(\"observation_closed\",false);\n                out.put(\"events_total\",eventsObserved);out.put(\"events_dropped\",eventsDropped);\n                out.put(\"first_limit\",FIRST_LIMIT);out.put(\"last_limit\",LAST_LIMIT);out.put(\"observer_errors\",observerErrors);\n                out.put(\"first_events\",List.copyOf(FIRST));out.put(\"last_events\",List.copyOf(LAST));\n                out.put(\"guide_context_limit\",GUIDE_CONTEXT_LIMIT);out.put(\"guide_contexts_dropped\",guideContextsDropped);\n                out.put(\"guide_first_limit\",GUIDE_FIRST_LIMIT);out.put(\"guide_last_limit\",GUIDE_LAST_LIMIT);\n                out.put(\"guide_plan_node_limit\",GUIDE_PATH_LIMIT);out.put(\"guide_observations\",guideSnapshots());\n                out.put(\"guide_scope\",\"Original returned path and actual guide branches only; compound branch labels do not identify an unrecorded operand. Same-phase/waypoint inputs coalesce. Latest nonnull-body row is retained separately with its own observed time/phase; it is not a new sample at a later bodyless invalidation. No additional support/world/authority query.\");\n                out.put(\"admission_operand_limit\",OPERAND_LIMIT);\n                out.put(\"output_bytes_limit\",OUTPUT_BYTES);\n                out.put(\"scope\",\"Actual original-call sequence only; scheduling, per-segment transport invocation, authority result and exit delivery are distinct. No packet receipt or native admission is inferred from motion or a scheduling return.\");\n                out.put(\"limits\",\"Racing cross-thread scalar observations; finite retention can omit intermediate events or older contexts. Call returns after terminal closure are not captured; original delayed callbacks are still forwarded. Passive nanos never govern fixture/native work. Instrumentation overhead is not measured; no prior failure cause is established.\");\n                addFerryStartSnapshot(out);\n                out.put(\"snapshot_kind\",\"current_retained_nonterminal_state\");\n                out.put(\"snapshot_is_terminal\",false);\n                out.put(\"snapshot_captured_nanos\",Long.toString(System.nanoTime()));\n                out.put(\"snapshot_scope\",\"Retained observer buffers at snapshot_captured_nanos; reused by step reports until the next existing 15-second memory/report point. Row times remain their original observations. This is not a new native/world query or a terminal closure.\");\n            }\n            byte[] encoded=new GsonBuilder().serializeNulls().setPrettyPrinting().create()\n                    .toJson(Map.of(\"native_rail_protocol_observation\",out)).getBytes(StandardCharsets.UTF_8);\n            if(encoded.length>OUTPUT_BYTES)return Map.of(\"schema\",1,\"kind\",\"bounded_original_rail_protocol_observation_v1\",\n                    \"snapshot_kind\",\"current_retained_nonterminal_state\",\"snapshot_captured_nanos\",out.get(\"snapshot_captured_nanos\"),\n                    \"observation_closed\",false,\"output_cap_exceeded\",true,\"attempted_bytes\",encoded.length,\n                    \"output_bytes_limit\",OUTPUT_BYTES,\"events_total\",out.get(\"events_total\"),\"observer_errors\",out.get(\"observer_errors\"));\n            return Map.copyOf(out);\n        }catch(Throwable ignored){return Map.of(\"schema\",1,\"kind\",\"bounded_original_rail_protocol_observation_v1\",\n                \"snapshot_kind\",\"current_retained_nonterminal_state\",\"observer_snapshot_unavailable\",true);}\n    }",
+      "selection_identity": {
+        "size_bytes": 5422,
+        "sha256": "5cd64e76bf0fe4ce4e097b2273cc7d30b3646a0e3dc569b8dfea3a926389d12c",
+        "git_blob": "b7c00e9ecf1efc63432080b141ff1b31d9f0aa89"
+      }
+    },
+    {
+      "input": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "label": "finishAndSnapshot",
+      "source_identity": {
+        "size_bytes": 59216,
+        "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+        "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      },
+      "start_character": 54598,
+      "end_character": 59213,
+      "start_line": 794,
+      "text": "    public static Map<String,Object> finishAndSnapshot(){\n        if(!ENABLED)return Map.of();\n        try{\n            synchronized(LOCK){\n                closed=true;active=null;\n                List<Map<String,Object>> contexts=new ArrayList<>();\n                for(Context context:CONTEXTS){\n                    Map<String,Object> row=new LinkedHashMap<>();row.put(\"id\",context.id);row.put(\"player\",context.player);\n                    row.put(\"session\",context.session.id);row.put(\"actual_client_object_identity\",context.session.clientIdentity);\n                    row.put(\"first_actual_server_object_identity\",context.session.serverIdentity);\n                    row.put(\"ticket\",context.ticket);row.put(\"journey\",context.journey);row.put(\"leg\",context.leg);\n                    row.put(\"selected_vehicle\",Long.toString(context.selectedVehicle));row.put(\"selected_car\",context.selectedCar);\n                    row.put(\"selected_model\",context.model);contexts.add(row);\n                }\n                Map<String,Object> out=new LinkedHashMap<>();out.put(\"schema\",1);\n                out.put(\"kind\",\"bounded_original_rail_protocol_observation_v1\");out.put(\"contexts\",contexts);\n                out.put(\"contexts_total\",contextsCreated);out.put(\"contexts_dropped\",contextsDropped);\n                out.put(\"context_limit\",CONTEXT_LIMIT);out.put(\"calls_total\",callsCreated);\n                out.put(\"sessions_total\",sessionsCreated);out.put(\"different_server_object_calls_omitted\",differentServerActors);\n                out.put(\"server_reference_scope\",\"First actual ServerPlayer argument matching the armed client UUID; subsequent observations require that same object. This is not another authority validation.\");\n                out.put(\"already_zero_native_calls_omitted\",zeroNativeNoops);out.put(\"observation_closed\",true);\n                out.put(\"events_total\",eventsObserved);out.put(\"events_dropped\",eventsDropped);\n                out.put(\"first_limit\",FIRST_LIMIT);out.put(\"last_limit\",LAST_LIMIT);out.put(\"observer_errors\",observerErrors);\n                out.put(\"first_events\",List.copyOf(FIRST));out.put(\"last_events\",List.copyOf(LAST));\n                out.put(\"guide_context_limit\",GUIDE_CONTEXT_LIMIT);out.put(\"guide_contexts_dropped\",guideContextsDropped);\n                out.put(\"guide_first_limit\",GUIDE_FIRST_LIMIT);out.put(\"guide_last_limit\",GUIDE_LAST_LIMIT);\n                out.put(\"guide_plan_node_limit\",GUIDE_PATH_LIMIT);out.put(\"guide_observations\",guideSnapshots());\n                out.put(\"guide_scope\",\"Original returned path and actual guide branches only; compound branch labels do not identify an unrecorded operand. Same-phase/waypoint inputs coalesce. Latest nonnull-body row is retained separately with its own observed time/phase; it is not a new sample at a later bodyless invalidation. No additional support/world/authority query.\");\n                out.put(\"admission_operand_limit\",OPERAND_LIMIT);\n                out.put(\"output_bytes_limit\",OUTPUT_BYTES);\n                out.put(\"scope\",\"Actual original-call sequence only; scheduling, per-segment transport invocation, authority result and exit delivery are distinct. No packet receipt or native admission is inferred from motion or a scheduling return.\");\n                out.put(\"limits\",\"Racing cross-thread scalar observations; finite retention can omit intermediate events or older contexts. Call returns after terminal closure are not captured; original delayed callbacks are still forwarded. Passive nanos never govern fixture/native work. Instrumentation overhead is not measured; no prior failure cause is established.\");\n                addFerryStartSnapshot(out);\n                for(Context context:CONTEXTS){context.session.clientActor=null;context.session.serverActor=null;}\n                CONTEXTS.clear();session=null;FIRST.clear();LAST.clear();GUIDES.clear();STARTS.clear();MOVES.clear();\n                byte[] encoded=new GsonBuilder().serializeNulls().setPrettyPrinting().create()\n                        .toJson(Map.of(\"native_rail_protocol_observation\",out)).getBytes(StandardCharsets.UTF_8);\n                if(encoded.length>OUTPUT_BYTES)return Map.of(\"schema\",1,\"kind\",\"bounded_original_rail_protocol_observation_v1\",\n                        \"output_cap_exceeded\",true,\"attempted_bytes\",encoded.length,\"output_bytes_limit\",OUTPUT_BYTES,\n                        \"events_total\",eventsObserved,\"observer_errors\",observerErrors);\n                return out;\n            }\n        }catch(Throwable ignored){error();return Map.of(\"schema\",1,\"observer_snapshot_unavailable\",true);}\n    }",
+      "selection_identity": {
+        "size_bytes": 4615,
+        "sha256": "7e2995756ed0d5a04630e7535bd02b85cbc9406042dae7cea7a158c1ba6c783d",
+        "git_blob": "7d573657776935747624daa6f8adefee6be4e371"
+      }
+    },
+    {
+      "input": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "label": "report",
+      "source_identity": {
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "start_character": 53275,
+      "end_character": 56339,
+      "start_line": 584,
+      "text": "    private void report(String status,String error){try{\n        Map<String,Object> railProtocol=RailPassengerProtocolObservation.enabled()&&(\"passed\".equals(status)||\"failed\".equals(status))\n                ?RailPassengerProtocolObservation.finishAndSnapshot():railProtocolEvidence;\n        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put(\"schema\",1);evidence.put(\"status\",status);evidence.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));evidence.put(\"recorded_at\",Instant.now().toString());evidence.put(\"current_step\",step==null?\"startup\":step.name);evidence.put(\"error\",error);\n        evidence.put(\"screen\",mc.screen==null?\"none\":mc.screen.getClass().getName());\n        if(mc.screen instanceof CityTerminalScreen terminal)evidence.put(\"terminal_snapshot\",terminal.snapshot());\n        if(!ticketTransactions.isEmpty())evidence.put(\"ticket_transactions\",Map.copyOf(ticketTransactions));\n        evidence.put(\"fixture\",FERRY_ONLY?\"coastal_ferry\":orderProbe==null?\"modern_complete\":\"modern_generation_order\");\n        evidence.put(\"fixture_total_limit_millis\",TOTAL_LIMIT/1_000_000);evidence.put(\"memory\",List.copyOf(memorySamples));\n        if(!captureDiagnostic.isEmpty())evidence.put(\"capture_diagnostic\",captureDiagnostic);\n        if(\"passed\".equals(status)||\"failed\".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();\n        evidence.put(\"runtime_cost\",ModernRuntimeCostProbe.snapshot());\n        if(!nativeWaitEvidence.isEmpty())evidence.put(\"native_waits\",Map.copyOf(nativeWaitEvidence));\n        if(!nativeJourneyObservations.isEmpty())evidence.put(\"native_journey_observations\",Map.copyOf(nativeJourneyObservations));\n        if(!railProtocol.isEmpty())evidence.put(\"native_rail_protocol_observation\",railProtocol);\n        if(!observerProtection.snapshot().isEmpty())evidence.put(\"observer_protection\",observerProtection.snapshot());\n        evidence.put(\"scope\",orderProbe==null?\"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.\":\"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.\");\n        if(orderProbe!=null)evidence.put(\"generation_order\",orderEvidence);\n        evidence.put(\"world\",worldEvidence);evidence.put(\"facilities\",facilityEvidence);evidence.put(\"services\",serviceEvidence);evidence.put(\"reload\",reloadEvidence);evidence.put(\"journeys\",Map.copyOf(journeyEvidence));evidence.put(\"explicit_chunk_requests\",chunkRequests);evidence.put(\"checks\",List.copyOf(passed));evidence.put(\"screenshots\",Map.copyOf(screenshots));\n        Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));\n    }catch(Exception failure){LOG.error(\"Could not publish modern acceptance evidence\",failure);}}",
+      "selection_identity": {
+        "size_bytes": 3064,
+        "sha256": "e0e986b48fe107cf1dc08271c65db4e653b0414f4a38702c39c5e3249c4c171d",
+        "git_blob": "e368175959cc1fe1e93b4f9956720a4bd1f015cd"
+      }
+    },
+    {
+      "input": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "label": "publishReport",
+      "source_identity": {
+        "size_bytes": 18713,
+        "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+        "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      "start_character": 3817,
+      "end_character": 4097,
+      "start_line": 86,
+      "text": "    void publishReport(String json) throws IOException {\n        synchronized (reportLock) {\n            if (deadlines.snapshot().phase() == Phase.TIMED_OUT) return;\n            writeAtomically(output.resolve(\"result.json\"), json);\n            latestReport = json;\n        }\n    }",
+      "selection_identity": {
+        "size_bytes": 280,
+        "sha256": "e2c7a065440c1344e50de39145529bf64d97312425be18edf7cd99fb5a80000b",
+        "git_blob": "3c1a3dd586f6b9936ff2a1ca1aa920ff4e3f4dcd"
+      }
+    }
+  ]
+}

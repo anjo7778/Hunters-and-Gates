@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "phase6_ferry_floor_clamp_original_log_outcome",
+  "source_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+  "tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+  "parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "run_id": 47493625394,
+  "job_id": 145591691133,
+  "workflow_conclusion": "success",
+  "attempt": 1,
+  "original_log": {
+    "size_bytes": 1694498,
+    "sha256": "4a56bd5c6c421922e84825a6b6ced587ee25dbed7c2fbfd42f5bc0a7d5f40df9",
+    "git_blob": "6cf41a4f7ec5b2ca599e94fb7fd2868d2b7183c6"
+  },
+  "custody": "1faee4612e544ddf97dc04977249024a61e5a421",
+  "terminal": "2557e542ff37dae347777d79f4c511da270182a0",
+  "actual_tree_binding": "2e828120be2bd9151ad338b7475a164a7d13943a",
+  "all_workflow_steps_success": true,
+  "whole_log_lines": 5378,
+  "observed_smoke_checks": 179,
+  "observed_screenshots": 9,
+  "strict_verifier": {
+    "command": "python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source \"$GITHUB_SHA\" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause",
+    "reported_ferry_journeys": 2,
+    "source": "fbb9308de9db38fe532d00929ce31304e0123bad",
+    "seed": 70,
+    "step_conclusion": "success"
+  },
+  "exact_selected_log_lines": [
+    {
+      "line": 4018,
+      "text": "2026-12-05T07:49:54.0368376Z [07:49:53] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native ferry prediction stays with the paused original vehicle"
+    },
+    {
+      "line": 4068,
+      "text": "2026-12-05T07:50:39.3318254Z [07:50:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: checkpoint the original ferry wallet and native fleet"
+    },
+    {
+      "line": 4108,
+      "text": "2026-12-05T07:50:40.0338169Z [07:50:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: save and close the real integrated ferry world"
+    },
+    {
+      "line": 4228,
+      "text": "2026-12-05T07:50:42.8465701Z [07:50:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: integrated ferry server shut down normally"
+    },
+    {
+      "line": 4230,
+      "text": "2026-12-05T07:50:46.9318718Z [07:50:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: reopen the same saved ferry world"
+    },
+    {
+      "line": 4447,
+      "text": "2026-12-05T07:51:00.8330714Z [07:51:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: saved ferry world rejoined"
+    },
+    {
+      "line": 5156,
+      "text": "2026-12-05T07:51:02.9320026Z [07:51:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: saved ferry operations restored without fleet regeneration"
+    },
+    {
+      "line": 5157,
+      "text": "2026-12-05T07:51:03.0327029Z [07:51:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify original ferry customer state without observer protection after reopen"
+    },
+    {
+      "line": 5158,
+      "text": "2026-12-05T07:51:03.0343808Z [07:51:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify frozen ferry plans wallet and fleet after actual reload"
+    },
+    {
+      "line": 5280,
+      "text": "2026-12-05T07:51:04.5476165Z [07:51:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: final native ferry shutdown completed"
+    },
+    {
+      "line": 5281,
+      "text": "2026-12-05T07:51:04.5477247Z [07:51:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: HUNTERS_GATES_MODERN_SMOKE_PASSED: 179 checks, 9 screenshots"
+    },
+    {
+      "line": 5292,
+      "text": "2026-12-05T07:51:05.6019233Z BUILD SUCCESSFUL in 22m 16s"
+    },
+    {
+      "line": 5310,
+      "text": "2026-12-05T07:51:17.5313905Z {\"ferry_journeys\": 2, \"seed\": 70, \"source\": \"fbb9308de9db38fe532d00929ce31304e0123bad\"}"
+    }
+  ],
+  "scope": {
+    "complete_original_report_recovered": false,
+    "original_artifact_id": 15922023894,
+    "original_artifact_requested": false,
+    "full_original_report_analysis": "pending reviewed one-shot reader",
+    "new_behavior_correction": false,
+    "source_delta_from_f174": "Previously reviewed passive native-floor clamp observations and three workflow headers only; prior F174 failure retained.",
+    "inference": "This is one successful isolated run of fbb930 source, not evidence that observation code repaired a production floor-clamp defect.",
+    "combined_source_qualified": false,
+    "phase6_complete": false
+  }
+}

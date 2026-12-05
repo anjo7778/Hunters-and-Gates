@@ -1,0 +1,1140 @@
+{
+  "schema": 1,
+  "kind": "fbb_original_reader_independent_decoder_pairing_proof",
+  "passed": true,
+  "checks_count": 152,
+  "checks": [
+    {
+      "label": "complete immutable body producer",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body workflow",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body spec",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body decoder",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body baseline_producer",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body baseline_workflow",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body baseline_spec",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body baseline_decoder",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body derivation",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body patch",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body artifact_metadata",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body terminal",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body original_custody",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body changed_helper",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body changed_mixin",
+      "ok": true
+    },
+    {
+      "label": "complete immutable body changed_wrapper",
+      "ok": true
+    },
+    {
+      "label": "exact four artifact derivation and readyfalse",
+      "ok": true
+    },
+    {
+      "label": "producer complete identities agree derivation",
+      "ok": true
+    },
+    {
+      "label": "producer exact indexed span count",
+      "ok": true
+    },
+    {
+      "label": "producer indexed forward span 0",
+      "ok": true
+    },
+    {
+      "label": "producer indexed forward span 1",
+      "ok": true
+    },
+    {
+      "label": "producer indexed forward span 2",
+      "ok": true
+    },
+    {
+      "label": "producer indexed forward span 3",
+      "ok": true
+    },
+    {
+      "label": "producer indexed forward span 4",
+      "ok": true
+    },
+    {
+      "label": "producer indexed forward span 5",
+      "ok": true
+    },
+    {
+      "label": "producer indexed forward span 6",
+      "ok": true
+    },
+    {
+      "label": "producer whole indexed forward",
+      "ok": true
+    },
+    {
+      "label": "producer indexed reverse span 6",
+      "ok": true
+    },
+    {
+      "label": "producer indexed reverse span 5",
+      "ok": true
+    },
+    {
+      "label": "producer indexed reverse span 4",
+      "ok": true
+    },
+    {
+      "label": "producer indexed reverse span 3",
+      "ok": true
+    },
+    {
+      "label": "producer indexed reverse span 2",
+      "ok": true
+    },
+    {
+      "label": "producer indexed reverse span 1",
+      "ok": true
+    },
+    {
+      "label": "producer indexed reverse span 0",
+      "ok": true
+    },
+    {
+      "label": "producer whole indexed reverse",
+      "ok": true
+    },
+    {
+      "label": "workflow complete identities agree derivation",
+      "ok": true
+    },
+    {
+      "label": "workflow exact indexed span count",
+      "ok": true
+    },
+    {
+      "label": "workflow indexed forward span 0",
+      "ok": true
+    },
+    {
+      "label": "workflow indexed forward span 1",
+      "ok": true
+    },
+    {
+      "label": "workflow indexed forward span 2",
+      "ok": true
+    },
+    {
+      "label": "workflow indexed forward span 3",
+      "ok": true
+    },
+    {
+      "label": "workflow indexed forward span 4",
+      "ok": true
+    },
+    {
+      "label": "workflow indexed forward span 5",
+      "ok": true
+    },
+    {
+      "label": "workflow whole indexed forward",
+      "ok": true
+    },
+    {
+      "label": "workflow indexed reverse span 5",
+      "ok": true
+    },
+    {
+      "label": "workflow indexed reverse span 4",
+      "ok": true
+    },
+    {
+      "label": "workflow indexed reverse span 3",
+      "ok": true
+    },
+    {
+      "label": "workflow indexed reverse span 2",
+      "ok": true
+    },
+    {
+      "label": "workflow indexed reverse span 1",
+      "ok": true
+    },
+    {
+      "label": "workflow indexed reverse span 0",
+      "ok": true
+    },
+    {
+      "label": "workflow whole indexed reverse",
+      "ok": true
+    },
+    {
+      "label": "spec complete identities agree derivation",
+      "ok": true
+    },
+    {
+      "label": "spec exact indexed span count",
+      "ok": true
+    },
+    {
+      "label": "spec indexed forward span 0",
+      "ok": true
+    },
+    {
+      "label": "spec whole indexed forward",
+      "ok": true
+    },
+    {
+      "label": "spec indexed reverse span 0",
+      "ok": true
+    },
+    {
+      "label": "spec whole indexed reverse",
+      "ok": true
+    },
+    {
+      "label": "decoder complete identities agree derivation",
+      "ok": true
+    },
+    {
+      "label": "decoder exact indexed span count",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed forward span 0",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed forward span 1",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed forward span 2",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed forward span 3",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed forward span 4",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed forward span 5",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed forward span 6",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed forward span 7",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed forward span 8",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed forward span 9",
+      "ok": true
+    },
+    {
+      "label": "decoder whole indexed forward",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed reverse span 9",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed reverse span 8",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed reverse span 7",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed reverse span 6",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed reverse span 5",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed reverse span 4",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed reverse span 3",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed reverse span 2",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed reverse span 1",
+      "ok": true
+    },
+    {
+      "label": "decoder indexed reverse span 0",
+      "ok": true
+    },
+    {
+      "label": "decoder whole indexed reverse",
+      "ok": true
+    },
+    {
+      "label": "four exact unified patch paths",
+      "ok": true
+    },
+    {
+      "label": "producer exact unified hunk count",
+      "ok": true
+    },
+    {
+      "label": "producer complete unified forward",
+      "ok": true
+    },
+    {
+      "label": "producer complete unified reverse",
+      "ok": true
+    },
+    {
+      "label": "workflow exact unified hunk count",
+      "ok": true
+    },
+    {
+      "label": "workflow complete unified forward",
+      "ok": true
+    },
+    {
+      "label": "workflow complete unified reverse",
+      "ok": true
+    },
+    {
+      "label": "spec exact unified hunk count",
+      "ok": true
+    },
+    {
+      "label": "spec complete unified forward",
+      "ok": true
+    },
+    {
+      "label": "spec complete unified reverse",
+      "ok": true
+    },
+    {
+      "label": "decoder exact unified hunk count",
+      "ok": true
+    },
+    {
+      "label": "decoder complete unified forward",
+      "ok": true
+    },
+    {
+      "label": "decoder complete unified reverse",
+      "ok": true
+    },
+    {
+      "label": "nineteen complete top-level JS function segments",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment fail",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment need",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment obj",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment keys",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment int",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment same",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment checkId",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment rawFrame",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment pngFacts",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment validateExpected",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment headerCheck",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment reportBytesFromFrame",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment derivedSectionBytesFromFrame",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment replayWholeSection",
+      "ok": true
+    },
+    {
+      "label": "unchanged complete JS segment replayCaptureBinding",
+      "ok": true
+    },
+    {
+      "label": "seventeen complete inherited producer function segments",
+      "ok": true
+    },
+    {
+      "label": "complete receipt logic reverses after four exact label/conclusion edits",
+      "ok": true
+    },
+    {
+      "label": "complete parseHostedLog reverses after sole neutral kind",
+      "ok": true
+    },
+    {
+      "label": "complete originalReportBytes reverses after sole neutral kind",
+      "ok": true
+    },
+    {
+      "label": "complete derivedObserverBytes reverses after sole neutral kind",
+      "ok": true
+    },
+    {
+      "label": "complete inner transport/control prefix unchanged",
+      "ok": true
+    },
+    {
+      "label": "exact decoder constant LIMITS",
+      "ok": true
+    },
+    {
+      "label": "exact decoder constant SELECTED",
+      "ok": true
+    },
+    {
+      "label": "exact decoder constant ORDER",
+      "ok": true
+    },
+    {
+      "label": "exact decoder constant SHA1",
+      "ok": true
+    },
+    {
+      "label": "entire decoder FIXED_SPEC equals pending spec",
+      "ok": true
+    },
+    {
+      "label": "ready remains false and exact success pair",
+      "ok": true
+    },
+    {
+      "label": "whole compact workflow spec semantically identical",
+      "ok": true
+    },
+    {
+      "label": "whole embedded producer exact",
+      "ok": true
+    },
+    {
+      "label": "all producer fixed fields equal exact spec with same JSON types",
+      "ok": true
+    },
+    {
+      "label": "thirteen producer/decoder source paths and identities paired",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path .github/workflows/powers.yml",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path .github/workflows/modern-world.yml",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path tools/verify_modern_ferry.py",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path tools/verify_modern_smoke.py",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path tools/verify_client_smoke.py",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "ok": true
+    },
+    {
+      "label": "fresh immutable source path .github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+      "ok": true
+    },
+    {
+      "label": "complete changed source triple changed_helper",
+      "ok": true
+    },
+    {
+      "label": "complete changed source triple changed_mixin",
+      "ok": true
+    },
+    {
+      "label": "complete changed source triple changed_wrapper",
+      "ok": true
+    },
+    {
+      "label": "ten prior source triples remain byte-value exact",
+      "ok": true
+    },
+    {
+      "label": "unchanged raw report status comparison remains a fact not a success gate",
+      "ok": true
+    },
+    {
+      "label": "paired neutral receipt and three parser/accessor tags",
+      "ok": true
+    },
+    {
+      "label": "whole protocol/raw/gzip preservation source unchanged",
+      "ok": true
+    },
+    {
+      "label": "unchanged reader refusal and custody-only limits",
+      "ok": true
+    },
+    {
+      "label": "actual source commit/tree and soleF174 parent",
+      "ok": true
+    },
+    {
+      "label": "saved terminal exact push run identity and success",
+      "ok": true
+    },
+    {
+      "label": "saved exact successful job and two original successful steps",
+      "ok": true
+    },
+    {
+      "label": "saved unrequested artifact exact immutable metadata",
+      "ok": true
+    },
+    {
+      "label": "saved original log custody and complete identity bound without refetch",
+      "ok": true
+    }
+  ],
+  "inputs": {
+    "producer": {
+      "size_bytes": 28391,
+      "sha256": "30fb3a5224ba01a7c67fc5b1084cb026efb66b1a50245aa82dd36b3d2d5f1ba6",
+      "git_blob": "3f42ea2e26be80877aeaca1b055c8fc53373f5d3"
+    },
+    "workflow": {
+      "size_bytes": 36622,
+      "sha256": "7db1c693bc8fe76af769f5c2281206a003e288370d1431a70d13e3cc11d83343",
+      "git_blob": "532c7b84615f34b7098af559d4840612477f2f35"
+    },
+    "spec": {
+      "size_bytes": 1600,
+      "sha256": "4e289571e25464c423bda5d6af75b974d4ad64172d626bc1ab688cd8855d9fc9",
+      "git_blob": "cc13faf9ecf39c52f5894336650122a4f5b63689"
+    },
+    "decoder": {
+      "size_bytes": 29367,
+      "sha256": "1672bd8e28e99b0260ef9eec858aa360371cf1bbaae6b9fb5974d81ed6c070d5",
+      "git_blob": "755ecf538775e93305e257c54b5e5c50b7174224"
+    },
+    "baseline_producer": {
+      "size_bytes": 28388,
+      "sha256": "2d371dea39215414f019eb61f5f031629bcabac82645bd94ea43e5453753b9f8",
+      "git_blob": "b559dd772624301269aa3ca93fa6b7ba63a80620"
+    },
+    "baseline_workflow": {
+      "size_bytes": 36629,
+      "sha256": "04d3e69026308896b1182bc7abf5800a0783bfcb45f90e62e03fe65f590f5551",
+      "git_blob": "c62fbbdb7123db75e424b6a53d1512f50003634a"
+    },
+    "baseline_spec": {
+      "size_bytes": 1586,
+      "sha256": "9aed1d0067f8844f720e373a6ace853aec67bac0ca11b5c6db59692a3dcb9113",
+      "git_blob": "813a952af29d08803c6ce5a6ff522a6994b8fb70"
+    },
+    "baseline_decoder": {
+      "size_bytes": 29373,
+      "sha256": "21c26011aa0cbb06236c268bc8cb9f4209e6125d4b2ef0f72c448602a42d5379",
+      "git_blob": "ab24c7792ca185731af94d8cbd5c90a5dbc3cc70"
+    },
+    "derivation": {
+      "size_bytes": 100169,
+      "sha256": "fb790ca6f14a54f8a5438e9dd96984a249bbc86d0235df539d859e6ac7a08280",
+      "git_blob": "79e5a095a1821d1ffc8df51f2e96a70a88e555ea"
+    },
+    "patch": {
+      "size_bytes": 40334,
+      "sha256": "406b59f0e39bb75006cffc87e7bbd85a0d88bab62a459b8a0124e5f5e32c50b2",
+      "git_blob": "4a169fdd9fe16ca3bd8b938723348ee4edaa3a6d"
+    },
+    "artifact_metadata": {
+      "size_bytes": 1183,
+      "sha256": "b707919b8527255bc0ebe9b92d1310d08b24e3933629f0a98703eec58bb5f748",
+      "git_blob": "757f4693a083228619df4102eea05e4388ac17de"
+    },
+    "terminal": {
+      "size_bytes": 18060,
+      "sha256": "f8879bc817508c4f07bb72b55388e52be7b1189220983f9bda6a612cddb48b81",
+      "git_blob": "2557e542ff37dae347777d79f4c511da270182a0"
+    },
+    "original_custody": {
+      "size_bytes": 1051,
+      "sha256": "ce1363e4493a28a8e5b0922e02784a216eca7db84050ae643bec7560137e5389",
+      "git_blob": "1faee4612e544ddf97dc04977249024a61e5a421"
+    },
+    "changed_helper": {
+      "size_bytes": 59216,
+      "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+      "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+    },
+    "changed_mixin": {
+      "size_bytes": 10289,
+      "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976",
+      "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+    },
+    "changed_wrapper": {
+      "size_bytes": 2757,
+      "sha256": "30950c86cdea30f737716a1eac1f15e70321b52d800495d8c4a99465373caba7",
+      "git_blob": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+    }
+  },
+  "reversals": [
+    {
+      "key": "producer",
+      "path": "reader.py",
+      "indexed_spans": 7,
+      "unified_hunks": 5
+    },
+    {
+      "key": "workflow",
+      "path": "reader-workflow.yml",
+      "indexed_spans": 6,
+      "unified_hunks": 7
+    },
+    {
+      "key": "spec",
+      "path": "fixed-spec.json",
+      "indexed_spans": 1,
+      "unified_hunks": 1
+    },
+    {
+      "key": "decoder",
+      "path": "decoder.js",
+      "indexed_spans": 10,
+      "unified_hunks": 5
+    }
+  ],
+  "counts": {
+    "indexed_spans": 24,
+    "unified_hunks": 18,
+    "unchanged_complete_js_segments": 15,
+    "unchanged_complete_producer_segments": 17,
+    "canonical_sources": 13,
+    "prior_source_triples_unchanged": 10,
+    "changed_source_bodies_rehashed": 3
+  },
+  "unchanged_js_segments": [
+    {
+      "name": "fail",
+      "identity": {
+        "size_bytes": 74,
+        "sha256": "631fae4a7108c9f2ed13027372c67c05a3eaf0b572b219303734aa626159d7fc",
+        "git_blob": "5062f1999044949893c8f83d4d67793141dd05ea"
+      }
+    },
+    {
+      "name": "need",
+      "identity": {
+        "size_bytes": 35,
+        "sha256": "19b2c25b43609d2c240b8b18826705f632dee9427fb4ba94712a1aaa119b13b2",
+        "git_blob": "3fc407b6d09b5632290b7f75801db162c5bf19f0"
+      }
+    },
+    {
+      "name": "obj",
+      "identity": {
+        "size_bytes": 74,
+        "sha256": "41d23a8aaf75362d8d68ec853abd7feaabddf9d6c9f31ffbf6873576b91cf4ae",
+        "git_blob": "7b78ecf6d8a064acbe6032d388a7ea8bf8ac0929"
+      }
+    },
+    {
+      "name": "keys",
+      "identity": {
+        "size_bytes": 173,
+        "sha256": "6e2a9fa49d4634e5f9876478cefcb6a3a5bbec1f787cb5de34fe35f8ffaa637e",
+        "git_blob": "62960e88e48467dc30ecd8a39293c16f731b8ae9"
+      }
+    },
+    {
+      "name": "int",
+      "identity": {
+        "size_bytes": 76,
+        "sha256": "0e21a7ea25c5af8ee4a9c9230970e78334c16b41e0eed3eca37d36ef17062347",
+        "git_blob": "76451ef568f17bb73f0b7cd216c697c5059f6b35"
+      }
+    },
+    {
+      "name": "same",
+      "identity": {
+        "size_bytes": 330,
+        "sha256": "c3436cde9c60f3037f5de2132080be317a9f108c3d140b1ecf1295246bf7e411",
+        "git_blob": "66ee3e4a567301828a040f705bd1447a20efea28"
+      }
+    },
+    {
+      "name": "checkId",
+      "identity": {
+        "size_bytes": 420,
+        "sha256": "fb33cdc66b0fba2557a7d41e6ecb01166922bcfada8078f9e79b725c17ebcfd1",
+        "git_blob": "ca61103a5cf1d0b3a6bc844ae47e39885dd1644b"
+      }
+    },
+    {
+      "name": "rawFrame",
+      "identity": {
+        "size_bytes": 298,
+        "sha256": "c37463473c1eed3d925a024402cdff37fb59346cbb3bc3b61c6ad49f3c8ceda4",
+        "git_blob": "10fbef06f357c3679d3f331183668fad668814a6"
+      }
+    },
+    {
+      "name": "pngFacts",
+      "identity": {
+        "size_bytes": 325,
+        "sha256": "939380b72bb2124961a825b9017a3edda2f053857596bd9312bd888643539e69",
+        "git_blob": "2f66bfc2e50d998ab692516357ca8879024b3358"
+      }
+    },
+    {
+      "name": "validateExpected",
+      "identity": {
+        "size_bytes": 475,
+        "sha256": "e6e6a6ad3471bfaa3e59f27351e1801488451dce4740f19779ce18d99d20818c",
+        "git_blob": "5c70be967e2da27972cdfa8c63fa2b2fb7856c55"
+      }
+    },
+    {
+      "name": "headerCheck",
+      "identity": {
+        "size_bytes": 900,
+        "sha256": "123e2882cdcbf2cb9d4065938495fbfe258767a998256addf07f01ff538208b9",
+        "git_blob": "249bac2eacea54f71229e18570618146f55760d2"
+      }
+    },
+    {
+      "name": "reportBytesFromFrame",
+      "identity": {
+        "size_bytes": 380,
+        "sha256": "8df0b124668d445ce3158fff8cb2c8fc3d989ee65724332ca006a51a0b8c5c22",
+        "git_blob": "60a03ce23d6867b9e02430be34a93bee920bc808"
+      }
+    },
+    {
+      "name": "derivedSectionBytesFromFrame",
+      "identity": {
+        "size_bytes": 400,
+        "sha256": "b4716407d0a6b3883bab013097fa60c2382c032e05199fe1618a7a016fa68a3d",
+        "git_blob": "e53bcc372dd56cd0f302186ef60356d636a43e3e"
+      }
+    },
+    {
+      "name": "replayWholeSection",
+      "identity": {
+        "size_bytes": 2047,
+        "sha256": "d422193ba13245a31b1458afe1feb1009635d36f8f137a63925217898cbc36f1",
+        "git_blob": "11070183105ec0e1e158f8c31d0943f5453bf8ce"
+      }
+    },
+    {
+      "name": "replayCaptureBinding",
+      "identity": {
+        "size_bytes": 2176,
+        "sha256": "21fdcab7036ebc4468171a0c30f41390d3df14ed0c65bd36abb8c9ec955c0f09",
+        "git_blob": "47bff309e5ef0c85072dcb82644454cd525140d4"
+      }
+    }
+  ],
+  "complete_parser_control_prefix": {
+    "size_bytes": 3781,
+    "sha256": "15b321f03d4e0704d4d3ad055f2daab3f8b4c49c01d16b5d1718a2e2daba73ef",
+    "git_blob": "457e111bc84d6a3edfa9c39625a23988229ba6b4"
+  },
+  "source_binding": {
+    "source": {
+      "commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+      "ordered_parents": [
+        "f17427ed6250b529999c92a4d1f3759df0da42cc"
+      ]
+    },
+    "spec": {
+      "schema": 1,
+      "ready": false,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "source_tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+      "event_head": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "source_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+      "source_role": "push_head",
+      "source_event": "push",
+      "source_branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
+      "source_workflow": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+      "run_id": 47493625394,
+      "run_attempt": 1,
+      "run_terminal_required": true,
+      "run_conclusion": "success",
+      "job_id": 145591691133,
+      "job_name": "rendered-coastal-ferry",
+      "job_conclusion": "success",
+      "artifact_id": 15922023894,
+      "artifact_name": "huntersgates-modern-coastal-ferry-fbb9308de9db38fe532d00929ce31304e0123bad",
+      "artifact_bytes": 3817845,
+      "artifact_sha256": "fcc4c5cd8fa620afb3223962ba737061c4ee9adff05374a20564bb85d8739a4b",
+      "expected_seed": 70,
+      "expected_country_size": 4096,
+      "helper_branch": "diagnostic/phase6-ferry-clamp-originals-20261205",
+      "helper_parent": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "original_full_job_log": {
+        "git_blob": "6cf41a4f7ec5b2ca599e94fb7fd2868d2b7183c6",
+        "bytes": 1694498,
+        "sha256": "4a56bd5c6c421922e84825a6b6ced587ee25dbed7c2fbfd42f5bc0a7d5f40df9",
+        "scope": "Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.",
+        "retrieval_receipt_blob": "1faee4612e544ddf97dc04977249024a61e5a421"
+      }
+    },
+    "canonical_sources": [
+      {
+        "path": ".github/workflows/powers.yml",
+        "bytes": 12714,
+        "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+        "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+      },
+      {
+        "path": ".github/workflows/modern-world.yml",
+        "bytes": 14277,
+        "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      },
+      {
+        "path": "tools/verify_modern_ferry.py",
+        "bytes": 11589,
+        "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+        "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+      },
+      {
+        "path": "tools/verify_modern_smoke.py",
+        "bytes": 15951,
+        "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+        "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+      },
+      {
+        "path": "tools/verify_client_smoke.py",
+        "bytes": 154563,
+        "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+        "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "bytes": 150748,
+        "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+        "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+        "bytes": 1556,
+        "sha256": "7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154",
+        "git_blob": "146cb14e51966dfe467262ddb5ec0d3722a20c76"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "bytes": 59216,
+        "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+        "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+        "bytes": 10289,
+        "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976",
+        "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+        "bytes": 2703,
+        "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+        "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+        "bytes": 18713,
+        "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+        "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      {
+        "path": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+        "bytes": 2757,
+        "sha256": "30950c86cdea30f737716a1eac1f15e70321b52d800495d8c4a99465373caba7",
+        "git_blob": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+      }
+    ],
+    "original_metadata": {
+      "terminal_blob": "2557e542ff37dae347777d79f4c511da270182a0",
+      "run": {
+        "id": 47493625394,
+        "head_sha": "fbb9308de9db38fe532d00929ce31304e0123bad",
+        "event": "push",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "path": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+        "head_branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205"
+      },
+      "job": {
+        "id": 145591691133,
+        "run_id": 47493625394,
+        "name": "rendered-coastal-ferry",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Install native display and software OpenGL",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Prepare verified complete runtime",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 7,
+            "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 8,
+            "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 9,
+            "name": "Collect bounded scrubbed client diagnostics",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 10,
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 18,
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 19,
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 20,
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 21,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "artifact_blob": "757f4693a083228619df4102eea05e4388ac17de",
+      "artifact": {
+        "id": 15922023894,
+        "name": "huntersgates-modern-coastal-ferry-fbb9308de9db38fe532d00929ce31304e0123bad",
+        "size_in_bytes": 3817845,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15922023894",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15922023894/zip",
+        "expired": false,
+        "created_at": "2026-12-05T07:51:19Z",
+        "expires_at": "2026-12-19T07:51:17Z",
+        "updated_at": "2026-12-05T07:51:19Z",
+        "digest": "sha256:fcc4c5cd8fa620afb3223962ba737061c4ee9adff05374a20564bb85d8739a4b",
+        "workflow_run": {
+          "id": 47493625394,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
+          "head_sha": "fbb9308de9db38fe532d00929ce31304e0123bad"
+        }
+      },
+      "original_log_custody_blob": "1faee4612e544ddf97dc04977249024a61e5a421"
+    },
+    "fresh_api_response_identities": {
+      "source_commit": {
+        "size_bytes": 1236,
+        "sha256": "bae13a570bac6f0b97985ca746c1ef1edaaaf668aed0db16ed8af01e2568b015",
+        "git_blob": "87315ac10adcd3d3afccd0733a30d3f218a96132"
+      },
+      "directory0": {
+        "size_bytes": 29670,
+        "sha256": "639593f4788cfc1a14af622c772ce61b5483bbea278da889f84ec9a6a7ece6a8",
+        "git_blob": "164df70e9e2f933e90cc851b850b8aa017bae375"
+      },
+      "directory1": {
+        "size_bytes": 103083,
+        "sha256": "31b407d65d9f84fc416aea31a256663137f227ed789f6f4b289a71a3efe63d21",
+        "git_blob": "e7dee8fe55940bbdb29f7ff2ec1555615271b034"
+      },
+      "directory2": {
+        "size_bytes": 107463,
+        "sha256": "681a68b58323a6430fa91d86b7665a53802bb87ffc3cff8184c3bdc5244ea414",
+        "git_blob": "1bdf04898089ffaa5f515cb42b743f1e5c234d81"
+      },
+      "directory3": {
+        "size_bytes": 30500,
+        "sha256": "f7d245d2050f7ab3a1cd64d8861293c2d95ced501e1888768a806360fbd091bc",
+        "git_blob": "5ca96078937983223de893524f0a2d76c05d2fe3"
+      }
+    },
+    "fresh_api_identity_scope": "Computed identities of fully read fresh narrow responses. These raw API response bodies are not individually uploaded by this peer; selected source tuples and complete saved terminal/artifact/custody blobs bind this scope."
+  },
+  "scope": "Pure V8 source/text/hash comparison only. No decoder factory, parser, actual or synthetic hosted log, original artifact/log endpoint, native runtime or reference action was executed. Producer/custody semantic peer is complementary. Helper candidate/tree/run and original acquisition remain root-owned and pending."
+}

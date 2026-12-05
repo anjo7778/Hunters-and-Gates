@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "ed600_private_charter_readonly_source_audit",
+  "source": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "ready_for_behavior_change": false,
+  "original_report_pending": true,
+  "files": [
+    {
+      "key": "binding",
+      "path": "ed600-charter-source-binding.json",
+      "size_bytes": 113815,
+      "sha256": "562b39b1be73ebabae1ee7e1f7f0b9ae1a77e0fefd788a31616bcb1794ef2c46",
+      "git_blob": "6385a8295b49217b4f1a5b9ff2c946d0c6ecc7a2"
+    },
+    {
+      "key": "checker",
+      "path": "ed600-charter-source-checker.js",
+      "size_bytes": 6721,
+      "sha256": "454c90cbb51277366de0aac909f048c1a2f8bd83454a161e2194b954920830e0",
+      "git_blob": "e36da69e0b80febc3d50793ebf6d83c55b856a9d"
+    },
+    {
+      "key": "proof",
+      "path": "ed600-charter-source-proof.json",
+      "size_bytes": 15706,
+      "sha256": "e4e26912b2efdf650f8bf773bc10a2b9ed799a285417caef3ca122b783393538",
+      "git_blob": "5d0e72701f6004a43e04c44174c708717a1792ea"
+    },
+    {
+      "key": "analysis",
+      "path": "ed600-charter-source-audit.md",
+      "size_bytes": 11540,
+      "sha256": "cfb3f8a772f68271f9132c1aaa7ef5146a53be7226125ab2acd86172ab141998",
+      "git_blob": "27d2e805fdc3cc7a52f3a3fbf128388d31dc3db3"
+    }
+  ]
+}

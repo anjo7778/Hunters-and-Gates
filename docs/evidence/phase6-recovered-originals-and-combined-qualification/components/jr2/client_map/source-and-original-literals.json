@@ -1,0 +1,1254 @@
+{
+  "schema": 1,
+  "kind": "ed600-recovered-original-timing-and-vehicle-witness-literal-binding",
+  "actual_original": {
+    "source": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "run_id": 47490471534,
+    "job_id": 145581813559,
+    "report": {
+      "size_bytes": 1536975,
+      "sha256": "81b56c6775a489783dceb0f41ed4ad7c21693851396f4e6447c44951b0e704f9",
+      "git_blob": "6b4fd4e9cbeeb78589b7c910c4a3b43d35e1c02f"
+    },
+    "watchdog": {
+      "size_bytes": 18018,
+      "sha256": "d2d6c02f973fe62a136cef30efa89c4f25ef7d42eb86511a64a3cf3fe8e0aff5",
+      "git_blob": "84ff4731010678a53e4a253f0b867055f676ef00"
+    },
+    "derived": {
+      "size_bytes": 30453,
+      "sha256": "4675af07714678a711496e7b1c1b0d6ed4ba02699075aa2bb4999d08f9e1e9ba",
+      "git_blob": "f7a447d197998ce196d5b68db60fd6f341394bf5"
+    },
+    "inspection": {
+      "size_bytes": 31442,
+      "sha256": "45fee4d69be41255d42e56abbc3e2b8fdded596c473c918f337bfe42d1e78219",
+      "git_blob": "ed3f015bdbd98ff8c9204c9beda83560f94a3362"
+    },
+    "recovery": {
+      "size_bytes": 7598,
+      "sha256": "8cf6fe9a0c34330527d33367e174a33187ab7b9d57a32bf50e1a42b504e3c269",
+      "git_blob": "dfb7c5dde45275b8bb3e34c1ccff3685da30577c"
+    }
+  },
+  "saved_copy_acquisition": "Exactly one saved-Git fetch each of the five complete root-recovered bodies; all size/SHA256/Git identities verified. No original Actions log or artifact endpoint.",
+  "provenance": {
+    "prior_source_closure": "55ee9b731f71cfbc1a10db2fd996241a148b3d65",
+    "source_reader_peer": "1de68ac49392ac43f2bc403a115e6122a3855a74",
+    "source_tree_peer": "034f0b911e23c11e278498c58771eb53daa97841",
+    "ci_saved_log_timeline": {
+      "size_bytes": 9642,
+      "sha256": "bfb9fbfd6fad6fb97260001cb1d8813d0530984fc7148e582ecc8d049bccd43f",
+      "git_blob": "75e4c7370d10c749f25405b7ada1193209493aff"
+    },
+    "native_source_order": {
+      "size_bytes": 11540,
+      "sha256": "cfb3f8a772f68271f9132c1aaa7ef5146a53be7226125ab2acd86172ab141998",
+      "git_blob": "27d2e805fdc3cc7a52f3a3fbf128388d31dc3db3"
+    },
+    "original_log_not_refetched": "b2220f06cdd30bb0c5f2de8ead424d7d6d5af2f7"
+  },
+  "selected_complete_source_identities": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java": {
+      "size_bytes": 24402,
+      "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+      "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java": {
+      "size_bytes": 6094,
+      "sha256": "1628e1ee19a3066658d6db95cb121512b9a7c2c117b4723af3294992cbdf1d44",
+      "git_blob": "0467fbbc1320e8741163a9eba3f68f0bad69aa84"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java": {
+      "size_bytes": 1725,
+      "sha256": "c7cca8ab441ccfa775deb08d95e087a7e345ed7cbe3ee19ae8c4c997dd91237a",
+      "git_blob": "db62b4a2760f7733440885617efed90b10d65ea3"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java": {
+      "size_bytes": 1577,
+      "sha256": "6626fff402292d144254d1d65ccf53b41180bf784a021d3e06096c2fd99e72f2",
+      "git_blob": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+      "size_bytes": 57359,
+      "sha256": "58d00508c534c35c696bac965376e526b5770cbfc8f165f36ae80f58708cc566",
+      "git_blob": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java": {
+      "size_bytes": 70719,
+      "sha256": "fafd4d13fe8647de2ff883b789376f67e52cb91fe0c0f0e4c0065d1d3c89ec41",
+      "git_blob": "33be2c873a69e71acb3f0742ea6096b9e16545f8"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java": {
+      "size_bytes": 33933,
+      "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+      "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java": {
+      "size_bytes": 6532,
+      "sha256": "294c84dba2ecc8320fcc1bb803f70dc6274b8e349eb0415abab8fadc4ef0bea6",
+      "git_blob": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": {
+      "size_bytes": 57019,
+      "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+      "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": {
+      "size_bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+    }
+  },
+  "report_selections": [
+    {
+      "path": [
+        "status"
+      ],
+      "start_utf16": 29,
+      "end_utf16": 37,
+      "start_utf8": 29,
+      "size_bytes": 8,
+      "literal": "\"failed\"",
+      "identity": {
+        "size_bytes": 8,
+        "sha256": "33d04bd775e7b6c6436742508b41fa693a15bd2c902fcd994253392abd717740",
+        "git_blob": "8a904087700d38da425fc91f94be46d0383c40d1"
+      }
+    },
+    {
+      "path": [
+        "source_commit"
+      ],
+      "start_utf16": 58,
+      "end_utf16": 100,
+      "start_utf8": 58,
+      "size_bytes": 42,
+      "literal": "\"ed600a3db3aa4094b83d755060bef2c96b2bcdf4\"",
+      "identity": {
+        "size_bytes": 42,
+        "sha256": "52a6cbbcbcf3538656404b95e1c83c487e1ac0c57e24ac4654667bbfdd9b98f7",
+        "git_blob": "9755a6799ca60c392cc20844aa287959fd1ebc99"
+      }
+    },
+    {
+      "path": [
+        "recorded_at"
+      ],
+      "start_utf16": 119,
+      "end_utf16": 151,
+      "start_utf8": 119,
+      "size_bytes": 32,
+      "literal": "\"2026-12-05T08:01:29.589066014Z\"",
+      "identity": {
+        "size_bytes": 32,
+        "sha256": "2b60843ef7a24c7de23b19e80b679372f664735a74fa7c2685aa2de9ef471ae4",
+        "git_blob": "d20b7d34267a8df4e8f05d0edbd4e6a1a1b81044"
+      }
+    },
+    {
+      "path": [
+        "current_step"
+      ],
+      "start_utf16": 171,
+      "end_utf16": 227,
+      "start_utf8": 171,
+      "size_bytes": 56,
+      "literal": "\"wait for a real empty charter aircraft with open doors\"",
+      "identity": {
+        "size_bytes": 56,
+        "sha256": "e4770276d6682de71a1d2b3b440e5b8d339fb6360f8d112440c4713630663b6a",
+        "git_blob": "7b55dbeb0e73d99d3859c03e31685aac9661aa2c"
+      }
+    },
+    {
+      "path": [
+        "error"
+      ],
+      "start_utf16": 240,
+      "end_utf16": 299,
+      "start_utf8": 240,
+      "size_bytes": 59,
+      "literal": "\"Disposable city fixture watchdog: total deadline exceeded\"",
+      "identity": {
+        "size_bytes": 59,
+        "sha256": "7eeb9772c385a407048d7c3a80ca41f3be72e80320aee472ac1268ee42f071a5",
+        "git_blob": "34784a0c544ef0c85ebb1f969a84ac3c7628df68"
+      }
+    },
+    {
+      "path": [
+        "fixture_total_limit_millis"
+      ],
+      "start_utf16": 3981,
+      "end_utf16": 3988,
+      "start_utf8": 3982,
+      "size_bytes": 7,
+      "literal": "4500000",
+      "identity": {
+        "size_bytes": 7,
+        "sha256": "415e90d9e30d50997751b49a2fbe5e9e418ddd3c9195d04376076ce5af2d35aa",
+        "git_blob": "81c69e928474297d336a6e10ec23964edb3f726f"
+      }
+    },
+    {
+      "path": [
+        "watchdog"
+      ],
+      "start_utf16": 1536656,
+      "end_utf16": 1536972,
+      "start_utf8": 1536657,
+      "size_bytes": 316,
+      "literal": "{\n    \"reason\": \"total\",\n    \"step_sequence\": 993,\n    \"step_elapsed_ms\": 5049,\n    \"total_elapsed_ms\": 4500017,\n    \"step_limit_ms\": 240000,\n    \"total_limit_ms\": 4500000,\n    \"diagnostic_file\": \"diagnostic-watchdog-modern-smoke.txt\",\n    \"evidence_scope\": \"last completed report; no post-timeout world queries\"\n  }",
+      "identity": {
+        "size_bytes": 316,
+        "sha256": "7dc7a7d1fb3622580dd6a9907f23bde41485c08cf7658cb37c4390421d2f66be",
+        "git_blob": "3a9f397c97e9d4f9b9b0e61edb7f122669244603"
+      }
+    },
+    {
+      "path": [
+        "terminal_snapshot"
+      ],
+      "start_utf16": 394,
+      "end_utf16": 1408,
+      "start_utf8": 394,
+      "size_bytes": 1015,
+      "literal": "{\n    \"facility\": \"f/1/0/airport/0\",\n    \"title\": \"Airport\",\n    \"address\": \"325 Airport Way, district 0\",\n    \"section\": \"TRAVEL\",\n    \"message\": \"Showing private charter departures.\",\n    \"gold\": 908308,\n    \"revision\": 0,\n    \"offset\": 2,\n    \"total\": 4,\n    \"rows\": [\n      {\n        \"title\": \"More transport choices\",\n        \"lines\": [\n          \"Services open when their routes and departure stops are ready.\"\n        ],\n        \"actions\": [\n          {\n            \"label\": \"Flight\",\n            \"verb\": \"travel_mode\",\n            \"target\": \"\",\n            \"value\": \"FLIGHT\"\n          },\n          {\n            \"label\": \"Selected: Private charter\",\n            \"verb\": \"travel_mode\",\n            \"target\": \"\",\n            \"value\": \"CHARTER\"\n          }\n        ]\n      },\n      {\n        \"title\": \"Private flight · country 0, city 1\",\n        \"lines\": [\n          \"Wait for an empty aircraft at this airport with open doors for the selected destination.\"\n        ],\n        \"actions\": []\n      }\n    ]\n  }",
+      "identity": {
+        "size_bytes": 1015,
+        "sha256": "16cd3980aec47d4c13e2141d92672694fa6ffde76ae83033fdf057625467ad6d",
+        "git_blob": "395a4953b604fe595063005c31963729c6d89186"
+      }
+    },
+    {
+      "path": [
+        "journey_movement_chunk_observation"
+      ],
+      "start_utf16": 71555,
+      "end_utf16": 101250,
+      "start_utf8": 71556,
+      "size_bytes": 29695,
+      "literal": "{\n    \"schema\": 1,\n    \"enabled\": true,\n    \"snapshot_state\": \"current_retained_nonterminal_state\",\n    \"snapshot_nanos\": 4693204893418,\n    \"observation_cutoff_nanos\": 4693204893418,\n    \"armed_nanos\": 523357967729,\n    \"closed_nanos\": 0,\n    \"close_reason\": \"\",\n    \"player_uuid\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n    \"player_identity_hash_diagnostic\": 724335043,\n    \"dimension\": \"minecraft:overworld\",\n    \"armed_thread\": {\n      \"id\": 2701,\n      \"name\": \"Server thread\"\n    },\n    \"limits\": {\n      \"payload_bytes\": 65536,\n      \"active_movements\": 2,\n      \"first_completed\": 1,\n      \"active_requests\": 2,\n      \"holder_returns_per_request\": 3,\n      \"payload_lines\": 2048,\n      \"latest_completed\": 2,\n      \"longest_completed\": 2\n    },\n    \"scope\": \"Exact held actor/world/thread, original handleMovePlayer move invocation, setPosRaw target request, Level and ServerChunkCache calls. Pumped managedBlock work is masked; no unrelated worker linkage.\",\n    \"identity_semantics\": \"Reference tokens/equality are measured within one original request; identity hashes are diagnostic and not unique IDs.\",\n    \"future_semantics\": \"Only original returned references/local values and original wait/join outcomes. No future state, holder readiness, result content, or world requery.\",\n    \"coverage\": \"Cache and native early returns without a factory call are not classified further. Original method/call exceptions remain abrupt unwind; no exception cause is inferred.\",\n    \"counters\": {\n      \"movements\": 8440,\n      \"movement_returns\": 8440,\n      \"movement_abrupt\": 0,\n      \"position_calls\": 5407,\n      \"requests\": 5407,\n      \"request_returns\": 5407,\n      \"request_abrupt\": 0,\n      \"factories\": 1148,\n      \"schedules\": 1148,\n      \"holder_calls\": 2381,\n      \"waits\": 1148,\n      \"joins\": 1245,\n      \"masked_nested_scopes\": 54677200,\n      \"active_scope_refusals\": 0,\n      \"observer_errors\": 0,\n      \"completed_requests\": 5407,\n      \"total_completed_request_nanos\": 624324410687,\n      \"max_completed_request_nanos\": 50573591345\n    },\n    \"active_movements\": [],\n    \"active_requests\": [],\n    \"retained_completed_requests\": [\n      {\n        \"request_id\": 1,\n        \"movement\": {\n          \"movement_id\": 138,\n          \"began_nanos\": 953260124686,\n          \"ended_nanos\": 953260938128,\n          \"normal_return\": true,\n          \"mover_type_is_player\": true,\n          \"position_before\": [\n            -712.5,\n            76.0,\n            -204.5\n          ],\n          \"original_delta\": [\n            0.0,\n            0.0,\n            0.0\n          ],\n          \"last_published_fixture_step\": \"city_car original native client model synchronized\",\n          \"step_observed_nanos\": 953243179841\n        },\n        \"position_call\": {\n          \"original_target\": [\n            -712.5,\n            76.0,\n            -204.5\n          ],\n          \"original_chunk\": [\n            -45,\n            -13\n          ],\n          \"ordinal\": 1,\n          \"began_nanos\": 953260685211,\n          \"ended_nanos\": 953260924849,\n          \"normal_return\": true\n        },\n        \"chunk\": [\n          -45,\n          -13\n        ],\n        \"position_coordinates_match\": true,\n        \"full_status_reference\": true,\n        \"status_identity_hash_diagnostic\": 1865119917,\n        \"create_argument\": true,\n        \"cache_identity_hash_diagnostic\": 1500031615,\n        \"began_nanos\": 953260810027,\n        \"ended_nanos\": 953260895825,\n        \"elapsed_nanos_at_snapshot\": 85798,\n        \"state\": \"normal_return\",\n        \"normal_return\": true,\n        \"result_null\": false,\n        \"cache\": {\n          \"ended_nanos\": 953260882646,\n          \"entered\": true,\n          \"normal_return\": true,\n          \"began_nanos\": 953260862766,\n          \"result_null\": false\n        },\n        \"future\": {\n          \"factory_entered\": false,\n          \"factory_began_nanos\": 0,\n          \"factory_ended_nanos\": 0,\n          \"factory_normal_return\": false,\n          \"factory_result_null\": false,\n          \"factory_identity_hash_diagnostic\": 0,\n          \"schedule_calls\": 0,\n          \"additional_schedule_calls_not_retained\": 0,\n          \"first_schedule_return_observed\": false,\n          \"first_schedule_result_null\": false,\n          \"scheduled_holder_reference_token\": 0,\n          \"scheduled_identity_hash_diagnostic\": 0,\n          \"schedule_status_same_reference\": null,\n          \"schedule_map_same_reference\": null,\n          \"factory_is_scheduled_future\": null\n        },\n        \"original_holder_returns\": [],\n        \"holder_return_omissions\": 0,\n        \"holder_reference_token_omissions\": 0,\n        \"original_managed_block\": {\n          \"entered\": false,\n          \"began_nanos\": 0,\n          \"ended_nanos\": 0,\n          \"normal_return\": false,\n          \"actual_local_identity_hash_diagnostic\": 0,\n          \"actual_local_is_factory_future\": null\n        },\n        \"original_join\": {\n          \"entered\": false,\n          \"began_nanos\": 0,\n          \"ended_nanos\": 0,\n          \"normal_return\": false,\n          \"result_null\": false,\n          \"receiver_identity_hash_diagnostic\": 0,\n          \"receiver_is_factory_future\": null\n        },\n        \"source_result_is_cache_result\": true\n      },\n      {\n        \"request_id\": 5406,\n        \"movement\": {\n          \"movement_id\": 8031,\n          \"began_nanos\": 4289231784900,\n          \"ended_nanos\": 4289231793743,\n          \"normal_return\": true,\n          \"mover_type_is_player\": true,\n          \"position_before\": [\n            519.1253183019205,\n            75.0,\n            238.98750001192093\n          ],\n          \"original_delta\": [\n            -2.0799999947485048E-4,\n            0.0,\n            0.0\n          ],\n          \"last_published_fixture_step\": \"native doors and destination alighting for passenger_flight leg 1\",\n          \"step_observed_nanos\": 4287206179557\n        },\n        \"position_call\": {\n          \"original_target\": [\n            519.125110301921,\n            75.0,\n            238.98750001192093\n          ],\n          \"original_chunk\": [\n            32,\n            14\n          ],\n          \"ordinal\": 5406,\n          \"began_nanos\": 4289231788034,\n          \"ended_nanos\": 4289231793422,\n          \"normal_return\": true\n        },\n        \"chunk\": [\n          32,\n          14\n        ],\n        \"position_coordinates_match\": true,\n        \"full_status_reference\": true,\n        \"status_identity_hash_diagnostic\": 1865119917,\n        \"create_argument\": true,\n        \"cache_identity_hash_diagnostic\": 1500031615,\n        \"began_nanos\": 4289231789296,\n        \"ended_nanos\": 4289231791329,\n        \"elapsed_nanos_at_snapshot\": 2033,\n        \"state\": \"normal_return\",\n        \"normal_return\": true,\n        \"result_null\": false,\n        \"cache\": {\n          \"ended_nanos\": 4289231790618,\n          \"entered\": true,\n          \"normal_return\": true,\n          \"began_nanos\": 4289231790208,\n          \"result_null\": false\n        },\n        \"future\": {\n          \"factory_entered\": false,\n          \"factory_began_nanos\": 0,\n          \"factory_ended_nanos\": 0,\n          \"factory_normal_return\": false,\n          \"factory_result_null\": false,\n          \"factory_identity_hash_diagnostic\": 0,\n          \"schedule_calls\": 0,\n          \"additional_schedule_calls_not_retained\": 0,\n          \"first_schedule_return_observed\": false,\n          \"first_schedule_result_null\": false,\n          \"scheduled_holder_reference_token\": 0,\n          \"scheduled_identity_hash_diagnostic\": 0,\n          \"schedule_status_same_reference\": null,\n          \"schedule_map_same_reference\": null,\n          \"factory_is_scheduled_future\": null\n        },\n        \"original_holder_returns\": [],\n        \"holder_return_omissions\": 0,\n        \"holder_reference_token_omissions\": 0,\n        \"original_managed_block\": {\n          \"entered\": false,\n          \"began_nanos\": 0,\n          \"ended_nanos\": 0,\n          \"normal_return\": false,\n          \"actual_local_identity_hash_diagnostic\": 0,\n          \"actual_local_is_factory_future\": null\n        },\n        \"original_join\": {\n          \"entered\": false,\n          \"began_nanos\": 0,\n          \"ended_nanos\": 0,\n          \"normal_return\": false,\n          \"result_null\": false,\n          \"receiver_identity_hash_diagnostic\": 0,\n          \"receiver_is_factory_future\": null\n        },\n        \"source_result_is_cache_result\": true\n      },\n      {\n        \"request_id\": 5407,\n        \"movement\": {\n          \"movement_id\": 8032,\n          \"began_nanos\": 4289281498705,\n          \"ended_nanos\": 4289281507088,\n          \"normal_return\": true,\n          \"mover_type_is_player\": true,\n          \"position_before\": [\n            519.125110301921,\n            75.0,\n            238.98750001192093\n          ],\n          \"original_delta\": [\n            -2.1600000036414713E-4,\n            0.0,\n            0.0\n          ],\n          \"last_published_fixture_step\": \"native doors and destination alighting for passenger_flight leg 1\",\n          \"step_observed_nanos\": 4287206179557\n        },\n        \"position_call\": {\n          \"original_target\": [\n            519.1248943019207,\n            75.0,\n            238.98750001192093\n          ],\n          \"original_chunk\": [\n            32,\n            14\n          ],\n          \"ordinal\": 5407,\n          \"began_nanos\": 4289281501059,\n          \"ended_nanos\": 4289281506737,\n          \"normal_return\": true\n        },\n        \"chunk\": [\n          32,\n          14\n        ],\n        \"position_coordinates_match\": true,\n        \"full_status_reference\": true,\n        \"status_identity_hash_diagnostic\": 1865119917,\n        \"create_argument\": true,\n        \"cache_identity_hash_diagnostic\": 1500031615,\n        \"began_nanos\": 4289281502491,\n        \"ended_nanos\": 4289281504584,\n        \"elapsed_nanos_at_snapshot\": 2093,\n        \"state\": \"normal_return\",\n        \"normal_return\": true,\n        \"result_null\": false,\n        \"cache\": {\n          \"ended_nanos\": 4289281503823,\n          \"entered\": true,\n          \"normal_return\": true,\n          \"began_nanos\": 4289281503603,\n          \"result_null\": false\n        },\n        \"future\": {\n          \"factory_entered\": false,\n          \"factory_began_nanos\": 0,\n          \"factory_ended_nanos\": 0,\n          \"factory_normal_return\": false,\n          \"factory_result_null\": false,\n          \"factory_identity_hash_diagnostic\": 0,\n          \"schedule_calls\": 0,\n          \"additional_schedule_calls_not_retained\": 0,\n          \"first_schedule_return_observed\": false,\n          \"first_schedule_result_null\": false,\n          \"scheduled_holder_reference_token\": 0,\n          \"scheduled_identity_hash_diagnostic\": 0,\n          \"schedule_status_same_reference\": null,\n          \"schedule_map_same_reference\": null,\n          \"factory_is_scheduled_future\": null\n        },\n        \"original_holder_returns\": [],\n        \"holder_return_omissions\": 0,\n        \"holder_reference_token_omissions\": 0,\n        \"original_managed_block\": {\n          \"entered\": false,\n          \"began_nanos\": 0,\n          \"ended_nanos\": 0,\n          \"normal_return\": false,\n          \"actual_local_identity_hash_diagnostic\": 0,\n          \"actual_local_is_factory_future\": null\n        },\n        \"original_join\": {\n          \"entered\": false,\n          \"began_nanos\": 0,\n          \"ended_nanos\": 0,\n          \"normal_return\": false,\n          \"result_null\": false,\n          \"receiver_identity_hash_diagnostic\": 0,\n          \"receiver_is_factory_future\": null\n        },\n        \"source_result_is_cache_result\": true\n      },\n      {\n        \"request_id\": 3963,\n        \"movement\": {\n          \"movement_id\": 6588,\n          \"began_nanos\": 3624985073594,\n          \"ended_nanos\": 3675558740962,\n          \"normal_return\": true,\n          \"mover_type_is_player\": true,\n          \"position_before\": [\n            -1358.9355870343993,\n            141.33898746267838,\n            -81.01249998807907\n          ],\n          \"original_delta\": [\n            -707.2198409680232,\n            238.44475394262153,\n            0.0\n          ],\n          \"last_published_fixture_step\": \"passenger_flight leg 1 native movement checkpoint 512m\",\n          \"step_observed_nanos\": 3611103928210\n        },\n        \"position_call\": {\n          \"original_target\": [\n            -2066.1554280024225,\n            379.7837414052999,\n            -81.01249998807907\n          ],\n          \"original_chunk\": [\n            -130,\n            -6\n          ],\n          \"ordinal\": 3963,\n          \"began_nanos\": 3624985135286,\n          \"ended_nanos\": 3675558739550,\n          \"normal_return\": true\n        },\n        \"chunk\": [\n          -130,\n          -6\n        ],\n        \"position_coordinates_match\": true,\n        \"full_status_reference\": true,\n        \"status_identity_hash_diagnostic\": 1865119917,\n        \"create_argument\": true,\n        \"cache_identity_hash_diagnostic\": 1500031615,\n        \"began_nanos\": 3624985136668,\n        \"ended_nanos\": 3675558728013,\n        \"elapsed_nanos_at_snapshot\": 50573591345,\n        \"state\": \"normal_return\",\n        \"normal_return\": true,\n        \"result_null\": false,\n        \"cache\": {\n          \"ended_nanos\": 3675558727222,\n          \"entered\": true,\n          \"normal_return\": true,\n          \"began_nanos\": 3624985139393,\n          \"result_null\": false\n        },\n        \"future\": {\n          \"factory_entered\": true,\n          \"factory_began_nanos\": 3624985143028,\n          \"factory_ended_nanos\": 3624985892706,\n          \"factory_normal_return\": true,\n          \"factory_result_null\": false,\n          \"factory_identity_hash_diagnostic\": 994626641,\n          \"schedule_calls\": 1,\n          \"additional_schedule_calls_not_retained\": 0,\n          \"first_schedule_return_observed\": true,\n          \"first_schedule_result_null\": false,\n          \"scheduled_holder_reference_token\": 1,\n          \"scheduled_identity_hash_diagnostic\": 994626641,\n          \"schedule_status_same_reference\": true,\n          \"schedule_map_same_reference\": true,\n          \"factory_is_scheduled_future\": true\n        },\n        \"original_holder_returns\": [\n          {\n            \"reference_token\": 0,\n            \"present\": false,\n            \"chunk_key\": \"-21474836610\",\n            \"site\": \"cache_existing_lookup\",\n            \"identity_hash_diagnostic\": 0,\n            \"observed_nanos\": 3624985142437\n          },\n          {\n            \"reference_token\": 0,\n            \"present\": false,\n            \"chunk_key\": \"-21474836610\",\n            \"site\": \"factory_existing_lookup\",\n            \"identity_hash_diagnostic\": 0,\n            \"observed_nanos\": 3624985143479\n          },\n          {\n            \"reference_token\": 1,\n            \"present\": true,\n            \"chunk_key\": \"-21474836610\",\n            \"site\": \"factory_existing_lookup\",\n            \"identity_hash_diagnostic\": 2128183886,\n            \"observed_nanos\": 3624985890613\n          }\n        ],\n        \"holder_return_omissions\": 0,\n        \"holder_reference_token_omissions\": 0,\n        \"original_managed_block\": {\n          \"entered\": true,\n          \"began_nanos\": 3624985894359,\n          \"ended_nanos\": 3624986062469,\n          \"normal_return\": true,\n          \"actual_local_identity_hash_diagnostic\": 994626641,\n          \"actual_local_is_factory_future\": true\n        },\n        \"original_join\": {\n          \"entered\": true,\n          \"began_nanos\": 3675558723246,\n          \"ended_nanos\": 3675558726581,\n          \"normal_return\": true,\n          \"result_null\": false,\n          \"receiver_identity_hash_diagnostic\": 994626641,\n          \"receiver_is_factory_future\": true\n        },\n        \"source_result_is_cache_result\": true\n      },\n      {\n        \"request_id\": 4795,\n        \"movement\": {\n          \"movement_id\": 7420,\n          \"began_nanos\": 4034706715344,\n          \"ended_nanos\": 4063208399757,\n          \"normal_return\": true,\n          \"mover_type_is_player\": true,\n          \"position_before\": [\n            1672.5459890127308,\n            387.0,\n            -407.5979234483536\n          ],\n          \"original_delta\": [\n            37.941502118320386,\n            0.0,\n            -1.8612263440389825\n          ],\n          \"last_published_fixture_step\": \"passenger_flight leg 1 native movement checkpoint 6400m\",\n          \"step_observed_nanos\": 4031854993833\n        },\n        \"position_call\": {\n          \"original_target\": [\n            1710.4874911310512,\n            387.0,\n            -409.45914979239257\n          ],\n          \"original_chunk\": [\n            106,\n            -26\n          ],\n          \"ordinal\": 4795,\n          \"began_nanos\": 4034706750036,\n          \"ended_nanos\": 4063208395541,\n          \"normal_return\": true\n        },\n        \"chunk\": [\n          106,\n          -26\n        ],\n        \"position_coordinates_match\": true,\n        \"full_status_reference\": true,\n        \"status_identity_hash_diagnostic\": 1865119917,\n        \"create_argument\": true,\n        \"cache_identity_hash_diagnostic\": 1500031615,\n        \"began_nanos\": 4034706751548,\n        \"ended_nanos\": 4063208383983,\n        \"elapsed_nanos_at_snapshot\": 28501632435,\n        \"state\": \"normal_return\",\n        \"normal_return\": true,\n        \"result_null\": false,\n        \"cache\": {\n          \"ended_nanos\": 4063208382211,\n          \"entered\": true,\n          \"normal_return\": true,\n          \"began_nanos\": 4034706752629,\n          \"result_null\": false\n        },\n        \"future\": {\n          \"factory_entered\": true,\n          \"factory_began_nanos\": 4034706757006,\n          \"factory_ended_nanos\": 4034706948682,\n          \"factory_normal_return\": true,\n          \"factory_result_null\": false,\n          \"factory_identity_hash_diagnostic\": 493682877,\n          \"schedule_calls\": 1,\n          \"additional_schedule_calls_not_retained\": 0,\n          \"first_schedule_return_observed\": true,\n          \"first_schedule_result_null\": false,\n          \"scheduled_holder_reference_token\": 1,\n          \"scheduled_identity_hash_diagnostic\": 493682877,\n          \"schedule_status_same_reference\": true,\n          \"schedule_map_same_reference\": true,\n          \"factory_is_scheduled_future\": true\n        },\n        \"original_holder_returns\": [\n          {\n            \"reference_token\": 1,\n            \"present\": true,\n            \"chunk_key\": \"-111669149590\",\n            \"site\": \"cache_existing_lookup\",\n            \"identity_hash_diagnostic\": 879327726,\n            \"observed_nanos\": 4034706756575\n          },\n          {\n            \"reference_token\": 1,\n            \"present\": true,\n            \"chunk_key\": \"-111669149590\",\n            \"site\": \"factory_existing_lookup\",\n            \"identity_hash_diagnostic\": 879327726,\n            \"observed_nanos\": 4034706757727\n          },\n          {\n            \"reference_token\": 1,\n            \"present\": true,\n            \"chunk_key\": \"-111669149590\",\n            \"site\": \"factory_existing_lookup\",\n            \"identity_hash_diagnostic\": 879327726,\n            \"observed_nanos\": 4034706946529\n          }\n        ],\n        \"holder_return_omissions\": 0,\n        \"holder_reference_token_omissions\": 0,\n        \"original_managed_block\": {\n          \"entered\": true,\n          \"began_nanos\": 4034706949924,\n          \"ended_nanos\": 4034762495499,\n          \"normal_return\": true,\n          \"actual_local_identity_hash_diagnostic\": 493682877,\n          \"actual_local_is_factory_future\": true\n        },\n        \"original_join\": {\n          \"entered\": true,\n          \"began_nanos\": 4063208375691,\n          \"ended_nanos\": 4063208379036,\n          \"normal_return\": true,\n          \"result_null\": false,\n          \"receiver_identity_hash_diagnostic\": 493682877,\n          \"receiver_is_factory_future\": true\n        },\n        \"source_result_is_cache_result\": true\n      }\n    ],\n    \"completed_requests_not_retained\": 5402,\n    \"vehicle_ticking\": {\n      \"schema\": 1,\n      \"state\": \"current_retained_nonterminal_state\",\n      \"snapshot_nanos\": 4693204893418,\n      \"armed_nanos\": 523358021619,\n      \"closed_nanos\": 0,\n      \"close_reason\": \"\",\n      \"player_uuid\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n      \"player_identity_hash_diagnostic\": 724335043,\n      \"dimension\": \"minecraft:overworld\",\n      \"last_published_fixture_step\": \"wait for a real empty charter aircraft with open doors\",\n      \"step_observed_nanos\": 4693204893398,\n      \"scope\": \"Original verified passenger references and diagnostics UUID lookup; actual owner-scoped native predicates/callbacks. No requery, inferred membership, or future polling.\",\n      \"coverage\": \"Only the current or last road subject is retained. Native sites not invoked, masked, before subject binding, after close, or beyond active scope capacity are not false predicate returns. Initial ticking membership is unavailable.\",\n      \"reference_semantics\": \"At most boarded body, latest verified held body, and original owning manager are retained. A different same-UUID lookup result is compared but never adopted. Identity hashes are not unique IDs.\",\n      \"limits\": {\n        \"native_references\": 3,\n        \"first_completed_calls\": 1,\n        \"payload\": \"inside_unchanged_parent_65536_bytes_2048_lines\",\n        \"retained_subjects\": 1,\n        \"longest_completed_calls\": 2,\n        \"active_calls\": 2,\n        \"latest_completed_calls\": 2\n      },\n      \"subjects_begun\": 2,\n      \"previous_subjects_not_retained\": 1,\n      \"observer_errors\": 0,\n      \"scope_refusals\": 0,\n      \"owner_scope_refusals\": 0,\n      \"original_world_tick\": {\n        \"abrupt_unwinds\": 0,\n        \"entered\": 70955,\n        \"normal_returns\": 70955\n      },\n      \"original_manager_receiver\": {\n        \"observations\": 70955,\n        \"identity_hash_diagnostic\": 1903889737,\n        \"different_receiver_observations\": 0,\n        \"last_observed_nanos\": 4693182606773,\n        \"binding_state\": \"original_receiver_observed\"\n      },\n      \"subject\": {\n        \"ordinal\": 2,\n        \"ticket_uuid\": \"ec646e5f-1b35-44af-ab77-4c05e5af1391\",\n        \"vehicle_uuid\": \"4292a07b-6616-3bb8-a1c2-835f72cfe8f1\",\n        \"entity_uuid\": \"a5268e4d-2a10-313b-a56d-d284cfd85898\",\n        \"bound_nanos\": 664782079887,\n        \"closed_nanos\": 942553065180,\n        \"state\": \"closed\",\n        \"close_reason\": \"original_road_completion_checks_passed\",\n        \"boarded_identity_hash_diagnostic\": 862956193,\n        \"held_observations\": 2542,\n        \"held_reference_changes\": 0,\n        \"last_held_observed_nanos\": 936647840442,\n        \"last_original_world_tick\": 9440,\n        \"last_held_identity_hash_diagnostic\": 862956193,\n        \"last_held_same_boarded_reference\": true,\n        \"last_held_native_ticks\": 4454,\n        \"last_held_position\": [\n          424.2182405533324,\n          72.0,\n          -106.66580179487224\n        ]\n      },\n      \"original_sites\": [\n        {\n          \"site\": \"diagnostics_uuid_lookup\",\n          \"return_type\": \"entity\",\n          \"entered\": 54,\n          \"normal_returns\": 54,\n          \"abrupt_unwinds\": 0,\n          \"true_returns\": 0,\n          \"false_returns\": 0,\n          \"null_entity_returns\": 0,\n          \"nonnull_entity_returns\": 54,\n          \"last_completed_call_id\": 30700,\n          \"last_completed_nanos\": 933347323935,\n          \"last_boolean_return\": null\n        },\n        {\n          \"site\": \"native_ticking_start\",\n          \"return_type\": \"void\",\n          \"entered\": 7,\n          \"normal_returns\": 7,\n          \"abrupt_unwinds\": 0,\n          \"true_returns\": 0,\n          \"false_returns\": 0,\n          \"null_entity_returns\": 0,\n          \"nonnull_entity_returns\": 0,\n          \"last_completed_call_id\": 12151,\n          \"last_completed_nanos\": 801091645595,\n          \"last_boolean_return\": null\n        },\n        {\n          \"site\": \"native_ticking_end\",\n          \"return_type\": \"void\",\n          \"entered\": 8,\n          \"normal_returns\": 1,\n          \"abrupt_unwinds\": 0,\n          \"true_returns\": 0,\n          \"false_returns\": 0,\n          \"null_entity_returns\": 0,\n          \"nonnull_entity_returns\": 0,\n          \"last_completed_call_id\": 31170,\n          \"last_completed_nanos\": 936683590748,\n          \"last_boolean_return\": null\n        },\n        {\n          \"site\": \"subject_is_removed\",\n          \"return_type\": \"boolean\",\n          \"entered\": 8888,\n          \"normal_returns\": 8888,\n          \"abrupt_unwinds\": 0,\n          \"true_returns\": 0,\n          \"false_returns\": 8888,\n          \"null_entity_returns\": 0,\n          \"nonnull_entity_returns\": 0,\n          \"last_completed_call_id\": 31167,\n          \"last_completed_nanos\": 936681861029,\n          \"last_boolean_return\": false\n        },\n        {\n          \"site\": \"discard_policy\",\n          \"return_type\": \"boolean\",\n          \"entered\": 4444,\n          \"normal_returns\": 4444,\n          \"abrupt_unwinds\": 0,\n          \"true_returns\": 0,\n          \"false_returns\": 4444,\n          \"null_entity_returns\": 0,\n          \"nonnull_entity_returns\": 0,\n          \"last_completed_call_id\": 31164,\n          \"last_completed_nanos\": 936681860298,\n          \"last_boolean_return\": false\n        },\n        {\n          \"site\": \"entity_frozen\",\n          \"return_type\": \"boolean\",\n          \"entered\": 4444,\n          \"normal_returns\": 4444,\n          \"abrupt_unwinds\": 0,\n          \"true_returns\": 0,\n          \"false_returns\": 4444,\n          \"null_entity_returns\": 0,\n          \"nonnull_entity_returns\": 0,\n          \"last_completed_call_id\": 31165,\n          \"last_completed_nanos\": 936681860498,\n          \"last_boolean_return\": false\n        },\n        {\n          \"site\": \"entity_ticking_range\",\n          \"return_type\": \"boolean\",\n          \"entered\": 4444,\n          \"normal_returns\": 4444,\n          \"abrupt_unwinds\": 0,\n          \"true_returns\": 4444,\n          \"false_returns\": 0,\n          \"null_entity_returns\": 0,\n          \"nonnull_entity_returns\": 0,\n          \"last_completed_call_id\": 31166,\n          \"last_completed_nanos\": 936681860818,\n          \"last_boolean_return\": true\n        },\n        {\n          \"site\": \"tick_nonpassenger\",\n          \"return_type\": \"void\",\n          \"entered\": 4444,\n          \"normal_returns\": 4444,\n          \"abrupt_unwinds\": 0,\n          \"true_returns\": 0,\n          \"false_returns\": 0,\n          \"null_entity_returns\": 0,\n          \"nonnull_entity_returns\": 0,\n          \"last_completed_call_id\": 31168,\n          \"last_completed_nanos\": 936682092704,\n          \"last_boolean_return\": null\n        },\n        {\n          \"site\": \"original_entity_tick\",\n          \"return_type\": \"void\",\n          \"entered\": 4444,\n          \"normal_returns\": 4444,\n          \"abrupt_unwinds\": 0,\n          \"true_returns\": 0,\n          \"false_returns\": 0,\n          \"null_entity_returns\": 0,\n          \"nonnull_entity_returns\": 0,\n          \"last_completed_call_id\": 31169,\n          \"last_completed_nanos\": 936682034798,\n          \"last_boolean_return\": null\n        }\n      ],\n      \"active_scope_refusals\": 7,\n      \"active_calls\": [],\n      \"retained_completed_calls\": [\n        {\n          \"call_id\": 1,\n          \"site\": \"subject_is_removed\",\n          \"return_type\": \"boolean\",\n          \"began_nanos\": 664830891463,\n          \"ended_nanos\": 664830892074,\n          \"state\": \"completed\",\n          \"normal_return\": true,\n          \"boolean_return\": false,\n          \"same_boarded_reference\": true,\n          \"same_latest_held_reference\": true,\n          \"entity_identity_hash_diagnostic\": 862956193,\n          \"native_ticks_before\": 11,\n          \"native_ticks_after\": 11,\n          \"original_chunk_key\": null\n        },\n        {\n          \"call_id\": 31168,\n          \"site\": \"tick_nonpassenger\",\n          \"return_type\": \"void\",\n          \"began_nanos\": 936681861089,\n          \"ended_nanos\": 936682092704,\n          \"state\": \"completed\",\n          \"normal_return\": true,\n          \"boolean_return\": null,\n          \"same_boarded_reference\": true,\n          \"same_latest_held_reference\": true,\n          \"entity_identity_hash_diagnostic\": 862956193,\n          \"native_ticks_before\": 4454,\n          \"native_ticks_after\": 4455,\n          \"original_chunk_key\": null\n        },\n        {\n          \"call_id\": 31170,\n          \"site\": \"native_ticking_end\",\n          \"return_type\": \"void\",\n          \"began_nanos\": 936683590518,\n          \"ended_nanos\": 936683590748,\n          \"state\": \"completed\",\n          \"normal_return\": true,\n          \"boolean_return\": null,\n          \"same_boarded_reference\": true,\n          \"same_latest_held_reference\": true,\n          \"entity_identity_hash_diagnostic\": 862956193,\n          \"native_ticks_before\": 4455,\n          \"native_ticks_after\": 4455,\n          \"original_chunk_key\": null\n        },\n        {\n          \"call_id\": 3411,\n          \"site\": \"tick_nonpassenger\",\n          \"return_type\": \"void\",\n          \"began_nanos\": 699780909132,\n          \"ended_nanos\": 699816724182,\n          \"state\": \"completed\",\n          \"normal_return\": true,\n          \"boolean_return\": null,\n          \"same_boarded_reference\": true,\n          \"same_latest_held_reference\": true,\n          \"entity_identity_hash_diagnostic\": 862956193,\n          \"native_ticks_before\": 496,\n          \"native_ticks_after\": 497,\n          \"original_chunk_key\": null\n        },\n        {\n          \"call_id\": 3412,\n          \"site\": \"original_entity_tick\",\n          \"return_type\": \"void\",\n          \"began_nanos\": 699780909833,\n          \"ended_nanos\": 699816570373,\n          \"state\": \"completed\",\n          \"normal_return\": true,\n          \"boolean_return\": null,\n          \"same_boarded_reference\": true,\n          \"same_latest_held_reference\": true,\n          \"entity_identity_hash_diagnostic\": 862956193,\n          \"native_ticks_before\": 497,\n          \"native_ticks_after\": 497,\n          \"original_chunk_key\": null\n        }\n      ],\n      \"completed_calls\": 31170,\n      \"completed_calls_not_retained\": 31165\n    }\n  }",
+      "identity": {
+        "size_bytes": 29695,
+        "sha256": "f5a07c7cc06c9892c03f62447327b7da019c277bfffcc1fddaab7ab4ed79530e",
+        "git_blob": "cc9d8c153a8fba1c5059c9ffa084d6eed23603bd"
+      }
+    },
+    {
+      "path": [
+        "native_waits",
+        "private_charter",
+        "entry_native_millis"
+      ],
+      "start_utf16": 101358,
+      "end_utf16": 101371,
+      "start_utf8": 101359,
+      "size_bytes": 13,
+      "literal": "1796456559621",
+      "identity": {
+        "size_bytes": 13,
+        "sha256": "f1456ee4d1290be40d057db504d1499dbd803cc63d076b442a5fdf3a455fcfff",
+        "git_blob": "1cc2b05c70d23e307ae9636407601fd31e13bbc0"
+      }
+    },
+    {
+      "path": [
+        "native_waits",
+        "private_charter",
+        "deadline_native_millis"
+      ],
+      "start_utf16": 102379,
+      "end_utf16": 102392,
+      "start_utf8": 102380,
+      "size_bytes": 13,
+      "literal": "1796458609871",
+      "identity": {
+        "size_bytes": 13,
+        "sha256": "93f4d5835b09a9e1eaf01b8bdf99d7994a5e2ef0d2f2ed873bcaad7d63967dbd",
+        "git_blob": "0ed30a736aa4b75c9413a064598855c874e1c972"
+      }
+    },
+    {
+      "path": [
+        "native_waits",
+        "private_charter",
+        "budget_millis"
+      ],
+      "start_utf16": 101320,
+      "end_utf16": 101327,
+      "start_utf8": 101321,
+      "size_bytes": 7,
+      "literal": "2050250",
+      "identity": {
+        "size_bytes": 7,
+        "sha256": "034cdf77f65c3e0c7d7b7d117b281b9e2d1bcbc3e0c3cf210c8fda737558d0e5",
+        "git_blob": "63d2740b0dda6c6d140ff4591c7e1071cefeca24"
+      }
+    },
+    {
+      "path": [
+        "native_waits",
+        "private_charter",
+        "residual_millis"
+      ],
+      "start_utf16": 173522,
+      "end_utf16": 173528,
+      "start_utf8": 173523,
+      "size_bytes": 6,
+      "literal": "307712",
+      "identity": {
+        "size_bytes": 6,
+        "sha256": "639e88ceabae2a5052c255ed2db65597194fdaaf1e0a11f783138d8c7056a4d2",
+        "git_blob": "e02a8390f59532f999575342f8a35ae031771d1c"
+      }
+    },
+    {
+      "path": [
+        "native_waits",
+        "private_charter",
+        "quantum_millis"
+      ],
+      "start_utf16": 102418,
+      "end_utf16": 102420,
+      "start_utf8": 102419,
+      "size_bytes": 2,
+      "literal": "50",
+      "identity": {
+        "size_bytes": 2,
+        "sha256": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb",
+        "git_blob": "c5b431b6cba29540b4b284840ff229bce0460886"
+      }
+    },
+    {
+      "path": [
+        "native_waits",
+        "private_charter",
+        "boarding_wall_limit_millis"
+      ],
+      "start_utf16": 169398,
+      "end_utf16": 169405,
+      "start_utf8": 169399,
+      "size_bytes": 7,
+      "literal": "2700000",
+      "identity": {
+        "size_bytes": 7,
+        "sha256": "cfbaf9755c48a0f4bf5a1d5f03ab00d7495d38cd8a4cdafad280e8349050fde5",
+        "git_blob": "af407978cdf108042a08e57411aec1083a23deb9"
+      }
+    },
+    {
+      "path": [
+        "native_waits",
+        "private_charter",
+        "fixture_total_limit_millis"
+      ],
+      "start_utf16": 173566,
+      "end_utf16": 173573,
+      "start_utf8": 173567,
+      "size_bytes": 7,
+      "literal": "2700000",
+      "identity": {
+        "size_bytes": 7,
+        "sha256": "cfbaf9755c48a0f4bf5a1d5f03ab00d7495d38cd8a4cdafad280e8349050fde5",
+        "git_blob": "af407978cdf108042a08e57411aec1083a23deb9"
+      }
+    },
+    {
+      "path": [
+        "native_waits",
+        "private_charter",
+        "boarding_wall_elapsed_millis"
+      ],
+      "start_utf16": 166676,
+      "end_utf16": 166682,
+      "start_utf8": 166677,
+      "size_bytes": 6,
+      "literal": "388280",
+      "identity": {
+        "size_bytes": 6,
+        "sha256": "848993aa7759ae9b7fb2f16bd2b89270349d3e4e1c3c8754d3c4cd14c7bd655e",
+        "git_blob": "0470ad2c651e9a01aee8b077ae87d4b3b3e23e45"
+      }
+    },
+    {
+      "path": [
+        "native_waits",
+        "private_charter",
+        "schedule_revalidations"
+      ],
+      "start_utf16": 166716,
+      "end_utf16": 166718,
+      "start_utf8": 166717,
+      "size_bytes": 2,
+      "literal": "78",
+      "identity": {
+        "size_bytes": 2,
+        "sha256": "349c41201b62db851192665c504b350ff98c6b45fb62a8a2161f78b6534d8de9",
+        "git_blob": "efee1f88bb8fecf9af959805925bca35285f1712"
+      }
+    },
+    {
+      "path": [
+        "native_waits",
+        "private_charter",
+        "stall_wall_limit_millis"
+      ],
+      "start_utf16": 166594,
+      "end_utf16": 166600,
+      "start_utf8": 166595,
+      "size_bytes": 6,
+      "literal": "240000",
+      "identity": {
+        "size_bytes": 6,
+        "sha256": "cf636823e14b5d2d47239eb0002d97fb78283d0b35a35bf81e8fa9db2f73b9a1",
+        "git_blob": "e6b75ae446f8a85de09ab31ea880007328c97550"
+      }
+    },
+    {
+      "path": [
+        "native_waits",
+        "private_charter",
+        "progress",
+        0
+      ],
+      "start_utf16": 102450,
+      "end_utf16": 103422,
+      "start_utf8": 102451,
+      "size_bytes": 972,
+      "literal": "{\n          \"native_millis\": 1796456559621,\n          \"riding_native_vehicle\": \"\",\n          \"native_fleet\": [\n            {\n              \"vehicle\": \"-2479461735817620047\",\n              \"models\": [\n                \"a320\"\n              ],\n              \"on_route\": false,\n              \"siding\": \"-7306206902515584093\",\n              \"path_sections\": 50\n            },\n            {\n              \"vehicle\": \"1843768212570896771\",\n              \"models\": [\n                \"a320\"\n              ],\n              \"on_route\": true,\n              \"siding\": \"-7306206902515584093\",\n              \"path_sections\": 50\n            },\n            {\n              \"vehicle\": \"4516317081074735297\",\n              \"models\": [\n                \"a320\"\n              ],\n              \"on_route\": false,\n              \"siding\": \"6393544837639928368\",\n              \"path_sections\": 96\n            }\n          ],\n          \"server_tick\": 65143,\n          \"wall_elapsed_millis\": 0\n        }",
+      "identity": {
+        "size_bytes": 972,
+        "sha256": "839b386d4a3ba69fb95f356f9df6d0ae5428c11c58c4ace46e6ab9ca75f22b60",
+        "git_blob": "47658669aefdd47bc1f2fba9e2980823126d614c"
+      }
+    },
+    {
+      "path": [
+        "native_waits",
+        "private_charter",
+        "progress",
+        77
+      ],
+      "start_utf16": 165831,
+      "end_utf16": 166551,
+      "start_utf8": 165832,
+      "size_bytes": 720,
+      "literal": "{\n          \"native_millis\": 1796456947871,\n          \"riding_native_vehicle\": \"\",\n          \"native_fleet\": [\n            {\n              \"vehicle\": \"-2479461735817620047\",\n              \"models\": [\n                \"a320\"\n              ],\n              \"on_route\": false,\n              \"siding\": \"-7306206902515584093\",\n              \"path_sections\": 50\n            },\n            {\n              \"vehicle\": \"4516317081074735297\",\n              \"models\": [\n                \"a320\"\n              ],\n              \"on_route\": false,\n              \"siding\": \"6393544837639928368\",\n              \"path_sections\": 96\n            }\n          ],\n          \"server_tick\": 72908,\n          \"wall_elapsed_millis\": 388279\n        }",
+      "identity": {
+        "size_bytes": 720,
+        "sha256": "57f366e8e9af3daec7c83416edba05bc164537c9610cd3fda0004d39b343e2ad",
+        "git_blob": "2e3bf8f3de9d82c5cd0f4e48e584f5ec6aa10335"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "active_ticks"
+      ],
+      "start_utf16": 59746,
+      "end_utf16": 59747,
+      "start_utf8": 59747,
+      "size_bytes": 1,
+      "literal": "0",
+      "identity": {
+        "size_bytes": 1,
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "git_blob": "c227083464fb9af8955c90d2924774ee50abb547"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "active_transport_passes"
+      ],
+      "start_utf16": 69708,
+      "end_utf16": 69709,
+      "start_utf8": 69709,
+      "size_bytes": 1,
+      "literal": "0",
+      "identity": {
+        "size_bytes": 1,
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "git_blob": "c227083464fb9af8955c90d2924774ee50abb547"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "observer_errors"
+      ],
+      "start_utf16": 71202,
+      "end_utf16": 71203,
+      "start_utf8": 71203,
+      "size_bytes": 1,
+      "literal": "0",
+      "identity": {
+        "size_bytes": 1,
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "git_blob": "c227083464fb9af8955c90d2924774ee50abb547"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "unbalanced_contexts"
+      ],
+      "start_utf16": 59723,
+      "end_utf16": 59724,
+      "start_utf8": 59724,
+      "size_bytes": 1,
+      "literal": "0",
+      "identity": {
+        "size_bytes": 1,
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "git_blob": "c227083464fb9af8955c90d2924774ee50abb547"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "scope"
+      ],
+      "start_utf16": 69751,
+      "end_utf16": 70093,
+      "start_utf8": 69752,
+      "size_bytes": 342,
+      "literal": "\"Active MinecraftServer.tickServer calls, including native mods/save/network work; scheduler sleep and paused integrated-server loops are outside. Includes setup, actual journeys and reopen. Transport counts are returned work-list IDs, not asserted completed trips. Diagnostic timing on the recorded JVM, not a machine-independent FPS claim.\"",
+      "identity": {
+        "size_bytes": 342,
+        "sha256": "ed317fc0706b1fb845eea00960eb3d3159074314a3f259b6ab5d5e3c3cd895f7",
+        "git_blob": "8446b49c3af2abdbcccfe0bc30555ce6e30ada86"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "resource_scope"
+      ],
+      "start_utf16": 70117,
+      "end_utf16": 70634,
+      "start_utf8": 70118,
+      "size_bytes": 517,
+      "literal": "\"Once per 20 active ticks (plus the first tick of each window), sum ServerChunkCache visible chunk-holder map sizes and PersistentEntitySectionManager visible entity-store counts across loaded levels, and sample MemoryMXBean heap use/commitment. These are not all FULL/ticking chunks, saved civilians, or offscreen native fleet records. Heap samples cover this complete client/server JVM, not the addon alone, and can miss between-sample peaks; they exclude nonheap/native memory and do not force garbage collection.\"",
+      "identity": {
+        "size_bytes": 517,
+        "sha256": "72a5d3c7665400ad9e8330efb98418e28f9abc787da4525f99269a1a7ff0a8a5",
+        "git_blob": "39b92ed61d7f3be7875b1a514e4b4301e24969aa"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "sessions"
+      ],
+      "start_utf16": 71238,
+      "end_utf16": 71374,
+      "start_utf8": 71239,
+      "size_bytes": 136,
+      "literal": "[\n      {\n        \"tick_samples\": 72948,\n        \"last_game_tick\": 72947,\n        \"index\": 1,\n        \"first_game_tick\": 0\n      }\n    ]",
+      "identity": {
+        "size_bytes": 136,
+        "sha256": "f385b4ba817716ed84ebf3c458f72b759ee37f887690478406eab3afec82cfad",
+        "git_blob": "23dd20ed2c244e21de9d1dc18f9386d190976af4"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "totals",
+        "server_ticks",
+        "count"
+      ],
+      "start_utf16": 57198,
+      "end_utf16": 57203,
+      "start_utf8": 57199,
+      "size_bytes": 5,
+      "literal": "72948",
+      "identity": {
+        "size_bytes": 5,
+        "sha256": "5bd512ca25efda9b7d57a41295c474ad83813370bf856df8c7c4408928233439",
+        "git_blob": "e4b2a43b6de960464a9bed104b62ad038f2b79b3"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "totals",
+        "server_ticks",
+        "sum_nanos"
+      ],
+      "start_utf16": 57130,
+      "end_utf16": 57142,
+      "start_utf8": 57131,
+      "size_bytes": 12,
+      "literal": "585765230367",
+      "identity": {
+        "size_bytes": 12,
+        "sha256": "297c02ec630dd6e1b45f706ce460f0154b47a899dd0e773ccbeb30e41a730e96",
+        "git_blob": "a1a27503944dbe1cd42de49bd8571951c62d32f6"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "totals",
+        "server_ticks",
+        "max_nanos"
+      ],
+      "start_utf16": 57027,
+      "end_utf16": 57037,
+      "start_utf8": 57028,
+      "size_bytes": 10,
+      "literal": "5508843045",
+      "identity": {
+        "size_bytes": 10,
+        "sha256": "c54e76bf174b940a701db1bb63437f6a58b38a752d6ad0d49ad55c516744d12d",
+        "git_blob": "4406884efcd65cdfddea85d9777687cc505115ad"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "totals",
+        "first_game_tick"
+      ],
+      "start_utf16": 56703,
+      "end_utf16": 56704,
+      "start_utf8": 56704,
+      "size_bytes": 1,
+      "literal": "0",
+      "identity": {
+        "size_bytes": 1,
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "git_blob": "c227083464fb9af8955c90d2924774ee50abb547"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "totals",
+        "last_game_tick"
+      ],
+      "start_utf16": 56730,
+      "end_utf16": 56735,
+      "start_utf8": 56731,
+      "size_bytes": 5,
+      "literal": "72947",
+      "identity": {
+        "size_bytes": 5,
+        "sha256": "8424a54ea6abfe253086707a45da29fd05757b5768dcec0632aaa545cdc2782d",
+        "git_blob": "3662c6bf7c5374b34833f600246a193c05c2957b"
+      }
+    },
+    {
+      "path": [
+        "runtime_cost",
+        "windows",
+        "reopen",
+        "server_ticks",
+        "count"
+      ],
+      "start_utf16": 67012,
+      "end_utf16": 67013,
+      "start_utf8": 67013,
+      "size_bytes": 1,
+      "literal": "0",
+      "identity": {
+        "size_bytes": 1,
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "git_blob": "c227083464fb9af8955c90d2924774ee50abb547"
+      }
+    },
+    {
+      "path": [
+        "memory",
+        179
+      ],
+      "start_utf16": 56324,
+      "end_utf16": 56604,
+      "start_utf8": 56325,
+      "size_bytes": 280,
+      "literal": "{\n      \"heap_used_bytes\": 5968494592,\n      \"heap_max_bytes\": 8589934592,\n      \"heap_committed_bytes\": 8589934592,\n      \"gc_collections\": 1108,\n      \"elapsed_seconds\": 4486,\n      \"step\": \"wait for a real empty charter aircraft with open doors\",\n      \"gc_millis\": 37085\n    }",
+      "identity": {
+        "size_bytes": 280,
+        "sha256": "30313efc9cb4d9a02516a71d2064a798724e01e09f4611e0fe185ba32c00bddd",
+        "git_blob": "e573bfdc9590665a479ece03dee4e4b9ed6891f6"
+      }
+    },
+    {
+      "path": [
+        "native_journey_observations",
+        "border_taxi_road",
+        "ticket"
+      ],
+      "start_utf16": 353989,
+      "end_utf16": 354027,
+      "start_utf8": 353990,
+      "size_bytes": 38,
+      "literal": "\"ec646e5f-1b35-44af-ab77-4c05e5af1391\"",
+      "identity": {
+        "size_bytes": 38,
+        "sha256": "9da727b2e3e2330b405577cc4a0f66ac4da3ed6c038277b8887eb4e7e1a9d79b",
+        "git_blob": "dd8631c2322440f4e86e4a73e25dc94c2a83aa7c"
+      }
+    },
+    {
+      "path": [
+        "native_journey_observations",
+        "border_taxi_road",
+        "mode"
+      ],
+      "start_utf16": 354043,
+      "end_utf16": 354049,
+      "start_utf8": 354044,
+      "size_bytes": 6,
+      "literal": "\"TAXI\"",
+      "identity": {
+        "size_bytes": 6,
+        "sha256": "56ce4a43408eca8c31043e9a9d57b8058b6142138472c4be711c4775017cd7e0",
+        "git_blob": "f73c2614fb4435432629122adf2dcdb88e27fa86"
+      }
+    },
+    {
+      "path": [
+        "native_journey_observations",
+        "border_taxi_road",
+        "native_vehicle"
+      ],
+      "start_utf16": 356420,
+      "end_utf16": 356458,
+      "start_utf8": 356421,
+      "size_bytes": 38,
+      "literal": "\"4292a07b-6616-3bb8-a1c2-835f72cfe8f1\"",
+      "identity": {
+        "size_bytes": 38,
+        "sha256": "fd8c917c735431f782432a34dc46413c490210b19d273970830c7ca1c7bbab3b",
+        "git_blob": "588a556af8a39ca2546bfbf1a7869359704bd9ae"
+      }
+    },
+    {
+      "path": [
+        "native_journey_observations",
+        "border_taxi_road",
+        "native_entity"
+      ],
+      "start_utf16": 356081,
+      "end_utf16": 356119,
+      "start_utf8": 356082,
+      "size_bytes": 38,
+      "literal": "\"a5268e4d-2a10-313b-a56d-d284cfd85898\"",
+      "identity": {
+        "size_bytes": 38,
+        "sha256": "5f6e4cb75be48e78feeeaa570ea59f83e82a81639faab9ce38e766745f459f8f",
+        "git_blob": "e833ed395b29157be4029546e99ea053bb55822d"
+      }
+    },
+    {
+      "path": [
+        "native_journey_observations",
+        "border_taxi_road",
+        "observed_tick"
+      ],
+      "start_utf16": 355912,
+      "end_utf16": 355916,
+      "start_utf8": 355913,
+      "size_bytes": 4,
+      "literal": "9374",
+      "identity": {
+        "size_bytes": 4,
+        "sha256": "6d829fc6d4fde738604d0f92d988f80fda7712ce960ced10ca824fcd1d23386c",
+        "git_blob": "ee9b1b7d718e0cfa3b8ad2d63f27e2e3ebaa8b93"
+      }
+    }
+  ],
+  "watchdog_selections": [
+    {
+      "start_utf16": 0,
+      "end_utf16": 543,
+      "start_utf8": 0,
+      "literal": "Disposable city fixture watchdog\nfixture=modern-smoke\nrecorded_at=2026-12-05T08:01:29.609715063Z\nreason=total\nstep=wait for a real empty charter aircraft with open doors\nstep_sequence=993\nstep_elapsed_ms=5049\ntotal_elapsed_ms=4500017\nstep_limit_ms=240000\ntotal_limit_ms=4500000\nscope=platform thread states, lock identities and Java symbols only; unknown thread names redacted; no locals, objects, paths, arguments or environment\nlimits=candidates 512, threads 64, frames 48, characters 131072\nobserved_thread_count=26\nselected_thread_count=26",
+      "identity": {
+        "size_bytes": 543,
+        "sha256": "3de47731cea4c4388d8cf5caca2d5bfc3202bb209296661d369d407f041d5056",
+        "git_blob": "d0329c99935997895c6516762621286c0c511e8d"
+      }
+    },
+    {
+      "start_utf16": 3132,
+      "end_utf16": 3903,
+      "start_utf8": 3132,
+      "literal": "thread_id=2701 name=Server thread state=RUNNABLE native=false suspended=false lock_owner_id=-1 blocked_count=19 waited_count=10745205\n  at java.lang.Thread.yield0:-2\n  at java.lang.Thread.yield:445\n  at net.minecraft.util.thread.BlockableEventLoop.waitForTasks:142\n  at net.minecraft.server.MinecraftServer.waitForTasks:833\n  at net.minecraft.util.thread.BlockableEventLoop.managedBlock:133\n  at net.minecraft.server.MinecraftServer.managedBlock:821\n  at net.minecraft.server.MinecraftServer.waitUntilNextTick:826\n  at net.minecraft.server.MinecraftServer.runServer:712\n  at net.minecraft.server.MinecraftServer.lambda$spin$2:267\n  at net.minecraft.server.MinecraftServer$$Lambda/0x00007e53161b77e8.run:-1\n  at java.lang.Thread.runWith:1596\n  at java.lang.Thread.run:1583",
+      "identity": {
+        "size_bytes": 771,
+        "sha256": "949cc7de34e255eef7b0933b9e9fc3f60f09dd74666f4eeda97f31a33648e5f7",
+        "git_blob": "cf73b8e7009ab97508f6baa4363d1359254f2395"
+      }
+    }
+  ],
+  "source_selections": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "source": {
+        "size_bytes": 24402,
+        "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+        "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+      },
+      "start_line": 18,
+      "end_line": 27,
+      "start_utf16": 634,
+      "end_utf16": 1303,
+      "start_utf8": 634,
+      "literal": "    private static final boolean ENABLED = Boolean.getBoolean(\"huntersgates.modernSmoke\")\n            && Boolean.getBoolean(\"huntersgates.journeyMovementChunkObservation\");\n    private static final int ACTIVE_LIMIT = 2, REFERENCE_LIMIT = 3;\n    private static final String[] SITES = {\n            \"diagnostics_uuid_lookup\", \"native_ticking_start\", \"native_ticking_end\",\n            \"subject_is_removed\", \"discard_policy\", \"entity_frozen\", \"entity_ticking_range\",\n            \"tick_nonpassenger\", \"original_entity_tick\"\n    };\n    private static final String[] RETURNS = {\"entity\", \"void\", \"void\", \"boolean\", \"boolean\",\n            \"boolean\", \"boolean\", \"void\", \"void\"};",
+      "identity": {
+        "size_bytes": 669,
+        "sha256": "11c3b0867588e1282d1c624b7dc48e5d338e0634d000b763ca8f7619bb544897",
+        "git_blob": "cad49619922eee2bb1e4e8b1f6cbbe7d67c1439a"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "source": {
+        "size_bytes": 24402,
+        "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+        "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+      },
+      "start_line": 118,
+      "end_line": 170,
+      "start_utf16": 5630,
+      "end_utf16": 8482,
+      "start_utf8": 5630,
+      "literal": "    private static boolean live(Watch w) {\n        return w != null && w == watched && !w.closed && Thread.currentThread() == w.thread;\n    }\n    private static boolean owner(Watch w) {\n        WorldScope scope = OWNER.get();\n        return scope != null && scope.watch == w && scope.matched && live(w);\n    }\n    private static boolean subject(Watch w, Subject s, Entity body) {\n        return live(w) && s != null && s == w.subject && !s.closed && body != null\n                && (body == s.boarded || body == s.held) && body.level() == w.world;\n    }\n\n    public static void arm(ServerPlayer player) {\n        if (!ENABLED) return;\n        try { if (watched == null && player != null) watched = new Watch(player); }\n        catch (Throwable ignored) { error(); }\n    }\n    /** Called after the original boarding assertions, or with the original observe() local and clock value. */\n    public static void held(ServerPlayer player, Entity body, UUID ticket, UUID vehicleId, UUID entityId,\n            long originalWorldTick, boolean boarding) {\n        if (!ENABLED) return;\n        try {\n            Watch w = watched;\n            if (!live(w) || player != w.player || body == null || body.level() != w.world\n                    || ticket == null || vehicleId == null || entityId == null || !entityId.equals(body.getUUID())) return;\n            synchronized (w) {\n                if (!live(w)) return;\n                Subject s = w.subject;\n                if (boarding) {\n                    if (s != null) closeSubject(s, \"next_original_verified_road_boarding\");\n                    s = new Subject(w, body, ticket, vehicleId, entityId); w.subject = s;\n                } else if (s == null || s.closed || !s.ticket.equals(ticket) || !s.vehicleId.equals(vehicleId)\n                        || !s.entityId.equals(entityId)) {\n                    w.scopeRefusals++; return;\n                }\n                if (s.held != body) s.heldReferenceChanges++;\n                s.held = body; s.heldSamples++; s.heldObservedNanos = System.nanoTime();\n                s.heldWorldTick = originalWorldTick; s.heldIdentity = System.identityHashCode(body);\n                s.heldSameBoarded = body == s.boarded; s.heldNativeTicks = body.tickCount;\n                s.heldX = body.getX(); s.heldY = body.getY(); s.heldZ = body.getZ();\n            }\n        } catch (Throwable ignored) { error(); }\n    }\n    public static void release(ServerPlayer player, UUID ticket) {\n        if (!ENABLED) return;\n        try {\n            Watch w = watched;\n            if (!live(w) || player != w.player) return;\n            synchronized (w) {\n                if (live(w) && w.subject != null && w.subject.ticket.equals(ticket))\n                    closeSubject(w.subject, \"original_road_completion_checks_passed\");\n            }\n        } catch (Throwable ignored) { error(); }",
+      "identity": {
+        "size_bytes": 2852,
+        "sha256": "d54aa843ad5d9b379e12205e586f4eb5c400d051c26d5dbdec421c7980315d89",
+        "git_blob": "520110af4efef5cfb1efd6f4791b568fa6dcc4c8"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "source": {
+        "size_bytes": 24402,
+        "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+        "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+      },
+      "start_line": 173,
+      "end_line": 260,
+      "start_utf16": 8490,
+      "end_utf16": 12773,
+      "start_utf8": 8490,
+      "literal": "    public static WorldScope beginWorld(ServerLevel level) {\n        if (!ENABLED) return null;\n        WorldScope scope = null;\n        try {\n            Watch w = watched; WorldScope previous = OWNER.get();\n            if ((!live(w) || level != w.world) && previous == null) return null;\n            int depth = previous == null ? 1 : previous.depth + 1;\n            boolean matched = live(w) && level == w.world && depth <= ACTIVE_LIMIT;\n            scope = new WorldScope(previous, w, depth, matched);\n            if (w != null) synchronized (w) {\n                if (matched) w.worldEntries++;\n                else if (live(w) && level == w.world) w.ownerScopeRefusals++;\n            }\n            OWNER.set(scope); return scope;\n        } catch (Throwable ignored) {\n            if (scope != null) restore(scope);\n            error(); return null;\n        }\n    }\n    private static void restore(WorldScope scope) {\n        try { if (scope.previous == null) OWNER.remove(); else OWNER.set(scope.previous); }\n        catch (Throwable ignored) { error(); }\n    }\n    public static void endWorld(WorldScope scope, boolean returned) {\n        if (scope == null) return;\n        try {\n            Watch w = scope.watch;\n            if (w != null && scope.matched) synchronized (w) {\n                if (!w.closed) { if (returned) w.worldReturns++; else w.worldAbrupt++; }\n            }\n        } catch (Throwable ignored) { error(); }\n        finally { restore(scope); }\n    }\n    /** Actual receiver of the original entityManager.tick invocation in the same original ServerLevel.tick. */\n    public static void managerReceiver(ServerLevel level, Object manager) {\n        if (!ENABLED) return;\n        try {\n            Watch w = watched;\n            if (!owner(w) || level != w.world || manager == null) return;\n            synchronized (w) {\n                if (!owner(w)) return;\n                w.ownerCalls++; w.ownerObservedNanos = System.nanoTime();\n                if (w.manager == null) { w.manager = manager; w.managerIdentity = System.identityHashCode(manager); }\n                else if (w.manager != manager) w.ownerMismatches++;\n            }\n        } catch (Throwable ignored) { error(); }\n    }\n\n    private static Call enter(Watch w, Subject s, int site, Entity body, boolean keyPresent, long key) {\n        Site count = s.sites[site]; count.entered++;\n        if (s.active.size() >= ACTIVE_LIMIT) { s.refusals++; return null; }\n        Call call = new Call(w, s, site, body, keyPresent, key); s.active.add(call); return call;\n    }\n    public static Call lookup(ServerLevel level, UUID vehicleId, UUID entityId) {\n        if (!ENABLED) return null;\n        try {\n            Watch w = watched;\n            if (!live(w) || level != w.world) return null;\n            synchronized (w) {\n                Subject s = w.subject;\n                if (!live(w) || s == null || s.closed || !s.vehicleId.equals(vehicleId) || !s.entityId.equals(entityId)) return null;\n                return enter(w, s, 0, null, false, 0);\n            }\n        } catch (Throwable ignored) { error(); return null; }\n    }\n    public static Call lifecycle(Object manager, Object entity, boolean starting) {\n        if (!ENABLED) return null;\n        try {\n            Watch w = watched;\n            if (!live(w) || !(entity instanceof Entity body)) return null;\n            synchronized (w) {\n                Subject s = w.subject;\n                if (!subject(w, s, body)) return null;\n                if (manager != w.manager || manager == null) { w.scopeRefusals++; return null; }\n                return enter(w, s, starting ? 1 : 2, body, false, 0);\n            }\n        } catch (Throwable ignored) { error(); return null; }\n    }\n    /** Existing per-entity predicate or tick call; site indices are fixed by the source-bound wrappers. */\n    public static Call nativeCall(Entity body, int site, boolean keyPresent, long key) {\n        if (!ENABLED) return null;\n        try {\n            Watch w = watched;\n            if (!owner(w)) return null;\n            synchronized (w) {\n                Subject s = w.subject;\n                if (!owner(w) || !subject(w, s, body) || site < 3 || site >= SITES.length) return null;\n                return enter(w, s, site, body, keyPresent, key);",
+      "identity": {
+        "size_bytes": 4283,
+        "sha256": "8d077a52b85b966b13d4f29755cb79692c615396fa86327681a9db3c1c1b9782",
+        "git_blob": "0ad920eeb6c8cbd5670152ab8206bee78fefdbc2"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "source": {
+        "size_bytes": 24402,
+        "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+        "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+      },
+      "start_line": 279,
+      "end_line": 329,
+      "start_utf16": 13660,
+      "end_utf16": 16718,
+      "start_utf8": 13660,
+      "literal": "    private static long duration(Call call) { return call.endedNanos - call.beganNanos; }\n    private static void retain(Subject s, Call call) {\n        s.completed++; s.previous = s.latest; s.latest = call;\n        if (s.first == null) s.first = call;\n        if (s.longest == null || duration(call) > duration(s.longest)) { s.secondLongest = s.longest; s.longest = call; }\n        else if (s.secondLongest == null || duration(call) > duration(s.secondLongest)) s.secondLongest = call;\n    }\n    public static void finish(Call call, boolean returned, Boolean value, Entity body, Entity lookupResult) {\n        if (call == null) return;\n        try { synchronized (call.watch) {\n            Watch w = call.watch; Subject s = call.subject;\n            if (w.closed || s.closed || s != w.subject) return;\n            call.endedNanos = System.nanoTime(); call.completed = true; call.returned = returned; call.value = returned ? value : null;\n            if (body != null) call.ticksAfter = body.tickCount;\n            Site count = s.sites[call.site];\n            if (returned) count.normal++; else count.abrupt++;\n            if (returned && value != null) { if (value) count.trueReturns++; else count.falseReturns++; }\n            if (returned && call.site == 0) {\n                call.resultNull = lookupResult == null;\n                call.resultSameBoarded = lookupResult == s.boarded; call.resultSameHeld = lookupResult == s.held;\n                if (lookupResult == null) count.nullReturns++;\n                else {\n                    count.nonnullReturns++; call.resultIdentity = System.identityHashCode(lookupResult);\n                    call.resultUuidMatches = s.entityId.equals(lookupResult.getUUID()); call.resultWorldMatches = lookupResult.level() == w.world;\n                    call.resultNativeTicks = lookupResult.tickCount;\n                }\n            }\n            count.lastCall = call.id; count.lastNanos = call.endedNanos; count.lastBoolean = call.value;\n            s.active.remove(call); retain(s, call);\n        }} catch (Throwable ignored) { error(); }\n    }\n\n    private static void closeSubject(Subject s, String reason) {\n        if (s.closed) return;\n        s.closed = true; s.closedNanos = System.nanoTime(); s.closeReason = reason;\n        s.clearReferences();\n    }\n    public static void close(String reason) {\n        if (!ENABLED) return;\n        try {\n            Watch w = watched; if (w == null) return;\n            synchronized (w) {\n                if (w.closed) return;\n                w.closed = true; w.closedNanos = System.nanoTime(); w.closeReason = cut(reason, 160);\n                if (w.subject != null) closeSubject(w.subject, w.closeReason);\n                w.player = null; w.world = null; w.thread = null; w.manager = null;\n                WorldScope scope = OWNER.get();\n                if (scope != null && scope.watch == w) OWNER.remove();\n                // A server wrapper still in flight restores its own mask in its original finally.\n            }\n        } catch (Throwable ignored) { error(); }",
+      "identity": {
+        "size_bytes": 3058,
+        "sha256": "4b36d888673a42516ff4b2fb2db5424ddc85b798c124968886dab101f26f62a7",
+        "git_blob": "70987a31ba793653cb6f342878af84ea194475ac"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "source": {
+        "size_bytes": 24402,
+        "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+        "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+      },
+      "start_line": 332,
+      "end_line": 410,
+      "start_utf16": 16726,
+      "end_utf16": 24393,
+      "start_utf8": 16726,
+      "literal": "    private static Map<String,Object> row(Call call) {\n        Map<String,Object> out = new LinkedHashMap<>();\n        out.put(\"call_id\", call.id); out.put(\"site\", SITES[call.site]); out.put(\"return_type\", RETURNS[call.site]);\n        out.put(\"began_nanos\", call.beganNanos); out.put(\"ended_nanos\", call.endedNanos);\n        out.put(\"state\", call.completed ? \"completed\" : \"inflight_at_snapshot_or_close\");\n        out.put(\"normal_return\", call.completed ? call.returned : null); out.put(\"boolean_return\", call.value);\n        out.put(\"same_boarded_reference\", call.site == 0 ? null : call.sameBoarded); out.put(\"same_latest_held_reference\", call.site == 0 ? null : call.sameHeld);\n        out.put(\"entity_identity_hash_diagnostic\", call.site == 0 ? null : call.entityIdentity);\n        out.put(\"native_ticks_before\", call.site == 0 ? null : call.ticksBefore);\n        out.put(\"native_ticks_after\", call.completed && call.site != 0 ? call.ticksAfter : null);\n        out.put(\"original_chunk_key\", call.hasChunkKey ? String.valueOf(call.chunkKey) : null);\n        if (call.site == 0) {\n            Map<String,Object> result = new LinkedHashMap<>();\n            result.put(\"is_null\", call.resultNull); result.put(\"same_boarded_reference\", call.resultSameBoarded);\n            result.put(\"same_latest_held_reference\", call.resultSameHeld); result.put(\"uuid_matches\", call.resultUuidMatches);\n            result.put(\"world_matches\", call.resultWorldMatches); result.put(\"identity_hash_diagnostic\", call.resultIdentity);\n            result.put(\"native_ticks\", call.resultNull != null && !call.resultNull ? call.resultNativeTicks : null);\n            out.put(\"original_lookup_result\", result);\n        }\n        return out;\n    }\n    public static Map<String,Object> snapshot(String step, long stepNanos, long snapshotNanos) {\n        if (!ENABLED) return Map.of();\n        try {\n            Watch w = watched;\n            if (w == null) return Map.of(\"schema\", 1, \"state\", \"not_armed\");\n            synchronized (w) {\n                Map<String,Object> out = new LinkedHashMap<>();\n                out.put(\"schema\", 1); out.put(\"state\", w.closed ? \"closed_retained_observation\" : \"current_retained_nonterminal_state\");\n                out.put(\"snapshot_nanos\", snapshotNanos); out.put(\"armed_nanos\", w.armedNanos); out.put(\"closed_nanos\", w.closedNanos);\n                out.put(\"close_reason\", w.closeReason); out.put(\"player_uuid\", w.playerUuid);\n                out.put(\"player_identity_hash_diagnostic\", w.playerIdentity); out.put(\"dimension\", w.dimension);\n                out.put(\"last_published_fixture_step\", step); out.put(\"step_observed_nanos\", stepNanos);\n                out.put(\"scope\", \"Original verified passenger references and diagnostics UUID lookup; actual owner-scoped native predicates/callbacks. No requery, inferred membership, or future polling.\");\n                out.put(\"coverage\", \"Only the current or last road subject is retained. Native sites not invoked, masked, before subject binding, after close, or beyond active scope capacity are not false predicate returns. Initial ticking membership is unavailable.\");\n                out.put(\"reference_semantics\", \"At most boarded body, latest verified held body, and original owning manager are retained. A different same-UUID lookup result is compared but never adopted. Identity hashes are not unique IDs.\");\n                out.put(\"limits\", Map.of(\"active_calls\", ACTIVE_LIMIT, \"native_references\", REFERENCE_LIMIT, \"retained_subjects\", 1,\n                        \"first_completed_calls\", 1, \"latest_completed_calls\", 2, \"longest_completed_calls\", 2,\n                        \"payload\", \"inside_unchanged_parent_65536_bytes_2048_lines\"));\n                out.put(\"subjects_begun\", w.subjectsBegun); out.put(\"previous_subjects_not_retained\", Math.max(0, w.subjectsBegun - 1));\n                out.put(\"observer_errors\", w.errors); out.put(\"scope_refusals\", w.scopeRefusals); out.put(\"owner_scope_refusals\", w.ownerScopeRefusals);\n                out.put(\"original_world_tick\", Map.of(\"entered\", w.worldEntries, \"normal_returns\", w.worldReturns, \"abrupt_unwinds\", w.worldAbrupt));\n                out.put(\"original_manager_receiver\", Map.of(\"binding_state\", w.ownerCalls == 0 ? \"not_observed\" : \"original_receiver_observed\",\n                        \"observations\", w.ownerCalls, \"identity_hash_diagnostic\", w.managerIdentity,\n                        \"different_receiver_observations\", w.ownerMismatches, \"last_observed_nanos\", w.ownerObservedNanos));\n                Subject s = w.subject;\n                if (s == null) { out.put(\"subject\", null); return out; }\n                Map<String,Object> context = new LinkedHashMap<>();\n                context.put(\"ordinal\", s.ordinal); context.put(\"ticket_uuid\", s.ticket.toString()); context.put(\"vehicle_uuid\", s.vehicleId.toString());\n                context.put(\"entity_uuid\", s.entityId.toString()); context.put(\"bound_nanos\", s.boundNanos); context.put(\"closed_nanos\", s.closedNanos);\n                context.put(\"state\", s.closed ? \"closed\" : \"active\"); context.put(\"close_reason\", s.closeReason);\n                context.put(\"boarded_identity_hash_diagnostic\", s.boardedIdentity);\n                context.put(\"held_observations\", s.heldSamples); context.put(\"held_reference_changes\", s.heldReferenceChanges);\n                context.put(\"last_held_observed_nanos\", s.heldObservedNanos); context.put(\"last_original_world_tick\", s.heldWorldTick);\n                context.put(\"last_held_identity_hash_diagnostic\", s.heldIdentity); context.put(\"last_held_same_boarded_reference\", s.heldSameBoarded);\n                context.put(\"last_held_native_ticks\", s.heldNativeTicks); context.put(\"last_held_position\", List.of(s.heldX, s.heldY, s.heldZ));\n                out.put(\"subject\", context);\n                List<Map<String,Object>> sites = new ArrayList<>();\n                for (int i = 0; i < s.sites.length; i++) {\n                    Site count = s.sites[i]; Map<String,Object> c = new LinkedHashMap<>();\n                    c.put(\"site\", SITES[i]); c.put(\"return_type\", RETURNS[i]); c.put(\"entered\", count.entered);\n                    c.put(\"normal_returns\", count.normal); c.put(\"abrupt_unwinds\", count.abrupt);\n                    c.put(\"true_returns\", count.trueReturns); c.put(\"false_returns\", count.falseReturns);\n                    c.put(\"null_entity_returns\", count.nullReturns); c.put(\"nonnull_entity_returns\", count.nonnullReturns);\n                    c.put(\"last_completed_call_id\", count.lastCall); c.put(\"last_completed_nanos\", count.lastNanos);\n                    c.put(\"last_boolean_return\", count.lastBoolean); sites.add(c);\n                }\n                out.put(\"original_sites\", sites); out.put(\"active_scope_refusals\", s.refusals);\n                List<Map<String,Object>> active = new ArrayList<>(); for (Call call : s.active) active.add(row(call));\n                out.put(\"active_calls\", active);\n                Map<Long,Call> kept = new LinkedHashMap<>();\n                for (Call call : new Call[]{s.first, s.previous, s.latest, s.longest, s.secondLongest})\n                    if (call != null) kept.put(call.id, call);\n                List<Map<String,Object>> completed = new ArrayList<>(); for (Call call : kept.values()) completed.add(row(call));\n                out.put(\"retained_completed_calls\", completed);\n                out.put(\"completed_calls\", s.completed); out.put(\"completed_calls_not_retained\", Math.max(0, s.completed - kept.size()));\n                return out;\n            }\n        } catch (Throwable ignored) { error(); return Map.of(\"schema\", 1, \"state\", \"observer_snapshot_error\"); }",
+      "identity": {
+        "size_bytes": 7667,
+        "sha256": "df0647f9e09e41cbc67e81ae71dfcf87dde15ff191b8f59b120b1b52eff5d508",
+        "git_blob": "2cfcc340bb4806b50e1690676c1c4a83dba82d08"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "source": {
+        "size_bytes": 6094,
+        "sha256": "1628e1ee19a3066658d6db95cb121512b9a7c2c117b4723af3294992cbdf1d44",
+        "git_blob": "0467fbbc1320e8741163a9eba3f68f0bad69aa84"
+      },
+      "start_line": 18,
+      "end_line": 99,
+      "start_utf16": 804,
+      "end_utf16": 6093,
+      "start_utf8": 804,
+      "literal": "/** Named development runtime only; the descriptor-pattern selector is intentionally non-remappable. */\n@Mixin(value=ServerLevel.class,remap=false)\npublic abstract class JourneyVehicleTickMixin {\n    // Captured source types, exactly one non-array Entity argument, void return; no synthetic name/order guess.\n    @Unique private static final String hg$vehicleEligibility = \"desc=/^(?=\\\\([^)]*Lnet\\\\/minecraft\\\\/world\\\\/TickRateManager;)(?=\\\\([^)]*Lnet\\\\/minecraft\\\\/util\\\\/profiling\\\\/ProfilerFiller;)(?!\\\\([^)]*Lnet\\\\/minecraft\\\\/world\\\\/entity\\\\/Entity;[^)]*Lnet\\\\/minecraft\\\\/world\\\\/entity\\\\/Entity;)\\\\([^)]*(?<!\\\\[)Lnet\\\\/minecraft\\\\/world\\\\/entity\\\\/Entity;[^)]*\\\\)V$/\";\n\n    @WrapMethod(method=\"tick(Ljava/util/function/BooleanSupplier;)V\",remap=false,require=1,allow=1)\n    private void hg$originalWorldOwner(BooleanSupplier time,Operation<Void> original){\n        var scope=JourneyVehicleTickingObservation.beginWorld((ServerLevel)(Object)this);\n        boolean returned=false;\n        try{original.call(time);returned=true;}\n        finally{JourneyVehicleTickingObservation.endWorld(scope,returned);}\n    }\n\n    @WrapOperation(method=\"tick(Ljava/util/function/BooleanSupplier;)V\",\n            at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/world/level/entity/PersistentEntitySectionManager;tick()V\"),\n            remap=false,require=1,allow=1)\n    private void hg$originalManagerReceiver(PersistentEntitySectionManager<?> manager,Operation<Void> original){\n        JourneyVehicleTickingObservation.managerReceiver((ServerLevel)(Object)this,manager);\n        original.call(manager);\n    }\n\n    @WrapOperation(method=hg$vehicleEligibility,\n            at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/world/entity/Entity;isRemoved()Z\"),\n            remap=false,require=3,allow=3)\n    private static boolean hg$originalSubjectRemoved(Entity receiver,Operation<Boolean> original,\n            @Local(argsOnly=true) Entity loopEntity){\n        var scope=JourneyVehicleTickingObservation.removed(receiver,loopEntity);\n        boolean returned=false,value=false;\n        try{value=original.call(receiver);returned=true;return value;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,returned?value:null,receiver,null);}\n    }\n\n    @WrapOperation(method=hg$vehicleEligibility,\n            at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/server/level/ServerLevel;shouldDiscardEntity(Lnet/minecraft/world/entity/Entity;)Z\"),\n            remap=false,require=1,allow=1)\n    private static boolean hg$originalDiscardPolicy(ServerLevel level,Entity entity,Operation<Boolean> original){\n        var scope=JourneyVehicleTickingObservation.discard(level,entity);\n        boolean returned=false,value=false;\n        try{value=original.call(level,entity);returned=true;return value;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,returned?value:null,entity,null);}\n    }\n\n    @WrapOperation(method=hg$vehicleEligibility,\n            at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/world/TickRateManager;isEntityFrozen(Lnet/minecraft/world/entity/Entity;)Z\"),\n            remap=false,require=1,allow=1)\n    private static boolean hg$originalFrozen(TickRateManager manager,Entity entity,Operation<Boolean> original){\n        var scope=JourneyVehicleTickingObservation.nativeCall(entity,5,false,0);\n        boolean returned=false,value=false;\n        try{value=original.call(manager,entity);returned=true;return value;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,returned?value:null,entity,null);}\n    }\n\n    @WrapOperation(method=hg$vehicleEligibility,\n            at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/server/level/DistanceManager;inEntityTickingRange(J)Z\"),\n            remap=false,require=1,allow=1)\n    private static boolean hg$originalEntityRange(DistanceManager manager,long chunkKey,Operation<Boolean> original,\n            @Local(argsOnly=true) Entity loopEntity){\n        var scope=JourneyVehicleTickingObservation.nativeCall(loopEntity,6,true,chunkKey);\n        boolean returned=false,value=false;\n        try{value=original.call(manager,chunkKey);returned=true;return value;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,returned?value:null,loopEntity,null);}\n    }\n\n    @WrapMethod(method=\"tickNonPassenger(Lnet/minecraft/world/entity/Entity;)V\",remap=false,require=1,allow=1)\n    private void hg$originalNonPassengerMethod(Entity entity,Operation<Void> original){\n        var scope=JourneyVehicleTickingObservation.tick((ServerLevel)(Object)this,entity);\n        boolean returned=false;\n        try{original.call(entity);returned=true;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,null,entity,null);}\n    }\n\n    @WrapOperation(method=\"tickNonPassenger(Lnet/minecraft/world/entity/Entity;)V\",\n            at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/world/entity/Entity;tick()V\"),\n            remap=false,require=1,allow=1)\n    private void hg$originalEntityTick(Entity entity,Operation<Void> original){\n        var scope=JourneyVehicleTickingObservation.nativeCall(entity,8,false,0);\n        boolean returned=false;\n        try{original.call(entity);returned=true;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,null,entity,null);}\n    }\n}",
+      "identity": {
+        "size_bytes": 5289,
+        "sha256": "099f81670c21c4b80e0f513eafd20435b1d3d3981b71f840848203be31d3e22d",
+        "git_blob": "72221c960c47192036f1af4023668b6de3980430"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "source": {
+        "size_bytes": 1725,
+        "sha256": "c7cca8ab441ccfa775deb08d95e087a7e345ed7cbe3ee19ae8c4c997dd91237a",
+        "git_blob": "db62b4a2760f7733440885617efed90b10d65ea3"
+      },
+      "start_line": 11,
+      "end_line": 30,
+      "start_utf16": 464,
+      "end_utf16": 1722,
+      "start_utf8": 464,
+      "literal": "/** Original manager methods, not direct callback acknowledgements; owner is the original ServerLevel.tick receiver. */\n@Mixin(value=PersistentEntitySectionManager.class,remap=false)\npublic abstract class JourneyVehicleLifecycleMixin {\n    @WrapMethod(method=\"startTicking(Lnet/minecraft/world/level/entity/EntityAccess;)V\",\n            remap=false,require=1,allow=1)\n    private void hg$originalTickingStart(EntityAccess entity,Operation<Void> original){\n        var scope=JourneyVehicleTickingObservation.lifecycle(this,entity,true);\n        boolean returned=false;\n        try{original.call(entity);returned=true;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,null,entity instanceof Entity body?body:null,null);}\n    }\n\n    @WrapMethod(method=\"stopTicking(Lnet/minecraft/world/level/entity/EntityAccess;)V\",\n            remap=false,require=1,allow=1)\n    private void hg$originalTickingEnd(EntityAccess entity,Operation<Void> original){\n        var scope=JourneyVehicleTickingObservation.lifecycle(this,entity,false);\n        boolean returned=false;\n        try{original.call(entity);returned=true;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,null,entity instanceof Entity body?body:null,null);}\n    }",
+      "identity": {
+        "size_bytes": 1258,
+        "sha256": "9503f61ae3330f9025772c1b18f7b8599e677396ae638694a56eee7bdea11a89",
+        "git_blob": "b90d4f0907ac0731f0ef1ab6103e5803bc9b60f2"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "source": {
+        "size_bytes": 1577,
+        "sha256": "6626fff402292d144254d1d65ccf53b41180bf784a021d3e06096c2fd99e72f2",
+        "git_blob": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad"
+      },
+      "start_line": 14,
+      "end_line": 25,
+      "start_utf16": 573,
+      "end_utf16": 1568,
+      "start_utf8": 573,
+      "literal": "/** First original lookup is the saved registration; the separate blocking-vehicle lookup stays untouched. */\n@Mixin(value=RoadTrafficServer.class,remap=false)\npublic abstract class JourneyVehicleRoadLookupMixin {\n    @WrapOperation(method=\"diagnostics(Lnet/minecraft/server/level/ServerLevel;Ljava/util/UUID;)Ljava/util/Map;\",\n            at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/server/level/ServerLevel;getEntity(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;\",ordinal=0),\n            remap=false,require=1,allow=1)\n    private static Entity hg$originalRegisteredLookup(ServerLevel level,UUID entityId,Operation<Entity> original,\n            @Local(argsOnly=true) UUID vehicleId){\n        var scope=JourneyVehicleTickingObservation.lookup(level,vehicleId,entityId);\n        boolean returned=false;Entity value=null;\n        try{value=original.call(level,entityId);returned=true;return value;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,null,null,value);}",
+      "identity": {
+        "size_bytes": 995,
+        "sha256": "20ca372caed8d32d478a943df6b802d7f5860b5d1f1be885bb47eaf938949101",
+        "git_blob": "62ee6ba87a04aa45371d96621826748544301174"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "source": {
+        "size_bytes": 57359,
+        "sha256": "58d00508c534c35c696bac965376e526b5770cbfc8f165f36ae80f58708cc566",
+        "git_blob": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4"
+      },
+      "start_line": 198,
+      "end_line": 230,
+      "start_utf16": 12501,
+      "end_utf16": 15950,
+      "start_utf8": 12501,
+      "literal": "        h.serverAwait(\"wait for the actual \"+ride.name+\" departure time\",p->TransportService.clock(p.server)>=TransportService.trip(p.server,ride.ticket).departureCycle());\n        uiAction(\"board \"+ride.name+\" with the actual service button\",a->a.verb().equals(\"board\")&&a.target().equals(ride.ticket.toString()));\n        h.action(\"close the \"+ride.name+\" departure menu\",()->h.click(\"Close\"));\n        h.serverAction(\"verify the real \"+ride.name+\" vehicle and native passenger seat\",p->{\n            var ticket=TransportService.trip(p.server,ride.ticket);var state=TransportService.state(p.server);\n            require(ticket!=null&&ticket.materialized()&&p.getVehicle() instanceof AutomobileEntity,\"Native boarding did not create an actual passenger journey\");\n            var vehicle=state.vehicle(ticket.vehicle());var body=(AutomobileEntity)p.getVehicle();\n            require(vehicle!=null&&vehicle.entityId().equals(body.getUUID())&&vehicle.id().equals(ticket.vehicle()),\"Boarded vehicle is not the ticket's saved native identity\");\n            String expected=ride.mode==TransportState.Mode.BUS?\"huntersgates:city_bus\":\"huntersgates:city_taxi\";\n            require(vehicle.model().equals(expected)&&body.getFrame().model().modelId().equals(modelId(expected)),\"Passenger service used an unexpected original vehicle model\");\n            ride.vehicle=vehicle.id();ride.entity=body.getUUID();ride.startTick=ride.lastTick=p.serverLevel().getGameTime();\n            ride.previousPosition=body.position();riding=ride;sample(p,ride);\n            JourneyVehicleTickingObservation.held(p,body,ride.ticket,ride.vehicle,ride.entity,ride.startTick,true);\n        });\n        h.action(\"show the actual \"+ride.name+\" passenger vehicle\",()->{mc.options.hideGui=true;mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);});\n        h.waitFor(ride.name+\" native client passenger synchronized\",()->ridingScene(ride));\n        h.capture(ride.name+\"_boarded\",false,()->ridingScene(ride));\n        h.serverAwait(\"observe initial continuous \"+ride.name+\" road movement\",p->observe(p,ride,Math.min(48,ride.path.distance()/4.0)));\n        h.capture(ride.name+\"_moving\",false,()->ridingScene(ride));\n        for(int i=1;i<=MAX_CHECKPOINTS;i++){\n            final int checkpoint=i*CHECKPOINT_METRES;\n            h.serverAwait(ride.name+\" travelled checkpoint \"+checkpoint+\"m\",p->observe(p,ride,Math.min(checkpoint,ride.path.distance())));\n        }\n        h.serverAwait(\"verify actual \"+ride.name+\" alighting at the generated destination\",p->{\n            if(!observe(p,ride,ride.path.distance()))return false;\n            if(!ride.arrived)return false;\n            require(!p.isPassenger()&&p.distanceToSqr(Vec3.atBottomCenterOf(ride.destination.entrance()))<9,\"The completed ticket did not alight at its actual destination\");\n            require(ride.travelled>=Math.max(32,ride.path.distance()*.70),\"The native vehicle did not visibly travel the surveyed route\");\n            require(!crossBorder||ride.countries.contains(ride.origin.countryId())&&ride.countries.contains(ride.destination.countryId()),\"The taxi did not physically enter both countries\");\n            require(PlayerGuildFunds.balance(p)==ride.goldAfter,\"A road journey charged native gold again after its ticket purchase\");\n            JourneyVehicleTickingObservation.release(p,ride.ticket);\n            riding=null;h.receipt(ride.name+\"_journey\",journeyReceipt(ride));return true;\n        });",
+      "identity": {
+        "size_bytes": 3449,
+        "sha256": "424c0108ca0ada41a760e85e1a8eb9dfd9d697587a9306526cc50370992314e4",
+        "git_blob": "32d717040656b7f143a0755dedd5eec0a18b30aa"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "source": {
+        "size_bytes": 57359,
+        "sha256": "58d00508c534c35c696bac965376e526b5770cbfc8f165f36ae80f58708cc566",
+        "git_blob": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4"
+      },
+      "start_line": 316,
+      "end_line": 347,
+      "start_utf16": 24119,
+      "end_utf16": 27487,
+      "start_utf8": 24119,
+      "literal": "    private boolean observe(ServerPlayer p,Ride ride,double checkpoint){\n        if(ride.arrived)return true;\n        var ticket=TransportService.trip(p.server,ride.ticket);require(ticket!=null,\"A paid road ticket disappeared during travel\");\n        if(ticket.status()==TransportState.Status.ARRIVED){\n            ride.arrived=true;ride.arrivalTick=p.serverLevel().getGameTime();\n            ride.countries.add(CountryServer.data(p.server).state().countryAt(p.getX(),p.getZ()));\n            ride.samples.add(Map.of(\"tick\",ride.arrivalTick,\"event\",\"native destination alighting\",\"position\",point(p.position())));return true;\n        }\n        require(!ticket.terminal()&&ticket.materialized()&&p.getVehicle() instanceof AutomobileEntity,\"Physical road travel was replaced by a nonphysical or failed outcome\");\n        AutomobileEntity auto=(AutomobileEntity)p.getVehicle();\n        require(auto.getUUID().equals(ride.entity)&&ticket.vehicle().equals(ride.vehicle),\"A native passenger vehicle was replaced in the middle of a journey\");\n        long now=p.serverLevel().getGameTime(),elapsed=Math.max(0,now-ride.lastTick);\n        JourneyVehicleTickingObservation.held(p,auto,ride.ticket,ride.vehicle,ride.entity,now,false);\n        double movement=auto.position().distanceTo(ride.previousPosition);\n        require(movement<=4+2*elapsed,\"In-journey displacement exceeds the native physics continuity bound: \"+movement+\" blocks in \"+elapsed+\" ticks\");\n        ride.travelled+=movement;ride.maxObservedStep=Math.max(ride.maxObservedStep,movement);\n        double projected=ride.path.project(auto.getX(),auto.getZ(),ride.progress);\n        require(projected>=ride.progress-8,\"Vehicle progress jumped backward outside its native steering allowance\");\n        ride.progress=Math.max(ride.progress,projected);ride.previousPosition=auto.position();ride.lastTick=now;\n        if(now-ride.lastDiagnostic>=100){\n            ride.lastDiagnostic=now;\n            var diagnostics=com.huntersandgates.transport.vehicle.RoadTrafficServer.diagnostics(p.serverLevel(),ride.vehicle);\n            LOG.info(\"Native road journey {}: tick={} travelled={} diagnostics={}\",ride.name,now,ride.travelled,diagnostics);\n            Map<String,Object> observation=new LinkedHashMap<>();\n            observation.put(\"kind\",\"native_road\");observation.put(\"observed_tick\",now);observation.put(\"mode\",ride.mode.name());\n            observation.put(\"player\",p.getUUID().toString());observation.put(\"ticket\",ride.ticket.toString());\n            observation.put(\"native_vehicle\",ride.vehicle.toString());observation.put(\"native_entity\",auto.getUUID().toString());\n            observation.put(\"ticket_status\",ticket.status().name());observation.put(\"origin\",ride.origin.id());observation.put(\"destination\",ride.destination.id());\n            observation.put(\"position\",point(auto.position()));observation.put(\"passenger_position\",point(p.position()));\n            observation.put(\"projected_progress\",ride.progress);observation.put(\"observed_distance\",ride.travelled);observation.put(\"road_distance\",ride.path.distance());\n            observation.put(\"fare\",ride.paid);observation.put(\"gold_after_purchase\",ride.goldAfter);observation.put(\"current_gold\",PlayerGuildFunds.balance(p));\n            observation.put(\"diagnostics\",diagnostics);h.nativeJourneyEvidence(ride.name+\"_road\",Map.copyOf(observation));",
+      "identity": {
+        "size_bytes": 3368,
+        "sha256": "e9d52db183f37e4bf47552b7fcc1bc109218d80a82ff76f016277ddf140b7149",
+        "git_blob": "5a10355162a23a79a4b33af55a8b5d330ac8025d"
+      }
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+      "source": {
+        "size_bytes": 70719,
+        "sha256": "fafd4d13fe8647de2ff883b789376f67e52cb91fe0c0f0e4c0065d1d3c89ec41",
+        "git_blob": "33be2c873a69e71acb3f0742ea6096b9e16545f8"
+      },
+      "start_line": 755,
+      "end_line": 775,
+      "start_utf16": 60990,
+      "end_utf16": 63134,
+      "start_utf8": 60990,
+      "literal": "    public static Map<String,String> diagnostics(ServerLevel level,UUID vehicleId){\n        var state=TransportService.state(level.getServer());var vehicle=state==null?null:state.vehicle(vehicleId);\n        if(vehicle==null)return Map.of(\"state\",\"unknown_registration\");\n        Entity raw=level.getEntity(vehicle.entityId());\n        if(!(raw instanceof AutomobileEntity auto))return Map.of(\"state\",\"no_loaded_native_vehicle\",\"status\",vehicle.status().name());\n        Map<String,String> result=new java.util.LinkedHashMap<>();\n        result.put(\"position\",auto.position().toString());result.put(\"speed\",Float.toString(auto.getHSpeed()));\n        result.put(\"yaw\",Float.toString(auto.getYRot()));result.put(\"nativeTicks\",Integer.toString(auto.tickCount));\n        result.put(\"nativeHitboxes\",auto.hitboxes.stream().filter(h->!h.isRemoved()).limit(8).map(h->h.getBoundingBox().toString()).toList().toString());\n        result.put(\"input\",auto.input.accelerating+\"/\"+auto.input.braking+\"/\"+auto.input.steering);\n        result.put(\"front\",auto.getFrontAttachment().getClass().getSimpleName());\n        if(auto.getFrontAttachment() instanceof CityAutopilotAttachment driver){\n            result.put(\"driverStop\",driver.stopReason());result.put(\"driverCommand\",driver.commandDescription());\n            if(driver.blockingVehicle()!=null){\n                result.put(\"blockingVehicle\",driver.blockingVehicle().toString());\n                Entity obstacle=level.getEntity(driver.blockingVehicle());\n                if(obstacle instanceof AutomobileEntity other){\n                    result.put(\"blockingPosition\",other.position().toString());result.put(\"blockingYaw\",Float.toString(other.getYRot()));\n                    result.put(\"blockingSpeed\",Float.toString(other.getHSpeed()));result.put(\"blockingNativeTicks\",Integer.toString(other.tickCount));\n                    result.put(\"blockingEntityTicking\",Boolean.toString(level.isPositionEntityTicking(other.blockPosition())));\n                    result.put(\"blockingHitboxes\",other.hitboxes.stream().filter(h->!h.isRemoved()).limit(8).map(h->h.getBoundingBox().toString()).toList().toString());",
+      "identity": {
+        "size_bytes": 2144,
+        "sha256": "b2e7f497982be1433720f8f700874443c7d8e1fb0f3753a3212c605f39936dc1",
+        "git_blob": "41cbb8d682762da917c82c322c467fb87b94e46d"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "source": {
+        "size_bytes": 33933,
+        "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+        "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+      },
+      "start_line": 392,
+      "end_line": 446,
+      "start_utf16": 20218,
+      "end_utf16": 22994,
+      "start_utf8": 20218,
+      "literal": "    /** BEFORE the existing managedBlock call. The original future local is observed, never queried. */\n    public static void beforeWait(ServerChunkCache cache, CompletableFuture<?> actualLocal) {\n        if (!ENABLED) return;\n        try {\n            Token previous = CURRENT.get(); Watch w = watched;\n            if (previous == null || previous.kind != CACHE || !live(w) || previous.watch != w\n                    || previous.request.cache != cache) return;\n            synchronized (w) {\n                if (!live(w)) return;\n                Request r = previous.request;\n                r.waitEntered = true; r.waitBeganNanos = System.nanoTime(); w.waits++;\n                r.waitFutureIdentity = identity(actualLocal);\n                if (r.factoryReturned) r.waitFutureSame = r.factoryFuture == actualLocal;\n                // managedBlock can run unrelated tasks; they must not inherit this request.\n                install(previous, w, null, null, r, WAIT);\n            }\n        } catch (Throwable ignored) { error(); }\n    }\n    public static void afterWait(ServerChunkCache cache) {\n        if (!ENABLED) return;\n        Token token = null;\n        try {\n            token = CURRENT.get();\n            if (token == null || token.kind != WAIT || token.request.cache != cache) { token = null; return; }\n            synchronized (token.watch) {\n                if (!token.watch.closed) {\n                    token.request.waitEndedNanos = System.nanoTime(); token.request.waitReturned = true;\n                }\n            }\n        } catch (Throwable ignored) { error(); }\n        finally { restore(token); }\n    }\n\n    public static Token beforeJoin(CompletableFuture<?> future) {\n        if (!ENABLED) return null;\n        try {\n            Token token = CURRENT.get(); Watch w = watched;\n            if (token == null || token.kind != CACHE || !live(w) || token.watch != w) return null;\n            synchronized (w) {\n                if (!live(w)) return null;\n                Request r = token.request; r.joinEntered = true; r.joinBeganNanos = System.nanoTime(); w.joins++;\n                r.joinFutureIdentity = identity(future);\n                if (r.factoryReturned) r.joinFutureSame = r.factoryFuture == future;\n                return token;\n            }\n        } catch (Throwable ignored) { error(); return null; }\n    }\n    public static void afterJoin(Token token, boolean returned, Object result) {\n        if (token == null) return;\n        try { synchronized (token.watch) {\n            if (!token.watch.closed) {\n                Request r = token.request; r.joinEndedNanos = System.nanoTime();\n                r.joinReturned = returned; r.joinResultNull = returned && result == null;\n            }\n        }} catch (Throwable ignored) { error(); }",
+      "identity": {
+        "size_bytes": 2776,
+        "sha256": "749dfcec2a4b71ac92d347418702796fc2ca3347462ac2352fcab55a9f9cc15e",
+        "git_blob": "599c2ca3c11c3a73ae094155e31ae0d07aaa8800"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "source": {
+        "size_bytes": 33933,
+        "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+        "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+      },
+      "start_line": 508,
+      "end_line": 537,
+      "start_utf16": 28302,
+      "end_utf16": 31568,
+      "start_utf8": 28302,
+      "literal": "        out.put(\"player_identity_hash_diagnostic\", w.playerIdentity); out.put(\"dimension\", w.dimension);\n        out.put(\"armed_thread\", Map.of(\"id\", w.threadId, \"name\", w.threadName));\n        out.put(\"limits\", Map.of(\"active_movements\", ACTIVE_LIMIT, \"active_requests\", ACTIVE_LIMIT,\n                \"holder_returns_per_request\", HOLDER_LIMIT, \"first_completed\", 1, \"latest_completed\", 2,\n                \"longest_completed\", 2, \"payload_bytes\", PAYLOAD_BYTES, \"payload_lines\", PAYLOAD_LINES));\n        out.put(\"scope\", \"Exact held actor/world/thread, original handleMovePlayer move invocation, setPosRaw target request, Level and ServerChunkCache calls. Pumped managedBlock work is masked; no unrelated worker linkage.\");\n        out.put(\"identity_semantics\", \"Reference tokens/equality are measured within one original request; identity hashes are diagnostic and not unique IDs.\");\n        out.put(\"future_semantics\", \"Only original returned references/local values and original wait/join outcomes. No future state, holder readiness, result content, or world requery.\");\n        out.put(\"coverage\", \"Cache and native early returns without a factory call are not classified further. Original method/call exceptions remain abrupt unwind; no exception cause is inferred.\");\n        Map<String,Object> counters = new LinkedHashMap<>();\n        counters.put(\"movements\", w.movements); counters.put(\"movement_returns\", w.movementReturns); counters.put(\"movement_abrupt\", w.movementAbrupt);\n        counters.put(\"position_calls\", w.positions); counters.put(\"requests\", w.requests); counters.put(\"request_returns\", w.requestReturns);\n        counters.put(\"request_abrupt\", w.requestAbrupt); counters.put(\"factories\", w.factories); counters.put(\"schedules\", w.schedules);\n        counters.put(\"holder_calls\", w.holderCalls); counters.put(\"waits\", w.waits); counters.put(\"joins\", w.joins);\n        counters.put(\"masked_nested_scopes\", w.masked); counters.put(\"active_scope_refusals\", w.scopeRefusals);\n        counters.put(\"observer_errors\", w.errors); counters.put(\"completed_requests\", w.completed);\n        counters.put(\"total_completed_request_nanos\", w.totalRequestNanos); counters.put(\"max_completed_request_nanos\", w.maxRequestNanos);\n        out.put(\"counters\", counters);\n        List<Map<String,Object>> moves = new ArrayList<>(); for (Movement m : w.activeMoves) moves.add(movementRow(m));\n        out.put(\"active_movements\", moves);\n        List<Map<String,Object>> active = new ArrayList<>(); for (Request r : w.activeRequests) active.add(requestRow(r, w.closed ? w.closedNanos : now));\n        out.put(\"active_requests\", active);\n        Map<Long,Request> kept = new LinkedHashMap<>();\n        for (Request r : new Request[]{w.first, w.previous, w.latest, w.longest, w.secondLongest})\n            if (r != null) kept.put(r.id, r);\n        List<Map<String,Object>> history = new ArrayList<>(); for (Request r : kept.values()) history.add(requestRow(r, w.closed ? w.closedNanos : now));\n        out.put(\"retained_completed_requests\", history);\n        out.put(\"completed_requests_not_retained\", Math.max(0, w.completed - kept.size()));\n        out.put(\"vehicle_ticking\", JourneyVehicleTickingObservation.snapshot(w.step, w.stepNanos, now));\n        return out;",
+      "identity": {
+        "size_bytes": 3266,
+        "sha256": "a08a78b3fcb31c6ae39158e4226e4c88f54737d0c74541fa0b3d18b85138467e",
+        "git_blob": "cf73d7d8886b9521d0b8d245d98e83d658ef6d51"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "source": {
+        "size_bytes": 33933,
+        "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+        "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+      },
+      "start_line": 557,
+      "end_line": 579,
+      "start_utf16": 32472,
+      "end_utf16": 33924,
+      "start_utf8": 32472,
+      "literal": "    /** Called only by the fixture's existing report cadence/terminal publication. */\n    public static Map<String,Object> snapshot(String fixtureStep, boolean terminal) {\n        if (!ENABLED) return Map.of();\n        try {\n            Watch w = watched;\n            if (w == null) return Map.of(\"schema\", 1, \"enabled\", true, \"snapshot_state\", \"not_armed\");\n            if (terminal) close(\"existing_fixture_terminal_report\");\n            Map<String,Object> out;\n            synchronized (w) {\n                if (!w.closed) { w.step = cut(fixtureStep, 240); w.stepNanos = System.nanoTime(); }\n                out = snapshotLocked(w, System.nanoTime());\n            }\n            String json = new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(out);\n            long lines = json.chars().filter(ch -> ch == '\\n').count() + 1;\n            int bytes = json.getBytes(StandardCharsets.UTF_8).length;\n            if (bytes > PAYLOAD_BYTES || lines > PAYLOAD_LINES)\n                return Map.of(\"schema\", 1, \"enabled\", true, \"snapshot_state\", \"payload_bound\",\n                        \"original_snapshot_bytes\", bytes, \"original_snapshot_lines\", lines,\n                        \"payload_limit_bytes\", PAYLOAD_BYTES, \"payload_limit_lines\", PAYLOAD_LINES);\n            return out;\n        } catch (Throwable ignored) {\n            error(); return Map.of(\"schema\", 1, \"enabled\", true, \"snapshot_state\", \"observer_snapshot_error\");\n        }",
+      "identity": {
+        "size_bytes": 1452,
+        "sha256": "041e1521f8830606b7725217b5bdc2956d6ac399deb09f86703a97ad5c1ece6e",
+        "git_blob": "4708caa2c94832013ed94fa9bc2898f4626d66c9"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "source": {
+        "size_bytes": 6532,
+        "sha256": "294c84dba2ecc8320fcc1bb803f70dc6274b8e349eb0415abab8fadc4ef0bea6",
+        "git_blob": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb"
+      },
+      "start_line": 68,
+      "end_line": 89,
+      "start_utf16": 4797,
+      "end_utf16": 6531,
+      "start_utf8": 4797,
+      "literal": "            at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/server/level/ServerChunkCache$MainThreadExecutor;managedBlock(Ljava/util/function/BooleanSupplier;)V\",shift=At.Shift.BEFORE),\n            require=1,allow=1)\n    private void hg$maskOriginalWait(int x,int z,ChunkStatus status,boolean create,CallbackInfoReturnable<ChunkAccess> ci,\n            @Local(ordinal=0) CompletableFuture<ChunkResult<ChunkAccess>> actualFuture){\n        JourneyMovementChunkObservation.beforeWait((ServerChunkCache)(Object)this,actualFuture);\n    }\n\n    @Inject(method=\"getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Z)Lnet/minecraft/world/level/chunk/ChunkAccess;\",\n            at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/server/level/ServerChunkCache$MainThreadExecutor;managedBlock(Ljava/util/function/BooleanSupplier;)V\",shift=At.Shift.AFTER),\n            require=1,allow=1)\n    private void hg$restoreAfterOriginalWait(int x,int z,ChunkStatus status,boolean create,CallbackInfoReturnable<ChunkAccess> ci){\n        JourneyMovementChunkObservation.afterWait((ServerChunkCache)(Object)this);\n    }\n\n    @WrapOperation(method=\"getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Z)Lnet/minecraft/world/level/chunk/ChunkAccess;\",\n            at=@At(value=\"INVOKE\",target=\"Ljava/util/concurrent/CompletableFuture;join()Ljava/lang/Object;\"),require=2,allow=2)\n    private Object hg$observeOriginalJoin(CompletableFuture<?> future,Operation<Object> original){\n        var scope=JourneyMovementChunkObservation.beforeJoin(future);boolean returned=false;Object value=null;\n        try{value=original.call(future);returned=true;return value;}\n        finally{JourneyMovementChunkObservation.afterJoin(scope,returned,value);}\n    }\n}",
+      "identity": {
+        "size_bytes": 1734,
+        "sha256": "f33a9dcffd9ba0fd0599272e85e1d0cd554c0b8626f16fb4f8587aafe157bd46",
+        "git_blob": "3c54b894375d3409d4458ef8c0a1cc084eedd93d"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "source": {
+        "size_bytes": 57019,
+        "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+        "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+      },
+      "start_line": 530,
+      "end_line": 565,
+      "start_utf16": 48466,
+      "end_utf16": 51608,
+      "start_utf8": 48466,
+      "literal": "    private void tick(ClientTickEvent.Post e){\n        if(finished||!watchdog.active()||activeTick)return;activeTick=true;\n        try{\n            tick++;\n            if(generationFailure!=null)throw new IllegalStateException(\"Modern generation-order load failed\",generationFailure);\n            if(System.nanoTime()-memorySampleAt>=15_000_000_000L){\n                sampleMemory();\n                if(RailPassengerProtocolObservation.enabled())railProtocolEvidence=RailPassengerProtocolObservation.currentSnapshot();\n                report(\"running\",null);\n            }\n            if(mc.screen!=null&&mc.screen.getClass().getName().equals(\"org.mtr.screen.BetaWarningScreen\")){\n                // The exact pinned client requires twenty seconds of visible warning\n                // before its ordinary Escape handler accepts acknowledgement.\n                if(betaWarningSeen==0){betaWarningSeen=System.nanoTime();LOG.info(\"Modern verification: displaying native MTR beta warning\");}\n                if(System.nanoTime()-betaWarningSeen>=21_000_000_000L){var warning=mc.screen;warning.keyPressed(256,0,0);if(mc.screen!=warning)passed.add(\"acknowledged the visible native MTR beta warning through Escape\");}\n                return;\n            }\n            if(creating&&mc.screen instanceof ConfirmScreen s&&(s.getTitle().equals(Component.translatable(\"selectWorld.warning.experimental.title\"))||s.getTitle().equals(Component.translatable(\"selectWorld.warning.deprecated.title\")))){click(Component.translatable(\"gui.yes\").getString());return;}\n            if(dismissTutorial())return;\n            if(reloading&&mc.screen instanceof BackupConfirmScreen s){s.children().stream().filter(Button.class::isInstance).map(Button.class::cast).filter(b->b.getMessage().equals(Component.translatable(\"selectWorld.backupJoinSkipButton\"))).findFirst().orElseThrow().onPress();return;}\n            if(step==null&&!armNextStep())return;\n            if(stepNeedsStart){if(mc.screen!=null&&frames==lastGuiFrame)return;stepNeedsStart=false;step.start.run();}\n            if(step.done.getAsBoolean()){\n                if(!watchdog.completeStep(stepToken))return;passed.add(step.name);step=null;if(mc.screen!=null)lastGuiFrame=frames;\n                // Arm the next deadline before yielding to rendering or world\n                // startup. A stalled frame between steps must not escape the\n                // per-step limit and run until the much longer suite deadline.\n                armNextStep();\n            }\n        }catch(Throwable error){fail(error);}finally{activeTick=false;}\n    }\n    private boolean armNextStep(){\n        step=steps.poll();\n        if(step==null){if(!watchdog.finish())return false;finished=true;report(\"passed\",null);LOG.info(\"HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots\",passed.size(),screenshots.size());mc.stop();return false;}\n        LOG.info(\"Modern verification: {}\",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;\n        stepNeedsStart=true;report(\"running\",null);return true;",
+      "identity": {
+        "size_bytes": 3142,
+        "sha256": "a8ff603d8f0e1e87fd92f06c87129793a38709efa48b447a2e3b41fdf018e6ae",
+        "git_blob": "85dd827538e15b6bd7c9a0d7cfccdf7971309a89"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "source": {
+        "size_bytes": 57019,
+        "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+        "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+      },
+      "start_line": 584,
+      "end_line": 605,
+      "start_utf16": 53370,
+      "end_utf16": 56604,
+      "start_utf8": 53370,
+      "literal": "    private void report(String status,String error){try{\n        Map<String,Object> railProtocol=RailPassengerProtocolObservation.enabled()&&(\"passed\".equals(status)||\"failed\".equals(status))\n                ?RailPassengerProtocolObservation.finishAndSnapshot():railProtocolEvidence;\n        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put(\"schema\",1);evidence.put(\"status\",status);evidence.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));evidence.put(\"recorded_at\",Instant.now().toString());evidence.put(\"current_step\",step==null?\"startup\":step.name);evidence.put(\"error\",error);\n        evidence.put(\"screen\",mc.screen==null?\"none\":mc.screen.getClass().getName());\n        if(mc.screen instanceof CityTerminalScreen terminal)evidence.put(\"terminal_snapshot\",terminal.snapshot());\n        if(!ticketTransactions.isEmpty())evidence.put(\"ticket_transactions\",Map.copyOf(ticketTransactions));\n        evidence.put(\"fixture\",FERRY_ONLY?\"coastal_ferry\":orderProbe==null?\"modern_complete\":\"modern_generation_order\");\n        evidence.put(\"fixture_total_limit_millis\",TOTAL_LIMIT/1_000_000);evidence.put(\"memory\",List.copyOf(memorySamples));\n        if(!captureDiagnostic.isEmpty())evidence.put(\"capture_diagnostic\",captureDiagnostic);\n        if(\"passed\".equals(status)||\"failed\".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();\n        evidence.put(\"runtime_cost\",ModernRuntimeCostProbe.snapshot());\n        Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?\"startup\":step.name,\"passed\".equals(status)||\"failed\".equals(status));\n        if(!movementChunks.isEmpty())evidence.put(\"journey_movement_chunk_observation\",movementChunks);\n        if(!nativeWaitEvidence.isEmpty())evidence.put(\"native_waits\",Map.copyOf(nativeWaitEvidence));\n        if(!nativeJourneyObservations.isEmpty())evidence.put(\"native_journey_observations\",Map.copyOf(nativeJourneyObservations));\n        if(!railProtocol.isEmpty())evidence.put(\"native_rail_protocol_observation\",railProtocol);\n        if(!observerProtection.snapshot().isEmpty())evidence.put(\"observer_protection\",observerProtection.snapshot());\n        evidence.put(\"scope\",orderProbe==null?\"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.\":\"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.\");\n        if(orderProbe!=null)evidence.put(\"generation_order\",orderEvidence);\n        evidence.put(\"world\",worldEvidence);evidence.put(\"facilities\",facilityEvidence);evidence.put(\"services\",serviceEvidence);evidence.put(\"reload\",reloadEvidence);evidence.put(\"journeys\",Map.copyOf(journeyEvidence));evidence.put(\"explicit_chunk_requests\",chunkRequests);evidence.put(\"checks\",List.copyOf(passed));evidence.put(\"screenshots\",Map.copyOf(screenshots));\n        Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));",
+      "identity": {
+        "size_bytes": 3234,
+        "sha256": "6642c72f75536fb45d8a25bab702c2078a4e3fe61bf61af8757ddb3bbfb91e73",
+        "git_blob": "321dc07d45d62780537a2ec4e9e2906af9922bc3"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "source": {
+        "size_bytes": 18713,
+        "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+        "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      "start_line": 85,
+      "end_line": 91,
+      "start_utf16": 3737,
+      "end_utf16": 4091,
+      "start_utf8": 3737,
+      "literal": "    /** A late render/server callback must never replace a watchdog failure. */\n    void publishReport(String json) throws IOException {\n        synchronized (reportLock) {\n            if (deadlines.snapshot().phase() == Phase.TIMED_OUT) return;\n            writeAtomically(output.resolve(\"result.json\"), json);\n            latestReport = json;\n        }",
+      "identity": {
+        "size_bytes": 354,
+        "sha256": "1f0f33dcaeac5151f197f8b7afcfdc9660967e38d5c291696cd61592964c3411",
+        "git_blob": "e6c36917e42eb0d59f025fc9a366079f4e8616c2"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "source": {
+        "size_bytes": 18713,
+        "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+        "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      "start_line": 118,
+      "end_line": 142,
+      "start_utf16": 5334,
+      "end_utf16": 7150,
+      "start_utf8": 5334,
+      "literal": "        String diagnostic = \"diagnostic-watchdog-\" + fixture.label + \".txt\";\n        try {\n            synchronized (reportLock) {\n                JsonObject failed = JsonParser.parseString(latestReport).getAsJsonObject();\n                failed.addProperty(\"status\", \"failed\");\n                failed.addProperty(\"recorded_at\", Instant.now().toString());\n                failed.addProperty(\"current_step\", timeout.step());\n                failed.addProperty(\"error\", \"Disposable city fixture watchdog: \" + timeout.reason() + \" deadline exceeded\");\n                JsonObject details = new JsonObject();\n                details.addProperty(\"reason\", timeout.reason());\n                details.addProperty(\"step_sequence\", timeout.sequence());\n                details.addProperty(\"step_elapsed_ms\", timeout.stepElapsed() / 1_000_000L);\n                details.addProperty(\"total_elapsed_ms\", timeout.totalElapsed() / 1_000_000L);\n                details.addProperty(\"step_limit_ms\", deadlines.stepLimit / 1_000_000L);\n                details.addProperty(\"total_limit_ms\", deadlines.totalLimit / 1_000_000L);\n                details.addProperty(\"diagnostic_file\", diagnostic);\n                details.addProperty(\"evidence_scope\", \"last completed report; no post-timeout world queries\");\n                failed.add(\"watchdog\", details);\n                writeAtomically(output.resolve(\"result.json\"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));\n            }\n        } catch (Throwable error) {\n            // Class names only: throwable messages can contain unrelated paths.\n            System.err.println(\"HUNTERS_GATES_CITY_WATCHDOG_REPORT_ERROR: \" + symbol(error.getClass().getName()));\n        }\n        try { writeAtomically(output.resolve(diagnostic), threadDump(timeout)); }",
+      "identity": {
+        "size_bytes": 1816,
+        "sha256": "962778702722f1a2f1dc5ab86942ea7be456e111fba5e86770d84e4e1a803a61",
+        "git_blob": "63a0faad375ea51ad45e3045e32592e83b951b60"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "source": {
+        "size_bytes": 18713,
+        "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+        "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      "start_line": 247,
+      "end_line": 282,
+      "start_utf16": 14173,
+      "end_utf16": 16698,
+      "start_utf8": 14173,
+      "literal": "        long beginStep(String name, long now) {\n            return begin(name,now,false);\n        }\n        long beginNativeStep(String name,long now){return begin(name,now,true);}\n        private long begin(String name,long now,boolean nativeWait){\n            String safe = name.replaceAll(\"[^A-Za-z0-9 _./:,-]\", \"?\");\n            safe = safe.substring(0, Math.min(safe.length(), 160));\n            while (true) {\n                State previous = state.get();\n                if (previous.phase() != Phase.ACTIVE) return -1;\n                if (expire(previous, now) != null) return -1;\n                State next = new State(previous.sequence() + 1, safe, now, Phase.ACTIVE, null,\n                        nativeWait?new NativeClock(-1,-1,-1):null);\n                if (state.compareAndSet(previous, next)) return next.sequence();\n            }\n        }\n        /** Refresh only on an observed native clock advance for this exact step.\n         * Equal observations and late callbacks cannot extend a stalled step. */\n        boolean nativeProgress(long token,long entry,long limit,long current,long now){\n            return nativeProgress(token,entry,limit,current,now,now);\n        }\n        boolean nativeProgress(long token,long entry,long limit,long current,long observedAt,long now){\n            if(entry<0||limit<=entry||current<entry||(current-entry)%50!=0)\n                throw new IllegalArgumentException(\"Invalid native clock observation\");\n            while(true){\n                State previous=state.get();\n                if(previous.phase()!=Phase.ACTIVE||previous.sequence()!=token||previous.nativeClock()==null||previous.step().isEmpty())return false;\n                if(expire(previous,now)!=null)return false;\n                if(observedAt>now||observedAt<previous.stepStart())throw new IllegalArgumentException(\"Stale or future native observation time\");\n                var old=previous.nativeClock();\n                if(old.entry()>=0&&(entry!=old.entry()||limit!=old.limit()||current<old.current()))\n                    throw new IllegalArgumentException(\"Native wait identity, deadline or clock changed\");\n                if(old.entry()>=0&&current==old.current())return true;\n                long progressedAt=old.entry()>=0&&current>old.current()?observedAt:previous.stepStart();\n                State next=new State(token,previous.step(),progressedAt,Phase.ACTIVE,null,new NativeClock(entry,limit,current));\n                if(state.compareAndSet(previous,next))return expire(next,now)==null;",
+      "identity": {
+        "size_bytes": 2525,
+        "sha256": "ded4455b2e69250ca7899f7eb0236268fab5052988c98400bcfbb9b00ce5b004",
+        "git_blob": "99f879cbfdecf152c712d5fb68397daf68026df1"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "source": {
+        "size_bytes": 18713,
+        "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+        "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      "start_line": 300,
+      "end_line": 309,
+      "start_utf16": 17662,
+      "end_utf16": 18694,
+      "start_utf8": 17662,
+      "literal": "        Timeout expire(State observed, long now) {\n            if (observed.phase() != Phase.ACTIVE) return null;\n            long totalElapsed = now - totalStart;\n            long stepElapsed = observed.step().isEmpty() ? 0 : now - observed.stepStart();\n            String reason = totalElapsed > totalLimit ? \"total\"\n                    : observed.nativeClock()!=null&&observed.nativeClock().entry()>=0&&observed.nativeClock().current()>observed.nativeClock().limit()?\"native-schedule\"\n                    : !observed.step().isEmpty() && stepElapsed > stepLimit ? observed.nativeClock()==null?\"step\":\"native-clock-stall\" : null;\n            if (reason == null) return null;\n            Timeout timeout = new Timeout(observed.sequence(), observed.step().isEmpty() ? \"between fixture steps\" : observed.step(), reason, stepElapsed, totalElapsed);\n            return state.compareAndSet(observed, new State(observed.sequence(), observed.step(), observed.stepStart(), Phase.TIMED_OUT, timeout,observed.nativeClock())) ? timeout : null;",
+      "identity": {
+        "size_bytes": 1032,
+        "sha256": "abae50ff766c874aed0b22b5a63f50f01eddd8b6f188b4a9c51a99cc5f9dd02a",
+        "git_blob": "c69ffeb34e214e1efbcfcc6aebc0195420ef6b86"
+      }
+    }
+  ],
+  "computed": {
+    "snapshot_nanos": 4693204893418,
+    "vehicle_closed_age_nanos": 3750651828238,
+    "last_held_age_nanos": 3756557052976,
+    "last_lookup_completion_age_nanos": 3759857569483,
+    "last_owner_age_nanos": 22286645,
+    "completed_calls": 31170,
+    "completed_not_retained": 31165,
+    "entered_sum": 31177,
+    "normal_sum": 31170,
+    "abrupt_sum": 0,
+    "active_scope_refusals": 7,
+    "retained_lookup_rows": 0,
+    "native_progress_rows": 78,
+    "native_elapsed_millis": 388250,
+    "last_observed_native_remainder_millis": 1662000,
+    "last_observed_wall_elapsed_millis": 388279,
+    "native_row_tick_delta": 7765,
+    "current_native_wait_budget": 2050250,
+    "current_entry_residual": 307712,
+    "last_report_runtime_game_tick": 72947,
+    "last_native_wait_row_tick": 72908,
+    "last_memory_elapsed_seconds": 4486,
+    "longest_requests": [
+      {
+        "id": 3963,
+        "chunk": [
+          -130,
+          -6
+        ],
+        "total_ns": 50573591345,
+        "managed_block_ns": 168110,
+        "gap_from_block_return_to_join_ns": 50572660777,
+        "join_ns": 3335,
+        "scope": "passenger_flight leg 1 native movement checkpoint 512m",
+        "same_factory_scheduled": true,
+        "same_wait_local": true,
+        "same_join_receiver": true
+      },
+      {
+        "id": 4795,
+        "chunk": [
+          106,
+          -26
+        ],
+        "total_ns": 28501632435,
+        "managed_block_ns": 55545575,
+        "gap_from_block_return_to_join_ns": 28445880192,
+        "join_ns": 3345,
+        "scope": "passenger_flight leg 1 native movement checkpoint 6400m",
+        "same_factory_scheduled": true,
+        "same_wait_local": true,
+        "same_join_receiver": true
+      }
+    ]
+  },
+  "interpretation_limits": [
+    "Complete original report remains authoritative; selected literals are unmodified UTF-8 slices with UTF-16 and UTF-8 offsets.",
+    "The whole recovered derived section is root-verified; ordinary JSON views used for analysis do not rewrite the saved original bytes.",
+    "Native lifecycle counters mean original manager-method entries/completions, not direct callback acknowledgements.",
+    "The source closure is the actual ED600 source, not the later combined 157af composition.",
+    "No fresh tree, runtime, log, archive, ref, or source mutation."
+  ]
+}

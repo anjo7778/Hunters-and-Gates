@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "new157af_qualification_legacy_field_scope_reconciliation",
+  "recorded_at": "2026-12-05 09:22:52 UTC",
+  "current_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "moved_verbatim_into_previous_combined_0dba_qualification": {
+    "current_required21_terminal_metadata": "a45357e71e3ef730a79acb64b44a68c4346240aa",
+    "current_required21_latest_root_catchup": "032d94b8c71a71480c4f95387867ff4229223aaa",
+    "current_required21_owner_ledger_scope_note": "Latest native ledger rows/state/request count are authoritative; its inherited metadata_scope sentence still describes the earlier six-request snapshot and is not used for totals."
+  },
+  "current_terminal_metadata": null,
+  "current_latest_status": "efb85efd3de70e77f4eb7fae5a4b876b5f0af838",
+  "scope": "Metadata namespace correction only; all old values remain verbatim under the explicit prior-source snapshot. No original budget, endpoint, source, outcome, ref or native behavior changed."
+}

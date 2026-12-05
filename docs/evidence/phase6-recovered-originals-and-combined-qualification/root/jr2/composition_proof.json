@@ -1,0 +1,534 @@
+{
+  "schema": 1,
+  "kind": "ed600_journey_reader_evidence_payload_composition",
+  "result": "PASS",
+  "scope": "This proof covers the explicitly supplied payload rows before this proof, the final handoff and map are appended; self-inclusion is intentionally excluded.",
+  "paths": 57,
+  "bytes": 1306013,
+  "unique_paths": 57,
+  "checks": 228,
+  "all_bodies_complete_rehashed": true,
+  "code": {
+    "reader.py": "485469de463d32850503f3a17e6bd266317984d3",
+    "reader-workflow.yml": "ac07306dc94be5060717cc6e26f805c809f8e998",
+    "fixed-spec.json": "15649d229b66ad2bf8e66f6e0d412489633b39f7",
+    "decoder.js": "ea0a08d92d107a94302e3d1e6055b6cd97defea4"
+  },
+  "native_acceptance_granted": false,
+  "original_requests": 0,
+  "rows": [
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "485469de463d32850503f3a17e6bd266317984d3",
+      "size_bytes": 29637,
+      "sha256": "1be111982967105670414156a9855e5684963d47d032e96a5305bdeb1467e7fc",
+      "role": "frozen ready-false ED600 reader artifact"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/baseline/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "664dd8e89578aed3ddc2db70605c567f5f456da3",
+      "size_bytes": 28892,
+      "sha256": "6a44131f67aa8b70d4dd8896adf78960673c75a5904a6040697ee9c8e1d2995a",
+      "role": "complete reviewed Journey286 reader lineage input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/reader-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac07306dc94be5060717cc6e26f805c809f8e998",
+      "size_bytes": 37978,
+      "sha256": "6757d88b55ada5e5599db9ea9ebadfe6c534282398966dc449ff36b05881fd47",
+      "role": "frozen ready-false ED600 reader artifact"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/baseline/reader-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48cbcf3410e9686365fd71986a66728c17f0694f",
+      "size_bytes": 37161,
+      "sha256": "e847508e183d919f28a211177eceb94e64d202f009cc57befb4e0ac6ceafe211",
+      "role": "complete reviewed Journey286 reader lineage input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/fixed-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15649d229b66ad2bf8e66f6e0d412489633b39f7",
+      "size_bytes": 1601,
+      "sha256": "ff41a6ecfee7db7e05ae716f81f350f906ceac27741fe0d88b18a9227e4d841c",
+      "role": "frozen ready-false ED600 reader artifact"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/baseline/fixed-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6728b330d09787e97211c6335489f6ae87dd4c14",
+      "size_bytes": 1590,
+      "sha256": "ad0dbc8848b09c00037e542de8df02e24afcc806022817da6c3cb045237964bc",
+      "role": "complete reviewed Journey286 reader lineage input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea0a08d92d107a94302e3d1e6055b6cd97defea4",
+      "size_bytes": 31387,
+      "sha256": "4f8d39b9e5d7ad5da930674f5f2359d437c2a3516ca565f63277974f60b68b83",
+      "role": "frozen ready-false ED600 reader artifact"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/baseline/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69d6530cba77a84ca5b676af1a0f1d20f46366f0",
+      "size_bytes": 30382,
+      "sha256": "e465639af48ffa345e5dddf21dc053bf73b9582e816aab263c30544d21c8904f",
+      "role": "complete reviewed Journey286 reader lineage input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f3a1676a438c713a09b0e15111212d717baed05",
+      "size_bytes": 103622,
+      "sha256": "1fd352dd4c5eb82be82d56a24c191fbcf2e9173976b67e28adcc4e30f1a35da8",
+      "role": "author source and custody preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/reader-lineage.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4115f106353347b82820967a3f429f46963bd26",
+      "size_bytes": 36401,
+      "sha256": "cfee851d0c75621b24780efb5747eba0eec82d14cf8e5e56933b015d8d61510e",
+      "role": "author source and custody preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23b0b77982eafe1a1a803f06f0881770f31a08b9",
+      "size_bytes": 20103,
+      "sha256": "594398c6ebd41a44fb637ea67ea0a69c2e762929f739fb066d8fa47f75bcd007",
+      "role": "author source and custody preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83b47347e4dbaa2e6a6f4756af9a2a77b38cc606",
+      "size_bytes": 64607,
+      "sha256": "0f61ee5d725ec997b0d7e4c7e43ea8888eda6ce62d7b17fcc72747d6475f75d4",
+      "role": "author source and custody preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/source-and-original-metadata-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55ee9b731f71cfbc1a10db2fd996241a148b3d65",
+      "size_bytes": 29906,
+      "sha256": "52b123c23bdfcc2d6209d0f07f0c9a762a9c465a7e6c80647f1bd2d9f7c4147b",
+      "role": "author source and custody preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/pending-contract-pre-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2280fb13a2cb11ebb01e107d8a9cbecb225151a4",
+      "size_bytes": 7044,
+      "sha256": "35166eaec0317643736d96266272fef4fb838a026fd7bdd1e006734646a6e9f3",
+      "role": "author source and custody preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fac78034fb01fbf3613c353c3e9e362cecc3c4c0",
+      "size_bytes": 4676,
+      "sha256": "b976b5eee29291d69008c437d5dd87590ee0c035645ae726692b28fd59e10e40",
+      "role": "author source and custody preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "292ae5755eb0533f788ecffdafbb484e728f9954",
+      "size_bytes": 4613,
+      "sha256": "7fb68367330417fa7ea19b6e41f6f90dba6d8b2582bbadfa0259b41fb9b26d3a",
+      "role": "author source and custody preparation"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/prereview/source-closure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b359d22684d118b39baa04b1d89cef6308fb0311",
+      "size_bytes": 22815,
+      "sha256": "206e2d5d7467056fd264dba46dcc208655e83513111e51946231f3bd300feddf",
+      "role": "immutable source-only compatibility prereview; prior future-outcome fields intentionally frozen null"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/prereview/source-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19291a117423d6ec320f90aa3c23d876fc0edcc0",
+      "size_bytes": 44564,
+      "sha256": "0e41baa7551bb6c896ba0ce2f2aae9607ded9f3ba01bbed09d6aece084443f1b",
+      "role": "immutable source-only compatibility prereview; prior future-outcome fields intentionally frozen null"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/prereview/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5ff4cb15fa0356f3daaf319bcce9097f7161e4f",
+      "size_bytes": 4785,
+      "sha256": "0b1be1fc548eeeaa2c5164527757081939ae46fc471338d0844dfdcdf1e42d15",
+      "role": "immutable source-only compatibility prereview; prior future-outcome fields intentionally frozen null"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/prereview/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47bcc0f270bda8e289f7ceea3799b194956a9785",
+      "size_bytes": 9841,
+      "sha256": "d9d64e7bea57ccfaa0612000c7197115ed7d16c099e8fae1d52943184a80d616",
+      "role": "immutable source-only compatibility prereview; prior future-outcome fields intentionally frozen null"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/prereview/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcf159e6a76f7a32e49abfb4a4119d914befef11",
+      "size_bytes": 7192,
+      "sha256": "eaaf6e0820429103ab06933c93d10086dc00159042e2ff64056a9cf8c3e6f30c",
+      "role": "immutable source-only compatibility prereview; prior future-outcome fields intentionally frozen null"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/prereview/evidence-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "830567ae6ae95b862fe7785263da4630c299289b",
+      "size_bytes": 1836,
+      "sha256": "7d363181bf95eb57319dc288753f77b14d16c1ffb29689d4d82e7af95a0407ea",
+      "role": "immutable source-only compatibility prereview; prior future-outcome fields intentionally frozen null"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/originals/original-terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4151ed4ff8ec067f019b8f85d461bfc2d49ccc9",
+      "size_bytes": 18017,
+      "sha256": "9018b0002220a13e01b9dbdf6f8fc9d20a15decc7e5d4941ea3326732420aac8",
+      "role": "complete saved small root metadata; no new original endpoint"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/originals/original-artifact-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e473fdf20c9857e0e633a40f0f3dff9f7b34b389",
+      "size_bytes": 1178,
+      "sha256": "9240ad1bf2adb3521282aceecf3281a64d72c43895416d3c2aae53d5949b86d7",
+      "role": "complete saved small root metadata; no new original endpoint"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/originals/root-original-job-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9662fd576c2500cf44bedb23cb29b131064e4df8",
+      "size_bytes": 1051,
+      "sha256": "9b393cdfc48b380e723016bde82e88faa0b75d3a9a504c37092fa315f941c836",
+      "role": "complete saved small root metadata; no new original endpoint"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/originals/root-original-source-tree-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "971c1a4e6ee661bc69ed790011d2ea4f1ed46b9b",
+      "size_bytes": 725,
+      "sha256": "b4596dea1ad32f5aa0fd3cf47a2d8d69c14db22387b379761af57ed25eedfc8e",
+      "role": "complete saved small root metadata; no new original endpoint"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78508af7bbdd063e65d55f117c8c87765bef8a77",
+      "size_bytes": 33933,
+      "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8921f0c7e015d27d747836f179f98815dfe116da",
+      "size_bytes": 1397,
+      "sha256": "20bd24953e0ac3745025b9b22c79ba4e43434debb2f9ad93c710c95fb5cd565c",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69",
+      "size_bytes": 1336,
+      "sha256": "0bdd8d52621845fe80384fdc5ef711038c2f7c42d16540d7f598d0fd0d5f53ca",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65f30a16bcf6f5fcc80e9c9680e3777954dee294",
+      "size_bytes": 1504,
+      "sha256": "fe40921ceb01395500749ba884a6ccde44f7d1473b62e29168be1d7e9feef399",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb",
+      "size_bytes": 6532,
+      "sha256": "294c84dba2ecc8320fcc1bb803f70dc6274b8e349eb0415abab8fadc4ef0bea6",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659",
+      "size_bytes": 1379,
+      "sha256": "889740246c4a439229769434dfbb5b235c492f27f959ad4396c5cafd05bbadae",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c8f220af1f898e49f019323e84520fa8dc1c65e",
+      "size_bytes": 522,
+      "sha256": "5d82e13af9c62434734c78783720e21e05af722e46c0a8e5a2839cf2efd335b8",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+      "size_bytes": 57019,
+      "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f314147760e6c2dace66646de329a5962b8b41d1",
+      "size_bytes": 976,
+      "sha256": "8d9a6a2f5253dfdde32862953b494b1c95ff8732e2a70cd4b3039b40c7d218b4",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/.github/workflows/modern-world.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/tools/verify_modern_journeys.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f477cf9b994b527462edb7785f4c31883420d8d",
+      "size_bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/tools/verify_modern_smoke.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "size_bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/tools/verify_client_smoke.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f45488951617244f11d0ed01b9bdb815af89581",
+      "size_bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4",
+      "size_bytes": 57359,
+      "sha256": "58d00508c534c35c696bac965376e526b5770cbfc8f165f36ae80f58708cc566",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33be2c873a69e71acb3f0742ea6096b9e16545f8",
+      "size_bytes": 70719,
+      "sha256": "fafd4d13fe8647de2ff883b789376f67e52cb91fe0c0f0e4c0065d1d3c89ec41",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "949faf4d027e983e7953ed5072405f9d0c8f87d4",
+      "size_bytes": 24402,
+      "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0467fbbc1320e8741163a9eba3f68f0bad69aa84",
+      "size_bytes": 6094,
+      "sha256": "1628e1ee19a3066658d6db95cb121512b9a7c2c117b4723af3294992cbdf1d44",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db62b4a2760f7733440885617efed90b10d65ea3",
+      "size_bytes": 1725,
+      "sha256": "c7cca8ab441ccfa775deb08d95e087a7e345ed7cbe3ee19ae8c4c997dd91237a",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad",
+      "size_bytes": 1577,
+      "sha256": "6626fff402292d144254d1d65ccf53b41180bf784a021d3e06096c2fd99e72f2",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/canonical-sources/.github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58f4434726ae98f714bb6f289074399b48f154d2",
+      "size_bytes": 2330,
+      "sha256": "df4380d63524990311637c04cf8440fddd900bb199d17137add3f3dd1a70c193",
+      "role": "complete immutable executed-source closure input"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/composition-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bff824e04694e9db705a956e55076dd7f665f6d",
+      "size_bytes": 1293,
+      "sha256": "21bb18fcd06ebdc46cd7efa1376e91e9ee5c09adb4ed48574acc73ce0545a8f9",
+      "role": "pure static evidence payload composition checker"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/producer-peer/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1de68ac49392ac43f2bc403a115e6122a3855a74",
+      "size_bytes": 6445,
+      "sha256": "74e1c29fb8f817cd7abe255751370a2e2d3200f74591bc8668eb9e96968b85c5",
+      "role": "independent producer/source/archive custody peer; no acquisition"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/producer-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46cb3b5c905d491d48c70932c7fa474e6f5cc3b2",
+      "size_bytes": 67352,
+      "sha256": "b3e2e955615fb60c2d13b8204b420c322f709c21c10b06befd73ad5cbb5cc14a",
+      "role": "independent producer/source/archive custody peer; no acquisition"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/producer-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de158c09b662852861d0bedbc3c4b40c9890d85a",
+      "size_bytes": 10637,
+      "sha256": "3ce100c81e3731c3e320171a07627576c724f5da85cce36dceba3167a550e3e8",
+      "role": "independent producer/source/archive custody peer; no acquisition"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/producer-peer/source-custody-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41d08b0f4148525a8a270c0bfaf2536baecb6f89",
+      "size_bytes": 49337,
+      "sha256": "0e4ca56736ecb96ebc74339ac4df20826349a62e229865867973f9b98cebb682",
+      "role": "independent producer/source/archive custody peer; no acquisition"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/producer-peer/evidence-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5d1d74cecc6da08356ac92da2da78c05611634a",
+      "size_bytes": 1224,
+      "sha256": "9b0764c75215d9a4447dc641770dcd9c53faf8fa41767eda7bc222c443d7d3c7",
+      "role": "independent producer/source/archive custody peer; no acquisition"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/decoder-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb63c822ac3221bba15031ed2318d0fc3122ad62",
+      "size_bytes": 5829,
+      "sha256": "a1c7b8f52faee965d94d70eb8107bf3583340996e223c33c9d316b43a2f0cc54",
+      "role": "independent decoder and source pairing peer; no parser or original execution"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/decoder-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0308ff407307a31450a441586969b3c9b3e6524",
+      "size_bytes": 41036,
+      "sha256": "55c8e86663e46c14b0647f1e27940c730711406f8c34ebe7e2804d089ccc630d",
+      "role": "independent decoder and source pairing peer; no parser or original execution"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/decoder-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c880dff721995774d7d1abc70520b6f67539a2ed",
+      "size_bytes": 17071,
+      "sha256": "06d6b9f1f8ba6a8f7df268ddc8434095581134de73afcda5ce9251fc2ff10744",
+      "role": "independent decoder and source pairing peer; no parser or original execution"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-originals/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32ef9777ef27de4582cbec297e41a803bf3f9082",
+      "size_bytes": 8905,
+      "sha256": "7536d33dfc360b7b432698c3b11f5f495a2cb3eb01ddac3e1f91ee4573bbe201",
+      "role": "final peer-bound ready-false contract; helper identities remain null"
+    }
+  ]
+}

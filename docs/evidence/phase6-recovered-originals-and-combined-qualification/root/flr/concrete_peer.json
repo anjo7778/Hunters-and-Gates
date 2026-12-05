@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "kind": "phase6_fbb_reader_concrete_tree_independent_peer",
+  "verdict": "CLEAR",
+  "candidate": {
+    "commit": "138c9520872a36a6a99cb189a690e37de5d80d68",
+    "tree": "dc2f5e5bf854141fed63e219439a1c64f78f2742",
+    "ordered_parents": [
+      "fbb9308de9db38fe532d00929ce31304e0123bad"
+    ]
+  },
+  "parent": {
+    "commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+    "tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+    "ordered_parents": [
+      "f17427ed6250b529999c92a4d1f3759df0da42cc"
+    ]
+  },
+  "proof": {
+    "size_bytes": 22235,
+    "sha256": "c18a59ef8063d8bc398d33c8c4a25ced61bcbb502c222be0c14fbaf3af1440eb",
+    "git_blob": "bcbeefe55fe125a10cca03ade572c7eb960db998"
+  },
+  "checker": {
+    "size_bytes": 11934,
+    "sha256": "8f265d89e75e6d5dc7bfe546c6a17dc20d5998c79f71baf66b8840730449f4dc",
+    "git_blob": "4593bdcc6268be2d5e7320b3573c358013cfac0f"
+  },
+  "complete_plan": {
+    "complete_body_verified": true,
+    "single_fetch": true,
+    "retry": false,
+    "identity": {
+      "size_bytes": 3282078,
+      "sha256": "54043df8d38f018ef4391ede95cca612be2c818c0788198e616dba51a8b8a00d",
+      "git_blob": "051d3ae14345bc08f75c12f8d60270b3e5145771"
+    },
+    "every_base_and_candidate_leaf_and_directory_compared": true
+  },
+  "counts": {
+    "parent_leaves": 7510,
+    "candidate_leaves": 7511,
+    "parent_directories_including_root": 941,
+    "candidate_directories_including_root": 941,
+    "preserved": 7510,
+    "additions": 1,
+    "replacements": 0,
+    "deletions": 0
+  },
+  "sole_addition": {
+    "path": ".github/workflows/phase6-ferry-clamp-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7e918d888db8d4ea03d5519234a03aae507cefb9",
+    "size_bytes": 36621,
+    "sha256": "b1803f22846cf5ef312e6e947b2e95f943ef5d3de34ffedd4da2a88dc362704b"
+  },
+  "findings": [
+    "Fresh complete untruncated Git commit and recursive-tree APIs bind both actual roots and ordered parents. Every mode/type/SHA/path tuple and all941 directories including each root were independently reconstructed.",
+    "All7510 inherited leaves and their byte-size metadata are preserved. The sole addition is the reviewed ready workflow; there is no replacement or deletion and no added directory.",
+    "Standalone pretty JSON and compact workflow env JSON have different formatting but identical values. Each entire body reverses exactly through its sole ready:false to ready:true edit. The complete28391-byte Python body and frozen decoder remain unchanged.",
+    "All13 canonical source paths match the actual parent and candidate Git blobs, modes, types and sizes. This tree peer binds those source identities and does not claim to have fetched/rehashed every canonical source body anew.",
+    "The full3282078-byte plan was retrieved once and independently rehashed to051d3ae14345bc08f75c12f8d60270b3e5145771 / SHA25654043df8d38f018ef4391ede95cca612be2c818c0788198e616dba51a8b8a00d. All complete plan leaf/directory vectors match the actual APIs.",
+    "The fixed successful original job is a custody input; this reader and tree review grant no native or integration acceptance. Root remains sole owner of launch, refs and original log/archive requests."
+  ],
+  "source_peer_boundaries": {
+    "producer_peer": "86099d3bbd303e73cd1b0794a46dbd90e2e8cb24",
+    "decoder_pairing_peer": "4715fc751b4adc7962cb4d24737ee5a268fb48dd",
+    "root_ready_fill": "1570a7022f9224e179fce61b1fe676f4cc9e9ca3"
+  },
+  "verification": {
+    "aggregate_gates": 54,
+    "large_vectors_cleared": true,
+    "refs": 0,
+    "original_requests": 0,
+    "decoder_or_reader_execution": 0,
+    "native_execution": 0
+  },
+  "limitations": [
+    "No current branch-state or new terminal/artifact metadata gate is claimed; root performs those before launch.",
+    "All payload body hashes are not independently re-fetched by a tree tuple review. Complete source/decoder peers remain separately scoped.",
+    "This is a complete composition review of an immutable unreferenced candidate, not a runtime result."
+  ]
+}

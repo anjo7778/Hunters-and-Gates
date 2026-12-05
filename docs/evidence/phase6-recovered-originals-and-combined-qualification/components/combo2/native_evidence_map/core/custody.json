@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "combined157af_once_only_original_response_failure_custody",
+  "owner": "/root/merge_native_systems",
+  "saved_at": "2026-12-05 09:09:28 UTC",
+  "registry": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "terminal_binding": "be3aee81a44fb54290819405bc46929cd66b93dc",
+  "intent": "072ee6bc2f158f2d2b7206522c195e45bc65cb37",
+  "consumed_marker": "f82a8ce12884e5d9b6c16ad45337a73925bdc56c",
+  "run_id": 47501304718,
+  "job_id": 145615714735,
+  "run_attempt": 1,
+  "source_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "checkout_role": "merge",
+  "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "original_endpoint_tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "original_endpoint_request_count": 1,
+  "response_field": null,
+  "reported_tool_error": true,
+  "exception": null,
+  "classification": {
+    "kind": "unavailable_response",
+    "original_log_available": false,
+    "reason": "Complete string body unavailable."
+  },
+  "complete_decoded_utf8_response": null,
+  "complete_unavailable_response_record": {
+    "size_bytes": 288,
+    "sha256": "73c6197571bd4ec135c84475db34c73ba9a9ff574637f6d5750fe9b4035f29cc",
+    "git_blob": "4f22f521d72e30cdfcfe73a73f7ed4910504c836"
+  },
+  "leading_utf8_bom_preserved": false,
+  "whole_git_readback_exact": true,
+  "semantic_analysis_performed": false,
+  "no_retry_or_alternate_original": true,
+  "original_artifact_requests": 0
+}

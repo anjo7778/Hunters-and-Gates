@@ -1,0 +1,453 @@
+{
+  "schema": 1,
+  "kind": "combined157af_native_owner_final_original_custody_evidence_map",
+  "registry": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "source_binding": "77158b1674e1a0a82a0f285717992994f5e3434c",
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "final_ledger": "2bb6000d3875b9ab397eb4294f3b643aef3d9fec",
+  "owner": "/root/merge_native_systems",
+  "counts": {
+    "allocated": 7,
+    "consumed": 7,
+    "full_originals_saved": 5,
+    "retrieval_failures": 2,
+    "unconsumed": 0
+  },
+  "files": [
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/core/returned-tool-error-envelope.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f22f521d72e30cdfcfe73a73f7ed4910504c836",
+      "size_bytes": 288,
+      "sha256": "73c6197571bd4ec135c84475db34c73ba9a9ff574637f6d5750fe9b4035f29cc",
+      "role": "complete returned tool-error envelope; not a job log",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/core/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36905d19c8e6f003bb5811a315f91d3c18f89f71",
+      "size_bytes": 1444,
+      "sha256": "38d6ba5089eeb92860ea8cd31bbacad6f3efce1eae931dde60a941371a194d08",
+      "role": "once-only original-response custody before interpretation",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/core/terminal-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be3aee81a44fb54290819405bc46929cd66b93dc",
+      "size_bytes": 27143,
+      "sha256": "07683f8eb1c6d4b68533c6802a9f8a3d2c20439de8ee37a3fcdb02c5cb10396c",
+      "role": "fresh original run/job/source metadata before the request",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/core/request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "072ee6bc2f158f2d2b7206522c195e45bc65cb37",
+      "size_bytes": 1855,
+      "sha256": "512db051993e4d2b141bfdc86ab083bcd00225e206d198abdce9c268186399c8",
+      "role": "durable request intent",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/core/consumed-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f82a8ce12884e5d9b6c16ad45337a73925bdc56c",
+      "size_bytes": 12984,
+      "sha256": "5280f71c30e450fdf9f03f450b5fa34f07092a3b875e6f2fc9b2daea4decdbcf",
+      "role": "durable consumed marker saved/read back before original endpoint",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/core/retrieval-failure-final.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379",
+      "size_bytes": 1794,
+      "sha256": "a4197c90ac73f6a3979c332ce9a69d5dee981a48132cbef1ff42d819ed5d174b",
+      "role": "permanently spent original; no native failure-cause inference",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/staff/original-actions.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d50329467d343f1548db20bfec734198245a5b5",
+      "size_bytes": 248968,
+      "sha256": "68d41a002d224e5d977cff78c3551636160fd4f73ed901c7d5d3dbb72eecba4b",
+      "role": "complete unchanged decoded original Actions log",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/staff/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9ada3c6518226c5acb7cdccaa7eea98c2d54769",
+      "size_bytes": 1575,
+      "sha256": "663a4d5b3aae64558684a50b594f0e91a2923be22ed56d54ba8ce72b09d57b10",
+      "role": "once-only original-response custody before interpretation",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/staff/terminal-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24d43cb13d9d98f5954c99a3eb071654d2a74d2d",
+      "size_bytes": 24357,
+      "sha256": "d3f4cc34c96deac1b6a96463ff8a56e611ffaa6e32fe18e77e4dc84e1298bb62",
+      "role": "fresh original run/job/source metadata before the request",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/staff/request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27f8471ef6bd8617bdf72e28c71915542cabe98f",
+      "size_bytes": 1806,
+      "sha256": "98ec767ac1a03c8b7dd8e7fac0722f2ebd9c6fc3c81aec47f21720696b9bf2fe",
+      "role": "durable request intent",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/staff/consumed-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "380b4ed94858f170bff5f60a077a3ab420f198c0",
+      "size_bytes": 13473,
+      "sha256": "a730f328823372f7bf34a48871b12542b9b0fe8521f4378baca26de20ef65fb6",
+      "role": "durable consumed marker saved/read back before original endpoint",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/native-modern/returned-tool-error-envelope.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f22f521d72e30cdfcfe73a73f7ed4910504c836",
+      "size_bytes": 288,
+      "sha256": "73c6197571bd4ec135c84475db34c73ba9a9ff574637f6d5750fe9b4035f29cc",
+      "role": "complete returned tool-error envelope; not a job log",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/native-modern/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b319c897ca8a6024f391a16e52b3e4dbbb9a6c24",
+      "size_bytes": 1444,
+      "sha256": "55c52ec5a2fec97a067fb7fb4843843d611ba79973cab76d52daf8f0aaa1be35",
+      "role": "once-only original-response custody before interpretation",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/native-modern/terminal-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "440b6db779759dae1f9ab435ceebffe9bd2d9347",
+      "size_bytes": 23416,
+      "sha256": "33e8d449369a97bc46d31cc13356f2a0e1ffe641a8979fae680eeb6c90a56ed1",
+      "role": "fresh original run/job/source metadata before the request",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/native-modern/request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "562c28002fdf77f0745c9ca14147ce420f62703f",
+      "size_bytes": 1841,
+      "sha256": "a1506428ce72b361465144b2affc92dc20706498ffbab59d87f68438ac22000e",
+      "role": "durable request intent",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/native-modern/consumed-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99b8b1184ccda20bee92b61a6a51c137f4a532b5",
+      "size_bytes": 16419,
+      "sha256": "908e705661aa6b0f65dca295d5ee153bdd836ed9ee73a576b9c4a300bdee64b9",
+      "role": "durable consumed marker saved/read back before original endpoint",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/native-modern/retrieval-failure-final.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ca2c6a565d00d6f5a74ab603b602ee2a8af320e",
+      "size_bytes": 1896,
+      "sha256": "fc9f86d82b015ec08919a9d268506525e5f36244c9234af556957308da838cd8",
+      "role": "permanently spent original; no native failure-cause inference",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/preflight-linux/original-actions.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee7ebfd68ff08c3694eaeb733056c1c5cd69547c",
+      "size_bytes": 689356,
+      "sha256": "3ae6f26e25db88819ab490d42707b0f426af893d4ba0855471102921e0f6f6bb",
+      "role": "complete unchanged decoded original Actions log",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/preflight-linux/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cededae2acdedb7293af74e6ee796ad5fb51a4b",
+      "size_bytes": 1505,
+      "sha256": "fc2db2ef1c25e2ae95c7dc1e4131d24429b8671bbc8abcf37e75d7b6d5be3efa",
+      "role": "once-only original-response custody before interpretation",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/preflight-linux/terminal-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e6a1ec8cf14ef80bde8a49f9b0b67b660c2fce7",
+      "size_bytes": 30255,
+      "sha256": "0644aea04d648795bce40b685bbca85f5c06d282e245bf99a526a03b318c5f33",
+      "role": "fresh original run/job/source metadata before the request",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/preflight-linux/request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "109aa3df3acfeb7dfb8cb9435a651a4ec8a53ac6",
+      "size_bytes": 1960,
+      "sha256": "8e4a77f1fec472d62ebb8ae11d792d7c5f29c89240924843f8ffd0b7bd1a7749",
+      "role": "durable request intent",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/preflight-linux/consumed-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6bab9c432f879b8fca082adc556b2ab58dab5e5",
+      "size_bytes": 11867,
+      "sha256": "544665b7504201cb59206c499ab897af0447e6376a62d95cebfa576cba4825fd",
+      "role": "durable consumed marker saved/read back before original endpoint",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/preflight-windows/original-actions.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "918a05d7d1a64d9a71112304ccef0a9f71a00ef3",
+      "size_bytes": 557393,
+      "sha256": "123edd70d13c2663a5187ea2c2105061ff310534b8278d35e25f2dd997129d10",
+      "role": "complete unchanged decoded original Actions log",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/preflight-windows/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0085e65e6fee1bb71edf73f5f4c15cc2fc080fc",
+      "size_bytes": 1574,
+      "sha256": "38dc7d6220c38e8cd99dcae7ec40313150c6fe631eb93b9288dbfd11636dcc5b",
+      "role": "once-only original-response custody before interpretation",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/preflight-windows/terminal-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9de39ce1ddfc11c75659a99b2870f8b32bf6cae0",
+      "size_bytes": 22176,
+      "sha256": "fd1610d0f4ac8ae6a77b7ff5a4fc058a6461c58d4d1c54fbf15b9cba35886aa6",
+      "role": "fresh original run/job/source metadata before the request",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/preflight-windows/request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ecaf9db51614967caf3dfffe8435151063a2cc2",
+      "size_bytes": 1899,
+      "sha256": "678f002b1525266986b4cb2a0d04fad66f6191fd626e314c78ad5bd2c0c2ab45",
+      "role": "durable request intent",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/preflight-windows/consumed-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d452d90a4ed913136cb7bcb11b60e42a56e325c",
+      "size_bytes": 12432,
+      "sha256": "8c2bbb319431f00290222dbaf6e19ea63b57f95031acf11342a360e79470cccc",
+      "role": "durable consumed marker saved/read back before original endpoint",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/restart-linux/original-actions.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bd538adadba0bb54f44ac686a276e22595c7142",
+      "size_bytes": 81473,
+      "sha256": "f2aa36a90899f1aa3a520ae6f70b7e9815ded10759155444f965cd6cdc322358",
+      "role": "complete unchanged decoded original Actions log",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/restart-linux/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c30dede4579cd4a1991eb5199f965f875cd22be9",
+      "size_bytes": 1573,
+      "sha256": "102546c4d959e5c6945b7f72cd47730bbcec7468a89ea2494986eae52d32af34",
+      "role": "once-only original-response custody before interpretation",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/restart-linux/terminal-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03d18d276956170a922dd81fd8ec5b91abe073b9",
+      "size_bytes": 22239,
+      "sha256": "d6f2d4ec7badef8b4e274ca758ae19b4fd57dfbd38db379b167f332ac5e62742",
+      "role": "fresh original run/job/source metadata before the request",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/restart-linux/request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d22003f856aac441b7fa9ff22dd9da7b1b88370e",
+      "size_bytes": 1877,
+      "sha256": "228192f94d4424c8be11c65b8ee86c6a0d8fb060ece42bef7d813526f96d7e20",
+      "role": "durable request intent",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/restart-linux/consumed-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78ab09e48896668b38b9dd614dd0dd62ac2918a3",
+      "size_bytes": 14033,
+      "sha256": "5535a9f267be4c2fd8239ce2fea02c47b7db179b2c827ee102836cffc5cbeb63",
+      "role": "durable consumed marker saved/read back before original endpoint",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/restart-windows/original-actions.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73e6ccfe2c1cef2d5319cfab7e667beef563f230",
+      "size_bytes": 85247,
+      "sha256": "935be9f676c7068454fb2d4824ead1b8d829ca098f76b01184640dea43cd12de",
+      "role": "complete unchanged decoded original Actions log",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/restart-windows/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d12611b77d4131a148367d47711dbc4a0060a17",
+      "size_bytes": 1573,
+      "sha256": "f342af8291ae89c4f6b918beb4b40173dd004b1f8292f7681a14ad806af7840d",
+      "role": "once-only original-response custody before interpretation",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/restart-windows/terminal-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d99942a967383a5f7789664eb1fe219549382bc",
+      "size_bytes": 22302,
+      "sha256": "19ff6705582802f2681bee99961d262ea9c4112cdd6caabf5ad5cfe72905ae1e",
+      "role": "fresh original run/job/source metadata before the request",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/restart-windows/request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31d3a089a262961b059b181c8b6046d612b72704",
+      "size_bytes": 1884,
+      "sha256": "37599c1c42f4a166ab132e6cac0c928c1358c09bf8c3015ade2a0aa5a2f79953",
+      "role": "durable request intent",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/restart-windows/consumed-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72e8911f1d206f9af6f81695e4a00ffae300a003",
+      "size_bytes": 14586,
+      "sha256": "94d7ead74c7fe8fce2aae38d1f684c17cffc8b756a98712062666bddecd7fdb2",
+      "role": "durable consumed marker saved/read back before original endpoint",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/transport-error.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f782bfb971579da3526777e7554adc7c339d860",
+      "size_bytes": 114,
+      "sha256": "638662db8c5347c77a12603f4be7a9cd9456cd77d44923cbd06bc5addd59ae2a",
+      "role": "exact identical 114-byte error text separately classified from logs",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/owner-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bb6000d3875b9ab397eb4294f3b643aef3d9fec",
+      "size_bytes": 16620,
+      "sha256": "a9d62134dcb06b0b064705b54116a7f4ffb8498c44f430d27ce2ae8a5eec5b74",
+      "role": "final seven-job original budget ledger",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/five-log-outcomes.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68381e797c503c7c729fd8d69e68dc9d1f1a6bc4",
+      "size_bytes": 103728,
+      "sha256": "5f3ef5372d3f34945f1dc14ff1a805866ffa70bf0c8ea587822cf0a6a205d66d",
+      "role": "five saved originals only; exact source/result static evidence",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/check-five-log-outcomes.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e29e3e2441d07109cc01f3fa985b2ad7fdb2bcf6",
+      "size_bytes": 6488,
+      "sha256": "2cca8884cc7f5b8c0cff66e58de08596a7b050492fba4707cb791f145e54648e",
+      "role": "five saved originals only; exact source/result static evidence",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/five-log-outcomes-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0262b32f9ef862a3ef4e0e46888b54bad091b4d1",
+      "size_bytes": 12535,
+      "sha256": "faf25030e529a036d4e67e05296ac28012da2ee60105c9e09a57548e417410a8",
+      "role": "five saved originals only; exact source/result static evidence",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-canonical21-native-owner/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28bbc88bef4165b0e1b1d5695489bfc6a00b2091",
+      "size_bytes": 3341,
+      "sha256": "b813f4f90e930d0b3891d77c77651fd7f7d918783a5afa0d9b684b7f69c83d6f",
+      "role": "complete owned original-custody and five-log outcome scope",
+      "full_readback": true
+    }
+  ],
+  "original_zip_requests": 0,
+  "all_listed_objects_saved_and_full_readback": true,
+  "whole_phase6_acceptance": false
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "allocated_original_job_log_transport_failure_custody",
+  "recorded_at": "2026-12-05 09:19:11 UTC",
+  "lane": "city",
+  "owner": "/root/merge_client_acceptance",
+  "run_id": 47501304718,
+  "job_id": 145615715028,
+  "job_name": "city-smoke / rendered-cities",
+  "source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "event": "pull_request",
+    "attempt": 1
+  },
+  "allocation_registry": {
+    "size_bytes": 25045,
+    "sha256": "0e77936e2959c1678cc58dda228eaa77125e211c795d98571a9b739bde5b6b35",
+    "git_blob": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7"
+  },
+  "source_binding": {
+    "size_bytes": 130453,
+    "sha256": "f301fd793512b6dd31aa99d8b7ba5c79ef1d52f9575190667ec9ddbda1be0927",
+    "git_blob": "77158b1674e1a0a82a0f285717992994f5e3434c"
+  },
+  "terminal_metadata": {
+    "size_bytes": 22491,
+    "sha256": "a2ddd4ff58e6f081f09526c24e68a66fc4e4c8422da7979008d5ff2e12128b11",
+    "git_blob": "459732832219898c87c436c65f434192613f4d3d"
+  },
+  "intent": {
+    "size_bytes": 1859,
+    "sha256": "5276a49a2e731eca3833ebf1acd68d4c56a43de221fc5cb7c7c68b9283753ec3",
+    "git_blob": "63cb1cd77bae816f6d1323d497bfad078f8db962"
+  },
+  "consumed_before_request": {
+    "size_bytes": 12357,
+    "sha256": "d75b864870e62d0d7a76db88c207d47871fe19242414a0f0d612e5e911ebc299",
+    "git_blob": "d52b810f612e082823629450c7ea8107cd0b752f"
+  },
+  "requested_at": "2026-12-05 09:18:48 UTC",
+  "original_endpoint_requests": 1,
+  "original_budget_permanently_consumed": true,
+  "original_log_available": false,
+  "original_log": null,
+  "failure_kind": "Transport closed",
+  "received_error_body": {
+    "size_bytes": 114,
+    "sha256": "638662db8c5347c77a12603f4be7a9cd9456cd77d44923cbd06bc5addd59ae2a",
+    "git_blob": "2f782bfb971579da3526777e7554adc7c339d860"
+  },
+  "error_body_is_not_an_original_log": true,
+  "complete_tool_response_record": {
+    "size_bytes": 779,
+    "sha256": "19e3abbeb4ebc989f8716dc8ac2314a08d00f8611ba262a534ab7e701905c9bd",
+    "git_blob": "40cc0f45fb44afde8d277e65826882d9b5dc5e1e"
+  },
+  "reported_tool_error": true,
+  "original_shape_classification": {
+    "kind": "unavailable_response",
+    "original_log_available": false,
+    "reason": "Complete string body unavailable."
+  },
+  "error_text_classification": {
+    "kind": "tool_error_text_not_a_job_log",
+    "original_log_available": false,
+    "reason": "Transport closed"
+  },
+  "retry_permitted": false,
+  "alternate_original_endpoint_permitted": false,
+  "original_artifact_requested": false,
+  "scope": "Fresh exact terminal job metadata is SUCCESS, but the sole original log request returned only the saved tool error. No original log bytes were received or analyzed. The successful job conclusion does not turn the error body into native evidence."
+}

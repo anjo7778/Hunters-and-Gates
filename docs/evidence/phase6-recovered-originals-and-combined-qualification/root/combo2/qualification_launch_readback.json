@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "kind": "first_canonical21_combined_source_launch_readback",
+  "observed_at": "2026-12-05 08:55:08 UTC",
+  "launch_intent": "5aeae8ac907a9d3510a63bf9600f9161e9bb9389",
+  "update_response": "21b511059335c69aabfa101ec4b3c56e3feed77f",
+  "actual_ref": {
+    "ref": "refs/heads/integration/phase6-native-closeout-20261204",
+    "node_id": "REF_kwDOWB8r6NoANnJlZnMvaGVhZHMvaW50ZWdyYXRpb24vcGhhc2U2LW5hdGl2ZS1jbG9zZW91dC0yMDI2MTIwNA",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/integration/phase6-native-closeout-20261204",
+    "object": {
+      "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    }
+  },
+  "actual_main": {
+    "ref": "refs/heads/main",
+    "node_id": "REF_kwDOWB8r6K9yZWZzL2hlYWRzL21haW4",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/main",
+    "object": {
+      "sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    }
+  },
+  "pr": {
+    "number": 206,
+    "state": "open",
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "merge_commit_sha": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "mergeable": true
+  },
+  "actual_test_merge": {
+    "sha": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "ordered_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ]
+  },
+  "complete_generated_merge_proof": "cc0a27748b31857b230f65adaa618e95b129b634",
+  "first_observed_required_runs": [
+    {
+      "id": 47501304584,
+      "name": "Minecraft 1.21.1 NeoForge compatibility",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 1029,
+      "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304584/jobs",
+      "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304584/logs",
+      "workflow_id": 436199408
+    },
+    {
+      "id": 47501304700,
+      "name": "Phase 6 native workshop process restart",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 80,
+      "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304700/jobs",
+      "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304700/logs",
+      "workflow_id": 439723108
+    },
+    {
+      "id": 47501304603,
+      "name": "Optional currency candidate",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 27,
+      "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304603/jobs",
+      "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304603/logs",
+      "workflow_id": 438831284
+    },
+    {
+      "id": 47501304568,
+      "name": "Phase 6 workshop diagnostic preflight",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 125,
+      "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304568/jobs",
+      "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304568/logs",
+      "workflow_id": 439070416
+    },
+    {
+      "id": 47501304718,
+      "name": "Hunter powers addon",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1809,
+      "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304718/jobs",
+      "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304718/logs",
+      "workflow_id": 436284763
+    },
+    {
+      "id": 47501304560,
+      "name": "Curios dependency audit",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 14,
+      "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304560/jobs",
+      "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304560/logs",
+      "workflow_id": 437888317
+    },
+    {
+      "id": 47501304621,
+      "name": "Phase 3.17 history rules",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 195,
+      "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304621/jobs",
+      "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304621/logs",
+      "workflow_id": 438570080
+    },
+    {
+      "id": 47501304624,
+      "name": "Published pack delivery smoke",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 126,
+      "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304624/jobs",
+      "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47501304624/logs",
+      "workflow_id": 436391207
+    }
+  ],
+  "source_decision": "0d2ebbb91c9736f4e0928d27cb74726545318efb",
+  "original_log_requests": 0,
+  "original_artifact_requests": 0,
+  "all21_qualification_pending": true,
+  "main_release_activation_unchanged": true,
+  "native_acceptance_granted": false
+}

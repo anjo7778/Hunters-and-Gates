@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "once_only_original_job_log_request_intent",
+  "owner": "native",
+  "created_at": "2026-12-05 09:12:27 UTC",
+  "registry": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "prior_ledger": "78ab09e48896668b38b9dd614dd0dd62ac2918a3",
+  "terminal_binding": "2d99942a967383a5f7789664eb1fe219549382bc",
+  "lane": "restart-windows",
+  "run_id": 47501304700,
+  "job_id": 145615715006,
+  "job_name": "native-process-restart (windows-latest, Windows)",
+  "workflow": ".github/workflows/phase6-workshop-restart.yml",
+  "checkout_role": "head",
+  "expected_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "expected_base": null,
+  "artifact_names": [
+    "phase6-workshop-restart-Windows-157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "status_at_registration": "queued",
+  "conclusion_at_registration": null,
+  "original_log_budget": 1,
+  "original_log_consumed": false,
+  "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+  "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+  "endpoint_tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "endpoint_arguments": {
+    "repo_full_name": "anjo7778/Hunters-and-Gates",
+    "job_id": 145615715006
+  },
+  "response_field": "structuredContent.content",
+  "commitment": "Only one original request after fully read-back consumed marker. Any transport/tool/shape failure is permanently spent. Preserve complete untouched UTF8/BOM and full saved-Git readback before interpretation; no alternate original or ZIP."
+}

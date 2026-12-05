@@ -1,0 +1,2395 @@
+{
+  "schema": 1,
+  "kind": "phase6_checkpoint10_metadata_composition_proof",
+  "passed": true,
+  "checks_count": 561,
+  "checks": [
+    {
+      "label": "complete input identity state",
+      "ok": true
+    },
+    {
+      "label": "complete input identity custody",
+      "ok": true
+    },
+    {
+      "label": "complete input identity root_inventory",
+      "ok": true
+    },
+    {
+      "label": "complete input identity normalized",
+      "ok": true
+    },
+    {
+      "label": "complete input identity ferry_map",
+      "ok": true
+    },
+    {
+      "label": "complete input identity modern_map",
+      "ok": true
+    },
+    {
+      "label": "complete input identity final21_map",
+      "ok": true
+    },
+    {
+      "label": "complete input identity journey_map",
+      "ok": true
+    },
+    {
+      "label": "complete input identity analysis_map",
+      "ok": true
+    },
+    {
+      "label": "complete input identity readme",
+      "ok": true
+    },
+    {
+      "label": "fixed freeze/base bindings",
+      "ok": true
+    },
+    {
+      "label": "six normalized components",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev10/frozen_custody.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev10/frozen_custody.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev10/frozen_state.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev10/frozen_state.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/cas_intent.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/cas_intent.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/cas_readback.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/cas_readback.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/composition_checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/composition_checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/composition_proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/composition_proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer_checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer_checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer_proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer_proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/final_additions_map.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/final_additions_map.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/full_plan.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/full_plan.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/root_tree_proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/root_tree_proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/absence_receipt.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/absence_receipt.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer_checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer_checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer_proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer_proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/filled_contract.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/filled_contract.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_evidence_map.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_evidence_map.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_handoff.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_handoff.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_pending_contract.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_pending_contract.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/full_plan.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/full_plan.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/launch_intent.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/launch_intent.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/launch_readback.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/launch_readback.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/registration.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/registration.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_source_review.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_source_review.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_static_proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_static_proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_tree_proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_tree_proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_base.txt",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_base.txt",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_combined_candidate.txt",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_combined_candidate.txt",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_composition.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_composition.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_modern.txt",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_modern.txt",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer_checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer_checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer_proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer_proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_windows.txt",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_windows.txt",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/jr2/prereview_map.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/jr2/prereview_map.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-coarse-survey-cost.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-coarse-survey-cost.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-cold_signal-async-readiness.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-cold_signal-async-readiness.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-landmark-async-readiness.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-landmark-async-readiness.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-landmark-failure-observation.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-landmark-failure-observation.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-native.xml",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-native.xml",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-terrain-cost.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-terrain-cost.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-weapon-funds-observations.log",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-weapon-funds-observations.log",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/inspection.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/inspection.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/source.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/source.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-coarse-survey-cost.json.gz",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-coarse-survey-cost.json.gz",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-coarse-survey-cost.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-coarse-survey-cost.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-cold_signal-async-readiness.json.gz",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-cold_signal-async-readiness.json.gz",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-cold_signal-async-readiness.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-cold_signal-async-readiness.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-async-readiness.json.gz",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-async-readiness.json.gz",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-async-readiness.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-async-readiness.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-failure-observation.json.gz",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-failure-observation.json.gz",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-failure-observation.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-failure-observation.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-native.xml.gz",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-native.xml.gz",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-native.xml.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-native.xml.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-terrain-cost.json.gz",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-terrain-cost.json.gz",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-terrain-cost.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-terrain-cost.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-weapon-funds-observations.log.gz",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-weapon-funds-observations.log.gz",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-weapon-funds-observations.log.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-weapon-funds-observations.log.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-source.json.gz",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-source.json.gz",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-source.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-source.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-weapon-funds-retention.json.gz",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-weapon-funds-retention.json.gz",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-weapon-funds-retention.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-weapon-funds-retention.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/weapon-funds-retention.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/weapon-funds-retention.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/absence_receipt.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/absence_receipt.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/artifact_consumed.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/artifact_consumed.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/artifact_metadata_binding.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/artifact_metadata_binding.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/composition_proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/composition_proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer_checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer_checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer_proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer_proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/decoder_binding.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/decoder_binding.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/filled_contract.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/filled_contract.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_evidence_map.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_evidence_map.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_handoff.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_handoff.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_pending_contract.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_pending_contract.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/fresh_original_metadata.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/fresh_original_metadata.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/full_plan.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/full_plan.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/independent_map.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/independent_map.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/launch_intent.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/launch_intent.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/launch_readback.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/launch_readback.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/log_consumed.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/log_consumed.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/log_intent.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/log_intent.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/original_custody.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/original_custody.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/original_log.txt",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/original_log.txt",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_fill.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_fill.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_spec.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_spec.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_workflow.txt",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_workflow.txt",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/recovery.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/recovery.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/registration.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/registration.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_actual_source_binding.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_actual_source_binding.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_outcome.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_outcome.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_source_review.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_source_review.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_static_proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_static_proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_tree_proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_tree_proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/terminal_tree_binding.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/terminal_tree_binding.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/terminal.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/terminal.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/original_log_classification_guard.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/original_log_classification_guard.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/original_log_classification_proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/original_log_classification_proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_body.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_body.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_intent.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_intent.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_readback.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_readback.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/q21/map.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/q21/map.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/author-review.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/author-review.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/complete-output-projection.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/complete-output-projection.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/output-projection-receipt.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/output-projection-receipt.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-review.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-review.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-binding.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-binding.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-review.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-review.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/README.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/README.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/ready-false-contract.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/ready-false-contract.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/source-api-binding.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/source-api-binding.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/source-checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/source-checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/source-indexed-derivation.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/source-indexed-derivation.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/source-manifest.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/source-manifest.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/source-map.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/source-map.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/source-proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/source-proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/source.patch",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/source.patch",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/source/RailNativeProtocolObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/source/RailNativeProtocolObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/source/RailPassengerProtocolObservation.java",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/source/RailPassengerProtocolObservation.java",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-ferry-native-floor-clamp-observation/supporting-upstream-VehicleRidingMovement.java",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-ferry-native-floor-clamp-observation/supporting-upstream-VehicleRidingMovement.java",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-fresh-final21-readiness-20261205/check-readiness.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-fresh-final21-readiness-20261205/check-readiness.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-fresh-final21-readiness-20261205/proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-fresh-final21-readiness-20261205/proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-fresh-final21-readiness-20261205/readiness.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-fresh-final21-readiness-20261205/readiness.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-fresh-final21-readiness-20261205/README.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-fresh-final21-readiness-20261205/README.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/README.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/README.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/source-closure.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/source-closure.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/source-selections.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/source-selections.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-actual-independent/analysis.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-actual-independent/analysis.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-actual-independent/checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-actual-independent/checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-actual-independent/literal-and-source-spans.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-actual-independent/literal-and-source-spans.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-actual-independent/proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-actual-independent/proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/artifact-lineage.patch",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/artifact-lineage.patch",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/author-review.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/author-review.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/baseline/decoder.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/baseline/decoder.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/baseline/fixed-spec.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/baseline/fixed-spec.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/baseline/reader-workflow.yml",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/baseline/reader-workflow.yml",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/baseline/reader.py",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/baseline/reader.py",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/composition-proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/composition-proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/review.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/review.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/decoder.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/decoder.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/fixed-spec.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/fixed-spec.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/handoff.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/handoff.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/indexed-derivation.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/indexed-derivation.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/original/artifact-metadata.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/original/artifact-metadata.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/original/corrected-log-retrieval-failure.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/original/corrected-log-retrieval-failure.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/original/received-connector-error.txt",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/original/received-connector-error.txt",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/original/root-source-tree-binding.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/original/root-source-tree-binding.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/original/terminal-metadata.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/original/terminal-metadata.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/pending-contract-before-peers.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/pending-contract-before-peers.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/pending-contract.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/pending-contract.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/proof.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/review.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/review.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/source-binding.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/source-binding.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/reader-workflow.yml",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/reader-workflow.yml",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/reader.py",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/reader.py",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/README.md",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/README.md",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/review-inputs/current-owned-dependency-source-map.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/review-inputs/current-owned-dependency-source-map.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/source-and-metadata-binding.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/source-and-metadata-binding.json",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/source-checker.js",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/source-checker.js",
+      "ok": true
+    },
+    {
+      "label": "safe unique evidence payload path docs/evidence/phase6-modern-owned-dependency-originals/source-proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete normalized tuple docs/evidence/phase6-modern-owned-dependency-originals/source-proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete component map binding root_inventory",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev10/frozen_custody.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev10/frozen_state.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/cas_intent.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/cas_readback.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/composition_checker.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/composition_proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer_checker.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer_proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer.md",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/final_additions_map.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/full_plan.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/root_tree_proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/absence_receipt.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer_checker.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer_proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer.md",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/filled_contract.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_evidence_map.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_handoff.md",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_pending_contract.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/full_plan.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/launch_intent.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/launch_readback.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/registration.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_source_review.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_static_proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_tree_proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_base.txt",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_combined_candidate.txt",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_composition.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_modern.txt",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer_checker.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer_proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer.md",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_windows.txt",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/jr2/prereview_map.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-coarse-survey-cost.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-cold_signal-async-readiness.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-landmark-async-readiness.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-landmark-failure-observation.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-native.xml",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-terrain-cost.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-weapon-funds-observations.log",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/inspection.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/source.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-coarse-survey-cost.json.gz",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-coarse-survey-cost.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-cold_signal-async-readiness.json.gz",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-cold_signal-async-readiness.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-async-readiness.json.gz",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-async-readiness.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-failure-observation.json.gz",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-failure-observation.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-native.xml.gz",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-native.xml.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-terrain-cost.json.gz",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-terrain-cost.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-weapon-funds-observations.log.gz",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-weapon-funds-observations.log.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-source.json.gz",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-source.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-weapon-funds-retention.json.gz",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-weapon-funds-retention.json.gz.base64",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/weapon-funds-retention.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/absence_receipt.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/artifact_consumed.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/artifact_metadata_binding.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/composition_proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer_checker.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer_proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer.md",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/decoder_binding.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/filled_contract.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_evidence_map.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_handoff.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_pending_contract.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/fresh_original_metadata.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/full_plan.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/independent_map.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/launch_intent.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/launch_readback.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/log_consumed.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/log_intent.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/original_custody.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/original_log.txt",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_fill.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_spec.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_workflow.txt",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/recovery.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/registration.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_actual_source_binding.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_outcome.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_source_review.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_static_proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_tree_proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/terminal_tree_binding.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/terminal.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/original_log_classification_guard.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/original_log_classification_proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_body.md",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_intent.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_readback.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance ev10.root_inventory docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/q21/map.json",
+      "ok": true
+    },
+    {
+      "label": "complete component map binding ferry_map",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/source/RailPassengerProtocolObservation.java",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/source/RailNativeProtocolObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/source-map.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/source-manifest.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/source-indexed-derivation.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/source.patch",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/source-checker.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/source-proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/source-api-binding.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/complete-output-projection.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/output-projection-receipt.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/README.md",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/author-review.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/supporting-upstream-VehicleRidingMovement.java",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-review.md",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-checker.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-binding.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-review.md",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-checker.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance fl.final_evidence_map docs/evidence/phase6-ferry-native-floor-clamp-observation/ready-false-contract.json",
+      "ok": true
+    },
+    {
+      "label": "complete component map binding modern_map",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/README.md",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/artifact-lineage.patch",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/author-review.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/baseline/decoder.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/baseline/fixed-spec.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/baseline/reader-workflow.yml",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/baseline/reader.py",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/composition-proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/checker.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/review.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/decoder.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/fixed-spec.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/handoff.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/indexed-derivation.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/original/artifact-metadata.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/original/corrected-log-retrieval-failure.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/original/received-connector-error.txt",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/original/root-source-tree-binding.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/original/terminal-metadata.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/pending-contract-before-peers.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/pending-contract.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/checker.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/review.md",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/source-binding.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/reader-workflow.yml",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/reader.py",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/review-inputs/current-owned-dependency-source-map.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/source-and-metadata-binding.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/source-checker.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.final_evidence_map docs/evidence/phase6-modern-owned-dependency-originals/source-proof.json",
+      "ok": true
+    },
+    {
+      "label": "complete component map binding final21_map",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance q21.map docs/evidence/phase6-fresh-final21-readiness-20261205/readiness.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance q21.map docs/evidence/phase6-fresh-final21-readiness-20261205/check-readiness.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance q21.map docs/evidence/phase6-fresh-final21-readiness-20261205/proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance q21.map docs/evidence/phase6-fresh-final21-readiness-20261205/README.md",
+      "ok": true
+    },
+    {
+      "label": "complete component map binding journey_map",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance jr2.prereview_map docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/source-closure.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance jr2.prereview_map docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/source-selections.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance jr2.prereview_map docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/checker.js",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance jr2.prereview_map docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance jr2.prereview_map docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/README.md",
+      "ok": true
+    },
+    {
+      "label": "complete component map binding analysis_map",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.independent_map docs/evidence/phase6-modern-owned-dependency-actual-independent/analysis.md",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.independent_map docs/evidence/phase6-modern-owned-dependency-actual-independent/literal-and-source-spans.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.independent_map docs/evidence/phase6-modern-owned-dependency-actual-independent/proof.json",
+      "ok": true
+    },
+    {
+      "label": "exact source row and verbatim provenance mr2.independent_map docs/evidence/phase6-modern-owned-dependency-actual-independent/checker.js",
+      "ok": true
+    },
+    {
+      "label": "170 unchanged source rows and exact mapped bytes",
+      "ok": true
+    },
+    {
+      "label": "all phase6 and combined acceptance false",
+      "ok": true
+    },
+    {
+      "label": "historical21 exact outcome and spent state",
+      "ok": true
+    },
+    {
+      "label": "isolated Windows collection but denial unexercised",
+      "ok": true
+    },
+    {
+      "label": "actual Modern has two failures and cold pass",
+      "ok": true
+    },
+    {
+      "label": "original-reader launch/recovery separate from native outcome",
+      "ok": true
+    },
+    {
+      "label": "no wholeZIP root read or retained-copy request claimed",
+      "ok": true
+    },
+    {
+      "label": "actual observed in-progress state ferry_clamp",
+      "ok": true
+    },
+    {
+      "label": "actual observed in-progress state journey_vehicle",
+      "ok": true
+    },
+    {
+      "label": "frozen root original counts",
+      "ok": true
+    },
+    {
+      "label": "pending root logs unconsumed and exact ownership",
+      "ok": true
+    },
+    {
+      "label": "tool-error classification correction retained",
+      "ok": true
+    },
+    {
+      "label": "final21 and Journey reader preparations stay unlaunched/null",
+      "ok": true
+    },
+    {
+      "label": "final21 source roles unchanged",
+      "ok": true
+    },
+    {
+      "label": "nine binary creation plus base64 verification qualifications",
+      "ok": true
+    },
+    {
+      "label": "README required qualification Frozen at 2026-12-05 07:39:03 UTC",
+      "ok": true
+    },
+    {
+      "label": "README required qualification two failures",
+      "ok": true
+    },
+    {
+      "label": "README required qualification 45 consumed root original-job-log requests",
+      "ok": true
+    },
+    {
+      "label": "README required qualification two pending root-owned logs",
+      "ok": true
+    },
+    {
+      "label": "README required qualification 18 consumed original ZIP budgets",
+      "ok": true
+    },
+    {
+      "label": "README required qualification two consumed retained-copy ZIP budgets",
+      "ok": true
+    },
+    {
+      "label": "README required qualification No direct binary Git readback is claimed",
+      "ok": true
+    },
+    {
+      "label": "README required qualification metadata-only composition review",
+      "ok": true
+    },
+    {
+      "label": "README required qualification INDEX.json lists all 173 other paths and expressly excludes itself",
+      "ok": true
+    },
+    {
+      "label": "README required qualification No correction or new diagnostic was selected at this freeze",
+      "ok": true
+    },
+    {
+      "label": "README required qualification not be merged as a production overlay",
+      "ok": true
+    },
+    {
+      "label": "README required qualification installed private-bytecode equivalence",
+      "ok": true
+    },
+    {
+      "label": "new metadata path distinct docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/checkpoint10-root-inventory.json",
+      "ok": true
+    },
+    {
+      "label": "new metadata path distinct docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/normalized-component-map.json",
+      "ok": true
+    },
+    {
+      "label": "172 payloads plus README give173 indexed paths",
+      "ok": true
+    },
+    {
+      "label": "174 complete addition tuples and self rule",
+      "ok": true
+    },
+    {
+      "label": "all170 rows structurally identical in both outputs",
+      "ok": true
+    },
+    {
+      "label": "every frozen state fact retained exactly",
+      "ok": true
+    }
+  ],
+  "inputs": {
+    "state": {
+      "size_bytes": 9227,
+      "sha256": "01e429e70bdf45a1a6920ba42700b4fbeebafe922c3759d72444b7900da8e6f7",
+      "git_blob": "fba0c66c6cdf3e1fceeea8a5d53c7d9fe623eea5"
+    },
+    "custody": {
+      "size_bytes": 86934,
+      "sha256": "4585418c442b2468d2295e0439d5fdc9f6cc6f24e1f61f0f08614054f151a9b1",
+      "git_blob": "535f7f0b84f27a76a0fe26c513cdd026bac2a4f9"
+    },
+    "root_inventory": {
+      "size_bytes": 52250,
+      "sha256": "452c2c2fca6e5183135dd4de9b20ac3ca365dd2756e4e274c1dd69a9aeb29b0c",
+      "git_blob": "e507e4ee3528999820a9448a225de8a45e4695ea"
+    },
+    "normalized": {
+      "size_bytes": 175419,
+      "sha256": "b66b96a51cf5fb7d42ab2ac0f0a2fd65284326b89c8f58d29c0e48bd3773a67a",
+      "git_blob": "5d0c922e9c9cd9b42a2a300cd30c845cb5f77be0"
+    },
+    "ferry_map": {
+      "size_bytes": 7658,
+      "sha256": "febdc3c81f14126bf7e0a8b77a272d2cf802a8b9813ddb1491a487eec9100c15",
+      "git_blob": "edb7f5b574dd019c6833c74a27ad7f9d860b26f3"
+    },
+    "modern_map": {
+      "size_bytes": 12479,
+      "sha256": "4be109f9d57544bb5dc2b09151b75bf259b52d572609eb8422c8328324c3de88",
+      "git_blob": "ec68a443dfb5c92bee6ad1c8343a23ad96bbcf33"
+    },
+    "final21_map": {
+      "size_bytes": 1301,
+      "sha256": "90446dee43fbe4e2b6b47aae0a12230a86a37eb6607fad315587f4f165f7b250",
+      "git_blob": "28b428042b26682a10c37f5ed1ab2091dd052fb4"
+    },
+    "journey_map": {
+      "size_bytes": 1836,
+      "sha256": "7d363181bf95eb57319dc288753f77b14d16c1ffb29689d4d82e7af95a0407ea",
+      "git_blob": "830567ae6ae95b862fe7785263da4630c299289b"
+    },
+    "analysis_map": {
+      "size_bytes": 1570,
+      "sha256": "c61ef27379b5dc9833e291c3b9b6ff27f5d5db40622434f3ec71560935a9782f",
+      "git_blob": "ffb6733c19d35e774ddfd93f07ef3ff8b77fecec"
+    },
+    "readme": {
+      "size_bytes": 9680,
+      "sha256": "ef2d78ed6150cd0d4222b95e322c9cd0b732d5380f66aed648cc759237a27aad",
+      "git_blob": "d2b501ee97af48e801e5a8f843fa5ccbf24d3f0d"
+    }
+  },
+  "components": [
+    {
+      "key": "root_inventory",
+      "component": "ev10.root_inventory",
+      "rows": 103,
+      "identity": {
+        "size_bytes": 52250,
+        "sha256": "452c2c2fca6e5183135dd4de9b20ac3ca365dd2756e4e274c1dd69a9aeb29b0c",
+        "git_blob": "e507e4ee3528999820a9448a225de8a45e4695ea"
+      }
+    },
+    {
+      "key": "ferry_map",
+      "component": "fl.final_evidence_map",
+      "rows": 22,
+      "identity": {
+        "size_bytes": 7658,
+        "sha256": "febdc3c81f14126bf7e0a8b77a272d2cf802a8b9813ddb1491a487eec9100c15",
+        "git_blob": "edb7f5b574dd019c6833c74a27ad7f9d860b26f3"
+      }
+    },
+    {
+      "key": "modern_map",
+      "component": "mr2.final_evidence_map",
+      "rows": 32,
+      "identity": {
+        "size_bytes": 12479,
+        "sha256": "4be109f9d57544bb5dc2b09151b75bf259b52d572609eb8422c8328324c3de88",
+        "git_blob": "ec68a443dfb5c92bee6ad1c8343a23ad96bbcf33"
+      }
+    },
+    {
+      "key": "final21_map",
+      "component": "q21.map",
+      "rows": 4,
+      "identity": {
+        "size_bytes": 1301,
+        "sha256": "90446dee43fbe4e2b6b47aae0a12230a86a37eb6607fad315587f4f165f7b250",
+        "git_blob": "28b428042b26682a10c37f5ed1ab2091dd052fb4"
+      }
+    },
+    {
+      "key": "journey_map",
+      "component": "jr2.prereview_map",
+      "rows": 5,
+      "identity": {
+        "size_bytes": 1836,
+        "sha256": "7d363181bf95eb57319dc288753f77b14d16c1ffb29689d4d82e7af95a0407ea",
+        "git_blob": "830567ae6ae95b862fe7785263da4630c299289b"
+      }
+    },
+    {
+      "key": "analysis_map",
+      "component": "mr2.independent_map",
+      "rows": 4,
+      "identity": {
+        "size_bytes": 1570,
+        "sha256": "c61ef27379b5dc9833e291c3b9b6ff27f5d5db40622434f3ec71560935a9782f",
+        "git_blob": "ffb6733c19d35e774ddfd93f07ef3ff8b77fecec"
+      }
+    }
+  ],
+  "outputs": {
+    "readme": {
+      "size_bytes": 9680,
+      "sha256": "ef2d78ed6150cd0d4222b95e322c9cd0b732d5380f66aed648cc759237a27aad",
+      "git_blob": "d2b501ee97af48e801e5a8f843fa5ccbf24d3f0d"
+    },
+    "index": {
+      "size_bytes": 188724,
+      "sha256": "71f05b1dfd20bf7f3028b609b77fb7ab485f60babd666f59039ae44832c36747",
+      "git_blob": "e61ca987ac4bcb7a6558768c32e7a01b5b95fb62"
+    },
+    "final_map": {
+      "size_bytes": 178637,
+      "sha256": "094a3c3097bfcfe76fc9e79bf0c221efc05294934de5aca58a797cc0e43213a3",
+      "git_blob": "c74194cd57f2651fc99ce39bb48bae8300d448cd"
+    }
+  },
+  "counts": {
+    "source_rows": 170,
+    "source_bytes": 14434361,
+    "payload_rows": 172,
+    "indexed_rows": 173,
+    "addition_rows": 174,
+    "total_mapped_bytes": 14860434
+  },
+  "existing_payload_bodies_reacquired": 0,
+  "full_tree_or_plan_requests": 0,
+  "original_endpoint_requests": 0,
+  "scope": "Pure V8 deterministic text/metadata composition. Frozen state/custody/maps and newly authored README are the only complete bodies used in this checker. Actual tree preservation and publication remain separate root gates."
+}

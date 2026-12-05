@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "root_fbb_original_reader_atomic_branch_readback",
+  "at_utc": "2026-12-05 08:18:53 UTC",
+  "branch": "diagnostic/phase6-ferry-clamp-originals-20261205",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-ferry-clamp-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAO3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtZmVycnktY2xhbXAtb3JpZ2luYWxzLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-ferry-clamp-originals-20261205",
+    "object": {
+      "sha": "138c9520872a36a6a99cb189a690e37de5d80d68",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/138c9520872a36a6a99cb189a690e37de5d80d68"
+    }
+  },
+  "actual_commit": {
+    "sha": "138c9520872a36a6a99cb189a690e37de5d80d68",
+    "node_id": "C_kwDOWB8r6NoAKDEzOGM5NTIwODcyYTM2YTZhOTljYjE4OWE2OTBlMzdkZTVkODBkNjg",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/138c9520872a36a6a99cb189a690e37de5d80d68",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/138c9520872a36a6a99cb189a690e37de5d80d68",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T08:13:00Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T08:13:00Z"
+    },
+    "tree": {
+      "sha": "dc2f5e5bf854141fed63e219439a1c64f78f2742",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/dc2f5e5bf854141fed63e219439a1c64f78f2742"
+    },
+    "message": "Preserve original successful Ferry clamp report with fixed one-shot custody",
+    "parents": [
+      {
+        "sha": "fbb9308de9db38fe532d00929ce31304e0123bad",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/fbb9308de9db38fe532d00929ce31304e0123bad",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/fbb9308de9db38fe532d00929ce31304e0123bad"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "contract": "74bca49258f57ffe9200022121c7df03833f714a",
+  "intent": "00c3d38405f465f9d61448bfa4f96f5528c93d0d",
+  "original_artifact_budget_consumed": "354f44f1f4ed28298c478994f7839cd8b1e178f5",
+  "fresh_absence": "e1fc25c5a5de62960a2654537a5a7938d3f74352",
+  "one_new_workflow_only": true,
+  "source_tree_peer": "5cecbe6b9e0efd54b2285683bd5b153b3db1f096",
+  "original_log_owner": "/root",
+  "original_log_requests": 0,
+  "native_acceptance": false
+}

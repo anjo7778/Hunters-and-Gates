@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "combined157af_ci_original_log_custody_receipt",
+  "lane": "curios",
+  "allocation": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "terminal_metadata": "cc4d6c953f5738adc91fb846d34da64046900491",
+  "intent": "beb00b61d643eb5b1814f0de68fbfe40a46db3e4",
+  "consumed_before_endpoint": "3854f49e18744f0ea48e26fb0dfbee55a690746e",
+  "original_endpoint_calls": 1,
+  "retry_or_alternate_calls": 0,
+  "original_log": {
+    "size_bytes": 9057,
+    "sha256": "fbea293f6995ab72d36d0cd748f051cc44698a6321ae4eed5ba0a77cbcabecf3",
+    "git_blob": "ebe5ba7422d4e1354cb979b61b10323e10def053"
+  },
+  "response_classification": {
+    "kind": "candidate_original_timestamped_job_log",
+    "original_log_available": true,
+    "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+  },
+  "full_readback": {
+    "complete": true,
+    "exact_string": true,
+    "utf8_hash_verified": true,
+    "bom_preserved": true
+  },
+  "analysis_started": false,
+  "checkout_role": "no_checkout",
+  "checkout_source": null,
+  "no_native_checkout_inferred": true
+}

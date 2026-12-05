@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "case_inventory_narrative_spacing_only_derivation",
+  "baseline": {
+    "size_bytes": 18677,
+    "sha256": "33182ab54a3d06125df08446a310787ee29396bb8245e09af954f6263d602ad6",
+    "git_blob": "25543de8ce5a51f359c325554925d499d9f0e567"
+  },
+  "current": {
+    "size_bytes": 18679,
+    "sha256": "705e1ef39dafa71d4582d514c416f82c889b5c407a910c9c875956a88788227e",
+    "git_blob": "458146b521f41b9875473efeef67863835265ef4"
+  },
+  "sequential_edits": [
+    {
+      "start_utf16": 16739,
+      "start_byte": 16739,
+      "before": "exactly157af49",
+      "after": "exactly 157af49"
+    },
+    {
+      "start_utf16": 16788,
+      "start_byte": 16788,
+      "before": "with treeca479",
+      "after": "with tree ca479"
+    }
+  ],
+  "forward_and_reverse_exact": true,
+  "size_delta_bytes": 2,
+  "semantic_source_case_counts_bounds_checks_unchanged": true,
+  "source_static_proof": {
+    "size_bytes": 155652,
+    "sha256": "6691797d2117267c7bf4fb4d506fffcf60fccb590e31a149427a002e9dc6c286",
+    "git_blob": "e0ddfd19b0c82036f1e540a227aaf240af774047"
+  },
+  "root_launch_inventory_reference": "25543de8ce5a51f359c325554925d499d9f0e567",
+  "scope": "The launch intent froze the earlier exact receipt. This later readability-only version does not supersede, rewrite or invalidate that frozen launch input. Root may retain either explicit immutable reference for the same reviewed static source content."
+}

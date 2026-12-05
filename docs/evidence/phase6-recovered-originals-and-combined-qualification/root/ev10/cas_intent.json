@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "checkpoint10_expected_head_CAS_intent",
+  "at_utc": "2026-12-05 07:59:14 UTC",
+  "branch": "diagnostic/phase6-source-evidence-20261204",
+  "expected_old_sha": "f3eedea4032c66d25ece204d203d94562146e706",
+  "candidate": "3d6f3f45e55fa3fd3fbf371180d596c60db4fdcb",
+  "tree": "aec2d9f38e419800c2e2f5489adcfde038d8c65a",
+  "ordered_parents": [
+    "f3eedea4032c66d25ece204d203d94562146e706"
+  ],
+  "fresh_ref": "refs/heads/diagnostic/phase6-source-evidence-20261204",
+  "fresh_actual_commit_verified": true,
+  "full_plan": {
+    "size_bytes": 4662805,
+    "sha256": "8f2314a1f38dceb89998cd1e039c93b1e157b70d733aab0e6ac0b7c0c1070ebb",
+    "git_blob": "d30b8d8a5abe2cf5b30c51031019480e0148d2fa"
+  },
+  "root_tree_proof": {
+    "size_bytes": 45578,
+    "sha256": "01d0ae8c5299467cf8194d4e5a3071237aa6981df324484e775ce71384762947",
+    "git_blob": "cfd782bbf287b44e85f55435e7ef1621c03c76b9"
+  },
+  "peer": {
+    "size_bytes": 4138,
+    "sha256": "15d03a1dc7aef718a0a0c990b9464a88d4216cbf82a9af8bdf6394c7aa0576f8",
+    "git_blob": "5fde6897ba5b9b407716edc0d24d8df3ef9bd081"
+  },
+  "peer_proof": {
+    "size_bytes": 51481,
+    "sha256": "b302bdf3f4504d5b32bb71756c66b7f6f9fb2377be6e647e53282785e51ce603",
+    "git_blob": "7260e95c513d30297c9bbfcdf33a14eadd417fc7"
+  },
+  "peer_scope": "Complete actual parent/candidate APIs and exact174map. One peer plan fetch failed Transport closed with no body; no independent full-plan body/hash claim.",
+  "composition_proof": {
+    "size_bytes": 104139,
+    "sha256": "42a81a1f70369ec395cf38e58b89a43e912ed3f46e99b2b2a163e7d789f1392f",
+    "git_blob": "1cf842e40db91b87c333d50d971e04a5360e690d"
+  },
+  "root_composition": {
+    "size_bytes": 3056,
+    "sha256": "9217661e8e68ff86a25befe9e599bd51d9524fe4485573866ceb25159e2831c7",
+    "git_blob": "a62364d8b9dcd25657189d6687a6836972c70097"
+  },
+  "frozen_at_utc": "2026-12-05 07:39:03 UTC",
+  "force": false,
+  "source_changes": 0,
+  "additions": 174,
+  "phase6_complete": false,
+  "scope": "Evidence branch only; no main/release/PR-head mutation. Later native outcomes remain outside the frozen snapshot."
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "allocated_original_job_log_single_request_intent",
+  "recorded_at": "2026-12-05 09:14:56 UTC",
+  "owner": "/root/merge_client_acceptance",
+  "allocation_registry": {
+    "size_bytes": 25045,
+    "sha256": "0e77936e2959c1678cc58dda228eaa77125e211c795d98571a9b739bde5b6b35",
+    "git_blob": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7"
+  },
+  "source_binding": {
+    "size_bytes": 130453,
+    "sha256": "f301fd793512b6dd31aa99d8b7ba5c79ef1d52f9575190667ec9ddbda1be0927",
+    "git_blob": "77158b1674e1a0a82a0f285717992994f5e3434c"
+  },
+  "terminal_metadata": {
+    "size_bytes": 31264,
+    "sha256": "d6fd4e35298410c53225848ebfb038e0e7a88c894162762596604f177f69e39c",
+    "git_blob": "8fc6b1be12dee79c07feb014761aa0e5c215f0b5"
+  },
+  "source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "event": "pull_request",
+    "attempt": 1
+  },
+  "lane": "ferry",
+  "run_id": 47501304718,
+  "job_id": 145615714932,
+  "job_name": "modern-smoke / rendered-coastal-ferry",
+  "one_original_request_only": true,
+  "endpoint_tool": "github_fetch_workflow_job_logs",
+  "response_rule": "Cache the complete tool response before extraction; use structuredContent.content unchanged; classify transport/tool errors with the exact saved guard; never read a top-level status wrapper as log.",
+  "guard": {
+    "size_bytes": 965,
+    "sha256": "d44b576f11eb3fd132dd210bc83887e9c3b21dfd675fc43611c809db338ecce1",
+    "git_blob": "6bd0074dee492c0b95f5f98aab49c0882bf8b438"
+  },
+  "custody_rule": "Persist CONSUMED before call. Preserve complete untouched UTF-8 including any BOM, hash and full saved-Git readback before analysis. Every failure remains permanently consumed; no alternate endpoint or retry.",
+  "original_zip_allocated": false
+}

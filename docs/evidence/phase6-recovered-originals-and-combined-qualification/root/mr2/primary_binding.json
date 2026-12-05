@@ -1,0 +1,773 @@
+{
+  "schema": 1,
+  "kind": "modern_529b_actual_diagnosis_input_and_source_binding",
+  "ready": false,
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "source_tree": "4056a1cca7e8ade5fcc6bb9b302c625c4da26484",
+  "ordered_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "native_run_id": 47488706602,
+  "native_job_id": 145576254814,
+  "original_native_log": "Permanently consumed retrieval failure; no full native log available and no retry permitted.",
+  "reader_run_id": 47493475432,
+  "reader_job_id": 145591235441,
+  "original_reader_log": "5b963d696425e5f4b1ef24cd936d342ac86086b0",
+  "custody": "46daad00106dfedb9eefa41f326b873edf266acc",
+  "whole_original_inputs": [
+    {
+      "name": "recovery",
+      "size_bytes": 17045,
+      "sha256": "c3f4792d4a498c7caf3ec044d27439b63895901705126254d8af455918e5f3bf",
+      "git_blob": "f1604ad9330453fe2867b932164d65f386c04c5e"
+    },
+    {
+      "name": "inspection",
+      "size_bytes": 29176,
+      "sha256": "b09c5d4b0c9c3c6cc2e8a865ece9b19b87582037512a5327e19a238d5b8e262a",
+      "git_blob": "c7f6fc4baba6b6e47e8b52dda0dcee43058c70fd"
+    },
+    {
+      "name": "xml",
+      "size_bytes": 133479,
+      "sha256": "842d762753987c1aea94a609c780ab7ca540ab21cab727d8b2a7c3ac2c0fcefc",
+      "git_blob": "10c728e219d0c77ec5209e7aabd75ae3417697f2"
+    },
+    {
+      "name": "landmark",
+      "size_bytes": 14766,
+      "sha256": "99e67a132785b485d7582aa26e739e0cbd5295a5e0cc5653bd182b0871355148",
+      "git_blob": "a85851b8c6ef09fb138aa7b72b56ddcc67cc748a"
+    },
+    {
+      "name": "cold",
+      "size_bytes": 8342,
+      "sha256": "3454027c1def20def36fc60a0406cae3b824c5a9dbe22b0e04b9df68b7c28e68",
+      "git_blob": "00cf281a0b5414dd810e00b3b15abae1b44a0a36"
+    },
+    {
+      "name": "failure",
+      "size_bytes": 86658,
+      "sha256": "b221c3003927c829c86894b4e91c58a423a9d21bceccb8b55cd7f8640a4a2416",
+      "git_blob": "f954124f05872a750cb4d628bd7af6a902387446"
+    },
+    {
+      "name": "source",
+      "size_bytes": 167,
+      "sha256": "565532f63ccd69ef8206bcc888a707e829d152576792ef09d79c890fee90355a",
+      "git_blob": "fba3ba625e6955767780991072a4792dbbde1f31"
+    }
+  ],
+  "source_inputs": [
+    {
+      "name": "landmark_fixture",
+      "provenance": "current_exact_source",
+      "size_bytes": 10880,
+      "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+      "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+    },
+    {
+      "name": "cold_fixture",
+      "provenance": "current_exact_source",
+      "size_bytes": 16120,
+      "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+      "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+    },
+    {
+      "name": "owned_fixture",
+      "provenance": "current_exact_source",
+      "size_bytes": 21655,
+      "sha256": "c4fd7174a1770e8e1d18c9408e17318457607fee034d53a19414e6fa4a420039",
+      "git_blob": "a6d31b54cd708f3cc9ca3acbae0287fb28e2e3f5"
+    },
+    {
+      "name": "helper",
+      "provenance": "current_exact_source",
+      "size_bytes": 42643,
+      "sha256": "3202d1ab2e1539ce1687fd07888cbe48867b904b0b4b440c7ada05bec909304d",
+      "git_blob": "419f10b24c478b08056392b79614a76c10df41c4"
+    },
+    {
+      "name": "owned_mixin",
+      "provenance": "current_exact_source",
+      "size_bytes": 1353,
+      "sha256": "d5a6784e15b55a382bceb3c3f1e45017bba2d43a91be2bceed1706d7dbcb81fb",
+      "git_blob": "394a8e826c907358a592bf35f45dbc555b2d4857"
+    },
+    {
+      "name": "ticking_mixin",
+      "provenance": "current_exact_source",
+      "size_bytes": 2053,
+      "sha256": "1d2dbd36e943a083584a9ffbdf1fedca13b3c20fc29ad8c2e725e609c9413c7e",
+      "git_blob": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6"
+    },
+    {
+      "name": "config",
+      "provenance": "current_exact_source",
+      "size_bytes": 565,
+      "sha256": "df364f025acb5e10806f20b16a4194b4be95ba3cb1c880076cdda5b07ebf350a",
+      "git_blob": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56"
+    },
+    {
+      "name": "production_landmark",
+      "provenance": "current_exact_source",
+      "size_bytes": 903,
+      "sha256": "d20e569b82435e50d460695013501f5564f8bbc0f6b514c19da52160a0bc5825",
+      "git_blob": "4c60973e20236762a46971b275fe17c2f550739c"
+    },
+    {
+      "name": "generation_task",
+      "provenance": "historical_individually_matched",
+      "size_bytes": 7136,
+      "sha256": "4eac7a513787444ae16acadb5f4bc1c07682356edb2a1cc3a1ef5e0ccc98794d",
+      "git_blob": "d275cda3a58671dbce77bc5bf8383e06924a1f75"
+    },
+    {
+      "name": "generation_holder",
+      "provenance": "historical_individually_matched",
+      "size_bytes": 13192,
+      "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+      "git_blob": "fa22a330ac97eeeba5335a648c43008f6b50cbfd"
+    },
+    {
+      "name": "io_worker",
+      "provenance": "historical_individually_matched",
+      "size_bytes": 11438,
+      "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc",
+      "git_blob": "58ebd6e97c3369e0bf611c59df95e737ae6ea6ca"
+    },
+    {
+      "name": "mailbox",
+      "provenance": "historical_individually_matched",
+      "size_bytes": 4670,
+      "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6",
+      "git_blob": "c0f9dd4aecd93d4339650071ed071129015894d5"
+    },
+    {
+      "name": "strict_queue",
+      "provenance": "historical_individually_matched",
+      "size_bytes": 2945,
+      "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72",
+      "git_blob": "39db1b807e17fb04815b9c56a6ee774c05b34693"
+    },
+    {
+      "name": "gametest_server",
+      "provenance": "historical_individually_matched",
+      "size_bytes": 12362,
+      "sha256": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d",
+      "git_blob": "ec294885cd08771f95868e14e29e5d4df08d4258"
+    },
+    {
+      "name": "gametest_sequence",
+      "provenance": "historical_individually_matched",
+      "size_bytes": 4929,
+      "sha256": "25f74df973952dd617e879510b2d8cdc6a70eb74a6a4dc98012f3571a0854904",
+      "git_blob": "6f4ca16b2dac7e369110effd59471fce7def2c74"
+    },
+    {
+      "name": "gametest_info",
+      "provenance": "historical_individually_matched",
+      "size_bytes": 12018,
+      "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57",
+      "git_blob": "53fd80e72a8f371c56a5a0aeaec2a33f4fa02a32"
+    },
+    {
+      "name": "gametest_runner",
+      "provenance": "historical_individually_matched",
+      "size_bytes": 10080,
+      "sha256": "abfbaad0ff667c8ac8fd30d13ce37bc9708040637ba4a5b4db2fa9e47229538a",
+      "git_blob": "3676d89405734bd524a9ca3a187f5a40a41c6dd0"
+    },
+    {
+      "name": "minecraft_server",
+      "provenance": "historical_individually_matched",
+      "size_bytes": 83629,
+      "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed",
+      "git_blob": "1367e4404138c5b86921ed7c31aabde6b25a4729"
+    },
+    {
+      "name": "blender",
+      "provenance": "current_regenerated_not_independently_historical",
+      "size_bytes": 20167,
+      "sha256": "a186b8abd93c36e51636e4e26867768abeca84d16664f5c34e3ef217e1fed79a",
+      "git_blob": "0fec70ebb61e8fe92ec241f884f531fb3980807d"
+    },
+    {
+      "name": "chunk_storage",
+      "provenance": "current_regenerated_not_independently_historical",
+      "size_bytes": 5574,
+      "sha256": "c1445891fe243ecaf1e0e41fc9f0205e64d16c021fe89340f3e60420f4e2bead",
+      "git_blob": "377670f9c5ac99164397e5dc8c07c38c6afb2f1e"
+    }
+  ],
+  "provenance": {
+    "historical_individually_matched_inventory": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+    "historical_whole_archive_recovered": false,
+    "contemporary_regenerated_inventory": "73639ab3ecc2c337bfc7eb56a8cd8be19422b40d",
+    "contemporary_members_independently_historical": false,
+    "installed_bytecode_equivalence_claimed": false
+  },
+  "selected_exact_source_spans": [
+    {
+      "label": "Nonloading radius-two ready predicate",
+      "source": "production_landmark",
+      "source_git_blob": "4c60973e20236762a46971b275fe17c2f550739c",
+      "line_start": 1,
+      "line_end": 21,
+      "utf16_start": 0,
+      "utf16_end": 902,
+      "byte_start": 0,
+      "byte_end": 902,
+      "literal": "package com.huntersandgates.city.infrastructure;\n\nimport net.minecraft.core.BlockPos;\nimport net.minecraft.server.level.ServerLevel;\nimport net.minecraft.world.level.ChunkPos;\n\n/** Non-loading readiness for the exact radius-two region held by pinned SLR Dungeons.\n * The native handler retains its pending job and its own ticket until construction.\n */\npublic final class NativeLandmarkChunks {\n    public static final int NATIVE_HELD_RADIUS = 2;\n    private NativeLandmarkChunks() {}\n    public static boolean ready(ServerLevel level, BlockPos center) {\n        ChunkPos chunk = new ChunkPos(center);\n        for (int x = -NATIVE_HELD_RADIUS; x <= NATIVE_HELD_RADIUS; x++)\n            for (int z = -NATIVE_HELD_RADIUS; z <= NATIVE_HELD_RADIUS; z++)\n                if (level.getChunkSource().getChunkNow(chunk.x + x, chunk.z + z) == null)\n                    return false;\n        return true;\n    }\n}",
+      "literal_identity": {
+        "size_bytes": 902,
+        "sha256": "1e0fc59cb2e706ff1ac687e03b17a891311c8cfaeadcdd861b3c7795b6aee767",
+        "git_blob": "b1337e4a34d74b871082df748f962e08b14f1e73"
+      }
+    },
+    {
+      "label": "Original 2400/2301 test contract",
+      "source": "landmark_fixture",
+      "source_git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "line_start": 29,
+      "line_end": 46,
+      "utf16_start": 1152,
+      "utf16_end": 2424,
+      "byte_start": 1152,
+      "byte_end": 2424,
+      "literal": "        if (!ModList.get().isLoaded(\"slrdungeons\")) return List.of();\n        return List.of(new TestFunction(\"native_landmark_ticket\", \"huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket\",\n                \"huntersgates:empty\", 2400, 0, true, NativeTransportLandmarkGameTests::start));\n    }\n    private static void start(GameTestHelper helper) {\n        try {\n            Scope scope = new Scope(helper);\n            helper.testInfo.addListener(new GameTestListener() {\n                public void testStructureLoaded(GameTestInfo info) {}\n                public void testPassed(GameTestInfo info, GameTestRunner runner) { scope.close(); }\n                public void testFailed(GameTestInfo info, GameTestRunner runner) { scope.close(); }\n                public void testAddedForRerun(GameTestInfo old, GameTestInfo next, GameTestRunner runner) { scope.close(); }\n            });\n            helper.startSequence().thenWaitUntil(scope::beginWhenIdle).thenExecuteFor(2301, scope::observe);\n        } catch (ReflectiveOperationException failure) { throw new AssertionError(\"Pinned native landmark ABI changed\", failure); }\n    }\n    private static final class Scope implements NativeLandmarkBuildObservation.Listener {\n        final GameTestHelper h;",
+      "literal_identity": {
+        "size_bytes": 1272,
+        "sha256": "005cd7a330841548fa01ae46b3266a540e9091d3da43fda5aa09776e73cea94f",
+        "git_blob": "d225070777a7bfbadaecb4d024410b02b85ed458"
+      }
+    },
+    {
+      "label": "Cold admission, observer arming and original 2300 bound",
+      "source": "landmark_fixture",
+      "source_git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "line_start": 69,
+      "line_end": 105,
+      "utf16_start": 4050,
+      "utf16_end": 6745,
+      "byte_start": 4050,
+      "byte_end": 6745,
+      "literal": "            active = (Map<ServerLevel, Boolean>)field(ModernWorldServer.class, \"ACTIVE\").get(null);\n        }\n        void beginWhenIdle() {\n            h.assertTrue(get(raising) == null && call(first, data) == null,\n                    \"Wait for any earlier native landmark job without changing it\");\n            h.assertTrue(!NativeLandmarkChunks.ready(level, at), \"The fixture starts with an unloaded, unrequested native region\");\n            // The test activates the same production boundary as a modern world;\n            // newly generated fixture chunks must retain its real failure protection.\n            com.huntersandgates.city.infrastructure.ModernGenerationQuarantine.initialize(level);\n            previous = data.where(kind); priorChecked = (Boolean)get(checked); priorActive = active.put(level, true);\n            NativeLandmarkBuildObservation.watch(this); started = true;\n            data.record(kind, at); call(markPending, data, kind);\n            asyncObservation = NativeAsyncReadinessObservation.arm(h, \"landmark\", at);\n            call(raise, null, level, data);\n            admissionNanos = System.nanoTime(); // Passive elapsed observation only; never a completion or timeout condition.\n            NativeAsyncReadinessObservation.admitted(asyncObservation);\n            h.assertTrue(get(raising) == kind && at.equals(get(raisingAt)) && builds == 0,\n                    \"Original native admission retains its pending job without synchronous construction\");\n            h.assertTrue(ticketText().contains(\"slrdungeons_landmark\"), \"The native owner actually holds its original chunk ticket\");\n        }\n        @Override public void building(ServerLevel observed, BlockPos pos, Landmarks.Kind observedKind) {\n            if (observed != level || !at.equals(pos) || observedKind != kind) return;\n            builds++; allReadyAtBuild = NativeLandmarkChunks.ready(level, at);\n            ticketAtBuild = ticketText().contains(\"slrdungeons_landmark\");\n        }\n        void observe() {\n            if (completed || closed) return;\n            ticks++;\n            NativeAsyncReadinessObservation.progress(asyncObservation, ticks, builds, 0, 0);\n            // Normal LevelTickEvent advances the original pending job; no manual world clock or repeated native driver.\n            if (builds == 0) {\n                boolean withinOriginalBound = ticks < 2300;\n                try {\n                    if (!withinOriginalBound) {\n                        NativeAsyncReadinessObservation.finish(asyncObservation, \"original_landmark_bound\");\n                        NativeLandmarkFailureObservation.failed(h, data, at, kind, ticks, builds, admissionNanos);\n                    }",
+      "literal_identity": {
+        "size_bytes": 2695,
+        "sha256": "3a9d51025529e4065e0059832fa8150bc6c2b7d7caaa49e777f3d83dae2abf46",
+        "git_blob": "3cab489caa0cae08d8d76fa5109cb1753da51805"
+      }
+    },
+    {
+      "label": "Builder and original cleanup",
+      "source": "landmark_fixture",
+      "source_git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "line_start": 107,
+      "line_end": 145,
+      "utf16_start": 6774,
+      "utf16_end": 10012,
+      "byte_start": 6774,
+      "byte_end": 10012,
+      "literal": "                    h.assertTrue(withinOriginalBound, \"Native landmark must eventually finish, rather than being deferred forever\");\n                }\n                return;\n            }\n            h.assertTrue(builds == 1 && allReadyAtBuild && ticketAtBuild,\n                    \"Original native Farwatch builder runs exactly once with the whole held region FULL and its own ticket still present\");\n            h.assertTrue(get(raising) == null && get(raisingAt) == null && call(first, data) == null,\n                    \"The original handler settles the pending job and saved unraised state\");\n            h.assertTrue(!ticketText().contains(\"slrdungeons_landmark\"), \"Native ticket is released after actual construction\");\n            int blocks = 0;\n            for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = -2; y <= 32; y++)\n                if (!level.getBlockState(at.offset(x, y, z)).isAir()) blocks++;\n            h.assertTrue(blocks > 32, \"Actual native Farwatch geometry exists; a postponed or synthetic success cannot pass\");\n            var loaded = (LandmarkHandler.Data)call(load, null, data.save(new CompoundTag(), level.registryAccess()), level.registryAccess());\n            h.assertTrue(at.equals(loaded.where(kind)) && call(first, loaded) == null, \"The original native save codec retains the completed site\");\n            System.out.println(\"HG_LANDMARK_TICKET_PROOF builds=\" + builds + \" ready=\" + allReadyAtBuild\n                    + \" nativeTicketDuringBuild=\" + ticketAtBuild + \" nativeBlocks=\" + blocks + \" realTicks=\" + ticks);\n            completed = true; h.succeed();\n        }\n        String ticketText() { return NativeAsyncReadinessObservation.ticket(asyncObservation, (String)call(ticket, get(manager, level.getChunkSource()), new ChunkPos(at).toLong())); }\n        void close() {\n            if (closed) return; closed = true;\n            NativeAsyncReadinessObservation.progress(asyncObservation, ticks, builds, 0, 0);\n            NativeAsyncReadinessObservation.finish(asyncObservation, completed ? \"original_landmark_success\" : \"original_landmark_cleanup\");\n            if (!started) return;\n            NativeLandmarkBuildObservation.clear(this);\n            if (get(raising) == kind && at.equals(get(raisingAt))) { set(raising, null); set(raisingAt, null); }\n            call(release, null, level, at);\n            data.forget(kind); if (previous != null) data.record(kind, previous);\n            if (get(raising) == null) set(checked, priorChecked);\n            if (priorActive == null) active.remove(level); else active.put(level, priorActive);\n            // Only the unique fixture's initially-air Farwatch volume is removed; no loaded world region is swept.\n            if (NativeLandmarkChunks.ready(level, at))\n                for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = -2; y <= 32; y++)\n                    level.setBlock(at.offset(x, y, z), Blocks.AIR.defaultBlockState(), 2);\n        }\n        static Field field(Class<?> type, String name) {\n            try { Field f = type.getDeclaredField(name); f.setAccessible(true); return f; }\n            catch (ReflectiveOperationException failure) { throw new AssertionError(failure); }",
+      "literal_identity": {
+        "size_bytes": 3238,
+        "sha256": "552a897ffa30a189b470e83e33a9e03e37190703fffe1b23883badf806eaa6f8",
+        "git_blob": "fc5c7f0decf3ee9a55b9562343731e0f9b589791"
+      }
+    },
+    {
+      "label": "Original cold-full, forced ticket, 4000 readiness and live phase",
+      "source": "cold_fixture",
+      "source_git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+      "line_start": 99,
+      "line_end": 176,
+      "utf16_start": 7925,
+      "utf16_end": 15025,
+      "byte_start": 7925,
+      "byte_end": 15025,
+      "literal": "    @GameTest(template=\"empty\",batch=\"huntersgates_road_signals_ticking\",timeoutTicks=6000)\n    @SuppressWarnings(\"unchecked\")\n    public static void coldFullSignalHeadsStayGeneratedUntilNativeEntityTickingThenCycleNormally(GameTestHelper helper)throws Exception{\n        var level=helper.getLevel();var f=fixture(23,1_501_280,1_500_000);\n        var head=f.furniture().signals().getFirst().heads().getFirst();\n        var vehicle=new BlockPos(head.point().x(),head.groundY()+4,head.point().z());var pedestrian=vehicle.below();var position=new ChunkPos(vehicle);\n        var field=RoadFurnitureServer.class.getDeclaredField(\"ACTIVE\");field.setAccessible(true);\n        var active=(Map<ServerLevel,Object>)field.get(null);var previous=active.get(level);\n        boolean[] finished={false},cleaned={false};int[] ticks={0},phase={0},readyWait={0},liveTicks={0};boolean[] green={false},walk={false};\n        NativeAsyncReadinessObservation.Scope[] asyncObservation={null};\n        helper.assertTrue(!level.getForcedChunks().contains(position.toLong()),\"The remote signal fixture starts outside all forced simulation chunks\");\n        Runnable cleanup=()->{\n            if(cleaned[0])return;cleaned[0]=true;\n            NativeAsyncReadinessObservation.progress(asyncObservation[0],ticks[0],0,phase[0],readyWait[0]);\n            NativeAsyncReadinessObservation.finish(asyncObservation[0],\"original_signal_cleanup\");\n            RoadFurnitureServer.clear(level);if(previous!=null)active.put(level,previous);\n            level.setChunkForced(position.x,position.z,false);level.getChunkSource().removeRegionTicket(COLD_FULL,position,0,position);\n        };\n        try{\n            // Radius zero is a real FULL-only native ticket, not an entity-\n            // ticking ticket. Keep it through both actual simulation phases.\n            level.getChunkSource().addRegionTicket(COLD_FULL,position,0,position);level.getChunk(position.x,position.z);\n            var generated=chunk(level,position);RoadConstruction.build(generated,f.road());RoadFurnitureGeneration.build(generated,f.road(),f.furniture(),level.registryAccess());\n            for(int x=position.getMinBlockX();x<=position.getMaxBlockX();x++)for(int z=position.getMinBlockZ();z<=position.getMaxBlockZ();z++){\n                var column=f.road().surface(x,z);if(column.isEmpty())continue;\n                for(int y=column.get().floorY()-1;y<=column.get().floorY()+RoadConstructionPlan.CLEARANCE+2;y++){\n                    var at=new BlockPos(x,y,z);level.setBlock(at,generated.getBlockState(at),2);\n                }\n            }\n            RoadFurnitureServer.initialize(level,f.road(),f.furniture());RoadFurnitureServer.loadedChunk(level,position.x,position.z);\n            helper.assertTrue(!level.isPositionEntityTicking(vehicle),\"A real distant FULL-only ticket must not simulate road entities\");\n        }catch(RuntimeException|Error failure){cleanup.run();throw failure;}\n        helper.onEachTick(()->{\n            if(finished[0])return;\n            try{\n                ticks[0]++;\n                NativeAsyncReadinessObservation.progress(asyncObservation[0],ticks[0],0,phase[0],readyWait[0]);\n                helper.assertTrue(level.getChunkSource().getChunkNow(position.x,position.z)!=null,\"The actual cold FULL chunk remains loaded for the complete comparison\");\n                if(phase[0]==0){\n                    helper.assertTrue(!level.isPositionEntityTicking(vehicle),\"Read-only FULL access remains outside native entity simulation\");\n                    RoadFurnitureServer.tick(level);\n                    helper.assertTrue(level.getBlockState(vehicle).is(Blocks.RED_STAINED_GLASS)&&level.getBlockState(pedestrian).is(Blocks.BLACK_STAINED_GLASS),\n                            \"A generation-only FULL chunk retains its exact constructed red/black heads through a complete real signal cycle\");\n                    if(ticks[0]>RoadFurnitureServer.CYCLE_TICKS){\n                        com.mojang.logging.LogUtils.getLogger().info(\"HG_NATIVE_SIGNAL_COLD_PASSED game_tick={} fixture_ticks={} chunk={} entity_ticking=false\",level.getGameTime(),ticks[0],position);\n                        asyncObservation[0]=NativeAsyncReadinessObservation.arm(helper,\"cold_signal\",vehicle);\n                        level.setChunkForced(position.x,position.z,true);phase[0]=1;\n                        NativeAsyncReadinessObservation.progress(asyncObservation[0],ticks[0],0,phase[0],readyWait[0]);\n                        NativeAsyncReadinessObservation.admitted(asyncObservation[0]);\n                    }\n                    return;\n                }\n                if(!NativeAsyncReadinessObservation.signalOperand(asyncObservation[0],true,level.isPositionEntityTicking(vehicle))\n                        ||!NativeAsyncReadinessObservation.signalOperand(asyncObservation[0],false,level.areEntitiesLoaded(position.toLong()))){\n                    if(++readyWait[0]>=4000)helper.fail(\"Native signal entity-chunk readiness did not complete after the ordinary forced ticket\");\n                    return;\n                }\n                phase[0]=2;liveTicks[0]++;RoadFurnitureServer.tick(level);\n                boolean allowVehicle=RoadFurnitureServer.signalAllows(level.getGameTime(),head.eastWest()),allowWalk=RoadFurnitureServer.walkAllows(level.getGameTime());\n                helper.assertTrue(level.getBlockState(vehicle).is(allowVehicle?Blocks.LIME_STAINED_GLASS:Blocks.RED_STAINED_GLASS)\n                                &&level.getBlockState(pedestrian).is(allowWalk?Blocks.WHITE_STAINED_GLASS:Blocks.BLACK_STAINED_GLASS),\n                        \"The same actual heads follow their native game-time phase after genuine entity ticking becomes available\");\n                green[0]|=allowVehicle;walk[0]|=allowWalk;\n                if(liveTicks[0]>RoadFurnitureServer.CYCLE_TICKS){\n                    helper.assertTrue(green[0]&&walk[0],\"The actually ticking head completes both vehicle green and pedestrian WALK phases\");\n                    com.mojang.logging.LogUtils.getLogger().info(\"HG_NATIVE_SIGNAL_LIVE_PASSED game_tick={} live_ticks={} chunk={} entity_ticking={} entities_loaded={}\",level.getGameTime(),liveTicks[0],position,level.isPositionEntityTicking(vehicle),level.areEntitiesLoaded(position.toLong()));\n                    finished[0]=true;cleanup.run();helper.succeed();\n                }\n            }catch(RuntimeException|Error failure){finished[0]=true;cleanup.run();throw failure;}\n        });\n    }\n\n    static Fixture fixture(long seed, int originX, int originZ) {\n        var countries = List.of(new Country(0, \"Signal country\", \"Council\", \"Association\",\n                new Bounds(originX - 1024, originZ - 1024, originX + 1024, originZ + 1024),\n                List.of(new City(0, \"Signal capital\", originX + 8, originZ + 8, 64, true)), Policy.defaults()));\n        var terrain = CityTerrainSurvey.survey(seed, countries, (x, z) -> new CityTerrainSurvey.Heights(72, 72));\n        var cities = CitySitePlan.of(seed, terrain.countries()); var graph = RoadNetworkPlan.create(seed, terrain.countries(), cities, terrain);",
+      "literal_identity": {
+        "size_bytes": 7100,
+        "sha256": "efcb60b923518008effb9bd7e3bace767d7e25ab5fb74de748e479584c871f24",
+        "git_blob": "29efc1b00a2bb99cf1a90d243070ee3981210652"
+      }
+    },
+    {
+      "label": "Original 280/320 readiness failure before transactions",
+      "source": "owned_fixture",
+      "source_git_blob": "a6d31b54cd708f3cc9ca3acbae0287fb28e2e3f5",
+      "line_start": 45,
+      "line_end": 54,
+      "utf16_start": 2038,
+      "utf16_end": 2815,
+      "byte_start": 2038,
+      "byte_end": 2815,
+      "literal": "    @GameTest(template=\"empty\",batch=\"huntersgates_native_vehicle_ownership\",timeoutTicks=320)\n    public static void usedCarTransfersOriginalPartsAndFiniteGoldToNativeGuildWithoutCargoDuplication(GameTestHelper helper)throws Exception{\n        var f=new Fixture(helper);int[] ticks={0};boolean[] done={false};\n        helper.onEachTick(()->{\n            if(done[0])return;\n            try{\n                if(!f.ready()){helper.assertTrue(++ticks[0]<280,\"Owned-vehicle fixture finishes native entity IO and enters ticking status\");return;}\n                transactions(helper,f);done[0]=true;f.close();helper.succeed();\n            }catch(Exception|Error error){done[0]=true;f.close();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}\n        });",
+      "literal_identity": {
+        "size_bytes": 777,
+        "sha256": "86708cfe63612c97e5939b0171f13302c6c09f4af5c8cb38b10ff2d0699be9aa",
+        "git_blob": "73a9498349d0679859024c844184725047652a91"
+      }
+    },
+    {
+      "label": "Forced-chunk operands and cleanup",
+      "source": "owned_fixture",
+      "source_git_blob": "a6d31b54cd708f3cc9ca3acbae0287fb28e2e3f5",
+      "line_start": 194,
+      "line_end": 219,
+      "utf16_start": 18182,
+      "utf16_end": 21646,
+      "byte_start": 18182,
+      "byte_end": 21646,
+      "literal": "    private static final class Fixture implements AutoCloseable{\n        final NativeSocietyCityLifeGameTests.Fixture city;final TestHunters owner,buyer;final InfrastructurePlan.Facility dealer,parking;\n        final AABB parkingBox;final List<ChunkPos> forced=new ArrayList<>();final List<GuildData> guilds=new ArrayList<>();final List<SocietyPlayerProfile> accounts=new ArrayList<>();boolean closed;\n        Fixture(GameTestHelper helper)throws Exception{\n            city=new NativeSocietyCityLifeGameTests.Fixture(helper,true,FacilityKind.DEALERSHIP,FacilityKind.PARKING);city.state.density(0);\n            owner=TestHunters.unawakened(helper);buyer=TestHunters.unawakened(helper);city.registerPlayer(owner.player);city.registerPlayer(buyer.player);\n            var plan=InfrastructureServer.planFor(city.level).orElseThrow();dealer=plan.facilities().stream().filter(f->f.kind()==FacilityKind.DEALERSHIP).findFirst().orElseThrow();parking=plan.facilities().stream().filter(f->f.kind()==FacilityKind.PARKING).findFirst().orElseThrow();\n            BlockPos exit=parking.entrance().relative(parking.facing(),5);parkingBox=new AABB(exit).inflate(20);\n            for(int x=-10;x<=10;x++)for(int z=-10;z<=10;z++){var at=exit.offset(x,0,z);city.level.setBlock(at.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);for(int y=0;y<5;y++)city.level.setBlock(at.above(y),Blocks.AIR.defaultBlockState(),3);}\n            for(int x=Math.floorDiv(exit.getX()-16,16);x<=Math.floorDiv(exit.getX()+16,16);x++)for(int z=Math.floorDiv(exit.getZ()-16,16);z<=Math.floorDiv(exit.getZ()+16,16);z++){\n                var chunk=new ChunkPos(x,z);if(!city.level.getForcedChunks().contains(chunk.toLong())){city.level.setChunkForced(x,z,true);forced.add(chunk);}}\n            owner.player.setPos(Vec3.atBottomCenterOf(parking.entrance()));buyer.player.setPos(Vec3.atBottomCenterOf(dealer.entrance()));city.level.addNewPlayer(owner.player);city.level.addNewPlayer(buyer.player);\n        }\n        boolean ready(){return forced.stream().allMatch(c->city.level.areEntitiesLoaded(c.toLong())&&city.level.isPositionEntityTicking(new BlockPos(c.getMiddleBlockX(),81,c.getMiddleBlockZ())));}\n        GuildData guild(TestHunters player){\n            var guild=GuildSavedData.get(city.level).createGuild(\"Native fleet \"+UUID.randomUUID(),player.player.getUUID(),player.player.getGameProfile().getName());guilds.add(guild);\n            var profile=new SocietyPlayerProfile(player.player.getUUID());profile.guildId=guild.id;profile.role=PlayerGuildRole.OWNER;city.data.putPlayerProfile(profile);accounts.add(profile);\n            city.data.getOrCreateGuildEconomyAccount(guild.id).treasury=10_000;return guild;\n        }\n        public void close(){\n            if(closed)return;closed=true;var state=TransportService.state(city.level.getServer());\n            if(state!=null)for(var registration:state.vehicles()){var body=city.level.getEntity(registration.entityId());if(body instanceof AutomobileEntity auto){auto.hitboxes.forEach(Entity::discard);auto.discard();}}\n            for(var account:accounts)city.data.allPlayerProfiles().remove(account);\n            for(var guild:guilds){city.data.removeGuildEconomyAccount(guild.id);city.data.removeProfile(guild.id);GuildSavedData.get(city.level).deleteGuild(guild.id);}GuildSavedData.get(city.level).markDirty();\n            owner.close();buyer.close();city.close();for(var chunk:forced)city.level.setChunkForced(chunk.x,chunk.z,false);\n        }",
+      "literal_identity": {
+        "size_bytes": 3464,
+        "sha256": "8acc273063b3fada1232cf13dd3280004573ebfa46bc58b29cdf9cc94bed5104",
+        "git_blob": "a80cd12be0d74bfa29805876031256f25a1fb104"
+      }
+    },
+    {
+      "label": "Actual center task and synchronous dependency reference scope",
+      "source": "helper",
+      "source_git_blob": "419f10b24c478b08056392b79614a76c10df41c4",
+      "line_start": 245,
+      "line_end": 304,
+      "utf16_start": 14100,
+      "utf16_end": 18096,
+      "byte_start": 14100,
+      "byte_end": 18096,
+      "literal": "    public static void centerTaskReturned(Object map,ChunkPos position,Object task,boolean full){\n        if(!full||position==null||task==null)return;\n        try{for(var scope:active)if(scope.open&&scope.chunkMap==map&&position.x==scope.x&&position.z==scope.z){\n            synchronized(scope.lock){\n                if(!scope.open)continue;\n                if(scope.centerGenerationTask!=null&&scope.centerGenerationTask!=task)scope.centerTaskReplacements++;\n                scope.centerGenerationTask=task;long sequence=++scope.centerTaskReturns;\n                var row=Map.<String,Object>of(\"sequence\",sequence,\"nano\",Long.toString(System.nanoTime()),\n                        \"task_identity_hint\",System.identityHashCode(task),\"x\",position.x,\"z\",position.z,\n                        \"caller_id\",Thread.currentThread().getId(),\"scope_thread\",scope.ownerThread==Thread.currentThread());\n                if(scope.firstCenterTask.isEmpty())scope.firstCenterTask=row;scope.lastCenterTask=row;\n            }\n        }}catch(Throwable ignored){observationError();}\n    }\n    /** Masks nested work before matching the actual task and native dependency-holder argument. */\n    public static DependencyCall beginDependency(Object task,Object holder,String phase){\n        DependencyCall previous=null,mask=null;OldCall previousOld=null;\n        try{\n            previous=DEPENDENCY.get();previousOld=OLD.get();\n            if(active.length==0&&previous==null&&previousOld==null)return null;\n            if(previous!=null||previousOld!=null){\n                mask=new DependencyCall(previous,previousOld,null,null,new DependencyTarget[0]);\n                DEPENDENCY.set(mask);OLD.remove();\n            }\n            if(phase==null||task==null||holder==null)return mask;\n            var targets=new ArrayList<DependencyTarget>(MAX_SCOPES);\n            for(var scope:active)if(scope.open)synchronized(scope.lock){\n                if(!scope.open||scope.centerGenerationTask!=task)continue;\n                targets.add(new DependencyTarget(scope,scope.centerTaskReturns,++scope.dependencyEntries,\n                        System.identityHashCode(task),System.identityHashCode(holder),phase));\n            }\n            if(targets.isEmpty())return mask;\n            mask=new DependencyCall(previous,previousOld,task,holder,targets.toArray(DependencyTarget[]::new));\n            DEPENDENCY.set(mask);OLD.remove();return mask;\n        }catch(Throwable unavailable){\n            observationError();\n            if(mask!=null)return mask;\n            try{DEPENDENCY.remove();OLD.remove();}catch(Throwable ignored){observationError();}\n            return null;\n        }\n    }\n    public static void endDependency(DependencyCall call,boolean returned){\n        if(call==null)return;\n        try{for(var target:call.targets){var scope=target.scope();synchronized(scope.lock){if(scope.open){\n            if(returned)scope.dependencyReturns++;else scope.dependencyThrows++;\n        }}}}catch(Throwable ignored){observationError();}\n        finally{\n            try{if(DEPENDENCY.get()==call){if(call.previous==null)DEPENDENCY.remove();else DEPENDENCY.set(call.previous);\n                if(call.previousOld==null)OLD.remove();else OLD.set(call.previousOld);}}\n            catch(Throwable ignored){observationError();}\n        }\n    }\n    private static Map<String,Object> dependencyProvenance(Scope scope,Object worker){\n        var call=DEPENDENCY.get();if(call==null||call.task==null||call.holder==null)return Map.of();\n        var held=heldWorker(scope,worker);if(held==null||!held.role.equals(\"chunk\"))return Map.of();\n        for(var target:call.targets)if(target.scope()==scope)return Map.of(\n                \"origin\",\"actual_owned_center_task_dependency\",\"task_sequence\",target.taskSequence(),\n                \"dependency_sequence\",target.callSequence(),\"task_identity_hint\",target.taskIdentity(),\n                \"holder_identity_hint\",target.holderIdentity(),\"phase\",target.phase());\n        return Map.of();",
+      "literal_identity": {
+        "size_bytes": 3996,
+        "sha256": "15b7d2c4a24227fd46453f27174be00d35292ced9bf003627db7048ab1373223",
+        "git_blob": "866f55e38dc1cbc90d340aa57f67f029a58db354"
+      }
+    },
+    {
+      "label": "Owned-versus-near original old-check admission and completion",
+      "source": "helper",
+      "source_git_blob": "419f10b24c478b08056392b79614a76c10df41c4",
+      "line_start": 307,
+      "line_end": 349,
+      "utf16_start": 18104,
+      "utf16_end": 21128,
+      "byte_start": 18104,
+      "byte_end": 21128,
+      "literal": "    public static OldCall beginOld(Object worker,ChunkPos position,int radius){\n        OldCall previous=null;\n        try{\n            previous=OLD.get();\n            if(active.length==0&&previous==null)return null;\n            var matches=new ArrayList<Scope>(MAX_SCOPES);var sequences=new ArrayList<Long>(MAX_SCOPES);\n            var provenance=new ArrayList<Map<String,Object>>(MAX_SCOPES);\n            for(var scope:active)if(scope.open&&heldWorker(scope,worker)!=null){\n                synchronized(scope.lock){\n                    if(!scope.open)continue;\n                    boolean nearby=near(scope,position.x,position.z);\n                    if(!nearby)scope.oldOutside++;\n                    var owned=dependencyProvenance(scope,worker);\n                    if(!nearby&&owned.isEmpty())continue;\n                    if(nearby)scope.nearOldCalls++;\n                    if(!owned.isEmpty())scope.ownedOldCalls++;\n                    matches.add(scope);long sequence=++scope.oldCalls;sequences.add(sequence);\n                    provenance.add(owned);\n                    var row=Map.<String,Object>of(\"sequence\",sequence,\"x\",position.x,\"z\",position.z,\"radius\",radius,\n                            \"entry_nano\",Long.toString(System.nanoTime()),\"return_state\",\"not_observed\",\"dependency_context\",owned);\n                    if(scope.firstOld.isEmpty())scope.firstOld=row;scope.lastOld=row;\n                }\n            }\n            if(matches.isEmpty()&&previous==null)return null;\n            long[] ids=new long[sequences.size()];for(int i=0;i<ids.length;i++)ids[i]=sequences.get(i);\n            var call=new OldCall(previous,worker,matches.toArray(Scope[]::new),ids,position.x,position.z,radius,List.copyOf(provenance));OLD.set(call);return call;\n        }catch(Throwable unavailable){\n            observationError();\n            try{if(previous==null)OLD.remove();else OLD.set(previous);}catch(Throwable ignored){observationError();}return null;\n        }\n    }\n    public static void endOld(OldCall call,boolean returned,boolean value){\n        if(call==null)return;\n        try{for(int i=0;i<call.scopes.length;i++){var scope=call.scopes[i];synchronized(scope.lock){if(scope.open){\n            if(returned)scope.oldReturns++;else scope.oldThrows++;\n            var row=new LinkedHashMap<String,Object>();row.put(\"sequence\",call.sequences[i]);row.put(\"x\",call.x);row.put(\"z\",call.z);row.put(\"radius\",call.radius);\n            row.put(\"return_nano\",Long.toString(System.nanoTime()));row.put(\"returned_normally\",returned);if(returned)row.put(\"value\",value);\n            row.put(\"dependency_context\",call.provenance.get(i));\n            row.put(\"scope\",\"Latest completed observed original isOldChunkAround call; outstanding latest entry may differ\");\n            scope.lastOld=Map.copyOf(row);\n        }}}}\n        catch(Throwable ignored){observationError();}\n        finally{try{if(OLD.get()==call){if(call.previous==null)OLD.remove();else OLD.set(call.previous);}}catch(Throwable ignored){observationError();}}",
+      "literal_identity": {
+        "size_bytes": 3024,
+        "sha256": "fe33528251b441b47439c879ec57b45c8d2e41d0fee655d6f288560414a9db7d",
+        "git_blob": "0878dac03bb745a941bf3c2095d52253a6b85744"
+      }
+    },
+    {
+      "label": "Original request capture scope",
+      "source": "helper",
+      "source_git_blob": "419f10b24c478b08056392b79614a76c10df41c4",
+      "line_start": 351,
+      "line_end": 370,
+      "utf16_start": 21135,
+      "utf16_end": 22655,
+      "byte_start": 21135,
+      "byte_end": 22655,
+      "literal": "    public static Request request(Object owner,int kind,int x,int z){\n        try{\n            if(active.length==0)return null;\n            var targets=new ArrayList<Target>(MAX_SCOPES);var old=kind==REGION?OLD.get():null;\n            for(var scope:active){\n                if(!scope.open)continue;String role=null;long parent=0;Map<String,Object> provenance=Map.of();\n                var worker=heldWorker(scope,owner);\n                if(kind==REGION){\n                    if(old==null||old.worker!=owner)continue;\n                    for(int i=0;i<old.scopes.length;i++)if(old.scopes[i]==scope){role=worker==null?\"unresolved_worker\":worker.role;parent=old.sequences[i];provenance=old.provenance.get(i);break;}\n                }else if(kind==SCAN&&worker!=null)role=worker.role;\n                else if(kind==LOAD&&worker!=null\n                        &&(worker.role.equals(\"entity\")?x==scope.x&&z==scope.z:near(scope,x,z)))role=worker.role;\n                else if(kind==ENTITY&&owner==scope.entityStorage&&x==scope.x&&z==scope.z)role=\"entity_storage\";\n                else if(kind==TICKING&&owner==scope.chunkMap&&x==scope.x&&z==scope.z)role=\"entity_ticking\";\n                if(role==null)continue;\n                synchronized(scope.lock){if(scope.open)targets.add(new Target(scope,owner,role,++scope.requests[kind],parent,provenance));}\n            }\n            return targets.isEmpty()?null:new Request(targets.toArray(Target[]::new),kind,x,z);\n        }catch(Throwable ignored){observationError();return null;}",
+      "literal_identity": {
+        "size_bytes": 1520,
+        "sha256": "a35691276bcd71e2ef3fd28eb7e072868712aa0886ee76474547b7a6dec907b3",
+        "git_blob": "b41dc8ad04cea36dcb72ae2c3d0c873e37e08e3e"
+      }
+    },
+    {
+      "label": "Current-key future replacement and original join accounting",
+      "source": "helper",
+      "source_git_blob": "419f10b24c478b08056392b79614a76c10df41c4",
+      "line_start": 380,
+      "line_end": 452,
+      "utf16_start": 23118,
+      "utf16_end": 28158,
+      "byte_start": 23118,
+      "byte_end": 28158,
+      "literal": "    public static void returned(Request call,CompletableFuture<?> future,boolean returned){\n        if(call==null)return;\n        try{for(var target:call.targets){\n            var scope=target.scope();synchronized(scope.lock){\n                if(!scope.open)continue;\n                if(!returned){scope.throwsBeforeReturn[call.kind]++;continue;}\n                scope.returns[call.kind]++;\n                if(future==null){scope.errors++;continue;}\n                FutureRow row=null;int free=-1;\n                for(int i=0;i<scope.futures.length;i++){\n                    var seen=scope.futures[i];\n                    if(seen==null){if(free<0)free=i;}\n                    else if(seen.owner==target.owner()&&seen.kind==call.kind&&seen.caller==call.caller){row=seen;break;}\n                }\n                if(row==null&&free<0){\n                    scope.omissions[call.kind]++;\n                    if(scope.firstOmission.isEmpty())scope.firstOmission=Map.of(\"kind\",KINDS[call.kind],\"x\",call.x,\"z\",call.z,\n                            \"caller_id\",call.caller.getId(),\"reason\",\"eight distinct current worker/caller/kind keys already retained\");\n                    continue;\n                }\n                if(row!=null&&row.future!=future&&row.joinsActive>0){\n                    scope.omissions[call.kind]++;\n                    if(scope.firstOmission.isEmpty())scope.firstOmission=Map.of(\"kind\",KINDS[call.kind],\"x\",call.x,\"z\",call.z,\n                            \"caller_id\",call.caller.getId(),\"reason\",\"retained original region join is still active on this key\");\n                    continue;\n                }\n                long now=System.nanoTime();String observedState=state(future);\n                if(row==null){row=new FutureRow();row.owner=target.owner();row.caller=call.caller;row.kind=call.kind;scope.futures[free]=row;}\n                else if(row.future!=null&&row.future!=future){\n                    switch(state(row.future)){\n                        case \"pending_at_read\" -> scope.replacedPending++;\n                        case \"cancelled_at_read\" -> scope.replacedCancelled++;\n                        case \"exceptional_at_read\" -> scope.replacedExceptional++;\n                        default -> scope.replacedDone++;\n                    }\n                    row.replacements++;\n                }\n                if(row.future!=future){row.firstCompletedObservedNano=0;row.firstNano=now;row.firstState=observedState;}\n                row.future=future;row.x=call.x;row.z=call.z;row.lastNano=now;row.sequence=++scope.futureSequence;\n                row.parentOldSequence=target.parentOldSequence();row.parentDependencyContext=target.dependencyContext();\n                row.relation=call.kind==REGION?\"actual getOrCreate return inside admitted original isOldChunkAround; see parent context\"\n                        :call.kind==SCAN?\"same held storage worker; parent old-region future membership not observed\"\n                        :call.kind==LOAD?\"actual held worker and scoped coordinates\"\n                        :\"actual held owner and exact fixture chunk\";\n                row.lastState=observedState;\n                if(row.firstCompletedObservedNano==0&&!row.lastState.equals(\"pending_at_read\"))row.firstCompletedObservedNano=now;\n                if(row.first.isEmpty()){\n                    var first=new LinkedHashMap<String,Object>();first.put(\"sequence\",row.sequence);first.put(\"x\",row.x);first.put(\"z\",row.z);\n                    first.put(\"nano\",Long.toString(now));first.put(\"state\",row.lastState);first.put(\"role\",target.role());row.first=Map.copyOf(first);\n                }\n            }\n        }}catch(Throwable ignored){observationError();}\n    }\n    public static Join beginJoin(CompletableFuture<?> future){\n        try{\n            var old=OLD.get();if(old==null||old.scopes.length==0)return null;\n            var scopes=new ArrayList<Scope>(MAX_SCOPES);var rows=new ArrayList<FutureRow>(MAX_SCOPES);\n            for(var scope:old.scopes)synchronized(scope.lock){\n                if(!scope.open)continue;scope.joinCalls++;FutureRow found=null;\n                for(var row:scope.futures)if(row!=null&&row.kind==REGION&&row.future==future&&row.caller==Thread.currentThread()){found=row;break;}\n                if(found==null){scope.joinUnlinked++;continue;}\n                found.joinsActive++;found.joinsStarted++;scopes.add(scope);rows.add(found);\n            }\n            return scopes.isEmpty()?null:new Join(scopes.toArray(Scope[]::new),rows.toArray(FutureRow[]::new));\n        }catch(Throwable ignored){observationError();return null;}\n    }\n    public static void endJoin(Join call,boolean returned){\n        if(call==null)return;\n        try{for(int i=0;i<call.scopes.length;i++){var scope=call.scopes[i];synchronized(scope.lock){\n            if(!scope.open)continue;var row=call.rows[i];row.joinsActive--;\n            if(returned){scope.joinReturns++;row.joinsReturned++;}else{scope.joinThrows++;row.joinsThrew++;}\n        }}}catch(Throwable ignored){observationError();}\n    }",
+      "literal_identity": {
+        "size_bytes": 5040,
+        "sha256": "f957f85ba94b1712b9505f90e9d8dae7e84761e0c18d46d1482411a1f9d9617f",
+        "git_blob": "0e9439771284132ac36c67ab2a218273ba68597d"
+      }
+    },
+    {
+      "label": "Scope close then non-atomic terminal future reads",
+      "source": "helper",
+      "source_git_blob": "419f10b24c478b08056392b79614a76c10df41c4",
+      "line_start": 506,
+      "line_end": 563,
+      "utf16_start": 31964,
+      "utf16_end": 38542,
+      "byte_start": 31964,
+      "byte_end": 38542,
+      "literal": "    public static void finish(Scope scope,String trigger){\n        if(scope==null)return;\n        var row=new LinkedHashMap<String,Object>();\n        var stacks=new ArrayList<Map<String,Object>>(2);\n        try{\n            Thread[] runners=new Thread[2];\n            synchronized(scope.lock){\n                if(!scope.open)return;scope.open=false;\n                row.put(\"schema\",1);row.put(\"status\",\"diagnostic_only\");row.put(\"kind\",scope.kind);row.put(\"trigger\",bounded(trigger));\n                String source=System.getenv(\"GITHUB_SHA\");row.put(\"source_commit\",source==null?\"unobserved\":bounded(source));\n                row.put(\"chunk_x\",scope.x);row.put(\"chunk_z\",scope.z);row.put(\"armed_nano\",Long.toString(scope.armedNano));\n                row.put(\"admission_return_nano\",scope.admissionNano==0?\"unobserved\":Long.toString(scope.admissionNano));row.put(\"admission_counters\",scope.admission);row.put(\"terminal\",clock(scope));\n                row.put(\"binding_failure\",scope.bindingFailure);row.put(\"errors\",scope.errors);row.put(\"wrong_thread\",scope.wrongThread);\n                row.put(\"shared_hook_errors_since_arm\",HOOK_ERRORS.get()-scope.hookErrorBaseline);\n                row.put(\"first_native_ticket_text\",scope.firstTicket);row.put(\"last_native_ticket_text\",scope.lastTicket);\n                row.put(\"matching_landmark_ready_returns\",scope.readinessCalls);row.put(\"first_landmark_ready\",scope.firstReadiness);row.put(\"latest_landmark_ready\",scope.lastReadiness);\n                row.put(\"signal_first_operand_returns\",scope.signalPolls);row.put(\"first_signal_operands\",scope.firstSignal);row.put(\"latest_signal_operands\",scope.lastSignal);\n                row.put(\"entity_state_put_calls\",scope.entityStatusCalls);row.put(\"first_entity_state_put\",scope.firstEntityStatus);row.put(\"latest_entity_state_put\",scope.lastEntityStatus);\n                var kinds=new LinkedHashMap<String,Object>();\n                for(int i=0;i<KINDS.length;i++)kinds.put(KINDS[i],Map.of(\"original_entries\",scope.requests[i],\"original_returns\",scope.returns[i],\n                        \"original_throws_before_return\",scope.throwsBeforeReturn[i],\"unretained_new_keys\",scope.omissions[i]));\n                row.put(\"original_calls\",kinds);row.put(\"near_fixture_old_checks\",scope.nearOldCalls);row.put(\"outside_old_checks\",scope.oldOutside);\n                var dependency=new LinkedHashMap<String,Object>();\n                dependency.put(\"original_center_full_task_returns\",scope.centerTaskReturns);\n                dependency.put(\"task_replacements\",scope.centerTaskReplacements);\n                dependency.put(\"first_task_return\",scope.firstCenterTask);dependency.put(\"latest_task_return\",scope.lastCenterTask);\n                dependency.put(\"dependency_entries\",scope.dependencyEntries);dependency.put(\"dependency_returns\",scope.dependencyReturns);\n                dependency.put(\"dependency_throws\",scope.dependencyThrows);dependency.put(\"owned_old_checks\",scope.ownedOldCalls);\n                dependency.put(\"admitted_old_checks\",scope.oldCalls);\n                dependency.put(\"coverage\",\"Actual normal center FULL-task returns after arm, exact task/holder call context; pre-arm or unobserved tasks are unknown. No asynchronous context propagation.\");\n                row.put(\"owned_dependency_context\",dependency);\n                row.put(\"old_check_returns\",scope.oldReturns);row.put(\"old_check_throws\",scope.oldThrows);\n                row.put(\"first_old_check_entry\",scope.firstOld);row.put(\"latest_old_check_entry_or_completion\",scope.lastOld);\n                row.put(\"original_region_join_calls\",scope.joinCalls);row.put(\"original_region_join_returns\",scope.joinReturns);\n                row.put(\"original_region_join_throws\",scope.joinThrows);row.put(\"original_region_join_identity_unobserved\",scope.joinUnlinked);\n                row.put(\"first_unretained_request\",scope.firstOmission);\n                row.put(\"replaced_futures\",Map.of(\"done_normally_at_replacement\",scope.replacedDone,\"pending_at_replacement\",scope.replacedPending,\n                        \"exceptional_at_replacement\",scope.replacedExceptional,\"cancelled_at_replacement\",scope.replacedCancelled));\n                var futures=new ArrayList<Map<String,Object>>();\n                for(var future:scope.futures)if(future!=null){\n                    var value=new LinkedHashMap<String,Object>();value.put(\"kind\",KINDS[future.kind]);value.put(\"caller_id\",future.caller.getId());\n                    value.put(\"caller_name\",bounded(future.caller.getName()));value.put(\"first_return_on_key\",future.first);\n                    value.put(\"current_sequence\",future.sequence);value.put(\"current_x\",future.x);value.put(\"current_z\",future.z);\n                    value.put(\"current_first_return_nano\",Long.toString(future.firstNano));value.put(\"latest_return_nano\",Long.toString(future.lastNano));\n                    value.put(\"current_first_return_state\",future.firstState);value.put(\"latest_return_state\",future.lastState);\n                    value.put(\"coordinate_unit\",future.kind==REGION?\"region\":\"chunk\");String terminal=state(future.future);value.put(\"terminal_future_state\",terminal);\n                    if(future.firstCompletedObservedNano==0&&!terminal.equals(\"pending_at_read\"))future.firstCompletedObservedNano=System.nanoTime();\n                    value.put(\"current_first_completion_observed_nano\",future.firstCompletedObservedNano==0?\"unobserved\":Long.toString(future.firstCompletedObservedNano));\n                    value.put(\"completion_time_scope\",\"First observed complete state only; no callback or exact completion-time claim\");\n                    value.put(\"key_replacements\",future.replacements);value.put(\"parent_old_call_sequence\",future.parentOldSequence);\n                    value.put(\"parent_dependency_context\",future.parentDependencyContext);\n                    value.put(\"joins_active_at_snapshot\",future.joinsActive);value.put(\"joins_started\",future.joinsStarted);\n                    value.put(\"joins_returned\",future.joinsReturned);value.put(\"joins_threw\",future.joinsThrew);value.put(\"relation\",future.relation);\n                    futures.add(value);\n                }\n                row.put(\"future_limit\",MAX_FUTURES);row.put(\"current_latest_original_futures\",futures);\n                row.put(\"future_retention\",\"Current/latest per actual owner/caller/kind; replaces earlier values on that same key. Additional distinct keys are counted as omitted. An omitted blocking identity is unknown.\");\n                var workers=new ArrayList<Map<String,Object>>();",
+      "literal_identity": {
+        "size_bytes": 6578,
+        "sha256": "325243134ec4c165a6f5a05a6994aa8857cf801bf70f02a9a65f90d46cee7dbb",
+        "git_blob": "9c4410adfd694c522bdb12b6a084f4c67f51a2b9"
+      }
+    },
+    {
+      "label": "Whole output limit and native-reference cleanup",
+      "source": "helper",
+      "source_git_blob": "419f10b24c478b08056392b79614a76c10df41c4",
+      "line_start": 584,
+      "line_end": 610,
+      "utf16_start": 40501,
+      "utf16_end": 42586,
+      "byte_start": 40501,
+      "byte_end": 42586,
+      "literal": "                Path cwd=Path.of(\"\").toAbsolutePath().normalize();\n                String profile=switch(cwd.getFileName().toString()){\n                    case \"gametest-world\" -> \"full\";\n                    case \"gametest-without-society\" -> \"without-society\";\n                    default -> null;\n                };\n                if(profile==null)LogUtils.getLogger().warn(\"HG_NATIVE_ASYNC_READINESS_FILE_UNAVAILABLE kind={} unexpected_working_directory\",scope.kind);\n                else{\n                    Path output=cwd.getParent().resolve(\"modern-native-evidence\");Files.createDirectories(output);\n                    Files.write(output.resolve(profile+\"-\"+scope.kind+\"-async-readiness.json\"),bytes);\n                }\n            }catch(Throwable unavailable){\n                LogUtils.getLogger().warn(\"HG_NATIVE_ASYNC_READINESS_FILE_UNAVAILABLE kind={} error={}\",scope.kind,unavailable.getClass().getName());\n            }\n            LogUtils.getLogger().info(\"HG_NATIVE_ASYNC_READINESS {}\",json);\n        }catch(Throwable unavailable){\n            try{LogUtils.getLogger().warn(\"HG_NATIVE_ASYNC_READINESS_UNAVAILABLE kind={} error={}\",scope.kind,unavailable.getClass().getName());}catch(Throwable ignored){observationError();}\n        }finally{\n            try{\n                synchronized(REGISTRY){var kept=new ArrayList<Scope>(MAX_SCOPES);for(var existing:active)if(existing!=scope)kept.add(existing);active=kept.toArray(Scope[]::new);}\n                synchronized(scope.lock){\n                    scope.open=false;scope.level=null;scope.helper=null;scope.chunkMap=null;scope.entityManager=null;scope.entityStorage=null;scope.centerGenerationTask=null;\n                    for(var future:scope.futures)if(future!=null){future.future=null;future.owner=null;future.caller=null;}\n                    for(var worker:scope.workers)if(worker!=null){worker.owner=null;worker.mailbox=null;worker.latestRunner=null;worker.shutdown=null;worker.mailboxStatus=null;worker.queueSize=null;}\n                }\n            }catch(Throwable ignored){observationError();}\n        }",
+      "literal_identity": {
+        "size_bytes": 2085,
+        "sha256": "73cfdb479970f420f83773a93166c469870d76248f5a04522b56132ecd91958e",
+        "git_blob": "c336f4fd471074fcb30cdb98982669e3a27387c5"
+      }
+    },
+    {
+      "label": "Original holder applyStep forwarding",
+      "source": "owned_mixin",
+      "source_git_blob": "394a8e826c907358a592bf35f45dbc555b2d4857",
+      "line_start": 1,
+      "line_end": 21,
+      "utf16_start": 0,
+      "utf16_end": 1352,
+      "byte_start": 0,
+      "byte_end": 1352,
+      "literal": "package com.huntersandgates.test.mixin;\n\nimport com.huntersandgates.test.NativeAsyncReadinessObservation;\nimport com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;\nimport com.llamalad7.mixinextras.injector.wrapoperation.Operation;\nimport net.minecraft.server.level.ChunkGenerationTask;\nimport net.minecraft.server.level.GenerationChunkHolder;\nimport net.minecraft.world.level.chunk.status.ChunkStatus;\nimport org.spongepowered.asm.mixin.Mixin;\n\n/** The original synchronous dependency call supplies the task and actual holder identities. */\n@Mixin(ChunkGenerationTask.class)\npublic abstract class NativeAsyncOwnedDependencyObservationMixin {\n    @WrapMethod(method=\"scheduleChunkInLayer(Lnet/minecraft/world/level/chunk/status/ChunkStatus;ZLnet/minecraft/server/level/GenerationChunkHolder;)Z\",require=1,allow=1)\n    private boolean huntersgates$ownedDependency(ChunkStatus status,boolean generation,GenerationChunkHolder holder,Operation<Boolean> original){\n        String phase=status==ChunkStatus.BIOMES?\"biomes\":status==ChunkStatus.NOISE?\"noise\":null;\n        var call=NativeAsyncReadinessObservation.beginDependency(this,holder,phase);boolean returned=false;\n        try{boolean value=original.call(status,generation,holder);returned=true;return value;}\n        finally{NativeAsyncReadinessObservation.endDependency(call,returned);}\n    }\n}",
+      "literal_identity": {
+        "size_bytes": 1352,
+        "sha256": "4eb2a5f6fe113b10e630d5bb370371bfe5b6cafe76a09ff18f5fd1a8b0160438",
+        "git_blob": "fdaad138df2be22bb0fb6148c83c532723963e32"
+      }
+    },
+    {
+      "label": "Original center task/ticking future forwarding",
+      "source": "ticking_mixin",
+      "source_git_blob": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+      "line_start": 1,
+      "line_end": 33,
+      "utf16_start": 0,
+      "utf16_end": 2052,
+      "byte_start": 0,
+      "byte_end": 2052,
+      "literal": "package com.huntersandgates.test.mixin;\n\nimport com.huntersandgates.test.NativeAsyncReadinessObservation;\nimport com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;\nimport com.llamalad7.mixinextras.injector.wrapoperation.Operation;\nimport java.util.concurrent.CompletableFuture;\nimport net.minecraft.server.level.ChunkHolder;\nimport net.minecraft.server.level.ChunkGenerationTask;\nimport net.minecraft.world.level.ChunkPos;\nimport net.minecraft.world.level.chunk.status.ChunkStatus;\nimport org.spongepowered.asm.mixin.injection.At;\nimport org.spongepowered.asm.mixin.injection.Inject;\nimport org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;\nimport net.minecraft.server.level.ChunkMap;\nimport net.minecraft.server.level.ChunkResult;\nimport net.minecraft.world.level.chunk.LevelChunk;\nimport org.spongepowered.asm.mixin.Mixin;\n\n@Mixin(ChunkMap.class)\npublic abstract class NativeAsyncTickingObservationMixin {\n    @Inject(method=\"scheduleGenerationTask(Lnet/minecraft/world/level/chunk/status/ChunkStatus;Lnet/minecraft/world/level/ChunkPos;)Lnet/minecraft/server/level/ChunkGenerationTask;\",\n            at=@At(\"RETURN\"),require=1,allow=1)\n    private void huntersgates$centerTask(ChunkStatus status,ChunkPos position,CallbackInfoReturnable<ChunkGenerationTask> result){\n        NativeAsyncReadinessObservation.centerTaskReturned(this,position,result.getReturnValue(),status==ChunkStatus.FULL);\n    }\n    @WrapMethod(method=\"prepareEntityTickingChunk(Lnet/minecraft/server/level/ChunkHolder;)Ljava/util/concurrent/CompletableFuture;\",require=1)\n    private CompletableFuture<ChunkResult<LevelChunk>> huntersgates$ticking(ChunkHolder holder,Operation<CompletableFuture<ChunkResult<LevelChunk>>> original){\n        var call=NativeAsyncReadinessObservation.tickingRequest(this,holder);\n        CompletableFuture<ChunkResult<LevelChunk>> value=null;boolean returned=false;\n        try{value=original.call(holder);returned=true;return value;}\n        finally{NativeAsyncReadinessObservation.returned(call,value,returned);}\n    }\n}",
+      "literal_identity": {
+        "size_bytes": 2052,
+        "sha256": "6e22475462071037dca352c0230e493161462ebbe504fdab52702f517b136c34",
+        "git_blob": "45604d88211661651a9cd7b377433f844b0d6ccb"
+      }
+    },
+    {
+      "label": "Status publication follows native scheduleLayer",
+      "source": "generation_task",
+      "source_git_blob": "d275cda3a58671dbce77bc5bf8383e06924a1f75",
+      "line_start": 47,
+      "line_end": 70,
+      "utf16_start": 2088,
+      "utf16_end": 2924,
+      "byte_start": 2088,
+      "byte_end": 2924,
+      "literal": "\n            if (this.markedForCancellation || this.scheduledStatus == this.targetStatus) {\n                this.releaseClaim();\n                return null;\n            }\n\n            this.scheduleNextLayer();\n        }\n    }\n\n    private void scheduleNextLayer() {\n        ChunkStatus chunkstatus;\n        if (this.scheduledStatus == null) {\n            chunkstatus = ChunkStatus.EMPTY;\n        } else if (!this.needsGeneration && this.scheduledStatus == ChunkStatus.EMPTY && !this.canLoadWithoutGeneration()) {\n            this.needsGeneration = true;\n            chunkstatus = ChunkStatus.EMPTY;\n        } else {\n            chunkstatus = ChunkStatus.getStatusList().get(this.scheduledStatus.getIndex() + 1);\n        }\n\n        this.scheduleLayer(chunkstatus, this.needsGeneration);\n        this.scheduledStatus = chunkstatus;\n    }",
+      "literal_identity": {
+        "size_bytes": 836,
+        "sha256": "4370c291225fcfc1d9ba45df4a3f512c514343297dd14e0e2a35202e68f81524",
+        "git_blob": "64354d8032774153aebd0f07ea5672ab3634d9b7"
+      }
+    },
+    {
+      "label": "Original holder applyStep precedes scheduled-layer insertion",
+      "source": "generation_task",
+      "source_git_blob": "d275cda3a58671dbce77bc5bf8383e06924a1f75",
+      "line_start": 113,
+      "line_end": 150,
+      "utf16_start": 4594,
+      "utf16_end": 6538,
+      "byte_start": 4594,
+      "byte_end": 6538,
+      "literal": "    private void scheduleLayer(ChunkStatus p_347611_, boolean p_347592_) {\n        int i = this.getRadiusForLayer(p_347611_, p_347592_);\n\n        for (int j = this.pos.x - i; j <= this.pos.x + i; j++) {\n            for (int k = this.pos.z - i; k <= this.pos.z + i; k++) {\n                GenerationChunkHolder generationchunkholder = this.cache.get(j, k);\n                if (this.markedForCancellation || !this.scheduleChunkInLayer(p_347611_, p_347592_, generationchunkholder)) {\n                    return;\n                }\n            }\n        }\n    }\n\n    private int getRadiusForLayer(ChunkStatus p_347511_, boolean p_347717_) {\n        ChunkPyramid chunkpyramid = p_347717_ ? ChunkPyramid.GENERATION_PYRAMID : ChunkPyramid.LOADING_PYRAMID;\n        return chunkpyramid.getStepTo(this.targetStatus).getAccumulatedRadiusOf(p_347511_);\n    }\n\n    private boolean scheduleChunkInLayer(ChunkStatus p_347483_, boolean p_347471_, GenerationChunkHolder p_347684_) {\n        ChunkStatus chunkstatus = p_347684_.getPersistedStatus();\n        boolean flag = chunkstatus != null && p_347483_.isAfter(chunkstatus);\n        ChunkPyramid chunkpyramid = flag ? ChunkPyramid.GENERATION_PYRAMID : ChunkPyramid.LOADING_PYRAMID;\n        if (flag && !p_347471_) {\n            throw new IllegalStateException(\"Can't load chunk, but didn't expect to need to generate\");\n        } else {\n            CompletableFuture<ChunkResult<ChunkAccess>> completablefuture = p_347684_.applyStep(chunkpyramid.getStepTo(p_347483_), this.chunkMap, this.cache);\n            ChunkResult<ChunkAccess> chunkresult = completablefuture.getNow(null);\n            if (chunkresult == null) {\n                this.scheduledLayer.add(completablefuture);\n                return true;\n            } else if (chunkresult.isSuccess()) {\n                return true;\n            } else {\n                this.markForCancellation();\n                return false;\n            }\n        }\n    }",
+      "literal_identity": {
+        "size_bytes": 1944,
+        "sha256": "fd8a45b3e70afed263c31b0ea209bdc03c4391d39ca6e3279c1b2cb13e7903dd",
+        "git_blob": "4c92877e41246f834fe86894244907d145f865f4"
+      }
+    },
+    {
+      "label": "Original applyStep scheduling and generation future publication",
+      "source": "generation_holder",
+      "source_git_blob": "fa22a330ac97eeeba5335a648c43008f6b50cbfd",
+      "line_start": 55,
+      "line_end": 113,
+      "utf16_start": 2844,
+      "utf16_end": 5719,
+      "byte_start": 2844,
+      "byte_end": 5719,
+      "literal": "                return completablefuture;\n            }\n        }\n    }\n\n    CompletableFuture<ChunkResult<ChunkAccess>> applyStep(ChunkStep p_347491_, GeneratingChunkMap p_347490_, StaticCache2D<GenerationChunkHolder> p_347657_) {\n        if (this.isStatusDisallowed(p_347491_.targetStatus())) {\n            return UNLOADED_CHUNK_FUTURE;\n        } else {\n            return this.acquireStatusBump(p_347491_.targetStatus()) ? p_347490_.applyStep(this, p_347491_, p_347657_).handle((p_347506_, p_347622_) -> {\n                if (p_347622_ != null) {\n                    CrashReport crashreport = CrashReport.forThrowable(p_347622_, \"Exception chunk generation/loading\");\n                    MinecraftServer.setFatalException(new ReportedException(crashreport));\n                } else {\n                    this.completeFuture(p_347491_.targetStatus(), p_347506_);\n                }\n\n                return ChunkResult.of(p_347506_);\n            }) : this.getOrCreateFuture(p_347491_.targetStatus());\n        }\n    }\n\n    protected void updateHighestAllowedStatus(ChunkMap p_347458_) {\n        ChunkStatus chunkstatus = this.highestAllowedStatus;\n        ChunkStatus chunkstatus1 = ChunkLevel.generationStatus(this.getTicketLevel());\n        this.highestAllowedStatus = chunkstatus1;\n        boolean flag = chunkstatus != null && (chunkstatus1 == null || chunkstatus1.isBefore(chunkstatus));\n        if (flag) {\n            this.failAndClearPendingFuturesBetween(chunkstatus1, chunkstatus);\n            if (this.task.get() != null) {\n                this.rescheduleChunkTask(p_347458_, this.findHighestStatusWithPendingFuture(chunkstatus1));\n            }\n        }\n    }\n\n    public void replaceProtoChunk(ImposterProtoChunk p_347538_) {\n        CompletableFuture<ChunkResult<ChunkAccess>> completablefuture = CompletableFuture.completedFuture(ChunkResult.of(p_347538_));\n\n        for (int i = 0; i < this.futures.length() - 1; i++) {\n            CompletableFuture<ChunkResult<ChunkAccess>> completablefuture1 = this.futures.get(i);\n            Objects.requireNonNull(completablefuture1);\n            ChunkAccess chunkaccess = completablefuture1.getNow(NOT_DONE_YET).orElse(null);\n            if (!(chunkaccess instanceof ProtoChunk)) {\n                throw new IllegalStateException(\"Trying to replace a ProtoChunk, but found \" + chunkaccess);\n            }\n\n            if (!this.futures.compareAndSet(i, completablefuture1, completablefuture)) {\n                throw new IllegalStateException(\"Future changed by other thread while trying to replace it\");\n            }\n        }\n    }\n\n    void removeTask(ChunkGenerationTask p_347509_) {\n        this.task.compareAndSet(p_347509_, null);\n    }\n\n    private void rescheduleChunkTask(ChunkMap p_347690_, @Nullable ChunkStatus p_347571_) {\n        ChunkGenerationTask chunkgenerationtask;\n        if (p_347571_ != null) {",
+      "literal_identity": {
+        "size_bytes": 2875,
+        "sha256": "53bdd12014341065f32aadc597d980d740f68685f787aaf87169edd629af437f",
+        "git_blob": "ff7dcbaa10dfdeca9924d49aac5f5a4a0edc3342"
+      }
+    },
+    {
+      "label": "Original old-region joins and asynchronous scan supplier",
+      "source": "io_worker",
+      "source_git_blob": "58ebd6e97c3369e0bf611c59df95e737ae6ea6ca",
+      "line_start": 47,
+      "line_end": 122,
+      "utf16_start": 2071,
+      "utf16_end": 5643,
+      "byte_start": 2071,
+      "byte_end": 5643,
+      "literal": "\n    public boolean isOldChunkAround(ChunkPos p_223472_, int p_223473_) {\n        ChunkPos chunkpos = new ChunkPos(p_223472_.x - p_223473_, p_223472_.z - p_223473_);\n        ChunkPos chunkpos1 = new ChunkPos(p_223472_.x + p_223473_, p_223472_.z + p_223473_);\n\n        for (int i = chunkpos.getRegionX(); i <= chunkpos1.getRegionX(); i++) {\n            for (int j = chunkpos.getRegionZ(); j <= chunkpos1.getRegionZ(); j++) {\n                BitSet bitset = this.getOrCreateOldDataForRegion(i, j).join();\n                if (!bitset.isEmpty()) {\n                    ChunkPos chunkpos2 = ChunkPos.minFromRegion(i, j);\n                    int k = Math.max(chunkpos.x - chunkpos2.x, 0);\n                    int l = Math.max(chunkpos.z - chunkpos2.z, 0);\n                    int i1 = Math.min(chunkpos1.x - chunkpos2.x, 31);\n                    int j1 = Math.min(chunkpos1.z - chunkpos2.z, 31);\n\n                    for (int k1 = k; k1 <= i1; k1++) {\n                        for (int l1 = l; l1 <= j1; l1++) {\n                            int i2 = l1 * 32 + k1;\n                            if (bitset.get(i2)) {\n                                return true;\n                            }\n                        }\n                    }\n                }\n            }\n        }\n\n        return false;\n    }\n\n    private CompletableFuture<BitSet> getOrCreateOldDataForRegion(int p_223464_, int p_223465_) {\n        long i = ChunkPos.asLong(p_223464_, p_223465_);\n        synchronized (this.regionCacheForBlender) {\n            CompletableFuture<BitSet> completablefuture = this.regionCacheForBlender.getAndMoveToFirst(i);\n            if (completablefuture == null) {\n                completablefuture = this.createOldDataForRegion(p_223464_, p_223465_);\n                this.regionCacheForBlender.putAndMoveToFirst(i, completablefuture);\n                if (this.regionCacheForBlender.size() > 1024) {\n                    this.regionCacheForBlender.removeLast();\n                }\n            }\n\n            return completablefuture;\n        }\n    }\n\n    private CompletableFuture<BitSet> createOldDataForRegion(int p_223490_, int p_223491_) {\n        return CompletableFuture.supplyAsync(\n            () -> {\n                ChunkPos chunkpos = ChunkPos.minFromRegion(p_223490_, p_223491_);\n                ChunkPos chunkpos1 = ChunkPos.maxFromRegion(p_223490_, p_223491_);\n                BitSet bitset = new BitSet();\n                ChunkPos.rangeClosed(chunkpos, chunkpos1)\n                    .forEach(\n                        p_223480_ -> {\n                            CollectFields collectfields = new CollectFields(\n                                new FieldSelector(IntTag.TYPE, \"DataVersion\"), new FieldSelector(CompoundTag.TYPE, \"blending_data\")\n                            );\n\n                            try {\n                                this.scanChunk(p_223480_, collectfields).join();\n                            } catch (Exception exception) {\n                                LOGGER.warn(\"Failed to scan chunk {}\", p_223480_, exception);\n                                return;\n                            }\n\n                            if (collectfields.getResult() instanceof CompoundTag compoundtag && this.isOldChunk(compoundtag)) {\n                                int i = p_223480_.getRegionLocalZ() * 32 + p_223480_.getRegionLocalX();\n                                bitset.set(i);\n                            }\n                        }\n                    );\n                return bitset;\n            },\n            Util.backgroundExecutor()\n        );",
+      "literal_identity": {
+        "size_bytes": 3572,
+        "sha256": "7cbc27cc0b35fd2fb34e07056ad7cc0f2ee79bc2b2eb78c45515e53c4b677ddf",
+        "git_blob": "f5d1c5f523249db67e5ebd48870931f49609976f"
+      }
+    },
+    {
+      "label": "Original foreground scan/submission and background store scheduling",
+      "source": "io_worker",
+      "source_git_blob": "58ebd6e97c3369e0bf611c59df95e737ae6ea6ca",
+      "line_start": 174,
+      "line_end": 227,
+      "utf16_start": 8183,
+      "utf16_end": 10304,
+      "byte_start": 8183,
+      "byte_end": 10304,
+      "literal": "        return this.submitTask(() -> {\n            try {\n                IOWorker.PendingStore ioworker$pendingstore = this.pendingWrites.get(p_196939_);\n                if (ioworker$pendingstore != null) {\n                    if (ioworker$pendingstore.data != null) {\n                        ioworker$pendingstore.data.acceptAsRoot(p_196940_);\n                    }\n                } else {\n                    this.storage.scanChunk(p_196939_, p_196940_);\n                }\n\n                return Either.left(null);\n            } catch (Exception exception) {\n                LOGGER.warn(\"Failed to bulk scan chunk {}\", p_196939_, exception);\n                return Either.right(exception);\n            }\n        });\n    }\n\n    private <T> CompletableFuture<T> submitTask(Supplier<Either<T, Exception>> p_63546_) {\n        return this.mailbox.askEither(p_223483_ -> new StrictQueue.IntRunnable(IOWorker.Priority.FOREGROUND.ordinal(), () -> {\n                if (!this.shutdownRequested.get()) {\n                    p_223483_.tell(p_63546_.get());\n                }\n\n                this.tellStorePending();\n            }));\n    }\n\n    private void storePendingChunk() {\n        if (!this.pendingWrites.isEmpty()) {\n            Iterator<Entry<ChunkPos, IOWorker.PendingStore>> iterator = this.pendingWrites.entrySet().iterator();\n            Entry<ChunkPos, IOWorker.PendingStore> entry = iterator.next();\n            iterator.remove();\n            this.runStore(entry.getKey(), entry.getValue());\n            this.tellStorePending();\n        }\n    }\n\n    private void tellStorePending() {\n        this.mailbox.tell(new StrictQueue.IntRunnable(IOWorker.Priority.BACKGROUND.ordinal(), this::storePendingChunk));\n    }\n\n    private void runStore(ChunkPos p_63536_, IOWorker.PendingStore p_63537_) {\n        try {\n            this.storage.write(p_63536_, p_63537_.data);\n            p_63537_.result.complete(null);\n        } catch (Exception exception) {\n            LOGGER.error(\"Failed to store chunk {}\", p_63536_, exception);\n            p_63537_.result.completeExceptionally(exception);\n        }\n    }\n\n    @Override",
+      "literal_identity": {
+        "size_bytes": 2121,
+        "sha256": "fe07524c4bcb771c575e2d2b7428db8566a7b51677651ecf5b82b5aedc9f0f9c",
+        "git_blob": "0b180be247218b4babdfa876ec4e53b3e47d16f8"
+      }
+    },
+    {
+      "label": "Mailbox poll/run and re-registration",
+      "source": "mailbox",
+      "source_git_blob": "c0f9dd4aecd93d4339650071ed071129015894d5",
+      "line_start": 47,
+      "line_end": 103,
+      "utf16_start": 1879,
+      "utf16_end": 3229,
+      "byte_start": 1879,
+      "byte_end": 3229,
+      "literal": "        return true;\n    }\n\n    private void setAsIdle() {\n        int i;\n        do {\n            i = this.status.get();\n        } while (!this.status.compareAndSet(i, i & -3));\n    }\n\n    private boolean canBeScheduled() {\n        return (this.status.get() & 1) != 0 ? false : !this.queue.isEmpty();\n    }\n\n    @Override\n    public void close() {\n        int i;\n        do {\n            i = this.status.get();\n        } while (!this.status.compareAndSet(i, i | 1));\n    }\n\n    private boolean shouldProcess() {\n        return (this.status.get() & 2) != 0;\n    }\n\n    private boolean pollTask() {\n        if (!this.shouldProcess()) {\n            return false;\n        } else {\n            Runnable runnable = this.queue.pop();\n            if (runnable == null) {\n                return false;\n            } else {\n                Util.wrapThreadWithTaskName(this.name, runnable).run();\n                return true;\n            }\n        }\n    }\n\n    @Override\n    public void run() {\n        try {\n            this.pollUntil(p_18746_ -> p_18746_ == 0);\n        } finally {\n            this.setAsIdle();\n            this.registerForExecution();\n        }\n    }\n\n    public void runAll() {\n        try {\n            this.pollUntil(p_182331_ -> true);\n        } finally {\n            this.setAsIdle();\n            this.registerForExecution();\n        }",
+      "literal_identity": {
+        "size_bytes": 1350,
+        "sha256": "e92480ffc6d7f9bc483b579d3b3486c9dc127fe9c85ae4c73f3f5d16bbf8f28a",
+        "git_blob": "c6c9f5234202d7e4609a30435312c8a0735ab604"
+      }
+    },
+    {
+      "label": "Mixed-priority count and ordered priority pop",
+      "source": "strict_queue",
+      "source_git_blob": "39db1b807e17fb04815b9c56a6ee774c05b34693",
+      "line_start": 19,
+      "line_end": 80,
+      "utf16_start": 348,
+      "utf16_end": 2241,
+      "byte_start": 348,
+      "byte_end": 2241,
+      "literal": "    public static final class FixedPriorityQueue implements StrictQueue<StrictQueue.IntRunnable, Runnable> {\n        private final Queue<Runnable>[] queues;\n        private final AtomicInteger size = new AtomicInteger();\n\n        public FixedPriorityQueue(int p_18773_) {\n            this.queues = new Queue[p_18773_];\n\n            for (int i = 0; i < p_18773_; i++) {\n                this.queues[i] = Queues.newConcurrentLinkedQueue();\n            }\n        }\n\n        @Nullable\n        public Runnable pop() {\n            for (Queue<Runnable> queue : this.queues) {\n                Runnable runnable = queue.poll();\n                if (runnable != null) {\n                    this.size.decrementAndGet();\n                    return runnable;\n                }\n            }\n\n            return null;\n        }\n\n        public boolean push(StrictQueue.IntRunnable p_18778_) {\n            int i = p_18778_.priority;\n            if (i < this.queues.length && i >= 0) {\n                this.queues[i].add(p_18778_);\n                this.size.incrementAndGet();\n                return true;\n            } else {\n                throw new IndexOutOfBoundsException(String.format(Locale.ROOT, \"Priority %d not supported. Expected range [0-%d]\", i, this.queues.length - 1));\n            }\n        }\n\n        @Override\n        public boolean isEmpty() {\n            return this.size.get() == 0;\n        }\n\n        @Override\n        public int size() {\n            return this.size.get();\n        }\n    }\n\n    public static final class IntRunnable implements Runnable {\n        final int priority;\n        private final Runnable task;\n\n        public IntRunnable(int p_18786_, Runnable p_18787_) {\n            this.priority = p_18786_;\n            this.task = p_18787_;\n        }\n\n        @Override\n        public void run() {\n            this.task.run();\n        }\n\n        public int getPriority() {",
+      "literal_identity": {
+        "size_bytes": 1893,
+        "sha256": "e30051ada4ccbf0ba6a88fecb7cd616bf69fc5adf18d531e40afb809687121f9",
+        "git_blob": "2073e49b05afe555c3721baf710b64ff0e1ab273"
+      }
+    },
+    {
+      "label": "Unpaced GameTest wait override",
+      "source": "gametest_server",
+      "source_git_blob": "ec294885cd08771f95868e14e29e5d4df08d4258",
+      "line_start": 209,
+      "line_end": 212,
+      "utf16_start": 9795,
+      "utf16_end": 9880,
+      "byte_start": 9795,
+      "byte_end": 9880,
+      "literal": "    @Override\n    public void waitUntilNextTick() {\n        this.runAllTasks();\n    }",
+      "literal_identity": {
+        "size_bytes": 85,
+        "sha256": "8aa146278bde9a0c9e3e1fbe0adfcf5564dc9b6eddd85b5aab977df7a30b4d6e",
+        "git_blob": "f05b55c70815112af1b6e1e981367057b4edc3ef"
+      }
+    },
+    {
+      "label": "Base server wait pacing",
+      "source": "minecraft_server",
+      "source_git_blob": "1367e4404138c5b86921ed7c31aabde6b25a4729",
+      "line_start": 824,
+      "line_end": 827,
+      "utf16_start": 36822,
+      "utf16_end": 36947,
+      "byte_start": 36822,
+      "byte_end": 36947,
+      "literal": "    protected void waitUntilNextTick() {\n        this.runAllTasks();\n        this.managedBlock(() -> !this.haveTime());\n    }",
+      "literal_identity": {
+        "size_bytes": 125,
+        "sha256": "da7b91b3032ad35d5cbb76554aae8910001a067ff872e52eb05c04b580891709",
+        "git_blob": "2214deae4117f677166ca0aedc0c6870e6084be5"
+      }
+    },
+    {
+      "label": "Test clock, structure eligibility and sequence callbacks",
+      "source": "gametest_info",
+      "source_git_blob": "53fd80e72a8f371c56a5a0aeaec2a33f4fa02a32",
+      "line_start": 95,
+      "line_end": 154,
+      "utf16_start": 3593,
+      "utf16_end": 6156,
+      "byte_start": 3593,
+      "byte_end": 6156,
+      "literal": "    public void tick(GameTestRunner p_320062_) {\n        if (!this.isDone()) {\n            if (this.structureBlockEntity == null) {\n                this.fail(new IllegalStateException(\"Running test without structure block entity\"));\n            }\n\n            if (this.chunksLoaded\n                || StructureUtils.getStructureBoundingBox(this.structureBlockEntity)\n                    .intersectingChunks()\n                    .allMatch(p_309433_ -> this.level.isPositionEntityTicking(p_309433_.getWorldPosition()))) {\n                this.chunksLoaded = true;\n                if (this.ensureStructureIsPlaced()) {\n                    this.tickInternal();\n                    if (this.isDone()) {\n                        if (this.error != null) {\n                            this.listeners.forEach(p_319458_ -> p_319458_.testFailed(this, p_320062_));\n                        } else {\n                            this.listeners.forEach(p_319456_ -> p_319456_.testPassed(this, p_320062_));\n                        }\n                    }\n                }\n            }\n        }\n    }\n\n    private void tickInternal() {\n        this.tickCount = this.level.getGameTime() - this.startTick;\n        if (this.tickCount >= 0L) {\n            if (!this.started) {\n                this.startTest();\n            }\n\n            ObjectIterator<Entry<Runnable>> objectiterator = this.runAtTickTimeMap.object2LongEntrySet().iterator();\n\n            while (objectiterator.hasNext()) {\n                Entry<Runnable> entry = objectiterator.next();\n                if (entry.getLongValue() <= this.tickCount) {\n                    try {\n                        entry.getKey().run();\n                    } catch (Exception exception) {\n                        this.fail(exception);\n                    }\n\n                    objectiterator.remove();\n                }\n            }\n\n            if (this.tickCount > (long)this.timeoutTicks) {\n                if (this.sequences.isEmpty()) {\n                    this.fail(new GameTestTimeoutException(\"Didn't succeed or fail within \" + this.testFunction.maxTicks() + \" ticks\"));\n                } else {\n                    this.sequences.forEach(p_177478_ -> p_177478_.tickAndFailIfNotComplete(this.tickCount));\n                    if (this.error == null) {\n                        this.fail(new GameTestTimeoutException(\"No sequences finished\"));\n                    }\n                }\n            } else {\n                this.sequences.forEach(p_177476_ -> p_177476_.tickAndContinue(this.tickCount));\n            }\n        }",
+      "literal_identity": {
+        "size_bytes": 2563,
+        "sha256": "c9cf58ba7696d4f8604b4346af58eb8d4550571e9185202648a6c0d1b718319c",
+        "git_blob": "fb06b115f0c20f49a1ddfe7cd1d7791eb3acb674"
+      }
+    },
+    {
+      "label": "thenExecuteFor callback semantics",
+      "source": "gametest_sequence",
+      "source_git_blob": "6f4ca16b2dac7e369110effd59471fce7def2c74",
+      "line_start": 49,
+      "line_end": 57,
+      "utf16_start": 1537,
+      "utf16_end": 1945,
+      "byte_start": 1537,
+      "byte_end": 1945,
+      "literal": "    public GameTestSequence thenExecuteFor(int p_177560_, Runnable p_177561_) {\n        this.events.add(GameTestEvent.create(() -> {\n            if (this.parent.getTick() < this.lastTick + (long)p_177560_) {\n                this.executeWithoutFail(p_177561_);\n                throw new GameTestAssertException(\"Test timed out before sequence completed\");\n            }\n        }));\n        return this;\n    }",
+      "literal_identity": {
+        "size_bytes": 408,
+        "sha256": "eaaa6a52f9b3368aba5aed13294c2b5331da14b65aceedfe1a83f0267cc9d5d4",
+        "git_blob": "f0396174c2837e60564f69f5f85544e09822c2c1"
+      }
+    },
+    {
+      "label": "Sequence execution and original failure handling",
+      "source": "gametest_sequence",
+      "source_git_blob": "6f4ca16b2dac7e369110effd59471fce7def2c74",
+      "line_start": 73,
+      "line_end": 121,
+      "utf16_start": 2522,
+      "utf16_end": 4162,
+      "byte_start": 2522,
+      "byte_end": 4162,
+      "literal": "    public void tickAndContinue(long p_127778_) {\n        try {\n            this.tick(p_127778_);\n        } catch (GameTestAssertException gametestassertexception) {\n        }\n    }\n\n    public void tickAndFailIfNotComplete(long p_127780_) {\n        try {\n            this.tick(p_127780_);\n        } catch (GameTestAssertException gametestassertexception) {\n            this.parent.fail(gametestassertexception);\n        }\n    }\n\n    private void executeWithoutFail(Runnable p_177571_) {\n        try {\n            p_177571_.run();\n        } catch (GameTestAssertException gametestassertexception) {\n            this.parent.fail(gametestassertexception);\n        }\n    }\n\n    private void tick(long p_127782_) {\n        Iterator<GameTestEvent> iterator = this.events.iterator();\n\n        while (iterator.hasNext()) {\n            GameTestEvent gametestevent = iterator.next();\n            gametestevent.assertion.run();\n            iterator.remove();\n            long i = p_127782_ - this.lastTick;\n            long j = this.lastTick;\n            this.lastTick = p_127782_;\n            if (gametestevent.expectedDelay != null && gametestevent.expectedDelay != i) {\n                this.parent\n                    .fail(\n                        new GameTestAssertException(\n                            \"Succeeded in invalid tick: expected \" + (j + gametestevent.expectedDelay) + \", but current tick is \" + p_127782_\n                        )\n                    );\n                break;\n            }\n        }\n    }\n\n    public class Condition {\n        private static final long NOT_TRIGGERED = -1L;\n        private long triggerTime = -1L;\n",
+      "literal_identity": {
+        "size_bytes": 1640,
+        "sha256": "4fb11d5a5662078245138e550f75c9cee32cbffac0744c68a8fef75a328fe345",
+        "git_blob": "5b9354d329e0a3e6fbd297fc6a33f03578872909"
+      }
+    },
+    {
+      "label": "Batch completion and ordinary forced-ticket release",
+      "source": "gametest_runner",
+      "source_git_blob": "3676d89405734bd524a9ca3a187f5a40a41c6dd0",
+      "line_start": 83,
+      "line_end": 130,
+      "utf16_start": 3081,
+      "utf16_end": 5971,
+      "byte_start": 3081,
+      "byte_end": 5971,
+      "literal": "    void runBatch(final int p_319917_) {\n        if (p_319917_ >= this.batches.size()) {\n            this.runScheduledRerunTests();\n        } else {\n            this.currentBatch = this.batches.get(p_319917_);\n            this.existingStructureSpawner.onBatchStart(this.level);\n            this.newStructureSpawner.onBatchStart(this.level);\n            Collection<GameTestInfo> collection = this.createStructuresForBatch(this.currentBatch.gameTestInfos());\n            String s = this.currentBatch.name();\n            LOGGER.info(\"Running test batch '{}' ({} tests)...\", s, collection.size());\n            this.currentBatch.beforeBatchFunction().accept(this.level);\n            this.batchListeners.forEach(p_319463_ -> p_319463_.testBatchStarting(this.currentBatch));\n            final MultipleTestTracker multipletesttracker = new MultipleTestTracker();\n            collection.forEach(multipletesttracker::addTestToTrack);\n            multipletesttracker.addListener(new GameTestListener() {\n                private void testCompleted() {\n                    if (multipletesttracker.isDone()) {\n                        GameTestRunner.this.currentBatch.afterBatchFunction().accept(GameTestRunner.this.level);\n                        GameTestRunner.this.batchListeners.forEach(p_320644_ -> p_320644_.testBatchFinished(GameTestRunner.this.currentBatch));\n                        LongSet longset = new LongArraySet(GameTestRunner.this.level.getForcedChunks());\n                        longset.forEach(p_319954_ -> GameTestRunner.this.level.setChunkForced(ChunkPos.getX(p_319954_), ChunkPos.getZ(p_319954_), false));\n                        GameTestRunner.this.runBatch(p_319917_ + 1);\n                    }\n                }\n\n                @Override\n                public void testStructureLoaded(GameTestInfo p_320033_) {\n                }\n\n                @Override\n                public void testPassed(GameTestInfo p_320625_, GameTestRunner p_320879_) {\n                    this.testCompleted();\n                }\n\n                @Override\n                public void testFailed(GameTestInfo p_320900_, GameTestRunner p_320892_) {\n                    if (GameTestRunner.this.haltOnError) {\n                        GameTestRunner.this.currentBatch.afterBatchFunction().accept(GameTestRunner.this.level);\n                        LongSet longset = new LongArraySet(GameTestRunner.this.level.getForcedChunks());\n                        longset.forEach(p_351713_ -> GameTestRunner.this.level.setChunkForced(ChunkPos.getX(p_351713_), ChunkPos.getZ(p_351713_), false));\n                        GameTestTicker.SINGLETON.clear();\n                    } else {\n                        this.testCompleted();\n                    }\n                }\n\n                @Override\n                public void testAddedForRerun(GameTestInfo p_320035_, GameTestInfo p_320699_, GameTestRunner p_320447_) {",
+      "literal_identity": {
+        "size_bytes": 2890,
+        "sha256": "b8a9f9b8054d6311ae335903b490a9770fc6ab69920b8fd9a3c521a47ac74b1e",
+        "git_blob": "092be4cf13659b52103debec375fc238ae59cd95"
+      }
+    }
+  ],
+  "xml_result_summary": {
+    "testcase_records": 1111,
+    "unique_pairs": 1102,
+    "failures": 2,
+    "skipped": 0,
+    "failed_records": [
+      {
+        "attributes": {
+          "classname": "huntersgates:empty",
+          "name": "usedcartransfersoriginalpartsandfinitegoldtonativeguildwithoutcargoduplication",
+          "time": "0.714"
+        },
+        "body": "<failure message=\"(1919658, -60, -4245176) net.minecraft.gametest.framework.GameTestAssertException: Owned-vehicle fixture finishes native entity IO and enters ticking status\"/>",
+        "start": 101608,
+        "end": 101936,
+        "literal": "<testcase classname=\"huntersgates:empty\" name=\"usedcartransfersoriginalpartsandfinitegoldtonativeguildwithoutcargoduplication\" time=\"0.714\"><failure message=\"(1919658, -60, -4245176) net.minecraft.gametest.framework.GameTestAssertException: Owned-vehicle fixture finishes native entity IO and enters ticking status\"/></testcase>"
+      },
+      {
+        "attributes": {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+          "time": "0.746"
+        },
+        "body": "<failure message=\"(1919697, -60, -4244836) Native landmark must eventually finish, rather than being deferred forever\"/>",
+        "start": 115997,
+        "end": 116262,
+        "literal": "<testcase classname=\"huntersgates:empty\" name=\"huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket\" time=\"0.746\"><failure message=\"(1919697, -60, -4244836) Native landmark must eventually finish, rather than being deferred forever\"/></testcase>"
+      }
+    ],
+    "cold_signal": [
+      {
+        "attrs": {
+          "classname": "huntersgates:empty",
+          "name": "coldfullsignalheadsstaygenerateduntilnativeentitytickingthencyclenormally",
+          "time": "1.36"
+        },
+        "body": ""
+      }
+    ],
+    "duplicate_pairs": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "allsixstagesareearnedthroughauthorednativeoutcomes",
+        "occurrences": 8
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows",
+        "occurrences": 3
+      }
+    ]
+  },
+  "arithmetic": {
+    "landmark": {
+      "arm_to_terminal_ns": "714980444",
+      "admission_to_terminal_ns": "714683907",
+      "game_time_delta": 2299,
+      "game_test_tick_delta": 2299,
+      "old_entry_after_admission_ns": "34968219",
+      "last_region_return_to_terminal_ns": "92849599",
+      "first_old_region_to_last_return_ns": "586657243",
+      "snapshot_admission_elapsed_ns": 719723670,
+      "snapshot_capture_ns": 15840361
+    },
+    "cold": {
+      "admission_to_terminal_ns": "947159264",
+      "game_time_delta": 1126,
+      "game_test_tick_delta": 1126,
+      "signal_polls": 1126
+    },
+    "old_call_to_close_ns": "679715688",
+    "async_close_to_first_failure_work_boundary_ns": "6660006"
+  },
+  "independent_review": {
+    "analysis": "405150a7e8aa7d084e5ce6dc5c7de0d3b844a845",
+    "whole_literal_and_source": "23d698a868e93749ef41d80215ee09bee785eec0",
+    "proof": "8a35f0d0b519b172b28e7d93aab62fc9edcc9c2f",
+    "checker": "efa6ab11ae07861baca453c37272a43669abc8ab",
+    "map": "ffb6733c19d35e774ddfd93f07ef3ff8b77fecec"
+  },
+  "limits": [
+    "The complete original XML and JSON are referenced by full byte identity; no native-wait object is accepted from a truncated display.",
+    "These selected source excerpts are bounded literal selections from the complete rehashed source bodies, not new native execution evidence.",
+    "No original endpoint, decoder factory, native process, reference or gameplay change was invoked by this analysis."
+  ]
+}

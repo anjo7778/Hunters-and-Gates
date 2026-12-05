@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-05 07:52:52 UTC",
+  "run": 47493625394,
+  "source": "fbb9308de9db38fe532d00929ce31304e0123bad",
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 15922023894,
+        "name": "huntersgates-modern-coastal-ferry-fbb9308de9db38fe532d00929ce31304e0123bad",
+        "size_in_bytes": 3817845,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15922023894",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15922023894/zip",
+        "expired": false,
+        "created_at": "2026-12-05T07:51:19Z",
+        "expires_at": "2026-12-19T07:51:17Z",
+        "updated_at": "2026-12-05T07:51:19Z",
+        "digest": "sha256:fcc4c5cd8fa620afb3223962ba737061c4ee9adff05374a20564bb85d8739a4b",
+        "workflow_run": {
+          "id": 47493625394,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
+          "head_sha": "fbb9308de9db38fe532d00929ce31304e0123bad"
+        }
+      }
+    ]
+  },
+  "original_zip_requests": 0
+}

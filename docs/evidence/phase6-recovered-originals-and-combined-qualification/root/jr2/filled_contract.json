@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "kind": "fixed_ed600_journey_original_reader_pending_contract",
+  "ready": true,
+  "helper": {
+    "branch": "diagnostic/phase6-journey-vehicle-ticking-originals-20261205",
+    "workflow_path": ".github/workflows/phase6-journey-vehicle-ticking-originals.yml",
+    "ordered_parents": [
+      "ed600a3db3aa4094b83d755060bef2c96b2bcdf4"
+    ],
+    "commit": "4c960e1c92387357b9cbff57024a5d415d3ae9f4",
+    "tree": "67f9552f67be33bfe3e96abc1f8fafceb49bd7da",
+    "run_id": null,
+    "job_id": null,
+    "log_identity": null
+  },
+  "code": {
+    "producer": {
+      "size_bytes": 29637,
+      "sha256": "1be111982967105670414156a9855e5684963d47d032e96a5305bdeb1467e7fc",
+      "git_blob": "485469de463d32850503f3a17e6bd266317984d3"
+    },
+    "workflow": {
+      "size_bytes": 37978,
+      "sha256": "6757d88b55ada5e5599db9ea9ebadfe6c534282398966dc449ff36b05881fd47",
+      "git_blob": "ac07306dc94be5060717cc6e26f805c809f8e998"
+    },
+    "spec": {
+      "size_bytes": 1601,
+      "sha256": "ff41a6ecfee7db7e05ae716f81f350f906ceac27741fe0d88b18a9227e4d841c",
+      "git_blob": "15649d229b66ad2bf8e66f6e0d412489633b39f7"
+    },
+    "decoder": {
+      "size_bytes": 31387,
+      "sha256": "4f8d39b9e5d7ad5da930674f5f2359d437c2a3516ca565f63277974f60b68b83",
+      "git_blob": "ea0a08d92d107a94302e3d1e6055b6cd97defea4"
+    }
+  },
+  "source_binding": {
+    "size_bytes": 29906,
+    "sha256": "52b123c23bdfcc2d6209d0f07f0c9a762a9c465a7e6c80647f1bd2d9f7c4147b",
+    "git_blob": "55ee9b731f71cfbc1a10db2fd996241a148b3d65"
+  },
+  "derivation": {
+    "size_bytes": 103622,
+    "sha256": "1fd352dd4c5eb82be82d56a24c191fbcf2e9173976b67e28adcc4e30f1a35da8",
+    "git_blob": "9f3a1676a438c713a09b0e15111212d717baed05"
+  },
+  "patch": {
+    "size_bytes": 36401,
+    "sha256": "cfee851d0c75621b24780efb5747eba0eec82d14cf8e5e56933b015d8d61510e",
+    "git_blob": "e4115f106353347b82820967a3f429f46963bd26"
+  },
+  "checker": {
+    "size_bytes": 20103,
+    "sha256": "594398c6ebd41a44fb637ea67ea0a69c2e762929f739fb066d8fa47f75bcd007",
+    "git_blob": "23b0b77982eafe1a1a803f06f0881770f31a08b9"
+  },
+  "proof": {
+    "size_bytes": 64607,
+    "sha256": "0f61ee5d725ec997b0d7e4c7e43ea8888eda6ce62d7b17fcc72747d6475f75d4",
+    "git_blob": "83b47347e4dbaa2e6a6f4756af9a2a77b38cc606"
+  },
+  "original": {
+    "source_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "source_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+    "source_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+    "event_head": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "source_role": "push_head",
+    "event": "push",
+    "source_branch": "diagnostic/phase6-journey-vehicle-ticking-observation-20261205",
+    "source_workflow": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+    "run_id": 47490471534,
+    "run_attempt": 1,
+    "job_id": 145581813559,
+    "job_name": "rendered-journeys",
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "terminal_metadata": {
+      "size_bytes": 18017,
+      "sha256": "9018b0002220a13e01b9dbdf6f8fc9d20a15decc7e5d4941ea3326732420aac8",
+      "git_blob": "c4151ed4ff8ec067f019b8f85d461bfc2d49ccc9"
+    },
+    "artifact_id": 15923260384,
+    "artifact_name": "huntersgates-modern-journeys-ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "artifact_bytes": 14840247,
+    "artifact_sha256": "c0291037d66fa3a0b0bba00ed24207a20567baf5591a830a7c2f151114a8a411",
+    "artifact_metadata": {
+      "size_bytes": 1178,
+      "sha256": "9240ad1bf2adb3521282aceecf3281a64d72c43895416d3c2aae53d5949b86d7",
+      "git_blob": "e473fdf20c9857e0e633a40f0f3dff9f7b34b389"
+    },
+    "root_original_log_custody": {
+      "size_bytes": 1051,
+      "sha256": "9b393cdfc48b380e723016bde82e88faa0b75d3a9a504c37092fa315f941c836",
+      "git_blob": "9662fd576c2500cf44bedb23cb29b131064e4df8"
+    }
+  },
+  "acquisition": {
+    "owner": "/root",
+    "planned_original_artifact_request_limit": 1,
+    "artifact_requests_by_author": 0,
+    "original_job_log_requests_by_reader": 0,
+    "no_retry_or_alternate_acquisition": true,
+    "physical_acquisition_observed": false,
+    "root_future_budget_required": true,
+    "source_checkout_is_original_push_head": true,
+    "whole_zip_retention_days": 90
+  },
+  "unchanged_bounds": {
+    "zip_bytes": 134217728,
+    "member_bytes": 16777216,
+    "expanded_bytes": 536870912,
+    "members": 512,
+    "original_report_bytes": 16777216,
+    "derived_document_bytes": 16777216,
+    "watchdog_bytes": 1048576,
+    "receipt_bytes": 1048576,
+    "aggregate_portable_payload_bytes": 4194304,
+    "helper_log_bytes": 16777216,
+    "helper_log_lines": 150000,
+    "header_characters": 16384,
+    "job_minutes": 15,
+    "source_whole_movement_json_bytes": 65536,
+    "source_whole_movement_json_lines": 2048
+  },
+  "exports": [
+    {
+      "name": "inspection.json",
+      "kind": "derived custody receipt",
+      "present": null
+    },
+    {
+      "name": "original-result.json.gz",
+      "kind": "lossless whole original report",
+      "present": null
+    },
+    {
+      "name": "original-watchdog-modern-smoke.txt",
+      "kind": "conditional exact original watchdog member",
+      "present": null
+    },
+    {
+      "name": "derived-movement-sections.json.gz",
+      "kind": "whole original journey_movement_chunk_observation value, including vehicle_ticking if present; separately labeled derived JSON",
+      "present": null
+    }
+  ],
+  "decoder_preservation": {
+    "executable_tail_bytes": 24192,
+    "unchanged_top_level_functions": 19,
+    "changes_are_only_comment_spec_and_source_pins": true,
+    "original_literal_failure_checks_unchanged": true,
+    "whole_recursive_comparison_unchanged": true,
+    "factory_invoked": false,
+    "actual_or_synthetic_log_parsed": false
+  },
+  "dependencies": {
+    "strict_utilities": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "git_hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "gzip32_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "independent_peers": {
+    "producer": {
+      "review": {
+        "size_bytes": 6445,
+        "sha256": "74e1c29fb8f817cd7abe255751370a2e2d3200f74591bc8668eb9e96968b85c5",
+        "git_blob": "1de68ac49392ac43f2bc403a115e6122a3855a74"
+      },
+      "proof": {
+        "size_bytes": 67352,
+        "sha256": "b3e2e955615fb60c2d13b8204b420c322f709c21c10b06befd73ad5cbb5cc14a",
+        "git_blob": "46cb3b5c905d491d48c70932c7fa474e6f5cc3b2"
+      },
+      "checker": {
+        "size_bytes": 10637,
+        "sha256": "3ce100c81e3731c3e320171a07627576c724f5da85cce36dceba3167a550e3e8",
+        "git_blob": "de158c09b662852861d0bedbc3c4b40c9890d85a"
+      },
+      "binding": {
+        "size_bytes": 49337,
+        "sha256": "0e4ca56736ecb96ebc74339ac4df20826349a62e229865867973f9b98cebb682",
+        "git_blob": "41d08b0f4148525a8a270c0bfaf2536baecb6f89"
+      },
+      "result": "CLEAR"
+    },
+    "decoder": {
+      "review": {
+        "size_bytes": 5829,
+        "sha256": "a1c7b8f52faee965d94d70eb8107bf3583340996e223c33c9d316b43a2f0cc54",
+        "git_blob": "bb63c822ac3221bba15031ed2318d0fc3122ad62"
+      },
+      "proof": {
+        "size_bytes": 41036,
+        "sha256": "55c8e86663e46c14b0647f1e27940c730711406f8c34ebe7e2804d089ccc630d",
+        "git_blob": "f0308ff407307a31450a441586969b3c9b3e6524"
+      },
+      "checker": {
+        "size_bytes": 17071,
+        "sha256": "06d6b9f1f8ba6a8f7df268ddc8434095581134de73afcda5ce9251fc2ff10744",
+        "git_blob": "c880dff721995774d7d1abc70520b6f67539a2ed"
+      },
+      "result": "CLEAR"
+    }
+  },
+  "native_acceptance_granted": false,
+  "remaining_gates": [
+    "Independent producer/source/custody and decoder pairing peers.",
+    "Root exact helper full-tree/sole-parent review, ready-only fill and new one-shot original ZIP budget before branch launch.",
+    "Actual helper terminal/source/run/job and complete saved-log identity must be bound by caller.",
+    "Every original/derived declared frame or omission is accounted for, preserving refusal and unavailable evidence."
+  ],
+  "limitations": [
+    "No observed report or future frame is claimed. Raw bytes remain authoritative even when strict parsing is unavailable.",
+    "Current total-deadline charter-wait wording is root's saved-log finding, not a reinspection of the4.8MB log by this author.",
+    "No prior286 taxi timeout cause, absent native work, later-leg completion or combined qualification is inferred.",
+    "No new semantic decoder for vehicle state; whole parent preservation retains the writer's existing scope and limits."
+  ],
+  "supersedes_pre_peer_contract": {
+    "size_bytes": 7044,
+    "sha256": "35166eaec0317643736d96266272fef4fb838a026fd7bdd1e006734646a6e9f3",
+    "git_blob": "2280fb13a2cb11ebb01e107d8a9cbecb225151a4"
+  },
+  "peer_scope": "Both independent source peers are clear with no code revision. Ready remains false; actual helper tree/run/job/log remain root-owned pending gates.",
+  "root_launch_gates": {
+    "ready_spec": {
+      "size_bytes": 1600,
+      "sha256": "5db183fb7fd6a7718dbf827f95bae2cea8d3f7bb8d40eef4ec47576d313159b1",
+      "git_blob": "0ec7fb9c24d29359e094501ff1e95213e59da89c"
+    },
+    "ready_workflow": {
+      "size_bytes": 37977,
+      "sha256": "c658307a354f684ad1665299f0215a0d741a652d5c6439a4604edb5a6d684a6a",
+      "git_blob": "34ee79282c55ed54c87e11ef2937bf7ea977d5a7"
+    },
+    "only_ready_fill": {
+      "size_bytes": 1821,
+      "sha256": "5b672866d5967b7d85699009e1b65f81a4f2e1cc7117ce2844cd044da33c2888",
+      "git_blob": "76e4954c2d8d2438313b1601fbd74a6fb952ac3d"
+    },
+    "complete_plan": {
+      "size_bytes": 3285681,
+      "sha256": "ab09f7b475b82d826d99e5e6429ccdd8cb6aa3af72839932b28214ada5cc90d1",
+      "git_blob": "c25a53f41358eb67f5c275aac3368a6afb229ec1"
+    },
+    "root_tree": {
+      "size_bytes": 1628,
+      "sha256": "87fb4606bc365da32e2f3ada172b433a4395bd42caa6ffb743951e168679f26d",
+      "git_blob": "9115aaf4e299a365a739ef66104a58eb442403cc"
+    },
+    "actual_source_binding": {
+      "size_bytes": 6546,
+      "sha256": "6bb5ab970e12229cbdd411c190dd147d992e85446f6537b2c6f99f46174cf965",
+      "git_blob": "de5e4e515fd45f2ec5673413c432a3cf9fe5a169"
+    },
+    "independent_tree": {
+      "size_bytes": 6893,
+      "sha256": "0b899e335dc7abf0ab7e47b2a7ceffeaac75c8b387f88ea8d489b0b10b2d9549",
+      "git_blob": "034f0b911e23c11e278498c58771eb53daa97841"
+    },
+    "fresh_original_metadata": {
+      "size_bytes": 20673,
+      "sha256": "727107ce5e7cc68ac2a7bda6cf1ab6dffec817bc0667347b0471c153f165b6ed",
+      "git_blob": "455e4b64ed3f4f58dea2f33c9fc905cb92877906"
+    },
+    "branch_create_pending": true,
+    "original_budget_owner": "/root",
+    "one_original_zip_only": true
+  }
+}

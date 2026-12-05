@@ -1,0 +1,1257 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "3d6f3f45e55fa3fd3fbf371180d596c60db4fdcb",
+  "candidate_tree": "aec2d9f38e419800c2e2f5489adcfde038d8c65a",
+  "ordered_parents": [
+    "f3eedea4032c66d25ece204d203d94562146e706"
+  ],
+  "base_commit": "f3eedea4032c66d25ece204d203d94562146e706",
+  "base_tree": "f3bfd51b266c64313ba1faf6712b4c624fa1f4a4",
+  "base_ordered_parents": [
+    "4716ba728a5fce0fd4668962c9a415020f6e5856"
+  ],
+  "full_plan": {
+    "size_bytes": 4662805,
+    "sha256": "8f2314a1f38dceb89998cd1e039c93b1e157b70d733aab0e6ac0b7c0c1070ebb",
+    "git_blob": "d30b8d8a5abe2cf5b30c51031019480e0148d2fa"
+  },
+  "counts": {
+    "base_leaves": 10202,
+    "candidate_leaves": 10376,
+    "base_directories": 1378,
+    "candidate_directories": 1401,
+    "preserved": 10202,
+    "replacements": 0,
+    "additions": 174,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev10/frozen_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "535f7f0b84f27a76a0fe26c513cdd026bac2a4f9"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev10/frozen_state.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fba0c66c6cdf3e1fceeea8a5d53c7d9fe623eea5"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/cas_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b87d8c38696b76cee16783e3018694ae42717b5f"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/cas_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "04d2b248214424a57de8cda1677b0b5aa88713ef"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/composition_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "dee9ac786e1e9bf48f8177c8673f5e35a882f78a"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/composition_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "358860976c079f29c64838ab553dfe23c28afbb9"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c307b88d6040b1aa8805aa369bd70964a6117fe2"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5c6e82f863e90be378dcb237edf46ee480976332"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2d3ced3e83133bea03a20220b78acdacc18e4c78"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/final_additions_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "48294e6ed0a42b6a47cc5011eb12283b3d349a90"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4416345f24007f1bff12de8ea2b1d4644beeffe1"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "51df2dce3c025a49c659f356dd9c896532f1a2f7"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/absence_receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "eb82ffb11fd2f025d6dbca6b6f7d5bfb678ff66f"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f5afafb847acebe531ccba678a1ebee709dc1a52"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "03c45b9f8cda8b648acd781401cf9e60777c6bf1"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "619a6169897fde9f298fa42a14c96cda5001cf4a"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3258d29b6371be4ffd7a7035671aeec8805b3029"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_evidence_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "edb7f5b574dd019c6833c74a27ad7f9d860b26f3"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_handoff.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "dafcb0713ce089ab80b772b0b0d39b6c08bb174b"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_pending_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b1525d8b8932ef3ed547c1bc914f5e0f1538d7b7"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "44449a7803b3173087dfcc42447359ca292088d2"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "764f03cece1507ac9560ee5477399c1144463661"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f53412f14bb7a937649889f9cc3074bbfcfebe89"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "58da8a617a6fd6b9b6a32782dacf2e8dd2885588"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_source_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a83af9acba08e2a785d1b15b6773f19a6c9e3d7e"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_static_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "dd9db37775f72a80cce9158ee0c78560e6b508c0"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d7f634a456744beac1723ccc9286b6d923e4a8cc"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_base.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d77935f0d686ff0f1598fc3884906e591ee06212"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_combined_candidate.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_composition.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "282a128179ae2a1d0c6594d67fa990fc851fe3ff"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_modern.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a3eb0f69db23be0e835abec913ba980749c06288"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "eca4c7b8ecf7bbc743df51122e36bf873283c77d"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c4a78f5f2078af696981ca40c8917652095fff7e"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f986db94f4c1f53f7f7bab143fc96b139f14b119"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_windows.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/jr2/prereview_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "830567ae6ae95b862fe7785263da4630c299289b"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f88dab503b2b722e254d1c2163a1c333349a3355"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-cold_signal-async-readiness.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "00cf281a0b5414dd810e00b3b15abae1b44a0a36"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-landmark-async-readiness.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a85851b8c6ef09fb138aa7b72b56ddcc67cc748a"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-landmark-failure-observation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f954124f05872a750cb4d628bd7af6a902387446"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "10c728e219d0c77ec5209e7aabd75ae3417697f2"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a45324930c92944722962d384dfb2641376c51cb"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-weapon-funds-observations.log",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4952927fb7dc55bb15cb923111d11b12378e7321"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c7f6fc4baba6b6e47e8b52dda0dcee43058c70fd"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fba3ba625e6955767780991072a4792dbbde1f31"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-coarse-survey-cost.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d2c6d9291221b38ac97b46ce1e6d67b415bf0d76"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-coarse-survey-cost.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3cf457b4cfc63e76cde2efcc2a784cfd8939ac9a"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-cold_signal-async-readiness.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6a66adf08b82c945dda08c7f4d7ff21a813306b4"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-cold_signal-async-readiness.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f618beebbb26da7cfeec66d342c244a8a18e047e"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-async-readiness.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "38b8520f5b88f0aae024f7e8a4345ca8808edd0f"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-async-readiness.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "84aca03c3578c94cdd33d0620ff1b575de8b9a12"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-failure-observation.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1002b00176fca0b2e08da117cab63331c560fe4f"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-failure-observation.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2c0abf4e084f1c9c1410f38843d7f6ea559a9149"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-native.xml.gz",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8c90abf81a31dda67a559e491de4793a7a7377b6"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-native.xml.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "56e1aaa7bed2600f49a5ca4f5422f095adce0897"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-terrain-cost.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fd803d05a84e8492cf6eedffb83d6cba67ec6f07"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-terrain-cost.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "213b02172fcad00332e138439083b4e1f3b226cf"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-weapon-funds-observations.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3bb9e4b639a680550de8513fc20cda6544867536"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-weapon-funds-observations.log.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "afa5bcbb44c4abe0d3dfb71ca495699723a21b89"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-source.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d62cb69f3aea1dcd6b88cc83a011a88bed5e09d4"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-source.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9a0fbdee6cbab0919d49d460a4bd73c0a5bf7ce6"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-weapon-funds-retention.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9e8e1998449b222d04b61dfa1d2b696b95c9a7f7"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-weapon-funds-retention.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3a28382f7db871ec308298e2f0809f9d1e3d40a5"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1d8640dcdee7b909e419344dd6cb04101ffbda5f"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/absence_receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "cfe1c91ff8ea50624b57d0207010bc98f35dd4d1"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/artifact_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "0e4df45054158098509842b7ce3e89e45f5b590c"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/artifact_metadata_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "81e594db7bc298daf7345268c81272cc05c9bba1"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/composition_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1509d9ecba3fa7246fe00429bec76c90f842b636"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "db7bf6e08909b5feffb82c7fdfafdd426b5167cf"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ebab10010758e502cd99547d025cf26689a89d94"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "51f3d5e8352cdfc9857aba6165cf7996bc033d18"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/decoder_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6d7738b883cffcdd84dcfcd989fc7bc14a6cfc7f"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "eec2fc4bfccc146679995e429605ef7ac40e1eff"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_evidence_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ec68a443dfb5c92bee6ad1c8343a23ad96bbcf33"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8840e878e20482b092ebd7aa8c61e806e6e085ac"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_pending_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c3798636a181d231e0b077c1a9f51a3036bf5055"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/fresh_original_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "bc37f1fe9382c400728fc9284055ae5e81bacb27"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "62fd6992a4b8d7417260f40a8269839568ff7b21"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/independent_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ffb6733c19d35e774ddfd93f07ef3ff8b77fecec"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5c1ac34041a61061fdbc99d4caefa7def9b58ff4"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "73c7071feaca3ffde32336de8482555e1ac3b066"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/log_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9b9d6cdefc7f0022bba9e3a6b84ca6b9a59b5cb2"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/log_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e6e2f0abc739190737a2bc5f70e0c695548883b4"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/original_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "46daad00106dfedb9eefa41f326b873edf266acc"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/original_log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5b963d696425e5f4b1ef24cd936d342ac86086b0"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_fill.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "af304dc4294ea460dd6fadc799b23825fa3c3b4c"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "93676a320ac6c84eb4b840358b5a8ec60a7bcaf1"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_workflow.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "eab2e32f88d2a575e98bd142d932c61e38eb802d"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f1604ad9330453fe2867b932164d65f386c04c5e"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a5c92a950621b14a85509c2c5594c368e4df95e9"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_actual_source_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b7d0a54e436f339ba3a126de19d1df7dc3faa1ad"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_outcome.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6211d0c753ab8cffe62c8fffc67bc1a5254fea77"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_source_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9f4ea357472e7020fd4d3273bb50a839df7e4cd9"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_static_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f2378887c19e106a8814912d8e4fde665544898c"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "96ef2ce84a5fab5bd9e84ee2f2d264a2c18cd2c7"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/terminal_tree_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7d7af611c807afea5b68054b20e900033975b93e"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "67f9dc9e3e1f6164bea8719f6c927afa498801c4"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/original_log_classification_guard.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6bd0074dee492c0b95f5f98aab49c0882bf8b438"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/original_log_classification_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3bf22c3ea1701a2218adcfc310250a85e696b834"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_body.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "314e2fb096bf54cb6c75e6ec2f7c5e549b2a045a"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7756bc0468ea3c1d79e7573df7d20b1d353b1bce"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3999088bb2a07cff886e3a8ae14cae7c96b77e03"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/q21/map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "28b428042b26682a10c37f5ed1ab2091dd052fb4"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b74170d310b3e47d687b0f780d343e15be76a276"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/complete-output-projection.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "682d479165de83a05df5e95e5f17f8f49c187859"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/output-projection-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "772624d05dba4c136f8b4e252ccf6c5dadc76c7c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1ba015b67145bdaac215f5caadd7f5978c3a3293"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "4cfc34693e04d5d04bc3592d232979bbe41c14aa"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d119aa1d54dfb8f4bf06c639714c0932e76ecbf5"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3acc13e26a1300ba2194db574683312e52ce7994"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1413ea0043bd75a65bf442f7a6c26fc7fc86b2a4"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b7de7243ca2833ac15ccd1c811ee352ee5882a97"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6a31b95515c4b15efd764bece4aa93255f595a3e"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5791c2498b0021673ccd20a4fcdf67ee77f1939f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/ready-false-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b1525d8b8932ef3ed547c1bc914f5e0f1538d7b7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source-api-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "644d725b8d78ff542fb7b9fad47a87fe8344e174"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "eb3bc3d0ddadc3ac709c73d27d616ab103d0174c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "52e544cb7f971438b3c9b3fd4acd4a03cd598114"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3b53b0d358f0a14675678f4722cedcd93794edce"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "aef84574f3cba59efebbf64a0b92155fd7488dbe"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fcdc9469f9d68e004ebba7a4ffa49d2ee976c347"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "73f6f9be89bd37d67a91d7ca24ebeb5cc6b1f336"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source/RailNativeProtocolObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/supporting-upstream-VehicleRidingMovement.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "14e4e5f1a7cdc69b7c094ac0a30cde84576356e3"
+    },
+    {
+      "path": "docs/evidence/phase6-fresh-final21-readiness-20261205/check-readiness.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e5396b9673a7b09d6d8a05d1ce02f11fa47cc413"
+    },
+    {
+      "path": "docs/evidence/phase6-fresh-final21-readiness-20261205/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "12d669237ce2c88186c4a1c24445cd082065ebe8"
+    },
+    {
+      "path": "docs/evidence/phase6-fresh-final21-readiness-20261205/readiness.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9252b5256bcbe4c3960099f1707e06cd69aa8975"
+    },
+    {
+      "path": "docs/evidence/phase6-fresh-final21-readiness-20261205/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "cd6e22d8b4e3be133a56d18d4211ea5f137e2a2d"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "dcf159e6a76f7a32e49abfb4a4119d914befef11"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "47bcc0f270bda8e289f7ceea3799b194956a9785"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e5ff4cb15fa0356f3daaf319bcce9097f7161e4f"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/source-closure.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b359d22684d118b39baa04b1d89cef6308fb0311"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "19291a117423d6ec320f90aa3c23d876fc0edcc0"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-actual-independent/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "405150a7e8aa7d084e5ce6dc5c7de0d3b844a845"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-actual-independent/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "efa6ab11ae07861baca453c37272a43669abc8ab"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-actual-independent/literal-and-source-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "23d698a868e93749ef41d80215ee09bee785eec0"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-actual-independent/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8a35f0d0b519b172b28e7d93aab62fc9edcc9c2f"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/artifact-lineage.patch",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e5da5fe7f1d15d07ee2d65170ebbca15c6d32431"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6b6cbdc332d5d15121919187f151f1abd76a2bc5"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/baseline/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "42dbf4fcbbd9ec234f1cfdbd48aaef8d12b94abe"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/baseline/fixed-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a283539a9d169da0f93e1f3fc91cc4cbd57e0ab5"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/baseline/reader-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c187a6f94c61a8fad18f4161ea6cc08980b026bb"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/baseline/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b9986cad540290428010816872ecb997fa1be5d9"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/composition-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1509d9ecba3fa7246fe00429bec76c90f842b636"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9fd7de4eda6e2b34c6b8b31feeb5577c90a48562"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "14350aff4d5983ee3ea01712132f19e6d0ff27ca"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "49fa7a668483fd1c8d1b5fcd33b4094ce125891f"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e99e735bf318b61d19b876e76715b316e467e796"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/fixed-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "77bc51a96da8a9ab3e2bc8940952653bd0578f70"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8840e878e20482b092ebd7aa8c61e806e6e085ac"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a601a81bae607f94b2c3048a20d6a438b93c3fe0"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/original/artifact-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1768886d112fdbf31ea532903346985d32cdb71b"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/original/corrected-log-retrieval-failure.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7361635afe798fe49494c10153fe6ba89a3496c8"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/original/received-connector-error.txt",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2f782bfb971579da3526777e7554adc7c339d860"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/original/root-source-tree-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c587901cf10012ee69257e7d8043c4e4cbec0f6c"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/original/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6bd285168bf9f0e0a26046171f516b4f1f28f3eb"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/pending-contract-before-peers.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e5a54f667b27c122f418063cba3cc05e63f3b71a"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c3798636a181d231e0b077c1a9f51a3036bf5055"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "25493c6cc3773773ce668883029632f1d07c3cab"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d8b3a8cb64d9dc933fd297f2c0dfdd140f55cbbe"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e69838095da658d2cdf86963b326b3689213de42"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "77999221bd433112edf8365da359da9c02c22cfa"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/reader-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "974476edbad506bf5660adfd7ff35b74f14556bc"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "57f18da563926eb7acc5fb3e2f556d0dfbc078b1"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "67186a37b5a562610ed797c90e7dd553fedde5d3"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/review-inputs/current-owned-dependency-source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f390297dd423b7f314c8742b3185c4b17dd2081d"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/source-and-metadata-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "213c252808ad481851356a04dca7e497969d1402"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e931a271b258510f5a4346d8203162f5846e5aaf"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "48611a623600d86aa90212bbf9005117fe21d6a9"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/checkpoint10-root-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e507e4ee3528999820a9448a225de8a45e4695ea"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/normalized-component-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5d0c922e9c9cd9b42a2a300cd30c845cb5f77be0"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d2b501ee97af48e801e5a8f843fa5ccbf24d3f0d"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/INDEX.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "e61ca987ac4bcb7a6558768c32e7a01b5b95fb62"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "174 docs/evidence-only additions preserving the 07:39:03 UTC frozen snapshot and every prior leaf. Later Ferry success and any later outcomes are not backfilled. Inherited non-document source differences are not a production overlay. No acceptance, integration, main, release or activation claim."
+}

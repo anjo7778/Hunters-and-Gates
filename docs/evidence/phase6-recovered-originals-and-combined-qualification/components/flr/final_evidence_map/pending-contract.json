@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "kind": "fixed_successful_ferry_clamp_original_artifact_reader_pending_contract",
+  "ready": false,
+  "helper": {
+    "branch": "diagnostic/phase6-ferry-clamp-originals-20261205",
+    "workflow_path": ".github/workflows/phase6-ferry-clamp-originals.yml",
+    "ordered_parents": [
+      "fbb9308de9db38fe532d00929ce31304e0123bad"
+    ],
+    "commit": null,
+    "tree": null,
+    "run_id": null,
+    "job_id": null,
+    "log_identity": null
+  },
+  "code": {
+    "producer": {
+      "size_bytes": 28391,
+      "sha256": "30fb3a5224ba01a7c67fc5b1084cb026efb66b1a50245aa82dd36b3d2d5f1ba6",
+      "git_blob": "3f42ea2e26be80877aeaca1b055c8fc53373f5d3"
+    },
+    "decoder": {
+      "size_bytes": 29367,
+      "sha256": "1672bd8e28e99b0260ef9eec858aa360371cf1bbaae6b9fb5974d81ed6c070d5",
+      "git_blob": "755ecf538775e93305e257c54b5e5c50b7174224"
+    },
+    "workflow": {
+      "size_bytes": 36622,
+      "sha256": "7db1c693bc8fe76af769f5c2281206a003e288370d1431a70d13e3cc11d83343",
+      "git_blob": "532c7b84615f34b7098af559d4840612477f2f35"
+    },
+    "spec": {
+      "size_bytes": 1600,
+      "sha256": "4e289571e25464c423bda5d6af75b974d4ad64172d626bc1ab688cd8855d9fc9",
+      "git_blob": "cc13faf9ecf39c52f5894336650122a4f5b63689"
+    }
+  },
+  "proof": {
+    "size_bytes": 72617,
+    "sha256": "ad603b62e94830b9e7db9d777178effe06bf93e36e1356a078af10d71acb2114",
+    "git_blob": "bc7fb6343bd6ae1862969eb17c20c681dd391448"
+  },
+  "checker": {
+    "size_bytes": 19322,
+    "sha256": "e7250aa906319163e33488922b5d093d51a26ca4dc3c8ddeb9ee8dcd46a9adce",
+    "git_blob": "7c0b1394f25360077b471a2198fbdef8c915309b"
+  },
+  "source_binding": {
+    "size_bytes": 16028,
+    "sha256": "cc218ed0a4b84098e53ee076725d93b6b1bdbf708bdbe49efe79f3280be44523",
+    "git_blob": "2ecd4205afbfcc84f9a922e70e33ad39b51dfe2d"
+  },
+  "derivation": {
+    "size_bytes": 100169,
+    "sha256": "fb790ca6f14a54f8a5438e9dd96984a249bbc86d0235df539d859e6ac7a08280",
+    "git_blob": "79e5a095a1821d1ffc8df51f2e96a70a88e555ea"
+  },
+  "patch": {
+    "size_bytes": 40334,
+    "sha256": "406b59f0e39bb75006cffc87e7bbd85a0d88bab62a459b8a0124e5f5e32c50b2",
+    "git_blob": "4a169fdd9fe16ca3bd8b938723348ee4edaa3a6d"
+  },
+  "original": {
+    "source_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+    "source_tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+    "event_head": "fbb9308de9db38fe532d00929ce31304e0123bad",
+    "source_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+    "event": "push",
+    "branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
+    "workflow": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+    "run_id": 47493625394,
+    "run_attempt": 1,
+    "job_id": 145591691133,
+    "job_name": "rendered-coastal-ferry",
+    "terminal_run_conclusion": "success",
+    "terminal_job_conclusion": "success",
+    "terminal_metadata": {
+      "size_bytes": 18060,
+      "sha256": "f8879bc817508c4f07bb72b55388e52be7b1189220983f9bda6a612cddb48b81",
+      "git_blob": "2557e542ff37dae347777d79f4c511da270182a0"
+    },
+    "artifact_id": 15922023894,
+    "artifact_name": "huntersgates-modern-coastal-ferry-fbb9308de9db38fe532d00929ce31304e0123bad",
+    "artifact_bytes": 3817845,
+    "artifact_sha256": "fcc4c5cd8fa620afb3223962ba737061c4ee9adff05374a20564bb85d8739a4b",
+    "artifact_metadata": {
+      "size_bytes": 1183,
+      "sha256": "b707919b8527255bc0ebe9b92d1310d08b24e3933629f0a98703eec58bb5f748",
+      "git_blob": "757f4693a083228619df4102eea05e4388ac17de"
+    },
+    "root_original_job_log_custody": {
+      "size_bytes": 1051,
+      "sha256": "ce1363e4493a28a8e5b0922e02784a216eca7db84050ae643bec7560137e5389",
+      "git_blob": "1faee4612e544ddf97dc04977249024a61e5a421"
+    }
+  },
+  "acquisition": {
+    "owner": "/root",
+    "exactly_one_new_original_artifact_permitted": true,
+    "artifact_requests_by_author": 0,
+    "original_job_log_requests_by_reader": 0,
+    "no_retry_or_alternate_acquisition": true,
+    "no_original_budget_allocated_by_author": true,
+    "physical_zip_acquisition_observed": false,
+    "source_checkout_is_original_push_head": true,
+    "whole_original_zip_retention_days": 90
+  },
+  "unchanged_bounds": {
+    "zip_bytes": 134217728,
+    "member_bytes": 16777216,
+    "expanded_bytes": 536870912,
+    "members": 512,
+    "original_report_bytes": 16777216,
+    "derived_document_bytes": 16777216,
+    "watchdog_bytes": 1048576,
+    "receipt_bytes": 1048576,
+    "aggregate_portable_payload_bytes": 4194304,
+    "helper_log_bytes": 16777216,
+    "helper_log_lines": 150000,
+    "header_characters": 16384,
+    "job_minutes": 15,
+    "source_protocol_json_bytes": 131072
+  },
+  "exports": [
+    {
+      "name": "inspection.json",
+      "kind": "hosted derived custody receipt",
+      "present": null
+    },
+    {
+      "name": "original-result.json.gz",
+      "kind": "lossless complete original result.json",
+      "present": null
+    },
+    {
+      "name": "original-watchdog-modern-smoke.txt",
+      "kind": "conditional exact original watchdog member",
+      "present": null
+    },
+    {
+      "name": "derived-protocol-sections.json.gz",
+      "kind": "derived whole original native_rail_protocol_observation value",
+      "present": null
+    }
+  ],
+  "outcome_semantics": {
+    "fixed_actual_job": "success",
+    "producer_enforces_actual_terminal_metadata": true,
+    "decoder_enforces_exact_ready_filled_spec": true,
+    "decoder_receipt_and_scope_conclusions_spec_bound": true,
+    "native_acceptance_granted": false,
+    "report_status_reinterpreted": false,
+    "failure_status_matches": "Unchanged Boolean original.status == failed; no requirement that it is true.",
+    "prior_failure_cause_transferred": false
+  },
+  "dependencies": {
+    "strict_utilities": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "git_hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "gzip32_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "independent_peers": {
+    "producer": {
+      "review": {
+        "size_bytes": 5605,
+        "sha256": "4a7ee831bb4a1f49ff4c08207fd8da08b52491f542e0cbeaa9ec4f669df31bcc",
+        "git_blob": "86099d3bbd303e73cd1b0794a46dbd90e2e8cb24"
+      },
+      "proof": {
+        "size_bytes": 62305,
+        "sha256": "3fe49e7385ed92e585ec010cb1431debab3e623fcecc57d6c5bf75035628b2a1",
+        "git_blob": "0d69a85e273f18ecc15adac7d453ee1b60bc99ad"
+      },
+      "checker": {
+        "size_bytes": 10598,
+        "sha256": "b4cdf93ecb6dea9fb3f3bc127b1569ccb0fa2104232c604a315d6e1cc0ce84c8",
+        "git_blob": "54010f18fad68be94c604cd189626942c9278b34"
+      },
+      "binding": {
+        "size_bytes": 38658,
+        "sha256": "9eef4e3e6ecdc3a8d5d468f7ae2a14daef636924afde198f4066252d6361da99",
+        "git_blob": "a68a5915326ed92c3e67915e519150b02f005f93"
+      },
+      "result": "CLEAR"
+    },
+    "decoder": {
+      "review": {
+        "size_bytes": 6319,
+        "sha256": "34d97a6315c3459ed644b6e37f29e8ab142054953c050d8e77bd658217285bd7",
+        "git_blob": "4715fc751b4adc7962cb4d24737ee5a268fb48dd"
+      },
+      "proof": {
+        "size_bytes": 33806,
+        "sha256": "eac56ab3dfa9571aec97450b60a3a042aa27669fae084df7b2e3743016e50a7f",
+        "git_blob": "cf272e19c282aa3585c3e5f290f4ec9b99e81dea"
+      },
+      "checker": {
+        "size_bytes": 16384,
+        "sha256": "23459b57121403b78e0c38bcdd13c22fa06939480caa05da4509009f7c8e4571",
+        "git_blob": "aae15bcb6f4f29e3eed90b0ac1732b045ba06d4e"
+      },
+      "result": "CLEAR"
+    }
+  },
+  "later_root_gates": [
+    "Independent producer and decoder peers; actual helper source tree and sole-parent review.",
+    "Ready-only false-to-true spec/workflow fill, preserving all embedded code; root alone creates the unique helper branch and reserves one original artifact budget.",
+    "Actual successful helper terminal/source/log binding supplied by caller; consume one helper original log and save complete UTF-8/BOM before analysis.",
+    "Every declared frame or omission accounted for; absence, cap, stale state, strict-parse-unavailable or transport refusal stays explicit."
+  ],
+  "limitations": [
+    "No reader factory or actual/synthetic hosted log was invoked by author.",
+    "No native gameplay, qualification verifier, collector, original endpoint, release or ref action.",
+    "The exact original full report and opaque existing parent carry nested clamp fields without a new schema or semantic replay.",
+    "Whole ZIP bytes stay authoritative and retained; hosted receipt claims do not constitute a second local ZIP acquisition."
+  ],
+  "supersedes_pre_peer_contract": {
+    "size_bytes": 7132,
+    "sha256": "c677b682b9aea56bf74ca4526b6fc529191535586de51f9413a3bd887317eecc",
+    "git_blob": "d8b1aea568be7479be69eea2afeed685d37193cd"
+  },
+  "peer_scope": "Immutable code is unchanged. Both source peers are clear; ready remains false and actual helper tree/run/job/log remain pending root gates."
+}

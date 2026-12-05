@@ -1,0 +1,645 @@
+{
+  "schema": 1,
+  "kind": "combined157af_five_original_log_gate_static_proof",
+  "all_passed": true,
+  "checks": 159,
+  "scope": "Identity, exact original log slices and canonical verifier result fields. No native/decoder execution, artifact acquisition or promotion to full Phase6 acceptance.",
+  "results": [
+    {
+      "name": "exact_source_roles",
+      "pass": true
+    },
+    {
+      "name": "exact_five_jobs",
+      "pass": true
+    },
+    {
+      "name": "145615714325.whole_bytes",
+      "pass": true
+    },
+    {
+      "name": "145615714325.whole_sha256",
+      "pass": true
+    },
+    {
+      "name": "145615714325.whole_git",
+      "pass": true
+    },
+    {
+      "name": "145615714325.readback_before_analysis",
+      "pass": true
+    },
+    {
+      "name": "145615714325.role",
+      "pass": true
+    },
+    {
+      "name": "145615714325.checkout_literal",
+      "pass": true
+    },
+    {
+      "name": "145615714325.checkout_command_and_output",
+      "pass": true
+    },
+    {
+      "name": "145615714325.no_actions_error_marker",
+      "pass": true
+    },
+    {
+      "name": "145615714325.terminal_success",
+      "pass": true
+    },
+    {
+      "name": "145615714325.0.whole_block",
+      "pass": true
+    },
+    {
+      "name": "145615714325.0.timestamp_only_view",
+      "pass": true
+    },
+    {
+      "name": "145615714325.0.parsed",
+      "pass": true
+    },
+    {
+      "name": "145615714325.0.source",
+      "pass": true
+    },
+    {
+      "name": "145615714325.0.real_command",
+      "pass": true
+    },
+    {
+      "name": "145615714325.1.whole_block",
+      "pass": true
+    },
+    {
+      "name": "145615714325.1.timestamp_only_view",
+      "pass": true
+    },
+    {
+      "name": "145615714325.1.parsed",
+      "pass": true
+    },
+    {
+      "name": "145615714325.1.source",
+      "pass": true
+    },
+    {
+      "name": "145615714325.1.real_command",
+      "pass": true
+    },
+    {
+      "name": "145615714325.2.whole_block",
+      "pass": true
+    },
+    {
+      "name": "145615714325.2.timestamp_only_view",
+      "pass": true
+    },
+    {
+      "name": "145615714325.2.parsed",
+      "pass": true
+    },
+    {
+      "name": "145615714325.2.source",
+      "pass": true
+    },
+    {
+      "name": "145615714325.2.real_command",
+      "pass": true
+    },
+    {
+      "name": "145615714407.whole_bytes",
+      "pass": true
+    },
+    {
+      "name": "145615714407.whole_sha256",
+      "pass": true
+    },
+    {
+      "name": "145615714407.whole_git",
+      "pass": true
+    },
+    {
+      "name": "145615714407.readback_before_analysis",
+      "pass": true
+    },
+    {
+      "name": "145615714407.role",
+      "pass": true
+    },
+    {
+      "name": "145615714407.checkout_literal",
+      "pass": true
+    },
+    {
+      "name": "145615714407.checkout_command_and_output",
+      "pass": true
+    },
+    {
+      "name": "145615714407.no_actions_error_marker",
+      "pass": true
+    },
+    {
+      "name": "145615714407.terminal_success",
+      "pass": true
+    },
+    {
+      "name": "145615714407.0.whole_block",
+      "pass": true
+    },
+    {
+      "name": "145615714407.0.timestamp_only_view",
+      "pass": true
+    },
+    {
+      "name": "145615714407.0.parsed",
+      "pass": true
+    },
+    {
+      "name": "145615714407.0.source",
+      "pass": true
+    },
+    {
+      "name": "145615714407.0.real_command",
+      "pass": true
+    },
+    {
+      "name": "145615714407.1.whole_block",
+      "pass": true
+    },
+    {
+      "name": "145615714407.1.timestamp_only_view",
+      "pass": true
+    },
+    {
+      "name": "145615714407.1.parsed",
+      "pass": true
+    },
+    {
+      "name": "145615714407.1.source",
+      "pass": true
+    },
+    {
+      "name": "145615714407.1.real_command",
+      "pass": true
+    },
+    {
+      "name": "145615714842.whole_bytes",
+      "pass": true
+    },
+    {
+      "name": "145615714842.whole_sha256",
+      "pass": true
+    },
+    {
+      "name": "145615714842.whole_git",
+      "pass": true
+    },
+    {
+      "name": "145615714842.readback_before_analysis",
+      "pass": true
+    },
+    {
+      "name": "145615714842.role",
+      "pass": true
+    },
+    {
+      "name": "145615714842.checkout_literal",
+      "pass": true
+    },
+    {
+      "name": "145615714842.checkout_command_and_output",
+      "pass": true
+    },
+    {
+      "name": "145615714842.no_actions_error_marker",
+      "pass": true
+    },
+    {
+      "name": "145615714842.terminal_success",
+      "pass": true
+    },
+    {
+      "name": "145615714842.0.whole_block",
+      "pass": true
+    },
+    {
+      "name": "145615714842.0.timestamp_only_view",
+      "pass": true
+    },
+    {
+      "name": "145615714842.0.parsed",
+      "pass": true
+    },
+    {
+      "name": "145615714842.0.source",
+      "pass": true
+    },
+    {
+      "name": "145615714842.0.real_command",
+      "pass": true
+    },
+    {
+      "name": "145615714842.1.whole_block",
+      "pass": true
+    },
+    {
+      "name": "145615714842.1.timestamp_only_view",
+      "pass": true
+    },
+    {
+      "name": "145615714842.1.parsed",
+      "pass": true
+    },
+    {
+      "name": "145615714842.1.source",
+      "pass": true
+    },
+    {
+      "name": "145615714842.1.real_command",
+      "pass": true
+    },
+    {
+      "name": "145615714844.whole_bytes",
+      "pass": true
+    },
+    {
+      "name": "145615714844.whole_sha256",
+      "pass": true
+    },
+    {
+      "name": "145615714844.whole_git",
+      "pass": true
+    },
+    {
+      "name": "145615714844.readback_before_analysis",
+      "pass": true
+    },
+    {
+      "name": "145615714844.role",
+      "pass": true
+    },
+    {
+      "name": "145615714844.checkout_literal",
+      "pass": true
+    },
+    {
+      "name": "145615714844.checkout_command_and_output",
+      "pass": true
+    },
+    {
+      "name": "145615714844.no_actions_error_marker",
+      "pass": true
+    },
+    {
+      "name": "145615714844.terminal_success",
+      "pass": true
+    },
+    {
+      "name": "145615714844.0.whole_block",
+      "pass": true
+    },
+    {
+      "name": "145615714844.0.timestamp_only_view",
+      "pass": true
+    },
+    {
+      "name": "145615714844.0.parsed",
+      "pass": true
+    },
+    {
+      "name": "145615714844.0.source",
+      "pass": true
+    },
+    {
+      "name": "145615714844.0.real_command",
+      "pass": true
+    },
+    {
+      "name": "145615715006.whole_bytes",
+      "pass": true
+    },
+    {
+      "name": "145615715006.whole_sha256",
+      "pass": true
+    },
+    {
+      "name": "145615715006.whole_git",
+      "pass": true
+    },
+    {
+      "name": "145615715006.readback_before_analysis",
+      "pass": true
+    },
+    {
+      "name": "145615715006.role",
+      "pass": true
+    },
+    {
+      "name": "145615715006.checkout_literal",
+      "pass": true
+    },
+    {
+      "name": "145615715006.checkout_command_and_output",
+      "pass": true
+    },
+    {
+      "name": "145615715006.no_actions_error_marker",
+      "pass": true
+    },
+    {
+      "name": "145615715006.terminal_success",
+      "pass": true
+    },
+    {
+      "name": "145615715006.0.whole_block",
+      "pass": true
+    },
+    {
+      "name": "145615715006.0.timestamp_only_view",
+      "pass": true
+    },
+    {
+      "name": "145615715006.0.parsed",
+      "pass": true
+    },
+    {
+      "name": "145615715006.0.source",
+      "pass": true
+    },
+    {
+      "name": "145615715006.0.real_command",
+      "pass": true
+    },
+    {
+      "name": "linux_three_verifier_documents",
+      "pass": true
+    },
+    {
+      "name": "linux_god_exact",
+      "pass": true
+    },
+    {
+      "name": "linux.npc_exact",
+      "pass": true
+    },
+    {
+      "name": "linux.npc_original_ownership",
+      "pass": true
+    },
+    {
+      "name": "linux.npc_fresh_and_hashes",
+      "pass": true
+    },
+    {
+      "name": "windows.npc_exact",
+      "pass": true
+    },
+    {
+      "name": "windows.npc_original_ownership",
+      "pass": true
+    },
+    {
+      "name": "windows.npc_fresh_and_hashes",
+      "pass": true
+    },
+    {
+      "name": "linux.workshop_55",
+      "pass": true
+    },
+    {
+      "name": "linux.workshop_no_missing_failed",
+      "pass": true
+    },
+    {
+      "name": "linux.not_release_acceptance",
+      "pass": true
+    },
+    {
+      "name": "windows.workshop_55",
+      "pass": true
+    },
+    {
+      "name": "windows.workshop_no_missing_failed",
+      "pass": true
+    },
+    {
+      "name": "windows.not_release_acceptance",
+      "pass": true
+    },
+    {
+      "name": "same_55_workshop_cases",
+      "pass": true
+    },
+    {
+      "name": "windows_exact_tree_and_source",
+      "pass": true
+    },
+    {
+      "name": "windows_nine_units",
+      "pass": true
+    },
+    {
+      "name": "windows_actual_provider",
+      "pass": true
+    },
+    {
+      "name": "windows_native_lock_semantics",
+      "pass": true
+    },
+    {
+      "name": "staff_five_native",
+      "pass": true
+    },
+    {
+      "name": "staff_original_client",
+      "pass": true
+    },
+    {
+      "name": "Linux.restart_six",
+      "pass": true
+    },
+    {
+      "name": "Linux.restart_exact_cuts",
+      "pass": true
+    },
+    {
+      "name": "Linux.restart_distinct_runs",
+      "pass": true
+    },
+    {
+      "name": "Linux.restart_native_inputs",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.0.provider",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.0.outcome",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.0.unchanged_replay_observation",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.1.provider",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.1.outcome",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.1.unchanged_replay_observation",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.2.provider",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.2.outcome",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.2.unchanged_replay_observation",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.3.provider",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.3.outcome",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.3.unchanged_replay_observation",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.4.provider",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.4.outcome",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.4.unchanged_replay_observation",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.5.provider",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.5.outcome",
+      "pass": true
+    },
+    {
+      "name": "Linux.case.5.unchanged_replay_observation",
+      "pass": true
+    },
+    {
+      "name": "Windows.restart_six",
+      "pass": true
+    },
+    {
+      "name": "Windows.restart_exact_cuts",
+      "pass": true
+    },
+    {
+      "name": "Windows.restart_distinct_runs",
+      "pass": true
+    },
+    {
+      "name": "Windows.restart_native_inputs",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.0.provider",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.0.outcome",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.0.unchanged_replay_observation",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.1.provider",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.1.outcome",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.1.unchanged_replay_observation",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.2.provider",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.2.outcome",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.2.unchanged_replay_observation",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.3.provider",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.3.outcome",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.3.unchanged_replay_observation",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.4.provider",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.4.outcome",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.4.unchanged_replay_observation",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.5.provider",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.5.outcome",
+      "pass": true
+    },
+    {
+      "name": "Windows.case.5.unchanged_replay_observation",
+      "pass": true
+    },
+    {
+      "name": "all_restart_worlds_distinct",
+      "pass": true
+    },
+    {
+      "name": "core_unavailable_preserved",
+      "pass": true
+    }
+  ]
+}

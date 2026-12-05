@@ -1,0 +1,4027 @@
+{
+  "schema": 1,
+  "kind": "ed600_recovered_jr2_charter_source_decision_static_proof",
+  "scope": "Actual saved UTF8/JSON identity, whole derived-value equality, literal offsets, captured-clock arithmetic and exact source predicates only. No native execution, original acquisition, decoder factory, behavioral test or causal simulation.",
+  "checks": 988,
+  "all_passed": true,
+  "decision": "No additional supported source correction; preserve actual TOTAL failure and unresolved actual Offer/service history.",
+  "arithmetic": {
+    "native_elapsed_millis": 388250,
+    "native_tick_delta": 7765,
+    "last_retained_native_deadline_remaining_millis": 1662000,
+    "last_retained_progress_wall_elapsed_millis": 388279,
+    "progress_rows": 78,
+    "movement_request_intervals": [
+      {
+        "request_id": 1,
+        "whole_request_elapsed_nanos": 85798,
+        "managed_block_entered": false,
+        "managed_block_elapsed_nanos": null,
+        "after_block_to_join_began_nanos": null,
+        "join_elapsed_nanos": null
+      },
+      {
+        "request_id": 5406,
+        "whole_request_elapsed_nanos": 2033,
+        "managed_block_entered": false,
+        "managed_block_elapsed_nanos": null,
+        "after_block_to_join_began_nanos": null,
+        "join_elapsed_nanos": null
+      },
+      {
+        "request_id": 5407,
+        "whole_request_elapsed_nanos": 2093,
+        "managed_block_entered": false,
+        "managed_block_elapsed_nanos": null,
+        "after_block_to_join_began_nanos": null,
+        "join_elapsed_nanos": null
+      },
+      {
+        "request_id": 3963,
+        "whole_request_elapsed_nanos": 50573591345,
+        "managed_block_entered": true,
+        "managed_block_elapsed_nanos": 168110,
+        "after_block_to_join_began_nanos": 50572660777,
+        "join_elapsed_nanos": 3335
+      },
+      {
+        "request_id": 4795,
+        "whole_request_elapsed_nanos": 28501632435,
+        "managed_block_entered": true,
+        "managed_block_elapsed_nanos": 55545575,
+        "after_block_to_join_began_nanos": 28445880192,
+        "join_elapsed_nanos": 3345
+      }
+    ],
+    "road_subject_closed_before_snapshot_nanos": 3750651828238
+  },
+  "results": [
+    {
+      "name": "complete_input_count",
+      "pass": true
+    },
+    {
+      "name": "fixed.recovery",
+      "pass": true
+    },
+    {
+      "name": "input.recovery.bytes",
+      "pass": true
+    },
+    {
+      "name": "input.recovery.sha256",
+      "pass": true
+    },
+    {
+      "name": "input.recovery.git",
+      "pass": true
+    },
+    {
+      "name": "fixed.inspection",
+      "pass": true
+    },
+    {
+      "name": "input.inspection.bytes",
+      "pass": true
+    },
+    {
+      "name": "input.inspection.sha256",
+      "pass": true
+    },
+    {
+      "name": "input.inspection.git",
+      "pass": true
+    },
+    {
+      "name": "fixed.report",
+      "pass": true
+    },
+    {
+      "name": "input.report.bytes",
+      "pass": true
+    },
+    {
+      "name": "input.report.sha256",
+      "pass": true
+    },
+    {
+      "name": "input.report.git",
+      "pass": true
+    },
+    {
+      "name": "fixed.watchdog",
+      "pass": true
+    },
+    {
+      "name": "input.watchdog.bytes",
+      "pass": true
+    },
+    {
+      "name": "input.watchdog.sha256",
+      "pass": true
+    },
+    {
+      "name": "input.watchdog.git",
+      "pass": true
+    },
+    {
+      "name": "fixed.derived",
+      "pass": true
+    },
+    {
+      "name": "input.derived.bytes",
+      "pass": true
+    },
+    {
+      "name": "input.derived.sha256",
+      "pass": true
+    },
+    {
+      "name": "input.derived.git",
+      "pass": true
+    },
+    {
+      "name": "fixed.ci_timeline",
+      "pass": true
+    },
+    {
+      "name": "input.ci_timeline.bytes",
+      "pass": true
+    },
+    {
+      "name": "input.ci_timeline.sha256",
+      "pass": true
+    },
+    {
+      "name": "input.ci_timeline.git",
+      "pass": true
+    },
+    {
+      "name": "source_input_count",
+      "pass": true
+    },
+    {
+      "name": "source.transit.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.transit.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.transit.git",
+      "pass": true
+    },
+    {
+      "name": "source.world.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.world.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.world.git",
+      "pass": true
+    },
+    {
+      "name": "source.private_aircraft.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.private_aircraft.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.private_aircraft.git",
+      "pass": true
+    },
+    {
+      "name": "source.air_timetable.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.air_timetable.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.air_timetable.git",
+      "pass": true
+    },
+    {
+      "name": "source.timetable.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.timetable.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.timetable.git",
+      "pass": true
+    },
+    {
+      "name": "source.private_air.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.private_air.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.private_air.git",
+      "pass": true
+    },
+    {
+      "name": "source.transport.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.transport.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.transport.git",
+      "pass": true
+    },
+    {
+      "name": "source.native_dispatch.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.native_dispatch.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.native_dispatch.git",
+      "pass": true
+    },
+    {
+      "name": "source.terminal_network.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.terminal_network.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.terminal_network.git",
+      "pass": true
+    },
+    {
+      "name": "source.terminal_portal.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.terminal_portal.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.terminal_portal.git",
+      "pass": true
+    },
+    {
+      "name": "source.timetable_bound.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.timetable_bound.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.timetable_bound.git",
+      "pass": true
+    },
+    {
+      "name": "source.mtr_journeys.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.mtr_journeys.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.mtr_journeys.git",
+      "pass": true
+    },
+    {
+      "name": "source.watchdog.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.watchdog.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.watchdog.git",
+      "pass": true
+    },
+    {
+      "name": "source.air_boarding.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.air_boarding.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.air_boarding.git",
+      "pass": true
+    },
+    {
+      "name": "source.transport_state.bytes",
+      "pass": true
+    },
+    {
+      "name": "source.transport_state.sha256",
+      "pass": true
+    },
+    {
+      "name": "source.transport_state.git",
+      "pass": true
+    },
+    {
+      "name": "report_span./schema",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./schema",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./schema",
+      "pass": true
+    },
+    {
+      "name": "report_selection./schema.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./schema.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./schema.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./schema",
+      "pass": true
+    },
+    {
+      "name": "report_span./status",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./status",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./status",
+      "pass": true
+    },
+    {
+      "name": "report_selection./status.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./status.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./status.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./status",
+      "pass": true
+    },
+    {
+      "name": "report_span./source_commit",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./source_commit",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./source_commit",
+      "pass": true
+    },
+    {
+      "name": "report_selection./source_commit.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./source_commit.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./source_commit.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./source_commit",
+      "pass": true
+    },
+    {
+      "name": "report_span./recorded_at",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./recorded_at",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./recorded_at",
+      "pass": true
+    },
+    {
+      "name": "report_selection./recorded_at.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./recorded_at.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./recorded_at.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./recorded_at",
+      "pass": true
+    },
+    {
+      "name": "report_span./current_step",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./current_step",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./current_step",
+      "pass": true
+    },
+    {
+      "name": "report_selection./current_step.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./current_step.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./current_step.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./current_step",
+      "pass": true
+    },
+    {
+      "name": "report_span./error",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./error",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./error",
+      "pass": true
+    },
+    {
+      "name": "report_selection./error.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./error.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./error.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./error",
+      "pass": true
+    },
+    {
+      "name": "report_span./terminal_snapshot",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./terminal_snapshot",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./terminal_snapshot",
+      "pass": true
+    },
+    {
+      "name": "report_selection./terminal_snapshot.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./terminal_snapshot.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./terminal_snapshot.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./terminal_snapshot",
+      "pass": true
+    },
+    {
+      "name": "report_span./ticket_transactions",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./ticket_transactions",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./ticket_transactions",
+      "pass": true
+    },
+    {
+      "name": "report_selection./ticket_transactions.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./ticket_transactions.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./ticket_transactions.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./ticket_transactions",
+      "pass": true
+    },
+    {
+      "name": "report_span./fixture",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./fixture",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./fixture",
+      "pass": true
+    },
+    {
+      "name": "report_selection./fixture.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./fixture.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./fixture.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./fixture",
+      "pass": true
+    },
+    {
+      "name": "report_span./fixture_total_limit_millis",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./fixture_total_limit_millis",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./fixture_total_limit_millis",
+      "pass": true
+    },
+    {
+      "name": "report_selection./fixture_total_limit_millis.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./fixture_total_limit_millis.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./fixture_total_limit_millis.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./fixture_total_limit_millis",
+      "pass": true
+    },
+    {
+      "name": "report_span./journey_movement_chunk_observation",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./journey_movement_chunk_observation",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./journey_movement_chunk_observation",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journey_movement_chunk_observation.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journey_movement_chunk_observation.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journey_movement_chunk_observation.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./journey_movement_chunk_observation",
+      "pass": true
+    },
+    {
+      "name": "report_span./native_waits",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./native_waits",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./native_waits",
+      "pass": true
+    },
+    {
+      "name": "report_selection./native_waits.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./native_waits.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./native_waits.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./native_waits",
+      "pass": true
+    },
+    {
+      "name": "report_span./journeys/passenger_flight_journey/route_preload_requests",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./journeys/passenger_flight_journey/route_preload_requests",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./journeys/passenger_flight_journey/route_preload_requests",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/route_preload_requests.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/route_preload_requests.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/route_preload_requests.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./journeys/passenger_flight_journey/route_preload_requests",
+      "pass": true
+    },
+    {
+      "name": "report_span./journeys/passenger_flight_journey/gold_after",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./journeys/passenger_flight_journey/gold_after",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./journeys/passenger_flight_journey/gold_after",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/gold_after.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/gold_after.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/gold_after.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./journeys/passenger_flight_journey/gold_after",
+      "pass": true
+    },
+    {
+      "name": "report_span./journeys/passenger_flight_journey/origin",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./journeys/passenger_flight_journey/origin",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./journeys/passenger_flight_journey/origin",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/origin.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/origin.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/origin.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./journeys/passenger_flight_journey/origin",
+      "pass": true
+    },
+    {
+      "name": "report_span./journeys/passenger_flight_journey/arrival_tick",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./journeys/passenger_flight_journey/arrival_tick",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./journeys/passenger_flight_journey/arrival_tick",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/arrival_tick.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/arrival_tick.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/arrival_tick.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./journeys/passenger_flight_journey/arrival_tick",
+      "pass": true
+    },
+    {
+      "name": "report_span./journeys/passenger_flight_journey/start_tick",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./journeys/passenger_flight_journey/start_tick",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./journeys/passenger_flight_journey/start_tick",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/start_tick.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/start_tick.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/start_tick.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./journeys/passenger_flight_journey/start_tick",
+      "pass": true
+    },
+    {
+      "name": "report_span./journeys/passenger_flight_journey/endpoint_chunk_requests",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./journeys/passenger_flight_journey/endpoint_chunk_requests",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./journeys/passenger_flight_journey/endpoint_chunk_requests",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/endpoint_chunk_requests.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/endpoint_chunk_requests.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/endpoint_chunk_requests.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./journeys/passenger_flight_journey/endpoint_chunk_requests",
+      "pass": true
+    },
+    {
+      "name": "report_span./journeys/passenger_flight_journey/destination",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./journeys/passenger_flight_journey/destination",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./journeys/passenger_flight_journey/destination",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/destination.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/destination.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/destination.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./journeys/passenger_flight_journey/destination",
+      "pass": true
+    },
+    {
+      "name": "report_span./journeys/passenger_flight_journey/gold_before",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./journeys/passenger_flight_journey/gold_before",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./journeys/passenger_flight_journey/gold_before",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/gold_before.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/gold_before.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/gold_before.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./journeys/passenger_flight_journey/gold_before",
+      "pass": true
+    },
+    {
+      "name": "report_span./journeys/passenger_flight_journey/paid",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./journeys/passenger_flight_journey/paid",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./journeys/passenger_flight_journey/paid",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/paid.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/paid.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/paid.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./journeys/passenger_flight_journey/paid",
+      "pass": true
+    },
+    {
+      "name": "report_span./journeys/passenger_flight_journey/ticket",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./journeys/passenger_flight_journey/ticket",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./journeys/passenger_flight_journey/ticket",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/ticket.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/ticket.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/ticket.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./journeys/passenger_flight_journey/ticket",
+      "pass": true
+    },
+    {
+      "name": "report_span./journeys/passenger_flight_journey/chartered_native_aircraft",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./journeys/passenger_flight_journey/chartered_native_aircraft",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./journeys/passenger_flight_journey/chartered_native_aircraft",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/chartered_native_aircraft.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/chartered_native_aircraft.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./journeys/passenger_flight_journey/chartered_native_aircraft.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./journeys/passenger_flight_journey/chartered_native_aircraft",
+      "pass": true
+    },
+    {
+      "name": "report_span./checks/981",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./checks/981",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./checks/981",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/981.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/981.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/981.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./checks/981",
+      "pass": true
+    },
+    {
+      "name": "report_span./checks/982",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./checks/982",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./checks/982",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/982.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/982.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/982.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./checks/982",
+      "pass": true
+    },
+    {
+      "name": "report_span./checks/983",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./checks/983",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./checks/983",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/983.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/983.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/983.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./checks/983",
+      "pass": true
+    },
+    {
+      "name": "report_span./checks/984",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./checks/984",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./checks/984",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/984.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/984.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/984.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./checks/984",
+      "pass": true
+    },
+    {
+      "name": "report_span./checks/985",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./checks/985",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./checks/985",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/985.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/985.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/985.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./checks/985",
+      "pass": true
+    },
+    {
+      "name": "report_span./checks/986",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./checks/986",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./checks/986",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/986.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/986.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/986.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./checks/986",
+      "pass": true
+    },
+    {
+      "name": "report_span./checks/987",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./checks/987",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./checks/987",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/987.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/987.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/987.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./checks/987",
+      "pass": true
+    },
+    {
+      "name": "report_span./checks/988",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./checks/988",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./checks/988",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/988.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/988.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/988.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./checks/988",
+      "pass": true
+    },
+    {
+      "name": "report_span./checks/989",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./checks/989",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./checks/989",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/989.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/989.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/989.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./checks/989",
+      "pass": true
+    },
+    {
+      "name": "report_span./checks/990",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./checks/990",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./checks/990",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/990.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/990.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/990.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./checks/990",
+      "pass": true
+    },
+    {
+      "name": "report_span./checks/991",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./checks/991",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./checks/991",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/991.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/991.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/991.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./checks/991",
+      "pass": true
+    },
+    {
+      "name": "report_span./checks/992",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./checks/992",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./checks/992",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/992.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/992.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./checks/992.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./checks/992",
+      "pass": true
+    },
+    {
+      "name": "report_span./watchdog",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_start./watchdog",
+      "pass": true
+    },
+    {
+      "name": "report_utf8_end./watchdog",
+      "pass": true
+    },
+    {
+      "name": "report_selection./watchdog.bytes",
+      "pass": true
+    },
+    {
+      "name": "report_selection./watchdog.sha256",
+      "pass": true
+    },
+    {
+      "name": "report_selection./watchdog.git",
+      "pass": true
+    },
+    {
+      "name": "report_pointer./watchdog",
+      "pass": true
+    },
+    {
+      "name": "selected_report_span_count",
+      "pass": true
+    },
+    {
+      "name": "source_span.transit.234",
+      "pass": true
+    },
+    {
+      "name": "source_line.transit.234",
+      "pass": true
+    },
+    {
+      "name": "source_utf8.transit.234",
+      "pass": true
+    },
+    {
+      "name": "source_selection.transit.234.bytes",
+      "pass": true
+    },
+    {
+      "name": "source_selection.transit.234.sha256",
+      "pass": true
+    },
+    {
+      "name": "source_selection.transit.234.git",
+      "pass": true
+    },
+    {
+      "name": "source_span.transit.1202",
+      "pass": true
+    },
+    {
+      "name": "source_line.transit.1202",
+      "pass": true
+    },
+    {
+      "name": "source_utf8.transit.1202",
+      "pass": true
+    },
+    {
+      "name": "source_selection.transit.1202.bytes",
+      "pass": true
+    },
+    {
+      "name": "source_selection.transit.1202.sha256",
+      "pass": true
+    },
+    {
+      "name": "source_selection.transit.1202.git",
+      "pass": true
+    },
+    {
+      "name": "source_span.air_timetable.56",
+      "pass": true
+    },
+    {
+      "name": "source_line.air_timetable.56",
+      "pass": true
+    },
+    {
+      "name": "source_utf8.air_timetable.56",
+      "pass": true
+    },
+    {
+      "name": "source_selection.air_timetable.56.bytes",
+      "pass": true
+    },
+    {
+      "name": "source_selection.air_timetable.56.sha256",
+      "pass": true
+    },
+    {
+      "name": "source_selection.air_timetable.56.git",
+      "pass": true
+    },
+    {
+      "name": "source_span.timetable_bound.26",
+      "pass": true
+    },
+    {
+      "name": "source_line.timetable_bound.26",
+      "pass": true
+    },
+    {
+      "name": "source_utf8.timetable_bound.26",
+      "pass": true
+    },
+    {
+      "name": "source_selection.timetable_bound.26.bytes",
+      "pass": true
+    },
+    {
+      "name": "source_selection.timetable_bound.26.sha256",
+      "pass": true
+    },
+    {
+      "name": "source_selection.timetable_bound.26.git",
+      "pass": true
+    },
+    {
+      "name": "source_span.private_air.25",
+      "pass": true
+    },
+    {
+      "name": "source_line.private_air.25",
+      "pass": true
+    },
+    {
+      "name": "source_utf8.private_air.25",
+      "pass": true
+    },
+    {
+      "name": "source_selection.private_air.25.bytes",
+      "pass": true
+    },
+    {
+      "name": "source_selection.private_air.25.sha256",
+      "pass": true
+    },
+    {
+      "name": "source_selection.private_air.25.git",
+      "pass": true
+    },
+    {
+      "name": "source_span.terminal_portal.172",
+      "pass": true
+    },
+    {
+      "name": "source_line.terminal_portal.172",
+      "pass": true
+    },
+    {
+      "name": "source_utf8.terminal_portal.172",
+      "pass": true
+    },
+    {
+      "name": "source_selection.terminal_portal.172.bytes",
+      "pass": true
+    },
+    {
+      "name": "source_selection.terminal_portal.172.sha256",
+      "pass": true
+    },
+    {
+      "name": "source_selection.terminal_portal.172.git",
+      "pass": true
+    },
+    {
+      "name": "source_span.native_dispatch.50",
+      "pass": true
+    },
+    {
+      "name": "source_line.native_dispatch.50",
+      "pass": true
+    },
+    {
+      "name": "source_utf8.native_dispatch.50",
+      "pass": true
+    },
+    {
+      "name": "source_selection.native_dispatch.50.bytes",
+      "pass": true
+    },
+    {
+      "name": "source_selection.native_dispatch.50.sha256",
+      "pass": true
+    },
+    {
+      "name": "source_selection.native_dispatch.50.git",
+      "pass": true
+    },
+    {
+      "name": "source_span.world.69",
+      "pass": true
+    },
+    {
+      "name": "source_line.world.69",
+      "pass": true
+    },
+    {
+      "name": "source_utf8.world.69",
+      "pass": true
+    },
+    {
+      "name": "source_selection.world.69.bytes",
+      "pass": true
+    },
+    {
+      "name": "source_selection.world.69.sha256",
+      "pass": true
+    },
+    {
+      "name": "source_selection.world.69.git",
+      "pass": true
+    },
+    {
+      "name": "source_span.world.154",
+      "pass": true
+    },
+    {
+      "name": "source_line.world.154",
+      "pass": true
+    },
+    {
+      "name": "source_utf8.world.154",
+      "pass": true
+    },
+    {
+      "name": "source_selection.world.154.bytes",
+      "pass": true
+    },
+    {
+      "name": "source_selection.world.154.sha256",
+      "pass": true
+    },
+    {
+      "name": "source_selection.world.154.git",
+      "pass": true
+    },
+    {
+      "name": "source_span.world.531",
+      "pass": true
+    },
+    {
+      "name": "source_line.world.531",
+      "pass": true
+    },
+    {
+      "name": "source_utf8.world.531",
+      "pass": true
+    },
+    {
+      "name": "source_selection.world.531.bytes",
+      "pass": true
+    },
+    {
+      "name": "source_selection.world.531.sha256",
+      "pass": true
+    },
+    {
+      "name": "source_selection.world.531.git",
+      "pass": true
+    },
+    {
+      "name": "source_span.watchdog.60",
+      "pass": true
+    },
+    {
+      "name": "source_line.watchdog.60",
+      "pass": true
+    },
+    {
+      "name": "source_utf8.watchdog.60",
+      "pass": true
+    },
+    {
+      "name": "source_selection.watchdog.60.bytes",
+      "pass": true
+    },
+    {
+      "name": "source_selection.watchdog.60.sha256",
+      "pass": true
+    },
+    {
+      "name": "source_selection.watchdog.60.git",
+      "pass": true
+    },
+    {
+      "name": "source_span.watchdog.234",
+      "pass": true
+    },
+    {
+      "name": "source_line.watchdog.234",
+      "pass": true
+    },
+    {
+      "name": "source_utf8.watchdog.234",
+      "pass": true
+    },
+    {
+      "name": "source_selection.watchdog.234.bytes",
+      "pass": true
+    },
+    {
+      "name": "source_selection.watchdog.234.sha256",
+      "pass": true
+    },
+    {
+      "name": "source_selection.watchdog.234.git",
+      "pass": true
+    },
+    {
+      "name": "source_span_count",
+      "pass": true
+    },
+    {
+      "name": "whole_watchdog_literal",
+      "pass": true
+    },
+    {
+      "name": "whole_derived_literal",
+      "pass": true
+    },
+    {
+      "name": "source_commit",
+      "pass": true
+    },
+    {
+      "name": "failed_actual_status",
+      "pass": true
+    },
+    {
+      "name": "original_current_step",
+      "pass": true
+    },
+    {
+      "name": "original_failure",
+      "pass": true
+    },
+    {
+      "name": "fixture_and_original_total",
+      "pass": true
+    },
+    {
+      "name": "completed_checks",
+      "pass": true
+    },
+    {
+      "name": "last_completed_check",
+      "pass": true
+    },
+    {
+      "name": "no_charter_transaction_in_report",
+      "pass": true
+    },
+    {
+      "name": "no_charter_journey_receipt_in_report",
+      "pass": true
+    },
+    {
+      "name": "prior_flight_paid_receipt",
+      "pass": true
+    },
+    {
+      "name": "derived_whole_value",
+      "pass": true
+    },
+    {
+      "name": "derived_original_identity",
+      "pass": true
+    },
+    {
+      "name": "recovery_original_one_acquisition",
+      "pass": true
+    },
+    {
+      "name": "recovery_complete_four_frames",
+      "pass": true
+    },
+    {
+      "name": "recovery_strict_report_and_replay",
+      "pass": true
+    },
+    {
+      "name": "inspection_exact_source",
+      "pass": true
+    },
+    {
+      "name": "inspection_complete_crc_hash",
+      "pass": true
+    },
+    {
+      "name": "watchdog_exact_total",
+      "pass": true
+    },
+    {
+      "name": "watchdog_step_fields",
+      "pass": true
+    },
+    {
+      "name": "watchdog_freshness_literal",
+      "pass": true
+    },
+    {
+      "name": "watchdog_text.reason",
+      "pass": true
+    },
+    {
+      "name": "watchdog_text.step_sequence",
+      "pass": true
+    },
+    {
+      "name": "watchdog_text.step_elapsed_ms",
+      "pass": true
+    },
+    {
+      "name": "watchdog_text.total_elapsed_ms",
+      "pass": true
+    },
+    {
+      "name": "watchdog_text.step_limit_ms",
+      "pass": true
+    },
+    {
+      "name": "watchdog_text.total_limit_ms",
+      "pass": true
+    },
+    {
+      "name": "actual_server_thread_present",
+      "pass": true
+    },
+    {
+      "name": "actual_server_wait_until_next_tick",
+      "pass": true
+    },
+    {
+      "name": "no_current_process_unloads_stack",
+      "pass": true
+    },
+    {
+      "name": "one_current_native_wait",
+      "pass": true
+    },
+    {
+      "name": "charter_78_native_reads",
+      "pass": true
+    },
+    {
+      "name": "native_clock_policy",
+      "pass": true
+    },
+    {
+      "name": "entry_clock",
+      "pass": true
+    },
+    {
+      "name": "frozen_native_bound",
+      "pass": true
+    },
+    {
+      "name": "original_nested_air_limits",
+      "pass": true
+    },
+    {
+      "name": "entry_and_progress_wall",
+      "pass": true
+    },
+    {
+      "name": "last_retained_read",
+      "pass": true
+    },
+    {
+      "name": "progress.0.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.0.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.0.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.0.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.0.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.0.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.0.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.1.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.1.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.1.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.1.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.1.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.1.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.1.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.2.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.2.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.2.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.2.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.2.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.2.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.2.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.3.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.3.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.3.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.3.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.3.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.3.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.3.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.4.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.4.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.4.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.4.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.4.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.4.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.4.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.5.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.5.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.5.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.5.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.5.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.5.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.5.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.6.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.6.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.6.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.6.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.6.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.6.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.6.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.7.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.7.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.7.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.7.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.7.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.7.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.7.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.8.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.8.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.8.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.8.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.8.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.8.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.8.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.9.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.9.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.9.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.9.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.9.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.9.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.9.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.10.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.10.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.10.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.10.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.10.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.10.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.10.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.11.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.11.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.11.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.11.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.11.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.11.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.11.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.12.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.12.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.12.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.12.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.12.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.12.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.12.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.13.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.13.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.13.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.13.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.13.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.13.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.13.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.14.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.14.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.14.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.14.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.14.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.14.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.14.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.15.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.15.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.15.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.15.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.15.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.15.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.15.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.16.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.16.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.16.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.16.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.16.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.16.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.16.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.17.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.17.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.17.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.17.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.17.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.17.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.17.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.18.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.18.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.18.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.18.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.18.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.18.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.18.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.19.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.19.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.19.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.19.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.19.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.19.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.19.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.20.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.20.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.20.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.20.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.20.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.20.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.20.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.21.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.21.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.21.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.21.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.21.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.21.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.21.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.22.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.22.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.22.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.22.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.22.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.22.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.22.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.23.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.23.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.23.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.23.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.23.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.23.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.23.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.24.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.24.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.24.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.24.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.24.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.24.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.24.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.25.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.25.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.25.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.25.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.25.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.25.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.25.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.26.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.26.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.26.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.26.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.26.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.26.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.26.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.27.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.27.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.27.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.27.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.27.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.27.compact.1843768212570896771",
+      "pass": true
+    },
+    {
+      "name": "progress.27.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.28.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.28.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.28.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.28.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.28.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.28.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.29.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.29.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.29.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.29.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.29.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.29.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.30.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.30.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.30.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.30.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.30.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.30.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.31.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.31.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.31.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.31.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.31.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.31.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.32.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.32.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.32.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.32.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.32.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.32.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.33.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.33.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.33.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.33.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.33.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.33.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.34.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.34.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.34.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.34.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.34.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.34.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.35.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.35.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.35.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.35.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.35.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.35.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.36.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.36.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.36.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.36.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.36.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.36.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.37.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.37.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.37.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.37.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.37.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.37.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.38.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.38.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.38.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.38.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.38.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.38.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.39.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.39.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.39.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.39.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.39.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.39.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.40.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.40.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.40.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.40.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.40.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.40.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.41.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.41.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.41.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.41.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.41.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.41.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.42.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.42.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.42.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.42.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.42.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.42.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.43.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.43.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.43.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.43.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.43.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.43.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.44.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.44.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.44.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.44.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.44.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.44.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.45.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.45.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.45.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.45.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.45.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.45.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.46.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.46.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.46.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.46.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.46.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.46.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.47.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.47.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.47.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.47.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.47.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.47.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.48.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.48.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.48.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.48.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.48.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.48.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.49.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.49.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.49.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.49.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.49.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.49.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.50.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.50.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.50.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.50.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.50.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.50.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.51.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.51.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.51.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.51.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.51.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.51.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.52.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.52.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.52.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.52.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.52.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.52.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.53.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.53.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.53.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.53.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.53.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.53.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.54.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.54.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.54.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.54.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.54.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.54.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.55.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.55.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.55.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.55.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.55.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.55.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.56.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.56.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.56.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.56.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.56.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.56.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.57.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.57.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.57.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.57.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.57.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.57.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.58.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.58.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.58.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.58.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.58.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.58.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.59.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.59.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.59.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.59.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.59.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.59.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.60.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.60.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.60.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.60.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.60.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.60.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.61.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.61.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.61.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.61.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.61.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.61.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.62.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.62.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.62.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.62.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.62.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.62.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.63.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.63.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.63.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.63.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.63.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.63.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.64.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.64.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.64.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.64.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.64.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.64.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.65.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.65.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.65.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.65.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.65.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.65.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.66.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.66.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.66.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.66.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.66.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.66.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.67.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.67.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.67.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.67.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.67.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.67.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.68.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.68.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.68.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.68.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.68.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.68.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.69.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.69.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.69.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.69.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.69.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.69.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.70.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.70.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.70.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.70.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.70.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.70.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.71.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.71.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.71.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.71.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.71.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.71.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.72.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.72.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.72.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.72.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.72.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.72.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.73.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.73.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.73.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.73.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.73.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.73.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.74.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.74.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.74.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.74.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.74.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.74.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.75.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.75.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.75.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.75.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.75.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.75.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.76.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.76.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.76.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.76.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.76.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.76.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "progress.77.monotone",
+      "pass": true
+    },
+    {
+      "name": "progress.77.tick_relation",
+      "pass": true
+    },
+    {
+      "name": "progress.77.no_selected_riding_string",
+      "pass": true
+    },
+    {
+      "name": "progress.77.bounded_fleet",
+      "pass": true
+    },
+    {
+      "name": "progress.77.compact.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "progress.77.compact.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "last_remaining_native_deadline",
+      "pass": true
+    },
+    {
+      "name": "native_elapsed",
+      "pass": true
+    },
+    {
+      "name": "schedule.max_gap.-7306206902515584093",
+      "pass": true
+    },
+    {
+      "name": "schedule.fixed_mode.-7306206902515584093",
+      "pass": true
+    },
+    {
+      "name": "schedule.max_gap.6393544837639928368",
+      "pass": true
+    },
+    {
+      "name": "schedule.fixed_mode.6393544837639928368",
+      "pass": true
+    },
+    {
+      "name": "saved_native_budget_arithmetic",
+      "pass": true
+    },
+    {
+      "name": "entry_vs_final_fleet",
+      "pass": true
+    },
+    {
+      "name": "two_fleet_transitions",
+      "pass": true
+    },
+    {
+      "name": "last_fleet_ineligible_sample.-2479461735817620047",
+      "pass": true
+    },
+    {
+      "name": "last_fleet_ineligible_sample.4516317081074735297",
+      "pass": true
+    },
+    {
+      "name": "last_fleet_one_per_siding",
+      "pass": true
+    },
+    {
+      "name": "frozen_schedule_revalidation",
+      "pass": true
+    },
+    {
+      "name": "movement_counter_limits",
+      "pass": true
+    },
+    {
+      "name": "movement_capture_state",
+      "pass": true
+    },
+    {
+      "name": "movement_retention",
+      "pass": true
+    },
+    {
+      "name": "retained_request_return.1",
+      "pass": true
+    },
+    {
+      "name": "retained_request_arithmetic.1",
+      "pass": true
+    },
+    {
+      "name": "retained_request_return.5406",
+      "pass": true
+    },
+    {
+      "name": "retained_request_arithmetic.5406",
+      "pass": true
+    },
+    {
+      "name": "retained_request_return.5407",
+      "pass": true
+    },
+    {
+      "name": "retained_request_arithmetic.5407",
+      "pass": true
+    },
+    {
+      "name": "retained_request_return.3963",
+      "pass": true
+    },
+    {
+      "name": "retained_request_arithmetic.3963",
+      "pass": true
+    },
+    {
+      "name": "retained_request_return.4795",
+      "pass": true
+    },
+    {
+      "name": "retained_request_arithmetic.4795",
+      "pass": true
+    },
+    {
+      "name": "long_request.3963",
+      "pass": true
+    },
+    {
+      "name": "actual_future_reference.3963",
+      "pass": true
+    },
+    {
+      "name": "long_request_flight_context.3963",
+      "pass": true
+    },
+    {
+      "name": "long_request.4795",
+      "pass": true
+    },
+    {
+      "name": "actual_future_reference.4795",
+      "pass": true
+    },
+    {
+      "name": "long_request_flight_context.4795",
+      "pass": true
+    },
+    {
+      "name": "latest_movement_before_charter",
+      "pass": true
+    },
+    {
+      "name": "road_subject_not_charter",
+      "pass": true
+    },
+    {
+      "name": "road_subject_reference_coverage",
+      "pass": true
+    },
+    {
+      "name": "road_close_age",
+      "pass": true
+    },
+    {
+      "name": "road_actual_range_true",
+      "pass": true
+    },
+    {
+      "name": "road_actual_tick_returns",
+      "pass": true
+    },
+    {
+      "name": "road_lookup_only_totals",
+      "pass": true
+    },
+    {
+      "name": "road_scope_refusal_limit",
+      "pass": true
+    },
+    {
+      "name": "source_semantic_token.transit.0",
+      "pass": true,
+      "detail": "nativeWaitFor(\"wait for a real empty charter aircraft with open doors\",()->charterOffer(ride))"
+    },
+    {
+      "name": "source_semantic_token.transit.1",
+      "pass": true,
+      "detail": "nativeWait(ride,leg);"
+    },
+    {
+      "name": "source_semantic_token.transit.2",
+      "pass": true,
+      "detail": "if(leg.nativeReading==null)return false;"
+    },
+    {
+      "name": "source_semantic_token.transit.3",
+      "pass": true,
+      "detail": "if(offer.available()){ride.charterAircraft=offer.aircraft();return true;}"
+    },
+    {
+      "name": "source_semantic_token.transit.4",
+      "pass": true,
+      "detail": "PrivateAirService.offer(player,ride.origin.id(),ride.destination.id())"
+    },
+    {
+      "name": "source_semantic_token.private_air.0",
+      "pass": true,
+      "detail": "aircraft.vehicleExtraData.getDoorMultiplier()<=0"
+    },
+    {
+      "name": "source_semantic_token.private_air.1",
+      "pass": true,
+      "detail": "riders(aircraft)!=0||!state.passengers(record).isEmpty()||reservation(state,aircraft.getId())!=null"
+    },
+    {
+      "name": "source_semantic_token.private_air.2",
+      "pass": true,
+      "detail": "Offer offer=offer(player,origin,destination);"
+    },
+    {
+      "name": "source_semantic_token.private_air.3",
+      "pass": true,
+      "detail": "!PlayerGuildFunds.spend(player,offer.fare())"
+    },
+    {
+      "name": "source_semantic_token.air_timetable.0",
+      "pass": true,
+      "detail": "require(!vehicles.isEmpty()&&vehicles.size()<=2"
+    },
+    {
+      "name": "source_semantic_token.air_timetable.1",
+      "pass": true,
+      "detail": "frozen.equals(normalized)"
+    },
+    {
+      "name": "source_semantic_token.air_timetable.2",
+      "pass": true,
+      "detail": "facts.put(\"fixture_total_limit_millis\",2700000)"
+    },
+    {
+      "name": "source_semantic_token.air_timetable.3",
+      "pass": true,
+      "detail": "String riding=requestedVehicle!=0&&simulator.isRiding"
+    },
+    {
+      "name": "source_semantic_token.watchdog.0",
+      "pass": true,
+      "detail": "last completed report; no post-timeout world queries"
+    },
+    {
+      "name": "source_semantic_token.watchdog.1",
+      "pass": true,
+      "detail": "totalStart"
+    },
+    {
+      "name": "all_interpretation_limits_true",
+      "pass": true
+    }
+  ]
+}

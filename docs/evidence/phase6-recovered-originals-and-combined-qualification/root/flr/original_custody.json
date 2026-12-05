@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "run_id": 47498447511,
+  "job_id": 145606784826,
+  "source_commit": "138c9520872a36a6a99cb189a690e37de5d80d68",
+  "source_tree": "dc2f5e5bf854141fed63e219439a1c64f78f2742",
+  "terminal": "c1637a1da13a55512aadd63b3a5c3aa6c26c13f2",
+  "source_tree_binding": "44af64e0b6b755020d8385341dbfd50c916d170a",
+  "intent": "1e662004ac0f552a80f0d0bea575f6d808276558",
+  "consumed": "b376c165a9f67fc6e7d085a746312ac6485b7c2e",
+  "classification": {
+    "kind": "candidate_original_timestamped_job_log",
+    "original_log_available": true,
+    "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+  },
+  "complete_unmodified_utf8_including_bom": true,
+  "original": {
+    "size_bytes": 163498,
+    "sha256": "4d1d265adae708a28b7661e493b9a353bad0c252f066b73f4e417c9f1d467e00",
+    "git_blob": "0a5ee18943833c16bdcdd335ef2489985ae6f8eb"
+  },
+  "full_git_readback_exact": true,
+  "analysis_started": false,
+  "retry_allowed": false
+}

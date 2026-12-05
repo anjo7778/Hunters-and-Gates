@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "ed600_journey_original_reader_author_review",
+  "result": "STATIC_READY_FOR_INDEPENDENT_PEERS",
+  "ready": false,
+  "code": {
+    "producer": {
+      "size_bytes": 29637,
+      "sha256": "1be111982967105670414156a9855e5684963d47d032e96a5305bdeb1467e7fc",
+      "git_blob": "485469de463d32850503f3a17e6bd266317984d3"
+    },
+    "workflow": {
+      "size_bytes": 37978,
+      "sha256": "6757d88b55ada5e5599db9ea9ebadfe6c534282398966dc449ff36b05881fd47",
+      "git_blob": "ac07306dc94be5060717cc6e26f805c809f8e998"
+    },
+    "spec": {
+      "size_bytes": 1601,
+      "sha256": "ff41a6ecfee7db7e05ae716f81f350f906ceac27741fe0d88b18a9227e4d841c",
+      "git_blob": "15649d229b66ad2bf8e66f6e0d412489633b39f7"
+    },
+    "decoder": {
+      "size_bytes": 31387,
+      "sha256": "4f8d39b9e5d7ad5da930674f5f2359d437c2a3516ca565f63277974f60b68b83",
+      "git_blob": "ea0a08d92d107a94302e3d1e6055b6cd97defea4"
+    }
+  },
+  "reason": "Recover complete original report/watchdog and the opaque whole movement observer, including its nested vehicle-ticking subsection, from the actual failed ED600 run.",
+  "findings": [
+    "The fixed source is the actual ED600 push head with sole286 parent. Native step7 failed; strict step8 was skipped; collector9 and upload10 succeeded in the saved terminal metadata.",
+    "The source-only preflight already established that whole journey_movement_chunk_observation transport and generic recursive replay preserve vehicle_ticking without any new decoder semantics.",
+    "Only the fixed source/run/job/artifact/spec bindings, canonical21-source maps, helper header plumbing and truthful current episode prose changed. The decoder has exactly three comment/constant spans; its entire24,192-byte SELECTED-through-footer implementation and all19 functions are unchanged.",
+    "The producer retains all17 complete inherited helper functions and both classes. Its complete main function reverses to the prior implementation after the one declared episode-prose replacement.",
+    "No prior286 border_taxi checkpoint STEP timeout cause is transferred. Root reported a current total deadline during the empty-charter wait from its already saved ED600 log; this author did not refetch that original log.",
+    "All original archive, report, watchdog, receipt, frame, helper-time and retention limits remain unchanged. Missing, capped, stale, strict-parse-unavailable or aggregate-omitted output remains explicit.",
+    "The parent writer's65,536-byte/2,048-line limit is unchanged. The new reader preserves original owner/identity, mixed-reference, return/abrupt/non-invocation and counter scopes as values; it does not reinterpret them."
+  ],
+  "preservation": {
+    "indexed_spans": 13,
+    "unified_hunks": 13,
+    "complete_roundtrips": true,
+    "unchanged_python_functions": 17,
+    "unchanged_python_classes": 2,
+    "unchanged_decoder_functions": 19,
+    "whole_decoder_executable_tail_bytes": 24192,
+    "source_count": 21,
+    "source_bytes": 515280,
+    "unchanged_previous_source_pins": 13
+  },
+  "proof": {
+    "size_bytes": 64607,
+    "sha256": "0f61ee5d725ec997b0d7e4c7e43ea8888eda6ce62d7b17fcc72747d6475f75d4",
+    "git_blob": "83b47347e4dbaa2e6a6f4756af9a2a77b38cc606"
+  },
+  "checker": {
+    "size_bytes": 20103,
+    "sha256": "594398c6ebd41a44fb637ea67ea0a69c2e762929f739fb066d8fa47f75bcd007",
+    "git_blob": "23b0b77982eafe1a1a803f06f0881770f31a08b9"
+  },
+  "derivation": {
+    "size_bytes": 103622,
+    "sha256": "1fd352dd4c5eb82be82d56a24c191fbcf2e9173976b67e28adcc4e30f1a35da8",
+    "git_blob": "9f3a1676a438c713a09b0e15111212d717baed05"
+  },
+  "patch": {
+    "size_bytes": 36401,
+    "sha256": "cfee851d0c75621b24780efb5747eba0eec82d14cf8e5e56933b015d8d61510e",
+    "git_blob": "e4115f106353347b82820967a3f429f46963bd26"
+  },
+  "source_binding": {
+    "size_bytes": 29906,
+    "sha256": "52b123c23bdfcc2d6209d0f07f0c9a762a9c465a7e6c80647f1bd2d9f7c4147b",
+    "git_blob": "55ee9b731f71cfbc1a10db2fd996241a148b3d65"
+  },
+  "validation": {
+    "static_checks": 1275,
+    "decoder_syntax_compilation_only": true,
+    "reader_factory_invoked": false,
+    "actual_or_synthetic_log_parsed": false,
+    "python_executed": false,
+    "original_requests": 0,
+    "native_or_verifier_executed": false
+  },
+  "remaining_gates": [
+    "Independent producer/source/custody and decoder peers",
+    "Root concrete helper tree/sole-parent and ready-only fill review",
+    "Root-owned original artifact budget and one saved helper log",
+    "Actual outputs with original omissions/refusals preserved"
+  ],
+  "qualification_boundary": "No gameplay, later-leg, combined-source final21, release or activation acceptance."
+}

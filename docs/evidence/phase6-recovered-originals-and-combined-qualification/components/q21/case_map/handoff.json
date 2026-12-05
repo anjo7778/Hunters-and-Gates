@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "kind": "fresh_final21_candidate_inventory_and_retarget_handoff",
+  "status": "complete static preparation; no qualification outcome inferred",
+  "candidate": {
+    "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "ordered_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ]
+  },
+  "static_inventory_clear": true,
+  "static_checks": 662,
+  "inventory_as_frozen_in_root_launch_intent": {
+    "size_bytes": 18677,
+    "sha256": "33182ab54a3d06125df08446a310787ee29396bb8245e09af954f6263d602ad6",
+    "git_blob": "25543de8ce5a51f359c325554925d499d9f0e567"
+  },
+  "inventory_readability_revision": {
+    "size_bytes": 18679,
+    "sha256": "705e1ef39dafa71d4582d514c416f82c889b5c407a910c9c875956a88788227e",
+    "git_blob": "458146b521f41b9875473efeef67863835265ef4"
+  },
+  "exact_two_space_delta": {
+    "size_bytes": 1422,
+    "sha256": "572914d5c68373c424b6333bc3d42b1120514cd8c0c508314bd3d2459e2aa003",
+    "git_blob": "32dc2db3beff9da745e8911ed792ee150ab00620"
+  },
+  "retarget_preparation": {
+    "size_bytes": 47844,
+    "sha256": "3513ad64b9a8d99592d95ea964a5a18aadbb68123484a7b789e9c5772a883394",
+    "git_blob": "fe5705a74604a6c2858612bd8b7c0b77f563454c"
+  },
+  "proof": {
+    "size_bytes": 155652,
+    "sha256": "6691797d2117267c7bf4fb4d506fffcf60fccb590e31a149427a002e9dc6c286",
+    "git_blob": "e0ddfd19b0c82036f1e540a227aaf240af774047"
+  },
+  "checker": {
+    "size_bytes": 21998,
+    "sha256": "109c4b6b2c95eeea1f144d11366640d4c75c5c6a6ae6e829e2c46bd997244575",
+    "git_blob": "654727b5f582a2f54f3ac3067ea623ed94164520"
+  },
+  "inputs": {
+    "size_bytes": 57596,
+    "sha256": "3f19e41f571acee994ebedcc97fc18c98241f33de10b39dc6b85da19f776c63e",
+    "git_blob": "7c7fb2355bed683fc3468ce13fff26f7a3e66c6a"
+  },
+  "complete_tree_peer": "1c3783bd9d126603094ae44f3ec66e8740060443",
+  "findings": [
+    "All fixed XML record counts and dedicated/native/Windows/workshop/staff/restart inventories remain supported for the exact candidate. Actual new runtime counts and outcomes remain unknown.",
+    "All 50 canonical source pins match actual narrow candidate metadata; all 12 qualifying workflow bodies were fully rehashed, and all 19 workflows are preserved by the separate complete-tree peer.",
+    "The reader's 21 lanes, eight runs, 18 artifact slots, source-role map, verifier APIs, framing logic and all bounds are fixed. A new helper requires paired branch-literal changes and an actual new producer identity in the parser.",
+    "The producer/parser/workflow retarget has not been authored or executed in this task. Future source/event bindings, original allocations/outcomes and helper identities are null in the frozen planning contract.",
+    "Every prior source and diagnostic original budget remains governed by root's spent ledgers. This package neither reopens them nor grants a new request."
+  ],
+  "root_reported_later_publication": {
+    "scope": "Later parent-agent report only; not independently reacquired in this task and not backfilled into the frozen preparatory contract.",
+    "observed_at_UTC": "2026-12-05 08:52:29 UTC",
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "generated_test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "source_decision": "0d2ebbb91c9736f4e0928d27cb74726545318efb",
+    "launch_intent": "5aeae8ac907a9d3510a63bf9600f9161e9bb9389",
+    "CAS_response": "21b511059335c69aabfa101ec4b3c56e3feed77f",
+    "fresh_PR_runs_reported": 8,
+    "exact_run_job_registration_blob": null,
+    "original_allocation_receipts": null
+  },
+  "next_work": "Root's fresh complete generated-merge proof and exact run/job registration can bind the new ready-false reader during native qualification. Preserve every actual failure or missing input; launch only after the concrete paired source/spec/workflow/tree and one-shot custody contract are reviewed.",
+  "actions": {
+    "full_tree_or_plan_reads": 0,
+    "ref_actions": 0,
+    "original_endpoint_requests": 0,
+    "native_or_project_execution": 0,
+    "reader_or_decoder_factory_execution": 0,
+    "source_or_canonical_workflow_edits": 0
+  },
+  "readback_scope": "Every listed newly authored evidence blob was created and exact full UTF-8 content was fetched back before handoff. The launch inventory was also saved/read back before the two-space revision; its reconstruction is separately identity-checked.",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-combined-source-final21-preparation/case-inventory-launch-input.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25543de8ce5a51f359c325554925d499d9f0e567",
+      "size_bytes": 18677,
+      "sha256": "33182ab54a3d06125df08446a310787ee29396bb8245e09af954f6263d602ad6",
+      "git_blob": "25543de8ce5a51f359c325554925d499d9f0e567"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-final21-preparation/case-inventory-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "458146b521f41b9875473efeef67863835265ef4",
+      "size_bytes": 18679,
+      "sha256": "705e1ef39dafa71d4582d514c416f82c889b5c407a910c9c875956a88788227e",
+      "git_blob": "458146b521f41b9875473efeef67863835265ef4"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-final21-preparation/case-inventory-spacing-delta.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32dc2db3beff9da745e8911ed792ee150ab00620",
+      "size_bytes": 1422,
+      "sha256": "572914d5c68373c424b6333bc3d42b1120514cd8c0c508314bd3d2459e2aa003",
+      "git_blob": "32dc2db3beff9da745e8911ed792ee150ab00620"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-final21-preparation/reader-retarget-requirements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe5705a74604a6c2858612bd8b7c0b77f563454c",
+      "size_bytes": 47844,
+      "sha256": "3513ad64b9a8d99592d95ea964a5a18aadbb68123484a7b789e9c5772a883394",
+      "git_blob": "fe5705a74604a6c2858612bd8b7c0b77f563454c"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-final21-preparation/static-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c7fb2355bed683fc3468ce13fff26f7a3e66c6a",
+      "size_bytes": 57596,
+      "sha256": "3f19e41f571acee994ebedcc97fc18c98241f33de10b39dc6b85da19f776c63e",
+      "git_blob": "7c7fb2355bed683fc3468ce13fff26f7a3e66c6a"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-final21-preparation/static-checker.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "654727b5f582a2f54f3ac3067ea623ed94164520",
+      "size_bytes": 21998,
+      "sha256": "109c4b6b2c95eeea1f144d11366640d4c75c5c6a6ae6e829e2c46bd997244575",
+      "git_blob": "654727b5f582a2f54f3ac3067ea623ed94164520"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-final21-preparation/static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0ddfd19b0c82036f1e540a227aaf240af774047",
+      "size_bytes": 155652,
+      "sha256": "6691797d2117267c7bf4fb4d506fffcf60fccb590e31a149427a002e9dc6c286",
+      "git_blob": "e0ddfd19b0c82036f1e540a227aaf240af774047"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-final21-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28df92ebe233be605e8fc4922fc140dab67bf791",
+      "size_bytes": 7344,
+      "sha256": "5910a7537d5fb3df51646186789c9437dffa66c1cda85c16be1a9042feb65fc0",
+      "git_blob": "28df92ebe233be605e8fc4922fc140dab67bf791"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "phase6_progress15_exact_PR_body_readback",
+  "body": "fc7d32159a5c890410d23c01249b97438b9083eb",
+  "intent": "dde0015ba108ffab150fa5714a28fc11ec1ddfbd",
+  "pull_request": 206,
+  "updated_at": "2026-12-05T08:58:00Z",
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "actual_test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "title": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "body_characters": 21679,
+  "body_exact": true,
+  "protected_suffix_characters": 13217,
+  "protected_tail_characters": 6179,
+  "protected_suffix_exact": true,
+  "protected_tail_exact": true,
+  "source_ref_changed": false,
+  "native_acceptance_granted": false
+}

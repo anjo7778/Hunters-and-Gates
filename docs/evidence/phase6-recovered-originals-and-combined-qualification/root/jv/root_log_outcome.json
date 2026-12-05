@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "phase6_journey_vehicle_ticking_original_log_outcome",
+  "source_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+  "parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "run_id": 47490471534,
+  "job_id": 145581813559,
+  "attempt": 1,
+  "workflow_conclusion": "failure",
+  "native_step_7": "failure",
+  "strict_step_8": "skipped",
+  "collector_step_9": "success",
+  "artifact_step_10": "success",
+  "original_log": {
+    "size_bytes": 4844572,
+    "sha256": "3d98170b4be70c0dd7e3783e85f1cf64c35700859263d0dd11b82ea765196144",
+    "git_blob": "b2220f06cdd30bb0c5f2de8ead424d7d6d5af2f7"
+  },
+  "original_log_custody": "9662fd576c2500cf44bedb23cb29b131064e4df8",
+  "terminal": "c4151ed4ff8ec067f019b8f85d461bfc2d49ccc9",
+  "complete_actual_tree_binding": "971c1a4e6ee661bc69ed790011d2ea4f1ed46b9b",
+  "exact_selected_lines": [
+    {
+      "line": 9540,
+      "text": "2026-12-05T07:54:34.3278367Z [07:54:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed passenger_flight itinerary"
+    },
+    {
+      "line": 9542,
+      "text": "2026-12-05T07:54:34.5277438Z [07:54:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select normally generated private_charter stops"
+    },
+    {
+      "line": 9706,
+      "text": "2026-12-05T07:54:46.0265457Z [07:54:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for a real empty charter aircraft with open doors"
+    },
+    {
+      "line": 9715,
+      "text": "2026-12-05T08:01:30.4264386Z HUNTERS_GATES_CITY_WATCHDOG_FAILED: modern-smoke total deadline; step=wait for a real empty charter aircraft with open doors; diagnostic=diagnostic-watchdog-modern-smoke.txt"
+    },
+    {
+      "line": 9740,
+      "text": "2026-12-05T08:01:31.4310930Z BUILD FAILED in 1h 16m 46s"
+    },
+    {
+      "line": 9741,
+      "text": "2026-12-05T08:01:31.6608580Z ##[error]Process completed with exit code 1."
+    }
+  ],
+  "observed_terminal": "Original modern-smoke total deadline while waiting for a real empty charter aircraft with open doors.",
+  "earlier_episode_scope": "Prior286 taxi STEP timeout remains separate. This source's saved log reaches passenger_flight completion and subsequent private_charter selection; no cause is transferred between runs.",
+  "full_original_report_recovered": false,
+  "original_artifact_id": 15923260384,
+  "original_artifact_requested": false,
+  "causal_correction_selected": false,
+  "scope": "Complete preserved original-log observations only. Full original report, watchdog and nested vehicle ticking observations remain pending a separately reviewed reader; last-completed report timing will not be conflated with outer watchdog failure time.",
+  "combined_source_qualified": false,
+  "phase6_complete": false
+}

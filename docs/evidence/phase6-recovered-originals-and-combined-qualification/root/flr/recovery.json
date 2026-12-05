@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "root_successful_ferry_clamp_original_report_recovery",
+  "original_spec": {
+    "size_bytes": 1599,
+    "sha256": "672f62afe1ae655e944fea05befbbbbaa3529ea2e2c0c6990b9801112e47d62e",
+    "git_blob": "9957ada43f3bf486579375040e01a18a3321e72c"
+  },
+  "original_artifact_id": 15922023894,
+  "original_zip_attempts": 1,
+  "helper_commit": "138c9520872a36a6a99cb189a690e37de5d80d68",
+  "helper_run_id": 47498447511,
+  "helper_job_id": 145606784826,
+  "helper_log": {
+    "size_bytes": 163498,
+    "sha256": "4d1d265adae708a28b7661e493b9a353bad0c252f066b73f4e417c9f1d467e00",
+    "git_blob": "0a5ee18943833c16bdcdd335ef2489985ae6f8eb"
+  },
+  "helper_log_custody": "4a9318e360c97bc61afd420bdf8755d462a394f1",
+  "decoder": {
+    "size_bytes": 29367,
+    "sha256": "1672bd8e28e99b0260ef9eec858aa360371cf1bbaae6b9fb5974d81ed6c070d5",
+    "git_blob": "755ecf538775e93305e257c54b5e5c50b7174224"
+  },
+  "decoder_binding": "23bd1cc8102e5438601e9938016dd1689d803ac4",
+  "frames": [
+    {
+      "name": "inspection.json",
+      "payload": {
+        "bytes": 17987,
+        "git_blob": "1cbe502aeb4b6f0e62fda9acac1bcad2b730f4f4",
+        "sha256": "06b319749e93b757280cdf44a7b75e00631c43aa3aa250f9f9fd54503c1442d5"
+      },
+      "original": {
+        "bytes": 17987,
+        "git_blob": "1cbe502aeb4b6f0e62fda9acac1bcad2b730f4f4",
+        "sha256": "06b319749e93b757280cdf44a7b75e00631c43aa3aa250f9f9fd54503c1442d5"
+      },
+      "payload_format": "raw",
+      "start_line": 673,
+      "end_line": 698
+    },
+    {
+      "name": "original-result.json.gz",
+      "payload": {
+        "bytes": 35426,
+        "git_blob": "41d08f9de4527ab5c638bf312d32485df34a95a4",
+        "sha256": "ca4719a030143ccfec4e3b1834298433a681a87304b7ba49142bb60c284e1ce4"
+      },
+      "original": {
+        "bytes": 425468,
+        "git_blob": "7104b92916f6221094ab2dfa84956f044062b0c9",
+        "sha256": "8480f9b35686ef2a80f26ef87a2690cad48e70444263ed808c05cc903d22850b"
+      },
+      "payload_format": "gzip",
+      "start_line": 699,
+      "end_line": 747
+    },
+    {
+      "name": "derived-protocol-sections.json.gz",
+      "payload": {
+        "bytes": 7426,
+        "git_blob": "4660263e633e98e20f44cc02d4e4922a474df535",
+        "sha256": "1a1a2cdd7af4a21f82260efa4525017aaee65637daddb84fc2a0c106f596fe6f"
+      },
+      "original": {
+        "bytes": 89939,
+        "git_blob": "1d376ad779dc844b5ee76be966f99c6a0ab6d900",
+        "sha256": "5a51a5408f50959a9dc70ccbeab4ab560d0f731d02a17538a51506c5bbdb223a"
+      },
+      "payload_format": "gzip",
+      "start_line": 748,
+      "end_line": 759
+    }
+  ],
+  "aggregate_omissions": [],
+  "all_declared_exports_accounted_for": true,
+  "payload_bytes": 60839,
+  "raw_report_parse": {
+    "state": "strict_utf8_json_parsed",
+    "gzip_original_bytes_verified": true,
+    "unrelated_numbers_rewritten": false
+  },
+  "whole_derived_observer_replay": {
+    "derived_document_bytes_verified": true,
+    "raw_original_report_available": true,
+    "section_key": "native_rail_protocol_observation",
+    "section_present": true,
+    "whole_value_replayed_from_original": true,
+    "native_acceptance_granted": false,
+    "scope": "Derived JSON is separate from the authoritative complete original report. Missing, stale, capped or unavailable original observer evidence is not absence of native calls.",
+    "parse": {
+      "state": "strict_utf8_json_parsed",
+      "gzip_uncompressed_bytes_verified": true,
+      "raw_report_values_not_rewritten": true
+    }
+  },
+  "files": {
+    "inspection": {
+      "size_bytes": 17987,
+      "sha256": "06b319749e93b757280cdf44a7b75e00631c43aa3aa250f9f9fd54503c1442d5",
+      "git_blob": "1cbe502aeb4b6f0e62fda9acac1bcad2b730f4f4"
+    },
+    "original_report": {
+      "size_bytes": 425468,
+      "sha256": "8480f9b35686ef2a80f26ef87a2690cad48e70444263ed808c05cc903d22850b",
+      "git_blob": "7104b92916f6221094ab2dfa84956f044062b0c9"
+    },
+    "derived_protocol": {
+      "size_bytes": 89939,
+      "sha256": "5a51a5408f50959a9dc70ccbeab4ab560d0f731d02a17538a51506c5bbdb223a",
+      "git_blob": "1d376ad779dc844b5ee76be966f99c6a0ab6d900"
+    },
+    "compressed_transports": [
+      {
+        "name": "original-result.json.gz",
+        "payload": {
+          "bytes": 35426,
+          "sha256": "ca4719a030143ccfec4e3b1834298433a681a87304b7ba49142bb60c284e1ce4",
+          "git_blob": "41d08f9de4527ab5c638bf312d32485df34a95a4"
+        },
+        "original": {
+          "bytes": 425468,
+          "git_blob": "7104b92916f6221094ab2dfa84956f044062b0c9",
+          "sha256": "8480f9b35686ef2a80f26ef87a2690cad48e70444263ed808c05cc903d22850b"
+        },
+        "binary_creation_sha": "41d08f9de4527ab5c638bf312d32485df34a95a4",
+        "complete_saved_base64": {
+          "size_bytes": 47236,
+          "sha256": "be6826daed4cea51ec2f16d33b942b459432a1fff71e6212361dc096a0173d17",
+          "git_blob": "b1320b765a2020c2407ead523652d916886681f2"
+        },
+        "saved_base64_readback_exact": true,
+        "saved_base64_strict_decode_rehash_exact": true,
+        "direct_binary_git_readback": false
+      },
+      {
+        "name": "derived-protocol-sections.json.gz",
+        "payload": {
+          "bytes": 7426,
+          "sha256": "1a1a2cdd7af4a21f82260efa4525017aaee65637daddb84fc2a0c106f596fe6f",
+          "git_blob": "4660263e633e98e20f44cc02d4e4922a474df535"
+        },
+        "original": {
+          "bytes": 89939,
+          "git_blob": "1d376ad779dc844b5ee76be966f99c6a0ab6d900",
+          "sha256": "5a51a5408f50959a9dc70ccbeab4ab560d0f731d02a17538a51506c5bbdb223a"
+        },
+        "binary_creation_sha": "4660263e633e98e20f44cc02d4e4922a474df535",
+        "complete_saved_base64": {
+          "size_bytes": 9904,
+          "sha256": "65ddaafd9bc2e04c971a714d11004d3e9fd0c62684734a467be96de9bb3a6280",
+          "git_blob": "25edd6e937d8e0ece37876e21343f896579171d0"
+        },
+        "saved_base64_readback_exact": true,
+        "saved_base64_strict_decode_rehash_exact": true,
+        "direct_binary_git_readback": false
+      }
+    ]
+  },
+  "retained_artifact_metadata": {
+    "size_bytes": 1142,
+    "sha256": "f60c732af5c8428f7f2779fcec47ebbf7253783c3762f074dd31970545ed5285",
+    "git_blob": "e31a2ff633164ad9016a70f422df2dab8e123e04"
+  },
+  "independent_second_zip_download": false,
+  "direct_binary_blob_readback": false,
+  "native_acceptance": false,
+  "scope": "Complete original raw UTF8 report and whole derived opaque protocol value saved with full exact Git readback before substantive analysis. Original ZIP bytes and all-member CRC/hash custody are established by the reviewed one-shot hosted receipt, not an independent root ZIP download. Optional absence, omission, strict parse and capture states remain explicit. The successful original source run is separate from this custody recovery and from final combined qualification."
+}

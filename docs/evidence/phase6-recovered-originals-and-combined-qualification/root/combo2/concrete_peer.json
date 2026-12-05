@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "independent-combined-source-concrete-tree-peer",
+  "decision": "CLEAR for the exact immutable composition; qualification hold retained",
+  "candidate": {
+    "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "ordered_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ]
+  },
+  "baseline": {
+    "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "ordered_parents": [
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ]
+  },
+  "scope": "This independently checks root's concrete Git composition, not an additional native run, source-semantic re-review, publication, activation, or permission to update the integration head.",
+  "authenticated_inputs": {
+    "plan": {
+      "size_bytes": 3299612,
+      "sha256": "319fbaf3eac1d4a2b3be4c6032f5aa604e30faa4791e54920ab140120819d09b",
+      "git_blob": "13fd0e6c3ef3f5fe4bc1aaedd0cb2ae945352472"
+    },
+    "inventory": {
+      "size_bytes": 34920,
+      "sha256": "5aa4980384f866f711351870f15ad2e73812732fc82d538fe232be1ceeb71f01",
+      "git_blob": "382f6ebcdedfa7a8c97a341e3290e42818a587af"
+    },
+    "readme": {
+      "size_bytes": 6040,
+      "sha256": "dc6a0ffeb57d00cc72feeba44271f95b0715fd1908c0f1083db756dbe0bb3ca5",
+      "git_blob": "d07ca1da561272fb786c2766bec78c99511721ea"
+    },
+    "base_readme": {
+      "size_bytes": 3648,
+      "sha256": "e2b9a64b081ce0a7125624bed39eafb51c94f08f32b9857451a4500b280d2dd9",
+      "git_blob": "8324a7670b6058e4c2cfbdd0224e8b5a8ddd09c8"
+    }
+  },
+  "verification": {
+    "full_plan": "Exactly one fetch returned the complete 3,299,612-byte plan. Its size, SHA-256 and Git blob identity were independently recomputed; no truncated-plan fallback or retry was used.",
+    "fresh_immutable_metadata": "Both commit objects and both complete, nontruncated recursive tree responses were obtained directly from their immutable API identities. Ordered sole parents, every leaf path/mode/type/SHA and every directory/root were checked.",
+    "independent_overlay": "The intended overlay was constructed from the authenticated 46-row source inventory plus its one new documentation leaf and the exact README replacement. That independently derived 48-row map equals the plan changes and every actual candidate difference.",
+    "raw_tree_reencoding": "Both complete trees were independently encoded bottom-up using raw Git directory modes, Git entry ordering and 20-byte object IDs. Every one of the 941 directory identities on each side, including each root, matches the actual API and complete plan.",
+    "counts": {
+      "base_leaves": 7504,
+      "candidate_leaves": 7532,
+      "base_directories": 941,
+      "candidate_directories": 941,
+      "source_paths": 46,
+      "document_paths": 2,
+      "preserved": 7484,
+      "replacements": 20,
+      "additions": 28,
+      "deletions": 0
+    },
+    "source_area_counts": {
+      "production": 2,
+      "gameTest": 25,
+      "clientTest": 19
+    },
+    "protected_counts": {
+      "canonical_workflows": 19,
+      "production_outside_inventory": 2652,
+      "gameTest_outside_inventory": 299,
+      "clientTest_outside_inventory": 116,
+      "nativeTestSupport": 3,
+      "tools": 139,
+      "existing_evidence_outside_readme": 2909,
+      "unrelated_sans_named_paths": 344,
+      "unrelated_phase4_or_7_named_paths": 226
+    },
+    "inherited_support": "All nine explicitly named inherited authority, lair and rail support files retain their exact base tuples. Every other base path outside the 48 declared changes is also exact.",
+    "workflow_and_flags": "All 19 canonical workflow files are unchanged; no diagnostic launch workflow is carried and no workflow environment or opt-in is added. The selected source/resource tuples match the reviewed inventory's existing opt-in policy; this composition peer does not independently rerun its separate Java/API semantic audit.",
+    "coexistence": "The actual gameTest TOML, WorldSmoke and client TOML tuples equal the inventory's explicit reviewed coexistence choices. No additional text merge or alternative source was introduced.",
+    "readme": {
+      "original_prefix_bytes": 3648,
+      "append_bytes": 2392,
+      "total_bytes": 6040
+    },
+    "checks": 79
+  },
+  "qualification": {
+    "inventory_ready": false,
+    "inventory_outcome_ready": false,
+    "self_referential_candidate_fields": "The in-tree inventory intentionally leaves combined commit/tree/peer/outcome fields null. This external receipt binds the actual immutable candidate without altering its identity.",
+    "required": "All 21 fresh canonical jobs must qualify the eventual combined source with freshly bound source/head/merge/base roles and unchanged bounds. Isolated source outcomes do not qualify it.",
+    "retained_failures": "Modern 529b and Journey ED600 failures, the Modern diagnosis hold and the frozen original-report interpretation limits remain explicit.",
+    "frozen_prose": "Inventory and README outcome statements are preserved as their authored review snapshot. This peer does not backfill later report recoveries or reinterpret their outcome semantics.",
+    "no_head_authority": "This is preparation only. It does not update a ref or authorize bypassing root's remaining outcome/decision and fresh qualification registration gates.",
+    "original_budgets": "Prior original request budgets remain spent; this review requested no Actions originals, artifacts or native execution."
+  },
+  "evidence": {
+    "independent_proof": {
+      "size_bytes": 22058,
+      "sha256": "5376aa09c8b14576e842a025dadcd6f4901534f48140d0eb6f0ca75e79ae9e6f",
+      "git_blob": "37242176b5dc3bbe229891cd5d508be22f68a235"
+    },
+    "reproducible_checker": {
+      "size_bytes": 17111,
+      "sha256": "d51b12121b4d53c808b688f83daacc3d8e0e2e0f42cbddd1ca9298cb4ea58753",
+      "git_blob": "7c95e7ede97873fa5634ee937c354ece353752a8"
+    },
+    "hash_helper_git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "root_composition_proof": "66cbfb930f057baaf86006602d12dad16b5c15ac",
+    "separate_native_source_audit": "de7f0ef99ede12552f6bf7bd80ca4c41ed03ec6a",
+    "separate_root_source_proof": "7b58ccb0c32c868698d7a29ecfba07f271e0a784",
+    "source_audit_scope": "The last three are prior immutable references supplied by root. This receipt independently rechecks actual composition against the full authenticated inventory; it does not claim to have rerun those source-semantic checks."
+  },
+  "actual_api_response_text_identities": {
+    "base_commit": {
+      "size_bytes": 1242,
+      "sha256": "8e77a3ed08bdaee897e3a2b383782da14402f4cc4dcc0af2015060ea80af388b",
+      "git_blob": "d0df0b4f34a8474d3bfc7acfd53ff9675bb1f352"
+    },
+    "candidate_commit": {
+      "size_bytes": 1239,
+      "sha256": "33db53fc071ea71d149b220d37f1621b56c3dc6360b6f0f96edfe463492abd65",
+      "git_blob": "71c04696af833fd120abf2f2dbb165b4b345a306"
+    },
+    "base_recursive_tree": {
+      "size_bytes": 2420869,
+      "sha256": "d498cf33906f365dddd93fee26e6d70a58dcabe6fa6459c5aa8db95d16612260",
+      "git_blob": "3367debe8cc025687e0a00c3f1241e9a69648178"
+    },
+    "candidate_recursive_tree": {
+      "size_bytes": 2429610,
+      "sha256": "4c5c0ce4da0b4d2021521bfaa8a234d7ac3ab54c26f7ca336a4651edbb7a4077",
+      "git_blob": "7125ffd0df271e8bdea80a921e247ed3ad876940"
+    }
+  },
+  "limitations": [
+    "Static Git composition proves exact bytes and preservation, not installed Mixin compatibility, runtime efficacy, successful native qualification or release readiness.",
+    "Named Phase4/7/Sans subset counts are path-matching subsets of the stronger complete unchanged-path proof; they are not an additional semantic classification.",
+    "No branch/ref existence assertion was obtained in this peer. Root supplied the candidate as unreferenced; no ref operation was performed.",
+    "Raw API response text identities were computed during fresh acquisition; this receipt does not claim those raw API JSON bodies were separately uploaded as evidence blobs."
+  ],
+  "actions": {
+    "immutable_evidence_blobs_created": true,
+    "source_edits": 0,
+    "ref_updates": 0,
+    "original_log_requests": 0,
+    "original_artifact_requests": 0,
+    "native_runtime_calls": 0
+  },
+  "resource_cleanup": "All large plan and recursive tree vectors were cleared after the proof/checker were saved and fully read back. The exclusive large-tree slot was released to root and CI."
+}

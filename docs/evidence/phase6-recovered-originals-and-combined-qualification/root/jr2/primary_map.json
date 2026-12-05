@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "ed600_jr2_native_charter_actual_source_decision_evidence_map",
+  "source_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "original_run_id": 47490471534,
+  "original_job_id": 145581813559,
+  "decision": "Preserve actual TOTAL failure; no additional supported Journey correction or diagnostic.",
+  "root_decision": "0d2ebbb91c9736f4e0928d27cb74726545318efb",
+  "complementary_peer": {
+    "analysis": "d0e8485dc3376b9988fc058ad40525f4808a7933",
+    "binding": "de91d64b4135ea35a7942dc2ba904e01ec128220",
+    "proof": "49959ae7d9c939c1ad739474c354cde87685e184",
+    "map": "d647bd9877d02f112c07b93a5a51964718a0fc8d"
+  },
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ed600-journey-actual/native-charter/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "871bcc45c73d95920778ea3e13e5fcd9d72689b5",
+      "size_bytes": 15717,
+      "sha256": "d09b755abb1c7d12246a760982fa7955137ae5085f456b39085072d1905ad55c",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-ed600-journey-actual/native-charter/literal-and-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77586867105e71ce3ff1052f1a034f6939769b8a",
+      "size_bytes": 257696,
+      "sha256": "36ba9bd5de2e270d7711df1943079bbd963d362757c32635000e98e596595afd",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-ed600-journey-actual/native-charter/check-static-evidence.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fac9d311daa47dda511f1fd669262feb8b4a19b",
+      "size_bytes": 14559,
+      "sha256": "20300a32b4a2a7d9af967760b390e331022fe4f0cb837821d199d8dc54cc0788",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-ed600-journey-actual/native-charter/static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0f93fa5f2a5166a18363dec657958ff989b21ce",
+      "size_bytes": 85187,
+      "sha256": "7b289763535fbd026c59caa7af2e16645196b739c329231822e174e531456988",
+      "full_readback": true
+    }
+  ],
+  "static_checks": 988,
+  "original_endpoint_requests": 0,
+  "native_execution": false,
+  "behavior_edits": false,
+  "source_qualification_or_native_acceptance": false
+}

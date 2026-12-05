@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "once_only_original_job_log_request_intent",
+  "owner": "native",
+  "created_at": "2026-12-05 09:16:59 UTC",
+  "registry": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "prior_ledger": "7b5ec93fc88e7b55aa6f16861df46824105379bc",
+  "terminal_binding": "440b6db779759dae1f9ab435ceebffe9bd2d9347",
+  "lane": "native-modern",
+  "run_id": 47501304718,
+  "job_id": 145615714937,
+  "job_name": "modern-smoke / native-modern",
+  "workflow": ".github/workflows/powers.yml",
+  "checkout_role": "merge",
+  "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "expected_base": null,
+  "artifact_names": [
+    "huntersgates-modern-native-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+  ],
+  "status_at_registration": "queued",
+  "conclusion_at_registration": null,
+  "original_log_budget": 1,
+  "original_log_consumed": false,
+  "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+  "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+  "endpoint_tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "endpoint_arguments": {
+    "repo_full_name": "anjo7778/Hunters-and-Gates",
+    "job_id": 145615714937
+  },
+  "response_field": "structuredContent.content",
+  "commitment": "Only one original request after fully read-back consumed marker. Any transport/tool/shape failure is permanently spent. Preserve complete untouched UTF8/BOM and full saved-Git readback before interpretation; no alternate original or ZIP."
+}

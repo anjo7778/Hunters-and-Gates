@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "kind": "ed600_reader_compatibility_exact_source_selections",
+  "scope": "Literal immutable source only; no future report or accepted log.",
+  "selections": [
+    {
+      "label": "unchanged parent output caps",
+      "input_key": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "source_identity": {
+        "size_bytes": 33933,
+        "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+        "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+      },
+      "start_character": 1107,
+      "end_character": 1605,
+      "start_line": 28,
+      "end_line": 34,
+      "selection_identity": {
+        "size_bytes": 498,
+        "sha256": "8f4202cc3aabb2bf15bd70821f20aeff5164db25aa82d72f4f15a569f67197c8",
+        "git_blob": "c5faaba4ba98913974c0b52ed9f2120d092d54ad"
+      },
+      "text": "    private static final boolean ENABLED = Boolean.getBoolean(\"huntersgates.modernSmoke\")\n            && Boolean.getBoolean(\"huntersgates.journeyMovementChunkObservation\");\n    private static final int ACTIVE_LIMIT = 2, HOLDER_LIMIT = 3;\n    private static final int PAYLOAD_BYTES = 65_536, PAYLOAD_LINES = 2_048;\n    private static final int MASK = 0, MOVE = 1, POSITION = 2, SOURCE = 3, CACHE = 4, FACTORY = 5, WAIT = 6;\n    private static final ThreadLocal<Token> CURRENT = new ThreadLocal<>();\n"
+    },
+    {
+      "label": "snapshotLocked",
+      "input_key": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "source_identity": {
+        "size_bytes": 33933,
+        "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+        "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+      },
+      "start_character": 27727,
+      "end_character": 31574,
+      "start_line": 502,
+      "end_line": 538,
+      "selection_identity": {
+        "size_bytes": 3847,
+        "sha256": "52a56be660d2ecaf8bb4f97068b31fe6e142b55aaccbba513525b6f75dde8fff",
+        "git_blob": "daa47149cf88264622c6790de5882076b0a48a6d"
+      },
+      "text": "    private static Map<String,Object> snapshotLocked(Watch w, long now) {\n        Map<String,Object> out = new LinkedHashMap<>();\n        out.put(\"schema\", 1); out.put(\"enabled\", true);\n        out.put(\"snapshot_state\", w.closed ? \"closed_retained_observation\" : \"current_retained_nonterminal_state\");\n        out.put(\"snapshot_nanos\", now); out.put(\"observation_cutoff_nanos\", w.closed ? w.closedNanos : now); out.put(\"armed_nanos\", w.armedNanos); out.put(\"closed_nanos\", w.closedNanos);\n        out.put(\"close_reason\", w.closeReason); out.put(\"player_uuid\", w.playerUuid);\n        out.put(\"player_identity_hash_diagnostic\", w.playerIdentity); out.put(\"dimension\", w.dimension);\n        out.put(\"armed_thread\", Map.of(\"id\", w.threadId, \"name\", w.threadName));\n        out.put(\"limits\", Map.of(\"active_movements\", ACTIVE_LIMIT, \"active_requests\", ACTIVE_LIMIT,\n                \"holder_returns_per_request\", HOLDER_LIMIT, \"first_completed\", 1, \"latest_completed\", 2,\n                \"longest_completed\", 2, \"payload_bytes\", PAYLOAD_BYTES, \"payload_lines\", PAYLOAD_LINES));\n        out.put(\"scope\", \"Exact held actor/world/thread, original handleMovePlayer move invocation, setPosRaw target request, Level and ServerChunkCache calls. Pumped managedBlock work is masked; no unrelated worker linkage.\");\n        out.put(\"identity_semantics\", \"Reference tokens/equality are measured within one original request; identity hashes are diagnostic and not unique IDs.\");\n        out.put(\"future_semantics\", \"Only original returned references/local values and original wait/join outcomes. No future state, holder readiness, result content, or world requery.\");\n        out.put(\"coverage\", \"Cache and native early returns without a factory call are not classified further. Original method/call exceptions remain abrupt unwind; no exception cause is inferred.\");\n        Map<String,Object> counters = new LinkedHashMap<>();\n        counters.put(\"movements\", w.movements); counters.put(\"movement_returns\", w.movementReturns); counters.put(\"movement_abrupt\", w.movementAbrupt);\n        counters.put(\"position_calls\", w.positions); counters.put(\"requests\", w.requests); counters.put(\"request_returns\", w.requestReturns);\n        counters.put(\"request_abrupt\", w.requestAbrupt); counters.put(\"factories\", w.factories); counters.put(\"schedules\", w.schedules);\n        counters.put(\"holder_calls\", w.holderCalls); counters.put(\"waits\", w.waits); counters.put(\"joins\", w.joins);\n        counters.put(\"masked_nested_scopes\", w.masked); counters.put(\"active_scope_refusals\", w.scopeRefusals);\n        counters.put(\"observer_errors\", w.errors); counters.put(\"completed_requests\", w.completed);\n        counters.put(\"total_completed_request_nanos\", w.totalRequestNanos); counters.put(\"max_completed_request_nanos\", w.maxRequestNanos);\n        out.put(\"counters\", counters);\n        List<Map<String,Object>> moves = new ArrayList<>(); for (Movement m : w.activeMoves) moves.add(movementRow(m));\n        out.put(\"active_movements\", moves);\n        List<Map<String,Object>> active = new ArrayList<>(); for (Request r : w.activeRequests) active.add(requestRow(r, w.closed ? w.closedNanos : now));\n        out.put(\"active_requests\", active);\n        Map<Long,Request> kept = new LinkedHashMap<>();\n        for (Request r : new Request[]{w.first, w.previous, w.latest, w.longest, w.secondLongest})\n            if (r != null) kept.put(r.id, r);\n        List<Map<String,Object>> history = new ArrayList<>(); for (Request r : kept.values()) history.add(requestRow(r, w.closed ? w.closedNanos : now));\n        out.put(\"retained_completed_requests\", history);\n        out.put(\"completed_requests_not_retained\", Math.max(0, w.completed - kept.size()));\n        out.put(\"vehicle_ticking\", JourneyVehicleTickingObservation.snapshot(w.step, w.stepNanos, now));\n        return out;\n    }"
+    },
+    {
+      "label": "snapshot",
+      "input_key": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "source_identity": {
+        "size_bytes": 33933,
+        "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+        "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+      },
+      "start_character": 32558,
+      "end_character": 33930,
+      "start_line": 558,
+      "end_line": 580,
+      "selection_identity": {
+        "size_bytes": 1372,
+        "sha256": "0d308b63044c7e44c7122c1f446dc52cf632a921c8eec9238aeb022ff61d3195",
+        "git_blob": "a9678029f8efdf053077f9d199110b8d497552c1"
+      },
+      "text": "    public static Map<String,Object> snapshot(String fixtureStep, boolean terminal) {\n        if (!ENABLED) return Map.of();\n        try {\n            Watch w = watched;\n            if (w == null) return Map.of(\"schema\", 1, \"enabled\", true, \"snapshot_state\", \"not_armed\");\n            if (terminal) close(\"existing_fixture_terminal_report\");\n            Map<String,Object> out;\n            synchronized (w) {\n                if (!w.closed) { w.step = cut(fixtureStep, 240); w.stepNanos = System.nanoTime(); }\n                out = snapshotLocked(w, System.nanoTime());\n            }\n            String json = new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(out);\n            long lines = json.chars().filter(ch -> ch == '\\n').count() + 1;\n            int bytes = json.getBytes(StandardCharsets.UTF_8).length;\n            if (bytes > PAYLOAD_BYTES || lines > PAYLOAD_LINES)\n                return Map.of(\"schema\", 1, \"enabled\", true, \"snapshot_state\", \"payload_bound\",\n                        \"original_snapshot_bytes\", bytes, \"original_snapshot_lines\", lines,\n                        \"payload_limit_bytes\", PAYLOAD_BYTES, \"payload_limit_lines\", PAYLOAD_LINES);\n            return out;\n        } catch (Throwable ignored) {\n            error(); return Map.of(\"schema\", 1, \"enabled\", true, \"snapshot_state\", \"observer_snapshot_error\");\n        }\n    }"
+    },
+    {
+      "label": "snapshot",
+      "input_key": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "source_identity": {
+        "size_bytes": 24402,
+        "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+        "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+      },
+      "start_character": 18450,
+      "end_character": 24399,
+      "start_line": 353,
+      "end_line": 411,
+      "selection_identity": {
+        "size_bytes": 5949,
+        "sha256": "bf7ead2ae06019627952901b1790587ccf133029da6744de669b0b6036a32ced",
+        "git_blob": "d27754f9a75d8b1b15f072a05c16732f7f1fddc5"
+      },
+      "text": "    public static Map<String,Object> snapshot(String step, long stepNanos, long snapshotNanos) {\n        if (!ENABLED) return Map.of();\n        try {\n            Watch w = watched;\n            if (w == null) return Map.of(\"schema\", 1, \"state\", \"not_armed\");\n            synchronized (w) {\n                Map<String,Object> out = new LinkedHashMap<>();\n                out.put(\"schema\", 1); out.put(\"state\", w.closed ? \"closed_retained_observation\" : \"current_retained_nonterminal_state\");\n                out.put(\"snapshot_nanos\", snapshotNanos); out.put(\"armed_nanos\", w.armedNanos); out.put(\"closed_nanos\", w.closedNanos);\n                out.put(\"close_reason\", w.closeReason); out.put(\"player_uuid\", w.playerUuid);\n                out.put(\"player_identity_hash_diagnostic\", w.playerIdentity); out.put(\"dimension\", w.dimension);\n                out.put(\"last_published_fixture_step\", step); out.put(\"step_observed_nanos\", stepNanos);\n                out.put(\"scope\", \"Original verified passenger references and diagnostics UUID lookup; actual owner-scoped native predicates/callbacks. No requery, inferred membership, or future polling.\");\n                out.put(\"coverage\", \"Only the current or last road subject is retained. Native sites not invoked, masked, before subject binding, after close, or beyond active scope capacity are not false predicate returns. Initial ticking membership is unavailable.\");\n                out.put(\"reference_semantics\", \"At most boarded body, latest verified held body, and original owning manager are retained. A different same-UUID lookup result is compared but never adopted. Identity hashes are not unique IDs.\");\n                out.put(\"limits\", Map.of(\"active_calls\", ACTIVE_LIMIT, \"native_references\", REFERENCE_LIMIT, \"retained_subjects\", 1,\n                        \"first_completed_calls\", 1, \"latest_completed_calls\", 2, \"longest_completed_calls\", 2,\n                        \"payload\", \"inside_unchanged_parent_65536_bytes_2048_lines\"));\n                out.put(\"subjects_begun\", w.subjectsBegun); out.put(\"previous_subjects_not_retained\", Math.max(0, w.subjectsBegun - 1));\n                out.put(\"observer_errors\", w.errors); out.put(\"scope_refusals\", w.scopeRefusals); out.put(\"owner_scope_refusals\", w.ownerScopeRefusals);\n                out.put(\"original_world_tick\", Map.of(\"entered\", w.worldEntries, \"normal_returns\", w.worldReturns, \"abrupt_unwinds\", w.worldAbrupt));\n                out.put(\"original_manager_receiver\", Map.of(\"binding_state\", w.ownerCalls == 0 ? \"not_observed\" : \"original_receiver_observed\",\n                        \"observations\", w.ownerCalls, \"identity_hash_diagnostic\", w.managerIdentity,\n                        \"different_receiver_observations\", w.ownerMismatches, \"last_observed_nanos\", w.ownerObservedNanos));\n                Subject s = w.subject;\n                if (s == null) { out.put(\"subject\", null); return out; }\n                Map<String,Object> context = new LinkedHashMap<>();\n                context.put(\"ordinal\", s.ordinal); context.put(\"ticket_uuid\", s.ticket.toString()); context.put(\"vehicle_uuid\", s.vehicleId.toString());\n                context.put(\"entity_uuid\", s.entityId.toString()); context.put(\"bound_nanos\", s.boundNanos); context.put(\"closed_nanos\", s.closedNanos);\n                context.put(\"state\", s.closed ? \"closed\" : \"active\"); context.put(\"close_reason\", s.closeReason);\n                context.put(\"boarded_identity_hash_diagnostic\", s.boardedIdentity);\n                context.put(\"held_observations\", s.heldSamples); context.put(\"held_reference_changes\", s.heldReferenceChanges);\n                context.put(\"last_held_observed_nanos\", s.heldObservedNanos); context.put(\"last_original_world_tick\", s.heldWorldTick);\n                context.put(\"last_held_identity_hash_diagnostic\", s.heldIdentity); context.put(\"last_held_same_boarded_reference\", s.heldSameBoarded);\n                context.put(\"last_held_native_ticks\", s.heldNativeTicks); context.put(\"last_held_position\", List.of(s.heldX, s.heldY, s.heldZ));\n                out.put(\"subject\", context);\n                List<Map<String,Object>> sites = new ArrayList<>();\n                for (int i = 0; i < s.sites.length; i++) {\n                    Site count = s.sites[i]; Map<String,Object> c = new LinkedHashMap<>();\n                    c.put(\"site\", SITES[i]); c.put(\"return_type\", RETURNS[i]); c.put(\"entered\", count.entered);\n                    c.put(\"normal_returns\", count.normal); c.put(\"abrupt_unwinds\", count.abrupt);\n                    c.put(\"true_returns\", count.trueReturns); c.put(\"false_returns\", count.falseReturns);\n                    c.put(\"null_entity_returns\", count.nullReturns); c.put(\"nonnull_entity_returns\", count.nonnullReturns);\n                    c.put(\"last_completed_call_id\", count.lastCall); c.put(\"last_completed_nanos\", count.lastNanos);\n                    c.put(\"last_boolean_return\", count.lastBoolean); sites.add(c);\n                }\n                out.put(\"original_sites\", sites); out.put(\"active_scope_refusals\", s.refusals);\n                List<Map<String,Object>> active = new ArrayList<>(); for (Call call : s.active) active.add(row(call));\n                out.put(\"active_calls\", active);\n                Map<Long,Call> kept = new LinkedHashMap<>();\n                for (Call call : new Call[]{s.first, s.previous, s.latest, s.longest, s.secondLongest})\n                    if (call != null) kept.put(call.id, call);\n                List<Map<String,Object>> completed = new ArrayList<>(); for (Call call : kept.values()) completed.add(row(call));\n                out.put(\"retained_completed_calls\", completed);\n                out.put(\"completed_calls\", s.completed); out.put(\"completed_calls_not_retained\", Math.max(0, s.completed - kept.size()));\n                return out;\n            }\n        } catch (Throwable ignored) { error(); return Map.of(\"schema\", 1, \"state\", \"observer_snapshot_error\"); }\n    }"
+    },
+    {
+      "label": "report",
+      "input_key": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "source_identity": {
+        "size_bytes": 57019,
+        "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+        "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+      },
+      "start_character": 53370,
+      "end_character": 56703,
+      "start_line": 584,
+      "end_line": 606,
+      "selection_identity": {
+        "size_bytes": 3333,
+        "sha256": "c97b504a2f4f7d1431e7d81038560cd1e2cb619a9c3d8ab02f86e35cc3d993da",
+        "git_blob": "6a16a0bfdd9a101b03f5a940a168cfcf7b22c7be"
+      },
+      "text": "    private void report(String status,String error){try{\n        Map<String,Object> railProtocol=RailPassengerProtocolObservation.enabled()&&(\"passed\".equals(status)||\"failed\".equals(status))\n                ?RailPassengerProtocolObservation.finishAndSnapshot():railProtocolEvidence;\n        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put(\"schema\",1);evidence.put(\"status\",status);evidence.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));evidence.put(\"recorded_at\",Instant.now().toString());evidence.put(\"current_step\",step==null?\"startup\":step.name);evidence.put(\"error\",error);\n        evidence.put(\"screen\",mc.screen==null?\"none\":mc.screen.getClass().getName());\n        if(mc.screen instanceof CityTerminalScreen terminal)evidence.put(\"terminal_snapshot\",terminal.snapshot());\n        if(!ticketTransactions.isEmpty())evidence.put(\"ticket_transactions\",Map.copyOf(ticketTransactions));\n        evidence.put(\"fixture\",FERRY_ONLY?\"coastal_ferry\":orderProbe==null?\"modern_complete\":\"modern_generation_order\");\n        evidence.put(\"fixture_total_limit_millis\",TOTAL_LIMIT/1_000_000);evidence.put(\"memory\",List.copyOf(memorySamples));\n        if(!captureDiagnostic.isEmpty())evidence.put(\"capture_diagnostic\",captureDiagnostic);\n        if(\"passed\".equals(status)||\"failed\".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();\n        evidence.put(\"runtime_cost\",ModernRuntimeCostProbe.snapshot());\n        Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?\"startup\":step.name,\"passed\".equals(status)||\"failed\".equals(status));\n        if(!movementChunks.isEmpty())evidence.put(\"journey_movement_chunk_observation\",movementChunks);\n        if(!nativeWaitEvidence.isEmpty())evidence.put(\"native_waits\",Map.copyOf(nativeWaitEvidence));\n        if(!nativeJourneyObservations.isEmpty())evidence.put(\"native_journey_observations\",Map.copyOf(nativeJourneyObservations));\n        if(!railProtocol.isEmpty())evidence.put(\"native_rail_protocol_observation\",railProtocol);\n        if(!observerProtection.snapshot().isEmpty())evidence.put(\"observer_protection\",observerProtection.snapshot());\n        evidence.put(\"scope\",orderProbe==null?\"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.\":\"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.\");\n        if(orderProbe!=null)evidence.put(\"generation_order\",orderEvidence);\n        evidence.put(\"world\",worldEvidence);evidence.put(\"facilities\",facilityEvidence);evidence.put(\"services\",serviceEvidence);evidence.put(\"reload\",reloadEvidence);evidence.put(\"journeys\",Map.copyOf(journeyEvidence));evidence.put(\"explicit_chunk_requests\",chunkRequests);evidence.put(\"checks\",List.copyOf(passed));evidence.put(\"screenshots\",Map.copyOf(screenshots));\n        Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));\n    }catch(Exception failure){LOG.error(\"Could not publish modern acceptance evidence\",failure);}}"
+    },
+    {
+      "label": "publishReport",
+      "input_key": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "source_identity": {
+        "size_bytes": 18713,
+        "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+        "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      "start_character": 3817,
+      "end_character": 4097,
+      "start_line": 86,
+      "end_line": 92,
+      "selection_identity": {
+        "size_bytes": 280,
+        "sha256": "e2c7a065440c1344e50de39145529bf64d97312425be18edf7cd99fb5a80000b",
+        "git_blob": "3c1a3dd586f6b9936ff2a1ca1aa920ff4e3f4dcd"
+      },
+      "text": "    void publishReport(String json) throws IOException {\n        synchronized (reportLock) {\n            if (deadlines.snapshot().phase() == Phase.TIMED_OUT) return;\n            writeAtomically(output.resolve(\"result.json\"), json);\n            latestReport = json;\n        }\n    }"
+    },
+    {
+      "label": "watchdog reuses last completed report",
+      "input_key": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "source_identity": {
+        "size_bytes": 18713,
+        "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+        "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      "start_character": 5334,
+      "end_character": 7151,
+      "start_line": 118,
+      "end_line": 143,
+      "selection_identity": {
+        "size_bytes": 1817,
+        "sha256": "eae075555507d422c11e3b48866203350d82a2cb4492f7bc4c0deadf8b4a918b",
+        "git_blob": "d19549352abd9272dfde5d6a71f23416955d4a36"
+      },
+      "text": "        String diagnostic = \"diagnostic-watchdog-\" + fixture.label + \".txt\";\n        try {\n            synchronized (reportLock) {\n                JsonObject failed = JsonParser.parseString(latestReport).getAsJsonObject();\n                failed.addProperty(\"status\", \"failed\");\n                failed.addProperty(\"recorded_at\", Instant.now().toString());\n                failed.addProperty(\"current_step\", timeout.step());\n                failed.addProperty(\"error\", \"Disposable city fixture watchdog: \" + timeout.reason() + \" deadline exceeded\");\n                JsonObject details = new JsonObject();\n                details.addProperty(\"reason\", timeout.reason());\n                details.addProperty(\"step_sequence\", timeout.sequence());\n                details.addProperty(\"step_elapsed_ms\", timeout.stepElapsed() / 1_000_000L);\n                details.addProperty(\"total_elapsed_ms\", timeout.totalElapsed() / 1_000_000L);\n                details.addProperty(\"step_limit_ms\", deadlines.stepLimit / 1_000_000L);\n                details.addProperty(\"total_limit_ms\", deadlines.totalLimit / 1_000_000L);\n                details.addProperty(\"diagnostic_file\", diagnostic);\n                details.addProperty(\"evidence_scope\", \"last completed report; no post-timeout world queries\");\n                failed.add(\"watchdog\", details);\n                writeAtomically(output.resolve(\"result.json\"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));\n            }\n        } catch (Throwable error) {\n            // Class names only: throwable messages can contain unrelated paths.\n            System.err.println(\"HUNTERS_GATES_CITY_WATCHDOG_REPORT_ERROR: \" + symbol(error.getClass().getName()));\n        }\n        try { writeAtomically(output.resolve(diagnostic), threadDump(timeout)); }\n"
+    },
+    {
+      "label": "original archive/portable caps",
+      "input_key": "prior_producer",
+      "source_identity": {
+        "size_bytes": 28892,
+        "sha256": "6a44131f67aa8b70d4dd8896adf78960673c75a5904a6040697ee9c8e1d2995a",
+        "git_blob": "664dd8e89578aed3ddc2db70605c567f5f456da3"
+      },
+      "start_character": 368,
+      "end_character": 740,
+      "start_line": 17,
+      "end_line": 25,
+      "selection_identity": {
+        "size_bytes": 372,
+        "sha256": "718c1b7da345b4caf32b1c3f8ee3cbcfa1718b65ba21570ffe519322ef27830f",
+        "git_blob": "8f863eb1b219655c0c536471338b6e17da44cfcc"
+      },
+      "text": "API = \"https://api.github.com/repos/\" + REPO\nROOT = Path(\"tested-source\").resolve()\nOUT = Path(\"journey-movement-originals\").resolve()\nWORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-journey-movement-originals\"\nMAX_ZIP, MAX_MEMBER, MAX_TOTAL, MAX_MEMBERS = 128 << 20, 16 << 20, 512 << 20, 512\nPORTABLE_TOTAL = 4 << 20\nTOKEN = os.environ[\"GH_TOKEN\"]\nCANONICAL_SOURCES = {\n"
+    },
+    {
+      "label": "unchanged original selectors",
+      "input_key": "prior_producer",
+      "source_identity": {
+        "size_bytes": 28892,
+        "sha256": "6a44131f67aa8b70d4dd8896adf78960673c75a5904a6040697ee9c8e1d2995a",
+        "git_blob": "664dd8e89578aed3ddc2db70605c567f5f456da3"
+      },
+      "start_character": 11867,
+      "end_character": 12142,
+      "start_line": 227,
+      "end_line": 233,
+      "selection_identity": {
+        "size_bytes": 275,
+        "sha256": "612da9ce2c949fc613530bec93e67feb2f61e776fbeb45d25ea8b83b680eed01",
+        "git_blob": "68fc7845417bdf761527ba138a925c79c598f14c"
+      },
+      "text": "REPORT_LIMIT = 16 << 20\nPNG_LIMIT = 2 << 20\nSELECTED = (\n    (\"result.json\", \"original-result.json.gz\", 16777216, \"original_report\", None, True),\n    (\"diagnostic-watchdog-modern-smoke.txt\", \"original-watchdog-modern-smoke.txt\", 1048576, \"original_watchdog\", None, False),\n)\n"
+    },
+    {
+      "label": "whole section opaque extraction",
+      "input_key": "prior_producer",
+      "source_identity": {
+        "size_bytes": 28892,
+        "sha256": "6a44131f67aa8b70d4dd8896adf78960673c75a5904a6040697ee9c8e1d2995a",
+        "git_blob": "664dd8e89578aed3ddc2db70605c567f5f456da3"
+      },
+      "start_character": 14153,
+      "end_character": 16294,
+      "start_line": 260,
+      "end_line": 289,
+      "selection_identity": {
+        "size_bytes": 2141,
+        "sha256": "deb49e43a4d3ec52ab31f2d76740e37974367d2bb2adb1052446e2be3c5f7766",
+        "git_blob": "a2f72c2c227c73e283c9681a70b20d792496618e"
+      },
+      "text": "def derive_protocol_export(original, result_summary):\n    \"\"\"Preserve the whole existing observer value; never choose, cap or rewrite its fields.\"\"\"\n    key = \"journey_movement_chunk_observation\"\n    parsed = type(original) is dict\n    present = key in original if parsed else None\n    source_report = result_summary.get(\"original_report_identity\")\n    document = {\"schema\": 1, \"kind\": \"derived_whole_journey_movement_report_section\",\n                \"source_commit\": SPEC[\"source_commit\"], \"original_report\": source_report,\n                \"report_parse_available\": parsed, \"section_key\": key, \"section_present\": present,\n                \"scope\": \"Whole value from the original report, with no event/field selection or truncation. This is derived JSON, not an original archive member. Missing or unavailable observer data does not prove absent native calls; original snapshot age, caps and fallback fields remain authoritative.\"}\n    if present:\n        document[\"section\"] = original[key]\n    raw = (json.dumps(document, indent=2, allow_nan=False) + \"\\n\").encode(\"utf-8\")\n    output = \"derived-movement-sections.json.gz\"\n    row = {\"output\": output, \"role\": \"derived_whole_original_report_section\",\n           \"section_key\": key, \"source_report\": source_report, \"report_parse_available\": parsed,\n           \"section_present\": present, \"limit\": REPORT_LIMIT, \"original\": identity(raw)}\n    if len(raw) > REPORT_LIMIT:\n        row.update(status=\"portable_omitted\", reason=\"derived_export_bound\")\n        return row, None\n    payload = gzip.compress(raw, compresslevel=9, mtime=0)\n    require(gzip.decompress(payload) == raw, \"Derived section compression is not lossless\")\n    (OUT / output).write_bytes(payload)\n    row.update(payload=identity(payload), payload_format=\"gzip\", retained_in_inspection_artifact=True)\n    if len(payload) > PORTABLE_TOTAL:\n        row.update(status=\"portable_omitted\", reason=\"compressed_export_bound\", compressed_limit=PORTABLE_TOTAL)\n        return row, None\n    row.update(status=\"retained_in_inspection_artifact\", portable_completion_requires_end_marker=True)\n    return row, (output, payload, raw, \"gzip\")\n"
+    },
+    {
+      "label": "original bytes preserved separately from parsing",
+      "input_key": "prior_producer",
+      "source_identity": {
+        "size_bytes": 28892,
+        "sha256": "6a44131f67aa8b70d4dd8896adf78960673c75a5904a6040697ee9c8e1d2995a",
+        "git_blob": "664dd8e89578aed3ddc2db70605c567f5f456da3"
+      },
+      "start_character": 20445,
+      "end_character": 23783,
+      "start_line": 346,
+      "end_line": 395,
+      "selection_identity": {
+        "size_bytes": 3338,
+        "sha256": "9bc111200237d16d968e0b42e0687ec033241fc15f03c6a7027ac8a9f9550a3d",
+        "git_blob": "91b79c259469c8f49b0856c587123f06b3a79931"
+      },
+      "text": "    report_path = destination / \"result.json\"\n    original = None\n    result_summary = {\"present\": \"result.json\" in by_name and not by_name[\"result.json\"][\"directory\"]}\n    if result_summary[\"present\"]:\n        result_summary[\"original_report_identity\"] = {key: by_name[\"result.json\"][key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n        try:\n            original = decode(read_bounded(report_path, REPORT_LIMIT).decode(\"utf-8\"))\n            require(type(original) is dict, \"Original result is not an object\")\n            result_summary.update({key: original.get(key) for key in (\"schema\", \"status\", \"source_commit\", \"recorded_at\", \"current_step\", \"error\", \"fixture\")})\n            result_summary[\"source_matches\"] = original.get(\"source_commit\") == SPEC[\"source_commit\"]\n            result_summary[\"fixture_matches\"] = original.get(\"fixture\") == \"modern_complete\"\n            result_summary[\"failure_status_matches\"] = original.get(\"status\") == \"failed\"\n        except (ValueError, TypeError, UnicodeError):\n            original = None\n            result_summary[\"summary_unavailable\"] = \"Invalid original UTF-8 JSON or explicit16MiB report bound exceeded; complete original remains in retained ZIP.\"\n    items, selected = [], []\n    for original_name, output_name, limit, role, pointer, compress in SELECTED:\n        row = {\"name\": original_name, \"output\": output_name, \"role\": role, \"report_pointer\": pointer, \"limit\": limit}\n        member = by_name.get(original_name)\n        if member is None or member[\"directory\"]:\n            row.update({\"status\": \"missing\", \"reason\": \"No exact regular member at the fixed original path\"})\n            selected.append(row)\n            continue\n        original_id = {key: member[key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n        row[\"original\"] = original_id\n        row[\"retained_in_original_zip\"] = True\n        if member[\"bytes\"] > limit:\n            row.update({\"status\": \"portable_omitted\", \"reason\": \"individual_export_bound\"})\n            selected.append(row)\n            continue\n        raw = read_bounded(destination / original_name, limit)\n        require(identity(raw) == original_id, \"Selected member differs from original manifest\")\n        payload = gzip.compress(raw, compresslevel=9, mtime=0) if compress else raw\n        require(not compress or gzip.decompress(payload) == raw, \"Report compression is not lossless\")\n        (OUT / output_name).write_bytes(payload)\n        row.update({\"payload\": identity(payload), \"payload_format\": \"gzip\" if compress else \"raw\",\n                    \"retained_in_inspection_artifact\": True})\n        if compress and len(payload) > PORTABLE_TOTAL:\n            row.update({\"status\": \"portable_omitted\", \"reason\": \"compressed_export_bound\", \"compressed_limit\": PORTABLE_TOTAL})\n            selected.append(row)\n            continue\n        row.update({\"status\": \"retained_in_inspection_artifact\", \"portable_completion_requires_end_marker\": True})\n        if pointer is not None:\n            row[\"capture_binding\"] = capture_binding(original, original_name, raw, pointer)\n        selected.append(row)\n        items.append((output_name, payload, raw, \"gzip\" if compress else \"raw\"))\n    derived_observer, derived_item = derive_protocol_export(original, result_summary)\n    if derived_item is not None:\n        items.append(derived_item)\n"
+    },
+    {
+      "label": "existing limits",
+      "input_key": "prior_decoder",
+      "source_identity": {
+        "size_bytes": 30382,
+        "sha256": "e465639af48ffa345e5dddf21dc053bf73b9582e816aab263c30544d21c8904f",
+        "git_blob": "69d6530cba77a84ca5b676af1a0f1d20f46366f0"
+      },
+      "start_character": 664,
+      "end_character": 2399,
+      "start_line": 10,
+      "end_line": 12,
+      "selection_identity": {
+        "size_bytes": 1735,
+        "sha256": "b40d12bdfa77c3cbe6efa316b45201a5a6fe8e567a08e7e30b29fc5962318be1",
+        "git_blob": "0db1820b61d26f7b1cbf8a1fa7eb200904cd661e"
+      },
+      "text": "const LIMITS=Object.freeze({logBytes:16*1024*1024,logLines:150000,headerChars:16384,payloadTotal:4*1024*1024,summaryBytes:1024*1024,reportBytes:16*1024*1024,pngBytes:2*1024*1024,memberBytes:16*1024*1024,members:512,zipBytes:128*1024*1024,expandedBytes:512*1024*1024});\nconst FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"286959d27d47b25adcb912190cd5af2ab163de9c\",\"source_tree\":\"6315a25ab697cc6a78342d46e3ac91d97c30f6cd\",\"event_head\":\"286959d27d47b25adcb912190cd5af2ab163de9c\",\"source_parent\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-journey-movement-chunk-observation-20261205\",\"source_workflow\":\".github/workflows/phase6-journey-movement-chunk-observation.yml\",\"run_id\":47478348972,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":\"failure\",\"job_id\":145543057965,\"job_name\":\"rendered-journeys\",\"job_conclusion\":\"failure\",\"artifact_id\":15916250395,\"artifact_name\":\"huntersgates-modern-journeys-286959d27d47b25adcb912190cd5af2ab163de9c\",\"artifact_bytes\":5731656,\"artifact_sha256\":\"dccff0133e92a23df9b6706e68fe0b2a75158ca9e9b0bf1acadf21e139e34172\",\"expected_seed\":24,\"expected_country_size\":1024,\"helper_branch\":\"diagnostic/phase6-journey-movement-originals-20261205\",\"helper_parent\":\"286959d27d47b25adcb912190cd5af2ab163de9c\",\"original_full_job_log\":{\"git_blob\":\"865326ece447969faee1ac0250bf1d2be59363a2\",\"bytes\":650253,\"sha256\":\"b703952ff9ad0fba0a7cc0a5e0dc568bbc0905e27b0ede9935d28de1e3d51270\",\"scope\":\"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"756f35ea2874ead996d5bf79954f7a0461b4b842\"}};\n"
+    },
+    {
+      "label": "generic recursive equality",
+      "input_key": "prior_decoder",
+      "source_identity": {
+        "size_bytes": 30382,
+        "sha256": "e465639af48ffa345e5dddf21dc053bf73b9582e816aab263c30544d21c8904f",
+        "git_blob": "69d6530cba77a84ca5b676af1a0f1d20f46366f0"
+      },
+      "start_character": 7468,
+      "end_character": 7637,
+      "start_line": 23,
+      "end_line": 24,
+      "selection_identity": {
+        "size_bytes": 169,
+        "sha256": "a7192c6ad8545d9594a183a6b8d1ae478511d56275fdaeabc3e7959184c3a2d8",
+        "git_blob": "520b7373374bdbadcf56bdfc93973d9a9f76b573"
+      },
+      "text": "for(const key of [\"encodeUtf8Strict\",\"decodeUtf8Strict\",\"decodeBase64Strict\",\"identityBytes\",\"strictJson\"])need(typeof U?.[key]===\"function\",\"PINNED_UTILITY_REQUIRED\");\n"
+    },
+    {
+      "label": "complete derived replay",
+      "input_key": "prior_decoder",
+      "source_identity": {
+        "size_bytes": 30382,
+        "sha256": "e465639af48ffa345e5dddf21dc053bf73b9582e816aab263c30544d21c8904f",
+        "git_blob": "69d6530cba77a84ca5b676af1a0f1d20f46366f0"
+      },
+      "start_character": 9717,
+      "end_character": 12546,
+      "start_line": 46,
+      "end_line": 80,
+      "selection_identity": {
+        "size_bytes": 2829,
+        "sha256": "0bfb7e19ebc797a030a7a06cef1be66b3a48361f854d9453f026d75d3241ddf4",
+        "git_blob": "5246f84462e691a68a0eb4150b7d00c69e2014ae"
+      },
+      "text": "function reportBytesFromFrame(frame){\n need(frame?.header?.name===\"original-result.json.gz\"&&frame.header.payload_format===\"gzip\",\"REPORT_GZIP_FRAME\");\n const raw=decodeGzipBounded(rawFrame(frame),frame.header.original);\n need(raw instanceof Uint8Array&&raw.length<=LIMITS.reportBytes&&same(U.identityBytes(raw),frame.header.original),\"REPORT_GZIP_ORIGINAL_HASH\");\n return raw;\n}\nfunction derivedSectionBytesFromFrame(frame){\n need(frame?.header?.name===\"derived-movement-sections.json.gz\"&&frame.header.payload_format===\"gzip\",\"DERIVED_GZIP_FRAME\");\n const raw=decodeGzipBounded(rawFrame(frame),frame.header.original);\n need(raw instanceof Uint8Array&&raw.length<=LIMITS.reportBytes&&same(U.identityBytes(raw),frame.header.original),\"DERIVED_GZIP_ORIGINAL_HASH\");\n return raw;\n}\nfunction replayWholeSection(row,frame,report,source){\n const out={derived_document_bytes_verified:false,raw_original_report_available:report!==null,\n  section_key:row.section_key,section_present:row.section_present,whole_value_replayed_from_original:false,native_acceptance_granted:false,\n  scope:\"Derived JSON is separate from the authoritative complete original report. Missing, stale, capped or unavailable original observer evidence is not absence of native calls.\"};\n if(!frame){out.parse={state:\"not_transported\"};return out;}\n const raw=derivedSectionBytesFromFrame(frame);out.derived_document_bytes_verified=true;\n let document;\n try{document=U.strictJson(U.decodeUtf8Strict(raw,LIMITS.reportBytes),LIMITS.reportBytes);}\n catch(error){out.parse={state:\"strict_parse_unavailable\",reason:String(error.message).slice(0,180),gzip_uncompressed_bytes_verified:true};return out;}\n need(obj(document),\"DERIVED_DOCUMENT_OBJECT\");\n keys(document,[\"schema\",\"kind\",\"source_commit\",\"original_report\",\"report_parse_available\",\"section_key\",\"section_present\",\"scope\"].concat(row.section_present===true?[\"section\"]:[]),\"DERIVED_DOCUMENT\");\n need(document.schema===1&&document.kind===\"derived_whole_journey_movement_report_section\"&&document.source_commit===source,\"DERIVED_DOCUMENT_SOURCE\");\n need(same(document.original_report,row.source_report)&&document.report_parse_available===row.report_parse_available&&document.section_key===row.section_key&&document.section_present===row.section_present&&typeof document.scope===\"string\",\"DERIVED_DOCUMENT_METADATA\");\n if(report!==null){\n  const present=Object.prototype.hasOwnProperty.call(report,row.section_key);\n  need(document.report_parse_available===true&&document.section_present===present,\"WHOLE_SECTION_PRESENCE_REPLAY\");\n  if(present)need(same(document.section,report[row.section_key]),\"WHOLE_SECTION_VALUE_REPLAY\");\n  out.whole_value_replayed_from_original=true;\n }\n out.parse={state:\"strict_utf8_json_parsed\",gzip_uncompressed_bytes_verified:true,raw_report_values_not_rewritten:true};\n return out;\n}\n"
+    },
+    {
+      "label": "raw report strict parse availability",
+      "input_key": "prior_decoder",
+      "source_identity": {
+        "size_bytes": 30382,
+        "sha256": "e465639af48ffa345e5dddf21dc053bf73b9582e816aab263c30544d21c8904f",
+        "git_blob": "69d6530cba77a84ca5b676af1a0f1d20f46366f0"
+      },
+      "start_character": 21893,
+      "end_character": 23764,
+      "start_line": 165,
+      "end_line": 182,
+      "selection_identity": {
+        "size_bytes": 1871,
+        "sha256": "9e00713745a7a04e006d3985ae01fd6cbc75ff517ec3895d320ceecbfd1ca559",
+        "git_blob": "34146bbd139f9203a17efcd6bc7aebb97be8ea71"
+      },
+      "text": " let report=null,reportOriginalVerified=false,reportParse={state:\"not_transported\",scope:\"Raw report remains authoritative in the original ZIP or explicitly omitted gzip payload.\"};\n const reportFrame=frames.get(\"original-result.json.gz\");\n if(reportFrame){\n  const raw=reportBytesFromFrame(reportFrame);reportOriginalVerified=true;\n  try{report=U.strictJson(U.decodeUtf8Strict(raw,LIMITS.reportBytes),LIMITS.reportBytes);need(obj(report),\"REPORT_OBJECT\");reportParse={state:\"strict_utf8_json_parsed\",gzip_original_bytes_verified:true,unrelated_numbers_rewritten:false};}\n  catch(error){report=null;reportParse={state:\"strict_parse_unavailable\",reason:String(error.message).slice(0,180),gzip_original_bytes_verified:true,raw_bytes_retained:true,scope:\"Lossless decompression and all original hashes passed. No permissive JSON/text conversion was substituted; report-membership replay remains unavailable.\"};}\n }\n const summary=r.original_result_summary;need(obj(summary),\"RESULT_SUMMARY\");\n const rm=members.get(\"result.json\");need(summary.present===!!(rm&&!rm.directory),\"RESULT_PRESENCE\");\n if(rm&&!rm.directory)need(same(summary.original_report_identity,{bytes:rm.bytes,sha256:rm.sha256,git_blob:rm.git_blob}),\"RESULT_ORIGINAL_IDENTITY\");\n if(report!==null){\n  for(const k of [\"schema\",\"status\",\"source_commit\",\"recorded_at\",\"current_step\",\"error\",\"fixture\"])need(same(summary[k],report[k]??null),\"RESULT_SUMMARY_\"+k);\n  need(summary.source_matches===(report.source_commit===s.source_commit)&&summary.fixture_matches===(report.fixture===\"modern_complete\")&&summary.failure_status_matches===(report.status===\"failed\"),\"RESULT_SUMMARY_MATCHES\");\n }\n const captures=[];\n for(const row of r.selected_original_exports)if(row.status===\"retained_in_inspection_artifact\"){\n  if(row.report_pointer!==null)captures.push(replayCaptureBinding(row,frames.get(row.output),report));\n"
+    },
+    {
+      "label": "executed whole workflow",
+      "input_key": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+      "source_identity": {
+        "size_bytes": 2330,
+        "sha256": "df4380d63524990311637c04cf8440fddd900bb199d17137add3f3dd1a70c193",
+        "git_blob": "58f4434726ae98f714bb6f289074399b48f154d2"
+      },
+      "start_character": 0,
+      "end_character": 2330,
+      "start_line": 1,
+      "end_line": 51,
+      "selection_identity": {
+        "size_bytes": 2330,
+        "sha256": "df4380d63524990311637c04cf8440fddd900bb199d17137add3f3dd1a70c193",
+        "git_blob": "58f4434726ae98f714bb6f289074399b48f154d2"
+      },
+      "text": "name: Phase 6 actual Journey vehicle ticking observation\n\non:\n  push:\n    branches: ['diagnostic/phase6-journey-vehicle-ticking-observation-20261205']\npermissions:\n  contents: read\nconcurrency:\n  group: phase6-journey-vehicle-ticking-observation-${{ github.ref }}\n  cancel-in-progress: false\njobs:\n  rendered-journeys:\n    runs-on: ubuntu-latest\n    timeout-minutes: 90\n    env:\n      LIBGL_ALWAYS_SOFTWARE: 'true'\n      ALSOFT_DRIVERS: 'null'\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5\n        with:\n          distribution: temurin\n          java-version: '21'\n      - name: Install native display and software OpenGL\n        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1\n      - name: Prepare verified complete runtime\n        run: python tools/fetch_addon_dependencies.py --full-pack\n      - name: Exercise actual modern creation, paid journeys and same-world save/reopen\n        env:\n          JAVA_TOOL_OPTIONS: '-Dhuntersgates.journeyMovementChunkObservation=true'\n        working-directory: addon\n        run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke\n      - name: Independently verify original frames, every paid leg and native reload evidence\n        run: python tools/verify_modern_journeys.py --expected-source \"$GITHUB_SHA\" --expected-seed 24\n      - name: Collect bounded scrubbed client diagnostics\n        if: always()\n        run: python tools/verify_modern_smoke.py --collect-only\n      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-journeys-${{ github.sha }}\n          path: addon/build/modern-test-world/modern-evidence/\n          if-no-files-found: warn\n          retention-days: 14\n\n"
+    }
+  ]
+}

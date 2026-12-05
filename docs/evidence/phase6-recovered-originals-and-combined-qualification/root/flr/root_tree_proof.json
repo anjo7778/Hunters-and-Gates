@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "138c9520872a36a6a99cb189a690e37de5d80d68",
+  "candidate_tree": "dc2f5e5bf854141fed63e219439a1c64f78f2742",
+  "ordered_parents": [
+    "fbb9308de9db38fe532d00929ce31304e0123bad"
+  ],
+  "base_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+  "base_tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+  "base_ordered_parents": [
+    "f17427ed6250b529999c92a4d1f3759df0da42cc"
+  ],
+  "full_plan": {
+    "size_bytes": 3282078,
+    "sha256": "54043df8d38f018ef4391ede95cca612be2c818c0788198e616dba51a8b8a00d",
+    "git_blob": "051d3ae14345bc08f75c12f8d60270b3e5145771"
+  },
+  "counts": {
+    "base_leaves": 7510,
+    "candidate_leaves": 7511,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7510,
+    "replacements": 0,
+    "additions": 1,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": ".github/workflows/phase6-ferry-clamp-originals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7e918d888db8d4ea03d5519234a03aae507cefb9"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "One reviewed reader workflow addition only. Every source and prior workflow leaf preserved; original FBB run success bound independently. No source/gameplay change, reader execution, original acquisition, native acceptance or ref movement."
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "fbb_ferry_reader_source_prereview_map",
+  "files_count": 3,
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-ferry-clamp-reader-preflight/source-closure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1efe0a076ab5799f953026917219be39647c70df",
+      "size_bytes": 14180,
+      "sha256": "53daa6c9c46c882bd52f9d893067a8822a321f5878f4eba95e3de63ef8b35d66"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-clamp-reader-preflight/source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "463a0f32c98e29627b9c399dec954861d56483be",
+      "size_bytes": 41793,
+      "sha256": "85d8b3a48a67dc9109c0fc2149050b856fcd3669207a9478f3a59f149b53348f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-clamp-reader-preflight/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8834c3656bb686414841f68707046937c0fbc345",
+      "size_bytes": 2730,
+      "sha256": "74e03d18649d393653c2af5797b57a01c3406d4e52a6a7803365bfc34c9f399e"
+    }
+  ]
+}

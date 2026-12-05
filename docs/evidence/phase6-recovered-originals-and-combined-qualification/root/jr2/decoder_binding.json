@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "root_ed600_original_reader_decoder_actual_input_binding",
+  "expected": {
+    "originalSpec": {
+      "schema": 1,
+      "ready": true,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "source_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+      "event_head": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "source_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+      "source_role": "push_head",
+      "source_event": "push",
+      "source_branch": "diagnostic/phase6-journey-vehicle-ticking-observation-20261205",
+      "source_workflow": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+      "run_id": 47490471534,
+      "run_attempt": 1,
+      "run_terminal_required": true,
+      "run_conclusion": "failure",
+      "job_id": 145581813559,
+      "job_name": "rendered-journeys",
+      "job_conclusion": "failure",
+      "artifact_id": 15923260384,
+      "artifact_name": "huntersgates-modern-journeys-ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "artifact_bytes": 14840247,
+      "artifact_sha256": "c0291037d66fa3a0b0bba00ed24207a20567baf5591a830a7c2f151114a8a411",
+      "expected_seed": 24,
+      "expected_country_size": 1024,
+      "helper_branch": "diagnostic/phase6-journey-vehicle-ticking-originals-20261205",
+      "helper_parent": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "original_full_job_log": {
+        "git_blob": "b2220f06cdd30bb0c5f2de8ead424d7d6d5af2f7",
+        "bytes": 4844572,
+        "sha256": "3d98170b4be70c0dd7e3783e85f1cf64c35700859263d0dd11b82ea765196144",
+        "scope": "Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.",
+        "retrieval_receipt_blob": "9662fd576c2500cf44bedb23cb29b131064e4df8"
+      }
+    },
+    "inspectionCommit": "4c960e1c92387357b9cbff57024a5d415d3ae9f4",
+    "inspectionRun": 47499551557,
+    "inspectionJob": 145610246657,
+    "readerLog": {
+      "bytes": 306861,
+      "sha256": "1ebd7b807371739f1c02c65ca9264a089989e93838e0b126bb6bb86b086021b3",
+      "git_blob": "efcc03eafc171ee15fef00ed11e4c2b9d99ee35e"
+    }
+  },
+  "decoder": {
+    "size_bytes": 31387,
+    "sha256": "4f8d39b9e5d7ad5da930674f5f2359d437c2a3516ca565f63277974f60b68b83",
+    "git_blob": "ea0a08d92d107a94302e3d1e6055b6cd97defea4"
+  },
+  "ready_spec": {
+    "size_bytes": 1600,
+    "sha256": "5db183fb7fd6a7718dbf827f95bae2cea8d3f7bb8d40eef4ec47576d313159b1",
+    "git_blob": "0ec7fb9c24d29359e094501ff1e95213e59da89c"
+  },
+  "terminal": "c556dde49eb5ab00489af418df9c4023b39bc488",
+  "terminal_tree_binding": "c254c983a8055b87c386399a57be4c5f72f9bfd9",
+  "helper_original_log_custody": "2f068c20f1ce17d5e6940ff4afe3bac7370d6327",
+  "producer_peer": "1de68ac49392ac43f2bc403a115e6122a3855a74",
+  "decoder_peer": "bb63c822ac3221bba15031ed2318d0fc3122ad62",
+  "concrete_peer": "034f0b911e23c11e278498c58771eb53daa97841",
+  "actual_saved_log_only": true,
+  "no_original_endpoint_invoked_by_decoder": true,
+  "dependencies": {
+    "utilities": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "gzip_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "native_acceptance": false
+}

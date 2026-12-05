@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "kind": "combined157af_final21_reader_author_preparation_file_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/producer.py",
+      "size_bytes": 78380,
+      "sha256": "c1dda4c397b20a752187fdd389cf4a1ac7c936ccc3b2c35e505f42d801eb9832",
+      "git_blob": "88f78fb911834bae4c2d89296c137b60fa1982fe"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/parse-final21-transport.mjs",
+      "size_bytes": 39136,
+      "sha256": "400d1e7a4c2afd59e9d8eb7f566a88b682153149b45fd5bcb71b709091f472ed",
+      "git_blob": "80467f1270c2bad5faee91e280a947956e5d5485"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/reader-spec.ready-false.json",
+      "size_bytes": 18432,
+      "sha256": "35cc8b1da06e2fd408d26a37c5bdeffea43ed3b2ea2cfb28d1a8f57f3b18b04b",
+      "git_blob": "c78693590908187f398594c365eeb233b9eb4d49"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/workflow.ready-false.yml",
+      "size_bytes": 107143,
+      "sha256": "96f2221df8bb86dfd426cb007ad63864b9f0247f2a782da155a8dae863b94edc",
+      "git_blob": "5890e228a1cddc4fa5a89ef87f298dc112457b63"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/indexed-derivation.json",
+      "size_bytes": 72446,
+      "sha256": "b8212e7e29455e9d3c34bbfed9fed5f04286f1814bf8c22cdc26aca729d5ac02",
+      "git_blob": "c633188bd8db54675d855408f8c7d37cb788f737"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/full.patch",
+      "size_bytes": 47267,
+      "sha256": "5133ea8e030c69ba4fb58939365bb3eb1fdba81552d050d190122b9615507319",
+      "git_blob": "97da563534791d151ecec26bf29b5510c9e475c0"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/static-checker.mjs",
+      "size_bytes": 19224,
+      "sha256": "f65a4aa7bca136d2b97366ffb6354884f016855ec7ea67b42ce2b94f1d71a0ba",
+      "git_blob": "84a220b4a28ed8fc77a3fe944ba10435f616649a"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/static-proof.json",
+      "size_bytes": 232173,
+      "sha256": "f48e66c42bb50da5aa61fdf07187ddd2f585836b752fc8f75cfc99028c864eb3",
+      "git_blob": "e92e809a7d473ee71af95b2efdaffcc24e1e5fde"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/static-inputs.json",
+      "size_bytes": 15951,
+      "sha256": "4c3385a7bfc13476da4ed604dfe23d1d5b7ef71645084013f7bb2cda372456ff",
+      "git_blob": "85d2b2df25c24e4036eb6df360b68cba87a94960"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/source-binding.json",
+      "size_bytes": 32669,
+      "sha256": "27be94b4a4db0de7590cfdce38ae55db35339391f08fdb1fefe4655e1eae3fd1",
+      "git_blob": "59e8f2b96471b085b09b069924a4e873989f2167"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/pending-contract.json",
+      "size_bytes": 5399,
+      "sha256": "9091d8c4b527b94fd884febc293c6e9d922d4c0fd22a32011d43027bf97c2b77",
+      "git_blob": "bde056e6ece72b552bd17804a152aef2d8906b3c"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/README.md",
+      "size_bytes": 4798,
+      "sha256": "ff4771c545f1fee0a96d754112cdbd6c661e99d8d8d2c2a10b8377c447fe5dd2",
+      "git_blob": "47448f58f0f89e3ef32ff11dd91dd73b507875dc"
+    },
+    {
+      "path": "docs/evidence/phase6-combined157af-final21-reader-preparation/author-handoff.json",
+      "size_bytes": 3405,
+      "sha256": "ef4a11d091ffa8839aa3e5c1cc04001d6eba67f97fb42f3bdd77bea7f86688cb",
+      "git_blob": "75e0990889943a3171063feb39bbdcc3baca3f8b"
+    }
+  ],
+  "file_count": 13,
+  "total_bytes": 676423,
+  "self_included": false,
+  "all_listed_files_uploaded_and_complete_UTF8_readback": true,
+  "producer_parser_peers": "Pending separately; this map is immutable author preparation, not launch approval."
+}

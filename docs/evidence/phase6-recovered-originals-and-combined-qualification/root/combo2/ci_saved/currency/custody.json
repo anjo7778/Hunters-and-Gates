@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "combined157af_ci_original_log_custody_receipt",
+  "lane": "currency",
+  "allocation": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "terminal_metadata": "8941b7a371e2b12d5933b1205158393ca25762ea",
+  "intent": "bc77f7251a77204ff0f5f13c5ddb9433a648273f",
+  "consumed_before_endpoint": "4e1665bf142ad2a9c555795ded117ecf59f3f24c",
+  "original_endpoint_calls": 1,
+  "retry_or_alternate_calls": 0,
+  "original_log": {
+    "size_bytes": 219582,
+    "sha256": "a788fa362435d688d06aa7ac8183cef447cace9c7a4847521643b32d1f4ab873",
+    "git_blob": "c0f2e7b0c553756e0f14b22e76c0f5e86fcb7c2f"
+  },
+  "transport_error": null,
+  "response_classification": {
+    "kind": "candidate_original_timestamped_job_log",
+    "original_log_available": true,
+    "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+  },
+  "full_readback": {
+    "complete": true,
+    "exact_string": true,
+    "utf8_hash_verified": true,
+    "bom_preserved": true
+  },
+  "analysis_started": false,
+  "checkout_role": "merge",
+  "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "expected_base": null
+}

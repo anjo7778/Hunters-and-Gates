@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "fbb_success_original_ferry_reader_author_review",
+  "result": "STATIC_READY_FOR_INDEPENDENT_PEERS",
+  "code": {
+    "producer": {
+      "size_bytes": 28391,
+      "sha256": "30fb3a5224ba01a7c67fc5b1084cb026efb66b1a50245aa82dd36b3d2d5f1ba6",
+      "git_blob": "3f42ea2e26be80877aeaca1b055c8fc53373f5d3"
+    },
+    "decoder": {
+      "size_bytes": 29367,
+      "sha256": "1672bd8e28e99b0260ef9eec858aa360371cf1bbaae6b9fb5974d81ed6c070d5",
+      "git_blob": "755ecf538775e93305e257c54b5e5c50b7174224"
+    },
+    "workflow": {
+      "size_bytes": 36622,
+      "sha256": "7db1c693bc8fe76af769f5c2281206a003e288370d1431a70d13e3cc11d83343",
+      "git_blob": "532c7b84615f34b7098af559d4840612477f2f35"
+    },
+    "spec": {
+      "size_bytes": 1600,
+      "sha256": "4e289571e25464c423bda5d6af75b974d4ad64172d626bc1ab688cd8855d9fc9",
+      "git_blob": "cc13faf9ecf39c52f5894336650122a4f5b63689"
+    }
+  },
+  "source_parent": "fbb9308de9db38fe532d00929ce31304e0123bad",
+  "proposed_workflow_path": ".github/workflows/phase6-ferry-clamp-originals.yml",
+  "proposed_branch": "diagnostic/phase6-ferry-clamp-originals-20261205",
+  "ready": false,
+  "reason": "Recover the full report and existing opaque clamp observations from an already successful original Ferry job. The read-only inspector must not replay qualification or reinterpret report status.",
+  "findings": [
+    "The F174 baseline's whole report, exact optional watchdog, and whole native_rail_protocol_observation export already carry every nested clamp field. The source adaptation adds no new selector, frame or nested semantic rule.",
+    "Two hardcoded failure-only decoder checks are deliberately rebound to the exact fixed specification's job_conclusion, now success. The fixed spec, hosted producer's actual API checks, receipt and scope must all agree.",
+    "The producer custody kind and decoder parsed-result/accessor kinds use matching neutral clamp names; episode prose now states actual command and strict success. No prior drowning or rejection cause is transferred.",
+    "failure_status_matches remains the original raw-report Boolean comparison status==failed. It is compared exactly by the decoder and is never forced true or converted into a passed-report claim.",
+    "The original complete hosted download/ZIP/CRC/postcheck and framing functions remain byte-identical. The raw report and lossless compressed identity are separately authenticated; the separately labeled derived section is compared recursively with the whole original value only when strict parsing succeeds.",
+    "Missing, capped, individually oversized, compressed-over-budget, aggregate-omitted, stale or parse-unavailable evidence remains explicit. The original success metadata does not promise any future ZIP member or native observation."
+  ],
+  "preservation": {
+    "indexed_spans": 24,
+    "unified_hunks": 18,
+    "whole_artifact_roundtrip": true,
+    "complete_unchanged_python_functions": 17,
+    "unchanged_python_classes": 2,
+    "complete_unchanged_javascript_blocks": 15,
+    "framing_control_prefix_bytes": 3569,
+    "source_pin_count": 13,
+    "full_source_bytes": 511731,
+    "unchanged_prior_source_pins": 10
+  },
+  "proof": {
+    "size_bytes": 72617,
+    "sha256": "ad603b62e94830b9e7db9d777178effe06bf93e36e1356a078af10d71acb2114",
+    "git_blob": "bc7fb6343bd6ae1862969eb17c20c681dd391448"
+  },
+  "checker": {
+    "size_bytes": 19322,
+    "sha256": "e7250aa906319163e33488922b5d093d51a26ca4dc3c8ddeb9ee8dcd46a9adce",
+    "git_blob": "7c0b1394f25360077b471a2198fbdef8c915309b"
+  },
+  "derivation": {
+    "size_bytes": 100169,
+    "sha256": "fb790ca6f14a54f8a5438e9dd96984a249bbc86d0235df539d859e6ac7a08280",
+    "git_blob": "79e5a095a1821d1ffc8df51f2e96a70a88e555ea"
+  },
+  "patch": {
+    "size_bytes": 40334,
+    "sha256": "406b59f0e39bb75006cffc87e7bbd85a0d88bab62a459b8a0124e5f5e32c50b2",
+    "git_blob": "4a169fdd9fe16ca3bd8b938723348ee4edaa3a6d"
+  },
+  "source_binding": {
+    "size_bytes": 16028,
+    "sha256": "cc218ed0a4b84098e53ee076725d93b6b1bdbf708bdbe49efe79f3280be44523",
+    "git_blob": "2ecd4205afbfcc84f9a922e70e33ad39b51dfe2d"
+  },
+  "validation": {
+    "static_checks": 1515,
+    "decoder_syntax_compiled_without_invocation": true,
+    "python_executed": false,
+    "reader_factory_invoked": false,
+    "actual_or_synthetic_hosted_log_parsed": false,
+    "original_requests": 0,
+    "native_or_verifier_executed": false
+  },
+  "existing_limits": {
+    "archive_zip": 134217728,
+    "archive_member": 16777216,
+    "archive_expanded": 536870912,
+    "archive_members": 512,
+    "report": 16777216,
+    "derived_report": 16777216,
+    "watchdog": 1048576,
+    "receipt": 1048576,
+    "aggregate": 4194304,
+    "helper_log": 16777216,
+    "helper_timeout_minutes": 15,
+    "whole_zip_retention_days": 90
+  },
+  "custody_boundary": "Only saved Git metadata and source bodies were read. Root's original full log identity is bound through its rehashed custody receipt, not a new author log fetch. Root alone may allocate/download the still-unrequested exact artifact, fill ready, compose/launch the helper, and bind one saved helper log.",
+  "runtime_claims": [],
+  "remaining_gates": [
+    "Independent producer and decoder review",
+    "Root concrete source-tree/parent and ready-only fill review",
+    "Root-owned one-shot acquisition and complete saved hosted log",
+    "Actual declared output verification with preserved omission/refusal states"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "branch": "diagnostic/phase6-ferry-clamp-originals-20261205",
+  "observed_at_utc": "2026-12-05 08:18:51 UTC",
+  "absence_response": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "expected_absent": true,
+  "atomic_creation_sha": "138c9520872a36a6a99cb189a690e37de5d80d68",
+  "intent": "00c3d38405f465f9d61448bfa4f96f5528c93d0d"
+}

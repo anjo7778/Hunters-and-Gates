@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "combined157af_once_only_original_log_custody",
+  "owner": "/root/merge_native_systems",
+  "saved_at": "2026-12-05 09:12:14 UTC",
+  "registry": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+  "terminal_binding": "03d18d276956170a922dd81fd8ec5b91abe073b9",
+  "intent": "d22003f856aac441b7fa9ff22dd9da7b1b88370e",
+  "consumed_marker": "78ab09e48896668b38b9dd614dd0dd62ac2918a3",
+  "run_id": 47501304700,
+  "job_id": 145615714844,
+  "run_attempt": 1,
+  "source_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "checkout_role": "head",
+  "expected_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "original_endpoint_tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "original_endpoint_request_count": 1,
+  "response_field": "structuredContent.content",
+  "reported_tool_error": false,
+  "exception": null,
+  "classification": {
+    "kind": "candidate_original_timestamped_job_log",
+    "original_log_available": true,
+    "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+  },
+  "complete_decoded_utf8_response": {
+    "size_bytes": 81473,
+    "sha256": "f2aa36a90899f1aa3a520ae6f70b7e9815ded10759155444f965cd6cdc322358",
+    "git_blob": "1bd538adadba0bb54f44ac686a276e22595c7142"
+  },
+  "complete_unavailable_response_record": null,
+  "leading_utf8_bom_preserved": true,
+  "whole_git_readback_exact": true,
+  "semantic_analysis_performed": false,
+  "no_retry_or_alternate_original": true,
+  "original_artifact_requests": 0
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "ed600-recovered-timing-and-vehicle-peer-evidence-map",
+  "source": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-journey-ed600-recovered-interpretation/client-peer/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0e8485dc3376b9988fc058ad40525f4808a7933",
+      "size_bytes": 14081,
+      "sha256": "d950f04beab81fd9ea20f1bfb2f46366107941ddcdbca367127e6c6c4bfed69c",
+      "git_blob": "d0e8485dc3376b9988fc058ad40525f4808a7933",
+      "role": "analysis"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-ed600-recovered-interpretation/client-peer/source-and-original-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de91d64b4135ea35a7942dc2ba904e01ec128220",
+      "size_bytes": 135994,
+      "sha256": "06c07b08b28bf119665d9791a648aee2ea2eb95152ea2782be2020e699b88495",
+      "git_blob": "de91d64b4135ea35a7942dc2ba904e01ec128220",
+      "role": "binding"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-ed600-recovered-interpretation/client-peer/check-source-and-originals.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d538776c2f3c46b7179fced90187558bc1f9e44",
+      "size_bytes": 17229,
+      "sha256": "77c5341af65874af09fbae19e9e08d66e8e26ed6a294cad47e46f34c9f8efa11",
+      "git_blob": "0d538776c2f3c46b7179fced90187558bc1f9e44",
+      "role": "checker"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-ed600-recovered-interpretation/client-peer/source-and-original-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49959ae7d9c939c1ad739474c354cde87685e184",
+      "size_bytes": 11174,
+      "sha256": "baa3aa07c60f09b5ad29cb8b6742043a781cbe369bd2e2e43943b328b5ce4ee1",
+      "git_blob": "49959ae7d9c939c1ad739474c354cde87685e184",
+      "role": "proof"
+    }
+  ],
+  "scope": "Four complete exact-readback immutable peer files. No source/ref/original action or combined qualification. This map excludes itself."
+}

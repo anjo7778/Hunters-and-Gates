@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "4c960e1c92387357b9cbff57024a5d415d3ae9f4",
+  "candidate_tree": "67f9552f67be33bfe3e96abc1f8fafceb49bd7da",
+  "ordered_parents": [
+    "ed600a3db3aa4094b83d755060bef2c96b2bcdf4"
+  ],
+  "base_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "base_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+  "base_ordered_parents": [
+    "286959d27d47b25adcb912190cd5af2ab163de9c"
+  ],
+  "full_plan": {
+    "size_bytes": 3285681,
+    "sha256": "ab09f7b475b82d826d99e5e6429ccdd8cb6aa3af72839932b28214ada5cc90d1",
+    "git_blob": "c25a53f41358eb67f5c275aac3368a6afb229ec1"
+  },
+  "counts": {
+    "base_leaves": 7517,
+    "candidate_leaves": 7518,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7517,
+    "replacements": 0,
+    "additions": 1,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": ".github/workflows/phase6-journey-vehicle-ticking-originals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "34ee79282c55ed54c87e11ef2937bf7ea977d5a7"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "One reviewed reader workflow addition. Every original ED600 source/prior-workflow leaf preserved; original terminal failure remains separate. No gameplay change, reader execution, original acquisition, native acceptance or ref movement."
+}

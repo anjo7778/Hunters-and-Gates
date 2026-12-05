@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "root_ed600_original_reader_source_review",
+  "ready": false,
+  "producer": {
+    "size_bytes": 29637,
+    "sha256": "1be111982967105670414156a9855e5684963d47d032e96a5305bdeb1467e7fc",
+    "git_blob": "485469de463d32850503f3a17e6bd266317984d3"
+  },
+  "workflow": {
+    "size_bytes": 37978,
+    "sha256": "6757d88b55ada5e5599db9ea9ebadfe6c534282398966dc449ff36b05881fd47",
+    "git_blob": "ac07306dc94be5060717cc6e26f805c809f8e998"
+  },
+  "spec": {
+    "size_bytes": 1601,
+    "sha256": "ff41a6ecfee7db7e05ae716f81f350f906ceac27741fe0d88b18a9227e4d841c",
+    "git_blob": "15649d229b66ad2bf8e66f6e0d412489633b39f7"
+  },
+  "decoder": {
+    "size_bytes": 31387,
+    "sha256": "4f8d39b9e5d7ad5da930674f5f2359d437c2a3516ca565f63277974f60b68b83",
+    "git_blob": "ea0a08d92d107a94302e3d1e6055b6cd97defea4"
+  },
+  "root_static_proof": "ead4fad563fd2ca2009bc31404d8ef395e70e64b",
+  "source_count": 21,
+  "source_bytes": 515280,
+  "complete_forward_reverse_spans": 13,
+  "unified_hunks": 13,
+  "whole_executable_decoder_tail": {
+    "size_bytes": 24192,
+    "sha256": "7d1662a02c29394f1dab3b6633e742136705ca88ce5fbe033f727827159afe78",
+    "git_blob": "a4ef7d8e0ba29acf7de4cf6fa95a34168b4cfdd0"
+  },
+  "scope": [
+    "Fixed actual ED600 failure source/run/job/artifact/log custody and sole-parent roles match the separately verified complete source tree.",
+    "All21 complete current source bodies rehashed and exact pinned path/size/SHA metadata preserved.",
+    "Every executable decoder function/tail, selectors, frame accounting, strict dependencies, raw/derived identity and bounds remain unchanged; only identity constants and truthful episode prose change.",
+    "Whole original result, exact optional watchdog and entire original journey_movement_chunk_observation retain vehicle_ticking without schema-specific data selection.",
+    "Watchdog outer total-failure time does not refresh a nested last-completed report snapshot. Prior286 taxi failure is a separate episode.",
+    "No reader factory, real or synthetic accepted transport, Python/JVM/native process, original endpoint or ref change. Independent peers, ready-only fill, actual candidate tree and launch gates remain separate."
+  ],
+  "native_acceptance": false
+}

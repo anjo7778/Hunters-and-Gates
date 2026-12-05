@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "kind": "phase6_combined157af_native_owner_original_log_ledger",
+  "created_at": "2026-12-05 08:56:22 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "owner": "/root/merge_native_systems",
+  "registry": {
+    "size_bytes": 25045,
+    "sha256": "0e77936e2959c1678cc58dda228eaa77125e211c795d98571a9b739bde5b6b35",
+    "git_blob": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7"
+  },
+  "source_binding": {
+    "size_bytes": 130453,
+    "sha256": "f301fd793512b6dd31aa99d8b7ba5c79ef1d52f9575190667ec9ddbda1be0927",
+    "git_blob": "77158b1674e1a0a82a0f285717992994f5e3434c"
+  },
+  "original_response_guard": {
+    "size_bytes": 965,
+    "sha256": "d44b576f11eb3fd132dd210bc83887e9c3b21dfd675fc43611c809db338ecce1",
+    "git_blob": "6bd0074dee492c0b95f5f98aab49c0882bf8b438"
+  },
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+  "run_event": "pull_request",
+  "run_attempt": 1,
+  "prior_ledger": "78ab09e48896668b38b9dd614dd0dd62ac2918a3",
+  "state": "windows_restart_original_consumed_before_request",
+  "allocated_jobs": [
+    {
+      "lane": "core",
+      "owner": "native",
+      "run_id": 47501304718,
+      "job_id": 145615714735,
+      "job_name": "build-and-test",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "huntersgates-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_budget": 1,
+      "original_log_consumed": true,
+      "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+      "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+      "original_request_count": 1,
+      "latest_terminal_metadata": "be3aee81a44fb54290819405bc46929cd66b93dc",
+      "durable_request_intent": "072ee6bc2f158f2d2b7206522c195e45bc65cb37",
+      "consumed_marker": {
+        "recorded_before_endpoint": true,
+        "recorded_at": "2026-12-05 09:08:22 UTC",
+        "state": "CONSUMED",
+        "response_state": "tool_error_transport_closed_original_unavailable_permanently_spent"
+      },
+      "saved_original": null,
+      "saved_retrieval_failure": "2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379",
+      "analysis": null
+    },
+    {
+      "lane": "staff",
+      "owner": "native",
+      "run_id": 47501304718,
+      "job_id": 145615714842,
+      "job_name": "native-staff / native-staff-candidate",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "expected_base": null,
+      "artifact_names": [
+        "wukong-native-staff-diagnostics"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_budget": 1,
+      "original_log_consumed": true,
+      "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+      "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+      "original_request_count": 1,
+      "latest_terminal_metadata": "24d43cb13d9d98f5954c99a3eb071654d2a74d2d",
+      "durable_request_intent": "27f8471ef6bd8617bdf72e28c71915542cabe98f",
+      "consumed_marker": {
+        "recorded_before_endpoint": true,
+        "recorded_at": "2026-12-05 09:11:08 UTC",
+        "state": "CONSUMED",
+        "response_state": "full_original_saved_readback_before_analysis"
+      },
+      "saved_original": {
+        "size_bytes": 248968,
+        "sha256": "68d41a002d224e5d977cff78c3551636160fd4f73ed901c7d5d3dbb72eecba4b",
+        "git_blob": "1d50329467d343f1548db20bfec734198245a5b5",
+        "custody": "f9ada3c6518226c5acb7cdccaa7eea98c2d54769",
+        "full_readback": true
+      },
+      "saved_retrieval_failure": null,
+      "analysis": null
+    },
+    {
+      "lane": "native-modern",
+      "owner": "native",
+      "run_id": 47501304718,
+      "job_id": 145615714937,
+      "job_name": "modern-smoke / native-modern",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-native-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_budget": 1,
+      "original_log_consumed": false,
+      "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+      "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+      "original_request_count": 0,
+      "latest_terminal_metadata": null,
+      "durable_request_intent": null,
+      "consumed_marker": null,
+      "saved_original": null,
+      "saved_retrieval_failure": null,
+      "analysis": null
+    },
+    {
+      "lane": "preflight-linux",
+      "owner": "native",
+      "run_id": 47501304568,
+      "job_id": 145615714325,
+      "job_name": "exact-workshop-preflight",
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "checkout_role": "head",
+      "expected_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "expected_base": null,
+      "artifact_names": [
+        "phase6-workshop-diagnostic-157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      ],
+      "status_at_registration": "in_progress",
+      "conclusion_at_registration": null,
+      "original_log_budget": 1,
+      "original_log_consumed": true,
+      "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+      "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+      "original_request_count": 1,
+      "latest_terminal_metadata": "2e6a1ec8cf14ef80bde8a49f9b0b67b660c2fce7",
+      "durable_request_intent": "109aa3df3acfeb7dfb8cb9435a651a4ec8a53ac6",
+      "consumed_marker": {
+        "recorded_before_endpoint": true,
+        "recorded_at": "2026-12-05 09:03:51 UTC",
+        "state": "CONSUMED",
+        "response_state": "full_original_saved_readback_before_analysis"
+      },
+      "saved_original": {
+        "size_bytes": 689356,
+        "sha256": "3ae6f26e25db88819ab490d42707b0f426af893d4ba0855471102921e0f6f6bb",
+        "git_blob": "ee7ebfd68ff08c3694eaeb733056c1c5cd69547c",
+        "custody": "6cededae2acdedb7293af74e6ee796ad5fb51a4b",
+        "full_readback": true
+      },
+      "saved_retrieval_failure": null,
+      "analysis": null
+    },
+    {
+      "lane": "preflight-windows",
+      "owner": "native",
+      "run_id": 47501304568,
+      "job_id": 145615714407,
+      "job_name": "windows-workshop-qualification",
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "checkout_role": "head",
+      "expected_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "expected_base": null,
+      "artifact_names": [
+        "phase6-workshop-windows-157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      ],
+      "status_at_registration": "in_progress",
+      "conclusion_at_registration": null,
+      "original_log_budget": 1,
+      "original_log_consumed": true,
+      "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+      "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+      "original_request_count": 1,
+      "latest_terminal_metadata": "9de39ce1ddfc11c75659a99b2870f8b32bf6cae0",
+      "durable_request_intent": "3ecaf9db51614967caf3dfffe8435151063a2cc2",
+      "consumed_marker": {
+        "recorded_before_endpoint": true,
+        "recorded_at": "2026-12-05 09:05:20 UTC",
+        "state": "CONSUMED",
+        "response_state": "full_original_saved_readback_before_analysis"
+      },
+      "saved_original": {
+        "size_bytes": 557393,
+        "sha256": "123edd70d13c2663a5187ea2c2105061ff310534b8278d35e25f2dd997129d10",
+        "git_blob": "918a05d7d1a64d9a71112304ccef0a9f71a00ef3",
+        "custody": "f0085e65e6fee1bb71edf73f5f4c15cc2fc080fc",
+        "full_readback": true
+      },
+      "saved_retrieval_failure": null,
+      "analysis": null
+    },
+    {
+      "lane": "restart-linux",
+      "owner": "native",
+      "run_id": 47501304700,
+      "job_id": 145615714844,
+      "job_name": "native-process-restart (ubuntu-latest, Linux)",
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "checkout_role": "head",
+      "expected_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "expected_base": null,
+      "artifact_names": [
+        "phase6-workshop-restart-Linux-157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_budget": 1,
+      "original_log_consumed": true,
+      "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+      "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+      "original_request_count": 1,
+      "latest_terminal_metadata": "03d18d276956170a922dd81fd8ec5b91abe073b9",
+      "durable_request_intent": "d22003f856aac441b7fa9ff22dd9da7b1b88370e",
+      "consumed_marker": {
+        "recorded_before_endpoint": true,
+        "recorded_at": "2026-12-05 09:11:50 UTC",
+        "state": "CONSUMED",
+        "response_state": "full_original_saved_readback_before_analysis"
+      },
+      "saved_original": {
+        "size_bytes": 81473,
+        "sha256": "f2aa36a90899f1aa3a520ae6f70b7e9815ded10759155444f965cd6cdc322358",
+        "git_blob": "1bd538adadba0bb54f44ac686a276e22595c7142",
+        "custody": "c30dede4579cd4a1991eb5199f965f875cd22be9",
+        "full_readback": true
+      },
+      "saved_retrieval_failure": null,
+      "analysis": null
+    },
+    {
+      "lane": "restart-windows",
+      "owner": "native",
+      "run_id": 47501304700,
+      "job_id": 145615715006,
+      "job_name": "native-process-restart (windows-latest, Windows)",
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "checkout_role": "head",
+      "expected_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "expected_base": null,
+      "artifact_names": [
+        "phase6-workshop-restart-Windows-157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_budget": 1,
+      "original_log_consumed": true,
+      "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+      "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent.",
+      "original_request_count": 1,
+      "latest_terminal_metadata": "2d99942a967383a5f7789664eb1fe219549382bc",
+      "durable_request_intent": "31d3a089a262961b059b181c8b6046d612b72704",
+      "consumed_marker": {
+        "recorded_before_endpoint": true,
+        "recorded_at": "2026-12-05 09:12:27 UTC",
+        "state": "CONSUMED",
+        "response_state": "not_yet_requested_at_marker_creation"
+      },
+      "saved_original": null,
+      "saved_retrieval_failure": null,
+      "analysis": null
+    }
+  ],
+  "constraints": {
+    "no_original_artifact_budget": true,
+    "root_owns_refs_and_launches": true,
+    "terminal_source_metadata_required_before_consumption": true,
+    "consume_durably_before_endpoint": true,
+    "save_whole_response_and_readback_before_analysis": true,
+    "retain_utf8_bom_and_all_original_bytes": true,
+    "error_body_is_not_job_log": true,
+    "failed_original_request_final": true,
+    "no_retry_or_alternate_original": true,
+    "no_rerun_cancel_or_native_execution": true,
+    "old_original_budgets_remain_spent": true,
+    "native_acceptance_granted": false
+  },
+  "updated_at": "2026-12-05 09:12:27 UTC",
+  "counts": {
+    "allocated": 7,
+    "consumed": 6,
+    "full_originals_saved": 4,
+    "retrieval_failures": 1,
+    "pending_original_response": 1,
+    "unconsumed": 1
+  }
+}

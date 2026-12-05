@@ -1,0 +1,366 @@
+{
+  "schema": 1,
+  "kind": "independent_ed600_original_reader_complete_tree_proof",
+  "passed": true,
+  "checks_passed": 120,
+  "checks": [
+    "one full authenticated plan body",
+    "exact actual candidate commit",
+    "exact actual candidate root",
+    "exact actual ED600 parent",
+    "exact actual ED600 root",
+    "ordered sole helper parent",
+    "ordered sole ED600 parent",
+    "actual base recursive response complete",
+    "actual candidate recursive response complete",
+    "all supported unique leaf tuples base",
+    "all supported unique leaf tuples candidate",
+    "actual base leaf tuples match complete plan",
+    "one exact planned workflow addition",
+    "added workflow absent from base",
+    "ready workflow body identity exact",
+    "all actual candidate leaves equal independent composition",
+    "all complete plan candidate leaves equal independent composition",
+    "7517 original leaves all preserved",
+    "plan counts exact",
+    "all directory paths exact base",
+    "all941 directories independently reencoded base",
+    "full root hash exact base",
+    "all directory paths exact candidate",
+    "all941 directories independently reencoded candidate",
+    "full root hash exact candidate",
+    "all original tuples preserved addon/src/main/",
+    "all original tuples preserved addon/src/clientTest/",
+    "all original tuples preserved addon/src/gameTest/",
+    "all original tuples preserved addon/src/nativeTestSupport/",
+    "all original tuples preserved .github/workflows/",
+    "all original tuples preserved tools/",
+    "all original tuples preserved docs/",
+    "pending workflow exact",
+    "pending and ready spec exact",
+    "only spec ready Boolean differs",
+    "complete spec raw false-to-true single span",
+    "complete workflow raw false-to-true single span",
+    "both external specs equal whole workflow embedding",
+    "frozen full producer identity",
+    "unchanged full producer in pending and ready workflow",
+    "frozen decoder identity",
+    "decoder fixed pending spec exact and ready match",
+    "ready source and role bind actual parent",
+    "ready original exact terminal/artifact binding",
+    "exact proposed branch and workflow",
+    "all21 fixed canonical source pins",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+    "actual parent/candidate source leaf addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+    "complete source bytes addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+    "actual source API size addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+    "actual parent/candidate source leaf addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+    "complete source bytes addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+    "actual source API size addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+    "actual parent/candidate source leaf .github/workflows/modern-world.yml",
+    "complete source bytes .github/workflows/modern-world.yml",
+    "actual source API size .github/workflows/modern-world.yml",
+    "actual parent/candidate source leaf tools/verify_modern_journeys.py",
+    "complete source bytes tools/verify_modern_journeys.py",
+    "actual source API size tools/verify_modern_journeys.py",
+    "actual parent/candidate source leaf tools/verify_modern_smoke.py",
+    "complete source bytes tools/verify_modern_smoke.py",
+    "actual source API size tools/verify_modern_smoke.py",
+    "actual parent/candidate source leaf tools/verify_client_smoke.py",
+    "complete source bytes tools/verify_client_smoke.py",
+    "actual source API size tools/verify_client_smoke.py",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+    "actual parent/candidate source leaf addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+    "complete source bytes addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+    "actual source API size addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+    "actual parent/candidate source leaf addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+    "complete source bytes addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+    "actual source API size addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+    "actual parent/candidate source leaf .github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+    "complete source bytes .github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+    "actual source API size .github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+    "all current source bytes total",
+    "ready spec and fill proof plan identities",
+    "complete ready fill binding pending_spec",
+    "complete ready fill binding ready_spec",
+    "complete ready fill binding pending_workflow",
+    "complete ready fill binding ready_workflow",
+    "complete ready fill binding producer",
+    "complete ready fill binding decoder",
+    "independent source peers retained",
+    "final pending source contract exact",
+    "no original/ref/runtime claim"
+  ],
+  "candidate": "4c960e1c92387357b9cbff57024a5d415d3ae9f4",
+  "candidate_tree": "67f9552f67be33bfe3e96abc1f8fafceb49bd7da",
+  "ordered_parents": [
+    "ed600a3db3aa4094b83d755060bef2c96b2bcdf4"
+  ],
+  "base": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "base_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+  "base_ordered_parents": [
+    "286959d27d47b25adcb912190cd5af2ab163de9c"
+  ],
+  "full_plan": {
+    "size_bytes": 3285681,
+    "sha256": "ab09f7b475b82d826d99e5e6429ccdd8cb6aa3af72839932b28214ada5cc90d1",
+    "git_blob": "c25a53f41358eb67f5c275aac3368a6afb229ec1"
+  },
+  "full_plan_fetch_count": 1,
+  "full_plan_body_independently_rehashed": true,
+  "counts": {
+    "base_leaves": 7517,
+    "candidate_leaves": 7518,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7517,
+    "replacements": 0,
+    "additions": 1,
+    "deletions": 0
+  },
+  "exact_additions": [
+    {
+      "path": ".github/workflows/phase6-journey-vehicle-ticking-originals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34ee79282c55ed54c87e11ef2937bf7ea977d5a7"
+    }
+  ],
+  "protected_areas": {
+    "addon/src/main/": 2654,
+    "addon/src/clientTest/": 135,
+    "addon/src/gameTest/": 308,
+    "addon/src/nativeTestSupport/": 3,
+    ".github/workflows/": 21,
+    "tools/": 139,
+    "docs/": 3183
+  },
+  "ready_workflow": {
+    "size_bytes": 37977,
+    "sha256": "c658307a354f684ad1665299f0215a0d741a652d5c6439a4604edb5a6d684a6a",
+    "git_blob": "34ee79282c55ed54c87e11ef2937bf7ea977d5a7"
+  },
+  "ready_spec": {
+    "size_bytes": 1600,
+    "sha256": "5db183fb7fd6a7718dbf827f95bae2cea8d3f7bb8d40eef4ec47576d313159b1",
+    "git_blob": "0ec7fb9c24d29359e094501ff1e95213e59da89c"
+  },
+  "pending_workflow": {
+    "size_bytes": 37978,
+    "sha256": "6757d88b55ada5e5599db9ea9ebadfe6c534282398966dc449ff36b05881fd47",
+    "git_blob": "ac07306dc94be5060717cc6e26f805c809f8e998"
+  },
+  "pending_spec": {
+    "size_bytes": 1601,
+    "sha256": "ff41a6ecfee7db7e05ae716f81f350f906ceac27741fe0d88b18a9227e4d841c",
+    "git_blob": "15649d229b66ad2bf8e66f6e0d412489633b39f7"
+  },
+  "producer": {
+    "size_bytes": 29637,
+    "sha256": "1be111982967105670414156a9855e5684963d47d032e96a5305bdeb1467e7fc",
+    "git_blob": "485469de463d32850503f3a17e6bd266317984d3"
+  },
+  "decoder": {
+    "size_bytes": 31387,
+    "sha256": "4f8d39b9e5d7ad5da930674f5f2359d437c2a3516ca565f63277974f60b68b83",
+    "git_blob": "ea0a08d92d107a94302e3d1e6055b6cd97defea4"
+  },
+  "fill_proof": {
+    "size_bytes": 1821,
+    "sha256": "5b672866d5967b7d85699009e1b65f81a4f2e1cc7117ce2844cd044da33c2888",
+    "git_blob": "76e4954c2d8d2438313b1601fbd74a6fb952ac3d"
+  },
+  "pending_contract": {
+    "size_bytes": 8905,
+    "sha256": "7536d33dfc360b7b432698c3b11f5f495a2cb3eb01ddac3e1f91ee4573bbe201",
+    "git_blob": "32ef9777ef27de4582cbec297e41a803bf3f9082"
+  },
+  "canonical_source_count": 21,
+  "canonical_source_bytes": 515280,
+  "canonical_sources": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "bytes": 33933,
+      "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+      "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "bytes": 1397,
+      "sha256": "20bd24953e0ac3745025b9b22c79ba4e43434debb2f9ad93c710c95fb5cd565c",
+      "git_blob": "8921f0c7e015d27d747836f179f98815dfe116da"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "bytes": 1336,
+      "sha256": "0bdd8d52621845fe80384fdc5ef711038c2f7c42d16540d7f598d0fd0d5f53ca",
+      "git_blob": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "bytes": 1504,
+      "sha256": "fe40921ceb01395500749ba884a6ccde44f7d1473b62e29168be1d7e9feef399",
+      "git_blob": "65f30a16bcf6f5fcc80e9c9680e3777954dee294"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "bytes": 6532,
+      "sha256": "294c84dba2ecc8320fcc1bb803f70dc6274b8e349eb0415abab8fadc4ef0bea6",
+      "git_blob": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "bytes": 1379,
+      "sha256": "889740246c4a439229769434dfbb5b235c492f27f959ad4396c5cafd05bbadae",
+      "git_blob": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "bytes": 522,
+      "sha256": "5d82e13af9c62434734c78783720e21e05af722e46c0a8e5a2839cf2efd335b8",
+      "git_blob": "8c8f220af1f898e49f019323e84520fa8dc1c65e"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "bytes": 57019,
+      "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+      "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "bytes": 976,
+      "sha256": "8d9a6a2f5253dfdde32862953b494b1c95ff8732e2a70cd4b3039b40c7d218b4",
+      "git_blob": "f314147760e6c2dace66646de329a5962b8b41d1"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "bytes": 57359,
+      "sha256": "58d00508c534c35c696bac965376e526b5770cbfc8f165f36ae80f58708cc566",
+      "git_blob": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+      "bytes": 70719,
+      "sha256": "fafd4d13fe8647de2ff883b789376f67e52cb91fe0c0f0e4c0065d1d3c89ec41",
+      "git_blob": "33be2c873a69e71acb3f0742ea6096b9e16545f8"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "bytes": 24402,
+      "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+      "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "bytes": 6094,
+      "sha256": "1628e1ee19a3066658d6db95cb121512b9a7c2c117b4723af3294992cbdf1d44",
+      "git_blob": "0467fbbc1320e8741163a9eba3f68f0bad69aa84"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "bytes": 1725,
+      "sha256": "c7cca8ab441ccfa775deb08d95e087a7e345ed7cbe3ee19ae8c4c997dd91237a",
+      "git_blob": "db62b4a2760f7733440885617efed90b10d65ea3"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "bytes": 1577,
+      "sha256": "6626fff402292d144254d1d65ccf53b41180bf784a021d3e06096c2fd99e72f2",
+      "git_blob": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad"
+    },
+    {
+      "path": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+      "bytes": 2330,
+      "sha256": "df4380d63524990311637c04cf8440fddd900bb199d17137add3f3dd1a70c193",
+      "git_blob": "58f4434726ae98f714bb6f289074399b48f154d2"
+    }
+  ],
+  "fresh_api_json_identities": {
+    "base_commit": {
+      "size_bytes": 1231,
+      "sha256": "81b360ec845d0dacd90e54f0bf4f254708dcd78e4167ff06291a6c96d2d67fe9",
+      "git_blob": "b016cf66ac967c6bc6f5bc273062da2cfb60f166"
+    },
+    "candidate_commit": {
+      "size_bytes": 1235,
+      "sha256": "69cf421651631f3ba7ca9538632f500b439b63b8cbe0b7162247a2298c19464f",
+      "git_blob": "f5295e2b1161123e6b5e6b2fe3a39dc97b2d9d58"
+    },
+    "base_tree": {
+      "size_bytes": 2424881,
+      "sha256": "b715b8a9ab7757d65e8065b90307445cba8589e50145403e3355ce263c309710",
+      "git_blob": "aa192c458c5c2ef970a7e4fe478dbab43e2dbb6a"
+    },
+    "candidate_tree": {
+      "size_bytes": 2425162,
+      "sha256": "7fd6c2ee76ecfde8e50f3fc5e8f7314679c510e412625e6f486962a91d95849a",
+      "git_blob": "9f8b46cbd23162a7479cffc61c7e6886e0808129"
+    }
+  },
+  "scope": "Fresh complete actual recursive APIs, complete authenticated plan, exact independent one-addition composition, UTF-8 Git-order/tree reencoding of every directory, ordered-parent identities, exact ready-only raw reversals and all21 source pins. API JSON hashes identify observed response text, not separately uploaded API blobs.",
+  "limitations": "No source behavior, Python/JVM/Mixin/native execution, reader-factory/transport parsing, original endpoint, ref or launch action. Root owns later budget and hosted metadata/log binding."
+}

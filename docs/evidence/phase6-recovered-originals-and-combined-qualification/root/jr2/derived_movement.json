@@ -1,0 +1,884 @@
+{
+  "schema": 1,
+  "kind": "derived_whole_journey_movement_report_section",
+  "source_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "original_report": {
+    "bytes": 1536975,
+    "sha256": "81b56c6775a489783dceb0f41ed4ad7c21693851396f4e6447c44951b0e704f9",
+    "git_blob": "6b4fd4e9cbeeb78589b7c910c4a3b43d35e1c02f"
+  },
+  "report_parse_available": true,
+  "section_key": "journey_movement_chunk_observation",
+  "section_present": true,
+  "scope": "Whole value from the original report, with no event/field selection or truncation. This is derived JSON, not an original archive member. Missing or unavailable observer data does not prove absent native calls; original snapshot age, caps and fallback fields remain authoritative.",
+  "section": {
+    "schema": 1,
+    "enabled": true,
+    "snapshot_state": "current_retained_nonterminal_state",
+    "snapshot_nanos": 4693204893418,
+    "observation_cutoff_nanos": 4693204893418,
+    "armed_nanos": 523357967729,
+    "closed_nanos": 0,
+    "close_reason": "",
+    "player_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "player_identity_hash_diagnostic": 724335043,
+    "dimension": "minecraft:overworld",
+    "armed_thread": {
+      "id": 2701,
+      "name": "Server thread"
+    },
+    "limits": {
+      "payload_bytes": 65536,
+      "active_movements": 2,
+      "first_completed": 1,
+      "active_requests": 2,
+      "holder_returns_per_request": 3,
+      "payload_lines": 2048,
+      "latest_completed": 2,
+      "longest_completed": 2
+    },
+    "scope": "Exact held actor/world/thread, original handleMovePlayer move invocation, setPosRaw target request, Level and ServerChunkCache calls. Pumped managedBlock work is masked; no unrelated worker linkage.",
+    "identity_semantics": "Reference tokens/equality are measured within one original request; identity hashes are diagnostic and not unique IDs.",
+    "future_semantics": "Only original returned references/local values and original wait/join outcomes. No future state, holder readiness, result content, or world requery.",
+    "coverage": "Cache and native early returns without a factory call are not classified further. Original method/call exceptions remain abrupt unwind; no exception cause is inferred.",
+    "counters": {
+      "movements": 8440,
+      "movement_returns": 8440,
+      "movement_abrupt": 0,
+      "position_calls": 5407,
+      "requests": 5407,
+      "request_returns": 5407,
+      "request_abrupt": 0,
+      "factories": 1148,
+      "schedules": 1148,
+      "holder_calls": 2381,
+      "waits": 1148,
+      "joins": 1245,
+      "masked_nested_scopes": 54677200,
+      "active_scope_refusals": 0,
+      "observer_errors": 0,
+      "completed_requests": 5407,
+      "total_completed_request_nanos": 624324410687,
+      "max_completed_request_nanos": 50573591345
+    },
+    "active_movements": [],
+    "active_requests": [],
+    "retained_completed_requests": [
+      {
+        "request_id": 1,
+        "movement": {
+          "movement_id": 138,
+          "began_nanos": 953260124686,
+          "ended_nanos": 953260938128,
+          "normal_return": true,
+          "mover_type_is_player": true,
+          "position_before": [
+            -712.5,
+            76.0,
+            -204.5
+          ],
+          "original_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "last_published_fixture_step": "city_car original native client model synchronized",
+          "step_observed_nanos": 953243179841
+        },
+        "position_call": {
+          "original_target": [
+            -712.5,
+            76.0,
+            -204.5
+          ],
+          "original_chunk": [
+            -45,
+            -13
+          ],
+          "ordinal": 1,
+          "began_nanos": 953260685211,
+          "ended_nanos": 953260924849,
+          "normal_return": true
+        },
+        "chunk": [
+          -45,
+          -13
+        ],
+        "position_coordinates_match": true,
+        "full_status_reference": true,
+        "status_identity_hash_diagnostic": 1865119917,
+        "create_argument": true,
+        "cache_identity_hash_diagnostic": 1500031615,
+        "began_nanos": 953260810027,
+        "ended_nanos": 953260895825,
+        "elapsed_nanos_at_snapshot": 85798,
+        "state": "normal_return",
+        "normal_return": true,
+        "result_null": false,
+        "cache": {
+          "ended_nanos": 953260882646,
+          "entered": true,
+          "normal_return": true,
+          "began_nanos": 953260862766,
+          "result_null": false
+        },
+        "future": {
+          "factory_entered": false,
+          "factory_began_nanos": 0,
+          "factory_ended_nanos": 0,
+          "factory_normal_return": false,
+          "factory_result_null": false,
+          "factory_identity_hash_diagnostic": 0,
+          "schedule_calls": 0,
+          "additional_schedule_calls_not_retained": 0,
+          "first_schedule_return_observed": false,
+          "first_schedule_result_null": false,
+          "scheduled_holder_reference_token": 0,
+          "scheduled_identity_hash_diagnostic": 0,
+          "schedule_status_same_reference": null,
+          "schedule_map_same_reference": null,
+          "factory_is_scheduled_future": null
+        },
+        "original_holder_returns": [],
+        "holder_return_omissions": 0,
+        "holder_reference_token_omissions": 0,
+        "original_managed_block": {
+          "entered": false,
+          "began_nanos": 0,
+          "ended_nanos": 0,
+          "normal_return": false,
+          "actual_local_identity_hash_diagnostic": 0,
+          "actual_local_is_factory_future": null
+        },
+        "original_join": {
+          "entered": false,
+          "began_nanos": 0,
+          "ended_nanos": 0,
+          "normal_return": false,
+          "result_null": false,
+          "receiver_identity_hash_diagnostic": 0,
+          "receiver_is_factory_future": null
+        },
+        "source_result_is_cache_result": true
+      },
+      {
+        "request_id": 5406,
+        "movement": {
+          "movement_id": 8031,
+          "began_nanos": 4289231784900,
+          "ended_nanos": 4289231793743,
+          "normal_return": true,
+          "mover_type_is_player": true,
+          "position_before": [
+            519.1253183019205,
+            75.0,
+            238.98750001192093
+          ],
+          "original_delta": [
+            -0.00020799999947485048,
+            0.0,
+            0.0
+          ],
+          "last_published_fixture_step": "native doors and destination alighting for passenger_flight leg 1",
+          "step_observed_nanos": 4287206179557
+        },
+        "position_call": {
+          "original_target": [
+            519.125110301921,
+            75.0,
+            238.98750001192093
+          ],
+          "original_chunk": [
+            32,
+            14
+          ],
+          "ordinal": 5406,
+          "began_nanos": 4289231788034,
+          "ended_nanos": 4289231793422,
+          "normal_return": true
+        },
+        "chunk": [
+          32,
+          14
+        ],
+        "position_coordinates_match": true,
+        "full_status_reference": true,
+        "status_identity_hash_diagnostic": 1865119917,
+        "create_argument": true,
+        "cache_identity_hash_diagnostic": 1500031615,
+        "began_nanos": 4289231789296,
+        "ended_nanos": 4289231791329,
+        "elapsed_nanos_at_snapshot": 2033,
+        "state": "normal_return",
+        "normal_return": true,
+        "result_null": false,
+        "cache": {
+          "ended_nanos": 4289231790618,
+          "entered": true,
+          "normal_return": true,
+          "began_nanos": 4289231790208,
+          "result_null": false
+        },
+        "future": {
+          "factory_entered": false,
+          "factory_began_nanos": 0,
+          "factory_ended_nanos": 0,
+          "factory_normal_return": false,
+          "factory_result_null": false,
+          "factory_identity_hash_diagnostic": 0,
+          "schedule_calls": 0,
+          "additional_schedule_calls_not_retained": 0,
+          "first_schedule_return_observed": false,
+          "first_schedule_result_null": false,
+          "scheduled_holder_reference_token": 0,
+          "scheduled_identity_hash_diagnostic": 0,
+          "schedule_status_same_reference": null,
+          "schedule_map_same_reference": null,
+          "factory_is_scheduled_future": null
+        },
+        "original_holder_returns": [],
+        "holder_return_omissions": 0,
+        "holder_reference_token_omissions": 0,
+        "original_managed_block": {
+          "entered": false,
+          "began_nanos": 0,
+          "ended_nanos": 0,
+          "normal_return": false,
+          "actual_local_identity_hash_diagnostic": 0,
+          "actual_local_is_factory_future": null
+        },
+        "original_join": {
+          "entered": false,
+          "began_nanos": 0,
+          "ended_nanos": 0,
+          "normal_return": false,
+          "result_null": false,
+          "receiver_identity_hash_diagnostic": 0,
+          "receiver_is_factory_future": null
+        },
+        "source_result_is_cache_result": true
+      },
+      {
+        "request_id": 5407,
+        "movement": {
+          "movement_id": 8032,
+          "began_nanos": 4289281498705,
+          "ended_nanos": 4289281507088,
+          "normal_return": true,
+          "mover_type_is_player": true,
+          "position_before": [
+            519.125110301921,
+            75.0,
+            238.98750001192093
+          ],
+          "original_delta": [
+            -0.00021600000036414713,
+            0.0,
+            0.0
+          ],
+          "last_published_fixture_step": "native doors and destination alighting for passenger_flight leg 1",
+          "step_observed_nanos": 4287206179557
+        },
+        "position_call": {
+          "original_target": [
+            519.1248943019207,
+            75.0,
+            238.98750001192093
+          ],
+          "original_chunk": [
+            32,
+            14
+          ],
+          "ordinal": 5407,
+          "began_nanos": 4289281501059,
+          "ended_nanos": 4289281506737,
+          "normal_return": true
+        },
+        "chunk": [
+          32,
+          14
+        ],
+        "position_coordinates_match": true,
+        "full_status_reference": true,
+        "status_identity_hash_diagnostic": 1865119917,
+        "create_argument": true,
+        "cache_identity_hash_diagnostic": 1500031615,
+        "began_nanos": 4289281502491,
+        "ended_nanos": 4289281504584,
+        "elapsed_nanos_at_snapshot": 2093,
+        "state": "normal_return",
+        "normal_return": true,
+        "result_null": false,
+        "cache": {
+          "ended_nanos": 4289281503823,
+          "entered": true,
+          "normal_return": true,
+          "began_nanos": 4289281503603,
+          "result_null": false
+        },
+        "future": {
+          "factory_entered": false,
+          "factory_began_nanos": 0,
+          "factory_ended_nanos": 0,
+          "factory_normal_return": false,
+          "factory_result_null": false,
+          "factory_identity_hash_diagnostic": 0,
+          "schedule_calls": 0,
+          "additional_schedule_calls_not_retained": 0,
+          "first_schedule_return_observed": false,
+          "first_schedule_result_null": false,
+          "scheduled_holder_reference_token": 0,
+          "scheduled_identity_hash_diagnostic": 0,
+          "schedule_status_same_reference": null,
+          "schedule_map_same_reference": null,
+          "factory_is_scheduled_future": null
+        },
+        "original_holder_returns": [],
+        "holder_return_omissions": 0,
+        "holder_reference_token_omissions": 0,
+        "original_managed_block": {
+          "entered": false,
+          "began_nanos": 0,
+          "ended_nanos": 0,
+          "normal_return": false,
+          "actual_local_identity_hash_diagnostic": 0,
+          "actual_local_is_factory_future": null
+        },
+        "original_join": {
+          "entered": false,
+          "began_nanos": 0,
+          "ended_nanos": 0,
+          "normal_return": false,
+          "result_null": false,
+          "receiver_identity_hash_diagnostic": 0,
+          "receiver_is_factory_future": null
+        },
+        "source_result_is_cache_result": true
+      },
+      {
+        "request_id": 3963,
+        "movement": {
+          "movement_id": 6588,
+          "began_nanos": 3624985073594,
+          "ended_nanos": 3675558740962,
+          "normal_return": true,
+          "mover_type_is_player": true,
+          "position_before": [
+            -1358.9355870343993,
+            141.33898746267838,
+            -81.01249998807907
+          ],
+          "original_delta": [
+            -707.2198409680232,
+            238.44475394262153,
+            0.0
+          ],
+          "last_published_fixture_step": "passenger_flight leg 1 native movement checkpoint 512m",
+          "step_observed_nanos": 3611103928210
+        },
+        "position_call": {
+          "original_target": [
+            -2066.1554280024225,
+            379.7837414052999,
+            -81.01249998807907
+          ],
+          "original_chunk": [
+            -130,
+            -6
+          ],
+          "ordinal": 3963,
+          "began_nanos": 3624985135286,
+          "ended_nanos": 3675558739550,
+          "normal_return": true
+        },
+        "chunk": [
+          -130,
+          -6
+        ],
+        "position_coordinates_match": true,
+        "full_status_reference": true,
+        "status_identity_hash_diagnostic": 1865119917,
+        "create_argument": true,
+        "cache_identity_hash_diagnostic": 1500031615,
+        "began_nanos": 3624985136668,
+        "ended_nanos": 3675558728013,
+        "elapsed_nanos_at_snapshot": 50573591345,
+        "state": "normal_return",
+        "normal_return": true,
+        "result_null": false,
+        "cache": {
+          "ended_nanos": 3675558727222,
+          "entered": true,
+          "normal_return": true,
+          "began_nanos": 3624985139393,
+          "result_null": false
+        },
+        "future": {
+          "factory_entered": true,
+          "factory_began_nanos": 3624985143028,
+          "factory_ended_nanos": 3624985892706,
+          "factory_normal_return": true,
+          "factory_result_null": false,
+          "factory_identity_hash_diagnostic": 994626641,
+          "schedule_calls": 1,
+          "additional_schedule_calls_not_retained": 0,
+          "first_schedule_return_observed": true,
+          "first_schedule_result_null": false,
+          "scheduled_holder_reference_token": 1,
+          "scheduled_identity_hash_diagnostic": 994626641,
+          "schedule_status_same_reference": true,
+          "schedule_map_same_reference": true,
+          "factory_is_scheduled_future": true
+        },
+        "original_holder_returns": [
+          {
+            "reference_token": 0,
+            "present": false,
+            "chunk_key": "-21474836610",
+            "site": "cache_existing_lookup",
+            "identity_hash_diagnostic": 0,
+            "observed_nanos": 3624985142437
+          },
+          {
+            "reference_token": 0,
+            "present": false,
+            "chunk_key": "-21474836610",
+            "site": "factory_existing_lookup",
+            "identity_hash_diagnostic": 0,
+            "observed_nanos": 3624985143479
+          },
+          {
+            "reference_token": 1,
+            "present": true,
+            "chunk_key": "-21474836610",
+            "site": "factory_existing_lookup",
+            "identity_hash_diagnostic": 2128183886,
+            "observed_nanos": 3624985890613
+          }
+        ],
+        "holder_return_omissions": 0,
+        "holder_reference_token_omissions": 0,
+        "original_managed_block": {
+          "entered": true,
+          "began_nanos": 3624985894359,
+          "ended_nanos": 3624986062469,
+          "normal_return": true,
+          "actual_local_identity_hash_diagnostic": 994626641,
+          "actual_local_is_factory_future": true
+        },
+        "original_join": {
+          "entered": true,
+          "began_nanos": 3675558723246,
+          "ended_nanos": 3675558726581,
+          "normal_return": true,
+          "result_null": false,
+          "receiver_identity_hash_diagnostic": 994626641,
+          "receiver_is_factory_future": true
+        },
+        "source_result_is_cache_result": true
+      },
+      {
+        "request_id": 4795,
+        "movement": {
+          "movement_id": 7420,
+          "began_nanos": 4034706715344,
+          "ended_nanos": 4063208399757,
+          "normal_return": true,
+          "mover_type_is_player": true,
+          "position_before": [
+            1672.5459890127308,
+            387.0,
+            -407.5979234483536
+          ],
+          "original_delta": [
+            37.941502118320386,
+            0.0,
+            -1.8612263440389825
+          ],
+          "last_published_fixture_step": "passenger_flight leg 1 native movement checkpoint 6400m",
+          "step_observed_nanos": 4031854993833
+        },
+        "position_call": {
+          "original_target": [
+            1710.4874911310512,
+            387.0,
+            -409.45914979239257
+          ],
+          "original_chunk": [
+            106,
+            -26
+          ],
+          "ordinal": 4795,
+          "began_nanos": 4034706750036,
+          "ended_nanos": 4063208395541,
+          "normal_return": true
+        },
+        "chunk": [
+          106,
+          -26
+        ],
+        "position_coordinates_match": true,
+        "full_status_reference": true,
+        "status_identity_hash_diagnostic": 1865119917,
+        "create_argument": true,
+        "cache_identity_hash_diagnostic": 1500031615,
+        "began_nanos": 4034706751548,
+        "ended_nanos": 4063208383983,
+        "elapsed_nanos_at_snapshot": 28501632435,
+        "state": "normal_return",
+        "normal_return": true,
+        "result_null": false,
+        "cache": {
+          "ended_nanos": 4063208382211,
+          "entered": true,
+          "normal_return": true,
+          "began_nanos": 4034706752629,
+          "result_null": false
+        },
+        "future": {
+          "factory_entered": true,
+          "factory_began_nanos": 4034706757006,
+          "factory_ended_nanos": 4034706948682,
+          "factory_normal_return": true,
+          "factory_result_null": false,
+          "factory_identity_hash_diagnostic": 493682877,
+          "schedule_calls": 1,
+          "additional_schedule_calls_not_retained": 0,
+          "first_schedule_return_observed": true,
+          "first_schedule_result_null": false,
+          "scheduled_holder_reference_token": 1,
+          "scheduled_identity_hash_diagnostic": 493682877,
+          "schedule_status_same_reference": true,
+          "schedule_map_same_reference": true,
+          "factory_is_scheduled_future": true
+        },
+        "original_holder_returns": [
+          {
+            "reference_token": 1,
+            "present": true,
+            "chunk_key": "-111669149590",
+            "site": "cache_existing_lookup",
+            "identity_hash_diagnostic": 879327726,
+            "observed_nanos": 4034706756575
+          },
+          {
+            "reference_token": 1,
+            "present": true,
+            "chunk_key": "-111669149590",
+            "site": "factory_existing_lookup",
+            "identity_hash_diagnostic": 879327726,
+            "observed_nanos": 4034706757727
+          },
+          {
+            "reference_token": 1,
+            "present": true,
+            "chunk_key": "-111669149590",
+            "site": "factory_existing_lookup",
+            "identity_hash_diagnostic": 879327726,
+            "observed_nanos": 4034706946529
+          }
+        ],
+        "holder_return_omissions": 0,
+        "holder_reference_token_omissions": 0,
+        "original_managed_block": {
+          "entered": true,
+          "began_nanos": 4034706949924,
+          "ended_nanos": 4034762495499,
+          "normal_return": true,
+          "actual_local_identity_hash_diagnostic": 493682877,
+          "actual_local_is_factory_future": true
+        },
+        "original_join": {
+          "entered": true,
+          "began_nanos": 4063208375691,
+          "ended_nanos": 4063208379036,
+          "normal_return": true,
+          "result_null": false,
+          "receiver_identity_hash_diagnostic": 493682877,
+          "receiver_is_factory_future": true
+        },
+        "source_result_is_cache_result": true
+      }
+    ],
+    "completed_requests_not_retained": 5402,
+    "vehicle_ticking": {
+      "schema": 1,
+      "state": "current_retained_nonterminal_state",
+      "snapshot_nanos": 4693204893418,
+      "armed_nanos": 523358021619,
+      "closed_nanos": 0,
+      "close_reason": "",
+      "player_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "player_identity_hash_diagnostic": 724335043,
+      "dimension": "minecraft:overworld",
+      "last_published_fixture_step": "wait for a real empty charter aircraft with open doors",
+      "step_observed_nanos": 4693204893398,
+      "scope": "Original verified passenger references and diagnostics UUID lookup; actual owner-scoped native predicates/callbacks. No requery, inferred membership, or future polling.",
+      "coverage": "Only the current or last road subject is retained. Native sites not invoked, masked, before subject binding, after close, or beyond active scope capacity are not false predicate returns. Initial ticking membership is unavailable.",
+      "reference_semantics": "At most boarded body, latest verified held body, and original owning manager are retained. A different same-UUID lookup result is compared but never adopted. Identity hashes are not unique IDs.",
+      "limits": {
+        "native_references": 3,
+        "first_completed_calls": 1,
+        "payload": "inside_unchanged_parent_65536_bytes_2048_lines",
+        "retained_subjects": 1,
+        "longest_completed_calls": 2,
+        "active_calls": 2,
+        "latest_completed_calls": 2
+      },
+      "subjects_begun": 2,
+      "previous_subjects_not_retained": 1,
+      "observer_errors": 0,
+      "scope_refusals": 0,
+      "owner_scope_refusals": 0,
+      "original_world_tick": {
+        "abrupt_unwinds": 0,
+        "entered": 70955,
+        "normal_returns": 70955
+      },
+      "original_manager_receiver": {
+        "observations": 70955,
+        "identity_hash_diagnostic": 1903889737,
+        "different_receiver_observations": 0,
+        "last_observed_nanos": 4693182606773,
+        "binding_state": "original_receiver_observed"
+      },
+      "subject": {
+        "ordinal": 2,
+        "ticket_uuid": "ec646e5f-1b35-44af-ab77-4c05e5af1391",
+        "vehicle_uuid": "4292a07b-6616-3bb8-a1c2-835f72cfe8f1",
+        "entity_uuid": "a5268e4d-2a10-313b-a56d-d284cfd85898",
+        "bound_nanos": 664782079887,
+        "closed_nanos": 942553065180,
+        "state": "closed",
+        "close_reason": "original_road_completion_checks_passed",
+        "boarded_identity_hash_diagnostic": 862956193,
+        "held_observations": 2542,
+        "held_reference_changes": 0,
+        "last_held_observed_nanos": 936647840442,
+        "last_original_world_tick": 9440,
+        "last_held_identity_hash_diagnostic": 862956193,
+        "last_held_same_boarded_reference": true,
+        "last_held_native_ticks": 4454,
+        "last_held_position": [
+          424.2182405533324,
+          72.0,
+          -106.66580179487224
+        ]
+      },
+      "original_sites": [
+        {
+          "site": "diagnostics_uuid_lookup",
+          "return_type": "entity",
+          "entered": 54,
+          "normal_returns": 54,
+          "abrupt_unwinds": 0,
+          "true_returns": 0,
+          "false_returns": 0,
+          "null_entity_returns": 0,
+          "nonnull_entity_returns": 54,
+          "last_completed_call_id": 30700,
+          "last_completed_nanos": 933347323935,
+          "last_boolean_return": null
+        },
+        {
+          "site": "native_ticking_start",
+          "return_type": "void",
+          "entered": 7,
+          "normal_returns": 7,
+          "abrupt_unwinds": 0,
+          "true_returns": 0,
+          "false_returns": 0,
+          "null_entity_returns": 0,
+          "nonnull_entity_returns": 0,
+          "last_completed_call_id": 12151,
+          "last_completed_nanos": 801091645595,
+          "last_boolean_return": null
+        },
+        {
+          "site": "native_ticking_end",
+          "return_type": "void",
+          "entered": 8,
+          "normal_returns": 1,
+          "abrupt_unwinds": 0,
+          "true_returns": 0,
+          "false_returns": 0,
+          "null_entity_returns": 0,
+          "nonnull_entity_returns": 0,
+          "last_completed_call_id": 31170,
+          "last_completed_nanos": 936683590748,
+          "last_boolean_return": null
+        },
+        {
+          "site": "subject_is_removed",
+          "return_type": "boolean",
+          "entered": 8888,
+          "normal_returns": 8888,
+          "abrupt_unwinds": 0,
+          "true_returns": 0,
+          "false_returns": 8888,
+          "null_entity_returns": 0,
+          "nonnull_entity_returns": 0,
+          "last_completed_call_id": 31167,
+          "last_completed_nanos": 936681861029,
+          "last_boolean_return": false
+        },
+        {
+          "site": "discard_policy",
+          "return_type": "boolean",
+          "entered": 4444,
+          "normal_returns": 4444,
+          "abrupt_unwinds": 0,
+          "true_returns": 0,
+          "false_returns": 4444,
+          "null_entity_returns": 0,
+          "nonnull_entity_returns": 0,
+          "last_completed_call_id": 31164,
+          "last_completed_nanos": 936681860298,
+          "last_boolean_return": false
+        },
+        {
+          "site": "entity_frozen",
+          "return_type": "boolean",
+          "entered": 4444,
+          "normal_returns": 4444,
+          "abrupt_unwinds": 0,
+          "true_returns": 0,
+          "false_returns": 4444,
+          "null_entity_returns": 0,
+          "nonnull_entity_returns": 0,
+          "last_completed_call_id": 31165,
+          "last_completed_nanos": 936681860498,
+          "last_boolean_return": false
+        },
+        {
+          "site": "entity_ticking_range",
+          "return_type": "boolean",
+          "entered": 4444,
+          "normal_returns": 4444,
+          "abrupt_unwinds": 0,
+          "true_returns": 4444,
+          "false_returns": 0,
+          "null_entity_returns": 0,
+          "nonnull_entity_returns": 0,
+          "last_completed_call_id": 31166,
+          "last_completed_nanos": 936681860818,
+          "last_boolean_return": true
+        },
+        {
+          "site": "tick_nonpassenger",
+          "return_type": "void",
+          "entered": 4444,
+          "normal_returns": 4444,
+          "abrupt_unwinds": 0,
+          "true_returns": 0,
+          "false_returns": 0,
+          "null_entity_returns": 0,
+          "nonnull_entity_returns": 0,
+          "last_completed_call_id": 31168,
+          "last_completed_nanos": 936682092704,
+          "last_boolean_return": null
+        },
+        {
+          "site": "original_entity_tick",
+          "return_type": "void",
+          "entered": 4444,
+          "normal_returns": 4444,
+          "abrupt_unwinds": 0,
+          "true_returns": 0,
+          "false_returns": 0,
+          "null_entity_returns": 0,
+          "nonnull_entity_returns": 0,
+          "last_completed_call_id": 31169,
+          "last_completed_nanos": 936682034798,
+          "last_boolean_return": null
+        }
+      ],
+      "active_scope_refusals": 7,
+      "active_calls": [],
+      "retained_completed_calls": [
+        {
+          "call_id": 1,
+          "site": "subject_is_removed",
+          "return_type": "boolean",
+          "began_nanos": 664830891463,
+          "ended_nanos": 664830892074,
+          "state": "completed",
+          "normal_return": true,
+          "boolean_return": false,
+          "same_boarded_reference": true,
+          "same_latest_held_reference": true,
+          "entity_identity_hash_diagnostic": 862956193,
+          "native_ticks_before": 11,
+          "native_ticks_after": 11,
+          "original_chunk_key": null
+        },
+        {
+          "call_id": 31168,
+          "site": "tick_nonpassenger",
+          "return_type": "void",
+          "began_nanos": 936681861089,
+          "ended_nanos": 936682092704,
+          "state": "completed",
+          "normal_return": true,
+          "boolean_return": null,
+          "same_boarded_reference": true,
+          "same_latest_held_reference": true,
+          "entity_identity_hash_diagnostic": 862956193,
+          "native_ticks_before": 4454,
+          "native_ticks_after": 4455,
+          "original_chunk_key": null
+        },
+        {
+          "call_id": 31170,
+          "site": "native_ticking_end",
+          "return_type": "void",
+          "began_nanos": 936683590518,
+          "ended_nanos": 936683590748,
+          "state": "completed",
+          "normal_return": true,
+          "boolean_return": null,
+          "same_boarded_reference": true,
+          "same_latest_held_reference": true,
+          "entity_identity_hash_diagnostic": 862956193,
+          "native_ticks_before": 4455,
+          "native_ticks_after": 4455,
+          "original_chunk_key": null
+        },
+        {
+          "call_id": 3411,
+          "site": "tick_nonpassenger",
+          "return_type": "void",
+          "began_nanos": 699780909132,
+          "ended_nanos": 699816724182,
+          "state": "completed",
+          "normal_return": true,
+          "boolean_return": null,
+          "same_boarded_reference": true,
+          "same_latest_held_reference": true,
+          "entity_identity_hash_diagnostic": 862956193,
+          "native_ticks_before": 496,
+          "native_ticks_after": 497,
+          "original_chunk_key": null
+        },
+        {
+          "call_id": 3412,
+          "site": "original_entity_tick",
+          "return_type": "void",
+          "began_nanos": 699780909833,
+          "ended_nanos": 699816570373,
+          "state": "completed",
+          "normal_return": true,
+          "boolean_return": null,
+          "same_boarded_reference": true,
+          "same_latest_held_reference": true,
+          "entity_identity_hash_diagnostic": 862956193,
+          "native_ticks_before": 497,
+          "native_ticks_after": 497,
+          "original_chunk_key": null
+        }
+      ],
+      "completed_calls": 31170,
+      "completed_calls_not_retained": 31165
+    }
+  }
+}

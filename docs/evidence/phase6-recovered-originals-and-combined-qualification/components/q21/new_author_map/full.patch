@@ -1,0 +1,503 @@
+--- a/producer.py
++++ b/producer.py
+@@ -142,7 +142,7 @@
+     for role in ("head", "merge", "base"):
+         require(type(spec.get("source", {}).get(role)) is dict, "Missing actual source role")
+         require(all(is_sha(spec["source"][role].get(k)) for k in ("commit", "tree")), "Missing actual source identity")
++    require(spec.get("helper_branch") == "diagnostic/phase6-combined157af-final21-originals-20261205",
+-    require(spec.get("helper_branch") == "diagnostic/phase6-final21-evidence-reader-20261204",
+             "Wrong isolated reader branch")
+     require(os.environ.get("GITHUB_EVENT_NAME") == "push"
+             and os.environ.get("GITHUB_REF") == "refs/heads/" + spec["helper_branch"], "Wrong helper event/ref")
+--- a/.github/workflows/phase6-combined157af-final21-originals.yml
++++ b/.github/workflows/phase6-combined157af-final21-originals.yml
+@@ -1,24 +1,24 @@
++name: Phase 6 combined157af final21 original evidence inspection
+-name: Phase 6 fixed final21 original evidence inspection
+ 
++# UNLAUNCHED ready=false: source/run/job IDs are fixed; terminal/artifact/log custody remains pending.
+-# UNLAUNCHED TEMPLATE: actual source/run/job/artifact/log identities remain null.
+ on:
+   push:
++    branches: ['diagnostic/phase6-combined157af-final21-originals-20261205']
+-    branches: ['diagnostic/phase6-final21-evidence-reader-20261204']
+ permissions:
+   contents: read
+   actions: read
+ concurrency:
++  group: phase6-combined157af-final21-original-inspection-${{ github.ref }}
+-  group: phase6-final21-original-inspection-${{ github.ref }}
+   cancel-in-progress: false
+ jobs:
+   inspect-fixed-originals:
++    if: github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase6-combined157af-final21-originals-20261205'
+-    if: github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase6-final21-evidence-reader-20261204'
+     runs-on: ubuntu-latest
+     timeout-minutes: 120
+     env:
+       PYTHONDONTWRITEBYTECODE: '1'
+       FINAL21_SPEC_JSON: >-
++        {"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","pull_request":206,"source":{"head":{"commit":"157af49f3f8073843c6bb5a89d70df3dc34ec2a5","tree":"ca4794a21569a009b603cb62645822dd3f20840b"},"merge":{"commit":"e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","tree":"ca4794a21569a009b603cb62645822dd3f20840b"},"base":{"commit":"86bfb6838065cc5703cf5fb989d1bc70b76e7c15","tree":"6c37101c5bfc0e960ba60a69738298e091f5aa47"}},"head_branch":"integration/phase6-native-closeout-20261204","base_branch":"main","require_merge_tree_equals_head":true,"case_inventory_review_blob":"458146b521f41b9875473efeef67863835265ef4","helper_branch":"diagnostic/phase6-combined157af-final21-originals-20261205","lanes":[{"key":"core","run_id":47501304718,"run_attempt":1,"job_id":145615714735,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}},{"role":"candidate-package","state":null,"id":null,"name":"huntersgates-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"staff","run_id":47501304718,"run_attempt":1,"job_id":145615714842,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"wukong-native-staff-diagnostics","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["client-evidence/staff_idle.png","client-evidence/staff_dodge.png","client-evidence/staff_heavy_scaled.png"]},{"key":"client","run_id":47501304718,"run_attempt":1,"job_id":145615714938,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"huntersgates-rendered-client-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":268435456,"member_bytes_max":33554432,"expanded_bytes_max":1073741824,"members_max":2048}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["phone_identity.png","sanctuary_vault_rejoined.png"]},{"key":"city","run_id":47501304718,"run_attempt":1,"job_id":145615715028,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"huntersgates-rendered-cities-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["cities_creation.png","city_rejoined.png"]},{"key":"journey","run_id":47501304718,"run_attempt":1,"job_id":145615714970,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["passenger_flight_leg1_arrival.png","private_charter_leg1_arrival.png","reopened_property.png"]},{"key":"ferry","run_id":47501304718,"run_attempt":1,"job_id":145615714932,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"huntersgates-modern-coastal-ferry-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["coastal_ferry_leg1_arrival.png","return_ferry_leg1_arrival.png"]},{"key":"city-order-3","run_id":47501304718,"run_attempt":1,"job_id":145615714876,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"huntersgates-city-order-3-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["forward_creation.png","reverse_creation.png"]},{"key":"city-order-23","run_id":47501304718,"run_attempt":1,"job_id":145615714864,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"huntersgates-city-order-23-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["forward_creation.png","reverse_creation.png"]},{"key":"modern-order-24","run_id":47501304718,"run_attempt":1,"job_id":145615714977,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"huntersgates-modern-order-24-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["modern-order-24-forward/modern-evidence/creation.png","modern-order-24-reverse/modern-evidence/creation.png"]},{"key":"modern-order-29","run_id":47501304718,"run_attempt":1,"job_id":145615714874,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"huntersgates-modern-order-29-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["modern-order-29-forward/modern-evidence/creation.png","modern-order-29-reverse/modern-evidence/creation.png"]},{"key":"city-disabled","run_id":47501304718,"run_attempt":1,"job_id":145615714879,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"huntersgates-city-disabled-order-control-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"native-modern","run_id":47501304718,"run_attempt":1,"job_id":145615714937,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"huntersgates-modern-native-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"preflight-linux","run_id":47501304568,"run_attempt":1,"job_id":145615714325,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"phase6-workshop-diagnostic-157af49f3f8073843c6bb5a89d70df3dc34ec2a5","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"preflight-windows","run_id":47501304568,"run_attempt":1,"job_id":145615714407,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"phase6-workshop-windows-157af49f3f8073843c6bb5a89d70df3dc34ec2a5","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"restart-linux","run_id":47501304700,"run_attempt":1,"job_id":145615714844,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"phase6-workshop-restart-Linux-157af49f3f8073843c6bb5a89d70df3dc34ec2a5","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":134217728,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"restart-windows","run_id":47501304700,"run_attempt":1,"job_id":145615715006,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"phase6-workshop-restart-Windows-157af49f3f8073843c6bb5a89d70df3dc34ec2a5","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":134217728,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"compatibility","run_id":47501304584,"run_attempt":1,"job_id":145615714070,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":"neoforge-1.21.1-results-47501304584","bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"currency","run_id":47501304603,"run_attempt":1,"job_id":145615714279,"job_conclusion":null,"artifacts":[],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"history","run_id":47501304621,"run_attempt":1,"job_id":145615714694,"job_conclusion":null,"artifacts":[],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"delivery","run_id":47501304624,"run_attempt":1,"job_id":145615714398,"job_conclusion":null,"artifacts":[],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"curios","run_id":47501304560,"run_attempt":1,"job_id":145615713833,"job_conclusion":null,"artifacts":[],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]}],"limits":{"portable_payload_bytes":4194304,"portable_png_total_bytes":2097152,"portable_png_member_bytes":4000000,"original_logs_max_bytes":16777216,"selected_text_member_bytes":33554432,"replay_seconds_per_lane":300},"scope":"UNLAUNCHED ready=false preparation for the first registered combined157af canonical PR qualification. Exact head, generated merge, base, eight run IDs, 21 job IDs, 18 expected artifact names and current source case-inventory review are bound. Terminal conclusions, artifact existence/IDs/sizes/digests and original-log states/identities/receipts remain null pending root's separate complete terminal and custody fill. No original ZIP request, replay, native execution, collection or acceptance is implied. Earlier final21 readers and every earlier consumed original allocation remain permanently retired; this new helper must never request an earlier original."}
+-        {"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","pull_request":206,"source":{"head":{"commit":null,"tree":null},"merge":{"commit":null,"tree":null},"base":{"commit":null,"tree":null}},"head_branch":"integration/phase6-native-closeout-20261204","base_branch":"main","require_merge_tree_equals_head":true,"case_inventory_review_blob":null,"helper_branch":"diagnostic/phase6-final21-evidence-reader-20261204","lanes":[{"key":"core","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}},{"role":"candidate-package","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"staff","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["client-evidence/staff_idle.png","client-evidence/staff_dodge.png","client-evidence/staff_heavy_scaled.png"]},{"key":"client","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":268435456,"member_bytes_max":33554432,"expanded_bytes_max":1073741824,"members_max":2048}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["phone_identity.png","sanctuary_vault_rejoined.png"]},{"key":"city","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["cities_creation.png","city_rejoined.png"]},{"key":"journey","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["passenger_flight_leg1_arrival.png","private_charter_leg1_arrival.png","reopened_property.png"]},{"key":"ferry","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["coastal_ferry_leg1_arrival.png","return_ferry_leg1_arrival.png"]},{"key":"city-order-3","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["forward_creation.png","reverse_creation.png"]},{"key":"city-order-23","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["forward_creation.png","reverse_creation.png"]},{"key":"modern-order-24","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["modern-order-24-forward/modern-evidence/creation.png","modern-order-24-reverse/modern-evidence/creation.png"]},{"key":"modern-order-29","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":["modern-order-29-forward/modern-evidence/creation.png","modern-order-29-reverse/modern-evidence/creation.png"]},{"key":"city-disabled","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"native-modern","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"preflight-linux","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"preflight-windows","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"restart-linux","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":134217728,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"restart-windows","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":134217728,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"compatibility","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[{"role":"evidence","state":null,"id":null,"name":null,"bytes":null,"sha256":null,"bounds":{"zip_bytes_max":134217728,"member_bytes_max":33554432,"expanded_bytes_max":536870912,"members_max":1024}}],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"currency","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"history","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"delivery","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]},{"key":"curios","run_id":null,"run_attempt":null,"job_id":null,"job_conclusion":null,"artifacts":[],"original_log":{"state":null,"git_blob":null,"bytes":null,"sha256":null,"retrieval_receipt_blob":null},"portable_png_members":[]}],"limits":{"portable_payload_bytes":4194304,"portable_png_total_bytes":2097152,"portable_png_member_bytes":4000000,"original_logs_max_bytes":16777216,"selected_text_member_bytes":33554432,"replay_seconds_per_lane":300},"scope":"UNLAUNCHED future-original inspection only. All actual sources/run/job/artifact/log identities are unset. The frozen job and verifier definitions are baseline source contracts, not future acceptance. No original full Actions log download, native execution or recollection."}
+     steps:
+       - name: Refuse an unfilled original-evidence specification
+         shell: python {0}
+@@ -200,7 +200,7 @@
+               for role in ("head", "merge", "base"):
+                   require(type(spec.get("source", {}).get(role)) is dict, "Missing actual source role")
+                   require(all(is_sha(spec["source"][role].get(k)) for k in ("commit", "tree")), "Missing actual source identity")
++              require(spec.get("helper_branch") == "diagnostic/phase6-combined157af-final21-originals-20261205",
+-              require(spec.get("helper_branch") == "diagnostic/phase6-final21-evidence-reader-20261204",
+                       "Wrong isolated reader branch")
+               require(os.environ.get("GITHUB_EVENT_NAME") == "push"
+                       and os.environ.get("GITHUB_REF") == "refs/heads/" + spec["helper_branch"], "Wrong helper event/ref")
+--- a/reader-spec.ready-false.json
++++ b/reader-spec.ready-false.json
+@@ -5,12 +5,12 @@
+   "pull_request": 206,
+   "source": {
+     "head": {
++      "commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
++      "tree": "ca4794a21569a009b603cb62645822dd3f20840b"
+-      "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+-      "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+     },
+     "merge": {
++      "commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
++      "tree": "ca4794a21569a009b603cb62645822dd3f20840b"
+-      "commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+-      "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+     },
+     "base": {
+       "commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+@@ -20,21 +20,21 @@
+   "head_branch": "integration/phase6-native-closeout-20261204",
+   "base_branch": "main",
+   "require_merge_tree_equals_head": true,
++  "case_inventory_review_blob": "458146b521f41b9875473efeef67863835265ef4",
++  "helper_branch": "diagnostic/phase6-combined157af-final21-originals-20261205",
+-  "case_inventory_review_blob": null,
+-  "helper_branch": "diagnostic/phase6-final21-evidence-reader-20261204",
+   "lanes": [
+     {
+       "key": "core",
++      "run_id": 47501304718,
+-      "run_id": 47420134157,
+       "run_attempt": 1,
++      "job_id": 145615714735,
+-      "job_id": 145346174984,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "huntersgates-test-results-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+-          "name": "huntersgates-test-results-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -48,7 +48,7 @@
+           "role": "candidate-package",
+           "state": null,
+           "id": null,
++          "name": "huntersgates-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+-          "name": "huntersgates-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -70,9 +70,9 @@
+     },
+     {
+       "key": "staff",
++      "run_id": 47501304718,
+-      "run_id": 47420134157,
+       "run_attempt": 1,
++      "job_id": 145615714842,
+-      "job_id": 145346176022,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+@@ -105,16 +105,16 @@
+     },
+     {
+       "key": "client",
++      "run_id": 47501304718,
+-      "run_id": 47420134157,
+       "run_attempt": 1,
++      "job_id": 145615714938,
+-      "job_id": 145346175787,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "huntersgates-rendered-client-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+-          "name": "huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -139,16 +139,16 @@
+     },
+     {
+       "key": "city",
++      "run_id": 47501304718,
+-      "run_id": 47420134157,
+       "run_attempt": 1,
++      "job_id": 145615715028,
+-      "job_id": 145346176074,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "huntersgates-rendered-cities-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+-          "name": "huntersgates-rendered-cities-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -173,16 +173,16 @@
+     },
+     {
+       "key": "journey",
++      "run_id": 47501304718,
+-      "run_id": 47420134157,
+       "run_attempt": 1,
++      "job_id": 145615714970,
+-      "job_id": 145346176085,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "huntersgates-modern-journeys-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+-          "name": "huntersgates-modern-journeys-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -208,16 +208,16 @@
+     },
+     {
+       "key": "ferry",
++      "run_id": 47501304718,
+-      "run_id": 47420134157,
+       "run_attempt": 1,
++      "job_id": 145615714932,
+-      "job_id": 145346175476,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "huntersgates-modern-coastal-ferry-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+-          "name": "huntersgates-modern-coastal-ferry-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -242,16 +242,16 @@
+     },
+     {
+       "key": "city-order-3",
++      "run_id": 47501304718,
+-      "run_id": 47420134157,
+       "run_attempt": 1,
++      "job_id": 145615714876,
+-      "job_id": 145346175875,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "huntersgates-city-order-3-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+-          "name": "huntersgates-city-order-3-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -276,16 +276,16 @@
+     },
+     {
+       "key": "city-order-23",
++      "run_id": 47501304718,
+-      "run_id": 47420134157,
+       "run_attempt": 1,
++      "job_id": 145615714864,
+-      "job_id": 145346176172,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "huntersgates-city-order-23-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+-          "name": "huntersgates-city-order-23-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -310,16 +310,16 @@
+     },
+     {
+       "key": "modern-order-24",
++      "run_id": 47501304718,
+-      "run_id": 47420134157,
+       "run_attempt": 1,
++      "job_id": 145615714977,
+-      "job_id": 145346176091,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "huntersgates-modern-order-24-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+-          "name": "huntersgates-modern-order-24-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -344,16 +344,16 @@
+     },
+     {
+       "key": "modern-order-29",
++      "run_id": 47501304718,
+-      "run_id": 47420134157,
+       "run_attempt": 1,
++      "job_id": 145615714874,
+-      "job_id": 145346175998,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "huntersgates-modern-order-29-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+-          "name": "huntersgates-modern-order-29-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -378,16 +378,16 @@
+     },
+     {
+       "key": "city-disabled",
++      "run_id": 47501304718,
+-      "run_id": 47420134157,
+       "run_attempt": 1,
++      "job_id": 145615714879,
+-      "job_id": 145346176099,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "huntersgates-city-disabled-order-control-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+-          "name": "huntersgates-city-disabled-order-control-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -409,16 +409,16 @@
+     },
+     {
+       "key": "native-modern",
++      "run_id": 47501304718,
+-      "run_id": 47420134157,
+       "run_attempt": 1,
++      "job_id": 145615714937,
+-      "job_id": 145346175797,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "huntersgates-modern-native-e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+-          "name": "huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -440,16 +440,16 @@
+     },
+     {
+       "key": "preflight-linux",
++      "run_id": 47501304568,
+-      "run_id": 47420134195,
+       "run_attempt": 1,
++      "job_id": 145615714325,
+-      "job_id": 145346175180,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "phase6-workshop-diagnostic-157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+-          "name": "phase6-workshop-diagnostic-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -471,16 +471,16 @@
+     },
+     {
+       "key": "preflight-windows",
++      "run_id": 47501304568,
+-      "run_id": 47420134195,
+       "run_attempt": 1,
++      "job_id": 145615714407,
+-      "job_id": 145346175975,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "phase6-workshop-windows-157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+-          "name": "phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -502,16 +502,16 @@
+     },
+     {
+       "key": "restart-linux",
++      "run_id": 47501304700,
+-      "run_id": 47420134137,
+       "run_attempt": 1,
++      "job_id": 145615714844,
+-      "job_id": 145346174685,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "phase6-workshop-restart-Linux-157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+-          "name": "phase6-workshop-restart-Linux-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -533,16 +533,16 @@
+     },
+     {
+       "key": "restart-windows",
++      "run_id": 47501304700,
+-      "run_id": 47420134137,
+       "run_attempt": 1,
++      "job_id": 145615715006,
+-      "job_id": 145346175217,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "phase6-workshop-restart-Windows-157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+-          "name": "phase6-workshop-restart-Windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -564,16 +564,16 @@
+     },
+     {
+       "key": "compatibility",
++      "run_id": 47501304584,
+-      "run_id": 47420134127,
+       "run_attempt": 1,
++      "job_id": 145615714070,
+-      "job_id": 145346174888,
+       "job_conclusion": null,
+       "artifacts": [
+         {
+           "role": "evidence",
+           "state": null,
+           "id": null,
++          "name": "neoforge-1.21.1-results-47501304584",
+-          "name": "neoforge-1.21.1-results-47420134127",
+           "bytes": null,
+           "sha256": null,
+           "bounds": {
+@@ -595,9 +595,9 @@
+     },
+     {
+       "key": "currency",
++      "run_id": 47501304603,
+-      "run_id": 47420134106,
+       "run_attempt": 1,
++      "job_id": 145615714279,
+-      "job_id": 145346173527,
+       "job_conclusion": null,
+       "artifacts": [],
+       "original_log": {
+@@ -611,9 +611,9 @@
+     },
+     {
+       "key": "history",
++      "run_id": 47501304621,
+-      "run_id": 47420134186,
+       "run_attempt": 1,
++      "job_id": 145615714694,
+-      "job_id": 145346174982,
+       "job_conclusion": null,
+       "artifacts": [],
+       "original_log": {
+@@ -627,9 +627,9 @@
+     },
+     {
+       "key": "delivery",
++      "run_id": 47501304624,
+-      "run_id": 47420134180,
+       "run_attempt": 1,
++      "job_id": 145615714398,
+-      "job_id": 145346175042,
+       "job_conclusion": null,
+       "artifacts": [],
+       "original_log": {
+@@ -643,9 +643,9 @@
+     },
+     {
+       "key": "curios",
++      "run_id": 47501304560,
+-      "run_id": 47420134134,
+       "run_attempt": 1,
++      "job_id": 145615713833,
+-      "job_id": 145346173443,
+       "job_conclusion": null,
+       "artifacts": [],
+       "original_log": {
+@@ -666,5 +666,5 @@
+     "selected_text_member_bytes": 33554432,
+     "replay_seconds_per_lane": 300
+   },
++  "scope": "UNLAUNCHED ready=false preparation for the first registered combined157af canonical PR qualification. Exact head, generated merge, base, eight run IDs, 21 job IDs, 18 expected artifact names and current source case-inventory review are bound. Terminal conclusions, artifact existence/IDs/sizes/digests and original-log states/identities/receipts remain null pending root's separate complete terminal and custody fill. No original ZIP request, replay, native execution, collection or acceptance is implied. Earlier final21 readers and every earlier consumed original allocation remain permanently retired; this new helper must never request an earlier original."
+-  "scope": "UNLAUNCHED ready=false draft for the registered 0dba PR qualification. Exact head, merge, base, 8 run IDs, 21 job IDs and 18 expected artifact names are bound; all terminal conclusions, artifact existence/IDs/sizes/digests, original-log states/identities/receipts and case-inventory review remain null and pending. No original endpoint request, replay, native execution, collection or acceptance is implied. This draft must never be rebound to the previously consumed 7bffa originals."
+ }
+--- a/parse-final21-transport.mjs
++++ b/parse-final21-transport.mjs
+@@ -1,6 +1,6 @@
+ /* Standalone pure-V8 final21 reader transport parser. No I/O, network, filesystem or native execution.
+  * Hash/UTF8/base64/strict-JSON primitives derive from reviewed7852e040beff662ebf95dbcabb83d4003375c934.
++ * Writer 88f78fb911834bae4c2d89296c137b60fa1982fe; export_frames parent1352beef unchanged.
+- * Writer b374fad0495a0d0f21d2b159e6f771e65bae1123; export_frames parent1352beef unchanged.
+  * parseHostedLog(log,{helper_commit:actual40Hex,spec:actualFilledSpec}) refuses unfilled identities.
+  * Gzip decoding is separate; PNG data URLs contain the exact authenticated payload bytes.
+  */
+@@ -15,7 +15,7 @@
+ 
+   const LIMITS=Object.freeze({logBytes:16*1024*1024,logLines:150000,headerChars:16384,payloadTotal:4*1024*1024,metadataBytes:1024*1024,pngBytes:2*1024*1024,frames:512,inventoryItems:4120,originalBytes:32*1024*1024,jsonDepth:64,jsonNodes:100000});
+   const SHA1=/^[0-9a-f]{40}$/,SHA256=/^[0-9a-f]{64}$/;
++  const WRITER_SCRIPT="88f78fb911834bae4c2d89296c137b60fa1982fe";
+-  const WRITER_SCRIPT="b374fad0495a0d0f21d2b159e6f771e65bae1123";
+   const LANES={"core":{"job":"build-and-test","workflow":".github/workflows/powers.yml","role":"merge","artifact_names":["huntersgates-test-results-{source}","huntersgates-{source}"],"png_candidates":[]},"staff":{"job":"native-staff / native-staff-candidate","workflow":".github/workflows/powers.yml","role":"merge","artifact_names":["wukong-native-staff-diagnostics"],"png_candidates":["client-evidence/staff_idle.png","client-evidence/staff_dodge.png","client-evidence/staff_heavy_scaled.png"]},"client":{"job":"client-smoke / rendered-client","workflow":".github/workflows/powers.yml","role":"merge","artifact_names":["huntersgates-rendered-client-{source}"],"png_candidates":["phone_identity.png","sanctuary_vault_rejoined.png"]},"city":{"job":"city-smoke / rendered-cities","workflow":".github/workflows/powers.yml","role":"merge","artifact_names":["huntersgates-rendered-cities-{source}"],"png_candidates":["cities_creation.png","city_rejoined.png"]},"journey":{"job":"modern-smoke / rendered-journeys","workflow":".github/workflows/powers.yml","role":"merge","artifact_names":["huntersgates-modern-journeys-{source}"],"png_candidates":["passenger_flight_leg1_arrival.png","private_charter_leg1_arrival.png","reopened_property.png"]},"ferry":{"job":"modern-smoke / rendered-coastal-ferry","workflow":".github/workflows/powers.yml","role":"merge","artifact_names":["huntersgates-modern-coastal-ferry-{source}"],"png_candidates":["coastal_ferry_leg1_arrival.png","return_ferry_leg1_arrival.png"]},"city-order-3":{"job":"city-smoke / independent-city-orders (3)","workflow":".github/workflows/powers.yml","role":"merge","artifact_names":["huntersgates-city-order-3-{source}"],"png_candidates":["forward_creation.png","reverse_creation.png"]},"city-order-23":{"job":"city-smoke / independent-city-orders (23)","workflow":".github/workflows/powers.yml","role":"merge","artifact_names":["huntersgates-city-order-23-{source}"],"png_candidates":["forward_creation.png","reverse_creation.png"]},"modern-order-24":{"job":"modern-smoke / independent-modern-orders (24)","workflow":".github/workflows/powers.yml","role":"merge","artifact_names":["huntersgates-modern-order-24-{source}"],"png_candidates":["modern-order-24-forward/modern-evidence/creation.png","modern-order-24-reverse/modern-evidence/creation.png"]},"modern-order-29":{"job":"modern-smoke / independent-modern-orders (29)","workflow":".github/workflows/powers.yml","role":"merge","artifact_names":["huntersgates-modern-order-29-{source}"],"png_candidates":["modern-order-29-forward/modern-evidence/creation.png","modern-order-29-reverse/modern-evidence/creation.png"]},"city-disabled":{"job":"city-smoke / city-disabled-order-control","workflow":".github/workflows/powers.yml","role":"merge","artifact_names":["huntersgates-city-disabled-order-control-{source}"],"png_candidates":[]},"native-modern":{"job":"modern-smoke / native-modern","workflow":".github/workflows/powers.yml","role":"merge","artifact_names":["huntersgates-modern-native-{source}"],"png_candidates":[]},"preflight-linux":{"job":"exact-workshop-preflight","workflow":".github/workflows/phase6-workshop-preflight.yml","role":"head","artifact_names":["phase6-workshop-diagnostic-{source}"],"png_candidates":[]},"preflight-windows":{"job":"windows-workshop-qualification","workflow":".github/workflows/phase6-workshop-preflight.yml","role":"head","artifact_names":["phase6-workshop-windows-{source}"],"png_candidates":[]},"restart-linux":{"job":"native-process-restart (ubuntu-latest, Linux)","workflow":".github/workflows/phase6-workshop-restart.yml","role":"head","artifact_names":["phase6-workshop-restart-Linux-{source}"],"png_candidates":[]},"restart-windows":{"job":"native-process-restart (windows-latest, Windows)","workflow":".github/workflows/phase6-workshop-restart.yml","role":"head","artifact_names":["phase6-workshop-restart-Windows-{source}"],"png_candidates":[]},"compatibility":{"job":"compatibility","workflow":".github/workflows/compatibility.yml","role":"merge","artifact_names":["neoforge-1.21.1-results-{run}"],"png_candidates":[]},"currency":{"job":"currency-trial","workflow":".github/workflows/currency-candidate.yml","role":"merge","artifact_names":[],"png_candidates":[]},"history":{"job":"history-rules","workflow":".github/workflows/history-rules.yml","role":"merge","artifact_names":[],"png_candidates":[]},"delivery":{"job":"upgrade","workflow":".github/workflows/delivery-smoke.yml","role":"head_and_base","artifact_names":[],"png_candidates":[]},"curios":{"job":"audit","workflow":".github/workflows/curios-dependency-audit.yml","role":"no_checkout","artifact_names":[],"png_candidates":[]}};
+   const WRITER_LIMITS={"portable_payload_bytes":4194304,"portable_png_total_bytes":2097152,"portable_png_member_bytes":4000000,"original_logs_max_bytes":16777216,"selected_text_member_bytes":33554432,"replay_seconds_per_lane":300};
+   const SUMMARY_SCOPE=["Every original failure/skip/missing input remains explicit; inspection completion never qualifies native behavior.","Each complete original ZIP is retained in the90-day custody artifact even if later inspection fails. Successful archive inspections record all-member CRC/hash and post-replay byte checks; any incomplete custody remains explicit.","Read-only replay uses exact original Python verifier APIs/CLIs only. No collector, JVM, Gradle, Minecraft, display, publishing or ref action.","Per-artifact bounds are separately reviewed custody limits; restart raw files are streamed whole, not truncated to JSON limits.","PNG samples are exact optional manual-review candidates; no visual acceptance is manufactured, and failed verifiers may not reach image checks.","Full original Actions logs are never requested here; fixed already-preserved Git log bytes are separately authenticated and retained.","Core candidate package is not a public release. Source21, release12+publisher, activation and released-pack operation checks remain distinct."];
+@@ -145,7 +145,7 @@
+     let encoded;try{encoded=JSON.stringify(value.spec);}catch(_){fail("EXPECTED_SPEC_JSON");}
+     const spec=strictJson(encoded,1024*1024);
+     need(spec.schema===1&&spec.ready===true&&spec.repository==="anjo7778/Hunters-and-Gates"&&spec.pull_request===206,"UNFILLED_OR_WRONG_SPEC");
++    need(spec.head_branch==="integration/phase6-native-closeout-20261204"&&spec.base_branch==="main"&&spec.helper_branch==="diagnostic/phase6-combined157af-final21-originals-20261205","SPEC_BRANCH");
+-    need(spec.head_branch==="integration/phase6-native-closeout-20261204"&&spec.base_branch==="main"&&spec.helper_branch==="diagnostic/phase6-final21-evidence-reader-20261204","SPEC_BRANCH");
+     need(spec.require_merge_tree_equals_head===true&&typeof spec.case_inventory_review_blob==="string"&&SHA1.test(spec.case_inventory_review_blob),"SPEC_REVIEW");
+     keys(spec.source,["head","merge","base"],"SOURCE_ROLES");
+     for(const role of ["head","merge","base"]){keys(spec.source[role],["commit","tree"],"SOURCE");need(SHA1.test(spec.source[role].commit)&&SHA1.test(spec.source[role].tree),"SOURCE_ID");}

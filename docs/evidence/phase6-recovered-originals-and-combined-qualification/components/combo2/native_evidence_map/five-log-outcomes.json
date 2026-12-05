@@ -1,0 +1,927 @@
+{
+  "schema": 1,
+  "kind": "combined157af_native_owner_five_saved_log_gate_outcomes",
+  "created_at": "2026-12-05 09:16:15 UTC",
+  "registry": {
+    "size_bytes": 25045,
+    "sha256": "0e77936e2959c1678cc58dda228eaa77125e211c795d98571a9b739bde5b6b35",
+    "git_blob": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7"
+  },
+  "source_binding": {
+    "size_bytes": 130453,
+    "sha256": "f301fd793512b6dd31aa99d8b7ba5c79ef1d52f9575190667ec9ddbda1be0927",
+    "git_blob": "77158b1674e1a0a82a0f285717992994f5e3434c"
+  },
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "current_owner_ledger": "7b5ec93fc88e7b55aa6f16861df46824105379bc",
+  "jobs": [
+    {
+      "allocation": {
+        "lane": "preflight-linux",
+        "owner": "native",
+        "run_id": 47501304568,
+        "job_id": 145615714325,
+        "job_name": "exact-workshop-preflight",
+        "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+        "checkout_role": "head",
+        "expected_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "expected_base": null,
+        "artifact_names": [
+          "phase6-workshop-diagnostic-157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        ],
+        "status_at_registration": "in_progress",
+        "conclusion_at_registration": null,
+        "original_log_budget": 1,
+        "original_log_consumed": false,
+        "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+        "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent."
+      },
+      "original": {
+        "size_bytes": 689356,
+        "sha256": "3ae6f26e25db88819ab490d42707b0f426af893d4ba0855471102921e0f6f6bb",
+        "git_blob": "ee7ebfd68ff08c3694eaeb733056c1c5cd69547c"
+      },
+      "custody": "6cededae2acdedb7293af74e6ee796ad5fb51a4b",
+      "terminal_binding": "2e6a1ec8cf14ef80bde8a49f9b0b67b660c2fce7",
+      "whole_original_saved_readback_before_analysis": true,
+      "actual_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "checkout_selection": {
+        "first_line": 137,
+        "last_line": 138,
+        "utf16_start": 10943,
+        "utf16_end": 11082,
+        "text": "2026-12-05T08:52:39.0039175Z [command]/usr/bin/git log -1 --format=%H\n2026-12-05T08:52:39.0060356Z 157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "identity": {
+          "size_bytes": 139,
+          "sha256": "c6859e95a760fb128a9dcc4dfb8848a5bc1e185ab2e51829ebdd752402c8239d",
+          "git_blob": "888a43139df797988045399e26727a42381228da"
+        }
+      },
+      "verifier_records": [
+        {
+          "first_line": 1747,
+          "last_line": 1767,
+          "utf16_start": 231289,
+          "utf16_end": 232713,
+          "raw_log_text": "2026-12-05T08:56:12.8423809Z {\n2026-12-05T08:56:12.8424424Z   \"test\": \"huntersgates:god_native_acquisition\",\n2026-12-05T08:56:12.8424738Z   \"expected\": 1,\n2026-12-05T08:56:12.8425063Z   \"passed\": 1,\n2026-12-05T08:56:12.8425443Z   \"xml_sha256\": \"b93ea46d288e07e078079ca90f971f1757926c19e04105ae45348850881ece5f\",\n2026-12-05T08:56:12.8426062Z   \"source_manifest_sha256\": \"410ff43b71c6f3d48d7aa24da480ae8055e659213cbf42f7f6451421fdf3bae1\",\n2026-12-05T08:56:12.8426585Z   \"runtime_profile\": \"pack-cities-transport-society-no-tacz\",\n2026-12-05T08:56:12.8426974Z   \"source_files\": 2987,\n2026-12-05T08:56:12.8427260Z   \"compiled_files\": 3288,\n2026-12-05T08:56:12.8427561Z   \"workspace_bytes_verified\": true,\n2026-12-05T08:56:12.8427888Z   \"schema\": 1,\n2026-12-05T08:56:12.8428161Z   \"scope\": \"native_god_acquisition\",\n2026-12-05T08:56:12.8428480Z   \"status\": \"pass\",\n2026-12-05T08:56:12.8428747Z   \"live_discovery\": true,\n2026-12-05T08:56:12.8429088Z   \"fresh_world_run\": \"4d423d89-a079-4947-a513-2ac75d0f83e9\",\n2026-12-05T08:56:12.8429481Z   \"crystal_outcome\": \"NONE\",\n2026-12-05T08:56:12.8429771Z   \"treasure_outcome\": \"NONE\",\n2026-12-05T08:56:12.8430462Z   \"evidence_sha256\": \"84c743bc90cb3d5a94d24dd2ab7009271676e687f47343249170feeb831d26b1\",\n2026-12-05T08:56:12.8431328Z   \"source_commit\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\n2026-12-05T08:56:12.8431830Z   \"committed_source_clean\": true\n2026-12-05T08:56:12.8432567Z }",
+          "raw_log_identity": {
+            "size_bytes": 1424,
+            "sha256": "91366b629f1f9024cc48a4ebbd6160b4b96804a9efceee5bd1a70bab8fd366a2",
+            "git_blob": "5c013f9c1322324478e2fdd5cc7c2e92bcf38144"
+          },
+          "timestamp_removed_json_view": "{\n  \"test\": \"huntersgates:god_native_acquisition\",\n  \"expected\": 1,\n  \"passed\": 1,\n  \"xml_sha256\": \"b93ea46d288e07e078079ca90f971f1757926c19e04105ae45348850881ece5f\",\n  \"source_manifest_sha256\": \"410ff43b71c6f3d48d7aa24da480ae8055e659213cbf42f7f6451421fdf3bae1\",\n  \"runtime_profile\": \"pack-cities-transport-society-no-tacz\",\n  \"source_files\": 2987,\n  \"compiled_files\": 3288,\n  \"workspace_bytes_verified\": true,\n  \"schema\": 1,\n  \"scope\": \"native_god_acquisition\",\n  \"status\": \"pass\",\n  \"live_discovery\": true,\n  \"fresh_world_run\": \"4d423d89-a079-4947-a513-2ac75d0f83e9\",\n  \"crystal_outcome\": \"NONE\",\n  \"treasure_outcome\": \"NONE\",\n  \"evidence_sha256\": \"84c743bc90cb3d5a94d24dd2ab7009271676e687f47343249170feeb831d26b1\",\n  \"source_commit\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\n  \"committed_source_clean\": true\n}",
+          "json_view_identity": {
+            "size_bytes": 815,
+            "sha256": "2f5772da2b666eced5d9449f90573a031ab72f87d2032525438aa22265e0cec7",
+            "git_blob": "d056b3446a0edf42eb6c5f184fa2387f6afdd4e3"
+          },
+          "parsed": {
+            "test": "huntersgates:god_native_acquisition",
+            "expected": 1,
+            "passed": 1,
+            "xml_sha256": "b93ea46d288e07e078079ca90f971f1757926c19e04105ae45348850881ece5f",
+            "source_manifest_sha256": "410ff43b71c6f3d48d7aa24da480ae8055e659213cbf42f7f6451421fdf3bae1",
+            "runtime_profile": "pack-cities-transport-society-no-tacz",
+            "source_files": 2987,
+            "compiled_files": 3288,
+            "workspace_bytes_verified": true,
+            "schema": 1,
+            "scope": "native_god_acquisition",
+            "status": "pass",
+            "live_discovery": true,
+            "fresh_world_run": "4d423d89-a079-4947-a513-2ac75d0f83e9",
+            "crystal_outcome": "NONE",
+            "treasure_outcome": "NONE",
+            "evidence_sha256": "84c743bc90cb3d5a94d24dd2ab7009271676e687f47343249170feeb831d26b1",
+            "source_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+            "committed_source_clean": true
+          },
+          "preceding_command": {
+            "line": 1732,
+            "text": "2026-12-05T08:56:12.4115678Z ##[group]Run python tools/verify_god_acquisition.py --source \"$EXACT_SOURCE\" --output test-results/phase6-preflight/god-acquisition"
+          }
+        },
+        {
+          "first_line": 2991,
+          "last_line": 3019,
+          "utf16_start": 415492,
+          "utf16_end": 417948,
+          "raw_log_text": "2026-12-05T08:57:04.2479723Z {\n2026-12-05T08:57:04.2480507Z   \"schema\": 1,\n2026-12-05T08:57:04.2481058Z   \"scope\": \"native_npc_first_aegis_acquisition\",\n2026-12-05T08:57:04.2481844Z   \"status\": \"pass\",\n2026-12-05T08:57:04.2482266Z   \"test\": \"huntersgates:npc_aegis_native_acquisition\",\n2026-12-05T08:57:04.2482742Z   \"expected\": 1,\n2026-12-05T08:57:04.2483021Z   \"passed\": 1,\n2026-12-05T08:57:04.2483351Z   \"fresh_world_run\": \"952ec765-2dbc-449d-8a5c-6e1ae82ece14\",\n2026-12-05T08:57:04.2483783Z   \"npc_first_owner\": true,\n2026-12-05T08:57:04.2484101Z   \"original_use_and_resale\": true,\n2026-12-05T08:57:04.2484454Z   \"artifact_sha256\": {\n2026-12-05T08:57:04.2484890Z     \"native.xml\": \"15d9b7d99408d9de8d3028e92782312804faa748afd9f6df040d2674263f7d8a\",\n2026-12-05T08:57:04.2485526Z     \"evidence.json\": \"16418a52d4d8288f56d1ba2ee22fed0669fde7242d8128ede1fd1399020b9800\",\n2026-12-05T08:57:04.2486189Z     \"fresh-world.marker\": \"19a5fb0f0f126ab255695a40df4c9a66f21f9048005f911bd32e3f94f0a42e5d\",\n2026-12-05T08:57:04.2486881Z     \"source-manifest.json\": \"399365426ed321eaf89a38b94047f9d411c500d6bf2979715a21f62d8e5a1f11\",\n2026-12-05T08:57:04.2487654Z     \"native-data/npc-aegis-acquired-inventory.nbt\": \"63fda73ca3f543dbcba8b5863bbb0baff1c0dbea4c6788a9f224f6a136ec0cc1\",\n2026-12-05T08:57:04.2488481Z     \"native-data/huntersgates_unique_aegis.dat\": \"5b681ef2afc5deb248414469e23a0a191dce3f8fd31b7774fce06d8656fd3cdc\",\n2026-12-05T08:57:04.2489265Z     \"native-data/npc-aegis-funded-escrow.nbt\": \"7fbdc3346e30f071f40e617046c69a06186de0fb3a09782d718fe35cd85ba58d\",\n2026-12-05T08:57:04.2490392Z     \"native-data/npc-aegis-restored-escrow.nbt\": \"848a36cf822086cf19b75cfdb290286201d0fe6088c1c7ccd4380a57eca7fe09\",\n2026-12-05T08:57:04.2491310Z     \"native-data/npc-aegis-restored-ledger.dat\": \"dca81d09713ffb1dd230ebc5cc9b74ee73e63e2b404256a610f134c5c98decef\"\n2026-12-05T08:57:04.2491915Z   },\n2026-12-05T08:57:04.2492386Z   \"source_manifest_sha256\": \"399365426ed321eaf89a38b94047f9d411c500d6bf2979715a21f62d8e5a1f11\",\n2026-12-05T08:57:04.2492994Z   \"runtime_profile\": \"pack-cities-transport-society-no-tacz\",\n2026-12-05T08:57:04.2493441Z   \"source_files\": 2988,\n2026-12-05T08:57:04.2493756Z   \"compiled_files\": 3288,\n2026-12-05T08:57:04.2494145Z   \"workspace_bytes_verified\": true,\n2026-12-05T08:57:04.2494572Z   \"source_commit\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\n2026-12-05T08:57:04.2495342Z   \"committed_source_clean\": true\n2026-12-05T08:57:04.2495695Z }",
+          "raw_log_identity": {
+            "size_bytes": 2456,
+            "sha256": "5eb57093cad202d5fba8916f7f3a80de6a2bfb045dcc43e9678c0a841d78e2cc",
+            "git_blob": "6a4109a0b168949e1f484c452eca9e1c79cae4ca"
+          },
+          "timestamp_removed_json_view": "{\n  \"schema\": 1,\n  \"scope\": \"native_npc_first_aegis_acquisition\",\n  \"status\": \"pass\",\n  \"test\": \"huntersgates:npc_aegis_native_acquisition\",\n  \"expected\": 1,\n  \"passed\": 1,\n  \"fresh_world_run\": \"952ec765-2dbc-449d-8a5c-6e1ae82ece14\",\n  \"npc_first_owner\": true,\n  \"original_use_and_resale\": true,\n  \"artifact_sha256\": {\n    \"native.xml\": \"15d9b7d99408d9de8d3028e92782312804faa748afd9f6df040d2674263f7d8a\",\n    \"evidence.json\": \"16418a52d4d8288f56d1ba2ee22fed0669fde7242d8128ede1fd1399020b9800\",\n    \"fresh-world.marker\": \"19a5fb0f0f126ab255695a40df4c9a66f21f9048005f911bd32e3f94f0a42e5d\",\n    \"source-manifest.json\": \"399365426ed321eaf89a38b94047f9d411c500d6bf2979715a21f62d8e5a1f11\",\n    \"native-data/npc-aegis-acquired-inventory.nbt\": \"63fda73ca3f543dbcba8b5863bbb0baff1c0dbea4c6788a9f224f6a136ec0cc1\",\n    \"native-data/huntersgates_unique_aegis.dat\": \"5b681ef2afc5deb248414469e23a0a191dce3f8fd31b7774fce06d8656fd3cdc\",\n    \"native-data/npc-aegis-funded-escrow.nbt\": \"7fbdc3346e30f071f40e617046c69a06186de0fb3a09782d718fe35cd85ba58d\",\n    \"native-data/npc-aegis-restored-escrow.nbt\": \"848a36cf822086cf19b75cfdb290286201d0fe6088c1c7ccd4380a57eca7fe09\",\n    \"native-data/npc-aegis-restored-ledger.dat\": \"dca81d09713ffb1dd230ebc5cc9b74ee73e63e2b404256a610f134c5c98decef\"\n  },\n  \"source_manifest_sha256\": \"399365426ed321eaf89a38b94047f9d411c500d6bf2979715a21f62d8e5a1f11\",\n  \"runtime_profile\": \"pack-cities-transport-society-no-tacz\",\n  \"source_files\": 2988,\n  \"compiled_files\": 3288,\n  \"workspace_bytes_verified\": true,\n  \"source_commit\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\n  \"committed_source_clean\": true\n}",
+          "json_view_identity": {
+            "size_bytes": 1615,
+            "sha256": "1ea1938b4c56f31ccf31888d592f5ad15d773aa642c270dd3ce8ee8270668925",
+            "git_blob": "1363d4e25040ba8f486d54440695a0a00fe4dd28"
+          },
+          "parsed": {
+            "schema": 1,
+            "scope": "native_npc_first_aegis_acquisition",
+            "status": "pass",
+            "test": "huntersgates:npc_aegis_native_acquisition",
+            "expected": 1,
+            "passed": 1,
+            "fresh_world_run": "952ec765-2dbc-449d-8a5c-6e1ae82ece14",
+            "npc_first_owner": true,
+            "original_use_and_resale": true,
+            "artifact_sha256": {
+              "native.xml": "15d9b7d99408d9de8d3028e92782312804faa748afd9f6df040d2674263f7d8a",
+              "evidence.json": "16418a52d4d8288f56d1ba2ee22fed0669fde7242d8128ede1fd1399020b9800",
+              "fresh-world.marker": "19a5fb0f0f126ab255695a40df4c9a66f21f9048005f911bd32e3f94f0a42e5d",
+              "source-manifest.json": "399365426ed321eaf89a38b94047f9d411c500d6bf2979715a21f62d8e5a1f11",
+              "native-data/npc-aegis-acquired-inventory.nbt": "63fda73ca3f543dbcba8b5863bbb0baff1c0dbea4c6788a9f224f6a136ec0cc1",
+              "native-data/huntersgates_unique_aegis.dat": "5b681ef2afc5deb248414469e23a0a191dce3f8fd31b7774fce06d8656fd3cdc",
+              "native-data/npc-aegis-funded-escrow.nbt": "7fbdc3346e30f071f40e617046c69a06186de0fb3a09782d718fe35cd85ba58d",
+              "native-data/npc-aegis-restored-escrow.nbt": "848a36cf822086cf19b75cfdb290286201d0fe6088c1c7ccd4380a57eca7fe09",
+              "native-data/npc-aegis-restored-ledger.dat": "dca81d09713ffb1dd230ebc5cc9b74ee73e63e2b404256a610f134c5c98decef"
+            },
+            "source_manifest_sha256": "399365426ed321eaf89a38b94047f9d411c500d6bf2979715a21f62d8e5a1f11",
+            "runtime_profile": "pack-cities-transport-society-no-tacz",
+            "source_files": 2988,
+            "compiled_files": 3288,
+            "workspace_bytes_verified": true,
+            "source_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+            "committed_source_clean": true
+          },
+          "preceding_command": {
+            "line": 2976,
+            "text": "2026-12-05T08:57:03.8330736Z ##[group]Run python tools/verify_npc_aegis_acquisition.py --source \"$EXACT_SOURCE\" --output test-results/phase6-preflight/npc-aegis-acquisition"
+          }
+        },
+        {
+          "first_line": 4239,
+          "last_line": 4306,
+          "utf16_start": 677792,
+          "utf16_end": 683403,
+          "raw_log_text": "2026-12-05T08:57:59.9546937Z {\n2026-12-05T08:57:59.9547474Z   \"scope\": \"diagnostic_workshop_only\",\n2026-12-05T08:57:59.9547893Z   \"release_acceptance\": false,\n2026-12-05T08:57:59.9548171Z   \"status\": \"pass\",\n2026-12-05T08:57:59.9548398Z   \"expected\": 55,\n2026-12-05T08:57:59.9548617Z   \"passed\": 55,\n2026-12-05T08:57:59.9548832Z   \"missing\": [],\n2026-12-05T08:57:59.9549064Z   \"unexpected\": [],\n2026-12-05T08:57:59.9549319Z   \"failed_or_duplicate\": [],\n2026-12-05T08:57:59.9549645Z   \"source_commit\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\n2026-12-05T08:57:59.9550345Z   \"methods\": [\n2026-12-05T08:57:59.9550691Z     \"assignedpubliccityworkshopfurnishesrealnativepaironlyonce\",\n2026-12-05T08:57:59.9551238Z     \"autonomouscityworkshopcompletespaidstockthroughrealnativeticks\",\n2026-12-05T08:57:59.9551740Z     \"autonomousrefiningconsumesoneunitfrommultistackownedlots\",\n2026-12-05T08:57:59.9552246Z     \"autonomousrefininglocksactualmaterialandfueluntilcompletednativework\",\n2026-12-05T08:57:59.9552774Z     \"cachednativeworkshophandlersobeysavedstockreservation\",\n2026-12-05T08:57:59.9553309Z     \"depositreceiptssurvivecompressedsaveanddenyduplicateclaims\",\n2026-12-05T08:57:59.9553869Z     \"exactconfirmedorecellspersistwithoutgrantinglegacyorreplay\",\n2026-12-05T08:57:59.9554482Z     \"exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload\",\n2026-12-05T08:57:59.9555104Z     \"expandedbattleaxeskeepnativedivisioncapsandresources\",\n2026-12-05T08:57:59.9555590Z     \"expandedbluntweaponskeepnativedivisioncapsandresources\",\n2026-12-05T08:57:59.9556060Z     \"expandedkatanaskeepnativedivisioncapsandresources\",\n2026-12-05T08:57:59.9556555Z     \"expandedmeleerejectsunreviewedenhancementsandspecialfamilies\",\n2026-12-05T08:57:59.9557186Z     \"expandedpolearmskeepnativedivisioncapsandresources\",\n2026-12-05T08:57:59.9557821Z     \"explicitnativelevelcapssurvivecompressedsaveandreload\",\n2026-12-05T08:57:59.9558490Z     \"invalidatednativeentrytokencannotretainprepareddungeonstate\",\n2026-12-05T08:57:59.9559126Z     \"nativeanvilmanufacturesprimordiumgreatblade\",\n2026-12-05T08:57:59.9559574Z     \"nativeanvilmanufacturesregenerationring\",\n2026-12-05T08:57:59.9560628Z     \"nativeanvilmanufacturesuniqueaegisprecursor\",\n2026-12-05T08:57:59.9561162Z     \"nativeanvilmanufacturesvoidsteelsaber\",\n2026-12-05T08:57:59.9561544Z     \"nativedonoranvilassemblescrystalalloysword\",\n2026-12-05T08:57:59.9562177Z     \"nativedonoranvilassemblespackedcrystalalloybow\",\n2026-12-05T08:57:59.9562711Z     \"nativefighterusespaidwornbattleaxewithoutreplacingitscustody\",\n2026-12-05T08:57:59.9563228Z     \"nativefighterusespaidwornhighkatanawithoutrankgrant\",\n2026-12-05T08:57:59.9563709Z     \"nativefighterusespaidwornhighpolearmwithoutrankgrant\",\n2026-12-05T08:57:59.9564172Z     \"nativefighterusespaidwornkatanathroughnativemelee\",\n2026-12-05T08:57:59.9564627Z     \"nativefighterusespaidwornmacethroughnativemelee\",\n2026-12-05T08:57:59.9565095Z     \"nativefighterusespaidwornpolearmthroughnativemelee\",\n2026-12-05T08:57:59.9565589Z     \"nativefighterusespaidwornwarhammerwithoutrankgrant\",\n2026-12-05T08:57:59.9566089Z     \"nativefighterusespaidwornxgradebattleaxewithoutrankgrant\",\n2026-12-05T08:57:59.9566687Z     \"nativepreparedgateentrysurvivesactualoverworldbiomepoll\",\n2026-12-05T08:57:59.9567241Z     \"nativepylonpowersrealtimedforgealloying\",\n2026-12-05T08:57:59.9567889Z     \"nativetankerusespaidwornbattleaxewithoutreplacingitscustody\",\n2026-12-05T08:57:59.9568410Z     \"nativetankerusespaidwornhighkatanawithoutrankgrant\",\n2026-12-05T08:57:59.9568961Z     \"nativetankerusespaidwornhighpolearmwithoutrankgrant\",\n2026-12-05T08:57:59.9569416Z     \"nativetankerusespaidwornkatanathroughnativemelee\",\n2026-12-05T08:57:59.9569837Z     \"nativetankerusespaidwornmacethroughnativemelee\",\n2026-12-05T08:57:59.9570563Z     \"nativetankerusespaidwornpolearmthroughnativemelee\",\n2026-12-05T08:57:59.9571178Z     \"nativetankerusespaidwornwarhammerwithoutrankgrant\",\n2026-12-05T08:57:59.9571752Z     \"nativetankerusespaidwornxgradebattleaxewithoutrankgrant\",\n2026-12-05T08:57:59.9572235Z     \"nativetwoslotanvilproducesswordandinfusedarmor\",\n2026-12-05T08:57:59.9572680Z     \"nativeworkshopactivationhonorsdefaultsandoptout\",\n2026-12-05T08:57:59.9573175Z     \"nativeworkshopcheckpointcollectsandreopensrealstation\",\n2026-12-05T08:57:59.9573713Z     \"nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness\",\n2026-12-05T08:57:59.9574245Z     \"nativeworkshopisolationrejectssharedpylonnetwork\",\n2026-12-05T08:57:59.9574710Z     \"newnativeworldrulesdefaulttounlimitedplayerlevels\",\n2026-12-05T08:57:59.9575209Z     \"npcnavigationjumpusesoriginalaccessoryandnativevelocity\",\n2026-12-05T08:57:59.9575771Z     \"npcnightvisionpaysonlyforactualdarkapproachingnativethreat\",\n2026-12-05T08:57:59.9576376Z     \"npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline\",\n2026-12-05T08:57:59.9576903Z     \"npcsoulanchorpaysforonenativefatalhitward\",\n2026-12-05T08:57:59.9577400Z     \"paidexpandedmeleeownershippreservesunsupportednativeloadouts\",\n2026-12-05T08:57:59.9577959Z     \"paidexpandedmeleereinforcementretainscapsandexactcosts\",\n2026-12-05T08:57:59.9578530Z     \"paidmaterialassayconsumesoriginalsandarchivesonceafternativework\",\n2026-12-05T08:57:59.9579312Z     \"privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts\",\n2026-12-05T08:57:59.9580253Z     \"unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody\",\n2026-12-05T08:57:59.9580876Z     \"worlduniqueaegishasoneidentityandguardedpaidtokentransitions\"\n2026-12-05T08:57:59.9581339Z   ]\n2026-12-05T08:57:59.9581612Z }",
+          "raw_log_identity": {
+            "size_bytes": 5611,
+            "sha256": "d0d822096149cf1cd8d47a84a60b8afb2626de2d1a3f353f5615840073640e13",
+            "git_blob": "86b3444501685732804557fe930d842606ba5a4d"
+          },
+          "timestamp_removed_json_view": "{\n  \"scope\": \"diagnostic_workshop_only\",\n  \"release_acceptance\": false,\n  \"status\": \"pass\",\n  \"expected\": 55,\n  \"passed\": 55,\n  \"missing\": [],\n  \"unexpected\": [],\n  \"failed_or_duplicate\": [],\n  \"source_commit\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\n  \"methods\": [\n    \"assignedpubliccityworkshopfurnishesrealnativepaironlyonce\",\n    \"autonomouscityworkshopcompletespaidstockthroughrealnativeticks\",\n    \"autonomousrefiningconsumesoneunitfrommultistackownedlots\",\n    \"autonomousrefininglocksactualmaterialandfueluntilcompletednativework\",\n    \"cachednativeworkshophandlersobeysavedstockreservation\",\n    \"depositreceiptssurvivecompressedsaveanddenyduplicateclaims\",\n    \"exactconfirmedorecellspersistwithoutgrantinglegacyorreplay\",\n    \"exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload\",\n    \"expandedbattleaxeskeepnativedivisioncapsandresources\",\n    \"expandedbluntweaponskeepnativedivisioncapsandresources\",\n    \"expandedkatanaskeepnativedivisioncapsandresources\",\n    \"expandedmeleerejectsunreviewedenhancementsandspecialfamilies\",\n    \"expandedpolearmskeepnativedivisioncapsandresources\",\n    \"explicitnativelevelcapssurvivecompressedsaveandreload\",\n    \"invalidatednativeentrytokencannotretainprepareddungeonstate\",\n    \"nativeanvilmanufacturesprimordiumgreatblade\",\n    \"nativeanvilmanufacturesregenerationring\",\n    \"nativeanvilmanufacturesuniqueaegisprecursor\",\n    \"nativeanvilmanufacturesvoidsteelsaber\",\n    \"nativedonoranvilassemblescrystalalloysword\",\n    \"nativedonoranvilassemblespackedcrystalalloybow\",\n    \"nativefighterusespaidwornbattleaxewithoutreplacingitscustody\",\n    \"nativefighterusespaidwornhighkatanawithoutrankgrant\",\n    \"nativefighterusespaidwornhighpolearmwithoutrankgrant\",\n    \"nativefighterusespaidwornkatanathroughnativemelee\",\n    \"nativefighterusespaidwornmacethroughnativemelee\",\n    \"nativefighterusespaidwornpolearmthroughnativemelee\",\n    \"nativefighterusespaidwornwarhammerwithoutrankgrant\",\n    \"nativefighterusespaidwornxgradebattleaxewithoutrankgrant\",\n    \"nativepreparedgateentrysurvivesactualoverworldbiomepoll\",\n    \"nativepylonpowersrealtimedforgealloying\",\n    \"nativetankerusespaidwornbattleaxewithoutreplacingitscustody\",\n    \"nativetankerusespaidwornhighkatanawithoutrankgrant\",\n    \"nativetankerusespaidwornhighpolearmwithoutrankgrant\",\n    \"nativetankerusespaidwornkatanathroughnativemelee\",\n    \"nativetankerusespaidwornmacethroughnativemelee\",\n    \"nativetankerusespaidwornpolearmthroughnativemelee\",\n    \"nativetankerusespaidwornwarhammerwithoutrankgrant\",\n    \"nativetankerusespaidwornxgradebattleaxewithoutrankgrant\",\n    \"nativetwoslotanvilproducesswordandinfusedarmor\",\n    \"nativeworkshopactivationhonorsdefaultsandoptout\",\n    \"nativeworkshopcheckpointcollectsandreopensrealstation\",\n    \"nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness\",\n    \"nativeworkshopisolationrejectssharedpylonnetwork\",\n    \"newnativeworldrulesdefaulttounlimitedplayerlevels\",\n    \"npcnavigationjumpusesoriginalaccessoryandnativevelocity\",\n    \"npcnightvisionpaysonlyforactualdarkapproachingnativethreat\",\n    \"npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline\",\n    \"npcsoulanchorpaysforonenativefatalhitward\",\n    \"paidexpandedmeleeownershippreservesunsupportednativeloadouts\",\n    \"paidexpandedmeleereinforcementretainscapsandexactcosts\",\n    \"paidmaterialassayconsumesoriginalsandarchivesonceafternativework\",\n    \"privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts\",\n    \"unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody\",\n    \"worlduniqueaegishasoneidentityandguardedpaidtokentransitions\"\n  ]\n}",
+          "json_view_identity": {
+            "size_bytes": 3639,
+            "sha256": "fad8f73270d36b16ff9aaabdd3bdc55d68abb88e19faefd4c16319f61c224828",
+            "git_blob": "00a6e3cb095d30b28fcadf23e32e882e672c8d39"
+          },
+          "parsed": {
+            "scope": "diagnostic_workshop_only",
+            "release_acceptance": false,
+            "status": "pass",
+            "expected": 55,
+            "passed": 55,
+            "missing": [],
+            "unexpected": [],
+            "failed_or_duplicate": [],
+            "source_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+            "methods": [
+              "assignedpubliccityworkshopfurnishesrealnativepaironlyonce",
+              "autonomouscityworkshopcompletespaidstockthroughrealnativeticks",
+              "autonomousrefiningconsumesoneunitfrommultistackownedlots",
+              "autonomousrefininglocksactualmaterialandfueluntilcompletednativework",
+              "cachednativeworkshophandlersobeysavedstockreservation",
+              "depositreceiptssurvivecompressedsaveanddenyduplicateclaims",
+              "exactconfirmedorecellspersistwithoutgrantinglegacyorreplay",
+              "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+              "expandedbattleaxeskeepnativedivisioncapsandresources",
+              "expandedbluntweaponskeepnativedivisioncapsandresources",
+              "expandedkatanaskeepnativedivisioncapsandresources",
+              "expandedmeleerejectsunreviewedenhancementsandspecialfamilies",
+              "expandedpolearmskeepnativedivisioncapsandresources",
+              "explicitnativelevelcapssurvivecompressedsaveandreload",
+              "invalidatednativeentrytokencannotretainprepareddungeonstate",
+              "nativeanvilmanufacturesprimordiumgreatblade",
+              "nativeanvilmanufacturesregenerationring",
+              "nativeanvilmanufacturesuniqueaegisprecursor",
+              "nativeanvilmanufacturesvoidsteelsaber",
+              "nativedonoranvilassemblescrystalalloysword",
+              "nativedonoranvilassemblespackedcrystalalloybow",
+              "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+              "nativefighterusespaidwornhighkatanawithoutrankgrant",
+              "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+              "nativefighterusespaidwornkatanathroughnativemelee",
+              "nativefighterusespaidwornmacethroughnativemelee",
+              "nativefighterusespaidwornpolearmthroughnativemelee",
+              "nativefighterusespaidwornwarhammerwithoutrankgrant",
+              "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+              "nativepreparedgateentrysurvivesactualoverworldbiomepoll",
+              "nativepylonpowersrealtimedforgealloying",
+              "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+              "nativetankerusespaidwornhighkatanawithoutrankgrant",
+              "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+              "nativetankerusespaidwornkatanathroughnativemelee",
+              "nativetankerusespaidwornmacethroughnativemelee",
+              "nativetankerusespaidwornpolearmthroughnativemelee",
+              "nativetankerusespaidwornwarhammerwithoutrankgrant",
+              "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+              "nativetwoslotanvilproducesswordandinfusedarmor",
+              "nativeworkshopactivationhonorsdefaultsandoptout",
+              "nativeworkshopcheckpointcollectsandreopensrealstation",
+              "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+              "nativeworkshopisolationrejectssharedpylonnetwork",
+              "newnativeworldrulesdefaulttounlimitedplayerlevels",
+              "npcnavigationjumpusesoriginalaccessoryandnativevelocity",
+              "npcnightvisionpaysonlyforactualdarkapproachingnativethreat",
+              "npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline",
+              "npcsoulanchorpaysforonenativefatalhitward",
+              "paidexpandedmeleeownershippreservesunsupportednativeloadouts",
+              "paidexpandedmeleereinforcementretainscapsandexactcosts",
+              "paidmaterialassayconsumesoriginalsandarchivesonceafternativework",
+              "privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts",
+              "unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody",
+              "worlduniqueaegishasoneidentityandguardedpaidtokentransitions"
+            ]
+          },
+          "preceding_command": {
+            "line": 4220,
+            "text": "2026-12-05T08:57:59.9141669Z ##[group]Run mkdir -p test-results/phase6-preflight"
+          }
+        }
+      ],
+      "actions_error_marker_count": 0,
+      "terminal_metadata_conclusion": "success",
+      "lane_result": "pass",
+      "scope": "Original timestamped log plus exact registered terminal job/source binding. Complete original artifacts have not been independently acquired or replayed by this owner."
+    },
+    {
+      "allocation": {
+        "lane": "preflight-windows",
+        "owner": "native",
+        "run_id": 47501304568,
+        "job_id": 145615714407,
+        "job_name": "windows-workshop-qualification",
+        "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+        "checkout_role": "head",
+        "expected_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "expected_base": null,
+        "artifact_names": [
+          "phase6-workshop-windows-157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        ],
+        "status_at_registration": "in_progress",
+        "conclusion_at_registration": null,
+        "original_log_budget": 1,
+        "original_log_consumed": false,
+        "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+        "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent."
+      },
+      "original": {
+        "size_bytes": 557393,
+        "sha256": "123edd70d13c2663a5187ea2c2105061ff310534b8278d35e25f2dd997129d10",
+        "git_blob": "918a05d7d1a64d9a71112304ccef0a9f71a00ef3"
+      },
+      "custody": "f0085e65e6fee1bb71edf73f5f4c15cc2fc080fc",
+      "terminal_binding": "9de39ce1ddfc11c75659a99b2870f8b32bf6cae0",
+      "whole_original_saved_readback_before_analysis": true,
+      "actual_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "checkout_selection": {
+        "first_line": 165,
+        "last_line": 166,
+        "utf16_start": 13153,
+        "utf16_end": 13316,
+        "text": "2026-12-05T08:52:38.8558348Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" log -1 --format=%H\r\n2026-12-05T08:52:38.8796031Z 157af49f3f8073843c6bb5a89d70df3dc34ec2a5\r",
+        "identity": {
+          "size_bytes": 163,
+          "sha256": "0ed1aa737d37b60f24efb7ba28b583e556ebbd398c665254c973e970461e45c5",
+          "git_blob": "f6cb3cc7dc2d9e15bf351b908abf59cc65c735eb"
+        }
+      },
+      "verifier_records": [
+        {
+          "first_line": 2112,
+          "last_line": 2140,
+          "utf16_start": 277596,
+          "utf16_end": 280081,
+          "raw_log_text": "2026-12-05T08:56:45.8028648Z {\r\n2026-12-05T08:56:45.8028948Z   \"schema\": 1,\r\n2026-12-05T08:56:45.8029406Z   \"scope\": \"native_npc_first_aegis_acquisition\",\r\n2026-12-05T08:56:45.8029712Z   \"status\": \"pass\",\r\n2026-12-05T08:56:45.8029939Z   \"test\": \"huntersgates:npc_aegis_native_acquisition\",\r\n2026-12-05T08:56:45.8030213Z   \"expected\": 1,\r\n2026-12-05T08:56:45.8030376Z   \"passed\": 1,\r\n2026-12-05T08:56:45.8030599Z   \"fresh_world_run\": \"85c4f98e-5158-4b60-946c-0d981e87c93a\",\r\n2026-12-05T08:56:45.8030895Z   \"npc_first_owner\": true,\r\n2026-12-05T08:56:45.8031126Z   \"original_use_and_resale\": true,\r\n2026-12-05T08:56:45.8031345Z   \"artifact_sha256\": {\r\n2026-12-05T08:56:45.8031672Z     \"native.xml\": \"305fb7e16f181079941d4ab6456ecb9cedb839b1257c6dfaccfe2e9fa13c7a52\",\r\n2026-12-05T08:56:45.8032211Z     \"evidence.json\": \"2aaa55a4c265b6c5fa4741e55efb9ad3b41f797ceb769fd75edb6074ae29befe\",\r\n2026-12-05T08:56:45.8032814Z     \"fresh-world.marker\": \"ed6a1ea795f5fed1eef2eb1f7e5dc9a887e675213a27f7305b83607287c75547\",\r\n2026-12-05T08:56:45.8033632Z     \"source-manifest.json\": \"1bbdf8f830c193a4fe98157d100558e6f782652baae438f42f8b8e3a01bc2416\",\r\n2026-12-05T08:56:45.8034238Z     \"native-data/npc-aegis-acquired-inventory.nbt\": \"ff7daf69b367d385d0f823255ab8de88fb176b3fd1787120ab7c45a815d3a46c\",\r\n2026-12-05T08:56:45.8034873Z     \"native-data/huntersgates_unique_aegis.dat\": \"f829a95238bad48fb4b39e500ed8d11561ef6836057c0188698781e8c4890a5b\",\r\n2026-12-05T08:56:45.8035496Z     \"native-data/npc-aegis-funded-escrow.nbt\": \"08395182183e7efde2de5f41131931b37bd4cc87e3539da11333fe790dc56ea9\",\r\n2026-12-05T08:56:45.8036113Z     \"native-data/npc-aegis-restored-escrow.nbt\": \"53c0fc78eef8f9e1d1fcee5f2b5a063693120bd0c8b93b2b72e81c827874f27d\",\r\n2026-12-05T08:56:45.8036746Z     \"native-data/npc-aegis-restored-ledger.dat\": \"f6ae9127f06a5841a50df3079206ac7a991e1f9dfd81eecca5349b28ca02a06f\"\r\n2026-12-05T08:56:45.8037146Z   },\r\n2026-12-05T08:56:45.8037436Z   \"source_manifest_sha256\": \"1bbdf8f830c193a4fe98157d100558e6f782652baae438f42f8b8e3a01bc2416\",\r\n2026-12-05T08:56:45.8037902Z   \"runtime_profile\": \"pack-cities-transport-society-no-tacz\",\r\n2026-12-05T08:56:45.8038181Z   \"source_files\": 2988,\r\n2026-12-05T08:56:45.8038350Z   \"compiled_files\": 3288,\r\n2026-12-05T08:56:45.8038536Z   \"workspace_bytes_verified\": true,\r\n2026-12-05T08:56:45.8038787Z   \"source_commit\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\r\n2026-12-05T08:56:45.8039073Z   \"committed_source_clean\": true\r\n2026-12-05T08:56:45.8039258Z }\r",
+          "raw_log_identity": {
+            "size_bytes": 2485,
+            "sha256": "1cebe60abb1d01fd893eb6a3dab3764fd04d318983975de78e676e348629529e",
+            "git_blob": "152fd5f8a5ad57b48873993504015304e89947c8"
+          },
+          "timestamp_removed_json_view": "{\r\n  \"schema\": 1,\r\n  \"scope\": \"native_npc_first_aegis_acquisition\",\r\n  \"status\": \"pass\",\r\n  \"test\": \"huntersgates:npc_aegis_native_acquisition\",\r\n  \"expected\": 1,\r\n  \"passed\": 1,\r\n  \"fresh_world_run\": \"85c4f98e-5158-4b60-946c-0d981e87c93a\",\r\n  \"npc_first_owner\": true,\r\n  \"original_use_and_resale\": true,\r\n  \"artifact_sha256\": {\r\n    \"native.xml\": \"305fb7e16f181079941d4ab6456ecb9cedb839b1257c6dfaccfe2e9fa13c7a52\",\r\n    \"evidence.json\": \"2aaa55a4c265b6c5fa4741e55efb9ad3b41f797ceb769fd75edb6074ae29befe\",\r\n    \"fresh-world.marker\": \"ed6a1ea795f5fed1eef2eb1f7e5dc9a887e675213a27f7305b83607287c75547\",\r\n    \"source-manifest.json\": \"1bbdf8f830c193a4fe98157d100558e6f782652baae438f42f8b8e3a01bc2416\",\r\n    \"native-data/npc-aegis-acquired-inventory.nbt\": \"ff7daf69b367d385d0f823255ab8de88fb176b3fd1787120ab7c45a815d3a46c\",\r\n    \"native-data/huntersgates_unique_aegis.dat\": \"f829a95238bad48fb4b39e500ed8d11561ef6836057c0188698781e8c4890a5b\",\r\n    \"native-data/npc-aegis-funded-escrow.nbt\": \"08395182183e7efde2de5f41131931b37bd4cc87e3539da11333fe790dc56ea9\",\r\n    \"native-data/npc-aegis-restored-escrow.nbt\": \"53c0fc78eef8f9e1d1fcee5f2b5a063693120bd0c8b93b2b72e81c827874f27d\",\r\n    \"native-data/npc-aegis-restored-ledger.dat\": \"f6ae9127f06a5841a50df3079206ac7a991e1f9dfd81eecca5349b28ca02a06f\"\r\n  },\r\n  \"source_manifest_sha256\": \"1bbdf8f830c193a4fe98157d100558e6f782652baae438f42f8b8e3a01bc2416\",\r\n  \"runtime_profile\": \"pack-cities-transport-society-no-tacz\",\r\n  \"source_files\": 2988,\r\n  \"compiled_files\": 3288,\r\n  \"workspace_bytes_verified\": true,\r\n  \"source_commit\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\r\n  \"committed_source_clean\": true\r\n}\r",
+          "json_view_identity": {
+            "size_bytes": 1644,
+            "sha256": "2ecb9c1aafbd4cb580d6004355c94dd1fb5f5c1c98b2472b7d150c521f0a4fb4",
+            "git_blob": "cfc7c5bd3c60fe0a175fbe0f207c7c2b4f9cf2b9"
+          },
+          "parsed": {
+            "schema": 1,
+            "scope": "native_npc_first_aegis_acquisition",
+            "status": "pass",
+            "test": "huntersgates:npc_aegis_native_acquisition",
+            "expected": 1,
+            "passed": 1,
+            "fresh_world_run": "85c4f98e-5158-4b60-946c-0d981e87c93a",
+            "npc_first_owner": true,
+            "original_use_and_resale": true,
+            "artifact_sha256": {
+              "native.xml": "305fb7e16f181079941d4ab6456ecb9cedb839b1257c6dfaccfe2e9fa13c7a52",
+              "evidence.json": "2aaa55a4c265b6c5fa4741e55efb9ad3b41f797ceb769fd75edb6074ae29befe",
+              "fresh-world.marker": "ed6a1ea795f5fed1eef2eb1f7e5dc9a887e675213a27f7305b83607287c75547",
+              "source-manifest.json": "1bbdf8f830c193a4fe98157d100558e6f782652baae438f42f8b8e3a01bc2416",
+              "native-data/npc-aegis-acquired-inventory.nbt": "ff7daf69b367d385d0f823255ab8de88fb176b3fd1787120ab7c45a815d3a46c",
+              "native-data/huntersgates_unique_aegis.dat": "f829a95238bad48fb4b39e500ed8d11561ef6836057c0188698781e8c4890a5b",
+              "native-data/npc-aegis-funded-escrow.nbt": "08395182183e7efde2de5f41131931b37bd4cc87e3539da11333fe790dc56ea9",
+              "native-data/npc-aegis-restored-escrow.nbt": "53c0fc78eef8f9e1d1fcee5f2b5a063693120bd0c8b93b2b72e81c827874f27d",
+              "native-data/npc-aegis-restored-ledger.dat": "f6ae9127f06a5841a50df3079206ac7a991e1f9dfd81eecca5349b28ca02a06f"
+            },
+            "source_manifest_sha256": "1bbdf8f830c193a4fe98157d100558e6f782652baae438f42f8b8e3a01bc2416",
+            "runtime_profile": "pack-cities-transport-society-no-tacz",
+            "source_files": 2988,
+            "compiled_files": 3288,
+            "workspace_bytes_verified": true,
+            "source_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+            "committed_source_clean": true
+          },
+          "preceding_command": {
+            "line": 2097,
+            "text": "2026-12-05T08:56:44.9386750Z ##[group]Run python tools/verify_npc_aegis_acquisition.py --source \"$env:EXACT_SOURCE\" --output test-results/phase6-windows/npc-aegis-acquisition\r"
+          }
+        },
+        {
+          "first_line": 3372,
+          "last_line": 3466,
+          "utf16_start": 543343,
+          "utf16_end": 551145,
+          "raw_log_text": "2026-12-05T08:57:45.9055358Z {\r\n2026-12-05T08:57:45.9055699Z   \"scope\": \"windows_workshop_qualification\",\r\n2026-12-05T08:57:45.9055992Z   \"release_acceptance\": false,\r\n2026-12-05T08:57:45.9056136Z   \"status\": \"pass\",\r\n2026-12-05T08:57:45.9056303Z   \"requested_source\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\r\n2026-12-05T08:57:45.9056566Z   \"source_commit\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\r\n2026-12-05T08:57:45.9056809Z   \"source_tree\": \"ca4794a21569a009b603cb62645822dd3f20840b\",\r\n2026-12-05T08:57:45.9056971Z   \"units\": {\r\n2026-12-05T08:57:45.9057079Z     \"status\": \"pass\",\r\n2026-12-05T08:57:45.9057196Z     \"expected\": 9,\r\n2026-12-05T08:57:45.9057303Z     \"passed\": 9,\r\n2026-12-05T08:57:45.9057405Z     \"provider\": {\r\n2026-12-05T08:57:45.9057522Z       \"os_name\": \"Windows Server 2025\",\r\n2026-12-05T08:57:45.9057675Z       \"java_specification\": \"21\",\r\n2026-12-05T08:57:45.9057814Z       \"java_version\": \"21.0.13.1\",\r\n2026-12-05T08:57:45.9057983Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-05T08:57:45.9058159Z       \"file_store_type\": \"NTFS\",\r\n2026-12-05T08:57:45.9058308Z       \"windows_lock_outcome\": \"denied_then_recovered\",\r\n2026-12-05T08:57:45.9058479Z       \"original_bytes_preserved\": true\r\n2026-12-05T08:57:45.9058612Z     },\r\n2026-12-05T08:57:45.9058710Z     \"report_sha256\": {\r\n2026-12-05T08:57:45.9059034Z       \"TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml\": \"f4fec7f08466a2607882f5da8396f3eb2fe0c35d8d2380f6bb1581571f89538a\",\r\n2026-12-05T08:57:45.9059808Z       \"TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml\": \"6b384c3887345b9b10b47f6787d31865ce8034ab0230bab67fe2e088a9c4b361\",\r\n2026-12-05T08:57:45.9060384Z       \"TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml\": \"2635c451e46e247f6ab2fa513ebe8ff95cd7476bf83c024c641152ea0b6d6eb1\"\r\n2026-12-05T08:57:45.9060743Z     }\r\n2026-12-05T08:57:45.9060837Z   },\r\n2026-12-05T08:57:45.9060926Z   \"native\": {\r\n2026-12-05T08:57:45.9061043Z     \"scope\": \"diagnostic_workshop_only\",\r\n2026-12-05T08:57:45.9061191Z     \"release_acceptance\": false,\r\n2026-12-05T08:57:45.9061318Z     \"status\": \"pass\",\r\n2026-12-05T08:57:45.9061427Z     \"expected\": 55,\r\n2026-12-05T08:57:45.9061532Z     \"passed\": 55,\r\n2026-12-05T08:57:45.9061634Z     \"missing\": [],\r\n2026-12-05T08:57:45.9061738Z     \"unexpected\": [],\r\n2026-12-05T08:57:45.9063220Z     \"failed_or_duplicate\": [],\r\n2026-12-05T08:57:45.9063463Z     \"methods\": [\r\n2026-12-05T08:57:45.9063658Z       \"assignedpubliccityworkshopfurnishesrealnativepaironlyonce\",\r\n2026-12-05T08:57:45.9063952Z       \"autonomouscityworkshopcompletespaidstockthroughrealnativeticks\",\r\n2026-12-05T08:57:45.9064244Z       \"autonomousrefiningconsumesoneunitfrommultistackownedlots\",\r\n2026-12-05T08:57:45.9064542Z       \"autonomousrefininglocksactualmaterialandfueluntilcompletednativework\",\r\n2026-12-05T08:57:45.9064825Z       \"cachednativeworkshophandlersobeysavedstockreservation\",\r\n2026-12-05T08:57:45.9065080Z       \"depositreceiptssurvivecompressedsaveanddenyduplicateclaims\",\r\n2026-12-05T08:57:45.9065345Z       \"exactconfirmedorecellspersistwithoutgrantinglegacyorreplay\",\r\n2026-12-05T08:57:45.9065661Z       \"exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload\",\r\n2026-12-05T08:57:45.9065967Z       \"expandedbattleaxeskeepnativedivisioncapsandresources\",\r\n2026-12-05T08:57:45.9066214Z       \"expandedbluntweaponskeepnativedivisioncapsandresources\",\r\n2026-12-05T08:57:45.9066454Z       \"expandedkatanaskeepnativedivisioncapsandresources\",\r\n2026-12-05T08:57:45.9066847Z       \"expandedmeleerejectsunreviewedenhancementsandspecialfamilies\",\r\n2026-12-05T08:57:45.9067096Z       \"expandedpolearmskeepnativedivisioncapsandresources\",\r\n2026-12-05T08:57:45.9067330Z       \"explicitnativelevelcapssurvivecompressedsaveandreload\",\r\n2026-12-05T08:57:45.9067586Z       \"invalidatednativeentrytokencannotretainprepareddungeonstate\",\r\n2026-12-05T08:57:45.9067822Z       \"nativeanvilmanufacturesprimordiumgreatblade\",\r\n2026-12-05T08:57:45.9068104Z       \"nativeanvilmanufacturesregenerationring\",\r\n2026-12-05T08:57:45.9068326Z       \"nativeanvilmanufacturesuniqueaegisprecursor\",\r\n2026-12-05T08:57:45.9068514Z       \"nativeanvilmanufacturesvoidsteelsaber\",\r\n2026-12-05T08:57:45.9068694Z       \"nativedonoranvilassemblescrystalalloysword\",\r\n2026-12-05T08:57:45.9068905Z       \"nativedonoranvilassemblespackedcrystalalloybow\",\r\n2026-12-05T08:57:45.9069177Z       \"nativefighterusespaidwornbattleaxewithoutreplacingitscustody\",\r\n2026-12-05T08:57:45.9069446Z       \"nativefighterusespaidwornhighkatanawithoutrankgrant\",\r\n2026-12-05T08:57:45.9069684Z       \"nativefighterusespaidwornhighpolearmwithoutrankgrant\",\r\n2026-12-05T08:57:45.9069909Z       \"nativefighterusespaidwornkatanathroughnativemelee\",\r\n2026-12-05T08:57:45.9070125Z       \"nativefighterusespaidwornmacethroughnativemelee\",\r\n2026-12-05T08:57:45.9070339Z       \"nativefighterusespaidwornpolearmthroughnativemelee\",\r\n2026-12-05T08:57:45.9070561Z       \"nativefighterusespaidwornwarhammerwithoutrankgrant\",\r\n2026-12-05T08:57:45.9070824Z       \"nativefighterusespaidwornxgradebattleaxewithoutrankgrant\",\r\n2026-12-05T08:57:45.9071080Z       \"nativepreparedgateentrysurvivesactualoverworldbiomepoll\",\r\n2026-12-05T08:57:45.9071305Z       \"nativepylonpowersrealtimedforgealloying\",\r\n2026-12-05T08:57:45.9071534Z       \"nativetankerusespaidwornbattleaxewithoutreplacingitscustody\",\r\n2026-12-05T08:57:45.9071784Z       \"nativetankerusespaidwornhighkatanawithoutrankgrant\",\r\n2026-12-05T08:57:45.9072014Z       \"nativetankerusespaidwornhighpolearmwithoutrankgrant\",\r\n2026-12-05T08:57:45.9072370Z       \"nativetankerusespaidwornkatanathroughnativemelee\",\r\n2026-12-05T08:57:45.9072578Z       \"nativetankerusespaidwornmacethroughnativemelee\",\r\n2026-12-05T08:57:45.9072791Z       \"nativetankerusespaidwornpolearmthroughnativemelee\",\r\n2026-12-05T08:57:45.9073017Z       \"nativetankerusespaidwornwarhammerwithoutrankgrant\",\r\n2026-12-05T08:57:45.9073244Z       \"nativetankerusespaidwornxgradebattleaxewithoutrankgrant\",\r\n2026-12-05T08:57:45.9073479Z       \"nativetwoslotanvilproducesswordandinfusedarmor\",\r\n2026-12-05T08:57:45.9073697Z       \"nativeworkshopactivationhonorsdefaultsandoptout\",\r\n2026-12-05T08:57:45.9073929Z       \"nativeworkshopcheckpointcollectsandreopensrealstation\",\r\n2026-12-05T08:57:45.9074200Z       \"nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness\",\r\n2026-12-05T08:57:45.9074882Z       \"nativeworkshopisolationrejectssharedpylonnetwork\",\r\n2026-12-05T08:57:45.9075097Z       \"newnativeworldrulesdefaulttounlimitedplayerlevels\",\r\n2026-12-05T08:57:45.9075332Z       \"npcnavigationjumpusesoriginalaccessoryandnativevelocity\",\r\n2026-12-05T08:57:45.9075608Z       \"npcnightvisionpaysonlyforactualdarkapproachingnativethreat\",\r\n2026-12-05T08:57:45.9075900Z       \"npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline\",\r\n2026-12-05T08:57:45.9076165Z       \"npcsoulanchorpaysforonenativefatalhitward\",\r\n2026-12-05T08:57:45.9076405Z       \"paidexpandedmeleeownershippreservesunsupportednativeloadouts\",\r\n2026-12-05T08:57:45.9076675Z       \"paidexpandedmeleereinforcementretainscapsandexactcosts\",\r\n2026-12-05T08:57:45.9076952Z       \"paidmaterialassayconsumesoriginalsandarchivesonceafternativework\",\r\n2026-12-05T08:57:45.9077293Z       \"privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts\",\r\n2026-12-05T08:57:45.9077626Z       \"unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody\",\r\n2026-12-05T08:57:45.9077917Z       \"worlduniqueaegishasoneidentityandguardedpaidtokentransitions\"\r\n2026-12-05T08:57:45.9078119Z     ],\r\n2026-12-05T08:57:45.9078302Z     \"report_sha256\": \"159e32ed45b65a293b775ef73e58987179ee9e87c51b26fe116436141328eda0\"\r\n2026-12-05T08:57:45.9078519Z   }\r\n2026-12-05T08:57:45.9078611Z }\r",
+          "raw_log_identity": {
+            "size_bytes": 7802,
+            "sha256": "b8e08d006c038b551268dbfb19b47b346a4f1372ce015aaa62432128d2142191",
+            "git_blob": "9f767882916db3a1430d649fec6b11200e87cfe3"
+          },
+          "timestamp_removed_json_view": "{\r\n  \"scope\": \"windows_workshop_qualification\",\r\n  \"release_acceptance\": false,\r\n  \"status\": \"pass\",\r\n  \"requested_source\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\r\n  \"source_commit\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\r\n  \"source_tree\": \"ca4794a21569a009b603cb62645822dd3f20840b\",\r\n  \"units\": {\r\n    \"status\": \"pass\",\r\n    \"expected\": 9,\r\n    \"passed\": 9,\r\n    \"provider\": {\r\n      \"os_name\": \"Windows Server 2025\",\r\n      \"java_specification\": \"21\",\r\n      \"java_version\": \"21.0.13.1\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store_type\": \"NTFS\",\r\n      \"windows_lock_outcome\": \"denied_then_recovered\",\r\n      \"original_bytes_preserved\": true\r\n    },\r\n    \"report_sha256\": {\r\n      \"TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml\": \"f4fec7f08466a2607882f5da8396f3eb2fe0c35d8d2380f6bb1581571f89538a\",\r\n      \"TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml\": \"6b384c3887345b9b10b47f6787d31865ce8034ab0230bab67fe2e088a9c4b361\",\r\n      \"TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml\": \"2635c451e46e247f6ab2fa513ebe8ff95cd7476bf83c024c641152ea0b6d6eb1\"\r\n    }\r\n  },\r\n  \"native\": {\r\n    \"scope\": \"diagnostic_workshop_only\",\r\n    \"release_acceptance\": false,\r\n    \"status\": \"pass\",\r\n    \"expected\": 55,\r\n    \"passed\": 55,\r\n    \"missing\": [],\r\n    \"unexpected\": [],\r\n    \"failed_or_duplicate\": [],\r\n    \"methods\": [\r\n      \"assignedpubliccityworkshopfurnishesrealnativepaironlyonce\",\r\n      \"autonomouscityworkshopcompletespaidstockthroughrealnativeticks\",\r\n      \"autonomousrefiningconsumesoneunitfrommultistackownedlots\",\r\n      \"autonomousrefininglocksactualmaterialandfueluntilcompletednativework\",\r\n      \"cachednativeworkshophandlersobeysavedstockreservation\",\r\n      \"depositreceiptssurvivecompressedsaveanddenyduplicateclaims\",\r\n      \"exactconfirmedorecellspersistwithoutgrantinglegacyorreplay\",\r\n      \"exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload\",\r\n      \"expandedbattleaxeskeepnativedivisioncapsandresources\",\r\n      \"expandedbluntweaponskeepnativedivisioncapsandresources\",\r\n      \"expandedkatanaskeepnativedivisioncapsandresources\",\r\n      \"expandedmeleerejectsunreviewedenhancementsandspecialfamilies\",\r\n      \"expandedpolearmskeepnativedivisioncapsandresources\",\r\n      \"explicitnativelevelcapssurvivecompressedsaveandreload\",\r\n      \"invalidatednativeentrytokencannotretainprepareddungeonstate\",\r\n      \"nativeanvilmanufacturesprimordiumgreatblade\",\r\n      \"nativeanvilmanufacturesregenerationring\",\r\n      \"nativeanvilmanufacturesuniqueaegisprecursor\",\r\n      \"nativeanvilmanufacturesvoidsteelsaber\",\r\n      \"nativedonoranvilassemblescrystalalloysword\",\r\n      \"nativedonoranvilassemblespackedcrystalalloybow\",\r\n      \"nativefighterusespaidwornbattleaxewithoutreplacingitscustody\",\r\n      \"nativefighterusespaidwornhighkatanawithoutrankgrant\",\r\n      \"nativefighterusespaidwornhighpolearmwithoutrankgrant\",\r\n      \"nativefighterusespaidwornkatanathroughnativemelee\",\r\n      \"nativefighterusespaidwornmacethroughnativemelee\",\r\n      \"nativefighterusespaidwornpolearmthroughnativemelee\",\r\n      \"nativefighterusespaidwornwarhammerwithoutrankgrant\",\r\n      \"nativefighterusespaidwornxgradebattleaxewithoutrankgrant\",\r\n      \"nativepreparedgateentrysurvivesactualoverworldbiomepoll\",\r\n      \"nativepylonpowersrealtimedforgealloying\",\r\n      \"nativetankerusespaidwornbattleaxewithoutreplacingitscustody\",\r\n      \"nativetankerusespaidwornhighkatanawithoutrankgrant\",\r\n      \"nativetankerusespaidwornhighpolearmwithoutrankgrant\",\r\n      \"nativetankerusespaidwornkatanathroughnativemelee\",\r\n      \"nativetankerusespaidwornmacethroughnativemelee\",\r\n      \"nativetankerusespaidwornpolearmthroughnativemelee\",\r\n      \"nativetankerusespaidwornwarhammerwithoutrankgrant\",\r\n      \"nativetankerusespaidwornxgradebattleaxewithoutrankgrant\",\r\n      \"nativetwoslotanvilproducesswordandinfusedarmor\",\r\n      \"nativeworkshopactivationhonorsdefaultsandoptout\",\r\n      \"nativeworkshopcheckpointcollectsandreopensrealstation\",\r\n      \"nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness\",\r\n      \"nativeworkshopisolationrejectssharedpylonnetwork\",\r\n      \"newnativeworldrulesdefaulttounlimitedplayerlevels\",\r\n      \"npcnavigationjumpusesoriginalaccessoryandnativevelocity\",\r\n      \"npcnightvisionpaysonlyforactualdarkapproachingnativethreat\",\r\n      \"npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline\",\r\n      \"npcsoulanchorpaysforonenativefatalhitward\",\r\n      \"paidexpandedmeleeownershippreservesunsupportednativeloadouts\",\r\n      \"paidexpandedmeleereinforcementretainscapsandexactcosts\",\r\n      \"paidmaterialassayconsumesoriginalsandarchivesonceafternativework\",\r\n      \"privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts\",\r\n      \"unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody\",\r\n      \"worlduniqueaegishasoneidentityandguardedpaidtokentransitions\"\r\n    ],\r\n    \"report_sha256\": \"159e32ed45b65a293b775ef73e58987179ee9e87c51b26fe116436141328eda0\"\r\n  }\r\n}\r",
+          "json_view_identity": {
+            "size_bytes": 5047,
+            "sha256": "a187753befea15e2a74dd50377a264be52e7e5d8223b8e0e2d8a0c0b2f239296",
+            "git_blob": "730ef2e1f7ace97beff02cc25878dfc5ba51bee7"
+          },
+          "parsed": {
+            "scope": "windows_workshop_qualification",
+            "release_acceptance": false,
+            "status": "pass",
+            "requested_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+            "source_commit": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+            "source_tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+            "units": {
+              "status": "pass",
+              "expected": 9,
+              "passed": 9,
+              "provider": {
+                "os_name": "Windows Server 2025",
+                "java_specification": "21",
+                "java_version": "21.0.13.1",
+                "provider": "sun.nio.fs.WindowsFileSystemProvider",
+                "file_store_type": "NTFS",
+                "windows_lock_outcome": "denied_then_recovered",
+                "original_bytes_preserved": true
+              },
+              "report_sha256": {
+                "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": "f4fec7f08466a2607882f5da8396f3eb2fe0c35d8d2380f6bb1581571f89538a",
+                "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": "6b384c3887345b9b10b47f6787d31865ce8034ab0230bab67fe2e088a9c4b361",
+                "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": "2635c451e46e247f6ab2fa513ebe8ff95cd7476bf83c024c641152ea0b6d6eb1"
+              }
+            },
+            "native": {
+              "scope": "diagnostic_workshop_only",
+              "release_acceptance": false,
+              "status": "pass",
+              "expected": 55,
+              "passed": 55,
+              "missing": [],
+              "unexpected": [],
+              "failed_or_duplicate": [],
+              "methods": [
+                "assignedpubliccityworkshopfurnishesrealnativepaironlyonce",
+                "autonomouscityworkshopcompletespaidstockthroughrealnativeticks",
+                "autonomousrefiningconsumesoneunitfrommultistackownedlots",
+                "autonomousrefininglocksactualmaterialandfueluntilcompletednativework",
+                "cachednativeworkshophandlersobeysavedstockreservation",
+                "depositreceiptssurvivecompressedsaveanddenyduplicateclaims",
+                "exactconfirmedorecellspersistwithoutgrantinglegacyorreplay",
+                "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+                "expandedbattleaxeskeepnativedivisioncapsandresources",
+                "expandedbluntweaponskeepnativedivisioncapsandresources",
+                "expandedkatanaskeepnativedivisioncapsandresources",
+                "expandedmeleerejectsunreviewedenhancementsandspecialfamilies",
+                "expandedpolearmskeepnativedivisioncapsandresources",
+                "explicitnativelevelcapssurvivecompressedsaveandreload",
+                "invalidatednativeentrytokencannotretainprepareddungeonstate",
+                "nativeanvilmanufacturesprimordiumgreatblade",
+                "nativeanvilmanufacturesregenerationring",
+                "nativeanvilmanufacturesuniqueaegisprecursor",
+                "nativeanvilmanufacturesvoidsteelsaber",
+                "nativedonoranvilassemblescrystalalloysword",
+                "nativedonoranvilassemblespackedcrystalalloybow",
+                "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+                "nativefighterusespaidwornhighkatanawithoutrankgrant",
+                "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+                "nativefighterusespaidwornkatanathroughnativemelee",
+                "nativefighterusespaidwornmacethroughnativemelee",
+                "nativefighterusespaidwornpolearmthroughnativemelee",
+                "nativefighterusespaidwornwarhammerwithoutrankgrant",
+                "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+                "nativepreparedgateentrysurvivesactualoverworldbiomepoll",
+                "nativepylonpowersrealtimedforgealloying",
+                "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+                "nativetankerusespaidwornhighkatanawithoutrankgrant",
+                "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+                "nativetankerusespaidwornkatanathroughnativemelee",
+                "nativetankerusespaidwornmacethroughnativemelee",
+                "nativetankerusespaidwornpolearmthroughnativemelee",
+                "nativetankerusespaidwornwarhammerwithoutrankgrant",
+                "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+                "nativetwoslotanvilproducesswordandinfusedarmor",
+                "nativeworkshopactivationhonorsdefaultsandoptout",
+                "nativeworkshopcheckpointcollectsandreopensrealstation",
+                "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+                "nativeworkshopisolationrejectssharedpylonnetwork",
+                "newnativeworldrulesdefaulttounlimitedplayerlevels",
+                "npcnavigationjumpusesoriginalaccessoryandnativevelocity",
+                "npcnightvisionpaysonlyforactualdarkapproachingnativethreat",
+                "npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline",
+                "npcsoulanchorpaysforonenativefatalhitward",
+                "paidexpandedmeleeownershippreservesunsupportednativeloadouts",
+                "paidexpandedmeleereinforcementretainscapsandexactcosts",
+                "paidmaterialassayconsumesoriginalsandarchivesonceafternativework",
+                "privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts",
+                "unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody",
+                "worlduniqueaegishasoneidentityandguardedpaidtokentransitions"
+              ],
+              "report_sha256": "159e32ed45b65a293b775ef73e58987179ee9e87c51b26fe116436141328eda0"
+            }
+          },
+          "preceding_command": {
+            "line": 3357,
+            "text": "2026-12-05T08:57:44.9473496Z ##[group]Run python tools/verify_phase6_workshop_windows.py --source \"$env:EXACT_SOURCE\" --native-report addon/build/gametest-world/gametest-results.xml --unit-reports addon/build/test-results/test --output test-results/phase6-windows/qualification.json\r"
+          }
+        }
+      ],
+      "actions_error_marker_count": 0,
+      "terminal_metadata_conclusion": "success",
+      "lane_result": "pass",
+      "scope": "Original timestamped log plus exact registered terminal job/source binding. Complete original artifacts have not been independently acquired or replayed by this owner."
+    },
+    {
+      "allocation": {
+        "lane": "staff",
+        "owner": "native",
+        "run_id": 47501304718,
+        "job_id": 145615714842,
+        "job_name": "native-staff / native-staff-candidate",
+        "workflow": ".github/workflows/powers.yml",
+        "checkout_role": "merge",
+        "expected_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "expected_base": null,
+        "artifact_names": [
+          "wukong-native-staff-diagnostics"
+        ],
+        "status_at_registration": "queued",
+        "conclusion_at_registration": null,
+        "original_log_budget": 1,
+        "original_log_consumed": false,
+        "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+        "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent."
+      },
+      "original": {
+        "size_bytes": 248968,
+        "sha256": "68d41a002d224e5d977cff78c3551636160fd4f73ed901c7d5d3dbb72eecba4b",
+        "git_blob": "1d50329467d343f1548db20bfec734198245a5b5"
+      },
+      "custody": "f9ada3c6518226c5acb7cdccaa7eea98c2d54769",
+      "terminal_binding": "24d43cb13d9d98f5954c99a3eb071654d2a74d2d",
+      "whole_original_saved_readback_before_analysis": true,
+      "actual_checkout_source": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+      "checkout_selection": {
+        "first_line": 128,
+        "last_line": 129,
+        "utf16_start": 9547,
+        "utf16_end": 9686,
+        "text": "2026-12-05T08:57:05.8128983Z [command]/usr/bin/git log -1 --format=%H\n2026-12-05T08:57:05.8154814Z e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+        "identity": {
+          "size_bytes": 139,
+          "sha256": "03ac123aade193b495b171e024a98998cb32f8d618413a352c41e37069ec7eb4",
+          "git_blob": "bc379d46a8fe48eeceaad322b8169318fe76bd5b"
+        }
+      },
+      "verifier_records": [
+        {
+          "first_line": 881,
+          "last_line": 925,
+          "utf16_start": 102289,
+          "utf16_end": 105666,
+          "raw_log_text": "2026-12-05T08:58:46.1557962Z {\n2026-12-05T08:58:46.1558213Z   \"schema\": 1,\n2026-12-05T08:58:46.1558432Z   \"status\": \"pass\",\n2026-12-05T08:58:46.1559030Z   \"source_commit\": \"e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f\",\n2026-12-05T08:58:46.1559341Z   \"tests\": [\n2026-12-05T08:58:46.1559588Z     \"exactstaffregistryhasnoplayablespells\",\n2026-12-05T08:58:46.1559986Z     \"nativestancerequestspreservefocusandrejectinvalidinput\",\n2026-12-05T08:58:46.1560457Z     \"originalnativepacketguardallowsonlymatchingphysicalinput\",\n2026-12-05T08:58:46.1560968Z     \"originalstaffanimationclipsloadondedicatedserver\",\n2026-12-05T08:58:46.1561214Z     \"stancehandoffusestheactuallytickednativedecaykey\"\n2026-12-05T08:58:46.1561406Z   ],\n2026-12-05T08:58:46.1561520Z   \"passed\": 5,\n2026-12-05T08:58:46.1561747Z   \"report_sha256\": \"07229b22a75c759fff8174748dda42f58a080076478c86303a81a72ca66232ff\",\n2026-12-05T08:58:46.1561979Z   \"runtime\": {\n2026-12-05T08:58:46.1562208Z     \"path\": \"META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar\",\n2026-12-05T08:58:46.1562525Z     \"filename\": \"wukong-native-staff-1.0.0-neoforge-staff-port.1.jar\",\n2026-12-05T08:58:46.1562739Z     \"mod_id\": \"wukong\",\n2026-12-05T08:58:46.1562896Z     \"group\": \"com.p1nero.wukong\",\n2026-12-05T08:58:46.1563068Z     \"artifact\": \"wukong-native-staff\",\n2026-12-05T08:58:46.1563254Z     \"version\": \"1.0.0-neoforge-staff-port.1\",\n2026-12-05T08:58:46.1563506Z     \"source_repository\": \"https://github.com/genkiproject/WukongCompact\",\n2026-12-05T08:58:46.1563772Z     \"source_sha\": \"8fabccd3e2753907cbb102a8c0d6e84aa150f65c\",\n2026-12-05T08:58:46.1564060Z     \"sha256\": \"194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84\",\n2026-12-05T08:58:46.1564290Z     \"size\": 5685075,\n2026-12-05T08:58:46.1564417Z     \"classes\": 77,\n2026-12-05T08:58:46.1564541Z     \"assets\": 284,\n2026-12-05T08:58:46.1564668Z     \"repaired_assets\": 1,\n2026-12-05T08:58:46.1564821Z     \"license\": \"LGPL-2.1-only\",\n2026-12-05T08:58:46.1565077Z     \"license_sha256\": \"20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331\",\n2026-12-05T08:58:46.1565444Z     \"asset_provenance_sha256\": \"f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c\"\n2026-12-05T08:58:46.1565697Z   },\n2026-12-05T08:58:46.1565805Z   \"sources\": {\n2026-12-05T08:58:46.1566076Z     \"path\": \"META-INF/sources/wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar\",\n2026-12-05T08:58:46.1566430Z     \"filename\": \"wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar\",\n2026-12-05T08:58:46.1566683Z     \"version\": \"1.0.0-neoforge-staff-port.1\",\n2026-12-05T08:58:46.1566895Z     \"source_sha\": \"8fabccd3e2753907cbb102a8c0d6e84aa150f65c\",\n2026-12-05T08:58:46.1567171Z     \"sha256\": \"46ffe0678d88361230b7cbcd531573cab7d10e51dc9e984f89440a85ae42f84a\",\n2026-12-05T08:58:46.1567399Z     \"size\": 5651042,\n2026-12-05T08:58:46.1567529Z     \"java_sources\": 61,\n2026-12-05T08:58:46.1567663Z     \"rebuild_files\": 11,\n2026-12-05T08:58:46.1567910Z     \"provider_sha256\": \"194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84\",\n2026-12-05T08:58:46.1568261Z     \"license_sha256\": \"20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331\",\n2026-12-05T08:58:46.1568623Z     \"asset_provenance_sha256\": \"f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c\"\n2026-12-05T08:58:46.1568867Z   }\n2026-12-05T08:58:46.1568969Z }",
+          "raw_log_identity": {
+            "size_bytes": 3377,
+            "sha256": "6f5d22438d9df55e176a0da7ddef4f6771bd92fbd55de137913cde2455f0ce1f",
+            "git_blob": "dd5ad98319950392049bc7a055abeef8874b94b0"
+          },
+          "timestamp_removed_json_view": "{\n  \"schema\": 1,\n  \"status\": \"pass\",\n  \"source_commit\": \"e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f\",\n  \"tests\": [\n    \"exactstaffregistryhasnoplayablespells\",\n    \"nativestancerequestspreservefocusandrejectinvalidinput\",\n    \"originalnativepacketguardallowsonlymatchingphysicalinput\",\n    \"originalstaffanimationclipsloadondedicatedserver\",\n    \"stancehandoffusestheactuallytickednativedecaykey\"\n  ],\n  \"passed\": 5,\n  \"report_sha256\": \"07229b22a75c759fff8174748dda42f58a080076478c86303a81a72ca66232ff\",\n  \"runtime\": {\n    \"path\": \"META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar\",\n    \"filename\": \"wukong-native-staff-1.0.0-neoforge-staff-port.1.jar\",\n    \"mod_id\": \"wukong\",\n    \"group\": \"com.p1nero.wukong\",\n    \"artifact\": \"wukong-native-staff\",\n    \"version\": \"1.0.0-neoforge-staff-port.1\",\n    \"source_repository\": \"https://github.com/genkiproject/WukongCompact\",\n    \"source_sha\": \"8fabccd3e2753907cbb102a8c0d6e84aa150f65c\",\n    \"sha256\": \"194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84\",\n    \"size\": 5685075,\n    \"classes\": 77,\n    \"assets\": 284,\n    \"repaired_assets\": 1,\n    \"license\": \"LGPL-2.1-only\",\n    \"license_sha256\": \"20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331\",\n    \"asset_provenance_sha256\": \"f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c\"\n  },\n  \"sources\": {\n    \"path\": \"META-INF/sources/wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar\",\n    \"filename\": \"wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar\",\n    \"version\": \"1.0.0-neoforge-staff-port.1\",\n    \"source_sha\": \"8fabccd3e2753907cbb102a8c0d6e84aa150f65c\",\n    \"sha256\": \"46ffe0678d88361230b7cbcd531573cab7d10e51dc9e984f89440a85ae42f84a\",\n    \"size\": 5651042,\n    \"java_sources\": 61,\n    \"rebuild_files\": 11,\n    \"provider_sha256\": \"194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84\",\n    \"license_sha256\": \"20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331\",\n    \"asset_provenance_sha256\": \"f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c\"\n  }\n}",
+          "json_view_identity": {
+            "size_bytes": 2072,
+            "sha256": "6fbac704a5d57140e9112e5c9ffd55c35e3017537823f54d3df6e597de2c2026",
+            "git_blob": "6fffb9f94ab1c43cd3ecdba0e7b94b63aef6c2df"
+          },
+          "parsed": {
+            "schema": 1,
+            "status": "pass",
+            "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+            "tests": [
+              "exactstaffregistryhasnoplayablespells",
+              "nativestancerequestspreservefocusandrejectinvalidinput",
+              "originalnativepacketguardallowsonlymatchingphysicalinput",
+              "originalstaffanimationclipsloadondedicatedserver",
+              "stancehandoffusestheactuallytickednativedecaykey"
+            ],
+            "passed": 5,
+            "report_sha256": "07229b22a75c759fff8174748dda42f58a080076478c86303a81a72ca66232ff",
+            "runtime": {
+              "path": "META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+              "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+              "mod_id": "wukong",
+              "group": "com.p1nero.wukong",
+              "artifact": "wukong-native-staff",
+              "version": "1.0.0-neoforge-staff-port.1",
+              "source_repository": "https://github.com/genkiproject/WukongCompact",
+              "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+              "sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+              "size": 5685075,
+              "classes": 77,
+              "assets": 284,
+              "repaired_assets": 1,
+              "license": "LGPL-2.1-only",
+              "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+              "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+            },
+            "sources": {
+              "path": "META-INF/sources/wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+              "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+              "version": "1.0.0-neoforge-staff-port.1",
+              "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+              "sha256": "46ffe0678d88361230b7cbcd531573cab7d10e51dc9e984f89440a85ae42f84a",
+              "size": 5651042,
+              "java_sources": 61,
+              "rebuild_files": 11,
+              "provider_sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+              "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+              "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+            }
+          },
+          "preceding_command": {
+            "line": 833,
+            "text": "2026-12-05T08:58:45.8976702Z ##[group]Run import hashlib, json, os, re, sys"
+          }
+        },
+        {
+          "first_line": 1717,
+          "last_line": 1724,
+          "utf16_start": 239287,
+          "utf16_end": 239765,
+          "raw_log_text": "2026-12-05T09:00:26.7694443Z {\n2026-12-05T09:00:26.7695206Z   \"source_commit\": \"e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f\",\n2026-12-05T09:00:26.7695608Z   \"stances\": 4,\n2026-12-05T09:00:26.7695938Z   \"original_combos\": 21,\n2026-12-05T09:00:26.7696287Z   \"screenshots\": 29,\n2026-12-05T09:00:26.7696564Z   \"native_focus_earned\": 4.0,\n2026-12-05T09:00:26.7697131Z   \"scope\": \"original native staff client/server acceptance; no Sans provider admission\"\n2026-12-05T09:00:26.7697567Z }",
+          "raw_log_identity": {
+            "size_bytes": 478,
+            "sha256": "01044c83543d3ac0aef6902245e1ab3ad98bfffff53648dd064ff926488a045f",
+            "git_blob": "ccf5d6d839254fc160e3250218f65ed1c925c438"
+          },
+          "timestamp_removed_json_view": "{\n  \"source_commit\": \"e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f\",\n  \"stances\": 4,\n  \"original_combos\": 21,\n  \"screenshots\": 29,\n  \"native_focus_earned\": 4.0,\n  \"scope\": \"original native staff client/server acceptance; no Sans provider admission\"\n}",
+          "json_view_identity": {
+            "size_bytes": 246,
+            "sha256": "86a52cf3460aa68a5fdd9ffe3adca291184fc26f29ee4ac57e9e62f0ee23b864",
+            "git_blob": "d080b89fde0003be432209b74ca52c4d6ecb0a2e"
+          },
+          "parsed": {
+            "source_commit": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+            "stances": 4,
+            "original_combos": 21,
+            "screenshots": 29,
+            "native_focus_earned": 4,
+            "scope": "original native staff client/server acceptance; no Sans provider admission"
+          },
+          "preceding_command": {
+            "line": 1702,
+            "text": "2026-12-05T09:00:14.1685047Z ##[group]Run python tools/verify_wukong_staff_client.py"
+          }
+        }
+      ],
+      "actions_error_marker_count": 0,
+      "terminal_metadata_conclusion": "success",
+      "lane_result": "pass",
+      "scope": "Original timestamped log plus exact registered terminal job/source binding. Complete original artifacts have not been independently acquired or replayed by this owner."
+    },
+    {
+      "allocation": {
+        "lane": "restart-linux",
+        "owner": "native",
+        "run_id": 47501304700,
+        "job_id": 145615714844,
+        "job_name": "native-process-restart (ubuntu-latest, Linux)",
+        "workflow": ".github/workflows/phase6-workshop-restart.yml",
+        "checkout_role": "head",
+        "expected_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "expected_base": null,
+        "artifact_names": [
+          "phase6-workshop-restart-Linux-157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        ],
+        "status_at_registration": "queued",
+        "conclusion_at_registration": null,
+        "original_log_budget": 1,
+        "original_log_consumed": false,
+        "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+        "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent."
+      },
+      "original": {
+        "size_bytes": 81473,
+        "sha256": "f2aa36a90899f1aa3a520ae6f70b7e9815ded10759155444f965cd6cdc322358",
+        "git_blob": "1bd538adadba0bb54f44ac686a276e22595c7142"
+      },
+      "custody": "c30dede4579cd4a1991eb5199f965f875cd22be9",
+      "terminal_binding": "03d18d276956170a922dd81fd8ec5b91abe073b9",
+      "whole_original_saved_readback_before_analysis": true,
+      "actual_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "checkout_selection": {
+        "first_line": 137,
+        "last_line": 138,
+        "utf16_start": 10964,
+        "utf16_end": 11103,
+        "text": "2026-12-05T08:54:42.3188356Z [command]/usr/bin/git log -1 --format=%H\n2026-12-05T08:54:42.3205578Z 157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "identity": {
+          "size_bytes": 139,
+          "sha256": "cb20cadfb1d3734293d61621c7080f54184fb4f3a415c9d57feb47fe9afc92ec",
+          "git_blob": "1bd42c68fc82c1dfee58793524cf588c5aaa9eec"
+        }
+      },
+      "verifier_records": [
+        {
+          "first_line": 693,
+          "last_line": 769,
+          "utf16_start": 72212,
+          "utf16_end": 76839,
+          "raw_log_text": "2026-12-05T09:03:31.6169340Z {\n2026-12-05T09:03:31.6169957Z   \"schema\": 1,\n2026-12-05T09:03:31.6170630Z   \"status\": \"passed\",\n2026-12-05T09:03:31.6171065Z   \"source\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\n2026-12-05T09:03:31.6171494Z   \"source_mode\": \"exact_committed\",\n2026-12-05T09:03:31.6171821Z   \"cases\": [\n2026-12-05T09:03:31.6172126Z     {\n2026-12-05T09:03:31.6172475Z       \"cut\": \"furnishing_intent\",\n2026-12-05T09:03:31.6172908Z       \"run\": \"dc0e1292-5e6c-4940-b25e-a1988bd2a28f\",\n2026-12-05T09:03:31.6173329Z       \"outcome\": \"protected_incomplete_furnishing\",\n2026-12-05T09:03:31.6173825Z       \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n2026-12-05T09:03:31.6174246Z       \"file_store\": \"ext4\",\n2026-12-05T09:03:31.6174576Z       \"production_count\": 0,\n2026-12-05T09:03:31.6174914Z       \"native_resume_ticks\": 400,\n2026-12-05T09:03:31.6175277Z       \"no_replay_ticks\": 400\n2026-12-05T09:03:31.6175608Z     },\n2026-12-05T09:03:31.6175935Z     {\n2026-12-05T09:03:31.6176222Z       \"cut\": \"fuel_witness\",\n2026-12-05T09:03:31.6176592Z       \"run\": \"71378b97-3d13-4a3c-addb-11b196891d81\",\n2026-12-05T09:03:31.6177020Z       \"outcome\": \"completed_exactly_once\",\n2026-12-05T09:03:31.6177623Z       \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n2026-12-05T09:03:31.6178045Z       \"file_store\": \"ext4\",\n2026-12-05T09:03:31.6178394Z       \"production_count\": 1,\n2026-12-05T09:03:31.6178782Z       \"native_resume_ticks\": 1708,\n2026-12-05T09:03:31.6179285Z       \"no_replay_ticks\": 300\n2026-12-05T09:03:31.6179685Z     },\n2026-12-05T09:03:31.6180472Z     {\n2026-12-05T09:03:31.6180815Z       \"cut\": \"staged_witness\",\n2026-12-05T09:03:31.6181384Z       \"run\": \"47b6eb4a-fa80-4c6f-8d01-11124ba3043f\",\n2026-12-05T09:03:31.6181831Z       \"outcome\": \"completed_exactly_once\",\n2026-12-05T09:03:31.6182251Z       \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n2026-12-05T09:03:31.6182751Z       \"file_store\": \"ext4\",\n2026-12-05T09:03:31.6183238Z       \"production_count\": 1,\n2026-12-05T09:03:31.6183567Z       \"native_resume_ticks\": 1722,\n2026-12-05T09:03:31.6183955Z       \"no_replay_ticks\": 300\n2026-12-05T09:03:31.6184261Z     },\n2026-12-05T09:03:31.6184557Z     {\n2026-12-05T09:03:31.6184857Z       \"cut\": \"collecting_intent\",\n2026-12-05T09:03:31.6185237Z       \"run\": \"f676c9b0-56f9-4b44-9e83-e39a674d6b91\",\n2026-12-05T09:03:31.6185656Z       \"outcome\": \"completed_exactly_once\",\n2026-12-05T09:03:31.6186417Z       \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n2026-12-05T09:03:31.6187075Z       \"file_store\": \"ext4\",\n2026-12-05T09:03:31.6187458Z       \"production_count\": 1,\n2026-12-05T09:03:31.6187821Z       \"native_resume_ticks\": 1507,\n2026-12-05T09:03:31.6188218Z       \"no_replay_ticks\": 300\n2026-12-05T09:03:31.6188583Z     },\n2026-12-05T09:03:31.6188951Z     {\n2026-12-05T09:03:31.6189319Z       \"cut\": \"capture_witness\",\n2026-12-05T09:03:31.6189683Z       \"run\": \"7f0019a9-bbda-4187-b2e9-195a3c8188ba\",\n2026-12-05T09:03:31.6190527Z       \"outcome\": \"completed_exactly_once\",\n2026-12-05T09:03:31.6191052Z       \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n2026-12-05T09:03:31.6191559Z       \"file_store\": \"ext4\",\n2026-12-05T09:03:31.6191944Z       \"production_count\": 1,\n2026-12-05T09:03:31.6192279Z       \"native_resume_ticks\": 1701,\n2026-12-05T09:03:31.6192622Z       \"no_replay_ticks\": 300\n2026-12-05T09:03:31.6192930Z     },\n2026-12-05T09:03:31.6193215Z     {\n2026-12-05T09:03:31.6193562Z       \"cut\": \"released_markers\",\n2026-12-05T09:03:31.6194039Z       \"run\": \"0fcfb189-ac0f-4d7c-bc85-143c9a14569c\",\n2026-12-05T09:03:31.6194515Z       \"outcome\": \"completed_exactly_once\",\n2026-12-05T09:03:31.6194967Z       \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n2026-12-05T09:03:31.6195407Z       \"file_store\": \"ext4\",\n2026-12-05T09:03:31.6195760Z       \"production_count\": 1,\n2026-12-05T09:03:31.6196108Z       \"native_resume_ticks\": 1579,\n2026-12-05T09:03:31.6196447Z       \"no_replay_ticks\": 300\n2026-12-05T09:03:31.6196947Z     }\n2026-12-05T09:03:31.6197241Z   ],\n2026-12-05T09:03:31.6197528Z   \"expected\": 6,\n2026-12-05T09:03:31.6197815Z   \"passed\": 6,\n2026-12-05T09:03:31.6198082Z   \"manifest\": {\n2026-12-05T09:03:31.6198553Z     \"sha256\": \"3926278fd9d39cd02385da60b5f7d044cef34450250b528d322cb7534d0ba2e9\",\n2026-12-05T09:03:31.6199079Z     \"source_files\": 2990,\n2026-12-05T09:03:31.6199454Z     \"compiled_files\": 4849,\n2026-12-05T09:03:31.6199776Z     \"native_jars\": 15\n2026-12-05T09:03:31.6200056Z   },\n2026-12-05T09:03:31.6200890Z   \"scope\": \"Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity\"\n2026-12-05T09:03:31.6201518Z }",
+          "raw_log_identity": {
+            "size_bytes": 4627,
+            "sha256": "daef42ed21f332893a1114d69219d73074b389525f0306f39e08e0c762bec30a",
+            "git_blob": "e76372829eab568425a8c548d345fc694ca9a4e7"
+          },
+          "timestamp_removed_json_view": "{\n  \"schema\": 1,\n  \"status\": \"passed\",\n  \"source\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\n  \"source_mode\": \"exact_committed\",\n  \"cases\": [\n    {\n      \"cut\": \"furnishing_intent\",\n      \"run\": \"dc0e1292-5e6c-4940-b25e-a1988bd2a28f\",\n      \"outcome\": \"protected_incomplete_furnishing\",\n      \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n      \"file_store\": \"ext4\",\n      \"production_count\": 0,\n      \"native_resume_ticks\": 400,\n      \"no_replay_ticks\": 400\n    },\n    {\n      \"cut\": \"fuel_witness\",\n      \"run\": \"71378b97-3d13-4a3c-addb-11b196891d81\",\n      \"outcome\": \"completed_exactly_once\",\n      \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n      \"file_store\": \"ext4\",\n      \"production_count\": 1,\n      \"native_resume_ticks\": 1708,\n      \"no_replay_ticks\": 300\n    },\n    {\n      \"cut\": \"staged_witness\",\n      \"run\": \"47b6eb4a-fa80-4c6f-8d01-11124ba3043f\",\n      \"outcome\": \"completed_exactly_once\",\n      \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n      \"file_store\": \"ext4\",\n      \"production_count\": 1,\n      \"native_resume_ticks\": 1722,\n      \"no_replay_ticks\": 300\n    },\n    {\n      \"cut\": \"collecting_intent\",\n      \"run\": \"f676c9b0-56f9-4b44-9e83-e39a674d6b91\",\n      \"outcome\": \"completed_exactly_once\",\n      \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n      \"file_store\": \"ext4\",\n      \"production_count\": 1,\n      \"native_resume_ticks\": 1507,\n      \"no_replay_ticks\": 300\n    },\n    {\n      \"cut\": \"capture_witness\",\n      \"run\": \"7f0019a9-bbda-4187-b2e9-195a3c8188ba\",\n      \"outcome\": \"completed_exactly_once\",\n      \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n      \"file_store\": \"ext4\",\n      \"production_count\": 1,\n      \"native_resume_ticks\": 1701,\n      \"no_replay_ticks\": 300\n    },\n    {\n      \"cut\": \"released_markers\",\n      \"run\": \"0fcfb189-ac0f-4d7c-bc85-143c9a14569c\",\n      \"outcome\": \"completed_exactly_once\",\n      \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n      \"file_store\": \"ext4\",\n      \"production_count\": 1,\n      \"native_resume_ticks\": 1579,\n      \"no_replay_ticks\": 300\n    }\n  ],\n  \"expected\": 6,\n  \"passed\": 6,\n  \"manifest\": {\n    \"sha256\": \"3926278fd9d39cd02385da60b5f7d044cef34450250b528d322cb7534d0ba2e9\",\n    \"source_files\": 2990,\n    \"compiled_files\": 4849,\n    \"native_jars\": 15\n  },\n  \"scope\": \"Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity\"\n}",
+          "json_view_identity": {
+            "size_bytes": 2394,
+            "sha256": "2a9b610e08c49928092ce0fbd8ec57252517c943d157f7770695773cd5e7e329",
+            "git_blob": "16620d94d0d9e61df246fdab6f9e70f718b55aa4"
+          },
+          "parsed": {
+            "schema": 1,
+            "status": "passed",
+            "source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+            "source_mode": "exact_committed",
+            "cases": [
+              {
+                "cut": "furnishing_intent",
+                "run": "dc0e1292-5e6c-4940-b25e-a1988bd2a28f",
+                "outcome": "protected_incomplete_furnishing",
+                "provider": "sun.nio.fs.LinuxFileSystemProvider",
+                "file_store": "ext4",
+                "production_count": 0,
+                "native_resume_ticks": 400,
+                "no_replay_ticks": 400
+              },
+              {
+                "cut": "fuel_witness",
+                "run": "71378b97-3d13-4a3c-addb-11b196891d81",
+                "outcome": "completed_exactly_once",
+                "provider": "sun.nio.fs.LinuxFileSystemProvider",
+                "file_store": "ext4",
+                "production_count": 1,
+                "native_resume_ticks": 1708,
+                "no_replay_ticks": 300
+              },
+              {
+                "cut": "staged_witness",
+                "run": "47b6eb4a-fa80-4c6f-8d01-11124ba3043f",
+                "outcome": "completed_exactly_once",
+                "provider": "sun.nio.fs.LinuxFileSystemProvider",
+                "file_store": "ext4",
+                "production_count": 1,
+                "native_resume_ticks": 1722,
+                "no_replay_ticks": 300
+              },
+              {
+                "cut": "collecting_intent",
+                "run": "f676c9b0-56f9-4b44-9e83-e39a674d6b91",
+                "outcome": "completed_exactly_once",
+                "provider": "sun.nio.fs.LinuxFileSystemProvider",
+                "file_store": "ext4",
+                "production_count": 1,
+                "native_resume_ticks": 1507,
+                "no_replay_ticks": 300
+              },
+              {
+                "cut": "capture_witness",
+                "run": "7f0019a9-bbda-4187-b2e9-195a3c8188ba",
+                "outcome": "completed_exactly_once",
+                "provider": "sun.nio.fs.LinuxFileSystemProvider",
+                "file_store": "ext4",
+                "production_count": 1,
+                "native_resume_ticks": 1701,
+                "no_replay_ticks": 300
+              },
+              {
+                "cut": "released_markers",
+                "run": "0fcfb189-ac0f-4d7c-bc85-143c9a14569c",
+                "outcome": "completed_exactly_once",
+                "provider": "sun.nio.fs.LinuxFileSystemProvider",
+                "file_store": "ext4",
+                "production_count": 1,
+                "native_resume_ticks": 1579,
+                "no_replay_ticks": 300
+              }
+            ],
+            "expected": 6,
+            "passed": 6,
+            "manifest": {
+              "sha256": "3926278fd9d39cd02385da60b5f7d044cef34450250b528d322cb7534d0ba2e9",
+              "source_files": 2990,
+              "compiled_files": 4849,
+              "native_jars": 15
+            },
+            "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+          },
+          "preceding_command": {
+            "line": 678,
+            "text": "2026-12-05T09:03:31.4309682Z ##[group]Run python tools/verify_workshop_restart.py --source \"$env:EXACT_SOURCE\" --require-os 'Linux' --report test-results/phase6-workshop-restart/host-result.json --output test-results/phase6-workshop-restart/verified-provider.json"
+          }
+        }
+      ],
+      "actions_error_marker_count": 0,
+      "terminal_metadata_conclusion": "success",
+      "lane_result": "pass",
+      "scope": "Original timestamped log plus exact registered terminal job/source binding. Complete original artifacts have not been independently acquired or replayed by this owner."
+    },
+    {
+      "allocation": {
+        "lane": "restart-windows",
+        "owner": "native",
+        "run_id": 47501304700,
+        "job_id": 145615715006,
+        "job_name": "native-process-restart (windows-latest, Windows)",
+        "workflow": ".github/workflows/phase6-workshop-restart.yml",
+        "checkout_role": "head",
+        "expected_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "expected_base": null,
+        "artifact_names": [
+          "phase6-workshop-restart-Windows-157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+        ],
+        "status_at_registration": "queued",
+        "conclusion_at_registration": null,
+        "original_log_budget": 1,
+        "original_log_consumed": false,
+        "original_log_request": "Only named owner may consume once after exact-source terminal metadata, durable intent and consumed marker. Preserve complete decoded UTF-8 including BOM and full Git readback before interpretation. Tool errors are not job logs; failure is final.",
+        "original_artifact_request": "No ZIP acquisition allocated here. Root will separately fill and review a new final21 fixed reader for exact new terminal metadata/artifact IDs. Every prior original budget stays spent."
+      },
+      "original": {
+        "size_bytes": 85247,
+        "sha256": "935be9f676c7068454fb2d4824ead1b8d829ca098f76b01184640dea43cd12de",
+        "git_blob": "73e6ccfe2c1cef2d5319cfab7e667beef563f230"
+      },
+      "custody": "5d12611b77d4131a148367d47711dbc4a0060a17",
+      "terminal_binding": "2d99942a967383a5f7789664eb1fe219549382bc",
+      "whole_original_saved_readback_before_analysis": true,
+      "actual_checkout_source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "checkout_selection": {
+        "first_line": 175,
+        "last_line": 176,
+        "utf16_start": 13750,
+        "utf16_end": 13913,
+        "text": "2026-12-05T08:57:24.8086664Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" log -1 --format=%H\r\n2026-12-05T08:57:24.8407946Z 157af49f3f8073843c6bb5a89d70df3dc34ec2a5\r",
+        "identity": {
+          "size_bytes": 163,
+          "sha256": "2f2148510ae7f4f37ef94dfe00128b66de7f3acf568629a555d8fa012d8704c3",
+          "git_blob": "ef1ad1c825ca31e0b2d97310667920bb84cc8e4b"
+        }
+      },
+      "verifier_records": [
+        {
+          "first_line": 725,
+          "last_line": 801,
+          "utf16_start": 74385,
+          "utf16_end": 79101,
+          "raw_log_text": "2026-12-05T09:10:03.3760901Z {\r\n2026-12-05T09:10:03.3761309Z   \"schema\": 1,\r\n2026-12-05T09:10:03.3761685Z   \"status\": \"passed\",\r\n2026-12-05T09:10:03.3761988Z   \"source\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\r\n2026-12-05T09:10:03.3762309Z   \"source_mode\": \"exact_committed\",\r\n2026-12-05T09:10:03.3762563Z   \"cases\": [\r\n2026-12-05T09:10:03.3762792Z     {\r\n2026-12-05T09:10:03.3762981Z       \"cut\": \"furnishing_intent\",\r\n2026-12-05T09:10:03.3763245Z       \"run\": \"a62d6940-92c0-4e9c-95c7-ef9166133532\",\r\n2026-12-05T09:10:03.3763778Z       \"outcome\": \"protected_incomplete_furnishing\",\r\n2026-12-05T09:10:03.3764102Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-05T09:10:03.3764422Z       \"file_store\": \"NTFS\",\r\n2026-12-05T09:10:03.3764667Z       \"production_count\": 0,\r\n2026-12-05T09:10:03.3764919Z       \"native_resume_ticks\": 400,\r\n2026-12-05T09:10:03.3765174Z       \"no_replay_ticks\": 400\r\n2026-12-05T09:10:03.3765403Z     },\r\n2026-12-05T09:10:03.3765625Z     {\r\n2026-12-05T09:10:03.3765823Z       \"cut\": \"fuel_witness\",\r\n2026-12-05T09:10:03.3766072Z       \"run\": \"23d3eb18-2c62-42b9-9745-7068b8280b50\",\r\n2026-12-05T09:10:03.3766365Z       \"outcome\": \"completed_exactly_once\",\r\n2026-12-05T09:10:03.3766669Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-05T09:10:03.3766966Z       \"file_store\": \"NTFS\",\r\n2026-12-05T09:10:03.3767193Z       \"production_count\": 1,\r\n2026-12-05T09:10:03.3767438Z       \"native_resume_ticks\": 1717,\r\n2026-12-05T09:10:03.3767689Z       \"no_replay_ticks\": 300\r\n2026-12-05T09:10:03.3767939Z     },\r\n2026-12-05T09:10:03.3768120Z     {\r\n2026-12-05T09:10:03.3768312Z       \"cut\": \"staged_witness\",\r\n2026-12-05T09:10:03.3768565Z       \"run\": \"411116f4-0631-4f3f-b610-ad6605f76409\",\r\n2026-12-05T09:10:03.3768821Z       \"outcome\": \"completed_exactly_once\",\r\n2026-12-05T09:10:03.3769113Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-05T09:10:03.3769393Z       \"file_store\": \"NTFS\",\r\n2026-12-05T09:10:03.3769648Z       \"production_count\": 1,\r\n2026-12-05T09:10:03.3769908Z       \"native_resume_ticks\": 1714,\r\n2026-12-05T09:10:03.3770150Z       \"no_replay_ticks\": 300\r\n2026-12-05T09:10:03.3770363Z     },\r\n2026-12-05T09:10:03.3770545Z     {\r\n2026-12-05T09:10:03.3770750Z       \"cut\": \"collecting_intent\",\r\n2026-12-05T09:10:03.3771012Z       \"run\": \"b5f5cac3-3816-4c36-80b2-707e43e73bda\",\r\n2026-12-05T09:10:03.3771288Z       \"outcome\": \"completed_exactly_once\",\r\n2026-12-05T09:10:03.3773508Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-05T09:10:03.3773995Z       \"file_store\": \"NTFS\",\r\n2026-12-05T09:10:03.3774270Z       \"production_count\": 1,\r\n2026-12-05T09:10:03.3774513Z       \"native_resume_ticks\": 1506,\r\n2026-12-05T09:10:03.3774763Z       \"no_replay_ticks\": 300\r\n2026-12-05T09:10:03.3774987Z     },\r\n2026-12-05T09:10:03.3775174Z     {\r\n2026-12-05T09:10:03.3775370Z       \"cut\": \"capture_witness\",\r\n2026-12-05T09:10:03.3775641Z       \"run\": \"2eb8bbb2-913f-4e60-a69f-940ed5dd74ca\",\r\n2026-12-05T09:10:03.3775935Z       \"outcome\": \"completed_exactly_once\",\r\n2026-12-05T09:10:03.3776243Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-05T09:10:03.3776567Z       \"file_store\": \"NTFS\",\r\n2026-12-05T09:10:03.3776813Z       \"production_count\": 1,\r\n2026-12-05T09:10:03.3777058Z       \"native_resume_ticks\": 1719,\r\n2026-12-05T09:10:03.3777309Z       \"no_replay_ticks\": 300\r\n2026-12-05T09:10:03.3777525Z     },\r\n2026-12-05T09:10:03.3777703Z     {\r\n2026-12-05T09:10:03.3778091Z       \"cut\": \"released_markers\",\r\n2026-12-05T09:10:03.3778363Z       \"run\": \"a63353c6-dd38-464f-a389-bc23bdbbeb7d\",\r\n2026-12-05T09:10:03.3778631Z       \"outcome\": \"completed_exactly_once\",\r\n2026-12-05T09:10:03.3778924Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-05T09:10:03.3779233Z       \"file_store\": \"NTFS\",\r\n2026-12-05T09:10:03.3779468Z       \"production_count\": 1,\r\n2026-12-05T09:10:03.3779700Z       \"native_resume_ticks\": 1579,\r\n2026-12-05T09:10:03.3779944Z       \"no_replay_ticks\": 300\r\n2026-12-05T09:10:03.3780324Z     }\r\n2026-12-05T09:10:03.3780496Z   ],\r\n2026-12-05T09:10:03.3780690Z   \"expected\": 6,\r\n2026-12-05T09:10:03.3780908Z   \"passed\": 6,\r\n2026-12-05T09:10:03.3781109Z   \"manifest\": {\r\n2026-12-05T09:10:03.3781422Z     \"sha256\": \"09fb0388e8942db76f31cfc42ab21c24e0a8e16fe1cb7f961a01cec3dfdbc2c4\",\r\n2026-12-05T09:10:03.3781769Z     \"source_files\": 2990,\r\n2026-12-05T09:10:03.3782000Z     \"compiled_files\": 4849,\r\n2026-12-05T09:10:03.3782222Z     \"native_jars\": 15\r\n2026-12-05T09:10:03.3782428Z   },\r\n2026-12-05T09:10:03.3782815Z   \"scope\": \"Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity\"\r\n2026-12-05T09:10:03.3783232Z }\r",
+          "raw_log_identity": {
+            "size_bytes": 4716,
+            "sha256": "c37a59799b8aa855fd36e30a68589ad8c10a9c263cf5bec4920ee5d5200f2642",
+            "git_blob": "6c118ffece9946f040b2a00ffef0bb30f1c5ab45"
+          },
+          "timestamp_removed_json_view": "{\r\n  \"schema\": 1,\r\n  \"status\": \"passed\",\r\n  \"source\": \"157af49f3f8073843c6bb5a89d70df3dc34ec2a5\",\r\n  \"source_mode\": \"exact_committed\",\r\n  \"cases\": [\r\n    {\r\n      \"cut\": \"furnishing_intent\",\r\n      \"run\": \"a62d6940-92c0-4e9c-95c7-ef9166133532\",\r\n      \"outcome\": \"protected_incomplete_furnishing\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store\": \"NTFS\",\r\n      \"production_count\": 0,\r\n      \"native_resume_ticks\": 400,\r\n      \"no_replay_ticks\": 400\r\n    },\r\n    {\r\n      \"cut\": \"fuel_witness\",\r\n      \"run\": \"23d3eb18-2c62-42b9-9745-7068b8280b50\",\r\n      \"outcome\": \"completed_exactly_once\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store\": \"NTFS\",\r\n      \"production_count\": 1,\r\n      \"native_resume_ticks\": 1717,\r\n      \"no_replay_ticks\": 300\r\n    },\r\n    {\r\n      \"cut\": \"staged_witness\",\r\n      \"run\": \"411116f4-0631-4f3f-b610-ad6605f76409\",\r\n      \"outcome\": \"completed_exactly_once\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store\": \"NTFS\",\r\n      \"production_count\": 1,\r\n      \"native_resume_ticks\": 1714,\r\n      \"no_replay_ticks\": 300\r\n    },\r\n    {\r\n      \"cut\": \"collecting_intent\",\r\n      \"run\": \"b5f5cac3-3816-4c36-80b2-707e43e73bda\",\r\n      \"outcome\": \"completed_exactly_once\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store\": \"NTFS\",\r\n      \"production_count\": 1,\r\n      \"native_resume_ticks\": 1506,\r\n      \"no_replay_ticks\": 300\r\n    },\r\n    {\r\n      \"cut\": \"capture_witness\",\r\n      \"run\": \"2eb8bbb2-913f-4e60-a69f-940ed5dd74ca\",\r\n      \"outcome\": \"completed_exactly_once\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store\": \"NTFS\",\r\n      \"production_count\": 1,\r\n      \"native_resume_ticks\": 1719,\r\n      \"no_replay_ticks\": 300\r\n    },\r\n    {\r\n      \"cut\": \"released_markers\",\r\n      \"run\": \"a63353c6-dd38-464f-a389-bc23bdbbeb7d\",\r\n      \"outcome\": \"completed_exactly_once\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store\": \"NTFS\",\r\n      \"production_count\": 1,\r\n      \"native_resume_ticks\": 1579,\r\n      \"no_replay_ticks\": 300\r\n    }\r\n  ],\r\n  \"expected\": 6,\r\n  \"passed\": 6,\r\n  \"manifest\": {\r\n    \"sha256\": \"09fb0388e8942db76f31cfc42ab21c24e0a8e16fe1cb7f961a01cec3dfdbc2c4\",\r\n    \"source_files\": 2990,\r\n    \"compiled_files\": 4849,\r\n    \"native_jars\": 15\r\n  },\r\n  \"scope\": \"Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity\"\r\n}\r",
+          "json_view_identity": {
+            "size_bytes": 2483,
+            "sha256": "d793e6ac04a5c7370d370117b181e651e9c5ea72dcd566e41e53601924ddf687",
+            "git_blob": "c4d1dc00c8fcd0c6784618c1f3711127c40b71f7"
+          },
+          "parsed": {
+            "schema": 1,
+            "status": "passed",
+            "source": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+            "source_mode": "exact_committed",
+            "cases": [
+              {
+                "cut": "furnishing_intent",
+                "run": "a62d6940-92c0-4e9c-95c7-ef9166133532",
+                "outcome": "protected_incomplete_furnishing",
+                "provider": "sun.nio.fs.WindowsFileSystemProvider",
+                "file_store": "NTFS",
+                "production_count": 0,
+                "native_resume_ticks": 400,
+                "no_replay_ticks": 400
+              },
+              {
+                "cut": "fuel_witness",
+                "run": "23d3eb18-2c62-42b9-9745-7068b8280b50",
+                "outcome": "completed_exactly_once",
+                "provider": "sun.nio.fs.WindowsFileSystemProvider",
+                "file_store": "NTFS",
+                "production_count": 1,
+                "native_resume_ticks": 1717,
+                "no_replay_ticks": 300
+              },
+              {
+                "cut": "staged_witness",
+                "run": "411116f4-0631-4f3f-b610-ad6605f76409",
+                "outcome": "completed_exactly_once",
+                "provider": "sun.nio.fs.WindowsFileSystemProvider",
+                "file_store": "NTFS",
+                "production_count": 1,
+                "native_resume_ticks": 1714,
+                "no_replay_ticks": 300
+              },
+              {
+                "cut": "collecting_intent",
+                "run": "b5f5cac3-3816-4c36-80b2-707e43e73bda",
+                "outcome": "completed_exactly_once",
+                "provider": "sun.nio.fs.WindowsFileSystemProvider",
+                "file_store": "NTFS",
+                "production_count": 1,
+                "native_resume_ticks": 1506,
+                "no_replay_ticks": 300
+              },
+              {
+                "cut": "capture_witness",
+                "run": "2eb8bbb2-913f-4e60-a69f-940ed5dd74ca",
+                "outcome": "completed_exactly_once",
+                "provider": "sun.nio.fs.WindowsFileSystemProvider",
+                "file_store": "NTFS",
+                "production_count": 1,
+                "native_resume_ticks": 1719,
+                "no_replay_ticks": 300
+              },
+              {
+                "cut": "released_markers",
+                "run": "a63353c6-dd38-464f-a389-bc23bdbbeb7d",
+                "outcome": "completed_exactly_once",
+                "provider": "sun.nio.fs.WindowsFileSystemProvider",
+                "file_store": "NTFS",
+                "production_count": 1,
+                "native_resume_ticks": 1579,
+                "no_replay_ticks": 300
+              }
+            ],
+            "expected": 6,
+            "passed": 6,
+            "manifest": {
+              "sha256": "09fb0388e8942db76f31cfc42ab21c24e0a8e16fe1cb7f961a01cec3dfdbc2c4",
+              "source_files": 2990,
+              "compiled_files": 4849,
+              "native_jars": 15
+            },
+            "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+          },
+          "preceding_command": {
+            "line": 711,
+            "text": "2026-12-05T09:10:02.9460495Z ##[group]Run python tools/verify_workshop_restart.py --source \"$env:EXACT_SOURCE\" --require-os 'Windows' --report test-results/phase6-workshop-restart/host-result.json --output test-results/phase6-workshop-restart/verified-provider.json\r"
+          }
+        }
+      ],
+      "actions_error_marker_count": 0,
+      "terminal_metadata_conclusion": "success",
+      "lane_result": "pass",
+      "scope": "Original timestamped log plus exact registered terminal job/source binding. Complete original artifacts have not been independently acquired or replayed by this owner."
+    }
+  ],
+  "core_original_unavailable": {
+    "job_id": 145615714735,
+    "terminal_conclusion": "failure",
+    "failed_step_number": 21,
+    "failed_step_name": "Verify player powers with optional Hunter Society absent",
+    "retrieval_failure": "2b6cd4cb183e2e5a0b8ce1efc9961a5dc5e69379",
+    "original_endpoint_spent": true,
+    "cause_unresolved": true
+  },
+  "native_modern_original_unconsumed": {
+    "job_id": 145615714937,
+    "run_id": 47501304718
+  },
+  "scope": "Five source-bound lane passes only. Timestamp removal is a separately labeled analysis view; original logs, BOM and CRLF are unchanged. No original ZIP acquisition, rerun, native execution, source edit, whole-Phase6 acceptance or unavailable-core-cause inference."
+}

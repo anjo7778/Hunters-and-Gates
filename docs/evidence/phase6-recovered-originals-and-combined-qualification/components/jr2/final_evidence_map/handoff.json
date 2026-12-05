@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "kind": "ed600_journey_original_report_reader_frozen_handoff",
+  "ready": false,
+  "result": "SOURCE_AND_DECODER_PEERS_CLEAR",
+  "code": {
+    "producer": {
+      "size_bytes": 29637,
+      "sha256": "1be111982967105670414156a9855e5684963d47d032e96a5305bdeb1467e7fc",
+      "git_blob": "485469de463d32850503f3a17e6bd266317984d3"
+    },
+    "workflow": {
+      "size_bytes": 37978,
+      "sha256": "6757d88b55ada5e5599db9ea9ebadfe6c534282398966dc449ff36b05881fd47",
+      "git_blob": "ac07306dc94be5060717cc6e26f805c809f8e998"
+    },
+    "spec": {
+      "size_bytes": 1601,
+      "sha256": "ff41a6ecfee7db7e05ae716f81f350f906ceac27741fe0d88b18a9227e4d841c",
+      "git_blob": "15649d229b66ad2bf8e66f6e0d412489633b39f7"
+    },
+    "decoder": {
+      "size_bytes": 31387,
+      "sha256": "4f8d39b9e5d7ad5da930674f5f2359d437c2a3516ca565f63277974f60b68b83",
+      "git_blob": "ea0a08d92d107a94302e3d1e6055b6cd97defea4"
+    }
+  },
+  "contract": {
+    "size_bytes": 8905,
+    "sha256": "7536d33dfc360b7b432698c3b11f5f495a2cb3eb01ddac3e1f91ee4573bbe201",
+    "git_blob": "32ef9777ef27de4582cbec297e41a803bf3f9082"
+  },
+  "source_binding": {
+    "size_bytes": 29906,
+    "sha256": "52b123c23bdfcc2d6209d0f07f0c9a762a9c465a7e6c80647f1bd2d9f7c4147b",
+    "git_blob": "55ee9b731f71cfbc1a10db2fd996241a148b3d65"
+  },
+  "derivation": {
+    "size_bytes": 103622,
+    "sha256": "1fd352dd4c5eb82be82d56a24c191fbcf2e9173976b67e28adcc4e30f1a35da8",
+    "git_blob": "9f3a1676a438c713a09b0e15111212d717baed05"
+  },
+  "patch": {
+    "size_bytes": 36401,
+    "sha256": "cfee851d0c75621b24780efb5747eba0eec82d14cf8e5e56933b015d8d61510e",
+    "git_blob": "e4115f106353347b82820967a3f429f46963bd26"
+  },
+  "checker": {
+    "size_bytes": 20103,
+    "sha256": "594398c6ebd41a44fb637ea67ea0a69c2e762929f739fb066d8fa47f75bcd007",
+    "git_blob": "23b0b77982eafe1a1a803f06f0881770f31a08b9"
+  },
+  "proof": {
+    "size_bytes": 64607,
+    "sha256": "0f61ee5d725ec997b0d7e4c7e43ea8888eda6ce62d7b17fcc72747d6475f75d4",
+    "git_blob": "83b47347e4dbaa2e6a6f4756af9a2a77b38cc606"
+  },
+  "author_review": {
+    "size_bytes": 4676,
+    "sha256": "b976b5eee29291d69008c437d5dd87590ee0c035645ae726692b28fd59e10e40",
+    "git_blob": "fac78034fb01fbf3613c353c3e9e362cecc3c4c0"
+  },
+  "readme": {
+    "size_bytes": 4613,
+    "sha256": "7fb68367330417fa7ea19b6e41f6f90dba6d8b2582bbadfa0259b41fb9b26d3a",
+    "git_blob": "292ae5755eb0533f788ecffdafbb484e728f9954"
+  },
+  "peers": {
+    "producer": {
+      "review": {
+        "size_bytes": 6445,
+        "sha256": "74e1c29fb8f817cd7abe255751370a2e2d3200f74591bc8668eb9e96968b85c5",
+        "git_blob": "1de68ac49392ac43f2bc403a115e6122a3855a74"
+      },
+      "proof": {
+        "size_bytes": 67352,
+        "sha256": "b3e2e955615fb60c2d13b8204b420c322f709c21c10b06befd73ad5cbb5cc14a",
+        "git_blob": "46cb3b5c905d491d48c70932c7fa474e6f5cc3b2"
+      },
+      "checker": {
+        "size_bytes": 10637,
+        "sha256": "3ce100c81e3731c3e320171a07627576c724f5da85cce36dceba3167a550e3e8",
+        "git_blob": "de158c09b662852861d0bedbc3c4b40c9890d85a"
+      },
+      "binding": {
+        "size_bytes": 49337,
+        "sha256": "0e4ca56736ecb96ebc74339ac4df20826349a62e229865867973f9b98cebb682",
+        "git_blob": "41d08b0f4148525a8a270c0bfaf2536baecb6f89"
+      },
+      "result": "CLEAR"
+    },
+    "decoder": {
+      "review": {
+        "size_bytes": 5829,
+        "sha256": "a1c7b8f52faee965d94d70eb8107bf3583340996e223c33c9d316b43a2f0cc54",
+        "git_blob": "bb63c822ac3221bba15031ed2318d0fc3122ad62"
+      },
+      "proof": {
+        "size_bytes": 41036,
+        "sha256": "55c8e86663e46c14b0647f1e27940c730711406f8c34ebe7e2804d089ccc630d",
+        "git_blob": "f0308ff407307a31450a441586969b3c9b3e6524"
+      },
+      "checker": {
+        "size_bytes": 17071,
+        "sha256": "06d6b9f1f8ba6a8f7df268ddc8434095581134de73afcda5ce9251fc2ff10744",
+        "git_blob": "c880dff721995774d7d1abc70520b6f67539a2ed"
+      },
+      "result": "CLEAR"
+    }
+  },
+  "evidence_payload_composition": {
+    "proof": {
+      "size_bytes": 24847,
+      "sha256": "a6240d02db42cefc56c44e2e80834781ea1cd9bdc595dc3fd63a5ff6fff76df1",
+      "git_blob": "e85876f15583a340502f36b103e1081b878280ad"
+    },
+    "checker": {
+      "size_bytes": 1293,
+      "sha256": "21bb18fcd06ebdc46cd7efa1376e91e9ee5c09adb4ed48574acc73ce0545a8f9",
+      "git_blob": "4bff824e04694e9db705a956e55076dd7f665f6d"
+    },
+    "payload_paths_proven": 57,
+    "payload_bytes_proven": 1306013,
+    "final_map_paths_including_proof_and_this_handoff": 59,
+    "map_excludes_itself": true
+  },
+  "helper": {
+    "branch": "diagnostic/phase6-journey-vehicle-ticking-originals-20261205",
+    "workflow_path": ".github/workflows/phase6-journey-vehicle-ticking-originals.yml",
+    "sole_parent": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "commit": null,
+    "tree": null,
+    "run": null,
+    "job": null
+  },
+  "original": {
+    "source": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+    "sole_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+    "run": 47490471534,
+    "job": 145581813559,
+    "run_and_job_conclusion": "failure",
+    "artifact": 15923260384,
+    "artifact_bytes": 14840247,
+    "artifact_sha256": "c0291037d66fa3a0b0bba00ed24207a20567baf5591a830a7c2f151114a8a411",
+    "original_zip_requested_by_author": false,
+    "root_owns_one_shot_budget": true
+  },
+  "substantive_delta": [
+    "Exact actual ED600 source/run/job/artifact and pending helper identities replace286 bindings.",
+    "The current21-source closure includes all four new vehicle sources and actual executed workflow. Whole source bodies and actual narrow path identities are bound.",
+    "Producer episode prose attributes the current total-deadline empty-charter wait to root's saved-log finding. No prior286 taxi timeout cause is transferred.",
+    "The entire24,192-byte decoder implementation and all19 functions are unchanged. Whole raw report/watchdog and opaque movement parent automatically preserve nested vehicle_ticking with original scope and limitations."
+  ],
+  "preservation": {
+    "indexed_spans": 13,
+    "unified_hunks": 13,
+    "author_static_checks": 1275,
+    "producer_peer_checks": 1288,
+    "decoder_peer_checks": 171,
+    "unchanged_python_functions": 17,
+    "unchanged_python_classes": 2,
+    "unchanged_decoder_functions": 19,
+    "decoder_executable_tail_bytes": 24192,
+    "current_source_count": 21,
+    "current_source_bytes": 515280,
+    "previous_source_pins_unchanged": 13,
+    "original_bounds_unchanged": true
+  },
+  "no_execution": [
+    "No original endpoint, native/JVM/Gradle task, verifier, collector, replay, launch or ref action.",
+    "No factory or actual/synthetic hosted log was parsed by this author or the paired static reviewers."
+  ],
+  "remaining_root_gates": [
+    "Review the complete one-workflow helper tree and sole ED600 parent; only ready fields change.",
+    "Reserve the exact original ZIP budget before launch and preserve whole original ZIP under unchanged90-day retention.",
+    "Bind actual successful helper terminal/source metadata and complete saved helper log before decoding.",
+    "Preserve all missing, capped, stale, unobserved, abrupt, parse-unavailable and transport-refusal states without granting gameplay acceptance."
+  ],
+  "qualification_boundary": "Original bytes and source observations remain evidence only; no combined-source final21, release or activation qualification."
+}

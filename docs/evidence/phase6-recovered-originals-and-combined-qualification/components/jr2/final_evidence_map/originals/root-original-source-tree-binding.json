@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "phase6_journey_vehicle_ticking_terminal_tree_binding",
+  "observed_at_utc": "2026-12-05 08:02:31 UTC",
+  "source": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+  "ordered_parents": [
+    "286959d27d47b25adcb912190cd5af2ab163de9c"
+  ],
+  "full_plan": {
+    "size_bytes": 3284843,
+    "sha256": "8049ae7d7b859fb3a9a2e2a2d0db3b77c158cf776c69394dba36f0f1958e18ff",
+    "git_blob": "de48c8cd63105bb31ca778094448b0855e017c10"
+  },
+  "leaves": 7517,
+  "directories": 941,
+  "all_leaf_tuples_exact": true,
+  "all_directories_and_root_exact": true,
+  "actual_run": 47490471534,
+  "actual_job": 145581813559,
+  "native_outcome_analysis_started": false
+}

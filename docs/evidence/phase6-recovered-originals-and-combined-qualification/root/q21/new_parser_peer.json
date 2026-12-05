@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "kind": "independent_combined157af_final21_parser_and_pairing_review",
+  "recorded_at": "2026-12-05 09:17:05 UTC",
+  "reviewer": "/root/merge_client_acceptance",
+  "verdict": "CLEAR",
+  "scope": "Frozen source and pairing preservation only. No launch, source qualification, original-artifact allocation or future filled-spec approval.",
+  "candidate": {
+    "parser": {
+      "size_bytes": 39136,
+      "sha256": "400d1e7a4c2afd59e9d8eb7f566a88b682153149b45fd5bcb71b709091f472ed",
+      "git_blob": "80467f1270c2bad5faee91e280a947956e5d5485"
+    },
+    "producer": {
+      "size_bytes": 78380,
+      "sha256": "c1dda4c397b20a752187fdd389cf4a1ac7c936ccc3b2c35e505f42d801eb9832",
+      "git_blob": "88f78fb911834bae4c2d89296c137b60fa1982fe"
+    },
+    "workflow": {
+      "size_bytes": 107143,
+      "sha256": "96f2221df8bb86dfd426cb007ad63864b9f0247f2a782da155a8dae863b94edc",
+      "git_blob": "5890e228a1cddc4fa5a89ef87f298dc112457b63"
+    },
+    "specification": {
+      "size_bytes": 18432,
+      "sha256": "35cc8b1da06e2fd408d26a37c5bdeffea43ed3b2ea2cfb28d1a8f57f3b18b04b",
+      "git_blob": "c78693590908187f398594c365eeb233b9eb4d49"
+    }
+  },
+  "baseline": {
+    "parser": {
+      "size_bytes": 39128,
+      "sha256": "99a76ff0d801d4017f6d3b493401b98b8fb47c184b0954b11a8681562a01086d",
+      "git_blob": "0597ed27137b00a82cbf9babba13a37749328d29"
+    },
+    "producer": {
+      "size_bytes": 78372,
+      "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39",
+      "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123"
+    },
+    "workflow": {
+      "size_bytes": 105040,
+      "sha256": "416ddec2f015f54161b200893e6f87cecc8d534e69ee59971d49b4bb46e55e43",
+      "git_blob": "27ee32e001b31b0b00d448fe63e7cc632be7ce1c"
+    },
+    "specification": {
+      "size_bytes": 18210,
+      "sha256": "6a51db1edfd1b534773ec224a7b241c09dcb44b73aa30235ec24d00cd83f5a9e",
+      "git_blob": "b714cbc19d98585f8da5529c114a0c9da3b493f8"
+    }
+  },
+  "indexed_derivation": {
+    "size_bytes": 72446,
+    "sha256": "b8212e7e29455e9d3c34bbfed9fed5f04286f1814bf8c22cdc26aca729d5ac02",
+    "git_blob": "c633188bd8db54675d855408f8c7d37cb788f737"
+  },
+  "unified_patch": {
+    "size_bytes": 47267,
+    "sha256": "5133ea8e030c69ba4fb58939365bb3eb1fdba81552d050d190122b9615507319",
+    "git_blob": "97da563534791d151ecec26bf29b5510c9e475c0"
+  },
+  "independent_checker": {
+    "size_bytes": 14192,
+    "sha256": "bc2bd992e22e8628e4ea731b4570e17f57f81ef702c92d48c5ced06e063d5e31",
+    "git_blob": "f4cb7e67faa39da1890bd34248c9d958978065e4"
+  },
+  "independent_proof": {
+    "size_bytes": 92031,
+    "sha256": "fae5d6f0a2342b9d6817de9db3b3c2892f441e8b08107e4ee3fab6f8b0c4d55f",
+    "git_blob": "322038e9f7d56f7e12e5184de69c65ba5902ca9b"
+  },
+  "checks": {
+    "passed": 1796,
+    "artifacts_reconstructed_both_ways": 4,
+    "indexed_spans": 12,
+    "unified_hunks": 30,
+    "parser_edits": 3,
+    "unchanged_complete_top_level_js_definition_sections": 26,
+    "complete_classify_through_footer": {
+      "size_bytes": 18136,
+      "sha256": "8269ab521c774d5380dced9279f53aa5a80a8f5753bf1142d48d81bd3db28fc3",
+      "git_blob": "46bcc4a734fc92967aa22b23b26257a9aa8bda37"
+    },
+    "complete_parseHostedLog_body": {
+      "size_bytes": 9281,
+      "sha256": "f6eed7b91bee883adc43abb77e7bd5483419837dd3a68a37a0c2740e57a120d6",
+      "git_blob": "a795eb617dd0ed8e69783b2eaa2a50be5b18c120"
+    },
+    "whole_parser_identical_after_reversing_only_producer_and_branch_literals": true,
+    "whole_producer_identical_after_single_helper_branch_reversal": true,
+    "whole_embedded_python_exact": true,
+    "one_workflow_separator_lf_explicitly_excluded": true,
+    "embedded_compact_spec_semantically_identical_to_complete_standalone_spec": true
+  },
+  "parser_change_review": [
+    "The provenance comment and WRITER_SCRIPT constant refer to the exact full new producer 88f78fb911834bae4c2d89296c137b60fa1982fe.",
+    "The existing SPEC_BRANCH refusal now requires the exact new helper branch. Its head/base branch checks, all other predicates and all processing statements are unchanged.",
+    "Whole strict JSON, Unicode/UTF-8/base64, header/end/hash framing, source-role, summary/conclusion, explicit omission and index reconstruction, gzip-original identity and PNG custody logic remain unchanged. The factory was not invoked."
+  ],
+  "specification_review": {
+    "ready": false,
+    "registry": {
+      "size_bytes": 25045,
+      "sha256": "0e77936e2959c1678cc58dda228eaa77125e211c795d98571a9b739bde5b6b35",
+      "git_blob": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7"
+    },
+    "source_binding": {
+      "size_bytes": 130453,
+      "sha256": "f301fd793512b6dd31aa99d8b7ba5c79ef1d52f9575190667ec9ddbda1be0927",
+      "git_blob": "77158b1674e1a0a82a0f285717992994f5e3434c"
+    },
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "helper_branch": "diagnostic/phase6-combined157af-final21-originals-20261205",
+    "unique_jobs": 21,
+    "runs": 8,
+    "artifact_slots": 18,
+    "all_run_attempts": 1,
+    "canonical_names_workflows_checkout_roles_match_registry": true,
+    "all_terminal_artifact_and_log_custody_fields_pending": true,
+    "all_png_selections_archive_bounds_and_limits_equal_baseline": true,
+    "unfilled_guard_present_in_workflow_producer_and_parser": true
+  },
+  "bounds": {
+    "hosted_log_bytes": 16777216,
+    "hosted_log_lines": 150000,
+    "metadata_bytes": 1048576,
+    "total_payload_bytes": 4194304,
+    "total_png_bytes": 2097152,
+    "original_text_bytes": 33554432,
+    "visible_frames": 512,
+    "json_depth": 64,
+    "json_nodes": 100000,
+    "whole_zip_custody_retention_days": 90,
+    "workflow_timeout_minutes": 120
+  },
+  "interpretation_limits": [
+    "No real or synthetic accepted helper log was parsed; no factory, producer, replay, native runtime or source acceptance operation was executed.",
+    "The parser verifies authenticated transport and leaves gzip original bytes pending until separately decoded and hash-matched. It does not independently verify original ZIP bytes, image contents, visual acceptance or native qualification.",
+    "Only the current preparation identities are reviewed. Actual terminal conclusions, artifact identities and saved original-log receipts remain null; a new reviewed fill and complete helper/run/job/log binding remain required.",
+    "This review grants no original allocation. If root separately allocates an individual artifact, the all-lane acquisition scope must be retired or separately reconciled before any launch; a spent original must never be requested again.",
+    "The current registry and source-binding bodies were independently rehashed, and the complete combined head/tree had an earlier independent composition peer. This receipt does not claim a fresh independent read of all fifty canonical source bodies; the native producer/source peer is complementary."
+  ],
+  "actions": {
+    "original_requests_for_this_review": 0,
+    "parser_factory_invocations": 0,
+    "accepted_log_parse_invocations": 0,
+    "producer_or_replay_executions": 0,
+    "native_or_jvm_executions": 0,
+    "ref_writes": 0,
+    "source_edits": 0
+  },
+  "native_acceptance_granted": false
+}

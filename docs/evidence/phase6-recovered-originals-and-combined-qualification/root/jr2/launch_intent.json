@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "root_one_shot_ed600_original_reader_launch_intent",
+  "at_utc": "2026-12-05 08:31:24 UTC",
+  "branch": "diagnostic/phase6-journey-vehicle-ticking-originals-20261205",
+  "candidate": "4c960e1c92387357b9cbff57024a5d415d3ae9f4",
+  "tree": "67f9552f67be33bfe3e96abc1f8fafceb49bd7da",
+  "sole_parent": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "contract": {
+    "size_bytes": 10747,
+    "sha256": "9cb5036a09488c9d5b07e2de0fb3d88c3083747d5f355352f794b3e3baa541af",
+    "git_blob": "51ac36e7725604b864032f62e88afd03299cdc28"
+  },
+  "fresh_original_metadata": {
+    "size_bytes": 20673,
+    "sha256": "727107ce5e7cc68ac2a7bda6cf1ab6dffec817bc0667347b0471c153f165b6ed",
+    "git_blob": "455e4b64ed3f4f58dea2f33c9fc905cb92877906"
+  },
+  "original_artifact_id": 15923260384,
+  "original_ZIP_requests_before": 0,
+  "maximum_original_ZIP_attempts": 1,
+  "required_order": "durable consumed budget; fresh absence; atomic branch create; exact ref/source readback; original helper log only after terminal and separate durable log-budget consumption",
+  "original_owner": "/root",
+  "retry_allowed": false,
+  "main_or_release_mutation": false,
+  "native_acceptance": false
+}

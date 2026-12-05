@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "kind": "combined_source_composition_audit_and_minimal_closeout_docs_map",
+  "ready": false,
+  "outcome_ready": false,
+  "files": [
+    {
+      "path": "audit-review.md",
+      "role": "review_only",
+      "size_bytes": 7980,
+      "sha256": "b43770b58625c87d1e109e498154e5efa2f19ba06b306c03f9224ff98a681e04",
+      "git_blob": "de7f0ef99ede12552f6bf7bd80ca4c41ed03ec6a"
+    },
+    {
+      "path": "audit-binding.json",
+      "role": "review_only",
+      "size_bytes": 88856,
+      "sha256": "46615c4d46b253129976f17694bddc3ad262281c40b68a916ffe901445085ed3",
+      "git_blob": "3dae7e752abeef740e6333b92a36416f8b2c6664"
+    },
+    {
+      "path": "verify-composition.js",
+      "role": "review_only",
+      "size_bytes": 11334,
+      "sha256": "fad8e5ef304977cee17873a473a050fa04ab551522bb1a4f0f8b9c7b4153edcf",
+      "git_blob": "d42292708dd5e4a063d4945c6510e44625df22d7"
+    },
+    {
+      "path": "verification-proof.json",
+      "role": "review_only",
+      "size_bytes": 51291,
+      "sha256": "07becc977f4ba18c7b83467234646d47bbf01bd9a8df2a3ec20ffd1f513a91c3",
+      "git_blob": "918cbb484cc73c87ea744a7cea7260ddfcc743a4"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261205-combined-source-composition.json",
+      "role": "proposed_in_commit_document",
+      "size_bytes": 34920,
+      "sha256": "5aa4980384f866f711351870f15ad2e73812732fc82d538fe232be1ceeb71f01",
+      "git_blob": "382f6ebcdedfa7a8c97a341e3290e42818a587af"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/README.md",
+      "role": "proposed_in_commit_document",
+      "size_bytes": 6040,
+      "sha256": "dc6a0ffeb57d00cc72feeba44271f95b0715fd1908c0f1083db756dbe0bb3ca5",
+      "git_blob": "d07ca1da561272fb786c2766bec78c99511721ea"
+    }
+  ],
+  "all_uploaded_and_exact_readback": true,
+  "static_checks": 522,
+  "source_paths": 46,
+  "operations": {
+    "replace": 19,
+    "add": 27,
+    "delete": 0
+  },
+  "conflicts": {
+    "direct_cross_lane": 1,
+    "resolved_literal_reviewed_append": 1,
+    "unresolved_text": 0
+  },
+  "qualifications": [
+    "Planning only, no source commit/ref/runtime/original.",
+    "Final source choices are unchanged by the last status-only rebind.",
+    "Journey terminal failure is root-reported; complete causal evidence is pending.",
+    "Modern two failures preserved; no timing or behavior correction.",
+    "Ferry root log outcome success is distinct from pending whole-report interpretation.",
+    "Combined commit/tree and canonical21 results remain null/unearned."
+  ],
+  "superseded_unreferenced_prose_only_drafts": {
+    "inventory": "d4cbb95d259bbb21bc5af6662dc15fed8065d0c8",
+    "readme": "fad12cb005a63aee33da6ea2c85a98a2046a8b02",
+    "review": "526106105a15599694f7da0508eb362bd44e66c0",
+    "reason": "Root supplied Journey terminal failure before final handoff; final documents rebind status only. No source tuple changed."
+  }
+}

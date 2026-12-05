@@ -1,0 +1,363 @@
+diff --git a/reader.py b/reader.py
+index b559dd7..3f42ea2 100644
+--- a/reader.py
++++ b/reader.py
+@@ -1,4 +1,4 @@
+-"""Inspect one fixed failed Ferry current-visit report and watchdog; custody only, never native qualification."""
++"""Inspect one fixed successful Ferry clamp diagnostic report and watchdog; custody only, never native qualification."""
+ import base64
+ import gzip
+ import hashlib
+@@ -30,11 +30,11 @@
+     "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+     "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+     "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java": "146cb14e51966dfe467262ddb5ec0d3722a20c76",
+-    "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+-    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java": "7219aa1d81dd0ca139085d104e5e7080a14f20db",
++    "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java": "82befc2dcc658bed7f300a4f5a72642295687cb1",
++    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java": "87b2b8dc610abf87df364d934b1272f2353c27ba",
+     "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java": "69947259eb21e97670531d2ce70f5a6081900d31",
+-    ".github/workflows/phase6-ferry-current-origin-visit.yml": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a",
+-    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": "9f45488951617244f11d0ed01b9bdb815af89581"
++    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": "9f45488951617244f11d0ed01b9bdb815af89581",
++    ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+ }
+ 
+ class InspectionError(ValueError):
+@@ -96,29 +96,29 @@
+ FIXED = {
+     "schema": 1,
+     "repository": "anjo7778/Hunters-and-Gates",
+-    "source_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+-    "source_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+-    "event_head": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+-    "source_parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
++    "source_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
++    "source_tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
++    "event_head": "fbb9308de9db38fe532d00929ce31304e0123bad",
++    "source_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+     "source_role": "push_head",
+     "source_event": "push",
+-    "source_branch": "diagnostic/phase6-ferry-current-origin-visit-20261205",
+-    "source_workflow": ".github/workflows/phase6-ferry-current-origin-visit.yml",
+-    "run_id": 47481780036,
++    "source_branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
++    "source_workflow": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
++    "run_id": 47493625394,
+     "run_attempt": 1,
+     "run_terminal_required": True,
+-    "run_conclusion": "failure",
+-    "job_id": 145554154029,
++    "run_conclusion": "success",
++    "job_id": 145591691133,
+     "job_name": "rendered-coastal-ferry",
+-    "job_conclusion": "failure",
+-    "artifact_id": 15916983479,
+-    "artifact_name": "huntersgates-modern-coastal-ferry-f17427ed6250b529999c92a4d1f3759df0da42cc",
+-    "artifact_bytes": 169782,
+-    "artifact_sha256": "cdf4ee84f10acf8118427b2d96aae34128a54f90579195a91649a654689dfa41",
++    "job_conclusion": "success",
++    "artifact_id": 15922023894,
++    "artifact_name": "huntersgates-modern-coastal-ferry-fbb9308de9db38fe532d00929ce31304e0123bad",
++    "artifact_bytes": 3817845,
++    "artifact_sha256": "fcc4c5cd8fa620afb3223962ba737061c4ee9adff05374a20564bb85d8739a4b",
+     "expected_seed": 70,
+     "expected_country_size": 4096,
+-    "helper_branch": "diagnostic/phase6-ferry-current-visit-originals-20261205",
+-    "helper_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc"
++    "helper_branch": "diagnostic/phase6-ferry-clamp-originals-20261205",
++    "helper_parent": "fbb9308de9db38fe532d00929ce31304e0123bad"
+ }
+ 
+ def validate_spec():
+@@ -391,13 +391,13 @@
+     check_originals(destination, members)
+     require(identity(read_bounded(OUT / "original.zip", MAX_ZIP)) == zip_identity, "Original ZIP changed during inspection")
+     require(source_proof() == source_rows, "Original source changed during inspection")
+-    summary = {"schema": 1, "kind": "original_failed_ferry_fresh_opening_report_custody_only",
++    summary = {"schema": 1, "kind": "original_ferry_clamp_report_custody_only",
+                "inspection_complete": True, "native_acceptance_granted": False,
+                "source": SPEC["source_commit"], "source_tree": SPEC["source_tree"],
+                "event_head": SPEC["event_head"], "source_parent": SPEC["source_parent"], "source_role": SPEC["source_role"],
+                "inspection_commit": os.environ["GITHUB_SHA"], "fixed_original_spec": SPEC,
+                "original_run_snapshot": {"status": run["status"], "conclusion": run["conclusion"],
+-                                         "terminal_required": True, "scope": "The fixed original push run and exact ferry job are terminal failures."},
++                                         "terminal_required": True, "scope": "The fixed original push run and exact ferry job are terminal successes."},
+                "original_job_conclusion": job["conclusion"], "original_steps": job.get("steps", []),
+                "original_zip": zip_identity, "original_zip_retained_in_inspection_artifact": "original.zip",
+                "members": members, "all_member_crcs_checked": True,
+@@ -410,13 +410,13 @@
+                "archive_limit_provenance": "Unchanged reviewed final21 ferry archive profile; original report uses the same16MiB member ceiling.",
+                "strict_replay": {"status": "not_requested", "executed": False,
+                                   "scope": "No verifier, collector, native task or original job-log request is executed by this custody reader."},
+-               "scope": ["The original failed result and original strict-step outcome remain unchanged.",
++               "scope": ["The original result and original step outcomes remain unchanged; this custody reader grants no additional native acceptance.",
+                          "No JVM, Gradle, native rerun, fixture collection, verifier replay, original job-log request, release or ref write.",
+                          "All archive members retain original bytes and CRC/hash custody; no selected member is synthesized.",
+                          "The complete original report is transported as lossless gzip with original and compressed identities kept separate.",
+                          "The existing native_rail_protocol_observation value is exported whole as separately identified derived JSON; no field or event is truncated.",
+                          "No PNG payload is requested. All original PNG members still receive complete ZIP CRC/hash custody and remain in the retained original ZIP.",
+-                         "Original native step7 command completion succeeded while strict step8 failed; those actual outcomes remain separate in original_steps. The saved fixture failed by passenger drowning during first-leg boarding after actual current-visit standing release. Native admission, floor match, rejection or Exit cause and later-leg completion are not inferred.",
++                         "Original step7 command completion and strict step8 verification both succeeded; those actual outcomes remain separate in original_steps. This reader preserves the complete original report and clamp observations without replaying qualification or inferring a prior failure's cause or repair.",
+                          "The complete raw report retains any LAST8 fresh-opening transitions, events_total, native_waits and protocol values exactly as published; snapshot staleness and omissions remain authoritative.",
+                          "The optional watchdog is the exact CityFixtureWatchdog MODERN output path. Its absence remains explicit; no diagnostic is synthesized.",
+                          "Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.",
+diff --git a/reader-workflow.yml b/reader-workflow.yml
+index c62fbbd..532c7b8 100644
+--- a/reader-workflow.yml
++++ b/reader-workflow.yml
+@@ -1,14 +1,14 @@
+-name: Phase 6 fixed Ferry current-visit original report inspection
++name: Phase 6 fixed Ferry clamp original report inspection
+ 
+-# FIXED ORIGINAL FAILURE: read-only custody and observations; no verifier replay or native execution.
++# FIXED ORIGINAL SUCCESS: read-only custody and observations; no verifier replay or native execution.
+ on:
+   push:
+-    branches: ['diagnostic/phase6-ferry-current-visit-originals-20261205']
++    branches: ['diagnostic/phase6-ferry-clamp-originals-20261205']
+ permissions:
+   contents: read
+   actions: read
+ concurrency:
+-  group: phase6-ferry-current-visit-originals-${{ github.ref }}
++  group: phase6-ferry-clamp-originals-${{ github.ref }}
+   cancel-in-progress: false
+ jobs:
+   inspect-original-ferry-current-visit:
+@@ -17,7 +17,7 @@
+     env:
+       PYTHONDONTWRITEBYTECODE: '1'
+       TERMINAL_SPEC_JSON: >-
+-        {"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","source_commit":"f17427ed6250b529999c92a4d1f3759df0da42cc","source_tree":"98981e0c4dbefb08c1ad7bbca6f33783a4abe552","event_head":"f17427ed6250b529999c92a4d1f3759df0da42cc","source_parent":"dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-ferry-current-origin-visit-20261205","source_workflow":".github/workflows/phase6-ferry-current-origin-visit.yml","run_id":47481780036,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"failure","job_id":145554154029,"job_name":"rendered-coastal-ferry","job_conclusion":"failure","artifact_id":15916983479,"artifact_name":"huntersgates-modern-coastal-ferry-f17427ed6250b529999c92a4d1f3759df0da42cc","artifact_bytes":169782,"artifact_sha256":"cdf4ee84f10acf8118427b2d96aae34128a54f90579195a91649a654689dfa41","expected_seed":70,"expected_country_size":4096,"helper_branch":"diagnostic/phase6-ferry-current-visit-originals-20261205","helper_parent":"f17427ed6250b529999c92a4d1f3759df0da42cc","original_full_job_log":{"git_blob":"cfccceaa47ad0fe06899d497d98eba7e0d9c7003","bytes":824431,"sha256":"17edff9c04a24697717ffc0b151e428fabdb8e5869d3558251e2b08623b1f625","scope":"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.","retrieval_receipt_blob":"496f3a285788cbfbeb43f61216b08d607272b890"}}
++        {"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","source_commit":"fbb9308de9db38fe532d00929ce31304e0123bad","source_tree":"38fdc7ce988efdb282c933ab0b5924b55cf6601f","event_head":"fbb9308de9db38fe532d00929ce31304e0123bad","source_parent":"f17427ed6250b529999c92a4d1f3759df0da42cc","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-ferry-native-floor-clamp-observation-20261205","source_workflow":".github/workflows/phase6-ferry-native-floor-clamp-observation.yml","run_id":47493625394,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"success","job_id":145591691133,"job_name":"rendered-coastal-ferry","job_conclusion":"success","artifact_id":15922023894,"artifact_name":"huntersgates-modern-coastal-ferry-fbb9308de9db38fe532d00929ce31304e0123bad","artifact_bytes":3817845,"artifact_sha256":"fcc4c5cd8fa620afb3223962ba737061c4ee9adff05374a20564bb85d8739a4b","expected_seed":70,"expected_country_size":4096,"helper_branch":"diagnostic/phase6-ferry-clamp-originals-20261205","helper_parent":"fbb9308de9db38fe532d00929ce31304e0123bad","original_full_job_log":{"git_blob":"6cf41a4f7ec5b2ca599e94fb7fd2868d2b7183c6","bytes":1694498,"sha256":"4a56bd5c6c421922e84825a6b6ced587ee25dbed7c2fbfd42f5bc0a7d5f40df9","scope":"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.","retrieval_receipt_blob":"1faee4612e544ddf97dc04977249024a61e5a421"}}
+     steps:
+       - name: Validate the fixed terminal-evidence specification
+         shell: python {0}
+@@ -45,7 +45,7 @@
+         env:
+           GH_TOKEN: ${{ github.token }}
+         run: |
+-          """Inspect one fixed failed Ferry current-visit report and watchdog; custody only, never native qualification."""
++          """Inspect one fixed successful Ferry clamp diagnostic report and watchdog; custody only, never native qualification."""
+           import base64
+           import gzip
+           import hashlib
+@@ -77,11 +77,11 @@
+               "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+               "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+               "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java": "146cb14e51966dfe467262ddb5ec0d3722a20c76",
+-              "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+-              "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java": "7219aa1d81dd0ca139085d104e5e7080a14f20db",
++              "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java": "82befc2dcc658bed7f300a4f5a72642295687cb1",
++              "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java": "87b2b8dc610abf87df364d934b1272f2353c27ba",
+               "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java": "69947259eb21e97670531d2ce70f5a6081900d31",
+-              ".github/workflows/phase6-ferry-current-origin-visit.yml": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a",
+-              "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": "9f45488951617244f11d0ed01b9bdb815af89581"
++              "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": "9f45488951617244f11d0ed01b9bdb815af89581",
++              ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+           }
+           
+           class InspectionError(ValueError):
+@@ -143,29 +143,29 @@
+           FIXED = {
+               "schema": 1,
+               "repository": "anjo7778/Hunters-and-Gates",
+-              "source_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+-              "source_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+-              "event_head": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+-              "source_parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
++              "source_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
++              "source_tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
++              "event_head": "fbb9308de9db38fe532d00929ce31304e0123bad",
++              "source_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+               "source_role": "push_head",
+               "source_event": "push",
+-              "source_branch": "diagnostic/phase6-ferry-current-origin-visit-20261205",
+-              "source_workflow": ".github/workflows/phase6-ferry-current-origin-visit.yml",
+-              "run_id": 47481780036,
++              "source_branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
++              "source_workflow": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
++              "run_id": 47493625394,
+               "run_attempt": 1,
+               "run_terminal_required": True,
+-              "run_conclusion": "failure",
+-              "job_id": 145554154029,
++              "run_conclusion": "success",
++              "job_id": 145591691133,
+               "job_name": "rendered-coastal-ferry",
+-              "job_conclusion": "failure",
+-              "artifact_id": 15916983479,
+-              "artifact_name": "huntersgates-modern-coastal-ferry-f17427ed6250b529999c92a4d1f3759df0da42cc",
+-              "artifact_bytes": 169782,
+-              "artifact_sha256": "cdf4ee84f10acf8118427b2d96aae34128a54f90579195a91649a654689dfa41",
++              "job_conclusion": "success",
++              "artifact_id": 15922023894,
++              "artifact_name": "huntersgates-modern-coastal-ferry-fbb9308de9db38fe532d00929ce31304e0123bad",
++              "artifact_bytes": 3817845,
++              "artifact_sha256": "fcc4c5cd8fa620afb3223962ba737061c4ee9adff05374a20564bb85d8739a4b",
+               "expected_seed": 70,
+               "expected_country_size": 4096,
+-              "helper_branch": "diagnostic/phase6-ferry-current-visit-originals-20261205",
+-              "helper_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc"
++              "helper_branch": "diagnostic/phase6-ferry-clamp-originals-20261205",
++              "helper_parent": "fbb9308de9db38fe532d00929ce31304e0123bad"
+           }
+           
+           def validate_spec():
+@@ -438,13 +438,13 @@
+               check_originals(destination, members)
+               require(identity(read_bounded(OUT / "original.zip", MAX_ZIP)) == zip_identity, "Original ZIP changed during inspection")
+               require(source_proof() == source_rows, "Original source changed during inspection")
+-              summary = {"schema": 1, "kind": "original_failed_ferry_fresh_opening_report_custody_only",
++              summary = {"schema": 1, "kind": "original_ferry_clamp_report_custody_only",
+                          "inspection_complete": True, "native_acceptance_granted": False,
+                          "source": SPEC["source_commit"], "source_tree": SPEC["source_tree"],
+                          "event_head": SPEC["event_head"], "source_parent": SPEC["source_parent"], "source_role": SPEC["source_role"],
+                          "inspection_commit": os.environ["GITHUB_SHA"], "fixed_original_spec": SPEC,
+                          "original_run_snapshot": {"status": run["status"], "conclusion": run["conclusion"],
+-                                                   "terminal_required": True, "scope": "The fixed original push run and exact ferry job are terminal failures."},
++                                                   "terminal_required": True, "scope": "The fixed original push run and exact ferry job are terminal successes."},
+                          "original_job_conclusion": job["conclusion"], "original_steps": job.get("steps", []),
+                          "original_zip": zip_identity, "original_zip_retained_in_inspection_artifact": "original.zip",
+                          "members": members, "all_member_crcs_checked": True,
+@@ -457,13 +457,13 @@
+                          "archive_limit_provenance": "Unchanged reviewed final21 ferry archive profile; original report uses the same16MiB member ceiling.",
+                          "strict_replay": {"status": "not_requested", "executed": False,
+                                             "scope": "No verifier, collector, native task or original job-log request is executed by this custody reader."},
+-                         "scope": ["The original failed result and original strict-step outcome remain unchanged.",
++                         "scope": ["The original result and original step outcomes remain unchanged; this custody reader grants no additional native acceptance.",
+                                    "No JVM, Gradle, native rerun, fixture collection, verifier replay, original job-log request, release or ref write.",
+                                    "All archive members retain original bytes and CRC/hash custody; no selected member is synthesized.",
+                                    "The complete original report is transported as lossless gzip with original and compressed identities kept separate.",
+                                    "The existing native_rail_protocol_observation value is exported whole as separately identified derived JSON; no field or event is truncated.",
+                                    "No PNG payload is requested. All original PNG members still receive complete ZIP CRC/hash custody and remain in the retained original ZIP.",
+-                                   "Original native step7 command completion succeeded while strict step8 failed; those actual outcomes remain separate in original_steps. The saved fixture failed by passenger drowning during first-leg boarding after actual current-visit standing release. Native admission, floor match, rejection or Exit cause and later-leg completion are not inferred.",
++                                   "Original step7 command completion and strict step8 verification both succeeded; those actual outcomes remain separate in original_steps. This reader preserves the complete original report and clamp observations without replaying qualification or inferring a prior failure's cause or repair.",
+                                    "The complete raw report retains any LAST8 fresh-opening transitions, events_total, native_waits and protocol values exactly as published; snapshot staleness and omissions remain authoritative.",
+                                    "The optional watchdog is the exact CityFixtureWatchdog MODERN output path. Its absence remains explicit; no diagnostic is synthesized.",
+                                    "Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.",
+diff --git a/fixed-spec.json b/fixed-spec.json
+index 813a952..cc13faf 100644
+--- a/fixed-spec.json
++++ b/fixed-spec.json
+@@ -2,34 +2,34 @@
+   "schema": 1,
+   "ready": false,
+   "repository": "anjo7778/Hunters-and-Gates",
+-  "source_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+-  "source_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+-  "event_head": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+-  "source_parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
++  "source_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
++  "source_tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
++  "event_head": "fbb9308de9db38fe532d00929ce31304e0123bad",
++  "source_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+   "source_role": "push_head",
+   "source_event": "push",
+-  "source_branch": "diagnostic/phase6-ferry-current-origin-visit-20261205",
+-  "source_workflow": ".github/workflows/phase6-ferry-current-origin-visit.yml",
+-  "run_id": 47481780036,
++  "source_branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
++  "source_workflow": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
++  "run_id": 47493625394,
+   "run_attempt": 1,
+   "run_terminal_required": true,
+-  "run_conclusion": "failure",
+-  "job_id": 145554154029,
++  "run_conclusion": "success",
++  "job_id": 145591691133,
+   "job_name": "rendered-coastal-ferry",
+-  "job_conclusion": "failure",
+-  "artifact_id": 15916983479,
+-  "artifact_name": "huntersgates-modern-coastal-ferry-f17427ed6250b529999c92a4d1f3759df0da42cc",
+-  "artifact_bytes": 169782,
+-  "artifact_sha256": "cdf4ee84f10acf8118427b2d96aae34128a54f90579195a91649a654689dfa41",
++  "job_conclusion": "success",
++  "artifact_id": 15922023894,
++  "artifact_name": "huntersgates-modern-coastal-ferry-fbb9308de9db38fe532d00929ce31304e0123bad",
++  "artifact_bytes": 3817845,
++  "artifact_sha256": "fcc4c5cd8fa620afb3223962ba737061c4ee9adff05374a20564bb85d8739a4b",
+   "expected_seed": 70,
+   "expected_country_size": 4096,
+-  "helper_branch": "diagnostic/phase6-ferry-current-visit-originals-20261205",
+-  "helper_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
++  "helper_branch": "diagnostic/phase6-ferry-clamp-originals-20261205",
++  "helper_parent": "fbb9308de9db38fe532d00929ce31304e0123bad",
+   "original_full_job_log": {
+-    "git_blob": "cfccceaa47ad0fe06899d497d98eba7e0d9c7003",
+-    "bytes": 824431,
+-    "sha256": "17edff9c04a24697717ffc0b151e428fabdb8e5869d3558251e2b08623b1f625",
++    "git_blob": "6cf41a4f7ec5b2ca599e94fb7fd2868d2b7183c6",
++    "bytes": 1694498,
++    "sha256": "4a56bd5c6c421922e84825a6b6ced587ee25dbed7c2fbfd42f5bc0a7d5f40df9",
+     "scope": "Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.",
+-    "retrieval_receipt_blob": "496f3a285788cbfbeb43f61216b08d607272b890"
++    "retrieval_receipt_blob": "1faee4612e544ddf97dc04977249024a61e5a421"
+   }
+ }
+diff --git a/decoder.js b/decoder.js
+index ab24c77..755ecf5 100644
+--- a/decoder.js
++++ b/decoder.js
+@@ -1,4 +1,4 @@
+-/* Pure V8 fixed f17427 whole-report, retained-watchdog and whole-observer-section transport decoder. No I/O or native execution.
++/* Pure V8 fixed fbb930 successful-job whole-report, retained-watchdog and whole-observer-section transport decoder. No I/O or native execution.
+  * Dependency: exact reviewed utility blob 7852e040beff662ebf95dbcabb83d4003375c934.
+  * Verify that source with Git helper28038, eval it, then pass the returned U here.
+  * Only U strict byte/base64/UTF-8/JSON/hash methods are used; its old rail parser is NOT called.
+@@ -8,8 +8,8 @@
+ (function createFerryFreshOpeningReportDecoder(U, decodeGzipBounded) {
+ "use strict";
+ const LIMITS=Object.freeze({logBytes:16*1024*1024,logLines:150000,headerChars:16384,payloadTotal:4*1024*1024,summaryBytes:1024*1024,reportBytes:16*1024*1024,pngBytes:2*1024*1024,memberBytes:16*1024*1024,members:512,zipBytes:128*1024*1024,expandedBytes:512*1024*1024});
+-const FIXED_SPEC={"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","source_commit":"f17427ed6250b529999c92a4d1f3759df0da42cc","source_tree":"98981e0c4dbefb08c1ad7bbca6f33783a4abe552","event_head":"f17427ed6250b529999c92a4d1f3759df0da42cc","source_parent":"dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-ferry-current-origin-visit-20261205","source_workflow":".github/workflows/phase6-ferry-current-origin-visit.yml","run_id":47481780036,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"failure","job_id":145554154029,"job_name":"rendered-coastal-ferry","job_conclusion":"failure","artifact_id":15916983479,"artifact_name":"huntersgates-modern-coastal-ferry-f17427ed6250b529999c92a4d1f3759df0da42cc","artifact_bytes":169782,"artifact_sha256":"cdf4ee84f10acf8118427b2d96aae34128a54f90579195a91649a654689dfa41","expected_seed":70,"expected_country_size":4096,"helper_branch":"diagnostic/phase6-ferry-current-visit-originals-20261205","helper_parent":"f17427ed6250b529999c92a4d1f3759df0da42cc","original_full_job_log":{"git_blob":"cfccceaa47ad0fe06899d497d98eba7e0d9c7003","bytes":824431,"sha256":"17edff9c04a24697717ffc0b151e428fabdb8e5869d3558251e2b08623b1f625","scope":"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.","retrieval_receipt_blob":"496f3a285788cbfbeb43f61216b08d607272b890"}};
+-const CANONICAL={".github/workflows/powers.yml":{"bytes":12714,"sha256":"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb","git_blob":"f66285dab3a0d8aa2d68dff32a2492df31d11fdb"},".github/workflows/modern-world.yml":{"bytes":14277,"sha256":"461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f","git_blob":"84b0c23d80a6663a253d389ebda7ca4f2ba0026d"},"tools/verify_modern_ferry.py":{"bytes":11589,"sha256":"9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d","git_blob":"a75ed2c14028cc387798c2728211822ee15dbff2"},"tools/verify_modern_smoke.py":{"bytes":15951,"sha256":"5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04","git_blob":"ae496a0200738c546a8c8483b4f865632c81ba1b"},"tools/verify_client_smoke.py":{"bytes":154563,"sha256":"7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3","git_blob":"bed659d55236c1bc7afaf86a434a92ac7ca7a156"},"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java":{"bytes":56655,"sha256":"ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e","git_blob":"5f88e379828f77953f1d3787cb11d54bd2a48624"},"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java":{"bytes":150748,"sha256":"aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424","git_blob":"9c03297a85015a7ebb4d254cb79bd24179e1bca1"},"addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java":{"bytes":1556,"sha256":"7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154","git_blob":"146cb14e51966dfe467262ddb5ec0d3722a20c76"},"addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java":{"bytes":42965,"sha256":"8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24","git_blob":"fcf7087caa02dc143dee0aefa073ee182eb6638c"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java":{"bytes":8083,"sha256":"766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a","git_blob":"7219aa1d81dd0ca139085d104e5e7080a14f20db"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java":{"bytes":2703,"sha256":"3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b","git_blob":"69947259eb21e97670531d2ce70f5a6081900d31"},".github/workflows/phase6-ferry-current-origin-visit.yml":{"bytes":2745,"sha256":"ea0f2332f0da5e44aced969b9c608609dd80ef56bdcb3fdce29de10832c288d2","git_blob":"8057afe49d5bb603e617de1fa3bef07c7e42ff2a"},"addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java":{"bytes":18713,"sha256":"07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917","git_blob":"9f45488951617244f11d0ed01b9bdb815af89581"}};
++const FIXED_SPEC={"schema":1,"ready":false,"repository":"anjo7778/Hunters-and-Gates","source_commit":"fbb9308de9db38fe532d00929ce31304e0123bad","source_tree":"38fdc7ce988efdb282c933ab0b5924b55cf6601f","event_head":"fbb9308de9db38fe532d00929ce31304e0123bad","source_parent":"f17427ed6250b529999c92a4d1f3759df0da42cc","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-ferry-native-floor-clamp-observation-20261205","source_workflow":".github/workflows/phase6-ferry-native-floor-clamp-observation.yml","run_id":47493625394,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"success","job_id":145591691133,"job_name":"rendered-coastal-ferry","job_conclusion":"success","artifact_id":15922023894,"artifact_name":"huntersgates-modern-coastal-ferry-fbb9308de9db38fe532d00929ce31304e0123bad","artifact_bytes":3817845,"artifact_sha256":"fcc4c5cd8fa620afb3223962ba737061c4ee9adff05374a20564bb85d8739a4b","expected_seed":70,"expected_country_size":4096,"helper_branch":"diagnostic/phase6-ferry-clamp-originals-20261205","helper_parent":"fbb9308de9db38fe532d00929ce31304e0123bad","original_full_job_log":{"git_blob":"6cf41a4f7ec5b2ca599e94fb7fd2868d2b7183c6","bytes":1694498,"sha256":"4a56bd5c6c421922e84825a6b6ced587ee25dbed7c2fbfd42f5bc0a7d5f40df9","scope":"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.","retrieval_receipt_blob":"1faee4612e544ddf97dc04977249024a61e5a421"}};
++const CANONICAL={".github/workflows/powers.yml":{"bytes":12714,"sha256":"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb","git_blob":"f66285dab3a0d8aa2d68dff32a2492df31d11fdb"},".github/workflows/modern-world.yml":{"bytes":14277,"sha256":"461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f","git_blob":"84b0c23d80a6663a253d389ebda7ca4f2ba0026d"},"tools/verify_modern_ferry.py":{"bytes":11589,"sha256":"9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d","git_blob":"a75ed2c14028cc387798c2728211822ee15dbff2"},"tools/verify_modern_smoke.py":{"bytes":15951,"sha256":"5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04","git_blob":"ae496a0200738c546a8c8483b4f865632c81ba1b"},"tools/verify_client_smoke.py":{"bytes":154563,"sha256":"7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3","git_blob":"bed659d55236c1bc7afaf86a434a92ac7ca7a156"},"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java":{"bytes":56655,"sha256":"ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e","git_blob":"5f88e379828f77953f1d3787cb11d54bd2a48624"},"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java":{"bytes":150748,"sha256":"aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424","git_blob":"9c03297a85015a7ebb4d254cb79bd24179e1bca1"},"addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java":{"bytes":1556,"sha256":"7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154","git_blob":"146cb14e51966dfe467262ddb5ec0d3722a20c76"},"addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java":{"bytes":59216,"sha256":"90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571","git_blob":"82befc2dcc658bed7f300a4f5a72642295687cb1"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java":{"bytes":10289,"sha256":"418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976","git_blob":"87b2b8dc610abf87df364d934b1272f2353c27ba"},"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java":{"bytes":2703,"sha256":"3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b","git_blob":"69947259eb21e97670531d2ce70f5a6081900d31"},"addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java":{"bytes":18713,"sha256":"07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917","git_blob":"9f45488951617244f11d0ed01b9bdb815af89581"},".github/workflows/phase6-ferry-native-floor-clamp-observation.yml":{"bytes":2757,"sha256":"30950c86cdea30f737716a1eac1f15e70321b52d800495d8c4a99465373caba7","git_blob":"5edc59260b60c10c67cfd71adde8630f5ed07acc"}};
+ const SELECTED=[["result.json","original-result.json.gz",16777216,"original_report",null],["diagnostic-watchdog-modern-smoke.txt","original-watchdog-modern-smoke.txt",1048576,"original_watchdog",null]];
+ const ORDER=["inspection.json",...SELECTED.map(x=>x[1]),"derived-protocol-sections.json.gz"];
+ const SHA1=/^[0-9a-f]{40}$/,SHA256=/^[0-9a-f]{64}$/;
+@@ -100,16 +100,16 @@
+   failed_capture:false,visual_acceptance_granted:false};
+ }
+ function validateReceipt(r,s,e,frames,omissions,scope,observed){
+- need(obj(r)&&r.schema===1&&r.kind==="original_failed_ferry_fresh_opening_report_custody_only"&&r.inspection_complete===true&&r.native_acceptance_granted===false,"RECEIPT_KIND");
++ need(obj(r)&&r.schema===1&&r.kind==="original_ferry_clamp_report_custody_only"&&r.inspection_complete===true&&r.native_acceptance_granted===false,"RECEIPT_KIND");
+  need(r.source===s.source_commit&&r.source_tree===s.source_tree&&r.event_head===s.event_head&&r.source_parent===s.source_parent&&r.source_role==="push_head"&&s.source_commit===s.event_head&&r.inspection_commit===e.inspectionCommit&&same(r.fixed_original_spec,s),"RECEIPT_SOURCE");
+- need(r.original_job_conclusion==="failure"&&r.strict_replay?.status==="not_requested"&&r.strict_replay.executed===false,"ORIGINAL_FAILURE_NO_REPLAY");
++ need(r.original_job_conclusion===s.job_conclusion&&r.strict_replay?.status==="not_requested"&&r.strict_replay.executed===false,"ORIGINAL_OUTCOME_NO_REPLAY");
+  need(obj(r.original_run_snapshot)&&r.original_run_snapshot.terminal_required===true&&r.original_run_snapshot.status==="completed"&&r.original_run_snapshot.conclusion===s.run_conclusion,"TERMINAL_PUSH_RUN_SCOPE");
+  for(const k of ["all_member_crcs_checked","all_original_member_hashes_unchanged_after_inspection","original_zip_hash_unchanged_after_inspection","source_checkout_clean_before_and_after"])need(r[k]===true,"CUSTODY_"+k);
+  checkId(r.original_zip,LIMITS.zipBytes,"ZIP_ID");need(r.original_zip.bytes===s.artifact_bytes&&r.original_zip.sha256===s.artifact_sha256&&r.original_zip_retained_in_inspection_artifact==="original.zip","FIXED_ZIP");
+  need(r.portable_aggregate_payload_limit===LIMITS.payloadTotal,"PAYLOAD_LIMIT");
+  need(same(r.archive_limits,{zip:LIMITS.zipBytes,member:LIMITS.memberBytes,expanded:LIMITS.expandedBytes,members:LIMITS.members}),"REVIEWED_FERRY_ARCHIVE_LIMITS");
+  keys(scope,["native_acceptance_granted","original_job","strict_replay","archive","members"],"SCOPE");
+- need(scope.native_acceptance_granted===false&&scope.original_job==="failure"&&scope.strict_replay==="not_requested"&&same(scope.archive,r.original_zip),"SCOPE_BINDING");
++ need(scope.native_acceptance_granted===false&&scope.original_job===s.job_conclusion&&scope.strict_replay==="not_requested"&&same(scope.archive,r.original_zip),"SCOPE_BINDING");
+  need(Array.isArray(r.members)&&r.members.length>0&&r.members.length<=LIMITS.members&&scope.members===r.members.length,"MEMBER_COUNT");
+  const members=new Map(),folded=new Set();let expanded=0;
+  for(const m of r.members){
+@@ -215,7 +215,7 @@
+  need(current===null&&scope!==null&&frames.has("inspection.json"),"INCOMPLETE_REQUIRED_TRANSPORT");
+  const receipt=U.strictJson(U.decodeUtf8Strict(rawFrame(frames.get("inspection.json")),LIMITS.summaryBytes),LIMITS.summaryBytes);
+  const facts=validateReceipt(receipt,s,expected,frames,omissions,scope,observed);
+- return {schema:1,kind:"verified_original_failed_ferry_fresh_opening_report_transport",native_acceptance_granted:false,
++ return {schema:1,kind:"verified_original_ferry_clamp_report_transport",native_acceptance_granted:false,
+   inspection:receipt,scope,scope_line:scopeLine,reader_log_identity:expected.readerLog,inspection_commit:expected.inspectionCommit,
+   reader_run_id:expected.inspectionRun,reader_job_id:expected.inspectionJob,
+   reader_job_binding_scope:"Actual helper terminal metadata and original-log custody are supplied and independently bound by the caller; numeric helper job IDs do not occur in the framed payload.",
+@@ -225,12 +225,12 @@
+   limitations:["ZIP CRC/member/source claims are exact hosted receipts, not a second ZIP download by this decoder.","The complete original report bytes retain any LAST8 preparation, native_waits and protocol values with their original snapshot/cap limits; the separately labeled derived observer document preserves its whole original value. The selected watchdog is a separate exact original member, when present.","Missing, stale, capped, parse-unavailable, individually oversized and aggregate-omitted evidence does not prove absent native calls.","No PNG payload is selected or decoded. Original archive member identities remain in the custody receipt.","No native gameplay, verifier replay, visual acceptance, later-leg completion or release qualification is granted."]};
+ }
+ function originalReportBytes(parsed){
+- need(obj(parsed)&&parsed.kind==="verified_original_failed_ferry_fresh_opening_report_transport","PARSED_RESULT_REQUIRED");
++ need(obj(parsed)&&parsed.kind==="verified_original_ferry_clamp_report_transport","PARSED_RESULT_REQUIRED");
+  const frame=parsed.frames.find(x=>x.header.name==="original-result.json.gz");need(frame,"REPORT_NOT_TRANSPORTED");
+  return reportBytesFromFrame(frame);
+ }
+ function derivedObserverBytes(parsed){
+- need(obj(parsed)&&parsed.kind==="verified_original_failed_ferry_fresh_opening_report_transport","PARSED_RESULT_REQUIRED");
++ need(obj(parsed)&&parsed.kind==="verified_original_ferry_clamp_report_transport","PARSED_RESULT_REQUIRED");
+  const frame=parsed.frames.find(x=>x.header.name==="derived-protocol-sections.json.gz");need(frame,"DERIVED_SECTION_NOT_TRANSPORTED");
+  return derivedSectionBytesFromFrame(frame);
+ }

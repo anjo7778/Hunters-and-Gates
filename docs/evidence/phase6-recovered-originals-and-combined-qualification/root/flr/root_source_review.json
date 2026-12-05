@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "root_fbb_success_reader_source_review",
+  "ready": false,
+  "producer": {
+    "size_bytes": 28391,
+    "sha256": "30fb3a5224ba01a7c67fc5b1084cb026efb66b1a50245aa82dd36b3d2d5f1ba6",
+    "git_blob": "3f42ea2e26be80877aeaca1b055c8fc53373f5d3"
+  },
+  "workflow": {
+    "size_bytes": 36622,
+    "sha256": "7db1c693bc8fe76af769f5c2281206a003e288370d1431a70d13e3cc11d83343",
+    "git_blob": "532c7b84615f34b7098af559d4840612477f2f35"
+  },
+  "spec": {
+    "size_bytes": 1600,
+    "sha256": "4e289571e25464c423bda5d6af75b974d4ad64172d626bc1ab688cd8855d9fc9",
+    "git_blob": "cc13faf9ecf39c52f5894336650122a4f5b63689"
+  },
+  "decoder": {
+    "size_bytes": 29367,
+    "sha256": "1672bd8e28e99b0260ef9eec858aa360371cf1bbaae6b9fb5974d81ed6c070d5",
+    "git_blob": "755ecf538775e93305e257c54b5e5c50b7174224"
+  },
+  "root_static_proof": "6cb45c6d2bcbe26db168d5ea55c62269599ec1ea",
+  "scope": [
+    "Exact full forward/reverse source reconstruction for all24 indexed spans and18 unified hunks.",
+    "Original source/run/job/artifact/log custody match saved actual terminal metadata and complete root native log.",
+    "Two prior literal-failure decoder checks now compare exact fixed specification conclusion; original report status comparison remains literal and is not required to be true.",
+    "Producer/decoder neutral receipt and transport labels agree. Whole report/watchdog raw bytes and opaque nested protocol copy plus recursive replay remain unchanged.",
+    "Single original ZIP request, retention, selectors, complete source pins and portable/archive limits remain unchanged.",
+    "All13 complete source bodies independently hashed at root; actual parent complete-tree source binding already separately verified.",
+    "No decoder factory, actual/synthetic transport, native or Python runtime invoked. Ready-only fill and actual candidate/tree/source peer remain separate gates."
+  ],
+  "no_new_native_acceptance": true,
+  "no_original_requests": true
+}

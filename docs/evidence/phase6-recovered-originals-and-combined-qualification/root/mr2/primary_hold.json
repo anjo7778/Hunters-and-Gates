@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "modern_529b_remaining_discriminator_and_hold_decision",
+  "ready": false,
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "native_result": "failure",
+  "behavior_correction_supported": false,
+  "scheduling_defect_found": false,
+  "source_edit_authorized": false,
+  "new_diagnostic_authorized": false,
+  "new_run_authorized": false,
+  "root_direction": "Freeze analysis and exact remaining discriminator. Await pending Ferry/Journey outcomes for eventual combined source. Do not author or launch another Modern diagnostic.",
+  "fixed_contract": {
+    "landmark_observation_limit": 2300,
+    "landmark_sequence_ticks": 2301,
+    "landmark_test_timeout_ticks": 2400,
+    "ownership_readiness_limit": 280,
+    "ownership_test_timeout_ticks": 320,
+    "cold_signal_readiness_limit": 4000,
+    "cold_signal_test_timeout_ticks": 6000,
+    "preserved": [
+      "original native/test clocks and callback accounting",
+      "original ticket creation, actor/world ownership and cleanup",
+      "cold unrequested landmark region and native held radius two",
+      "original forced-chunk range and short-circuit readiness operands",
+      "no pacing, sleeps, preloads, new waits, completion substitutes or deadline expansion"
+    ]
+  },
+  "landmark_discriminator": {
+    "known": "Actual center FULL task -> actual BIOMES dependency holder -> original isOldChunkAround(381247,381247,7) -> exact fourth region future at (11914,11914), still pending at retained terminal read.",
+    "missing": "The exact fourth-region future's producer/service/terminal history: whether its actual original asynchronous producer was submitted, started, which original scan future it was then awaiting, and whether that exact operation completed normally, failed or was cancelled before ordinary shutdown/cleanup.",
+    "identity_requirement": "Use actual object/reference flow through already occurring native calls. Same worker, coordinate inclusion, adjacency, thread name or matching counts do not establish producer/scan membership.",
+    "decision_relevance": [
+      {
+        "observation": "Exact producer and scan service progress and normal completion after the protected original bound",
+        "implication": "Finite work beyond the tick oracle would be established; no production lost-work repair follows. Changing that oracle remains an explicit contract decision, not a timeout patch inferred here."
+      },
+      {
+        "observation": "A specific original submission rejection/exception, cancellation, ownership loss or missing service transition tied to that exact request",
+        "implication": "Would identify a concrete native/fixture lifecycle boundary to inspect for a narrow correction, subject to original-call/source verification."
+      },
+      {
+        "observation": "No later record before ordinary cleanup/shutdown",
+        "implication": "Still unavailable. It would not prove deadlock, lost work or eventual failure."
+      }
+    ],
+    "implementation_status": "No implementation selected or authored. Asynchronous reference propagation must first be proven without inventing task parentage or adding gameplay/future work. Existing close releases observer references and original cleanup releases the ticket; a post-cleanup result could not establish original center FULL success.",
+    "insufficient_substitutes": [
+      "another shared queue-size or worker-running snapshot",
+      "coordinate-only association of scan rows with the pending region",
+      "all-priority queue size interpreted as foreground requests ahead",
+      "inference of missing BIOMES scheduling from not-yet-published status/future fields",
+      "a new pass after unrelated source composition treated as reproduction of this original failure"
+    ]
+  },
+  "ownership_discriminator": {
+    "known": "Original used-car readiness assertion failed before transactions, under the original 280 callback and 320 test bounds.",
+    "missing": "The actual failing member of the existing newly-forced chunk list and the original areEntitiesLoaded result, together with the original isPositionEntityTicking result only when the native short circuit reaches it.",
+    "identity_requirement": "Retain the already supplied original chunk/world/list membership and actual predicate return; do not issue a second readiness query or transfer landmark cause.",
+    "implementation_status": "No observer or behavior change authored; the original artifact contains no per-chunk ownership readiness record."
+  },
+  "qualification": {
+    "future_source": "A genuinely new combined source incorporating independently supported Windows/Eye and any supported Ferry/Journey corrections; exact head/base/merge roles must be freshly bound.",
+    "future_required_jobs": 21,
+    "unchanged_bounds_required": true,
+    "old_original_budgets": "Remain spent; no retry or revived reader.",
+    "isolated_observer_result_is_final_acceptance": false
+  }
+}

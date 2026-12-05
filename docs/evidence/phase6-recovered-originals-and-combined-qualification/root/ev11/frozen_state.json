@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "kind": "phase6_checkpoint11_frozen_recovered_originals_and_first_combined_qualification",
+  "frozen_at_utc": "2026-12-05 09:22:52 UTC",
+  "phase6_complete": false,
+  "base_evidence": {
+    "commit": "3d6f3f45e55fa3fd3fbf371180d596c60db4fdcb",
+    "tree": "aec2d9f38e419800c2e2f5489adcfde038d8c65a",
+    "ordered_parents": [
+      "f3eedea4032c66d25ece204d203d94562146e706"
+    ],
+    "prior_freeze": "2026-12-05 07:39:03 UTC"
+  },
+  "current_source": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "tree": "ca4794a21569a009b603cb62645822dd3f20840b",
+    "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "actual_PR_test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "ordered_merge_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    ],
+    "source_decision": "0d2ebbb91c9736f4e0928d27cb74726545318efb",
+    "inventory": "382f6ebcdedfa7a8c97a341e3290e42818a587af",
+    "tree_peer": "1c3783bd9d126603094ae44f3ec66e8740060443",
+    "case_inventory_launch_input": "25543de8ce5a51f359c325554925d499d9f0e567",
+    "case_inventory_readability_revision": "458146b521f41b9875473efeef67863835265ef4",
+    "case_prose_delta": "32dc2db3beff9da745e8911ed792ee150ab00620",
+    "launch_readback": "aeb4b0053dcc92dfdeca54fda3d5f8649f644fe9",
+    "actual_merge_proof": "cc0a27748b31857b230f65adaa618e95b129b634",
+    "source_binding": "77158b1674e1a0a82a0f285717992994f5e3434c",
+    "original_log_allocation_registry": "ebc8a00abc42b5f9161d833ebfd44dfaf820d5e7",
+    "changes": {
+      "source_resource_paths": 46,
+      "total_paths": 48,
+      "replacements": 20,
+      "additions": 28,
+      "deletions": 0,
+      "leaves": 7532,
+      "directories": 941,
+      "canonical_workflows_unchanged": 19
+    }
+  },
+  "first_canonical21": {
+    "run_count": 8,
+    "required_jobs": 21,
+    "run_attempt": 1,
+    "event": "pull_request",
+    "all_status_snapshot": "efb85efd3de70e77f4eb7fae5a4b876b5f0af838",
+    "all_status_snapshot_time": "2026-12-05 09:14:39 UTC",
+    "all_status_snapshot_counts": {
+      "success": 16,
+      "failure": 1,
+      "in_progress": 4
+    },
+    "later_observed_native_modern_failure": {
+      "terminal": "440b6db779759dae1f9ab435ceebffe9bd2d9347",
+      "job_id": 145615714937,
+      "failed_step": 6,
+      "absence_steps_skipped": [
+        7,
+        8,
+        9
+      ]
+    },
+    "known_failure_scopes": {
+      "core": "Failed step21, optional Hunter Society absence. Earlier units/fullnative/dedicated God/NPC and strict gates succeeded; original core log unavailable.",
+      "native_modern": "Full-native step6 failed; subsequent absence stages skipped; original native-modern log unavailable."
+    },
+    "causes": "Both current failing native logs returned explicit transport errors, not log bodies. No previous failure cause is transferred. Separate fixed original-archive readers are being prepared without allocation/launch in this freeze.",
+    "qualification": false,
+    "reruns": 0,
+    "cancellations": 0
+  },
+  "reported_current_original_logs": {
+    "owner_ledgers": {
+      "native": "2bb6000d3875b9ab397eb4294f3b643aef3d9fec",
+      "client": "51f4c79906cb32d8c2d6912ac0357e465a14865b",
+      "ci": "7dddedad3cc74ff7753f1c851c54f78459f6c995"
+    },
+    "consumed": 18,
+    "full_originals_saved": 15,
+    "retrieval_failures": 3,
+    "remaining_unconsumed_at_receipt_times": 3,
+    "failed_retrievals": [
+      "core",
+      "native-modern",
+      "city"
+    ],
+    "scope": "Distinct owner receipt times; status success and log availability are separate. City job succeeded but its original log request failed. Later captures are not backfilled."
+  },
+  "older_isolated_evidence": {
+    "ferry_fbb": {
+      "source": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "native_outcome": "success",
+      "report": "7104b92916f6221094ab2dfa84956f044062b0c9",
+      "recovery": "67776f43f4d02494bf42a08112351e897a44a7ff",
+      "analysis": "9c1a79cb901028928d7d2a1184d0e55b71a13d25",
+      "original_protocol": "1d376ad779dc844b5ee76be966f99c6a0ab6d900",
+      "frames": 3,
+      "omissions": 0,
+      "interpretation": "Both paid journeys/save-reopen/required clock-pause corroborated. EarlierF174failure remains; passive observation is not a demonstrated repair."
+    },
+    "journey_ed600": {
+      "source": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "native_outcome": "failure",
+      "report": "6b4fd4e9cbeeb78589b7c910c4a3b43d35e1c02f",
+      "watchdog": "84ff4731010678a53e4a253f0b867055f676ef00",
+      "recovery": "dfb7c5dde45275b8bb3e34c1ccff3685da30577c",
+      "primary_analysis": "871bcc45c73d95920778ea3e13e5fcd9d72689b5",
+      "client_peer": "d0e8485dc3376b9988fc058ad40525f4808a7933",
+      "frames": 4,
+      "omissions": 0,
+      "interpretation": "Original75minuteTOTALfailure; nativeclock advanced; actualOfferresultmissing; retainedvehiclerecordiscompletedroadtaxi. No supportedadditionalcorrection."
+    },
+    "modern529b": {
+      "source": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "native_outcome": "failure",
+      "primary_analysis": "ad0ff5c19504c2dc54785c398734b6f90114a8c6",
+      "hold": "5102c70cfe1537d23f402e5519a1c3d158efd91c",
+      "scope": "Preserveactualtwofailuresandno-supported-correctiondecision. Do nottransfercausestocurrent157af."
+    }
+  },
+  "root_original_custody": {
+    "root_original_logs_consumed": 49,
+    "pending_root_logs": 0,
+    "spent_original_ZIP_budgets": 20,
+    "spent_retained_copy_ZIP_budgets": 2,
+    "frozen_custody": "8f5f303981d98cf26ed03be75ad8faefd85a423b"
+  },
+  "unlaunched_readers": {
+    "current157af_whole21": {
+      "author_map": "d14b2d47a54a42890c256f6c63f5468cc1a63f59",
+      "parser_peer": "95884bed4c98b695cbe6b6d8e2cd2f20ddf3b9bc",
+      "ready": false,
+      "original_ZIP_allocation": false,
+      "helper_commit": null,
+      "helper_run": null,
+      "retirement_gate": "Before allocating a current core/Modern ZIP to a distinct diagnostic, root must explicitly retire this current157af whole21 reader acquisition scope. Future qualifying source requires separatefresh21/source/event review."
+    },
+    "core": {
+      "artifact_metadata": "7332df78d3f10af8ea79795e32c79531918ceacd",
+      "original_artifact_id": 15925202216,
+      "original_ZIP_allocated": false,
+      "helper_commit": null,
+      "helper_run": null
+    },
+    "modern": {
+      "artifact_metadata": "7169269e1676b5e8b7acacc37fba04b1eabfd117",
+      "original_artifact_id": 15925531482,
+      "original_ZIP_allocated": false,
+      "helper_commit": null,
+      "helper_run": null
+    }
+  },
+  "remaining_gates": [
+    "Evidence-based correction of every failing qualifying case with protected behavior/bounds intact",
+    "First complete fresh21 qualifying run on the eventual final corrected combined source",
+    "Ordinary merge with currenthead/base checks",
+    "12releaseprerequisites+publisher",
+    "Immutablepublicalpha2JAR",
+    "Separate16archives/schema3activation",
+    "Released-packnative server andWindowsinstall/update/rollback/resync/repair",
+    "Actualevidence-boundfinaldocs"
+  ],
+  "protected_scope": "Originalactors/bosses/drops/items/funds/custody,room/reach/chunkbounds,clocks/deadlines/cleanup. No forcedboarding/pose, immunity/revival/culling/preload, fakepass orarbitrarypacing.",
+  "snapshot_rule": "Freeze includes only saved inputs known at this time. Future reader, run, repair, release and activation outcomes are not invented or backfilled. Evidencebranchinheritednon-doc contentisneveraproductionoverlay."
+}

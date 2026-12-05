@@ -1,0 +1,1995 @@
+{
+  "schema": 1,
+  "kind": "combined_source_narrow_composition_audit_binding",
+  "planning_only": true,
+  "read_only": true,
+  "inputs": [
+    {
+      "name": "windows_eye_map",
+      "size_bytes": 4098,
+      "sha256": "72625792a2a6f15215eab968d527c35703e4b699f052c8f0877d5a62c4c9b891",
+      "git_blob": "740fa45625c6b17a75deed4e8449f4137b46b5ec"
+    },
+    {
+      "name": "windows_eye_inventory",
+      "size_bytes": 32878,
+      "sha256": "cd3173127f27bfc8c6772ba3056bd3b8a07b2b27a421088ef7892c0b1030a4d5",
+      "git_blob": "e89b8e2ceee280c0694d2354a7668f19de6dbcd0"
+    },
+    {
+      "name": "modern_initial_map",
+      "size_bytes": 2759,
+      "sha256": "c0b9a25eefae85e9350707c1103d53fa2ecbd44ccc5ffca0d5fdc23f841a3c6c",
+      "git_blob": "95f0e0ec6ee1eb9f8fdd8de5e635bb3988e27bac"
+    },
+    {
+      "name": "modern_owned_map",
+      "size_bytes": 2533,
+      "sha256": "167da4f4edda91504e519051e8f5cc6d97fdfe20c80e3bce351ec6fb6030a95e",
+      "git_blob": "f390297dd423b7f314c8742b3185c4b17dd2081d"
+    },
+    {
+      "name": "ferry_carry_inventory",
+      "size_bytes": 10927,
+      "sha256": "60b3e27ca522acfdc66e1b2290ba76778db9f990129838d0a6eeafe2ac8aa39c",
+      "git_blob": "995a452bcfa89c4def5b5594a149978a5179b001"
+    },
+    {
+      "name": "ferry_clamp_map",
+      "size_bytes": 1018,
+      "sha256": "6e314f0581896bf3a4533a16c0a94c5119676aabeea5bbf4bb163489de7e3326",
+      "git_blob": "aef84574f3cba59efebbf64a0b92155fd7488dbe"
+    },
+    {
+      "name": "journey_movement_map",
+      "size_bytes": 1905,
+      "sha256": "a5b3f4c5b52f2746b18cbad13b3743e8d8f220de425a40f6423027a964e656ac",
+      "git_blob": "06ab306ea450fb8f1fb99881c2faf672962f9fbb"
+    },
+    {
+      "name": "journey_vehicle_map",
+      "size_bytes": 1511,
+      "sha256": "754966b280506569421dc40d7ad212e0372d40d9c1ce7e1a1e099a7899842bf1",
+      "git_blob": "dd244150fe18bf926e30547ee2653c00a54c9e76"
+    },
+    {
+      "name": "combined_gametest_toml",
+      "size_bytes": 1238,
+      "sha256": "9565b3080419db17eeefabee324ef0e36653462b471207637eaed35e9b018677",
+      "git_blob": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b"
+    },
+    {
+      "name": "base_gametest_toml",
+      "size_bytes": 1035,
+      "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+      "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+    },
+    {
+      "name": "windows_gametest_toml",
+      "size_bytes": 1166,
+      "sha256": "c6a571d04f6ec5e3c17bbdb9bd9f91f64a7400bb8ba097d95a9f6912f340fc92",
+      "git_blob": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+    },
+    {
+      "name": "modern_gametest_toml",
+      "size_bytes": 1107,
+      "sha256": "badce2247fa4cf81a80f5edb3106a6064e291ff409323b58fc3fa2eda9df734c",
+      "git_blob": "a3eb0f69db23be0e835abec913ba980749c06288"
+    },
+    {
+      "name": "base_client_toml",
+      "size_bytes": 857,
+      "sha256": "8726414fc1b1fdbc2717bb3c430e404403fc03f5d6b9011ffb0aa3474c52b2b4",
+      "git_blob": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc"
+    },
+    {
+      "name": "journey_client_toml",
+      "size_bytes": 976,
+      "sha256": "8d9a6a2f5253dfdde32862953b494b1c95ff8732e2a70cd4b3039b40c7d218b4",
+      "git_blob": "f314147760e6c2dace66646de329a5962b8b41d1"
+    },
+    {
+      "name": "base_world_smoke",
+      "size_bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+    },
+    {
+      "name": "journey_world_smoke",
+      "size_bytes": 57019,
+      "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+      "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+    },
+    {
+      "name": "core_plugin",
+      "size_bytes": 1435,
+      "sha256": "9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f",
+      "git_blob": "6c01e10fb00c79e44a663bc809554217785e98b8"
+    },
+    {
+      "name": "async_plugin",
+      "size_bytes": 961,
+      "sha256": "35c1c4c2b4da347a648227d73cebf127f14c7932ef7a77d4d6e619c26c0544bb",
+      "git_blob": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+    },
+    {
+      "name": "rail_plugin",
+      "size_bytes": 2703,
+      "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+      "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+    },
+    {
+      "name": "journey_plugin",
+      "size_bytes": 1379,
+      "sha256": "889740246c4a439229769434dfbb5b235c492f27f959ad4396c5cafd05bbadae",
+      "git_blob": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659"
+    },
+    {
+      "name": "core_config",
+      "size_bytes": 376,
+      "sha256": "b3daa536d747a14c86e405cd5c77dd14d131a34fbbbfa9718c7282c329088dfb",
+      "git_blob": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a"
+    },
+    {
+      "name": "damage_config",
+      "size_bytes": 415,
+      "sha256": "f209c45298b9f7e2164f141582a108181416c721bd43f991c515f4978f3b15cd",
+      "git_blob": "4542abe7e51b282355c8a795f489791f5776d9e8"
+    },
+    {
+      "name": "async_config",
+      "size_bytes": 565,
+      "sha256": "df364f025acb5e10806f20b16a4194b4be95ba3cb1c880076cdda5b07ebf350a",
+      "git_blob": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56"
+    },
+    {
+      "name": "journey_config",
+      "size_bytes": 522,
+      "sha256": "5d82e13af9c62434734c78783720e21e05af722e46c0a8e5a2839cf2efd335b8",
+      "git_blob": "8c8f220af1f898e49f019323e84520fa8dc1c65e"
+    },
+    {
+      "name": "rail_config",
+      "size_bytes": 456,
+      "sha256": "f50c858d3b15f3f16e7bba7bc4dcce2d2cd8318f8e64a942b820fb25c38b3792",
+      "git_blob": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90"
+    },
+    {
+      "name": "existing_closeout_readme",
+      "size_bytes": 3648,
+      "sha256": "e2b9a64b081ce0a7125624bed39eafb51c94f08f32b9857451a4500b280d2dd9",
+      "git_blob": "8324a7670b6058e4c2cfbdd0224e8b5a8ddd09c8"
+    }
+  ],
+  "actual_narrow_directory_observations": [
+    {
+      "name": "modern_test",
+      "commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/java/com/huntersandgates/test?ref=529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "response_identity": {
+        "size_bytes": 346020,
+        "sha256": "d883ee7af2d5d65869ddb83eb0d501504a000a91470611bb430c23a26b2cbf99",
+        "git_blob": "b74a4ca0f3c954de147cb3c4c0b7b1a91c93e04e"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+          "sha": "419f10b24c478b08056392b79614a76c10df41c4",
+          "type": "file",
+          "size": 42643
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+          "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+          "type": "file",
+          "size": 11691
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+          "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+          "type": "file",
+          "size": 75821
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "sha": "72762d42e0120b09d013023c5249879dd668b4c2",
+          "type": "file",
+          "size": 85575
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+          "sha": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+          "type": "file",
+          "size": 10880
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+          "sha": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+          "type": "file",
+          "size": 16120
+        }
+      ]
+    },
+    {
+      "name": "modern_mixin",
+      "commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/java/com/huntersandgates/test/mixin?ref=529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "response_identity": {
+        "size_bytes": 28542,
+        "sha256": "eb45a2f9f56cbb3638d1a9acd95006e18927712d4f5d2fc92dbcea21b620168e",
+        "git_blob": "948e8869395c2ffbc74522f424976e8fd7fd5730"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+          "sha": "a47148f4ed632f888073a31084cc15a34b665c95",
+          "type": "file",
+          "size": 1208
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+          "sha": "a44a90c6169682fe1cfcb3d2e52e393c18072497",
+          "type": "file",
+          "size": 1256
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+          "sha": "83fedfaf89216647143e41d13b3dd7f277d553a1",
+          "type": "file",
+          "size": 3740
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+          "sha": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+          "type": "file",
+          "size": 944
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+          "sha": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+          "type": "file",
+          "size": 828
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+          "sha": "394a8e826c907358a592bf35f45dbc555b2d4857",
+          "type": "file",
+          "size": 1353
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+          "sha": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+          "type": "file",
+          "size": 961
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+          "sha": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+          "type": "file",
+          "size": 2053
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+          "sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+          "type": "file",
+          "size": 2391
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+          "sha": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+          "type": "file",
+          "size": 8330
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+          "sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+          "type": "file",
+          "size": 937
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+          "sha": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd",
+          "type": "file",
+          "size": 1038
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+          "sha": "a344e73f26b99f8367581d9a7eb521d31655a6ab",
+          "type": "file",
+          "size": 2015
+        }
+      ]
+    },
+    {
+      "name": "modern_resources",
+      "commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "path": "addon/src/gameTest/resources",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/resources?ref=529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "response_identity": {
+        "size_bytes": 14287,
+        "sha256": "96348ca75cf9d899a033c4edf0a6a70deb63fc92f08faf9b99cab496d4345761",
+        "git_blob": "4b865623280771542816548c307ed2a30b9114c1"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+          "sha": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56",
+          "type": "file",
+          "size": 565
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+          "sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+          "type": "file",
+          "size": 329
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+          "sha": "f296cc31dd381707500a6f7abd2eaefb2ab124ca",
+          "type": "file",
+          "size": 323
+        }
+      ]
+    },
+    {
+      "name": "modern_meta",
+      "commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "path": "addon/src/gameTest/resources/META-INF",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/resources/META-INF?ref=529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "response_identity": {
+        "size_bytes": 1264,
+        "sha256": "edc88605292d4b4d4cd277c433f8f18d5d4319f0214252152a35cf098dae3e01",
+        "git_blob": "c4a440aa1daef7692659b9672cfb844af5d3cbe2"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+          "sha": "a3eb0f69db23be0e835abec913ba980749c06288",
+          "type": "file",
+          "size": 1107
+        }
+      ]
+    },
+    {
+      "name": "ferry_client",
+      "commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/java/com/huntersandgates/test/client?ref=fbb9308de9db38fe532d00929ce31304e0123bad",
+      "response_identity": {
+        "size_bytes": 107463,
+        "sha256": "681a68b58323a6430fa91d86b7665a53802bb87ffc3cff8184c3bdc5244ea414",
+        "git_blob": "1bdf04898089ffaa5f515cb42b743f1e5c234d81"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+          "sha": "82befc2dcc658bed7f300a4f5a72642295687cb1",
+          "type": "file",
+          "size": 59216
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+          "sha": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+          "type": "file",
+          "size": 57072
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+          "sha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+          "type": "file",
+          "size": 150748
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+          "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+          "type": "file",
+          "size": 56655
+        }
+      ]
+    },
+    {
+      "name": "ferry_mixin",
+      "commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/java/com/huntersandgates/test/client/mixin?ref=fbb9308de9db38fe532d00929ce31304e0123bad",
+      "response_identity": {
+        "size_bytes": 30500,
+        "sha256": "f7d245d2050f7ab3a1cd64d8861293c2d95ced501e1888768a806360fbd091bc",
+        "git_blob": "5ca96078937983223de893524f0a2d76c05d2fe3"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+          "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1",
+          "type": "file",
+          "size": 1731
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+          "sha": "87b2b8dc610abf87df364d934b1272f2353c27ba",
+          "type": "file",
+          "size": 10289
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+          "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf",
+          "type": "file",
+          "size": 425
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+          "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b",
+          "type": "file",
+          "size": 1862
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+          "sha": "69947259eb21e97670531d2ce70f5a6081900d31",
+          "type": "file",
+          "size": 2703
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+          "sha": "72436487192a08f1359043fcc698c80a9c5258bf",
+          "type": "file",
+          "size": 11429
+        }
+      ]
+    },
+    {
+      "name": "journey_client",
+      "commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/java/com/huntersandgates/test/client?ref=ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "response_identity": {
+        "size_bytes": 110490,
+        "sha256": "92e8f1f461ccf9304b7eb26b349276e94c487183c30a707f48611cc509e17dc8",
+        "git_blob": "77aecbd09336ead26a34405571699233e465b2d2"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+          "sha": "78508af7bbdd063e65d55f117c8c87765bef8a77",
+          "type": "file",
+          "size": 33933
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+          "sha": "949faf4d027e983e7953ed5072405f9d0c8f87d4",
+          "type": "file",
+          "size": 24402
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+          "sha": "64368730f1ec37761289e5f31a929b47c9d0b919",
+          "type": "file",
+          "size": 32725
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+          "sha": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4",
+          "type": "file",
+          "size": 57359
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+          "sha": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+          "type": "file",
+          "size": 124586
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+          "sha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+          "type": "file",
+          "size": 57019
+        }
+      ]
+    },
+    {
+      "name": "journey_mixin",
+      "commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/java/com/huntersandgates/test/client/mixin?ref=ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "response_identity": {
+        "size_bytes": 42614,
+        "sha256": "3488cb5a579c639b4d6485d349f6c8c50133ef0b4053a44688f4fcc7e54d7314",
+        "git_blob": "d9fea1e54c331318640e5ebeab0629a71dc20f52"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+          "sha": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb",
+          "type": "file",
+          "size": 6532
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+          "sha": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69",
+          "type": "file",
+          "size": 1336
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+          "sha": "65f30a16bcf6f5fcc80e9c9680e3777954dee294",
+          "type": "file",
+          "size": 1504
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+          "sha": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659",
+          "type": "file",
+          "size": 1379
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+          "sha": "8921f0c7e015d27d747836f179f98815dfe116da",
+          "type": "file",
+          "size": 1397
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+          "sha": "db62b4a2760f7733440885617efed90b10d65ea3",
+          "type": "file",
+          "size": 1725
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+          "sha": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad",
+          "type": "file",
+          "size": 1577
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+          "sha": "0467fbbc1320e8741163a9eba3f68f0bad69aa84",
+          "type": "file",
+          "size": 6094
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+          "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1",
+          "type": "file",
+          "size": 1731
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+          "sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+          "type": "file",
+          "size": 5003
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+          "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf",
+          "type": "file",
+          "size": 425
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+          "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b",
+          "type": "file",
+          "size": 1862
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+          "sha": "862c667595f2e89c161df91696290dd648de69e0",
+          "type": "file",
+          "size": 2584
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+          "sha": "72436487192a08f1359043fcc698c80a9c5258bf",
+          "type": "file",
+          "size": 11429
+        }
+      ]
+    },
+    {
+      "name": "journey_resources",
+      "commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "path": "addon/src/clientTest/resources",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/resources?ref=ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "response_identity": {
+        "size_bytes": 11054,
+        "sha256": "6fd20771829d1ef49ebd531dd148d3f1f6c4fc10588aaa18bac0823603a56929",
+        "git_blob": "d64f109717f1b1ca3889e0d72a0a1c21594ebcc7"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+          "sha": "8c8f220af1f898e49f019323e84520fa8dc1c65e",
+          "type": "file",
+          "size": 522
+        },
+        {
+          "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+          "sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90",
+          "type": "file",
+          "size": 456
+        }
+      ]
+    },
+    {
+      "name": "journey_meta",
+      "commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "path": "addon/src/clientTest/resources/META-INF",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/resources/META-INF?ref=ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "response_identity": {
+        "size_bytes": 1275,
+        "sha256": "7b48615310b06a32942d0aa9913e0044f6038df386466f56df855f99398700cd",
+        "git_blob": "d474014dbf5a17077271710ec49124879cd398f7"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+          "sha": "f314147760e6c2dace66646de329a5962b8b41d1",
+          "type": "file",
+          "size": 976
+        }
+      ]
+    },
+    {
+      "name": "head_test",
+      "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/java/com/huntersandgates/test?ref=0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "response_identity": {
+        "size_bytes": 344564,
+        "sha256": "bfce4079bba2d1cd38b00eff0a0a46a2cf0c9c588ba8b112350ac800ada8590c",
+        "git_blob": "574c2d0f4ae1189096b8f25d81dcfd824b3560b3"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+          "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+          "type": "file",
+          "size": 11691
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+          "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+          "type": "file",
+          "size": 75821
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "sha": "72762d42e0120b09d013023c5249879dd668b4c2",
+          "type": "file",
+          "size": 85575
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+          "sha": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+          "type": "file",
+          "size": 10115
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+          "sha": "74088fa5c6efdd6afbac3fda48e0ae1256c4a9b7",
+          "type": "file",
+          "size": 15240
+        }
+      ]
+    },
+    {
+      "name": "head_mixin",
+      "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/java/com/huntersandgates/test/mixin?ref=0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "response_identity": {
+        "size_bytes": 16463,
+        "sha256": "887d66fa7be32b6bc5485cd80e621c657924b37e4681b329d9420c5d43eea0b9",
+        "git_blob": "0955eae3e01fc7511b2d894f8369754ec9b282fa"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+          "sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+          "type": "file",
+          "size": 2391
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+          "sha": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+          "type": "file",
+          "size": 8330
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+          "sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+          "type": "file",
+          "size": 937
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+          "sha": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd",
+          "type": "file",
+          "size": 1038
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+          "sha": "a344e73f26b99f8367581d9a7eb521d31655a6ab",
+          "type": "file",
+          "size": 2015
+        }
+      ]
+    },
+    {
+      "name": "head_resources",
+      "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "path": "addon/src/gameTest/resources",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/resources?ref=0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "response_identity": {
+        "size_bytes": 12855,
+        "sha256": "136a5e26a63c318d93e4c450a1212cbba3ee3d5d5ba20a0d0905b4b2e7744a42",
+        "git_blob": "132b8a6bbef669fd75a4b263162b1d2520980223"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+          "sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+          "type": "file",
+          "size": 329
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+          "sha": "f296cc31dd381707500a6f7abd2eaefb2ab124ca",
+          "type": "file",
+          "size": 323
+        }
+      ]
+    },
+    {
+      "name": "head_meta",
+      "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "path": "addon/src/gameTest/resources/META-INF",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/resources/META-INF?ref=0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "response_identity": {
+        "size_bytes": 1264,
+        "sha256": "fd743b4c63f5d365ab8e4d309e764f4ff1478d5d39a7c0512d051f7364ad3e6e",
+        "git_blob": "b35ab2a53b702da32698bbdd2d0d0adee712e2d3"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+          "sha": "d77935f0d686ff0f1598fc3884906e591ee06212",
+          "type": "file",
+          "size": 1035
+        }
+      ]
+    },
+    {
+      "name": "head_client",
+      "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/java/com/huntersandgates/test/client?ref=0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "response_identity": {
+        "size_bytes": 107463,
+        "sha256": "42e3405d65e8cf5b2e60817e5b1593a5f74fefe143ff25be3ff18da106047e1b",
+        "git_blob": "ca00f7fe275d6d40e94983a687669c64c08e147b"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+          "sha": "64368730f1ec37761289e5f31a929b47c9d0b919",
+          "type": "file",
+          "size": 32725
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+          "sha": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+          "type": "file",
+          "size": 57072
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+          "sha": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+          "type": "file",
+          "size": 124586
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+          "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+          "type": "file",
+          "size": 56655
+        }
+      ]
+    },
+    {
+      "name": "head_client_mixin",
+      "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/java/com/huntersandgates/test/client/mixin?ref=0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "response_identity": {
+        "size_bytes": 30499,
+        "sha256": "4d8ce209674bc34ab0ced37da0626b7ec0a395e596e28962bc5e6474af3b8540",
+        "git_blob": "c991e8879bd4238d2f10fab9d3a42bcfb0a1a8cd"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+          "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1",
+          "type": "file",
+          "size": 1731
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+          "sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+          "type": "file",
+          "size": 5003
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+          "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf",
+          "type": "file",
+          "size": 425
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+          "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b",
+          "type": "file",
+          "size": 1862
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+          "sha": "862c667595f2e89c161df91696290dd648de69e0",
+          "type": "file",
+          "size": 2584
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+          "sha": "72436487192a08f1359043fcc698c80a9c5258bf",
+          "type": "file",
+          "size": 11429
+        }
+      ]
+    },
+    {
+      "name": "head_client_resources",
+      "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "path": "addon/src/clientTest/resources",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/resources?ref=0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "response_identity": {
+        "size_bytes": 9505,
+        "sha256": "7c1717798e07f5048a1e4b2074e5db91da39a6238f3a09f1b85cbba7b41157b5",
+        "git_blob": "24aeea0bf247e9aeb97561069e4f174af27d609c"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+          "sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90",
+          "type": "file",
+          "size": 456
+        }
+      ]
+    },
+    {
+      "name": "head_client_meta",
+      "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "path": "addon/src/clientTest/resources/META-INF",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/resources/META-INF?ref=0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "response_identity": {
+        "size_bytes": 1275,
+        "sha256": "c10aab5c1bcfdd08a12e5cbeb1a84aa029b4b73566f0638c311a23dd1ac7c412",
+        "git_blob": "e23ce39f483d3f34f45380cfb919aa6cb2c6d5a8"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+          "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc",
+          "type": "file",
+          "size": 857
+        }
+      ]
+    },
+    {
+      "name": "ferry_client_meta",
+      "commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "path": "addon/src/clientTest/resources/META-INF",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/resources/META-INF?ref=fbb9308de9db38fe532d00929ce31304e0123bad",
+      "response_identity": {
+        "size_bytes": 1275,
+        "sha256": "e634136dff7bcb5b196b2dbb20f65e211d0898760dddbc86d82cabe2e72221b9",
+        "git_blob": "ea66a063caa0d4935192982c2ca32d2c52a82819"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true,
+      "entries": [
+        {
+          "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+          "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc",
+          "type": "file",
+          "size": 857
+        }
+      ]
+    }
+  ],
+  "actual_final_source_path_bindings": [
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "sha": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+        "type": "file",
+        "size": 10880
+      },
+      "baseline_sha": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+      "baseline_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "sha": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+        "type": "file",
+        "size": 10115
+      },
+      "operation": "replace",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+        "sha": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+        "type": "file",
+        "size": 16120
+      },
+      "baseline_sha": "74088fa5c6efdd6afbac3fda48e0ae1256c4a9b7",
+      "baseline_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+        "sha": "74088fa5c6efdd6afbac3fda48e0ae1256c4a9b7",
+        "type": "file",
+        "size": 15240
+      },
+      "operation": "replace",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "a3eb0f69db23be0e835abec913ba980749c06288",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "sha": "a3eb0f69db23be0e835abec913ba980749c06288",
+        "type": "file",
+        "size": 1107
+      },
+      "baseline_sha": "d77935f0d686ff0f1598fc3884906e591ee06212",
+      "baseline_entry": {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "sha": "d77935f0d686ff0f1598fc3884906e591ee06212",
+        "type": "file",
+        "size": 1035
+      },
+      "operation": "replace",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "419f10b24c478b08056392b79614a76c10df41c4",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+        "sha": "419f10b24c478b08056392b79614a76c10df41c4",
+        "type": "file",
+        "size": 42643
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+        "sha": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+        "type": "file",
+        "size": 961
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "83fedfaf89216647143e41d13b3dd7f277d553a1",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+        "sha": "83fedfaf89216647143e41d13b3dd7f277d553a1",
+        "type": "file",
+        "size": 3740
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+        "sha": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+        "type": "file",
+        "size": 828
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "a44a90c6169682fe1cfcb3d2e52e393c18072497",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+        "sha": "a44a90c6169682fe1cfcb3d2e52e393c18072497",
+        "type": "file",
+        "size": 1256
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "a47148f4ed632f888073a31084cc15a34b665c95",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+        "sha": "a47148f4ed632f888073a31084cc15a34b665c95",
+        "type": "file",
+        "size": 1208
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+        "sha": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+        "type": "file",
+        "size": 2053
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+        "sha": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+        "type": "file",
+        "size": 944
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+        "sha": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56",
+        "type": "file",
+        "size": 565
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "modern",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "394a8e826c907358a592bf35f45dbc555b2d4857",
+      "actual_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "actual_entry": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+        "sha": "394a8e826c907358a592bf35f45dbc555b2d4857",
+        "type": "file",
+        "size": 1353
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "ferry",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "82befc2dcc658bed7f300a4f5a72642295687cb1",
+      "actual_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "sha": "82befc2dcc658bed7f300a4f5a72642295687cb1",
+        "type": "file",
+        "size": 59216
+      },
+      "baseline_sha": "64368730f1ec37761289e5f31a929b47c9d0b919",
+      "baseline_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "sha": "64368730f1ec37761289e5f31a929b47c9d0b919",
+        "type": "file",
+        "size": 32725
+      },
+      "operation": "replace",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "ferry",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+      "actual_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "sha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+        "type": "file",
+        "size": 150748
+      },
+      "baseline_sha": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+      "baseline_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "sha": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+        "type": "file",
+        "size": 124586
+      },
+      "operation": "replace",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "ferry",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "87b2b8dc610abf87df364d934b1272f2353c27ba",
+      "actual_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+        "sha": "87b2b8dc610abf87df364d934b1272f2353c27ba",
+        "type": "file",
+        "size": 10289
+      },
+      "baseline_sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+      "baseline_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+        "sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+        "type": "file",
+        "size": 5003
+      },
+      "operation": "replace",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "ferry",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "69947259eb21e97670531d2ce70f5a6081900d31",
+      "actual_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+        "sha": "69947259eb21e97670531d2ce70f5a6081900d31",
+        "type": "file",
+        "size": 2703
+      },
+      "baseline_sha": "862c667595f2e89c161df91696290dd648de69e0",
+      "baseline_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+        "sha": "862c667595f2e89c161df91696290dd648de69e0",
+        "type": "file",
+        "size": 2584
+      },
+      "operation": "replace",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "78508af7bbdd063e65d55f117c8c87765bef8a77",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+        "sha": "78508af7bbdd063e65d55f117c8c87765bef8a77",
+        "type": "file",
+        "size": 33933
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "8921f0c7e015d27d747836f179f98815dfe116da",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+        "sha": "8921f0c7e015d27d747836f179f98815dfe116da",
+        "type": "file",
+        "size": 1397
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+        "sha": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69",
+        "type": "file",
+        "size": 1336
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "65f30a16bcf6f5fcc80e9c9680e3777954dee294",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+        "sha": "65f30a16bcf6f5fcc80e9c9680e3777954dee294",
+        "type": "file",
+        "size": 1504
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+        "sha": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb",
+        "type": "file",
+        "size": 6532
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+        "sha": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659",
+        "type": "file",
+        "size": 1379
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "8c8f220af1f898e49f019323e84520fa8dc1c65e",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+        "sha": "8c8f220af1f898e49f019323e84520fa8dc1c65e",
+        "type": "file",
+        "size": 522
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "sha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+        "type": "file",
+        "size": 57019
+      },
+      "baseline_sha": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "baseline_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+        "type": "file",
+        "size": 56655
+      },
+      "operation": "replace",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "f314147760e6c2dace66646de329a5962b8b41d1",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+        "sha": "f314147760e6c2dace66646de329a5962b8b41d1",
+        "type": "file",
+        "size": 976
+      },
+      "baseline_sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc",
+      "baseline_entry": {
+        "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+        "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc",
+        "type": "file",
+        "size": 857
+      },
+      "operation": "replace",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+        "sha": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4",
+        "type": "file",
+        "size": 57359
+      },
+      "baseline_sha": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+      "baseline_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+        "sha": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+        "type": "file",
+        "size": 57072
+      },
+      "operation": "replace",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "949faf4d027e983e7953ed5072405f9d0c8f87d4",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+        "sha": "949faf4d027e983e7953ed5072405f9d0c8f87d4",
+        "type": "file",
+        "size": 24402
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "0467fbbc1320e8741163a9eba3f68f0bad69aa84",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+        "sha": "0467fbbc1320e8741163a9eba3f68f0bad69aa84",
+        "type": "file",
+        "size": 6094
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "db62b4a2760f7733440885617efed90b10d65ea3",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+        "sha": "db62b4a2760f7733440885617efed90b10d65ea3",
+        "type": "file",
+        "size": 1725
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    },
+    {
+      "lane": "journey",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "final_sha": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad",
+      "actual_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "actual_entry": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+        "sha": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad",
+        "type": "file",
+        "size": 1577
+      },
+      "baseline_sha": null,
+      "baseline_entry": null,
+      "operation": "add",
+      "baseline_D285_equals_0dba_by_exact_shared_tree": true
+    }
+  ],
+  "actual_commit_observations": [
+    {
+      "commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+      "ordered_parents": [
+        "f17427ed6250b529999c92a4d1f3759df0da42cc"
+      ],
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/fbb9308de9db38fe532d00929ce31304e0123bad",
+      "response_identity": {
+        "size_bytes": 1236,
+        "sha256": "bae13a570bac6f0b97985ca746c1ef1edaaaf668aed0db16ed8af01e2568b015",
+        "git_blob": "87315ac10adcd3d3afccd0733a30d3f218a96132"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true
+    },
+    {
+      "commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+      "ordered_parents": [
+        "286959d27d47b25adcb912190cd5af2ab163de9c"
+      ],
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "response_identity": {
+        "size_bytes": 1231,
+        "sha256": "81b360ec845d0dacd90e54f0bf4f254708dcd78e4167ff06291a6c96d2d67fe9",
+        "git_blob": "b016cf66ac967c6bc6f5bc273062da2cfb60f166"
+      },
+      "response_identity_is_observed_not_separately_uploaded": true
+    }
+  ],
+  "windows_eye_existing_full_inventory": "e89b8e2ceee280c0694d2354a7668f19de6dbcd0",
+  "append_proofs": {
+    "base": {
+      "size_bytes": 1035,
+      "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+      "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+    },
+    "windows_suffix": "\n[[mixins]]\nconfig=\"huntersgates.game_test.npc_core_damage_observation.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrdungeons\"]\n",
+    "windows_suffix_identity": {
+      "size_bytes": 131,
+      "sha256": "8bafb1938a580c517fa9fc8fed2cae687e3c8eb32b2ee0bd63ca4313c6004f3a",
+      "git_blob": "37f6826055b7d328c9f2154662783ce068714e4f"
+    },
+    "modern_suffix": "\n[[mixins]]\nconfig=\"huntersgates.game_test.async_readiness.mixins.json\"\n",
+    "modern_suffix_identity": {
+      "size_bytes": 72,
+      "sha256": "e26f6cb7f88622fceb3d2db5421764153bba32f0806943b3d34a09b22d861a9e",
+      "git_blob": "ee7de9da38f8dffe4390d847b20e31970a8bd066"
+    },
+    "combined": {
+      "size_bytes": 1238,
+      "sha256": "9565b3080419db17eeefabee324ef0e36653462b471207637eaed35e9b018677",
+      "git_blob": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b"
+    },
+    "client_base": {
+      "size_bytes": 857,
+      "sha256": "8726414fc1b1fdbc2717bb3c430e404403fc03f5d6b9011ffb0aa3474c52b2b4",
+      "git_blob": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc"
+    },
+    "journey_suffix": "\n[[mixins]]\nconfig=\"huntersgates.client_test.journey_movement_observation.mixins.json\"\nrequiredMods=[\"hunter_society\"]\n",
+    "journey_suffix_identity": {
+      "size_bytes": 119,
+      "sha256": "1161feafd238971aefb70f0c54e9a1ba102d69da56d6506ed17a50de5c8ef480",
+      "git_blob": "77e5622779d5961b62bb9fb3d7fd5ae0b2d6c4b3"
+    },
+    "journey": {
+      "size_bytes": 976,
+      "sha256": "8d9a6a2f5253dfdde32862953b494b1c95ff8732e2a70cd4b3039b40c7d218b4",
+      "git_blob": "f314147760e6c2dace66646de329a5962b8b41d1"
+    }
+  },
+  "world_smoke_whole_roundtrip": {
+    "baseline": {
+      "size_bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+    },
+    "candidate": {
+      "size_bytes": 57019,
+      "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+      "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+    },
+    "three_exact_bridges": [
+      {
+        "before": "        serverAction(\"protect the disposable noncombat journey observer from mob attacks\",observerProtection::begin);\n",
+        "after": "        serverAction(\"protect the disposable noncombat journey observer from mob attacks\",p->{observerProtection.begin(p);JourneyMovementChunkObservation.arm(p);});\n",
+        "before_utf16_index": 20631,
+        "after_utf16_index": 20631
+      },
+      {
+        "before": "        serverAction(\"remove the disposable observer guard before the real checkpoint\",observerProtection::end);\n",
+        "after": "        serverAction(\"remove the disposable observer guard before the real checkpoint\",p->{observerProtection.end(p);JourneyMovementChunkObservation.close();});\n",
+        "before_utf16_index": 22362,
+        "after_utf16_index": 22409
+      },
+      {
+        "before": "        evidence.put(\"runtime_cost\",ModernRuntimeCostProbe.snapshot());\n",
+        "after": "        evidence.put(\"runtime_cost\",ModernRuntimeCostProbe.snapshot());\n        Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?\"startup\":step.name,\"passed\".equals(status)||\"failed\".equals(status));\n        if(!movementChunks.isEmpty())evidence.put(\"journey_movement_chunk_observation\",movementChunks);\n",
+        "before_utf16_index": 54656,
+        "after_utf16_index": 54751
+      }
+    ],
+    "complete_forward": true,
+    "complete_reverse": true,
+    "all_other_bytes_preserved": true,
+    "ferry_unchanged_baseline_verified": true
+  },
+  "configured_class_resolution": [
+    {
+      "config": "core_config",
+      "class": "com.huntersandgates.test.mixin.NativeCoreObservationPlugin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "selected_sha": "6c01e10fb00c79e44a663bc809554217785e98b8",
+      "inherited_baseline_sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "resolved_sha": "6c01e10fb00c79e44a663bc809554217785e98b8",
+      "inherited": false
+    },
+    {
+      "config": "core_config",
+      "class": "com.huntersandgates.test.mixin.NativeCoreEscrowObservationMixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "selected_sha": "6a4ac376ddc2f78cd6c999688727f267dbdba56c",
+      "inherited_baseline_sha": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "resolved_sha": "6a4ac376ddc2f78cd6c999688727f267dbdba56c",
+      "inherited": false
+    },
+    {
+      "config": "core_config",
+      "class": "com.huntersandgates.test.mixin.NativeCoreAuthorityObservationMixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "selected_sha": null,
+      "inherited_baseline_sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "resolved_sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "inherited": true
+    },
+    {
+      "config": "core_config",
+      "class": "com.huntersandgates.test.mixin.NativeSocietyCoreTargetObservationGameTests",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "selected_sha": "11f89db4f9526aaaffe936e50b771527a3ee7b2c",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "11f89db4f9526aaaffe936e50b771527a3ee7b2c",
+      "inherited": false
+    },
+    {
+      "config": "damage_config",
+      "class": "com.huntersandgates.test.mixin.NativeCoreObservationPlugin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "selected_sha": "6c01e10fb00c79e44a663bc809554217785e98b8",
+      "inherited_baseline_sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "resolved_sha": "6c01e10fb00c79e44a663bc809554217785e98b8",
+      "inherited": false
+    },
+    {
+      "config": "damage_config",
+      "class": "com.huntersandgates.test.mixin.NativeSocietyCoreDamageObservationGameTests",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "selected_sha": "5a8edbf6afb883758439fd82180f24b4938ef502",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "5a8edbf6afb883758439fd82180f24b4938ef502",
+      "inherited": false
+    },
+    {
+      "config": "damage_config",
+      "class": "com.huntersandgates.test.mixin.NativeSocietyCoreCombatObservationGameTests",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "selected_sha": "ad6544cb9e897e73835369a9e3b25016a76a444c",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "ad6544cb9e897e73835369a9e3b25016a76a444c",
+      "inherited": false
+    },
+    {
+      "config": "damage_config",
+      "class": "com.huntersandgates.test.mixin.NativeCorePickupVerdictObservationMixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "selected_sha": "cb83f109aece0cb52f18f4237261f51cba0bf07b",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "cb83f109aece0cb52f18f4237261f51cba0bf07b",
+      "inherited": false
+    },
+    {
+      "config": "async_config",
+      "class": "com.huntersandgates.test.mixin.NativeAsyncReadinessPlugin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "selected_sha": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+      "inherited": false
+    },
+    {
+      "config": "async_config",
+      "class": "com.huntersandgates.test.mixin.NativeAsyncIoObservationMixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "selected_sha": "83fedfaf89216647143e41d13b3dd7f277d553a1",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "83fedfaf89216647143e41d13b3dd7f277d553a1",
+      "inherited": false
+    },
+    {
+      "config": "async_config",
+      "class": "com.huntersandgates.test.mixin.NativeAsyncMailboxObservationMixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "selected_sha": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+      "inherited": false
+    },
+    {
+      "config": "async_config",
+      "class": "com.huntersandgates.test.mixin.NativeAsyncEntityObservationMixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "selected_sha": "a44a90c6169682fe1cfcb3d2e52e393c18072497",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "a44a90c6169682fe1cfcb3d2e52e393c18072497",
+      "inherited": false
+    },
+    {
+      "config": "async_config",
+      "class": "com.huntersandgates.test.mixin.NativeAsyncEntityLoadObservationMixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "selected_sha": "a47148f4ed632f888073a31084cc15a34b665c95",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "a47148f4ed632f888073a31084cc15a34b665c95",
+      "inherited": false
+    },
+    {
+      "config": "async_config",
+      "class": "com.huntersandgates.test.mixin.NativeAsyncTickingObservationMixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "selected_sha": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6",
+      "inherited": false
+    },
+    {
+      "config": "async_config",
+      "class": "com.huntersandgates.test.mixin.NativeAsyncOwnedDependencyObservationMixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "selected_sha": "394a8e826c907358a592bf35f45dbc555b2d4857",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "394a8e826c907358a592bf35f45dbc555b2d4857",
+      "inherited": false
+    },
+    {
+      "config": "async_config",
+      "class": "com.huntersandgates.test.mixin.NativeAsyncLandmarkObservationMixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "selected_sha": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+      "inherited": false
+    },
+    {
+      "config": "journey_config",
+      "class": "com.huntersandgates.test.client.mixin.JourneyMovementMixinPlugin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "selected_sha": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659",
+      "inherited": false
+    },
+    {
+      "config": "journey_config",
+      "class": "com.huntersandgates.test.client.mixin.JourneyMovementPacketMixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "selected_sha": "8921f0c7e015d27d747836f179f98815dfe116da",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "8921f0c7e015d27d747836f179f98815dfe116da",
+      "inherited": false
+    },
+    {
+      "config": "journey_config",
+      "class": "com.huntersandgates.test.client.mixin.JourneyMovementEntityMixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "selected_sha": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69",
+      "inherited": false
+    },
+    {
+      "config": "journey_config",
+      "class": "com.huntersandgates.test.client.mixin.JourneyMovementLevelMixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "selected_sha": "65f30a16bcf6f5fcc80e9c9680e3777954dee294",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "65f30a16bcf6f5fcc80e9c9680e3777954dee294",
+      "inherited": false
+    },
+    {
+      "config": "journey_config",
+      "class": "com.huntersandgates.test.client.mixin.JourneyMovementChunkCacheMixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "selected_sha": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb",
+      "inherited": false
+    },
+    {
+      "config": "journey_config",
+      "class": "com.huntersandgates.test.client.mixin.JourneyVehicleTickMixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "selected_sha": "0467fbbc1320e8741163a9eba3f68f0bad69aa84",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "0467fbbc1320e8741163a9eba3f68f0bad69aa84",
+      "inherited": false
+    },
+    {
+      "config": "journey_config",
+      "class": "com.huntersandgates.test.client.mixin.JourneyVehicleLifecycleMixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "selected_sha": "db62b4a2760f7733440885617efed90b10d65ea3",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "db62b4a2760f7733440885617efed90b10d65ea3",
+      "inherited": false
+    },
+    {
+      "config": "journey_config",
+      "class": "com.huntersandgates.test.client.mixin.JourneyVehicleRoadLookupMixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "selected_sha": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad",
+      "inherited_baseline_sha": null,
+      "resolved_sha": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad",
+      "inherited": false
+    },
+    {
+      "config": "rail_config",
+      "class": "com.huntersandgates.test.client.mixin.RailProtocolObservationPlugin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "selected_sha": "69947259eb21e97670531d2ce70f5a6081900d31",
+      "inherited_baseline_sha": "862c667595f2e89c161df91696290dd648de69e0",
+      "resolved_sha": "69947259eb21e97670531d2ce70f5a6081900d31",
+      "inherited": false
+    },
+    {
+      "config": "rail_config",
+      "class": "com.huntersandgates.test.client.mixin.RailPacketContentAccess",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "selected_sha": null,
+      "inherited_baseline_sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf",
+      "resolved_sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf",
+      "inherited": true
+    },
+    {
+      "config": "rail_config",
+      "class": "com.huntersandgates.test.client.mixin.RailTicketAdmissionObservationMixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "selected_sha": null,
+      "inherited_baseline_sha": "72436487192a08f1359043fcc698c80a9c5258bf",
+      "resolved_sha": "72436487192a08f1359043fcc698c80a9c5258bf",
+      "inherited": true
+    },
+    {
+      "config": "rail_config",
+      "class": "com.huntersandgates.test.client.mixin.RailExitObservationMixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "selected_sha": null,
+      "inherited_baseline_sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1",
+      "resolved_sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1",
+      "inherited": true
+    },
+    {
+      "config": "rail_config",
+      "class": "com.huntersandgates.test.client.mixin.RailNativeProtocolObservationMixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "selected_sha": "87b2b8dc610abf87df364d934b1272f2353c27ba",
+      "inherited_baseline_sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+      "resolved_sha": "87b2b8dc610abf87df364d934b1272f2353c27ba",
+      "inherited": false
+    },
+    {
+      "config": "rail_config",
+      "class": "com.huntersandgates.test.client.mixin.RailPacketDispatchObservationMixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "selected_sha": null,
+      "inherited_baseline_sha": "a5075be89d476b4875df0377739dc549cd2b0d1b",
+      "resolved_sha": "a5075be89d476b4875df0377739dc549cd2b0d1b",
+      "inherited": true
+    }
+  ],
+  "closeout_directory": {
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/docs/evidence/phase6-native-closeout-source-review?ref=0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "response_identity": {
+      "size_bytes": 32107,
+      "sha256": "3aaf327ecc9a9a850f86f11fc82c5cb7cafb40b12577192d0a1bea7cc30eb3bd",
+      "git_blob": "99e8a777a0e74b0578d88fc764e689fc17df2b35"
+    },
+    "observed_not_separately_uploaded": true,
+    "entries": [
+      {
+        "path": "docs/evidence/phase6-native-closeout-source-review/README.md",
+        "sha": "8324a7670b6058e4c2cfbdd0224e8b5a8ddd09c8",
+        "type": "file",
+        "size": 3648
+      }
+    ],
+    "complete_entry_count": 22,
+    "complete_entry_paths": [
+      "docs/evidence/phase6-native-closeout-source-review/20261204-adjacent-floor-handoff.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-adjacent-native-floor-root-review.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-arsenal-sans-handoff.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-arsenal-sans-root-review.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-evidence-34d1-peer-review.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-initial-12-composition-review.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-native-floor-binding-handoff.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-next-source-manifest.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-next-source-review.md",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-original-30de-handoff.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-original-30de-root-review.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-previous-21-terminal-ledger.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-readiness-handoff.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-21-job-graph.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-case-isolation.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-delta.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-remote-blobs.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-review.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-trigger-scan.json",
+      "docs/evidence/phase6-native-closeout-source-review/README.md",
+      "docs/evidence/phase6-native-closeout-source-review/adjacent-floor-composition-19.json",
+      "docs/evidence/phase6-native-closeout-source-review/source-review.json"
+    ]
+  },
+  "readme_append": {
+    "baseline": {
+      "size_bytes": 3648,
+      "sha256": "e2b9a64b081ce0a7125624bed39eafb51c94f08f32b9857451a4500b280d2dd9",
+      "git_blob": "8324a7670b6058e4c2cfbdd0224e8b5a8ddd09c8"
+    },
+    "suffix": "\n## 2026-12-05 combined-source composition review\n\nThe [new composition inventory](20261205-combined-source-composition.json) records the exact reviewed carry-forward choices from Windows 4857, Eye fffa, Modern 529b, Ferry fbb930 and Journey ED600. It is a **pending composition and qualification record**, with no invented combined commit, tree or outcome.\n\nThe inventory contains 46 source/resource paths relative to the shared 0dba/D285 tree: 19 replacements and 27 additions. Its sole cross-lane file conflict is the game-test TOML, resolved by preserving the entire original prefix and appending the exact independently reviewed Windows and Modern registrations. The Journey client TOML retains the existing rail/MTR registration, and the selected WorldSmoke file preserves all Ferry reporting and protection code while adding only the reviewed Journey bridges. Diagnostic launch workflows are excluded, and this record enables no new runtime flags.\n\nIsolated results remain bound to their own sources. Windows 4857 and Eye fffa passed their complete jobs; the Windows pickup guard was not exercised by that pass. Root has preserved Ferry fbb930's successful original job log, including its strict two-journey, clock-pause and reopen checks; whole-report interpretation remains separate. Root now reports Journey ED600 terminal failure at native step 7; its complete original log/report and causal interpretation remain pending at this review. Modern 529b failed the original landmark and used-car readiness cases while cold signal passed; the scheduling audit found no justified behavior or timing correction. Those failures and the diagnosis hold are retained.\n\nThe eventual combined source must pass all 21 fresh canonical qualification jobs under the original bounds. The prior original-request budgets remain spent. Existing qualifying workflows and opt-in policies are preserved. This directory documents the actual reviewed composition and its limitations; its existing path coverage also selects Currency, History, Delivery and Curios without adding dummy changes or altering their workflows.\n\nExact combined commit/tree and concrete preservation peers must be bound after candidate creation in an external receipt: changing a document inside that candidate changes its own identity. No publication, release digest, pack activation or final acceptance is claimed by this review.\n",
+    "suffix_identity": {
+      "size_bytes": 2392,
+      "sha256": "a6933c76c9f69d1c43b37680e2203bd3bdafeea64eadf931444de2269e5c2eaf",
+      "git_blob": "b283f2dadda8c95ab3acbb18ae03aac7697ade0a"
+    },
+    "candidate": {
+      "size_bytes": 6040,
+      "sha256": "dc6a0ffeb57d00cc72feeba44271f95b0715fd1908c0f1083db756dbe0bb3ca5",
+      "git_blob": "d07ca1da561272fb786c2766bec78c99511721ea"
+    }
+  },
+  "planned_inventory": {
+    "size_bytes": 34920,
+    "sha256": "5aa4980384f866f711351870f15ad2e73812732fc82d538fe232be1ceeb71f01",
+    "git_blob": "382f6ebcdedfa7a8c97a341e3290e42818a587af"
+  },
+  "scope_limits": [
+    "No recursive tree or full candidate plan was fetched. This is source selection and conflict audit, not a whole candidate tree peer.",
+    "Narrow API response identities record actual retrieved metadata; the full raw responses are not separately uploaded blobs. Selected rows and exact URLs are preserved here.",
+    "Windows/Eye baseline and final binding reuses the complete existing verified inventory. Other31 final paths were freshly bound to narrow final directories and shared-base directories.",
+    "No source commit, source ref, original endpoint, runtime, acceptance rerun or workflow change was performed. Proposed closeout artifacts remain uncommitted Git blobs pending root's source composition decision."
+  ],
+  "status_update": {
+    "authority": "root message",
+    "journey_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "run_id": 47490471534,
+    "job_id": 145581813559,
+    "reported_terminal": "failure",
+    "failed_step": 7,
+    "reported_time": "08:01:37 UTC",
+    "full_originals_not_yet_supplied": true,
+    "source_elements_unchanged": true
+  }
+}

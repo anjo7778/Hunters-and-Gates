@@ -34,7 +34,7 @@ public abstract class NativeSocietyCoreDamageObservationGameTests {
     @WrapOperation(method="hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
         at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/monster/Monster;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"),
         require=1,allow=1)
-    private boolean huntersgates$observeBaseHurt(Monster receiver,DamageSource source,float amount,Operation<Boolean> original){
+    private boolean huntersgates$observeBaseHurt(DungeonMobEntity receiver,DamageSource source,float amount,Operation<Boolean> original){
         boolean normal=false,value=false;
         try{value=original.call(receiver,source,amount);normal=true;return value;}
         finally{NativeCoreDamageObservation.baseHurtReturned(receiver,source,normal,value);}

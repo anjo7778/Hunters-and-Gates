@@ -1,0 +1,568 @@
+name: Phase 6 pinned Automobility static class inspection
+on:
+  push:
+    branches: ['diagnostic/phase6-pinned-automobility-static-20261205']
+permissions:
+  contents: read
+concurrency:
+  group: phase6-pinned-automobility-static-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  inspect-static-automobility:
+    if: ${{ true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      STATIC_AUTOMOBILITY_INSPECTION_SPEC_JSON: >-
+        {"schema":1,"repository":"anjo7778/Hunters-and-Gates","source_commit":"9038074f33fff741ebacb11b3d75c119d7d33cff","source_tree":"f43c0dc9216c4a9677723c0f0363bc61a27842ed","source_parents":["ad4e80d58376cf4ca5306a96729d7fa7132cdb66"],"helper_branch":"diagnostic/phase6-pinned-automobility-static-20261205","helper_parent":"9038074f33fff741ebacb11b3d75c119d7d33cff","job":"inspect-static-automobility","source_pins":[{"path":"addon/dependencies.lock.json","bytes":5113,"sha256":"7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2","git_blob":"71de719ce7de35145f0f7fd5ba6851dca62ded3b"},{"path":"tools/packlib.py","bytes":36561,"sha256":"d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56","git_blob":"30975695503c6c91a8e39ff98be6fd88c225478c"},{"path":"tools/patch_automobility.py","bytes":2059,"sha256":"0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b","git_blob":"f27c0d6c30d84d1767613b17f83eeb331c5e3f44"}],"dependency":{"name":"Automobility","projectID":658286,"filename":"automobility-0.5.0.b+1.21.1-neoforge-hg1.jar","url":"https://github.com/FoundationGames/Automobility/releases/download/0.5.0.b%2B1.21.1/automobility-0.5.0.b%2B1.21.1-neoforge.jar","sha256":"ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e","size":1238327,"side":"both","runtimeGroup":"transport","source":"https://github.com/FoundationGames/Automobility/releases/tag/0.5.0.b%2B1.21.1","sourceArtifact":{"name":"Automobility","filename":"automobility-0.5.0.b+1.21.1-neoforge.jar","url":"https://github.com/FoundationGames/Automobility/releases/download/0.5.0.b%2B1.21.1/automobility-0.5.0.b%2B1.21.1-neoforge.jar","sha256":"06f66575d4451cf003ff44ab52cf0f825d0ced7f0b250bcb037f143115a0a1a5","size":1238335},"compatibilityPatch":"automobility-client-entity-mixin-v1"},"targets":{"families":[{"simple_name":"AutomobileEntity","package":"io/github/foundationgames/automobility/entity"},{"simple_name":"HitboxEntity","package":"io/github/foundationgames/automobility/entity"},{"simple_name":"AutomobileFrame","package":"io/github/foundationgames/automobility/automobile"}],"include_all_nested":true,"discovery":"unique actual ZIP inventory roots and same-family nested classes"},"host":"ubuntu","java_major":21,"javap_options":["-p","-s","-c","-v"],"limits":{"archive_bytes":134217728,"central_entries":32768,"class_bytes":2097152,"process_output_bytes":2097152,"portable_total_bytes":4194304,"receipt_bytes":262144,"process_seconds":1200,"shutdown_seconds":10,"source_path_chars":512,"selected_class_count":16,"all_class_bytes":33554432,"inventory_bytes":1048576},"scope":"Hosted-only static inspection of exact pinned Automobility class families. One guarded dependency acquisition; no game, Gradle, addon compilation, acceptance run, original Actions log/archive request, DungeonMobEntity dependency, final runtime-transformed-byte equivalence or inferred actor/cause.","ready":true,"selected":true,"selection_evidence":"339819ae48d35a28a149eedfe300f613518a3159"}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ fromJSON(env.STATIC_AUTOMOBILITY_INSPECTION_SPEC_JSON).source_commit }}
+          path: tested-source
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Inspect only the pinned native class families with hosted javap
+        shell: python {0}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          """Prepared hosted-only static extraction of exact pinned Automobility class families.
+          Root alone selects and allocates acquisition. No native application, compilation or acceptance replay.
+          """
+          import base64, hashlib, importlib.util, io, json, os, re, signal, stat, subprocess, sys, threading, time
+          from pathlib import Path, PurePosixPath
+          import urllib.error, urllib.parse, urllib.request
+          import zipfile
+          
+          SPEC = json.loads(os.environ["STATIC_AUTOMOBILITY_INSPECTION_SPEC_JSON"])
+          FIXED = json.loads(r'''{"schema":1,"repository":"anjo7778/Hunters-and-Gates","source_commit":"9038074f33fff741ebacb11b3d75c119d7d33cff","source_tree":"f43c0dc9216c4a9677723c0f0363bc61a27842ed","source_parents":["ad4e80d58376cf4ca5306a96729d7fa7132cdb66"],"helper_branch":"diagnostic/phase6-pinned-automobility-static-20261205","helper_parent":"9038074f33fff741ebacb11b3d75c119d7d33cff","job":"inspect-static-automobility","source_pins":[{"path":"addon/dependencies.lock.json","bytes":5113,"sha256":"7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2","git_blob":"71de719ce7de35145f0f7fd5ba6851dca62ded3b"},{"path":"tools/packlib.py","bytes":36561,"sha256":"d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56","git_blob":"30975695503c6c91a8e39ff98be6fd88c225478c"},{"path":"tools/patch_automobility.py","bytes":2059,"sha256":"0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b","git_blob":"f27c0d6c30d84d1767613b17f83eeb331c5e3f44"}],"dependency":{"name":"Automobility","projectID":658286,"filename":"automobility-0.5.0.b+1.21.1-neoforge-hg1.jar","url":"https://github.com/FoundationGames/Automobility/releases/download/0.5.0.b%2B1.21.1/automobility-0.5.0.b%2B1.21.1-neoforge.jar","sha256":"ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e","size":1238327,"side":"both","runtimeGroup":"transport","source":"https://github.com/FoundationGames/Automobility/releases/tag/0.5.0.b%2B1.21.1","sourceArtifact":{"name":"Automobility","filename":"automobility-0.5.0.b+1.21.1-neoforge.jar","url":"https://github.com/FoundationGames/Automobility/releases/download/0.5.0.b%2B1.21.1/automobility-0.5.0.b%2B1.21.1-neoforge.jar","sha256":"06f66575d4451cf003ff44ab52cf0f825d0ced7f0b250bcb037f143115a0a1a5","size":1238335},"compatibilityPatch":"automobility-client-entity-mixin-v1"},"targets":{"families":[{"simple_name":"AutomobileEntity","package":"io/github/foundationgames/automobility/entity"},{"simple_name":"HitboxEntity","package":"io/github/foundationgames/automobility/entity"},{"simple_name":"AutomobileFrame","package":"io/github/foundationgames/automobility/automobile"}],"include_all_nested":true,"discovery":"unique actual ZIP inventory roots and same-family nested classes"},"host":"ubuntu","java_major":21,"javap_options":["-p","-s","-c","-v"],"limits":{"archive_bytes":134217728,"central_entries":32768,"class_bytes":2097152,"process_output_bytes":2097152,"portable_total_bytes":4194304,"receipt_bytes":262144,"process_seconds":1200,"shutdown_seconds":10,"source_path_chars":512,"selected_class_count":16,"all_class_bytes":33554432,"inventory_bytes":1048576},"scope":"Hosted-only static inspection of exact pinned Automobility class families. One guarded dependency acquisition; no game, Gradle, addon compilation, acceptance run, original Actions log/archive request, DungeonMobEntity dependency, final runtime-transformed-byte equivalence or inferred actor/cause."}''')
+          ROOT = Path("tested-source").resolve()
+          OUT = Path("pinned-automobility-inspection").resolve()
+          WORK = Path("pinned-automobility-work").resolve()
+          REPO = "anjo7778/Hunters-and-Gates"
+          API = "https://api.github.com/repos/" + REPO
+          TOKEN = os.environ["GH_TOKEN"]
+          OUT.mkdir(parents=True, exist_ok=True)
+          
+          def require(value, message):
+              if not value:
+                  raise ValueError(message)
+          
+          def identity(data):
+              return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                      "git_blob": hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()}
+          
+          def bounded(path, limit):
+              require(path.is_file() and not path.is_symlink(), "Missing or linked fixed input")
+              with path.open("rb") as stream:
+                  data = stream.read(limit + 1)
+              require(len(data) <= limit, "Fixed input exceeds bound")
+              return data
+          
+          def file_identity(path):
+              size = path.stat().st_size
+              digest = hashlib.sha256()
+              git = hashlib.sha1(b"blob " + str(size).encode("ascii") + b"\0")
+              seen = 0
+              with path.open("rb") as stream:
+                  while chunk := stream.read(1 << 20):
+                      seen += len(chunk)
+                      digest.update(chunk)
+                      git.update(chunk)
+              require(seen == size, "Input changed while hashing")
+              return {"bytes": size, "sha256": digest.hexdigest(), "git_blob": git.hexdigest()}
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          
+          OPENER = urllib.request.build_opener(NoRedirect())
+          
+          def api(path):
+              request = urllib.request.Request(API + path, headers={
+                  "Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",
+                  "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "phase6-read-only-class-inspection"})
+              with OPENER.open(request, timeout=60) as response:
+                  raw = response.read((4 << 20) + 1)
+              require(len(raw) <= 4 << 20, "API response exceeds bound")
+              return json.loads(raw)
+          
+          def git(*args):
+              return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+          
+          def safe_relative(name):
+              p = PurePosixPath(name)
+              require(isinstance(name, str) and name and not p.is_absolute()
+                      and ".." not in p.parts and "\\" not in name and ":" not in name
+                      and not any(ord(c) < 32 or ord(c) == 127 for c in name)
+                      and p.as_posix() == name and len(name) <= SPEC["limits"]["source_path_chars"],
+                      "Unsafe fixed relative path")
+              return p
+          
+          def verify_source(report):
+              require(type(SPEC) is dict and type(SPEC.get("ready")) is bool and type(SPEC.get("selected")) is bool,
+                      "Missing strict readiness/selection flags")
+              selection = SPEC.get("selection_evidence")
+              require(selection is None or type(selection) is str and re.fullmatch(r"[0-9a-f]{40}", selection),
+                      "Invalid separately reviewed selection evidence")
+              expected = dict(FIXED, ready=SPEC["ready"], selected=SPEC["selected"], selection_evidence=selection)
+              require(json.dumps(SPEC, sort_keys=True, separators=(",", ":"), allow_nan=False)
+                      == json.dumps(expected, sort_keys=True, separators=(",", ":"), allow_nan=False),
+                      "Fixed specification or scalar types differ")
+              require(SPEC["ready"] is True and SPEC["selected"] is True and selection is not None,
+                      "Static extraction is unselected or not ready")
+              require(SPEC["repository"] == REPO and os.environ["GITHUB_REPOSITORY"] == REPO
+                      and os.environ["GITHUB_EVENT_NAME"] == "push"
+                      and os.environ["GITHUB_REF"] == "refs/heads/" + SPEC["helper_branch"]
+                      and os.environ["GITHUB_JOB"] == SPEC["job"], "Wrong isolated invocation")
+              require(SPEC["helper_parent"] == SPEC["source_commit"], "Unexpected helper parent")
+              source = api("/git/commits/" + SPEC["source_commit"])
+              helper = api("/git/commits/" + os.environ["GITHUB_SHA"])
+              require(source["tree"]["sha"] == SPEC["source_tree"]
+                      and [p["sha"] for p in source["parents"]] == SPEC["source_parents"]
+                      and [p["sha"] for p in helper["parents"]] == [SPEC["helper_parent"]],
+                      "Wrong actual source tree or ordered parents")
+              require(git("rev-parse", "HEAD") == SPEC["source_commit"]
+                      and git("rev-parse", "HEAD^{tree}") == SPEC["source_tree"]
+                      and git("status", "--porcelain", "--untracked-files=all") == "", "Source checkout differs or is dirty")
+              for pin in SPEC["source_pins"]:
+                  data = bounded(ROOT / str(safe_relative(pin["path"])), 2 << 20)
+                  require(identity(data) == {key: pin[key] for key in ("bytes", "sha256", "git_blob")}, "Fixed source pin differs")
+                  report["source_files"].append({"path": pin["path"], **identity(data)})
+              report["source_binding_verified"] = True
+          
+          
+          def checked_inventory(archive):
+              infos = archive.infolist()
+              require(0 < len(infos) <= SPEC["limits"]["central_entries"], "JAR central directory exceeds bound")
+              names, folded, rows = set(), set(), []
+              for info in infos:
+                  name = info.filename
+                  normalized = name[:-1] if info.is_dir() and name.endswith("/") else name
+                  safe_relative(normalized)
+                  require(normalized not in names and normalized.casefold() not in folded,
+                          "Duplicate or case-ambiguous JAR member")
+                  names.add(normalized)
+                  folded.add(normalized.casefold())
+                  mode = info.external_attr >> 16
+                  require(not stat.S_ISLNK(mode) and stat.S_IFMT(mode) in (0, stat.S_IFREG, stat.S_IFDIR)
+                          and not info.flag_bits & 1, "Linked, special or encrypted JAR member")
+                  require(info.file_size >= 0 and info.compress_size >= 0, "Invalid JAR member sizes")
+                  rows.append({"name": name, "directory": info.is_dir(), "bytes": info.file_size,
+                               "compressed_bytes": info.compress_size, "crc32": info.CRC,
+                               "zip_method": info.compress_type, "external_attr": info.external_attr})
+              return infos, rows
+          
+          
+          def read_member(archive, member, cap):
+              require(not member.is_dir() and 0 < member.file_size <= cap, "Selected member exceeds bound")
+              with archive.open(member, "r") as stream:
+                  data = stream.read(member.file_size + 1)
+                  require(len(data) == member.file_size and stream.read(1) == b"", "Selected member size differs")
+              return data
+          
+          
+          def acquire_classes(report):
+              require(not WORK.exists() and not WORK.is_symlink(), "Isolated work path already exists")
+              WORK.mkdir()
+              lock = json.loads(bounded(ROOT / "addon/dependencies.lock.json", 2 << 20).decode("utf-8", "strict"))
+              require(type(lock.get("schema")) is int and lock["schema"] == 1 and lock.get("minecraft") == "1.21.1",
+                      "Unexpected dependency-lock format")
+              matches = [row for row in lock["mods"] if type(row) is dict and row.get("projectID") == SPEC["dependency"]["projectID"]]
+              require(len(matches) == 1 and matches[0] == SPEC["dependency"], "Unique exact pinned Automobility row not found")
+              module_spec = importlib.util.spec_from_file_location("phase6_pinned_packlib", ROOT / "tools/packlib.py")
+              require(module_spec is not None and module_spec.loader is not None, "Pinned acquisition module unavailable")
+              module = importlib.util.module_from_spec(module_spec)
+              module_spec.loader.exec_module(module)
+              require(module.MAX_FILE == SPEC["limits"]["archive_bytes"], "Existing acquisition bound differs")
+              module._external_runtime(matches[0])
+              require("patch_automobility" not in sys.modules, "Unexpected preloaded compatibility module")
+              patch_spec = importlib.util.spec_from_file_location("patch_automobility", ROOT / "tools/patch_automobility.py")
+              require(patch_spec is not None and patch_spec.loader is not None, "Pinned patch module unavailable")
+              patch_module = importlib.util.module_from_spec(patch_spec)
+              patch_spec.loader.exec_module(patch_module)
+              sys.modules["patch_automobility"] = patch_module
+              acquisition = {"download_function_calls": 0, "cache_scope": "new isolated work directory",
+                             "original_actions_endpoint_requested": False, "complete_verified": False,
+                             "original_jar_retained": False, "runtime_jar_retained": False}
+              report["dependency_acquisition"] = acquisition
+              original_path = OUT / "inputs/original-automobility.jar"
+              original_path.parent.mkdir(parents=True, exist_ok=True)
+              def once(url):
+                  require(acquisition["download_function_calls"] == 0 and url == SPEC["dependency"]["sourceArtifact"]["url"],
+                          "Unexpected or repeated dependency acquisition")
+                  acquisition["download_function_calls"] += 1
+                  raw = module.download(url)
+                  facts = identity(raw)
+                  original = SPEC["dependency"]["sourceArtifact"]
+                  require(facts["bytes"] == original["size"] and facts["sha256"] == original["sha256"],
+                          "Pinned original JAR identity differs")
+                  original_path.write_bytes(raw)
+                  require(file_identity(original_path) == facts, "Retained original JAR changed")
+                  acquisition.update(source_identity=facts, original_jar_retained=True,
+                                     source_retained_path=original_path.relative_to(OUT).as_posix())
+                  return raw
+              runtime_raw = module.mod_bytes(matches[0], WORK / "cache", fetch=once)
+              facts = identity(runtime_raw)
+              require(facts["bytes"] == SPEC["dependency"]["size"] and facts["sha256"] == SPEC["dependency"]["sha256"]
+                      and acquisition["download_function_calls"] == 1, "Pinned runtime JAR identity or acquisition differs")
+              runtime_path = OUT / "inputs/runtime-automobility.jar"
+              runtime_path.write_bytes(runtime_raw)
+              require(file_identity(runtime_path) == facts, "Retained runtime JAR changed")
+              acquisition.update(identity=facts, complete_verified=True, runtime_jar_retained=True,
+                                 runtime_retained_path=runtime_path.relative_to(OUT).as_posix())
+              selected, class_rows = [], []
+              with zipfile.ZipFile(original_path) as original, zipfile.ZipFile(io.BytesIO(runtime_raw)) as runtime:
+                  source_infos, source_rows = checked_inventory(original)
+                  runtime_infos, runtime_rows = checked_inventory(runtime)
+                  source_by_name = {info.filename: info for info in source_infos}
+                  runtime_by_name = {info.filename: info for info in runtime_infos}
+                  require(list(source_by_name) == list(runtime_by_name), "Transformation changed archive member names/order")
+                  class_names = sorted(name for name in source_by_name if name.endswith(".class") and not source_by_name[name].is_dir())
+                  require(class_names and sum(source_by_name[name].file_size for name in class_names) <= SPEC["limits"]["all_class_bytes"],
+                          "Complete class comparison exceeds bound")
+                  chosen = {}
+                  families = []
+                  for family in SPEC["targets"]["families"]:
+                      simple = family["simple_name"]
+                      roots = [name for name in class_names if PurePosixPath(name).name == simple + ".class"]
+                      require(len(roots) == 1, "Missing or ambiguous actual class-family root")
+                      root = roots[0]
+                      require(PurePosixPath(root).parent.as_posix() == family["package"], "Actual class root package differs from imported owner")
+                      nested = [name for name in class_names if PurePosixPath(name).name.startswith(simple + "$")]
+                      require(all(name.startswith(root[:-6] + "$") and PurePosixPath(name).parent == PurePosixPath(root).parent
+                                  for name in nested), "Ambiguous or multi-version nested class family")
+                      members = sorted([root, *nested])
+                      for name in members:
+                          require(name not in chosen, "Overlapping selected class families")
+                          chosen[name] = simple
+                      families.append({"simple_name": simple, "root_member": root, "members": members})
+                  selected_names = sorted(chosen)
+                  require(0 < len(selected_names) <= SPEC["limits"]["selected_class_count"], "Selected class-family closure exceeds bound")
+                  selected_indexes = {name: index for index, name in enumerate(selected_names)}
+                  for name in class_names:
+                      before = read_member(original, source_by_name[name], SPEC["limits"]["class_bytes"])
+                      after = read_member(runtime, runtime_by_name[name], SPEC["limits"]["class_bytes"])
+                      require(before == after, "Compatibility transformation changed class bytecode")
+                      require(len(after) >= 10 and after[:4] == b"\xca\xfe\xba\xbe", "Invalid class-file magic/length")
+                      class_identity = identity(after)
+                      class_rows.append({"member": name, "identity": class_identity, "source_crc32": source_by_name[name].CRC,
+                                         "runtime_crc32": runtime_by_name[name].CRC, "source_runtime_bytes_equal": True,
+                                         "source_crc_verified": True, "runtime_crc_verified": True})
+                      if name in chosen:
+                          index = selected_indexes[name]
+                          owner = name[:-6]
+                          require(all(re.fullmatch(r"[A-Za-z_$][A-Za-z0-9_$]*", part) for part in owner.split("/")),
+                                  "Unsupported selected Java binary name")
+                          raw_path = OUT / "inputs/classes" / str(safe_relative(name))
+                          raw_path.parent.mkdir(parents=True, exist_ok=True)
+                          raw_path.write_bytes(after)
+                          class_path = WORK / "classes" / str(safe_relative(name))
+                          class_path.parent.mkdir(parents=True, exist_ok=True)
+                          class_path.write_bytes(after)
+                          require(file_identity(raw_path) == class_identity and file_identity(class_path) == class_identity,
+                                  "Retained or isolated class changed")
+                          encoded_path = OUT / ("class-%02d.base64" % index)
+                          encoded_path.write_bytes(base64.b64encode(after))
+                          encoded_identity = file_identity(encoded_path)
+                          selected.append({"index": index, "family": chosen[name], "member": name,
+                                           "class_name": owner.replace("/", "."), "identity": class_identity,
+                                           "minor_version": int.from_bytes(after[4:6], "big"), "major_version": int.from_bytes(after[6:8], "big"),
+                                           "raw_retained_path": raw_path.relative_to(OUT).as_posix(),
+                                           "isolated_relative_path": class_path.relative_to(WORK).as_posix(),
+                                           "base64_path": encoded_path.relative_to(OUT).as_posix(), "base64_identity": encoded_identity,
+                                           "source_runtime_bytes_equal": True, "crc_verified": True})
+                  selected.sort(key=lambda row: row["index"])
+                  config_name = "automobility.mixins.json"
+                  require(config_name in source_by_name and config_name in runtime_by_name, "Exact mixin configuration missing")
+                  original_config = read_member(original, source_by_name[config_name], SPEC["limits"]["receipt_bytes"])
+                  runtime_config = read_member(runtime, runtime_by_name[config_name], SPEC["limits"]["receipt_bytes"])
+                  original_value = json.loads(original_config.decode("utf-8", "strict"))
+                  runtime_value = json.loads(runtime_config.decode("utf-8", "strict"))
+                  expected = json.loads(original_config.decode("utf-8", "strict"))
+                  require(expected["mixins"].count("EntityMixin") == 1 and "EntityMixin" not in expected["client"],
+                          "Original compatibility entry differs")
+                  expected["mixins"].remove("EntityMixin")
+                  expected["client"].append("EntityMixin")
+                  require(runtime_value == expected, "Actual compatibility configuration differs")
+                  config_rows = []
+                  for name, data in (("automobility.mixins.original.json", original_config),
+                                     ("automobility.mixins.runtime.json", runtime_config)):
+                      target = OUT / name
+                      target.write_bytes(data)
+                      require(file_identity(target) == identity(data), "Retained original configuration changed")
+                      config_rows.append({"path": name, **identity(data)})
+                  inventory = {"schema": 1, "kind": "pinned_automobility_source_runtime_class_inventory",
+                               "source_jar": acquisition["source_identity"], "runtime_jar": facts,
+                               "source_entries": source_rows, "runtime_entries": runtime_rows,
+                               "families": families, "all_classes": class_rows, "selected_classes": selected,
+                               "all_class_bytes_equal": True, "all_class_crcs_verified": True,
+                               "nonclass_payload_hashes_verified": False, "configurations": config_rows}
+                  inventory_data = (json.dumps(inventory, indent=2) + "\n").encode("utf-8")
+                  require(len(inventory_data) <= SPEC["limits"]["inventory_bytes"], "Complete inventory exceeds bound")
+                  inventory_path = OUT / "archive-inventory.json"
+                  inventory_path.write_bytes(inventory_data)
+                  require(file_identity(inventory_path) == identity(inventory_data), "Retained inventory changed")
+                  report.update(selected_classes=selected, families=families, configurations=config_rows,
+                                archive_inventory={"path": "archive-inventory.json", **identity(inventory_data)},
+                                all_class_count=len(class_rows), all_class_bytes=sum(row["identity"]["bytes"] for row in class_rows),
+                                all_class_bytes_equal=True, all_class_crcs_verified=True, nonclass_payload_hashes_verified=False)
+              del runtime_raw
+              return selected
+          
+          
+          
+          def disassemble(selected, report):
+              java_home = Path(os.environ["JAVA_HOME"]).resolve()
+              release = bounded(java_home / "release", 64 << 10)
+              release_text = release.decode("utf-8", "strict")
+              versions = re.findall(r'^JAVA_VERSION="([^"]+)"$', release_text, flags=re.MULTILINE)
+              require(len(versions) == 1 and re.match(r"^21(?:[.+-]|$)", versions[0]), "Static disassembler requires JDK 21")
+              executable = java_home / "bin/javap"
+              require(executable.is_file() and not executable.is_symlink(), "JDK javap executable is unavailable or linked")
+              before = []
+              for row in selected:
+                  class_path = WORK / row["isolated_relative_path"]
+                  require(file_identity(class_path) == row["identity"], "Selected class changed before javap")
+                  before.append({"member": row["member"], "identity": row["identity"]})
+              command = [str(executable), *SPEC["javap_options"], "-classpath", str(WORK / "classes"),
+                         *[row["class_name"] for row in selected]]
+              environment = {key: os.environ[key] for key in
+                             ("PATH", "JAVA_HOME", "HOME", "LANG", "LC_ALL", "TMPDIR", "USER", "LOGNAME", "SHELL", "TZ", "CI")
+                             if key in os.environ}
+              environment["LANG"] = "C.UTF-8"
+              environment["LC_ALL"] = "C.UTF-8"
+              # No GitHub/Actions token, JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS, GRADLE_OPTS or CLASSPATH reaches the child.
+              target = OUT / "class-disassembly.txt"
+              cap = SPEC["limits"]["process_output_bytes"]
+              row = {"command": command, "working_directory_scope": "isolated work directory outside tested-source",
+                     "timeout_seconds": SPEC["limits"]["process_seconds"], "output_cap_bytes": cap,
+                     "target_game_or_test_executed": False, "timed_out": False, "overflow": False,
+                     "reader_error": None, "eof": False, "bytes_retained": 0, "return_code": None,
+                     "process_stopped": False, "reader_stopped": False, "duration_nanos": None,
+                     "java_version": versions[0], "java_release_identity": identity(release),
+                     "javap_identity": file_identity(executable), "class_identities_before": before}
+              report["static_process"] = row
+              process = None
+              reader = None
+              began = time.monotonic_ns()
+              def stop_group():
+                  if process is not None:
+                      try:
+                          os.killpg(process.pid, signal.SIGKILL)
+                      except ProcessLookupError:
+                          pass
+              try:
+                  process = subprocess.Popen(command, cwd=WORK, env=environment, stdin=subprocess.DEVNULL,
+                                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+                  report["javap_started"] = True
+                  def drain():
+                      try:
+                          with target.open("wb") as output:
+                              while True:
+                                  chunk = process.stdout.read(65536)
+                                  if not chunk:
+                                      row["eof"] = True
+                                      break
+                                  remaining = cap - row["bytes_retained"]
+                                  keep = chunk[:max(0, remaining)]
+                                  output.write(keep)
+                                  row["bytes_retained"] += len(keep)
+                                  if len(chunk) > remaining:
+                                      row["overflow"] = True
+                                      stop_group()
+                                      break
+                      except Exception as error:
+                          row["reader_error"] = type(error).__name__
+                          stop_group()
+                      finally:
+                          process.stdout.close()
+                  reader = threading.Thread(target=drain, daemon=True)
+                  reader.start()
+                  try:
+                      row["return_code"] = process.wait(timeout=SPEC["limits"]["process_seconds"])
+                  except subprocess.TimeoutExpired:
+                      row["timed_out"] = True
+                      stop_group()
+                      row["return_code"] = process.wait(timeout=SPEC["limits"]["shutdown_seconds"])
+                  reader.join(timeout=SPEC["limits"]["shutdown_seconds"])
+                  if reader.is_alive():
+                      stop_group()
+                      reader.join(timeout=SPEC["limits"]["shutdown_seconds"])
+              finally:
+                  if process is not None and process.poll() is None:
+                      stop_group()
+                      try:
+                          process.wait(timeout=SPEC["limits"]["shutdown_seconds"])
+                      except subprocess.TimeoutExpired:
+                          pass
+                  if reader is not None and reader.is_alive():
+                      stop_group()
+                      reader.join(timeout=SPEC["limits"]["shutdown_seconds"])
+                  row["process_stopped"] = process is not None and process.poll() is not None
+                  row["reader_stopped"] = reader is not None and not reader.is_alive()
+                  row["duration_nanos"] = time.monotonic_ns() - began
+              require(row["process_stopped"] and row["reader_stopped"], "Static process/output reader did not stop")
+              if target.is_file():
+                  row["output"] = {**file_identity(target), "retained_path": target.relative_to(OUT).as_posix()}
+              require(not row["timed_out"] and not row["overflow"] and row["reader_error"] is None
+                      and row["eof"] and row["return_code"] == 0, "Complete static disassembly was not produced")
+              after = [{"member": item["member"], "identity": file_identity(WORK / item["isolated_relative_path"])}
+                       for item in selected]
+              require(after == before, "Selected class changed during javap")
+              row["class_identities_after"] = after
+              row["classes_unchanged"] = True
+              return target
+          
+          
+          def inspect_disassembly(path, report):
+              raw = bounded(path, SPEC["limits"]["process_output_bytes"])
+              text = raw.decode("utf-8", "strict")
+              require(raw and text.endswith("\n") and "\x00" not in text, "Incomplete or invalid disassembly text")
+              lines = [line + "\n" for line in text.split("\n")[:-1]]
+              starts = [index for index, line in enumerate(lines) if line.startswith("Classfile ")]
+              require(len(starts) == len(report["selected_classes"]) and starts and starts[0] == 0,
+                      "Complete class-disassembly boundaries are missing or ambiguous")
+              blocks = []
+              for order, (start, selected) in enumerate(zip(starts, report["selected_classes"])):
+                  end = starts[order + 1] if order + 1 < len(starts) else len(lines)
+                  block = "".join(lines[start:end])
+                  owners = re.findall(r"^\s*this_class:\s+#[0-9]+\s+// (\S+)\r?$", block, flags=re.MULTILINE)
+                  require(owners == [selected["member"][:-6]], "Disassembled actual class owner differs")
+                  require(re.search(r"^}\r?$", block, flags=re.MULTILINE), "Complete class body closing boundary unavailable")
+                  majors = re.findall(r"^  major version: ([0-9]+)\r?$", block, flags=re.MULTILINE)
+                  minors = re.findall(r"^  minor version: ([0-9]+)\r?$", block, flags=re.MULTILINE)
+                  require(majors == [str(selected["major_version"])] and minors == [str(selected["minor_version"])],
+                          "Disassembled class version differs from original bytes")
+                  declarations = [{"line": start + index + 1, "text": line.rstrip("\r\n")}
+                                  for index, line in enumerate(lines[start:end]) if re.match(r"  \S", line)
+                                  and line.rstrip("\r\n").endswith(";")]
+                  descriptors = [{"line": start + index + 1, "value": match.group(1)}
+                                 for index, line in enumerate(lines[start:end])
+                                 if (match := re.fullmatch(r"    descriptor: (\S+)\r?\n", line))]
+                  block_bytes = block.encode("utf-8")
+                  start_byte = len("".join(lines[:start]).encode("utf-8"))
+                  blocks.append({"member": selected["member"], "class_identity": selected["identity"],
+                                 "actual_owner": owners[0], "start_line": start + 1, "end_line_exclusive": end + 1,
+                                 "start_utf8_byte": start_byte, "end_utf8_byte": start_byte + len(block_bytes),
+                                 "identity": identity(block_bytes), "actual_declarations": declarations,
+                                 "actual_descriptors": descriptors,
+                                 "code_headings": len(re.findall(r"^    Code:\r?$", block, flags=re.MULTILINE)),
+                                 "exception_table_headings": len(re.findall(r"^      Exception table:\r?$", block, flags=re.MULTILINE))})
+              report["disassembly"] = {"identity": identity(raw), "complete_process_output": True, "encoding": "utf-8",
+                                       "classes": blocks, "control_flow_interpreted": False,
+                                       "exception_table_absence_means_zero_claimed": False,
+                                       "tool_output_scope": "Complete javap -p -s -c -v output; stdout and stderr combined without byte rewriting."}
+          
+          
+          
+          def portable(report):
+              candidates = []
+              used = SPEC["limits"]["receipt_bytes"]
+              sources = []
+              process = report.get("static_process", {})
+              if process.get("output") is not None:
+                  require(process.get("process_stopped") is True and process.get("reader_stopped") is True,
+                          "Cannot export a live static-process output")
+                  sources.append(("class-disassembly.txt", "original_static_process_output", process["output"],
+                                  SPEC["limits"]["process_output_bytes"]))
+              if report.get("archive_inventory") is not None:
+                  sources.append(("archive-inventory.json", "derived_archive_inventory", report["archive_inventory"],
+                                  SPEC["limits"]["inventory_bytes"]))
+              for entry in report.get("configurations", []):
+                  kind = "original_jar_config" if entry["path"] == "automobility.mixins.original.json" else "runtime_jar_config"
+                  sources.append((entry["path"], kind, entry, SPEC["limits"]["receipt_bytes"]))
+              for entry in report.get("selected_classes", []):
+                  sources.append((entry["base64_path"], "original_class_bytes_base64", entry["base64_identity"],
+                                  4 * ((SPEC["limits"]["class_bytes"] + 2) // 3)))
+              report["portable_files"] = []
+              for name, kind, declared, cap in sources:
+                  path = OUT / str(safe_relative(name))
+                  facts = file_identity(path)
+                  require(facts == {key: declared[key] for key in ("bytes", "sha256", "git_blob")}
+                          and facts["bytes"] <= cap, "Retained portable output changed or exceeds bound")
+                  # Complete means the whole retained file; process-completeness flags remain separately authoritative.
+                  entry = {"path": name, "kind": kind, **facts, "complete": True}
+                  if used + facts["bytes"] <= SPEC["limits"]["portable_total_bytes"]:
+                      entry["state"] = "emitted"
+                      used += facts["bytes"]
+                      candidates.append((entry, path))
+                  else:
+                      entry["state"] = "omitted_aggregate_portable_bound"
+                  report["portable_files"].append(entry)
+              if any(row["state"] != "emitted" for row in report["portable_files"]) and report["status"] == "static_disassembly_complete":
+                  report.update(status="inspection_error", error_type="PortableBoundRefusal",
+                                error_message="Complete class output did not fit the unchanged whole portable bound")
+              report["class_bytes_portable_encoding"] = "canonical ASCII base64 without newline; decoded binary identity is separate"
+              report["whole_jars_portable"] = False
+              data = (json.dumps(report, indent=2) + "\n").encode("utf-8")
+              (OUT / "inspection.json").write_bytes(data)
+              require(len(data) <= SPEC["limits"]["receipt_bytes"], "Inspection receipt exceeds portable bound")
+              receipt = {"path": "inspection.json", "kind": "derived_receipt", **identity(data), "complete": True, "state": "emitted"}
+              candidates.insert(0, (receipt, OUT / "inspection.json"))
+              for entry, path in candidates:
+                  raw = bounded(path, SPEC["limits"]["portable_total_bytes"])
+                  require(identity(raw) == {key: entry[key] for key in ("bytes", "sha256", "git_blob")},
+                          "Portable bytes changed after inspection")
+                  encoded = base64.b64encode(raw).decode("ascii")
+                  count = (len(encoded) + 767) // 768
+                  header = {**entry, "source_commit": SPEC["source_commit"], "helper_commit": os.environ["GITHUB_SHA"],
+                            "archive_sha256": SPEC["dependency"]["sha256"], "base64_bytes": len(encoded), "chunk_count": count}
+                  print("HG_PHASE6_IO_SOURCE_FILE " + json.dumps(header, sort_keys=True))
+                  for index in range(count):
+                      print("HG_PHASE6_IO_SOURCE_BASE64 " + json.dumps({
+                          "path": entry["path"], "index": index, "total": count,
+                          "data": encoded[index * 768:(index + 1) * 768]}, sort_keys=True))
+              print("HG_PHASE6_IO_SOURCE_COMPLETE " + json.dumps({
+                  "source_commit": SPEC["source_commit"], "helper_commit": os.environ["GITHUB_SHA"],
+                  "receipt": identity(data), "emitted": [entry["path"] for entry, _ in candidates],
+                  "omitted": [row for row in report["portable_files"] if row["state"] != "emitted"],
+                  "native_acceptance_granted": False}, sort_keys=True))
+          
+          
+          
+          def main(report):
+              verify_source(report)
+              selected = acquire_classes(report)
+              path = disassemble(selected, report)
+              inspect_disassembly(path, report)
+              require(git("status", "--porcelain", "--untracked-files=all") == "", "Source checkout changed during static inspection")
+              report["source_checkout_unchanged"] = True
+              report["status"] = "static_disassembly_complete"
+          
+          
+          if __name__ == "__main__":
+              report = {"schema": 1, "kind": "pinned_automobility_static_disassembly", "status": "started",
+                        "fixed_spec": SPEC, "source_commit": SPEC["source_commit"], "source_tree": SPEC["source_tree"],
+                        "helper_commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
+                        "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "job": os.environ["GITHUB_JOB"],
+                        "source_files": [], "portable_files": [], "javap_started": False,
+                        "native_acceptance_granted": False, "native_gameplay_run": False,
+                        "addon_compilation_or_tests_run": False, "original_actions_log_or_artifact_requested": False,
+                        "scope": SPEC["scope"]}
+              try:
+                  main(report)
+              except Exception as error:
+                  report.update(status="inspection_error", error_type=type(error).__name__,
+                                error_message=str(error)[:512], http_status=getattr(error, "code", None))
+              finally:
+                  portable(report)
+              if report["status"] != "static_disassembly_complete":
+                  raise SystemExit(1)
+      - name: Retain complete static output and exact selected class bytes
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: phase6-pinned-automobility-static-${{ github.run_id }}
+          path: pinned-automobility-inspection/
+          if-no-files-found: error
+          retention-days: 90

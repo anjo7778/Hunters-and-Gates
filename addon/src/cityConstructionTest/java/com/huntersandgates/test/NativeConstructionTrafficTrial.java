@@ -252,6 +252,21 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
         }
         throw new IllegalStateException("No actual unmarked native column available for the foreign-surface denial");
     }
+    Map<String,Object> diagnostics(){
+        var result=new LinkedHashMap<String,Object>();
+        result.put("attempted_ticks",ticks);result.put("observed_native_ticks",actualCornerMotion.isEmpty()?0:actualCornerMotion.size()-1);
+        result.put("road_plan",plan.fingerprint());result.put("route",path.fingerprint());result.put("course_end",end);
+        result.put("route_points",path.points().stream().map(point->List.of(point.x(),point.z())).toList());
+        result.put("projected_progress",progress);result.put("native_control_checks",nativeControlChecks);result.put("native_control_stop_ticks",nativeControlStops);
+        result.put("actual_game_tick",level.getGameTime());result.put("native_motion",List.copyOf(actualCornerMotion));
+        if(bus!=null&&!bus.isRemoved()){
+            var next=path.sample(Math.min(end,progress+10),2);var target=new Vec3(next.x(),next.y(),next.z());
+            result.put("vehicle_position",List.of(bus.getX(),bus.getY(),bus.getZ()));result.put("vehicle_yaw",bus.getYRot());
+            result.put("native_traffic_owner",com.huntersandgates.transport.roads.RoadFurnitureServer.diagnostics(level,bus.position(),target,bus.getLookAngle(),
+                    bus.hitboxes.stream().filter(body->!body.isRemoved()).map(Entity::getBoundingBox).toList()));
+        }
+        return result;
+    }
     @Override public void close(){
         if(closed)return;closed=true;
         if(passenger!=null){passenger.stopRiding();passenger.discard();}

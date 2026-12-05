@@ -73,6 +73,8 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.entity.HunterEntity;
@@ -150,6 +152,12 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         Consumer<EntityJoinLevelEvent> helperObserver;
         Consumer<EntityLeaveLevelEvent> helperRemovalObserver;
         Consumer<LivingIncomingDamageEvent> helperSurvivalControl;
+        Consumer<LivingDropsEvent> coreDropObserver;
+        Consumer<EntityLeaveLevelEvent> coreRemovalObserver;
+        Consumer<ItemEntityPickupEvent.Pre> corePickupPreObserver;
+        Consumer<ItemEntityPickupEvent.Post> corePickupPostObserver;
+        NativeOriginalCoreTrace coreTrace;
+        ItemStack observedCoreStack=ItemStack.EMPTY;
         final Set<String> protectedDamageTypes=new java.util.TreeSet<>();
         SocietyHunterProfile finderProfile;
         HunterEntity raidBody,homeBody;
@@ -182,6 +190,83 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         @Override ResourceKey<DamageType> attackType(){return DamageTypes.MOB_ATTACK;}
         @Override boolean nativeAttackFrame(StackWalker.StackFrame frame){
             return frame.getClassName().equals(Mob.class.getName())&&frame.getMethodName().equals("doHurtTarget");
+        }
+        @Override void observe(){
+            super.observe();
+            // Observe the original native drop before any pickup tick. These listeners
+            // never cancel, retarget, preserve, replace or collect an item.
+            coreDropObserver=event->{
+                if(event!=observedDrops||event.getEntity()!=boss||coreTrace!=null)return;
+                var cores=originalDrops.stream().filter(drop->drop.getItem().is(ArtifactContent.AEGIS_CORE.get())).toList();
+                if(cores.size()!=1)return;
+                var original=cores.getFirst();
+                observedCoreStack=original.getItem().copy();
+                coreTrace=new NativeOriginalCoreTrace(original,original.getUUID(),line->
+                    org.slf4j.LoggerFactory.getLogger(NativeOriginalCoreTrace.class).info(line));
+                observeCore(original,"observed",null,null);
+            };
+            coreRemovalObserver=event->{
+                if(event.getLevel()==dungeon&&event.getEntity() instanceof ItemEntity drop)
+                    observeCore(drop,"leave",null,null);
+            };
+            corePickupPreObserver=event->observeCore(event.getItemEntity(),"pickup_pre",event.getPlayer(),event.canPickup().name());
+            corePickupPostObserver=event->{
+                if(coreTrace!=null&&coreTrace.matches(event.getItemEntity()))observeCore(event.getItemEntity(),"pickup_post",event.getPlayer(),
+                    ItemStack.matches(event.getOriginalStack(),observedCoreStack)?"original_stack":"different_stack");
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDropsEvent.class,coreDropObserver);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityLeaveLevelEvent.class,coreRemovalObserver);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,ItemEntityPickupEvent.Pre.class,corePickupPreObserver);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,ItemEntityPickupEvent.Post.class,corePickupPostObserver);
+        }
+        void observeCore(ItemEntity drop,String event,net.minecraft.world.entity.player.Player pickupActor,String pickupResult){
+            if(coreTrace==null||!coreTrace.accepts(drop,event))return;
+            try{
+                var row=new LinkedHashMap<String,Object>();
+                row.put("native_tick",home.getGameTime());row.put("drop_ticks",drop.tickCount);row.put("drop_age",drop.getAge());
+                row.put("removal_reason",String.valueOf(drop.getRemovalReason()));row.put("removed",drop.isRemoved());
+                row.put("loaded_original",dungeon.getEntity(drop.getUUID())==drop);row.put("pickup_delay",drop.hasPickUpDelay());
+                row.put("drop_count",drop.getItem().getCount());row.put("drop_matches_original",ItemStack.matches(drop.getItem(),observedCoreStack));
+                row.put("position",coordinates(drop.position()));row.put("velocity",coordinates(drop.getDeltaMovement()));
+                row.put("drop_box",boxCoordinates(drop.getBoundingBox()));
+                row.put("player_box",boxCoordinates(hunter.player.getBoundingBox()));
+                row.put("player_core_count",hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get()));
+                int matches=0;
+                for(int i=0;i<hunter.player.getInventory().getContainerSize();i++)
+                    if(ItemStack.matches(observedCoreStack,hunter.player.getInventory().getItem(i)))matches++;
+                row.put("player_original_stack_slots",matches);
+                row.put("pickup_actor",pickupActor==null?"none":pickupActor.getStringUUID());
+                row.put("pickup_result",pickupResult==null?"none":pickupResult);
+                row.put("pickup_actor_core_count",pickupActor==null?0:pickupActor.getInventory().countItem(ArtifactContent.AEGIS_CORE.get()));
+                row.put("npc_can_pick_up_loot",raidBody!=null&&raidBody.canPickUpLoot());
+                var equipped=new ArrayList<String>();
+                if(raidBody!=null)for(var slot:net.minecraft.world.entity.EquipmentSlot.values())
+                    if(ItemStack.matches(observedCoreStack,raidBody.getItemBySlot(slot)))equipped.add(slot.getName());
+                row.put("original_npc_equipment",equipped);
+                // Entity queries inspect only already loaded bodies; no native owner is opened.
+                var nearby=new ArrayList<String>();var nearbyBodies=new ArrayList<Mob>();
+                dungeon.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(Mob.class),
+                    drop.getBoundingBox().inflate(3),body->true,nearbyBodies,16);
+                for(var body:nearbyBodies){
+                    for(var slot:net.minecraft.world.entity.EquipmentSlot.values())
+                        if(ItemStack.matches(observedCoreStack,body.getItemBySlot(slot)))
+                            nearby.add(body.getStringUUID()+"/"+slot.getName());
+                }
+                row.put("nearby_equipment_bodies_inspected",nearbyBodies.size());row.put("nearby_original_equipment",nearby);
+                var lot=commerce==null?null:commerce.lot(drop.getUUID());
+                row.put("fixture_core_lot_present",lot!=null);
+                row.put("fixture_core_lot_owner",lot==null?"none":lot.owner.toString());
+                if(event.equals("leave")){
+                    var callers=StackWalker.getInstance().walk(frames->frames.limit(48)
+                        .filter(frame->!frame.getClassName().startsWith("net.neoforged.bus.")
+                            &&!frame.getClassName().equals(Fixture.class.getName()))
+                        .limit(16).map(frame->frame.getClassName()+"."+frame.getMethodName()+":"+frame.getLineNumber()).toList());
+                    for(int i=0;i<callers.size();i++)row.put("caller_"+i,callers.get(i));
+                }
+                coreTrace.observe(drop,event,row);
+            }catch(RuntimeException failure){
+                coreTrace.observe(drop,"read_failure",java.util.Map.of("event",event,"exception",failure.getClass().getName()));
+            }
         }
         @Override void beforeEntry(){
             commerce=SocietyServices.state(server).commerce();openingCycle=civic.data.getSimulationCycle();
@@ -1015,6 +1100,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
+            if(coreTrace!=null)coreTrace.close();
+            if(coreDropObserver!=null)NeoForge.EVENT_BUS.unregister(coreDropObserver);
+            if(coreRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(coreRemovalObserver);
+            if(corePickupPreObserver!=null)NeoForge.EVENT_BUS.unregister(corePickupPreObserver);
+            if(corePickupPostObserver!=null)NeoForge.EVENT_BUS.unregister(corePickupPostObserver);
             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
             if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);
             if(helperSurvivalControl!=null)NeoForge.EVENT_BUS.unregister(helperSurvivalControl);

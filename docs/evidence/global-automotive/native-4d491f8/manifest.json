@@ -1,0 +1,524 @@
+{
+  "build": {
+    "addon_artifact": {
+      "entries": 4482,
+      "nested_archives_inspected": true,
+      "original_build_path": "/workspace/scratch/5fdf7b73ca4f/automotive/addon/build/libs/huntersgates-0.6.0-alpha.2.jar",
+      "path": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-build/artifacts/huntersgates-0.6.0-alpha.2.jar",
+      "required_classes_and_mod_metadata": true,
+      "required_entries_checked": [
+        "META-INF/neoforge.mods.toml",
+        "com/huntersandgates/phone/PhoneVehicleService.class",
+        "com/huntersandgates/transport/service/NativeVehicleAcquisition$NativeConstruction.class",
+        "com/huntersandgates/transport/service/NativeVehicleAcquisition.class",
+        "com/huntersandgates/transport/service/RegionalRoadVehicles.class",
+        "com/huntersandgates/transport/vehicle/MtsRoadBackend.class",
+        "com/huntersandgates/transport/vehicle/MtsVehicleItems.class",
+        "com/huntersandgates/transport/vehicle/RoadVehicleBackends.class",
+        "com/huntersandgates/transport/vehicle/RoadVehicleCatalog.class"
+      ],
+      "sha256": "e8a433c05de0832c79251cfb39cf2196af52dda0d58497b4ca8da556fb66f61e",
+      "size": 20910761,
+      "test_classes_or_vendor_runtime_bundled": false
+    },
+    "junit_aggregate_sha256": "e202b4898607f4fd6adbcc172acb2c51e8afd010f698aff609a53498b8a265ac",
+    "junit_cases_passed": 978,
+    "junit_xml_files": 237,
+    "raw_console_log": {
+      "path": "/workspace/scratch/5fdf7b73ca4f/automotive-native-final2-build.log",
+      "sha256": "b724f6e0060b6e7c2a93b84186abb4b190d260525b7998fd195875621e0d0456",
+      "size": 2437
+    },
+    "raw_directory": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-build"
+  },
+  "collection_arguments": {
+    "console_logs": {
+      "all": "/workspace/scratch/5fdf7b73ca4f/automotive-native-final2-all.log",
+      "build": "/workspace/scratch/5fdf7b73ca4f/automotive-native-final2-build.log",
+      "core": "/workspace/scratch/5fdf7b73ca4f/automotive-native-final2-core-bounded.log",
+      "mtr": "/workspace/scratch/5fdf7b73ca4f/automotive-native-final2-mtr.log",
+      "none": "/workspace/scratch/5fdf7b73ca4f/automotive-native-final2-none.log"
+    },
+    "junit_run": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-build",
+    "repo": "/workspace/scratch/5fdf7b73ca4f/automotive",
+    "runs": {
+      "all": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-all",
+      "core": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-core-bounded",
+      "mtr": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-mtr",
+      "none": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-none"
+    },
+    "source": "4d491f8d10241e5ae74594ee1c206b5054b02a56",
+    "tooling_run": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-tooling"
+  },
+  "collector_sha256": "ee5aaa458661fd0038b199d1847f662413d50e535373d605142e829915daacad",
+  "qualification": "qualification.json",
+  "qualification_profile_id": "976cd1f74489f617df72d4a59b2d16b9d4472fd1e92a71105831d064e3ca89b3",
+  "raw_artifacts_not_copied": "Full native registry, native/Gradle logs, all JUnit XML and addon JAR are hashed and referenced; no third-party binaries are included.",
+  "retained_artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "d59ef0061e0608d60f47470a46d29a7b0154cf9e09c9702b884a26aea96fa1dc",
+      "size": 2219
+    },
+    {
+      "path": "all/gametest-results.xml",
+      "sha256": "740676b7001406e4cafafb4398868647e50d97099a85bfafa76fb71dac664689",
+      "size": 2667
+    },
+    {
+      "path": "all/mts-native-corners-hyundai_new_county.json",
+      "sha256": "c4a7bbfa0d3da55ee7a8d8b64dd394c749a57e06f68ba26508ac44c9bf3c1775",
+      "size": 75478
+    },
+    {
+      "path": "all/mts-native-corners-kia_ray.json",
+      "sha256": "9ea9c24159f57d4b0056842b4f9e61af89a0091652055316d5f2a750c4b06bd9",
+      "size": 78962
+    },
+    {
+      "path": "all/mts-native-corners-trin_econobox_van_paneled_root.json",
+      "sha256": "f6e673b0c9834839f7cb3e8092d347e5405c5a0f0f5d0bfbd5643478da83a1ec",
+      "size": 84315
+    },
+    {
+      "path": "all/mts-native-fleet-handling.json",
+      "sha256": "3909c998b9fe4cbf65263bbe8cab9072ec820f936e0db53fa3cc2c5c16216876",
+      "size": 48334
+    },
+    {
+      "path": "all/mts-native-handling.json",
+      "sha256": "c01c5fee0b33d380ad3da24b9cbd8a1dc47689d0686216a4b52ca44a5b8d77a0",
+      "size": 5481
+    },
+    {
+      "path": "all/mts-native-road-roundtrip.json",
+      "sha256": "d53d2cfe066066d9e2806f881638a524c767d2223e3aa2f6e3157c08fd7777db",
+      "size": 298799
+    },
+    {
+      "path": "all/registry-summary.json",
+      "sha256": "746d1794929ad0126fdb9260dba3ebd8b4b5f519ad80bf03c570bdb44367ca28",
+      "size": 5486
+    },
+    {
+      "path": "all/source.json",
+      "sha256": "8b04a317e321fa8ce79e0c7a1eca6096db393523085d6810382d3a371ce60142",
+      "size": 3630
+    },
+    {
+      "path": "build/jar-validation.json",
+      "sha256": "e99e7a1278bb47e7819248bdbbdf5994198cbc5673dce5767c578d65d377c803",
+      "size": 1315
+    },
+    {
+      "path": "build/junit-summary.json",
+      "sha256": "600bc8fea4dafabb2db3ee54a6bdd85b9cfb55d1d12b9e1d35fced78170b4431",
+      "size": 52391
+    },
+    {
+      "path": "build/source.json",
+      "sha256": "432bac079aa0974d8c08658ca6cad709af77a32b723c3ffa2cc899c58c2db014",
+      "size": 1197
+    },
+    {
+      "path": "collect_native_automotive_evidence.py",
+      "sha256": "ee5aaa458661fd0038b199d1847f662413d50e535373d605142e829915daacad",
+      "size": 44132
+    },
+    {
+      "path": "core/gametest-results.xml",
+      "sha256": "c0e44f80543c694009d3c12c179bf094b7b57ebcb12368dd5fb71438da962cf8",
+      "size": 2670
+    },
+    {
+      "path": "core/mts-native-corners-hyundai_new_county.json",
+      "sha256": "c4a7bbfa0d3da55ee7a8d8b64dd394c749a57e06f68ba26508ac44c9bf3c1775",
+      "size": 75478
+    },
+    {
+      "path": "core/mts-native-corners-kia_ray.json",
+      "sha256": "9ea9c24159f57d4b0056842b4f9e61af89a0091652055316d5f2a750c4b06bd9",
+      "size": 78962
+    },
+    {
+      "path": "core/mts-native-corners-trin_econobox_van_paneled_root.json",
+      "sha256": "f6e673b0c9834839f7cb3e8092d347e5405c5a0f0f5d0bfbd5643478da83a1ec",
+      "size": 84315
+    },
+    {
+      "path": "core/mts-native-fleet-handling.json",
+      "sha256": "0f888b4be72d59e7d67d99871a48c65b9f6f142a3d37548ea2b82a832efd3771",
+      "size": 48400
+    },
+    {
+      "path": "core/mts-native-handling.json",
+      "sha256": "c01c5fee0b33d380ad3da24b9cbd8a1dc47689d0686216a4b52ca44a5b8d77a0",
+      "size": 5481
+    },
+    {
+      "path": "core/mts-native-road-roundtrip.json",
+      "sha256": "2e5b61a854eb004b7bd6c934eca6ddadc2840e315978b0ef283c8ddd5d9dab5f",
+      "size": 297859
+    },
+    {
+      "path": "core/registry-summary.json",
+      "sha256": "db3cf63237736254a5ceaceb02d68d87e98d1b49b18d1a78ff3d735a49020a6f",
+      "size": 4661
+    },
+    {
+      "path": "core/source.json",
+      "sha256": "8fa2819df8f86d071ca3deb4ed453c75bb10672be2194468d76669d6365cd6ee",
+      "size": 3631
+    },
+    {
+      "path": "expected-cases.json",
+      "sha256": "5617409dc664db62abda6f4dfbf131e29c494274c1675c17117d5ddb93c1dedd",
+      "size": 3602
+    },
+    {
+      "path": "inputs/MtsVehicleItems.java",
+      "sha256": "5c838add152b6687319ee390ec239584c2c90b71e27542713d14fc347e198aab",
+      "size": 35026
+    },
+    {
+      "path": "inputs/RoadVehicleCatalog.java",
+      "sha256": "f1eed9734afb884b4d77cd0df7eb677eab26d4c3976491313a637c973992e3c2",
+      "size": 4911
+    },
+    {
+      "path": "inputs/all-smoke-pins.json",
+      "sha256": "10b3859b774d6e9292a06d92b4ad4734b0562413fe4d15ab09c9b23511399341",
+      "size": 4186
+    },
+    {
+      "path": "inputs/catalog.json",
+      "sha256": "77f689f1ad6bd39ba456a3bb4474cc07e0fb37c33ace5afd0503274509206c77",
+      "size": 6208
+    },
+    {
+      "path": "inputs/core-smoke-pins.json",
+      "sha256": "c504b2e70b843dd892530dd3da8053c8c759d8b2b49d05d07e461231d9ffa293",
+      "size": 3453
+    },
+    {
+      "path": "inputs/positive-stock-candidates.json",
+      "sha256": "ce6de7615175f5e018ce990106a626a9b02f5cce9560ea00bab3b0b6f3acdfa3",
+      "size": 6261
+    },
+    {
+      "path": "mtr/gametest-results.xml",
+      "sha256": "b5df96cabbe92dbd404ee74acc29bc1a158ea994036d007f24da4fd78c65d360",
+      "size": 424
+    },
+    {
+      "path": "mtr/source.json",
+      "sha256": "59921d3f1801a39b65b9cf5edc6d3359a0fe6e3a88ccd776a0929460005f2fca",
+      "size": 1105
+    },
+    {
+      "path": "none/gametest-results.xml",
+      "sha256": "ea4c699249316aef8a3a9e05859211699ad0e199293bfadc3ff563752b179208",
+      "size": 1094
+    },
+    {
+      "path": "none/source.json",
+      "sha256": "8620bed4ace96edc75c0c0d807b09ba96f3b38f07a6892168cda0d7c6df62f1e",
+      "size": 1872
+    },
+    {
+      "path": "qualification.json",
+      "sha256": "ec0beb93c038cbe231681a34171855950092e5ffbd0155e037382fd8d5d23e8d",
+      "size": 24786
+    },
+    {
+      "path": "tooling/source.json",
+      "sha256": "6928164939e7c34ec6a1375a56c479918b648d755e31063a1bc80d336acc827e",
+      "size": 463
+    }
+  ],
+  "runs": [
+    {
+      "cases_passed": 20,
+      "cohort": "all",
+      "cohort_isolation_verified": true,
+      "expected_methods": [
+        "nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle",
+        "actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload",
+        "fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints",
+        "countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput",
+        "actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery",
+        "stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant",
+        "nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory",
+        "nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites",
+        "actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys",
+        "originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback",
+        "nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats",
+        "nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill",
+        "nativeModernFleetAcceleratesTurnsBothWaysAndBrakes",
+        "nativePrivateCarFitsProductionCornersForBothTrafficSides",
+        "nativeBusFitsProductionCornersForBothTrafficSides",
+        "nativeVanFitsProductionCornersForBothTrafficSides",
+        "nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle",
+        "nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds",
+        "publicBusProcurementConsumesOneOriginalAndFiniteCityFunds",
+        "nativePublicBusCompletesPaidRoundTripWithItsOriginalPassengerAndCustody"
+      ],
+      "failed": 0,
+      "label": "all",
+      "raw_artifacts": [
+        {
+          "path": "source.json",
+          "sha256": "8b04a317e321fa8ce79e0c7a1eca6096db393523085d6810382d3a371ce60142",
+          "size": 3630
+        },
+        {
+          "path": "gametest-results.xml",
+          "sha256": "740676b7001406e4cafafb4398868647e50d97099a85bfafa76fb71dac664689",
+          "size": 2667
+        },
+        {
+          "path": "logs/latest.log",
+          "sha256": "90ca3ef5bc45feeb797beec8fb0f34da7c40220d71f66c6c6c030a8bcdf28800",
+          "size": 108567
+        },
+        {
+          "path": "/workspace/scratch/5fdf7b73ca4f/automotive-native-final2-all.log",
+          "role": "full_gradle_native_console",
+          "sha256": "f571f2c0295c2f11df86e3eaeaad0ca9d6093bc8444660b32b98cc31127795a4",
+          "size": 98700
+        },
+        {
+          "path": "mts-native-registry.json",
+          "sha256": "85d105992cf9ad2bbb3c24083344d2313860e06cff81cde8ebf01aa6301b71ad",
+          "size": 13431276
+        },
+        {
+          "path": "mts-native-handling.json",
+          "sha256": "c01c5fee0b33d380ad3da24b9cbd8a1dc47689d0686216a4b52ca44a5b8d77a0",
+          "size": 5481
+        },
+        {
+          "path": "mts-native-fleet-handling.json",
+          "sha256": "3909c998b9fe4cbf65263bbe8cab9072ec820f936e0db53fa3cc2c5c16216876",
+          "size": 48334
+        },
+        {
+          "path": "mts-native-corners-kia_ray.json",
+          "sha256": "9ea9c24159f57d4b0056842b4f9e61af89a0091652055316d5f2a750c4b06bd9",
+          "size": 78962
+        },
+        {
+          "path": "mts-native-corners-hyundai_new_county.json",
+          "sha256": "c4a7bbfa0d3da55ee7a8d8b64dd394c749a57e06f68ba26508ac44c9bf3c1775",
+          "size": 75478
+        },
+        {
+          "path": "mts-native-corners-trin_econobox_van_paneled_root.json",
+          "sha256": "f6e673b0c9834839f7cb3e8092d347e5405c5a0f0f5d0bfbd5643478da83a1ec",
+          "size": 84315
+        },
+        {
+          "path": "mts-native-road-roundtrip.json",
+          "sha256": "d53d2cfe066066d9e2806f881638a524c767d2223e3aa2f6e3157c08fd7777db",
+          "size": 298799
+        }
+      ],
+      "raw_directory": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-all",
+      "road_candidates_observed": 2007,
+      "skipped": 0,
+      "source_fingerprint": "5991ef8665b1ed0ebb6445051eb9b6e73f1e664751e5af2b6d5d26b2fbe843b9",
+      "vehicle_variants_observed": 2158
+    },
+    {
+      "cases_passed": 20,
+      "cohort": "core",
+      "cohort_isolation_verified": true,
+      "expected_methods": [
+        "nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle",
+        "actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload",
+        "fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints",
+        "countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput",
+        "actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery",
+        "stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant",
+        "nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory",
+        "nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites",
+        "actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys",
+        "originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback",
+        "nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats",
+        "nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill",
+        "nativeModernFleetAcceleratesTurnsBothWaysAndBrakes",
+        "nativePrivateCarFitsProductionCornersForBothTrafficSides",
+        "nativeBusFitsProductionCornersForBothTrafficSides",
+        "nativeVanFitsProductionCornersForBothTrafficSides",
+        "nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle",
+        "nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds",
+        "publicBusProcurementConsumesOneOriginalAndFiniteCityFunds",
+        "nativePublicBusCompletesPaidRoundTripWithItsOriginalPassengerAndCustody"
+      ],
+      "failed": 0,
+      "label": "core",
+      "raw_artifacts": [
+        {
+          "path": "source.json",
+          "sha256": "8fa2819df8f86d071ca3deb4ed453c75bb10672be2194468d76669d6365cd6ee",
+          "size": 3631
+        },
+        {
+          "path": "gametest-results.xml",
+          "sha256": "c0e44f80543c694009d3c12c179bf094b7b57ebcb12368dd5fb71438da962cf8",
+          "size": 2670
+        },
+        {
+          "path": "logs/latest.log",
+          "sha256": "b08bc3975c712feb16b820d74649353b10cd99438c4f20eb8eae63981ac7d996",
+          "size": 107761
+        },
+        {
+          "path": "/workspace/scratch/5fdf7b73ca4f/automotive-native-final2-core-bounded.log",
+          "role": "full_gradle_native_console",
+          "sha256": "d01d442732726fd520d06ca6ed03fba0f1580eb16b99acc486af6bec24e48112",
+          "size": 98001
+        },
+        {
+          "path": "mts-native-registry.json",
+          "sha256": "a1d614fcf603023ab851b4cc2203b526165aad845a85bb7c2c4516d04f0c53d3",
+          "size": 12957773
+        },
+        {
+          "path": "mts-native-handling.json",
+          "sha256": "c01c5fee0b33d380ad3da24b9cbd8a1dc47689d0686216a4b52ca44a5b8d77a0",
+          "size": 5481
+        },
+        {
+          "path": "mts-native-fleet-handling.json",
+          "sha256": "0f888b4be72d59e7d67d99871a48c65b9f6f142a3d37548ea2b82a832efd3771",
+          "size": 48400
+        },
+        {
+          "path": "mts-native-corners-kia_ray.json",
+          "sha256": "9ea9c24159f57d4b0056842b4f9e61af89a0091652055316d5f2a750c4b06bd9",
+          "size": 78962
+        },
+        {
+          "path": "mts-native-corners-hyundai_new_county.json",
+          "sha256": "c4a7bbfa0d3da55ee7a8d8b64dd394c749a57e06f68ba26508ac44c9bf3c1775",
+          "size": 75478
+        },
+        {
+          "path": "mts-native-corners-trin_econobox_van_paneled_root.json",
+          "sha256": "f6e673b0c9834839f7cb3e8092d347e5405c5a0f0f5d0bfbd5643478da83a1ec",
+          "size": 84315
+        },
+        {
+          "path": "mts-native-road-roundtrip.json",
+          "sha256": "2e5b61a854eb004b7bd6c934eca6ddadc2840e315978b0ef283c8ddd5d9dab5f",
+          "size": 297859
+        }
+      ],
+      "raw_directory": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-core-bounded",
+      "road_candidates_observed": 1842,
+      "skipped": 0,
+      "source_fingerprint": "5991ef8665b1ed0ebb6445051eb9b6e73f1e664751e5af2b6d5d26b2fbe843b9",
+      "vehicle_variants_observed": 1993
+    },
+    {
+      "cases_passed": 7,
+      "cohort": "none",
+      "expected_methods": [
+        "nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle",
+        "actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload",
+        "fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints",
+        "countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput",
+        "missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses",
+        "usedCarTransfersOriginalPartsAndFiniteGoldToNativeGuildWithoutCargoDuplication",
+        "nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection"
+      ],
+      "failed": 0,
+      "label": "none",
+      "raw_artifacts": [
+        {
+          "path": "source.json",
+          "sha256": "8620bed4ace96edc75c0c0d807b09ba96f3b38f07a6892168cda0d7c6df62f1e",
+          "size": 1872
+        },
+        {
+          "path": "gametest-results.xml",
+          "sha256": "ea4c699249316aef8a3a9e05859211699ad0e199293bfadc3ff563752b179208",
+          "size": 1094
+        },
+        {
+          "path": "logs/latest.log",
+          "sha256": "f9bbd1e358f34dbe5b732c1aa392c6653b60c87189031677943667d5feeb7ae6",
+          "size": 77535
+        },
+        {
+          "path": "/workspace/scratch/5fdf7b73ca4f/automotive-native-final2-none.log",
+          "role": "full_gradle_native_console",
+          "sha256": "6b23a83894d9af5f1e83cc63084556de583fb8c57c8a67246c405c6dac070501",
+          "size": 72119
+        }
+      ],
+      "raw_directory": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-none",
+      "skipped": 0,
+      "source_fingerprint": "5991ef8665b1ed0ebb6445051eb9b6e73f1e664751e5af2b6d5d26b2fbe843b9"
+    },
+    {
+      "cases_passed": 2,
+      "cohort": "none",
+      "expected_methods": [
+        "twoNativeFerryDepotsShareOneRouteAndEachReturnsWithoutOpposingTraffic",
+        "actualNativeTrainRotationWaitsOver240SecondsThenReachesThePublicPlatform"
+      ],
+      "failed": 0,
+      "label": "mtr",
+      "raw_artifacts": [
+        {
+          "path": "source.json",
+          "sha256": "59921d3f1801a39b65b9cf5edc6d3359a0fe6e3a88ccd776a0929460005f2fca",
+          "size": 1105
+        },
+        {
+          "path": "gametest-results.xml",
+          "sha256": "b5df96cabbe92dbd404ee74acc29bc1a158ea994036d007f24da4fd78c65d360",
+          "size": 424
+        },
+        {
+          "path": "logs/latest.log",
+          "sha256": "de4a4432071b8b2a6c6c94bf164a953bca97bc4cc82c5316b7bd850bb551346c",
+          "size": 366035
+        },
+        {
+          "path": "/workspace/scratch/5fdf7b73ca4f/automotive-native-final2-mtr.log",
+          "role": "full_gradle_native_console",
+          "sha256": "1eb5c9c8ec802eaf6b817b0d78aa719e7363d10adde8c4c1f47a064439012480",
+          "size": 307771
+        }
+      ],
+      "raw_directory": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-mtr",
+      "skipped": 0,
+      "source_fingerprint": "5991ef8665b1ed0ebb6445051eb9b6e73f1e664751e5af2b6d5d26b2fbe843b9"
+    }
+  ],
+  "schema": 1,
+  "scope": "Source-bound final candidate evidence for the exact three-model profile and retained transport regressions",
+  "source": "4d491f8d10241e5ae74594ee1c206b5054b02a56",
+  "source_fingerprints": {
+    "algorithm": "Sort committed repo-relative paths; SHA256(path UTF-8 + NUL + exact blob bytes + NUL). Native set: addon/src/**/*.java and *.json, top-level automotive profile JSON, addon/build.gradle/settings.gradle/gradle.properties. Tooling set: all tracked tools/ and profiles/global-automotive/ files.",
+    "git_commit": "4d491f8d10241e5ae74594ee1c206b5054b02a56",
+    "git_tree": "8f1255c8fd8a8cea09d0bebce97461c1cf9bb0b9",
+    "java_json_profiles_build_files": 3222,
+    "java_json_profiles_build_sha256": "5991ef8665b1ed0ebb6445051eb9b6e73f1e664751e5af2b6d5d26b2fbe843b9",
+    "tooling_profiles_files": 150,
+    "tooling_profiles_sha256": "77be5528ca6c3f4a3e8118cd859fda2aa8e701a0cf7a85fd40ac87109085bf0c"
+  },
+  "tooling": {
+    "cases_passed": 22,
+    "raw_directory": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-tooling",
+    "raw_log": {
+      "path": "unittest.log",
+      "sha256": "e2055fee992dec095a8608ad7adefbdb41e4432c8b8c090e3eeb6a5013ab9292",
+      "size": 3117
+    },
+    "source_fingerprint": "77be5528ca6c3f4a3e8118cd859fda2aa8e701a0cf7a85fd40ac87109085bf0c"
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "cohort": "all",
+  "cohort_isolation_verified": true,
+  "engine_sha256": "1d2f7512604636265703b29fdf13d7f8ef2323694b6435f4392973da6e78d251",
+  "engine_size": 6131756,
+  "native_driving_qualified_variants_in_discovery": 0,
+  "native_pack_fault_map_raw": {
+    "gtcraft": [
+      "mtsofficialpack"
+    ],
+    "gtcraft_bodykit": [
+      "gtcraft"
+    ],
+    "gtcraft_exterior": [
+      "gtcraft"
+    ],
+    "gtcraft_interior": [
+      "gtcraft"
+    ],
+    "gtcraft_parts": [
+      "gtcraft"
+    ],
+    "gtcraft_rims": [
+      "gtcraft"
+    ],
+    "iv_tcp_v3_civil": [
+      "iv_tpp"
+    ],
+    "iv_tcp_v3_parts": [
+      "iv_tpp"
+    ],
+    "iv_tcp_v3_service": [
+      "iv_tpp"
+    ],
+    "iv_tcp_v3_txs": [
+      "iv_tpp"
+    ],
+    "iv_tcp_v3_utility": [
+      "iv_tpp"
+    ],
+    "unucivil": [
+      "unuparts"
+    ]
+  },
+  "native_pack_fault_map_semantics": "Declared dependency lists with at least one dependency present; not parser error counts",
+  "native_pack_ids": [
+    "blockyrageaftermarket",
+    "blockyragecivil",
+    "blockyrageother",
+    "blockyragestock",
+    "blue_seoul_vehicles",
+    "gtcraft",
+    "gtcraft_bodykit",
+    "gtcraft_exterior",
+    "gtcraft_interior",
+    "gtcraft_parts",
+    "gtcraft_rims",
+    "hypermotors",
+    "iv_tcp_v3_civil",
+    "iv_tcp_v3_parts",
+    "iv_tcp_v3_service",
+    "iv_tcp_v3_txs",
+    "iv_tcp_v3_utility",
+    "iv_tpp",
+    "iv_tpp_v4_tests",
+    "mts",
+    "mtsofficialpack",
+    "oamp",
+    "unucivil",
+    "unucustom",
+    "unudecor",
+    "unuparts"
+  ],
+  "packs": [
+    {
+      "pack_id": "blockyrageaftermarket",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "blockyragecivil",
+      "road_candidate_variants": 30,
+      "vehicle_models": 2,
+      "vehicle_variants": 30
+    },
+    {
+      "pack_id": "blockyrageother",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "blockyragestock",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "blue_seoul_vehicles",
+      "road_candidate_variants": 77,
+      "vehicle_models": 24,
+      "vehicle_variants": 77
+    },
+    {
+      "pack_id": "gtcraft",
+      "road_candidate_variants": 400,
+      "vehicle_models": 57,
+      "vehicle_variants": 400
+    },
+    {
+      "pack_id": "gtcraft_bodykit",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "gtcraft_exterior",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "gtcraft_interior",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "gtcraft_parts",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "gtcraft_rims",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "hypermotors",
+      "road_candidate_variants": 135,
+      "vehicle_models": 30,
+      "vehicle_variants": 135
+    },
+    {
+      "pack_id": "iv_tcp_v3_civil",
+      "road_candidate_variants": 468,
+      "vehicle_models": 68,
+      "vehicle_variants": 468
+    },
+    {
+      "pack_id": "iv_tcp_v3_parts",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "iv_tcp_v3_service",
+      "road_candidate_variants": 12,
+      "vehicle_models": 2,
+      "vehicle_variants": 12
+    },
+    {
+      "pack_id": "iv_tcp_v3_txs",
+      "road_candidate_variants": 100,
+      "vehicle_models": 5,
+      "vehicle_variants": 100
+    },
+    {
+      "pack_id": "iv_tcp_v3_utility",
+      "road_candidate_variants": 114,
+      "vehicle_models": 30,
+      "vehicle_variants": 114
+    },
+    {
+      "pack_id": "iv_tpp",
+      "road_candidate_variants": 9,
+      "vehicle_models": 2,
+      "vehicle_variants": 9
+    },
+    {
+      "pack_id": "iv_tpp_v4_tests",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "mts",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "mtsofficialpack",
+      "road_candidate_variants": 68,
+      "vehicle_models": 17,
+      "vehicle_variants": 152
+    },
+    {
+      "pack_id": "oamp",
+      "road_candidate_variants": 92,
+      "vehicle_models": 8,
+      "vehicle_variants": 92
+    },
+    {
+      "pack_id": "unucivil",
+      "road_candidate_variants": 499,
+      "vehicle_models": 95,
+      "vehicle_variants": 560
+    },
+    {
+      "pack_id": "unucustom",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "unudecor",
+      "road_candidate_variants": 0,
+      "vehicle_models": 0,
+      "vehicle_variants": 0
+    },
+    {
+      "pack_id": "unuparts",
+      "road_candidate_variants": 3,
+      "vehicle_models": 9,
+      "vehicle_variants": 9
+    }
+  ],
+  "raw_registry": {
+    "sha256": "85d105992cf9ad2bbb3c24083344d2313860e06cff81cde8ebf01aa6301b71ad",
+    "size": 13431276
+  },
+  "road_candidate_count": 2007,
+  "schema": 2,
+  "scope": "native_registry_discovery_not_driving_qualification",
+  "source": "4d491f8d10241e5ae74594ee1c206b5054b02a56",
+  "vehicle_variant_count": 2158
+}

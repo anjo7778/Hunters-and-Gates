@@ -1,0 +1,26 @@
+{
+  "source": "4d491f8d10241e5ae74594ee1c206b5054b02a56",
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-build/artifacts/huntersgates-0.6.0-alpha.2.jar",
+      "sha256": "e8a433c05de0832c79251cfb39cf2196af52dda0d58497b4ca8da556fb66f61e",
+      "size": 20910761,
+      "entries": 4482,
+      "required_classes_and_mod_metadata": true,
+      "test_classes_or_vendor_runtime_bundled": false,
+      "original_build_path": "/workspace/scratch/5fdf7b73ca4f/automotive/addon/build/libs/huntersgates-0.6.0-alpha.2.jar",
+      "required_entries_checked": [
+        "META-INF/neoforge.mods.toml",
+        "com/huntersandgates/phone/PhoneVehicleService.class",
+        "com/huntersandgates/transport/service/NativeVehicleAcquisition$NativeConstruction.class",
+        "com/huntersandgates/transport/service/NativeVehicleAcquisition.class",
+        "com/huntersandgates/transport/service/RegionalRoadVehicles.class",
+        "com/huntersandgates/transport/vehicle/MtsRoadBackend.class",
+        "com/huntersandgates/transport/vehicle/MtsVehicleItems.class",
+        "com/huntersandgates/transport/vehicle/RoadVehicleBackends.class",
+        "com/huntersandgates/transport/vehicle/RoadVehicleCatalog.class"
+      ],
+      "nested_archives_inspected": true
+    }
+  ]
+}

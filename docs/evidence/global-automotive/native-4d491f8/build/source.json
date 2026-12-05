@@ -1,0 +1,26 @@
+{
+  "source": "4d491f8d10241e5ae74594ee1c206b5054b02a56",
+  "cohort": "none",
+  "tasks": [
+    ":compileGameTestJava",
+    ":test",
+    ":jar"
+  ],
+  "deadline_seconds": 900,
+  "timed_out": false,
+  "native_heap_mib": 1280,
+  "gradle_heap_mib": 512,
+  "filter": "nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle|missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses|actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload|fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints|countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput|nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection|usedCarTransfersOriginalPartsAndFiniteGoldToNativeGuildWithoutCargoDuplication",
+  "java_resource_source_sha256_before": "5991ef8665b1ed0ebb6445051eb9b6e73f1e664751e5af2b6d5d26b2fbe843b9",
+  "java_resource_source_sha256_after": "5991ef8665b1ed0ebb6445051eb9b6e73f1e664751e5af2b6d5d26b2fbe843b9",
+  "source_unchanged": true,
+  "gradle_exit_code": 0,
+  "verified_exit_code": 0,
+  "native_result": null,
+  "junit_result": {
+    "cases": 978,
+    "failed": [],
+    "skipped": 0
+  },
+  "elapsed_seconds": 72.33
+}

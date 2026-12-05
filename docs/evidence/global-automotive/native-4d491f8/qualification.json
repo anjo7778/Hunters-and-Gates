@@ -1,0 +1,842 @@
+{
+  "engine_sha256": "1d2f7512604636265703b29fdf13d7f8ef2323694b6435f4392973da6e78d251",
+  "models": [
+    {
+      "display_name": "Kia Ray",
+      "evidence": [
+        {
+          "cohort": "all",
+          "corner_artifact": "all/mts-native-corners-kia_ray.json",
+          "corner_case": "nativePrivateCarFitsProductionCornersForBothTrafficSides",
+          "handling_artifact": "all/mts-native-fleet-handling.json",
+          "handling_case": "nativeModernFleetAcceleratesTurnsBothWaysAndBrakes",
+          "staging_seats_case": "nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats",
+          "xml": "all/gametest-results.xml"
+        },
+        {
+          "cohort": "core",
+          "corner_artifact": "core/mts-native-corners-kia_ray.json",
+          "corner_case": "nativePrivateCarFitsProductionCornersForBothTrafficSides",
+          "handling_artifact": "core/mts-native-fleet-handling.json",
+          "handling_case": "nativeModernFleetAcceleratesTurnsBothWaysAndBrakes",
+          "staging_seats_case": "nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats",
+          "xml": "core/gametest-results.xml"
+        }
+      ],
+      "factory_parts": [
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "hyundai_kappa_engine",
+            ""
+          ],
+          "slot": 0
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "14_inch_wheel",
+            ""
+          ],
+          "slot": 1
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "14_inch_wheel",
+            ""
+          ],
+          "slot": 2
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "14_inch_wheel",
+            ""
+          ],
+          "slot": 3
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "14_inch_wheel",
+            ""
+          ],
+          "slot": 4
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "default_seat",
+            ""
+          ],
+          "slot": 5
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "default_seat",
+            ""
+          ],
+          "slot": 6
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "default_seat",
+            ""
+          ],
+          "slot": 7
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "default_seat",
+            ""
+          ],
+          "slot": 8
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "license_plate_euro",
+            ""
+          ],
+          "slot": 9
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "license_plate_euro",
+            ""
+          ],
+          "slot": 10
+        }
+      ],
+      "maximum_grade_basis_points": 1250,
+      "model": "huntersgates_mts:54b69369c4ca874126df2cec7643726465b5eea5af7b7eaa0d175e30e258eefd",
+      "native_identity": [
+        "blue_seoul_vehicles",
+        "kia_ray",
+        "_white"
+      ],
+      "native_key": "[\"blue_seoul_vehicles\",\"kia_ray\",\"_white\"]",
+      "observed_handling": {
+        "all": {
+          "all_collision_and_interaction_dimensions": {
+            "height": 3.25,
+            "length": 4.843500001123175,
+            "width": 2.6142660002224147
+          },
+          "all_collision_box_count": 60,
+          "dimensions": {
+            "height": 0.14000000059604645,
+            "length": 2.837499976158142,
+            "width": 1.399999976158142
+          },
+          "dimensions_basis": "Normalized horizontal native axes; actual BLOCK collision boxes used by production road clearance",
+          "engines": [
+            {
+              "rpm": 875.0,
+              "running": true,
+              "system_name": "hyundai_kappa_engine",
+              "total_fuel_consumption": 1.0
+            }
+          ],
+          "fuel_end": 1906.4736514454478,
+          "fuel_start": 2000.0,
+          "grade_basis_points": 1250,
+          "is_creative": false,
+          "max_ascent": 4.183380244244006,
+          "max_speed": 0.3052365335619532,
+          "native_key": "[\"blue_seoul_vehicles\",\"kia_ray\",\"_white\"]",
+          "observed_airborne_before_ground_contact": true,
+          "phase": 5,
+          "physical_collision_box_count": 2,
+          "source_packs": [
+            {
+              "packId": "blue_seoul_vehicles",
+              "sha256": "192438243672c060bdbfa9db173766bf409f46ce7c28c4881c71a0dfc97923c0",
+              "size": 33787815
+            }
+          ]
+        },
+        "core": {
+          "all_collision_and_interaction_dimensions": {
+            "height": 3.25,
+            "length": 4.843500001123175,
+            "width": 2.6142660002224147
+          },
+          "all_collision_box_count": 60,
+          "dimensions": {
+            "height": 0.14000000059604645,
+            "length": 2.837499976158142,
+            "width": 1.399999976158142
+          },
+          "dimensions_basis": "Normalized horizontal native axes; actual BLOCK collision boxes used by production road clearance",
+          "engines": [
+            {
+              "rpm": 875.0,
+              "running": true,
+              "system_name": "hyundai_kappa_engine",
+              "total_fuel_consumption": 1.0
+            }
+          ],
+          "fuel_end": 1906.4736514454478,
+          "fuel_start": 2000.0,
+          "grade_basis_points": 1250,
+          "is_creative": false,
+          "max_ascent": 4.183380244244006,
+          "max_speed": 0.3052365335619532,
+          "native_key": "[\"blue_seoul_vehicles\",\"kia_ray\",\"_white\"]",
+          "observed_airborne_before_ground_contact": true,
+          "phase": 5,
+          "physical_collision_box_count": 2,
+          "source_packs": [
+            {
+              "packId": "blue_seoul_vehicles",
+              "sha256": "192438243672c060bdbfa9db173766bf409f46ce7c28c4881c71a0dfc97923c0",
+              "size": 33787815
+            }
+          ]
+        }
+      },
+      "optional_cargo": null,
+      "passenger_seats": 3,
+      "price": 1200,
+      "qualified_traffic_sides": [
+        "LEFT",
+        "RIGHT"
+      ],
+      "roles": [
+        "PRIVATE_CAR",
+        "TAXI"
+      ],
+      "source_packs": [
+        {
+          "packId": "blue_seoul_vehicles",
+          "sha256": "192438243672c060bdbfa9db173766bf409f46ce7c28c4881c71a0dfc97923c0",
+          "size": 33787815
+        }
+      ],
+      "wheels": 4,
+      "width_reservation_milliblocks": 3000
+    },
+    {
+      "display_name": "Hyundai New County",
+      "evidence": [
+        {
+          "cohort": "all",
+          "corner_artifact": "all/mts-native-corners-hyundai_new_county.json",
+          "corner_case": "nativeBusFitsProductionCornersForBothTrafficSides",
+          "handling_artifact": "all/mts-native-fleet-handling.json",
+          "handling_case": "nativeModernFleetAcceleratesTurnsBothWaysAndBrakes",
+          "staging_seats_case": "nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats",
+          "xml": "all/gametest-results.xml"
+        },
+        {
+          "cohort": "core",
+          "corner_artifact": "core/mts-native-corners-hyundai_new_county.json",
+          "corner_case": "nativeBusFitsProductionCornersForBothTrafficSides",
+          "handling_artifact": "core/mts-native-fleet-handling.json",
+          "handling_case": "nativeModernFleetAcceleratesTurnsBothWaysAndBrakes",
+          "staging_seats_case": "nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats",
+          "xml": "core/gametest-results.xml"
+        }
+      ],
+      "factory_parts": [
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "hyundai_f_engine",
+            ""
+          ],
+          "slot": 0
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "17_5_inch_wheel",
+            ""
+          ],
+          "slot": 1
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "17_5_inch_wheel",
+            ""
+          ],
+          "slot": 2
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "17_5_inch_wheel",
+            ""
+          ],
+          "slot": 3
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "17_5_inch_wheel",
+            ""
+          ],
+          "slot": 4
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "17_5_inch_wheel",
+            ""
+          ],
+          "slot": 5
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "17_5_inch_wheel",
+            ""
+          ],
+          "slot": 6
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "default_seat",
+            ""
+          ],
+          "slot": 7
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 8
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 9
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 10
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 11
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 12
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 13
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 14
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 15
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 16
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 17
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 18
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 19
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 20
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 21
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 22
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 23
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 24
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 25
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "passenger_seat",
+            ""
+          ],
+          "slot": 26
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "license_plate_us_private",
+            ""
+          ],
+          "slot": 27
+        },
+        {
+          "native_identity": [
+            "blue_seoul_vehicles",
+            "license_plate_us_private",
+            ""
+          ],
+          "slot": 28
+        }
+      ],
+      "maximum_grade_basis_points": 1250,
+      "model": "huntersgates_mts:76817708970bd043b39a43391fc79ff15ca7acca54a058c3f9e9153c94b297d8",
+      "native_identity": [
+        "blue_seoul_vehicles",
+        "hyundai_new_county",
+        ""
+      ],
+      "native_key": "[\"blue_seoul_vehicles\",\"hyundai_new_county\",\"\"]",
+      "observed_handling": {
+        "all": {
+          "all_collision_and_interaction_dimensions": {
+            "height": 5.6630881216808575,
+            "length": 8.824220011942089,
+            "width": 3.0200000000186265
+          },
+          "all_collision_box_count": 127,
+          "dimensions": {
+            "height": 0.11855000257492065,
+            "length": 6.8125,
+            "width": 2.0
+          },
+          "dimensions_basis": "Normalized horizontal native axes; actual BLOCK collision boxes used by production road clearance",
+          "engines": [
+            {
+              "rpm": 600.0,
+              "running": true,
+              "system_name": "hyundai_f_engine",
+              "total_fuel_consumption": 0.3000001907348633
+            }
+          ],
+          "fuel_end": 7421.377578687861,
+          "fuel_start": 7500.0,
+          "grade_basis_points": 1250,
+          "is_creative": false,
+          "max_ascent": 4.154958889518014,
+          "max_speed": 0.29256650178480587,
+          "native_key": "[\"blue_seoul_vehicles\",\"hyundai_new_county\",\"\"]",
+          "observed_airborne_before_ground_contact": true,
+          "phase": 5,
+          "physical_collision_box_count": 3,
+          "source_packs": [
+            {
+              "packId": "blue_seoul_vehicles",
+              "sha256": "192438243672c060bdbfa9db173766bf409f46ce7c28c4881c71a0dfc97923c0",
+              "size": 33787815
+            }
+          ]
+        },
+        "core": {
+          "all_collision_and_interaction_dimensions": {
+            "height": 5.6630881216808575,
+            "length": 8.824220011942089,
+            "width": 3.0200000000186265
+          },
+          "all_collision_box_count": 127,
+          "dimensions": {
+            "height": 0.11855000257492065,
+            "length": 6.8125,
+            "width": 2.0
+          },
+          "dimensions_basis": "Normalized horizontal native axes; actual BLOCK collision boxes used by production road clearance",
+          "engines": [
+            {
+              "rpm": 600.0,
+              "running": true,
+              "system_name": "hyundai_f_engine",
+              "total_fuel_consumption": 0.3000001907348633
+            }
+          ],
+          "fuel_end": 7421.377578687861,
+          "fuel_start": 7500.0,
+          "grade_basis_points": 1250,
+          "is_creative": false,
+          "max_ascent": 4.154958889518014,
+          "max_speed": 0.29256650178480587,
+          "native_key": "[\"blue_seoul_vehicles\",\"hyundai_new_county\",\"\"]",
+          "observed_airborne_before_ground_contact": true,
+          "phase": 5,
+          "physical_collision_box_count": 3,
+          "source_packs": [
+            {
+              "packId": "blue_seoul_vehicles",
+              "sha256": "192438243672c060bdbfa9db173766bf409f46ce7c28c4881c71a0dfc97923c0",
+              "size": 33787815
+            }
+          ]
+        }
+      },
+      "optional_cargo": null,
+      "passenger_seats": 19,
+      "price": 6400,
+      "production_roundtrip_evidence": [
+        {
+          "artifact": "all/mts-native-road-roundtrip.json",
+          "case": "nativePublicBusCompletesPaidRoundTripWithItsOriginalPassengerAndCustody"
+        },
+        {
+          "artifact": "core/mts-native-road-roundtrip.json",
+          "case": "nativePublicBusCompletesPaidRoundTripWithItsOriginalPassengerAndCustody"
+        }
+      ],
+      "qualified_traffic_sides": [
+        "LEFT",
+        "RIGHT"
+      ],
+      "roles": [
+        "BUS"
+      ],
+      "source_packs": [
+        {
+          "packId": "blue_seoul_vehicles",
+          "sha256": "192438243672c060bdbfa9db173766bf409f46ce7c28c4881c71a0dfc97923c0",
+          "size": 33787815
+        }
+      ],
+      "wheels": 6,
+      "width_reservation_milliblocks": 3500
+    },
+    {
+      "display_name": "Trin Econobox Panel Van",
+      "evidence": [
+        {
+          "cohort": "all",
+          "corner_artifact": "all/mts-native-corners-trin_econobox_van_paneled_root.json",
+          "corner_case": "nativeVanFitsProductionCornersForBothTrafficSides",
+          "handling_artifact": "all/mts-native-fleet-handling.json",
+          "handling_case": "nativeModernFleetAcceleratesTurnsBothWaysAndBrakes",
+          "staging_seats_case": "nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats",
+          "xml": "all/gametest-results.xml"
+        },
+        {
+          "cohort": "core",
+          "corner_artifact": "core/mts-native-corners-trin_econobox_van_paneled_root.json",
+          "corner_case": "nativeVanFitsProductionCornersForBothTrafficSides",
+          "handling_artifact": "core/mts-native-fleet-handling.json",
+          "handling_case": "nativeModernFleetAcceleratesTurnsBothWaysAndBrakes",
+          "staging_seats_case": "nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats",
+          "xml": "core/gametest-results.xml"
+        }
+      ],
+      "factory_parts": [
+        {
+          "native_identity": [
+            "iv_tpp",
+            "wheel_classic_4d14",
+            "_0_steel"
+          ],
+          "slot": 0
+        },
+        {
+          "native_identity": [
+            "iv_tpp",
+            "wheel_classic_4d14",
+            "_0_steel"
+          ],
+          "slot": 1
+        },
+        {
+          "native_identity": [
+            "iv_tpp",
+            "wheel_classic_4d14",
+            "_0_steel"
+          ],
+          "slot": 2
+        },
+        {
+          "native_identity": [
+            "iv_tpp",
+            "wheel_classic_4d14",
+            "_0_steel"
+          ],
+          "slot": 3
+        },
+        {
+          "native_identity": [
+            "iv_tpp",
+            "trin_seat_1",
+            "_gray"
+          ],
+          "slot": 4
+        },
+        {
+          "native_identity": [
+            "iv_tpp",
+            "trin_seat_1",
+            "_gray"
+          ],
+          "slot": 5
+        },
+        {
+          "native_identity": [
+            "iv_tpp",
+            "engine_i4_gasoline_normal_aut",
+            ""
+          ],
+          "slot": 7
+        },
+        {
+          "native_identity": [
+            "iv_tpp",
+            "plate_gramados",
+            ""
+          ],
+          "slot": 8
+        },
+        {
+          "native_identity": [
+            "iv_tpp",
+            "plate_gramados",
+            ""
+          ],
+          "slot": 9
+        }
+      ],
+      "maximum_grade_basis_points": 1250,
+      "model": "huntersgates_mts:944ff98a1b780d3a241c8310659b8c9c7d1e9f872eb0e7eb3f5d177108062377",
+      "native_identity": [
+        "iv_tcp_v3_civil",
+        "trin_econobox_van_paneled_root",
+        "_purewhite_g"
+      ],
+      "native_key": "[\"iv_tcp_v3_civil\",\"trin_econobox_van_paneled_root\",\"_purewhite_g\"]",
+      "observed_handling": {
+        "all": {
+          "all_collision_and_interaction_dimensions": {
+            "height": 5.0625,
+            "length": 5.837500000139698,
+            "width": 4.9375
+          },
+          "all_collision_box_count": 43,
+          "dimensions": {
+            "height": 1.25,
+            "length": 4.75,
+            "width": 2.125
+          },
+          "dimensions_basis": "Normalized horizontal native axes; actual BLOCK collision boxes used by production road clearance",
+          "engines": [
+            {
+              "rpm": 575.0,
+              "running": true,
+              "system_name": "engine_i4_gasoline_normal_aut",
+              "total_fuel_consumption": 0.4000000059604645
+            }
+          ],
+          "fuel_end": 2876.3276816607904,
+          "fuel_start": 3000.0,
+          "grade_basis_points": 1250,
+          "is_creative": false,
+          "max_ascent": 4.146179329365481,
+          "max_speed": 0.23096600213588075,
+          "native_key": "[\"iv_tcp_v3_civil\",\"trin_econobox_van_paneled_root\",\"_purewhite_g\"]",
+          "observed_airborne_before_ground_contact": true,
+          "phase": 5,
+          "physical_collision_box_count": 7,
+          "source_packs": [
+            {
+              "packId": "iv_tcp_v3_civil",
+              "sha256": "3b846c25f691c41ebd47dbfbf961f0b5fbe0d0680b26e9ef44272f48ca1b2898",
+              "size": 60476429
+            },
+            {
+              "packId": "iv_tpp",
+              "sha256": "adfd5f9a822b1068bd8114aef8f9fc34cfd712fa4559e465f9d7f344fd8c0565",
+              "size": 9989131
+            }
+          ]
+        },
+        "core": {
+          "all_collision_and_interaction_dimensions": {
+            "height": 5.0625,
+            "length": 5.837500000139698,
+            "width": 4.9375
+          },
+          "all_collision_box_count": 43,
+          "dimensions": {
+            "height": 1.25,
+            "length": 4.75,
+            "width": 2.125
+          },
+          "dimensions_basis": "Normalized horizontal native axes; actual BLOCK collision boxes used by production road clearance",
+          "engines": [
+            {
+              "rpm": 575.0,
+              "running": true,
+              "system_name": "engine_i4_gasoline_normal_aut",
+              "total_fuel_consumption": 0.4000000059604645
+            }
+          ],
+          "fuel_end": 2876.3276816607904,
+          "fuel_start": 3000.0,
+          "grade_basis_points": 1250,
+          "is_creative": false,
+          "max_ascent": 4.146179329365481,
+          "max_speed": 0.23096600213588075,
+          "native_key": "[\"iv_tcp_v3_civil\",\"trin_econobox_van_paneled_root\",\"_purewhite_g\"]",
+          "observed_airborne_before_ground_contact": true,
+          "phase": 5,
+          "physical_collision_box_count": 7,
+          "source_packs": [
+            {
+              "packId": "iv_tcp_v3_civil",
+              "sha256": "3b846c25f691c41ebd47dbfbf961f0b5fbe0d0680b26e9ef44272f48ca1b2898",
+              "size": 60476429
+            },
+            {
+              "packId": "iv_tpp",
+              "sha256": "adfd5f9a822b1068bd8114aef8f9fc34cfd712fa4559e465f9d7f344fd8c0565",
+              "size": 9989131
+            }
+          ]
+        }
+      },
+      "optional_cargo": {
+        "evidence_cases": [
+          "nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill",
+          "nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds"
+        ],
+        "factory_default": false,
+        "inventory_slots": 27,
+        "native_identity": [
+          "iv_tpp",
+          "trin_crate1",
+          ""
+        ],
+        "requires_actual_original_part": true,
+        "scope": "Actual supplied native installation, 27-slot capacity, saved original fuel/cargo custody and resale refusal. Recorded handling traces use the factory vehicle loadout.",
+        "slot": 19
+      },
+      "passenger_seats": 1,
+      "price": 2400,
+      "qualified_traffic_sides": [
+        "LEFT",
+        "RIGHT"
+      ],
+      "roles": [
+        "PRIVATE_CAR",
+        "DELIVERY_VAN"
+      ],
+      "source_packs": [
+        {
+          "packId": "iv_tcp_v3_civil",
+          "sha256": "3b846c25f691c41ebd47dbfbf961f0b5fbe0d0680b26e9ef44272f48ca1b2898",
+          "size": 60476429
+        },
+        {
+          "packId": "iv_tpp",
+          "sha256": "adfd5f9a822b1068bd8114aef8f9fc34cfd712fa4559e465f9d7f344fd8c0565",
+          "size": 9989131
+        }
+      ],
+      "wheels": 4,
+      "width_reservation_milliblocks": 3000
+    }
+  ],
+  "native_driving_qualified_tuple_count": 3,
+  "profile_id": "976cd1f74489f617df72d4a59b2d16b9d4472fd1e92a71105831d064e3ca89b3",
+  "profile_version": 3,
+  "schema": 1,
+  "scope": "Exactly three native identity tuples and reviewed installed loadouts; actual server physics, finite original custody and paid production bus travel. No rendered-client or whole-pack approval.",
+  "source": "4d491f8d10241e5ae74594ee1c206b5054b02a56",
+  "source_fingerprint": "5991ef8665b1ed0ebb6445051eb9b6e73f1e664751e5af2b6d5d26b2fbe843b9"
+}

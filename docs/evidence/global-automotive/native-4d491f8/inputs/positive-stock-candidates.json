@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "scope": "static exact-source replacement metadata plus real native registry presence; not driving qualification",
+  "sources": {
+    "blueseoul_narae_v6.0_1.21.1.jar": {
+      "sha256": "192438243672c060bdbfa9db173766bf409f46ce7c28c4881c71a0dfc97923c0",
+      "size": 33787815
+    },
+    "Trin Civil Pack-1.20.1-4.5.0.jar": {
+      "sha256": "3b846c25f691c41ebd47dbfbf961f0b5fbe0d0680b26e9ef44272f48ca1b2898",
+      "size": 60476429
+    },
+    "Trin Parts Pack-1.20.1-2.29.0.jar": {
+      "sha256": "adfd5f9a822b1068bd8114aef8f9fc34cfd712fa4559e465f9d7f344fd8c0565",
+      "size": 9989131
+    }
+  },
+  "candidates": [
+    {
+      "native_key": [
+        "blue_seoul_vehicles",
+        "kia_ray",
+        "_white"
+      ],
+      "definition_path": "assets/blue_seoul_vehicles/jsondefs/vehicles/car/kia_ray.json",
+      "source_archive": "blueseoul_narae_v6.0_1.21.1.jar",
+      "default_fuel": 2000,
+      "fuel_capacity": 7000,
+      "factory_defaults": {
+        "0": "blue_seoul_vehicles:hyundai_kappa_engine",
+        "1": "blue_seoul_vehicles:14_inch_wheel",
+        "2": "blue_seoul_vehicles:14_inch_wheel",
+        "3": "blue_seoul_vehicles:14_inch_wheel",
+        "4": "blue_seoul_vehicles:14_inch_wheel",
+        "5": "blue_seoul_vehicles:default_seat",
+        "6": "blue_seoul_vehicles:default_seat",
+        "7": "blue_seoul_vehicles:default_seat",
+        "8": "blue_seoul_vehicles:default_seat",
+        "9": "blue_seoul_vehicles:license_plate_euro",
+        "10": "blue_seoul_vehicles:license_plate_euro"
+      },
+      "controller_slots": [
+        5
+      ],
+      "passenger_slots": [
+        6,
+        7,
+        8
+      ],
+      "wheel_slots": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "engine": {
+        "definition_path": "assets/blue_seoul_vehicles/jsondefs/parts/engines/cars/hyundai_kappa_engine.json",
+        "source_archive": "blueseoul_narae_v6.0_1.21.1.jar",
+        "type": "normal",
+        "automatic": true,
+        "fuel_type": "gasoline",
+        "fuel_consumption": 2.0,
+        "supercharger_fuel_consumption": -1.0,
+        "total_native_fuel_consumption": 1.0
+      },
+      "body_collision_bounds": {
+        "scope": "body definitions at rest, before animations/installed-part bounds; not native footprint qualification",
+        "min": [
+          -0.98935,
+          -0.04928500000000002,
+          -0.60715
+        ],
+        "max": [
+          0.98935,
+          1.86776,
+          4.10318
+        ],
+        "extent": [
+          1.9787,
+          1.917045,
+          4.71033
+        ]
+      },
+      "native_driving_qualified": false,
+      "observed_native_registry": {
+        "source": "cdc5e958c8bd18811924b14626a2e85a7b3ce9ad",
+        "cohort": "all",
+        "cohort_isolation_verified": true,
+        "matches": 1,
+        "registration_name": "blue_seoul_vehicles.kia_ray_white",
+        "part_slots_match": true
+      }
+    },
+    {
+      "native_key": [
+        "iv_tcp_v3_civil",
+        "trin_econobox_van_paneled_root",
+        "_purewhite_g"
+      ],
+      "definition_path": "assets/iv_tcp_v3_civil/jsondefs/vehicles/a - low end/trin_econobox_van_paneled_root.json",
+      "source_archive": "Trin Civil Pack-1.20.1-4.5.0.jar",
+      "default_fuel": 3000,
+      "fuel_capacity": 8000,
+      "factory_defaults": {
+        "0": "iv_tpp:wheel_classic_4d14_0_steel",
+        "1": "iv_tpp:wheel_classic_4d14_0_steel",
+        "2": "iv_tpp:wheel_classic_4d14_0_steel",
+        "3": "iv_tpp:wheel_classic_4d14_0_steel",
+        "4": "iv_tpp:trin_seat_1_gray",
+        "5": "iv_tpp:trin_seat_1_gray",
+        "7": "iv_tpp:engine_i4_gasoline_normal_aut",
+        "8": "iv_tpp:plate_gramados",
+        "9": "iv_tpp:plate_gramados"
+      },
+      "controller_slots": [
+        4
+      ],
+      "passenger_slots": [
+        5
+      ],
+      "wheel_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "engine": {
+        "definition_path": "assets/iv_tpp/jsondefs/parts/f engines/engine_i4_gasoline_normal_aut.json",
+        "source_archive": "Trin Parts Pack-1.20.1-2.29.0.jar",
+        "type": "normal",
+        "automatic": true,
+        "fuel_type": "gasoline",
+        "fuel_consumption": 0.2,
+        "supercharger_fuel_consumption": 0.2,
+        "total_native_fuel_consumption": 0.4
+      },
+      "body_collision_bounds": {
+        "scope": "body definitions at rest, before animations/installed-part bounds; not native footprint qualification",
+        "min": [
+          -1.21875,
+          0.5625,
+          -1.0
+        ],
+        "max": [
+          1.21875,
+          1.8125,
+          4.1875
+        ],
+        "extent": [
+          2.4375,
+          1.25,
+          5.1875
+        ]
+      },
+      "native_driving_qualified": false,
+      "cargo_example": {
+        "native_key": [
+          "iv_tpp",
+          "trin_crate1",
+          ""
+        ],
+        "name": "Metal Trin Crate",
+        "source_archive": "Trin Parts Pack-1.20.1-2.29.0.jar",
+        "definition_path": "assets/iv_tpp/jsondefs/parts/b crates/trin_crate1.json",
+        "slot": 19,
+        "slot_types": [
+          "interactable_crate"
+        ],
+        "slot_min_value": 0,
+        "slot_max_value": 3.0,
+        "slot_position": [
+          0.0,
+          0.1875,
+          0.8125
+        ],
+        "has_factory_default": false,
+        "native_type": "interactable_crate",
+        "inventory_units": 3.0,
+        "inventory_slots": 27,
+        "width": 0.75,
+        "height": 0.75,
+        "feeds_vehicles": false,
+        "qualification": "native validator source type and 0<=3<=3 are compatible; actual supplied native installation still requires GameTest"
+      },
+      "observed_native_registry": {
+        "source": "cdc5e958c8bd18811924b14626a2e85a7b3ce9ad",
+        "cohort": "all",
+        "cohort_isolation_verified": true,
+        "matches": 1,
+        "registration_name": "iv_tcp_v3_civil.trin_econobox_van_paneled_root_purewhite_g",
+        "part_slots_match": true
+      }
+    }
+  ],
+  "blue_seoul_rejected_engine_totals": {
+    "hyundai_lambda_engine": -1,
+    "hyundai_theta2_engine": -1,
+    "hyundai_g_engine": -0.2,
+    "hyundai_h_engine": 0,
+    "hyundai_q_engine": 0
+  },
+  "retained_bus_engine_total": {
+    "hyundai_f_engine": 0.3
+  }
+}

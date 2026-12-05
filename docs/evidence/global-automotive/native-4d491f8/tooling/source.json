@@ -1,0 +1,16 @@
+{
+  "source": "4d491f8d10241e5ae74594ee1c206b5054b02a56",
+  "patterns": [
+    "test_mts_*.py",
+    "test_fetch_automotive_dependencies.py"
+  ],
+  "jdk": "21.0.13+2",
+  "cases": 22,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "source_sha256_before": "77be5528ca6c3f4a3e8118cd859fda2aa8e701a0cf7a85fd40ac87109085bf0c",
+  "source_sha256_after": "77be5528ca6c3f4a3e8118cd859fda2aa8e701a0cf7a85fd40ac87109085bf0c",
+  "source_unchanged": true,
+  "passed": true
+}

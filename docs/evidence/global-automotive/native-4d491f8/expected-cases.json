@@ -1,0 +1,59 @@
+{
+  "all": [
+    "nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle",
+    "actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload",
+    "fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints",
+    "countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput",
+    "actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery",
+    "stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant",
+    "nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory",
+    "nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites",
+    "actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys",
+    "originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback",
+    "nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats",
+    "nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill",
+    "nativeModernFleetAcceleratesTurnsBothWaysAndBrakes",
+    "nativePrivateCarFitsProductionCornersForBothTrafficSides",
+    "nativeBusFitsProductionCornersForBothTrafficSides",
+    "nativeVanFitsProductionCornersForBothTrafficSides",
+    "nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle",
+    "nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds",
+    "publicBusProcurementConsumesOneOriginalAndFiniteCityFunds",
+    "nativePublicBusCompletesPaidRoundTripWithItsOriginalPassengerAndCustody"
+  ],
+  "core": [
+    "nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle",
+    "actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload",
+    "fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints",
+    "countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput",
+    "actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery",
+    "stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant",
+    "nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory",
+    "nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites",
+    "actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys",
+    "originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback",
+    "nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats",
+    "nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill",
+    "nativeModernFleetAcceleratesTurnsBothWaysAndBrakes",
+    "nativePrivateCarFitsProductionCornersForBothTrafficSides",
+    "nativeBusFitsProductionCornersForBothTrafficSides",
+    "nativeVanFitsProductionCornersForBothTrafficSides",
+    "nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle",
+    "nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds",
+    "publicBusProcurementConsumesOneOriginalAndFiniteCityFunds",
+    "nativePublicBusCompletesPaidRoundTripWithItsOriginalPassengerAndCustody"
+  ],
+  "mtr": [
+    "twoNativeFerryDepotsShareOneRouteAndEachReturnsWithoutOpposingTraffic",
+    "actualNativeTrainRotationWaitsOver240SecondsThenReachesThePublicPlatform"
+  ],
+  "none": [
+    "nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle",
+    "actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload",
+    "fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints",
+    "countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput",
+    "missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses",
+    "usedCarTransfersOriginalPartsAndFiniteGoldToNativeGuildWithoutCargoDuplication",
+    "nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "source": "4d491f8d10241e5ae74594ee1c206b5054b02a56",
+  "cohort": "all",
+  "tasks": [
+    ":runGameTestServer"
+  ],
+  "deadline_seconds": 900,
+  "timed_out": false,
+  "native_heap_mib": 1280,
+  "gradle_heap_mib": 256,
+  "filter": "actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery|stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant|nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory|nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites|actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys|originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback|nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats|nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill|nativeModernFleetAcceleratesTurnsBothWaysAndBrakes|nativePrivateCarFitsProductionCornersForBothTrafficSides|nativeBusFitsProductionCornersForBothTrafficSides|nativeVanFitsProductionCornersForBothTrafficSides|nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle|nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds|publicBusProcurementConsumesOneOriginalAndFiniteCityFunds|nativePublicBusCompletesPaidRoundTripWithItsOriginalPassengerAndCustody|nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle|missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses|actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload|fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints|countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput",
+  "java_resource_source_sha256_before": "5991ef8665b1ed0ebb6445051eb9b6e73f1e664751e5af2b6d5d26b2fbe843b9",
+  "java_resource_source_sha256_after": "5991ef8665b1ed0ebb6445051eb9b6e73f1e664751e5af2b6d5d26b2fbe843b9",
+  "source_unchanged": true,
+  "gradle_exit_code": 0,
+  "verified_exit_code": 0,
+  "native_result": {
+    "cases": 20,
+    "failed_or_skipped": [],
+    "names": [
+      "nativepublicbuscompletespaidroundtripwithitsoriginalpassengerandcustody",
+      "stagingisunpublishedandrealnativeseatsreleaseonlytheiroccupant",
+      "nativecargoandvariantsurviveescrowandmissingpartsfailwithoutdroppinginventory",
+      "nativefactoryquadacceleratessteersandbrakeswithoutpositionwrites",
+      "countrymutationpayloadspreserverevisionandrejectunboundedinput",
+      "fullcountrysnapshotfitsnativewireandpreservesinitialcheckpoints",
+      "actualregistryvariantsresolveexactlyandemitnativediscovery",
+      "nativecargoinoriginalvehicleblocksresalewithoutchangingcustodyorfunds",
+      "actualsenderandseatguardnativecontrolscargoandrevokedkeys",
+      "nativeoriginalitemregistersonceandresaletransfersthesamevehicle",
+      "nativeoriginalfleetitemspreservestagingpartsandpassengerseats",
+      "nativecargoitemimportpreservesfuelandcontentswithoutdefaultrefill",
+      "nativemodernfleetacceleratesturnsbothwaysandbrakes",
+      "nativeprivatecarfitsproductioncornersforbothtrafficsides",
+      "nativebusfitsproductioncornersforbothtrafficsides",
+      "nativevanfitsproductioncornersforbothtrafficsides",
+      "publicbusprocurementconsumesoneoriginalandfinitecityfunds",
+      "nativeseatsnapshotsurvivesdismountwithoutreleasinganothervehicle",
+      "actualciviliantripboardsitsexistingviewandsurvivestheroutineandnativereload",
+      "originalregistrationcollectsstoresandrejectscorruptrestorewithoutproviderfallback"
+    ],
+    "missing_requested_cases": [],
+    "unexpected_cases": [],
+    "cohort_isolation_verified": true,
+    "observed_failure_names": [],
+    "crash_reports": []
+  },
+  "junit_result": null,
+  "elapsed_seconds": 125.38
+}

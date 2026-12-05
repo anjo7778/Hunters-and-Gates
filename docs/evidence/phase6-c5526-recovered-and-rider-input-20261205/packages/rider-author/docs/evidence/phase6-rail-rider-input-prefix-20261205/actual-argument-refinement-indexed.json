@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "actual_offset_argument_and_null_category_refinement",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "before": {
+        "size_bytes": 30621,
+        "sha256": "3e68eb50b59edab774ef9b1ecb4c393704aac98ab7a692847216dee13fc41090",
+        "git_blob": "ca48f59af77c1fc8d9b0f6ab032fff00831e5033"
+      },
+      "edits": [
+        {
+          "label": "null_argument_categories_no_history",
+          "at": 3537,
+          "before": "        final int[] returns=new int[13];\n",
+          "after": "        final int[] returns=new int[13],nullRequests=new int[3];\n"
+        },
+        {
+          "label": "transient_original_argument_values",
+          "at": 3996,
+          "before": "        final int entry;\n        int reason,attempted,normal,truth,car,numbers;\n",
+          "after": "        final int entry;\n        final long priorRequested;\n        long requested;\n        boolean requestedObserved;\n        int reason,attempted,normal,truth,car,numbers;\n"
+        },
+        {
+          "label": "capture_prior_scalar_not_a_new_read",
+          "at": 4282,
+          "before": "        RiderTrace(RailBoardingControllerObservation observation,Scope scope,RiderPrefix prefix){\n            this.observation=observation;this.scope=scope;this.prefix=prefix;entry=prefix.entries;\n",
+          "after": "        RiderTrace(RailBoardingControllerObservation observation,Scope scope,RiderPrefix prefix,long priorRequested){\n            this.observation=observation;this.scope=scope;this.prefix=prefix;entry=prefix.entries;this.priorRequested=priorRequested;\n"
+        },
+        {
+          "label": "pending_argument_explicitly_unevaluated",
+          "at": 11623,
+          "before": "            prefix.last=immutable(Arrays.asList(Integer.toString(prefix.entries),\"pending\",\"0\",\"0\",\"0\",null,null,null,null,false));\n            RiderTrace trace=new RiderTrace(observation,frame.scope,prefix);\n",
+          "after": "            prefix.last=immutable(Arrays.asList(Integer.toString(prefix.entries),\"pending\",\"0\",\"0\",\"0\",false,null,null,null,null,null,false));\n            RiderTrace trace=new RiderTrace(observation,frame.scope,prefix,frame.requested);\n"
+        },
+        {
+          "label": "transparent_long_argument_identity",
+          "at": 12478,
+          "before": "    static int riderCar(RiderTrace trace,int value){\n",
+          "after": "    static long riderRequested(RiderTrace trace,long value){\n        try{if(trace!=null){trace.requested=value;trace.requestedObserved=true;}}catch(Throwable ignored){}\n        return value;\n    }\n    static int riderCar(RiderTrace trace,int value){\n"
+        },
+        {
+          "label": "normal_null_return_categories",
+          "at": 14576,
+          "before": "            if(forward){prefix.frozen=true;prefix.firstForward=prefix.lastPoint;}\n",
+          "after": "            if((trace.normal&1)!=0&&(trace.truth&1)!=0&&trace.requestedObserved)\n                prefix.nullRequests[trace.requested==0?0:trace.requested==trace.priorRequested?1:2]++;\n            if(forward){prefix.frozen=true;prefix.firstForward=prefix.lastPoint;}\n"
+        },
+        {
+          "label": "exact_latest_argument_evaluation_and_value",
+          "at": 15367,
+          "before": "                    Integer.toString(trace.attempted),Integer.toString(trace.normal),Integer.toString(trace.truth),\n                    trace.carObserved?Integer.toString(trace.car):null,\n",
+          "after": "                    Integer.toString(trace.attempted),Integer.toString(trace.normal),Integer.toString(trace.truth),\n                    trace.requestedObserved,trace.requestedObserved?Long.toString(trace.requested):null,\n                    trace.carObserved?Integer.toString(trace.car):null,\n"
+        },
+        {
+          "label": "append_only_compact_null_argument_counts",
+          "at": 17134,
+          "before": "                times,riderCounts(prefix.returns),stages.toString(),prefix.last)));\n",
+          "after": "                times,riderCounts(prefix.returns),stages.toString(),prefix.last,riderCounts(prefix.nullRequests))));\n"
+        },
+        {
+          "label": "shorten_only_new_metadata_for_fixed_parent_budget",
+          "at": 27589,
+          "before": "        out.put(\"rider_prefix_encoding\",\"Join fragments; parse [row,counts,times,returns,stages,last]. Decimal strings; empty time unobserved. Later aggregate; incomplete at first-forward freeze; post-forward excluded.\");\n        out.put(\"rider_return_sites\",\"1:actor_gate|2:retained_door|3:offset_guard|4:finite_guard|5:done|6:relative_motion|7:request_bound|8:crouch|9:fleet|10:car_range|11:model|12:target|13:delta\");\n        out.put(\"rider_stage_sites\",\"0:offset_null|1:car_mismatch|2:right_null|3:left_null|4:local_null|5:finite_x|6:finite_y|7:finite_z\");\n",
+          "after": "        out.put(\"rider_prefix_encoding\",\"Join fragments; parse [row,counts,times,returns,stages,last,null_requests]. Later aggregate; freezes after original forward.\");\n        out.put(\"rider_return_sites\",\"actor|door|offset|finite|done|motion|bound|crouch|fleet|car|model|target|delta\");\n        out.put(\"rider_stage_sites\",\"offset_null|car_mismatch|right_null|left_null|local_null|finite_x|finite_y|finite_z\");\n"
+        },
+        {
+          "label": "shorten_new_encoding_label_only_to_preserve_full_projection_reserve",
+          "at": 27589,
+          "before": "        out.put(\"rider_prefix_encoding\",\"Join fragments; parse [row,counts,times,returns,stages,last,null_requests]. Later aggregate; freezes after original forward.\");\n",
+          "after": "        out.put(\"rider_prefix_encoding\",\"JSON fragments: [row,counts,times,returns,stages,last,null_requests].\");\n"
+        },
+        {
+          "label": "document_scalar_prefix_columns_and_zero_partition",
+          "at": 16490,
+          "before": "    private List<String> riderPrefix(RiderPrefix prefix){\n",
+          "after": "    /**\n     * counts: entries/abrupt/omitted/incomplete/frozen; times: first entry,\n     * first finite-offset point, first forward point, latest prefix point.\n     * Null-request categories partition normally returned null offsets:\n     * zero, nonzero equal to this call's earlier local-query argument,\n     * nonzero different. Missing argument capture is not classified as zero.\n     * last: entry/reason/attempted mask/normal mask/true mask/argument evaluated/\n     * argument/car/x/y/z/omitted. Stages commit at return or forward, not entry.\n     * Forward freezes an incomplete invocation before its later receipt/return.\n     */\n    private List<String> riderPrefix(RiderPrefix prefix){\n"
+        }
+      ],
+      "after": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "before": {
+        "size_bytes": 165775,
+        "sha256": "b9699cf842262c825a392d3090966389f2fdbd9ce2100e43e6c41748f76acf3f",
+        "git_blob": "e5a2987d814d58917aaa578fb44d7c6368905343"
+      },
+      "edits": [
+        {
+          "label": "tap_only_original_offset_getter_argument",
+          "at": 77693,
+          "before": "        var riding=VehicleRidingMovement.getRidingVehicleCarNumberAndOffset(leg.vehicle);\n",
+          "after": "        var riding=VehicleRidingMovement.getRidingVehicleCarNumberAndOffset(RailBoardingControllerObservation.riderRequested(trace,leg.vehicle));\n"
+        }
+      ],
+      "after": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "c5526_pure_report_analysis_peer_map",
+  "scope": "Source-only clearance; no report execution.",
+  "files": [
+    {
+      "path": "c5526-pure-report-parser-independent-review.json",
+      "size_bytes": 8463,
+      "sha256": "6771599bd5fbc041604c82e1e2789b828162863095470d9e248c8a92d7056912",
+      "git_blob": "f4638be7ac3cb53432e1adf57667c0ddc56bfa63"
+    },
+    {
+      "path": "c5526-pure-report-parser-focused-static-proof.json",
+      "size_bytes": 2275,
+      "sha256": "a2eed754e7ad33ee9d88a41acdb69289b28776886893d5632d232d410d353ca9",
+      "git_blob": "d0b16fb5c9076c36e59e0c0997f8c71cd330d7c9"
+    }
+  ]
+}

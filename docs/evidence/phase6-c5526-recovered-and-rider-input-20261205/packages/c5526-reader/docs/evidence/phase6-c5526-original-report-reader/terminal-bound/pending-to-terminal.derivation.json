@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "kind": "exact_pending_to_terminal_bound_c5526_reader_derivation",
+  "baseline_pending_map": {
+    "size_bytes": 3943,
+    "sha256": "2f38bb786297e0b590f805f384ca4ab6ef4786d9c622f2e1694e3c4dac53fc51",
+    "git_blob": "38e370fdd5a698cdee3f2bfcebc698661ff51114"
+  },
+  "files": [
+    {
+      "role": "producer",
+      "before": {
+        "size_bytes": 32498,
+        "sha256": "b7dd8ab2e68b0e52086acebf4ea14667d7445e01f1a2c1bc03455b01254dd965",
+        "git_blob": "6c8f2f330911e8b5618e5bfaedd1937e0985947b"
+      },
+      "after": {
+        "size_bytes": 32468,
+        "sha256": "e33b8f6eef5f0de119df8cc2c6f6f7572912e272589b6c9e9a146b4fe4bdd74f",
+        "git_blob": "f45347d3989b7c575d71463c3378a097b64678d8"
+      },
+      "spans": [
+        {
+          "at": 0,
+          "remove": "\"\"\"Prepare fixed c5526 push Journey whole-report and optional-watchdog custody; terminal binding pending, never native qualification.\"\"\"",
+          "insert": "\"\"\"Inspect fixed c5526 failed push Journey whole-report and optional-watchdog custody; never native qualification.\"\"\"",
+          "label": "terminal_bound_docstring"
+        },
+        {
+          "at": 29765,
+          "remove": "The c5526 source/run/job identities are fixed; terminal conclusions, original log custody and artifact identity remain unbound in this preparation. Only root-supplied terminal metadata can bind those fields. Whole report and optional watchdog remain original bytes, without transferring any prior Journey outcome or cause.",
+          "insert": "The actual c5526 push job completed with native command success and strict verifier failure. Root preserved the complete original job log before analysis. This helper preserves the whole original report and optional watchdog without transferring a prior Journey outcome or asserting an unrecovered report cause.",
+          "label": "terminal_bound_receipt_prose"
+        }
+      ]
+    },
+    {
+      "role": "workflow",
+      "before": {
+        "size_bytes": 40781,
+        "sha256": "eb41dbb521173626fb2e2855dd0c39d4737fe0aabf4104bfe526c9bb0502b29f",
+        "git_blob": "6f6b720ea86331be07588491eb2bf8c78115ac6b"
+      },
+      "after": {
+        "size_bytes": 41130,
+        "sha256": "22aff0495092a176bc3952ab37d29dcfd5a241e5fdaf1eb968432d35a36804e5",
+        "git_blob": "ef6631734ac83a8fe9c01542407a1c1da24dd4f1"
+      },
+      "spans": [
+        {
+          "at": 0,
+          "remove": "name: Phase 6 pending c5526 rail original report inspection",
+          "insert": "name: Phase 6 c5526 rail original report inspection",
+          "label": "terminal_bound_title"
+        },
+        {
+          "at": 53,
+          "remove": "# UNBOUND TERMINAL TEMPLATE: ready=false; read-only custody only, no verifier replay or native execution.",
+          "insert": "# TERMINAL BOUND: ready=false; read-only custody only, no verifier replay or native execution.",
+          "label": "terminal_bound_comment"
+        },
+        {
+          "at": 537,
+          "remove": "{\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"source_tree\":\"6ecc300e4ea175bbc49881cb1e4c173f1090a40a\",\"event_head\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"source_parent\":\"f205fd1c8b3f6332983616c77af81b6957345a85\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-journey-rail-admission-controller-20261205\",\"source_workflow\":\".github/workflows/phase6-journey-rail-admission-controller.yml\",\"run_id\":47535042505,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":null,\"job_id\":145720480230,\"job_name\":\"rendered-journeys\",\"job_conclusion\":null,\"artifact_id\":null,\"artifact_name\":null,\"artifact_bytes\":null,\"artifact_sha256\":null,\"expected_seed\":24,\"expected_country_size\":1024,\"helper_branch\":\"diagnostic/phase6-c5526-rail-originals-20261205\",\"helper_parent\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"original_full_job_log\":{\"git_blob\":null,\"bytes\":null,\"sha256\":null,\"scope\":\"Pending terminal root-owned custody. This preparation makes no original job-log request and claims no saved original log, outcome or available bytes.\",\"retrieval_receipt_blob\":null},\"terminal_metadata_blob\":null,\"artifact_metadata_blob\":null}",
+          "insert": "{\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"source_tree\":\"6ecc300e4ea175bbc49881cb1e4c173f1090a40a\",\"event_head\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"source_parent\":\"f205fd1c8b3f6332983616c77af81b6957345a85\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-journey-rail-admission-controller-20261205\",\"source_workflow\":\".github/workflows/phase6-journey-rail-admission-controller.yml\",\"run_id\":47535042505,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":\"failure\",\"job_id\":145720480230,\"job_name\":\"rendered-journeys\",\"job_conclusion\":\"failure\",\"artifact_id\":15941385115,\"artifact_name\":\"huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"artifact_bytes\":12120467,\"artifact_sha256\":\"0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619\",\"expected_seed\":24,\"expected_country_size\":1024,\"helper_branch\":\"diagnostic/phase6-c5526-rail-originals-20261205\",\"helper_parent\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"original_full_job_log\":{\"git_blob\":\"fbb46beca5c37e9879c70b1130155f97d9e577e1\",\"bytes\":2925358,\"sha256\":\"36b16c40b30e7a120b248118fe947d111005f5d2910d08ea8a19837ca663e873\",\"scope\":\"Complete original job log preserved unchanged and fully read back by root before analysis; its sole original endpoint is permanently consumed. This helper makes no job-log request.\",\"retrieval_receipt_blob\":\"9a9bf9a6803bd7c04e515ac540635430595d2122\"},\"terminal_metadata_blob\":\"19354f61514ee1c7577d092b3bf861e55dc0e500\",\"artifact_metadata_blob\":\"19354f61514ee1c7577d092b3bf861e55dc0e500\"}",
+          "label": "exact_actual_spec"
+        },
+        {
+          "at": 3572,
+          "remove": "\"\"\"Prepare fixed c5526 push Journey whole-report and optional-watchdog custody; terminal binding pending, never native qualification.\"\"\"",
+          "insert": "\"\"\"Inspect fixed c5526 failed push Journey whole-report and optional-watchdog custody; never native qualification.\"\"\"",
+          "label": "embedded_terminal_docstring"
+        },
+        {
+          "at": 37767,
+          "remove": "The c5526 source/run/job identities are fixed; terminal conclusions, original log custody and artifact identity remain unbound in this preparation. Only root-supplied terminal metadata can bind those fields. Whole report and optional watchdog remain original bytes, without transferring any prior Journey outcome or cause.",
+          "insert": "The actual c5526 push job completed with native command success and strict verifier failure. Root preserved the complete original job log before analysis. This helper preserves the whole original report and optional watchdog without transferring a prior Journey outcome or asserting an unrecovered report cause.",
+          "label": "embedded_terminal_receipt_prose"
+        }
+      ]
+    },
+    {
+      "role": "spec",
+      "before": {
+        "size_bytes": 1400,
+        "sha256": "430b3e4742a270674022e4d554765996995657145e267e5caa1404507f3707fe",
+        "git_blob": "3b8fcbd0874308369b92ae9518b55ce170912fbd"
+      },
+      "after": {
+        "size_bytes": 1798,
+        "sha256": "af70ca1aec3d1c68dbb64680f0bdea6f14c69bc285c789e831e3eaa3c88f055e",
+        "git_blob": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5"
+      },
+      "spans": [
+        {
+          "at": 0,
+          "remove": "{\n  \"schema\": 1,\n  \"ready\": false,\n  \"repository\": \"anjo7778/Hunters-and-Gates\",\n  \"source_commit\": \"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\n  \"source_tree\": \"6ecc300e4ea175bbc49881cb1e4c173f1090a40a\",\n  \"event_head\": \"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\n  \"source_parent\": \"f205fd1c8b3f6332983616c77af81b6957345a85\",\n  \"source_role\": \"push_head\",\n  \"source_event\": \"push\",\n  \"source_branch\": \"diagnostic/phase6-journey-rail-admission-controller-20261205\",\n  \"source_workflow\": \".github/workflows/phase6-journey-rail-admission-controller.yml\",\n  \"run_id\": 47535042505,\n  \"run_attempt\": 1,\n  \"run_terminal_required\": true,\n  \"run_conclusion\": null,\n  \"job_id\": 145720480230,\n  \"job_name\": \"rendered-journeys\",\n  \"job_conclusion\": null,\n  \"artifact_id\": null,\n  \"artifact_name\": null,\n  \"artifact_bytes\": null,\n  \"artifact_sha256\": null,\n  \"expected_seed\": 24,\n  \"expected_country_size\": 1024,\n  \"helper_branch\": \"diagnostic/phase6-c5526-rail-originals-20261205\",\n  \"helper_parent\": \"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\n  \"original_full_job_log\": {\n    \"git_blob\": null,\n    \"bytes\": null,\n    \"sha256\": null,\n    \"scope\": \"Pending terminal root-owned custody. This preparation makes no original job-log request and claims no saved original log, outcome or available bytes.\",\n    \"retrieval_receipt_blob\": null\n  },\n  \"terminal_metadata_blob\": null,\n  \"artifact_metadata_blob\": null\n}\n",
+          "insert": "{\n  \"schema\": 1,\n  \"ready\": false,\n  \"repository\": \"anjo7778/Hunters-and-Gates\",\n  \"source_commit\": \"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\n  \"source_tree\": \"6ecc300e4ea175bbc49881cb1e4c173f1090a40a\",\n  \"event_head\": \"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\n  \"source_parent\": \"f205fd1c8b3f6332983616c77af81b6957345a85\",\n  \"source_role\": \"push_head\",\n  \"source_event\": \"push\",\n  \"source_branch\": \"diagnostic/phase6-journey-rail-admission-controller-20261205\",\n  \"source_workflow\": \".github/workflows/phase6-journey-rail-admission-controller.yml\",\n  \"run_id\": 47535042505,\n  \"run_attempt\": 1,\n  \"run_terminal_required\": true,\n  \"run_conclusion\": \"failure\",\n  \"job_id\": 145720480230,\n  \"job_name\": \"rendered-journeys\",\n  \"job_conclusion\": \"failure\",\n  \"artifact_id\": 15941385115,\n  \"artifact_name\": \"huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\n  \"artifact_bytes\": 12120467,\n  \"artifact_sha256\": \"0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619\",\n  \"expected_seed\": 24,\n  \"expected_country_size\": 1024,\n  \"helper_branch\": \"diagnostic/phase6-c5526-rail-originals-20261205\",\n  \"helper_parent\": \"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\n  \"original_full_job_log\": {\n    \"git_blob\": \"fbb46beca5c37e9879c70b1130155f97d9e577e1\",\n    \"bytes\": 2925358,\n    \"sha256\": \"36b16c40b30e7a120b248118fe947d111005f5d2910d08ea8a19837ca663e873\",\n    \"scope\": \"Complete original job log preserved unchanged and fully read back by root before analysis; its sole original endpoint is permanently consumed. This helper makes no job-log request.\",\n    \"retrieval_receipt_blob\": \"9a9bf9a6803bd7c04e515ac540635430595d2122\"\n  },\n  \"terminal_metadata_blob\": \"19354f61514ee1c7577d092b3bf861e55dc0e500\",\n  \"artifact_metadata_blob\": \"19354f61514ee1c7577d092b3bf861e55dc0e500\"\n}\n",
+          "label": "actual_metadata_only_ready_false"
+        }
+      ]
+    },
+    {
+      "role": "decoder",
+      "before": {
+        "size_bytes": 35198,
+        "sha256": "3c49c3b183743f17b31c7e07a49e3822e73babc179a4853477bdc8ae18e2ef2c",
+        "git_blob": "952709f592dbb90c3686225120c4c1e6937168db"
+      },
+      "after": {
+        "size_bytes": 35595,
+        "sha256": "1adfdd85b2e619aed69bc4975fb1f1f11a942b328deef4061f2546b1f4894c85",
+        "git_blob": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+      },
+      "spans": [
+        {
+          "at": 0,
+          "remove": "/* Pure V8 pending c5526 push Journey whole-report",
+          "insert": "/* Pure V8 c5526 failed push Journey whole-report",
+          "label": "terminal_bound_header_comment"
+        },
+        {
+          "at": 960,
+          "remove": "const FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"source_tree\":\"6ecc300e4ea175bbc49881cb1e4c173f1090a40a\",\"event_head\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"source_parent\":\"f205fd1c8b3f6332983616c77af81b6957345a85\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-journey-rail-admission-controller-20261205\",\"source_workflow\":\".github/workflows/phase6-journey-rail-admission-controller.yml\",\"run_id\":47535042505,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":null,\"job_id\":145720480230,\"job_name\":\"rendered-journeys\",\"job_conclusion\":null,\"artifact_id\":null,\"artifact_name\":null,\"artifact_bytes\":null,\"artifact_sha256\":null,\"expected_seed\":24,\"expected_country_size\":1024,\"helper_branch\":\"diagnostic/phase6-c5526-rail-originals-20261205\",\"helper_parent\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"original_full_job_log\":{\"git_blob\":null,\"bytes\":null,\"sha256\":null,\"scope\":\"Pending terminal root-owned custody. This preparation makes no original job-log request and claims no saved original log, outcome or available bytes.\",\"retrieval_receipt_blob\":null},\"terminal_metadata_blob\":null,\"artifact_metadata_blob\":null};",
+          "insert": "const FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"source_tree\":\"6ecc300e4ea175bbc49881cb1e4c173f1090a40a\",\"event_head\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"source_parent\":\"f205fd1c8b3f6332983616c77af81b6957345a85\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-journey-rail-admission-controller-20261205\",\"source_workflow\":\".github/workflows/phase6-journey-rail-admission-controller.yml\",\"run_id\":47535042505,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":\"failure\",\"job_id\":145720480230,\"job_name\":\"rendered-journeys\",\"job_conclusion\":\"failure\",\"artifact_id\":15941385115,\"artifact_name\":\"huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"artifact_bytes\":12120467,\"artifact_sha256\":\"0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619\",\"expected_seed\":24,\"expected_country_size\":1024,\"helper_branch\":\"diagnostic/phase6-c5526-rail-originals-20261205\",\"helper_parent\":\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\"original_full_job_log\":{\"git_blob\":\"fbb46beca5c37e9879c70b1130155f97d9e577e1\",\"bytes\":2925358,\"sha256\":\"36b16c40b30e7a120b248118fe947d111005f5d2910d08ea8a19837ca663e873\",\"scope\":\"Complete original job log preserved unchanged and fully read back by root before analysis; its sole original endpoint is permanently consumed. This helper makes no job-log request.\",\"retrieval_receipt_blob\":\"9a9bf9a6803bd7c04e515ac540635430595d2122\"},\"terminal_metadata_blob\":\"19354f61514ee1c7577d092b3bf861e55dc0e500\",\"artifact_metadata_blob\":\"19354f61514ee1c7577d092b3bf861e55dc0e500\"};",
+          "label": "exact_actual_fixed_spec"
+        }
+      ]
+    }
+  ],
+  "scope": "Only actual terminal/artifact/root-custody metadata and pending prose. Both readiness scalars remain false; all source pins, executable decoder suffix, selectors and bounds unchanged."
+}

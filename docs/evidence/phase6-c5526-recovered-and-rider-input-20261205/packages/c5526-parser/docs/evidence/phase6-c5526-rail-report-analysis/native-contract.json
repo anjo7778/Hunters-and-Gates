@@ -1,0 +1,542 @@
+{
+  "schema": 1,
+  "kind": "source_only_native_rail_boundary_decoding_contract",
+  "runtime_observations_used": false,
+  "parser_implemented": false,
+  "sources": {
+    "helper": {
+      "size_bytes": 31802,
+      "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+      "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+    },
+    "parent": {
+      "size_bytes": 64627,
+      "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+      "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+    },
+    "controller": {
+      "size_bytes": 22325,
+      "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+      "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    }
+  },
+  "report_location": [
+    "native_rail_protocol_observation",
+    "rail_admission_boundaries"
+  ],
+  "normal_shape": {
+    "schema": 1,
+    "kind": "rail_admission_boundaries_v1",
+    "context_limit": 2,
+    "role_limit": 24,
+    "active_per_kind": 2,
+    "active_kind_limit": 9,
+    "output_bytes_limit": 32768,
+    "parent_output_bytes_limit": 131072
+  },
+  "decoding": {
+    "outer": "Preserve the complete original report identity separately. After parsing its JSON once, each contexts[].records[] value is a string containing exactly one compact JSON array. Parse that string once, then map the first7 positions by common columns and the remaining positions by kind. Never pipe-split an entire record: ordinary text/thread/rejection fields may contain pipes.",
+    "metadata": "Require the exact source-bound role_order, operand_name_order, common columns and per-kind columns when decoding a normal schema1 object. Do not treat absent metadata in a documented refusal as corruption or as zero observations.",
+    "numbers": "Numeric JSON IDs/counters are Java signed long or int values. Preserve raw integer lexemes losslessly (or reject unsafe Number conversions); standard JSON.parse followed by BigInt(number) cannot recover rounded integers. Decimal strings must remain exact; signed integer fields use Java primitive decimal text. Finite floating text uses Java round-trip text; retain it as text even when also providing a finite numerical view.",
+    "nulls": "Missing kind fields are serialized as JSON null. Empty strings, null, unobserved, unclassified, nonfinite, false and zero have distinct meanings and must not be coalesced."
+  },
+  "common_columns": [
+    "id",
+    "original_call",
+    "kind",
+    "nanos",
+    "threads",
+    "completion",
+    "text_truncated"
+  ],
+  "common_types": [
+    "id: JSON integer from Java long callsCreated; native row identity, not a controller or parent call ID.",
+    "original_call: JSON Java long; parent Call.id when bridged. Zero is deliberately used by direct start/mutation and original-clear captures and supplies no call correlation.",
+    "kind: exact kind name.",
+    "nanos: begin|end; signed long decimal strings; end is unobserved while ended==0.",
+    "threads: two strings [beginThread,endThread]; end initially empty; each may be truncated to160 UTF16 units.",
+    "completion: completion_unobserved, normal, abrupt, or observed_write.",
+    "text_truncated: boolean; a row text field or thread was truncated, without identifying which field."
+  ],
+  "kinds": [
+    {
+      "kind": "start",
+      "columns": [
+        "arguments",
+        "before",
+        "after",
+        "after_selected_local_id_car",
+        "can_mount",
+        "box_contains"
+      ],
+      "record_arity": 13,
+      "first_role_index": 0,
+      "latest_role_index": 1
+    },
+    {
+      "kind": "admission",
+      "columns": [
+        "packet",
+        "packet_summary_available",
+        "original_reject_calls",
+        "last_original_reject_vehicle",
+        "last_original_reject_reason",
+        "guard_result",
+        "operand_capture_available",
+        "operand_omissions",
+        "operands",
+        "simulator_return",
+        "on_vehicle"
+      ],
+      "record_arity": 18,
+      "first_role_index": 3,
+      "latest_role_index": 4
+    },
+    {
+      "kind": "authority_mutation",
+      "columns": [
+        "operation",
+        "arguments",
+        "same_original_simulator_reference",
+        "receiver_identity_hash",
+        "binding_original_admission_call"
+      ],
+      "record_arity": 12,
+      "first_role_index": 6,
+      "latest_role_index": 7
+    },
+    {
+      "kind": "stop",
+      "columns": [
+        "before",
+        "exit_argument",
+        "after"
+      ],
+      "record_arity": 10,
+      "first_role_index": 12,
+      "latest_role_index": 13
+    },
+    {
+      "kind": "nonexit_send",
+      "columns": [
+        "before",
+        "exit_argument",
+        "after"
+      ],
+      "record_arity": 10,
+      "first_role_index": 14,
+      "latest_role_index": 15
+    },
+    {
+      "kind": "scheduling",
+      "columns": [
+        "packet",
+        "packet_summary_available"
+      ],
+      "record_arity": 9,
+      "first_role_index": 16,
+      "latest_role_index": 17
+    },
+    {
+      "kind": "segment",
+      "columns": [
+        "scheduled_call_and_segment_bytes"
+      ],
+      "record_arity": 8,
+      "first_role_index": 18,
+      "latest_role_index": 19
+    },
+    {
+      "kind": "server_disembark",
+      "columns": [
+        "actual_vehicle_argument",
+        "original_connection_present"
+      ],
+      "record_arity": 9,
+      "first_role_index": 20,
+      "latest_role_index": 21
+    },
+    {
+      "kind": "client_exit",
+      "columns": [
+        "actual_vehicle_argument"
+      ],
+      "record_arity": 8,
+      "first_role_index": 22,
+      "latest_role_index": 23
+    },
+    {
+      "kind": "gangway_clear",
+      "columns": [
+        "clear_site",
+        "after",
+        "original_move_vehicle"
+      ],
+      "record_arity": 10,
+      "first_role_index": 8,
+      "latest_role_index": 9
+    },
+    {
+      "kind": "empty_clear",
+      "columns": [
+        "clear_site",
+        "after",
+        "original_move_vehicle"
+      ],
+      "record_arity": 10,
+      "first_role_index": 10,
+      "latest_role_index": 11
+    }
+  ],
+  "role_order": [
+    "start_first",
+    "start_latest",
+    "start_first_attached",
+    "admission_first",
+    "admission_latest",
+    "admission_first_false",
+    "authority_mutation_first",
+    "authority_mutation_latest",
+    "gangway_clear_first",
+    "gangway_clear_latest",
+    "empty_clear_first",
+    "empty_clear_latest",
+    "stop_first",
+    "stop_latest",
+    "nonexit_send_first",
+    "nonexit_send_latest",
+    "scheduling_first",
+    "scheduling_latest",
+    "segment_first",
+    "segment_latest",
+    "server_disembark_first",
+    "server_disembark_latest",
+    "client_exit_first",
+    "client_exit_latest"
+  ],
+  "special_roles": {
+    "start_first_attached": {
+      "index": 2,
+      "criterion": "First retained normal start completion whose already-observed after local vehicle/car equals selected context; not native admission. It does not by itself prove a new attachment transition; compare the separately observed before state if available."
+    },
+    "admission_first_false": {
+      "index": 5,
+      "criterion": "First retained admission row with actual guard_result Boolean false."
+    }
+  },
+  "retention": {
+    "role_ids": "role_calls is exactly24 pipe-separated signed decimal ID fields. Zero means no retained role. Several roles can reference one record; deduplicate by exact row id within the native context.",
+    "record_order": "Records are deduplicated in role traversal order, not a chronological list. Latest changes at observed entry or completion; it is not necessarily the largest ID or most recent entry.",
+    "authority_mutation": "ride and stopRiding share kind authority_mutation and exactly the same first/latest roles6/7. Intermediate assignments/removals may be omitted. Do not allocate separate histories or infer absent operations.",
+    "contexts": "The helper keeps two latest selected contexts. Parent keeps its own separate context/event limits; controller keeps four key contexts. Missing cross-component context coverage is not an absent native event.",
+    "counts": "kind_totals begins include refused attempts. Normal/abrupt totals count captured completions; errors, current pending captures and abandoned/closed captures can leave gaps. created_captures_without_retained_role is captures_created minus deduplicated retained row count, not a count of failed calls."
+  },
+  "tuple_grammars": {
+    "nanos": {
+      "arity": 2,
+      "columns": [
+        "begin_nanos",
+        "end_nanos_or_unobserved"
+      ]
+    },
+    "state": {
+      "arity": 9,
+      "columns": [
+        "vehicle_long",
+        "siding_long",
+        "car_int",
+        "send_position_update_time_long",
+        "cooldown_int",
+        "shift_floating_text",
+        "x_floating_text",
+        "y_floating_text",
+        "z_floating_text"
+      ]
+    },
+    "start_arguments": {
+      "arity": 8,
+      "columns": [
+        "depot_long",
+        "siding_long",
+        "vehicle_long",
+        "car_int",
+        "x_floating_text",
+        "y_floating_text",
+        "z_floating_text",
+        "yaw_floating_text"
+      ]
+    },
+    "packet": {
+      "arity": 8,
+      "columns": [
+        "vehicle_long",
+        "siding_long",
+        "car_int",
+        "player_UUID_text",
+        "x_floating_text",
+        "y_floating_text",
+        "z_floating_text",
+        "characters_int"
+      ],
+      "scope": "packet_summary_available must be considered separately; an unsummarized original packet yields unavailable scalar tokens."
+    },
+    "mutation_arguments": {
+      "ride": {
+        "arity": 2,
+        "columns": [
+          "player_UUID",
+          "actual_vehicle_long"
+        ]
+      },
+      "stopRiding": {
+        "arity": 1,
+        "columns": [
+          "player_UUID"
+        ]
+      },
+      "scope": "The actual ride vehicle may differ from selected_vehicle, including zero. stopRiding has no vehicle argument; never insert zero for it."
+    },
+    "can_mount": {
+      "arity": 4,
+      "columns": [
+        "captured_return_count_long",
+        "true_return_count_long",
+        "last_vehicle_long",
+        "last_result_boolean_or_unobserved"
+      ],
+      "scope": "last_vehicle initializes to0. With return_count0, it is not an observed vehicle."
+    },
+    "box_contains": {
+      "arity": 4,
+      "columns": [
+        "captured_return_count_long",
+        "true_return_count_long",
+        "first_result_boolean_or_unobserved",
+        "last_result_boolean_or_unobserved"
+      ]
+    },
+    "scheduled_call_and_segment_bytes": {
+      "arity": 2,
+      "columns": [
+        "parent_scheduling_call_long",
+        "segment_bytes_int"
+      ],
+      "scope": "segment_bytes -1 means original byte-array argument was null."
+    },
+    "kind_totals": {
+      "arity": 5,
+      "columns": [
+        "kind",
+        "begin_count_long",
+        "normal_or_observed_write_count_long",
+        "abrupt_count_long",
+        "refused_count_long"
+      ]
+    },
+    "receiver_returns_null_changes": {
+      "arity": 3,
+      "columns": [
+        "captured_receiver_returns_long",
+        "null_returns_long",
+        "different_reference_count_long"
+      ]
+    },
+    "operands": {
+      "ordered_names": [
+        "origin_stop_present",
+        "origin_platform_present",
+        "destination_stop_present",
+        "destination_platform_present",
+        "server_cycle",
+        "route_available",
+        "departure_cycle",
+        "origin_ready",
+        "distance_squared",
+        "this_platform",
+        "next_platform",
+        "this_route",
+        "next_route",
+        "door_multiplier",
+        "required_origin_platform",
+        "required_destination_platform",
+        "expected_this_route",
+        "expected_next_route",
+        "original_on_vehicle"
+      ],
+      "max_entries": 24,
+      "grammar": "Each entry is decimalIndex=scalar, or unclassified_operand when the original name was not one of the19 known names. Preserve entry order. Missing operands stay unavailable, and the list may be null for an incomplete row or empty without evaluated operands."
+    }
+  },
+  "scalar_rules": {
+    "generic": "scalar(null) => unobserved; Boolean/Number => toString; String is preserved only when <=160 UTF16 units and it contains neither pipe nor equals; otherwise unclassified. Generic Number conversion has no finite check.",
+    "floating": "number(double) and the parent finite(double) collapse nonfinite values to nonfinite. Generic scalar(Number) can instead retain a nonfinite primitive spelling. None is an exact recoverable NaN/infinity value for numerical comparisons.",
+    "boolean_tokens": [
+      "true",
+      "false",
+      "unobserved"
+    ],
+    "text": "text(null) yields empty string; otherwise substring of at most160 UTF16 units. It does not repair a surrogate pair at the cut. Preserve the actual serialized string and truncation flag."
+  },
+  "kind_field_types": {
+    "start": {
+      "arguments": "tuple or null",
+      "before": "state tuple or null",
+      "after": "state tuple or null",
+      "after_selected_local_id_car": "Boolean or null",
+      "can_mount": "tuple",
+      "box_contains": "tuple"
+    },
+    "admission": {
+      "packet": "tuple or null",
+      "packet_summary_available": "Boolean or null",
+      "original_reject_calls": "JSON Java long or null; null does not mean a measured zero",
+      "last_original_reject_vehicle": "long decimal string or null; negative actual argument is not an invented sentinel",
+      "last_original_reject_reason": "possibly truncated string or null",
+      "guard_result": "Boolean, unobserved string, or null; only normal original return supplies a Boolean",
+      "operand_capture_available": "Boolean or null",
+      "operand_omissions": "JSON Java int or null; -1 denotes unavailable capture",
+      "operands": "ordered string array or null",
+      "simulator_return": "receiver-state string",
+      "on_vehicle": "true/false/unobserved string"
+    },
+    "authority_mutation": {
+      "operation": "ride or stopRiding, or null in partial capture",
+      "arguments": "operation-specific tuple or null",
+      "same_original_simulator_reference": "Boolean true for a fully populated capture, otherwise null",
+      "receiver_identity_hash": "signed32 identityHashCode decimal string or null; collision-prone display, not an identity proof",
+      "binding_original_admission_call": "JSON Java long or null; binding does not require a successful admission result"
+    },
+    "stop_and_nonexit_send": {
+      "before": "state tuple or null",
+      "exit_argument": "Boolean or null",
+      "after": "state tuple or null",
+      "scope": "nonexit_send only begins for the original false exit argument. stop is the client native stop boundary, not Simulator.stopRiding authority_mutation."
+    },
+    "scheduling": {
+      "packet": "tuple or null",
+      "packet_summary_available": "Boolean or null"
+    },
+    "segment": {
+      "scheduled_call_and_segment_bytes": "tuple or null"
+    },
+    "server_disembark": {
+      "actual_vehicle_argument": "scalar string or null",
+      "original_connection_present": "Boolean, unobserved string, or null"
+    },
+    "client_exit": {
+      "actual_vehicle_argument": "scalar string or null"
+    },
+    "clears": {
+      "clear_site": "JSON integer0 for gangway_clear or1 for empty_clear",
+      "after": "state tuple or null",
+      "original_move_vehicle": "scalar long string or null",
+      "completion": "observed_write; it is not a wrapper call's normal return"
+    }
+  },
+  "receiver_states": [
+    "unobserved",
+    "returned_null",
+    "bound_original_return",
+    "same_original_reference",
+    "ambiguous_different_original_reference",
+    "binding_ambiguous"
+  ],
+  "receiver_scope": "Only an actual original guard receiver return binds the opaque current Simulator. A different returned reference makes binding ambiguous. Mutation capture requires current context, exact already-bound receiver and armed UUID. Identity hash text cannot substitute for those source predicates or prove equality across contexts. Mutation normal return is not a packet-correlation or continuing-authority proof.",
+  "counter_types": {
+    "json_long": [
+      "contexts[].context",
+      "contexts[].session",
+      "contexts[].captures_created",
+      "contexts[].created_captures_without_retained_role",
+      "contexts_created",
+      "contexts_dropped",
+      "calls_created",
+      "capture_refusals",
+      "completion_unobserved",
+      "late_completions",
+      "unmatched_completion_rows",
+      "ride_binding_unavailable",
+      "observer_errors"
+    ],
+    "json_int": [
+      "contexts[].leg",
+      "contexts[].selected_car",
+      "pending_captures",
+      "context_limit",
+      "role_limit",
+      "active_per_kind",
+      "active_kind_limit",
+      "output_bytes_limit",
+      "attempted_bytes"
+    ],
+    "decimal_strings": [
+      "snapshot_nanos",
+      "contexts[].selected_vehicle",
+      "contexts[].role_calls",
+      "contexts[].receiver_returns_null_changes",
+      "contexts[].receiver_identity_hash"
+    ],
+    "scope": "The source does not impose a safe-JavaScript-integer ceiling on its long counters. The legacy ride_binding_unavailable name counts misses for both mutation operations."
+  },
+  "refusal_variants": [
+    {
+      "location": "child",
+      "shape": "Empty map when disabled; parent omits the empty child."
+    },
+    {
+      "location": "child",
+      "shape": "{closed:true,snapshot_unavailable:true} for currentSnapshot after closure; no schema/kind is required in this branch."
+    },
+    {
+      "location": "child",
+      "shape": "{schema:1,snapshot_unavailable:true} on snapshot error."
+    },
+    {
+      "location": "child",
+      "shape": "schema/kind/closed/output_cap_exceeded:true/attempted_bytes/output_bytes_limit/calls_created/observer_errors at32KiB refusal; no contexts or column metadata."
+    },
+    {
+      "location": "parent",
+      "shape": "The131072-byte parent refusal or parent snapshot error can omit the entire child. Absence alone does not prove disabled hooks or absent events."
+    }
+  ],
+  "close_timing": "finishAndSnapshot sets closed, snapshots retained rows and pending count, then abandons pending captures and clears contexts in finally. Thus closed=true may coexist with pending/completion_unobserved rows. The serialized completion_unobserved counter precedes that final abandon increment; later completions are not added to the saved snapshot.",
+  "joins": {
+    "child_to_parent": "Within the same report/execution, match native context and session exactly to parent contexts[].id/session, checking full player/ticket/journey/leg/selected fields when available. For nonzero original_call, parent events[].call may join only within that context/session and compatible native kind. Direct start/mutation/clear original_call0 provides no such link.",
+    "native_to_controller_key": "Controller contexts[].key is [journey,ticket,legDecimalString]. Compare only complete exact native journey/ticket plus losslessly converted native int leg. Conservative automated joins may require context_text_truncated=false; otherwise report an unavailable or explicitly proven field-complete key, not prefix equality.",
+    "ambiguity": "A controller key may correspond to multiple native selected contexts. Keep one-to-many candidates. Do not choose largest ID/latest row or replace a missing selected/requested value. Compare vehicle/car only when the same controller row actually supplies complete fields; zero/unobserved/null are not substitutes.",
+    "player": "Controller rows publish no player UUID or native session. Their same_current_player booleans are local reference comparisons and do not prove cross-component actor identity. Native player UUID is not a direct controller join key.",
+    "counters": "Native row IDs, parent call/event IDs, native context/session IDs, controller row/step/publication counters are independent namespaces.",
+    "clocks": "System.nanoTime observation points from the same evidenced JVM can order sampled points only. They are not epoch times, native ticks/milliseconds, deadline operands, exact native instruction times, or packet correlation. Do not compare clocks across executions. Native send_position_update_time remains an opaque original field unless its clock contract is separately bound.",
+    "posture": "Original controller posture Reading carries requested_vehicle and native_query_evaluated/result separately. Requested0 means no native query and result null. A later Reading and its client copy are distinct observation times; neither makes an earlier native row a simultaneous authoritative state."
+  },
+  "analysis_guard": "Decode and report only observed data. Unknown kinds/arity/metadata, unsafe numeric conversions, malformed tuples, missing/refused sections and unavailable identity must remain explicit. Do not create default rows, infer false from missing operands, infer cause from counters, or simulate native outcomes.",
+  "receiver_state_grammar": {
+    "context": [
+      "unobserved",
+      "bound_original_return",
+      "ambiguous_different_original_reference"
+    ],
+    "admission_row": [
+      "unobserved",
+      "returned_null",
+      "bound_original_return",
+      "same_original_reference",
+      "ambiguous_different_original_reference",
+      "binding_ambiguous"
+    ],
+    "identity_hash": "Empty string until a binding is captured; otherwise signed32 identityHashCode decimal text. Historical context state is not cleared to unbound when the opaque receiver is released at close. Never use the hash as an object-identity proof."
+  },
+  "context_scalar_types": {
+    "context": "JSON Java long",
+    "session": "JSON Java long",
+    "player": "UUID text inherited from the armed parent actor; at most160 UTF16 units",
+    "ticket": "UUID text inherited from parent ticket; at most160 UTF16 units",
+    "journey": "selected journey text; at most160 UTF16 units",
+    "leg": "JSON Java int",
+    "selected_vehicle": "Java long decimal string",
+    "selected_car": "JSON Java int",
+    "model": "selected model text; at most160 UTF16 units",
+    "context_text_truncated": "Coarse Boolean across player/ticket/journey/model; not a field-specific omission map."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "two_replacement_source_proposal",
+  "base_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+      "size_bytes": 31775,
+      "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+      "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+      "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    }
+  ],
+  "source_authorization": "root source-only proposal; no ref/runtime/original authority",
+  "inherited_thread_delta": "1ceea2a3c9c414dbd4595ec093d66093115fc350"
+}

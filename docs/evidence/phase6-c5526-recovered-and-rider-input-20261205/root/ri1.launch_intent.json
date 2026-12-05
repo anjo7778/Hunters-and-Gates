@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "phase6_isolated_diagnostic_atomic_branch_create_intent",
+  "at_utc": "2026-12-05T20:01:53.100Z",
+  "branch": "diagnostic/phase6-journey-rider-input-20261205",
+  "sha": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "expected_state": "absent404",
+  "fresh_binding": {
+    "size_bytes": 1941,
+    "sha256": "c050ce294a71a1e9585d7869e06c0f4ad54cb744a5fe5b9cf5e2aad82a7fcb30",
+    "git_blob": "808a567499b41755c84a1f8d5fd54895e8c02783"
+  },
+  "contract": {
+    "size_bytes": 4470,
+    "sha256": "64f487d806093971ea0e081ba05ab41ed73c539cfd4f5e6fce2f08fdbeddb1ba",
+    "git_blob": "b80ac48bc12153574270232e1ececc809cdb00e5"
+  },
+  "mutation_budget": 1,
+  "rerun_allowed": false,
+  "original_requests_already_issued": 0,
+  "canonical_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "canonical_or_release_ref_action": false
+}

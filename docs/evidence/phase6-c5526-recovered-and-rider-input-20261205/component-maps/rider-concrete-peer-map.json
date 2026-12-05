@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "complete_rider_input_candidate_peer_map",
+  "rows": [
+    {
+      "path": "rider-input-concrete-peer/review.json",
+      "size_bytes": 3909,
+      "sha256": "6a134142183f2097ff7465a3191219e771cce03c73602ddfd27c37bf828a03ff",
+      "git_blob": "aa5a8b6ab1d901ee4273ff81c9b1e170b4babc14"
+    },
+    {
+      "path": "rider-input-concrete-peer/proof.json",
+      "size_bytes": 7205,
+      "sha256": "7327d8fe0d8c4f4c013de09054f6c48fc27a9bab2b234d2546c8c3b0df2c06d2",
+      "git_blob": "587ea48cd6dd254a1e6fcd97a6cc60fb3ea58db6"
+    },
+    {
+      "path": "rider-input-concrete-peer/checker.js",
+      "size_bytes": 9049,
+      "sha256": "6eebf0584e71225611bcb9bedc86f48fe5b9ad45fa9dd5fab68d2fb40d115f77",
+      "git_blob": "761cee48c8175e17e1816c92da7859b144aebc41"
+    },
+    {
+      "path": "rider-input-concrete-peer/inputs.json",
+      "size_bytes": 3399,
+      "sha256": "39e9c07f032b9bc501c0bf1ef3dc114bfe100f3e042f5e3ce3510fba987d5532",
+      "git_blob": "88cff8218492fb89ed9d82a348ccfaa8427771cb"
+    },
+    {
+      "path": "rider-input-concrete-peer/api_manifest.json",
+      "size_bytes": 2421,
+      "sha256": "481c191f92f67157dc32be726f90b9392979109217fff90d9630c4b1f32ab7c5",
+      "git_blob": "cab5d1a7d7c135cda541f872e5b42cb350a4e734"
+    },
+    {
+      "path": "rider-input-concrete-peer/parent_commit_body.json",
+      "size_bytes": 1238,
+      "sha256": "40c721ebc2cd6ac90c200e6bff147c14d24af8455b62fe7c521bde63e1a74a5e",
+      "git_blob": "53da7e9dd481e73708a39361683dd500b353fb61"
+    },
+    {
+      "path": "rider-input-concrete-peer/candidate_commit_body.json",
+      "size_bytes": 1238,
+      "sha256": "05f8a756c51134d22a9a59062293768ff8a98c07601f3ba34d3e62d5c159e34e",
+      "git_blob": "9e58a3fcd0fa6b85d92f605fca11805ee2c0252e"
+    },
+    {
+      "path": "rider-input-concrete-peer/parent_tree_body.json",
+      "size_bytes": 2431770,
+      "sha256": "77249e7b2e81b3ddcaf4efb5865a7aa63ade9fa7f8007a1de5a5f7fcc36ffa31",
+      "git_blob": "53e3f40c3e40eb2518b854052a2cd410ff1e58e9"
+    },
+    {
+      "path": "rider-input-concrete-peer/candidate_tree_body.json",
+      "size_bytes": 2432036,
+      "sha256": "116900457803e3d3aa46224f3b5c5c911514e5cf02232819a2f3e10d63747803",
+      "git_blob": "196b359d20122a9e9ef0e2e1b2fb08e25b234f4e"
+    }
+  ]
+}

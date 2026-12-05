@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "rail_authority_controller_terminal_immutable_source_binding",
+  "candidate": {
+    "sha": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "node_id": "C_kwDOWB8r6NoAKGM1NTI2ZmE3NWEwZjdlMzQ4NDZiMGY1MTJhNDdiZTEzYjkzYjFkYTY",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T15:03:42Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T15:03:42Z"
+    },
+    "tree": {
+      "sha": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/6ecc300e4ea175bbc49881cb1e4c173f1090a40a"
+    },
+    "message": "Observe original rail authority and controller boundaries for Phase 6 diagnosis",
+    "parents": [
+      {
+        "sha": "f205fd1c8b3f6332983616c77af81b6957345a85",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/f205fd1c8b3f6332983616c77af81b6957345a85",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/f205fd1c8b3f6332983616c77af81b6957345a85"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "base": {
+    "sha": "f205fd1c8b3f6332983616c77af81b6957345a85",
+    "node_id": "C_kwDOWB8r6NoAKGYyMDVmZDFjOGIzZjYzMzI5ODM2MTZjNzdhZjgxYjY5NTczNDVhODU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/f205fd1c8b3f6332983616c77af81b6957345a85",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/f205fd1c8b3f6332983616c77af81b6957345a85",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T12:43:03Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T12:43:03Z"
+    },
+    "tree": {
+      "sha": "8c53787058e3c79c72a8d1511447913462190a61",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/8c53787058e3c79c72a8d1511447913462190a61"
+    },
+    "message": "Observe original Journey charter availability and frozen publication without changing native conditions",
+    "parents": [
+      {
+        "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-journey-rail-admission-controller-20261205",
+    "node_id": "REF_kwDOWB8r6NoAR3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtam91cm5leS1yYWlsLWFkbWlzc2lvbi1jb250cm9sbGVyLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-journey-rail-admission-controller-20261205",
+    "object": {
+      "sha": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+    }
+  },
+  "full_plan": {
+    "size_bytes": 3296258,
+    "sha256": "436cf08c41c32a35e57704e719ec469fe1f8215a61055e7c1bd4c5524287aa61",
+    "git_blob": "6d1962ade16589ae9809f76b9f4ef884eae49fdc"
+  },
+  "root_proof": {
+    "size_bytes": 4665,
+    "sha256": "15dcbfe618b92921fd357c56d9ba26bac5dff2579027f23e5cbe5657887abbe7",
+    "git_blob": "47d65d0925e01b9e294ea2ddc72e9cdd4921232a"
+  },
+  "concrete_peer": {
+    "size_bytes": 2617,
+    "sha256": "0f36a0a5f73cf63adf8f4b769938ec12a75bee24cd0c54440e3f6aab90c53c2d",
+    "git_blob": "40a2df75878932fe09525fec08dd5e55c857c971"
+  },
+  "terminal": {
+    "size_bytes": 21826,
+    "sha256": "beea23cdbb099f7f8ac66907af541180461dad1df5b8b24b7f77a3912eb572d7",
+    "git_blob": "19354f61514ee1c7577d092b3bf861e55dc0e500"
+  },
+  "qualifying_run": false
+}

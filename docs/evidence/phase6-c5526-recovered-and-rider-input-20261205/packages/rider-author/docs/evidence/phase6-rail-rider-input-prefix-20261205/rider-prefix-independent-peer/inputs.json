@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "complete_immutable_inputs_for_independent_rider_prefix_peer",
+  "checker": {
+    "size_bytes": 14408,
+    "sha256": "69fd3d0e3f01eb57266d0c7001e80d1391db128a3f77725a6b2bc34f773975fb",
+    "git_blob": "ca5d04713b46f9e99e992f26de71dd0366ef5eca"
+  },
+  "inputs": [
+    {
+      "role": "baseHelper",
+      "identity": {
+        "size_bytes": 22702,
+        "sha256": "fa5e90575199d32c9ae9ae24499e560b94d0d269bacad3ec7bd7c18a973a018e",
+        "git_blob": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f"
+      }
+    },
+    {
+      "role": "baseTransit",
+      "identity": {
+        "size_bytes": 163071,
+        "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+        "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+      }
+    },
+    {
+      "role": "helper",
+      "identity": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      }
+    },
+    {
+      "role": "transit",
+      "identity": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      }
+    },
+    {
+      "role": "derivation",
+      "identity": {
+        "size_bytes": 33632,
+        "sha256": "986ea9cfc08fe996f9218903ecca9efc53b63e49b38d1e3d28a8cea03de74de8",
+        "git_blob": "2ca281d1797d5657896eed7c032b1adbefd5e5a1"
+      }
+    },
+    {
+      "role": "projection",
+      "identity": {
+        "size_bytes": 376493,
+        "sha256": "b11ff7b9bb36f3ea9bcd49cc7e3ee8b723a7aa95179e3d5addd47e8abc927450",
+        "git_blob": "2539c0d898de29dbcef996456dddf6360d5853fe"
+      }
+    },
+    {
+      "role": "projectionScript",
+      "identity": {
+        "size_bytes": 6274,
+        "sha256": "0c8a7ce2f73261c86a688382f30060a831ec4a2214c6ba2241cc760d8de1011a",
+        "git_blob": "97399be7f41235f96d0c348fa6a48738b4596e8b"
+      }
+    },
+    {
+      "role": "priorProjection",
+      "identity": {
+        "size_bytes": 141238,
+        "sha256": "a46fbdf97b2f6833d463e82ee8242d6ce7628989581a4693f702b2d80ea24304",
+        "git_blob": "82e7dfd07a65ba33d8023e74e77881fd35d0f715"
+      }
+    },
+    {
+      "role": "threadOriginal",
+      "identity": {
+        "size_bytes": 22325,
+        "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+        "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+      }
+    },
+    {
+      "role": "threadDerivation",
+      "identity": {
+        "size_bytes": 2374,
+        "sha256": "7f885b0af467c6d428a82683118971641b3a8d514290bef1e8a73e02ad28a7b3",
+        "git_blob": "1ceea2a3c9c414dbd4595ec093d66093115fc350"
+      }
+    }
+  ],
+  "execution": "Pure source/reversal/projection checks only; no Java/native/report parser invocation."
+}

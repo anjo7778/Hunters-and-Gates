@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "phase6_rider_input_diagnostic_preparation",
+  "status": "source_proposals_and_peers_pending_no_ref_or_launch",
+  "base": {
+    "commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+    "parents": [
+      "f205fd1c8b3f6332983616c77af81b6957345a85"
+    ]
+  },
+  "branch": "diagnostic/phase6-journey-rider-input-20261205",
+  "workflow": ".github/workflows/phase6-journey-rider-input.yml",
+  "job": "rendered-journeys",
+  "wrapper": {
+    "size_bytes": 2369,
+    "sha256": "a3a3f23c27d44325da1ad0f15fb32ddbe14c89581303c125e99068343874b517",
+    "git_blob": "dd7b569c7c7618d6c29168c8df91d3fe64426e29"
+  },
+  "wrapper_derivation": {
+    "size_bytes": 1463,
+    "sha256": "ffb203a6ace48b57b1078f54347316910fb067db226dae1f1fab259fa77a7b72",
+    "git_blob": "4f179767f10d1ff559b5aee915526041b7f236fe"
+  },
+  "thread_proposal": {
+    "size_bytes": 22702,
+    "sha256": "fa5e90575199d32c9ae9ae24499e560b94d0d269bacad3ec7bd7c18a973a018e",
+    "git_blob": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f"
+  },
+  "root_thread_review": {
+    "size_bytes": 2106,
+    "sha256": "ab6d574550847acafa4541f243d37849e1fb25e1f4b579fac2b62ec74a4920a0",
+    "git_blob": "7d15d9961e14952095f7893fd12b9742a6da4e93"
+  },
+  "question": "Which original continueRailRiderInput return/getter state precedes the first existing keyUp/request increment after local attachment?",
+  "evidence": {
+    "report": {
+      "size_bytes": 881236,
+      "sha256": "f8baf9a1fb77a4c4a90ccff888d5d242fce5e101c967eef00547065ee9dbc102",
+      "git_blob": "c10a599bf4ac7f2e117463e99beceb2f9af0cfbf"
+    },
+    "analysis": {
+      "size_bytes": 343837,
+      "sha256": "1c3c3be817d310231a76266dc5a8f162084c8203fae167225b4750d51286e490",
+      "git_blob": "3567746561743b69ac169ca64e49a0c2a5a4b9b4"
+    },
+    "thread_analysis": {
+      "size_bytes": 17512,
+      "sha256": "d6d0f0b4d9c54c308d9b3a5ed5a29ac461e0c193e92ab2a45d3bbbb82e31db89",
+      "git_blob": "1d2116e5d6110fe73da47214fc1d783483f711db"
+    }
+  },
+  "constraints": {
+    "runtime": "hosted only",
+    "native_bounds_unchanged": true,
+    "actors_and_items_preserved": true,
+    "no_extra_native_query": true,
+    "original_evaluation_short_circuit_preserved": true,
+    "input_and_path_behavior_preserved": true,
+    "existing_output_caps_unchanged": true,
+    "one_source_decision_after_reviews": true,
+    "no_forced_boarding_or_admission_relaxation": true,
+    "original_log_owner": "/root",
+    "original_log_budget": 1,
+    "original_ZIP_budget": "unallocated until separately reviewed terminal reader",
+    "no_canonical_or_release_ref_action": true
+  },
+  "launch_gates": [
+    "Exact source proposal reviewed by Client author, Native and CI peers, and root",
+    "Complete parent/candidate leaf tuple, directory, root and ordered-parent proof",
+    "Fresh expected parent and branch absence, atomic branch creation/readback",
+    "Register actual attempt-1 push source/tree/job; only metadata while running",
+    "One owner preserves each consumed original whole before analysis"
+  ]
+}

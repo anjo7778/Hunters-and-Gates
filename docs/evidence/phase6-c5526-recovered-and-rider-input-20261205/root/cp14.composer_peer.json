@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "kind": "independent_CP14_composer_metadata_rebase_review",
+  "verdict": "CLEAR_SOURCE_ONLY_FOR_LATER_REVIEWED_ADDITIVE_COMPOSITION",
+  "inputs": {
+    "base": {
+      "size_bytes": 15026,
+      "sha256": "9d57f795469f93290b7b12ba2eed662057f1098ebe90a8ecce9ab641eacf8e2c",
+      "git_blob": "bb8417e47b27c395db6371324baafae0c81ad207"
+    },
+    "candidate": {
+      "size_bytes": 15025,
+      "sha256": "ad756445a05a7f377cccbd62d82bae62bbc6aa10c45a53db161ae1af67ae1fa3",
+      "git_blob": "eb2f099930af84859c2f7a894dce06b20c5621c9"
+    },
+    "derivation": {
+      "size_bytes": 3263,
+      "sha256": "ab19d0eeae40065c9e9a3fe841a5bb5f67fca8c189b80376e3aefcca398153a4",
+      "git_blob": "b476b839844332939f66c62402ed142c12784f44"
+    },
+    "parent_provenance": {
+      "size_bytes": 1514,
+      "sha256": "479a9e8ae50af5453b291b236c754b2aee2f1c5a72024bd33fa6457e37c2e7c4",
+      "git_blob": "daa3351c539a9098f315878e9f26d27430f5d764"
+    },
+    "preparation": {
+      "size_bytes": 1471,
+      "sha256": "ced2813173a637c882d486b422c9435176e2c14fc45eaa408591950f8162b323",
+      "git_blob": "50de53eb604477367c05eff9564ab9832f0b9997"
+    }
+  },
+  "checks_passed": 52,
+  "checks": [
+    "full_base_identity",
+    "full_candidate_identity",
+    "exact_12_edits",
+    "forward_span_0",
+    "forward_span_1",
+    "forward_span_2",
+    "forward_span_3",
+    "forward_span_4",
+    "forward_span_5",
+    "forward_span_6",
+    "forward_span_7",
+    "forward_span_8",
+    "forward_span_9",
+    "forward_span_10",
+    "forward_span_11",
+    "whole_forward",
+    "reverse_span_0",
+    "reverse_span_1",
+    "reverse_span_2",
+    "reverse_span_3",
+    "reverse_span_4",
+    "reverse_span_5",
+    "reverse_span_6",
+    "reverse_span_7",
+    "reverse_span_8",
+    "reverse_span_9",
+    "reverse_span_10",
+    "reverse_span_11",
+    "whole_reverse",
+    "only_metadata_labels",
+    "checkpoint_scalar_edits",
+    "fresh_namespace",
+    "preparation_disabled",
+    "prep_exact_composer",
+    "projection_metadata_consistency",
+    "fixed_projection_literal",
+    "fixed_parent",
+    "exact_prefix",
+    "unchanged_save_document",
+    "unchanged_fresh_commit",
+    "unchanged_tree_encode_and_batches",
+    "unchanged_compact_tuple_and_actual_comparison",
+    "unchanged_reader_pin",
+    "readback_threshold",
+    "chunk_bound",
+    "batch_bound",
+    "parent_projection_validated_before_tree_create",
+    "fresh_parent_and_candidate_metadata",
+    "complete_bounded_two_root_read",
+    "normal_tuple_sort",
+    "complete_array_schema",
+    "source_syntax_only"
+  ],
+  "exact_delta": "12 sequential indexed edits change only evidence prefix, checkpoint strings, fresh cache namespace, fixed parent/ordered parent and exact retained projection metadata. Whole forward and reverse reconstruction pass.",
+  "preservation": "200-element creation batches, full parent/root reconstruction before mutation, fresh commit metadata, unchanged pinned bounded two-root reader, complete leaf/directory comparisons, compact tuple-array plan,4.5MB direct readback threshold and256KiB lossless chunk fallback remain unchanged.",
+  "parent_binding": {
+    "commit": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+    "tree": "2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5",
+    "parents": [
+      "682c65f1b5ffbb3500d5eb33261ba314f9a913fc"
+    ],
+    "projection": {
+      "size_bytes": 2341888,
+      "sha256": "4df407bfdc357783052d8ac3ff3a2d1026a39e172bd5c2d21b463f988bdd8212",
+      "git_blob": "fc3553f4e73235a6aa92519f66ddd508ff325731"
+    },
+    "declared_leaf_count": 12137,
+    "declared_directory_count": 1812
+  },
+  "explicit_limits": [
+    "Projection/plan/tree bodies were not fetched in this narrow source review; their provenance/counts are read from saved metadata, not a new body verification.",
+    "The executable composer still requires exact full projection hash and every directory/root recomputation, fresh ordered commit parents, complete later partitioned metadata and exact final tuples before a ref could be considered.",
+    "Only source syntax was compiled; composer and reader functions were not invoked. No tree/ref/archive/original/runtime operation occurred.",
+    "This preparation has no final addition manifest and is not an executable launch instruction. Root retains source-decision and independent concrete composition gates."
+  ]
+}

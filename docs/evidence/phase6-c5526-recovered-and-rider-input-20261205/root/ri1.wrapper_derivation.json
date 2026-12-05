@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "three_scalar_rider_input_wrapper_derivation",
+  "before": {
+    "size_bytes": 2406,
+    "sha256": "9b1ca9af852004da4fea591de49f75191b813c47dde26ec404134f96361174f7",
+    "git_blob": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+  },
+  "after": {
+    "size_bytes": 2369,
+    "sha256": "a3a3f23c27d44325da1ad0f15fb32ddbe14c89581303c125e99068343874b517",
+    "git_blob": "dd7b569c7c7618d6c29168c8df91d3fe64426e29"
+  },
+  "spans": [
+    {
+      "label": "workflow_display_name",
+      "before": "name: Phase 6 rail admission and controller observation",
+      "after": "name: Phase 6 rider input boundary observation",
+      "at": 0
+    },
+    {
+      "label": "isolated_push_branch",
+      "before": "      - diagnostic/phase6-journey-rail-admission-controller-20261205",
+      "after": "      - diagnostic/phase6-journey-rider-input-20261205",
+      "at": 74
+    },
+    {
+      "label": "isolated_concurrency_group",
+      "before": "  group: phase6-journey-rail-admission-controller-${{ github.ref }}",
+      "after": "  group: phase6-journey-rider-input-${{ github.ref }}",
+      "at": 174
+    }
+  ],
+  "index_units": "UTF-16 sequential complete source",
+  "jobs_block_identical": true,
+  "jobs_block": {
+    "size_bytes": 2112,
+    "sha256": "cceb53149a8db3eeb7afabfe335f9416bd1bbb04e9cfc038f14b0b11c4f25d12",
+    "git_blob": "e75af0cbb012284e33d3a5a021dcd89a41fe071e"
+  },
+  "native_command_verifier_collector_upload_identical": true
+}

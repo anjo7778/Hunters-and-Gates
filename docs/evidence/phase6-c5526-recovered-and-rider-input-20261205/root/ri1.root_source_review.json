@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "root_frozen_rider_input_observation_source_review",
+  "verdict": "CLEAR_FOR_UNREFERENCED_SOURCE_COMPOSITION_ONLY",
+  "source_base": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "before": {
+        "size_bytes": 22702,
+        "sha256": "fa5e90575199d32c9ae9ae24499e560b94d0d269bacad3ec7bd7c18a973a018e",
+        "git_blob": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f"
+      },
+      "after": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "spans": 18,
+      "whole_forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "before": {
+        "size_bytes": 163071,
+        "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+        "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+      },
+      "after": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "spans": 7,
+      "whole_forward_reverse_exact": true
+    }
+  ],
+  "total_exact_spans": 25,
+  "thread_correction": {
+    "size_bytes": 2106,
+    "sha256": "ab6d574550847acafa4541f243d37849e1fb25e1f4b579fac2b62ec74a4920a0",
+    "git_blob": "7d15d9961e14952095f7893fd12b9742a6da4e93"
+  },
+  "final_derivation": {
+    "size_bytes": 33632,
+    "sha256": "986ea9cfc08fe996f9218903ecca9efc53b63e49b38d1e3d28a8cea03de74de8",
+    "git_blob": "2ca281d1797d5657896eed7c032b1adbefd5e5a1"
+  },
+  "argument_correction": {
+    "size_bytes": 8002,
+    "sha256": "45ff08a697e905b3f67193c562d9609c5b0964ec5cb9e95043a688e037289f64",
+    "git_blob": "40082dd0d1f49865c8fd7be11fb1b779bf167f4e"
+  },
+  "original_resource_callback_identical": true,
+  "original_call_counts": {
+    "offset": 1,
+    "local": 4,
+    "resource": 4,
+    "native_clock": 13,
+    "forward_sequence": 1
+  },
+  "findings": [
+    "All original native/field evaluations remain inside the same original branch order; pure no-throw identity taps return their primitive input.",
+    "Offset getter retains one original volatile argument read, captured separately from earlier isRiding argument; normal null returns partition into zero/nonzero-equal/nonzero-different.",
+    "13 original outer return sites have primitive reason taps; the original resource callback is byte-identical and its returns are not included.",
+    "Original keyUp/keyJump/request increment sequence is byte-identical; prefix freezes only after that sequence, before its later receipt/return, and is marked incomplete at that point.",
+    "Existing local role/frame capture is reused; no extra native query, actor, vehicle, world, Reading, pair or vector is retained in the new summary.",
+    "Existing clocks/deadlines, path/height/input/native bounds, cleanup and output caps remain unchanged."
+  ],
+  "pending_launch_gates": [
+    "Author full projection/static package",
+    "Native and CI independent exact final source peers",
+    "Complete actual unreferenced tree/commit proof and independent concrete peer",
+    "Fresh branch absence and source binding, one root-owned original log budget"
+  ],
+  "limitations": [
+    "Static source review only, not Java compilation or native runtime validation.",
+    "No gameplay cause/repair or accepted boarding claim.",
+    "Existing decoded c5526 failure remains authoritative; no report parser was reinvoked."
+  ]
+}

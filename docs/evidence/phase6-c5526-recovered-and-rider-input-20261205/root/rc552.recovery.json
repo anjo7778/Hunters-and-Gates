@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "complete_c5526_original_report_recovery_custody",
+  "at_utc": "2026-12-05 16:37:35 UTC",
+  "native_source": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "native_run": 47535042505,
+  "native_job": 145720480230,
+  "reader_commit": "fc695619b69d6eb2da2592ead7be643c38a2e91c",
+  "reader_run": 47542817273,
+  "reader_job": 145744684640,
+  "reader_original_log": {
+    "size_bytes": 239151,
+    "sha256": "ab52127d0e2467e127aa0ed2cc60981d31ae2fb939377a910baf804b9febcc14",
+    "git_blob": "33bb09d7ef7f8bfc5a3efe8022295e82356db2ef"
+  },
+  "reader_log_custody": {
+    "size_bytes": 1434,
+    "sha256": "833feb04337f9d5f3b3732c6e8751bbffcc65c215fc0ada56b953df8c9549c5b",
+    "git_blob": "c20b63168dd5d56e948258431ef6855b542b716a"
+  },
+  "original_zip_consumed": {
+    "size_bytes": 1288,
+    "sha256": "2290c0c636f1711c61613dbfe270e1c3d3d57a34bba5216534aa749627c3a5db",
+    "git_blob": "2d4eeb117ae6594024a23d439ea2a4275869ead2"
+  },
+  "hosted_original_zip": {
+    "bytes": 12120467,
+    "sha256": "0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619",
+    "git_blob": "c6b05fa8a4f6c1bb03df658875d7dfbf1af09d72"
+  },
+  "hosted_archive_inspection": {
+    "size_bytes": 33538,
+    "sha256": "72579f8a20542dde4a7c3ae913189084cb988a913d1b1454eea4e817865232fa",
+    "git_blob": "1022a4c15df44f64637c1091483510e2c5278809"
+  },
+  "decoded_transport": {
+    "size_bytes": 181592,
+    "sha256": "dba615c5b75538c5d757cc28801363990a5c702fa1ee5f02636f69101842a7e7",
+    "git_blob": "d031de046b429b332dcdbfc53e78e9a3fa906d71"
+  },
+  "decoder_binding": {
+    "size_bytes": 2717,
+    "sha256": "d5fe2d7d274ac70fdaaf1c6efd19fe1606ebeb3e07b0a6422496d7755e3ef8fa",
+    "git_blob": "3aaa38a406fb12b3d1a27ff8d023509050d19b9f"
+  },
+  "complete_original_report": {
+    "size_bytes": 881236,
+    "sha256": "f8baf9a1fb77a4c4a90ccff888d5d242fce5e101c967eef00547065ee9dbc102",
+    "git_blob": "c10a599bf4ac7f2e117463e99beceb2f9af0cfbf"
+  },
+  "whole_report_unmodified_and_fully_read_back": true,
+  "derived_sections": {
+    "size_bytes": 741,
+    "sha256": "21012d95d0395838219bd0d713dbc3ac45832e588193477c234fbc969efec220",
+    "git_blob": "b0f4631d32e4c843c6db4f15117160bbf7606e93"
+  },
+  "frames": 3,
+  "frame_omissions": 0,
+  "payload_bytes": 111312,
+  "retained_copy_artifact": {
+    "id": 15942480917,
+    "node_id": "MDg6QXJ0aWZhY3QxNTk0MjQ4MDkxNw==",
+    "name": "phase6-original-journey-movement-47542817273",
+    "size_in_bytes": 12216052,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15942480917",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15942480917/zip",
+    "expired": false,
+    "digest": "sha256:754206461a4b2ccf29c7969a8d475099c6bc941f0244867f297fb2bf3ca14df4",
+    "created_at": "2026-12-05T16:34:45Z",
+    "updated_at": "2026-12-05T16:34:45Z",
+    "expires_at": "2027-03-05T16:34:32Z",
+    "workflow_run": {
+      "id": 47542817273,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-c5526-rail-originals-20261205",
+      "head_sha": "fc695619b69d6eb2da2592ead7be643c38a2e91c"
+    }
+  },
+  "retained_copy_budget_allocated": false,
+  "scope": "Exactly one original ZIP acquisition by the reviewed hosted reader; exact complete report recovered from its saved original log. Hosted ZIP/source/CRC claims are the source-bound original receipt; root did not request another ZIP. No native acceptance or behavior correction is granted."
+}

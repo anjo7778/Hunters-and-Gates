@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "c5526_source_bound_report_analysis_parser_preparation",
+  "verdict": "PREPARED_SOURCE_ONLY",
+  "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "current_role": "Already-preserved raw result.json analysis only; no reader or native source change.",
+  "script": {
+    "size_bytes": 37026,
+    "sha256": "20562ece29e760b8424b6f30f7ec21c229c30cdf727b000ae9a76a2f94fdaf9e",
+    "git_blob": "dae50568d28566ec31e06e2ff3cca7bd73770826"
+  },
+  "schema_map": {
+    "size_bytes": 7502,
+    "sha256": "9aba09e43a5f21b0c780f3f4d7dc8bcdc6b3598911c5eab7c39941cf80f5b3e4",
+    "git_blob": "55ef38d11d1553d143ebae0f0d3c72557f768731"
+  },
+  "checker": {
+    "size_bytes": 7538,
+    "sha256": "154599ff23698ed0c90fbcce474f2298d45fde59defd017df39aad42a787db56",
+    "git_blob": "6a19baab872fab1e9d6f676aea2b03cf5772f24d"
+  },
+  "proof": {
+    "size_bytes": 7005,
+    "sha256": "a9c5c67e1dfe1360469c7c7953f53141aebe8f8befad460a58466f11b4f9caa6",
+    "git_blob": "3d74e9ea7e805206edc0bb227cb59f884c044f47"
+  },
+  "inputs": {
+    "size_bytes": 2562,
+    "sha256": "e35077b8016d5fa379703e55698312939e65bdf61f3c593c2617398e0618d893",
+    "git_blob": "b92ba305f2c4a815bf9ade44b164881374232033"
+  },
+  "additional_exact_literals": {
+    "size_bytes": 7248,
+    "sha256": "5ec7e34f150f35dc6175269b512cb443c879847a3ae3748aa9faa99137959beb",
+    "git_blob": "8e2340a708fd6f7eeaeb35c614a54a6501c11a29"
+  },
+  "independently_supplied_contracts": {
+    "native": {
+      "size_bytes": 22304,
+      "sha256": "b39a4210110b5dd114351ad441c54d620f1890342a484089e64647f9afa38fa3",
+      "git_blob": "0f8fc98ed63944815d222d3273309040a0e4f43e"
+    },
+    "controller": {
+      "size_bytes": 21244,
+      "sha256": "258ab3b783039bfddfcfa6ec5254f61c557bdc22358580711b5d32f272e35db3",
+      "git_blob": "40e57c7103bf2546d225ccb5d12884a9f1a44df5"
+    },
+    "native_source_spans": {
+      "size_bytes": 67777,
+      "sha256": "4b6d8507330324f9d3f4f02af6c29ddbda9732c9307c89d5995f3efbc43da623",
+      "git_blob": "267d9af84ed0e6462543001d46849b8c65cbe523"
+    }
+  },
+  "validation": {
+    "static_checks": 117,
+    "factory_syntax_compiled": true,
+    "factory_invoked": false,
+    "report_inputs": 0,
+    "invented_observations": 0,
+    "source_or_native_execution": false
+  },
+  "interface": {
+    "factory": "Evaluate the authenticated script expression to obtain createC552RailReportAnalysis, then construct it with the separately authenticated utility 7852e040beff662ebf95dbcabb83d4003375c934. Do this only after root supplies the preserved original identity.",
+    "call": "analysis.analyze({rawReport: exactAlreadyPreservedText, alreadyPreserved: true, expectedIdentity: {bytes: exactUtf8Bytes, sha256: exactSha256, git_blob: exactGitBlob}})",
+    "input_preconditions": "The raw UTF-8 text has already been saved and fully read back. Exact UTF-8/BOM identity is verified before parsing; source_commit must equal c5526. No report success/schema-pass is assumed.",
+    "output": "An analysis object retaining the complete original native parent, controller component/publication error and four named posture receipts; decoded unique rows with source pointers; bounded metro leg1 candidate groups; explicit issues. Original raw text remains its separately preserved immutable object.",
+    "strict_utility": "Only encodeUtf8Strict, identityBytes and strictJson are called. No original parser framing, gzip or archive functions are called."
+  },
+  "preservation": {
+    "native": "Each retained compact records string is parsed once. All 11 common/kind arities and 24 roles are checked. Role aliases point to one reconstructed record; original row order and all encoded strings remain in the original parent. Numeric Java-long JSON IDs are accepted only if the pinned strict parser/typed checks can represent them safely; unsafe integers are explicitly unavailable, never rounded.",
+    "controller": "Ordered fragments are concatenated once and parsed once. Exact 11-column row and nested state shapes are checked. Identifiers, times, integers and floating text remain strings; nonfinite/truncation flags remain explicit. All six role pointers are retained; no missing path or role is invented.",
+    "posture": "Only the four exact *_boarding receipts and original history/first-reason paths are inspected. Complete copied content, context and original sample number identify duplicated appearances. Invalid/unvalidated and duplicate appearances are counted separately; no copy count becomes a query count.",
+    "variants": "Parent/child refusal, parent observer_snapshot_unavailable, child snapshot_unavailable, controller serialization_refused, initialization unavailable, publication errors, empty and absent values remain distinct. An unavailable component yields no reconstructed rows, not measured zero events.",
+    "no_changes": "The reviewed pending whole-report producer/decoder, their selectors and caps, source objects, clocks and native work remain unchanged."
+  },
+  "bounds": {
+    "original_report_bytes": 16777216,
+    "strict_utility_json_depth": 64,
+    "strict_utility_json_nodes": 100000,
+    "native_contexts": 2,
+    "native_roles_per_context": 24,
+    "controller_contexts": 4,
+    "controller_roles_per_context": 6,
+    "controller_fragments_per_row": 32,
+    "controller_fragment_utf16_units": 256,
+    "posture_max_original_appearances": 44,
+    "maximum_timeline_entries": 116,
+    "explanation": "116 is the source-derived maximum 2*24+4*6+44 before duplicate reduction or metro filtering. It is an analysis bound, not a producer cap change."
+  },
+  "critical_limits": [
+    "Local-query evaluated=true with requested_vehicle string 0 remains valid: two original lazy volatile reads supplied evaluation and argument. selected_null_before_clear repeats those facts from the same walk callback; its point_ns is not a new query.",
+    "Posture requested0 is a separate source-proven short circuit: evaluated=false, result=null and returned vehicle empty. Its original Reading and later client copy are separate non-atomic observations.",
+    "Controller state.selected is a later scalar copy. The analyzer imposes no equality with the earlier requested argument. Existing row.step may predate component.step.",
+    "Native direct original_call0 gives no parent-call link. Nonzero links require the same context/session, matching parent metadata (including selected_model versus child model), and source-compatible event kind. Mutation binding links identify the receiver-binding admission call, not accepted boarding.",
+    "Cross-component joins use only complete exact journey/ticket/leg keys and retain every native context/session candidate. Controller data has no UUID/native-session field; these candidate matches do not establish cross-component actor identity.",
+    "Chronology sorts exact BigInt nano sample values within this report only; extreme signed-range ambiguity is explicit. Native intervals, controller point times and posture Reading times are distinct. Ties, overlap and proximity prove no cause, packet correlation, instruction ordering or admission.",
+    "The anchor is the earliest retained height-loss Reading observation or a retained first-null-after-local-true boundary. It is not guaranteed to be the first actual boarding loss or the instruction that caused it; no anchor is invented if absent.",
+    "Native closed=true may still carry pending/completion_unobserved rows because final cleanup follows its snapshot. Controller closed=false may be the final frozen timeout value because the publication slot closes without rewriting it.",
+    "Outer report recorded_at/status never refresh nested snapshots. Missing captures, dropped contexts, counts and refusal states cannot establish absence of native work or gameplay acceptance.",
+    "The code has received source/type/shape checking and syntax compilation only. Actual application to an authenticated future report remains unperformed; any unexpected source shape is an explicit unavailable analysis part, not permission for a permissive fallback."
+  ],
+  "actions": {
+    "original_endpoints": 0,
+    "artifact_endpoints": 0,
+    "copy_endpoints": 0,
+    "refs": 0,
+    "launches": 0,
+    "actual_report_parses": 0
+  }
+}

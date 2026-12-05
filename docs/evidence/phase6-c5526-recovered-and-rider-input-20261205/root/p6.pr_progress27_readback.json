@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "phase6_pr_progress27_exact_readback",
+  "pr": 206,
+  "body": {
+    "size_bytes": 25635,
+    "sha256": "34f43645899d771737bd579c7679c0650323160ea1cc27c5ee0194350560b105",
+    "git_blob": "b576f97e882d64ccb72b90929bbbf78a1e842f4e"
+  },
+  "intent": {
+    "size_bytes": 849,
+    "sha256": "2ac7a4e00ce44b947efec56dfe623b8a80b2d9abfdd52274d83a988be3e671a7",
+    "git_blob": "abb22511026209edabb0cd25fe658e683e993fac"
+  },
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "title": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "updated_at": "2026-12-05T20:04:55Z",
+  "whole_body_equal": true,
+  "protected_suffix_chars": 13217,
+  "protected_tail_chars": 6179,
+  "protected_regions_identical": true,
+  "no_completion_or_acceptance_claim": true
+}

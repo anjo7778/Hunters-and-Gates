@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "kind": "exact_c5526_two_file_combined_thread_and_prefix_proposal",
+  "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "inherited_thread_delta": {
+    "size_bytes": 2374,
+    "sha256": "7f885b0af467c6d428a82683118971641b3a8d514290bef1e8a73e02ad28a7b3",
+    "git_blob": "1ceea2a3c9c414dbd4595ec093d66093115fc350"
+  },
+  "index_units": "UTF-16 sequential intermediate",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "before": {
+        "size_bytes": 22325,
+        "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+        "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+      },
+      "after": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "edits": [
+        {
+          "label": "defer_thread_binding_from_mod_construction",
+          "at": 881,
+          "before": "    private final long clientThread=Thread.currentThread().getId();\n",
+          "after": "    // Bind once from an accepted client tick step, not mod construction.\n    private long clientThread=-1;\n"
+        },
+        {
+          "label": "reject_wrong_thread_step_without_rebinding",
+          "at": 4196,
+          "before": "            if(observation.closed)return;\n            observation.stepContext=null;observation.step=sequence;\n",
+          "after": "            if(observation.closed)return;\n            long currentThread=Thread.currentThread().getId();\n            if(observation.clientThread!=-1&&observation.clientThread!=currentThread){\n                observation.wrongThread=observation.inc(observation.wrongThread);return;\n            }\n            observation.stepContext=null;observation.step=sequence;\n"
+        },
+        {
+          "label": "bind_only_after_original_publication_accepts_step",
+          "at": 4597,
+          "before": "            if(!observation.publication.bind(observation.owner,next,sequence))return;\n            observation.stepContext=next;\n",
+          "after": "            if(!observation.publication.bind(observation.owner,next,sequence))return;\n            if(observation.clientThread==-1)observation.clientThread=currentThread;\n            observation.stepContext=next;\n"
+        },
+        {
+          "label": "scalar_prefix_in_each_existing_context",
+          "at": 1796,
+          "before": "        boolean localTrue;\n",
+          "after": "        boolean localTrue;\n        RiderPrefix riderPrefix;\n"
+        },
+        {
+          "label": "completed_frame_admission",
+          "at": 2876,
+          "before": "        boolean identityComplete=true,numericComplete=true;\n",
+          "after": "        boolean identityComplete=true,numericComplete=true,completed;\n"
+        },
+        {
+          "label": "bounded_transient_prefix_types",
+          "at": 3270,
+          "before": "    private RailBoardingControllerObservation(CityFixtureWatchdog watchdog){\n",
+          "after": "    /** Aggregate only until the first original forward request; no extra role/history. */\n    private static final class RiderPrefix {\n        final long row;\n        long firstEntry,firstFinite,firstForward,lastPoint;\n        int entries,abrupt,omitted,incomplete;\n        final int[] returns=new int[13];\n        final int[][] stages=new int[8][3];\n        List<Object> last;\n        boolean frozen;\n        RiderPrefix(long row){this.row=row;}\n    }\n    /** Transient primitive call token; never retains the returned native pair/vector. */\n    static final class RiderTrace {\n        final RailBoardingControllerObservation observation;\n        final Scope scope;\n        final RiderPrefix prefix;\n        final int entry;\n        int reason,attempted,normal,truth,car,numbers;\n        final double[] xyz=new double[3];\n        long finiteAt;\n        boolean carObserved,omitted,committed;\n        RiderTrace(RailBoardingControllerObservation observation,Scope scope,RiderPrefix prefix){\n            this.observation=observation;this.scope=scope;this.prefix=prefix;entry=prefix.entries;\n        }\n    }\n\n    private RailBoardingControllerObservation(CityFixtureWatchdog watchdog){\n"
+        },
+        {
+          "label": "mark_only_completed_existing_scalar_frame",
+          "at": 10285,
+          "before": "                context.roles[5]=row;\n            }\n            observation.changed();\n",
+          "after": "                context.roles[5]=row;\n            }\n            frame.completed=true;\n            observation.changed();\n"
+        },
+        {
+          "label": "pure_prefix_entry_taps_and_finally",
+          "at": 10472,
+          "before": "    static void failed(RailBoardingControllerObservation observation,Throwable error){\n",
+          "after": "    static RiderTrace riderBegin(RailBoardingControllerObservation observation,Frame frame){\n        if(observation==null||frame==null)return null;\n        try{synchronized(observation){\n            if(!frame.completed||!\"local_check\".equals(frame.point)||!frame.evaluated||!frame.result)return null;\n            Context context=observation.accepts(frame.scope);\n            if(context==null||context.roles[1]==null)return null;\n            RiderPrefix prefix=context.riderPrefix;\n            if(prefix==null){prefix=new RiderPrefix(context.roles[1].id);context.riderPrefix=prefix;}\n            if(prefix.frozen)return null;\n            if(prefix.entries>=MAX_CAPTURE||prefix.incomplete!=0){\n                if(prefix.omitted<MAX_CAPTURE)prefix.omitted++;\n                observation.changed();return null;\n            }\n            prefix.entries++;prefix.incomplete++;\n            prefix.lastPoint=System.nanoTime();if(prefix.firstEntry==0)prefix.firstEntry=prefix.lastPoint;\n            prefix.last=immutable(Arrays.asList(Integer.toString(prefix.entries),\"pending\",\"0\",\"0\",\"0\",null,null,null,null,false));\n            RiderTrace trace=new RiderTrace(observation,frame.scope,prefix);\n            observation.changed();return trace;\n        }}catch(Throwable error){try{observation.error(error);}catch(Throwable ignored){}return null;}\n    }\n    /** These taps always return the original primitive and never call native code. */\n    static boolean riderAttempt(RiderTrace trace,int site){\n        try{if(trace!=null)trace.attempted|=1<<site;}catch(Throwable ignored){}\n        return true;\n    }\n    static boolean riderTest(RiderTrace trace,int site,boolean value){\n        try{if(trace!=null){trace.normal|=1<<site;if(value)trace.truth|=1<<site;}}catch(Throwable ignored){}\n        return value;\n    }\n    static int riderCar(RiderTrace trace,int value){\n        try{if(trace!=null){trace.car=value;trace.carObserved=true;}}catch(Throwable ignored){}\n        return value;\n    }\n    static double riderNumber(RiderTrace trace,int axis,double value){\n        try{if(trace!=null){trace.xyz[axis]=value;trace.numbers|=1<<axis;}}catch(Throwable ignored){\n            try{if(trace!=null)trace.omitted=true;}catch(Throwable unused){}\n        }\n        return value;\n    }\n    static void riderFinite(RiderTrace trace){\n        try{if(trace!=null&&trace.finiteAt==0)trace.finiteAt=System.nanoTime();}catch(Throwable ignored){}\n    }\n    static boolean riderReturn(RiderTrace trace,int site){\n        try{if(trace!=null)trace.reason=site;}catch(Throwable ignored){}\n        return true;\n    }\n    static void riderForward(RiderTrace trace){riderFinish(trace,false,true);}\n    static void riderEnd(RiderTrace trace,boolean returned){riderFinish(trace,returned,false);}\n    private static void riderFinish(RiderTrace trace,boolean returned,boolean forward){\n        if(trace==null)return;\n        RailBoardingControllerObservation observation=trace.observation;\n        try{synchronized(observation){\n            if(trace.committed)return;\n            Context context=observation.accepts(trace.scope);\n            if(context==null||context.riderPrefix!=trace.prefix)return;\n            RiderPrefix prefix=trace.prefix;\n            if(prefix.frozen)return;\n            trace.committed=true;prefix.lastPoint=System.nanoTime();\n            if(trace.finiteAt!=0&&prefix.firstFinite==0)prefix.firstFinite=trace.finiteAt;\n            for(int site=0;site<8;site++){\n                int mask=1<<site;\n                if((trace.attempted&mask)!=0)prefix.stages[site][0]++;\n                if((trace.normal&mask)!=0)prefix.stages[site][1]++;\n                if((trace.truth&mask)!=0)prefix.stages[site][2]++;\n            }\n            if(forward){prefix.frozen=true;prefix.firstForward=prefix.lastPoint;}\n            else{\n                prefix.incomplete--;\n                if(!returned)prefix.abrupt++;\n                else if(trace.reason>=1&&trace.reason<=13)prefix.returns[trace.reason-1]++;\n                else if(prefix.omitted<MAX_CAPTURE)prefix.omitted++;\n            }\n            if(trace.omitted&&prefix.omitted<MAX_CAPTURE)prefix.omitted++;\n            prefix.last=immutable(Arrays.asList(Integer.toString(trace.entry),\n                    forward?\"first_forward\":!returned?\"abrupt\":Integer.toString(trace.reason),\n                    Integer.toString(trace.attempted),Integer.toString(trace.normal),Integer.toString(trace.truth),\n                    trace.carObserved?Integer.toString(trace.car):null,\n                    (trace.numbers&1)!=0?riderNumberText(trace.xyz[0]):null,\n                    (trace.numbers&2)!=0?riderNumberText(trace.xyz[1]):null,\n                    (trace.numbers&4)!=0?riderNumberText(trace.xyz[2]):null,trace.omitted));\n            observation.changed();\n        }}catch(Throwable error){try{observation.error(error);}catch(Throwable ignored){}}\n    }\n    private static String riderNumberText(double value){\n        return Double.isFinite(value)?Double.toString(value):\n                Double.isNaN(value)?\"nonfinite:NaN\":value>0?\"nonfinite:+Infinity\":\"nonfinite:-Infinity\";\n    }\n    private static String riderCounts(int[] values){\n        StringBuilder out=new StringBuilder();\n        for(int value:values){if(!out.isEmpty())out.append('|');out.append(value);}\n        return out.toString();\n    }\n    private List<String> riderPrefix(RiderPrefix prefix){\n        if(prefix==null)return null;\n        StringBuilder stages=new StringBuilder();\n        for(int[] values:prefix.stages){if(!stages.isEmpty())stages.append(';');stages.append(riderCounts(values));}\n        String times=prefix.firstEntry+\"|\"+(prefix.firstFinite==0?\"\":prefix.firstFinite)+\"|\"\n                +(prefix.firstForward==0?\"\":prefix.firstForward)+\"|\"+prefix.lastPoint;\n        return fragments(compact.toJson(Arrays.asList(Long.toString(prefix.row),\n                riderCounts(new int[]{prefix.entries,prefix.abrupt,prefix.omitted,prefix.incomplete,prefix.frozen?1:0}),\n                times,riderCounts(prefix.returns),stages.toString(),prefix.last)));\n    }\n\n    static void failed(RailBoardingControllerObservation observation,Throwable error){\n"
+        },
+        {
+          "label": "prefix_schema_without_changing_existing_rows",
+          "at": 26665,
+          "before": "        out.put(\"small_columns\",List.of(\"selected:vehicle/model\",\"same_current_player:approach/released\",\"rider:done/requests\",\"wait:height_lost/drift/posture\"));\n",
+          "after": "        out.put(\"small_columns\",List.of(\"selected:vehicle/model\",\"same_current_player:approach/released\",\"rider:done/requests\",\"wait:height_lost/drift/posture\"));\n        out.put(\"rider_prefix_schema\",1);\n        out.put(\"rider_prefix_encoding\",\"Join fragments; parse [row,counts,times,returns,stages,last]. Decimal strings; empty time unobserved. Later aggregate; incomplete at first-forward freeze; post-forward excluded.\");\n        out.put(\"rider_return_sites\",\"1:actor_gate|2:retained_door|3:offset_guard|4:finite_guard|5:done|6:relative_motion|7:request_bound|8:crouch|9:fleet|10:car_range|11:model|12:target|13:delta\");\n        out.put(\"rider_stage_sites\",\"0:offset_null|1:car_mismatch|2:right_null|3:left_null|4:local_null|5:finite_x|6:finite_y|7:finite_z\");\n"
+        },
+        {
+          "label": "context_prefix_only_no_new_rows",
+          "at": 28189,
+          "before": "            data.put(\"role_ids\",roleIds);data.put(\"rows\",rows);all.add(data);\n",
+          "after": "            data.put(\"role_ids\",roleIds);data.put(\"rows\",rows);data.put(\"rider_input_prefix\",riderPrefix(context.riderPrefix));all.add(data);\n"
+        },
+        {
+          "label": "null_argument_categories_no_history",
+          "at": 3537,
+          "before": "        final int[] returns=new int[13];\n",
+          "after": "        final int[] returns=new int[13],nullRequests=new int[3];\n"
+        },
+        {
+          "label": "transient_original_argument_values",
+          "at": 3996,
+          "before": "        final int entry;\n        int reason,attempted,normal,truth,car,numbers;\n",
+          "after": "        final int entry;\n        final long priorRequested;\n        long requested;\n        boolean requestedObserved;\n        int reason,attempted,normal,truth,car,numbers;\n"
+        },
+        {
+          "label": "capture_prior_scalar_not_a_new_read",
+          "at": 4282,
+          "before": "        RiderTrace(RailBoardingControllerObservation observation,Scope scope,RiderPrefix prefix){\n            this.observation=observation;this.scope=scope;this.prefix=prefix;entry=prefix.entries;\n",
+          "after": "        RiderTrace(RailBoardingControllerObservation observation,Scope scope,RiderPrefix prefix,long priorRequested){\n            this.observation=observation;this.scope=scope;this.prefix=prefix;entry=prefix.entries;this.priorRequested=priorRequested;\n"
+        },
+        {
+          "label": "pending_argument_explicitly_unevaluated",
+          "at": 11623,
+          "before": "            prefix.last=immutable(Arrays.asList(Integer.toString(prefix.entries),\"pending\",\"0\",\"0\",\"0\",null,null,null,null,false));\n            RiderTrace trace=new RiderTrace(observation,frame.scope,prefix);\n",
+          "after": "            prefix.last=immutable(Arrays.asList(Integer.toString(prefix.entries),\"pending\",\"0\",\"0\",\"0\",false,null,null,null,null,null,false));\n            RiderTrace trace=new RiderTrace(observation,frame.scope,prefix,frame.requested);\n"
+        },
+        {
+          "label": "transparent_long_argument_identity",
+          "at": 12478,
+          "before": "    static int riderCar(RiderTrace trace,int value){\n",
+          "after": "    static long riderRequested(RiderTrace trace,long value){\n        try{if(trace!=null){trace.requested=value;trace.requestedObserved=true;}}catch(Throwable ignored){}\n        return value;\n    }\n    static int riderCar(RiderTrace trace,int value){\n"
+        },
+        {
+          "label": "normal_null_return_categories",
+          "at": 14576,
+          "before": "            if(forward){prefix.frozen=true;prefix.firstForward=prefix.lastPoint;}\n",
+          "after": "            if((trace.normal&1)!=0&&(trace.truth&1)!=0&&trace.requestedObserved)\n                prefix.nullRequests[trace.requested==0?0:trace.requested==trace.priorRequested?1:2]++;\n            if(forward){prefix.frozen=true;prefix.firstForward=prefix.lastPoint;}\n"
+        },
+        {
+          "label": "exact_latest_argument_evaluation_and_value",
+          "at": 15367,
+          "before": "                    Integer.toString(trace.attempted),Integer.toString(trace.normal),Integer.toString(trace.truth),\n                    trace.carObserved?Integer.toString(trace.car):null,\n",
+          "after": "                    Integer.toString(trace.attempted),Integer.toString(trace.normal),Integer.toString(trace.truth),\n                    trace.requestedObserved,trace.requestedObserved?Long.toString(trace.requested):null,\n                    trace.carObserved?Integer.toString(trace.car):null,\n"
+        },
+        {
+          "label": "append_only_compact_null_argument_counts",
+          "at": 17134,
+          "before": "                times,riderCounts(prefix.returns),stages.toString(),prefix.last)));\n",
+          "after": "                times,riderCounts(prefix.returns),stages.toString(),prefix.last,riderCounts(prefix.nullRequests))));\n"
+        },
+        {
+          "label": "shorten_only_new_metadata_for_fixed_parent_budget",
+          "at": 27589,
+          "before": "        out.put(\"rider_prefix_encoding\",\"Join fragments; parse [row,counts,times,returns,stages,last]. Decimal strings; empty time unobserved. Later aggregate; incomplete at first-forward freeze; post-forward excluded.\");\n        out.put(\"rider_return_sites\",\"1:actor_gate|2:retained_door|3:offset_guard|4:finite_guard|5:done|6:relative_motion|7:request_bound|8:crouch|9:fleet|10:car_range|11:model|12:target|13:delta\");\n        out.put(\"rider_stage_sites\",\"0:offset_null|1:car_mismatch|2:right_null|3:left_null|4:local_null|5:finite_x|6:finite_y|7:finite_z\");\n",
+          "after": "        out.put(\"rider_prefix_encoding\",\"Join fragments; parse [row,counts,times,returns,stages,last,null_requests]. Later aggregate; freezes after original forward.\");\n        out.put(\"rider_return_sites\",\"actor|door|offset|finite|done|motion|bound|crouch|fleet|car|model|target|delta\");\n        out.put(\"rider_stage_sites\",\"offset_null|car_mismatch|right_null|left_null|local_null|finite_x|finite_y|finite_z\");\n"
+        },
+        {
+          "label": "shorten_new_encoding_label_only_to_preserve_full_projection_reserve",
+          "at": 27589,
+          "before": "        out.put(\"rider_prefix_encoding\",\"Join fragments; parse [row,counts,times,returns,stages,last,null_requests]. Later aggregate; freezes after original forward.\");\n",
+          "after": "        out.put(\"rider_prefix_encoding\",\"JSON fragments: [row,counts,times,returns,stages,last,null_requests].\");\n"
+        },
+        {
+          "label": "document_scalar_prefix_columns_and_zero_partition",
+          "at": 16490,
+          "before": "    private List<String> riderPrefix(RiderPrefix prefix){\n",
+          "after": "    /**\n     * counts: entries/abrupt/omitted/incomplete/frozen; times: first entry,\n     * first finite-offset point, first forward point, latest prefix point.\n     * Null-request categories partition normally returned null offsets:\n     * zero, nonzero equal to this call's earlier local-query argument,\n     * nonzero different. Missing argument capture is not classified as zero.\n     * last: entry/reason/attempted mask/normal mask/true mask/argument evaluated/\n     * argument/car/x/y/z/omitted. Stages commit at return or forward, not entry.\n     * Forward freezes an incomplete invocation before its later receipt/return.\n     */\n    private List<String> riderPrefix(RiderPrefix prefix){\n"
+        }
+      ]
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "before": {
+        "size_bytes": 163071,
+        "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+        "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+      },
+      "after": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "edits": [
+        {
+          "label": "carry_existing_completed_frame_to_original_continue",
+          "at": 40860,
+          "before": "        if(rail)observeRailController(ride,leg,\"local_check\",controllerEvaluated,controllerRequested,controllerLocal);\n",
+          "after": "        RailBoardingControllerObservation.Frame controllerFrame=null;\n        if(rail)controllerFrame=observeRailController(ride,leg,\"local_check\",controllerEvaluated,controllerRequested,controllerLocal);\n"
+        },
+        {
+          "label": "pass_scalar_token_only_at_original_call",
+          "at": 41312,
+          "before": "                continueRailRiderInput(ride,leg);return false;\n",
+          "after": "                continueRailRiderInput(ride,leg,controllerFrame);return false;\n"
+        },
+        {
+          "label": "original_rider_method_return_sites_and_lazy_primitive_taps",
+          "at": 76822,
+          "before": "    private void continueRailRiderInput(Ride ride,Leg leg){\n        stopWalking();\n        var door=leg.railApproachDoor;\n        if(mc.player==null||mc.level==null||mc.screen!=null||door==null||door.vehicle!=leg.vehicle\n                ||leg.railApproachPlayer!=mc.player)return;\n        if(leg.railRiderInputDoor==null){leg.railRiderInputDoor=door;leg.railRiderInputPlayer=mc.player;}\n        if(leg.railRiderInputPlayer!=mc.player||!sameRailDoor(leg.railRiderInputDoor,door))return;\n        var riding=VehicleRidingMovement.getRidingVehicleCarNumberAndOffset(leg.vehicle);\n        if(riding==null||riding.leftInt()!=door.car||riding.right()==null||riding.right().left()==null)return;\n        Vec3 local=riding.right().left();\n        if(!Double.isFinite(local.x)||!Double.isFinite(local.y)||!Double.isFinite(local.z))return;\n        recordRailRiderInput(ride,leg,\"client_riding_unacknowledged\",local,null);\n        if(leg.railRiderInputDone)return;\n        if(leg.railRiderInputStart!=null&&Math.abs(mc.player.zza)>.5\n                &&local.subtract(leg.railRiderInputStart).horizontalDistanceSqr()>1e-8){\n            leg.railRiderInputDone=true;\n            recordRailRiderInput(ride,leg,\"native_relative_motion_observed\",local,null);return;\n        }\n        if(leg.railRiderInputRequests>=32){\n            leg.railRiderInputDone=true;\n            recordRailRiderInput(ride,leg,\"ordinary_input_bound_reached\",local,null);return;\n        }\n        setRailWaitingCrouch(false);\n        if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return;\n        var bodies=MinecraftClientData.getInstance().vehicles.stream().filter(v->v.getId()==leg.vehicle).limit(2).toList();\n        if(bodies.size()!=1)return;\n        var vehicle=bodies.getFirst();var cars=vehicle.getVehicleCarsAndPositions();\n        if(door.car<0||door.car>=cars.size()||cars.size()>32)return;\n        var pair=cars.get(door.car);\n        if(!pair.left().getVehicleId().equals(door.model))return;\n        var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;\n        for(var bogie:pair.right()){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();\n            poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}\n        var pose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);\n        List<Vec3> targets=new ArrayList<>();\n        CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),door.model,resource->{\n            var model=resource.left();if(!model.getId().equals(door.model))return;\n            var cache=model.getCachedVehicleResource(door.car,cars.size());\n            if(cache==null||!cache.doorways.contains(door.box)||cache.floors.size()>32)return;\n            double half=mc.player.getBbWidth()/2.0+1e-4;\n            if(!Double.isFinite(half)||half<=0||half>1)return;\n            for(var floor:cache.floors){\n                double minX=floor.minX+half,maxX=floor.maxX-half,minZ=floor.minZ+half,maxZ=floor.maxZ-half;\n                if(minX>=maxX||minZ>=maxZ)continue;\n                var inside=new Vec3(Math.clamp(local.x,minX,maxX),local.y,Math.clamp(local.z,minZ,maxZ));\n                if(inside.subtract(local).horizontalDistanceSqr()<1e-8){\n                    for(var candidate:List.of(inside.add(.25,0,0),inside.add(-.25,0,0),inside.add(0,0,.25),inside.add(0,0,-.25)))\n                        if(candidate.x>=minX&&candidate.x<=maxX&&candidate.z>=minZ&&candidate.z<=maxZ\n                                &&railFloorSegment(cache.floors,floor,local,candidate))targets.add(candidate);\n                }else if(inside.subtract(local).horizontalDistanceSqr()<=.5*.5\n                        &&railFloorSegment(cache.floors,floor,local,inside))targets.add(inside);\n            }\n        });\n        var target=targets.stream().min(Comparator.comparingDouble((Vec3 v)->v.distanceToSqr(local))\n                .thenComparingDouble(Vec3::x).thenComparingDouble(Vec3::z)).orElse(null);\n        if(target==null)return;\n        var worldTarget=pose.transformForwards(target,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n        var worldLocal=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n        var delta=worldTarget.subtract(worldLocal);\n        if(!Double.isFinite(delta.x)||!Double.isFinite(delta.z)||delta.horizontalDistanceSqr()<1e-8\n                ||delta.horizontalDistanceSqr()>.5*.5+1e-8)return;\n        if(leg.railRiderInputStart==null)leg.railRiderInputStart=local;\n        mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);\n        mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(false);leg.railRiderInputRequests++;\n        recordRailRiderInput(ride,leg,\"ordinary_native_rider_input_requested\",local,target);\n    }\n",
+          "after": "    private void continueRailRiderInput(Ride ride,Leg leg,RailBoardingControllerObservation.Frame frame){\n        var trace=RailBoardingControllerObservation.riderBegin(railControllerObservation,frame);\n        boolean returned=false;\n        try{\n        stopWalking();\n        var door=leg.railApproachDoor;\n        if(mc.player==null||mc.level==null||mc.screen!=null||door==null||door.vehicle!=leg.vehicle\n                ||leg.railApproachPlayer!=mc.player){returned=RailBoardingControllerObservation.riderReturn(trace,1);return;}\n        if(leg.railRiderInputDoor==null){leg.railRiderInputDoor=door;leg.railRiderInputPlayer=mc.player;}\n        if(leg.railRiderInputPlayer!=mc.player||!sameRailDoor(leg.railRiderInputDoor,door)){returned=RailBoardingControllerObservation.riderReturn(trace,2);return;}\n        RailBoardingControllerObservation.riderAttempt(trace,0);\n        var riding=VehicleRidingMovement.getRidingVehicleCarNumberAndOffset(leg.vehicle);\n        RailBoardingControllerObservation.riderTest(trace,0,riding==null);\n        if(riding==null||(RailBoardingControllerObservation.riderAttempt(trace,1)&&RailBoardingControllerObservation.riderTest(trace,1,RailBoardingControllerObservation.riderCar(trace,riding.leftInt())!=door.car))\n                ||(RailBoardingControllerObservation.riderAttempt(trace,2)&&RailBoardingControllerObservation.riderTest(trace,2,riding.right()==null))\n                ||(RailBoardingControllerObservation.riderAttempt(trace,3)&&RailBoardingControllerObservation.riderTest(trace,3,riding.right().left()==null))){returned=RailBoardingControllerObservation.riderReturn(trace,3);return;}\n        RailBoardingControllerObservation.riderAttempt(trace,4);\n        Vec3 local=riding.right().left();\n        RailBoardingControllerObservation.riderTest(trace,4,local==null);\n        if((RailBoardingControllerObservation.riderAttempt(trace,5)&&!RailBoardingControllerObservation.riderTest(trace,5,Double.isFinite(RailBoardingControllerObservation.riderNumber(trace,0,local.x))))\n                ||(RailBoardingControllerObservation.riderAttempt(trace,6)&&!RailBoardingControllerObservation.riderTest(trace,6,Double.isFinite(RailBoardingControllerObservation.riderNumber(trace,1,local.y))))\n                ||(RailBoardingControllerObservation.riderAttempt(trace,7)&&!RailBoardingControllerObservation.riderTest(trace,7,Double.isFinite(RailBoardingControllerObservation.riderNumber(trace,2,local.z))))){returned=RailBoardingControllerObservation.riderReturn(trace,4);return;}\n        RailBoardingControllerObservation.riderFinite(trace);\n        recordRailRiderInput(ride,leg,\"client_riding_unacknowledged\",local,null);\n        if(leg.railRiderInputDone){returned=RailBoardingControllerObservation.riderReturn(trace,5);return;}\n        if(leg.railRiderInputStart!=null&&Math.abs(mc.player.zza)>.5\n                &&local.subtract(leg.railRiderInputStart).horizontalDistanceSqr()>1e-8){\n            leg.railRiderInputDone=true;\n            recordRailRiderInput(ride,leg,\"native_relative_motion_observed\",local,null);{returned=RailBoardingControllerObservation.riderReturn(trace,6);return;}\n        }\n        if(leg.railRiderInputRequests>=32){\n            leg.railRiderInputDone=true;\n            recordRailRiderInput(ride,leg,\"ordinary_input_bound_reached\",local,null);{returned=RailBoardingControllerObservation.riderReturn(trace,7);return;}\n        }\n        setRailWaitingCrouch(false);\n        if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown()){returned=RailBoardingControllerObservation.riderReturn(trace,8);return;}\n        var bodies=MinecraftClientData.getInstance().vehicles.stream().filter(v->v.getId()==leg.vehicle).limit(2).toList();\n        if(bodies.size()!=1){returned=RailBoardingControllerObservation.riderReturn(trace,9);return;}\n        var vehicle=bodies.getFirst();var cars=vehicle.getVehicleCarsAndPositions();\n        if(door.car<0||door.car>=cars.size()||cars.size()>32){returned=RailBoardingControllerObservation.riderReturn(trace,10);return;}\n        var pair=cars.get(door.car);\n        if(!pair.left().getVehicleId().equals(door.model)){returned=RailBoardingControllerObservation.riderReturn(trace,11);return;}\n        var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;\n        for(var bogie:pair.right()){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();\n            poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}\n        var pose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);\n        List<Vec3> targets=new ArrayList<>();\n        CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),door.model,resource->{\n            var model=resource.left();if(!model.getId().equals(door.model))return;\n            var cache=model.getCachedVehicleResource(door.car,cars.size());\n            if(cache==null||!cache.doorways.contains(door.box)||cache.floors.size()>32)return;\n            double half=mc.player.getBbWidth()/2.0+1e-4;\n            if(!Double.isFinite(half)||half<=0||half>1)return;\n            for(var floor:cache.floors){\n                double minX=floor.minX+half,maxX=floor.maxX-half,minZ=floor.minZ+half,maxZ=floor.maxZ-half;\n                if(minX>=maxX||minZ>=maxZ)continue;\n                var inside=new Vec3(Math.clamp(local.x,minX,maxX),local.y,Math.clamp(local.z,minZ,maxZ));\n                if(inside.subtract(local).horizontalDistanceSqr()<1e-8){\n                    for(var candidate:List.of(inside.add(.25,0,0),inside.add(-.25,0,0),inside.add(0,0,.25),inside.add(0,0,-.25)))\n                        if(candidate.x>=minX&&candidate.x<=maxX&&candidate.z>=minZ&&candidate.z<=maxZ\n                                &&railFloorSegment(cache.floors,floor,local,candidate))targets.add(candidate);\n                }else if(inside.subtract(local).horizontalDistanceSqr()<=.5*.5\n                        &&railFloorSegment(cache.floors,floor,local,inside))targets.add(inside);\n            }\n        });\n        var target=targets.stream().min(Comparator.comparingDouble((Vec3 v)->v.distanceToSqr(local))\n                .thenComparingDouble(Vec3::x).thenComparingDouble(Vec3::z)).orElse(null);\n        if(target==null){returned=RailBoardingControllerObservation.riderReturn(trace,12);return;}\n        var worldTarget=pose.transformForwards(target,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n        var worldLocal=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n        var delta=worldTarget.subtract(worldLocal);\n        if(!Double.isFinite(delta.x)||!Double.isFinite(delta.z)||delta.horizontalDistanceSqr()<1e-8\n                ||delta.horizontalDistanceSqr()>.5*.5+1e-8){returned=RailBoardingControllerObservation.riderReturn(trace,13);return;}\n        if(leg.railRiderInputStart==null)leg.railRiderInputStart=local;\n        mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);\n        mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(false);leg.railRiderInputRequests++;\n        RailBoardingControllerObservation.riderForward(trace);\n        recordRailRiderInput(ride,leg,\"ordinary_native_rider_input_requested\",local,target);\n        returned=true;\n        }finally{RailBoardingControllerObservation.riderEnd(trace,returned);}\n    }\n"
+        },
+        {
+          "label": "return_existing_frame_without_new_capture",
+          "at": 114438,
+          "before": "    private void observeRailController(Ride ride,Leg leg,String point,boolean evaluated,long requested,boolean result){\n        if(railControllerObservation==null)return;\n",
+          "after": "    private RailBoardingControllerObservation.Frame observeRailController(Ride ride,Leg leg,String point,boolean evaluated,long requested,boolean result){\n        if(railControllerObservation==null)return null;\n"
+        },
+        {
+          "label": "null_frame_passthrough",
+          "at": 115089,
+          "before": "            if(frame==null)return;\n            var path=leg.railApproachPath;int index=leg.railApproachPoint,size=path.size();\n",
+          "after": "            if(frame==null)return null;\n            var path=leg.railApproachPath;int index=leg.railApproachPoint,size=path.size();\n"
+        },
+        {
+          "label": "return_only_already_completed_frame",
+          "at": 117225,
+          "before": "            RailBoardingControllerObservation.complete(railControllerObservation,frame,state);\n        }catch(Throwable error){try{RailBoardingControllerObservation.failed(railControllerObservation,error);}catch(Throwable ignored){}}\n    }\n",
+          "after": "            RailBoardingControllerObservation.complete(railControllerObservation,frame,state);\n            return frame;\n        }catch(Throwable error){try{RailBoardingControllerObservation.failed(railControllerObservation,error);}catch(Throwable ignored){}}\n        return null;\n    }\n"
+        },
+        {
+          "label": "tap_only_original_offset_getter_argument",
+          "at": 77693,
+          "before": "        var riding=VehicleRidingMovement.getRidingVehicleCarNumberAndOffset(leg.vehicle);\n",
+          "after": "        var riding=VehicleRidingMovement.getRidingVehicleCarNumberAndOffset(RailBoardingControllerObservation.riderRequested(trace,leg.vehicle));\n"
+        }
+      ]
+    }
+  ]
+}

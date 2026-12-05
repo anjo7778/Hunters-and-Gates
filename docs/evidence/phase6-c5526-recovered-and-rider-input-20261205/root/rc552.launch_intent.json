@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "root_c5526_reader_single_atomic_branch_launch_intent",
+  "at_utc": "2026-12-05 16:34:21 UTC",
+  "contract": {
+    "size_bytes": 4034,
+    "sha256": "c3672dea0239b96f3724c1ec010f5f4e8abce20985d369f9601b7445ebaf9308",
+    "git_blob": "6ce0d31c895eb16a23265c715279a197c7fc5ae8"
+  },
+  "branch": "diagnostic/phase6-c5526-rail-originals-20261205",
+  "sha": "fc695619b69d6eb2da2592ead7be643c38a2e91c",
+  "expected_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "atomic_create_only": true,
+  "force": false,
+  "original_artifact_id": 15941385115,
+  "original_ZIP_consumption_receipt_required_before_create": true,
+  "original_requests_by_root_so_far": 0,
+  "native_execution": false
+}

@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "kind": "actual_c5526_controller_gap_and_proposed_thread_binding_correction",
+  "verdict": "OBSERVATION_THREAD_BINDING_DEFECT_SUPPORTED; ONE_FILE_PROPOSAL_PENDING_ROOT_REVIEW",
+  "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "actual_evidence": {
+    "derived": {
+      "size_bytes": 343837,
+      "sha256": "1c3c3be817d310231a76266dc5a8f162084c8203fae167225b4750d51286e490",
+      "git_blob": "3567746561743b69ac169ca64e49a0c2a5a4b9b4"
+    },
+    "original_report_identity": {
+      "bytes": 881236,
+      "sha256": "f8baf9a1fb77a4c4a90ccff888d5d242fce5e101c967eef00547065ee9dbc102",
+      "git_blob": "c10a599bf4ac7f2e117463e99beceb2f9af0cfbf"
+    },
+    "parser_reinvoked": false,
+    "issues": [],
+    "component": {
+      "closed": true,
+      "step": "786",
+      "publication": "787",
+      "contexts": [],
+      "count_columns": [
+        "extra_contexts",
+        "stale_completions",
+        "closed_points",
+        "wrong_thread",
+        "observer_errors",
+        "publication_refusals"
+      ],
+      "counts": [
+        "0",
+        "0",
+        "0",
+        "51030",
+        "0",
+        "0"
+      ],
+      "last_error": null,
+      "saturated": false
+    },
+    "posture_appearances": 0
+  },
+  "cause": [
+    "The helper captures Thread.currentThread().getId() as a final field during construction. The fresh actual source path shows ClientTestEntrypoint's @Mod constructor directly creates WorldSmoke, whose constructor creates this helper before registering the client tick callback.",
+    "WorldSmoke's only step bridge is armNextStep, reached from its existing ClientTickEvent.Post callback. Transit scalar begin/complete and posture-scope/returned-copy calls are driven by those original client-side step conditions; the original server lambda carries the opaque scope but does not call the helper.",
+    "current() rejects a different thread before context admission and increments wrongThread. The authenticated final snapshot contains exactly 51,030 such refusals, no contexts and no observer error/refusal counts. This is direct evidence of the capture-owner mismatch; the actual numeric/name identities of the constructor and callback threads were not recorded.",
+    "step() publishes without applying that thread guard, explaining why step 786 / publication 787 can coexist with zero contexts. close() publishes its final snapshot before clearing contexts, so the displayed empty contexts are not an artifact of the subsequent reference cleanup.",
+    "postureScope consequently returns null; the returned-reading bridge sees no scope and adds no map. The helper can therefore omit both state rows and already-returned Reading copies despite being enabled. This does not establish any gameplay cause, native authority result or late native packet explanation."
+  ],
+  "proposal": {
+    "source": {
+      "size_bytes": 22702,
+      "sha256": "fa5e90575199d32c9ae9ae24499e560b94d0d269bacad3ec7bd7c18a973a018e",
+      "git_blob": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f"
+    },
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+    "delta_bytes": 377,
+    "changes": "Initialize clientThread to the unbound sentinel. In the existing step method, reject a different thread once bound before changing stepContext. Bind once only after the original publication.bind accepts the first step. All new access remains under the existing helper monitor.",
+    "client_safety": "The binding site has one existing WorldSmoke call site on ClientTickEvent.Post. No server completion or first arbitrary capture may choose or replace the owner. current(), scope owner/step checks, immutable scalar freeze, late-completion rejection and close cleanup remain byte-identical.",
+    "preserved": "World, Transit and Watchdog sources are unchanged. No native call, argument evaluation, actor, posture, key input, path, height guard, timer, deadline, report schema, role/capture limit or serialization cap changes. No owner Thread object is retained.",
+    "limits": "This corrects only capture-thread eligibility. Existing first/latest local rows still precede continueRailRiderInput and cannot identify its later early-return reason. No improved runtime capture or gameplay outcome is claimed without a separately reviewed run."
+  },
+  "artifacts": {
+    "derivation": {
+      "size_bytes": 2374,
+      "sha256": "7f885b0af467c6d428a82683118971641b3a8d514290bef1e8a73e02ad28a7b3",
+      "git_blob": "1ceea2a3c9c414dbd4595ec093d66093115fc350"
+    },
+    "unified_patch": {
+      "size_bytes": 1859,
+      "sha256": "3c897ccf5fe4b429af4e6b2a49e5921e97d31a03cb9fe5788a8bbebc05fe7e47",
+      "git_blob": "f5ee096a6f474d9a40d7f61c25ff8fe741efb337"
+    },
+    "checker": {
+      "size_bytes": 5340,
+      "sha256": "5849bb0fb65c4c0b1b24d96b39371d5e6d6e86cb32acf831feb6263df8afa3b6",
+      "git_blob": "b498fa288de881dc452457a4007efa1b779374d6"
+    },
+    "proof": {
+      "size_bytes": 3362,
+      "sha256": "d5e95e59e3f69b2a50d2ad757bdd49c1fb4d43a273f959c12cec1d3f8b4ca652",
+      "git_blob": "7df9becdbb224ed131d6f635582d91e62652ba1a"
+    },
+    "inputs": {
+      "size_bytes": 2404,
+      "sha256": "76196ac345d6bdcb06286bc79334e4bc42cd73ad28a6eeb16bfcb4a537a19f3d",
+      "git_blob": "e85dea81a9b4fb8aa47c70f6854ef4d179878fd3"
+    },
+    "source_directory": {
+      "size_bytes": 115083,
+      "sha256": "0b0a0a717662d9d435e8c5faef6176a361f36af10b3afeed8232356c6a588b95",
+      "git_blob": "28422094164cd8b8e41491fa37a283fbf3d35003"
+    }
+  },
+  "validation": {
+    "static_checks": 75,
+    "indexed_spans": 3,
+    "unified_hunks": 2,
+    "whole_forward_reverse": true,
+    "unchanged_current_through_EOF": {
+      "size_bytes": 17792,
+      "sha256": "913d454ae85249b207273fcd1233d9f83442aef7ca26ae7495cad772758f6bb6",
+      "git_blob": "85d1318fd2c750cec51a75807ce4790a76d18b75"
+    },
+    "compiled_or_executed": false
+  },
+  "exact_source_excerpts": [
+    {
+      "label": "mod_entrypoint_constructs_world",
+      "source": "42e59f96404639b0c34d2e3689e860913b497ef4",
+      "lines": [
+        7,
+        18
+      ],
+      "utf16_start": 207,
+      "utf8_start": 207,
+      "identity": {
+        "size_bytes": 810,
+        "sha256": "2ebc42d98e72755680f96b0942b8c132556a1b16d928670b7b25b7c82bf805b7",
+        "git_blob": "33c78474c4ccf36c489a10274b5af2dd73e9e162"
+      },
+      "text": "@Mod(value = \"huntersgates_client_test\", dist = Dist.CLIENT)\npublic final class ClientTestEntrypoint {\n    public ClientTestEntrypoint() {\n        boolean powers = Boolean.getBoolean(\"huntersgates.clientSmoke\");\n        boolean cities = Boolean.getBoolean(\"huntersgates.citySmoke\");\n        boolean terrain = Boolean.getBoolean(\"huntersgates.cityAudit\");\n        boolean modern = Boolean.getBoolean(\"huntersgates.modernSmoke\");\n        if ((powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) + (modern ? 1 : 0) != 1)\n            throw new IllegalStateException(\"Select exactly one isolated client test profile.\");\n        if (modern) new RenderedModernWorldSmoke();\n        else if (terrain) new RenderedCityTerrainAudit();\n        else if (cities) new RenderedCitySmoke(); else new RenderedClientSmoke();\n"
+    },
+    {
+      "label": "world_constructor_creates_observer_before_callbacks",
+      "source": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+      "lines": [
+        124,
+        136
+      ],
+      "utf16_start": 7018,
+      "utf8_start": 7018,
+      "identity": {
+        "size_bytes": 1016,
+        "sha256": "7e33ba561e92fdb85e86ca854d6a444ef0ae53fa69ebf4645c2bd1f4aacc7b1e",
+        "git_blob": "aea305f197fe738dcdff2dcb5698c0393e65e95a"
+      },
+      "text": "    public RenderedModernWorldSmoke(){\n        if(!Boolean.getBoolean(\"huntersgates.modernSmoke\"))throw new IllegalStateException(\"Select the isolated modern client profile\");\n        ModernRuntimeCostProbe.arm();\n        watchdog=new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.MODERN,output,started,TOTAL_LIMIT,STEP_LIMIT);\n        charterObservation=JourneyCharterAvailabilityObservation.create(watchdog,!FERRY_ONLY&&orderProbe==null);\n        railControllerObservation=RailBoardingControllerObservation.create(watchdog,!FERRY_ONLY&&orderProbe==null);\n        observerProtection=new ModernObserverProtection(watchdog::active);\n        NeoForge.EVENT_BUS.addListener(this::tick);\n        NeoForge.EVENT_BUS.addListener(this::rendered);\n        NeoForge.EVENT_BUS.addListener(this::frame);\n        if(orderProbe!=null)NeoForge.EVENT_BUS.register(this);\n        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre e)->{if(mc.screen==null)mc.mouseHandler.releaseMouse();});\n        plan();report(\"running\",null);\n"
+    },
+    {
+      "label": "constructor_thread_field",
+      "source": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+      "lines": [
+        23,
+        24
+      ],
+      "utf16_start": 836,
+      "utf8_start": 836,
+      "identity": {
+        "size_bytes": 113,
+        "sha256": "68c343aa44b0fb3628e2e363f33bdde7747d2a3a86966a5db8cc50aee372e9e9",
+        "git_blob": "0af0854564d54f85b1ac3dc76465febdfa54a2fa"
+      },
+      "text": "    private final Object owner=new Object();\n    private final long clientThread=Thread.currentThread().getId();\n"
+    },
+    {
+      "label": "old_step_has_no_thread_check_but_capture_does",
+      "source": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+      "lines": [
+        86,
+        101
+      ],
+      "utf16_start": 3997,
+      "utf8_start": 3997,
+      "identity": {
+        "size_bytes": 818,
+        "sha256": "2a32575b4dd5b794cab6d42eb7dadabdf06703d348297ca7286c87c726b4f25a",
+        "git_blob": "8827aa5971e67cf83ed0e4994f33e39338a52328"
+      },
+      "text": "    static void step(RailBoardingControllerObservation observation,long sequence){\n        if(observation==null)return;\n        synchronized(observation){try{\n            if(observation.closed)return;\n            observation.stepContext=null;observation.step=sequence;\n            Object next=new Object();\n            if(!observation.publication.bind(observation.owner,next,sequence))return;\n            observation.stepContext=next;\n            observation.changed();\n        }catch(Throwable error){observation.error(error);}}\n    }\n    private boolean current(){\n        if(closed){closedPoints=inc(closedPoints);return false;}\n        if(Thread.currentThread().getId()!=clientThread){wrongThread=inc(wrongThread);return false;}\n        return stepContext!=null&&publication.accepts(owner,stepContext,step);\n    }\n"
+    },
+    {
+      "label": "client_tick_callback",
+      "source": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+      "lines": [
+        535,
+        538
+      ],
+      "utf16_start": 48947,
+      "utf8_start": 48947,
+      "identity": {
+        "size_bytes": 156,
+        "sha256": "0e17b334d8e4e72f3d59c4f32fbb77a653d15d129c81668c2403a37d52b322d0",
+        "git_blob": "13b06bddcc5b85e5d45f9fbe8469c992636df369"
+      },
+      "text": "    private void tick(ClientTickEvent.Post e){\n        if(finished||!watchdog.active()||activeTick)return;activeTick=true;\n        try{\n            tick++;\n"
+    },
+    {
+      "label": "client_tick_drives_only_step_bridge",
+      "source": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+      "lines": [
+        555,
+        572
+      ],
+      "utf16_start": 50824,
+      "utf8_start": 50824,
+      "identity": {
+        "size_bytes": 1564,
+        "sha256": "d061b28beec4801b1c5c1fe4ca690ebdbf1aa586e1047d9239b4048d2762dcba",
+        "git_blob": "7ce3c68224dff64d1ea7d5f121e8d4e2e57a38b0"
+      },
+      "text": "            if(step==null&&!armNextStep())return;\n            if(stepNeedsStart){if(mc.screen!=null&&frames==lastGuiFrame)return;stepNeedsStart=false;step.start.run();}\n            if(step.done.getAsBoolean()){\n                if(!watchdog.completeStep(stepToken))return;passed.add(step.name);step=null;if(mc.screen!=null)lastGuiFrame=frames;\n                // Arm the next deadline before yielding to rendering or world\n                // startup. A stalled frame between steps must not escape the\n                // per-step limit and run until the much longer suite deadline.\n                armNextStep();\n            }\n        }catch(Throwable error){fail(error);}finally{activeTick=false;}\n    }\n    private boolean armNextStep(){\n        step=steps.poll();\n        if(step==null){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);if(!watchdog.finish())return false;finished=true;report(\"passed\",null);LOG.info(\"HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots\",passed.size(),screenshots.size());mc.stop();return false;}\n        LOG.info(\"Modern verification: {}\",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;\n        JourneyCharterAvailabilityObservation.step(charterObservation,stepToken);\n        RailBoardingControllerObservation.step(railControllerObservation,stepToken);\n        stepNeedsStart=true;report(\"running\",null);return true;\n"
+    },
+    {
+      "label": "posture_scope_and_returned_copy_bridge",
+      "source": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+      "lines": [
+        1554,
+        1566
+      ],
+      "utf16_start": 116465,
+      "utf8_start": 116465,
+      "identity": {
+        "size_bytes": 1253,
+        "sha256": "e83725607a4bb1dae8b6d655a016696fb4c67ad3198c18644b7e529add0a0804",
+        "git_blob": "b1847a659d13233dc8c58b5288b613d48f504190"
+      },
+      "text": "    private RailBoardingControllerObservation.Scope controllerPostureScope(Ride ride,Leg leg){\n        if(railControllerObservation==null)return null;\n        try{return RailBoardingControllerObservation.postureScope(railControllerObservation,ride.name,ride.ticket,ride.legs.indexOf(leg)+1);}\n        catch(Throwable error){try{RailBoardingControllerObservation.failed(railControllerObservation,error);}catch(Throwable ignored){}return null;}\n    }\n    private void observeRailControllerReading(Ride ride,Leg leg,Map<String,Object> sample,RailBoardingObservation observed){\n        if(railControllerObservation==null||observed.controllerScope()==null)return;\n        try{\n            var reading=observed.reading();\n            var copied=RailBoardingControllerObservation.posture(railControllerObservation,observed.controllerScope(),\n                    ride.name,ride.ticket,ride.legs.indexOf(leg)+1,observed.requestedVehicle(),reading.serverTick(),reading.nativeMillis(),reading.observedAtNanos(),reading.ridingVehicle());\n            if(!copied.isEmpty())sample.put(\"rail_boarding_controller_reading\",copied);\n        }catch(Throwable error){try{RailBoardingControllerObservation.failed(railControllerObservation,error);}catch(Throwable ignored){}}\n"
+    },
+    {
+      "label": "scope_is_before_original_server_lambda",
+      "source": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+      "lines": [
+        1617,
+        1624
+      ],
+      "utf16_start": 122046,
+      "utf8_start": 122046,
+      "identity": {
+        "size_bytes": 704,
+        "sha256": "fe4e7ff3315c3d3c0e97c74e3d8cb2611d58e5a84f8d5c69a3bea13f2fe99613",
+        "git_blob": "dfe853adcdc9335ed90a0bf0b9d4a83378471d53"
+      },
+      "text": "        var controllerScope=controllerPostureScope(ride,leg);\n        leg.railPending=server.submit(()->{\n            var player=server.getPlayerList().getPlayer(playerId);require(player!=null,\"Native rail observer left the server\");\n            if(leg.railObserver==null)leg.railObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,org.mtr.core.data.TransportMode.TRAIN);\n            long controllerRequested;\n            return new RailBoardingObservation(leg.railObserver.read(player,controllerRequested=leg.vehicle),railServerPosture(player,!trigger.isEmpty()),reason,trigger,\n                    controllerRequested,controllerScope);\n        });\n"
+    },
+    {
+      "label": "publication_bind_and_accept_guards",
+      "source": "2463c834d44120840a6cbc40218e873d90739f9b",
+      "lines": [
+        179,
+        188
+      ],
+      "utf16_start": 8657,
+      "utf8_start": 8657,
+      "identity": {
+        "size_bytes": 696,
+        "sha256": "c256620f5c86e1eff023a5ba6a84a97f630af5483405bb8cb48e0187e7bf1ddc",
+        "git_blob": "b6d6605297e193011e897079b3274b3285041423"
+      },
+      "text": "        synchronized boolean bind(Object owner,Object context,long step){\n            State state=deadlines.snapshot();\n            if(closed||this.owner!=owner||context==null||state.phase()!=Phase.ACTIVE\n                    ||state.step().isEmpty()||state.sequence()!=step||step<=this.step)return false;\n            this.context=context;this.step=step;version=-1;return true;\n        }\n        synchronized boolean accepts(Object owner,Object context,long step){\n            State state=deadlines.snapshot();\n            return !closed&&this.owner==owner&&this.context==context&&this.step==step\n                    &&state.phase()==Phase.ACTIVE&&!state.step().isEmpty()&&state.sequence()==step;\n"
+    }
+  ],
+  "actions": {
+    "report_parser_invocations": 0,
+    "original_requests": 0,
+    "archive_requests": 0,
+    "native_execution": 0,
+    "ref_actions": 0,
+    "working_source_or_runtime_changes": 0
+  }
+}

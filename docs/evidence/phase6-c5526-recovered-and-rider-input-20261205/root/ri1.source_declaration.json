@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "exact_three_path_rider_input_diagnostic_source",
+  "base_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "base_tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+  "base_ordered_parents": [
+    "f205fd1c8b3f6332983616c77af81b6957345a85"
+  ],
+  "changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ec8fcef1238577d08e899420fa7e8dca94e80b6",
+      "beforeSha": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+      "beforeSha": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+    },
+    {
+      "path": ".github/workflows/phase6-journey-rider-input.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd7b569c7c7618d6c29168c8df91d3fe64426e29",
+      "beforeSha": null
+    }
+  ],
+  "root_source_review": {
+    "size_bytes": 3735,
+    "sha256": "ea439ddf593a350627c5bf10b91f728922c21f1cae47dd363dc41be069b325dd",
+    "git_blob": "4d5f012cbe3e9660ad39f1a1553dc73028dddba3"
+  },
+  "wrapper_peer": {
+    "size_bytes": 2961,
+    "sha256": "f9b15a446c1b6de8edc933198f54212ea3de1dce34aeb7311bfc64cee9fe6446",
+    "git_blob": "d3e0105f7cec7c0690efcac83bda1fd77939ae55"
+  },
+  "branch": "diagnostic/phase6-journey-rider-input-20261205",
+  "workflow": ".github/workflows/phase6-journey-rider-input.yml",
+  "ready_for_launch": false,
+  "status": "unreferenced_composition_only_pending_source_peers_and_projection"
+}

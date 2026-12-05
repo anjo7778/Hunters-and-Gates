@@ -1,0 +1,501 @@
+{
+  "schema": 1,
+  "kind": "CP14_additive_component_index",
+  "ready": false,
+  "baseline_pending_map": {
+    "size_bytes": 53770,
+    "sha256": "481426c92f1beadea548ead8f22caac5f963f9fdffca220595bc4abe6b9c37e1",
+    "git_blob": "faf18810c4159556986bd2ae0003d9b615d4d500"
+  },
+  "baseline_rows": 107,
+  "source_episode": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "intended_diagnostic_source": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "existing_native_analysis": {
+    "map": "5eda142776acf5c7259f7c25edeff05df45cfcee",
+    "files": 5,
+    "already_present_in_baseline": true
+  },
+  "components": [
+    {
+      "component": "rider-author",
+      "original_map": {
+        "size_bytes": 20105,
+        "sha256": "70d85b0134abec2072edd3155353d2c312eda1b95456857c9acb1db41ef156ca",
+        "git_blob": "f7f3191e8978fe0ca64d010d4a0a27607cf867c7"
+      },
+      "declared_rows": 38,
+      "bindings": [
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/c5526-RailBoardingControllerObservation.java",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/c5526-RailBoardingControllerObservation.java",
+          "sha": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/thread-bound-RailBoardingControllerObservation.java",
+          "kind": "shared_exact_blob",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/controller-thread-proposal/RailBoardingControllerObservation.java",
+          "sha": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/c5526-RenderedModernTransitJourneys.java",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/c5526-RenderedModernTransitJourneys.java",
+          "sha": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/source/RailBoardingControllerObservation.java",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/source/RailBoardingControllerObservation.java",
+          "sha": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/source/RenderedModernTransitJourneys.java",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/source/RenderedModernTransitJourneys.java",
+          "sha": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/thread-only-indexed.json",
+          "kind": "shared_exact_blob",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/controller-thread-proposal/thread-binding-derivation.json",
+          "sha": "1ceea2a3c9c414dbd4595ec093d66093115fc350"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/prefix-indexed.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/prefix-indexed.json",
+          "sha": "2ca281d1797d5657896eed7c032b1adbefd5e5a1"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/combined-parent-indexed.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/combined-parent-indexed.json",
+          "sha": "4a74074f16ec7b932d95d4f996eadfa71173ae06"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/actual-argument-refinement-indexed.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/actual-argument-refinement-indexed.json",
+          "sha": "40082dd0d1f49865c8fd7be11fb1b779bf167f4e"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/superseded/pre-argument-RailBoardingControllerObservation.java",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/superseded/pre-argument-RailBoardingControllerObservation.java",
+          "sha": "ca48f59af77c1fc8d9b0f6ab032fff00831e5033"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/superseded/pre-argument-RenderedModernTransitJourneys.java",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/superseded/pre-argument-RenderedModernTransitJourneys.java",
+          "sha": "e5a2987d814d58917aaa578fb44d7c6368905343"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/changes.patch",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/changes.patch",
+          "sha": "17b715b18f5e2eaa7854139d120dfca1350ebbb5"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/projection.js",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/projection.js",
+          "sha": "97399be7f41235f96d0c348fa6a48738b4596e8b"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/projection.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/projection.json",
+          "sha": "2539c0d898de29dbcef996456dddf6360d5853fe"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/prior-full-component-projection.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/prior-full-component-projection.json",
+          "sha": "82e7dfd07a65ba33d8023e74e77881fd35d0f715"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/checker.js",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/checker.js",
+          "sha": "19a1a6ae9543b816f492dae88cb6731c5c0fa406"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/proof.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/proof.json",
+          "sha": "730200fd334988f749d9782a91fd1d0db78b120b"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/checker-inputs.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/checker-inputs.json",
+          "sha": "37bbd41bcbea77731a68f2aa34f0925ca32d29ff"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/prefix-schema.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/prefix-schema.json",
+          "sha": "0fc114caa625e134f50c44125c67d0bb19466936"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/RATIONALE.md",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/RATIONALE.md",
+          "sha": "6875b4b9c36610dd6f662e18400032bb164a4855"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/source-map.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/source-map.json",
+          "sha": "4af0b679eb6417121c2531cea49c0c205e962a87"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/actual-c5526-analysis.md",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/actual-c5526-analysis.md",
+          "sha": "32f77595b7d9b5ca5cf5cf6d0ffadecbacb2c00a"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/pending-contract.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/pending-contract.json",
+          "sha": "1e9e3d463a678086c686188bafe55093a0520b7a"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/HANDOFF.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/HANDOFF.json",
+          "sha": "53ab195d031b594317a56445469f8beff0c2ed36"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/actual-c5526-literal-source-binding.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/actual-c5526-literal-source-binding.json",
+          "sha": "6c1bff06ffc02ca84de39b2378dde4b6d241b0a2"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/actual-c5526-literal-proof.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/actual-c5526-literal-proof.json",
+          "sha": "b7915d075cd0fe7bfe0946c2819eaad22a9eacb0"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/peers/ci-map.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/peers/ci-map.json",
+          "sha": "b79a81d2596327cccb0a323cffad8b54fd69ac95"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/peers/native-map.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/peers/native-map.json",
+          "sha": "9f426fe53c333c1c0e1d2dee464e332c82246007"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/rider-prefix-independent-peer/review.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/rider-prefix-independent-peer/review.json",
+          "sha": "851f6e51e375c3fdc44757b883570637575dfb37"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/rider-prefix-independent-peer/proof.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/rider-prefix-independent-peer/proof.json",
+          "sha": "71c0efd2580cb3a3e52132b7121158dcb2d61860"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/rider-prefix-independent-peer/checker.js",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/rider-prefix-independent-peer/checker.js",
+          "sha": "ca5d04713b46f9e99e992f26de71dd0366ef5eca"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/rider-prefix-independent-peer/inputs.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/rider-prefix-independent-peer/inputs.json",
+          "sha": "4c0f9901fd9e4a3921720f545acd07c2517c02d3"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-prefix-source-peer-20261205/REVIEW.md",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-prefix-source-peer-20261205/REVIEW.md",
+          "sha": "9de44b449aa0c9bc07350d7a4ac30173daef64c6"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-prefix-source-peer-20261205/proof.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-prefix-source-peer-20261205/proof.json",
+          "sha": "1a589a4189c4d206b4215c8e3154f7d4bf9bf215"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-prefix-source-peer-20261205/checker.js",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-prefix-source-peer-20261205/checker.js",
+          "sha": "b1b3b58027d23139e6901d1a326ac81ae58119da"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-prefix-source-peer-20261205/inputs.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-prefix-source-peer-20261205/inputs.json",
+          "sha": "9dcc32528c7713ae31ffda8675f64eec5f9da8c6"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-prefix-source-peer-20261205/literal-source-binding.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-prefix-source-peer-20261205/literal-source-binding.json",
+          "sha": "3b1b2810cc72d5584b49d89787541fe866e28507"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/git-hash.js",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/git-hash.js",
+          "sha": "28038afa3843be48e4a18ebed257a9790242d5a4"
+        }
+      ]
+    },
+    {
+      "component": "c5526-parser",
+      "original_map": {
+        "size_bytes": 2890,
+        "sha256": "f5b7282d74099dd2ecde7527fc001f156fff39ddb9a8f36b25b5157114af19e8",
+        "git_blob": "bcff54b33bbffc61776f7d6b2f409af7b1ff78ff"
+      },
+      "declared_rows": 10,
+      "bindings": [
+        {
+          "origin_path": "docs/evidence/phase6-c5526-rail-report-analysis/parser.js",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/c5526-parser/docs/evidence/phase6-c5526-rail-report-analysis/parser.js",
+          "sha": "dae50568d28566ec31e06e2ff3cca7bd73770826"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-c5526-rail-report-analysis/source-schema.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/c5526-parser/docs/evidence/phase6-c5526-rail-report-analysis/source-schema.json",
+          "sha": "55ef38d11d1553d143ebae0f0d3c72557f768731"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-c5526-rail-report-analysis/static-checker.js",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/c5526-parser/docs/evidence/phase6-c5526-rail-report-analysis/static-checker.js",
+          "sha": "6a19baab872fab1e9d6f676aea2b03cf5772f24d"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-c5526-rail-report-analysis/static-proof.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/c5526-parser/docs/evidence/phase6-c5526-rail-report-analysis/static-proof.json",
+          "sha": "3d74e9ea7e805206edc0bb227cb59f884c044f47"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-c5526-rail-report-analysis/static-inputs.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/c5526-parser/docs/evidence/phase6-c5526-rail-report-analysis/static-inputs.json",
+          "sha": "b92ba305f2c4a815bf9ade44b164881374232033"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-c5526-rail-report-analysis/exact-source-literals.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/c5526-parser/docs/evidence/phase6-c5526-rail-report-analysis/exact-source-literals.json",
+          "sha": "8e2340a708fd6f7eeaeb35c614a54a6501c11a29"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-c5526-rail-report-analysis/review.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/c5526-parser/docs/evidence/phase6-c5526-rail-report-analysis/review.json",
+          "sha": "fa6fc7bf2ed232e9413361e4d9a9dc6f2d24cae9"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-c5526-rail-report-analysis/native-contract.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/c5526-parser/docs/evidence/phase6-c5526-rail-report-analysis/native-contract.json",
+          "sha": "0f8fc98ed63944815d222d3273309040a0e4f43e"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-c5526-rail-report-analysis/controller-contract.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/c5526-parser/docs/evidence/phase6-c5526-rail-report-analysis/controller-contract.json",
+          "sha": "40e57c7103bf2546d225ccb5d12884a9f1a44df5"
+        },
+        {
+          "origin_path": "docs/evidence/phase6-c5526-rail-report-analysis/native-contract-source-spans.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/c5526-parser/docs/evidence/phase6-c5526-rail-report-analysis/native-contract-source-spans.json",
+          "sha": "267d9af84ed0e6462543001d46849b8c65cbe523"
+        }
+      ]
+    },
+    {
+      "component": "c5526-parser-peer",
+      "original_map": {
+        "size_bytes": 644,
+        "sha256": "4d3aa8fc8cf359f3c2b047fef305a56ee7633d6d4dd1e4e792d98daa8b3bfc45",
+        "git_blob": "964604b260c3dfa462788c6e0968214b448bc1b7"
+      },
+      "declared_rows": 2,
+      "bindings": [
+        {
+          "origin_path": "c5526-pure-report-parser-independent-review.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/c5526-parser-peer/c5526-pure-report-parser-independent-review.json",
+          "sha": "f4638be7ac3cb53432e1adf57667c0ddc56bfa63"
+        },
+        {
+          "origin_path": "c5526-pure-report-parser-focused-static-proof.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/c5526-parser-peer/c5526-pure-report-parser-focused-static-proof.json",
+          "sha": "d0b16fb5c9076c36e59e0c0997f8c71cd330d7c9"
+        }
+      ]
+    },
+    {
+      "component": "rider-concrete-peer",
+      "original_map": {
+        "size_bytes": 2298,
+        "sha256": "3e1e8573027fc8ea5b7fac316591ef57910bd91f98fc53f16be8246d96f8d5a0",
+        "git_blob": "d91f07e20593e397172dc70612da46cc7217ac81"
+      },
+      "declared_rows": 9,
+      "bindings": [
+        {
+          "origin_path": "rider-input-concrete-peer/review.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-concrete-peer/rider-input-concrete-peer/review.json",
+          "sha": "aa5a8b6ab1d901ee4273ff81c9b1e170b4babc14"
+        },
+        {
+          "origin_path": "rider-input-concrete-peer/proof.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-concrete-peer/rider-input-concrete-peer/proof.json",
+          "sha": "587ea48cd6dd254a1e6fcd97a6cc60fb3ea58db6"
+        },
+        {
+          "origin_path": "rider-input-concrete-peer/checker.js",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-concrete-peer/rider-input-concrete-peer/checker.js",
+          "sha": "761cee48c8175e17e1816c92da7859b144aebc41"
+        },
+        {
+          "origin_path": "rider-input-concrete-peer/inputs.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-concrete-peer/rider-input-concrete-peer/inputs.json",
+          "sha": "88cff8218492fb89ed9d82a348ccfaa8427771cb"
+        },
+        {
+          "origin_path": "rider-input-concrete-peer/api_manifest.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-concrete-peer/rider-input-concrete-peer/api_manifest.json",
+          "sha": "cab5d1a7d7c135cda541f872e5b42cb350a4e734"
+        },
+        {
+          "origin_path": "rider-input-concrete-peer/parent_commit_body.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-concrete-peer/rider-input-concrete-peer/parent_commit_body.json",
+          "sha": "53da7e9dd481e73708a39361683dd500b353fb61"
+        },
+        {
+          "origin_path": "rider-input-concrete-peer/candidate_commit_body.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-concrete-peer/rider-input-concrete-peer/candidate_commit_body.json",
+          "sha": "9e58a3fcd0fa6b85d92f605fca11805ee2c0252e"
+        },
+        {
+          "origin_path": "rider-input-concrete-peer/parent_tree_body.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-concrete-peer/rider-input-concrete-peer/parent_tree_body.json",
+          "sha": "53e3f40c3e40eb2518b854052a2cd410ff1e58e9"
+        },
+        {
+          "origin_path": "rider-input-concrete-peer/candidate_tree_body.json",
+          "kind": "added",
+          "target": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-concrete-peer/rider-input-concrete-peer/candidate_tree_body.json",
+          "sha": "196b359d20122a9e9ef0e2e1b2fb08e25b234f4e"
+        }
+      ]
+    }
+  ],
+  "original_maps": [
+    {
+      "path": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/component-maps/root-pending107-map.json",
+      "sha": "faf18810c4159556986bd2ae0003d9b615d4d500",
+      "size_bytes": 53770,
+      "sha256": "481426c92f1beadea548ead8f22caac5f963f9fdffca220595bc4abe6b9c37e1"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/component-maps/rider-author-map.json",
+      "sha": "f7f3191e8978fe0ca64d010d4a0a27607cf867c7",
+      "size_bytes": 20105,
+      "sha256": "70d85b0134abec2072edd3155353d2c312eda1b95456857c9acb1db41ef156ca"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/component-maps/c5526-parser-map.json",
+      "sha": "bcff54b33bbffc61776f7d6b2f409af7b1ff78ff",
+      "size_bytes": 2890,
+      "sha256": "f5b7282d74099dd2ecde7527fc001f156fff39ddb9a8f36b25b5157114af19e8"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/component-maps/c5526-parser-peer-map.json",
+      "sha": "964604b260c3dfa462788c6e0968214b448bc1b7",
+      "size_bytes": 644,
+      "sha256": "4d3aa8fc8cf359f3c2b047fef305a56ee7633d6d4dd1e4e792d98daa8b3bfc45"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/component-maps/rider-concrete-peer-map.json",
+      "sha": "d91f07e20593e397172dc70612da46cc7217ac81",
+      "size_bytes": 2298,
+      "sha256": "3e1e8573027fc8ea5b7fac316591ef57910bd91f98fc53f16be8246d96f8d5a0"
+    }
+  ],
+  "exact_shared_blob_aliases": [
+    {
+      "component": "rider-author",
+      "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/thread-bound-RailBoardingControllerObservation.java",
+      "proposed_path": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/thread-bound-RailBoardingControllerObservation.java",
+      "reused_path": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/controller-thread-proposal/RailBoardingControllerObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f",
+      "size_bytes": 22702,
+      "sha256": "fa5e90575199d32c9ae9ae24499e560b94d0d269bacad3ec7bd7c18a973a018e"
+    },
+    {
+      "component": "rider-author",
+      "origin_path": "docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/thread-only-indexed.json",
+      "proposed_path": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/rider-author/docs/evidence/phase6-rail-rider-input-prefix-20261205/inputs/thread-only-indexed.json",
+      "reused_path": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/packages/controller-thread-proposal/thread-binding-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ceea2a3c9c414dbd4595ec093d66093115fc350",
+      "size_bytes": 2374,
+      "sha256": "7f885b0af467c6d428a82683118971641b3a8d514290bef1e8a73e02ad28a7b3"
+    }
+  ],
+  "added_component_payload_rows": 66,
+  "additive_native_patch_receipt": {
+    "proof": "377ff287add77dd2029aa04a4689752319b5054e",
+    "checker": "679b8b40440538dd64e28d7c29e441be0b185ae9",
+    "checks": 74,
+    "indexed_spans": 28,
+    "unified_hunks": 12
+  },
+  "schema_precision": {
+    "historical": "0fc114caa625e134f50c44125c67d0bb19466936",
+    "corrected": "69262822fa7ef1eb683066ce1a1e675f08bc7c2d",
+    "receipt": "cc13222b7a426914949a978b04b1214f215c5cca",
+    "source_bytes_unchanged": true
+  },
+  "parser_scope": "The retained dae50568 parser and its source-only peer belong to the preserved c5526 report. Its root-owned single actual invocation is separately represented by the existing recovery/derived records. This supplement does not invoke it or supply a new rider-prefix parser.",
+  "verification_methods": {
+    "complete_saved_body_rehash": "64 of these 66 component payloads were independently rehashed from complete verified cached bodies or fresh saved-Git reads.",
+    "carried_API_bodies": "The two 2.43 MB immutable tree response bodies were not refetched. Their complete identities and exact full-readback claims are bound to CI's saved API manifest cab5d1a7, review aa5a8b6 and concrete proof 587ea48.",
+    "inherited_107": "All 107 baseline row objects remain unchanged. Their prior custody/readback scope is retained; this supplement does not re-read large originals or prior full plans."
+  },
+  "limits": [
+    "Source/evidence preparation only; no checkpoint tree/ref is created",
+    "Root appends launch/registration/custody and later root records separately",
+    "No native result, acceptance or behavior repair is inferred",
+    "No original endpoint, archive copy acquisition, parser invocation or native runtime"
+  ],
+  "inherited_qualification_status": "The prior canonical failure status is unchanged. The completed source and composition gates authorize only their separately reviewed diagnostic process."
+}

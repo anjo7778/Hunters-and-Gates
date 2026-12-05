@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "kind": "peer_bound_source_preparation_contract",
+  "ready": false,
+  "status": "source_clear_root_operational_gates_separate",
+  "source_episode": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "source_map": {
+    "size_bytes": 1116,
+    "sha256": "db5959f957c939527b62e59202a1d5e9b36eedea074e0a7751f189d7140e169e",
+    "git_blob": "4af0b679eb6417121c2531cea49c0c205e962a87"
+  },
+  "active_sources": [
+    {
+      "size_bytes": 31775,
+      "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+      "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+    },
+    {
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+      "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    }
+  ],
+  "scope": "Two clientTest source replacements only. Default-off inherited observation flag. No behavior correction or source/runtime/ref/original action by author.",
+  "derivation": {
+    "combined": {
+      "size_bytes": 35250,
+      "sha256": "1b0bb03b448775c35edaf16b171f3c7907aaa1eff26adb4147927c1fa85ef572",
+      "git_blob": "4a74074f16ec7b932d95d4f996eadfa71173ae06"
+    },
+    "prefix_only": {
+      "size_bytes": 33632,
+      "sha256": "986ea9cfc08fe996f9218903ecca9efc53b63e49b38d1e3d28a8cea03de74de8",
+      "git_blob": "2ca281d1797d5657896eed7c032b1adbefd5e5a1"
+    },
+    "argument_refinement": {
+      "size_bytes": 8002,
+      "sha256": "45ff08a697e905b3f67193c562d9609c5b0964ec5cb9e95043a688e037289f64",
+      "git_blob": "40082dd0d1f49865c8fd7be11fb1b779bf167f4e"
+    },
+    "thread_only": "1ceea2a3c9c414dbd4595ec093d66093115fc350",
+    "unified": {
+      "size_bytes": 25469,
+      "sha256": "e0c3770f5d7e9102e416c8c8da7917676eee540ddcd34252353749e4cbf9f8bc",
+      "git_blob": "17b715b18f5e2eaa7854139d120dfca1350ebbb5"
+    }
+  },
+  "author": {
+    "checker": {
+      "size_bytes": 12463,
+      "sha256": "b8c1533526a9fa87d772e190e4907c582e2eeb1aa405004015f6964ecdf3ad39",
+      "git_blob": "19a1a6ae9543b816f492dae88cb6731c5c0fa406"
+    },
+    "proof": {
+      "size_bytes": 29198,
+      "sha256": "cd376a5ca09dc855b716b50836d0725f7718e506a0fcc41c3c157a9e8a991793",
+      "git_blob": "730200fd334988f749d9782a91fd1d0db78b120b"
+    },
+    "inputs": {
+      "size_bytes": 3322,
+      "sha256": "37df6de02504175ee6f718f2aa2eeea4bbef1e009b1454f940fe6363b5016b46",
+      "git_blob": "37bbd41bcbea77731a68f2aa34f0925ca32d29ff"
+    },
+    "checks": 387
+  },
+  "projection": {
+    "script": {
+      "size_bytes": 6274,
+      "sha256": "0c8a7ce2f73261c86a688382f30060a831ec4a2214c6ba2241cc760d8de1011a",
+      "git_blob": "97399be7f41235f96d0c348fa6a48738b4596e8b"
+    },
+    "projection": {
+      "size_bytes": 376493,
+      "sha256": "b11ff7b9bb36f3ea9bcd49cc7e3ee8b723a7aa95179e3d5addd47e8abc927450",
+      "git_blob": "2539c0d898de29dbcef996456dddf6360d5853fe"
+    }
+  },
+  "schema_contract": {
+    "size_bytes": 8310,
+    "sha256": "841704aecc8cdc23605142e2d78dc02408464a9aece5a0f98ef3a7cd319d7531",
+    "git_blob": "0fc114caa625e134f50c44125c67d0bb19466936"
+  },
+  "rationale": {
+    "size_bytes": 3589,
+    "sha256": "650dcd9d5bad56012eee760615bfd90b6638a65611e7f331cc35dee114bd05a5",
+    "git_blob": "6875b4b9c36610dd6f662e18400032bb164a4855"
+  },
+  "source_peers": {
+    "native": "9de44b449aa0c9bc07350d7a4ac30173daef64c6",
+    "lifecycle": "851f6e51e375c3fdc44757b883570637575dfb37"
+  },
+  "root_unreferenced_candidate": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "root_candidate_scope": "Reported by root; its actual whole-tree peer and any activation/launch are separate root-owned gates, not granted by this author contract.",
+  "actual_episode_analysis": {
+    "size_bytes": 7424,
+    "sha256": "a5c4904115346e28f93b0c08611ea50873d841ee683bdd3fcb45918fe543011a",
+    "git_blob": "32f77595b7d9b5ca5cf5cf6d0ffadecbacb2c00a"
+  },
+  "actual_literals": {
+    "literal": {
+      "size_bytes": 141198,
+      "sha256": "68a8acee8833c413744eea6996c8efac815cb65de2374a781b3bacc05990dbde",
+      "git_blob": "6c1bff06ffc02ca84de39b2378dde4b6d241b0a2"
+    },
+    "proof": {
+      "size_bytes": 2603,
+      "sha256": "a19bc602898751a780ddf4c4fafaf34b386e34de98e2a573128b09acd8af2346",
+      "git_blob": "b7915d075cd0fe7bfe0946c2819eaad22a9eacb0"
+    }
+  },
+  "future_parser": "Existing c5526 parser stays frozen; optional additive parser validation is separately reviewed and does not change archive transport.",
+  "limitations": [
+    "No Java compilation/native acceptance claim",
+    "First-forward freezes before original receipt/normal return",
+    "Normal-null categories require actual argument capture",
+    "Existing global whole-component refusal preserved;77-byte conservative projected reserve is not universal fit",
+    "Missing/stale/closed/capped capture is unknown, not absence of original work"
+  ]
+}

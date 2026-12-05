@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "root_original_artifact_ZIP_budget_consumed_before_hosted_endpoint",
+  "at_utc": "2026-12-05 16:34:21 UTC",
+  "owner": "/root",
+  "artifact_id": 15941385115,
+  "artifact_bytes": 12120467,
+  "artifact_sha256": "0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619",
+  "original_source": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "source_run_id": 47535042505,
+  "source_job_id": 145720480230,
+  "helper_commit": "fc695619b69d6eb2da2592ead7be643c38a2e91c",
+  "helper_branch": "diagnostic/phase6-c5526-rail-originals-20261205",
+  "contract": {
+    "size_bytes": 4034,
+    "sha256": "c3672dea0239b96f3724c1ec010f5f4e8abce20985d369f9601b7445ebaf9308",
+    "git_blob": "6ce0d31c895eb16a23265c715279a197c7fc5ae8"
+  },
+  "intent": {
+    "size_bytes": 1036,
+    "sha256": "f428d5a9912f65bf292f373fa860f8c8d51636c957a27e275c46af503672515a",
+    "git_blob": "2500e82b1b8697e9a99d7d45378bdfe6de57cb23"
+  },
+  "fresh_metadata": {
+    "size_bytes": 27443,
+    "sha256": "2cb1c26425b745423bd4cc2b0ee901e4a5f2a1e29f884c473c890de3fa11d0f6",
+    "git_blob": "670859b2eb153b1b0284e7e3ec6cc348af5dab6a"
+  },
+  "maximum_requests": 1,
+  "budget_consumed": true,
+  "requests_issued_at_receipt": 0,
+  "retry_allowed": false,
+  "retained_copy_budget_is_distinct": true
+}

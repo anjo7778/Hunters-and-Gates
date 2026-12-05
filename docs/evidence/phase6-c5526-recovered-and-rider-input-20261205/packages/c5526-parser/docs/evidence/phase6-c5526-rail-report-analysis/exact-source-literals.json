@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "exact_source_spans_for_analysis_parser",
+  "native_contract": "0f8fc98ed63944815d222d3273309040a0e4f43e",
+  "native_contract_spans": "267d9af84ed0e6462543001d46849b8c65cbe523",
+  "controller_contract": "40e57c7103bf2546d225ccb5d12884a9f1a44df5",
+  "additional_spans": [
+    {
+      "label": "parent child context metadata names and separate source snapshot",
+      "source_identity": {
+        "size_bytes": 64627,
+        "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+        "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+      },
+      "utf16_start": 54429,
+      "utf16_end_exclusive": 55401,
+      "line_start": 832,
+      "line_end": 843,
+      "exact_identity": {
+        "size_bytes": 972,
+        "sha256": "4fbac5ae40738b9fa6835e682e7de9676498071653c11a2edc621f2451f633fc",
+        "git_blob": "3877f20313f00380d2534c9e6e679b1f3a625a68"
+      },
+      "text": "List<Map<String,Object>> contexts=new ArrayList<>();\n                for(Context context:CONTEXTS){\n                    Map<String,Object> row=new LinkedHashMap<>();row.put(\"id\",context.id);row.put(\"player\",context.player);\n                    row.put(\"session\",context.session.id);row.put(\"actual_client_object_identity\",context.session.clientIdentity);\n                    row.put(\"first_actual_server_object_identity\",context.session.serverIdentity);\n                    row.put(\"ticket\",context.ticket);row.put(\"journey\",context.journey);row.put(\"leg\",context.leg);\n                    row.put(\"selected_vehicle\",Long.toString(context.selectedVehicle));row.put(\"selected_car\",context.selectedCar);\n                    row.put(\"selected_model\",context.model);contexts.add(row);\n                }\n                out=new LinkedHashMap<>();out.put(\"schema\",1);\n                out.put(\"kind\",\"bounded_original_rail_protocol_observation_v1\");out.put(\"contexts\",contexts);\n"
+    },
+    {
+      "label": "native parent event-kind mapping",
+      "source_identity": {
+        "size_bytes": 31802,
+        "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+        "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+      },
+      "utf16_start": 15502,
+      "utf16_end_exclusive": 16331,
+      "line_start": 247,
+      "line_end": 262,
+      "exact_identity": {
+        "size_bytes": 829,
+        "sha256": "a635000301729587e75a02368a022b011a64e16763aca09eeee42a9670451ffd",
+        "git_blob": "b3603294102b1dcaf909036ff3cbb24c1a2dd154"
+      },
+      "text": "    private static int kind(String event){\n        return switch(event){\n            case \"allow_packet_begin\",\"allow_packet_return\"->1;\n            case \"native_stop_riding_begin\",\"native_stop_riding_return\"->3;\n            case \"native_send_update_begin\",\"native_send_update_return\"->4;\n            case \"native_packet_send_scheduling_begin\",\"native_packet_send_scheduling_return\"->5;\n            case \"native_transport_consumer_begin\",\"native_transport_consumer_return\"->6;\n            case \"server_disembark_begin\",\"server_disembark_return\"->7;\n            case \"client_exit_handler_begin\",\"client_exit_handler_return\"->8;\n            case \"native_move_player_gangway_clear_after_original_write\"->9;\n            case \"native_move_player_empty_clamp_clear_after_original_write\"->10;\n            default->-1;\n        };\n    }\n\n"
+    },
+    {
+      "label": "original local-query evaluation scope",
+      "source_identity": {
+        "size_bytes": 163071,
+        "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+        "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+      },
+      "utf16_start": 40654,
+      "utf16_end_exclusive": 40979,
+      "line_start": 565,
+      "line_end": 569,
+      "exact_identity": {
+        "size_bytes": 325,
+        "sha256": "992ea2f5e82d4bf7e27a1f92d31a1bc6303dc2c563caf32bab2d42c8eb33db1e",
+        "git_blob": "94039273edaa6d86fa505126dbd75da3e9007238"
+      },
+      "text": "        long controllerRequested=0;\n        boolean controllerEvaluated=leg.vehicle!=0;\n        boolean controllerLocal=controllerEvaluated&&VehicleRidingMovement.isRiding(controllerRequested=leg.vehicle);\n        if(rail)observeRailController(ride,leg,\"local_check\",controllerEvaluated,controllerRequested,controllerLocal);\n"
+    },
+    {
+      "label": "strict JSON duplicate, Unicode and unsafe integer rejection",
+      "source_identity": {
+        "size_bytes": 27400,
+        "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+        "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+      },
+      "utf16_start": 8143,
+      "utf16_end_exclusive": 10232,
+      "line_start": 77,
+      "line_end": 112,
+      "exact_identity": {
+        "size_bytes": 2089,
+        "sha256": "777e2be05c216ed55cbcddb626df2d002581a2a948c400e9812c8b433a9b73cd",
+        "git_blob": "6df2ca96d935204c65286a304d225817a802ec7e"
+      },
+      "text": "  function strictJson(text,maxChars){\n    need(typeof text===\"string\"&&text.length<=maxChars,\"JSON_BOUND\");validUnicode(text);\n    let at=0,nodes=0;\n    function ws(){while(at<text.length&&/[ \\t\\r\\n]/.test(text[at]))at++;}\n    function str(){\n      const start=at++;let escaped=false;\n      for(;at<text.length;at++){\n        const c=text.charCodeAt(at);need(c>=32,\"JSON_CONTROL_CHARACTER\");\n        if(!escaped&&text[at]==='\"'){at++;let value;try{value=JSON.parse(text.slice(start,at));}catch(_){fail(\"JSON_STRING\");}return validUnicode(value);}\n        if(!escaped&&text[at]===\"\\\\\")escaped=true;else escaped=false;\n      }fail(\"JSON_UNTERMINATED_STRING\");\n    }\n    function value(depth){\n      need(depth<=LIMITS.jsonDepth&&++nodes<=LIMITS.jsonNodes,\"JSON_STRUCTURE_BOUND\");ws();const c=text[at];\n      if(c==='\"')return str();\n      if(c===\"{\"){\n        at++;ws();const out=Object.create(null);\n        if(text[at]===\"}\"){at++;return out;}\n        for(;;){\n          need(text[at]==='\"',\"JSON_OBJECT_KEY\");const key=str();need(!Object.prototype.hasOwnProperty.call(out,key),\"JSON_DUPLICATE_KEY\");ws();need(text[at++]===\":\",\"JSON_COLON\");out[key]=value(depth+1);ws();\n          if(text[at]===\"}\"){at++;return out;}need(text[at++]===\",\",\"JSON_OBJECT_SEPARATOR\");ws();\n        }\n      }\n      if(c===\"[\"){\n        at++;ws();const out=[];if(text[at]===\"]\"){at++;return out;}\n        for(;;){out.push(value(depth+1));ws();if(text[at]===\"]\"){at++;return out;}need(text[at++]===\",\",\"JSON_ARRAY_SEPARATOR\");}\n      }\n      for(const [word,result]of [[\"true\",true],[\"false\",false],[\"null\",null]])if(text.startsWith(word,at)){at+=word.length;return result;}\n      const match=/^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/.exec(text.slice(at));need(match,\"JSON_VALUE\");\n      at+=match[0].length;const number=Number(match[0]);need(Number.isFinite(number),\"JSON_NONFINITE\");\n      if(!/[.eE]/.test(match[0]))need(Number.isSafeInteger(number),\"JSON_UNSAFE_INTEGER\");\n      return number;\n    }\n    const result=value(0);ws();need(at===text.length,\"JSON_TRAILING_DATA\");return result;\n  }\n"
+    }
+  ]
+}

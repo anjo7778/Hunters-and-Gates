@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "root-original-job-log-budget-consumed-before-endpoint",
+  "at_utc": "2026-12-05 16:35:17 UTC",
+  "owner": "/root",
+  "run_id": 47542817273,
+  "job_id": 145744684640,
+  "budget_consumed": true,
+  "requests_already_issued_at_receipt": 0,
+  "maximum_attempts": 1,
+  "retry_allowed": false,
+  "intent": {
+    "size_bytes": 917,
+    "sha256": "f1ed90b0891977b19e163eac892e3d959622072cbf90aca64b0870cf9dd7260d",
+    "git_blob": "411604ff4bdb1f51ab61f0d1d541af18729b5b2e"
+  }
+}

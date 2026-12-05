@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "phase6_isolated_diagnostic_branch_created_read_back",
+  "at_utc": "2026-12-05T20:01:56.473Z",
+  "intent": {
+    "size_bytes": 904,
+    "sha256": "2ad6ae2d208ebd9034e876d6b9359cdd96360fc27b9db6a38e3ca9015e60f8e2",
+    "git_blob": "3d6e8412f245f6163fca896560455a6d0de47361"
+  },
+  "contract": {
+    "size_bytes": 4470,
+    "sha256": "64f487d806093971ea0e081ba05ab41ed73c539cfd4f5e6fce2f08fdbeddb1ba",
+    "git_blob": "b80ac48bc12153574270232e1ececc809cdb00e5"
+  },
+  "created_response": {
+    "branch": "diagnostic/phase6-journey-rider-input-20261205"
+  },
+  "ref_readback": {
+    "ref": "refs/heads/diagnostic/phase6-journey-rider-input-20261205",
+    "node_id": "REF_kwDOWB8r6NoAOXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtam91cm5leS1yaWRlci1pbnB1dC0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-journey-rider-input-20261205",
+    "object": {
+      "sha": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ad4e80d58376cf4ca5306a96729d7fa7132cdb66"
+    }
+  },
+  "expected_sha": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "exact": true,
+  "original_requests": 0
+}

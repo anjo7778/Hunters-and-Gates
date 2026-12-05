@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "kind": "phase6_one_shot_rider_input_observation_diagnostic",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "ordered_parents": [
+    "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+  ],
+  "branch": "diagnostic/phase6-journey-rider-input-20261205",
+  "workflow": ".github/workflows/phase6-journey-rider-input.yml",
+  "job_name": "rendered-journeys",
+  "event": "push",
+  "run_attempt": 1,
+  "source_map": {
+    "size_bytes": 1116,
+    "sha256": "db5959f957c939527b62e59202a1d5e9b36eedea074e0a7751f189d7140e169e",
+    "git_blob": "4af0b679eb6417121c2531cea49c0c205e962a87"
+  },
+  "gates": {
+    "author_contract": {
+      "size_bytes": 4832,
+      "sha256": "dadfd5a1abfc4869095f222ba5d9165e9bad39d631d9ae48a1163658d9b480a2",
+      "git_blob": "1e9e3d463a678086c686188bafe55093a0520b7a"
+    },
+    "author_proof": {
+      "size_bytes": 29198,
+      "sha256": "cd376a5ca09dc855b716b50836d0725f7718e506a0fcc41c3c157a9e8a991793",
+      "git_blob": "730200fd334988f749d9782a91fd1d0db78b120b"
+    },
+    "projection": {
+      "size_bytes": 376493,
+      "sha256": "b11ff7b9bb36f3ea9bcd49cc7e3ee8b723a7aa95179e3d5addd47e8abc927450",
+      "git_blob": "2539c0d898de29dbcef996456dddf6360d5853fe"
+    },
+    "root_source_review": {
+      "size_bytes": 3735,
+      "sha256": "ea439ddf593a350627c5bf10b91f728922c21f1cae47dd363dc41be069b325dd",
+      "git_blob": "4d5f012cbe3e9660ad39f1a1553dc73028dddba3"
+    },
+    "native_source_peer": {
+      "size_bytes": 8059,
+      "sha256": "4dfb8fc5638f905c2e64ffd09007dfe24d97d41f34abd93bbe63088a7d40a35e",
+      "git_blob": "9de44b449aa0c9bc07350d7a4ac30173daef64c6"
+    },
+    "ci_source_peer": {
+      "size_bytes": 6854,
+      "sha256": "876fb241bc0b916c6463e01a0f51367eafd1d25f6ae6c42911f5efa6af2849b5",
+      "git_blob": "851f6e51e375c3fdc44757b883570637575dfb37"
+    },
+    "wrapper_peer": {
+      "size_bytes": 2961,
+      "sha256": "f9b15a446c1b6de8edc933198f54212ea3de1dce34aeb7311bfc64cee9fe6446",
+      "git_blob": "d3e0105f7cec7c0690efcac83bda1fd77939ae55"
+    },
+    "concrete_peer": {
+      "size_bytes": 3909,
+      "sha256": "6a134142183f2097ff7465a3191219e771cce03c73602ddfd27c37bf828a03ff",
+      "git_blob": "aa5a8b6ab1d901ee4273ff81c9b1e170b4babc14"
+    },
+    "concrete_proof": {
+      "size_bytes": 7205,
+      "sha256": "7327d8fe0d8c4f4c013de09054f6c48fc27a9bab2b234d2546c8c3b0df2c06d2",
+      "git_blob": "587ea48cd6dd254a1e6fcd97a6cc60fb3ea58db6"
+    },
+    "root_tree": {
+      "size_bytes": 2247,
+      "sha256": "95a3091ee0906a87c0e0a67268fce77e0c235bc208b2737535ccdc562d03c553",
+      "git_blob": "df83b1db73bd6724d020ac11c2eb86c7cffd71a4"
+    },
+    "full_plan": {
+      "size_bytes": 3297025,
+      "sha256": "5fde9cecdfa348047923bede14cbf07adfe27d70363a6f589976a4896c0a0cc5",
+      "git_blob": "06f465f2bf641e3a2a2fa635a620626ac425058f"
+    },
+    "fresh_source": {
+      "size_bytes": 5102,
+      "sha256": "5fc1857a5f1a0c871728203f78f2121f57094163c5e16bd247d7933ddb969c71",
+      "git_blob": "b66475079a3b978e7133911813597e2c6cbd60b7"
+    },
+    "immediate_ref_check": {
+      "size_bytes": 1941,
+      "sha256": "c050ce294a71a1e9585d7869e06c0f4ad54cb744a5fe5b9cf5e2aad82a7fcb30",
+      "git_blob": "808a567499b41755c84a1f8d5fd54895e8c02783"
+    }
+  },
+  "question": "Identify the actual original return/getter states preceding first ordinary rider input; fix the demonstrated observer thread binding without changing native behavior.",
+  "maximum_native_launches": 1,
+  "rerun_allowed": false,
+  "cancel_allowed": false,
+  "native_bounds_changed": false,
+  "behavior_change": false,
+  "existing_opt_ins_preserved": [
+    "journeyCharterAvailabilityObservation",
+    "railProtocolObservation",
+    "railAdmissionBoundaryObservation",
+    "railBoardingControllerObservation"
+  ],
+  "native_timeout": "78m",
+  "job_timeout_minutes": 90,
+  "seed": 24,
+  "heap_MiB": 8192,
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "terminal_metadata_and_source_binding_before_original": true,
+  "complete_untouched_original_saved_read_back_before_analysis": true,
+  "original_artifact_budget_allocated": false,
+  "qualifying_run": false,
+  "native_acceptance": false,
+  "canonical_release_activation_ref_action": false,
+  "scope": "A single supported isolated observation, not a blind rerun, acceptance qualification, gameplay repair, release or activation."
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "CP14_preparation_not_runnable",
+  "ready": false,
+  "composer": {
+    "size_bytes": 15025,
+    "sha256": "ad756445a05a7f377cccbd62d82bae62bbc6aa10c45a53db161ae1af67ae1fa3",
+    "git_blob": "eb2f099930af84859c2f7a894dce06b20c5621c9"
+  },
+  "derivation": {
+    "size_bytes": 3263,
+    "sha256": "ab19d0eeae40065c9e9a3fe841a5bb5f67fca8c189b80376e3aefcca398153a4",
+    "git_blob": "b476b839844332939f66c62402ed142c12784f44"
+  },
+  "parent_projection": {
+    "size_bytes": 2341888,
+    "sha256": "4df407bfdc357783052d8ac3ff3a2d1026a39e172bd5c2d21b463f988bdd8212",
+    "git_blob": "fc3553f4e73235a6aa92519f66ddd508ff325731"
+  },
+  "parent_provenance": {
+    "size_bytes": 1514,
+    "sha256": "479a9e8ae50af5453b291b236c754b2aee2f1c5a72024bd33fa6457e37c2e7c4",
+    "git_blob": "daa3351c539a9098f315878e9f26d27430f5d764"
+  },
+  "baseCommit": "c91a4888b1552bd1c2afa677facb793ae4cc64e1",
+  "baseTree": "2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5",
+  "expectedBaseParents": [
+    "682c65f1b5ffbb3500d5eb33261ba314f9a913fc"
+  ],
+  "prefix": "p6.cp14.checkpoint14",
+  "parentProjectionKey": "p6.cp14.inputs.parent_projection_raw",
+  "partitionReaderKey": "p6.cp14.inputs.partition_reader_source",
+  "fixed_addition_prefix": "docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/",
+  "pending": "Final additive component/root manifests after next source decision; independent exact composer review before invocation; serialize complete tree work."
+}

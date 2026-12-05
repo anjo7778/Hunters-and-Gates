@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "phase6_pr_progress27_update_intent",
+  "pr": 206,
+  "previous_body": {
+    "size_bytes": 23489,
+    "sha256": "f3f0295f607a3fd44ca79a07595c97a71110fc86492c35fcb99a5935279b8254",
+    "git_blob": "36c02b5a06bb2522944eb939da5af2b06188a5be"
+  },
+  "body": {
+    "size_bytes": 25635,
+    "sha256": "34f43645899d771737bd579c7679c0650323160ea1cc27c5ee0194350560b105",
+    "git_blob": "b576f97e882d64ccb72b90929bbbf78a1e842f4e"
+  },
+  "expected_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "expected_main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "protected_suffix_chars": 13217,
+  "protected_tail_chars": 6179,
+  "protected_regions_exact": true,
+  "scope": "Record exact ad4 diagnostic launch/registration, source reviews, current custody and pending reader/parser. No canonical acceptance or completion claim."
+}

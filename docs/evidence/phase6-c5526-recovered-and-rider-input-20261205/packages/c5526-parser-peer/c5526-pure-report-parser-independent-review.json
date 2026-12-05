@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "c5526_pure_report_analysis_independent_source_peer",
+  "verdict": "CLEAR_SOURCE_ONLY",
+  "parser": {
+    "size_bytes": 37026,
+    "sha256": "20562ece29e760b8424b6f30f7ec21c229c30cdf727b000ae9a76a2f94fdaf9e",
+    "git_blob": "dae50568d28566ec31e06e2ff3cca7bd73770826"
+  },
+  "author_review": {
+    "size_bytes": 8239,
+    "sha256": "4e532aff621d8c0baf10b0fbbab7df0b585760f5fcd41b291db660488f8e571f",
+    "git_blob": "fa6fc7bf2ed232e9413361e4d9a9dc6f2d24cae9"
+  },
+  "author_proof": {
+    "size_bytes": 7005,
+    "sha256": "a9c5c67e1dfe1360469c7c7953f53141aebe8f8befad460a58466f11b4f9caa6",
+    "git_blob": "3d74e9ea7e805206edc0bb227cb59f884c044f47"
+  },
+  "author_checker": {
+    "size_bytes": 7538,
+    "sha256": "154599ff23698ed0c90fbcce474f2298d45fde59defd017df39aad42a787db56",
+    "git_blob": "6a19baab872fab1e9d6f676aea2b03cf5772f24d"
+  },
+  "author_inputs": {
+    "size_bytes": 2562,
+    "sha256": "e35077b8016d5fa379703e55698312939e65bdf61f3c593c2617398e0618d893",
+    "git_blob": "b92ba305f2c4a815bf9ade44b164881374232033"
+  },
+  "author_map": {
+    "size_bytes": 2890,
+    "sha256": "f5b7282d74099dd2ecde7527fc001f156fff39ddb9a8f36b25b5157114af19e8",
+    "git_blob": "bcff54b33bbffc61776f7d6b2f409af7b1ff78ff"
+  },
+  "contracts": {
+    "native": {
+      "size_bytes": 22304,
+      "sha256": "b39a4210110b5dd114351ad441c54d620f1890342a484089e64647f9afa38fa3",
+      "git_blob": "0f8fc98ed63944815d222d3273309040a0e4f43e"
+    },
+    "controller": {
+      "size_bytes": 21244,
+      "sha256": "258ab3b783039bfddfcfa6ec5254f61c557bdc22358580711b5d32f272e35db3",
+      "git_blob": "40e57c7103bf2546d225ccb5d12884a9f1a44df5"
+    }
+  },
+  "strict_utility": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "independent_checks": {
+    "size_bytes": 2275,
+    "sha256": "a2eed754e7ad33ee9d88a41acdb69289b28776886893d5632d232d410d353ca9",
+    "git_blob": "d0b16fb5c9076c36e59e0c0997f8c71cd330d7c9"
+  },
+  "scope": "Independent complete parser source read, exact schema/contract/utility comparison and focused static assertions. No analysis factory or report entry point was invoked. This clears the parser's source contract for later use with an already preserved, authenticated c5526 original; it is not an observed report result or native acceptance.",
+  "findings": [
+    {
+      "area": "Raw custody and source",
+      "finding": "The exact UTF-8 text, including any BOM, is hashed before strict parsing and must match all three caller-supplied identity fields. No normalization or permissive JSON fallback is used. source_commit must equal exact c5526. The authenticated raw original remains separately authoritative; the output preserves the original native/controller encoded components and every selected posture receipt."
+    },
+    {
+      "area": "Strict utility",
+      "finding": "The pinned utility is rehashed. Duplicate keys, invalid Unicode, unsafe plain JSON integer literals, excessive structure and trailing data are refused. Native numeric identities also pass Number.isSafeInteger. Controller identities, timestamps and integer values remain canonical decimal strings with BigInt range checks; finite/nonfinite floating text remains original text. The row strictJson limit is UTF-16 text length, matching 32 fragments of at most256 units; the whole report has a separate16MiB UTF-8 byte guard."
+    },
+    {
+      "area": "Columns and row reconstruction",
+      "finding": "The exact controller column arrays and nested path/support/door/preparation/reading arities match frozen helper2df0418 and contract40e57c. Fragments are concatenated in their original order and each unique encoded row is parsed once. Role references must resolve to retained rows of the expected boundary kind. Row traversal/role order is never treated as chronology. Native packed tuple scalar classifications preserve raw cells; they do not assert hidden evaluated types or unavailable predicates."
+    },
+    {
+      "area": "Zero requests and original evaluations",
+      "finding": "Controller local evaluated=true with requested_vehicle=\"0\" is accepted, because the two original volatile reads have distinct roles. A selected-null row explicitly repeats the same callback's already evaluated local facts; its timestamp is not another query. The independently copied selected ID is not required to equal the earlier requested argument. Only the posture copy applies the source-proven requested0 short circuit: evaluated=false, result=null and empty returned vehicle."
+    },
+    {
+      "area": "Absence, refusal and errors",
+      "finding": "Absent, invalid, emitted-empty, parent/child refusal, unavailable and normal snapshots are distinct. Normal components may retain errors and omissions; original encoded values remain available. Invalid sections become explicit unavailable parts without manufacturing zero events or a permissive retry. The parser preserves the regular controller publication-error field; any additional watchdog details remain in the complete original report and are not part of this focused chronology projection."
+    },
+    {
+      "area": "Bounded candidates and duplicate copies",
+      "finding": "The maximum is exactly2 native contexts×24 roles +4 controller contexts×6 roles +44 posture appearances =116, before duplicate reduction or metro leg1 filtering. The bounds are checked at admission and chronology construction. Equal complete posture copies with the same context/sample/reason retain all source pointers and are grouped as duplicate appearances, never counted as new native queries. Invalid receipt decoding stops that receipt explicitly; later unseen samples are not classified."
+    },
+    {
+      "area": "Native and cross-component joins",
+      "finding": "Direct native original_call0 has no parent-call join. A nonzero parent link requires same context/session, matching full published parent metadata including selected_model/model, and a compatible event kind. Mutation binding refers to the receiver-binding admission, not accepted boarding. Cross-component joins use only complete exact journey/ticket/leg keys and retain every compatible native context/session candidate. They do not establish actor identity, session identity across components, packet correlation or authority."
+    },
+    {
+      "area": "Chronology and lifecycle limits",
+      "finding": "BigInt nano values are ordered only within the report's JVM, with a signed-range ambiguity guard. Ties/overlap, native intervals, controller points, stored Reading timestamps and later copy times stay distinct and non-atomic. An anchor is earliest retained height-loss Reading or retained first-null-after-local-true, never proof of first actual loss or cause. Native closed=true can retain pending rows; controller closed=false can be the frozen value from a subsequently closed timeout publication slot. Old row.step values are permitted."
+    }
+  ],
+  "complementary_review": {
+    "reviewer": "/root/merge_native_systems",
+    "scope": "Independent nativeFields/nativeComponent challenge against contract0f8fc98e and helper69953c; no parser/data invocation.",
+    "outcome": "CLEAR: exact common/kind arities, partial null fields, unobserved markers, signed omission -1, mutation argument shapes, pending completions in closed snapshots, refusal shapes, role-kind checks and parent joins are coherent.",
+    "standalone_receipt": "No separate artifact supplied; this message corroboration is not represented as an additional durable source audit."
+  },
+  "operational_preconditions": [
+    "Authenticate parser and strict utility exact identities before constructing the factory.",
+    "Use only the complete original raw report already saved and fully verified against the supplied expected identity.",
+    "Retain the complete raw original and report any explicit unavailable/invalid/ambiguous output without loosening the parser.",
+    "Do not infer gameplay correction, acceptance, death/removal cause, admission or first native loss from this source-only clearance."
+  ],
+  "changes_requested": [],
+  "actions": {
+    "immutable_saved_Git_source_reads": true,
+    "source_edits": false,
+    "factory_invocations": 0,
+    "report_inputs": 0,
+    "fictional_observations": 0,
+    "original_endpoints": 0,
+    "archive_requests": 0,
+    "native_execution": 0,
+    "refs": 0
+  }
+}

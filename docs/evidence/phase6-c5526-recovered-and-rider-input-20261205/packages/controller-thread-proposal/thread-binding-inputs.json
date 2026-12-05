@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "controller_thread_proposal_inputs",
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "before": {
+    "size_bytes": 22325,
+    "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+    "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+  },
+  "candidate": {
+    "size_bytes": 22702,
+    "sha256": "fa5e90575199d32c9ae9ae24499e560b94d0d269bacad3ec7bd7c18a973a018e",
+    "git_blob": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f"
+  },
+  "world": {
+    "size_bytes": 58083,
+    "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+    "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+  },
+  "transit": {
+    "size_bytes": 163071,
+    "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+    "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+  },
+  "watchdog": {
+    "size_bytes": 28146,
+    "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+    "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+  },
+  "entrypoint": {
+    "size_bytes": 1025,
+    "sha256": "83da23df9dc21af6eb78df2fc409f3fb5682c950dd3d054c46ce720967e1d3e3",
+    "git_blob": "42e59f96404639b0c34d2e3689e860913b497ef4"
+  },
+  "derived": {
+    "size_bytes": 343837,
+    "sha256": "1c3c3be817d310231a76266dc5a8f162084c8203fae167225b4750d51286e490",
+    "git_blob": "3567746561743b69ac169ca64e49a0c2a5a4b9b4"
+  },
+  "derivation": {
+    "size_bytes": 2374,
+    "sha256": "7f885b0af467c6d428a82683118971641b3a8d514290bef1e8a73e02ad28a7b3",
+    "git_blob": "1ceea2a3c9c414dbd4595ec093d66093115fc350"
+  },
+  "patch": {
+    "size_bytes": 1859,
+    "sha256": "3c897ccf5fe4b429af4e6b2a49e5921e97d31a03cb9fe5788a8bbebc05fe7e47",
+    "git_blob": "f5ee096a6f474d9a40d7f61c25ff8fe741efb337"
+  },
+  "source_directory": {
+    "size_bytes": 115083,
+    "sha256": "0b0a0a717662d9d435e8c5faef6176a361f36af10b3afeed8232356c6a588b95",
+    "git_blob": "28422094164cd8b8e41491fa37a283fbf3d35003"
+  },
+  "checker": {
+    "size_bytes": 5340,
+    "sha256": "5849bb0fb65c4c0b1b24d96b39371d5e6d6e86cb32acf831feb6263df8afa3b6",
+    "git_blob": "b498fa288de881dc452457a4007efa1b779374d6"
+  },
+  "invocation": "Resolve complete texts by exact identity, then call checkControllerThreadProposal(I,G). This is a pure source/previously derived observation check; do not invoke the report parser, fixture or runtime."
+}

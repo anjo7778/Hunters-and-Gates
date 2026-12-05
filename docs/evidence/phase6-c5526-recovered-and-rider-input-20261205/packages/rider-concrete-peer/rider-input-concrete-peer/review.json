@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "kind": "independent_rider_input_complete_actual_candidate_peer",
+  "verdict": "CLEAR",
+  "parent": {
+    "commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+    "ordered_parents": [
+      "f205fd1c8b3f6332983616c77af81b6957345a85"
+    ]
+  },
+  "candidate": {
+    "commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "tree": "15c459566f0d7ca062353745132aa289043fa442",
+    "ordered_parents": [
+      "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+    ]
+  },
+  "counts": {
+    "base_leaves": 7539,
+    "candidate_leaves": 7540,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7537,
+    "replacements": 2,
+    "additions": 1,
+    "deletions": 0
+  },
+  "exact_changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ec8fcef1238577d08e899420fa7e8dca94e80b6",
+      "beforeSha": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f14036dea84663e9c38dd83cbbaea23a77581dd4",
+      "beforeSha": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+    },
+    {
+      "path": ".github/workflows/phase6-journey-rider-input.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd7b569c7c7618d6c29168c8df91d3fe64426e29",
+      "beforeSha": null
+    }
+  ],
+  "full_plan": {
+    "size_bytes": 3297025,
+    "sha256": "5fde9cecdfa348047923bede14cbf07adfe27d70363a6f589976a4896c0a0cc5",
+    "git_blob": "06f465f2bf641e3a2a2fa635a620626ac425058f"
+  },
+  "api_manifest": {
+    "size_bytes": 2421,
+    "sha256": "481c191f92f67157dc32be726f90b9392979109217fff90d9630c4b1f32ab7c5",
+    "git_blob": "cab5d1a7d7c135cda541f872e5b42cb350a4e734"
+  },
+  "proof": {
+    "size_bytes": 7205,
+    "sha256": "7327d8fe0d8c4f4c013de09054f6c48fc27a9bab2b234d2546c8c3b0df2c06d2",
+    "git_blob": "587ea48cd6dd254a1e6fcd97a6cc60fb3ea58db6"
+  },
+  "checker": {
+    "size_bytes": 9049,
+    "sha256": "6eebf0584e71225611bcb9bedc86f48fe5b9ad45fa9dd5fab68d2fb40d115f77",
+    "git_blob": "761cee48c8175e17e1816c92da7859b144aebc41"
+  },
+  "inputs": {
+    "size_bytes": 3399,
+    "sha256": "39e9c07f032b9bc501c0bf1ef3dc114bfe100f3e042f5e3ce3510fba987d5532",
+    "git_blob": "88cff8218492fb89ed9d82a348ccfaa8427771cb"
+  },
+  "findings": [
+    "Complete actual parent and candidate API bodies were cached before parsing, saved and fully read back. Both responses are explicitly untruncated. Every path/mode/type/SHA leaf tuple was compared; every directory and root was independently reencoded.",
+    "All 7,537 undeclared leaves and every parent path remain present. The only changes are the two independently reviewed client-test source replacements and one isolated workflow addition. All 21 parent workflows remain exact.",
+    "The single full-plan fetch returned complete bytes matching all three recorded identities. Its full parent/candidate tuples, directory maps, roots, ordered parents, three changes and counts match the actual complete APIs after normalized sorting.",
+    "The final source bodies and wrapper are exactly 5ec8fcef/f14036de/dd7b569. Wrapper forward/reverse and the whole 2,112-byte nine-step jobs block match the prior reviewed wrapper."
+  ],
+  "source_peer": {
+    "review": "851f6e51e375c3fdc44757b883570637575dfb37",
+    "map": "b79a81d2596327cccb0a323cffad8b54fd69ac95"
+  },
+  "wrapper_peer": "d3e0105f7cec7c0690efcac83bda1fd77939ae55",
+  "scope": "This is a source and complete immutable composition verdict. It does not claim native execution, scenario success, qualification, a ref mutation, fresh branch absence or an original acquisition. Root retains the separate operational launch gates."
+}

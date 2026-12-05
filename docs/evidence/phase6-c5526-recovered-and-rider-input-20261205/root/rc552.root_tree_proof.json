@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "fc695619b69d6eb2da2592ead7be643c38a2e91c",
+  "candidate_tree": "c825bdfdff43dbfd3bbf6653d5403044f08f6adf",
+  "ordered_parents": [
+    "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+  ],
+  "base_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "base_tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+  "base_ordered_parents": [
+    "f205fd1c8b3f6332983616c77af81b6957345a85"
+  ],
+  "full_plan": {
+    "size_bytes": 3318879,
+    "sha256": "8913780d859a9ca9039ea0a6dcd1768b0fb0762cb031a4b68f7f22e15de0ae59",
+    "git_blob": "0429c1358f41248b8a24c3160d86338adf61f48d"
+  },
+  "counts": {
+    "base_leaves": 7539,
+    "candidate_leaves": 7588,
+    "base_directories": 941,
+    "candidate_directories": 947,
+    "preserved": 7539,
+    "replacements": 0,
+    "additions": 49,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/producer.py",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f45347d3989b7c575d71463c3378a097b64678d8"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/workflow.pending.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ef6631734ac83a8fe9c01542407a1c1da24dd4f1"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/spec.pending.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/pending-to-terminal.derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "53c36dfd1a686721717a909d7b4b971c8a21fdc6"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/static-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c0bf52b5733c9c6c1a6060f0d95420cc13331f8c"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ee65c13b8bc81729d68d5b7472d47b8311f77b66"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/actual-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2b2f46b4ef0f239bd1e8c261e61e54cf544481a1"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/static-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "90e2d538768d8947f75202c0b4ab994517b9ce12"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/contract.pending.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c06ec2b73da3533ba62d722d33f1771fe0336796"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/producer.py",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "b51bd9dfdd125efdc46fb5acbbb7684666860782"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/workflow.pending.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "aa3093f9e131837118eb56c0777a12b881674ed6"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/fixed-constant-correction.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7db79ce23d5d75d9e9f2a87f21f066abe7f21e90"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/pending-to-terminal.derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "295906db96392eaa1e29eb0302fd8c05d9a6681b"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/static-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2dd24295567b7812a054e888e2e7607fd9f8d613"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6f9bae5b0e57607118f69a957fb57605e52db85d"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/actual-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fa7059d7e354dd089cf8cc28fabfaf9c7a95bad1"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/static-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "940ad136721826fa27de8e553fa0fd4cfb40ba95"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-corrected-original-reader-peer-20261205/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "345519cbec4ab198d6daffb7138b2881e60bca32"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-corrected-original-reader-peer-20261205/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "76b038fb1919c5b1792a53a0f8375b2647e6b5a0"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-corrected-original-reader-peer-20261205/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7c33feea400aa308ba3367636d49638e24c41859"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-corrected-original-reader-peer-20261205/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "cd1b93c5ff1b686a94595a81df0e15c11a10ad02"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-corrected-original-reader-peer-20261205/binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "5a516e02077a4092ea83ed1debff8cd73c397c60"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-corrected-original-reader-peer-20261205/superseded-terminal-fill-blocker.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "dcc261f20dfb185105b6fcb0a17b58ed29ff7c06"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/producer-peer-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "1b412277174c7d5717ed8c45dd703ea0dcf25a94"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/c5526-final-decoder-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "42cb2f7ef1e47feb87fc24dbce4b79b2d106b04c"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/c5526-final-decoder-peer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "27d68cbe89b70feef729e32df57ad83a801652ba"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/c5526-final-decoder-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "0151c9933dc0574b76ed3d3430badc6b568266a4"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/c5526-final-decoder-peer-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7e7cb8060a7a45b67d8089f8e7dd14d5ca5d2017"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "23a6e7433b38f9a8f4a4ad1f44367d9f5b121adf"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/corrected-pairing-addendum.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "3e0a1f7f632342dee4f368f61b3077f540100680"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "921343caec7df4da26550724bb55b36023c1e975"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/contract.pending.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "f00b6c0386960111b62930501c369928d9157438"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "905a5b32c13f25f4f64cff5f02a1dc4019953dbc"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/author-source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "ba221270c0542014c39e2622ea0af0fb542b744e"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/spec.ready.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c981cc2291c27124e01deb6de367f59a8ef0d597"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/corrected-ready.derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "287858ebc880e8621b158d54a311d35e09abafbf"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/historical-blocked-ready.derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "0bb240804511cbd77e2fc90e02acf2b7ac6f8f9c"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/historical-blocked-launch-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "d8989faad81acff28a39d24549546a2b4cb6d967"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/native-terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "19354f61514ee1c7577d092b3bf861e55dc0e500"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/native-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "7c7ec4765101139a3a89e4f312ce6c7ad0379648"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/original-native-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fbb46beca5c37e9879c70b1130155f97d9e577e1"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/original-native-job-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "9a9bf9a6803bd7c04e515ac540635430595d2122"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/native-log-consumed-before-endpoint.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "44b9edeb644daef5db224da0ec59cac1f927e89c"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/runtime-flag-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "bb70426af43c3368a3e3f30b7854a5e94dcfafba"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/native-rail-log-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "82bf95d829a93540b11fc58a01ffff5b807084da"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/root-custody-before-original-ZIP-allocation.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "be3b11116cbf4cded7ddb522dd17d36741f8b987"
+    },
+    {
+      "path": ".github/workflows/phase6-c5526-rail-originals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "8be447ed03fa178955c4c9bdcdd2f844b23ba169"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/root-launch/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "a3a242ea00806bdbd03c73a7442616df79c0c5ed"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "One-shot read-only original report inspection only. Preserve every parent leaf and add evidence plus one reader workflow. No native run, verifier replay, behavior correction, qualifying result, ref change or original endpoint request occurs during composition. Root launch remains gated on actual complete-tree peer and fresh source/artifact/absence plus durable original-ZIP budget consumption."
+}

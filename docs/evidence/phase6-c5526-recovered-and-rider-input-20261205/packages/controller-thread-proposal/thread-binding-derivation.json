@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "proposed_observer_thread_binding_exact_three_span_derivation",
+  "status": "source_proposal_pending_root_review",
+  "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+  "before": {
+    "size_bytes": 22325,
+    "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+    "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+  },
+  "after": {
+    "size_bytes": 22702,
+    "sha256": "fa5e90575199d32c9ae9ae24499e560b94d0d269bacad3ec7bd7c18a973a018e",
+    "git_blob": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f"
+  },
+  "edits": [
+    {
+      "label": "defer_thread_binding_from_mod_construction",
+      "at": 881,
+      "before": "    private final long clientThread=Thread.currentThread().getId();\n",
+      "after": "    // Bind once from an accepted client tick step, not mod construction.\n    private long clientThread=-1;\n"
+    },
+    {
+      "label": "reject_wrong_thread_step_without_rebinding",
+      "at": 4196,
+      "before": "            if(observation.closed)return;\n            observation.stepContext=null;observation.step=sequence;\n",
+      "after": "            if(observation.closed)return;\n            long currentThread=Thread.currentThread().getId();\n            if(observation.clientThread!=-1&&observation.clientThread!=currentThread){\n                observation.wrongThread=observation.inc(observation.wrongThread);return;\n            }\n            observation.stepContext=null;observation.step=sequence;\n"
+    },
+    {
+      "label": "bind_only_after_original_publication_accepts_step",
+      "at": 4597,
+      "before": "            if(!observation.publication.bind(observation.owner,next,sequence))return;\n            observation.stepContext=next;\n",
+      "after": "            if(!observation.publication.bind(observation.owner,next,sequence))return;\n            if(observation.clientThread==-1)observation.clientThread=currentThread;\n            observation.stepContext=next;\n"
+    }
+  ],
+  "index_units": "UTF-16 indices in the sequential intermediate complete source",
+  "whole_forward_exact": true,
+  "whole_reverse_exact": true,
+  "scope": "Thread ownership bookkeeping only. All code outside these three exact spans is preserved. No runtime/ref action."
+}

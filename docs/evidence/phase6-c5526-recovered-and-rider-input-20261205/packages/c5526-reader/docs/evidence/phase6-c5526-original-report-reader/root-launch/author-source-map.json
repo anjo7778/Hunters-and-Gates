@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "kind": "corrected_c5526_reader_final_additive_evidence_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/producer.py",
+      "size_bytes": 32468,
+      "sha256": "e33b8f6eef5f0de119df8cc2c6f6f7572912e272589b6c9e9a146b4fe4bdd74f",
+      "git_blob": "f45347d3989b7c575d71463c3378a097b64678d8"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/workflow.pending.yml",
+      "size_bytes": 41130,
+      "sha256": "22aff0495092a176bc3952ab37d29dcfd5a241e5fdaf1eb968432d35a36804e5",
+      "git_blob": "ef6631734ac83a8fe9c01542407a1c1da24dd4f1"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/spec.pending.json",
+      "size_bytes": 1798,
+      "sha256": "af70ca1aec3d1c68dbb64680f0bdea6f14c69bc285c789e831e3eaa3c88f055e",
+      "git_blob": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/decoder.js",
+      "size_bytes": 35595,
+      "sha256": "1adfdd85b2e619aed69bc4975fb1f1f11a942b328deef4061f2546b1f4894c85",
+      "git_blob": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/pending-to-terminal.derivation.json",
+      "size_bytes": 15672,
+      "sha256": "ad674e516a16bf41da1aa27b4b39d47a15c94aa1ed58d2f2db7a65a10f338f22",
+      "git_blob": "53c36dfd1a686721717a909d7b4b971c8a21fdc6"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/static-checker.js",
+      "size_bytes": 8929,
+      "sha256": "df41a072d896619a5c8b1d09a202e34fd4d537e5d217944101099fc34a48eaa2",
+      "git_blob": "c0bf52b5733c9c6c1a6060f0d95420cc13331f8c"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/static-proof.json",
+      "size_bytes": 10928,
+      "sha256": "154a1a8d6868fadbc40ecbccba07c97b111feaf45c3fb509f19a3c375f3ac958",
+      "git_blob": "ee65c13b8bc81729d68d5b7472d47b8311f77b66"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/actual-binding.json",
+      "size_bytes": 8800,
+      "sha256": "6e234ac5ac5129b226b9bbd1c0579795267589c33351c6ec12bc22f602308a12",
+      "git_blob": "2b2f46b4ef0f239bd1e8c261e61e54cf544481a1"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/static-inputs.json",
+      "size_bytes": 2877,
+      "sha256": "47f26022e1a48359423ef4173784cb09248d373010478c88e5beead4bbdacc55",
+      "git_blob": "90e2d538768d8947f75202c0b4ab994517b9ce12"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/contract.pending.json",
+      "size_bytes": 6886,
+      "sha256": "4a78c933854303daec82a1d490beeae76d358efbb7ff1585f05d5defd233d99c",
+      "git_blob": "c06ec2b73da3533ba62d722d33f1771fe0336796"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/producer.py",
+      "size_bytes": 32618,
+      "sha256": "bab0271c08fecf7f630f0346c4d4cd7e7e74b60b43bb146a9e4c44dd7a50f21f",
+      "git_blob": "b51bd9dfdd125efdc46fb5acbbb7684666860782"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/workflow.pending.yml",
+      "size_bytes": 41280,
+      "sha256": "9b69dd7f9a3e35f556f00566bcd30d7fd297984e40bcddfa1a389460c4b726d1",
+      "git_blob": "aa3093f9e131837118eb56c0777a12b881674ed6"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/fixed-constant-correction.json",
+      "size_bytes": 4886,
+      "sha256": "6aab81925333f5e4ec4ea90a74704b3eaf97b46d046209f327229debc3f59aa2",
+      "git_blob": "7db79ce23d5d75d9e9f2a87f21f066abe7f21e90"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/pending-to-terminal.derivation.json",
+      "size_bytes": 18537,
+      "sha256": "88049d0489911b20ab03d65ce7fb53a36aa1c6201add001243f6495247801f82",
+      "git_blob": "295906db96392eaa1e29eb0302fd8c05d9a6681b"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/static-checker.js",
+      "size_bytes": 12412,
+      "sha256": "c08dbb7f8a92866db8a8038846c06fc255a6a9bff83acafea9768f4ef50a48af",
+      "git_blob": "2dd24295567b7812a054e888e2e7607fd9f8d613"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/static-proof.json",
+      "size_bytes": 25777,
+      "sha256": "cb5236d8e718a71f270871d9e7e449d6b061b07e0bc19822fc408ae400f6bce7",
+      "git_blob": "6f9bae5b0e57607118f69a957fb57605e52db85d"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/actual-binding.json",
+      "size_bytes": 10636,
+      "sha256": "3bc63ac099a09b0ac57b4f8a2666ad8e98522d9640329fdb0a0fa248e2f6c335",
+      "git_blob": "fa7059d7e354dd089cf8cc28fabfaf9c7a95bad1"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/static-inputs.json",
+      "size_bytes": 4043,
+      "sha256": "2d3bbe519b545887a1032ad2d7e0b1eda3dcd3d5b51508fcbe677a78e770830f",
+      "git_blob": "940ad136721826fa27de8e553fa0fd4cfb40ba95"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-corrected-original-reader-peer-20261205/review.json",
+      "size_bytes": 4284,
+      "sha256": "2b8fa305bc069e6499a1feb36f720bab46904ec83d6b19fea27b14cb913888b7",
+      "git_blob": "345519cbec4ab198d6daffb7138b2881e60bca32",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-corrected-original-reader-peer-20261205/proof.json",
+      "size_bytes": 7297,
+      "sha256": "39557351d466d17149d7308db70e4391fa9a8c056cc34b2de50fe1ad5c341ecd",
+      "git_blob": "76b038fb1919c5b1792a53a0f8375b2647e6b5a0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-corrected-original-reader-peer-20261205/checker.js",
+      "size_bytes": 11147,
+      "sha256": "261eec8a1938905de1f41d7ee9f7e22d18a43210851d457998b8476edc6138fe",
+      "git_blob": "7c33feea400aa308ba3367636d49638e24c41859",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-corrected-original-reader-peer-20261205/inputs.json",
+      "size_bytes": 5172,
+      "sha256": "e9a8954ddbd5051829d97cfe65a02c5c784a8a74545a01dc5af56a0bd012ddea",
+      "git_blob": "cd1b93c5ff1b686a94595a81df0e15c11a10ad02",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-corrected-original-reader-peer-20261205/binding.json",
+      "size_bytes": 6015,
+      "sha256": "531253fc485f4c2fda66c68060b44f70f5630d462a0e6337a54c88463ef56d8d",
+      "git_blob": "5a516e02077a4092ea83ed1debff8cd73c397c60",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-corrected-original-reader-peer-20261205/superseded-terminal-fill-blocker.json",
+      "size_bytes": 4686,
+      "sha256": "9f7410c8a9c41d25894394918249a51437b4c7a36e1623df99dc8e99ba090b02",
+      "git_blob": "dcc261f20dfb185105b6fcb0a17b58ed29ff7c06",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/producer-peer-map.json",
+      "size_bytes": 2187,
+      "sha256": "5b4552bf3bfb75d652108b9caf2bdf5f42e89c6aa62226e0697db7fcd82ed326",
+      "git_blob": "1b412277174c7d5717ed8c45dd703ea0dcf25a94"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/c5526-final-decoder-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "42cb2f7ef1e47feb87fc24dbce4b79b2d106b04c",
+      "size_bytes": 7772,
+      "sha256": "611bcdff47cd31aa78a650c4ab6b75963208799cfe960839700076b3625edee9"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/c5526-final-decoder-peer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "27d68cbe89b70feef729e32df57ad83a801652ba",
+      "size_bytes": 5859,
+      "sha256": "ad20b56ca1b003dff601d7295da12f7470c1020634b06606e280f11331c60f03"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/c5526-final-decoder-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "0151c9933dc0574b76ed3d3430badc6b568266a4",
+      "size_bytes": 4601,
+      "sha256": "7c77e9032e6ad8196dca806ab4506d8ec2aafc4f4005de2bbefda971defbfe33"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/c5526-final-decoder-peer-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7e7cb8060a7a45b67d8089f8e7dd14d5ca5d2017",
+      "size_bytes": 2936,
+      "sha256": "7d84a0fe1f98974d8e50cd5b9c976cbdccdc8ed294d83b50f06f3d6389c99daa"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/source-map.json",
+      "size_bytes": 1020,
+      "sha256": "085be6c0338af6160f75e6aaf431230c5b2978436a5ff77e646beabb1a0bf247",
+      "git_blob": "23a6e7433b38f9a8f4a4ad1f44367d9f5b121adf"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/corrected-pairing-addendum.json",
+      "size_bytes": 8984,
+      "sha256": "c439aa76b29ec249fea30fda7c50255c2b6676e97c590bbb9d1d879c0685e5ba",
+      "git_blob": "3e0a1f7f632342dee4f368f61b3077f540100680"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/source-map.json",
+      "size_bytes": 3134,
+      "sha256": "c7b792923ffc80bc4b23724d3db9ed7c5fce3c3b7c1f045906d480b6429be4e1",
+      "git_blob": "921343caec7df4da26550724bb55b36023c1e975"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/contract.pending.json",
+      "size_bytes": 12133,
+      "sha256": "ce8a6b8d34b7d56487cb74f7c01c91507bfe598ee8e5de725236d379dbe945e7",
+      "git_blob": "f00b6c0386960111b62930501c369928d9157438"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/corrected-terminal-bound/handoff.json",
+      "size_bytes": 9855,
+      "sha256": "816678c5012f1abbaf0e4a49e708d025ee8009e1ee15b77acda942282f1a86b2",
+      "git_blob": "905a5b32c13f25f4f64cff5f02a1dc4019953dbc"
+    }
+  ],
+  "active_code": {
+    "producer": {
+      "size_bytes": 32618,
+      "sha256": "bab0271c08fecf7f630f0346c4d4cd7e7e74b60b43bb146a9e4c44dd7a50f21f",
+      "git_blob": "b51bd9dfdd125efdc46fb5acbbb7684666860782"
+    },
+    "workflow": {
+      "size_bytes": 41280,
+      "sha256": "9b69dd7f9a3e35f556f00566bcd30d7fd297984e40bcddfa1a389460c4b726d1",
+      "git_blob": "aa3093f9e131837118eb56c0777a12b881674ed6"
+    },
+    "spec": {
+      "size_bytes": 1798,
+      "sha256": "af70ca1aec3d1c68dbb64680f0bdea6f14c69bc285c789e831e3eaa3c88f055e",
+      "git_blob": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5"
+    },
+    "decoder": {
+      "size_bytes": 35595,
+      "sha256": "1adfdd85b2e619aed69bc4975fb1f1f11a942b328deef4061f2546b1f4894c85",
+      "git_blob": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+    }
+  },
+  "active_contract": {
+    "size_bytes": 12133,
+    "sha256": "ce8a6b8d34b7d56487cb74f7c01c91507bfe598ee8e5de725236d379dbe945e7",
+    "git_blob": "f00b6c0386960111b62930501c369928d9157438"
+  },
+  "ready": false,
+  "payload_count": 34,
+  "map_self_excluded": true,
+  "historical_ten_row_map": {
+    "size_bytes": 3134,
+    "sha256": "c7b792923ffc80bc4b23724d3db9ed7c5fce3c3b7c1f045906d480b6429be4e1",
+    "git_blob": "921343caec7df4da26550724bb55b36023c1e975"
+  },
+  "historical_rows_preserved_exactly": 10,
+  "relative_peer_path_relocation": {
+    "original_map": {
+      "size_bytes": 1020,
+      "sha256": "085be6c0338af6160f75e6aaf431230c5b2978436a5ff77e646beabb1a0bf247",
+      "git_blob": "23a6e7433b38f9a8f4a4ad1f44367d9f5b121adf"
+    },
+    "prefix": "docs/evidence/phase6-c5526-original-report-reader/final-decoder-peer/",
+    "body_bytes_unchanged": true
+  },
+  "runtime_source_leaf_count": 0,
+  "qualification": false,
+  "original_requests": 0
+}

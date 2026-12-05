@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "independent_rider_prefix_peer_map",
+  "rows": [
+    {
+      "path": "rider-prefix-independent-peer/review.json",
+      "size_bytes": 6854,
+      "sha256": "876fb241bc0b916c6463e01a0f51367eafd1d25f6ae6c42911f5efa6af2849b5",
+      "git_blob": "851f6e51e375c3fdc44757b883570637575dfb37"
+    },
+    {
+      "path": "rider-prefix-independent-peer/proof.json",
+      "size_bytes": 11521,
+      "sha256": "826d7592f76038fc2a60ebe38e66b12ee606a2114f82623de8699a985ecec875",
+      "git_blob": "71c0efd2580cb3a3e52132b7121158dcb2d61860"
+    },
+    {
+      "path": "rider-prefix-independent-peer/checker.js",
+      "size_bytes": 14408,
+      "sha256": "69fd3d0e3f01eb57266d0c7001e80d1391db128a3f77725a6b2bc34f773975fb",
+      "git_blob": "ca5d04713b46f9e99e992f26de71dd0366ef5eca"
+    },
+    {
+      "path": "rider-prefix-independent-peer/inputs.json",
+      "size_bytes": 2886,
+      "sha256": "bb92add669fa75156bf6e84cca60e49dcc3c86a79b9630057c68352e34d2b4f9",
+      "git_blob": "4c0f9901fd9e4a3921720f545acd07c2517c02d3"
+    }
+  ]
+}

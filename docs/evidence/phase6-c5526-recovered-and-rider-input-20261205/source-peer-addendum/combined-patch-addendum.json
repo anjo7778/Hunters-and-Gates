@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "independent_combined_patch_addendum",
+  "status": "PASS",
+  "checks": 74,
+  "whole_files": 2,
+  "indexed_spans": 28,
+  "unified_hunks": 12,
+  "inputs": {
+    "combined_delta": {
+      "size_bytes": 35250,
+      "sha256": "1b0bb03b448775c35edaf16b171f3c7907aaa1eff26adb4147927c1fa85ef572",
+      "git_blob": "4a74074f16ec7b932d95d4f996eadfa71173ae06"
+    },
+    "unified": {
+      "size_bytes": 25469,
+      "sha256": "e0c3770f5d7e9102e416c8c8da7917676eee540ddcd34252353749e4cbf9f8bc",
+      "git_blob": "17b715b18f5e2eaa7854139d120dfca1350ebbb5"
+    },
+    "baseline_helper": {
+      "size_bytes": 22325,
+      "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+      "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    "baseline_transit": {
+      "size_bytes": 163071,
+      "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+      "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+    },
+    "candidate_helper": {
+      "size_bytes": 31775,
+      "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+      "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+    },
+    "candidate_transit": {
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+      "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    }
+  },
+  "source_peer": "9de44b449aa0c9bc07350d7a4ac30173daef64c6",
+  "scope": "Additional full original-c5526 patch binding; final source bytes and the source-only CLEAR verdict are unchanged. No runtime or original endpoint.",
+  "checker": {
+    "size_bytes": 4491,
+    "sha256": "0233d97c5f71bba745fb534e75b7389dc6c325d0c13c9ba3e5b27739a5af5cb6",
+    "git_blob": "679b8b40440538dd64e28d7c29e441be0b185ae9"
+  }
+}

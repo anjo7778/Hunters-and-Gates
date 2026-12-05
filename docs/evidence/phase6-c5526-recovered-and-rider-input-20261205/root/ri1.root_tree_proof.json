@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "candidate_tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "ordered_parents": [
+    "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+  ],
+  "base_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "base_tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+  "base_ordered_parents": [
+    "f205fd1c8b3f6332983616c77af81b6957345a85"
+  ],
+  "full_plan": {
+    "size_bytes": 3297025,
+    "sha256": "5fde9cecdfa348047923bede14cbf07adfe27d70363a6f589976a4896c0a0cc5",
+    "git_blob": "06f465f2bf641e3a2a2fa635a620626ac425058f"
+  },
+  "counts": {
+    "base_leaves": 7539,
+    "candidate_leaves": 7540,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7537,
+    "replacements": 2,
+    "additions": 1,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+      "sha": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+      "sha": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    },
+    {
+      "path": ".github/workflows/phase6-journey-rider-input.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "dd7b569c7c7618d6c29168c8df91d3fe64426e29"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "Two existing client-test observation files plus one isolated workflow addition. All prior native/actor/input/path/timing/bound/cleanup semantics and all existing workflows preserved. Unreferenced candidate only; no canonical/release/activation ref action, no original request or runtime."
+}

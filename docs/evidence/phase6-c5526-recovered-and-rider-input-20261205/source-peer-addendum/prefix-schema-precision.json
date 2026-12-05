@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "metadata_only_prefix_partial_state_precision",
+  "supersedes": {
+    "size_bytes": 8310,
+    "sha256": "841704aecc8cdc23605142e2d78dc02408464a9aece5a0f98ef3a7cd319d7531",
+    "git_blob": "0fc114caa625e134f50c44125c67d0bb19466936"
+  },
+  "after": {
+    "size_bytes": 8974,
+    "sha256": "a57f9bc23a83826ec76e8f5d3a3d70923cf7a858d4e999233fe2b6d1b84f1cfa",
+    "git_blob": "69262822fa7ef1eb683066ce1a1e675f08bc7c2d"
+  },
+  "source_unchanged": [
+    "5ec8fcef1238577d08e899420fa7e8dca94e80b6",
+    "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+  ],
+  "basis": [
+    "context.riderPrefix assigned before entry/last initialization; caught observer error can publish default null last",
+    "riderFinish serializes Integer.toString(trace.reason) with reason0 in its omitted/unclassified normal-return branch"
+  ],
+  "changed_fields": [
+    "types.last_invocation",
+    "last_types[1]",
+    "partial_states",
+    "supersedes_schema"
+  ],
+  "no_source_projection_proof_or_runtime_change": true
+}

@@ -1,0 +1,744 @@
+{
+  "schema": 1,
+  "kind": "bounded_pre_first_input_author_static_proof",
+  "status": "source_proposal_only",
+  "checks": 387,
+  "all_passed": true,
+  "checked": [
+    "whole_identity:baseHelper",
+    "whole_identity:threadHelper",
+    "whole_identity:baseTransit",
+    "whole_identity:helper",
+    "whole_identity:transit",
+    "whole_identity:threadDelta",
+    "whole_identity:delta",
+    "whole_identity:combined",
+    "whole_identity:correction",
+    "whole_identity:priorHelper",
+    "whole_identity:priorTransit",
+    "whole_identity:patch",
+    "whole_identity:projectionScript",
+    "whole_identity:projection",
+    "inherited_thread_only:before_identity",
+    "inherited_thread_only:after_identity",
+    "inherited_thread_only:span_before:0",
+    "inherited_thread_only:span_before:1",
+    "inherited_thread_only:span_before:2",
+    "inherited_thread_only:whole_forward",
+    "inherited_thread_only:span_after:2",
+    "inherited_thread_only:span_after:1",
+    "inherited_thread_only:span_after:0",
+    "inherited_thread_only:whole_reverse",
+    "delta:two_files",
+    "delta:0:before_identity",
+    "delta:0:after_identity",
+    "delta:0:span_before:0",
+    "delta:0:span_before:1",
+    "delta:0:span_before:2",
+    "delta:0:span_before:3",
+    "delta:0:span_before:4",
+    "delta:0:span_before:5",
+    "delta:0:span_before:6",
+    "delta:0:span_before:7",
+    "delta:0:span_before:8",
+    "delta:0:span_before:9",
+    "delta:0:span_before:10",
+    "delta:0:span_before:11",
+    "delta:0:span_before:12",
+    "delta:0:span_before:13",
+    "delta:0:span_before:14",
+    "delta:0:span_before:15",
+    "delta:0:span_before:16",
+    "delta:0:span_before:17",
+    "delta:0:whole_forward",
+    "delta:0:span_after:17",
+    "delta:0:span_after:16",
+    "delta:0:span_after:15",
+    "delta:0:span_after:14",
+    "delta:0:span_after:13",
+    "delta:0:span_after:12",
+    "delta:0:span_after:11",
+    "delta:0:span_after:10",
+    "delta:0:span_after:9",
+    "delta:0:span_after:8",
+    "delta:0:span_after:7",
+    "delta:0:span_after:6",
+    "delta:0:span_after:5",
+    "delta:0:span_after:4",
+    "delta:0:span_after:3",
+    "delta:0:span_after:2",
+    "delta:0:span_after:1",
+    "delta:0:span_after:0",
+    "delta:0:whole_reverse",
+    "delta:1:before_identity",
+    "delta:1:after_identity",
+    "delta:1:span_before:0",
+    "delta:1:span_before:1",
+    "delta:1:span_before:2",
+    "delta:1:span_before:3",
+    "delta:1:span_before:4",
+    "delta:1:span_before:5",
+    "delta:1:span_before:6",
+    "delta:1:whole_forward",
+    "delta:1:span_after:6",
+    "delta:1:span_after:5",
+    "delta:1:span_after:4",
+    "delta:1:span_after:3",
+    "delta:1:span_after:2",
+    "delta:1:span_after:1",
+    "delta:1:span_after:0",
+    "delta:1:whole_reverse",
+    "combined:two_files",
+    "combined:0:before_identity",
+    "combined:0:after_identity",
+    "combined:0:span_before:0",
+    "combined:0:span_before:1",
+    "combined:0:span_before:2",
+    "combined:0:span_before:3",
+    "combined:0:span_before:4",
+    "combined:0:span_before:5",
+    "combined:0:span_before:6",
+    "combined:0:span_before:7",
+    "combined:0:span_before:8",
+    "combined:0:span_before:9",
+    "combined:0:span_before:10",
+    "combined:0:span_before:11",
+    "combined:0:span_before:12",
+    "combined:0:span_before:13",
+    "combined:0:span_before:14",
+    "combined:0:span_before:15",
+    "combined:0:span_before:16",
+    "combined:0:span_before:17",
+    "combined:0:span_before:18",
+    "combined:0:span_before:19",
+    "combined:0:span_before:20",
+    "combined:0:whole_forward",
+    "combined:0:span_after:20",
+    "combined:0:span_after:19",
+    "combined:0:span_after:18",
+    "combined:0:span_after:17",
+    "combined:0:span_after:16",
+    "combined:0:span_after:15",
+    "combined:0:span_after:14",
+    "combined:0:span_after:13",
+    "combined:0:span_after:12",
+    "combined:0:span_after:11",
+    "combined:0:span_after:10",
+    "combined:0:span_after:9",
+    "combined:0:span_after:8",
+    "combined:0:span_after:7",
+    "combined:0:span_after:6",
+    "combined:0:span_after:5",
+    "combined:0:span_after:4",
+    "combined:0:span_after:3",
+    "combined:0:span_after:2",
+    "combined:0:span_after:1",
+    "combined:0:span_after:0",
+    "combined:0:whole_reverse",
+    "combined:1:before_identity",
+    "combined:1:after_identity",
+    "combined:1:span_before:0",
+    "combined:1:span_before:1",
+    "combined:1:span_before:2",
+    "combined:1:span_before:3",
+    "combined:1:span_before:4",
+    "combined:1:span_before:5",
+    "combined:1:span_before:6",
+    "combined:1:whole_forward",
+    "combined:1:span_after:6",
+    "combined:1:span_after:5",
+    "combined:1:span_after:4",
+    "combined:1:span_after:3",
+    "combined:1:span_after:2",
+    "combined:1:span_after:1",
+    "combined:1:span_after:0",
+    "combined:1:whole_reverse",
+    "correction:two_files",
+    "correction:0:before_identity",
+    "correction:0:after_identity",
+    "correction:0:span_before:0",
+    "correction:0:span_before:1",
+    "correction:0:span_before:2",
+    "correction:0:span_before:3",
+    "correction:0:span_before:4",
+    "correction:0:span_before:5",
+    "correction:0:span_before:6",
+    "correction:0:span_before:7",
+    "correction:0:span_before:8",
+    "correction:0:span_before:9",
+    "correction:0:span_before:10",
+    "correction:0:whole_forward",
+    "correction:0:span_after:10",
+    "correction:0:span_after:9",
+    "correction:0:span_after:8",
+    "correction:0:span_after:7",
+    "correction:0:span_after:6",
+    "correction:0:span_after:5",
+    "correction:0:span_after:4",
+    "correction:0:span_after:3",
+    "correction:0:span_after:2",
+    "correction:0:span_after:1",
+    "correction:0:span_after:0",
+    "correction:0:whole_reverse",
+    "correction:1:before_identity",
+    "correction:1:after_identity",
+    "correction:1:span_before:0",
+    "correction:1:whole_forward",
+    "correction:1:span_after:0",
+    "correction:1:whole_reverse",
+    "unified_header:1:0",
+    "unified_header:1:1",
+    "unified_header:1:2",
+    "unified_header:1:3",
+    "unified_header:1:4",
+    "unified_header:1:5",
+    "unified_header:1:6",
+    "unified_header:2:0",
+    "unified_header:2:1",
+    "unified_header:2:2",
+    "unified_header:2:3",
+    "unified_header:2:4",
+    "two_combined_unified_files",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:0:false",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:0:false",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:1:false",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:1:false",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:2:false",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:2:false",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:3:false",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:3:false",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:4:false",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:4:false",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:5:false",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:5:false",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:6:false",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:6:false",
+    "unified_full_forward:0",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:0:true",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:0:true",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:1:true",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:1:true",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:2:true",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:2:true",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:3:true",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:3:true",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:4:true",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:4:true",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:5:true",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:5:true",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:6:true",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java:6:true",
+    "unified_full_reverse:0",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:0:false",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:0:false",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:1:false",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:1:false",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:2:false",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:2:false",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:3:false",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:3:false",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:4:false",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:4:false",
+    "unified_full_forward:1",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:0:true",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:0:true",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:1:true",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:1:true",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:2:true",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:2:true",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:3:true",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:3:true",
+    "hunk_count:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:4:true",
+    "hunk_context:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java:4:true",
+    "unified_full_reverse:1",
+    "full_rider_method_bound:48c24b16",
+    "full_rider_method_bound:f14036de",
+    "normalization_unique:signature",
+    "normalization_unique:observer_entry",
+    "normalization_unique:observer_finally",
+    "normalization_unique:return_site_1",
+    "normalization_unique:return_site_2",
+    "normalization_unique:return_site_3",
+    "normalization_unique:return_site_4",
+    "normalization_unique:return_site_5",
+    "normalization_unique:return_site_6",
+    "normalization_unique:return_site_7",
+    "normalization_unique:return_site_8",
+    "normalization_unique:return_site_9",
+    "normalization_unique:return_site_10",
+    "normalization_unique:return_site_11",
+    "normalization_unique:return_site_12",
+    "normalization_unique:return_site_13",
+    "normalization_unique:getter_argument",
+    "normalization_unique:getter_attempt",
+    "normalization_unique:getter_normal",
+    "normalization_unique:local_attempt",
+    "normalization_unique:local_normal",
+    "normalization_unique:finite_point",
+    "normalization_unique:forward_point",
+    "normalization_unique:lazy_offset_guards",
+    "normalization_unique:lazy_finite_guards",
+    "whole_original_rider_method_exact_after_only_transparent_scaffolding",
+    "original_call_count:getRidingVehicleCarNumberAndOffset(",
+    "candidate_call_count:getRidingVehicleCarNumberAndOffset(",
+    "original_call_count:riding.right()",
+    "candidate_call_count:riding.right()",
+    "original_call_count:riding.right().left()",
+    "candidate_call_count:riding.right().left()",
+    "original_call_count:riding.leftInt()",
+    "candidate_call_count:riding.leftInt()",
+    "original_call_count:leg.vehicle",
+    "candidate_call_count:leg.vehicle",
+    "original_call_count:return;",
+    "candidate_call_count:return;",
+    "complete_original_resource_callback_exact",
+    "first_forward_after_original_inputs_and_increment",
+    "declaration_found:RailBoardingControllerObservation:70588b5",
+    "declaration_found:RailBoardingControllerObservation:5ec8fce",
+    "whole_protected_helper_declaration:RailBoardingControllerObservation",
+    "declaration_found:create:70588b5",
+    "declaration_found:create:5ec8fce",
+    "whole_protected_helper_declaration:create",
+    "declaration_found:step:70588b5",
+    "declaration_found:step:5ec8fce",
+    "whole_protected_helper_declaration:step",
+    "declaration_found:current:70588b5",
+    "declaration_found:current:5ec8fce",
+    "whole_protected_helper_declaration:current",
+    "declaration_found:admitted:70588b5",
+    "declaration_found:admitted:5ec8fce",
+    "whole_protected_helper_declaration:admitted",
+    "declaration_found:find:70588b5",
+    "declaration_found:find:5ec8fce",
+    "whole_protected_helper_declaration:find",
+    "declaration_found:admit:70588b5",
+    "declaration_found:admit:5ec8fce",
+    "whole_protected_helper_declaration:admit",
+    "declaration_found:scope:70588b5",
+    "declaration_found:scope:5ec8fce",
+    "whole_protected_helper_declaration:scope",
+    "declaration_found:accepts:70588b5",
+    "declaration_found:accepts:5ec8fce",
+    "whole_protected_helper_declaration:accepts",
+    "declaration_found:begin:70588b5",
+    "declaration_found:begin:5ec8fce",
+    "whole_protected_helper_declaration:begin",
+    "declaration_found:failed:70588b5",
+    "declaration_found:failed:5ec8fce",
+    "whole_protected_helper_declaration:failed",
+    "declaration_found:text:70588b5",
+    "declaration_found:text:5ec8fce",
+    "whole_protected_helper_declaration:text",
+    "declaration_found:number:70588b5",
+    "declaration_found:number:5ec8fce",
+    "whole_protected_helper_declaration:number",
+    "declaration_found:freeze:70588b5",
+    "declaration_found:freeze:5ec8fce",
+    "whole_protected_helper_declaration:freeze",
+    "declaration_found:immutable:70588b5",
+    "declaration_found:immutable:5ec8fce",
+    "whole_protected_helper_declaration:immutable",
+    "declaration_found:fragments:70588b5",
+    "declaration_found:fragments:5ec8fce",
+    "whole_protected_helper_declaration:fragments",
+    "declaration_found:postureScope:70588b5",
+    "declaration_found:postureScope:5ec8fce",
+    "whole_protected_helper_declaration:postureScope",
+    "declaration_found:posture:70588b5",
+    "declaration_found:posture:5ec8fce",
+    "whole_protected_helper_declaration:posture",
+    "declaration_found:close:70588b5",
+    "declaration_found:close:5ec8fce",
+    "whole_protected_helper_declaration:close",
+    "declaration_found:appendFrozen:70588b5",
+    "declaration_found:appendFrozen:5ec8fce",
+    "whole_protected_helper_declaration:appendFrozen",
+    "declaration_found:inc:70588b5",
+    "declaration_found:inc:5ec8fce",
+    "whole_protected_helper_declaration:inc",
+    "declaration_found:error:70588b5",
+    "declaration_found:error:5ec8fce",
+    "whole_protected_helper_declaration:error",
+    "declaration_found:changed:70588b5",
+    "declaration_found:changed:5ec8fce",
+    "whole_protected_helper_declaration:changed",
+    "declaration_found:complete:5ec8fce",
+    "declaration_found:complete:70588b5",
+    "complete_existing_complete_method_preserved_except_completion_flag",
+    "declaration_found:snapshot:5ec8fce",
+    "declaration_found:snapshot:70588b5",
+    "complete_existing_snapshot_preserved_except_four_metadata_and_prefix",
+    "declaration_found:riderRequested:5ec8fce",
+    "identity_return:riderRequested",
+    "declaration_found:riderCar:5ec8fce",
+    "identity_return:riderCar",
+    "declaration_found:riderNumber:5ec8fce",
+    "identity_return:riderNumber",
+    "declaration_found:riderTest:5ec8fce",
+    "identity_return:riderTest",
+    "declaration_found:riderAttempt:5ec8fce",
+    "always_true_no_throw:riderAttempt",
+    "declaration_found:riderReturn:5ec8fce",
+    "always_true_no_throw:riderReturn",
+    "declaration_found:create:5ec8fce",
+    "declaration_found:create:2df0418",
+    "exact_default_off_configuration_preserved",
+    "argument_zero_not_missing",
+    "null_argument_mutually_exclusive_partition",
+    "null_partition_requires_normal_null_and_argument",
+    "freeze_does_not_claim_normal_completion",
+    "scope_checks_before_prefix_mutation",
+    "completed_existing_frame_required",
+    "whole_projection_replayed_exact",
+    "full_parent_fits",
+    "escaped_inherited_value_refuses"
+  ],
+  "inputs": {
+    "baseHelper": {
+      "size_bytes": 22325,
+      "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+      "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    "threadHelper": {
+      "size_bytes": 22702,
+      "sha256": "fa5e90575199d32c9ae9ae24499e560b94d0d269bacad3ec7bd7c18a973a018e",
+      "git_blob": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f"
+    },
+    "baseTransit": {
+      "size_bytes": 163071,
+      "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+      "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+    },
+    "helper": {
+      "size_bytes": 31775,
+      "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+      "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+    },
+    "transit": {
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+      "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    },
+    "threadDelta": {
+      "size_bytes": 2374,
+      "sha256": "7f885b0af467c6d428a82683118971641b3a8d514290bef1e8a73e02ad28a7b3",
+      "git_blob": "1ceea2a3c9c414dbd4595ec093d66093115fc350"
+    },
+    "delta": {
+      "size_bytes": 33632,
+      "sha256": "986ea9cfc08fe996f9218903ecca9efc53b63e49b38d1e3d28a8cea03de74de8",
+      "git_blob": "2ca281d1797d5657896eed7c032b1adbefd5e5a1"
+    },
+    "combined": {
+      "size_bytes": 35250,
+      "sha256": "1b0bb03b448775c35edaf16b171f3c7907aaa1eff26adb4147927c1fa85ef572",
+      "git_blob": "4a74074f16ec7b932d95d4f996eadfa71173ae06"
+    },
+    "correction": {
+      "size_bytes": 8002,
+      "sha256": "45ff08a697e905b3f67193c562d9609c5b0964ec5cb9e95043a688e037289f64",
+      "git_blob": "40082dd0d1f49865c8fd7be11fb1b779bf167f4e"
+    },
+    "priorHelper": {
+      "size_bytes": 30621,
+      "sha256": "3e68eb50b59edab774ef9b1ecb4c393704aac98ab7a692847216dee13fc41090",
+      "git_blob": "ca48f59af77c1fc8d9b0f6ab032fff00831e5033"
+    },
+    "priorTransit": {
+      "size_bytes": 165775,
+      "sha256": "b9699cf842262c825a392d3090966389f2fdbd9ce2100e43e6c41748f76acf3f",
+      "git_blob": "e5a2987d814d58917aaa578fb44d7c6368905343"
+    },
+    "patch": {
+      "size_bytes": 25469,
+      "sha256": "e0c3770f5d7e9102e416c8c8da7917676eee540ddcd34252353749e4cbf9f8bc",
+      "git_blob": "17b715b18f5e2eaa7854139d120dfca1350ebbb5"
+    },
+    "projectionScript": {
+      "size_bytes": 6274,
+      "sha256": "0c8a7ce2f73261c86a688382f30060a831ec4a2214c6ba2241cc760d8de1011a",
+      "git_blob": "97399be7f41235f96d0c348fa6a48738b4596e8b"
+    },
+    "projection": {
+      "size_bytes": 376493,
+      "sha256": "b11ff7b9bb36f3ea9bcd49cc7e3ee8b723a7aa95179e3d5addd47e8abc927450",
+      "git_blob": "2539c0d898de29dbcef996456dddf6360d5853fe"
+    },
+    "priorProjection": {
+      "size_bytes": 141238,
+      "sha256": "a46fbdf97b2f6833d463e82ee8242d6ce7628989581a4693f702b2d80ea24304",
+      "git_blob": "82e7dfd07a65ba33d8023e74e77881fd35d0f715"
+    }
+  },
+  "applied": [
+    {
+      "label": "inherited_thread_only",
+      "spans": 3
+    },
+    {
+      "label": "delta:0",
+      "spans": 18
+    },
+    {
+      "label": "delta:1",
+      "spans": 7
+    },
+    {
+      "label": "combined:0",
+      "spans": 21
+    },
+    {
+      "label": "combined:1",
+      "spans": 7
+    },
+    {
+      "label": "correction:0",
+      "spans": 11
+    },
+    {
+      "label": "correction:1",
+      "spans": 1
+    }
+  ],
+  "complete_unified_hunks": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "hunks": 7
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "hunks": 5
+    }
+  ],
+  "original_rider_method": {
+    "size_bytes": 4931,
+    "sha256": "49055c86c956f8c30a7dcc445cf59db728715b4f383245180a1e53234fa2472d",
+    "git_blob": "b783a4cfc2ca370e291714794693411a742047ce"
+  },
+  "normalized_original": {
+    "size_bytes": 4931,
+    "sha256": "49055c86c956f8c30a7dcc445cf59db728715b4f383245180a1e53234fa2472d",
+    "git_blob": "b783a4cfc2ca370e291714794693411a742047ce"
+  },
+  "normalization_steps": [
+    "signature",
+    "observer_entry",
+    "observer_finally",
+    "return_site_1",
+    "return_site_2",
+    "return_site_3",
+    "return_site_4",
+    "return_site_5",
+    "return_site_6",
+    "return_site_7",
+    "return_site_8",
+    "return_site_9",
+    "return_site_10",
+    "return_site_11",
+    "return_site_12",
+    "return_site_13",
+    "getter_argument",
+    "getter_attempt",
+    "getter_normal",
+    "local_attempt",
+    "local_normal",
+    "finite_point",
+    "forward_point",
+    "lazy_offset_guards",
+    "lazy_finite_guards"
+  ],
+  "protected_helper_declarations": [
+    {
+      "name": "RailBoardingControllerObservation",
+      "identity": {
+        "size_bytes": 254,
+        "sha256": "ae0f8605bf2341c37a5d860403a4e0e92073b11ee49da6fdcd2c1060610ad589",
+        "git_blob": "ee76a161518a83ed94e66223ca3077db8344f240"
+      }
+    },
+    {
+      "name": "create",
+      "identity": {
+        "size_bytes": 554,
+        "sha256": "94098cd02108713b093d9c8a9c08dc49798ef999491964b42807887c2a458ae4",
+        "git_blob": "ab3d1e33c32ac92619428723c75ab144082e00a5"
+      }
+    },
+    {
+      "name": "step",
+      "identity": {
+        "size_bytes": 872,
+        "sha256": "72da221693e2a99777eaa6c0b5f85d9ddd51f4dffa8cbc826729ec4f2dbfcd04",
+        "git_blob": "f053d85d0e09b2d7a141935f8228688a3d1b87d3"
+      }
+    },
+    {
+      "name": "current",
+      "identity": {
+        "size_bytes": 281,
+        "sha256": "accd0200f6ccf4128196fc9d45a241fc17027608fc219ec1a9bb502c300bdcc9",
+        "git_blob": "a250189d4d36680cb3c484fb027a92e962cc2c00"
+      }
+    },
+    {
+      "name": "admitted",
+      "identity": {
+        "size_bytes": 231,
+        "sha256": "a7b3bfdf71d9aaac2a409f507263cbf4408fe9a0e1d901d3b1c7c2ef3f393284",
+        "git_blob": "55b99d11deb7f817d4d8e7276e9d6dfe05609a76"
+      }
+    },
+    {
+      "name": "find",
+      "identity": {
+        "size_bytes": 227,
+        "sha256": "35bfb00a0ef66104a1aedba229ff456aad535e9732a85c98c46a7d91094f78d8",
+        "git_blob": "01bb5ee56f881d72ed93e1e92a731e9e1efb6c6e"
+      }
+    },
+    {
+      "name": "admit",
+      "identity": {
+        "size_bytes": 446,
+        "sha256": "1f5e750c4d28b98287a64a3ece85d2e63108a1288ceaa21f998a16d984fdcdc6",
+        "git_blob": "81a56ac9f73b04fae8f0e15acc988179d481ab4e"
+      }
+    },
+    {
+      "name": "scope",
+      "identity": {
+        "size_bytes": 140,
+        "sha256": "7d07f558f65d41a01cb2d359585f45d054941f99519ce9e6d318ea046459d8e5",
+        "git_blob": "5b4560e6446c7379c1cd503b2ba53bca8d8b723f"
+      }
+    },
+    {
+      "name": "accepts",
+      "identity": {
+        "size_bytes": 320,
+        "sha256": "dadca24b430fe9680948e8ad24f53c0838ee46b23c20173500a7294651ce3339",
+        "git_blob": "6ad52d4ed99cc4a165c01f77609dc79afa3c28f9"
+      }
+    },
+    {
+      "name": "begin",
+      "identity": {
+        "size_bytes": 1165,
+        "sha256": "4360a49ce0f04d7de1a036397b9c9183e20a8832bee54b4ea1ff304c7e8595d1",
+        "git_blob": "9ad599e4bfbcccaac197bd58d907b8a2795f8def"
+      }
+    },
+    {
+      "name": "failed",
+      "identity": {
+        "size_bytes": 190,
+        "sha256": "36a1730df0ae567c7fe173a9931f2f3f029338d02a484ab46cd2fe6c5246a1fe",
+        "git_blob": "c72e72013a84fc3c3e1a9ebb3ab533fa99b0e4f9"
+      }
+    },
+    {
+      "name": "text",
+      "identity": {
+        "size_bytes": 516,
+        "sha256": "dbac089283cf102826f3dfdf0a8cfe13cfcd9df3c374fffc61b96eafc8cd57d1",
+        "git_blob": "4b2d136d53205464ca73a027f1893a6bf549761d"
+      }
+    },
+    {
+      "name": "number",
+      "identity": {
+        "size_bytes": 263,
+        "sha256": "0cc146d07942684a31e53c566c2591074ca2c14bf826b30e37b458b756bcc4a8",
+        "git_blob": "b3ee03e54f5d4c6901e0c3f6f1e8780c04e9f6be"
+      }
+    },
+    {
+      "name": "freeze",
+      "identity": {
+        "size_bytes": 712,
+        "sha256": "8ac0669aca2137edc1d83d7540603becdcc2e0928f7ed0b8f08bb9bb39efa5ac",
+        "git_blob": "8960cb72d309b366672aefead7f06c914e66df71"
+      }
+    },
+    {
+      "name": "immutable",
+      "identity": {
+        "size_bytes": 139,
+        "sha256": "d8d03719ca8651c2595b9f9af2f4c4fb1a931ce5a620909a458d7325592d5df1",
+        "git_blob": "3dd3d386f4632a1293c7667957c97c6dc6972a4b"
+      }
+    },
+    {
+      "name": "fragments",
+      "identity": {
+        "size_bytes": 567,
+        "sha256": "08bdec9e6a52dfec1314aaa06f5f1e5f84f47057fec26a50796ade0f992b87ed",
+        "git_blob": "6e6a7a93eb76848562b32308022725b1a35c9c68"
+      }
+    },
+    {
+      "name": "postureScope",
+      "identity": {
+        "size_bytes": 404,
+        "sha256": "a5fb214bdbbce86ed058fd437b96a2799c62eee7d2f6d21960ab4b33cb634747",
+        "git_blob": "18b5e19d91656aaeb22209efc76aa2052260131e"
+      }
+    },
+    {
+      "name": "posture",
+      "identity": {
+        "size_bytes": 2797,
+        "sha256": "41bd1a70196c82a7d4477da1e570f79a00fe047bff38344b701956c6a0db9491",
+        "git_blob": "e2b6f5708e4e78040e30adb2b3f3e2b8259d8393"
+      }
+    },
+    {
+      "name": "close",
+      "identity": {
+        "size_bytes": 532,
+        "sha256": "d89c639aa93742651e23132c0551629f27dcbcaf46797a2eaa4875f47981559e",
+        "git_blob": "eb275151a2ea020a7e051a6ddb167234fbf2d676"
+      }
+    },
+    {
+      "name": "appendFrozen",
+      "identity": {
+        "size_bytes": 537,
+        "sha256": "d04586ebb833a2e132d667d88b4ac24a2b678b4ac5263b858ec44478367bf7ec",
+        "git_blob": "69dbde5cb29e5ef89c0b90f329c7a198bf23021a"
+      }
+    },
+    {
+      "name": "inc",
+      "identity": {
+        "size_bytes": 118,
+        "sha256": "12f263503dd1b995440702f1e50e548f84905d890c616f701147a7a57e643ba3",
+        "git_blob": "80850201b921657665bc34aba9e0e3d8d717d9e2"
+      }
+    },
+    {
+      "name": "error",
+      "identity": {
+        "size_bytes": 359,
+        "sha256": "6e47c8a181f51d9514595315c61f7550a87a889f6330796bc0bc1dbeea5b6edf",
+        "git_blob": "6c44a79970af8473acaea027f7f1622071059da6"
+      }
+    },
+    {
+      "name": "changed",
+      "identity": {
+        "size_bytes": 1433,
+        "sha256": "28bc1cf6fefdf27a7bb557a80baa4fdc7045f60ecc620dd3cdae7f8b949bcbba",
+        "git_blob": "5a394a2cc37a9730c78d29dd868604ec9dd516f1"
+      }
+    }
+  ],
+  "projection": {
+    "actual_parent_bytes": 65437,
+    "conservative_bound": 65459,
+    "line_bound": 364,
+    "byte_limit": 65536,
+    "line_limit": 512
+  },
+  "limits": "Static text/source/serialization checks only. No Java compilation, native execution, new observation, parser factory, original endpoint or launch."
+}

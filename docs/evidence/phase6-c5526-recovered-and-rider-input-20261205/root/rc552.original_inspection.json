@@ -1,0 +1,822 @@
+{
+  "schema": 1,
+  "kind": "original_failed_journey_movement_chunk_report_custody_only",
+  "inspection_complete": true,
+  "native_acceptance_granted": false,
+  "source": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "source_tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+  "event_head": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "source_parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "source_role": "push_head",
+  "inspection_commit": "fc695619b69d6eb2da2592ead7be643c38a2e91c",
+  "fixed_original_spec": {
+    "schema": 1,
+    "ready": true,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "source_tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+    "event_head": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "source_parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+    "source_role": "push_head",
+    "source_event": "push",
+    "source_branch": "diagnostic/phase6-journey-rail-admission-controller-20261205",
+    "source_workflow": ".github/workflows/phase6-journey-rail-admission-controller.yml",
+    "run_id": 47535042505,
+    "run_attempt": 1,
+    "run_terminal_required": true,
+    "run_conclusion": "failure",
+    "job_id": 145720480230,
+    "job_name": "rendered-journeys",
+    "job_conclusion": "failure",
+    "artifact_id": 15941385115,
+    "artifact_name": "huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "artifact_bytes": 12120467,
+    "artifact_sha256": "0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619",
+    "expected_seed": 24,
+    "expected_country_size": 1024,
+    "helper_branch": "diagnostic/phase6-c5526-rail-originals-20261205",
+    "helper_parent": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "original_full_job_log": {
+      "git_blob": "fbb46beca5c37e9879c70b1130155f97d9e577e1",
+      "bytes": 2925358,
+      "sha256": "36b16c40b30e7a120b248118fe947d111005f5d2910d08ea8a19837ca663e873",
+      "scope": "Complete original job log preserved unchanged and fully read back by root before analysis; its sole original endpoint is permanently consumed. This helper makes no job-log request.",
+      "retrieval_receipt_blob": "9a9bf9a6803bd7c04e515ac540635430595d2122"
+    },
+    "terminal_metadata_blob": "19354f61514ee1c7577d092b3bf861e55dc0e500",
+    "artifact_metadata_blob": "19354f61514ee1c7577d092b3bf861e55dc0e500"
+  },
+  "original_run_snapshot": {
+    "status": "completed",
+    "conclusion": "failure",
+    "terminal_required": true,
+    "scope": "The fixed original push run and exact journey job must match their terminal-bound conclusions; original_steps preserves each actual step outcome."
+  },
+  "original_job_conclusion": "failure",
+  "original_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-05T15:14:32Z",
+      "completed_at": "2026-12-05T15:14:33Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-05T15:14:33Z",
+      "completed_at": "2026-12-05T15:14:39Z"
+    },
+    {
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-05T15:14:39Z",
+      "completed_at": "2026-12-05T15:14:39Z"
+    },
+    {
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-05T15:14:39Z",
+      "completed_at": "2026-12-05T15:14:39Z"
+    },
+    {
+      "name": "Install native display and software OpenGL",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-05T15:14:39Z",
+      "completed_at": "2026-12-05T15:14:49Z"
+    },
+    {
+      "name": "Prepare verified complete runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-05T15:14:49Z",
+      "completed_at": "2026-12-05T15:14:53Z"
+    },
+    {
+      "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-05T15:14:53Z",
+      "completed_at": "2026-12-05T16:03:59Z"
+    },
+    {
+      "name": "Independently verify original frames, every paid leg and native reload evidence",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 8,
+      "started_at": "2026-12-05T16:03:59Z",
+      "completed_at": "2026-12-05T16:03:59Z"
+    },
+    {
+      "name": "Collect bounded scrubbed client diagnostics",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-05T16:03:59Z",
+      "completed_at": "2026-12-05T16:03:59Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-05T16:03:59Z",
+      "completed_at": "2026-12-05T16:04:01Z"
+    },
+    {
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-05T16:04:01Z",
+      "completed_at": "2026-12-05T16:04:01Z"
+    },
+    {
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 19,
+      "started_at": "2026-12-05T16:04:01Z",
+      "completed_at": "2026-12-05T16:04:01Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20,
+      "started_at": "2026-12-05T16:04:01Z",
+      "completed_at": "2026-12-05T16:04:01Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21,
+      "started_at": "2026-12-05T16:04:01Z",
+      "completed_at": "2026-12-05T16:04:01Z"
+    }
+  ],
+  "original_zip": {
+    "bytes": 12120467,
+    "sha256": "0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619",
+    "git_blob": "c6b05fa8a4f6c1bb03df658875d7dfbf1af09d72"
+  },
+  "original_zip_retained_in_inspection_artifact": "original.zip",
+  "members": [
+    {
+      "name": "airport.png",
+      "directory": false,
+      "crc32": "66725adb",
+      "bytes": 599520,
+      "sha256": "7f99b4edd43aea4f24bef226fdb710999b371b6db2cc8ae9cf8f20c65328647e",
+      "git_blob": "fbe155301cfe1f9c76bf040605aa2eb625b58508"
+    },
+    {
+      "name": "border_taxi_boarded.png",
+      "directory": false,
+      "crc32": "39a1541c",
+      "bytes": 572122,
+      "sha256": "db66929fd66f0653ce4c8a0aa7eccf736a06f1730236ef4bf8e732db0117db48",
+      "git_blob": "0410b2f55fde2b445eb61ba7bf563836a53301c6"
+    },
+    {
+      "name": "border_taxi_moving.png",
+      "directory": false,
+      "crc32": "1cf62d51",
+      "bytes": 571437,
+      "sha256": "40bfba364101e8460b236d52f3fd08ebb92b95db70132f9e6ab5070b13560769",
+      "git_blob": "d3053e35d42fc7dd2e2bbb9db5e45e1b7e0186a2"
+    },
+    {
+      "name": "border_taxi_paid_ticket.png",
+      "directory": false,
+      "crc32": "9246bdcb",
+      "bytes": 112901,
+      "sha256": "13114ae28cf4ae00f09599dd799183f0dc7e20be28478e7fe184459a3e4dce33",
+      "git_blob": "5534641c5dd94ff7e0366591895459c6dc5613b6"
+    },
+    {
+      "name": "bus_boarded.png",
+      "directory": false,
+      "crc32": "138c6651",
+      "bytes": 217162,
+      "sha256": "c682c0e7deb2a20bc581fb4911f1edc432367eafeb8b52149ef269519179cc50",
+      "git_blob": "af48451b4bec6070698c618edaf2d424ab197a6a"
+    },
+    {
+      "name": "bus_moving.png",
+      "directory": false,
+      "crc32": "f45c41e8",
+      "bytes": 1034765,
+      "sha256": "6c4a80d0fce454db48ebb830593a5de9c5234e469d74ceadcab782cd522a1389",
+      "git_blob": "ee599d92b641a0681c662ea2931c2058a596bb5a"
+    },
+    {
+      "name": "bus_paid_ticket.png",
+      "directory": false,
+      "crc32": "40759ea2",
+      "bytes": 113886,
+      "sha256": "5865c1a5e0857fcc6aaff509f57988fc6cf3d00eb3915081db68d508939a04c9",
+      "git_blob": "9f5bed2ea4b7c794ca7a7f348c722934d0e8ae3a"
+    },
+    {
+      "name": "bus_terminal.png",
+      "directory": false,
+      "crc32": "ede2e73a",
+      "bytes": 83974,
+      "sha256": "3632bf3c80d4099e6e34cb2f0831b2457af9af30c7b31cc43e604051548d790a",
+      "git_blob": "6b65ef5a4da783ead35d550ff612259c4d25ed0f"
+    },
+    {
+      "name": "creation.png",
+      "directory": false,
+      "crc32": "9cf6ced4",
+      "bytes": 96723,
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a",
+      "git_blob": "10df14c1b3ffb5a83397a42288a8581ed19661af"
+    },
+    {
+      "name": "diagnostic-latest.log.txt",
+      "directory": false,
+      "crc32": "dc050f4b",
+      "bytes": 261214,
+      "sha256": "92ff0718a7c77c5c6442dde954939a83cca736255bc8feaf130d691f1ec3c6c8",
+      "git_blob": "e7f361f48dfb6e2b98e56c3f40d05c407ae33230"
+    },
+    {
+      "name": "hospital.png",
+      "directory": false,
+      "crc32": "9f85b128",
+      "bytes": 1186499,
+      "sha256": "cfe671cc00c2fd34eb86c24eb0fda9671c1ef68ea3385fe22e145cf3114ec317",
+      "git_blob": "4ded2474dc4d923e035d84dc85df881d91988b44"
+    },
+    {
+      "name": "hospital_treatment.png",
+      "directory": false,
+      "crc32": "a52541cc",
+      "bytes": 85659,
+      "sha256": "2f752a1377b63600468406a66015bcfb11a5534a52a633fab463ee850f9c1972",
+      "git_blob": "dca09f46ebbaa6b64c192197eeb5897d9fd3814d"
+    },
+    {
+      "name": "international_train_leg1_arrival.png",
+      "directory": false,
+      "crc32": "accd276a",
+      "bytes": 404476,
+      "sha256": "f8c5eb851d35ff7f668fadd2fe9016a3316ec893afbb1f16d0d4a7ab42b514e3",
+      "git_blob": "d9398cfbc8009b22bba1e32479d911d2ce96d696"
+    },
+    {
+      "name": "international_train_leg1_boarded.png",
+      "directory": false,
+      "crc32": "71d6672d",
+      "bytes": 255253,
+      "sha256": "56851272f03501dc06e9250eeb2502337818378f1da72b7052f907c3248f85c0",
+      "git_blob": "61e370cc876798629c038fec4626a1578cb92785"
+    },
+    {
+      "name": "international_train_leg1_moving.png",
+      "directory": false,
+      "crc32": "a2dc515e",
+      "bytes": 305626,
+      "sha256": "89ac4685dbb18431d199b3275fd39c666612aeee96166f87805cfef9c83b3c69",
+      "git_blob": "924faccb37158d0324925922aa6b336f2144233d"
+    },
+    {
+      "name": "international_train_ticket.png",
+      "directory": false,
+      "crc32": "853eb75a",
+      "bytes": 122368,
+      "sha256": "a6f406aae83ecad3e72cd0581b19d13996a57287bcc6aa696c9c41901e76871f",
+      "git_blob": "a055cdd6a9547d5df39b53e0f6ec7927ff598c4c"
+    },
+    {
+      "name": "metro_transfer_ticket.png",
+      "directory": false,
+      "crc32": "23f108bf",
+      "bytes": 122515,
+      "sha256": "98c05416078ea74d0f6190df5576a84376e2b044aac10c4ba28f2c160e2a972a",
+      "git_blob": "df7fa931fb029fbee1135da46596d625c89dfe82"
+    },
+    {
+      "name": "parking.png",
+      "directory": false,
+      "crc32": "b9ca07ea",
+      "bytes": 846126,
+      "sha256": "a5b0a40ffcddb09393ba4a003426b3e688a1530174e94af7b9f05c20d51c3022",
+      "git_blob": "f9076cbfe82e0578ccff8b5f2d240c082606c866"
+    },
+    {
+      "name": "penthouse.png",
+      "directory": false,
+      "crc32": "d23c04cd",
+      "bytes": 101395,
+      "sha256": "5fc6386d7dff8c119eb6393683be40c5046dbd61f09c10d2c64328298d74c1e5",
+      "git_blob": "fe259a01e9c528aa49b40274a6f321d9abd83e6f"
+    },
+    {
+      "name": "property_offer.png",
+      "directory": false,
+      "crc32": "d9552032",
+      "bytes": 76397,
+      "sha256": "b92ff6df1ecbfe319b15e11839db503c72fe96b1da4f7037ed078d19ed64de67",
+      "git_blob": "89890ba23b4d8c8c3602c70122377b9106447aca"
+    },
+    {
+      "name": "property_owned.png",
+      "directory": false,
+      "crc32": "4770c90b",
+      "bytes": 114688,
+      "sha256": "3f431f31e334cbf4d75837eeacd03ece4ef62a7ee222b1ee54fb9eca482e009c",
+      "git_blob": "0b09b68fc9175198478c52063da6569a294bac9e"
+    },
+    {
+      "name": "rail_station.png",
+      "directory": false,
+      "crc32": "0892ba69",
+      "bytes": 200333,
+      "sha256": "905ceadf7b46921a220024dc7cca4347bd4bcf0b7c8008639d2c22097a06aa9e",
+      "git_blob": "0a0ffd6eecf45f2be9c5e788fec728f3d384cfef"
+    },
+    {
+      "name": "result.json",
+      "directory": false,
+      "crc32": "9b49d9a6",
+      "bytes": 881236,
+      "sha256": "f8baf9a1fb77a4c4a90ccff888d5d242fce5e101c967eef00547065ee9dbc102",
+      "git_blob": "c10a599bf4ac7f2e117463e99beceb2f9af0cfbf"
+    },
+    {
+      "name": "return_train_leg1_arrival.png",
+      "directory": false,
+      "crc32": "fed09192",
+      "bytes": 291455,
+      "sha256": "5a654a2b80850018fe130b06d2747ccd2f43b0b577c56632688f7497597680a1",
+      "git_blob": "d7ae17d44fe77c1b247cbbbeb731c5f26c9bbd25"
+    },
+    {
+      "name": "return_train_leg1_boarded.png",
+      "directory": false,
+      "crc32": "7c057810",
+      "bytes": 263555,
+      "sha256": "8a00509b9c7c390709a67cd28bd9e551f14b224c882f4ca8f6f1f8950730db63",
+      "git_blob": "358531e60ba3ca2c1604f29a336814b19056c99d"
+    },
+    {
+      "name": "return_train_leg1_moving.png",
+      "directory": false,
+      "crc32": "e463bc16",
+      "bytes": 357520,
+      "sha256": "555b57ae81409443ec873d4a63acacbcd9198d73264333f1a4660e20fa322ad8",
+      "git_blob": "f1265efc79aab53d07a3c01781575f37e16644a2"
+    },
+    {
+      "name": "return_train_ticket.png",
+      "directory": false,
+      "crc32": "5f4796e5",
+      "bytes": 119605,
+      "sha256": "ca0e2c0c37ddecd49b47365bb741a1f64e207e90eb48c6ec96102bfc04cd5362",
+      "git_blob": "a3608af38b74c0be09127a6e0a9f1b1b47f9b0ad"
+    },
+    {
+      "name": "road_directions_active.png",
+      "directory": false,
+      "crc32": "1ffe82ea",
+      "bytes": 115021,
+      "sha256": "732ff71d2bba853b53991c52972555732d0fc2d4588207e0b0a52285687cb432",
+      "git_blob": "ac4a22c1117ebb2a561957e4c69cb49caf10d7af"
+    },
+    {
+      "name": "shop_purchase.png",
+      "directory": false,
+      "crc32": "6ff832dc",
+      "bytes": 78961,
+      "sha256": "826929e96a6cc002718b53d18306f1fcaab7f1657ee578d20ce560f4a3d37169",
+      "git_blob": "727feeb41952baaca924233153af78b9661bf036"
+    },
+    {
+      "name": "supermarket.png",
+      "directory": false,
+      "crc32": "2ca89bac",
+      "bytes": 182242,
+      "sha256": "35f997e61b292017b78f94f3d47d269addc08a9b88e15b53503f993be76df68c",
+      "git_blob": "be25facce34a6b1481995988150286852928516b"
+    },
+    {
+      "name": "training_center.png",
+      "directory": false,
+      "crc32": "d1f31692",
+      "bytes": 377475,
+      "sha256": "e2bd59c86a546795ddd7d83bea68b77c881a258168132959d9e9d6562b8e1431",
+      "git_blob": "69861cda17f1e2d806f0d4b0fbfa50146a0b4304"
+    },
+    {
+      "name": "training_systems.png",
+      "directory": false,
+      "crc32": "80175748",
+      "bytes": 75118,
+      "sha256": "527a9696a12b9f56b46b1bbb9e98866e8af6673d081c5a977e1ed981b6d0abea",
+      "git_blob": "5a656c5403f00c1872ab818eacd2869e8983d9f7"
+    },
+    {
+      "name": "vehicle_ambulance.png",
+      "directory": false,
+      "crc32": "57a6c513",
+      "bytes": 616713,
+      "sha256": "64463644a9ba5ee03ae14ca9b6db75bb27e5ac6e196736139621866d25bd7575",
+      "git_blob": "2adae5bd1609c8fe0644f4d409b462601f436a4c"
+    },
+    {
+      "name": "vehicle_city_bus.png",
+      "directory": false,
+      "crc32": "28d16bfc",
+      "bytes": 611052,
+      "sha256": "55025d15da045346305bdb2361af1d84f790a27f37a84056f7ef87914213ee12",
+      "git_blob": "a167511e2d95e46d98b681c887a82bfb4f7ea6d9"
+    },
+    {
+      "name": "vehicle_city_car.png",
+      "directory": false,
+      "crc32": "485fd412",
+      "bytes": 519582,
+      "sha256": "e07f94f6ecb166d14dc8d0ff2cbe9386374416c209b7ef238e0ce178444519ac",
+      "git_blob": "d51add11b20cf4be8fc121cbb3d71e052154b380"
+    },
+    {
+      "name": "vehicle_city_taxi.png",
+      "directory": false,
+      "crc32": "2c8dcf3d",
+      "bytes": 619051,
+      "sha256": "23c412210600f9e855c9a2422d5d7e074f773db33c1aee418e95fcc1eccc1f6d",
+      "git_blob": "625ca16c594632d19a8927e6c453d3828f4681db"
+    },
+    {
+      "name": "vehicle_delivery_van.png",
+      "directory": false,
+      "crc32": "6aee56ea",
+      "bytes": 616226,
+      "sha256": "1dd876888cbd817431806c1cef942c1ed0b228369c7d93471ea676570616fe45",
+      "git_blob": "114439a7fd6c3bad820275aeeab57a05c920e587"
+    },
+    {
+      "name": "vehicle_freight_truck.png",
+      "directory": false,
+      "crc32": "3e7abcdb",
+      "bytes": 616326,
+      "sha256": "c4a47919b030cb3d22021987ca49cdd57590d8cfa01fe071a8956bd35ee5cc5d",
+      "git_blob": "e4f491b47c64f27432ab370e1183c620308294fe"
+    }
+  ],
+  "all_member_crcs_checked": true,
+  "canonical_collector_report_sources": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "bytes": 33933,
+      "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+      "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "bytes": 1397,
+      "sha256": "20bd24953e0ac3745025b9b22c79ba4e43434debb2f9ad93c710c95fb5cd565c",
+      "git_blob": "8921f0c7e015d27d747836f179f98815dfe116da"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "bytes": 1336,
+      "sha256": "0bdd8d52621845fe80384fdc5ef711038c2f7c42d16540d7f598d0fd0d5f53ca",
+      "git_blob": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "bytes": 1504,
+      "sha256": "fe40921ceb01395500749ba884a6ccde44f7d1473b62e29168be1d7e9feef399",
+      "git_blob": "65f30a16bcf6f5fcc80e9c9680e3777954dee294"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "bytes": 6532,
+      "sha256": "294c84dba2ecc8320fcc1bb803f70dc6274b8e349eb0415abab8fadc4ef0bea6",
+      "git_blob": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "bytes": 1379,
+      "sha256": "889740246c4a439229769434dfbb5b235c492f27f959ad4396c5cafd05bbadae",
+      "git_blob": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "bytes": 522,
+      "sha256": "5d82e13af9c62434734c78783720e21e05af722e46c0a8e5a2839cf2efd335b8",
+      "git_blob": "8c8f220af1f898e49f019323e84520fa8dc1c65e"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "bytes": 58083,
+      "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+      "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "bytes": 976,
+      "sha256": "8d9a6a2f5253dfdde32862953b494b1c95ff8732e2a70cd4b3039b40c7d218b4",
+      "git_blob": "f314147760e6c2dace66646de329a5962b8b41d1"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "bytes": 28146,
+      "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+      "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "bytes": 57359,
+      "sha256": "58d00508c534c35c696bac965376e526b5770cbfc8f165f36ae80f58708cc566",
+      "git_blob": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+      "bytes": 70719,
+      "sha256": "fafd4d13fe8647de2ff883b789376f67e52cb91fe0c0f0e4c0065d1d3c89ec41",
+      "git_blob": "33be2c873a69e71acb3f0742ea6096b9e16545f8"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "bytes": 24402,
+      "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+      "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "bytes": 6094,
+      "sha256": "1628e1ee19a3066658d6db95cb121512b9a7c2c117b4723af3294992cbdf1d44",
+      "git_blob": "0467fbbc1320e8741163a9eba3f68f0bad69aa84"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "bytes": 1725,
+      "sha256": "c7cca8ab441ccfa775deb08d95e087a7e345ed7cbe3ee19ae8c4c997dd91237a",
+      "git_blob": "db62b4a2760f7733440885617efed90b10d65ea3"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "bytes": 1577,
+      "sha256": "6626fff402292d144254d1d65ccf53b41180bf784a021d3e06096c2fd99e72f2",
+      "git_blob": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "bytes": 163071,
+      "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+      "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+      "bytes": 23420,
+      "sha256": "242ca2e943abee37c23dcbf0f1b0b8f514e25df57d9a597d67c2443a87b1abac",
+      "git_blob": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 71878,
+      "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+      "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-journey-charter-observation.yml",
+      "bytes": 2301,
+      "sha256": "47b03458286b134d9971e4e80f8b19892681746656380d453d13bbca126333bc",
+      "git_blob": "21634ce81d55353d93235d8c456428bbf178dfe0"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+      "bytes": 1839,
+      "sha256": "762eb7c5f1a3d39b6e9b34093a96232ec9ea022f6da3df30ed482cec6b9ed09d",
+      "git_blob": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+      "bytes": 2042,
+      "sha256": "96ac119755fed5ffd138b13ca10f9d23f1108df943dd575693f26c97d29bf5af",
+      "git_blob": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "bytes": 3181,
+      "sha256": "c2d950dc0aac802336a626358c9add17ef82d6551376f049db8fdc7b720bf61b",
+      "git_blob": "10e680bf7d391fe6d6a1fdae3db587097cd0f519"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "bytes": 534,
+      "sha256": "ab989a2eb989ef74845582e72fd6f9ba829feb6985d9adbc0320742618b937c0",
+      "git_blob": "d17e7e20f3c598a6bac1658c4ba4827b7f7007ab"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+      "bytes": 31802,
+      "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+      "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "bytes": 64627,
+      "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+      "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "bytes": 22325,
+      "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+      "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    {
+      "path": ".github/workflows/phase6-journey-rail-admission-controller.yml",
+      "bytes": 2406,
+      "sha256": "9b1ca9af852004da4fea591de49f75191b813c47dde26ec404134f96361174f7",
+      "git_blob": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "bytes": 425,
+      "sha256": "539db5aa68ae76805be0cce641438c19ba0cfe0b4c49cbb98fc680ec647ab8d3",
+      "git_blob": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "bytes": 11429,
+      "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861",
+      "git_blob": "72436487192a08f1359043fcc698c80a9c5258bf"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "bytes": 1731,
+      "sha256": "986f85fec221860da75df6b0db50fde6e5b03eddfbaaf46c23e03a720f24ae3a",
+      "git_blob": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "bytes": 10289,
+      "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976",
+      "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "bytes": 1862,
+      "sha256": "a08e3b558506270b663ef10ac638856e7d1ea78b90b116528dd102483501a161",
+      "git_blob": "a5075be89d476b4875df0377739dc549cd2b0d1b"
+    }
+  ],
+  "original_result_summary": {
+    "present": true,
+    "original_report_identity": {
+      "bytes": 881236,
+      "sha256": "f8baf9a1fb77a4c4a90ccff888d5d242fce5e101c967eef00547065ee9dbc102",
+      "git_blob": "c10a599bf4ac7f2e117463e99beceb2f9af0cfbf"
+    },
+    "schema": 1,
+    "status": "failed",
+    "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "recorded_at": "2026-12-05T16:03:55.792160736Z",
+    "current_step": "walk through the actual native open doors for metro_transfer leg 1",
+    "error": "java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded",
+    "fixture": "modern_complete",
+    "source_matches": true,
+    "fixture_matches": true,
+    "failure_status_matches": true
+  },
+  "all_original_member_hashes_unchanged_after_inspection": true,
+  "original_zip_hash_unchanged_after_inspection": true,
+  "source_checkout_clean_before_and_after": true,
+  "selected_original_exports": [
+    {
+      "name": "result.json",
+      "output": "original-result.json.gz",
+      "role": "original_report",
+      "report_pointer": null,
+      "limit": 16777216,
+      "original": {
+        "bytes": 881236,
+        "sha256": "f8baf9a1fb77a4c4a90ccff888d5d242fce5e101c967eef00547065ee9dbc102",
+        "git_blob": "c10a599bf4ac7f2e117463e99beceb2f9af0cfbf"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 77304,
+        "sha256": "c0da39c0d1ce88ddee4f9bc97c76ae6eb4e947be186464ba05fc275578f052a3",
+        "git_blob": "798b5137644a1401feded080051b67f4cbfe78f6"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "diagnostic-watchdog-modern-smoke.txt",
+      "output": "original-watchdog-modern-smoke.txt",
+      "role": "original_watchdog",
+      "report_pointer": null,
+      "limit": 1048576,
+      "status": "missing",
+      "reason": "No exact regular member at the fixed original path"
+    }
+  ],
+  "derived_observer_export": {
+    "output": "derived-movement-sections.json.gz",
+    "role": "derived_whole_original_report_section",
+    "section_key": "journey_movement_chunk_observation",
+    "source_report": {
+      "bytes": 881236,
+      "sha256": "f8baf9a1fb77a4c4a90ccff888d5d242fce5e101c967eef00547065ee9dbc102",
+      "git_blob": "c10a599bf4ac7f2e117463e99beceb2f9af0cfbf"
+    },
+    "report_parse_available": true,
+    "section_present": false,
+    "limit": 16777216,
+    "original": {
+      "bytes": 741,
+      "sha256": "21012d95d0395838219bd0d713dbc3ac45832e588193477c234fbc969efec220",
+      "git_blob": "b0f4631d32e4c843c6db4f15117160bbf7606e93"
+    },
+    "payload": {
+      "bytes": 470,
+      "sha256": "8c6605e21f1fe85ff770fe977425d6654f86e9d19a310c42eec99978d68ebb76",
+      "git_blob": "40a97989096bdb5d23a080ceee9fb3d4cf2b527f"
+    },
+    "payload_format": "gzip",
+    "retained_in_inspection_artifact": true,
+    "status": "retained_in_inspection_artifact",
+    "portable_completion_requires_end_marker": true
+  },
+  "portable_aggregate_payload_limit": 4194304,
+  "archive_limits": {
+    "zip": 134217728,
+    "member": 16777216,
+    "expanded": 536870912,
+    "members": 512
+  },
+  "archive_limit_provenance": "Unchanged reviewed original-archive bounds; original report uses the same16MiB member ceiling.",
+  "strict_replay": {
+    "status": "not_requested",
+    "executed": false,
+    "scope": "No verifier, collector, native task or original job-log request is executed by this custody reader."
+  },
+  "scope": [
+    "The original result and original strict-step outcome remain unchanged.",
+    "No JVM, Gradle, native rerun, fixture collection, verifier replay, original job-log request, release or ref write.",
+    "All archive members retain original bytes and CRC/hash custody; no selected member is synthesized.",
+    "The complete original report is transported as lossless gzip with original and compressed identities kept separate.",
+    "The existing journey_movement_chunk_observation value is exported whole as separately identified derived JSON; no field or event is truncated.",
+    "No PNG payload is requested. All original PNG members still receive complete ZIP CRC/hash custody and remain in the retained original ZIP.",
+    "The actual c5526 push job completed with native command success and strict verifier failure. Root preserved the complete original job log before analysis. This helper preserves the whole original report and optional watchdog without transferring a prior Journey outcome or asserting an unrecovered report cause.",
+    "The original checkout is the exact c5526 push head with sole parentf205. This inspection helper must be a sole child of c5526; no PR test-merge role is claimed.",
+    "The c5526 diagnostic requests journeyCharterAvailabilityObservation, railProtocolObservation, railAdmissionBoundaryObservation and railBoardingControllerObservation; journeyMovementChunkObservation is not requested. The full raw report preserves every original section and encoded scalar row opaquely. No new row parser, extraction or observer is introduced; absent, stale, capped or unavailable sections remain explicit.",
+    "The complete raw report retains native_waits, runtime_cost, memory and movement observation values exactly as published; snapshot staleness and omissions remain authoritative.",
+    "The optional watchdog is the exact CityFixtureWatchdog MODERN output path. Its absence remains explicit; no diagnostic is synthesized.",
+    "Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.",
+    "Once this original journey ZIP is consumed, no full21 or other reader may download it again for this source."
+  ]
+}

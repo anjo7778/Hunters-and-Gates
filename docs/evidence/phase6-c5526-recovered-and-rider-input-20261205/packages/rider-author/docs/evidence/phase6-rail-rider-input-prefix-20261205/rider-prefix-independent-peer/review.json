@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "independent_final_thread_and_rider_prefix_source_peer",
+  "verdict": "CLEAR_SOURCE_ONLY",
+  "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "sources": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "before": {
+        "size_bytes": 22702,
+        "sha256": "fa5e90575199d32c9ae9ae24499e560b94d0d269bacad3ec7bd7c18a973a018e",
+        "git_blob": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f"
+      },
+      "after": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "before": {
+        "size_bytes": 163071,
+        "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+        "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+      },
+      "after": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      }
+    }
+  ],
+  "inherited_thread_proposal": {
+    "source": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f",
+    "root_review": "7d15d9961e14952095f7893fd12b9742a6da4e93",
+    "exact_step_and_current_preserved_in_final": true
+  },
+  "proof": {
+    "size_bytes": 11521,
+    "sha256": "826d7592f76038fc2a60ebe38e66b12ee606a2114f82623de8699a985ecec875",
+    "git_blob": "71c0efd2580cb3a3e52132b7121158dcb2d61860"
+  },
+  "checker": {
+    "size_bytes": 14408,
+    "sha256": "69fd3d0e3f01eb57266d0c7001e80d1391db128a3f77725a6b2bc34f773975fb",
+    "git_blob": "ca5d04713b46f9e99e992f26de71dd0366ef5eca"
+  },
+  "inputs": {
+    "size_bytes": 2886,
+    "sha256": "bb92add669fa75156bf6e84cca60e49dcc3c86a79b9630057c68352e34d2b4f9",
+    "git_blob": "4c0f9901fd9e4a3921720f545acd07c2517c02d3"
+  },
+  "complete_derivation": {
+    "size_bytes": 33632,
+    "sha256": "986ea9cfc08fe996f9218903ecca9efc53b63e49b38d1e3d28a8cea03de74de8",
+    "git_blob": "2ca281d1797d5657896eed7c032b1adbefd5e5a1"
+  },
+  "argument_refinement": {
+    "size_bytes": 8002,
+    "sha256": "45ff08a697e905b3f67193c562d9609c5b0964ec5cb9e95043a688e037289f64",
+    "git_blob": "40082dd0d1f49865c8fd7be11fb1b779bf167f4e"
+  },
+  "findings": [
+    "All 25 sequential indexed edits reconstruct both whole files forward and reverse. Removing only proven transparent primitive taps and observer scaffolding reconstructs the complete original 4,930-byte rider method exactly.",
+    "All 13 original outer return sites, repeated pair getters, original resource callback, lazy finite checks, stopWalking and forward mutations retain original counts/order. The offset query's distinct volatile argument is read once at its original argument position and passed unchanged.",
+    "Every original guard result is preserved. Attempt taps return true; primitive taps return their supplied value even if their own bookkeeping fails. Finally only reports observer state; original exceptions propagate. First forward freezes after the existing keyUp/keyJump/request increment and before the original receipt call.",
+    "All 23 complete protected helper definitions, including thread binding/current guards, scopes, posture bridge, close/finally, complete-value byte/line refusal and fragment logic, are byte-identical to the reviewed thread proposal.",
+    "One prefix per existing context retains scalar arrays and immutable scalar last data, with transient internal observer/scope tokens only. No actor, world, native pair/vector, future or Throwable is newly retained. Existing 4 contexts, 6 roles, 131,072 capture bound, 32 × 256 fragments and 65,536-byte/512-character output caps remain.",
+    "Prefix entry requires an already completed true local frame and an existing first_local_true role. It is bound to the same scope/context, rejects overlapping incomplete entries, and stops collecting after first original forward.",
+    "Normally returned null offset results are classified by the captured actual query argument: zero, nonzero equal to this invocation's earlier local-query argument, or nonzero different. Missing argument capture is not zero, and actual zero does not imply the query was skipped.",
+    "All existing rows/state arrays, posture readings, guards, actor/input/path operations, native methods, clocks and deadlines remain unchanged outside the exact observation additions."
+  ],
+  "retention_and_interpretation": [
+    "The prefix is a later aggregate anchored to first_local_true; it does not refresh that row. Its latest request must not be compared as if it belonged to the first or latest retained local row. Category comparisons use each invocation's earlier frame argument inside the observer.",
+    "Stages commit at return or first-forward freeze. An entry snapshot can be pending; first-forward deliberately retains incomplete=1 because the later receipt and actual method return/exception are outside this prefix's scope.",
+    "Abrupt original exits, incomplete/stale/closed observations, omitted observations and serialization refusal are distinct. Helper nanoseconds are observation points; blanks use the source's zero sentinel. No packet correlation, native authority, exact instruction latency or gameplay success is inferred.",
+    "The existing report parser remains frozen. A separately reviewed optional prefix decoder may attach this 7-field/12-field data to contexts without adding timeline candidates or weakening original report/failure semantics."
+  ],
+  "projection": {
+    "receipt": {
+      "size_bytes": 376493,
+      "sha256": "b11ff7b9bb36f3ea9bcd49cc7e3ee8b723a7aa95179e3d5addd47e8abc927450",
+      "git_blob": "2539c0d898de29dbcef996456dddf6360d5853fe"
+    },
+    "script": {
+      "size_bytes": 6274,
+      "sha256": "0c8a7ce2f73261c86a688382f30060a831ec4a2214c6ba2241cc760d8de1011a",
+      "git_blob": "97399be7f41235f96d0c348fa6a48738b4596e8b"
+    },
+    "whole_replay_byte_identical": true,
+    "existing_role_rows": 24,
+    "contexts": 4,
+    "actual_parent_bytes": 65437,
+    "runtime_parent_bound": 65459,
+    "line_bound": 364,
+    "limits": {
+      "bytes": 65536,
+      "line_utf16": 512
+    },
+    "escaped_case": "Explicit 444-byte refusal. This is a static ASCII width projection, not arbitrary-model fit or a possible simultaneous event history."
+  },
+  "scope": "No Java compile, native runtime, original/archive/ref/launch or report parser action. Source-level compatibility is clear; installed execution/emission and actual observations remain pending. Root's complete actual-tree and operational gates remain separate.",
+  "wrapper_peer": "d3e0105f7cec7c0690efcac83bda1fd77939ae55"
+}

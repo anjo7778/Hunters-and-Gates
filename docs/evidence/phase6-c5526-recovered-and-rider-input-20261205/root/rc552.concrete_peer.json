@@ -1,0 +1,42 @@
+# Corrected c5526 original-reader concrete composition peer
+
+**CLEAR.** The independently verified candidate is `fc695619b69d6eb2da2592ead7be643c38a2e91c`, with tree `c825bdfdff43dbfd3bbf6653d5403044f08f6adf` and the single ordered parent `c5526fa75a0f7e34846b0f512a47be13b93b1da6`. This is a concrete root-composition review; source semantics were separately cleared in `345519cbec4ab198d6daffb7138b2881e60bca32`.
+
+## Complete actual-source verification
+
+The complete 3,318,879-byte plan `0429c1358f41248b8a24c3160d86338adf61f48d` was fetched once and rehashed to SHA-256 `8913780d859a9ca9039ea0a6dcd1768b0fb0762cb031a4b68f7f22e15de0ae59`. Fresh candidate and parent commit metadata, and both complete actual recursive-tree responses, were independently fetched. Neither tree response was truncated. Their complete normalized response bodies were saved and fully read back before this verdict.
+
+The independent checker compares every actual leaf tuple against the complete plan and separately reconstructs every directory and the root from Git tree-object bytes. It verifies the actual ordered parent lists for both candidate and parent. The parent tree is `6ecc300e4ea175bbc49881cb1e4c173f1090a40a`; its sole parent is `f205fd1c8b3f6332983616c77af81b6957345a85`.
+
+All **185,039 checks pass**:
+
+| Property | Verified result |
+|---|---:|
+| Parent leaves | 7,539 |
+| Candidate leaves | 7,588 |
+| Parent / candidate directories, including root | 941 / 947 |
+| Preserved parent leaves | 7,539 |
+| Additions / replacements / deletions | 49 / 0 / 0 |
+| Preserved parent workflow files | 21 |
+| Preserved parent native source leaves | 3,377 |
+| Exact historical-plus-corrected author-map rows | 34 |
+
+All 49 additions exactly equal the complete manifest `a3a242ea00806bdbd03c73a7442616df79c0c5ed`, including the manifest's own added path. Its listed rows correctly exclude self-reference. The 34 author-map rows preserve their paths, Git blob identities, byte counts and SHA-256 identities. Their actual added tree entries are regular blobs.
+
+## Active reader and historical evidence
+
+The sole active workflow addition is `.github/workflows/phase6-c5526-rail-originals.yml`, regular blob `8be447ed03fa178955c4c9bdcdd2f844b23ba169`. All other additions are documentation/evidence. Retained blocked historical producer/workflow bodies remain documentation only.
+
+The active workflow embeds the complete corrected producer `b51bd9dfdd125efdc46fb5acbbb7684666860782` and exact ready spec `c981cc2291c27124e01deb6de367f59a8ef0d597`. The decoder remains `a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913`. Every one of the 25 Python FIXED fields equals the active spec with its original scalar type. This explicitly guards against the resolved six-constant defect. The ready-only derivation is `287858ebc880e8621b158d54a311d35e09abafbf`.
+
+The saved original native log is carried by its previously verified identity and custody. This review did not fetch that large log again or acquire any original log, ZIP, or retained copy.
+
+## Durable proof and limits
+
+- Proof: `fa61ebcd73e0e3fe015cf88eee356146933bbe63`
+- Reproducible independent checker: `d5ceb2a8f0ab9a9525e6fa72dcbf5fba525e7944`
+- Fifteen-input replay manifest: `dc17c665e2982f510ffebe8dc995b6f55319f40a`
+
+The checker input manifest includes both complete fresh tree responses and both fresh commit metadata bodies. Full plan/API vectors were released after the CLEAR proof; their durable saved bodies support reproduction.
+
+No source, tree, ref, native execution, original endpoint, or budget mutation occurred in this review. This gate establishes the exact reviewed reader composition. Root retains launch freshness, archive consumption, branch creation/readback and helper-log custody responsibilities. It does not establish a recovered report, native acceptance, or a gameplay repair.

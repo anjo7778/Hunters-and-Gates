@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "c5526_original_log_explicit_rail_property_literals",
+  "original": {
+    "size_bytes": 2925358,
+    "sha256": "36b16c40b30e7a120b248118fe947d111005f5d2910d08ea8a19837ca663e873",
+    "git_blob": "fbb46beca5c37e9879c70b1130155f97d9e577e1"
+  },
+  "original_custody": {
+    "size_bytes": 1435,
+    "sha256": "afd9f577ced94d73c7c966295bfafeb420a1b6915098bcb8371251accbc696c8",
+    "git_blob": "9a9bf9a6803bd7c04e515ac540635430595d2122"
+  },
+  "rows": [
+    {
+      "line": 463,
+      "text": "2026-12-05T15:14:53.1651066Z ##[group]Run timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 -PjourneyCharterAvailabilityObservation=true -PrailProtocolObservation=true -PrailAdmissionBoundaryObservation=true -PrailBoardingControllerObservation=true :runModernClientSmoke"
+    },
+    {
+      "line": 464,
+      "text": "2026-12-05T15:14:53.1654534Z \u001b[36;1mtimeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 -PjourneyCharterAvailabilityObservation=true -PrailProtocolObservation=true -PrailAdmissionBoundaryObservation=true -PrailBoardingControllerObservation=true :runModernClientSmoke\u001b[0m"
+    },
+    {
+      "line": 1191,
+      "text": "2026-12-05T15:17:41.0456383Z -Dhuntersgates.railBoardingControllerObservation=true"
+    },
+    {
+      "line": 1195,
+      "text": "2026-12-05T15:17:41.0546366Z -Dhuntersgates.railProtocolObservation=true"
+    },
+    {
+      "line": 1197,
+      "text": "2026-12-05T15:17:41.0555389Z -Dhuntersgates.railAdmissionBoundaryObservation=true"
+    }
+  ],
+  "scope": "Literal logged Gradle arguments and JVM -D properties only. This does not by itself prove hook execution, admitted controller context, publication success, or native acceptance."
+}

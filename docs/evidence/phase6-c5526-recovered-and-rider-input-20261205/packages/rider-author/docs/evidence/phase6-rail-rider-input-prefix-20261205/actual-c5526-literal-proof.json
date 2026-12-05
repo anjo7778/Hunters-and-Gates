@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "c5526_chronology_static_literal_proof",
+  "checks": 34,
+  "passed": [
+    "actual failed source",
+    "reuse already decoded zero-issue output",
+    "metro guide context",
+    "exact native context",
+    "16 decisions retained",
+    "122 decisions total",
+    "eight posture history",
+    "no published metro prepared-window receipt",
+    "124 retained native-wait returned strings empty",
+    "frozen native-wait endpoints",
+    "final posture native time below native deadline",
+    "controller capture gap",
+    "no returned-controller posture copies",
+    "exact raw slice /schema",
+    "exact raw slice /status",
+    "exact raw slice /source_commit",
+    "exact raw slice /recorded_at",
+    "exact raw slice /current_step",
+    "exact raw slice /error",
+    "exact raw slice /fixture_total_limit_millis",
+    "exact raw slice /rail_boarding_controller_observation",
+    "exact raw slice /native_rail_protocol_observation/contexts/2",
+    "exact raw slice /native_rail_protocol_observation/guide_observations/2",
+    "exact raw slice /native_journey_observations/metro_transfer_leg1_supported_rail_approach",
+    "exact raw slice /native_journey_observations/metro_transfer_leg1_rail_rider_input",
+    "exact raw slice /native_journey_observations/metro_transfer_leg1_boarding_decisions/history/14",
+    "exact raw slice /native_journey_observations/metro_transfer_leg1_boarding_decisions/history/15",
+    "exact raw slice /native_journey_observations/metro_transfer_leg1_boarding/history/6",
+    "exact raw slice /native_journey_observations/metro_transfer_leg1_boarding/history/7",
+    "exact raw slice /native_waits/metro_transfer/budget_millis",
+    "exact raw slice /native_waits/metro_transfer/deadline_native_millis",
+    "exact raw slice /native_waits/metro_transfer/entry_native_millis",
+    "exact raw slice /native_waits/metro_transfer/progress/0",
+    "exact raw slice /native_waits/metro_transfer/progress/123"
+  ],
+  "report": {
+    "size_bytes": 881236,
+    "sha256": "f8baf9a1fb77a4c4a90ccff888d5d242fce5e101c967eef00547065ee9dbc102",
+    "git_blob": "c10a599bf4ac7f2e117463e99beceb2f9af0cfbf"
+  },
+  "derived": {
+    "size_bytes": 343837,
+    "sha256": "1c3c3be817d310231a76266dc5a8f162084c8203fae167225b4750d51286e490",
+    "git_blob": "3567746561743b69ac169ca64e49a0c2a5a4b9b4"
+  },
+  "literal": {
+    "size_bytes": 141198,
+    "sha256": "68a8acee8833c413744eea6996c8efac815cb65de2374a781b3bacc05990dbde",
+    "git_blob": "6c1bff06ffc02ca84de39b2378dde4b6d241b0a2"
+  },
+  "decoder_invocations": 0,
+  "new_original_requests": 0,
+  "native_actions": 0
+}

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "c5526_reviewable_ready_variant_exact_boolean_and_comment_derivation",
+  "variants": [
+    {
+      "path": "terminal-spec.json",
+      "before": {
+        "size_bytes": 1798,
+        "sha256": "af70ca1aec3d1c68dbb64680f0bdea6f14c69bc285c789e831e3eaa3c88f055e",
+        "git_blob": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5"
+      },
+      "after": {
+        "size_bytes": 1797,
+        "sha256": "0b360e556fc264653839c0659f94a4866b23e3f9034de55777213a23e79ea2a2",
+        "git_blob": "c981cc2291c27124e01deb6de367f59a8ef0d597"
+      },
+      "edits": [
+        {
+          "at": 19,
+          "before": "\"ready\": false",
+          "after": "\"ready\": true"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/phase6-c5526-rail-originals.yml",
+      "before": {
+        "size_bytes": 41130,
+        "sha256": "22aff0495092a176bc3952ab37d29dcfd5a241e5fdaf1eb968432d35a36804e5",
+        "git_blob": "ef6631734ac83a8fe9c01542407a1c1da24dd4f1"
+      },
+      "after": {
+        "size_bytes": 41128,
+        "sha256": "f3e7de68b6e444a5dd1c71c0c33d65e7169a545b77728a44fb8f19bdc7aed044",
+        "git_blob": "042793ef4b35ada02be6631b7c9b3d7757c3cbce"
+      },
+      "edits": [
+        {
+          "at": 53,
+          "before": "# TERMINAL BOUND: ready=false;",
+          "after": "# TERMINAL BOUND: ready=true;"
+        },
+        {
+          "at": 548,
+          "before": "\"ready\":false",
+          "after": "\"ready\":true"
+        }
+      ]
+    }
+  ],
+  "unchanged_producer": {
+    "size_bytes": 32468,
+    "sha256": "e33b8f6eef5f0de119df8cc2c6f6f7572912e272589b6c9e9a146b4fe4bdd74f",
+    "git_blob": "f45347d3989b7c575d71463c3378a097b64678d8"
+  },
+  "unchanged_decoder": {
+    "size_bytes": 35595,
+    "sha256": "1adfdd85b2e619aed69bc4975fb1f1f11a942b328deef4061f2546b1f4894c85",
+    "git_blob": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+  },
+  "complete_forward_and_reverse_exact": true,
+  "activation_scope": "Prepared ready=true source bytes only. Root must still obtain exact paired review, compose/verify the unreferenced candidate, freshly bind terminal source/artifact and branch absence, allocate and consume the original ZIP budget before launch, and register the root-owned helper log. No endpoint or ref is invoked by this preparation.",
+  "original_requests": 0,
+  "zip_budget_allocated": false,
+  "ref_actions": 0
+}

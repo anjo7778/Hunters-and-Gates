@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "kind": "rider_input_prefix_source_contract",
+  "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "proposal_sources": {
+    "helper": {
+      "size_bytes": 31775,
+      "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+      "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+    },
+    "transit": {
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+      "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    }
+  },
+  "component": "rail_boarding_controller_observation",
+  "additive_version_key": "rider_prefix_schema",
+  "version": 1,
+  "unchanged": {
+    "role_rows": 6,
+    "contexts": 4,
+    "row_arity": 11,
+    "state_arity": 10,
+    "component_bytes": 65536,
+    "parent_line_utf16": 512,
+    "fragment_utf16": 256,
+    "max_fragments": 32,
+    "capture_points_per_context": 131072,
+    "timeline_candidate_bound": 116
+  },
+  "field": "contexts[].rider_input_prefix",
+  "absence": "Absent means an older source or unavailable parent. Null means no admitted eligible completed local-true frame has entered the prefix, or capture could not be retained; it does not prove no original method invocation. Whole component refusal/error remains explicit.",
+  "encoding": "Concatenate every fragment in array order, then parse once. Preserve exact raw fragments. Existing row fragments and their column arrays do not change.",
+  "fields": [
+    "first_local_true_row_id",
+    "counts",
+    "times",
+    "return_counts",
+    "stage_counts",
+    "last_invocation",
+    "null_request_counts"
+  ],
+  "types": {
+    "first_local_true_row_id": "decimal string; exact role_ids[1] in this context, not a native-call/actor identifier",
+    "counts": "five pipe-separated nonnegative decimal integers: entries|abrupt|omitted|incomplete|frozen",
+    "times": "four pipe-separated signed decimal nano strings: first_entry|first_finite|first_forward|last; blank finite/forward denotes zero-sentinel unavailable time",
+    "return_counts": "thirteen pipe-separated nonnegative decimal counts, one for each normal outer return before forward",
+    "stage_counts": "eight semicolon-separated triples; each triple attempted|normal|true is three nonnegative decimal counts",
+    "last_invocation": "twelve fields defined below; exact JSON booleans/nulls and decimal or explicit nonfinite scalar strings",
+    "null_request_counts": "three pipe-separated nonnegative counts: zero|nonzero_equal_prior_local_query|nonzero_different_prior_local_query"
+  },
+  "last_columns": [
+    "entry",
+    "reason",
+    "attempt_mask",
+    "normal_mask",
+    "true_mask",
+    "requested_evaluated",
+    "requested_vehicle",
+    "returned_car",
+    "local_x",
+    "local_y",
+    "local_z",
+    "operand_omitted"
+  ],
+  "last_types": [
+    "nonnegative decimal string",
+    "pending|abrupt|first_forward|1..13",
+    "0..255 decimal string",
+    "0..255 decimal string",
+    "0..255 decimal string",
+    "boolean",
+    "signed Java long decimal string when evaluated, otherwise null; zero is valid",
+    "signed Java int decimal string if its original getter returned, otherwise null",
+    "round-trip finite double string or nonfinite:NaN/nonfinite:+Infinity/nonfinite:-Infinity, otherwise null",
+    "same as x",
+    "same as x",
+    "boolean"
+  ],
+  "return_sites": [
+    "actor/screen/door/selected/player compound guard",
+    "retained rider door/player guard",
+    "returned offset compound guard",
+    "finite original local-coordinate guard",
+    "already done",
+    "relative motion observed",
+    "32-request bound",
+    "crouch/shift guard",
+    "unique selected native fleet body",
+    "native car index/count range",
+    "native model equality",
+    "no returned ordinary floor target",
+    "original transformed delta guard"
+  ],
+  "stages": [
+    {
+      "index": 0,
+      "attempted": "original offset-getter callsite reached before its argument evaluation",
+      "normal": "native getter returned normally",
+      "truth": "returned pair is null"
+    },
+    {
+      "index": 1,
+      "attempted": "original leftInt/car comparison branch reached",
+      "normal": "original comparison completed",
+      "truth": "returned car mismatches held door.car"
+    },
+    {
+      "index": 2,
+      "attempted": "first original right() null check reached",
+      "normal": "check completed",
+      "truth": "right result is null"
+    },
+    {
+      "index": 3,
+      "attempted": "second original right().left() null check reached",
+      "normal": "check completed",
+      "truth": "left result is null"
+    },
+    {
+      "index": 4,
+      "attempted": "third original right().left() local assignment reached",
+      "normal": "assignment completed",
+      "truth": "assigned local is null"
+    },
+    {
+      "index": 5,
+      "attempted": "original local.x finite check reached",
+      "normal": "finite predicate returned",
+      "truth": "x finite"
+    },
+    {
+      "index": 6,
+      "attempted": "original local.y finite check reached",
+      "normal": "finite predicate returned",
+      "truth": "y finite"
+    },
+    {
+      "index": 7,
+      "attempted": "original local.z finite check reached",
+      "normal": "finite predicate returned",
+      "truth": "z finite"
+    }
+  ],
+  "argument": "The original getRidingVehicleCarNumberAndOffset(leg.vehicle) argument is copied at that exact original volatile read by an identity long tap. Frame.requested is separately the earlier local isRiding argument. A reached callsite is not proof the native method body entered; evaluated=true proves this primitive argument was copied.",
+  "null_partition": "Only normally returned null offsets with the actual argument captured are classified. Categories are mutually exclusive: actual zero; nonzero equal to that invocation's earlier local-query argument; nonzero different. These counters preserve earlier null classifications when last_invocation is later overwritten by first forward. They do not retain every distinct nonzero argument.",
+  "lifetime": "One prefix per existing context and one active transient token. It spans eligible observed method entries until the first existing keyUp/keyJump/request++ sequence. Stale/closed/wrong-thread completion is rejected by existing scope and publication rules. No native object, actor, returned pair, vector or Throwable is retained.",
+  "commit": "Entry publishes an incomplete pending invocation; its stage facts are not aggregated until original normal/abrupt completion or first forward. First finite timestamp is observed immediately before the original first receipt call, not receipt completion. First forward commits after original inputs/request increment and before original recordRailRiderInput, freezes with incomplete=1, and excludes subsequent method completion/exception.",
+  "omissions": "The prefix is admitted only from an already completed existing local_check frame whose result is true and whose context has first_local_true. Existing capture-cap/frame/publication errors can leave it null. Reentrant/incomplete or prefix-cap refusals increment bounded omitted; operand-copy omission is separate in the last tuple. Existing component counters/refusal must be retained; zero reported omissions is scoped coverage.",
+  "counters": "Counts use existing131072 bound; no new history or rows. In clean ordinary completion, entries are accounted by normal-return counts, abrupt and incomplete. Do not apply naive stage/entry equalities to pending or first-forward snapshots, stale completions, or observer errors.",
+  "joins": "Prefix row reference is context-local first_local_true, not necessarily the immediate entry frame. Prefix aggregates later facts and has its own nano timestamps. Do not refresh that row's point_ns or step, add timeline candidates, infer a player UUID, or equate helper nano time to native tick/epoch/packet time.",
+  "parser": "The c5526 dae505 parser remains frozen. A future optional context-level prefix decoder may validate this shape and attach it to the context while preserving raw values, all existing rows and<=116 chronology candidates. Original whole-report archive transport needs no change.",
+  "limits": "Source-only proposal; no runtime values were fabricated or native/Java execution performed."
+}

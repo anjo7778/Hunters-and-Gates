@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "actual_c5526_native_admission_authority_analysis_map",
+  "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "original_report": {
+    "size_bytes": 881236,
+    "sha256": "f8baf9a1fb77a4c4a90ccff888d5d242fce5e101c967eef00547065ee9dbc102",
+    "git_blob": "c10a599bf4ac7f2e117463e99beceb2f9af0cfbf"
+  },
+  "existing_derived": {
+    "size_bytes": 343837,
+    "sha256": "1c3c3be817d310231a76266dc5a8f162084c8203fae167225b4750d51286e490",
+    "git_blob": "3567746561743b69ac169ca64e49a0c2a5a4b9b4"
+  },
+  "recovery_custody": {
+    "size_bytes": 3527,
+    "sha256": "10299ce48abb79283aa4fa844a1c024ac9fd877c2b75814e1aec59b3aaafef9e",
+    "git_blob": "3127005084b11d86481c762946eb0bea16b00ca1"
+  },
+  "actual_status": "failed",
+  "outcome": "Original guard refusal and subsequent exit/local-clear/native-remove boundaries identified; no behavioral correction is supported by this native interpretation alone.",
+  "checks": 440,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-c5526-native-admission-actual-analysis/analysis.md",
+      "size_bytes": 12576,
+      "sha256": "8cb9f22aa41ab91f56a3dcc0af8b4fcdd5e3b7441b4a3dafd2a0f9ca905e02f8",
+      "git_blob": "55e650d7c29a3d09bc5611e5686e327ab3b827af",
+      "mode": "100644",
+      "type": "blob",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-native-admission-actual-analysis/literal-source.json",
+      "size_bytes": 169588,
+      "sha256": "43212bb2166285bf9ff178837d0dba678faeb1a38e07b534b9876fce11dc9257",
+      "git_blob": "b379c81f17284431c08bf0db61b1ab8201087d5d",
+      "mode": "100644",
+      "type": "blob",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-native-admission-actual-analysis/proof.json",
+      "size_bytes": 4510,
+      "sha256": "d2079830765f2ffa99942f5ce6100f9c746678486cfb8734441456900d299be5",
+      "git_blob": "bae612cea223617b3e50cd32ea6e03f54b0751ae",
+      "mode": "100644",
+      "type": "blob",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-native-admission-actual-analysis/checker.js",
+      "size_bytes": 15864,
+      "sha256": "8df37b5a688d5217d9e40e37cb0cdb40f1cae6f35e791b7858673bf3c5c90e36",
+      "git_blob": "0da7026a0072a9b3067c7682474280119bb14a50",
+      "mode": "100644",
+      "type": "blob",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-native-admission-actual-analysis/inputs.json",
+      "size_bytes": 3207,
+      "sha256": "21700b3d0e63f07ce28f12919a94eecc69dfdf5f91233e98f6713a17216147bf",
+      "git_blob": "99c8aef5067076f82a76a570414ccef5f961d335",
+      "mode": "100644",
+      "type": "blob",
+      "full_readback": true
+    }
+  ],
+  "manifest_excludes_self": true,
+  "reviewed_parser_reinvoked": false,
+  "original_endpoint_requests": 0,
+  "source_edits": 0,
+  "runtime_or_ref_actions": 0
+}

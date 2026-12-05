@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "corrected_c5526_original_reader_terminal_immutable_source_binding",
+  "candidate": {
+    "sha": "fc695619b69d6eb2da2592ead7be643c38a2e91c",
+    "node_id": "C_kwDOWB8r6NoAKGZjNjk1NjE5YjY5ZDZlYjJkYTI1OTJlYWQ3YmU2NDNjMzhhMmU5MWM",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/fc695619b69d6eb2da2592ead7be643c38a2e91c",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/fc695619b69d6eb2da2592ead7be643c38a2e91c",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T16:25:53Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T16:25:53Z"
+    },
+    "tree": {
+      "sha": "c825bdfdff43dbfd3bbf6653d5403044f08f6adf",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/c825bdfdff43dbfd3bbf6653d5403044f08f6adf"
+    },
+    "message": "Recover original c5526 rail report with exact terminal and artifact binding",
+    "parents": [
+      {
+        "sha": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "base": {
+    "sha": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "node_id": "C_kwDOWB8r6NoAKGM1NTI2ZmE3NWEwZjdlMzQ4NDZiMGY1MTJhNDdiZTEzYjkzYjFkYTY",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T15:03:42Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T15:03:42Z"
+    },
+    "tree": {
+      "sha": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/6ecc300e4ea175bbc49881cb1e4c173f1090a40a"
+    },
+    "message": "Observe original rail authority and controller boundaries for Phase 6 diagnosis",
+    "parents": [
+      {
+        "sha": "f205fd1c8b3f6332983616c77af81b6957345a85",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/f205fd1c8b3f6332983616c77af81b6957345a85",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/f205fd1c8b3f6332983616c77af81b6957345a85"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-c5526-rail-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAOnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtYzU1MjYtcmFpbC1vcmlnaW5hbHMtMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-c5526-rail-originals-20261205",
+    "object": {
+      "sha": "fc695619b69d6eb2da2592ead7be643c38a2e91c",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/fc695619b69d6eb2da2592ead7be643c38a2e91c"
+    }
+  },
+  "full_plan": {
+    "size_bytes": 3318879,
+    "sha256": "8913780d859a9ca9039ea0a6dcd1768b0fb0762cb031a4b68f7f22e15de0ae59",
+    "git_blob": "0429c1358f41248b8a24c3160d86338adf61f48d"
+  },
+  "root_proof": {
+    "size_bytes": 13743,
+    "sha256": "5c82fe6dfdc7ab734ddffe452036051e2cfd1e82cbf3bd952c8fcf0935bce3a1",
+    "git_blob": "a86ee5bef2f3f09b197a83e984c1d68a5d8bf513"
+  },
+  "concrete_peer": {
+    "size_bytes": 3830,
+    "sha256": "f35f469905179182ca54fd3192a14b2924c893d947e59e21d50ae79e2ae05510",
+    "git_blob": "e8a40b17f23f828290c7e1b732d080429f0483c5"
+  },
+  "terminal": {
+    "size_bytes": 20293,
+    "sha256": "1178f57143f0821fe6167c2865d39323169aab0934caf11d14b9e7ec01596509",
+    "git_blob": "9fb3e0914830ffa3df0d2fba216015f10e90cd90"
+  },
+  "native_execution": false
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "c5526_actual_native_interpretation_replay_inputs",
+  "function": "verifyC5526ActualNative",
+  "hash_utility": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "inputs": {
+    "report": {
+      "size_bytes": 881236,
+      "sha256": "f8baf9a1fb77a4c4a90ccff888d5d242fce5e101c967eef00547065ee9dbc102",
+      "git_blob": "c10a599bf4ac7f2e117463e99beceb2f9af0cfbf"
+    },
+    "derived": {
+      "size_bytes": 343837,
+      "sha256": "1c3c3be817d310231a76266dc5a8f162084c8203fae167225b4750d51286e490",
+      "git_blob": "3567746561743b69ac169ca64e49a0c2a5a4b9b4"
+    },
+    "custody": {
+      "size_bytes": 3527,
+      "sha256": "10299ce48abb79283aa4fa844a1c024ac9fd877c2b75814e1aec59b3aaafef9e",
+      "git_blob": "3127005084b11d86481c762946eb0bea16b00ca1"
+    },
+    "guard": {
+      "size_bytes": 8402,
+      "sha256": "8913b8e48823c95978c62e8a433d9d6d3aea935417a71cb24cfd82db9a732542",
+      "git_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5"
+    },
+    "native_disassembly": {
+      "size_bytes": 159786,
+      "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+      "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+    },
+    "helper": {
+      "size_bytes": 31802,
+      "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+      "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+    },
+    "parent": {
+      "size_bytes": 64627,
+      "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+      "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+    },
+    "admission_mixin": {
+      "size_bytes": 11429,
+      "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861",
+      "git_blob": "72436487192a08f1359043fcc698c80a9c5258bf"
+    },
+    "native_mixin": {
+      "size_bytes": 10289,
+      "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976",
+      "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+    },
+    "boundary_mixin": {
+      "size_bytes": 1839,
+      "sha256": "762eb7c5f1a3d39b6e9b34093a96232ec9ea022f6da3df30ed482cec6b9ed09d",
+      "git_blob": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+    },
+    "mutation_mixin": {
+      "size_bytes": 2042,
+      "sha256": "96ac119755fed5ffd138b13ca10f9d23f1108df943dd575693f26c97d29bf5af",
+      "git_blob": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+    },
+    "source_binding": {
+      "size_bytes": 75156,
+      "sha256": "f45c14f30745a0a45eb9e0cf9f86c4a50d7d094d633ab21ac7e9c013ff463b85",
+      "git_blob": "4fdd72600409871728e11e958f3cc714ce587d52"
+    },
+    "contract": {
+      "size_bytes": 22304,
+      "sha256": "b39a4210110b5dd114351ad441c54d620f1890342a484089e64647f9afa38fa3",
+      "git_blob": "0f8fc98ed63944815d222d3273309040a0e4f43e"
+    },
+    "literal": {
+      "size_bytes": 169588,
+      "sha256": "43212bb2166285bf9ff178837d0dba678faeb1a38e07b534b9876fce11dc9257",
+      "git_blob": "b379c81f17284431c08bf0db61b1ab8201087d5d"
+    }
+  },
+  "scope": "Static equality/hash/field and original source-span verification of already-preserved evidence. It does not invoke the reviewed report parser, native Java, a JVM, a helper workflow or any original endpoint."
+}

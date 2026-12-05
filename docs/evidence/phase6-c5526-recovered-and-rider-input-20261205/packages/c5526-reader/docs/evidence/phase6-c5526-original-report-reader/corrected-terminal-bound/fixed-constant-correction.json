@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "kind": "c5526_terminal_fixed_constant_correction",
+  "supersedes_launch_inputs": [
+    "f45347d3989b7c575d71463c3378a097b64678d8",
+    "ef6631734ac83a8fe9c01542407a1c1da24dd4f1"
+  ],
+  "reason": "Independent producer review found six pending None constants retained in FIXED; validate_spec would reject the terminal-bound specification. Exactly those constants and their embedded copies now bind actual authenticated terminal/artifact metadata.",
+  "spec": {
+    "size_bytes": 1798,
+    "sha256": "af70ca1aec3d1c68dbb64680f0bdea6f14c69bc285c789e831e3eaa3c88f055e",
+    "git_blob": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5"
+  },
+  "decoder_unchanged": {
+    "size_bytes": 35595,
+    "sha256": "1adfdd85b2e619aed69bc4975fb1f1f11a942b328deef4061f2546b1f4894c85",
+    "git_blob": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+  },
+  "files": [
+    {
+      "role": "producer",
+      "before": {
+        "size_bytes": 32468,
+        "sha256": "e33b8f6eef5f0de119df8cc2c6f6f7572912e272589b6c9e9a146b4fe4bdd74f",
+        "git_blob": "f45347d3989b7c575d71463c3378a097b64678d8"
+      },
+      "after": {
+        "size_bytes": 32618,
+        "sha256": "bab0271c08fecf7f630f0346c4d4cd7e7e74b60b43bb146a9e4c44dd7a50f21f",
+        "git_blob": "b51bd9dfdd125efdc46fb5acbbb7684666860782"
+      },
+      "spans": [
+        {
+          "at": 8466,
+          "remove": "    \"run_conclusion\": None,",
+          "insert": "    \"run_conclusion\": \"failure\",",
+          "label": "bind_python_FIXED_run_conclusion"
+        },
+        {
+          "at": 8564,
+          "remove": "    \"job_conclusion\": None,",
+          "insert": "    \"job_conclusion\": \"failure\",",
+          "label": "bind_python_FIXED_job_conclusion"
+        },
+        {
+          "at": 8597,
+          "remove": "    \"artifact_id\": None,",
+          "insert": "    \"artifact_id\": 15941385115,",
+          "label": "bind_python_FIXED_artifact_id"
+        },
+        {
+          "at": 8629,
+          "remove": "    \"artifact_name\": None,",
+          "insert": "    \"artifact_name\": \"huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6\",",
+          "label": "bind_python_FIXED_artifact_name"
+        },
+        {
+          "at": 8723,
+          "remove": "    \"artifact_bytes\": None,",
+          "insert": "    \"artifact_bytes\": 12120467,",
+          "label": "bind_python_FIXED_artifact_bytes"
+        },
+        {
+          "at": 8755,
+          "remove": "    \"artifact_sha256\": None,",
+          "insert": "    \"artifact_sha256\": \"0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619\",",
+          "label": "bind_python_FIXED_artifact_sha256"
+        }
+      ]
+    },
+    {
+      "role": "workflow",
+      "before": {
+        "size_bytes": 41130,
+        "sha256": "22aff0495092a176bc3952ab37d29dcfd5a241e5fdaf1eb968432d35a36804e5",
+        "git_blob": "ef6631734ac83a8fe9c01542407a1c1da24dd4f1"
+      },
+      "after": {
+        "size_bytes": 41280,
+        "sha256": "9b69dd7f9a3e35f556f00566bcd30d7fd297984e40bcddfa1a389460c4b726d1",
+        "git_blob": "aa3093f9e131837118eb56c0777a12b881674ed6"
+      },
+      "spans": [
+        {
+          "at": 13368,
+          "remove": "              \"run_conclusion\": None,",
+          "insert": "              \"run_conclusion\": \"failure\",",
+          "label": "bind_python_FIXED_run_conclusion"
+        },
+        {
+          "at": 13496,
+          "remove": "              \"job_conclusion\": None,",
+          "insert": "              \"job_conclusion\": \"failure\",",
+          "label": "bind_python_FIXED_job_conclusion"
+        },
+        {
+          "at": 13539,
+          "remove": "              \"artifact_id\": None,",
+          "insert": "              \"artifact_id\": 15941385115,",
+          "label": "bind_python_FIXED_artifact_id"
+        },
+        {
+          "at": 13581,
+          "remove": "              \"artifact_name\": None,",
+          "insert": "              \"artifact_name\": \"huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6\",",
+          "label": "bind_python_FIXED_artifact_name"
+        },
+        {
+          "at": 13685,
+          "remove": "              \"artifact_bytes\": None,",
+          "insert": "              \"artifact_bytes\": 12120467,",
+          "label": "bind_python_FIXED_artifact_bytes"
+        },
+        {
+          "at": 13727,
+          "remove": "              \"artifact_sha256\": None,",
+          "insert": "              \"artifact_sha256\": \"0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619\",",
+          "label": "bind_python_FIXED_artifact_sha256"
+        }
+      ]
+    }
+  ],
+  "scope": "Six Python scalar constants and exact embedded copies only. validate_spec, source checks, acquisition, framing, transport, selectors and caps unchanged. Ready remains false; no runtime or original action."
+}

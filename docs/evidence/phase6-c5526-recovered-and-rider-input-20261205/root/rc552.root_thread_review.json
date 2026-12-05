@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "root_exact_controller_thread_binding_source_review",
+  "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "before": {
+    "size_bytes": 22325,
+    "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+    "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+  },
+  "proposal": {
+    "size_bytes": 22702,
+    "sha256": "fa5e90575199d32c9ae9ae24499e560b94d0d269bacad3ec7bd7c18a973a018e",
+    "git_blob": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f"
+  },
+  "derivation": {
+    "size_bytes": 2374,
+    "sha256": "7f885b0af467c6d428a82683118971641b3a8d514290bef1e8a73e02ad28a7b3",
+    "git_blob": "1ceea2a3c9c414dbd4595ec093d66093115fc350"
+  },
+  "analysis": {
+    "size_bytes": 17512,
+    "sha256": "d6d0f0b4d9c54c308d9b3a5ed5a29ac461e0c193e92ab2a45d3bbbb82e31db89",
+    "git_blob": "1d2116e5d6110fe73da47214fc1d783483f711db"
+  },
+  "forward_reverse_exact": true,
+  "indexed_changes": 3,
+  "unchanged_current_through_EOF": true,
+  "verdict": "CLEAR_OBSERVATION_ONLY_SOURCE_PROPOSAL",
+  "findings": [
+    "First successful existing step publication binds the scalar current thread ID. Constructor no longer fixes it.",
+    "Subsequent different-thread steps increment the existing refusal counter before step/context mutation; no rebind.",
+    "Existing synchronized section protects all new field access; current() through EOF is byte-identical.",
+    "Actual report has zero controller contexts and 51,030 wrong_thread refusals. This observer defect does not explain native admission rejection or input delay."
+  ],
+  "limits": [
+    "Pure source comparison only; no Java compilation or runtime verification.",
+    "Client's proposed additional pre-first-input observation remains separately subject to review.",
+    "No source ref, original log, archive, native, actor, input, timing or bounds action taken."
+  ],
+  "native_semantics_note": "The retained native source binds door_multiplier's getter invocation, not its implementation: -1 <=0 is the supported original rejection predicate, not an inferred sentinel/animation classification."
+}

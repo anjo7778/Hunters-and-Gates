@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "kind": "independent_pre_first_input_literal_source_binding",
+  "baseline_episode": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "source_only": true,
+  "reviewed_candidates": {
+    "helper": {
+      "size_bytes": 31775,
+      "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+      "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+    },
+    "transit": {
+      "size_bytes": 165831,
+      "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+      "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+    }
+  },
+  "thread_fix": {
+    "base": {
+      "size_bytes": 22325,
+      "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+      "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    "proposal": {
+      "size_bytes": 22702,
+      "sha256": "fa5e90575199d32c9ae9ae24499e560b94d0d269bacad3ec7bd7c18a973a018e",
+      "git_blob": "70588b5b9351d49b1c4da0ca257b5d70f1d1315f"
+    },
+    "derivation": {
+      "size_bytes": 2374,
+      "sha256": "7f885b0af467c6d428a82683118971641b3a8d514290bef1e8a73e02ad28a7b3",
+      "git_blob": "1ceea2a3c9c414dbd4595ec093d66093115fc350"
+    }
+  },
+  "source_provenance": "Exact complete saved Git bodies. Current baseline source ownership/path bindings are inherited from the already reviewed c5526 package; this peer does not fetch or verify a newly composed tree.",
+  "interpretation": {
+    "argument": "The offset getter argument is captured at its own original evaluation. Frame.requested is only the same call's earlier local-query argument.",
+    "prefix": "One bounded aggregate per already admitted context, linked to its first retained normal local-true row; later aggregate values are not contemporaneous with that row.",
+    "completion": "First-forward is after original keyUp/keyJump/request increment but before original receipt/normal method return. It freezes incomplete=1; later return or throw is excluded.",
+    "timing": "New nanoseconds are observer points. They are neither native instruction times nor an elapsed-time decomposition.",
+    "errors": "No captured row or category establishes absence outside current accepted scope, before arming, after close, after cap/refusal, or after an incomplete observation error.",
+    "serialization": "Complete field-union width models, not observed runtime histories. Inherited 64KiB/512-character refusal remains authoritative; separate posture copies remain outside this scalar subsection."
+  },
+  "spans": [
+    {
+      "label": "whole_original_rider_body",
+      "input": "baseline_transit",
+      "source": {
+        "size_bytes": 163071,
+        "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+        "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+      },
+      "start_utf16": 76720,
+      "end_utf16": 81650,
+      "start_line": 1036,
+      "end_line": 1101,
+      "identity": {
+        "size_bytes": 4930,
+        "sha256": "be6743fa08d21072ac1ecaffdd2368330639e8e3f9eba553395efe06c522840a",
+        "git_blob": "e2e8602a260e79a3e94859895c37d3394217e991"
+      },
+      "text": "    private void continueRailRiderInput(Ride ride,Leg leg){\n        stopWalking();\n        var door=leg.railApproachDoor;\n        if(mc.player==null||mc.level==null||mc.screen!=null||door==null||door.vehicle!=leg.vehicle\n                ||leg.railApproachPlayer!=mc.player)return;\n        if(leg.railRiderInputDoor==null){leg.railRiderInputDoor=door;leg.railRiderInputPlayer=mc.player;}\n        if(leg.railRiderInputPlayer!=mc.player||!sameRailDoor(leg.railRiderInputDoor,door))return;\n        var riding=VehicleRidingMovement.getRidingVehicleCarNumberAndOffset(leg.vehicle);\n        if(riding==null||riding.leftInt()!=door.car||riding.right()==null||riding.right().left()==null)return;\n        Vec3 local=riding.right().left();\n        if(!Double.isFinite(local.x)||!Double.isFinite(local.y)||!Double.isFinite(local.z))return;\n        recordRailRiderInput(ride,leg,\"client_riding_unacknowledged\",local,null);\n        if(leg.railRiderInputDone)return;\n        if(leg.railRiderInputStart!=null&&Math.abs(mc.player.zza)>.5\n                &&local.subtract(leg.railRiderInputStart).horizontalDistanceSqr()>1e-8){\n            leg.railRiderInputDone=true;\n            recordRailRiderInput(ride,leg,\"native_relative_motion_observed\",local,null);return;\n        }\n        if(leg.railRiderInputRequests>=32){\n            leg.railRiderInputDone=true;\n            recordRailRiderInput(ride,leg,\"ordinary_input_bound_reached\",local,null);return;\n        }\n        setRailWaitingCrouch(false);\n        if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return;\n        var bodies=MinecraftClientData.getInstance().vehicles.stream().filter(v->v.getId()==leg.vehicle).limit(2).toList();\n        if(bodies.size()!=1)return;\n        var vehicle=bodies.getFirst();var cars=vehicle.getVehicleCarsAndPositions();\n        if(door.car<0||door.car>=cars.size()||cars.size()>32)return;\n        var pair=cars.get(door.car);\n        if(!pair.left().getVehicleId().equals(door.model))return;\n        var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;\n        for(var bogie:pair.right()){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();\n            poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}\n        var pose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);\n        List<Vec3> targets=new ArrayList<>();\n        CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),door.model,resource->{\n            var model=resource.left();if(!model.getId().equals(door.model))return;\n            var cache=model.getCachedVehicleResource(door.car,cars.size());\n            if(cache==null||!cache.doorways.contains(door.box)||cache.floors.size()>32)return;\n            double half=mc.player.getBbWidth()/2.0+1e-4;\n            if(!Double.isFinite(half)||half<=0||half>1)return;\n            for(var floor:cache.floors){\n                double minX=floor.minX+half,maxX=floor.maxX-half,minZ=floor.minZ+half,maxZ=floor.maxZ-half;\n                if(minX>=maxX||minZ>=maxZ)continue;\n                var inside=new Vec3(Math.clamp(local.x,minX,maxX),local.y,Math.clamp(local.z,minZ,maxZ));\n                if(inside.subtract(local).horizontalDistanceSqr()<1e-8){\n                    for(var candidate:List.of(inside.add(.25,0,0),inside.add(-.25,0,0),inside.add(0,0,.25),inside.add(0,0,-.25)))\n                        if(candidate.x>=minX&&candidate.x<=maxX&&candidate.z>=minZ&&candidate.z<=maxZ\n                                &&railFloorSegment(cache.floors,floor,local,candidate))targets.add(candidate);\n                }else if(inside.subtract(local).horizontalDistanceSqr()<=.5*.5\n                        &&railFloorSegment(cache.floors,floor,local,inside))targets.add(inside);\n            }\n        });\n        var target=targets.stream().min(Comparator.comparingDouble((Vec3 v)->v.distanceToSqr(local))\n                .thenComparingDouble(Vec3::x).thenComparingDouble(Vec3::z)).orElse(null);\n        if(target==null)return;\n        var worldTarget=pose.transformForwards(target,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n        var worldLocal=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n        var delta=worldTarget.subtract(worldLocal);\n        if(!Double.isFinite(delta.x)||!Double.isFinite(delta.z)||delta.horizontalDistanceSqr()<1e-8\n                ||delta.horizontalDistanceSqr()>.5*.5+1e-8)return;\n        if(leg.railRiderInputStart==null)leg.railRiderInputStart=local;\n        mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);\n        mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(false);leg.railRiderInputRequests++;\n        recordRailRiderInput(ride,leg,\"ordinary_native_rider_input_requested\",local,target);\n    }"
+    },
+    {
+      "label": "whole_final_rider_body",
+      "input": "candidate_transit",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "start_utf16": 76822,
+      "end_utf16": 84318,
+      "start_line": 1037,
+      "end_line": 1117,
+      "identity": {
+        "size_bytes": 7496,
+        "sha256": "dee8b4ac53e6ec29cfe81f18f81decc7658472caf67803e9455d04364abe3453",
+        "git_blob": "047085d73241f1e1d851e6752554b9b278fecce9"
+      },
+      "text": "    private void continueRailRiderInput(Ride ride,Leg leg,RailBoardingControllerObservation.Frame frame){\n        var trace=RailBoardingControllerObservation.riderBegin(railControllerObservation,frame);\n        boolean returned=false;\n        try{\n        stopWalking();\n        var door=leg.railApproachDoor;\n        if(mc.player==null||mc.level==null||mc.screen!=null||door==null||door.vehicle!=leg.vehicle\n                ||leg.railApproachPlayer!=mc.player){returned=RailBoardingControllerObservation.riderReturn(trace,1);return;}\n        if(leg.railRiderInputDoor==null){leg.railRiderInputDoor=door;leg.railRiderInputPlayer=mc.player;}\n        if(leg.railRiderInputPlayer!=mc.player||!sameRailDoor(leg.railRiderInputDoor,door)){returned=RailBoardingControllerObservation.riderReturn(trace,2);return;}\n        RailBoardingControllerObservation.riderAttempt(trace,0);\n        var riding=VehicleRidingMovement.getRidingVehicleCarNumberAndOffset(RailBoardingControllerObservation.riderRequested(trace,leg.vehicle));\n        RailBoardingControllerObservation.riderTest(trace,0,riding==null);\n        if(riding==null||(RailBoardingControllerObservation.riderAttempt(trace,1)&&RailBoardingControllerObservation.riderTest(trace,1,RailBoardingControllerObservation.riderCar(trace,riding.leftInt())!=door.car))\n                ||(RailBoardingControllerObservation.riderAttempt(trace,2)&&RailBoardingControllerObservation.riderTest(trace,2,riding.right()==null))\n                ||(RailBoardingControllerObservation.riderAttempt(trace,3)&&RailBoardingControllerObservation.riderTest(trace,3,riding.right().left()==null))){returned=RailBoardingControllerObservation.riderReturn(trace,3);return;}\n        RailBoardingControllerObservation.riderAttempt(trace,4);\n        Vec3 local=riding.right().left();\n        RailBoardingControllerObservation.riderTest(trace,4,local==null);\n        if((RailBoardingControllerObservation.riderAttempt(trace,5)&&!RailBoardingControllerObservation.riderTest(trace,5,Double.isFinite(RailBoardingControllerObservation.riderNumber(trace,0,local.x))))\n                ||(RailBoardingControllerObservation.riderAttempt(trace,6)&&!RailBoardingControllerObservation.riderTest(trace,6,Double.isFinite(RailBoardingControllerObservation.riderNumber(trace,1,local.y))))\n                ||(RailBoardingControllerObservation.riderAttempt(trace,7)&&!RailBoardingControllerObservation.riderTest(trace,7,Double.isFinite(RailBoardingControllerObservation.riderNumber(trace,2,local.z))))){returned=RailBoardingControllerObservation.riderReturn(trace,4);return;}\n        RailBoardingControllerObservation.riderFinite(trace);\n        recordRailRiderInput(ride,leg,\"client_riding_unacknowledged\",local,null);\n        if(leg.railRiderInputDone){returned=RailBoardingControllerObservation.riderReturn(trace,5);return;}\n        if(leg.railRiderInputStart!=null&&Math.abs(mc.player.zza)>.5\n                &&local.subtract(leg.railRiderInputStart).horizontalDistanceSqr()>1e-8){\n            leg.railRiderInputDone=true;\n            recordRailRiderInput(ride,leg,\"native_relative_motion_observed\",local,null);{returned=RailBoardingControllerObservation.riderReturn(trace,6);return;}\n        }\n        if(leg.railRiderInputRequests>=32){\n            leg.railRiderInputDone=true;\n            recordRailRiderInput(ride,leg,\"ordinary_input_bound_reached\",local,null);{returned=RailBoardingControllerObservation.riderReturn(trace,7);return;}\n        }\n        setRailWaitingCrouch(false);\n        if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown()){returned=RailBoardingControllerObservation.riderReturn(trace,8);return;}\n        var bodies=MinecraftClientData.getInstance().vehicles.stream().filter(v->v.getId()==leg.vehicle).limit(2).toList();\n        if(bodies.size()!=1){returned=RailBoardingControllerObservation.riderReturn(trace,9);return;}\n        var vehicle=bodies.getFirst();var cars=vehicle.getVehicleCarsAndPositions();\n        if(door.car<0||door.car>=cars.size()||cars.size()>32){returned=RailBoardingControllerObservation.riderReturn(trace,10);return;}\n        var pair=cars.get(door.car);\n        if(!pair.left().getVehicleId().equals(door.model)){returned=RailBoardingControllerObservation.riderReturn(trace,11);return;}\n        var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;\n        for(var bogie:pair.right()){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();\n            poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}\n        var pose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);\n        List<Vec3> targets=new ArrayList<>();\n        CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),door.model,resource->{\n            var model=resource.left();if(!model.getId().equals(door.model))return;\n            var cache=model.getCachedVehicleResource(door.car,cars.size());\n            if(cache==null||!cache.doorways.contains(door.box)||cache.floors.size()>32)return;\n            double half=mc.player.getBbWidth()/2.0+1e-4;\n            if(!Double.isFinite(half)||half<=0||half>1)return;\n            for(var floor:cache.floors){\n                double minX=floor.minX+half,maxX=floor.maxX-half,minZ=floor.minZ+half,maxZ=floor.maxZ-half;\n                if(minX>=maxX||minZ>=maxZ)continue;\n                var inside=new Vec3(Math.clamp(local.x,minX,maxX),local.y,Math.clamp(local.z,minZ,maxZ));\n                if(inside.subtract(local).horizontalDistanceSqr()<1e-8){\n                    for(var candidate:List.of(inside.add(.25,0,0),inside.add(-.25,0,0),inside.add(0,0,.25),inside.add(0,0,-.25)))\n                        if(candidate.x>=minX&&candidate.x<=maxX&&candidate.z>=minZ&&candidate.z<=maxZ\n                                &&railFloorSegment(cache.floors,floor,local,candidate))targets.add(candidate);\n                }else if(inside.subtract(local).horizontalDistanceSqr()<=.5*.5\n                        &&railFloorSegment(cache.floors,floor,local,inside))targets.add(inside);\n            }\n        });\n        var target=targets.stream().min(Comparator.comparingDouble((Vec3 v)->v.distanceToSqr(local))\n                .thenComparingDouble(Vec3::x).thenComparingDouble(Vec3::z)).orElse(null);\n        if(target==null){returned=RailBoardingControllerObservation.riderReturn(trace,12);return;}\n        var worldTarget=pose.transformForwards(target,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n        var worldLocal=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n        var delta=worldTarget.subtract(worldLocal);\n        if(!Double.isFinite(delta.x)||!Double.isFinite(delta.z)||delta.horizontalDistanceSqr()<1e-8\n                ||delta.horizontalDistanceSqr()>.5*.5+1e-8){returned=RailBoardingControllerObservation.riderReturn(trace,13);return;}\n        if(leg.railRiderInputStart==null)leg.railRiderInputStart=local;\n        mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);\n        mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(false);leg.railRiderInputRequests++;\n        RailBoardingControllerObservation.riderForward(trace);\n        recordRailRiderInput(ride,leg,\"ordinary_native_rider_input_requested\",local,target);\n        returned=true;\n        }finally{RailBoardingControllerObservation.riderEnd(trace,returned);}\n    }"
+    },
+    {
+      "label": "existing_frame_return_bridge",
+      "input": "candidate_transit",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "start_utf16": 114494,
+      "end_utf16": 117567,
+      "start_line": 1518,
+      "end_line": 1551,
+      "identity": {
+        "size_bytes": 3073,
+        "sha256": "a45c4e36a8fbf347a2a3424fc3b732dc8676348dd9ce88a47d8a2da8c68f8593",
+        "git_blob": "2d798865be856ddfd643347e8a53128901b870d1"
+      },
+      "text": "    private RailBoardingControllerObservation.Frame observeRailController(Ride ride,Leg leg,String point,boolean evaluated,long requested,boolean result){\n        if(railControllerObservation==null)return null;\n        try{\n            boolean hasApproach=!leg.railApproachPath.isEmpty()||leg.railApproachFrom!=null\n                    ||leg.railApproachDoor!=null||leg.railReleasedDoor!=null||leg.railRecovery!=null||leg.railPreparedWindow!=null;\n            var frame=RailBoardingControllerObservation.begin(railControllerObservation,ride.name,ride.ticket,\n                    ride.legs.indexOf(leg)+1,point,evaluated,requested,result,hasApproach);\n            if(frame==null)return null;\n            var path=leg.railApproachPath;int index=leg.railApproachPoint,size=path.size();\n            var player=mc.player;var prepared=leg.railPreparedWindow;var reading=leg.nativeReading;\n            var state=java.util.Arrays.<Object>asList(\n                    java.util.Arrays.asList(Integer.toString(size),Integer.toString(index),\n                            controllerPoint(frame,leg.railApproachFrom),\n                            controllerPoint(frame,index>=0&&index<size?path.get(index):null),\n                            controllerPoint(frame,size==0?null:path.get(size-1)),Long.toString(leg.railApproachPlannedAt),\n                            leg.railHeightChangingApproach,leg.railEnteringDoor),\n                    controllerSupport(frame,leg.railRecovery),\n                    java.util.Arrays.asList(Long.toString(leg.vehicle),RailBoardingControllerObservation.text(frame,leg.nativeModel,true)),\n                    controllerDoor(frame,leg.railApproachDoor),controllerDoor(frame,leg.railReleasedDoor),\n                    List.of(leg.railApproachPlayer!=null&&leg.railApproachPlayer==player,\n                            leg.railReleasedPlayer!=null&&leg.railReleasedPlayer==player),\n                    prepared==null?null:java.util.Arrays.asList(Integer.toString(prepared.sequence),prepared.held,\n                            prepared.heldRecorded,prepared.closed,controllerPoint(frame,prepared.goal),\n                            controllerSupport(frame,prepared.support),controllerDoor(frame,prepared.door),\n                            prepared.player!=null&&prepared.player==player),\n                    List.of(leg.railRiderInputDone,Integer.toString(leg.railRiderInputRequests)),\n                    List.of(leg.railWaitHeightLost,leg.railWaitDriftRecorded,leg.railWaitPostureRecorded),\n                    reading==null?null:java.util.Arrays.asList(Long.toString(reading.serverTick()),Long.toString(reading.nativeMillis()),\n                            Long.toString(reading.observedAtNanos()),RailBoardingControllerObservation.text(frame,reading.ridingVehicle(),false)));\n            RailBoardingControllerObservation.complete(railControllerObservation,frame,state);\n            return frame;\n        }catch(Throwable error){try{RailBoardingControllerObservation.failed(railControllerObservation,error);}catch(Throwable ignored){}}\n        return null;\n    }"
+    },
+    {
+      "label": "original_lazy_local_query_and_scalar_frame_caller",
+      "input": "candidate_transit",
+      "source": {
+        "size_bytes": 165831,
+        "sha256": "75d977f839521752c374be3a3ccb4b37cc12f62ab852af640d60315ebd33af36",
+        "git_blob": "f14036dea84663e9c38dd83cbbaea23a77581dd4"
+      },
+      "start_utf16": 40654,
+      "end_utf16": 41693,
+      "start_line": 565,
+      "end_line": 578,
+      "identity": {
+        "size_bytes": 1039,
+        "sha256": "9be771f2aa9b98fa4eaeb16ff3e016906f67f142d4d0c99b0e1cdcba0c4d26ea",
+        "git_blob": "e6174b11cbed382216590aeb75266fa6d5600416"
+      },
+      "text": "        long controllerRequested=0;\n        boolean controllerEvaluated=leg.vehicle!=0;\n        boolean controllerLocal=controllerEvaluated&&VehicleRidingMovement.isRiding(controllerRequested=leg.vehicle);\n        RailBoardingControllerObservation.Frame controllerFrame=null;\n        if(rail)controllerFrame=observeRailController(ride,leg,\"local_check\",controllerEvaluated,controllerRequested,controllerLocal);\n        if(controllerLocal){\n            if(ferry)resetFerryPreparation(ride,leg,\"native_local_attachment_observed\");\n            if(rail&&bounded&&(leg.nativeReading==null||!leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))){\n                continueRailRiderInput(ride,leg,controllerFrame);return false;\n            }\n            if(rail&&!leg.railRiderInputEvents.isEmpty())recordRailRiderInput(ride,leg,\"server_riding_acknowledged\",null,null);\n            stopWalking();\n            return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));\n        }"
+    },
+    {
+      "label": "all_retained_context_and_transient_token_fields",
+      "input": "candidate_helper",
+      "source": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "start_utf16": 1576,
+      "end_utf16": 4551,
+      "start_line": 36,
+      "end_line": 103,
+      "identity": {
+        "size_bytes": 2975,
+        "sha256": "60f40d1433a8a99197ec77a7d3ca2d96a09a4bfdaca63747aee80f1bf0f48c98",
+        "git_blob": "09233cf11187dcd17b525d450b13212d19740449"
+      },
+      "text": "    private static final class Context {\n        final String journey,ticket;\n        final int leg;\n        final Row[] roles=new Row[MAX_ROWS];\n        long points,captured,capOmissions,postureReturned,postureOmitted;\n        boolean localTrue;\n        RiderPrefix riderPrefix;\n        Context(String journey,String ticket,int leg){this.journey=journey;this.ticket=ticket;this.leg=leg;}\n    }\n    private static final class Row {\n        final long id;\n        final List<String> fragments;\n        Row(long id,List<String> fragments){this.id=id;this.fragments=fragments;}\n    }\n    /** Opaque publication identity and scalar context key only. */\n    static final class Scope {\n        final Object owner,stepContext;\n        final long step;\n        final String journey,ticket;\n        final int leg;\n        Scope(Object owner,Object stepContext,long step,String journey,String ticket,int leg){\n            this.owner=owner;this.stepContext=stepContext;this.step=step;\n            this.journey=journey;this.ticket=ticket;this.leg=leg;\n        }\n    }\n    /** A transient scalar token; never retained after complete(). */\n    static final class Frame {\n        final Scope scope;\n        final long id,at,requested;\n        final String point;\n        final boolean evaluated,result,hasApproach;\n        boolean identityComplete=true,numericComplete=true,completed;\n        Frame(Scope scope,long id,String point,boolean evaluated,long requested,boolean result,boolean hasApproach){\n            this.scope=scope;this.id=id;this.point=point;this.evaluated=evaluated;this.requested=requested;\n            this.result=result;this.hasApproach=hasApproach;at=System.nanoTime();\n        }\n    }\n\n    /** Aggregate only until the first original forward request; no extra role/history. */\n    private static final class RiderPrefix {\n        final long row;\n        long firstEntry,firstFinite,firstForward,lastPoint;\n        int entries,abrupt,omitted,incomplete;\n        final int[] returns=new int[13],nullRequests=new int[3];\n        final int[][] stages=new int[8][3];\n        List<Object> last;\n        boolean frozen;\n        RiderPrefix(long row){this.row=row;}\n    }\n    /** Transient primitive call token; never retains the returned native pair/vector. */\n    static final class RiderTrace {\n        final RailBoardingControllerObservation observation;\n        final Scope scope;\n        final RiderPrefix prefix;\n        final int entry;\n        final long priorRequested;\n        long requested;\n        boolean requestedObserved;\n        int reason,attempted,normal,truth,car,numbers;\n        final double[] xyz=new double[3];\n        long finiteAt;\n        boolean carObserved,omitted,committed;\n        RiderTrace(RailBoardingControllerObservation observation,Scope scope,RiderPrefix prefix,long priorRequested){\n            this.observation=observation;this.scope=scope;this.prefix=prefix;entry=prefix.entries;this.priorRequested=priorRequested;\n        }\n    }\n\n"
+    },
+    {
+      "label": "create",
+      "input": "candidate_helper",
+      "source": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "start_utf16": 4806,
+      "end_utf16": 5360,
+      "start_line": 107,
+      "end_line": 116,
+      "identity": {
+        "size_bytes": 554,
+        "sha256": "94098cd02108713b093d9c8a9c08dc49798ef999491964b42807887c2a458ae4",
+        "git_blob": "ab3d1e33c32ac92619428723c75ab144082e00a5"
+      },
+      "text": "    static RailBoardingControllerObservation create(CityFixtureWatchdog watchdog,boolean completeFixture){\n        try{\n            if(!completeFixture||!Boolean.getBoolean(\"huntersgates.modernSmoke\")\n                    ||!Boolean.getBoolean(\"huntersgates.railBoardingControllerObservation\"))return null;\n            return new RailBoardingControllerObservation(watchdog);\n        }catch(Throwable error){\n            try{watchdog.railControllerUnavailable(error.getClass().getName());}catch(Throwable ignored){}\n            return null;\n        }\n    }"
+    },
+    {
+      "label": "step",
+      "input": "candidate_helper",
+      "source": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "start_utf16": 5361,
+      "end_utf16": 6233,
+      "start_line": 117,
+      "end_line": 132,
+      "identity": {
+        "size_bytes": 872,
+        "sha256": "72da221693e2a99777eaa6c0b5f85d9ddd51f4dffa8cbc826729ec4f2dbfcd04",
+        "git_blob": "f053d85d0e09b2d7a141935f8228688a3d1b87d3"
+      },
+      "text": "    static void step(RailBoardingControllerObservation observation,long sequence){\n        if(observation==null)return;\n        synchronized(observation){try{\n            if(observation.closed)return;\n            long currentThread=Thread.currentThread().getId();\n            if(observation.clientThread!=-1&&observation.clientThread!=currentThread){\n                observation.wrongThread=observation.inc(observation.wrongThread);return;\n            }\n            observation.stepContext=null;observation.step=sequence;\n            Object next=new Object();\n            if(!observation.publication.bind(observation.owner,next,sequence))return;\n            if(observation.clientThread==-1)observation.clientThread=currentThread;\n            observation.stepContext=next;\n            observation.changed();\n        }catch(Throwable error){observation.error(error);}}\n    }"
+    },
+    {
+      "label": "current",
+      "input": "candidate_helper",
+      "source": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "start_utf16": 6234,
+      "end_utf16": 6515,
+      "start_line": 133,
+      "end_line": 137,
+      "identity": {
+        "size_bytes": 281,
+        "sha256": "accd0200f6ccf4128196fc9d45a241fc17027608fc219ec1a9bb502c300bdcc9",
+        "git_blob": "a250189d4d36680cb3c484fb027a92e962cc2c00"
+      },
+      "text": "    private boolean current(){\n        if(closed){closedPoints=inc(closedPoints);return false;}\n        if(Thread.currentThread().getId()!=clientThread){wrongThread=inc(wrongThread);return false;}\n        return stepContext!=null&&publication.accepts(owner,stepContext,step);\n    }"
+    },
+    {
+      "label": "accepts",
+      "input": "candidate_helper",
+      "source": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "start_utf16": 7564,
+      "end_utf16": 7884,
+      "start_line": 156,
+      "end_line": 162,
+      "identity": {
+        "size_bytes": 320,
+        "sha256": "dadca24b430fe9680948e8ad24f53c0838ee46b23c20173500a7294651ce3339",
+        "git_blob": "6ad52d4ed99cc4a165c01f77609dc79afa3c28f9"
+      },
+      "text": "    private Context accepts(Scope scope){\n        if(scope==null||!current())return null;\n        if(scope.owner!=owner||scope.stepContext!=stepContext||scope.step!=step){\n            staleCompletions=inc(staleCompletions);changed();return null;\n        }\n        return find(scope.journey,scope.ticket,scope.leg);\n    }"
+    },
+    {
+      "label": "complete",
+      "input": "candidate_helper",
+      "source": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "start_utf16": 9051,
+      "end_utf16": 10644,
+      "start_line": 180,
+      "end_line": 205,
+      "identity": {
+        "size_bytes": 1593,
+        "sha256": "8ac1a01182b78e551bddbd12d0b7b2c222c9c836f14f6b56efc01aa09285a902",
+        "git_blob": "401c6cd1d2dc8095facebe7b30a2e24c8cef6cfd"
+      },
+      "text": "    static void complete(RailBoardingControllerObservation observation,Frame frame,List<Object> state){\n        if(observation==null||frame==null)return;\n        synchronized(observation){try{\n            Context context=observation.accepts(frame.scope);\n            if(context==null)return;\n            @SuppressWarnings(\"unchecked\") List<Object> safe=(List<Object>)freeze(state,0,new int[]{0});\n            List<Object> values=immutable(Arrays.asList(Long.toString(frame.id),Long.toString(frame.scope.step),\n                    Long.toString(frame.at),frame.point,frame.evaluated,frame.evaluated?Long.toString(frame.requested):null,\n                    frame.evaluated?frame.result:null,frame.hasApproach,frame.identityComplete,frame.numericComplete,safe));\n            Row row=new Row(frame.id,fragments(observation.compact.toJson(values)));\n            context.captured=observation.inc(context.captured);\n            if(\"local_check\".equals(frame.point)){\n                if(context.roles[0]==null)context.roles[0]=row;\n                if(frame.evaluated&&frame.result){\n                    context.localTrue=true;if(context.roles[1]==null)context.roles[1]=row;\n                }\n                context.roles[4]=row;\n            }else{\n                if(frame.hasApproach&&context.roles[2]==null)context.roles[2]=row;\n                if(context.localTrue&&context.roles[3]==null)context.roles[3]=row;\n                context.roles[5]=row;\n            }\n            frame.completed=true;\n            observation.changed();\n        }catch(Throwable error){observation.error(error);}}\n    }"
+    },
+    {
+      "label": "complete_prefix_taps_completion_and_encoding",
+      "input": "candidate_helper",
+      "source": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "start_utf16": 10645,
+      "end_utf16": 17895,
+      "start_line": 206,
+      "end_line": 325,
+      "identity": {
+        "size_bytes": 7250,
+        "sha256": "4d189490730783d2b304d8190ddcfe87bd992108419f9bd02ad2d3d2ac79092f",
+        "git_blob": "f331682ad3d8c08170b02dd2c4d38d5afa86f5ce"
+      },
+      "text": "    static RiderTrace riderBegin(RailBoardingControllerObservation observation,Frame frame){\n        if(observation==null||frame==null)return null;\n        try{synchronized(observation){\n            if(!frame.completed||!\"local_check\".equals(frame.point)||!frame.evaluated||!frame.result)return null;\n            Context context=observation.accepts(frame.scope);\n            if(context==null||context.roles[1]==null)return null;\n            RiderPrefix prefix=context.riderPrefix;\n            if(prefix==null){prefix=new RiderPrefix(context.roles[1].id);context.riderPrefix=prefix;}\n            if(prefix.frozen)return null;\n            if(prefix.entries>=MAX_CAPTURE||prefix.incomplete!=0){\n                if(prefix.omitted<MAX_CAPTURE)prefix.omitted++;\n                observation.changed();return null;\n            }\n            prefix.entries++;prefix.incomplete++;\n            prefix.lastPoint=System.nanoTime();if(prefix.firstEntry==0)prefix.firstEntry=prefix.lastPoint;\n            prefix.last=immutable(Arrays.asList(Integer.toString(prefix.entries),\"pending\",\"0\",\"0\",\"0\",false,null,null,null,null,null,false));\n            RiderTrace trace=new RiderTrace(observation,frame.scope,prefix,frame.requested);\n            observation.changed();return trace;\n        }}catch(Throwable error){try{observation.error(error);}catch(Throwable ignored){}return null;}\n    }\n    /** These taps always return the original primitive and never call native code. */\n    static boolean riderAttempt(RiderTrace trace,int site){\n        try{if(trace!=null)trace.attempted|=1<<site;}catch(Throwable ignored){}\n        return true;\n    }\n    static boolean riderTest(RiderTrace trace,int site,boolean value){\n        try{if(trace!=null){trace.normal|=1<<site;if(value)trace.truth|=1<<site;}}catch(Throwable ignored){}\n        return value;\n    }\n    static long riderRequested(RiderTrace trace,long value){\n        try{if(trace!=null){trace.requested=value;trace.requestedObserved=true;}}catch(Throwable ignored){}\n        return value;\n    }\n    static int riderCar(RiderTrace trace,int value){\n        try{if(trace!=null){trace.car=value;trace.carObserved=true;}}catch(Throwable ignored){}\n        return value;\n    }\n    static double riderNumber(RiderTrace trace,int axis,double value){\n        try{if(trace!=null){trace.xyz[axis]=value;trace.numbers|=1<<axis;}}catch(Throwable ignored){\n            try{if(trace!=null)trace.omitted=true;}catch(Throwable unused){}\n        }\n        return value;\n    }\n    static void riderFinite(RiderTrace trace){\n        try{if(trace!=null&&trace.finiteAt==0)trace.finiteAt=System.nanoTime();}catch(Throwable ignored){}\n    }\n    static boolean riderReturn(RiderTrace trace,int site){\n        try{if(trace!=null)trace.reason=site;}catch(Throwable ignored){}\n        return true;\n    }\n    static void riderForward(RiderTrace trace){riderFinish(trace,false,true);}\n    static void riderEnd(RiderTrace trace,boolean returned){riderFinish(trace,returned,false);}\n    private static void riderFinish(RiderTrace trace,boolean returned,boolean forward){\n        if(trace==null)return;\n        RailBoardingControllerObservation observation=trace.observation;\n        try{synchronized(observation){\n            if(trace.committed)return;\n            Context context=observation.accepts(trace.scope);\n            if(context==null||context.riderPrefix!=trace.prefix)return;\n            RiderPrefix prefix=trace.prefix;\n            if(prefix.frozen)return;\n            trace.committed=true;prefix.lastPoint=System.nanoTime();\n            if(trace.finiteAt!=0&&prefix.firstFinite==0)prefix.firstFinite=trace.finiteAt;\n            for(int site=0;site<8;site++){\n                int mask=1<<site;\n                if((trace.attempted&mask)!=0)prefix.stages[site][0]++;\n                if((trace.normal&mask)!=0)prefix.stages[site][1]++;\n                if((trace.truth&mask)!=0)prefix.stages[site][2]++;\n            }\n            if((trace.normal&1)!=0&&(trace.truth&1)!=0&&trace.requestedObserved)\n                prefix.nullRequests[trace.requested==0?0:trace.requested==trace.priorRequested?1:2]++;\n            if(forward){prefix.frozen=true;prefix.firstForward=prefix.lastPoint;}\n            else{\n                prefix.incomplete--;\n                if(!returned)prefix.abrupt++;\n                else if(trace.reason>=1&&trace.reason<=13)prefix.returns[trace.reason-1]++;\n                else if(prefix.omitted<MAX_CAPTURE)prefix.omitted++;\n            }\n            if(trace.omitted&&prefix.omitted<MAX_CAPTURE)prefix.omitted++;\n            prefix.last=immutable(Arrays.asList(Integer.toString(trace.entry),\n                    forward?\"first_forward\":!returned?\"abrupt\":Integer.toString(trace.reason),\n                    Integer.toString(trace.attempted),Integer.toString(trace.normal),Integer.toString(trace.truth),\n                    trace.requestedObserved,trace.requestedObserved?Long.toString(trace.requested):null,\n                    trace.carObserved?Integer.toString(trace.car):null,\n                    (trace.numbers&1)!=0?riderNumberText(trace.xyz[0]):null,\n                    (trace.numbers&2)!=0?riderNumberText(trace.xyz[1]):null,\n                    (trace.numbers&4)!=0?riderNumberText(trace.xyz[2]):null,trace.omitted));\n            observation.changed();\n        }}catch(Throwable error){try{observation.error(error);}catch(Throwable ignored){}}\n    }\n    private static String riderNumberText(double value){\n        return Double.isFinite(value)?Double.toString(value):\n                Double.isNaN(value)?\"nonfinite:NaN\":value>0?\"nonfinite:+Infinity\":\"nonfinite:-Infinity\";\n    }\n    private static String riderCounts(int[] values){\n        StringBuilder out=new StringBuilder();\n        for(int value:values){if(!out.isEmpty())out.append('|');out.append(value);}\n        return out.toString();\n    }\n    /**\n     * counts: entries/abrupt/omitted/incomplete/frozen; times: first entry,\n     * first finite-offset point, first forward point, latest prefix point.\n     * Null-request categories partition normally returned null offsets:\n     * zero, nonzero equal to this call's earlier local-query argument,\n     * nonzero different. Missing argument capture is not classified as zero.\n     * last: entry/reason/attempted mask/normal mask/true mask/argument evaluated/\n     * argument/car/x/y/z/omitted. Stages commit at return or forward, not entry.\n     * Forward freezes an incomplete invocation before its later receipt/return.\n     */\n    private List<String> riderPrefix(RiderPrefix prefix){\n        if(prefix==null)return null;\n        StringBuilder stages=new StringBuilder();\n        for(int[] values:prefix.stages){if(!stages.isEmpty())stages.append(';');stages.append(riderCounts(values));}\n        String times=prefix.firstEntry+\"|\"+(prefix.firstFinite==0?\"\":prefix.firstFinite)+\"|\"\n                +(prefix.firstForward==0?\"\":prefix.firstForward)+\"|\"+prefix.lastPoint;\n        return fragments(compact.toJson(Arrays.asList(Long.toString(prefix.row),\n                riderCounts(new int[]{prefix.entries,prefix.abrupt,prefix.omitted,prefix.incomplete,prefix.frozen?1:0}),\n                times,riderCounts(prefix.returns),stages.toString(),prefix.last,riderCounts(prefix.nullRequests))));\n    }\n"
+    },
+    {
+      "label": "freeze",
+      "input": "candidate_helper",
+      "source": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "start_utf16": 18868,
+      "end_utf16": 19580,
+      "start_line": 344,
+      "end_line": 357,
+      "identity": {
+        "size_bytes": 712,
+        "sha256": "8ac0669aca2137edc1d83d7540603becdcc2e0928f7ed0b8f08bb9bb39efa5ac",
+        "git_blob": "8960cb72d309b366672aefead7f06c914e66df71"
+      },
+      "text": "    private static Object freeze(Object value,int depth,int[] count){\n        if(depth>10||++count[0]>512)throw new IllegalArgumentException(\"Scalar state bound\");\n        if(value==null||value instanceof Boolean)return value;\n        if(value instanceof String text){\n            if(text.length()>MODEL_LIMIT)throw new IllegalArgumentException(\"Scalar text bound\");\n            return text;\n        }\n        if(value instanceof List<?> values){\n            var safe=new ArrayList<Object>();\n            for(Object item:values)safe.add(freeze(item,depth+1,count));\n            return Collections.unmodifiableList(safe);\n        }\n        throw new IllegalArgumentException(\"Non-scalar observation value\");\n    }"
+    },
+    {
+      "label": "fragments",
+      "input": "candidate_helper",
+      "source": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "start_utf16": 19808,
+      "end_utf16": 20375,
+      "start_line": 363,
+      "end_line": 373,
+      "identity": {
+        "size_bytes": 567,
+        "sha256": "08bdec9e6a52dfec1314aaa06f5f1e5f84f47057fec26a50796ade0f992b87ed",
+        "git_blob": "6e6a7a93eb76848562b32308022725b1a35c9c68"
+      },
+      "text": "    private static List<String> fragments(String json){\n        var parts=new ArrayList<String>();\n        for(int at=0;at<json.length();){\n            if(parts.size()==MAX_FRAGMENTS)throw new IllegalArgumentException(\"Scalar row fragment bound\");\n            int end=Math.min(json.length(),at+FRAGMENT_UNITS);\n            if(end<json.length()&&Character.isHighSurrogate(json.charAt(end-1))\n                    &&Character.isLowSurrogate(json.charAt(end)))end--;\n            parts.add(json.substring(at,end));at=end;\n        }\n        return List.copyOf(parts);\n    }"
+    },
+    {
+      "label": "close",
+      "input": "candidate_helper",
+      "source": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "start_utf16": 23838,
+      "end_utf16": 24370,
+      "start_line": 424,
+      "end_line": 435,
+      "identity": {
+        "size_bytes": 532,
+        "sha256": "d89c639aa93742651e23132c0551629f27dcbcaf46797a2eaa4875f47981559e",
+        "git_blob": "eb275151a2ea020a7e051a6ddb167234fbf2d676"
+      },
+      "text": "    static void close(RailBoardingControllerObservation observation){\n        if(observation==null)return;\n        synchronized(observation){\n            if(observation.closed)return;\n            try{observation.closed=true;observation.changed();}\n            catch(Throwable error){observation.error(error);}\n            finally{\n                observation.stepContext=null;observation.contexts.clear();\n                try{observation.publication.close(observation.owner);}catch(Throwable ignored){}\n            }\n        }\n    }"
+    },
+    {
+      "label": "snapshot",
+      "input": "candidate_helper",
+      "source": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "start_utf16": 25388,
+      "end_utf16": 30338,
+      "start_line": 455,
+      "end_line": 499,
+      "identity": {
+        "size_bytes": 4950,
+        "sha256": "20d92e8f473f0246fd6cf14121e00d3076b744bdb49931dcae51e243ea83f582",
+        "git_blob": "15d02728783f6c1ddcbc584abc43108408470c3d"
+      },
+      "text": "    private Map<String,Object> snapshot(){\n        var out=new LinkedHashMap<String,Object>();\n        out.put(\"schema\",1);out.put(\"kind\",\"existing_rail_controller_scalar_boundaries_v1\");\n        out.put(\"limits\",List.of(MAX_CONTEXTS,MAX_ROWS,MAX_CAPTURE,MAX_BYTES,MAX_LINE,TEXT_LIMIT,MODEL_LIMIT));\n        out.put(\"limit_columns\",List.of(\"contexts\",\"role_rows\",\"captures_per_context\",\"frozen_and_parent_component_bytes\",\"parent_line_chars\",\"display_utf16\",\"model_utf16\"));\n        out.put(\"scope\",\"Normal original local-check and selected-null-before-clear points; not terminal native state or accepted boarding\");\n        out.put(\"encoding\",\"rows=[id,fragments]; concatenate fragments in array order then parse one JSON row. Finite doubles/longs are round-trip strings; display=[prefix,omitted UTF16]; null=unobserved/inapplicable\");\n        out.put(\"fragment_limits\",List.of(FRAGMENT_UNITS,MAX_FRAGMENTS));\n        out.put(\"fragment_limit_columns\",List.of(\"UTF16_units_per_fragment\",\"fragments_per_row\"));\n        out.put(\"identity_scope\",\"Incomplete identity or nonfinite numeric fields cannot establish equality; no observed value re-enters native control\");\n        out.put(\"closed\",closed);out.put(\"step\",Long.toString(step));out.put(\"publication\",Long.toString(publicationSequence));\n        out.put(\"transition_ns\",Long.toString(lastTransition));\n        out.put(\"decoded_row_columns\",List.of(\"id\",\"step\",\"point_ns\",\"point\",\"local_query_evaluated\",\"requested_vehicle\",\"local_query_result\",\n                \"has_approach\",\"identity_complete\",\"numeric_complete\",\"state\"));\n        out.put(\"state_columns\",List.of(\"path\",\"recovery\",\"selected\",\"approach_door\",\"released_door\",\"same_current_player\",\"prepared\",\"rider\",\"wait\",\"last_stored_reading\"));\n        out.put(\"path_columns\",List.of(\"size\",\"index\",\"from\",\"waypoint\",\"goal\",\"planned_ns\",\"height_changing\",\"entering\"));\n        out.put(\"support_columns\",List.of(\"block\",\"top_box\",\"center\"));\n        out.put(\"door_columns\",List.of(\"vehicle\",\"model\",\"car\",\"box\",\"target\"));\n        out.put(\"prepared_columns\",List.of(\"sequence\",\"held\",\"held_recorded\",\"closed\",\"goal\",\"support\",\"door\",\"same_current_player\"));\n        out.put(\"reading_columns\",List.of(\"server_tick\",\"native_millis\",\"observed_ns\",\"riding_vehicle\"));\n        out.put(\"posture_copy_scope\",\"At most 1536 parent bytes per copy in the original eight-history/three-first-reason receipt; those copies are separate from this scalar-history cap\");\n        out.put(\"roles\",List.of(\"first_local\",\"first_local_true\",\"first_null_with_approach\",\"first_null_after_local_true\",\"latest_captured_local\",\"latest_captured_null\"));\n        out.put(\"small_columns\",List.of(\"selected:vehicle/model\",\"same_current_player:approach/released\",\"rider:done/requests\",\"wait:height_lost/drift/posture\"));\n        out.put(\"rider_prefix_schema\",1);\n        out.put(\"rider_prefix_encoding\",\"JSON fragments: [row,counts,times,returns,stages,last,null_requests].\");\n        out.put(\"rider_return_sites\",\"actor|door|offset|finite|done|motion|bound|crouch|fleet|car|model|target|delta\");\n        out.put(\"rider_stage_sites\",\"offset_null|car_mismatch|right_null|left_null|local_null|finite_x|finite_y|finite_z\");\n        var all=new ArrayList<Object>();\n        for(Context context:contexts){\n            var data=new LinkedHashMap<String,Object>();data.put(\"key\",List.of(context.journey,context.ticket,Integer.toString(context.leg)));\n            data.put(\"counts\",List.of(Long.toString(context.points),Long.toString(context.captured),Long.toString(context.capOmissions),\n                    Long.toString(context.postureReturned),Long.toString(context.postureOmitted)));\n            var roleIds=new ArrayList<Object>();var rows=new ArrayList<Object>();var seen=new java.util.HashSet<Long>();\n            for(Row row:context.roles){roleIds.add(row==null?null:Long.toString(row.id));if(row!=null&&seen.add(row.id))rows.add(List.of(Long.toString(row.id),row.fragments));}\n            data.put(\"role_ids\",roleIds);data.put(\"rows\",rows);data.put(\"rider_input_prefix\",riderPrefix(context.riderPrefix));all.add(data);\n        }\n        out.put(\"context_count_columns\",List.of(\"normal_points\",\"captured_points\",\"cap_omissions\",\"posture_return_copies\",\"posture_copy_omissions\"));\n        out.put(\"contexts\",all);\n        out.put(\"counts\",List.of(Long.toString(contextOmissions),Long.toString(staleCompletions),Long.toString(closedPoints),\n                Long.toString(wrongThread),Long.toString(errors),Long.toString(publicationRefusals)));\n        out.put(\"count_columns\",List.of(\"extra_contexts\",\"stale_completions\",\"closed_points\",\"wrong_thread\",\"observer_errors\",\"publication_refusals\"));\n        out.put(\"saturated\",saturated);out.put(\"last_error\",lastError);\n        out.put(\"freshness\",\"Rows are sequential scalar copies; latest means latest captured before any cap. Timeout consumes the last frozen value without querying native state.\");\n        return out;\n    }"
+    },
+    {
+      "label": "changed",
+      "input": "candidate_helper",
+      "source": {
+        "size_bytes": 31775,
+        "sha256": "a016d74a09f5e541f18662be8fa711fcc802e31511873f4651ea7c851dc145e0",
+        "git_blob": "5ec8fcef1238577d08e899420fa7e8dca94e80b6"
+      },
+      "start_utf16": 30339,
+      "end_utf16": 31772,
+      "start_line": 500,
+      "end_line": 519,
+      "identity": {
+        "size_bytes": 1433,
+        "sha256": "28bc1cf6fefdf27a7bb557a80baa4fdc7045f60ecc620dd3cdae7f8b949bcbba",
+        "git_blob": "5a394a2cc37a9730c78d29dd868604ec9dd516f1"
+      },
+      "text": "    private void changed(){\n        if(publicationSequence==Long.MAX_VALUE){saturated=true;return;}\n        lastTransition=System.nanoTime();publicationSequence=inc(publicationSequence);\n        String json=gson.toJson(snapshot());\n        int lines=1,maxLine=0,line=0;\n        for(int i=0;i<json.length();i++){if(json.charAt(i)=='\\n'){lines++;maxLine=Math.max(maxLine,line);line=0;}else line++;}\n        maxLine=Math.max(maxLine,line);\n        int parentBytes=json.getBytes(StandardCharsets.UTF_8).length+2*lines+64;\n        if(parentBytes>MAX_BYTES||maxLine+66>MAX_LINE){\n            var refusal=new LinkedHashMap<String,Object>();refusal.put(\"schema\",1);refusal.put(\"serialization_refused\",true);\n            refusal.put(\"parent_component_bytes_bound\",parentBytes);refusal.put(\"parent_line_chars_bound\",maxLine+66);\n            refusal.put(\"byte_limit\",MAX_BYTES);refusal.put(\"line_limit\",MAX_LINE);\n            refusal.put(\"step\",Long.toString(step));refusal.put(\"publication\",Long.toString(publicationSequence));\n            refusal.put(\"transition_ns\",Long.toString(lastTransition));refusal.put(\"closed\",closed);\n            refusal.put(\"normal_contexts\",contexts.size());refusal.put(\"observer_errors\",Long.toString(errors));\n            json=gson.toJson(refusal);\n        }\n        if(!publication.publish(owner,stepContext,step,publicationSequence,json,closed))\n            publicationRefusals=inc(publicationRefusals);\n    }"
+    },
+    {
+      "label": "unchanged_tick_and_accepted_step_call_path",
+      "input": "world",
+      "source": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "start_utf16": 48947,
+      "end_utf16": 52393,
+      "start_line": 535,
+      "end_line": 573,
+      "identity": {
+        "size_bytes": 3446,
+        "sha256": "0833629b1ef026a1cd1b6069693c14424b39c8c56f5c33aa52dc3701b175e228",
+        "git_blob": "8a3e64ef2a137c5cceb8406d2b65e9cf3b909c2e"
+      },
+      "text": "    private void tick(ClientTickEvent.Post e){\n        if(finished||!watchdog.active()||activeTick)return;activeTick=true;\n        try{\n            tick++;\n            if(generationFailure!=null)throw new IllegalStateException(\"Modern generation-order load failed\",generationFailure);\n            if(System.nanoTime()-memorySampleAt>=15_000_000_000L){\n                sampleMemory();\n                if(RailPassengerProtocolObservation.enabled())railProtocolEvidence=RailPassengerProtocolObservation.currentSnapshot();\n                report(\"running\",null);\n            }\n            if(mc.screen!=null&&mc.screen.getClass().getName().equals(\"org.mtr.screen.BetaWarningScreen\")){\n                // The exact pinned client requires twenty seconds of visible warning\n                // before its ordinary Escape handler accepts acknowledgement.\n                if(betaWarningSeen==0){betaWarningSeen=System.nanoTime();LOG.info(\"Modern verification: displaying native MTR beta warning\");}\n                if(System.nanoTime()-betaWarningSeen>=21_000_000_000L){var warning=mc.screen;warning.keyPressed(256,0,0);if(mc.screen!=warning)passed.add(\"acknowledged the visible native MTR beta warning through Escape\");}\n                return;\n            }\n            if(creating&&mc.screen instanceof ConfirmScreen s&&(s.getTitle().equals(Component.translatable(\"selectWorld.warning.experimental.title\"))||s.getTitle().equals(Component.translatable(\"selectWorld.warning.deprecated.title\")))){click(Component.translatable(\"gui.yes\").getString());return;}\n            if(dismissTutorial())return;\n            if(reloading&&mc.screen instanceof BackupConfirmScreen s){s.children().stream().filter(Button.class::isInstance).map(Button.class::cast).filter(b->b.getMessage().equals(Component.translatable(\"selectWorld.backupJoinSkipButton\"))).findFirst().orElseThrow().onPress();return;}\n            if(step==null&&!armNextStep())return;\n            if(stepNeedsStart){if(mc.screen!=null&&frames==lastGuiFrame)return;stepNeedsStart=false;step.start.run();}\n            if(step.done.getAsBoolean()){\n                if(!watchdog.completeStep(stepToken))return;passed.add(step.name);step=null;if(mc.screen!=null)lastGuiFrame=frames;\n                // Arm the next deadline before yielding to rendering or world\n                // startup. A stalled frame between steps must not escape the\n                // per-step limit and run until the much longer suite deadline.\n                armNextStep();\n            }\n        }catch(Throwable error){fail(error);}finally{activeTick=false;}\n    }\n    private boolean armNextStep(){\n        step=steps.poll();\n        if(step==null){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);if(!watchdog.finish())return false;finished=true;report(\"passed\",null);LOG.info(\"HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots\",passed.size(),screenshots.size());mc.stop();return false;}\n        LOG.info(\"Modern verification: {}\",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;\n        JourneyCharterAvailabilityObservation.step(charterObservation,stepToken);\n        RailBoardingControllerObservation.step(railControllerObservation,stepToken);\n        stepNeedsStart=true;report(\"running\",null);return true;\n    }"
+    },
+    {
+      "label": "whole_pure_publication_slot_and_api",
+      "input": "watchdog",
+      "source": {
+        "size_bytes": 28146,
+        "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+        "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+      },
+      "start_utf16": 8272,
+      "end_utf16": 12309,
+      "start_line": 171,
+      "end_line": 244,
+      "identity": {
+        "size_bytes": 4037,
+        "sha256": "d03f77f2108bd0728db83e04f3e29b76e09e420314a425ebec89bcc67ab32989",
+        "git_blob": "cccbefd346055575d50c65a44c04c45e776fe11a"
+      },
+      "text": "    static final class RailControllerPublication {\n        private final Object owner;\n        private final Deadlines deadlines;\n        private Object context;\n        private long step=-1,version=-1;\n        private boolean closed;\n        private volatile String json;\n        RailControllerPublication(Object owner,Deadlines deadlines){this.owner=owner;this.deadlines=deadlines;}\n        synchronized boolean bind(Object owner,Object context,long step){\n            State state=deadlines.snapshot();\n            if(closed||this.owner!=owner||context==null||state.phase()!=Phase.ACTIVE\n                    ||state.step().isEmpty()||state.sequence()!=step||step<=this.step)return false;\n            this.context=context;this.step=step;version=-1;return true;\n        }\n        synchronized boolean accepts(Object owner,Object context,long step){\n            State state=deadlines.snapshot();\n            return !closed&&this.owner==owner&&this.context==context&&this.step==step\n                    &&state.phase()==Phase.ACTIVE&&!state.step().isEmpty()&&state.sequence()==step;\n        }\n        private static boolean bounded(String json){\n            if(json==null)return false;\n            int lines=1,line=0,maxLine=0;\n            for(int i=0;i<json.length();i++){\n                if(json.charAt(i)=='\\n'){lines++;maxLine=Math.max(maxLine,line);line=0;}else line++;\n            }\n            maxLine=Math.max(maxLine,line);\n            return json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length+2L*lines+64<=65536\n                    &&maxLine+66<=512;\n        }\n        boolean publish(Object owner,Object context,long step,long version,String json,boolean closing){\n            if(!bounded(json))return false;\n            synchronized(this){\n                State state=deadlines.snapshot();\n                if(closed||this.owner!=owner||this.context!=context||this.step!=step||version<=this.version\n                        ||state.phase()!=Phase.ACTIVE||state.sequence()!=step||(!closing&&state.step().isEmpty()))return false;\n                this.version=version;this.json=json;\n                if(closing){closed=true;this.context=null;}\n                return true;\n            }\n        }\n        synchronized void close(Object owner){\n            if(this.owner==owner){closed=true;context=null;}\n        }\n        synchronized void unavailable(Object owner,String type){\n            if(this.owner!=owner||closed||json!=null)return;\n            JsonObject failure=new JsonObject();failure.addProperty(\"schema\",1);\n            failure.addProperty(\"observer_unavailable\",type.substring(0,Math.min(type.length(),48)));\n            failure.addProperty(\"scope\",\"Initialization failed; no native result is inferred\");\n            String value=new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failure);\n            if(bounded(value))json=value;\n            closed=true;context=null;\n        }\n    }\n    RailControllerPublication openRailControllerObservation(Object owner){\n        try{\n            if(fixture!=Fixture.MODERN||owner==null||deadlines.snapshot().phase()!=Phase.ACTIVE)return null;\n            RailControllerPublication slot=new RailControllerPublication(owner,deadlines);\n            return railControllerObservation.compareAndSet(null,slot)?slot:null;\n        }catch(Throwable ignored){return null;}\n    }\n    void railControllerUnavailable(String type){\n        try{\n            Object owner=new Object();RailControllerPublication failure=new RailControllerPublication(owner,deadlines);\n            if(railControllerObservation.compareAndSet(null,failure))failure.unavailable(owner,type);\n        }catch(Throwable ignored){}\n    }\n    String railControllerJson(){\n        RailControllerPublication slot=railControllerObservation.get();return slot==null?null:slot.json;\n    }\n    private void closeRailControllerObservation(){\n        try{RailControllerPublication slot=railControllerObservation.get();if(slot!=null)slot.close(slot.owner);}\n        catch(Throwable ignored){}\n    }\n"
+    }
+  ]
+}

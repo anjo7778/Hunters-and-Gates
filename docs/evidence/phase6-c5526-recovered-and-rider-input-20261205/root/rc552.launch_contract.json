@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "kind": "root_corrected_c5526_one_shot_original_reader_ready_contract",
+  "ready": true,
+  "at_utc": "2026-12-05 16:34:21 UTC",
+  "commit": "fc695619b69d6eb2da2592ead7be643c38a2e91c",
+  "tree": "c825bdfdff43dbfd3bbf6653d5403044f08f6adf",
+  "ordered_parents": [
+    "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+  ],
+  "branch": "diagnostic/phase6-c5526-rail-originals-20261205",
+  "workflow": ".github/workflows/phase6-c5526-rail-originals.yml",
+  "job_name": "inspect-original-c5526-rail",
+  "active": {
+    "producer": {
+      "size_bytes": 32618,
+      "sha256": "bab0271c08fecf7f630f0346c4d4cd7e7e74b60b43bb146a9e4c44dd7a50f21f",
+      "git_blob": "b51bd9dfdd125efdc46fb5acbbb7684666860782"
+    },
+    "workflow": {
+      "size_bytes": 41278,
+      "sha256": "1f2f98308ffb6194af19af1a3013b15ca84e121a63fa2ab0f558eaddc957f054",
+      "git_blob": "8be447ed03fa178955c4c9bdcdd2f844b23ba169"
+    },
+    "spec": {
+      "size_bytes": 1797,
+      "sha256": "0b360e556fc264653839c0659f94a4866b23e3f9034de55777213a23e79ea2a2",
+      "git_blob": "c981cc2291c27124e01deb6de367f59a8ef0d597"
+    },
+    "decoder": {
+      "size_bytes": 35595,
+      "sha256": "1adfdd85b2e619aed69bc4975fb1f1f11a942b328deef4061f2546b1f4894c85",
+      "git_blob": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+    }
+  },
+  "source_manifest": {
+    "size_bytes": 20801,
+    "sha256": "ba9e06c50eba56b948d5df1a3b53127770fc19f4b8acf663f31a36ddcf5b43c3",
+    "git_blob": "a3a242ea00806bdbd03c73a7442616df79c0c5ed"
+  },
+  "full_plan": {
+    "size_bytes": 3318879,
+    "sha256": "8913780d859a9ca9039ea0a6dcd1768b0fb0762cb031a4b68f7f22e15de0ae59",
+    "git_blob": "0429c1358f41248b8a24c3160d86338adf61f48d"
+  },
+  "root_proof": {
+    "size_bytes": 13743,
+    "sha256": "5c82fe6dfdc7ab734ddffe452036051e2cfd1e82cbf3bd952c8fcf0935bce3a1",
+    "git_blob": "a86ee5bef2f3f09b197a83e984c1d68a5d8bf513"
+  },
+  "source_peer": {
+    "size_bytes": 4284,
+    "sha256": "2b8fa305bc069e6499a1feb36f720bab46904ec83d6b19fea27b14cb913888b7",
+    "git_blob": "345519cbec4ab198d6daffb7138b2881e60bca32"
+  },
+  "decoder_peer": {
+    "size_bytes": 8984,
+    "sha256": "c439aa76b29ec249fea30fda7c50255c2b6676e97c590bbb9d1d879c0685e5ba",
+    "git_blob": "3e0a1f7f632342dee4f368f61b3077f540100680"
+  },
+  "concrete_peer": {
+    "size_bytes": 3830,
+    "sha256": "f35f469905179182ca54fd3192a14b2924c893d947e59e21d50ae79e2ae05510",
+    "git_blob": "e8a40b17f23f828290c7e1b732d080429f0483c5"
+  },
+  "concrete_proof": {
+    "size_bytes": 6713,
+    "sha256": "5c1a61d332adea05130cf5f6d989cfdcccd3d70b6e2630baee24c841845be745",
+    "git_blob": "fa61ebcd73e0e3fe015cf88eee356146933bbe63"
+  },
+  "fresh_launch_binding": {
+    "size_bytes": 27443,
+    "sha256": "2cb1c26425b745423bd4cc2b0ee901e4a5f2a1e29f884c473c890de3fa11d0f6",
+    "git_blob": "670859b2eb153b1b0284e7e3ec6cc348af5dab6a"
+  },
+  "original_source": {
+    "commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "run_id": 47535042505,
+    "job_id": 145720480230,
+    "terminal": {
+      "size_bytes": 21826,
+      "sha256": "beea23cdbb099f7f8ac66907af541180461dad1df5b8b24b7f77a3912eb572d7",
+      "git_blob": "19354f61514ee1c7577d092b3bf861e55dc0e500"
+    },
+    "original_log_custody": {
+      "size_bytes": 1435,
+      "sha256": "afd9f577ced94d73c7c966295bfafeb420a1b6915098bcb8371251accbc696c8",
+      "git_blob": "9a9bf9a6803bd7c04e515ac540635430595d2122"
+    }
+  },
+  "original_artifact": {
+    "id": 15941385115,
+    "name": "huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "size_bytes": 12120467,
+    "sha256": "0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619",
+    "maximum_requests": 1,
+    "retry_allowed": false
+  },
+  "original_helper_log": {
+    "owner": "/root",
+    "maximum_requests": 1,
+    "terminal_only": true,
+    "preserve_whole_before_analysis": true
+  },
+  "retained_copy_budget_allocated": false,
+  "metadata_only_until_terminal": true,
+  "launches_allowed": 1,
+  "native_execution": false,
+  "qualifying_run": false,
+  "native_acceptance": false
+}

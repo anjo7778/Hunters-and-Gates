@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "large_duplicate_metadata_cache_release_after_complete_source_gates",
+  "at_utc": "2026-12-05T20:06:23.134Z",
+  "cleared_keys": [
+    "ri1.base_metadata_responses",
+    "ri1.candidate_metadata_responses",
+    "rc552.base_metadata_responses",
+    "rc552.candidate_metadata_responses"
+  ],
+  "durable_complete_plans": {
+    "rabo": {
+      "size_bytes": 3296258,
+      "sha256": "436cf08c41c32a35e57704e719ec469fe1f8215a61055e7c1bd4c5524287aa61",
+      "git_blob": "6d1962ade16589ae9809f76b9f4ef884eae49fdc"
+    },
+    "rc552": {
+      "size_bytes": 3318879,
+      "sha256": "8913780d859a9ca9039ea0a6dcd1768b0fb0762cb031a4b68f7f22e15de0ae59",
+      "git_blob": "0429c1358f41248b8a24c3160d86338adf61f48d"
+    },
+    "combo31a": {
+      "size_bytes": 3303866,
+      "sha256": "dfe6ab08575c5f74cb5a4af5d6f84601f3b782a88ddda55368691ab658e3cf3d",
+      "git_blob": "d74df22eb189e0aa5432461191bb0604b82dc9bd"
+    },
+    "ri1": {
+      "size_bytes": 3297025,
+      "sha256": "5fde9cecdfa348047923bede14cbf07adfe27d70363a6f589976a4896c0a0cc5",
+      "git_blob": "06f465f2bf641e3a2a2fa635a620626ac425058f"
+    }
+  },
+  "durable_actual_source_peers": {
+    "rabo": "40a2df75878932fe09525fec08dd5e55c857c971",
+    "rc552": "e8a40b17f23f828290c7e1b732d080429f0483c5",
+    "combo31a": "9f13ade800b5872d4a760559222477db61e9bf77",
+    "ri1": "aa5a8b6ab1d901ee4273ff81c9b1e170b4babc14"
+  },
+  "retained": "All whole saved plans, source/parent identities, source bodies, originals, custody, interpretation and operational helper code retained. Only duplicate raw metadata response caches released.",
+  "original_requests": 0,
+  "tree_requests": 0,
+  "ref_actions": 0
+}

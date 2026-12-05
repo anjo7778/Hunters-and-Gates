@@ -1,0 +1,468 @@
+{
+  "schema": 1,
+  "kind": "source_derived_rail_controller_decoding_and_join_contract",
+  "source": {
+    "helper": {
+      "size_bytes": 22325,
+      "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+      "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    "transit": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+    "world": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+    "watchdog": "2463c834d44120840a6cbc40218e873d90739f9b",
+    "native_reading": "146847ae46ff09d739fa357ed28f76659174cc56",
+    "retained_full_indexed_derivation": "533a87f1d9c82f81f2a92c39487fc013665b6542",
+    "retained_exact_source_binding": "f8ad52baff5d7c6a4af733424902d8c9c983932f"
+  },
+  "extraction_scope": "The full helper was recovered losslessly from its already retained added-file derivation and rehashed to 2df0418. Transit/watchdog/Reading contracts use the already retained exact literal spans and indexed additions. No new source, original, artifact or actual report was fetched; no parser is authored or invoked.",
+  "component": {
+    "root_key": "rail_boarding_controller_observation",
+    "normal_schema": 1,
+    "normal_kind": "existing_rail_controller_scalar_boundaries_v1",
+    "columns": {
+      "limit_columns": [
+        "contexts",
+        "role_rows",
+        "captures_per_context",
+        "frozen_and_parent_component_bytes",
+        "parent_line_chars",
+        "display_utf16",
+        "model_utf16"
+      ],
+      "fragment_limit_columns": [
+        "UTF16_units_per_fragment",
+        "fragments_per_row"
+      ],
+      "decoded_row_columns": [
+        "id",
+        "step",
+        "point_ns",
+        "point",
+        "local_query_evaluated",
+        "requested_vehicle",
+        "local_query_result",
+        "has_approach",
+        "identity_complete",
+        "numeric_complete",
+        "state"
+      ],
+      "state_columns": [
+        "path",
+        "recovery",
+        "selected",
+        "approach_door",
+        "released_door",
+        "same_current_player",
+        "prepared",
+        "rider",
+        "wait",
+        "last_stored_reading"
+      ],
+      "path_columns": [
+        "size",
+        "index",
+        "from",
+        "waypoint",
+        "goal",
+        "planned_ns",
+        "height_changing",
+        "entering"
+      ],
+      "support_columns": [
+        "block",
+        "top_box",
+        "center"
+      ],
+      "door_columns": [
+        "vehicle",
+        "model",
+        "car",
+        "box",
+        "target"
+      ],
+      "prepared_columns": [
+        "sequence",
+        "held",
+        "held_recorded",
+        "closed",
+        "goal",
+        "support",
+        "door",
+        "same_current_player"
+      ],
+      "reading_columns": [
+        "server_tick",
+        "native_millis",
+        "observed_ns",
+        "riding_vehicle"
+      ],
+      "roles": [
+        "first_local",
+        "first_local_true",
+        "first_null_with_approach",
+        "first_null_after_local_true",
+        "latest_captured_local",
+        "latest_captured_null"
+      ],
+      "small_columns": [
+        "selected:vehicle/model",
+        "same_current_player:approach/released",
+        "rider:done/requests",
+        "wait:height_lost/drift/posture"
+      ],
+      "context_count_columns": [
+        "normal_points",
+        "captured_points",
+        "cap_omissions",
+        "posture_return_copies",
+        "posture_copy_omissions"
+      ],
+      "count_columns": [
+        "extra_contexts",
+        "stale_completions",
+        "closed_points",
+        "wrong_thread",
+        "observer_errors",
+        "publication_refusals"
+      ]
+    },
+    "limits": [
+      4,
+      6,
+      131072,
+      65536,
+      512,
+      48,
+      128
+    ],
+    "fragment_limits": [
+      256,
+      32
+    ],
+    "admitted_contexts": "international_train leg1; return_train leg1; metro_transfer leg1 or leg2. At most four exact journey/ticket/leg keys, no eviction.",
+    "context_shape": {
+      "key": "[journey string, full UUID string, leg decimal int string]",
+      "counts": "five decimal long strings in context_count_columns order",
+      "role_ids": "six decimal positive row-ID strings or null, in roles order",
+      "rows": "zero to six unique [row-ID string, ordered string-fragment array] entries"
+    },
+    "global_counts": "six decimal long strings in count_columns order; saturated is a Boolean; last_error is null or [class-name prefix, omitted UTF-16 count string]. All counts are the published snapshot, not a fresh terminal total.",
+    "publication_fields": "closed Boolean; step/publication/transition_ns are exact signed-long decimal strings. Publication and capture ID sequences are separate."
+  },
+  "row": {
+    "container": "[id,fragments]; all fragments are strings, each <=256 UTF-16 code units, at most32; concatenate them in their stored array order before parsing exactly one JSON value.",
+    "fragment_precision": "Fragments may split a JSON escape; an individual fragment is not a JSON value. The writer avoids splitting a valid surrogate pair. Preserve fragment strings and concatenated original text, even after decoding.",
+    "tuple_columns": [
+      "id",
+      "step",
+      "point_ns",
+      "point",
+      "local_query_evaluated",
+      "requested_vehicle",
+      "local_query_result",
+      "has_approach",
+      "identity_complete",
+      "numeric_complete",
+      "state"
+    ],
+    "tuple_types": [
+      "positive long decimal string",
+      "signed long decimal string",
+      "signed long decimal string",
+      "local_check or selected_null_before_clear",
+      "Boolean",
+      "signed long decimal string when evaluated; null otherwise",
+      "Boolean when evaluated; null otherwise",
+      "Boolean",
+      "Boolean",
+      "Boolean",
+      "10-element state array"
+    ],
+    "id_binding": "The outer row ID equals decoded column0. Capture IDs are helper-global, increasing at successful begin(), with valid gaps if capture completion fails. No row carries an event-instruction or native packet ID.",
+    "evaluated_rule": "evaluated=false requires requested/result=null. evaluated=true permits any original long argument, including string \"0\": the first volatile leg.vehicle read decides whether the original query executes, while a second read supplies its argument. Do not infer evaluated=false merely from requested \"0\".",
+    "selected_null_precision": "selected_null_before_clear copies the already computed local query evaluation/argument/result from the same walk callback. Its point_ns is a later scalar-copy point, not a fresh native query.",
+    "identity_flags": "identity_complete becomes false if any displayed identity is prefix-truncated; numeric_complete becomes false if any copied double is nonfinite. Preserve both as source flags; neither restores omitted text or missing values."
+  },
+  "state": {
+    "columns": [
+      "path",
+      "recovery",
+      "selected",
+      "approach_door",
+      "released_door",
+      "same_current_player",
+      "prepared",
+      "rider",
+      "wait",
+      "last_stored_reading"
+    ],
+    "path": {
+      "columns": [
+        "size",
+        "index",
+        "from",
+        "waypoint",
+        "goal",
+        "planned_ns",
+        "height_changing",
+        "entering"
+      ],
+      "types": [
+        "decimal int string",
+        "decimal int string",
+        "point or null",
+        "point or null",
+        "point or null",
+        "signed long decimal string",
+        "Boolean",
+        "Boolean"
+      ],
+      "detail": "waypoint is null when the copied index is outside the copied path; goal is null for size0. The parser must not silently repair an index or invent missing path nodes."
+    },
+    "recovery": "support or null",
+    "selected": "[current leg.vehicle signed-long string, model display or null]; this is a later scalar copy, not necessarily the earlier local-query argument.",
+    "approach_door": "door or null",
+    "released_door": "door or null",
+    "same_current_player": "[approachStoredPlayer!=null && approachStoredPlayer==currentPlayer, releasedStoredPlayer!=null && releasedStoredPlayer==currentPlayer]. These Booleans are reference comparisons, not UUID/body-state queries.",
+    "prepared": {
+      "shape": "null or 8-element array",
+      "columns": [
+        "sequence",
+        "held",
+        "held_recorded",
+        "closed",
+        "goal",
+        "support",
+        "door",
+        "same_current_player"
+      ],
+      "types": [
+        "decimal int string",
+        "Boolean",
+        "Boolean",
+        "Boolean",
+        "point or null",
+        "support or null",
+        "door or null",
+        "Boolean"
+      ]
+    },
+    "rider": "[done Boolean, requests decimal int string]",
+    "wait": "[height_lost Boolean, drift_recorded Boolean, posture_recorded Boolean]",
+    "last_stored_reading": "null or [server_tick signed-long string,native_millis signed-long string,observed_ns signed-long string,riding_vehicle display or null]; this is the already stored Reading, not a new read at the row time.",
+    "point": "null or three double strings in x/y/z order",
+    "box": "null or six double strings in minX/minY/minZ/maxX/maxY/maxZ order",
+    "support": {
+      "shape": "null or [block,top_box,center]",
+      "block": "three signed int decimal strings in x/y/z order",
+      "top_box": "box or null",
+      "center": "point or null"
+    },
+    "door": {
+      "shape": "null or [vehicle,model,car,box,target]",
+      "types": [
+        "signed-long decimal string",
+        "model display or null",
+        "signed-int decimal string",
+        "box or null",
+        "point or null"
+      ]
+    },
+    "display": "null or [prefix string, omitted UTF-16-unit count decimal string]. Prefix limit is128 for model,48 otherwise; the writer may keep one fewer unit to avoid cutting a valid surrogate pair.",
+    "numeric": "Finite doubles are exact Java Double.toString strings, including negative zero. Nonfinite strings are exactly nonfinite:NaN, nonfinite:+Infinity, nonfinite:-Infinity. Keep original strings; never turn these into zero or use them for finite-distance/equality claims."
+  },
+  "roles_and_deduplication": {
+    "names": [
+      "first_local",
+      "first_local_true",
+      "first_null_with_approach",
+      "first_null_after_local_true",
+      "latest_captured_local",
+      "latest_captured_null"
+    ],
+    "retention": "roles0/1 are first normal local and first captured true local; roles2/3 are first selected-null with any approach and first selected-null after a previously captured true local; roles4/5 are latest captured local/null. Role3 depends on the context's observed localTrue, not authenticated server admission.",
+    "row_order": "Rows are emitted in first-encountered role order after deduplicating IDs, not timestamp order. The same row may serve several roles. Decode one row once and retain every role reference.",
+    "validation": "Within a component, require each non-null role ID to reference the same exact row in its context, and outer/decoded IDs to match. Conflicting repeated IDs/content are an explicit analysis error, never last-write-wins. If making a sorted presentation, retain original row/role order and pointers.",
+    "step_precision": "Contexts and existing roles survive step() changes. Retained rows can have steps older than the component's latest step. Do not require every row.step to equal component.step.",
+    "count_precision": "captured_points counts successful row constructions, not current rows retained; normal_points includes both controller boundaries. Capture omission/error or publication refusal can leave gaps or older snapshots. The local query has normal-return coverage only."
+  },
+  "posture": {
+    "field": "rail_boarding_controller_reading",
+    "containing_receipts": "The exact h.nativeJourneyEvidence key is ride.name+'_leg'+legNumber+'_boarding'. Within that receipt, the field is present on retained history[] samples and on waiting_posture_events[originalReason] samples. Locate these named receipts using the original report writer; do not treat any arbitrary recursively matching key as additional evidence.",
+    "sample_retention": "Existing latest8 history plus first sample for each non-periodic reason via putIfAbsent; no new history was added. The known three bounded reasons may repeat the same sample/map in history and first-reason positions.",
+    "map_keys": [
+      "schema",
+      "context",
+      "step",
+      "requested_vehicle",
+      "native_query_evaluated",
+      "native_query_result",
+      "returned_riding_vehicle",
+      "server_tick",
+      "native_millis",
+      "observed_at_nanos",
+      "client_copy_nanos",
+      "scope"
+    ],
+    "map_types": "schema is number1; context=[journey,UUID,leg int string]; step,requested_vehicle,server_tick,native_millis,observed_at_nanos,client_copy_nanos are signed-long decimal strings; evaluated is Boolean; result is Boolean or null; returned vehicle and scope are strings.",
+    "zero_rule": "For this posture map only, exact requested \"0\" means evaluated=false/result=null/returned_riding_vehicle=\"\". For nonzero requested, evaluated=true; result matches whether returned_riding_vehicle equals requested. The other permitted returned value is the empty string.",
+    "original_order": "Requested is assigned once inside the original server read argument; that original read still precedes railServerPosture. After all original server/client sample fields, the contained helper copies only the already returned Reading.",
+    "stale_and_absent": "A stale/closed/wrong-thread/current-context mismatch, absent scope, original completion exception, observer exception or width refusal can leave no posture map. Missing is not a negative native query.",
+    "duplicates": "The same original sample can appear in history and waiting_posture_events. Preserve every source JSON pointer but count duplicate appearances separately from observations; use receipt identity plus the existing sample number and exact copied content. Do not equate a posture sample with a controller row ID or join by nearest time.",
+    "limits": "At most1536 parent-byte allowance per copied map and512-character parent-line guard, with at most44 retained appearances over the four admitted contexts. This is separate from the64KiB controller component."
+  },
+  "refusal_and_error_variants": {
+    "serialization_refusal": {
+      "keys": [
+        "schema",
+        "serialization_refused",
+        "parent_component_bytes_bound",
+        "parent_line_chars_bound",
+        "byte_limit",
+        "line_limit",
+        "step",
+        "publication",
+        "transition_ns",
+        "closed",
+        "normal_contexts",
+        "observer_errors"
+      ],
+      "meaning": "schema1/serialization_refused=true replaces the normal component; it contains no context rows. Preserve unavailable, not zero observations."
+    },
+    "initialization_unavailable": {
+      "keys": [
+        "schema",
+        "observer_unavailable",
+        "scope"
+      ],
+      "meaning": "Initialization failed; observer_unavailable is a class-name prefix at most48 UTF-16 units. No native result is inferred."
+    },
+    "publication_error": "The regular report append path may write rail_boarding_controller_publication_error with a class-name prefix. Timeout details may carry rail_controller_observation_error. Preserve these separately from the component.",
+    "normal_errors": "Normal snapshot counts[observer_errors] and last_error may be nonzero while some rows remain valid. Earlier records are not erased into a fabricated all-clear.",
+    "no_component": "Default-off, initialization/publication/lifecycle timing or original report shape may omit the field. Absence is not proof that native events did not occur."
+  },
+  "timing_and_join_limits": [
+    "point_ns is a helper point after the original local check or before original selected-null clearing; state fields are sequential copies after that point.",
+    "last_stored_reading may predate the row. Posture Reading fields are an original non-atomic read: native time, schedule scan, server tick, observedAt and client visibility do not share one instruction instant.",
+    "client_copy_nanos and component transition_ns are later helper observation points; do not report them as native duration, exact packet send/acceptance times or cause.",
+    "Keep signed-long strings exact (or use BigInt only for explicitly same-domain ordering). Never convert identifiers/timestamps through lossy JavaScript Number.",
+    "Only exact context keys and explicitly reported step/argument/identity fields support associations. Prefix-truncated identities, nonfinite geometry, nearby timestamps or matching selected vehicles do not prove row equality, admission or causation.",
+    "Normal close publishes closed=true before clearing internal contexts. Timeout closes the pure publication slot without rewriting its last frozen JSON; retained closed=false can therefore already be a closed timeout snapshot.",
+    "The parser should preserve raw components, encoded rows, variant states and all omission/refusal counters; it must not manufacture omitted roles, terminal samples, doors, server admission or later-stage success."
+  ],
+  "exact_source_span_bindings": [
+    {
+      "label": "captured lazy branch preserves original two evaluations",
+      "source": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+      "line_start": 565,
+      "line_end": 577,
+      "utf16_start": 40654,
+      "utf16_end": 41592,
+      "embedded_slice_identity": {
+        "size_bytes": 938,
+        "sha256": "580d56ac05cea76bbec50419cc2240ed0d46da64b3e0a5440a016cabf03a8945",
+        "git_blob": "9cc96fd7ded4e3faee311acb5cbe9a87cfe313a7"
+      }
+    },
+    {
+      "label": "pre-clear scalar boundary and original unsafe-height check",
+      "source": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+      "line_start": 679,
+      "line_end": 697,
+      "utf16_start": 50145,
+      "utf16_end": 51641,
+      "embedded_slice_identity": {
+        "size_bytes": 1496,
+        "sha256": "c4e8eb79a77cf2e28f630b2494a014921b1e30515e669caef7bd70786cbd0c23",
+        "git_blob": "da0ad38c4b8a490578c7162b0334a5f705fad6b8"
+      }
+    },
+    {
+      "label": "returned posture consume and submit complete method",
+      "source": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+      "line_start": 1572,
+      "line_end": 1625,
+      "utf16_start": 117977,
+      "utf16_end": 122756,
+      "embedded_slice_identity": {
+        "size_bytes": 4779,
+        "sha256": "7adc361b41392a5c594ba778a1f370b70dc82b9f1e455a082093148b2458a63a",
+        "git_blob": "e81bd1dda4d5b57d4183259e65417849cc503b9e"
+      }
+    },
+    {
+      "label": "source-qualified requested-zero skip and non-atomic Reading timing",
+      "source": "146847ae46ff09d739fa357ed28f76659174cc56",
+      "line_start": 136,
+      "line_end": 138,
+      "utf16_start": 12190,
+      "utf16_end": 12555,
+      "embedded_slice_identity": {
+        "size_bytes": 365,
+        "sha256": "dad03918a021f66b0e3deedd060ecc6385372fdc15a4c89731a9cc11693c1e8c",
+        "git_blob": "1473590a6c7730a1c7830b0c280f0712f6d274e6"
+      }
+    },
+    {
+      "label": "exact current-context posture copy and separate width bound",
+      "source": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+      "line_start": 230,
+      "line_end": 266,
+      "utf16_start": 12054,
+      "utf16_end": 14852,
+      "embedded_slice_identity": {
+        "size_bytes": 2798,
+        "sha256": "157dcca73dd04b561d422bc7f908929e2340a1bdaa963676c104e5ac5b02c4ec",
+        "git_blob": "ffdcf1225873b8ad50843c20cbc0faa6f0f4dbc1"
+      }
+    },
+    {
+      "label": "existing-lifecycle final freeze and clearing",
+      "source": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+      "line_start": 267,
+      "line_end": 287,
+      "utf16_start": 14852,
+      "utf16_end": 15923,
+      "embedded_slice_identity": {
+        "size_bytes": 1071,
+        "sha256": "04780f93df675a2deac349fed397c8ddbe123378ae4b90ad3a5cd63dae96ec7e",
+        "git_blob": "6a21521816252782feaf29da4f954afd773b0d26"
+      }
+    },
+    {
+      "label": "complete emitted component refusal",
+      "source": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+      "line_start": 339,
+      "line_end": 359,
+      "utf16_start": 20889,
+      "utf16_end": 22325,
+      "embedded_slice_identity": {
+        "size_bytes": 1436,
+        "sha256": "9ddc21aa807620cf64c60c8584ff17418a1c67684c25e636cae9b524e2814321",
+        "git_blob": "5379fed6720ad814cb6bd6b8fcff0790456ca595"
+      }
+    },
+    {
+      "label": "pure independent slot checks and no helper callback",
+      "source": "2463c834d44120840a6cbc40218e873d90739f9b",
+      "line_start": 171,
+      "line_end": 244,
+      "utf16_start": 8272,
+      "utf16_end": 12310,
+      "embedded_slice_identity": {
+        "size_bytes": 4038,
+        "sha256": "df0a5e9f61d412320c2e5ed4c16874a99b6a4a6c3651beae38e9112697a2c6c3",
+        "git_blob": "ae7df4af4f401158d79c62c3e1bb96240e2a8989"
+      }
+    }
+  ],
+  "actions": {
+    "original_requests": 0,
+    "source_fetches": 0,
+    "artifact_requests": 0,
+    "actual_report_parse": false,
+    "parser_implementation": false,
+    "native_execution": false,
+    "refs": false
+  }
+}

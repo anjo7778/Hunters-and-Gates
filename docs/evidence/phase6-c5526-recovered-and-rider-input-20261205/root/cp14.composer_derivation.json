@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "CP14_exact_metadata_only_composer_derivation",
+  "before": {
+    "size_bytes": 15026,
+    "sha256": "9d57f795469f93290b7b12ba2eed662057f1098ebe90a8ecce9ab641eacf8e2c",
+    "git_blob": "bb8417e47b27c395db6371324baafae0c81ad207"
+  },
+  "after": {
+    "size_bytes": 15025,
+    "sha256": "ad756445a05a7f377cccbd62d82bae62bbc6aa10c45a53db161ae1af67ae1fa3",
+    "git_blob": "eb2f099930af84859c2f7a894dce06b20c5621c9"
+  },
+  "edits": [
+    {
+      "label": "evidence_prefix",
+      "at": 319,
+      "before": "const CP13_PREFIX=\"docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/\";",
+      "after": "const CP13_PREFIX=\"docs/evidence/phase6-c5526-recovered-and-rider-input-20261205/\";"
+    },
+    {
+      "label": "fixed_parent_tuple",
+      "at": 403,
+      "before": "const PARENT_COMMIT=\"682c65f1b5ffbb3500d5eb33261ba314f9a913fc\",PARENT_TREE=\"bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5\",PARENT_PARENT=\"1e3567f3a65934cd07c76aa8c74f1759e95d120e\";",
+      "after": "const PARENT_COMMIT=\"c91a4888b1552bd1c2afa677facb793ae4cc64e1\",PARENT_TREE=\"2cd149dcdd2ad223cbf2f8ec9fe5b2b6bd56c8c5\",PARENT_PARENT=\"682c65f1b5ffbb3500d5eb33261ba314f9a913fc\";"
+    },
+    {
+      "label": "exact_parent_projection",
+      "at": 579,
+      "before": "const PROJECTION={size_bytes:2272403,sha256:\"bcdbbfadf4091d3e1bc552b1226c3fea4f13258993e8d2abde2553d5702ec48d\",git_blob:\"124b568f6f84e7c46afc36545c3472b26d2f1812\"};",
+      "after": "const PROJECTION={\"size_bytes\":2341888,\"sha256\":\"4df407bfdc357783052d8ac3ff3a2d1026a39e172bd5c2d21b463f988bdd8212\",\"git_blob\":\"fc3553f4e73235a6aa92519f66ddd508ff325731\"};"
+    },
+    {
+      "label": "checkpoint_label",
+      "at": 325,
+      "before": "CP13",
+      "after": "CP14"
+    },
+    {
+      "label": "checkpoint_label",
+      "at": 962,
+      "before": "CP13",
+      "after": "CP14"
+    },
+    {
+      "label": "checkpoint_label",
+      "at": 1109,
+      "before": "CP13",
+      "after": "CP14"
+    },
+    {
+      "label": "checkpoint_label",
+      "at": 1255,
+      "before": "CP13",
+      "after": "CP14"
+    },
+    {
+      "label": "checkpoint_label",
+      "at": 1282,
+      "before": "CP13",
+      "after": "CP14"
+    },
+    {
+      "label": "checkpoint_label",
+      "at": 9472,
+      "before": "CP13",
+      "after": "CP14"
+    },
+    {
+      "label": "checkpoint_label",
+      "at": 10496,
+      "before": "CP13",
+      "after": "CP14"
+    },
+    {
+      "label": "checkpoint_label",
+      "at": 14120,
+      "before": "CP13",
+      "after": "CP14"
+    },
+    {
+      "label": "fresh_cache_namespace",
+      "at": 1029,
+      "before": "\"p6.cp13.\"",
+      "after": "\"p6.cp14.\""
+    }
+  ],
+  "index_units": "UTF-16 sequential complete source",
+  "whole_forward_reverse_exact": true,
+  "unchanged_algorithms": [
+    "4500000-byte direct-text-readback threshold",
+    "262144-byte lossless full-readback chunks for larger text",
+    "fresh immutable parent/candidate commit metadata",
+    "200-leaf incremental exact tree creation batches",
+    "unchanged bounded two-root partition reader",
+    "all complete tuple/directory/root validation",
+    "compact schema-2 complete leaf arrays",
+    "no refs/originals/native execution"
+  ],
+  "proposal_only": true
+}

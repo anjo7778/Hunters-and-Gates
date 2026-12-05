@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "rider_input_immediate_prelaunch_ref_check",
+  "at_utc": "2026-12-05T20:01:51.401Z",
+  "branch": "diagnostic/phase6-journey-rider-input-20261205",
+  "absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "canonical": {
+    "ref": "refs/heads/integration/phase6-native-closeout-20261204",
+    "node_id": "REF_kwDOWB8r6NoANnJlZnMvaGVhZHMvaW50ZWdyYXRpb24vcGhhc2U2LW5hdGl2ZS1jbG9zZW91dC0yMDI2MTIwNA",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/integration/phase6-native-closeout-20261204",
+    "object": {
+      "sha": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+    }
+  },
+  "main": {
+    "ref": "refs/heads/main",
+    "node_id": "REF_kwDOWB8r6K9yZWZzL2hlYWRzL21haW4",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/main",
+    "object": {
+      "sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    }
+  },
+  "source_binding": {
+    "size_bytes": 5102,
+    "sha256": "5fc1857a5f1a0c871728203f78f2121f57094163c5e16bd247d7933ddb969c71",
+    "git_blob": "b66475079a3b978e7133911813597e2c6cbd60b7"
+  },
+  "concrete_peer": {
+    "size_bytes": 3909,
+    "sha256": "6a134142183f2097ff7465a3191219e771cce03c73602ddfd27c37bf828a03ff",
+    "git_blob": "aa5a8b6ab1d901ee4273ff81c9b1e170b4babc14"
+  },
+  "explicit_absence404": true
+}

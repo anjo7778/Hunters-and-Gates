@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "source_only_c5526_rail_report_analysis_evidence_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-c5526-rail-report-analysis/parser.js",
+      "size_bytes": 37026,
+      "sha256": "20562ece29e760b8424b6f30f7ec21c229c30cdf727b000ae9a76a2f94fdaf9e",
+      "git_blob": "dae50568d28566ec31e06e2ff3cca7bd73770826"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-report-analysis/source-schema.json",
+      "size_bytes": 7502,
+      "sha256": "9aba09e43a5f21b0c780f3f4d7dc8bcdc6b3598911c5eab7c39941cf80f5b3e4",
+      "git_blob": "55ef38d11d1553d143ebae0f0d3c72557f768731"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-report-analysis/static-checker.js",
+      "size_bytes": 7538,
+      "sha256": "154599ff23698ed0c90fbcce474f2298d45fde59defd017df39aad42a787db56",
+      "git_blob": "6a19baab872fab1e9d6f676aea2b03cf5772f24d"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-report-analysis/static-proof.json",
+      "size_bytes": 7005,
+      "sha256": "a9c5c67e1dfe1360469c7c7953f53141aebe8f8befad460a58466f11b4f9caa6",
+      "git_blob": "3d74e9ea7e805206edc0bb227cb59f884c044f47"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-report-analysis/static-inputs.json",
+      "size_bytes": 2562,
+      "sha256": "e35077b8016d5fa379703e55698312939e65bdf61f3c593c2617398e0618d893",
+      "git_blob": "b92ba305f2c4a815bf9ade44b164881374232033"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-report-analysis/exact-source-literals.json",
+      "size_bytes": 7248,
+      "sha256": "5ec7e34f150f35dc6175269b512cb443c879847a3ae3748aa9faa99137959beb",
+      "git_blob": "8e2340a708fd6f7eeaeb35c614a54a6501c11a29"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-report-analysis/review.json",
+      "size_bytes": 8239,
+      "sha256": "4e532aff621d8c0baf10b0fbbab7df0b585760f5fcd41b291db660488f8e571f",
+      "git_blob": "fa6fc7bf2ed232e9413361e4d9a9dc6f2d24cae9"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-report-analysis/native-contract.json",
+      "size_bytes": 22304,
+      "sha256": "b39a4210110b5dd114351ad441c54d620f1890342a484089e64647f9afa38fa3",
+      "git_blob": "0f8fc98ed63944815d222d3273309040a0e4f43e"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-report-analysis/controller-contract.json",
+      "size_bytes": 21244,
+      "sha256": "258ab3b783039bfddfcfa6ec5254f61c557bdc22358580711b5d32f272e35db3",
+      "git_blob": "40e57c7103bf2546d225ccb5d12884a9f1a44df5"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-report-analysis/native-contract-source-spans.json",
+      "size_bytes": 67777,
+      "sha256": "4b6d8507330324f9d3f4f02af6c29ddbda9732c9307c89d5995f3efbc43da623",
+      "git_blob": "267d9af84ed0e6462543001d46849b8c65cbe523"
+    }
+  ],
+  "scope": "No report data, runtime outcome, source edit, branch, or native qualification."
+}

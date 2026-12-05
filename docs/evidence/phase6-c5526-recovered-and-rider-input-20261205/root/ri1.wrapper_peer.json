@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "independent_rider_input_diagnostic_wrapper_copy_review",
+  "verdict": "CLEAR_FOR_SOURCE_COMPOSITION_ONLY",
+  "inputs": {
+    "base": {
+      "size_bytes": 2406,
+      "sha256": "9b1ca9af852004da4fea591de49f75191b813c47dde26ec404134f96361174f7",
+      "git_blob": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+    },
+    "candidate": {
+      "size_bytes": 2369,
+      "sha256": "a3a3f23c27d44325da1ad0f15fb32ddbe14c89581303c125e99068343874b517",
+      "git_blob": "dd7b569c7c7618d6c29168c8df91d3fe64426e29"
+    },
+    "derivation": {
+      "size_bytes": 1463,
+      "sha256": "ffb203a6ace48b57b1078f54347316910fb067db226dae1f1fab259fa77a7b72",
+      "git_blob": "4f179767f10d1ff559b5aee915526041b7f236fe"
+    },
+    "preparation_contract": {
+      "size_bytes": 3086,
+      "sha256": "13724e9a09aed315788a79f42241ead1fd087cfb66295a05c3291088edff7942",
+      "git_blob": "9ed39dd3377d5a297ca0edbe4148970e3252be35"
+    }
+  },
+  "checks_passed": 30,
+  "checks": [
+    "exact_base",
+    "exact_candidate",
+    "three_spans",
+    "before:workflow_display_name",
+    "before:isolated_push_branch",
+    "before:isolated_concurrency_group",
+    "full_forward",
+    "after:isolated_concurrency_group",
+    "after:isolated_push_branch",
+    "after:workflow_display_name",
+    "full_reverse",
+    "full_jobs_equal",
+    "jobs_2112",
+    "jobs_identity",
+    "same_nine_steps",
+    "isolated_push_branch",
+    "source_only_no_workflow_dispatch",
+    "same_native78m",
+    "same_job90m",
+    "same_seed24",
+    "same_heap8192",
+    "same_flags",
+    "same_strict_verifier",
+    "same_collector",
+    "same_upload14d",
+    "same_original_output_directory",
+    "same_inherited_if_true",
+    "contract_wrapper_exact",
+    "contract_parent_c5526",
+    "contract_workflow_path"
+  ],
+  "whole_jobs_block": {
+    "size_bytes": 2112,
+    "sha256": "cceb53149a8db3eeb7afabfe335f9416bd1bbb04e9cfc038f14b0b11c4f25d12",
+    "git_blob": "e75af0cbb012284e33d3a5a021dcd89a41fe071e"
+  },
+  "exact_change_scope": "Only display name, push branch and concurrency group differ; full 2112-byte jobs block including inherited if:true and all nine original steps remains byte-identical.",
+  "observations": [
+    "Original90-minute job,78-minute command,30-second kill-after,seed24,8GiB client heap,two workers,complete runtime task,strict verifier,collector,directory,artifact name and14-day retention remain exact.",
+    "The existing charter and all three rail observation opt-ins are unchanged. No new forwarding or native behavior is introduced by this wrapper.",
+    "This file is executable if later referenced: it deliberately inherits if:true. It has no present ref/run/launch and is bound to a preparation-only contract; source readiness is not launch authorization."
+  ],
+  "limits": "No candidate tree,parent API,branch absence,launch,original endpoint or native runtime was inspected or invoked. Root's fresh composition/operational gates remain required."
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "phase6_pr_progress26_update_intent",
+  "pr": 206,
+  "title": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "expected_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "previous_body": {
+    "size_bytes": 25731,
+    "sha256": "3339e611d84a824cff53af3aa3089b0cedec09e467774d86de1033b4ddd2c1d7",
+    "git_blob": "356b24583957557fc7c893002aeef5c5ed3a01df"
+  },
+  "candidate_body": {
+    "size_bytes": 23489,
+    "sha256": "f3f0295f607a3fd44ca79a07595c97a71110fc86492c35fcb99a5935279b8254",
+    "git_blob": "36c02b5a06bb2522944eb939da5af2b06188a5be"
+  },
+  "protected_suffix_chars": 13217,
+  "protected_tail_chars": 6179,
+  "protected_suffix_identical": true,
+  "protected_tail_identical": true,
+  "changes": "Refresh report recovery, source-bound admission/exit evidence, observer thread proposal, custody/index and remaining diagnostic. No completion/merge/release claim."
+}

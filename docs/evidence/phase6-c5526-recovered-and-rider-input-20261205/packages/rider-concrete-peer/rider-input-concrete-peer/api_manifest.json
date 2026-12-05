@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "complete_actual_rider_input_commit_and_tree_api_bodies",
+  "records": [
+    {
+      "role": "parent_commit",
+      "request": {
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+        "role": "parent_commit"
+      },
+      "complete_api_body": {
+        "size_bytes": 1238,
+        "sha256": "40c721ebc2cd6ac90c200e6bff147c14d24af8455b62fe7c521bde63e1a74a5e",
+        "git_blob": "53da7e9dd481e73708a39361683dd500b353fb61"
+      },
+      "full_readback": true,
+      "raw_tool_response_cached_before_parse": true
+    },
+    {
+      "role": "candidate_commit",
+      "request": {
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+        "role": "candidate_commit"
+      },
+      "complete_api_body": {
+        "size_bytes": 1238,
+        "sha256": "05f8a756c51134d22a9a59062293768ff8a98c07601f3ba34d3e62d5c159e34e",
+        "git_blob": "9e58a3fcd0fa6b85d92f605fca11805ee2c0252e"
+      },
+      "full_readback": true,
+      "raw_tool_response_cached_before_parse": true
+    },
+    {
+      "role": "parent_tree",
+      "request": {
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/6ecc300e4ea175bbc49881cb1e4c173f1090a40a?recursive=1",
+        "tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+        "recursive": true
+      },
+      "complete_api_body": {
+        "size_bytes": 2431770,
+        "sha256": "77249e7b2e81b3ddcaf4efb5865a7aa63ade9fa7f8007a1de5a5f7fcc36ffa31",
+        "git_blob": "53e3f40c3e40eb2518b854052a2cd410ff1e58e9"
+      },
+      "full_readback": true,
+      "raw_tool_response_cached_before_parse": true
+    },
+    {
+      "role": "candidate_tree",
+      "request": {
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/15c459566f0d7ca062353745132aa289043fa442?recursive=1",
+        "tree": "15c459566f0d7ca062353745132aa289043fa442",
+        "recursive": true
+      },
+      "complete_api_body": {
+        "size_bytes": 2432036,
+        "sha256": "116900457803e3d3aa46224f3b5c5c911514e5cf02232819a2f3e10d63747803",
+        "git_blob": "196b359d20122a9e9ef0e2e1b2fb08e25b234f4e"
+      },
+      "full_readback": true,
+      "raw_tool_response_cached_before_parse": true
+    }
+  ],
+  "original_requests": 0,
+  "ref_actions": 0,
+  "native_actions": 0
+}

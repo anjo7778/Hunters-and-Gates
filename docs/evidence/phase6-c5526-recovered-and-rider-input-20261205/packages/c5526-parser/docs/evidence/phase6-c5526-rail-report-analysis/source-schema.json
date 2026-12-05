@@ -1,0 +1,334 @@
+{
+  "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "sources": {
+    "native_helper": "69953c987e45ccec72e859372326875db6fd88bd",
+    "native_parent": "e8b763fb13f8b6d934776aee0b91d63b4056c632",
+    "controller_helper": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+    "transit": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+    "watchdog": "2463c834d44120840a6cbc40218e873d90739f9b",
+    "strict_utility": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "world": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+  },
+  "native": {
+    "kinds": [
+      "start",
+      "admission",
+      "authority_mutation",
+      "stop",
+      "nonexit_send",
+      "scheduling",
+      "segment",
+      "server_disembark",
+      "client_exit",
+      "gangway_clear",
+      "empty_clear"
+    ],
+    "roles": [
+      "start_first",
+      "start_latest",
+      "start_first_attached",
+      "admission_first",
+      "admission_latest",
+      "admission_first_false",
+      "authority_mutation_first",
+      "authority_mutation_latest",
+      "gangway_clear_first",
+      "gangway_clear_latest",
+      "empty_clear_first",
+      "empty_clear_latest",
+      "stop_first",
+      "stop_latest",
+      "nonexit_send_first",
+      "nonexit_send_latest",
+      "scheduling_first",
+      "scheduling_latest",
+      "segment_first",
+      "segment_latest",
+      "server_disembark_first",
+      "server_disembark_latest",
+      "client_exit_first",
+      "client_exit_latest"
+    ],
+    "operands": [
+      "origin_stop_present",
+      "origin_platform_present",
+      "destination_stop_present",
+      "destination_platform_present",
+      "server_cycle",
+      "route_available",
+      "departure_cycle",
+      "origin_ready",
+      "distance_squared",
+      "this_platform",
+      "next_platform",
+      "this_route",
+      "next_route",
+      "door_multiplier",
+      "required_origin_platform",
+      "required_destination_platform",
+      "expected_this_route",
+      "expected_next_route",
+      "original_on_vehicle"
+    ],
+    "common": [
+      "id",
+      "original_call",
+      "kind",
+      "nanos",
+      "threads",
+      "completion",
+      "text_truncated"
+    ],
+    "columns": {
+      "start": [
+        "arguments",
+        "before",
+        "after",
+        "after_selected_local_id_car",
+        "can_mount",
+        "box_contains"
+      ],
+      "admission": [
+        "packet",
+        "packet_summary_available",
+        "original_reject_calls",
+        "last_original_reject_vehicle",
+        "last_original_reject_reason",
+        "guard_result",
+        "operand_capture_available",
+        "operand_omissions",
+        "operands",
+        "simulator_return",
+        "on_vehicle"
+      ],
+      "authority_mutation": [
+        "operation",
+        "arguments",
+        "same_original_simulator_reference",
+        "receiver_identity_hash",
+        "binding_original_admission_call"
+      ],
+      "stop": [
+        "before",
+        "exit_argument",
+        "after"
+      ],
+      "nonexit_send": [
+        "before",
+        "exit_argument",
+        "after"
+      ],
+      "scheduling": [
+        "packet",
+        "packet_summary_available"
+      ],
+      "segment": [
+        "scheduled_call_and_segment_bytes"
+      ],
+      "server_disembark": [
+        "actual_vehicle_argument",
+        "original_connection_present"
+      ],
+      "client_exit": [
+        "actual_vehicle_argument"
+      ],
+      "gangway_clear": [
+        "clear_site",
+        "after",
+        "original_move_vehicle"
+      ],
+      "empty_clear": [
+        "clear_site",
+        "after",
+        "original_move_vehicle"
+      ]
+    },
+    "contexts": 2,
+    "roles_per_context": 24,
+    "parent_kind_events": {
+      "admission": [
+        "allow_packet_begin",
+        "allow_packet_return"
+      ],
+      "stop": [
+        "native_stop_riding_begin",
+        "native_stop_riding_return"
+      ],
+      "nonexit_send": [
+        "native_send_update_begin",
+        "native_send_update_return"
+      ],
+      "scheduling": [
+        "native_packet_send_scheduling_begin",
+        "native_packet_send_scheduling_return"
+      ],
+      "segment": [
+        "native_transport_consumer_begin",
+        "native_transport_consumer_return"
+      ],
+      "server_disembark": [
+        "server_disembark_begin",
+        "server_disembark_return"
+      ],
+      "client_exit": [
+        "client_exit_handler_begin",
+        "client_exit_handler_return"
+      ],
+      "gangway_clear": [
+        "native_move_player_gangway_clear_after_original_write"
+      ],
+      "empty_clear": [
+        "native_move_player_empty_clamp_clear_after_original_write"
+      ],
+      "authority_mutation_binding": [
+        "allow_packet_begin",
+        "allow_packet_return"
+      ]
+    }
+  },
+  "controller": {
+    "limit_columns": [
+      "contexts",
+      "role_rows",
+      "captures_per_context",
+      "frozen_and_parent_component_bytes",
+      "parent_line_chars",
+      "display_utf16",
+      "model_utf16"
+    ],
+    "fragment_limit_columns": [
+      "UTF16_units_per_fragment",
+      "fragments_per_row"
+    ],
+    "decoded_row_columns": [
+      "id",
+      "step",
+      "point_ns",
+      "point",
+      "local_query_evaluated",
+      "requested_vehicle",
+      "local_query_result",
+      "has_approach",
+      "identity_complete",
+      "numeric_complete",
+      "state"
+    ],
+    "state_columns": [
+      "path",
+      "recovery",
+      "selected",
+      "approach_door",
+      "released_door",
+      "same_current_player",
+      "prepared",
+      "rider",
+      "wait",
+      "last_stored_reading"
+    ],
+    "path_columns": [
+      "size",
+      "index",
+      "from",
+      "waypoint",
+      "goal",
+      "planned_ns",
+      "height_changing",
+      "entering"
+    ],
+    "support_columns": [
+      "block",
+      "top_box",
+      "center"
+    ],
+    "door_columns": [
+      "vehicle",
+      "model",
+      "car",
+      "box",
+      "target"
+    ],
+    "prepared_columns": [
+      "sequence",
+      "held",
+      "held_recorded",
+      "closed",
+      "goal",
+      "support",
+      "door",
+      "same_current_player"
+    ],
+    "reading_columns": [
+      "server_tick",
+      "native_millis",
+      "observed_ns",
+      "riding_vehicle"
+    ],
+    "roles": [
+      "first_local",
+      "first_local_true",
+      "first_null_with_approach",
+      "first_null_after_local_true",
+      "latest_captured_local",
+      "latest_captured_null"
+    ],
+    "small_columns": [
+      "selected:vehicle/model",
+      "same_current_player:approach/released",
+      "rider:done/requests",
+      "wait:height_lost/drift/posture"
+    ],
+    "context_count_columns": [
+      "normal_points",
+      "captured_points",
+      "cap_omissions",
+      "posture_return_copies",
+      "posture_copy_omissions"
+    ],
+    "count_columns": [
+      "extra_contexts",
+      "stale_completions",
+      "closed_points",
+      "wrong_thread",
+      "observer_errors",
+      "publication_refusals"
+    ],
+    "limits": [
+      4,
+      6,
+      131072,
+      65536,
+      512,
+      48,
+      128
+    ],
+    "fragment_limits": [
+      256,
+      32
+    ]
+  },
+  "boarding_contexts": [
+    [
+      "international_train",
+      "1"
+    ],
+    [
+      "return_train",
+      "1"
+    ],
+    [
+      "metro_transfer",
+      "1"
+    ],
+    [
+      "metro_transfer",
+      "2"
+    ]
+  ],
+  "posture_reasons": [
+    "platform_height_lost",
+    "first_wait_drift",
+    "client_wait_crouch_observed"
+  ],
+  "max_posture_appearances": 44,
+  "max_timeline_rows": 116
+}

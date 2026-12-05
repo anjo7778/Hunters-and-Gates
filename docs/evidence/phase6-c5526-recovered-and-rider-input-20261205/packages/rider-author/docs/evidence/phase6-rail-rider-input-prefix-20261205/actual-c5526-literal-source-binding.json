@@ -1,0 +1,1203 @@
+{
+  "schema": 1,
+  "kind": "c5526_actual_controller_chronology_literal_and_source_binding",
+  "report_identity": {
+    "size_bytes": 881236,
+    "sha256": "f8baf9a1fb77a4c4a90ccff888d5d242fce5e101c967eef00547065ee9dbc102",
+    "git_blob": "c10a599bf4ac7f2e117463e99beceb2f9af0cfbf"
+  },
+  "derived_identity": {
+    "size_bytes": 343837,
+    "sha256": "1c3c3be817d310231a76266dc5a8f162084c8203fae167225b4750d51286e490",
+    "git_blob": "3567746561743b69ac169ca64e49a0c2a5a4b9b4"
+  },
+  "recovery_identity": {
+    "size_bytes": 3527,
+    "sha256": "10299ce48abb79283aa4fa844a1c024ac9fd877c2b75814e1aec59b3aaafef9e",
+    "git_blob": "3127005084b11d86481c762946eb0bea16b00ca1"
+  },
+  "report_spans": {
+    "/schema": {
+      "character_start": 14,
+      "character_end": 15,
+      "raw": "1",
+      "identity": {
+        "size_bytes": 1,
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "git_blob": "56a6051ca2b02b04ef92d5150c9ef600403cb1de"
+      }
+    },
+    "/status": {
+      "character_start": 29,
+      "character_end": 37,
+      "raw": "\"failed\"",
+      "identity": {
+        "size_bytes": 8,
+        "sha256": "33d04bd775e7b6c6436742508b41fa693a15bd2c902fcd994253392abd717740",
+        "git_blob": "8a904087700d38da425fc91f94be46d0383c40d1"
+      }
+    },
+    "/source_commit": {
+      "character_start": 58,
+      "character_end": 100,
+      "raw": "\"c5526fa75a0f7e34846b0f512a47be13b93b1da6\"",
+      "identity": {
+        "size_bytes": 42,
+        "sha256": "4b2b30936ea503a189c45626eded3741b96ee218a4c932bbc7bc46728736fd47",
+        "git_blob": "93d5c0dd070002d6e2d0b8312ef36c570209db81"
+      }
+    },
+    "/recorded_at": {
+      "character_start": 119,
+      "character_end": 151,
+      "raw": "\"2026-12-05T16:03:55.792160736Z\"",
+      "identity": {
+        "size_bytes": 32,
+        "sha256": "71972804f528d48c5054913e564fd69c184009996c4986a18df4227d82bc645d",
+        "git_blob": "f096bfc1b5353923a11a8aee60873e54f3dccd12"
+      }
+    },
+    "/current_step": {
+      "character_start": 171,
+      "character_end": 239,
+      "raw": "\"walk through the actual native open doors for metro_transfer leg 1\"",
+      "identity": {
+        "size_bytes": 68,
+        "sha256": "88328e0c623b40250cd259cef64e66872ec1b25fb112803ceaa0a1071474b060",
+        "git_blob": "9b13f2538a7be15fee32143f2b578acc8ab1e3f5"
+      }
+    },
+    "/error": {
+      "character_start": 252,
+      "character_end": 413,
+      "raw": "\"java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded\"",
+      "identity": {
+        "size_bytes": 161,
+        "sha256": "98e34fa3d962208c6daa97b17962ad4af028a9e9c07b942bddc4771cb6c9fb92",
+        "git_blob": "968603d2821077250ca7987bc9941b65df199a38"
+      }
+    },
+    "/fixture_total_limit_millis": {
+      "character_start": 2307,
+      "character_end": 2314,
+      "raw": "4500000",
+      "identity": {
+        "size_bytes": 7,
+        "sha256": "415e90d9e30d50997751b49a2fbe5e9e418ddd3c9195d04376076ce5af2d35aa",
+        "git_blob": "81c69e928474297d336a6e10ec23964edb3f726f"
+      }
+    },
+    "/rail_boarding_controller_observation": {
+      "character_start": 67019,
+      "character_end": 70539,
+      "raw": "{\n    \"schema\": 1,\n    \"kind\": \"existing_rail_controller_scalar_boundaries_v1\",\n    \"limits\": [\n      4,\n      6,\n      131072,\n      65536,\n      512,\n      48,\n      128\n    ],\n    \"limit_columns\": [\n      \"contexts\",\n      \"role_rows\",\n      \"captures_per_context\",\n      \"frozen_and_parent_component_bytes\",\n      \"parent_line_chars\",\n      \"display_utf16\",\n      \"model_utf16\"\n    ],\n    \"scope\": \"Normal original local-check and selected-null-before-clear points; not terminal native state or accepted boarding\",\n    \"encoding\": \"rows\\u003d[id,fragments]; concatenate fragments in array order then parse one JSON row. Finite doubles/longs are round-trip strings; display\\u003d[prefix,omitted UTF16]; null\\u003dunobserved/inapplicable\",\n    \"fragment_limits\": [\n      256,\n      32\n    ],\n    \"fragment_limit_columns\": [\n      \"UTF16_units_per_fragment\",\n      \"fragments_per_row\"\n    ],\n    \"identity_scope\": \"Incomplete identity or nonfinite numeric fields cannot establish equality; no observed value re-enters native control\",\n    \"closed\": true,\n    \"step\": \"786\",\n    \"publication\": \"787\",\n    \"transition_ns\": \"3229304409442\",\n    \"decoded_row_columns\": [\n      \"id\",\n      \"step\",\n      \"point_ns\",\n      \"point\",\n      \"local_query_evaluated\",\n      \"requested_vehicle\",\n      \"local_query_result\",\n      \"has_approach\",\n      \"identity_complete\",\n      \"numeric_complete\",\n      \"state\"\n    ],\n    \"state_columns\": [\n      \"path\",\n      \"recovery\",\n      \"selected\",\n      \"approach_door\",\n      \"released_door\",\n      \"same_current_player\",\n      \"prepared\",\n      \"rider\",\n      \"wait\",\n      \"last_stored_reading\"\n    ],\n    \"path_columns\": [\n      \"size\",\n      \"index\",\n      \"from\",\n      \"waypoint\",\n      \"goal\",\n      \"planned_ns\",\n      \"height_changing\",\n      \"entering\"\n    ],\n    \"support_columns\": [\n      \"block\",\n      \"top_box\",\n      \"center\"\n    ],\n    \"door_columns\": [\n      \"vehicle\",\n      \"model\",\n      \"car\",\n      \"box\",\n      \"target\"\n    ],\n    \"prepared_columns\": [\n      \"sequence\",\n      \"held\",\n      \"held_recorded\",\n      \"closed\",\n      \"goal\",\n      \"support\",\n      \"door\",\n      \"same_current_player\"\n    ],\n    \"reading_columns\": [\n      \"server_tick\",\n      \"native_millis\",\n      \"observed_ns\",\n      \"riding_vehicle\"\n    ],\n    \"posture_copy_scope\": \"At most 1536 parent bytes per copy in the original eight-history/three-first-reason receipt; those copies are separate from this scalar-history cap\",\n    \"roles\": [\n      \"first_local\",\n      \"first_local_true\",\n      \"first_null_with_approach\",\n      \"first_null_after_local_true\",\n      \"latest_captured_local\",\n      \"latest_captured_null\"\n    ],\n    \"small_columns\": [\n      \"selected:vehicle/model\",\n      \"same_current_player:approach/released\",\n      \"rider:done/requests\",\n      \"wait:height_lost/drift/posture\"\n    ],\n    \"context_count_columns\": [\n      \"normal_points\",\n      \"captured_points\",\n      \"cap_omissions\",\n      \"posture_return_copies\",\n      \"posture_copy_omissions\"\n    ],\n    \"contexts\": [],\n    \"counts\": [\n      \"0\",\n      \"0\",\n      \"0\",\n      \"51030\",\n      \"0\",\n      \"0\"\n    ],\n    \"count_columns\": [\n      \"extra_contexts\",\n      \"stale_completions\",\n      \"closed_points\",\n      \"wrong_thread\",\n      \"observer_errors\",\n      \"publication_refusals\"\n    ],\n    \"saturated\": false,\n    \"last_error\": null,\n    \"freshness\": \"Rows are sequential scalar copies; latest means latest captured before any cap. Timeout consumes the last frozen value without querying native state.\"\n  }",
+      "identity": {
+        "size_bytes": 3520,
+        "sha256": "e8e58e0d5baecbfcce51c4a41a0acf71990650c9ef9e2b61e2989e3c1fdc4bf5",
+        "git_blob": "00ed6e661bd0891c2d0814f36706501cec5c5a2c"
+      }
+    },
+    "/native_waits/metro_transfer/budget_millis": {
+      "character_start": 71714,
+      "character_end": 71721,
+      "raw": "2207100",
+      "identity": {
+        "size_bytes": 7,
+        "sha256": "56563918dad971d3dfdc8e14469bf0442dcc120f24207a7639f6a11186c8138e",
+        "git_blob": "caa91ace229fc92eb62b6d7c11a48cf13b9bc147"
+      }
+    },
+    "/native_waits/metro_transfer/deadline_native_millis": {
+      "character_start": 72810,
+      "character_end": 72823,
+      "raw": "1796488111728",
+      "identity": {
+        "size_bytes": 13,
+        "sha256": "3dd7a92c1896898831aa0f3517dae333f698284ed231d69dabfd7fd0c6adf68e",
+        "git_blob": "9ff6a6620728d32bb38db2db47e1108ef83f7efd"
+      }
+    },
+    "/native_waits/metro_transfer/progress/0": {
+      "character_start": 72853,
+      "character_end": 73012,
+      "raw": "{\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 37142,\n          \"native_millis\": 1796485904628,\n          \"wall_elapsed_millis\": 0\n        }",
+      "identity": {
+        "size_bytes": 159,
+        "sha256": "edf5acf3ccbcacb7826df9b1494808c7d0f5c3db1922ae767a724f4c69ecdff9",
+        "git_blob": "152b434f5a28e6e5f27d0840ab025afdec92f0b9"
+      }
+    },
+    "/native_waits/metro_transfer/progress/123": {
+      "character_start": 94197,
+      "character_end": 94361,
+      "raw": "{\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 42133,\n          \"native_millis\": 1796486154178,\n          \"wall_elapsed_millis\": 249539\n        }",
+      "identity": {
+        "size_bytes": 164,
+        "sha256": "c44336a186608e998ca6436b81549d895aba7fbbddc580864a9bd525aba00cf5",
+        "git_blob": "2c9617456fe2db0b1fe3aa9e5049cbb868919eee"
+      }
+    },
+    "/native_waits/metro_transfer/entry_native_millis": {
+      "character_start": 100946,
+      "character_end": 100959,
+      "raw": "1796485904628",
+      "identity": {
+        "size_bytes": 13,
+        "sha256": "4dc945807c080c9e7455ce1d2d7859901fb7f7b215e2d9e9f7398277573863ef",
+        "git_blob": "929ca46d74670142dfe00baaaa458dec2e2306a5"
+      }
+    },
+    "/native_journey_observations/metro_transfer_leg1_boarding/history/6": {
+      "character_start": 140583,
+      "character_end": 144837,
+      "raw": "{\n          \"observation_reason\": \"first_wait_drift\",\n          \"server_player\": {\n            \"on_ground\": false,\n            \"crouching\": false,\n            \"no_physics\": false,\n            \"entity_invulnerable\": false,\n            \"uuid\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n            \"position\": [\n              287.34321589311185,\n              84.92159999847412,\n              -192.75336385000847\n            ],\n            \"flying\": false,\n            \"no_gravity\": false,\n            \"shift_down\": true,\n            \"velocity\": [\n              0.0,\n              -0.7170746714356033,\n              0.0\n            ],\n            \"pose\": \"STANDING\",\n            \"nearby_original_bodies\": [],\n            \"game_mode\": \"survival\",\n            \"server_tick\": 42159\n          },\n          \"trigger_client\": {\n            \"crouching\": false,\n            \"validated_platform\": [\n              290.5,\n              85.0,\n              -190.5\n            ],\n            \"position\": [\n              287.34321589311185,\n              85.0,\n              -192.75336385000847\n            ],\n            \"crouch_key\": true,\n            \"shift_down\": false,\n            \"client_tick\": 42158,\n            \"jump_key\": false,\n            \"velocity\": [\n              0.0,\n              -0.0784000015258789,\n              0.0\n            ],\n            \"forward_key\": false,\n            \"on_ground\": false\n          },\n          \"fleet\": [\n            {\n              \"door_multiplier\": -1,\n              \"vehicle\": \"7465799030834149186\",\n              \"on_route\": false,\n              \"next_route\": \"1752635760023450680\",\n              \"head\": [\n                -653.0,\n                84.0,\n                -191.5\n              ],\n              \"next_platform\": \"9038626063292766806\",\n              \"current_route\": \"0\",\n              \"siding\": \"-8267281000693006136\",\n              \"current_platform\": \"9038626063292766806\"\n            },\n            {\n              \"door_multiplier\": -1,\n              \"vehicle\": \"5763343161344690827\",\n              \"on_route\": true,\n              \"next_route\": \"-198766831421999288\",\n              \"head\": [\n                287.5,\n                84.0,\n                -181.13839599999937\n              ],\n              \"next_platform\": \"-451172853333650382\",\n              \"current_route\": \"-198766831421999288\",\n              \"siding\": \"4264847881388930270\",\n              \"current_platform\": \"-8871092428451730219\"\n            }\n          ],\n          \"client_tick\": 42160,\n          \"sample\": 27,\n          \"client_posture\": {\n            \"velocity\": [\n              0.0,\n              -0.230527368912964,\n              0.0\n            ],\n            \"forward_key\": false,\n            \"shift_down\": true,\n            \"jump_key\": false,\n            \"position\": [\n              287.34321589311185,\n              84.76636799395752,\n              -192.75336385000847\n            ],\n            \"crouching\": true,\n            \"client_tick\": 42160,\n            \"on_ground\": false,\n            \"crouch_key\": true\n          },\n          \"client_visible_vehicles\": 1,\n          \"client_vehicle_ids\": [\n            \"5763343161344690827\"\n          ],\n          \"native_millis\": 1796486155478,\n          \"native_client\": {\n            \"registered\": true,\n            \"update_radius\": 80.0,\n            \"component_vehicle_visibility\": [\n              {\n                \"pending_native_update\": false,\n                \"vehicle\": \"7465799030834149186\",\n                \"kept_this_native_frame\": false,\n                \"in_server_existing_view\": false\n              },\n              {\n                \"pending_native_update\": false,\n                \"vehicle\": \"5763343161344690827\",\n                \"kept_this_native_frame\": false,\n                \"in_server_existing_view\": true\n              }\n            ],\n            \"scope\": \"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\n            \"position\": [\n              286,\n              86,\n              -193\n            ]\n          },\n          \"server_tick\": 42159,\n          \"client_player\": [\n            287.34321589311185,\n            84.76636799395752,\n            -192.75336385000847\n          ]\n        }",
+      "identity": {
+        "size_bytes": 4254,
+        "sha256": "cb21674bcac16ebcc340c23d455d9988a17a23d98a5c33e469183fc48bd031df",
+        "git_blob": "85c512a0efed385f7ae9f5102b1f6815bd1821c5"
+      }
+    },
+    "/native_journey_observations/metro_transfer_leg1_boarding/history/7": {
+      "character_start": 144847,
+      "character_end": 149077,
+      "raw": "{\n          \"observation_reason\": \"platform_height_lost\",\n          \"server_player\": {\n            \"on_ground\": true,\n            \"crouching\": true,\n            \"no_physics\": false,\n            \"entity_invulnerable\": false,\n            \"uuid\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n            \"position\": [\n              287.34321589311185,\n              84.0,\n              -192.75336385000847\n            ],\n            \"flying\": false,\n            \"no_gravity\": false,\n            \"shift_down\": true,\n            \"velocity\": [\n              0.0,\n              -0.30431682745754424,\n              0.0\n            ],\n            \"pose\": \"CROUCHING\",\n            \"nearby_original_bodies\": [],\n            \"game_mode\": \"survival\",\n            \"server_tick\": 42164\n          },\n          \"trigger_client\": {\n            \"crouching\": true,\n            \"validated_platform\": [\n              290.5,\n              85.0,\n              -190.5\n            ],\n            \"position\": [\n              287.34321589311185,\n              84.23152379758702,\n              -192.75336385000847\n            ],\n            \"crouch_key\": true,\n            \"shift_down\": true,\n            \"client_tick\": 42162,\n            \"jump_key\": false,\n            \"velocity\": [\n              0.0,\n              -0.37663049823865513,\n              0.0\n            ],\n            \"forward_key\": false,\n            \"on_ground\": false\n          },\n          \"fleet\": [\n            {\n              \"door_multiplier\": -1,\n              \"vehicle\": \"7465799030834149186\",\n              \"on_route\": false,\n              \"next_route\": \"1752635760023450680\",\n              \"head\": [\n                -653.0,\n                84.0,\n                -191.5\n              ],\n              \"next_platform\": \"9038626063292766806\",\n              \"current_route\": \"0\",\n              \"siding\": \"-8267281000693006136\",\n              \"current_platform\": \"9038626063292766806\"\n            },\n            {\n              \"door_multiplier\": -1,\n              \"vehicle\": \"5763343161344690827\",\n              \"on_route\": true,\n              \"next_route\": \"-198766831421999288\",\n              \"head\": [\n                287.5,\n                84.0,\n                -180.5873959999999\n              ],\n              \"next_platform\": \"-451172853333650382\",\n              \"current_route\": \"-198766831421999288\",\n              \"siding\": \"4264847881388930270\",\n              \"current_platform\": \"-8871092428451730219\"\n            }\n          ],\n          \"client_tick\": 42164,\n          \"sample\": 28,\n          \"client_posture\": {\n            \"velocity\": [\n              0.0,\n              -0.0784000015258789,\n              0.0\n            ],\n            \"forward_key\": false,\n            \"shift_down\": true,\n            \"jump_key\": false,\n            \"position\": [\n              287.34321589311185,\n              84.0,\n              -192.75336385000847\n            ],\n            \"crouching\": true,\n            \"client_tick\": 42164,\n            \"on_ground\": true,\n            \"crouch_key\": true\n          },\n          \"client_visible_vehicles\": 1,\n          \"client_vehicle_ids\": [\n            \"5763343161344690827\"\n          ],\n          \"native_millis\": 1796486155728,\n          \"native_client\": {\n            \"registered\": true,\n            \"update_radius\": 80.0,\n            \"component_vehicle_visibility\": [\n              {\n                \"pending_native_update\": false,\n                \"vehicle\": \"7465799030834149186\",\n                \"kept_this_native_frame\": false,\n                \"in_server_existing_view\": false\n              },\n              {\n                \"pending_native_update\": false,\n                \"vehicle\": \"5763343161344690827\",\n                \"kept_this_native_frame\": false,\n                \"in_server_existing_view\": true\n              }\n            ],\n            \"scope\": \"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\n            \"position\": [\n              286,\n              86,\n              -193\n            ]\n          },\n          \"server_tick\": 42164,\n          \"client_player\": [\n            287.34321589311185,\n            84.0,\n            -192.75336385000847\n          ]\n        }",
+      "identity": {
+        "size_bytes": 4230,
+        "sha256": "8eec6f2a7d3ebb1af1a003149925408eca9b8214e0edd5586e48b71f6b243ab7",
+        "git_blob": "430944029c83f36b9dde09667eed354cf601ffdd"
+      }
+    },
+    "/native_journey_observations/metro_transfer_leg1_rail_rider_input": {
+      "character_start": 149359,
+      "character_end": 154394,
+      "raw": "{\n      \"event_limit\": 5,\n      \"scope\": \"Ordinary keys after actual native client entry; original server admission and frozen timetable remain mandatory\",\n      \"events\": {\n        \"native_relative_motion_observed\": {\n          \"native_vehicle\": \"5763343161344690827\",\n          \"last_authoritative_riding_vehicle\": \"\",\n          \"journey\": \"metro_transfer\",\n          \"ticket\": \"6e06d009-dca6-4ccd-b139-c6f1a932e07c\",\n          \"car\": 0,\n          \"selected_native_door\": {\n            \"car\": 0,\n            \"world_target\": [\n              286.125,\n              85.05,\n              -193.0\n            ],\n            \"native_platform_validation\": true,\n            \"native_door_box\": [\n              1.25,\n              1.0,\n              -0.875,\n              1.5,\n              1.0,\n              0.875\n            ],\n            \"native_model\": \"light_rail_3r_rht\"\n          },\n          \"client_posture\": {\n            \"velocity\": [\n              0.0,\n              0.0,\n              0.0\n            ],\n            \"forward_key\": false,\n            \"shift_down\": false,\n            \"jump_key\": false,\n            \"position\": [\n              287.15229707894594,\n              85.0,\n              -192.5238399626887\n            ],\n            \"crouching\": false,\n            \"client_tick\": 42139,\n            \"on_ground\": false,\n            \"crouch_key\": false\n          },\n          \"actual_forward_input\": 0.98,\n          \"native_relative_position\": [\n            0.6765075712073889,\n            1.0,\n            -0.5515218030079776\n          ],\n          \"phase\": \"native_relative_motion_observed\",\n          \"native_floor_target\": [],\n          \"native_model\": \"light_rail_3r_rht\",\n          \"ordinary_input_requests\": 3\n        },\n        \"ordinary_native_rider_input_requested\": {\n          \"native_vehicle\": \"5763343161344690827\",\n          \"last_authoritative_riding_vehicle\": \"\",\n          \"journey\": \"metro_transfer\",\n          \"ticket\": \"6e06d009-dca6-4ccd-b139-c6f1a932e07c\",\n          \"car\": 0,\n          \"selected_native_door\": {\n            \"car\": 0,\n            \"world_target\": [\n              286.125,\n              85.05,\n              -193.0\n            ],\n            \"native_platform_validation\": true,\n            \"native_door_box\": [\n              1.25,\n              1.0,\n              -0.875,\n              1.5,\n              1.0,\n              0.875\n            ],\n            \"native_model\": \"light_rail_3r_rht\"\n          },\n          \"client_posture\": {\n            \"velocity\": [\n              0.0,\n              0.0,\n              0.0\n            ],\n            \"forward_key\": true,\n            \"shift_down\": false,\n            \"jump_key\": false,\n            \"position\": [\n              286.67500001192093,\n              85.0,\n              -192.04604864073826\n            ],\n            \"crouching\": false,\n            \"client_tick\": 42136,\n            \"on_ground\": false,\n            \"crouch_key\": false\n          },\n          \"actual_forward_input\": 0.0,\n          \"native_relative_position\": [\n            0.824999988079071,\n            1.0,\n            -0.699999988079071\n          ],\n          \"phase\": \"ordinary_native_rider_input_requested\",\n          \"native_floor_target\": [\n            0.8248999880790711,\n            1.0,\n            -0.6998999880790711\n          ],\n          \"native_model\": \"light_rail_3r_rht\",\n          \"ordinary_input_requests\": 1\n        },\n        \"client_riding_unacknowledged\": {\n          \"native_vehicle\": \"5763343161344690827\",\n          \"last_authoritative_riding_vehicle\": \"\",\n          \"journey\": \"metro_transfer\",\n          \"ticket\": \"6e06d009-dca6-4ccd-b139-c6f1a932e07c\",\n          \"car\": 0,\n          \"selected_native_door\": {\n            \"car\": 0,\n            \"world_target\": [\n              286.125,\n              85.05,\n              -193.0\n            ],\n            \"native_platform_validation\": true,\n            \"native_door_box\": [\n              1.25,\n              1.0,\n              -0.875,\n              1.5,\n              1.0,\n              0.875\n            ],\n            \"native_model\": \"light_rail_3r_rht\"\n          },\n          \"client_posture\": {\n            \"velocity\": [\n              0.0,\n              0.0,\n              0.0\n            ],\n            \"forward_key\": false,\n            \"shift_down\": false,\n            \"jump_key\": false,\n            \"position\": [\n              286.67500001192093,\n              85.0,\n              -192.04567664073784\n            ],\n            \"crouching\": false,\n            \"client_tick\": 42134,\n            \"on_ground\": false,\n            \"crouch_key\": false\n          },\n          \"actual_forward_input\": 0.0,\n          \"native_relative_position\": [\n            1.425000011920929,\n            1.0,\n            -0.699999988079071\n          ],\n          \"phase\": \"client_riding_unacknowledged\",\n          \"native_floor_target\": [],\n          \"native_model\": \"light_rail_3r_rht\",\n          \"ordinary_input_requests\": 0\n        }\n      },\n      \"input_request_limit\": 32,\n      \"schema\": 1\n    }",
+      "identity": {
+        "size_bytes": 5035,
+        "sha256": "80f6b8bcdc0c585d97138b75305cccd00e3e653d23979e6a3716509c745025af",
+        "git_blob": "12c89698f57f448a3abbfd1630dd751284dab48e"
+      }
+    },
+    "/native_journey_observations/metro_transfer_leg1_boarding_decisions/history/14": {
+      "character_start": 363037,
+      "character_end": 368034,
+      "raw": "{\n          \"journey\": \"metro_transfer\",\n          \"last_native_fleet\": [\n            {\n              \"door_multiplier\": -1,\n              \"vehicle\": \"7465799030834149186\",\n              \"on_route\": false,\n              \"next_route\": \"1752635760023450680\",\n              \"head\": [\n                -653.0,\n                84.0,\n                -191.5\n              ],\n              \"next_platform\": \"9038626063292766806\",\n              \"current_route\": \"0\",\n              \"siding\": \"-8267281000693006136\",\n              \"current_platform\": \"9038626063292766806\"\n            },\n            {\n              \"door_multiplier\": -1,\n              \"vehicle\": \"5763343161344690827\",\n              \"on_route\": true,\n              \"next_route\": \"-198766831421999288\",\n              \"head\": [\n                287.5,\n                84.0,\n                -204.27060829962466\n              ],\n              \"next_platform\": \"-451172853333650382\",\n              \"current_route\": \"-198766831421999288\",\n              \"siding\": \"4264847881388930270\",\n              \"current_platform\": \"-8871092428451730219\"\n            }\n          ],\n          \"destination_platform\": \"-451172853333650382\",\n          \"counts\": [\n            1,\n            1,\n            1,\n            1,\n            3,\n            3\n          ],\n          \"on_ground\": true,\n          \"selected\": \"5763343161344690827\",\n          \"player\": [\n            288.60039954555276,\n            85.0,\n            -190.5\n          ],\n          \"route\": \"-198766831421999288\",\n          \"below_player\": \"Block{minecraft:air}\",\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"last_native_millis\": 1796486146028,\n          \"actual_waiting_input\": {\n            \"velocity\": [\n              -0.11758154782898447,\n              -0.0784000015258789,\n              6.552841365123628E-18\n            ],\n            \"forward_key\": true,\n            \"shift_down\": false,\n            \"jump_key\": false,\n            \"position\": [\n              288.60039954555276,\n              85.0,\n              -190.5\n            ],\n            \"crouching\": false,\n            \"client_tick\": 42010,\n            \"on_ground\": true,\n            \"crouch_key\": false\n          },\n          \"last_server_tick\": 41970,\n          \"origin_platform\": \"-8871092428451730219\",\n          \"fleet\": [\n            {\n              \"origin\": \"-8871092428451730219\",\n              \"destination\": \"-451172853333650382\",\n              \"door_multiplier\": 1,\n              \"vehicle\": \"5763343161344690827\",\n              \"route\": \"-198766831421999288\",\n              \"native_doors_open\": true,\n              \"next_route\": \"-198766831421999288\",\n              \"head\": [\n                287.5,\n                84.0,\n                -204.5\n              ],\n              \"moving\": false\n            }\n          ],\n          \"doors\": [\n            {\n              \"platform_valid\": true,\n              \"target\": [\n                286.125,\n                85.05,\n                -187.0\n              ],\n              \"vertical_difference\": 0.04999999999999716,\n              \"model\": \"light_rail_3r_rht\",\n              \"vehicle\": \"5763343161344690827\",\n              \"native_bounds\": [\n                1.25,\n                1.0,\n                -6.875,\n                1.5,\n                1.0,\n                -5.125\n              ],\n              \"distance_squared\": 18.38010291012282,\n              \"below_target\": \"Block{minecraft:air}\"\n            },\n            {\n              \"platform_valid\": true,\n              \"target\": [\n                286.125,\n                85.05,\n                -193.0\n              ],\n              \"vertical_difference\": 0.04999999999999716,\n              \"model\": \"light_rail_3r_rht\",\n              \"vehicle\": \"5763343161344690827\",\n              \"native_bounds\": [\n                1.25,\n                1.0,\n                -0.875,\n                1.5,\n                1.0,\n                0.875\n              ],\n              \"distance_squared\": 12.380102910122819,\n              \"below_target\": \"Block{minecraft:air}\"\n            },\n            {\n              \"platform_valid\": true,\n              \"target\": [\n                286.125,\n                85.05,\n                -199.0\n              ],\n              \"vertical_difference\": 0.04999999999999716,\n              \"model\": \"light_rail_3r_rht\",\n              \"vehicle\": \"5763343161344690827\",\n              \"native_bounds\": [\n                1.25,\n                1.0,\n                5.125,\n                1.5,\n                1.0,\n                6.875\n              ],\n              \"distance_squared\": 78.38010291012282,\n              \"below_target\": \"Block{minecraft:air}\"\n            }\n          ],\n          \"sample\": 121,\n          \"client_tick\": 42010,\n          \"horizontal_collision\": false\n        }",
+      "identity": {
+        "size_bytes": 4997,
+        "sha256": "0bad694a0e0c7bc824e0f6c04878965e739e51a8a904de7ca858cbab1c53ebd9",
+        "git_blob": "4775bb3994a98aa4540f362f33a1b37a821e5492"
+      }
+    },
+    "/native_journey_observations/metro_transfer_leg1_boarding_decisions/history/15": {
+      "character_start": 368044,
+      "character_end": 371156,
+      "raw": "{\n          \"journey\": \"metro_transfer\",\n          \"last_native_fleet\": [\n            {\n              \"door_multiplier\": -1,\n              \"vehicle\": \"7465799030834149186\",\n              \"on_route\": false,\n              \"next_route\": \"1752635760023450680\",\n              \"head\": [\n                -653.0,\n                84.0,\n                -191.5\n              ],\n              \"next_platform\": \"9038626063292766806\",\n              \"current_route\": \"0\",\n              \"siding\": \"-8267281000693006136\",\n              \"current_platform\": \"9038626063292766806\"\n            },\n            {\n              \"door_multiplier\": -1,\n              \"vehicle\": \"5763343161344690827\",\n              \"on_route\": true,\n              \"next_route\": \"-198766831421999288\",\n              \"head\": [\n                287.5,\n                84.0,\n                -204.5\n              ],\n              \"next_platform\": \"-451172853333650382\",\n              \"current_route\": \"-198766831421999288\",\n              \"siding\": \"4264847881388930270\",\n              \"current_platform\": \"-8871092428451730219\"\n            }\n          ],\n          \"destination_platform\": \"-451172853333650382\",\n          \"counts\": [\n            1,\n            1,\n            1,\n            0,\n            0,\n            0\n          ],\n          \"on_ground\": false,\n          \"selected\": \"none\",\n          \"player\": [\n            287.34321589311185,\n            85.0,\n            -192.75336385000847\n          ],\n          \"route\": \"-198766831421999288\",\n          \"below_player\": \"Block{minecraft:air}\",\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"last_native_millis\": 1796486154178,\n          \"actual_waiting_input\": {\n            \"velocity\": [\n              0.0,\n              -0.0784000015258789,\n              0.0\n            ],\n            \"forward_key\": false,\n            \"shift_down\": false,\n            \"jump_key\": false,\n            \"position\": [\n              287.34321589311185,\n              85.0,\n              -192.75336385000847\n            ],\n            \"crouching\": false,\n            \"client_tick\": 42158,\n            \"on_ground\": false,\n            \"crouch_key\": false\n          },\n          \"last_server_tick\": 42133,\n          \"origin_platform\": \"-8871092428451730219\",\n          \"fleet\": [\n            {\n              \"origin\": \"-8871092428451730219\",\n              \"destination\": \"-451172853333650382\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"5763343161344690827\",\n              \"route\": \"-198766831421999288\",\n              \"native_doors_open\": false,\n              \"next_route\": \"-198766831421999288\",\n              \"head\": [\n                287.5,\n                84.0,\n                -181.28521199999977\n              ],\n              \"moving\": true\n            }\n          ],\n          \"doors\": [],\n          \"sample\": 122,\n          \"client_tick\": 42158,\n          \"horizontal_collision\": false\n        }",
+      "identity": {
+        "size_bytes": 3112,
+        "sha256": "896870caeea283d8bdb33df3348dfa967e73bb1ff5ffefb1f8efcdca8f5c7394",
+        "git_blob": "e36b10b1889e09829cb231808cec340c6049e093"
+      }
+    },
+    "/native_journey_observations/metro_transfer_leg1_supported_rail_approach": {
+      "character_start": 529669,
+      "character_end": 537405,
+      "raw": "{\n      \"scope\": \"Input guidance observations only; original paid-native door, boarding, movement and deadline assertions remain authoritative\",\n      \"kind\": \"loaded_support_key_guidance_v1\",\n      \"events\": {\n        \"firm_support_before_path_release\": {\n          \"journey\": \"metro_transfer\",\n          \"schema\": 1,\n          \"native_model\": \"light_rail_3r_rht\",\n          \"native_route\": \"-198766831421999288\",\n          \"native_vehicle\": \"5763343161344690827\",\n          \"native_door_box\": [\n            1.25,\n            1.0,\n            -0.875,\n            1.5,\n            1.0,\n            0.875\n          ],\n          \"ticket\": \"6e06d009-dca6-4ccd-b139-c6f1a932e07c\",\n          \"origin_platform\": \"-8871092428451730219\",\n          \"leg\": 1,\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"car\": 0,\n          \"client_posture\": {\n            \"velocity\": [\n              0.0,\n              -0.0784000015258789,\n              0.0\n            ],\n            \"forward_key\": false,\n            \"shift_down\": true,\n            \"jump_key\": false,\n            \"position\": [\n              290.5,\n              85.0,\n              -190.5\n            ],\n            \"crouching\": true,\n            \"client_tick\": 41997,\n            \"on_ground\": true,\n            \"crouch_key\": true\n          },\n          \"phase\": \"firm_support_before_path_release\",\n          \"overlapping_loaded_support\": [\n            {\n              \"block\": [\n                290,\n                84,\n                -191\n              ],\n              \"center\": [\n                290.5,\n                85.0,\n                -190.5\n              ],\n              \"actual_collision_box\": [\n                290.0,\n                84.0,\n                -191.0,\n                291.0,\n                85.0,\n                -190.0\n              ]\n            }\n          ],\n          \"world_target\": [\n            286.125,\n            85.05,\n            -193.0\n          ],\n          \"actual_body_box\": [\n            290.19999998807907,\n            85.0,\n            -190.80000001192093,\n            290.80000001192093,\n            86.5,\n            -190.19999998807907\n          ]\n        },\n        \"selected_door_observed\": {\n          \"journey\": \"metro_transfer\",\n          \"schema\": 1,\n          \"native_model\": \"light_rail_3r_rht\",\n          \"native_route\": \"-198766831421999288\",\n          \"native_vehicle\": \"5763343161344690827\",\n          \"native_door_box\": [\n            1.25,\n            1.0,\n            -0.875,\n            1.5,\n            1.0,\n            0.875\n          ],\n          \"ticket\": \"6e06d009-dca6-4ccd-b139-c6f1a932e07c\",\n          \"origin_platform\": \"-8871092428451730219\",\n          \"leg\": 1,\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"car\": 0,\n          \"client_posture\": {\n            \"velocity\": [\n              0.0,\n              -0.0784000015258789,\n              0.0\n            ],\n            \"forward_key\": false,\n            \"shift_down\": true,\n            \"jump_key\": false,\n            \"position\": [\n              290.5,\n              85.0,\n              -190.5\n            ],\n            \"crouching\": true,\n            \"client_tick\": 41997,\n            \"on_ground\": true,\n            \"crouch_key\": true\n          },\n          \"phase\": \"selected_door_observed\",\n          \"overlapping_loaded_support\": [\n            {\n              \"block\": [\n                290,\n                84,\n                -191\n              ],\n              \"center\": [\n                290.5,\n                85.0,\n                -190.5\n              ],\n              \"actual_collision_box\": [\n                290.0,\n                84.0,\n                -191.0,\n                291.0,\n                85.0,\n                -190.0\n              ]\n            }\n          ],\n          \"world_target\": [\n            286.125,\n            85.05,\n            -193.0\n          ],\n          \"actual_body_box\": [\n            290.19999998807907,\n            85.0,\n            -190.80000001192093,\n            290.80000001192093,\n            86.5,\n            -190.19999998807907\n          ]\n        },\n        \"ordinary_path_input_requested\": {\n          \"journey\": \"metro_transfer\",\n          \"schema\": 1,\n          \"native_model\": \"light_rail_3r_rht\",\n          \"native_route\": \"-198766831421999288\",\n          \"native_vehicle\": \"5763343161344690827\",\n          \"native_door_box\": [\n            1.25,\n            1.0,\n            -0.875,\n            1.5,\n            1.0,\n            0.875\n          ],\n          \"ticket\": \"6e06d009-dca6-4ccd-b139-c6f1a932e07c\",\n          \"origin_platform\": \"-8871092428451730219\",\n          \"leg\": 1,\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"car\": 0,\n          \"client_posture\": {\n            \"velocity\": [\n              0.0,\n              -0.0784000015258789,\n              0.0\n            ],\n            \"forward_key\": true,\n            \"shift_down\": false,\n            \"jump_key\": false,\n            \"position\": [\n              290.5,\n              85.0,\n              -190.5\n            ],\n            \"crouching\": false,\n            \"client_tick\": 42000,\n            \"on_ground\": true,\n            \"crouch_key\": false\n          },\n          \"phase\": \"ordinary_path_input_requested\",\n          \"overlapping_loaded_support\": [\n            {\n              \"block\": [\n                290,\n                84,\n                -191\n              ],\n              \"center\": [\n                290.5,\n                85.0,\n                -190.5\n              ],\n              \"actual_collision_box\": [\n                290.0,\n                84.0,\n                -191.0,\n                291.0,\n                85.0,\n                -190.0\n              ]\n            }\n          ],\n          \"world_target\": [\n            286.125,\n            85.05,\n            -193.0\n          ],\n          \"actual_body_box\": [\n            290.19999998807907,\n            85.0,\n            -190.80000001192093,\n            290.80000001192093,\n            86.79999995231628,\n            -190.19999998807907\n          ]\n        },\n        \"airborne_path_input_requested\": {\n          \"journey\": \"metro_transfer\",\n          \"schema\": 1,\n          \"native_model\": \"light_rail_3r_rht\",\n          \"native_route\": \"-198766831421999288\",\n          \"native_vehicle\": \"5763343161344690827\",\n          \"native_door_box\": [\n            1.25,\n            1.0,\n            -0.875,\n            1.5,\n            1.0,\n            0.875\n          ],\n          \"ticket\": \"6e06d009-dca6-4ccd-b139-c6f1a932e07c\",\n          \"origin_platform\": \"-8871092428451730219\",\n          \"leg\": 1,\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"car\": 0,\n          \"client_posture\": {\n            \"velocity\": [\n              0.04763287451188464,\n              -0.30431682745754424,\n              0.0\n            ],\n            \"forward_key\": true,\n            \"shift_down\": false,\n            \"jump_key\": false,\n            \"position\": [\n              288.45235014387345,\n              84.53584062504456,\n              -190.5\n            ],\n            \"crouching\": false,\n            \"client_tick\": 42013,\n            \"on_ground\": false,\n            \"crouch_key\": false\n          },\n          \"phase\": \"airborne_path_input_requested\",\n          \"overlapping_loaded_support\": [],\n          \"world_target\": [\n            286.125,\n            85.05,\n            -193.0\n          ],\n          \"actual_body_box\": [\n            288.1523501319525,\n            84.53584062504456,\n            -190.80000001192093,\n            288.7523501557944,\n            86.33584057736084,\n            -190.19999998807907\n          ]\n        }\n      },\n      \"event_limit\": 6,\n      \"schema\": 1\n    }",
+      "identity": {
+        "size_bytes": 7736,
+        "sha256": "65d214d2785b6a1c6c44913f5b3996e2c515e8346e74045547db2423fa8f6d92",
+        "git_blob": "371253229f22d81b1ba22b67d580c22567c3d3bb"
+      }
+    },
+    "/native_rail_protocol_observation/contexts/2": {
+      "character_start": 538488,
+      "character_end": 538946,
+      "raw": "{\n        \"id\": 3,\n        \"player\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n        \"session\": 1,\n        \"actual_client_object_identity\": \"1213551366\",\n        \"first_actual_server_object_identity\": \"746877797\",\n        \"ticket\": \"6e06d009-dca6-4ccd-b139-c6f1a932e07c\",\n        \"journey\": \"metro_transfer\",\n        \"leg\": 1,\n        \"selected_vehicle\": \"5763343161344690827\",\n        \"selected_car\": 0,\n        \"selected_model\": \"light_rail_3r_rht\"\n      }",
+      "identity": {
+        "size_bytes": 458,
+        "sha256": "00031c93be43571f9e51be3edba89c77e721c880aa1925892b704c99a397861b",
+        "git_blob": "5832254416add0cc2bffc5b7265e91dd2919908c"
+      }
+    },
+    "/native_rail_protocol_observation/guide_observations/2": {
+      "character_start": 602259,
+      "character_end": 611932,
+      "raw": "{\n        \"observations\": 49,\n        \"first_states\": [\n          {\n            \"from\": [],\n            \"door_target\": [\n              286.125,\n              85.05,\n              -193.0\n            ],\n            \"original_firm_footprint\": true,\n            \"original_center_floor_supported\": true,\n            \"phase\": \"invalidate_actor_or_door_changed\",\n            \"observation_nanos\": \"3221062140072\",\n            \"waypoint_index\": 0,\n            \"waypoint\": [],\n            \"body\": [\n              290.19999998807907,\n              85.0,\n              -190.80000001192093,\n              290.80000001192093,\n              86.5,\n              -190.19999998807907\n            ],\n            \"path_size\": 0,\n            \"observation\": 1\n          },\n          {\n            \"from\": [\n              290.5,\n              85.0,\n              -190.5\n            ],\n            \"door_target\": [\n              286.125,\n              85.05,\n              -193.0\n            ],\n            \"original_firm_footprint\": true,\n            \"original_center_floor_supported\": true,\n            \"phase\": \"plan_return\",\n            \"observation_nanos\": \"3221063553447\",\n            \"waypoint_index\": 0,\n            \"waypoint\": [\n              290.5,\n              85.0,\n              -190.5\n            ],\n            \"body\": [\n              290.19999998807907,\n              85.0,\n              -190.80000001192093,\n              290.80000001192093,\n              86.5,\n              -190.19999998807907\n            ],\n            \"path_size\": 7,\n            \"observation\": 2\n          }\n        ],\n        \"last_states\": [\n          {\n            \"from\": [\n              287.5,\n              84.0,\n              -190.5\n            ],\n            \"door_target\": [\n              286.125,\n              85.05,\n              -193.0\n            ],\n            \"original_firm_footprint\": true,\n            \"original_center_floor_supported\": true,\n            \"phase\": \"waypoint_consumed\",\n            \"observation_nanos\": \"3222443677889\",\n            \"waypoint_index\": 4,\n            \"waypoint\": [\n              286.5,\n              84.0,\n              -190.5\n            ],\n            \"body\": [\n              286.22922279344846,\n              84.0,\n              -190.80000001192093,\n              286.8292228172903,\n              85.79999995231628,\n              -190.19999998807907\n            ],\n            \"path_size\": 7,\n            \"observation\": 33\n          },\n          {\n            \"from\": [\n              286.5,\n              84.0,\n              -190.5\n            ],\n            \"door_target\": [\n              286.125,\n              85.05,\n              -193.0\n            ],\n            \"original_firm_footprint\": true,\n            \"original_center_floor_supported\": true,\n            \"phase\": \"path_input\",\n            \"observation_nanos\": \"3222443705631\",\n            \"waypoint_index\": 5,\n            \"waypoint\": [\n              286.5,\n              84.0,\n              -191.5\n            ],\n            \"body\": [\n              286.22922279344846,\n              84.0,\n              -190.80000001192093,\n              286.8292228172903,\n              85.79999995231628,\n              -190.19999998807907\n            ],\n            \"path_size\": 7,\n            \"observation\": 34\n          },\n          {\n            \"from\": [\n              286.5,\n              84.0,\n              -190.5\n            ],\n            \"door_target\": [\n              286.125,\n              85.05,\n              -193.0\n            ],\n            \"original_firm_footprint\": true,\n            \"original_center_floor_supported\": true,\n            \"phase\": \"waypoint_consumed\",\n            \"observation_nanos\": \"3222745548566\",\n            \"waypoint_index\": 5,\n            \"waypoint\": [\n              286.5,\n              84.0,\n              -191.5\n            ],\n            \"body\": [\n              286.17457236855347,\n              84.0,\n              -191.81094559950347,\n              286.7745723923953,\n              85.79999995231628,\n              -191.2109455756616\n            ],\n            \"path_size\": 7,\n            \"observation\": 40\n          },\n          {\n            \"from\": [\n              286.5,\n              84.0,\n              -191.5\n            ],\n            \"door_target\": [\n              286.125,\n              85.05,\n              -193.0\n            ],\n            \"original_firm_footprint\": true,\n            \"original_center_floor_supported\": true,\n            \"phase\": \"path_input\",\n            \"observation_nanos\": \"3222745586766\",\n            \"waypoint_index\": 6,\n            \"waypoint\": [\n              285.5,\n              85.0,\n              -191.5\n            ],\n            \"body\": [\n              286.17457236855347,\n              84.0,\n              -191.81094559950347,\n              286.7745723923953,\n              85.79999995231628,\n              -191.2109455756616\n            ],\n            \"path_size\": 7,\n            \"observation\": 41\n          },\n          {\n            \"from\": [\n              286.5,\n              84.0,\n              -191.5\n            ],\n            \"door_target\": [\n              286.125,\n              85.05,\n              -193.0\n            ],\n            \"original_firm_footprint\": false,\n            \"original_center_floor_supported\": false,\n            \"phase\": \"invalidate_path_exhausted_or_segment_drift\",\n            \"observation_nanos\": \"3222934661996\",\n            \"waypoint_index\": 6,\n            \"waypoint\": [\n              285.5,\n              85.0,\n              -191.5\n            ],\n            \"body\": [\n              285.9951618273115,\n              85.00133597911214,\n              -192.01720668992147,\n              286.59516185115336,\n              86.80133593142843,\n              -191.4172066660796\n            ],\n            \"path_size\": 7,\n            \"observation\": 44\n          },\n          {\n            \"phase\": \"invalidate_no_current_eligible_door\",\n            \"observation\": 45,\n            \"path_size\": 0,\n            \"from\": [],\n            \"waypoint\": [],\n            \"waypoint_index\": 0,\n            \"body\": [],\n            \"door_target\": [],\n            \"observation_nanos\": \"3229053462555\"\n          }\n        ],\n        \"invalidation_counts\": {\n          \"invalidate_actor_or_door_changed\": 1,\n          \"invalidate_no_current_eligible_door\": 5,\n          \"invalidate_path_exhausted_or_segment_drift\": 1\n        },\n        \"state_transitions\": 16,\n        \"last_returned_plan\": {\n          \"door_target\": [\n            286.125,\n            85.05,\n            -193.0\n          ],\n          \"path_size\": 7,\n          \"observation\": 2,\n          \"nodes\": [\n            [\n              290.5,\n              85.0,\n              -190.5\n            ],\n            [\n              289.5,\n              85.0,\n              -190.5\n            ],\n            [\n              288.5,\n              84.0,\n              -190.5\n            ],\n            [\n              287.5,\n              84.0,\n              -190.5\n            ],\n            [\n              286.5,\n              84.0,\n              -190.5\n            ],\n            [\n              286.5,\n              84.0,\n              -191.5\n            ],\n            [\n              285.5,\n              85.0,\n              -191.5\n            ]\n          ],\n          \"nodes_truncated\": false,\n          \"from\": [\n            290.5,\n            85.0,\n            -190.5\n          ]\n        },\n        \"latest_nonnull_body_observation\": {\n          \"from\": [\n            286.5,\n            84.0,\n            -191.5\n          ],\n          \"door_target\": [\n            286.125,\n            85.05,\n            -193.0\n          ],\n          \"original_firm_footprint\": false,\n          \"original_center_floor_supported\": false,\n          \"phase\": \"invalidate_path_exhausted_or_segment_drift\",\n          \"observation_nanos\": \"3222934661996\",\n          \"waypoint_index\": 6,\n          \"waypoint\": [\n            285.5,\n            85.0,\n            -191.5\n          ],\n          \"body\": [\n            285.9951618273115,\n            85.00133597911214,\n            -192.01720668992147,\n            286.59516185115336,\n            86.80133593142843,\n            -191.4172066660796\n          ],\n          \"path_size\": 7,\n          \"observation\": 44\n        },\n        \"latest_observation\": {\n          \"phase\": \"invalidate_no_current_eligible_door\",\n          \"observation\": 49,\n          \"path_size\": 0,\n          \"from\": [],\n          \"waypoint\": [],\n          \"waypoint_index\": 0,\n          \"body\": [],\n          \"door_target\": [],\n          \"observation_nanos\": \"3229222879654\"\n        },\n        \"states_omitted\": 8,\n        \"first_returned_plan\": {\n          \"door_target\": [\n            286.125,\n            85.05,\n            -193.0\n          ],\n          \"path_size\": 7,\n          \"observation\": 2,\n          \"nodes\": [\n            [\n              290.5,\n              85.0,\n              -190.5\n            ],\n            [\n              289.5,\n              85.0,\n              -190.5\n            ],\n            [\n              288.5,\n              84.0,\n              -190.5\n            ],\n            [\n              287.5,\n              84.0,\n              -190.5\n            ],\n            [\n              286.5,\n              84.0,\n              -190.5\n            ],\n            [\n              286.5,\n              84.0,\n              -191.5\n            ],\n            [\n              285.5,\n              85.0,\n              -191.5\n            ]\n          ],\n          \"nodes_truncated\": false,\n          \"from\": [\n            290.5,\n            85.0,\n            -190.5\n          ]\n        },\n        \"session\": 1,\n        \"context\": 3\n      }",
+      "identity": {
+        "size_bytes": 9673,
+        "sha256": "443db99ce5935cd5fbd6cb3c46d1fbe24e73765ea1e2deb8dc9a478a0925f418",
+        "git_blob": "b3c5f9e6fcea6e169a3fb5f9580c8793c0d53aaf"
+      }
+    }
+  },
+  "existing_parser_rows": [
+    {
+      "fields": {
+        "id": 2599,
+        "original_call": 0,
+        "kind": "start",
+        "nanos": "3223173146505|3223173223478",
+        "threads": [
+          "Render thread",
+          "Render thread"
+        ],
+        "completion": "normal",
+        "text_truncated": false,
+        "arguments": "3880334489139034694|4264847881388930270|5763343161344690827|0|1.4589517578058349|1.0244240882136921|-0.852253596193975|3.141592653589793",
+        "before": "0|0|0|0|5|0.0|0.949999988079071|1.0|-0.17713071807574465",
+        "after": "5763343161344690827|4264847881388930270|0|0|5|0.0|1.4589517578058349|1.0244240882136921|-0.852253596193975",
+        "after_selected_local_id_car": true,
+        "can_mount": "1|1|5763343161344690827|true",
+        "box_contains": "3|1|false|false"
+      },
+      "tuples": {
+        "before": {
+          "vehicle": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "siding": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "car": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "deadline": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "cooldown": {
+            "raw": "5",
+            "type": "integer_string"
+          },
+          "shift": {
+            "raw": "0.0",
+            "type": "numeric_text"
+          },
+          "x": {
+            "raw": "0.949999988079071",
+            "type": "numeric_text"
+          },
+          "y": {
+            "raw": "1.0",
+            "type": "numeric_text"
+          },
+          "z": {
+            "raw": "-0.17713071807574465",
+            "type": "numeric_text"
+          }
+        },
+        "after": {
+          "vehicle": {
+            "raw": "5763343161344690827",
+            "type": "integer_string"
+          },
+          "siding": {
+            "raw": "4264847881388930270",
+            "type": "integer_string"
+          },
+          "car": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "deadline": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "cooldown": {
+            "raw": "5",
+            "type": "integer_string"
+          },
+          "shift": {
+            "raw": "0.0",
+            "type": "numeric_text"
+          },
+          "x": {
+            "raw": "1.4589517578058349",
+            "type": "numeric_text"
+          },
+          "y": {
+            "raw": "1.0244240882136921",
+            "type": "numeric_text"
+          },
+          "z": {
+            "raw": "-0.852253596193975",
+            "type": "numeric_text"
+          }
+        },
+        "arguments": {
+          "depot": {
+            "raw": "3880334489139034694",
+            "type": "integer_string"
+          },
+          "siding": {
+            "raw": "4264847881388930270",
+            "type": "integer_string"
+          },
+          "vehicle": {
+            "raw": "5763343161344690827",
+            "type": "integer_string"
+          },
+          "car": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "x": {
+            "raw": "1.4589517578058349",
+            "type": "numeric_text"
+          },
+          "y": {
+            "raw": "1.0244240882136921",
+            "type": "numeric_text"
+          },
+          "z": {
+            "raw": "-0.852253596193975",
+            "type": "numeric_text"
+          },
+          "yaw": {
+            "raw": "3.141592653589793",
+            "type": "numeric_text"
+          }
+        },
+        "can_mount": {
+          "returns": {
+            "raw": "1",
+            "type": "integer_string"
+          },
+          "true": {
+            "raw": "1",
+            "type": "integer_string"
+          },
+          "lastVehicle": {
+            "raw": "5763343161344690827",
+            "type": "integer_string"
+          },
+          "lastResult": {
+            "raw": "true",
+            "type": "boolean_string"
+          }
+        },
+        "box_contains": {
+          "returns": {
+            "raw": "3",
+            "type": "integer_string"
+          },
+          "true": {
+            "raw": "1",
+            "type": "integer_string"
+          },
+          "firstResult": {
+            "raw": "false",
+            "type": "boolean_string"
+          },
+          "lastResult": {
+            "raw": "false",
+            "type": "boolean_string"
+          }
+        }
+      },
+      "id": "2599",
+      "begin_ns": "3223173146505",
+      "end_ns": "3223173223478",
+      "reference": "/native_rail_protocol_observation/rail_admission_boundaries/contexts/1/records/2",
+      "context_index": 1,
+      "context_key": [
+        "metro_transfer",
+        "6e06d009-dca6-4ccd-b139-c6f1a932e07c",
+        "1"
+      ],
+      "context_id": "3",
+      "session": "1",
+      "context_text_truncated": false,
+      "join_key_complete": true,
+      "roles": [
+        "start_first_attached"
+      ],
+      "parent_context_refs": [
+        "/native_rail_protocol_observation/contexts/2"
+      ],
+      "parent_call_refs": [],
+      "parent_call_role": "original_call"
+    },
+    {
+      "fields": {
+        "id": 2678,
+        "original_call": 26,
+        "kind": "admission",
+        "nanos": "3228985209824|3228986125364",
+        "threads": [
+          "Server thread",
+          "Server thread"
+        ],
+        "completion": "normal",
+        "text_truncated": false,
+        "packet": "5763343161344690827|4264847881388930270|0|2c6c04d7-358b-3034-a651-77d6014b06da|0.15678410688814548|1.0|-0.03184814999129948|359",
+        "packet_summary_available": true,
+        "original_reject_calls": 1,
+        "last_original_reject_vehicle": "5763343161344690827",
+        "last_original_reject_reason": "Wait at your departure platform for the booked service's open doors.",
+        "guard_result": false,
+        "operand_capture_available": true,
+        "operand_omissions": 0,
+        "operands": [
+          "18=true",
+          "4=2107",
+          "0=true",
+          "1=true",
+          "2=true",
+          "3=true",
+          "5=true",
+          "6=1854",
+          "7=true",
+          "8=15.684391282503167",
+          "9=-8871092428451730219",
+          "14=-8871092428451730219",
+          "13=-1"
+        ],
+        "simulator_return": "bound_original_return",
+        "on_vehicle": "true"
+      },
+      "tuples": {
+        "operands": [
+          {
+            "raw": "18=true",
+            "index": "18",
+            "name": "original_on_vehicle",
+            "value": {
+              "raw": "true",
+              "type": "boolean_string"
+            }
+          },
+          {
+            "raw": "4=2107",
+            "index": "4",
+            "name": "server_cycle",
+            "value": {
+              "raw": "2107",
+              "type": "integer_string"
+            }
+          },
+          {
+            "raw": "0=true",
+            "index": "0",
+            "name": "origin_stop_present",
+            "value": {
+              "raw": "true",
+              "type": "boolean_string"
+            }
+          },
+          {
+            "raw": "1=true",
+            "index": "1",
+            "name": "origin_platform_present",
+            "value": {
+              "raw": "true",
+              "type": "boolean_string"
+            }
+          },
+          {
+            "raw": "2=true",
+            "index": "2",
+            "name": "destination_stop_present",
+            "value": {
+              "raw": "true",
+              "type": "boolean_string"
+            }
+          },
+          {
+            "raw": "3=true",
+            "index": "3",
+            "name": "destination_platform_present",
+            "value": {
+              "raw": "true",
+              "type": "boolean_string"
+            }
+          },
+          {
+            "raw": "5=true",
+            "index": "5",
+            "name": "route_available",
+            "value": {
+              "raw": "true",
+              "type": "boolean_string"
+            }
+          },
+          {
+            "raw": "6=1854",
+            "index": "6",
+            "name": "departure_cycle",
+            "value": {
+              "raw": "1854",
+              "type": "integer_string"
+            }
+          },
+          {
+            "raw": "7=true",
+            "index": "7",
+            "name": "origin_ready",
+            "value": {
+              "raw": "true",
+              "type": "boolean_string"
+            }
+          },
+          {
+            "raw": "8=15.684391282503167",
+            "index": "8",
+            "name": "distance_squared",
+            "value": {
+              "raw": "15.684391282503167",
+              "type": "numeric_text"
+            }
+          },
+          {
+            "raw": "9=-8871092428451730219",
+            "index": "9",
+            "name": "this_platform",
+            "value": {
+              "raw": "-8871092428451730219",
+              "type": "integer_string"
+            }
+          },
+          {
+            "raw": "14=-8871092428451730219",
+            "index": "14",
+            "name": "required_origin_platform",
+            "value": {
+              "raw": "-8871092428451730219",
+              "type": "integer_string"
+            }
+          },
+          {
+            "raw": "13=-1",
+            "index": "13",
+            "name": "door_multiplier",
+            "value": {
+              "raw": "-1",
+              "type": "integer_string"
+            }
+          }
+        ],
+        "packet": {
+          "vehicle": {
+            "raw": "5763343161344690827",
+            "type": "integer_string"
+          },
+          "siding": {
+            "raw": "4264847881388930270",
+            "type": "integer_string"
+          },
+          "car": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "UUID": {
+            "raw": "2c6c04d7-358b-3034-a651-77d6014b06da",
+            "type": "text"
+          },
+          "x": {
+            "raw": "0.15678410688814548",
+            "type": "numeric_text"
+          },
+          "y": {
+            "raw": "1.0",
+            "type": "numeric_text"
+          },
+          "z": {
+            "raw": "-0.03184814999129948",
+            "type": "numeric_text"
+          },
+          "characters": {
+            "raw": "359",
+            "type": "integer_string"
+          }
+        }
+      },
+      "id": "2678",
+      "begin_ns": "3228985209824",
+      "end_ns": "3228986125364",
+      "reference": "/native_rail_protocol_observation/rail_admission_boundaries/contexts/1/records/3",
+      "context_index": 1,
+      "context_key": [
+        "metro_transfer",
+        "6e06d009-dca6-4ccd-b139-c6f1a932e07c",
+        "1"
+      ],
+      "context_id": "3",
+      "session": "1",
+      "context_text_truncated": false,
+      "join_key_complete": true,
+      "roles": [
+        "admission_first",
+        "admission_first_false"
+      ],
+      "parent_context_refs": [
+        "/native_rail_protocol_observation/contexts/2"
+      ],
+      "parent_call_refs": [
+        "/native_rail_protocol_observation/last_events/40",
+        "/native_rail_protocol_observation/last_events/45"
+      ],
+      "parent_call_role": "original_call"
+    },
+    {
+      "fields": {
+        "id": 2685,
+        "original_call": 0,
+        "kind": "authority_mutation",
+        "nanos": "3229045576849|3229045596956",
+        "threads": [
+          "Server thread",
+          "Server thread"
+        ],
+        "completion": "normal",
+        "text_truncated": false,
+        "operation": "stopRiding",
+        "arguments": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "same_original_simulator_reference": true,
+        "receiver_identity_hash": "2051307856",
+        "binding_original_admission_call": 26
+      },
+      "tuples": {
+        "mutation_arguments": {
+          "player_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da"
+        }
+      },
+      "id": "2685",
+      "begin_ns": "3229045576849",
+      "end_ns": "3229045596956",
+      "reference": "/native_rail_protocol_observation/rail_admission_boundaries/contexts/1/records/5",
+      "context_index": 1,
+      "context_key": [
+        "metro_transfer",
+        "6e06d009-dca6-4ccd-b139-c6f1a932e07c",
+        "1"
+      ],
+      "context_id": "3",
+      "session": "1",
+      "context_text_truncated": false,
+      "join_key_complete": true,
+      "roles": [
+        "authority_mutation_first",
+        "authority_mutation_latest"
+      ],
+      "parent_context_refs": [
+        "/native_rail_protocol_observation/contexts/2"
+      ],
+      "parent_call_refs": [
+        "/native_rail_protocol_observation/last_events/40",
+        "/native_rail_protocol_observation/last_events/45"
+      ],
+      "parent_call_role": "receiver_binding_admission_call"
+    },
+    {
+      "fields": {
+        "id": 2681,
+        "original_call": 30,
+        "kind": "stop",
+        "nanos": "3229042462406|3229042717459",
+        "threads": [
+          "Render thread",
+          "Render thread"
+        ],
+        "completion": "normal",
+        "text_truncated": false,
+        "before": "5763343161344690827|4264847881388930270|0|0|0|0.0|0.15678410688814548|1.0|-0.03184814999129948",
+        "exit_argument": true,
+        "after": "0|0|0|0|0|0.0|0.15678410688814548|1.0|-0.03184814999129948"
+      },
+      "tuples": {
+        "before": {
+          "vehicle": {
+            "raw": "5763343161344690827",
+            "type": "integer_string"
+          },
+          "siding": {
+            "raw": "4264847881388930270",
+            "type": "integer_string"
+          },
+          "car": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "deadline": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "cooldown": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "shift": {
+            "raw": "0.0",
+            "type": "numeric_text"
+          },
+          "x": {
+            "raw": "0.15678410688814548",
+            "type": "numeric_text"
+          },
+          "y": {
+            "raw": "1.0",
+            "type": "numeric_text"
+          },
+          "z": {
+            "raw": "-0.03184814999129948",
+            "type": "numeric_text"
+          }
+        },
+        "after": {
+          "vehicle": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "siding": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "car": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "deadline": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "cooldown": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "shift": {
+            "raw": "0.0",
+            "type": "numeric_text"
+          },
+          "x": {
+            "raw": "0.15678410688814548",
+            "type": "numeric_text"
+          },
+          "y": {
+            "raw": "1.0",
+            "type": "numeric_text"
+          },
+          "z": {
+            "raw": "-0.03184814999129948",
+            "type": "numeric_text"
+          }
+        }
+      },
+      "id": "2681",
+      "begin_ns": "3229042462406",
+      "end_ns": "3229042717459",
+      "reference": "/native_rail_protocol_observation/rail_admission_boundaries/contexts/1/records/6",
+      "context_index": 1,
+      "context_key": [
+        "metro_transfer",
+        "6e06d009-dca6-4ccd-b139-c6f1a932e07c",
+        "1"
+      ],
+      "context_id": "3",
+      "session": "1",
+      "context_text_truncated": false,
+      "join_key_complete": true,
+      "roles": [
+        "stop_first",
+        "stop_latest"
+      ],
+      "parent_context_refs": [
+        "/native_rail_protocol_observation/contexts/2"
+      ],
+      "parent_call_refs": [
+        "/native_rail_protocol_observation/last_events/47",
+        "/native_rail_protocol_observation/last_events/52"
+      ],
+      "parent_call_role": "original_call"
+    },
+    {
+      "fields": {
+        "id": 2674,
+        "original_call": 23,
+        "kind": "nonexit_send",
+        "nanos": "3228984694049|3228985057113",
+        "threads": [
+          "Render thread",
+          "Render thread"
+        ],
+        "completion": "normal",
+        "text_truncated": false,
+        "before": "5763343161344690827|4264847881388930270|0|1796486635450|1|0.0|0.15678410688814548|1.0|-0.03184814999129948",
+        "exit_argument": false,
+        "after": "5763343161344690827|4264847881388930270|0|0|1|0.0|0.15678410688814548|1.0|-0.03184814999129948"
+      },
+      "tuples": {
+        "before": {
+          "vehicle": {
+            "raw": "5763343161344690827",
+            "type": "integer_string"
+          },
+          "siding": {
+            "raw": "4264847881388930270",
+            "type": "integer_string"
+          },
+          "car": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "deadline": {
+            "raw": "1796486635450",
+            "type": "integer_string"
+          },
+          "cooldown": {
+            "raw": "1",
+            "type": "integer_string"
+          },
+          "shift": {
+            "raw": "0.0",
+            "type": "numeric_text"
+          },
+          "x": {
+            "raw": "0.15678410688814548",
+            "type": "numeric_text"
+          },
+          "y": {
+            "raw": "1.0",
+            "type": "numeric_text"
+          },
+          "z": {
+            "raw": "-0.03184814999129948",
+            "type": "numeric_text"
+          }
+        },
+        "after": {
+          "vehicle": {
+            "raw": "5763343161344690827",
+            "type": "integer_string"
+          },
+          "siding": {
+            "raw": "4264847881388930270",
+            "type": "integer_string"
+          },
+          "car": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "deadline": {
+            "raw": "0",
+            "type": "integer_string"
+          },
+          "cooldown": {
+            "raw": "1",
+            "type": "integer_string"
+          },
+          "shift": {
+            "raw": "0.0",
+            "type": "numeric_text"
+          },
+          "x": {
+            "raw": "0.15678410688814548",
+            "type": "numeric_text"
+          },
+          "y": {
+            "raw": "1.0",
+            "type": "numeric_text"
+          },
+          "z": {
+            "raw": "-0.03184814999129948",
+            "type": "numeric_text"
+          }
+        }
+      },
+      "id": "2674",
+      "begin_ns": "3228984694049",
+      "end_ns": "3228985057113",
+      "reference": "/native_rail_protocol_observation/rail_admission_boundaries/contexts/1/records/7",
+      "context_index": 1,
+      "context_key": [
+        "metro_transfer",
+        "6e06d009-dca6-4ccd-b139-c6f1a932e07c",
+        "1"
+      ],
+      "context_id": "3",
+      "session": "1",
+      "context_text_truncated": false,
+      "join_key_complete": true,
+      "roles": [
+        "nonexit_send_first",
+        "nonexit_send_latest"
+      ],
+      "parent_context_refs": [
+        "/native_rail_protocol_observation/contexts/2"
+      ],
+      "parent_call_refs": [
+        "/native_rail_protocol_observation/last_events/34",
+        "/native_rail_protocol_observation/last_events/39"
+      ],
+      "parent_call_role": "original_call"
+    },
+    {
+      "fields": {
+        "id": 2680,
+        "original_call": 29,
+        "kind": "client_exit",
+        "nanos": "3229042408235|3229042735553",
+        "threads": [
+          "Render thread",
+          "Render thread"
+        ],
+        "completion": "normal",
+        "text_truncated": false,
+        "actual_vehicle_argument": "5763343161344690827"
+      },
+      "tuples": {},
+      "id": "2680",
+      "begin_ns": "3229042408235",
+      "end_ns": "3229042735553",
+      "reference": "/native_rail_protocol_observation/rail_admission_boundaries/contexts/1/records/13",
+      "context_index": 1,
+      "context_key": [
+        "metro_transfer",
+        "6e06d009-dca6-4ccd-b139-c6f1a932e07c",
+        "1"
+      ],
+      "context_id": "3",
+      "session": "1",
+      "context_text_truncated": false,
+      "join_key_complete": true,
+      "roles": [
+        "client_exit_first",
+        "client_exit_latest"
+      ],
+      "parent_context_refs": [
+        "/native_rail_protocol_observation/contexts/2"
+      ],
+      "parent_call_refs": [
+        "/native_rail_protocol_observation/last_events/46",
+        "/native_rail_protocol_observation/last_events/53"
+      ],
+      "parent_call_role": "original_call"
+    }
+  ],
+  "source_spans": [
+    {
+      "role": "Transit",
+      "identity": {
+        "size_bytes": 163071,
+        "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+        "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+      },
+      "spans": [
+        {
+          "start_line": 552,
+          "end_line": 577,
+          "identity": {
+            "size_bytes": 1861,
+            "sha256": "159882842b9bfcf678577c818c574b186dc11ee1fbf14ca92cc067f111cadd75",
+            "git_blob": "b9f90f6d5eba86751bd3e93b5629bc110b48fee2"
+          },
+          "text": "    private boolean walkIntoVehicle(Ride ride,Leg leg){\n        boolean rail=ride.filter.equals(\"RAIL\")||ride.filter.equals(\"METRO\");\n        boolean ferry=ride.filter.equals(\"FERRY\");\n        if(RailPassengerProtocolObservation.enabled()){\n            int selectedCar=leg.door.get(\"car\") instanceof Number value?value.intValue():-1;\n            RailPassengerProtocolObservation.select(rail||RailPassengerProtocolObservation.ferryEnabled()&&ride.filter.equals(\"FERRY\"),\n                    mc.player,ride.ticket,ride.name,ride.legs.indexOf(leg)+1,\n                    leg.vehicle,selectedCar,leg.nativeModel);\n        }\n        if(rail){observeRailBoarding(ride,leg);if(leg.railWaitHeightLost)return false;}\n        require(mc.player==null||mc.player.isAlive(),\"The disposable native passenger died during boarding\");\n        boolean bounded=boundedNativeWait(ride);\n        if(bounded&&!nativeWait(ride,leg))return false;\n        long controllerRequested=0;\n        boolean controllerEvaluated=leg.vehicle!=0;\n        boolean controllerLocal=controllerEvaluated&&VehicleRidingMovement.isRiding(controllerRequested=leg.vehicle);\n        if(rail)observeRailController(ride,leg,\"local_check\",controllerEvaluated,controllerRequested,controllerLocal);\n        if(controllerLocal){\n            if(ferry)resetFerryPreparation(ride,leg,\"native_local_attachment_observed\");\n            if(rail&&bounded&&(leg.nativeReading==null||!leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))){\n                continueRailRiderInput(ride,leg);return false;\n            }\n            if(rail&&!leg.railRiderInputEvents.isEmpty())recordRailRiderInput(ride,leg,\"server_riding_acknowledged\",null,null);\n            stopWalking();\n            return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));\n        }\n"
+        },
+        {
+          "start_line": 679,
+          "end_line": 696,
+          "identity": {
+            "size_bytes": 1482,
+            "sha256": "9bdf04147015ae3a8393f668295d8326a36e9468dc632bbe54291c07137949c3",
+            "git_blob": "2200139ba2188d1ceeaa0a067ccba3eee02b2b36"
+          },
+          "text": "        if(selected==null){\n            if(rail){\n                observeRailGuide(ride,leg,null,\"invalidate_no_current_eligible_door\",null,null,null);\n                observeRailController(ride,leg,\"selected_null_before_clear\",controllerEvaluated,controllerRequested,controllerLocal);\n                invalidateRailPath(leg);leg.railApproachDoor=null;leg.railApproachPlayer=null;leg.railRecovery=null;\n                mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n                Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());\n                boolean heightLost=mc.player.getY()<anchor.y-.65;\n                if(heightLost||!leg.railWaitDriftRecorded&&mc.player.position().distanceToSqr(anchor)>.25*.25){\n                    leg.railWaitDriftRecorded=true;leg.railWaitHeightLost=heightLost;\n                    leg.railForcedReason=heightLost?\"platform_height_lost\":\"first_wait_drift\";\n                    var trigger=new LinkedHashMap<>(railClientPosture());trigger.put(\"validated_platform\",point(anchor));\n                    leg.railForcedClient=Map.copyOf(trigger);\n                }else if(leg.railForcedReason==null&&!leg.railWaitPostureRecorded&&mc.player.isShiftKeyDown()&&mc.player.isCrouching()){\n                    leg.railWaitPostureRecorded=true;leg.railForcedReason=\"client_wait_crouch_observed\";\n                    leg.railForcedClient=railClientPosture();\n                }\n                return false;\n"
+        },
+        {
+          "start_line": 716,
+          "end_line": 736,
+          "identity": {
+            "size_bytes": 1738,
+            "sha256": "f691f81f047c046f9779b1db0614a6431a7b45a1ea327bcfc2245a240066f22e",
+            "git_blob": "6e56f247b1216d4a471b13cdb08c3ef344b2b898"
+          },
+          "text": "        if(rail){\n            var prepared=leg.railPreparedWindow;\n            if(prepared!=null){\n                // A changed or merely absent candidate cannot authorize this\n                // held body to enter. The original selection above must freshly\n                // revalidate the same native door after its observed closure.\n                if(!prepared.held||!prepared.closed||!sameRailDoor(prepared.door,selected))return false;\n                recordRailPreparation(ride,leg,prepared,\"fresh_same_door_revalidated\",null);\n                leg.railPreparedWindow=null;leg.railHeightChangingApproach=false;\n            }\n            // Preserve the actual selected identity before any ordinary rail\n            // input can enter that body; native admission still decides boarding.\n            leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;\n            leg.door=Map.of(\"native_model\",selected.model,\"car\",selected.car,\"native_door_box\",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),\"world_target\",point(selected.target),\"native_platform_validation\",true);\n            if(RailPassengerProtocolObservation.enabled())RailPassengerProtocolObservation.select(true,mc.player,\n                    ride.ticket,ride.name,ride.legs.indexOf(leg)+1,selected.vehicle,selected.car,selected.model);\n            if(!guideRailApproach(ride,leg,selected))return false;\n            setRailWaitingCrouch(false);\n            // Let the genuine input/posture update release crouch before the\n            // ordinary forward key can intersect an actual native doorway.\n            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()){stopWalking();return false;}\n"
+        },
+        {
+          "start_line": 1033,
+          "end_line": 1101,
+          "identity": {
+            "size_bytes": 5173,
+            "sha256": "94868aa6a23f8bb81ed7f1c88512f3383348a132c53cc61573c7f244f182aa9a",
+            "git_blob": "43fa47b26f6a72716f0a8705da81b3664b60929f"
+          },
+          "text": "    /** Native client entry can precede its ordinary position packet. Finish a\n     * small real walking input inside that same car, then wait for the original\n     * authoritative rider check. No packet, rider or timer state is assigned. */\n    private void continueRailRiderInput(Ride ride,Leg leg){\n        stopWalking();\n        var door=leg.railApproachDoor;\n        if(mc.player==null||mc.level==null||mc.screen!=null||door==null||door.vehicle!=leg.vehicle\n                ||leg.railApproachPlayer!=mc.player)return;\n        if(leg.railRiderInputDoor==null){leg.railRiderInputDoor=door;leg.railRiderInputPlayer=mc.player;}\n        if(leg.railRiderInputPlayer!=mc.player||!sameRailDoor(leg.railRiderInputDoor,door))return;\n        var riding=VehicleRidingMovement.getRidingVehicleCarNumberAndOffset(leg.vehicle);\n        if(riding==null||riding.leftInt()!=door.car||riding.right()==null||riding.right().left()==null)return;\n        Vec3 local=riding.right().left();\n        if(!Double.isFinite(local.x)||!Double.isFinite(local.y)||!Double.isFinite(local.z))return;\n        recordRailRiderInput(ride,leg,\"client_riding_unacknowledged\",local,null);\n        if(leg.railRiderInputDone)return;\n        if(leg.railRiderInputStart!=null&&Math.abs(mc.player.zza)>.5\n                &&local.subtract(leg.railRiderInputStart).horizontalDistanceSqr()>1e-8){\n            leg.railRiderInputDone=true;\n            recordRailRiderInput(ride,leg,\"native_relative_motion_observed\",local,null);return;\n        }\n        if(leg.railRiderInputRequests>=32){\n            leg.railRiderInputDone=true;\n            recordRailRiderInput(ride,leg,\"ordinary_input_bound_reached\",local,null);return;\n        }\n        setRailWaitingCrouch(false);\n        if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return;\n        var bodies=MinecraftClientData.getInstance().vehicles.stream().filter(v->v.getId()==leg.vehicle).limit(2).toList();\n        if(bodies.size()!=1)return;\n        var vehicle=bodies.getFirst();var cars=vehicle.getVehicleCarsAndPositions();\n        if(door.car<0||door.car>=cars.size()||cars.size()>32)return;\n        var pair=cars.get(door.car);\n        if(!pair.left().getVehicleId().equals(door.model))return;\n        var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;\n        for(var bogie:pair.right()){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();\n            poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}\n        var pose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);\n        List<Vec3> targets=new ArrayList<>();\n        CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),door.model,resource->{\n            var model=resource.left();if(!model.getId().equals(door.model))return;\n            var cache=model.getCachedVehicleResource(door.car,cars.size());\n            if(cache==null||!cache.doorways.contains(door.box)||cache.floors.size()>32)return;\n            double half=mc.player.getBbWidth()/2.0+1e-4;\n            if(!Double.isFinite(half)||half<=0||half>1)return;\n            for(var floor:cache.floors){\n                double minX=floor.minX+half,maxX=floor.maxX-half,minZ=floor.minZ+half,maxZ=floor.maxZ-half;\n                if(minX>=maxX||minZ>=maxZ)continue;\n                var inside=new Vec3(Math.clamp(local.x,minX,maxX),local.y,Math.clamp(local.z,minZ,maxZ));\n                if(inside.subtract(local).horizontalDistanceSqr()<1e-8){\n                    for(var candidate:List.of(inside.add(.25,0,0),inside.add(-.25,0,0),inside.add(0,0,.25),inside.add(0,0,-.25)))\n                        if(candidate.x>=minX&&candidate.x<=maxX&&candidate.z>=minZ&&candidate.z<=maxZ\n                                &&railFloorSegment(cache.floors,floor,local,candidate))targets.add(candidate);\n                }else if(inside.subtract(local).horizontalDistanceSqr()<=.5*.5\n                        &&railFloorSegment(cache.floors,floor,local,inside))targets.add(inside);\n            }\n        });\n        var target=targets.stream().min(Comparator.comparingDouble((Vec3 v)->v.distanceToSqr(local))\n                .thenComparingDouble(Vec3::x).thenComparingDouble(Vec3::z)).orElse(null);\n        if(target==null)return;\n        var worldTarget=pose.transformForwards(target,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n        var worldLocal=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n        var delta=worldTarget.subtract(worldLocal);\n        if(!Double.isFinite(delta.x)||!Double.isFinite(delta.z)||delta.horizontalDistanceSqr()<1e-8\n                ||delta.horizontalDistanceSqr()>.5*.5+1e-8)return;\n        if(leg.railRiderInputStart==null)leg.railRiderInputStart=local;\n        mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);\n        mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(false);leg.railRiderInputRequests++;\n        recordRailRiderInput(ride,leg,\"ordinary_native_rider_input_requested\",local,target);\n    }\n"
+        },
+        {
+          "start_line": 1137,
+          "end_line": 1153,
+          "identity": {
+            "size_bytes": 1552,
+            "sha256": "e7dd46155d6b13dc54f0d48448df4a3467bbc6cf87de3ea879f7cc19953fe4d9",
+            "git_blob": "527a30ab8c32ca10875e6eec63be81ff4152e95c"
+          },
+          "text": "    private void recordRailRiderInput(Ride ride,Leg leg,String phase,Vec3 local,Vec3 target){\n        if(leg.railRiderInputEvents.containsKey(phase))return;\n        var row=new LinkedHashMap<String,Object>();row.put(\"phase\",phase);row.put(\"journey\",ride.name);\n        row.put(\"ticket\",ride.ticket.toString());row.put(\"native_vehicle\",Long.toString(leg.vehicle));\n        row.put(\"car\",leg.railRiderInputDoor==null?-1:leg.railRiderInputDoor.car);\n        row.put(\"native_model\",leg.nativeModel);row.put(\"selected_native_door\",leg.door);\n        row.put(\"client_posture\",railClientPosture());row.put(\"ordinary_input_requests\",leg.railRiderInputRequests);\n        row.put(\"actual_forward_input\",mc.player==null?0:mc.player.zza);\n        row.put(\"native_relative_position\",local==null?List.of():point(local));\n        row.put(\"native_floor_target\",target==null?List.of():point(target));\n        row.put(\"last_authoritative_riding_vehicle\",leg.nativeReading==null?\"\":leg.nativeReading.ridingVehicle());\n        leg.railRiderInputEvents.put(phase,Map.copyOf(row));\n        h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_rail_rider_input\",Map.of(\n                \"schema\",1,\"input_request_limit\",32,\"event_limit\",5,\"events\",Map.copyOf(leg.railRiderInputEvents),\n                \"scope\",\"Ordinary keys after actual native client entry; original server admission and frozen timetable remain mandatory\"));\n        LOG.info(\"HG_NATIVE_RAIL_RIDER_INPUT {}\",new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row));\n    }\n"
+        },
+        {
+          "start_line": 1157,
+          "end_line": 1283,
+          "identity": {
+            "size_bytes": 8943,
+            "sha256": "8a9a80e0f6b3f83ac8d44dac83c8e286a1bf7153c08bd5e84b14940cf178cfe2",
+            "git_blob": "3f5e797e18ab3fa15366b6ad2cc243b33f8b9e6a"
+          },
+          "text": "    private boolean guideRailApproach(Ride ride,Leg leg,Door door){\n        var supports=railSupports();var body=mc.player.getBoundingBox();\n        recordRailApproach(ride,leg,door,\"selected_door_observed\",supports);\n        var centerFloor=BlockPos.containing(mc.player.position().add(0,-1e-5,0));\n        // Shared platform seams use their actual loaded center-floor cell;\n        // an outer overhang over air cannot borrow its neighbor's top.\n        boolean supported=supports.stream().anyMatch(s->s.block.equals(centerFloor)\n                &&mc.player.getX()>=s.top.minX&&mc.player.getX()<=s.top.maxX\n                &&mc.player.getZ()>=s.top.minZ&&mc.player.getZ()<=s.top.maxZ);\n        boolean firm=supports.stream().anyMatch(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5\n                &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5);\n        if(leg.railApproachPlayer!=mc.player||!sameRailDoor(leg.railApproachDoor,door)){\n            observeRailGuide(ride,leg,door,\"invalidate_actor_or_door_changed\",body,supported,firm);\n            invalidateRailPath(leg);leg.railRecovery=null;leg.railApproachDoor=door;leg.railApproachPlayer=mc.player;\n        }\n        boolean standing=!mc.player.isShiftKeyDown()&&!mc.player.isCrouching()&&!mc.options.keyShift.isDown();\n        if(leg.railEnteringDoor){\n            if(railReleaseMatches(leg,door)&&standing&&Math.abs(mc.player.getY()-door.target.y)<.65\n                    &&new Vec3(mc.player.getX(),door.target.y,mc.player.getZ()).distanceToSqr(door.target)<=1.8*1.8)return true;\n            observeRailGuide(ride,leg,door,\"invalidate_native_pad_release_guard\",body,supported,firm);\n            invalidateRailPath(leg);\n        }\n        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);\n        if(!leg.railApproachPath.isEmpty()&&(leg.railApproachPoint>=leg.railApproachPath.size()\n                ||!onRailApproachSegment(mc.player.position(),leg.railApproachFrom,leg.railApproachPath.get(leg.railApproachPoint)))){\n            observeRailGuide(ride,leg,door,\"invalidate_path_exhausted_or_segment_drift\",body,supported,firm);\n            invalidateRailPath(leg);\n        }\n        if((!railReleaseMatches(leg,door)||!standing)&&(leg.railRecovery!=null||!firm)){\n            setRailWaitingCrouch(true);\n            if(!mc.player.onGround()||!mc.player.isShiftKeyDown()||!mc.player.isCrouching())return false;\n            observeRailGuide(ride,leg,door,\"invalidate_support_recovery\",body,supported,firm);\n            invalidateRailPath(leg);\n            if(leg.railRecovery==null){\n                if(supports.isEmpty())return false;\n                leg.railRecovery=supports.getFirst();\n            }\n            var expected=leg.railRecovery;\n            var original=supports.stream().filter(s->s.block.equals(expected.block)&&s.top.equals(expected.top)).findFirst().orElse(null);\n            if(original==null){leg.railRecovery=null;return false;}\n            var delta=original.center.subtract(mc.player.position());\n            boolean centered=delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02\n                    &&body.minX>=original.top.minX+1e-5&&body.maxX<=original.top.maxX-1e-5\n                    &&body.minZ>=original.top.minZ+1e-5&&body.maxZ<=original.top.maxZ-1e-5;\n            if(!centered){\n                mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);\n                mc.options.keyUp.setDown(true);\n                recordRailApproach(ride,leg,door,\"crouched_support_recovery_requested\",supports);\n                return false;\n            }\n            leg.railRecovery=null;\n        }\n        long now=System.nanoTime();\n        if(leg.railApproachPath.isEmpty()){\n            if(!mc.player.onGround()||!firm){setRailWaitingCrouch(true);return false;}\n            if(leg.railApproachPlannedAt==0||now-leg.railApproachPlannedAt>=1_000_000_000L){\n                leg.railApproachPlannedAt=now;\n                leg.railApproachPath=BoardingApproachPath.find(mc.level,mc.level::hasChunkAt,mc.player.position(),door.target,\n                        mc.player.getBbWidth(),mc.player.getBbHeight(),s->s.getBlock() instanceof org.mtr.block.PlatformHelper).orElse(List.of());\n                leg.railApproachPoint=0;leg.railApproachFrom=mc.player.position();\n                if(!leg.railApproachPath.isEmpty()){\n                    double firstY=leg.railApproachPath.getFirst().y;\n                    if(leg.railApproachPath.stream().anyMatch(p->Math.abs(p.y-firstY)>.02))leg.railHeightChangingApproach=true;\n                }\n                observeRailGuide(ride,leg,door,\"plan_return\",body,supported,firm);\n            }\n            if(leg.railApproachPath.isEmpty()){setRailWaitingCrouch(true);return false;}\n        }\n        var point=leg.railApproachPath.get(leg.railApproachPoint);\n        var goal=leg.railApproachPath.getLast();\n        if(!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())\n                ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,goal,mc.player.getBbWidth(),mc.player.getBbHeight())){\n            observeRailGuide(ride,leg,door,\"invalidate_waypoint_or_goal_support\",body,supported,firm);\n            invalidateRailPath(leg);setRailWaitingCrouch(true);return false;\n        }\n        if(!railReleaseMatches(leg,door)||!standing){\n            if(!firm||!mc.player.onGround()){\n                observeRailGuide(ride,leg,door,\"invalidate_release_support_or_ground\",body,supported,firm);\n                invalidateRailPath(leg);setRailWaitingCrouch(true);return false;\n            }\n            leg.railReleasedDoor=door;leg.railReleasedPlayer=mc.player;\n            recordRailApproach(ride,leg,door,\"firm_support_before_path_release\",supports);\n            setRailWaitingCrouch(false);\n            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return false;\n        }\n        if(supported&&atAirDoorPad(door.target)){\n            if(!leg.railHeightChangingApproach){leg.railEnteringDoor=true;return true;}\n            // A cross-bed approach spends this opening reaching a real platform\n            // goal. It must not start the native one-second position handshake\n            // at the tail of that same window.\n            if(firm&&mc.player.onGround()&&goal.subtract(mc.player.position()).horizontalDistanceSqr()<.01\n                    &&Math.abs(goal.y-mc.player.getY())<.02){\n                var support=supports.stream().filter(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5\n                        &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5).findFirst().orElse(null);\n                if(support!=null){\n                    var prepared=new RailPreparedWindow(++leg.railPreparationSequence,door,mc.player,goal,support);\n                    leg.railPreparedWindow=prepared;\n                    mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n                    recordRailPreparation(ride,leg,prepared,\"supported_goal_prepared\",null);\n                    return false;\n                }\n            }\n        }\n        while(leg.railApproachPoint<leg.railApproachPath.size()){\n            point=leg.railApproachPath.get(leg.railApproachPoint);var delta=point.subtract(mc.player.position());\n            boolean last=leg.railApproachPoint==leg.railApproachPath.size()-1;\n            if(!last&&delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02){\n                observeRailGuide(ride,leg,door,\"waypoint_consumed\",body,supported,firm);\n                leg.railApproachFrom=point;leg.railApproachPoint++;continue;\n            }\n            // Do not consume the final point by a tolerance before the actual\n            // native-pad predicate succeeds.\n            if(last&&delta.horizontalDistanceSqr()<1e-8&&Math.abs(delta.y)<.02\n                    ||!onRailApproachSegment(mc.player.position(),leg.railApproachFrom,point)\n                    ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())){\n                observeRailGuide(ride,leg,door,\"invalidate_final_point_or_segment_or_support\",body,supported,firm);\n                invalidateRailPath(leg);setRailWaitingCrouch(true);return false;\n            }\n            mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);\n            mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);\n            recordRailApproach(ride,leg,door,\"ordinary_path_input_requested\",supports);\n            if(!mc.player.onGround())recordRailApproach(ride,leg,door,\"airborne_path_input_requested\",supports);\n            observeRailGuide(ride,leg,door,\"path_input\",body,supported,firm);\n            return false;\n        }\n        return false;\n    }\n"
+        },
+        {
+          "start_line": 1286,
+          "end_line": 1359,
+          "identity": {
+            "size_bytes": 5812,
+            "sha256": "1f706bc11bdb286ffb3f12e213318a2a4af7600a046d6181a5639beb6e05efed",
+            "git_blob": "592b4ffe1a75e55f9848195ab0aacef5426bbae2"
+          },
+          "text": "    private void holdRailPreparedWindow(Ride ride,Leg leg){\n        var prepared=leg.railPreparedWindow;\n        var body=mc.player.getBoundingBox();\n        boolean sameSupport=prepared.player==mc.player&&mc.player.onGround()\n                &&prepared.goal.subtract(mc.player.position()).horizontalDistanceSqr()<.01\n                &&Math.abs(prepared.goal.y-mc.player.getY())<.02\n                &&railSupports().stream().anyMatch(s->s.block.equals(prepared.support.block)&&s.top.equals(prepared.support.top)\n                        &&body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5\n                        &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5);\n        if(!sameSupport){\n            recordRailPreparation(ride,leg,prepared,\"held_support_or_actor_invalidated\",null);\n            leg.railPreparedWindow=null;\n            return;\n        }\n        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n        prepared.held=mc.player.isShiftKeyDown()&&mc.player.isCrouching()\n                &&!mc.options.keyUp.isDown()&&!mc.options.keyJump.isDown();\n        if(prepared.held&&!prepared.heldRecorded){\n            prepared.heldRecorded=true;recordRailPreparation(ride,leg,prepared,\"actual_crouched_hold\",null);\n        }\n    }\n    private void observePreparedRailClosure(Ride ride,Leg leg,VehicleExtension vehicle){\n        var prepared=leg.railPreparedWindow;\n        if(prepared==null||!prepared.held||prepared.closed||vehicle.getId()!=prepared.door.vehicle)return;\n        double multiplier=vehicle.vehicleExtraData.getDoorMultiplier();\n        if(multiplier<=0){\n            prepared.closed=true;\n            recordRailPreparation(ride,leg,prepared,\"positive_same_vehicle_closure\",multiplier);\n        }\n    }\n    /** Bounded controller receipts remain available with passive protocol hooks off. */\n    private void recordRailPreparation(Ride ride,Leg leg,RailPreparedWindow prepared,String phase,Double multiplier){\n        var body=mc.player.getBoundingBox();var facts=new LinkedHashMap<String,Object>();\n        facts.put(\"schema\",1);facts.put(\"phase\",phase);facts.put(\"preparation\",prepared.sequence);\n        facts.put(\"journey\",ride.name);facts.put(\"leg\",ride.legs.indexOf(leg)+1);facts.put(\"ticket\",ride.ticket.toString());\n        facts.put(\"owner\",prepared.player.getUUID().toString());facts.put(\"client_tick\",mc.level.getGameTime());\n        facts.put(\"native_vehicle\",Long.toString(prepared.door.vehicle));facts.put(\"native_model\",prepared.door.model);facts.put(\"car\",prepared.door.car);\n        facts.put(\"native_route\",Long.toString(leg.nativeRoute));facts.put(\"origin_platform\",Long.toString(leg.originPlatform));\n        facts.put(\"native_door_box\",List.of(prepared.door.box.minX,prepared.door.box.minY,prepared.door.box.minZ,prepared.door.box.maxX,prepared.door.box.maxY,prepared.door.box.maxZ));\n        facts.put(\"world_target\",point(prepared.door.target));facts.put(\"supported_goal\",point(prepared.goal));\n        facts.put(\"actual_body_box\",List.of(body.minX,body.minY,body.minZ,body.maxX,body.maxY,body.maxZ));\n        facts.put(\"client_posture\",railClientPosture());facts.put(\"actual_crouched_hold\",prepared.held);\n        facts.put(\"positive_closure_observed\",prepared.closed);if(multiplier!=null)facts.put(\"observed_door_multiplier\",multiplier);\n        facts.put(\"retained_support_block\",List.of(prepared.support.block.getX(),prepared.support.block.getY(),prepared.support.block.getZ()));\n        var top=prepared.support.top;facts.put(\"retained_collision_top\",List.of(top.minX,top.minY,top.minZ,top.maxX,top.maxY,top.maxZ));\n        var safe=Map.copyOf(facts);leg.railPreparationEvents++;\n        if(leg.railPreparationHistory.size()==8)leg.railPreparationHistory.removeFirst();\n        leg.railPreparationHistory.addLast(safe);\n        h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_fresh_rail_window\",Map.of(\n                \"schema\",1,\"history_limit\",8,\"events_total\",leg.railPreparationEvents,\"events_omitted\",Math.max(0,leg.railPreparationEvents-8),\n                \"history\",List.copyOf(leg.railPreparationHistory),\n                \"scope\",\"Last eight controller phase transitions; actual prepared support, crouch and same-body closure. No native clock, boarding guard or deadline is changed.\"));\n        if(leg.railPreparationEvents<=8)LOG.info(\"HG_RAIL_FRESH_OPENING {}\",new com.google.gson.Gson().toJson(safe));\n    }\n    /** The observer consumes only this call's already-held path/body/support facts. */\n    private void observeRailGuide(Ride ride,Leg leg,Door door,String phase,AABB body,Boolean supported,Boolean firm){\n        if(!RailPassengerProtocolObservation.enabled())return;\n        try{\n            var path=leg.railApproachPath;int index=leg.railApproachPoint;\n            Vec3 waypoint=index>=0&&index<path.size()?path.get(index):null;\n            RailPassengerProtocolObservation.guide(mc.player,ride.ticket,leg.vehicle,phase,index,path,\n                    leg.railApproachFrom,waypoint,door==null?null:door.target,body,supported,firm);\n        }catch(Throwable ignored){RailPassengerProtocolObservation.unavailable();}\n    }\n    private boolean railReleaseMatches(Leg leg,Door door){\n        return leg.railReleasedPlayer==mc.player&&sameRailDoor(leg.railReleasedDoor,door);\n    }\n    private static boolean sameRailDoor(Door a,Door b){\n        return a!=null&&b!=null&&a.vehicle==b.vehicle&&a.car==b.car&&a.model.equals(b.model)\n                &&a.box.equals(b.box)&&a.target.equals(b.target);\n    }\n    private static void invalidateRailPath(Leg leg){\n        leg.railApproachPath=List.of();leg.railApproachPoint=0;leg.railApproachFrom=null;leg.railApproachPlannedAt=0;\n        leg.railReleasedDoor=null;leg.railReleasedPlayer=null;leg.railEnteringDoor=false;\n"
+        },
+        {
+          "start_line": 1361,
+          "end_line": 1369,
+          "identity": {
+            "size_bytes": 672,
+            "sha256": "65c0e9a82e0dfca5568c3cd5632422426a4c918501c93404c836ecd0d0a9b458",
+            "git_blob": "a570e7ec9af0df2460a757d953d80b369bf4e613"
+          },
+          "text": "    /** Drift invalidates the guide before another forward request. The vertical\n     * allowance preserves the planner's ordinary one-block steps and jumps. */\n    private static boolean onRailApproachSegment(Vec3 actual,Vec3 from,Vec3 to){\n        if(from==null)return false;\n        double dx=to.x-from.x,dz=to.z-from.z,length=dx*dx+dz*dz;\n        double along=length<1e-8?0:Math.max(0,Math.min(1,((actual.x-from.x)*dx+(actual.z-from.z)*dz)/length));\n        double x=from.x+along*dx,z=from.z+along*dz;\n        return (actual.x-x)*(actual.x-x)+(actual.z-z)*(actual.z-z)<=.2*.2\n                &&actual.y>=Math.min(from.y,to.y)-.02&&actual.y<=Math.max(from.y,to.y)+.65;\n"
+        },
+        {
+          "start_line": 1398,
+          "end_line": 1422,
+          "identity": {
+            "size_bytes": 2530,
+            "sha256": "9534614dae4d24e0b79a6c88e546a1916f582d60df78373bbb682bd77b0f4a71",
+            "git_blob": "303b208a0ad656fb84eb143b3da0e04b375bfdb5"
+          },
+          "text": "    private void recordRailApproach(Ride ride,Leg leg,Door door,String phase,List<RailSupport> supports){\n        if(leg.railApproachEvidence.containsKey(phase))return;\n        var body=mc.player.getBoundingBox();var facts=new LinkedHashMap<String,Object>();\n        facts.put(\"schema\",1);facts.put(\"phase\",phase);facts.put(\"journey\",ride.name);facts.put(\"leg\",ride.legs.indexOf(leg)+1);\n        facts.put(\"ticket\",ride.ticket.toString());facts.put(\"owner\",mc.player.getUUID().toString());\n        facts.put(\"native_vehicle\",Long.toString(door.vehicle));facts.put(\"native_model\",door.model);facts.put(\"car\",door.car);\n        facts.put(\"native_route\",Long.toString(leg.nativeRoute));facts.put(\"origin_platform\",Long.toString(leg.originPlatform));\n        facts.put(\"native_door_box\",List.of(door.box.minX,door.box.minY,door.box.minZ,door.box.maxX,door.box.maxY,door.box.maxZ));\n        facts.put(\"world_target\",point(door.target));facts.put(\"client_posture\",railClientPosture());\n        facts.put(\"actual_body_box\",List.of(body.minX,body.minY,body.minZ,body.maxX,body.maxY,body.maxZ));\n        facts.put(\"overlapping_loaded_support\",supports.stream().map(s->Map.of(\"block\",List.of(s.block.getX(),s.block.getY(),s.block.getZ()),\n                \"actual_collision_box\",List.of(s.top.minX,s.top.minY,s.top.minZ,s.top.maxX,s.top.maxY,s.top.maxZ),\"center\",point(s.center))).toList());\n        var safe=Map.copyOf(facts);leg.railApproachEvidence.put(phase,safe);\n        h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_supported_rail_approach\",Map.of(\n                \"schema\",1,\"kind\",\"loaded_support_key_guidance_v1\",\"event_limit\",6,\"events\",Map.copyOf(leg.railApproachEvidence),\n                \"scope\",\"Input guidance observations only; original paid-native door, boarding, movement and deadline assertions remain authoritative\"));\n        LOG.info(\"HG_RAIL_SUPPORTED_APPROACH {}\",new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(safe));\n    }\n    private static boolean airMode(Ride ride){return ride.filter.equals(\"FLIGHT\")||ride.filter.equals(\"CHARTER\");}\n    private boolean atAirDoorPad(Vec3 door){\n        if(mc.player==null||mc.level==null||!mc.player.onGround())return false;\n        var below=mc.player.blockPosition().below();\n        return mc.level.getBlockState(below).getBlock() instanceof org.mtr.block.PlatformHelper\n                &&Math.abs(mc.player.getY()-door.y)<.65\n                &&new Vec3(mc.player.getX(),door.y,mc.player.getZ()).distanceToSqr(door)<=1.8*1.8;\n"
+        },
+        {
+          "start_line": 1572,
+          "end_line": 1625,
+          "identity": {
+            "size_bytes": 4779,
+            "sha256": "7adc361b41392a5c594ba778a1f370b70dc82b9f1e455a082093148b2458a63a",
+            "git_blob": "e81bd1dda4d5b57d4183259e65417849cc503b9e"
+          },
+          "text": "    private void observeRailBoarding(Ride ride,Leg leg){\n        if(leg.railPending!=null&&leg.railPending.isDone()){\n            var sample=new LinkedHashMap<String,Object>();\n            sample.put(\"sample\",++leg.railSamples);\n            sample.put(\"observation_reason\",leg.railPendingReason);\n            RailBoardingObservation controllerObserved=null;\n            try{\n                var observed=leg.railPending.join();var reading=observed.reading();\n                if(leg.railEntry.isEmpty())leg.railEntry=reading.entry();\n                sample.put(\"server_tick\",reading.serverTick());sample.put(\"native_millis\",reading.nativeMillis());\n                sample.put(\"fleet\",reading.fleet());sample.put(\"native_client\",reading.clientVisibility());\n                sample.put(\"server_player\",observed.serverPlayer());sample.put(\"observation_reason\",observed.reason());\n                if(!observed.triggerClient().isEmpty())sample.put(\"trigger_client\",observed.triggerClient());\n                controllerObserved=observed;\n            }catch(java.util.concurrent.CompletionException failure){\n                var cause=failure.getCause();sample.put(\"observation_error\",String.valueOf(cause).substring(0,Math.min(1024,String.valueOf(cause).length())));\n            }finally{leg.railPending=null;}\n            sample.put(\"client_tick\",mc.level==null?-1:mc.level.getGameTime());\n            sample.put(\"client_player\",mc.player==null?List.of():point(mc.player.position()));\n            sample.put(\"client_posture\",mc.player==null?Map.of():railClientPosture());\n            sample.put(\"client_visible_vehicles\",MinecraftClientData.getInstance().vehicles.size());\n            sample.put(\"client_vehicle_ids\",MinecraftClientData.getInstance().vehicles.stream().limit(64).map(v->Long.toString(v.getId())).toList());\n            if(controllerObserved!=null)observeRailControllerReading(ride,leg,sample,controllerObserved);\n            Map<String,Object> safe=Map.copyOf(sample);String serialized;\n            try{serialized=new com.google.gson.Gson().toJson(safe);}\n            catch(RuntimeException invalid){safe=Map.of(\"sample\",leg.railSamples,\"observation_error\",\"Native rail diagnostic contains non-finite data\",\"error_class\",invalid.getClass().getName());serialized=new com.google.gson.Gson().toJson(safe);}\n            if(leg.railHistory.size()==8)leg.railHistory.removeFirst();leg.railHistory.addLast(safe);\n            if(!\"periodic_wait_posture\".equals(leg.railPendingReason))leg.railWaitingEvidence.putIfAbsent(leg.railPendingReason,safe);\n            var receipt=Map.<String,Object>of(\"policy\",\"read_only_native_rail_boarding_v2\",\"watchdog_unchanged\",false,\n                    \"native_transport_mode\",\"TRAIN\",\"computed_timetable_deadline_is_diagnostic_only\",true,\n                    \"boarding_wait_policy\",NativeTimetableBound.TRAIN_POLICY,\n                    \"interval_millis\",10_000,\"history_limit\",8,\"entry\",leg.railEntry,\"history\",List.copyOf(leg.railHistory),\n                    \"waiting_posture_events\",Map.copyOf(leg.railWaitingEvidence));\n            h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_boarding\",receipt);\n            LOG.info(\"Native rail boarding diagnostic {} {}\",ride.name,serialized);\n            require(!\"platform_height_lost\".equals(sample.get(\"observation_reason\")),\n                    \"Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded\");\n        }\n        long now=System.nanoTime();\n        if(leg.railPending!=null||mc.player==null||mc.getSingleplayerServer()==null\n                ||leg.railForcedReason==null&&leg.railRequestedAt!=0&&now-leg.railRequestedAt<10_000_000_000L)return;\n        var server=mc.getSingleplayerServer();var playerId=mc.player.getUUID();leg.railRequestedAt=now;\n        String reason=leg.railForcedReason==null?\"periodic_wait_posture\":leg.railForcedReason;\n        leg.railPendingReason=reason;\n        var trigger=leg.railForcedClient;leg.railForcedReason=null;leg.railForcedClient=Map.of();\n        var controllerScope=controllerPostureScope(ride,leg);\n        leg.railPending=server.submit(()->{\n            var player=server.getPlayerList().getPlayer(playerId);require(player!=null,\"Native rail observer left the server\");\n            if(leg.railObserver==null)leg.railObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,org.mtr.core.data.TransportMode.TRAIN);\n            long controllerRequested;\n            return new RailBoardingObservation(leg.railObserver.read(player,controllerRequested=leg.vehicle),railServerPosture(player,!trigger.isEmpty()),reason,trigger,\n                    controllerRequested,controllerScope);\n        });\n    }\n"
+        },
+        {
+          "start_line": 1706,
+          "end_line": 1787,
+          "identity": {
+            "size_bytes": 7600,
+            "sha256": "3846eb5bc0f09b29d2db0697a3804ccb85fd55e65e398d774c9f662302e858b3",
+            "git_blob": "88e372ae4ab17a9a007d66fb6ec1de58382547c1"
+          },
+          "text": "    private boolean nativeWait(Ride ride,Leg leg){\n        if(!Objects.equals(leg.nativeObservationStep,leg.boardingStep)) {\n            // An old read may finish after the intervening ordinary menu steps.\n            // Drop only its future handle; the read has no mutations. Preserve\n            // the original observer, entry, deadline, wall start and history,\n            // then obtain a fresh timestamp for this new exact watchdog step.\n            leg.nativeObservationStep=leg.boardingStep;leg.nativePending=null;leg.nativeRequestedAt=0;\n            JourneyCharterAvailabilityObservation.detached(charterObservation,leg.nativeCallObservation);leg.nativeCallObservation=null;\n        }\n        if(airMode(ride)){\n            long now=System.nanoTime();if(leg.nativeAirWaitStartedAt==0)leg.nativeAirWaitStartedAt=now;\n            require(now-leg.nativeAirWaitStartedAt<2_700_000_000_000L,\"Approved AIR boarding 45-minute wall limit exceeded\");\n        }\n        if(leg.nativePending!=null&&leg.nativePending.isDone()){\n            NativeTimetableObservation.Reading reading;\n            try{reading=leg.nativePending.join();}\n            catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.consumeAbrupt(charterObservation,leg.nativeCallObservation,error);throw error;}\n            leg.nativePending=null;\n            JourneyCharterAvailabilityObservation.consumed(charterObservation,leg.nativeCallObservation);leg.nativeCallObservation=null;\n            long entryTick=((Number)reading.entry().get(\"entry_server_tick\")).longValue();\n            long elapsed=reading.nativeMillis()-reading.bound().entryMillis();\n            require(elapsed>=0&&elapsed%50==0&&Math.abs(elapsed-Math.multiplyExact(reading.serverTick()-entryTick,50))<=50,\n                    \"Native surface clock is not the actual 50ms server-tick simulation\");\n            if(leg.nativeReading!=null)require(reading.serverTick()>=leg.nativeReading.serverTick()&&reading.nativeMillis()>=leg.nativeReading.nativeMillis(),\"Native surface observation moved backwards\");\n            require(leg.nativeProgress.size()<4096,\"Native surface wait observation bound exceeded\");\n            if(leg.nativeFirstObservedAt==0)leg.nativeFirstObservedAt=reading.observedAtNanos();\n            var progress=new LinkedHashMap<String,Object>();progress.put(\"server_tick\",reading.serverTick());progress.put(\"native_millis\",reading.nativeMillis());\n            progress.put(\"wall_elapsed_millis\",(reading.observedAtNanos()-leg.nativeFirstObservedAt)/1_000_000L);progress.put(\"riding_native_vehicle\",reading.ridingVehicle());\n            if(airMode(ride))progress.put(\"native_fleet\",reading.fleet().stream().map(body->{\n                var compact=new LinkedHashMap<String,Object>();for(String key:List.of(\"vehicle\",\"siding\",\"on_route\",\"path_sections\",\"models\"))compact.put(key,body.get(key));return Map.copyOf(compact);\n            }).toList());\n            leg.nativeProgress.add(Map.copyOf(progress));\n            leg.nativeReading=reading;var facts=new LinkedHashMap<>(reading.entry());facts.put(\"progress\",List.copyOf(leg.nativeProgress));\n            if(airMode(ride)){\n                if(leg.nativeProgress.size()==1)leg.nativeAirEntryDelayMillis=(reading.observedAtNanos()-leg.nativeAirWaitStartedAt)/1_000_000L;\n                facts.put(\"boarding_wall_limit_millis\",2_700_000L);facts.put(\"entry_wall_delay_millis\",leg.nativeAirEntryDelayMillis);\n                facts.put(\"boarding_wall_elapsed_millis\",(reading.observedAtNanos()-leg.nativeAirWaitStartedAt)/1_000_000L);\n            }\n            facts.put(\"schedule_revalidations\",leg.nativeProgress.size());facts.put(\"final_schedules\",reading.schedules());\n            facts.put(\"final_fleet\",reading.fleet());facts.put(\"final_client_visibility\",reading.clientVisibility());\n            if(!reading.ridingVehicle().isEmpty()){\n                facts.put(\"boarded_native_vehicle\",reading.ridingVehicle());facts.put(\"boarded_server_tick\",reading.serverTick());facts.put(\"boarded_native_millis\",reading.nativeMillis());\n            }\n            leg.nativeWait=Map.copyOf(facts);h.nativeWaitEvidence(ride.name,leg.nativeWait);\n            if(leg.nativeProgress.size()==1)LOG.info(\"Native passenger frozen timetable {}\",new com.google.gson.Gson().toJson(leg.nativeWait));\n            if(!h.nativeWaitProgress(leg.boardingStep,reading.bound().entryMillis(),reading.bound().deadlineMillis(),reading.nativeMillis(),reading.observedAtNanos())){stopWalking();return false;}\n        }\n        // The first authoritative riding read closes the native wait. Keep the\n        // existing client acknowledgement check, without leaving another\n        // server read queued after this fixture step completes.\n        if(leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))return true;\n        long now=System.nanoTime();\n        if(leg.nativePending==null&&(leg.nativeReading==null||now-leg.nativeRequestedAt>=(airMode(ride)?5_000_000_000L:2_000_000_000L))){\n            var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,\"Native surface wait lost its actual server/player\");\n            var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;\n            var availabilityObserver=ride==charter?charterObservation:null;\n            var observation=JourneyCharterAvailabilityObservation.submit(availabilityObserver,\"reading\",playerId,requested,\n                    leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);\n            leg.nativeCallObservation=observation;\n            try{\n                leg.nativePending=server.submit(()->{\n                    JourneyCharterAvailabilityObservation.serverBegin(availabilityObserver,observation);\n                    try{\n                        var player=server.getPlayerList().getPlayer(playerId);\n                        JourneyCharterAvailabilityObservation.lookup(availabilityObserver,observation,player!=null,player!=null&&player.server==server);\n                        require(player!=null,\"Native surface passenger left during wait\");\n                        if(airMode(ride)){\n                            if(leg.airWaitObserver==null)leg.airWaitObserver=new NativeAirTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);\n                            JourneyCharterAvailabilityObservation.operationBegin(availabilityObserver,observation);\n                            var reading=leg.airWaitObserver.read(player,requested);\n                            JourneyCharterAvailabilityObservation.returnedReading(availabilityObserver,observation,reading);\n                            return reading;\n                        }\n                        if(leg.nativeObserver==null)leg.nativeObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,\n                                ride.filter.equals(\"FERRY\")?org.mtr.core.data.TransportMode.BOAT:org.mtr.core.data.TransportMode.TRAIN);\n                        return leg.nativeObserver.read(player,requested);\n                    }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.serverAbrupt(availabilityObserver,observation,error);throw error;}\n                });\n                JourneyCharterAvailabilityObservation.submitted(availabilityObserver,observation);\n            }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.submitAbrupt(availabilityObserver,observation,error);throw error;}\n        }\n        return leg.nativeReading!=null;\n"
+        }
+      ]
+    },
+    {
+      "role": "World",
+      "identity": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "spans": [
+        {
+          "start_line": 158,
+          "end_line": 176,
+          "identity": {
+            "size_bytes": 1740,
+            "sha256": "aa4b32a7aa563d160f7ed4e77f2ee4329b01c4440548b46fce3a508591135550",
+            "git_blob": "0220cac6c7f2ddf5734ce04447c948c3a5511d5b"
+          },
+          "text": "    private void plan(){\n        var journeyHarness=new RenderedModernRoadJourneys.Harness(){\n            public Minecraft mc(){return mc;}\n            public void action(String name,Runnable action){RenderedModernWorldSmoke.this.action(name,action);}\n            public void waitFor(String name,BooleanSupplier condition){RenderedModernWorldSmoke.this.waitFor(name,condition);}\n            public void nativeWaitFor(String name,BooleanSupplier condition){steps.add(new Step(name,()->{},condition,true));}\n            public boolean nativeWaitProgress(String name,long entry,long limit,long current,long observedAt){\n                check(step!=null&&step.nativeClock&&step.name.equals(name),\"Native progress belongs to a different fixture step\");\n                return watchdog.nativeProgress(stepToken,entry,limit,current,observedAt);\n            }\n            public void nativeWaitEvidence(String name,Map<String,Object> values){if(values.isEmpty())nativeWaitEvidence.remove(name);else nativeWaitEvidence.put(name,Map.copyOf(values));}\n            public void nativeJourneyEvidence(String name,Map<String,Object> values){\n                Map<String,Object> safe;\n                try{new GsonBuilder().serializeNulls().create().toJson(values);safe=Map.copyOf(values);}\n                catch(RuntimeException invalid){safe=Map.of(\"observation_error\",\"Native diagnostic is not finite JSON data\",\"error_class\",invalid.getClass().getName());}\n                synchronized(nativeJourneyObservations){\n                    check(nativeJourneyObservations.containsKey(name)||nativeJourneyObservations.size()<32,\"Native journey diagnostic receipt bound exceeded\");\n                    nativeJourneyObservations.put(name,safe);\n                }\n"
+        },
+        {
+          "start_line": 378,
+          "end_line": 388,
+          "identity": {
+            "size_bytes": 873,
+            "sha256": "2d16ed8e63d69095c9df435e3afb35e304b2b46205162e6f0384a17905429e5c",
+            "git_blob": "939d598a3e13ab202fcb661cd3a073aa6e3b91ea"
+          },
+          "text": "            check(gameDelta>=0&&nativeDelta>=0&&Math.abs(nativeDelta-50*gameDelta)<=500,\"Ferry simulation advanced while its world was closed\");\n            reloadEvidence=Map.of(\"identities\",currentIdentities(p),\"wallet\",PlayerGuildFunds.balance(p),\"city_terrain_resampled\",false,\n                    \"native_fleet\",fleet.stream().sorted().map(String::valueOf).toList(),\"game_tick_delta\",gameDelta,\"native_millis_delta\",nativeDelta);\n        });\n        transitJourneys.appendReloadVerification();\n        action(\"finish ferry proof with normal world shutdown\",()->{if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});\n        waitFor(\"final native ferry shutdown completed\",()->mc.getSingleplayerServer()==null&&mc.level==null);\n    }\n\n    private void planOrder(){\n        serverAction(\"verify cold modern generation targets\",orderProbe::begin);\n"
+        },
+        {
+          "start_line": 535,
+          "end_line": 579,
+          "identity": {
+            "size_bytes": 4507,
+            "sha256": "fba71674124c43a672857d5b96d2e4f2e65362e075bb2cc4f8830e814bbd6941",
+            "git_blob": "ceb758c54dbacc450a2f31a07eec914ef7c6611b"
+          },
+          "text": "    private void tick(ClientTickEvent.Post e){\n        if(finished||!watchdog.active()||activeTick)return;activeTick=true;\n        try{\n            tick++;\n            if(generationFailure!=null)throw new IllegalStateException(\"Modern generation-order load failed\",generationFailure);\n            if(System.nanoTime()-memorySampleAt>=15_000_000_000L){\n                sampleMemory();\n                if(RailPassengerProtocolObservation.enabled())railProtocolEvidence=RailPassengerProtocolObservation.currentSnapshot();\n                report(\"running\",null);\n            }\n            if(mc.screen!=null&&mc.screen.getClass().getName().equals(\"org.mtr.screen.BetaWarningScreen\")){\n                // The exact pinned client requires twenty seconds of visible warning\n                // before its ordinary Escape handler accepts acknowledgement.\n                if(betaWarningSeen==0){betaWarningSeen=System.nanoTime();LOG.info(\"Modern verification: displaying native MTR beta warning\");}\n                if(System.nanoTime()-betaWarningSeen>=21_000_000_000L){var warning=mc.screen;warning.keyPressed(256,0,0);if(mc.screen!=warning)passed.add(\"acknowledged the visible native MTR beta warning through Escape\");}\n                return;\n            }\n            if(creating&&mc.screen instanceof ConfirmScreen s&&(s.getTitle().equals(Component.translatable(\"selectWorld.warning.experimental.title\"))||s.getTitle().equals(Component.translatable(\"selectWorld.warning.deprecated.title\")))){click(Component.translatable(\"gui.yes\").getString());return;}\n            if(dismissTutorial())return;\n            if(reloading&&mc.screen instanceof BackupConfirmScreen s){s.children().stream().filter(Button.class::isInstance).map(Button.class::cast).filter(b->b.getMessage().equals(Component.translatable(\"selectWorld.backupJoinSkipButton\"))).findFirst().orElseThrow().onPress();return;}\n            if(step==null&&!armNextStep())return;\n            if(stepNeedsStart){if(mc.screen!=null&&frames==lastGuiFrame)return;stepNeedsStart=false;step.start.run();}\n            if(step.done.getAsBoolean()){\n                if(!watchdog.completeStep(stepToken))return;passed.add(step.name);step=null;if(mc.screen!=null)lastGuiFrame=frames;\n                // Arm the next deadline before yielding to rendering or world\n                // startup. A stalled frame between steps must not escape the\n                // per-step limit and run until the much longer suite deadline.\n                armNextStep();\n            }\n        }catch(Throwable error){fail(error);}finally{activeTick=false;}\n    }\n    private boolean armNextStep(){\n        step=steps.poll();\n        if(step==null){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);if(!watchdog.finish())return false;finished=true;report(\"passed\",null);LOG.info(\"HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots\",passed.size(),screenshots.size());mc.stop();return false;}\n        LOG.info(\"Modern verification: {}\",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;\n        JourneyCharterAvailabilityObservation.step(charterObservation,stepToken);\n        RailBoardingControllerObservation.step(railControllerObservation,stepToken);\n        stepNeedsStart=true;report(\"running\",null);return true;\n    }\n    private boolean dismissTutorial(){\n        String name=mc.screen==null?\"\":mc.screen.getClass().getName();boolean society=name.equals(\"com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen\"),system=name.equals(\"com.nexs.sls.client.SLSTutorialWelcomeScreen\");if(!society&&!system)return false;\n        var s=mc.screen;int w=Math.min(society?560:590,s.width-36),h=Math.min(society?300:318,s.height-36),left=(s.width-w)/2,top=(s.height-h)/2,bw=(w-60)/3;\n        check(s.mouseClicked(left+14+bw+8+bw/2.0,top+h-29,0)&&mc.screen!=s,\"Native tutorial Later handler failed\");return true;\n    }\n    private void fail(Throwable error){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);observerProtection.abandon();if(transitJourneys!=null)transitJourneys.abandonEndpointExploration();if(finished||!watchdog.finish())return;finished=true;LOG.error(\"HUNTERS_GATES_MODERN_SMOKE_FAILED at {}\",step==null?\"startup\":step.name,error);report(\"failed\",error.toString());mc.stop();}\n"
+        },
+        {
+          "start_line": 591,
+          "end_line": 615,
+          "identity": {
+            "size_bytes": 3488,
+            "sha256": "1a0bc18ae6b9728704402168ad2eab5150e3b74db44b9c7892d1de7e88aebe19",
+            "git_blob": "6f24b824b574f04b100697d7bb0293e489005c3f"
+          },
+          "text": "    private void report(String status,String error){try{\n        Map<String,Object> railProtocol=RailPassengerProtocolObservation.enabled()&&(\"passed\".equals(status)||\"failed\".equals(status))\n                ?RailPassengerProtocolObservation.finishAndSnapshot():railProtocolEvidence;\n        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put(\"schema\",1);evidence.put(\"status\",status);evidence.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));evidence.put(\"recorded_at\",Instant.now().toString());evidence.put(\"current_step\",step==null?\"startup\":step.name);evidence.put(\"error\",error);\n        evidence.put(\"screen\",mc.screen==null?\"none\":mc.screen.getClass().getName());\n        if(mc.screen instanceof CityTerminalScreen terminal)evidence.put(\"terminal_snapshot\",terminal.snapshot());\n        if(!ticketTransactions.isEmpty())evidence.put(\"ticket_transactions\",Map.copyOf(ticketTransactions));\n        evidence.put(\"fixture\",FERRY_ONLY?\"coastal_ferry\":orderProbe==null?\"modern_complete\":\"modern_generation_order\");\n        evidence.put(\"fixture_total_limit_millis\",TOTAL_LIMIT/1_000_000);evidence.put(\"memory\",List.copyOf(memorySamples));\n        if(!captureDiagnostic.isEmpty())evidence.put(\"capture_diagnostic\",captureDiagnostic);\n        if(\"passed\".equals(status)||\"failed\".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();\n        evidence.put(\"runtime_cost\",ModernRuntimeCostProbe.snapshot());\n        Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?\"startup\":step.name,\"passed\".equals(status)||\"failed\".equals(status));\n        if(!movementChunks.isEmpty())evidence.put(\"journey_movement_chunk_observation\",movementChunks);\n        JourneyCharterAvailabilityObservation.appendFrozen(evidence,watchdog);\n        RailBoardingControllerObservation.appendFrozen(evidence,watchdog);\n        if(!nativeWaitEvidence.isEmpty())evidence.put(\"native_waits\",Map.copyOf(nativeWaitEvidence));\n        if(!nativeJourneyObservations.isEmpty())evidence.put(\"native_journey_observations\",Map.copyOf(nativeJourneyObservations));\n        if(!railProtocol.isEmpty())evidence.put(\"native_rail_protocol_observation\",railProtocol);\n        if(!observerProtection.snapshot().isEmpty())evidence.put(\"observer_protection\",observerProtection.snapshot());\n        evidence.put(\"scope\",orderProbe==null?\"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.\":\"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.\");\n        if(orderProbe!=null)evidence.put(\"generation_order\",orderEvidence);\n        evidence.put(\"world\",worldEvidence);evidence.put(\"facilities\",facilityEvidence);evidence.put(\"services\",serviceEvidence);evidence.put(\"reload\",reloadEvidence);evidence.put(\"journeys\",Map.copyOf(journeyEvidence));evidence.put(\"explicit_chunk_requests\",chunkRequests);evidence.put(\"checks\",List.copyOf(passed));evidence.put(\"screenshots\",Map.copyOf(screenshots));\n        Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));\n    }catch(Exception failure){LOG.error(\"Could not publish modern acceptance evidence\",failure);}}\n"
+        }
+      ]
+    },
+    {
+      "role": "Protocol",
+      "identity": {
+        "size_bytes": 64627,
+        "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+        "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+      },
+      "spans": [
+        {
+          "start_line": 702,
+          "end_line": 755,
+          "identity": {
+            "size_bytes": 4111,
+            "sha256": "3ff19eaa4640c58cc090aa6a964bca84cc2afbf80c91599d532e6db4b1d37ca9",
+            "git_blob": "fe19886300e2b2b56351f6eb3a7227da775bdb32"
+          },
+          "text": "    public static void guide(LocalPlayer actor,UUID ticket,long vehicle,String phase,int index,List<Vec3> path,\n            Vec3 from,Vec3 waypoint,Vec3 target,AABB body,Boolean supported,Boolean firm){\n        if(!ENABLED||closed)return;\n        try{\n            synchronized(LOCK){\n                Context scope=active;\n                if(closed||scope==null||scope.session.clientActor!=actor||ticket==null\n                        ||!scope.ticket.equals(ticket.toString())||scope.selectedVehicle!=vehicle)return;\n                Guide guide=GUIDES.get(scope.id);\n                if(guide==null){\n                    if(GUIDES.size()==GUIDE_CONTEXT_LIMIT){GUIDES.remove(GUIDES.keySet().iterator().next());guideContextsDropped++;}\n                    guide=new Guide(scope.id,scope.session.id);GUIDES.put(scope.id,guide);\n                }\n                Map<String,Object> row=new LinkedHashMap<>();row.put(\"observation\",++guide.observations);\n                row.put(\"observation_nanos\",Long.toString(System.nanoTime()));row.put(\"phase\",shortText(phase));\n                row.put(\"waypoint_index\",index);row.put(\"path_size\",path.size());\n                row.put(\"from\",point(from));row.put(\"waypoint\",point(waypoint));row.put(\"door_target\",point(target));\n                row.put(\"body\",body==null?List.of():List.of(finite(body.minX),finite(body.minY),finite(body.minZ),\n                        finite(body.maxX),finite(body.maxY),finite(body.maxZ)));\n                if(supported!=null)row.put(\"original_center_floor_supported\",supported);\n                if(firm!=null)row.put(\"original_firm_footprint\",firm);\n                Map<String,Object> snapshot=Map.copyOf(row);guide.latest=snapshot;\n                if(body!=null)guide.latestBody=snapshot;\n                String key=phase+\"|\"+index+\"|\"+path.size()+\"|\"+point(from)+\"|\"+point(waypoint)+\"|\"+point(target);\n                if(!key.equals(guide.key)){\n                    guide.key=key;guide.transitions++;\n                    if(guide.first.size()<GUIDE_FIRST_LIMIT)guide.first.add(snapshot);\n                    else{if(guide.last.size()==GUIDE_LAST_LIMIT){guide.last.removeFirst();guide.omitted++;}guide.last.addLast(snapshot);}\n                }\n                if(phase.startsWith(\"invalidate_\")&&(guide.invalidations.containsKey(phase)||guide.invalidations.size()<16))\n                    guide.invalidations.merge(shortText(phase),1L,Long::sum);\n                if(phase.equals(\"plan_return\")){\n                    List<List<Object>> nodes=new ArrayList<>();\n                    for(int i=0;i<Math.min(path.size(),GUIDE_PATH_LIMIT);i++)nodes.add(point(path.get(i)));\n                    Map<String,Object> plan=Map.of(\"observation\",guide.observations,\"path_size\",path.size(),\n                            \"nodes\",List.copyOf(nodes),\"nodes_truncated\",path.size()>GUIDE_PATH_LIMIT,\n                            \"from\",point(from),\"door_target\",point(target));\n                    if(guide.firstPlan.isEmpty())guide.firstPlan=plan;guide.lastPlan=plan;\n                }\n            }\n        }catch(Throwable ignored){error();}\n    }\n    private static List<Object> point(Vec3 p){return p==null?List.of():List.of(finite(p.x),finite(p.y),finite(p.z));}\n\n    private static List<Map<String,Object>> guideSnapshots(){\n        List<Map<String,Object>> rows=new ArrayList<>();\n        for(Guide guide:GUIDES.values())rows.add(Map.ofEntries(Map.entry(\"context\",guide.context),Map.entry(\"session\",guide.session),\n                Map.entry(\"observations\",guide.observations),Map.entry(\"state_transitions\",guide.transitions),\n                Map.entry(\"states_omitted\",guide.omitted),Map.entry(\"first_states\",List.copyOf(guide.first)),\n                Map.entry(\"last_states\",List.copyOf(guide.last)),Map.entry(\"latest_observation\",guide.latest),\n                Map.entry(\"latest_nonnull_body_observation\",guide.latestBody),\n                Map.entry(\"first_returned_plan\",guide.firstPlan),Map.entry(\"last_returned_plan\",guide.lastPlan),\n                Map.entry(\"invalidation_counts\",Map.copyOf(guide.invalidations))));\n        return List.copyOf(rows);\n"
+        }
+      ]
+    }
+  ],
+  "computations": {
+    "derived_body_bottom_center": [
+      286.29516183923243,
+      85.00133597911214,
+      -191.71720667800054
+    ],
+    "segment_from": [
+      286.5,
+      84,
+      -191.5
+    ],
+    "segment_to": [
+      285.5,
+      85,
+      -191.5
+    ],
+    "along": 0.20483816076756511,
+    "perpendicular_distance_squared": 0.04717874096802879,
+    "original_squared_limit": 0.04000000000000001,
+    "vertical_min": 83.98,
+    "vertical_max": 85.65,
+    "path_index": 6,
+    "path_size": 7,
+    "not_exhausted": true,
+    "vertical_ok": true,
+    "lateral_limit_exceeded": true,
+    "nano_deltas": {
+      "invalidation_to_attached_begin": "238484509",
+      "attached_begin_to_timer_observation": "4792964469",
+      "timer_observation_to_send_begin": "1018583075"
+    },
+    "scope": "Source arithmetic applied to retained body box only; exact client position is not separately recorded at this guide point. No current state or omitted event is reconstructed."
+  },
+  "scope": "Exact original report slices and existing parser rows only. No encoded native row was reparsed or reconstructed, no report factory was rerun, and no native state was sampled. Source spans are exact from authenticated source bodies. The guide-body center arithmetic is derived, not a new native position sample."
+}

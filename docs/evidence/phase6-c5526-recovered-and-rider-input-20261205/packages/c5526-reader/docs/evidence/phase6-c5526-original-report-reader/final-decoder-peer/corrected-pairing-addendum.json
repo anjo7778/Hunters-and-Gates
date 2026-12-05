@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "kind": "c5526_corrected_FIXED_embedding_and_ready_pairing_addendum",
+  "verdict": "CLEAR_CORRECTED_SOURCE_PAIR",
+  "supersession": {
+    "earlier_pair_review": "42cb2f7ef1e47feb87fc24dbce4b79b2d106b04c",
+    "earlier_ready_delta_review": "a2fd8f74e6991effc20304fdc75f9077e13ca3c2",
+    "blocked_producer": "f45347d3989b7c575d71463c3378a097b64678d8",
+    "blocked_pending_workflow": "ef6631734ac83a8fe9c01542407a1c1da24dd4f1",
+    "blocked_ready_workflow": "042793ef4b35ada02be6631b7c9b3d7757c3cbce",
+    "discovered_blocker": "dcc261f20dfb185105b6fcb0a17b58ed29ff7c06",
+    "explanation": "The earlier CI pairing review verified metadata, embedding and reversibility but missed six stale Python FIXED constants. Native identified that validate_spec would reject the populated spec before acquisition. Earlier byte-delta findings remain factual, but their launch clearance is superseded. Only the corrected producer and workflows below are cleared."
+  },
+  "corrected_sources": {
+    "producer": {
+      "size_bytes": 32618,
+      "sha256": "bab0271c08fecf7f630f0346c4d4cd7e7e74b60b43bb146a9e4c44dd7a50f21f",
+      "git_blob": "b51bd9dfdd125efdc46fb5acbbb7684666860782"
+    },
+    "pending_workflow": {
+      "size_bytes": 41280,
+      "sha256": "9b69dd7f9a3e35f556f00566bcd30d7fd297984e40bcddfa1a389460c4b726d1",
+      "git_blob": "aa3093f9e131837118eb56c0777a12b881674ed6"
+    },
+    "ready_workflow": {
+      "size_bytes": 41278,
+      "sha256": "1f2f98308ffb6194af19af1a3013b15ca84e121a63fa2ab0f558eaddc957f054",
+      "git_blob": "8be447ed03fa178955c4c9bdcdd2f844b23ba169"
+    },
+    "pending_spec_unchanged": {
+      "size_bytes": 1798,
+      "sha256": "af70ca1aec3d1c68dbb64680f0bdea6f14c69bc285c789e831e3eaa3c88f055e",
+      "git_blob": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5"
+    },
+    "ready_spec_unchanged": {
+      "size_bytes": 1797,
+      "sha256": "0b360e556fc264653839c0659f94a4866b23e3f9034de55777213a23e79ea2a2",
+      "git_blob": "c981cc2291c27124e01deb6de367f59a8ef0d597"
+    },
+    "decoder_unchanged": {
+      "size_bytes": 35595,
+      "sha256": "1adfdd85b2e619aed69bc4975fb1f1f11a942b328deef4061f2546b1f4894c85",
+      "git_blob": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+    }
+  },
+  "exact_derivations": {
+    "six_constants_and_embedded_copies": {
+      "size_bytes": 4886,
+      "sha256": "6aab81925333f5e4ec4ea90a74704b3eaf97b46d046209f327229debc3f59aa2",
+      "git_blob": "7db79ce23d5d75d9e9f2a87f21f066abe7f21e90"
+    },
+    "corrected_ready_workflow": {
+      "size_bytes": 2580,
+      "sha256": "b25b07db1196c7263931d608113188bc071f9b3c5d67ef5a90e0afa1f229bb62",
+      "git_blob": "287858ebc880e8621b158d54a311d35e09abafbf"
+    },
+    "standalone_ready_spec": "0bb240804511cbd77e2fc90e02acf2b7ac6f8f9c"
+  },
+  "verification": {
+    "passed": true,
+    "static_checks": 206,
+    "method": "Read and independently hash the complete corrected bodies. Reconstruct and reverse every indexed edit. Parse only the scalar literal text of Python FIXED with explicit str/int/bool/NoneType classification, without executing Python or either reader factory; compare every key/value/type against both authenticated JSON specs.",
+    "exact_correction": "Six producer constants and six embedded copies only. All 12 spans reconstruct and reverse the complete bodies exactly. The old mismatches are precisely the six keys listed below.",
+    "old_blocking_keys": [
+      "run_conclusion",
+      "job_conclusion",
+      "artifact_id",
+      "artifact_name",
+      "artifact_bytes",
+      "artifact_sha256"
+    ],
+    "all_FIXED_fields": [
+      {
+        "key": "schema",
+        "value": 1,
+        "python_type": "int"
+      },
+      {
+        "key": "repository",
+        "value": "anjo7778/Hunters-and-Gates",
+        "python_type": "str"
+      },
+      {
+        "key": "source_commit",
+        "value": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+        "python_type": "str"
+      },
+      {
+        "key": "source_tree",
+        "value": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+        "python_type": "str"
+      },
+      {
+        "key": "event_head",
+        "value": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+        "python_type": "str"
+      },
+      {
+        "key": "source_parent",
+        "value": "f205fd1c8b3f6332983616c77af81b6957345a85",
+        "python_type": "str"
+      },
+      {
+        "key": "source_role",
+        "value": "push_head",
+        "python_type": "str"
+      },
+      {
+        "key": "source_event",
+        "value": "push",
+        "python_type": "str"
+      },
+      {
+        "key": "source_branch",
+        "value": "diagnostic/phase6-journey-rail-admission-controller-20261205",
+        "python_type": "str"
+      },
+      {
+        "key": "source_workflow",
+        "value": ".github/workflows/phase6-journey-rail-admission-controller.yml",
+        "python_type": "str"
+      },
+      {
+        "key": "run_id",
+        "value": 47535042505,
+        "python_type": "int"
+      },
+      {
+        "key": "run_attempt",
+        "value": 1,
+        "python_type": "int"
+      },
+      {
+        "key": "run_terminal_required",
+        "value": true,
+        "python_type": "bool"
+      },
+      {
+        "key": "run_conclusion",
+        "value": "failure",
+        "python_type": "str"
+      },
+      {
+        "key": "job_id",
+        "value": 145720480230,
+        "python_type": "int"
+      },
+      {
+        "key": "job_name",
+        "value": "rendered-journeys",
+        "python_type": "str"
+      },
+      {
+        "key": "job_conclusion",
+        "value": "failure",
+        "python_type": "str"
+      },
+      {
+        "key": "artifact_id",
+        "value": 15941385115,
+        "python_type": "int"
+      },
+      {
+        "key": "artifact_name",
+        "value": "huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+        "python_type": "str"
+      },
+      {
+        "key": "artifact_bytes",
+        "value": 12120467,
+        "python_type": "int"
+      },
+      {
+        "key": "artifact_sha256",
+        "value": "0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619",
+        "python_type": "str"
+      },
+      {
+        "key": "expected_seed",
+        "value": 24,
+        "python_type": "int"
+      },
+      {
+        "key": "expected_country_size",
+        "value": 1024,
+        "python_type": "int"
+      },
+      {
+        "key": "helper_branch",
+        "value": "diagnostic/phase6-c5526-rail-originals-20261205",
+        "python_type": "str"
+      },
+      {
+        "key": "helper_parent",
+        "value": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+        "python_type": "str"
+      }
+    ],
+    "strict_validation_and_transport": "The complete producer suffix from def validate_spec(): through EOF is byte-identical to the reviewed producer. Its strict equality AND type-identity predicate is unchanged; the correction supplies matching data rather than relaxing validation.",
+    "preserved_validation_transport_suffix": {
+      "size_bytes": 23573,
+      "sha256": "29ddd1c8442684ab60a084af17d43f85412b96c6cce66817ef1161bd69068e6d",
+      "git_blob": "6bd56ccf956c53953ac0d041cbe8419a3ba11884"
+    },
+    "whole_embedding": "Both the corrected pending and ready workflows embed the entire 32,618-byte producer byte-identically after removal of the existing ten-space YAML indentation. Their compact embedded JSON equals the corresponding complete standalone spec.",
+    "ready_only_delta": "Corrected pending workflow aa3093 becomes ready workflow 8be447 through only the embedded ready Boolean and matching comment. The standalone ready spec changes only ready:false to ready:true. Complete forward and reverse comparisons pass.",
+    "decoder": "The complete a68d6c decoder is unchanged. Its FIXED_SPEC equals the pending spec, and {...FIXED_SPEC, ready:true} equals the ready spec. Both inherited failure checks still match the authenticated failed original job.",
+    "binding": "Previously reviewed terminal19354, source7c7 and custody9a9 values remain unchanged. No original log body or archive was fetched for this correction."
+  },
+  "complementary_peer": {
+    "size_bytes": 4284,
+    "sha256": "2b8fa305bc069e6499a1feb36f720bab46904ec83d6b19fea27b14cb913888b7",
+    "git_blob": "345519cbec4ab198d6daffb7138b2881e60bca32"
+  },
+  "corrected_author_binding": {
+    "size_bytes": 10636,
+    "sha256": "3bc63ac099a09b0ac57b4f8a2666ad8e98522d9640329fdb0a0fa248e2f6c335",
+    "git_blob": "fa7059d7e354dd089cf8cc28fabfaf9c7a95bad1"
+  },
+  "remaining_root_gates": "Complete actual composition peer, fresh terminal/source/artifact/branch-absence checks, and durable consumed-before-endpoint budget custody remain required. This source addendum allocates nothing and changes no ref.",
+  "actions": {
+    "python_execution": 0,
+    "decoder_factory_invocations": 0,
+    "report_parses": 0,
+    "original_requests": 0,
+    "archive_requests": 0,
+    "native_execution": 0,
+    "ref_actions": 0,
+    "source_edits": 0
+  }
+}

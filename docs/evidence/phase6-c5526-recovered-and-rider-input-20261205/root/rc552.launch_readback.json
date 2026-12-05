@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "root_corrected_c5526_reader_atomic_branch_create_readback",
+  "at_utc": "2026-12-05 16:34:37 UTC",
+  "contract": {
+    "size_bytes": 4034,
+    "sha256": "c3672dea0239b96f3724c1ec010f5f4e8abce20985d369f9601b7445ebaf9308",
+    "git_blob": "6ce0d31c895eb16a23265c715279a197c7fc5ae8"
+  },
+  "intent": {
+    "size_bytes": 1036,
+    "sha256": "f428d5a9912f65bf292f373fa860f8c8d51636c957a27e275c46af503672515a",
+    "git_blob": "2500e82b1b8697e9a99d7d45378bdfe6de57cb23"
+  },
+  "original_zip_consumed": {
+    "size_bytes": 1288,
+    "sha256": "2290c0c636f1711c61613dbfe270e1c3d3d57a34bba5216534aa749627c3a5db",
+    "git_blob": "2d4eeb117ae6594024a23d439ea2a4275869ead2"
+  },
+  "prelaunch_custody": {
+    "size_bytes": 137202,
+    "sha256": "c53fdeb8e50c907a05d6ea7b7d1a52a27e3e4891f8963720a30587082c034c74",
+    "git_blob": "0c74e43b28435a2a4c8d5503cf096d8361c33e34"
+  },
+  "create_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "branch": "diagnostic/phase6-c5526-rail-originals-20261205"
+    },
+    "isError": false
+  },
+  "fresh_ref": {
+    "ref": "refs/heads/diagnostic/phase6-c5526-rail-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAOnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtYzU1MjYtcmFpbC1vcmlnaW5hbHMtMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-c5526-rail-originals-20261205",
+    "object": {
+      "sha": "fc695619b69d6eb2da2592ead7be643c38a2e91c",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/fc695619b69d6eb2da2592ead7be643c38a2e91c"
+    }
+  },
+  "exact": true,
+  "native_execution": false
+}

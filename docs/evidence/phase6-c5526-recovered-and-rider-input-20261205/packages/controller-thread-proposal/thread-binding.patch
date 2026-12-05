@@ -1,0 +1,34 @@
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java
+@@ -24,1 +24,2 @@
+-    private final long clientThread=Thread.currentThread().getId();
++    // Bind once from an accepted client tick step, not mod construction.
++    private long clientThread=-1;
+@@ -86,11 +87,16 @@
+-    static void step(RailBoardingControllerObservation observation,long sequence){
+-        if(observation==null)return;
+-        synchronized(observation){try{
+-            if(observation.closed)return;
+-            observation.stepContext=null;observation.step=sequence;
+-            Object next=new Object();
+-            if(!observation.publication.bind(observation.owner,next,sequence))return;
+-            observation.stepContext=next;
+-            observation.changed();
+-        }catch(Throwable error){observation.error(error);}}
+-    }
++    static void step(RailBoardingControllerObservation observation,long sequence){
++        if(observation==null)return;
++        synchronized(observation){try{
++            if(observation.closed)return;
++            long currentThread=Thread.currentThread().getId();
++            if(observation.clientThread!=-1&&observation.clientThread!=currentThread){
++                observation.wrongThread=observation.inc(observation.wrongThread);return;
++            }
++            observation.stepContext=null;observation.step=sequence;
++            Object next=new Object();
++            if(!observation.publication.bind(observation.owner,next,sequence))return;
++            if(observation.clientThread==-1)observation.clientThread=currentThread;
++            observation.stepContext=next;
++            observation.changed();
++        }catch(Throwable error){observation.error(error);}}
++    }

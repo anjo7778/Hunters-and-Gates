@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "kind": "c5526_terminal_bound_decoder_pairing_independent_peer",
+  "verdict": "CLEAR_TERMINAL_BOUND_SOURCE",
+  "final_sources": {
+    "producer": {
+      "size_bytes": 32468,
+      "sha256": "e33b8f6eef5f0de119df8cc2c6f6f7572912e272589b6c9e9a146b4fe4bdd74f",
+      "git_blob": "f45347d3989b7c575d71463c3378a097b64678d8"
+    },
+    "workflow": {
+      "size_bytes": 41130,
+      "sha256": "22aff0495092a176bc3952ab37d29dcfd5a241e5fdaf1eb968432d35a36804e5",
+      "git_blob": "ef6631734ac83a8fe9c01542407a1c1da24dd4f1"
+    },
+    "spec": {
+      "size_bytes": 1798,
+      "sha256": "af70ca1aec3d1c68dbb64680f0bdea6f14c69bc285c789e831e3eaa3c88f055e",
+      "git_blob": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5"
+    },
+    "decoder": {
+      "size_bytes": 35595,
+      "sha256": "1adfdd85b2e619aed69bc4975fb1f1f11a942b328deef4061f2546b1f4894c85",
+      "git_blob": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+    }
+  },
+  "baseline_conditional_review": {
+    "size_bytes": 16211,
+    "sha256": "903bbcd0eb3dbb9dc769e170e6070966ec7a2b164bb717da246de619f673c681",
+    "git_blob": "d112368c148374aa829f1d8265fd22bc7acd1026"
+  },
+  "pending_baseline_map": {
+    "size_bytes": 3943,
+    "sha256": "2f38bb786297e0b590f805f384ca4ab6ef4786d9c622f2e1694e3c4dac53fc51",
+    "git_blob": "38e370fdd5a698cdee3f2bfcebc698661ff51114"
+  },
+  "derivation": {
+    "size_bytes": 15672,
+    "sha256": "ad674e516a16bf41da1aa27b4b39d47a15c94aa1ed58d2f2db7a65a10f338f22",
+    "git_blob": "53c36dfd1a686721717a909d7b4b971c8a21fdc6"
+  },
+  "independent_checker": {
+    "size_bytes": 5859,
+    "sha256": "ad20b56ca1b003dff601d7295da12f7470c1020634b06606e280f11331c60f03",
+    "git_blob": "27d68cbe89b70feef729e32df57ad83a801652ba"
+  },
+  "independent_proof": {
+    "size_bytes": 4601,
+    "sha256": "7c77e9032e6ad8196dca806ab4506d8ec2aafc4f4005de2bbefda971defbfe33",
+    "git_blob": "0151c9933dc0574b76ed3d3430badc6b568266a4"
+  },
+  "independent_inputs": {
+    "size_bytes": 2936,
+    "sha256": "7d84a0fe1f98974d8e50cd5b9c976cbdccdc8ed294d83b50f06f3d6389c99daa",
+    "git_blob": "7e7cb8060a7a45b67d8089f8e7dd14d5ca5d2017"
+  },
+  "saved_metadata": {
+    "terminal": {
+      "size_bytes": 21826,
+      "sha256": "beea23cdbb099f7f8ac66907af541180461dad1df5b8b24b7f77a3912eb572d7",
+      "git_blob": "19354f61514ee1c7577d092b3bf861e55dc0e500"
+    },
+    "source_binding": {
+      "size_bytes": 4481,
+      "sha256": "163329963b0c1badc1c09fac0e1acd927a3fa307b0c984d87588206bf0128f76",
+      "git_blob": "7c7ec4765101139a3a89e4f312ce6c7ad0379648"
+    },
+    "custody": {
+      "size_bytes": 1435,
+      "sha256": "afd9f577ced94d73c7c966295bfafeb420a1b6915098bcb8371251accbc696c8",
+      "git_blob": "9a9bf9a6803bd7c04e515ac540635430595d2122"
+    }
+  },
+  "scope": "Independent exact pending-to-terminal fill review, building on the complete conditional source peer. All four final bodies and all three saved metadata/custody receipts were fully fetched and rehashed. The native original job-log body was not refetched, the archive remains unacquired by this reviewer, and no decoder factory or report parse was invoked.",
+  "changes": {
+    "producer": "Exactly two prose-only spans: top docstring and receipt explanation.",
+    "workflow": "Exactly five spans: title, comment, compact fixed spec and the same two embedded producer prose spans.",
+    "spec": "Exactly one full-body replacement, with the same keys and only previously pending terminal/artifact/custody values and custody prose filled. ready remains false.",
+    "decoder": "Exactly two spans: header comment and FIXED_SPEC. The complete 32,969-byte CANONICAL-through-footer suffix, including 38 source pins, is byte-identical; the 24,192-byte SELECTED-through-footer suffix remains byte-identical. The author's 32,970-byte post-FIXED_SPEC tail includes one additional leading LF; both measurements refer to preserved slices with different lexical starts.",
+    "whole_reconstruction": "All 10 spans apply and reverse to the exact authenticated full bodies. The complete 32,468-byte producer is embedded byte-exact after removal of the existing ten-space YAML indentation."
+  },
+  "actual_binding": {
+    "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+    "sole_parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+    "run_id": 47535042505,
+    "job_id": 145720480230,
+    "attempt": 1,
+    "event": "push",
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "steps": {
+      "7": "success",
+      "8": "failure",
+      "9": "success",
+      "10": "success"
+    },
+    "artifact": {
+      "id": 15941385115,
+      "name": "huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+      "bytes": 12120467,
+      "sha256": "0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619",
+      "expired_at_saved_snapshot": false
+    },
+    "original_job_log": {
+      "size_bytes": 2925358,
+      "sha256": "36b16c40b30e7a120b248118fe947d111005f5d2910d08ea8a19837ca663e873",
+      "git_blob": "fbb46beca5c37e9879c70b1130155f97d9e577e1"
+    },
+    "original_log_custody": "Root receipt binds one consumed endpoint, exact whole-body preservation and full readback, with no retry. This peer authenticates that receipt rather than fetching the 2,925,358-byte body again.",
+    "artifact_metadata_locator": "Both terminal_metadata_blob and artifact_metadata_blob deliberately refer to 19354f61514ee1c7577d092b3bf861e55dc0e500; the full artifact listing is embedded at artifacts.artifacts[0]."
+  },
+  "conclusions": [
+    "Both inherited failure-only receipt comparisons match the actual failed job. No success-compatibility alteration is required or present.",
+    "failure_status_matches remains exactly the truthful report.status==='failed' observation; native step 7 command completion does not establish fixture acceptance.",
+    "Whole raw report, optional watchdog, opaque optional movement/vehicle section, strict byte/gzip/hash replay, selectors, source pins and all archive/member/portable limits remain unchanged.",
+    "No new parser handles controller encoded rows in this transport decoder. The separately reviewed pure analysis parser is not embedded or invoked.",
+    "The final spec and workflow remain ready=false. The workflow has one spec-ready gate and no job-if:false gate. Root still owns reviewed ready-fill, concrete-tree, fresh metadata, allocation and launch.",
+    "No failure cause, report schema/status, optional watchdog presence or actual encoded controller availability is asserted before recovery."
+  ],
+  "verification": {
+    "static_checks": 100,
+    "full_forward": true,
+    "full_reverse": true,
+    "embedding_exact": true,
+    "source_pin_tables_unchanged": true
+  },
+  "revisions_requested": [],
+  "actions": {
+    "factory_invocations": 0,
+    "hosted_log_or_report_parses": 0,
+    "original_requests": 0,
+    "archive_requests": 0,
+    "native_execution": 0,
+    "refs": 0,
+    "source_edits": 0
+  },
+  "author_final_artifacts": {
+    "checker": {
+      "size_bytes": 8929,
+      "sha256": "df41a072d896619a5c8b1d09a202e34fd4d537e5d217944101099fc34a48eaa2",
+      "git_blob": "c0bf52b5733c9c6c1a6060f0d95420cc13331f8c"
+    },
+    "proof": {
+      "size_bytes": 10928,
+      "sha256": "154a1a8d6868fadbc40ecbccba07c97b111feaf45c3fb509f19a3c375f3ac958",
+      "git_blob": "ee65c13b8bc81729d68d5b7472d47b8311f77b66"
+    },
+    "binding": {
+      "size_bytes": 8800,
+      "sha256": "6e234ac5ac5129b226b9bbd1c0579795267589c33351c6ec12bc22f602308a12",
+      "git_blob": "2b2f46b4ef0f239bd1e8c261e61e54cf544481a1"
+    },
+    "scope": "Full bodies rehashed; author binding read and agrees with this independent 100-check proof. The author's checker was not invoked by this peer."
+  }
+}

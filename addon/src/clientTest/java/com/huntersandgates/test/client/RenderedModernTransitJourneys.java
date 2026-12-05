@@ -203,7 +203,7 @@ public final class RenderedModernTransitJourneys {
         Vec3 from,goal;
         long plannedAt;
         RailSupport recovery,support;
-        boolean pathReleased,held,heldRecorded,closed,released,entering;
+        boolean pathReleased,held,heldRecorded,closed,released,entering,recentering;
         FerryPreparation(int sequence,Ride ride,int leg,net.minecraft.client.player.LocalPlayer player,net.minecraft.client.multiplayer.ClientLevel level,Door door){
             this.sequence=sequence;this.ticket=ride.ticket;this.journey=ride.name;this.leg=leg;this.player=player;this.level=level;this.door=door;
         }
@@ -526,7 +526,7 @@ public final class RenderedModernTransitJourneys {
             resetFerryPreparation(ride,leg,"client_or_paid_context_invalidated");
         if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}
         if(rail&&leg.railPreparedWindow!=null)holdRailPreparedWindow(ride,leg);
-        if(ferry)holdFerryPreparation(ride,leg);
+        boolean recenteringFerry=ferry&&holdFerryPreparation(ride,leg);
         long now=System.nanoTime();
         // Keep a bounded recent window throughout the existing finite wait.
         // A one-time first-four-minutes sample misses later native door stops.
@@ -583,6 +583,12 @@ public final class RenderedModernTransitJourneys {
             }
         }
         Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);
+        if(ferry){
+            var prepared=leg.ferryPreparation;
+            if(ferryContextMatches(ride,leg,prepared)&&prepared.support!=null&&!prepared.released)
+                selected=doors.stream().filter(door->sameRailDoor(prepared.door,door))
+                        .min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);
+        }
         if(diagnostic){
             leg.diagnosticAt=now;leg.diagnosticSamples++;
             Map<String,Object> facts=new LinkedHashMap<>();facts.put("journey",ride.name);facts.put("sample",leg.diagnosticSamples);
@@ -610,6 +616,7 @@ public final class RenderedModernTransitJourneys {
                     "journey",ride.name,"server_tick",leg.nativeReading.serverTick(),"native_millis",leg.nativeReading.nativeMillis(),
                     "deadline_native_millis",leg.nativeReading.bound().deadlineMillis(),"fleet",leg.nativeReading.fleet())));
         }
+        if(recenteringFerry)return false;
         if(selected==null){
             if(rail){
                 observeRailGuide(ride,leg,null,"invalidate_no_current_eligible_door",null,null,null);
@@ -703,18 +710,51 @@ public final class RenderedModernTransitJourneys {
                         &&body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5
                         &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5);
     }
-    private void holdFerryPreparation(Ride ride,Leg leg){
+    private boolean holdFerryPreparation(Ride ride,Leg leg){
         var prepared=leg.ferryPreparation;
-        if(prepared==null||prepared.support==null||prepared.released)return;
+        if(prepared==null||prepared.support==null||prepared.released)return false;
         if(!ferryContextMatches(ride,leg,prepared)||!ferrySupportMatches(prepared)){
-            resetFerryPreparation(ride,leg,"held_support_or_context_invalidated");return;
+            resetFerryPreparation(ride,leg,"held_support_or_context_invalidated");return false;
         }
         mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
+        if(!atAirDoorPad(prepared.door.target)){
+            prepared.held=false;prepared.closed=false;
+            if(!ferryRecenteringGoalValid(prepared)){
+                resetFerryPreparation(ride,leg,"entry_pad_or_goal_invalidated");return false;
+            }
+            if(!prepared.recentering){
+                prepared.recentering=true;recordFerryPreparation(ride,leg,prepared,"same_goal_entry_pad_recentering",null);
+            }
+            if(mc.player.isShiftKeyDown()&&mc.player.isCrouching()){
+                var delta=prepared.goal.subtract(mc.player.position());
+                mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
+                mc.options.keyUp.setDown(true);
+            }
+            return true;
+        }
         prepared.held=mc.player.isShiftKeyDown()&&mc.player.isCrouching()
                 &&!mc.options.keyUp.isDown()&&!mc.options.keyJump.isDown();
+        if(prepared.recentering){
+            prepared.recentering=false;recordFerryPreparation(ride,leg,prepared,"actual_entry_pad_restored",null);
+        }
         if(prepared.held&&!prepared.heldRecorded){
             prepared.heldRecorded=true;recordFerryPreparation(ride,leg,prepared,"actual_crouched_hold",null);
         }
+        return false;
+    }
+    /** Recenter only horizontal drift on the same full support toward its original goal. */
+    private boolean ferryRecenteringGoalValid(FerryPreparation prepared){
+        var goal=prepared.goal;var door=prepared.door.target;var top=prepared.support.top;
+        var delta=goal.subtract(mc.player.position());var body=mc.player.getBoundingBox();
+        return mc.level.getBlockState(mc.player.blockPosition().below()).getBlock() instanceof org.mtr.block.PlatformHelper
+                &&Math.abs(mc.player.getY()-door.y)<.65
+                &&new Vec3(mc.player.getX(),door.y,mc.player.getZ()).distanceToSqr(door)>1.8*1.8
+                &&Math.abs(goal.y-door.y)<.65&&Math.abs(goal.y-top.maxY)<.02
+                &&new Vec3(goal.x,door.y,goal.z).distanceToSqr(door)<=1.8*1.8
+                &&body.minX+delta.x>=top.minX+1e-5&&body.maxX+delta.x<=top.maxX-1e-5
+                &&body.minZ+delta.z>=top.minZ+1e-5&&body.maxZ+delta.z<=top.maxZ-1e-5
+                &&BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,goal,mc.player.getBbWidth(),mc.player.getBbHeight())
+                &&mc.level.getBlockState(BlockPos.containing(goal.add(0,-1e-5,0))).getBlock() instanceof org.mtr.block.PlatformHelper;
     }
     private void observePreparedFerryClosure(Ride ride,Leg leg,VehicleExtension vehicle){
         var prepared=leg.ferryPreparation;

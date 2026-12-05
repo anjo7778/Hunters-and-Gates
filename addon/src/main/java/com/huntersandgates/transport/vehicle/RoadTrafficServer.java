@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.NativeParkingAccess;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityMedicalResponse;
+import com.huntersandgates.integration.NativeEntityRegistration;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.service.RoadVehicleRoute;
@@ -35,8 +36,45 @@ import net.minecraft.world.phys.Vec3;
 
 /** Loaded, bounded physical views of authoritative trips. Only the Automobility runtime calls this class. */
 public final class RoadTrafficServer {
-    private record Drive(UUID tripId, UUID vehicleId, RoadVehicleRoute.Path path, long retryAfter) {
-        Drive(UUID tripId, UUID vehicleId, RoadVehicleRoute.Path path) { this(tripId, vehicleId, path, 0); }
+    private record Drive(UUID tripId, UUID vehicleId, RoadVehicleRoute.Path path, long retryAfter, NativeBody nativeBody) {
+        Drive(UUID tripId, UUID vehicleId, RoadVehicleRoute.Path path, AutomobileEntity body) {
+            this(tripId, vehicleId, path, 0, new NativeBody(body));
+        }
+        Drive withPath(RoadVehicleRoute.Path next, long retry) { return new Drive(tripId, vehicleId, next, retry, nativeBody); }
+    }
+    /** Retain the exact admitted object, including its removal reason, until the
+     * next ordinary traffic tick. This is bounded by the existing vehicle owner
+     * and drained by stopped(server); it never loads or ticks hidden entities. */
+    private static final class NativeBody {
+        final AutomobileEntity body;
+        final UUID entityId;
+        final long generation;
+        boolean observedRegistered;
+        String validatedNativeData;
+        NativeBody(AutomobileEntity body) {
+            this.body=body;entityId=body.getUUID();generation=body.getPersistentData().getLong(GENERATION);
+        }
+        boolean matches(ServerLevel level, UUID vehicleId, Vehicle vehicle) {
+            if(body.level()!=level||vehicle==null||!vehicleId.equals(vehicle.id())||!entityId.equals(vehicle.entityId())
+                    ||!entityId.equals(body.getUUID())||!body.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
+                    ||!vehicleId.equals(body.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                    ||body.getPersistentData().getLong(GENERATION)!=generation)return false;
+            if(!vehicle.nativeData().equals(validatedNativeData)){
+                if(!savedGeneration(vehicle,generation))return false;
+                validatedNativeData=vehicle.nativeData();
+            }
+            return true;
+        }
+        boolean observeRegistration(ServerLevel level) {
+            boolean present=entityId.equals(body.getUUID())&&body.level()==level&&NativeEntityRegistration.contains(level,body);
+            if(present)observedRegistered=true;
+            return present;
+        }
+    }
+    private static boolean savedGeneration(Vehicle vehicle,long generation) {
+        try{return !vehicle.nativeData().isEmpty()
+                &&TagParser.parseTag(vehicle.nativeData()).getCompound("NeoForgeData").getLong(GENERATION)==generation;}
+        catch(Exception malformed){return false;}
     }
     private static final Map<ServerLevel, Map<UUID, Drive>> ACTIVE = new WeakHashMap<>();
     private static final String PROGRESS = "huntersgates_progress";
@@ -120,15 +158,26 @@ public final class RoadTrafficServer {
         // Oldest due view first: failed early entries cannot starve later
         // loaded bodies merely because HashMap iteration is stable.
         UUID nativeRestoreCandidate = active.entrySet().stream()
-                .filter(e -> e.getValue().path == null && e.getValue().retryAfter <= cycle)
+                .filter(e -> e.getValue().path == null && e.getValue().retryAfter <= cycle
+                        &&!e.getValue().nativeBody.body.isRemoved()
+                        &&level.getEntity(e.getKey())==e.getValue().nativeBody.body)
                 .min(java.util.Comparator.<Map.Entry<UUID, Drive>>comparingLong(e -> e.getValue().retryAfter)
                         .thenComparing(Map.Entry::getKey)).map(Map.Entry::getKey).orElse(null);
         for (var entry : List.copyOf(active.entrySet())) {
-            Drive drive = entry.getValue(); Entity raw = level.getEntity(entry.getKey());
-            if (!(raw instanceof AutomobileEntity auto)) { active.remove(entry.getKey()); continue; }
+            Drive drive = entry.getValue(); AutomobileEntity auto=drive.nativeBody.body;
+            if(auto.isRemoved()){retireRemoved(level,state,drive);continue;}
+            Entity raw=level.getEntity(entry.getKey());
             Trip trip = state.trip(drive.tripId); Vehicle registration = state.vehicle(drive.vehicleId);
-            if (trip == null || registration == null || !trip.materialized() || !drive.vehicleId.equals(trip.vehicle())) {
-                AutomobilityAdapter.halt(auto); active.remove(entry.getKey()); continue;
+            if (!drive.nativeBody.matches(level,drive.vehicleId,registration)
+                    ||trip==null||!trip.materialized()||!drive.vehicleId.equals(trip.vehicle())) {
+                if(raw==auto||drive.nativeBody.observeRegistration(level))AutomobilityAdapter.halt(auto);
+                active.remove(entry.getKey(),drive);continue;
+            }
+            boolean registered=drive.nativeBody.observeRegistration(level);
+            if(raw!=auto||!registered){
+                if(raw==auto||raw==null&&registered)AutomobilityAdapter.halt(auto);
+                if(raw!=null||!registered)active.remove(entry.getKey(),drive);
+                continue;
             }
             if (auto.getPersistentData().hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)) {
                 AutomobilityAdapter.halt(auto);
@@ -145,11 +194,10 @@ public final class RoadTrafficServer {
                 if (!entry.getKey().equals(nativeRestoreCandidate)) continue;
                 var restored = TransportService.roadPath(level, state.route(trip.currentRoute()));
                 if (restored == null) {
-                    active.put(entry.getKey(), new Drive(drive.tripId, drive.vehicleId, null,
-                            cycle == Long.MAX_VALUE ? cycle : cycle + 1));
+                    active.put(entry.getKey(), drive.withPath(null,cycle == Long.MAX_VALUE ? cycle : cycle + 1));
                     continue;
                 }
-                drive = new Drive(drive.tripId, drive.vehicleId, restored);
+                drive = drive.withPath(restored,0);
                 active.put(entry.getKey(), drive);
             }
             boolean dispatching=trip.dispatching();
@@ -497,15 +545,20 @@ public final class RoadTrafficServer {
             long cycle=TransportService.clock(level.getServer());
             if(!state.materialize(trip.id(),vehicleId,cycle))return null;SocietyServices.changed(level.getServer());return existing;
         }
+        UUID nativeIdentity=registration==null?UUID.nameUUIDFromBytes(("native:"+vehicleId).getBytes(StandardCharsets.UTF_8)):registration.entityId();
+        // A hidden original still owns its UUID. Refuse another publication
+        // before changing any ticket or saved generation; this is not admission.
+        if(!level.getServer().isSameThread()
+                ||!(level instanceof com.huntersandgates.mixin.NativeEntitySectionsAccessor nativeEntities)
+                ||nativeEntities.huntersgates$nativeEntitySections().isLoaded(nativeIdentity))return null;
         if (!level.hasChunkAt(BlockPos.containing(position)) || !AutomobilityAdapter.clear(level, position, 3, 3)
                 || path.nativeObserved() && !clearPath(level, path, position, 3, 3)) return null;
         if (!level.getEntitiesOfClass(AutomobileEntity.class, new net.minecraft.world.phys.AABB(position, position).inflate(5)).isEmpty()) return null;
         if (registration == null) {
             if (state.vehicles().size() >= TransportState.MAX_VEHICLES) return null;
-            UUID entityId = UUID.nameUUIDFromBytes(("native:" + vehicleId).getBytes(StandardCharsets.UTF_8));
             registration = new Vehicle(vehicleId, new Actor(ActorKind.PUBLIC, new UUID(0, route.country() + 1)),
                     trip.purpose() == Purpose.EMERGENCY ? "huntersgates:ambulance" : route.mode() == Mode.BUS ? "huntersgates:city_bus" : route.mode() == Mode.FREIGHT_ROAD ? "huntersgates:delivery_van" : "huntersgates:city_taxi",
-                    route.origin(), VehicleStatus.STORED, entityId, null, null, -1, 0, true, Set.of(), 0, 100, "");
+                    route.origin(), VehicleStatus.STORED, nativeIdentity, null, null, -1, 0, true, Set.of(), 0, 100, "");
             state.registerVehicle(registration);
         }
         if (level.getEntity(registration.entityId()) != null || registration.trip() != null && !NpcVehicleTrips.isReserved(state,trip,registration)
@@ -533,7 +586,9 @@ public final class RoadTrafficServer {
         if (!level.addFreshEntity(auto)) {
             state.dematerialize(trip.id(), vehicleId, cycle); auto.hitboxes.forEach(Entity::discard); return null;
         }
-        ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>()).put(auto.getUUID(), new Drive(trip.id(), vehicleId, path));
+        Drive admitted=new Drive(trip.id(),vehicleId,path,auto);
+        admitted.nativeBody.observeRegistration(level);
+        ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>()).put(auto.getUUID(),admitted);
         SocietyServices.changed(level.getServer()); return auto;
     }
 
@@ -684,12 +739,24 @@ public final class RoadTrafficServer {
     public static boolean joined(ServerLevel level, Entity entity) {
         if (!(entity instanceof AutomobileEntity auto) || !auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)) return true;
         var state = TransportService.state(level.getServer()); if (state == null) return false;
-        UUID id = auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG); Vehicle v = state.vehicle(id);
+        UUID id = auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG);
+        Entity visible=level.getEntity(auto.getUUID());
+        if(visible!=null&&visible!=auto)return false;
+        var owners=ACTIVE.get(level);Drive previous=owners==null?null:owners.get(auto.getUUID());
+        if(previous!=null){
+            if(previous.nativeBody.observeRegistration(level)){
+                // A later same-UUID join runs before native duplicate rejection.
+                // It cannot replace an already registered original, even HIDDEN.
+                if(previous.nativeBody.body!=auto)return false;
+                return previous.nativeBody.matches(level,previous.vehicleId,state.vehicle(previous.vehicleId));
+            }
+            if(previous.nativeBody.body.isRemoved())retireRemoved(level,state,previous);
+            else owners.remove(auto.getUUID(),previous); // rejected provisional add, never an admitted owner
+        }
+        Vehicle v = state.vehicle(id); // removal classification may have marked the original wrecked
         if (v == null || !v.entityId().equals(auto.getUUID()) || v.status() == VehicleStatus.STORED
-                || v.status() == VehicleStatus.WRECKED || v.status() == VehicleStatus.RECOVERING) return false;
-        try {
-            if (v.nativeData().isEmpty() || TagParser.parseTag(v.nativeData()).getCompound("NeoForgeData").getLong(GENERATION) != auto.getPersistentData().getLong(GENERATION)) return false;
-        } catch (Exception malformed) { return false; }
+                || v.status() == VehicleStatus.WRECKED || v.status() == VehicleStatus.RECOVERING
+                ||!savedGeneration(v,auto.getPersistentData().getLong(GENERATION))) return false;
         List<Trip> passengers=state.passengers(v.id());
         if (!passengers.isEmpty()) {
             Trip trip = v.trip()==null?passengers.getFirst():state.trip(v.trip()); Route route = trip == null ? null : state.route(trip.currentRoute());
@@ -702,7 +769,7 @@ public final class RoadTrafficServer {
                 // Missing loaded evidence cannot destroy their original body.
                 AutomobilityAdapter.halt(auto);
             }
-            ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>()).put(auto.getUUID(), new Drive(trip.id(), id, path));
+            ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>()).put(auto.getUUID(), new Drive(trip.id(), id, path, auto));
         }
         return true;
     }
@@ -710,9 +777,43 @@ public final class RoadTrafficServer {
         if (!(entity instanceof AutomobileEntity auto) || REMOVING.contains(auto.getUUID())
                 || !auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)) return;
         var state = TransportService.state(level.getServer()); Vehicle v = state == null ? null : state.vehicle(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG));
-        if (v == null) return;
-        // Natural chunk unloading keeps the native entity authoritative. It is never respawned as a second view.
-        boolean destroyed = entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy();
+        var owners=ACTIVE.get(level);Drive drive=owners==null?null:owners.get(auto.getUUID());
+        if(drive!=null){
+            if(drive.nativeBody.body!=auto)return;
+            if(!drive.nativeBody.matches(level,drive.vehicleId,v)){owners.remove(auto.getUUID(),drive);return;}
+            boolean registered=drive.nativeBody.observeRegistration(level);
+            // A genuine onRemove callback has already removed section membership,
+            // but its public lookup remains exact until onTrackingEnd returns.
+            if(level.getEntity(auto.getUUID())==auto)drive.nativeBody.observedRegistered=true;
+            Trip trip=state.trip(drive.tripId);
+            if(auto.getRemovalReason()==null&&registered&&trip!=null&&trip.materialized()&&drive.vehicleId.equals(trip.vehicle())){
+                AutomobilityAdapter.halt(auto);captureDeparture(level,state,v,auto);return;
+            }
+            if(drive.nativeBody.observedRegistered)captureDeparture(level,state,v,auto);
+            owners.remove(auto.getUUID(),drive);return;
+        }
+        // Idle managed vehicles have no Drive. Preserve their genuine native
+        // leave capture without accepting a stale or unpublished lookalike.
+        if(v==null||!v.entityId().equals(auto.getUUID())||level.getEntity(auto.getUUID())!=auto
+                ||!savedGeneration(v,auto.getPersistentData().getLong(GENERATION)))return;
+        captureDeparture(level,state,v,auto);
+    }
+    private static void retireRemoved(ServerLevel level,TransportState state,Drive drive){
+        var owners=ACTIVE.get(level);
+        if(owners==null||owners.get(drive.nativeBody.entityId)!=drive)return;
+        var body=drive.nativeBody.body;var vehicle=state.vehicle(drive.vehicleId);
+        Entity visible=level.getEntity(drive.nativeBody.entityId);
+        if(drive.nativeBody.observedRegistered&&body.getRemovalReason()!=null
+                &&(visible==null||visible==body)&&drive.nativeBody.matches(level,drive.vehicleId,vehicle)
+                &&vehicle.status()!=VehicleStatus.STORED&&vehicle.status()!=VehicleStatus.WRECKED&&vehicle.status()!=VehicleStatus.RECOVERING)
+            captureDeparture(level,state,vehicle,body);
+        // An unobserved provisional HIDDEN add cannot prove whether it was ever
+        // accepted. Retire that view without inventing destruction settlement.
+        owners.remove(drive.nativeBody.entityId,drive);
+    }
+    private static void captureDeparture(ServerLevel level,TransportState state,Vehicle v,AutomobileEntity auto){
+        // Natural chunk unloading preserves native custody and unfinished fare.
+        boolean destroyed = auto.getRemovalReason() != null && auto.getRemovalReason().shouldDestroy();
         if(destroyed)for(Trip trip:state.passengers(v.id())){
             if(!state.dematerialize(trip.id(),v.id(),TransportService.clock(level.getServer())))continue;
             // An actual destroyed staffed ambulance cannot retain a reusable
@@ -720,9 +821,8 @@ public final class RoadTrafficServer {
             if(trip.medicalDispatch())TransportService.cancelTrip(level.getServer(),trip.actor().id(),trip.id());
         }
         state.captureVehicle(v.id(), destroyed ? "" : AutomobilityAdapter.capture(auto).toString(), v.odometer(),
-                entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy() ? 0 : v.condition(),
-                entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy() ? VehicleStatus.WRECKED : v.status());
-        removeActive(level, auto.getUUID()); SocietyServices.changed(level.getServer());
+                destroyed ? 0 : v.condition(),destroyed ? VehicleStatus.WRECKED : v.status());
+        SocietyServices.changed(level.getServer());
     }
     private static Trip ticketForPassenger(ServerLevel level,List<Trip> tickets,Entity passenger){
         if(passenger instanceof net.solocraft.entity.HunterEntity hunter){

@@ -571,8 +571,8 @@ public final class NativeTransportWorldEventGameTests {
         Field field = RoadTrafficServer.class.getDeclaredField("ACTIVE"); field.setAccessible(true);
         var active = (Map<ServerLevel, Map<UUID, Object>>) field.get(null);
         var type = Class.forName(RoadTrafficServer.class.getName() + "$Drive");
-        var ctor = type.getDeclaredConstructor(UUID.class, UUID.class, RoadVehicleRoute.Path.class); ctor.setAccessible(true);
-        active.computeIfAbsent(level, ignored -> new HashMap<>()).put(entity, ctor.newInstance(trip, vehicle, path));
+        var ctor = type.getDeclaredConstructor(UUID.class, UUID.class, RoadVehicleRoute.Path.class, AutomobileEntity.class); ctor.setAccessible(true);
+        active.computeIfAbsent(level, ignored -> new HashMap<>()).put(entity, ctor.newInstance(trip, vehicle, path, (AutomobileEntity)level.getEntity(entity)));
     }
     @SuppressWarnings("unchecked") private static Set<UUID> mutableWorkers(Incident incident) throws ReflectiveOperationException {
         Field field = Incident.class.getDeclaredField("workers"); field.setAccessible(true); return (Set<UUID>) field.get(incident);

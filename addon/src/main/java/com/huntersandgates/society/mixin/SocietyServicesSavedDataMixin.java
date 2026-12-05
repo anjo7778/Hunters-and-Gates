@@ -128,7 +128,8 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
             CallbackInfoReturnable<HunterSocietySavedData> callback) {
         if (callback.getReturnValue() != null) {
             Object loaded = callback.getReturnValue();
-            SocietyServicesStorage.read((SocietyServicesCarrier) loaded, tag);
+            // Original load has assigned simulationCycle before this RETURN seam.
+            SocietyServicesStorage.read((SocietyServicesCarrier) loaded, tag, callback.getReturnValue().getSimulationCycle());
             ((SocietyGenerationCarrier) loaded).hg$restoreGenerationSnapshot(SocietyGenerationStorage.read(tag));
         }
     }

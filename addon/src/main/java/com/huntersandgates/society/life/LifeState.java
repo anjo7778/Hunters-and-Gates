@@ -154,6 +154,7 @@ public final class LifeState {
     private final Map<String, LinkedHashSet<UUID>> predecessorsByRegion = new HashMap<>();
     private final Map<Integer, LinkedHashSet<UUID>> guardiansByRegion = new HashMap<>();
     private FamilyState families = new FamilyState();
+    private CivilAgingState civilAging;
     private List<UUID> pending = List.of();
     private int cursor;
     private long workCycle = -1;
@@ -174,20 +175,78 @@ public final class LifeState {
         long bonds = (long) MAX_RELATIONSHIPS * (256 + 12 * (96 + 32L));
         // A historical instructor may appear in every academy; do not assume each name is listed once.
         long schools = (long) MAX_ACADEMIES * (512 + MAX_PEOPLE * 40L);
-        long lineage = (long) FamilyState.MAX_DEPENDENTS * 2_048;
+        // Six bounded witness slots and their exact family references supplement
+        // (never replace) original biography/family fields. Each maximal proof
+        // fits 1,536 UTF-8 bytes with 280-bit admitted-day carry and native IDs.
+        long lineage = (long) FamilyState.MAX_DEPENDENTS * (2_048 + 2 * 6 * 1_536);
+        long chronology = ((long) MAX_PEOPLE + FamilyState.MAX_DEPENDENTS) * 2_048;
         long work = ((long) MAX_PEOPLE + FamilyState.MAX_DEPENDENTS) * 40;
         long playerCourses = (long) PlayerAcademyProgress.MAX_STUDENTS * 2_048;
-        return biographies + bonds + schools + lineage + work + playerCourses + 65_536;
+        return biographies + bonds + schools + lineage + chronology + work + playerCourses + 65_536;
     }
-    public long changes() { return changes + families.changes(); }
+    public long changes() { return changes + families.changes() + (civilAging == null ? 0 : civilAging.changes()); }
     public FamilyState families() { return families; }
-    public int ageYears(UUID id, long cycle) {
+    public CivilAgingState civilAging() { return civilAging; }
+    /** Called before exposing a loaded extension, with the fully loaded original Society cycle. */
+    public void validateCivilNativeCycle(long nativeCycle) {
+        if (civilAging == null) return; // Preserve untouched legacy load behavior.
+        civilAging.validateNativeCycle(nativeCycle);
+        if (workCycle > nativeCycle || completedCycle > nativeCycle)
+            throw new IllegalArgumentException("Adopted life work exceeds its original native owner cycle");
+        for (Person person : people.values()) {
+            if (person.enrolledCycle > nativeCycle || person.lastCycle > nativeCycle)
+                throw new IllegalArgumentException("Adopted biography exceeds its original native owner cycle");
+        }
+        families.validateCivilNativeCycle(nativeCycle);
+    }
+    /** Explicit owner adoption preflights the bounded roster and installs one original owner atomically. */
+    public boolean adoptCivilAging(UUID adoption, CivilAgingState.Observation point) {
+        if (civilAging != null) return false;
+        if (families.hasCivilRecords()) throw new IllegalStateException("Civil family owner is unavailable");
+        var seeds = new ArrayList<CivilAgingState.Seed>();
+        for (Person p : people.values()) {
+            if (p.enrolledCycle > point.nativeCycle() || p.lastCycle > point.nativeCycle())
+                throw new IllegalArgumentException("Original biography extends beyond the current native cycle");
+            if (families.dependent(p.id) != null) continue;
+            var years = legacyYears(p, point.nativeCycle());
+            seeds.add(new CivilAgingState.Seed(p.id, CivilAgingState.Origin.LEGACY_PERSON, years, p.adultAgeAtEnrollment != 0,
+                    p.adultAgeAtEnrollment != 0 && years.floor() == 100, p.dead));
+        }
+        for (FamilyState.Dependent child : families.dependents()) {
+            var person = people.get(child.id()); var years = child.legacyYears(point.nativeCycle());
+            seeds.add(new CivilAgingState.Seed(child.id(), CivilAgingState.Origin.LEGACY_DEPENDENT, years, true, years.floor() == 100,
+                    person != null && person.dead));
+        }
+        CivilAgingState candidate = CivilAgingState.adopt(adoption, point, seeds);
+        families.adoptCivil(candidate); civilAging = candidate; changes++; return true;
+    }
+    public long ageYears(UUID id, long cycle) {
         FamilyState.Dependent child = families.dependent(id);
         if (child != null) return child.age(cycle);
         Person p = people.get(id);
         if (p == null || p.adultAgeAtEnrollment == 0) return 0;
+        if (civilAging != null) return civilAging.years(id);
         return (int) Math.min(100, p.adultAgeAtEnrollment
                 + Math.max(0, cycle - p.enrolledCycle) / FamilyState.DEFAULT_CYCLES_PER_YEAR);
+    }
+    /** Existing owner-only biography/family views retain cap and unknown-age provenance. */
+    public String ageDescription(UUID id, long cycle) {
+        if (families.dependent(id) == null && (people.get(id) == null || people.get(id).adultAgeAtEnrollment == 0))
+            return "chronological age unknown";
+        long years = ageYears(id, cycle);
+        if (civilAging == null) return years + " recorded years under legacy native cycles";
+        var record = civilAging.age(id);
+        String description = years + " recorded years under civil aging";
+        if (record.legacyCapped()) description += "; older legacy chronology unknown";
+        if (record.deceased()) description += "; frozen at native death observation";
+        return description;
+    }
+    private static CivilAgeFraction legacyYears(Person p, long cycle) {
+        if (cycle < p.enrolledCycle) throw new IllegalArgumentException("Civil adoption precedes an original enrollment");
+        if (p.adultAgeAtEnrollment == 0) return CivilAgeFraction.ZERO;
+        long elapsed = cycle - p.enrolledCycle;
+        if (p.adultAgeAtEnrollment + elapsed / FamilyState.DEFAULT_CYCLES_PER_YEAR >= 100) return CivilAgeFraction.of(100);
+        return CivilAgeFraction.of(p.adultAgeAtEnrollment).add(CivilAgeFraction.of(elapsed, FamilyState.DEFAULT_CYCLES_PER_YEAR));
     }
     /** Private memories are written only after an actual family lifecycle transition. */
     public void familyMemory(UUID id, long cycle, String kind, UUID other, String text) {
@@ -252,6 +311,7 @@ public final class LifeState {
             throw new IllegalArgumentException("An immersion profession requires an adult original identity");
         Person person = new Person(id, career, specialty, ambition, canonical, age,
                 !canonical && age >= 18 && romanceOptIn, cycle, training, raids);
+        if (civilAging != null) civilAging.enroll(id, cycle, age);
         people.put(id, person); remember(person, cycle, "CAREER", null, "Began a career as " + display(career) + ".", true);
         changes++; return person;
     }
@@ -295,6 +355,7 @@ public final class LifeState {
         boolean changed = p.lastCycle != cycle || p.observedTraining != training || p.observedRaids != raids
                 || p.active != active || p.dead != dead || p.country != country || p.routine != routine;
         if (!changed) return false;
+        if (civilAging != null) civilAging.observeNativeDeath(id, dead, cycle);
         unindex(p);
         if (p.active && !active) {
             remember(p, cycle, dead ? "MEMORIAL" : "RETIREMENT", null,
@@ -565,13 +626,14 @@ public final class LifeState {
     }
 
     public String toJson() {
-        JsonObject root = new JsonObject(); root.addProperty("schema", 2);
+        JsonObject root = new JsonObject(); root.addProperty("schema", civilAging == null ? 2 : 3);
         root.addProperty("autonomousCareers", autonomousCareers); root.addProperty("relationshipsEnabled", relationshipsEnabled);
         root.addProperty("workCycle", workCycle); root.addProperty("completedCycle", completedCycle); root.addProperty("cursor", cursor);
         root.addProperty("establishedCycle", establishedCycle);
         root.addProperty("untrackedPopulation", untrackedPopulation);
         root.add("pending", JSON.toJsonTree(pending));
         root.add("families", JsonParser.parseString(families.toJson()));
+        if (civilAging != null) root.add("civilAging", CivilAgingCodec.write(civilAging));
         JsonArray persons = new JsonArray();
         people.values().forEach(p -> persons.add(JSON.toJsonTree(p))); root.add("people", persons);
         JsonArray bonds = new JsonArray(); relationships.values().forEach(r -> bonds.add(JSON.toJsonTree(r))); root.add("relationships", bonds);
@@ -592,8 +654,11 @@ public final class LifeState {
     public static LifeState fromJson(String json) {
         if (json == null || json.getBytes(StandardCharsets.UTF_8).length > MAX_JSON_BYTES) throw new IllegalArgumentException("Life checkpoint too large");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        long schema=number(root,"schema",1,2);
+        long schema=number(root,"schema",1,3);
         if(schema==1&&root.has("playerAcademies"))throw new IllegalArgumentException("Academy records require life schema 2");
+        if (schema < 3 && root.has("civilAging")) throw new IllegalArgumentException("Civil chronology cannot downgrade to legacy cycles");
+        if (schema == 3) CivilAgingCodec.keys(root, java.util.Set.of("schema", "autonomousCareers", "relationshipsEnabled", "workCycle", "completedCycle", "cursor", "establishedCycle",
+                "untrackedPopulation", "pending", "families", "civilAging", "people", "relationships", "academies", "playerAcademies"), java.util.Set.of());
         LifeState state = new LifeState();
         state.autonomousCareers = bool(root, "autonomousCareers"); state.relationshipsEnabled = bool(root, "relationshipsEnabled");
         state.workCycle = number(root, "workCycle", -1, Long.MAX_VALUE); state.completedCycle = number(root, "completedCycle", -1, state.workCycle);
@@ -668,7 +733,7 @@ public final class LifeState {
             }
             if (state.academies.put(country, academy) != null) throw new IllegalArgumentException("Duplicate academy");
         }
-        if(schema==2)for(JsonElement item:array(root,"playerAcademies",PlayerAcademyProgress.MAX_STUDENTS)){
+        if(schema>=2)for(JsonElement item:array(root,"playerAcademies",PlayerAcademyProgress.MAX_STUDENTS)){
             JsonObject row=item.getAsJsonObject();UUID id=uuid(row,"id",false);
             var certificates=new ArrayList<PlayerAcademyProgress.Certificate>();
             for(JsonElement entry:array(row,"certificates",PlayerAcademyProgress.Course.values().length)){
@@ -690,6 +755,26 @@ public final class LifeState {
             if(state.playerAcademies.put(id,profile)!=null)throw new IllegalArgumentException("Duplicate player academy record");
         }
         if (root.has("families")) state.families = FamilyState.fromJson(root.get("families").toString());
+        if (schema == 3) {
+            state.civilAging = CivilAgingCodec.read(CivilAgingCodec.object(root, "civilAging"));
+            state.families.bindCivil(state.civilAging);
+            var expected = new HashSet<>(state.people.keySet());
+            state.families.dependents().forEach(child -> expected.add(child.id()));
+            if (!state.civilAging.ages.keySet().equals(expected)) throw new IllegalArgumentException("Civil chronology differs from original identities");
+            for (var age : state.civilAging.ages.values()) {
+                Person person = state.people.get(age.id);
+                if (age.deceased() != (person != null && person.dead)) throw new IllegalArgumentException("Chronology does not match original native death observation");
+                if (state.families.dependent(age.id) != null) continue;
+                if (person == null || age.origin != CivilAgingState.Origin.LEGACY_PERSON && age.origin != CivilAgingState.Origin.NEW_PERSON
+                        || age.known != (person.adultAgeAtEnrollment != 0)) throw new IllegalArgumentException("Invalid original biography chronology");
+                if (age.origin == CivilAgingState.Origin.LEGACY_PERSON) {
+                    var years = legacyYears(person, state.civilAging.adoptedAt.nativeCycle());
+                    if (!age.initialYears.equals(years) || age.legacyCapped != (age.known && years.floor() == 100))
+                        throw new IllegalArgumentException("Original biography age was reinterpreted");
+                } else if (age.sourceCycle != person.enrolledCycle || !age.initialYears.equals(CivilAgeFraction.of(person.adultAgeAtEnrollment)))
+                    throw new IllegalArgumentException("Prospective biography age differs from original enrollment");
+            }
+        } else if (state.families.hasCivilRecords()) throw new IllegalArgumentException("Prospective family proofs require their original life owner");
         state.families.validateReferences(state.people.keySet());
         for (Person p : state.people.values()) {
             state.index(p);

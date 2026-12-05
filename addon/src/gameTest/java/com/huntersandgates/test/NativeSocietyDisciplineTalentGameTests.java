@@ -6,16 +6,20 @@ import com.huntersandgates.evolution.EvolutionPolicyServer;
 import com.huntersandgates.immersion.FirstAidPolicy;
 import com.huntersandgates.immersion.ProfessionDutyService;
 import com.huntersandgates.society.NativeDisciplineTalents;
+import com.huntersandgates.society.NativeEvolutionPresentation;
 import com.huntersandgates.society.NativeGrowthCarrier;
 import com.huntersandgates.society.NativeGrowthCodec;
 import com.huntersandgates.society.NativeGrowthState;
 import com.huntersandgates.society.NativeSocietyGrowthBridge;
+import com.huntersandgates.society.SocietyPortal;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.civic.CivicService;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.life.LifeService;
 import com.huntersandgates.society.life.LifeState;
+import com.huntersandgates.society.network.SocietyNetwork;
+import com.huntersandgates.society.network.SocietyView;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.guild.NpcGuildBootstrap;
@@ -111,6 +115,93 @@ public final class NativeSocietyDisciplineTalentGameTests {
                             && f.profile(pupil).raids == 0 && f.profile(pupil).wins == 0,
                     "Four actual payments conserve 600 native gold and create only four original training outcomes");
             f.log("paid-disk-replacement", pupil, teacher);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = ACADEMY, timeoutTicks = 100)
+    public static void ownerInspectionReadsOnlyAdoptedTalentRatesAndPreservesPublicRegistration(GameTestHelper helper) throws Exception {
+        try (var f = new AcademyFixture(helper); var owner = TestHunters.unawakened(helper); var visitor = TestHunters.unawakened(helper)) {
+            var previousOwner = f.base.server.getSingleplayerProfile();
+            try {
+                f.base.server.setSingleplayerProfile(owner.player.getGameProfile());
+                UUID pupil = f.hunter("Inspection pupil " + UUID.randomUUID().toString().substring(0, 8), 35, 500, "Fighter", LifeState.Specialty.FRONTLINE);
+                UUID teacher = f.hunter("Inspection instructor", 40, 100, "Fighter", LifeState.Specialty.FRONTLINE);
+                f.mentor(pupil, teacher);
+                CompoundTag beforeLesson = f.profile(pupil).save();
+                var initial = NativeEvolutionPresentation.ownerView(owner.player, f.profile(pupil));
+                helper.assertTrue(initial != null && initial.disciplines() == null
+                                && initial.equals(NativeEvolutionPresentation.ownerView(owner.player, f.profile(pupil)))
+                                && beforeLesson.equals(f.profile(pupil).save()) && growth(f.profile(pupil)).evolution().talents() == null,
+                        "Repeated owner inspection leaves an unadopted talent owner absent and the complete original profile unchanged");
+
+                f.nextCycle(pupil, teacher); f.assertPaid(pupil, teacher, true, 1);
+                CompoundTag pupilAfter = f.profile(pupil).save(), teacherAfter = f.profile(teacher).save();
+                var evolution = growth(f.profile(pupil)).evolution(); var talents = evolution.talents();
+                var active = NativeEvolutionPresentation.ownerView(owner.player, f.profile(pupil));
+                helper.assertTrue(active != null && active.growthActive() && active.disciplines() != null
+                                && active.disciplines().equals(new SocietyView.DisciplineInspection(
+                                talents.efficiency(evolution.efficiencyPermille(), PHYSICAL),
+                                talents.efficiency(evolution.efficiencyPermille(), NativeDisciplineTalents.Discipline.WEAPON_TECHNIQUE),
+                                talents.efficiency(evolution.efficiencyPermille(), NativeDisciplineTalents.Discipline.ARCANE),
+                                talents.efficiency(evolution.efficiencyPermille(), HEALING), true)),
+                        "Only the actual paid lesson's stored native owner supplies four effective rates including its unchanged frozen base");
+                helper.assertTrue(NativeEvolutionPresentation.ownerView(visitor.player, f.profile(pupil)) == null
+                                && NativeEvolutionPresentation.ownerView(owner.player, SocietyHunterProfile.load(pupilAfter.copy())) == null,
+                        "An unauthorized real player and a detached same-UUID native profile cannot receive private inspection");
+
+                var ownerRow = f.inspectionRow(owner, pupil); var visitorRow = f.inspectionRow(visitor, pupil);
+                var ownerCard = (SocietyView.Dossier) ownerRow.card(); var publicCard = (SocietyView.Dossier) visitorRow.card();
+                helper.assertTrue(active.equals(ownerCard.evolution()) && publicCard.evolution() == null
+                                && ownerCard.withEvolution(null).equals(publicCard)
+                                && ownerRow.lines().size() <= 5 && visitorRow.lines().size() <= 5,
+                        "The actual phone portal adds only the typed owner card, preserving public rank/registration and bounded ordinary row text");
+                helper.assertTrue(pupilAfter.equals(f.profile(pupil).save()) && teacherAfter.equals(f.profile(teacher).save()),
+                        "Private and public reads cannot award XP, change paid funds/fatigue, consume another receipt or reroll either native profile");
+
+                var stored = new SocietyView.DisciplineInspection(active.disciplines().physicalPermille(),
+                        active.disciplines().weaponTechniquePermille(), active.disciplines().arcanePermille(), active.disciplines().healingPermille(), false);
+                f.policy.set(EvolutionPolicy.Feature.NPC_TALENTS, false);
+                var talentPaused = NativeEvolutionPresentation.ownerView(owner.player, f.profile(pupil));
+                helper.assertTrue(talentPaused.growthActive() && stored.equals(talentPaused.disciplines()),
+                        "The independent disabled talent policy reports the same stored rates as paused while original general growth can remain active");
+                f.policy.set(EvolutionPolicy.Feature.NPC_TALENTS, true); f.policy.set(EvolutionPolicy.Feature.NPC_GROWTH, false);
+                var growthPaused = NativeEvolutionPresentation.ownerView(owner.player, f.profile(pupil));
+                helper.assertTrue(!growthPaused.growthActive() && stored.equals(growthPaused.disciplines()),
+                        "Paused original growth also pauses the stored discipline benefit");
+                f.policy.set(EvolutionPolicy.Feature.NPC_GROWTH, true);
+                f.base.server.setSingleplayerProfile(visitor.player.getGameProfile());
+                helper.assertTrue(NativeEvolutionPresentation.ownerView(owner.player, f.profile(pupil)) == null,
+                        "Revoking the actual original world-owner permission immediately removes the private projection");
+                f.base.server.setSingleplayerProfile(owner.player.getGameProfile());
+                helper.assertTrue(pupilAfter.equals(f.profile(pupil).save()) && teacherAfter.equals(f.profile(teacher).save()),
+                        "Policy and permission inspection do not change the original actors or their single paid lesson");
+                f.reopen();
+                helper.assertTrue(active.equals(NativeEvolutionPresentation.ownerView(owner.player, f.profile(pupil)))
+                                && pupil.equals(f.profile(pupil).hunterId),
+                        "The original native file and factory reopen the exact same identity and owner inspection without an initialization side effect");
+
+                var absent = pupilAfter.copy(); absent.remove(NativeGrowthCodec.TAG_KEY);
+                var unknown = pupilAfter.copy(); unknown.getCompound(NativeGrowthCodec.TAG_KEY).getCompound("evolution").getCompound("talents").putInt("schema", 99);
+                var foreign = pupilAfter.copy(); foreign.put(NativeGrowthCodec.TAG_KEY, teacherAfter.get(NativeGrowthCodec.TAG_KEY).copy());
+                for (var cold : List.of(absent, unknown, foreign)) {
+                    // Negative cold-load prerequisites use the original loader;
+                    // no positive talent or receipt is written by the fixture.
+                    var loaded = SocietyHunterProfile.load(cold);
+                    f.base.data.allHunterProfiles().removeIf(profile -> profile.hunterId.equals(pupil));
+                    f.base.data.putHunterProfile(loaded); var beforeRead = loaded.save();
+                    helper.assertTrue(growth(loaded) == null && NativeEvolutionPresentation.ownerView(owner.player, loaded) == null
+                                    && ((SocietyView.Dossier) f.inspectionRow(owner, pupil).card()).evolution() == null
+                                    && beforeRead.equals(loaded.save()),
+                            "Absent, unknown-version and foreign native growth stays hidden and unchanged through the real owner portal");
+                    if (cold.contains(NativeGrowthCodec.TAG_KEY)) helper.assertTrue(
+                            cold.get(NativeGrowthCodec.TAG_KEY).equals(carrier(loaded).hg$getQuarantinedGrowth()),
+                            "Unreadable private growth retains the exact original raw native tag");
+                }
+                System.out.println("HG_NATIVE_TALENT_INSPECTION pupil=" + pupil
+                        + " actualPaidLessons=1 ownerOnly=true readOnly=true publicRegistrationUnchanged=true"
+                        + " typedRates=4 independentPause=true nativeFileReopen=true hiddenColdControls=3");
+            } finally { f.base.server.setSingleplayerProfile(previousOwner); }
         }
         helper.succeed();
     }
@@ -287,6 +378,15 @@ public final class NativeSocietyDisciplineTalentGameTests {
         }
         LifeState life() { return SocietyServices.state(base.server).life(); }
         SocietyHunterProfile profile(UUID id) { return base.data.getHunterProfile(id); }
+        SocietyView.Row inspectionRow(TestHunters viewer, UUID id) {
+            var snapshot = SocietyPortal.handle(viewer.player, new SocietyNetwork.Request(1, 0, SocietyView.Page.HUNTERS,
+                    0, "browse", "all", profile(id).name));
+            helper.assertTrue(snapshot.healthy(), "The actual original Hunter directory is readable");
+            var row = snapshot.rows().stream().filter(value -> value.id().equals(id.toString())).findFirst()
+                    .orElseThrow(() -> new AssertionError("The native fixture identity is absent from its actual directory query"));
+            helper.assertTrue(row.card() instanceof SocietyView.Dossier, "The native directory uses its original typed dossier");
+            return row;
+        }
         UUID hunter(String name, int level, long gold, String hunterClass, LifeState.Specialty specialty) {
             var p = new SocietyHunterProfile(UUID.randomUUID(), null, name, "E", hunterClass);
             p.level = level; p.potential = 50; p.discipline = 75; p.awakeningPower = 100; p.powerCeiling = 500;

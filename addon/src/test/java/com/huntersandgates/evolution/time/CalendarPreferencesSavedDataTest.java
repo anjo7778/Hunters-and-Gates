@@ -20,6 +20,7 @@ class CalendarPreferencesSavedDataTest {
 
     @Test void exactOriginalCountryIdsNoticesHoursAndRevisionSurviveCanonicalNbtRoundtrip() {
         var tag = payload(); var saved = CalendarPreferencesSavedData.load(tag, null);
+        assertEquals(1, tag.getInt("schema"), "Original three-service records retain their original format");
         assertTrue(saved.healthy(42)); assertFalse(saved.healthy(43)); assertFalse(saved.isDirty());
         assertEquals(preferences(), saved.state()); assertEquals(tag, saved.save(new CompoundTag(), null));
         assertEquals(0, tag.getList("country_offsets", Tag.TAG_COMPOUND).getCompound(0).getInt("country"));
@@ -28,6 +29,34 @@ class CalendarPreferencesSavedDataTest {
         assertEquals(5, tag.getList("annual_notices", Tag.TAG_COMPOUND).getCompound(1).getInt("closed_services"));
         tag.getList("annual_notices", Tag.TAG_COMPOUND).getCompound(0).putString("title", "Changed caller copy");
         assertEquals(preferences(), saved.state());
+    }
+
+    @Test void workshopHoursAndHolidayClosuresRequireTheirExplicitVersionWithoutReinterpretingOriginalBits() {
+        assertEquals(0, CalendarPreferences.Service.SHOPS.ordinal());
+        assertEquals(1, CalendarPreferences.Service.RESTAURANTS.ordinal());
+        assertEquals(2, CalendarPreferences.Service.ACADEMY.ordinal());
+        assertEquals(3, CalendarPreferences.Service.WORKSHOPS.ordinal());
+        var before = preferences();
+        var hours = before.withOpening(before.revision(), 1, CalendarPreferences.Service.WORKSHOPS,
+                new CalendarPreferences.OpeningWindow(31, 540, 1020));
+        var holiday = before.withNotice(before.revision(), new CalendarPreferences.AnnualNotice("workshop", 1, 7, 16, "Workshop Holiday", 8));
+        for (var state : List.of(hours, holiday)) {
+            var tag = CalendarPreferencesSavedData.create(state).save(new CompoundTag(), null);
+            assertEquals(2, tag.getInt("schema"));
+            var decoded = CalendarPreferencesSavedData.load(tag, null);
+            assertTrue(decoded.healthy(42)); assertEquals(state, decoded.state());
+            assertEquals(tag, decoded.save(new CompoundTag(), null));
+            for (int wrong : List.of(1, 3)) {
+                var mislabeled = tag.copy(); mislabeled.putInt("schema", wrong);
+                var denied = CalendarPreferencesSavedData.load(mislabeled, null);
+                assertFalse(denied.healthy()); assertFalse(denied.isDirty());
+                assertEquals(mislabeled, denied.save(new CompoundTag(), null));
+            }
+        }
+        var removed = hours.withOpening(hours.revision(), 1, CalendarPreferences.Service.WORKSHOPS, null);
+        assertEquals(before.openings(), removed.openings());
+        assertEquals(before.notices(), removed.notices());
+        assertEquals(1, CalendarPreferencesSavedData.create(removed).save(new CompoundTag(), null).getInt("schema"));
     }
 
     @Test void unknownFieldsSchemaTypesDatesAndDuplicateIdentitiesRemainReadOnlyAndIntact() {

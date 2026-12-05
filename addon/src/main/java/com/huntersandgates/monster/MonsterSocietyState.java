@@ -292,7 +292,7 @@ public final class MonsterSocietyState {
         if (c.extinct() || c.stage() < 3 || day - c.founded < ELITE_MIN_AGE
                 || day % 7 != 0 || c.guards < 4 || c.stock < c.population() * 2 + ELITE_COST) return;
         // A seeded rare opportunity, only after actual development and sufficient reserves.
-        if (Math.floorMod(Long.hashCode(seed ^ c.id.getMostSignificantBits() ^ (day * 0x9E3779B97F4A7C15L)), 12) != 0) return;
+        if (Math.floorMod(Long.hashCode(seed ^ c.id.getMostSignificantBits() ^ (day * 0x9E3779B97F4A7C15L)), difficulty.eliteOpportunityDivisor()) != 0) return;
         colonies.put(region, new Colony(c.id, c.region, c.species, c.founded, c.lastDay, c.leaders,
                 c.workers, c.guards, c.young, c.stock - ELITE_COST, c.habitat, c.development));
         if (prior != null) {
@@ -389,7 +389,7 @@ public final class MonsterSocietyState {
             if (c.lastDay >= day) continue; // includes new founders and migrants created during this day
             Strategy memory = strategies.get(cursor).quiet();
             strategies.put(cursor, memory);
-            Colony updated = step(c, day, suitability(c.region, c.species), memory.alert, reservedGuardSlots(cursor), campaigns.ruined(cursor) || occupied(cursor), difficulty.natural());
+            Colony updated = step(c, day, suitability(c.region, c.species), memory.alert, reservedGuardSlots(cursor), campaigns.ruined(cursor) || occupied(cursor), difficulty);
             colonies.put(cursor, updated);
             if (updated.guards == 0) loseElite(cursor, day);
             presences.tick(this,cursor,day);
@@ -405,7 +405,7 @@ public final class MonsterSocietyState {
         }
         return used;
     }
-    private static Colony step(Colony c, long day, int suitability, int alert, int away, boolean disrupted, boolean natural) {
+    private static Colony step(Colony c, long day, int suitability, int alert, int away, boolean disrupted, MonsterDifficultyPolicy difficulty) {
         if (c.lastDay != day - 1) throw new IllegalStateException("Noncontiguous colony day");
         Species s = c.species;
         int renewable = Math.max(1, s.regeneration * suitability / 100);
@@ -439,10 +439,13 @@ public final class MonsterSocietyState {
                 case ORC -> 6; case DRAGON -> 12; case UNDEAD, DEMON -> 0; };
             int cadence = switch (s) { case DRAGON -> 7; case ORC, BEAST -> 2; default -> 1; };
             boolean breedingGroup = s == Species.FUNGAL || leaders + workers + guards >= 2;
-            int births = !natural || disrupted || !breedingGroup || birthCost == 0 || day % cadence != 0 ? 0 : Math.min(s.births,
+            int births = !difficulty.natural() || disrupted || !breedingGroup || birthCost == 0 || day % cadence != 0 ? 0 : Math.min(s.births,
                     Math.min(Math.max(0, carryingCapacity - population), Math.max(0, stock - population) / birthCost));
             young += births; stock -= births * birthCost;
-            if (natural && stock >= population + 2 && dev < MAX_DEVELOPMENT) {
+            // Each bounded opportunity still buys the original work from real surplus stock.
+            // It cannot advance feeding, births, individual XP, missions or the day cursor twice.
+            for (int opportunity = 0; opportunity < difficulty.developmentOpportunities()
+                    && stock >= population + 2 && dev < MAX_DEVELOPMENT; opportunity++) {
                 stock -= 2; dev = Math.min(MAX_DEVELOPMENT, dev + 1 + workers / 8);
             }
         }

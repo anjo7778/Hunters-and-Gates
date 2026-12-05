@@ -19,12 +19,12 @@ public final class CalendarInputs {
         bounded(text);
         String[] parts = text.strip().split("\\s+", 4);
         if (parts.length != 4 || !parts[1].matches("[0-9]{2}-[0-9]{2}"))
-            throw new IllegalArgumentException("Enter: holiday-id MM-DD shops,restaurants,academy Title; select only the services to close");
+            throw new IllegalArgumentException("Enter: holiday-id MM-DD shops,restaurants,academy,workshops Title; select only the services to close");
         int mask = 0;
         if (!parts[2].equalsIgnoreCase("none")) for (String value : parts[2].split(",", -1)) {
             CalendarPreferences.Service service;
             try { service = CalendarPreferences.Service.valueOf(value.toUpperCase(Locale.ROOT)); }
-            catch (IllegalArgumentException invalid) { throw new IllegalArgumentException("Select shops, restaurants, academy or none for holiday closures"); }
+            catch (IllegalArgumentException invalid) { throw new IllegalArgumentException("Select shops, restaurants, academy, workshops or none for holiday closures"); }
             int bit = 1 << service.ordinal();
             if ((mask & bit) != 0) throw new IllegalArgumentException("Select each holiday closure service only once");
             mask |= bit;

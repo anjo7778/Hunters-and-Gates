@@ -24,11 +24,12 @@ from verify_offline_calendar_gameplay import EXITS, STAGES, STATUSES, PARTICIPAN
 
 
 def launch(java: Path, config: dict, arguments: Path, case: Path, run: str, stage: str,
-           timeout: int, heap: int) -> dict:
+           timeout: int, heap: int, monster_mode: str) -> dict:
     command = [str(java), f"-Xmx{heap}m", "-Xms256m", "-XX:ActiveProcessorCount=2", "-XX:MaxDirectMemorySize=256m",
                "@" + str(arguments), "@" + config["vm_file"], *config["jvm_provider_arguments"],
                "-Dhuntersgates.offlineCalendarRestart=false", "-Dhuntersgates.offlineCalendarGameplayRestart=true",
                "-Dhuntersgates.offlineCalendarGameplayStage=" + stage, "-Dhuntersgates.offlineCalendarGameplayRun=" + run,
+               "-Dhuntersgates.offlineCalendarGameplayMonsterMode=" + monster_mode,
                config["main_class"], "@" + config["program_file"]]
     environment = os.environ.copy(); environment["MOD_CLASSES"] = config["mod_classes"]
     began = time.monotonic()
@@ -50,6 +51,8 @@ def main() -> None:
     parser.add_argument("--java", type=Path)
     parser.add_argument("--timeout", type=int, default=300, help="Per-JVM native startup/work bound")
     parser.add_argument("--heap-mib", type=int, default=2048)
+    parser.add_argument("--monster-mode", choices=("NATURAL_DYNAMIC", "CATACLYSMIC_V1"), default="NATURAL_DYNAMIC",
+                        help="Actually adopt this explicit native profile in the capture process and require it in every retained receipt")
     parser.add_argument("--output", type=Path, help="New output directory retaining original evidence")
     args = parser.parse_args()
     require(60 <= args.timeout <= 600 and 1024 <= args.heap_mib <= 4096, "Bounded native process time and heap required")
@@ -97,7 +100,7 @@ def main() -> None:
                 require(world.is_dir() and (world / "level.dat").is_file(), "Original native world disappeared between JVMs")
                 shutil.copyfile(world / "level.dat", case / ("host-before-" + stage + "-level.dat"))
             print(stage + ": reopening the original native world for finite ecology recovery", flush=True)
-            row = launch(java, config, arguments, case, run, stage, args.timeout, args.heap_mib)
+            row = launch(java, config, arguments, case, run, stage, args.timeout, args.heap_mib, args.monster_mode)
             host["processes"].append(row); atomic_json(report_path, host)
             require(not row["timed_out"] and row["exit"] == EXITS[stage], "Original native process missed its required barrier: " + stage)
             native = json.loads(bounded(case / (stage + "-result.json")))
@@ -120,7 +123,7 @@ def main() -> None:
                     and (not players.exists() or players.is_dir() and not players.is_symlink() and not any(players.iterdir())),
                     "Actual original protected-owner inventory differs from the retained process evidence")
         host["status"] = "passed"; host["finished"] = datetime.now(timezone.utc).isoformat(); atomic_json(report_path, host)
-        verdict = verify_run(report_path, args.source, "Windows" if os.name == "nt" else "Linux", "NATURAL_DYNAMIC")
+        verdict = verify_run(report_path, args.source, "Windows" if os.name == "nt" else "Linux", args.monster_mode)
         atomic_json(run_root / "qualification.json", verdict)
     except BaseException as error:
         failure = error; host["status"] = "failed"; host["failure"] = str(error)

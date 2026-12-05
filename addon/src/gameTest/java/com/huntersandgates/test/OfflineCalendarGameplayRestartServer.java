@@ -15,6 +15,7 @@ import com.huntersandgates.evolution.time.OfflineProgressionPolicy;
 import com.huntersandgates.monster.MonsterSocietySavedData;
 import com.huntersandgates.monster.MonsterSocietyServer;
 import com.huntersandgates.monster.MonsterSocietyState;
+import com.huntersandgates.monster.MonsterDifficultyPolicy;
 import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -317,9 +318,12 @@ public final class OfflineCalendarGameplayRestartServer {
                             && store.read() == null, "Inspecting/disabling untouched gameplay creates no departure");
             var level = server.overworld();
             var fixture = OfflineCalendarGameplayFixture.create(seed, HOME);
-            check(fixture.state().selectDifficulty(0,
-                            com.huntersandgates.monster.MonsterDifficultyPolicy.Mode.NATURAL_DYNAMIC, 63),
-                    "The disclosed historical native owner explicitly adopts Natural + Dynamic before departure");
+            var selectedMode = MonsterDifficultyPolicy.Mode.valueOf(System.getProperty(
+                    "huntersgates.offlineCalendarGameplayMonsterMode", "NATURAL_DYNAMIC"));
+            check(selectedMode == MonsterDifficultyPolicy.Mode.NATURAL_DYNAMIC || selectedMode == MonsterDifficultyPolicy.Mode.CATACLYSMIC_V1,
+                    "Only the explicitly requested paid-growth profile is supported by this disclosed fixture");
+            check(fixture.state().selectDifficulty(0, selectedMode, 63),
+                    "The disclosed historical native owner explicitly adopts its selected profile before departure");
             var saved = new MonsterSocietySavedData(fixture.state());
             level.getDataStorage().set(MonsterSocietySavedData.NAME, saved);
             // Explicit historical fixture installs the original native owner in
@@ -339,7 +343,7 @@ public final class OfflineCalendarGameplayRestartServer {
             check(clock.position().nativeDayTime() == 17_999 && clock.settings().equals(LivingTimeSettings.defaults().withEnabled(true))
                             && LivingTimeServer.ecologyDay(server).orElseThrow() == 63,
                     "Declared historical ecology and genuine native solar midnight have matching anchors");
-            report.put("fixture", "Existing schema-four historical champion, native settled identity, 63 completed ecology days, 500 original stock before native prehistory; original ecology adopts Natural + Dynamic revision one after day 63");
+            report.put("fixture", "Existing schema-four historical champion, native settled identity, 63 completed ecology days, 500 original stock before native prehistory; original ecology adopts " + selectedMode.label() + " revision one after day 63");
             report.put("individual", fixture.individual().toString()); report.put("fixture_ecology", metrics(fixture.state(), fixture.individual()));
             report.put("capture_clock", clockSnapshot()); report.put("explicit_cap_days", CAP.toPlainString());
         }

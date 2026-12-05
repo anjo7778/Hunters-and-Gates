@@ -56,14 +56,29 @@ public final class SocietyView {
             if(endsCycle<0||unusedRetainer<0)throw new IllegalArgumentException("Invalid service contract");
         }
     }
+    /** Original effective learning rates, including the frozen base; no identity or activity receipts. */
+    public record DisciplineInspection(int physicalPermille,int weaponTechniquePermille,
+                                       int arcanePermille,int healingPermille,boolean active) {
+        public DisciplineInspection {
+            for(int rate:new int[]{physicalPermille,weaponTechniquePermille,arcanePermille,healingPermille})
+                if(rate<1||rate>10_000)throw new IllegalArgumentException("Invalid discipline learning rate");
+        }
+    }
     /** Bounded owner inspection, separate from public Association registration. */
     public record EvolutionInspection(String level,String xp,String earnedLevels,String efficiency,
-                                      String innateStrength,String combatStrength,boolean growthActive) {
+                                      String innateStrength,String combatStrength,boolean growthActive,
+                                      DisciplineInspection disciplines) {
+        public EvolutionInspection(String level,String xp,String earnedLevels,String efficiency,
+                                   String innateStrength,String combatStrength,boolean growthActive) {
+            this(level,xp,earnedLevels,efficiency,innateStrength,combatStrength,growthActive,null);
+        }
         public EvolutionInspection {
             for(String value:new String[]{level,xp,earnedLevels,efficiency,innateStrength,combatStrength}) {
                 boundedText(value,192);
                 if(value.isBlank())throw new IllegalArgumentException("Missing evolution inspection value");
             }
+            if(disciplines!=null&&disciplines.active()&&!growthActive)
+                throw new IllegalArgumentException("Discipline learning cannot be active while native growth is paused");
         }
     }
     /** Public registration plus an optional server-authorized owner inspection. No raw profile NBT. */

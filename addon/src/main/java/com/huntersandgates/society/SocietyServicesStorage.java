@@ -23,6 +23,11 @@ public final class SocietyServicesStorage {
     private SocietyServicesStorage() {}
 
     public static void read(SocietyServicesCarrier owner, CompoundTag nativeRoot) {
+        read(owner, nativeRoot, nativeRoot.contains("simulationCycle", Tag.TAG_LONG) ? nativeRoot.getLong("simulationCycle") : -1);
+    }
+
+    /** Native load supplies its completed original cycle; a retained civil clock can legitimately be older. */
+    public static void read(SocietyServicesCarrier owner, CompoundTag nativeRoot, long nativeCycle) {
         Tag original = nativeRoot.get(TAG_KEY);
         owner.hg$setServices(null);
         owner.hg$setQuarantinedServices(null);
@@ -42,6 +47,7 @@ public final class SocietyServicesStorage {
                 throw new IllegalArgumentException("Missing or unknown society service fields");
             // Decode every module before exposing any mutable state.
             LifeState life = LifeState.fromJson(readJson(tag, "life"));
+            life.validateCivilNativeCycle(nativeCycle);
             CivicState civic = CivicState.fromJson(readJson(tag, "civic"));
             CommerceState commerce = CommerceState.fromTag(tag.getCompound("commerce"));
             CityLifeState cityLife;

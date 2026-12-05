@@ -271,6 +271,8 @@ final class RenderedClashFeedbackClient {
         try {
             var result = new LinkedHashMap<String, Object>(); result.put("schema", 1); result.put("status", status);
             result.put("source_commit", System.getenv().getOrDefault("GITHUB_SHA", System.getProperty("huntersgates.sourceCommit", "local")));
+            result.put("screen_class", mc.screen == null ? "none" : mc.screen.getClass().getName());
+            result.put("overlay_class", mc.getOverlay() == null ? "none" : mc.getOverlay().getClass().getName());
             result.put("recorded_at", Instant.now().toString()); result.put("world_folder", folder); result.put("player", playerId);
             result.put("fixture", "fresh actual integrated survival world; controlled native awakening/E rank/Fire family/mana, native level-one Ice Mage profile/fatigue, original player attack creates hostility; actual registered paid cast admissions; ordinary native ticks and transport; no fabricated feedback packets or Timeline calls");
             result.put("controlled_prerequisites", "quiet native gamerules; original emergency quests disabled only in this disposable fixture; supported platform; one explicit source pair per round; natural hit/cooldown outcomes retained; final death case has vulnerable player health and stronger original Ice profile before either cast");

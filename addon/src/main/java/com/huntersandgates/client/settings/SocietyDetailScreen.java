@@ -68,13 +68,7 @@ public final class SocietyDetailScreen extends Screen {
                         +" · Discoveries: "+number(d.discoveries())),w-20));
             }else wrapped.addAll(font.split(Component.literal("No published Association registration. Achievement counters unavailable."),w-20));
             if(d.evolution()!=null){
-                var evolution=d.evolution();
-                for(String line:List.of("Owner inspection · Level "+evolution.level(),
-                        "Earned levels since adoption: "+evolution.earnedLevels()+" · XP: "+evolution.xp(),
-                        "Learning efficiency: ×"+evolution.efficiency(),
-                        "Innate strength: "+evolution.innateStrength()+" · Combat strength: "+evolution.combatStrength(),
-                        "Progression: "+(evolution.growthActive()?"active":"paused")+" · Ordinary Hunter progression; no System granted.",
-                        "Registered rank is separate. Levels do not grant God qualification, Authority or Ascension."))
+                for(String line:EvolutionInspectionLines.of(d.evolution()))
                     wrapped.addAll(font.split(Component.literal(line),w-20));
             }
         }

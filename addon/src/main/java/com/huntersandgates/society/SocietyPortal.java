@@ -357,11 +357,18 @@ public final class SocietyPortal {
             var result = com.huntersandgates.immersion.EternalSlumberService.treat(viewer,uuid(target));
             return new Outcome(result.ok(),result.message());
         }
+        if (verb.equals("civil_age_adopt") || verb.equals("civil_age_pause") || verb.equals("civil_age_resume")) {
+            var action = verb.equals("civil_age_adopt") ? com.huntersandgates.society.life.CivilAgingServer.Action.ADOPT
+                    : verb.equals("civil_age_pause") ? com.huntersandgates.society.life.CivilAgingServer.Action.PAUSE
+                    : com.huntersandgates.society.life.CivilAgingServer.Action.RESUME;
+            var outcome = com.huntersandgates.society.life.CivilAgingServer.configure(viewer.createCommandSourceStack(), action);
+            return new Outcome(outcome.ok(), outcome.message());
+        }
         if (verb.equals("families_toggle") || verb.equals("family_year")) {
             int years = state.life().families().cyclesPerYear();
             if (verb.equals("family_year")) {
-                try { years = Integer.parseInt(value); } catch (NumberFormatException invalid) { throw new IllegalArgumentException("Enter 8–365 society days per family year."); }
-                if (years < 8 || years > 365) throw new IllegalArgumentException("Enter 8–365 society days per family year.");
+                try { years = Integer.parseInt(value); } catch (NumberFormatException invalid) { throw new IllegalArgumentException("Enter 8–365 native Society cycles per legacy family year."); }
+                if (years < 8 || years > 365) throw new IllegalArgumentException("Enter 8–365 native Society cycles per legacy family year.");
             }
             state.advancePolicyRevision();
             state.life().families().configure(verb.equals("families_toggle") ? !state.life().families().enabled() : state.life().families().enabled(), years);
@@ -652,9 +659,10 @@ public final class SocietyPortal {
                     var details = new ArrayList<>(List.of(career, affiliation,
                             publicLife == null ? "" : "Current routine: " + display(publicLife.routine())));
                     if (edit && publicLife != null) {
+                        details.add("Owner view · " + state.life().ageDescription(profile.hunterId, data.getSimulationCycle()));
                         var household = com.huntersandgates.society.life.LifeFamilyService.householdViews(state.life(), profile.hunterId, data.getSimulationCycle());
                         if (!household.isEmpty()) details.add("Owner view · household: " + String.join(", ", household.stream()
-                                .map(child -> child.name() + " (" + child.age() + ", " + display(child.stage()) + ")").toList()));
+                                .map(child -> child.name() + " (" + state.life().ageDescription(child.id(), data.getSimulationCycle()) + ", " + display(child.stage()) + ")").toList()));
                         var biography = state.life().person(profile.hunterId);
                         if (biography != null && biography.partner() != null) {
                             var partner = data.getHunterProfile(biography.partner());
@@ -990,10 +998,17 @@ public final class SocietyPortal {
                 action("careers_toggle", "Toggle careers", "Existing career decisions are retained."),
                 action("relations_toggle", "Toggle relationships", "Existing memories are retained.")) : List.of()));
         result.add(row("families", "Family continuity", List.of("Household adoption and care: " + on(state.life().families().enabled()),
-                state.life().families().cyclesPerYear() + " society days per year for new family members",
+                state.life().families().cyclesPerYear() + " native Society cycles per legacy family year",
+                "Care, adoption waiting and household spacing retain their native-cycle policies.",
                 "Adult children can enter existing native replacement vacancies; no extra Hunter population."), edit ? List.of(
                 action("families_toggle", "Toggle families", "Existing family records are preserved."),
-                action("family_year", "Set family year", "Enter 8–365 society days. Existing children's age rates remain fixed.")) : List.of()));
+                action("family_year", "Set legacy family year", "Enter 8–365 native cycles. Existing original birth records remain fixed; adopted civil chronology is separate.")) : List.of()));
+        var chronology = com.huntersandgates.society.life.CivilAgingServer.status(viewer.getServer());
+        result.add(row("civil-aging", "Civil aging · optional", chronology.lines(), edit && chronology.healthy()
+                && com.huntersandgates.evolution.time.LivingTimeServer.canEdit(viewer) ? List.of(
+                !chronology.adopted() ? action("civil_age_adopt", "Adopt civil aging", "Preserve current ages and partial years, then count 365 admitted civil days per year. Historical birthdays remain unknown.")
+                        : chronology.enabled() ? action("civil_age_pause", "Pause civil aging", "Retain earned ages and exclude disabled intervals without catch-up.")
+                        : action("civil_age_resume", "Resume civil aging", "Resume future admitted calendar progress without banking disabled time.")) : List.of()));
         var families = state.life().families();
         result.add(row("slumber", "Eternal Slumber · optional",
                 List.of("New cases: " + on(families.slumberEnabled()),

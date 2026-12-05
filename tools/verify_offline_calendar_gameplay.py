@@ -28,7 +28,7 @@ STATUSES.update({"install-crash": "interrupted_after_native_install", "resume": 
 OWNERS = ("level", "gameplay", "batch", "clock", "monster", "growth", "society")
 DOMAINS = ["calendar", "monster_ecology"]
 SETTINGS = {"enabled": 1, "daylight": 60, "night": 35, "sunrise": 5, "sunset": 5}
-DIFFICULTY_MODES = ("STATIC", "NATURAL", "DYNAMIC", "NATURAL_DYNAMIC")
+DIFFICULTY_MODES = ("STATIC", "NATURAL", "DYNAMIC", "NATURAL_DYNAMIC", "CATACLYSMIC_V1")
 PARTICIPANT_FILES = {"huntersgates_living_time.dat", "huntersgates_monster_society.dat",
                      "huntersgates_offline_calendar_gameplay.nbt", "huntersgates_offline_calendar_batch.nbt",
                      "huntersgates_offline_calendar_audit.nbt"}
@@ -333,7 +333,7 @@ class NativeEcologyReader:
                 and observed == latest and objective == 0 and practices in (0, 1) and victories == 0,
                 "Native progression fields are inconsistent or trailing bytes were injected")
         paid_practice = latest == 64 and (difficulty is None or difficulty["selected_after_day"] == 64
-                                         or difficulty["mode"] in ("NATURAL", "NATURAL_DYNAMIC"))
+                                         or difficulty["mode"] in ("NATURAL", "NATURAL_DYNAMIC", "CATACLYSMIC_V1"))
         require((xp, practices) == (("30", 1) if paid_practice else ("0", 0)),
                 "Actual native XP/practice does not match its one committed ecological day and adopted policy")
         result = {"completed_day": day, "population": leaders + workers + guards + young, "stock": stock,

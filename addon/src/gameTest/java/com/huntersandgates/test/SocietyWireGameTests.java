@@ -193,6 +193,58 @@ public final class SocietyWireGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void ownerDisciplineInspectionRoundTripsBoundedTypedRates(GameTestHelper helper) {
+        String bounded = "9".repeat(192);
+        var active = new EvolutionInspection(bounded, bounded, bounded, "1.050", bounded, bounded, true,
+                new DisciplineInspection(1, 1_207, 2_000, 10_000, true));
+        var paused = new EvolutionInspection(bounded, bounded, bounded, "1.050", bounded, bounded, true,
+                new DisciplineInspection(1, 1_207, 2_000, 10_000, false));
+        var old = new EvolutionInspection("35", "1 / 10", "0", "1.050", "100", "100", false);
+        var variants = List.of(active, paused, old); var rows = new ArrayList<Row>();
+        for (int i = 0; i < com.huntersandgates.society.network.SocietyView.PAGE_SIZE; i++) {
+            var publicCard = new Dossier("E", true, "Country", "ACTIVE", "Hunter", 4, 2, 1);
+            rows.add(new Row("owner" + i, "Hunter", List.of("Public biography"), List.of(), publicCard.withEvolution(variants.get(i % variants.size()))));
+        }
+        var expected = new SocietyNetwork.Reply(71, new Snapshot(Page.HUNTERS, 0, rows.size(), 1, 2, true, true, "loaded", "", rows));
+        var b = buffer(helper);
+        try {
+            SocietyNetwork.Reply.CODEC.encode(b, expected);
+            helper.assertTrue(b.writerIndex() < 1_048_576 && expected.equals(SocietyNetwork.Reply.CODEC.decode(b))
+                            && b.readableBytes() == 0 && old.disciplines() == null,
+                    "A full bounded actual owner packet preserves four typed rates, independent active/paused state and the older absent-data constructor");
+        } finally { b.release(); }
+        for (int field = 0; field < 4; field++) for (int invalid : new int[]{0, 10_001}) {
+            int[] rates = {1_000, 1_000, 1_000, 1_000}; rates[field] = invalid;
+            var malformed = buffer(helper);
+            try {
+                writeDisciplinePacket(malformed, rates, true, true);
+                rejects(helper, () -> SocietyNetwork.Reply.CODEC.decode(malformed),
+                        "Every discipline field rejects values outside the original 1..10000 permille range before client rendering");
+            } finally { malformed.release(); }
+        }
+        var inconsistent = buffer(helper);
+        try {
+            writeDisciplinePacket(inconsistent, new int[]{1_000, 1_000, 1_000, 1_000}, false, true);
+            rejects(helper, () -> SocietyNetwork.Reply.CODEC.decode(inconsistent),
+                    "An active discipline benefit cannot arrive with paused original growth");
+        } finally { inconsistent.release(); }
+        helper.succeed();
+    }
+
+    /** Malformed-input controls exercise the real decoder with independently written bytes. */
+    private static void writeDisciplinePacket(RegistryFriendlyByteBuf b, int[] rates, boolean growthActive, boolean disciplineActive) {
+        b.writeVarLong(1); b.writeByte(Page.HUNTERS.ordinal()); b.writeVarInt(0); b.writeVarInt(1);
+        b.writeVarLong(0); b.writeVarLong(0); b.writeBoolean(true); b.writeBoolean(true); b.writeUtf("loaded"); b.writeUtf("");
+        b.writeVarInt(1); b.writeUtf("row"); b.writeUtf("Hunter"); b.writeVarInt(0); b.writeVarInt(0);
+        b.writeByte(5); b.writeUtf("E"); b.writeBoolean(false); b.writeUtf(""); b.writeUtf(""); b.writeUtf("");
+        b.writeVarLong(0); b.writeVarLong(0); b.writeVarLong(0); b.writeBoolean(false); b.writeBoolean(true);
+        for (int field = 0; field < 6; field++) b.writeUtf("1");
+        b.writeBoolean(growthActive); b.writeBoolean(true);
+        for (int rate : rates) b.writeVarInt(rate);
+        b.writeBoolean(disciplineActive);
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void boundedCommerceCardTypesRoundTrip(GameTestHelper helper) {
         var sword=new ItemPreview("minecraft:diamond_sword",1,87,1561,
                 new com.huntersandgates.society.network.ItemMetadata(com.huntersandgates.society.network.ItemMetadata.Rarity.RARE,

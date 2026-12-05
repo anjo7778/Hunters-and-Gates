@@ -1,6 +1,7 @@
 package com.huntersandgates.society;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.evolution.EvolutionPolicyServer;
 import com.huntersandgates.society.network.SocietyView.EvolutionInspection;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
@@ -17,7 +18,8 @@ public final class NativeEvolutionPresentation {
         if (state == null || state.evolution() == null || carrier.hg$getQuarantinedGrowth() != null
                 || !state.hunterId().equals(profile.hunterId)) return null;
         boolean active = NativeSocietyGrowthBridge.evolutionGrowthActive(viewer.getServer(), profile);
-        return EvolutionPresentation.inspect(state.evolution(), profile.power, active);
+        return EvolutionPresentation.inspect(state.evolution(), profile.power, active,
+                EvolutionPolicyServer.npcTalentsEnabled(viewer.getServer()));
     }
 
     private NativeEvolutionPresentation() {}

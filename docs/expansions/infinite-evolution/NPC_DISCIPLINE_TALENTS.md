@@ -30,6 +30,14 @@ compiled. The native result XML has SHA-256
 `1780635a63febab905dcb90ddb36f8e559d98160673c56894eb2e77c167cb61b`.
 This is a local combined-source result; fresh committed-source hosted
 qualification remains separate. The fixture limitations below still apply.
+The later owner-inspection addition has its own bounded presentation and wire
+controls plus a native paid-lesson/permission scenario. Both later inspection
+and wire cases passed in the combined 68-case native run with 592 JVM cases.
+Its six production sources and both affected native holders passed isolated
+compilation, and all eight selected presentation/unit cases passed with no
+failures or skips. [The combined evidence](RUNTIME_VERIFICATION_9D4F5A3.md)
+qualifies actual native inspection and packet handling; rendered client
+screenshots remain a separate acceptance gate.
 
 ## Original ownership and stable initialization
 
@@ -61,9 +69,42 @@ The first newly admitted discipline award can initialize the profile while the
 option is enabled. Existing talents are restored from their saved native owner.
 The original profile replacement hook preserves the same record across a new
 incarnation of the same UUID. Body replacement never rolls another profile.
-No talent values are added to public rankings, phone packets, names, or public
-reports. Existing owner inspection continues to display the frozen legacy scalar;
-this slice does not introduce a discipline inspection UI.
+No talent values are added to public rankings, names, public reports, or another
+player's dossier. The separately authorized owner inspection described below
+shows the frozen legacy scalar and four stored effective rates.
+
+## Read-only owner inspection
+
+The existing private evolution card now optionally carries four typed rates:
+physical, weapon/technique, arcane, and healing. Each value is calculated by the
+original `NativeDisciplineTalents.efficiency` method with the exact frozen base
+scalar, so the displayed multiplier already includes that base. The supported
+wire range is 1..10,000 permille, formatted as `×0.001` through `×10.000`.
+These are learning multipliers, not rarity tiers, public rank, intrinsic power,
+or a count of earlier work.
+
+`NativeEvolutionPresentation.ownerView` still requires the exact current native
+profile object in the original SavedData owner, a matching original growth UUID,
+and `CountryServer.canEdit` for the viewing player. A visitor, revoked owner,
+detached same-UUID profile, absent growth owner, or raw quarantined/foreign growth
+record receives no private evolution card. A valid continuation with no adopted
+talent record retains its old base-only card. Inspection never enrolls talents,
+recomputes their initial values, consumes a source checkpoint, awards XP, or
+writes the saved profile.
+
+The four rates have a separate active flag. It is true only when the independent
+talent option and the existing native continued-growth eligibility are both
+active. Paused rates remain visible to the authorized owner with the explicit
+wording **“stored rates, currently not applied.”** Active wording remains scoped
+to eligible lessons and medical work; viewing a rate grants no source admission,
+funding, fatigue exemption, or benefit to other kinds of XP.
+
+The card uses the existing paginated detail area, with the four rates below the
+frozen base. Ordinary `Row.lines` remains limited to five. The optional typed
+`DisciplineInspection` field requires Society protocol **16** on both sides; the
+seven-argument `EvolutionInspection` constructor remains available and supplies
+an absent discipline field. No raw talent NBT, source receipt, improvement count,
+or new public registration field crosses this wire.
 
 ## One original award, followed by prospective improvement
 
@@ -189,6 +230,20 @@ silently downgraded.
 | `changingOnlyAnAbsentPlayersNativeLevelCannotChangeTheSameActualPaidLesson` | Two independent branches of the identical original native SavedData baseline, actual academy transaction in each, only the absent player's real native capability level changed from 1 to 100,000, identical talent/XP/receipt/gold and fatigue outputs |
 | `actualUsefulNativeTreatmentsImproveHealingProspectivelyWithoutDuplicateXpOrPresenceRerolls` | Actual native hostile hits and quiet ticks, useful original healing, previous-efficiency arithmetic, original work receipt, disabled-period consumption, native disk reopen and a new original body for the same medic UUID |
 
+The later owner-inspection scenario
+`ownerInspectionReadsOnlyAdoptedTalentRatesAndPreservesPublicRegistration` uses
+one original paid compatible lesson before inspecting its resulting native
+record. It checks actual owner/visitor and revoked permissions, a detached
+same-UUID object, original portal cards, unchanged public registration and full
+native actor saves, independent pause gates, and the original native file
+reopen. Its negative cold-load controls use the original profile loader for
+absent, future-version and foreign-UUID records; they never create a positive
+talent receipt. The separate optional-dependency-safe wire scenario
+`ownerDisciplineInspectionRoundTripsBoundedTypedRates` covers a full page of
+active/paused/base-only cards and rejects each out-of-range field and an
+inconsistent active state through the real packet decoder. Both scenarios passed
+the combined native gate; the actual paginated rendered card remains pending.
+
 The fixtures disclose generated native actors, funded starting wallets,
 already-adopted continuation, controlled initial level/health capacity, local
 residence, and prescribed native cycle/fatigue readiness between samples. They
@@ -201,6 +256,6 @@ and the original Society factory; it is not a multiple-process restart claim.
 
 This slice does not implement physiology/longevity, new power families, mana
 control/summoning/spatial discipline producers, artifact breakthroughs, research
-rewards, sparring evidence, calibrated rarity tiers, or a talent-management UI.
+rewards, sparring evidence, calibrated rarity tiers, or editable talent management.
 Those accepted behaviors still need their own original producers, consumers and
 native acceptance. Passing this slice must not mark all of IE-03 complete.

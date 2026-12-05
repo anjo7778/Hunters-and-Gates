@@ -141,7 +141,8 @@ public record CalendarPreferences(long worldSeed, long revision, int calendarVer
     }
 
     public enum Service {
-        SHOPS("Shop purchases"), RESTAURANTS("Restaurant purchases"), ACADEMY("Academy enrollment and examinations");
+        SHOPS("Shop purchases"), RESTAURANTS("Restaurant purchases"), ACADEMY("Academy enrollment and examinations"),
+        WORKSHOPS("New workshop operations");
         private final String label;
         Service(String label) { this.label = label; }
         public String label() { return label; }

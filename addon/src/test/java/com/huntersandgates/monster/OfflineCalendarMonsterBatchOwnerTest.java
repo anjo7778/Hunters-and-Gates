@@ -162,11 +162,19 @@ final class OfflineCalendarMonsterBatchOwnerTest {
     }
 
     @Test void adoptedNativePolicyRecoversTheRealPreparedAfterImageAndRejectsChangedModeRevisionOrBoundary() throws IOException {
+        adoptedRecovery(MonsterDifficultyPolicy.Mode.NATURAL_DYNAMIC);
+    }
+
+    @Test void versionedCataclysmicPolicyRecoversOnlyItsOwnPreparedPaidWork() throws IOException {
+        adoptedRecovery(MonsterDifficultyPolicy.Mode.CATACLYSMIC_V1);
+    }
+
+    private void adoptedRecovery(MonsterDifficultyPolicy.Mode mode) throws IOException {
         var state = ExceptionalObjectiveFixture.mature(SEED, HOME); var lease = state.reservePresence(HOME).orElseThrow();
         var individual = state.presenceVitals(HOME).orElseThrow().individualId();
         assertTrue(state.evolution().observe(state, lease, individual, true));
         assertTrue(state.settlePresence(HOME, lease.id(), true));
-        assertTrue(state.selectDifficulty(0, MonsterDifficultyPolicy.Mode.NATURAL_DYNAMIC, 63));
+        assertTrue(state.selectDifficulty(0, mode, 63));
         var selected = state.difficulty(); var original = owner(state);
         var backend = new NativeFile(folder.resolve("adopted.nbt")); backend.put(original);
         var journal = admitted(18_000, 240);
@@ -174,6 +182,8 @@ final class OfflineCalendarMonsterBatchOwnerTest {
         assertNotEquals(bridge(backend, journal, 63, true).id(), bridge.id());
         for (var wrong : List.of(new MonsterDifficultyPolicy(2, selected.mode(), 63),
                 new MonsterDifficultyPolicy(1, MonsterDifficultyPolicy.Mode.STATIC, 63),
+                new MonsterDifficultyPolicy(1, mode == MonsterDifficultyPolicy.Mode.CATACLYSMIC_V1
+                        ? MonsterDifficultyPolicy.Mode.NATURAL_DYNAMIC : MonsterDifficultyPolicy.Mode.CATACLYSMIC_V1, 63),
                 new MonsterDifficultyPolicy(1, selected.mode(), 62))) {
             var changed = new OfflineCalendarMonsterBatchOwner(backend, SEED, journal, 63, true, true, wrong);
             assertNotEquals(bridge.id(), changed.id()); assertThrows(IOException.class, changed::readDurable);
@@ -210,6 +220,9 @@ final class OfflineCalendarMonsterBatchOwnerTest {
         var selected = new MonsterDifficultyPolicy(1, MonsterDifficultyPolicy.Mode.NATURAL_DYNAMIC, 63);
         assertEquals("monster_ecology_1c3d3a7b53d2522e1a4b7be686fffd08",
                 new OfflineCalendarMonsterBatchOwner(backend, 606, journal, 63, true, true, selected).id());
+        var cataclysmic = new MonsterDifficultyPolicy(1, MonsterDifficultyPolicy.Mode.CATACLYSMIC_V1, 63);
+        assertEquals("monster_ecology_21ac42ca815c5ed9571b865af2249d98",
+                new OfflineCalendarMonsterBatchOwner(backend, 606, journal, 63, true, true, cataclysmic).id());
     }
 
     @Test void foreignSeedsSlicesAndTamperedPlanningRequestsCannotReachNativeInstallation() throws IOException {

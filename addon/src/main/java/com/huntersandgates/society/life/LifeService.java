@@ -71,7 +71,9 @@ public final class LifeService {
         Person existing = state.person(profile.hunterId); if (existing != null) return existing;
         int seed = Math.floorMod(profile.hunterId.hashCode(), 10_000);
         FamilyState.Dependent child = state.families().dependent(profile.hunterId);
-        int age = profile.canonical ? 0 : child == null ? 21 + seed % 30 : child.age(cycle);
+        // This original enrollment field retains its legacy 0–100 encoding;
+        // an already-known dependent keeps its complete independent chronology.
+        int age = profile.canonical ? 0 : child == null ? 21 + seed % 30 : (int) Math.min(100, child.age(cycle));
         boolean nativeStaff = profile.staffRole != null && !profile.staffRole.isBlank();
         Career career = nativeStaff ? Career.NATIVE_STAFF : Career.HUNTER;
         // Existing characters and canon are adopted as-is; only newly awakened generic identities make a new decision.

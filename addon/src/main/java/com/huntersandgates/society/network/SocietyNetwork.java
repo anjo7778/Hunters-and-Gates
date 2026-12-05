@@ -24,7 +24,7 @@ public final class SocietyNetwork {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         // Row presentation fields are a wire change. Require matching client/server protocol.
-        var registrar = event.registrar("15");
+        var registrar = event.registrar("16");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -115,8 +115,7 @@ public final class SocietyNetwork {
                 case 4 -> new Provider(b.readUtf(128));
                 case 5 -> new Dossier(b.readUtf(16),b.readBoolean(),b.readUtf(128),b.readUtf(32),b.readUtf(80),
                         b.readVarLong(),b.readVarLong(),b.readVarLong(),b.readBoolean()?b.readUUID():null,
-                        b.readBoolean()?new EvolutionInspection(b.readUtf(192),b.readUtf(192),b.readUtf(192),
-                                b.readUtf(192),b.readUtf(192),b.readUtf(192),b.readBoolean()):null);
+                        b.readBoolean()?readEvolution(b):null);
                 case 6 -> readCrisis(b);
                 case 7 -> readBracket(b);
                 case 8 -> readGuild(b);
@@ -139,6 +138,12 @@ public final class SocietyNetwork {
             };
         } catch(IllegalArgumentException invalid){throw new DecoderException("Invalid society card",invalid);}
     }
+    private static EvolutionInspection readEvolution(RegistryFriendlyByteBuf b) {
+        String level=b.readUtf(192),xp=b.readUtf(192),earned=b.readUtf(192),efficiency=b.readUtf(192);
+        String innate=b.readUtf(192),combat=b.readUtf(192);boolean active=b.readBoolean();
+        var disciplines=b.readBoolean()?new DisciplineInspection(b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readBoolean()):null;
+        return new EvolutionInspection(level,xp,earned,efficiency,innate,combat,active,disciplines);
+    }
     private static void writeCard(RegistryFriendlyByteBuf b,Card card){
         switch(card){
             case Plain plain -> b.writeByte(0);
@@ -160,6 +165,11 @@ public final class SocietyNetwork {
                     b.writeUtf(evolution.level(),192);b.writeUtf(evolution.xp(),192);b.writeUtf(evolution.earnedLevels(),192);
                     b.writeUtf(evolution.efficiency(),192);b.writeUtf(evolution.innateStrength(),192);
                     b.writeUtf(evolution.combatStrength(),192);b.writeBoolean(evolution.growthActive());
+                    var disciplines=evolution.disciplines();b.writeBoolean(disciplines!=null);
+                    if(disciplines!=null){
+                        b.writeVarInt(disciplines.physicalPermille());b.writeVarInt(disciplines.weaponTechniquePermille());
+                        b.writeVarInt(disciplines.arcanePermille());b.writeVarInt(disciplines.healingPermille());b.writeBoolean(disciplines.active());
+                    }
                 }
             }
             case Bracket bracket -> {

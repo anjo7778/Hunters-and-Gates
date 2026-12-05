@@ -311,7 +311,10 @@ public final class MonsterSocietyServer {
         return "Monster development: " + policy.mode().label()
                 + (policy.adopted() ? " · revision " + policy.revision() + " · selected after ecology day " + policy.selectedAfterDay()
                     : " · existing behavior retained until an explicit choice")
-                + ". Natural governs new growth; Dynamic governs new expeditions and expansion. Existing encounters and earned abilities remain.";
+                + ". Natural governs new growth; Dynamic governs new expeditions and expansion. Existing encounters and earned abilities remain."
+                + (policy.mode() == MonsterDifficultyPolicy.Mode.CATACLYSMIC_V1
+                    ? " Profile v1: at most two separately paid development opportunities per day; eligible weekly elite opportunity one in six. Original costs, capacity, age and expedition cadence apply."
+                    : "");
     }
     private static int difficultyStatus(CommandSourceStack source) {
         var saved = data(source.getServer(), false);
@@ -374,7 +377,7 @@ public final class MonsterSocietyServer {
         for (var species : MonsterSocietyState.Species.values()) found.then(Commands.literal(species.name().toLowerCase(Locale.ROOT)).executes(ctx -> found(ctx.getSource(), species)));
         LiteralArgumentBuilder<CommandSourceStack> difficulty = Commands.literal("difficulty").executes(ctx -> difficultyStatus(ctx.getSource()));
         for (var mode : MonsterDifficultyPolicy.Mode.values()) if (mode != MonsterDifficultyPolicy.Mode.LEGACY)
-            difficulty.then(Commands.literal(mode.name().toLowerCase(Locale.ROOT))
+            difficulty.then(Commands.literal(mode.command())
                     .then(Commands.argument("revision", com.mojang.brigadier.arguments.LongArgumentType.longArg(0))
                             .executes(ctx -> selectDifficulty(ctx.getSource(), com.mojang.brigadier.arguments.LongArgumentType.getLong(ctx, "revision"), mode))));
         event.getDispatcher().register(Commands.literal("hgmobs").requires(MonsterSocietyServer::owner)

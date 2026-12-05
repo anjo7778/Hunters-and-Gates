@@ -80,9 +80,13 @@ public final class CalendarPhone {
                     edit ? List.of(action("calendar_offset", "Set local offset", "Enter whole minutes from -840 to 840 relative to the world clock. Enter 0 to remove this offset."),
                             hoursAction("calendar_shops", "Set shop hours"), hoursAction("calendar_restaurants", "Set restaurant hours"),
                             hoursAction("calendar_academy", "Set academy hours")) : List.of()));
+            rows.add(row("workshops:" + revision + ":" + id, country.name() + " · workshop shifts", List.of(
+                    "New workshop operations: " + CalendarInputs.hoursText(preferences.opening(id, CalendarPreferences.Service.WORKSHOPS)),
+                    "Selected hours govern new manufacturing and refueling. Accepted work and original custody continue through closing time."),
+                    edit ? List.of(hoursAction("calendar_workshops", "Set workshop hours")) : List.of()));
             rows.add(row("notices:" + revision + ":" + id, country.name() + " · annual notices", List.of("Notices apply only to this original country's local calendar."),
                     edit ? List.of(action("calendar_notice", "Add national notice", "Enter notice-id MM-DD Title. Reusing an ID replaces that notice and removes its selected service closures."),
-                            action("calendar_holiday", "Set national holiday", "Enter id MM-DD shops,restaurants,academy Title. Select only services to close, or none. A healthy active Living Time clock is required for closures.")) : List.of()));
+                            action("calendar_holiday", "Set national holiday", "Enter id MM-DD shops,restaurants,academy,workshops Title. Select only services to close, or none. A healthy active Living Time clock is required for closures.")) : List.of()));
         }
         for (var notice : preferences.notices()) rows.add(row("notice:" + revision + ":" + notice.country() + ":" + notice.id(), notice.title(),
                 List.of(String.format(Locale.ROOT, "%02d-%02d every local calendar year · %s", notice.month(), notice.day(),
@@ -120,6 +124,8 @@ public final class CalendarPhone {
             return CalendarPreferencesServer.notice(source, revision, CalendarInputs.notice(Integer.parseInt(key[2]), value));
         if (key.length == 3 && key[0].equals("notices") && verb.equals("calendar_holiday"))
             return CalendarPreferencesServer.notice(source, revision, CalendarInputs.holiday(Integer.parseInt(key[2]), value));
+        if (key.length == 3 && key[0].equals("workshops") && verb.equals("calendar_workshops"))
+            return CalendarPreferencesServer.hours(source, revision, Integer.parseInt(key[2]), CalendarPreferences.Service.WORKSHOPS, CalendarInputs.hours(value));
         if (key.length != 3 || !key[0].equals("country")) throw new IllegalArgumentException("Refresh the calendar record before editing.");
         int country = Integer.parseInt(key[2]);
         return switch (verb) {

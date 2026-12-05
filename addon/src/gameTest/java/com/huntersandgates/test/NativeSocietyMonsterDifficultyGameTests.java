@@ -59,20 +59,25 @@ public final class NativeSocietyMonsterDifficultyGameTests {
                     "A stale policy revision cannot reinterpret the original world");
             long revision = 1;
             for (var mode : new MonsterDifficultyPolicy.Mode[]{MonsterDifficultyPolicy.Mode.STATIC,
-                    MonsterDifficultyPolicy.Mode.NATURAL, MonsterDifficultyPolicy.Mode.DYNAMIC, MonsterDifficultyPolicy.Mode.NATURAL_DYNAMIC}) {
-                helper.assertTrue(dispatcher.execute("hgmobs difficulty " + mode.name().toLowerCase(java.util.Locale.ROOT) + " " + revision, source) == 1,
+                    MonsterDifficultyPolicy.Mode.NATURAL, MonsterDifficultyPolicy.Mode.DYNAMIC,
+                    MonsterDifficultyPolicy.Mode.NATURAL_DYNAMIC, MonsterDifficultyPolicy.Mode.CATACLYSMIC_V1}) {
+                helper.assertTrue(dispatcher.execute("hgmobs difficulty " + mode.command() + " " + revision, source) == 1,
                         "Each explicitly supported component combination uses the registered owner command");
                 revision++;
                 helper.assertTrue(state.difficulty().revision() == revision && state.difficulty().mode() == mode
                                 && state.difficulty().natural() == mode.natural() && state.difficulty().dynamic() == mode.dynamic(),
                         "The original owner retains the exact selected components and monotonic revision");
             }
+            helper.assertTrue(state.difficulty().mode() == MonsterDifficultyPolicy.Mode.CATACLYSMIC_V1
+                            && state.difficulty().developmentOpportunities() == 2 && state.difficulty().eliteOpportunityDivisor() == 6,
+                    "The explicitly selected versioned profile retains its bounded paid opportunities");
+            // The complete snapshot must remain exact, including a legitimate
+            // null epoch when this world has never adopted Living Time.
             var after = LivingTimeServer.status(server);
             helper.assertTrue(state.colony(home).orElseThrow().equals(colony) && state.summary().population() == colony.population()
                             && state.evolution().size() == 0 && state.adaptation().size() == 0 && state.expedition(home).isEmpty()
                             && gameTime == level.getGameTime() && dayTime == level.getDayTime()
-                            && clock.position().equals(after.position()) && clock.epoch().equals(after.epoch())
-                            && clock.settingsRevision() == after.settingsRevision(),
+                            && clock.equals(after),
                     "Choosing future development changes no original body, population, supplies, earned receipt or native clock");
             byte[] expected = state.encode(); directory = Files.createTempDirectory("hg-native-monster-difficulty-");
             var writer = new DimensionDataStorage(directory.toFile(), DataFixers.getDataFixer(), server.registryAccess());

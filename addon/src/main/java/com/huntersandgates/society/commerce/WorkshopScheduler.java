@@ -126,6 +126,12 @@ public final class WorkshopScheduler {
         if(identity==null||WorkshopReservations.working(state,identity)||NpcRefining.working(state,identity)
                 ||CommerceService.activeOrders(state,identity)>0)return false;
         var bay=NpcWorkshopAdmission.assignedBay(actor).orElse(null);if(bay==null)return false;
+        boolean open=com.huntersandgates.evolution.time.CalendarPreferencesServer.opening(level.getServer(),bay.workplace().country(),
+                com.huntersandgates.evolution.time.CalendarPreferences.Service.WORKSHOPS).open();
+        var furnishing=state.workshopFurnishings.get(bay.workplace().facility());
+        // An already authorized original installation may need its existing
+        // marker/physical/save recovery. It creates no replacement machines.
+        if(!open&&(furnishing==null||furnishing.complete()))return false;
         var site=bay.station();var pylon=bay.pylon();
         if(actor.distanceToSqr(site.getX()+.5,site.getY()+.5,site.getZ()+.5)>25D
                 ||actor.distanceToSqr(pylon.getX()+.5,pylon.getY()+.5,pylon.getZ()+.5)>25D){
@@ -143,6 +149,7 @@ public final class WorkshopScheduler {
             // Do not start another physical transaction in this pass.
             return WorkshopCityFurnishing.readyOrInstall(level,state,bay);
         }
+        if(!open)return false;
         if(WorkshopAccess.denies(level,site,false)||WorkshopAccess.denies(level,pylon,false))return false;
         var counts=new HashMap<String,Integer>();
         var owned=new ArrayList<ItemStack>();

@@ -58,6 +58,20 @@ final class MonsterDifficultyPolicyTest {
         assertThrows(IllegalArgumentException.class, () -> exhausted.select(NATURAL, 1));
     }
 
+    @Test void existingAdoptedSchemaThirteenProfilesKeepTheirPriorBytesExactly() throws Exception {
+        // Produced by the previously qualified, unchanged schema13 owner before adding Cataclysmic.
+        var modes = new MonsterDifficultyPolicy.Mode[]{STATIC, NATURAL, DYNAMIC, NATURAL_DYNAMIC};
+        var hashes = new String[]{"7acd855ab0b76541183417a7779d717108a0ea1e1d215a393a153d1b2c585ac8",
+                "2142f331be6e431c82058eaf607b28ed978daa359c0fd59ec63c57ec7cf56439",
+                "a1a73bddd75fbf69015f39bf74133dadac30e8988f7d3cea569354f074c57a44",
+                "d4fe26a553c781991a17b78a0de658aca758314324b9a030f1a0b027291b4aa2"};
+        for (int i = 0; i < modes.length; i++) {
+            var state = new MonsterSocietyState(107, 0); state.found(HOME, GOBLIN, 0); select(state, modes[i]);
+            assertEquals(hashes[i], digest(state));
+            assertArrayEquals(state.encode(), MonsterSocietyState.decode(state.encode()).encode());
+        }
+    }
+
     @Test void naturalBirthsAndDevelopmentPayOriginalResourcesWhileStaticStillFeeds() {
         var untouched = new MonsterSocietyState(0, 0); var first = untouched.found(HOME, GOBLIN, 0);
         var natural = select(MonsterSocietyState.decode(untouched.encode()), NATURAL);
@@ -70,6 +84,21 @@ final class MonsterDifficultyPolicyTest {
         assertEquals(first.id(), grown.id()); assertEquals(first.id(), retained.id());
         assertEquals(1, natural.summary().colonies()); assertEquals(1, fixed.summary().colonies());
         assertTrue(grown.stock() >= 0 && grown.habitat() >= 0 && grown.population() <= GOBLIN.capacity);
+    }
+
+    @Test void priorProfilesKeepTheirExactPreviouslyQualifiedPaidDays() throws Exception {
+        // The prior compiled owner produced these complete native 180-day histories before this profile existed.
+        var modes = new MonsterDifficultyPolicy.Mode[]{LEGACY, STATIC, NATURAL, DYNAMIC, NATURAL_DYNAMIC};
+        var hashes = new String[]{"2e3c26b742d9e7f898d6f8aa16127569bb954a12349c60a0fc95e1925ee68dbe",
+                "95ba683a4aef28de13f84681b3c0e943f64ec7814b56f7d90f745352a99dd454",
+                "49c8a229b7e31a29809ac9e4307be2cbfe0108a79e8c8b62d4b6c051013844fd",
+                "062ba9045705268dce39013131feb673e6f3d1db36240cda8ef1d0d21af4f1ca",
+                "efc365b8de4ffb1d7122ac3f81d467fcf667e899d4d5d6aef317c0ac166f09a9"};
+        for (int i = 0; i < modes.length; i++) {
+            var state = new MonsterSocietyState(107, 0); state.found(HOME, GOBLIN, 0);
+            if (modes[i] != LEGACY) select(state, modes[i]);
+            advance(state, 180, true); assertEquals(hashes[i], digest(state), modes[i].name());
+        }
     }
 
     @Test void naturalEliteEmergenceUsesOneExistingGuardAndTheExactPaidCost() {

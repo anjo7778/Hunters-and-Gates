@@ -18,6 +18,7 @@ both; it is the intended combined choice when a world adopts the feature.
 | Natural | Enabled | Disabled |
 | Dynamic | Disabled | Enabled |
 | Natural + Dynamic | Enabled | Enabled |
+| Cataclysmic v1, explicit opt-in | Enabled, with two paid development opportunities and a more frequent eligible elite gate | Enabled, with the original admission costs and cadence |
 
 Natural controls new births and colony development, exceptional guard
 emergence, new settlement adoption and paid rebuilding, and remains-funded
@@ -38,6 +39,28 @@ original identities and already committed outcomes. It prevents new
 progression-driven strength gains even when `monster-growth` remains selected.
 Disabled practice days and completed objective receipts are consumed without
 banking awards for a later re-enable.
+
+Cataclysmic v1 is a fixed, versioned profile of those same original producers.
+Each fed colony may buy at most two development opportunities per day, paying
+the original two supplies again before each opportunity. Each adds the original
+`1 + workers / 8` development, up to the unchanged limit of 120. A colony that
+can afford only one opportunity buys only one; a colony already at the limit
+pays nothing for development. Feeding, births, practice, missions and the day
+cursor still run once.
+
+At an otherwise eligible original weekly elite check, the seeded admission gate
+uses one in six instead of one in twelve. It still requires colony age 28,
+stage 3, at least four guards, the original stock reserve, and the actual
+24-supply payment. It retains the original elite UUID and trait, the living-elite
+exclusion, the 21-day succession interval and the four-generation archive limit.
+Expedition cadence, expansion costs, species capacity and incident ownership
+remain original. The resulting pressure depends on actual resources; it does
+not guarantee that every species has a larger population.
+
+The persisted identifier is `CATACLYSMIC_V1`. Changing its numerical rules would
+require a different profile identifier and another explicit owner choice. The
+current profile's paired calibration and resource limits are documented in
+[MONSTER_CATACLYSMIC_CALIBRATION.md](MONSTER_CATACLYSMIC_CALIBRATION.md).
 
 ## Original obligations continue
 
@@ -76,6 +99,7 @@ The existing integrated-owner `/hgmobs` command exposes the policy:
 /hgmobs difficulty natural <current-revision>
 /hgmobs difficulty dynamic <current-revision>
 /hgmobs difficulty natural_dynamic <current-revision>
+/hgmobs difficulty cataclysmic <current-revision>
 ```
 
 The first explicit choice uses revision `0`. Status displays the current mode,
@@ -131,8 +155,10 @@ offsets and bounded policy fields. It independently reconstructs both adapter
 bindings and validates both planning wrapper versions, native tag types and
 partial work cursors. It is deliberately not a general-world binary decoder.
 Existing legacy evidence remains readable; the current dedicated gameplay
-launcher additionally requires the actual saved ecology to contain
-`NATURAL_DYNAMIC`, so a legacy run cannot satisfy adopted-mode acceptance.
+launcher defaults to requiring the actual saved ecology to contain
+`NATURAL_DYNAMIC`. Its explicit `--monster-mode CATACLYSMIC_V1` option instead
+requires that exact adopted profile. A legacy, other-mode or future-profile run
+cannot satisfy either selected acceptance gate.
 
 ## Verification boundaries
 
@@ -143,9 +169,9 @@ award consumption, strict v2 partial recovery and changed-policy rejection.
 The native GameTest exercises registered owner commands, unauthorized and stale
 edits, unchanged clock and roster fields, and a fresh native file reopen.
 
-The five-process ordinary dedicated harness now explicitly adopts
-`NATURAL_DYNAMIC` in its disclosed historical ecology fixture before the genuine
-clean departure. Production startup recovery must apply the native paid day,
+The five-process ordinary dedicated harness explicitly adopts its requested
+profile in its disclosed historical ecology fixture before the genuine clean
+departure. Production startup recovery must apply the native paid day,
 survive its original owner-install interruption, consume its terminal receipt,
 reopen without replay, and complete a second finite operation before disabling.
 The fixture is created only in the initial process. Later processes do not
@@ -154,5 +180,15 @@ schema-13 policy bytes and the v2 binding for both operations.
 
 Unit and codec checks do not substitute for that original native process gate.
 Hosted qualification must retain the exact source, original files and process
-receipts. Adaptive trials and Cataclysmic calibration remain outside this
-implementation; no unsupported mode is exposed or claimed.
+receipts. The Cataclysmic increment includes direct JVM resource calibration and
+recovery controls. Its actual command/reopen case and complete five-process
+profile sequence now pass on the integrated local source. The expanded hosted
+matrix requires both Natural/Dynamic and Cataclysmic on Linux and Windows.
+[Exact local observations and retained failures](RUNTIME_VERIFICATION_9D4F5A3.md)
+remain distinct from that pending committed-source gate.
+
+Adaptive trials remain separately gated. The original dungeon generator can
+freeze a participant-derived level in its saved instance, but safe optional
+trial admission also needs a fixed consenting roster, restricted later entry
+and independent auditing of native completion, story and reward owners. Ordinary
+world encounters are not made player-relative by any mode here.

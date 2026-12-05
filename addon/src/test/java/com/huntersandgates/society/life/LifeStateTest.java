@@ -262,7 +262,7 @@ class LifeStateTest {
     @Test void allLogicalCapacityFitsTheCodecBudgetWithoutAllocatingAHugeWorld() {
         // Includes the incoming 4,096 player academy profiles at 2,048 bytes
         // each alongside Phase 6 biographies, lineage and native work history.
-        assertEquals(453_820_416L, maximumValidJsonBytes());
+        assertEquals(529_317_888L, maximumValidJsonBytes());
         assertTrue(maximumValidJsonBytes() < MAX_JSON_BYTES,
                 "All biographies, full histories, stream checkpoints, academies, lineage and work queues fit together");
         JsonObject person = JsonParser.parseString(people(1).toJson()).getAsJsonObject().getAsJsonArray("people").get(0).getAsJsonObject();

@@ -51,6 +51,8 @@ final class WorkshopFuelTransfer {
         if(hunter==null||!NpcWorkshopAdmission.assignedBay(actor).filter(bay::equals).isPresent()
                 ||WorkshopReservations.working(state,hunter)||NpcRefining.working(state,hunter)
                 ||CommerceService.activeOrders(state,hunter)>0||!WorkshopCityFurnishing.installed(level,state,bay))return false;
+        if(!com.huntersandgates.evolution.time.CalendarPreferencesServer.opening(server,bay.workplace().country(),
+                com.huntersandgates.evolution.time.CalendarPreferences.Service.WORKSHOPS).open())return false;
         var worker=data.getHunterProfile(hunter);
         if(worker==null||!NpcWorkshopSupply.qualified(worker,stage)
                 ||NativeStationWorkPlan.requirements(ResourceLocation.parse(stage.recipe())).filter(stage::equals).isEmpty()

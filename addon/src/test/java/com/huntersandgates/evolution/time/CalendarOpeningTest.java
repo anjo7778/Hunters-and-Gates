@@ -11,6 +11,24 @@ class CalendarOpeningTest {
                 paused ? LivingTimeState.PauseReason.EXTERNAL_TIME_CHANGE : LivingTimeState.PauseReason.NONE, "fixture");
     }
 
+    @Test void workshopStartsUseOnlyTheirOwnOptInLocalScheduleAndHoliday() {
+        var service = CalendarPreferences.Service.WORKSHOPS;
+        var off = CalendarPreferences.defaults(42);
+        assertTrue(CalendarOpening.assess(off, 0, service, null).open());
+        var hours = off.withOpening(0, 0, service, new CalendarPreferences.OpeningWindow(31, 540, 1020));
+        var now = clock(7, 480, true, true, false);
+        assertFalse(CalendarOpening.assess(hours, 0, service, now).open());
+        assertTrue(CalendarOpening.assess(hours.withOffset(1, 0, 60), 0, service, now).open());
+        assertTrue(CalendarOpening.assess(hours, 0, CalendarPreferences.Service.SHOPS, null).open());
+        assertTrue(CalendarOpening.assess(hours, 1, service, null).open());
+        assertFalse(CalendarOpening.assess(hours, 0, service, clock(7, 600, false, true, false)).open());
+        var holiday = hours.withNotice(1, new CalendarPreferences.AnnualNotice("work", 0, 1, 8, "Workshop Holiday", 8));
+        assertFalse(CalendarOpening.assess(holiday, 0, service, clock(7, 600, true, true, false)).open());
+        assertTrue(CalendarOpening.assess(holiday, 0, CalendarPreferences.Service.ACADEMY, null).open());
+        assertEquals(7, now.position().civilDay());
+        assertEquals(480, CalendarLocalTime.at(now.position(), 0).minute());
+    }
+
     @Test void unconfiguredServicesKeepOriginalAdmissionEvenWhenClockDisabledOrUnavailable() {
         var p = CalendarPreferences.defaults(42);
         assertTrue(CalendarOpening.assess(p, 0, CalendarPreferences.Service.SHOPS, null).open());

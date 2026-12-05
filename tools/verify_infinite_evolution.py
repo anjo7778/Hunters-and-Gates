@@ -73,6 +73,11 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "originalPaidSensingUsesMasteryAndCloseContactCountersThenVeilExpiresOnNativeTicks",
     "paidConcealmentChangesOnlyConsentedPhysicalReadingsAndPreservesPublicRegistration",
     "originalManagedAiPaysFatigueForAnObservedThreatAndCannotBorrowItsOldConcealment",
+    "actualOwnerClockCarePauseAndNativeReopenPreserveOriginalAges",
+    "adoptedLegacyAdultUsesOriginalNativeVacancyAndKeepsStrictProofThroughDiskReopen",
+    "ownerInspectionReadsOnlyAdoptedTalentRatesAndPreservesPublicRegistration",
+    "ownerDisciplineInspectionRoundTripsBoundedTypedRates",
+    "actualWorkshopHoursDeferNewWorkButPreserveAcceptedNativeCustodyThroughClosing",
 ))
 REQUIRED_UNIT = frozenset((
     "EvolutionPolicyTest", "EvolutionProgressTest", "NativeEvolutionStateTest",
@@ -101,6 +106,8 @@ REQUIRED_UNIT = frozenset((
     "NpcTalentsPolicyTest", "NativeDisciplineTalentsTest", "NativeDisciplineCodecTest",
     "CombatFeedbackTimelineTest", "CombatFeedbackSettingsTest",
     "MonsterDifficultyPolicyTest", "ManaConcealmentRulesTest",
+    "MonsterCataclysmicCalibrationTest", "CivilAgingStateTest", "CivilAgingLifeTest",
+    "EvolutionInspectionLinesTest",
 ))
 
 

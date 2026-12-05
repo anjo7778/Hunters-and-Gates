@@ -276,6 +276,26 @@ neoForge {
             systemProperty 'huntersgates.gameTestFilter', '^huntersgates:npc_authority_native_acquisition$'
             gameDirectory = layout.buildDirectory.dir('gametest-npc-authority-acquisition').get().asFile
         }
+        divineAbsoluteReachabilityGameTest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.divineReachability', 'true'
+            systemProperty 'huntersgates.divineReachabilityTemplate', 'absolute'
+            systemProperty 'huntersgates.gameTestFilter', '^huntersgates:divine_native_reachability_absolute$'
+            gameDirectory = layout.buildDirectory.dir('gametest-divine-reachability-absolute').get().asFile
+        }
+        divineVigilReachabilityGameTest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.divineReachability', 'true'
+            systemProperty 'huntersgates.divineReachabilityTemplate', 'vigil'
+            systemProperty 'huntersgates.gameTestFilter', '^huntersgates:divine_native_reachability_vigil$'
+            gameDirectory = layout.buildDirectory.dir('gametest-divine-reachability-vigil').get().asFile
+        }
         offlineCalendarRestart {
             // Normal dedicated startup/shutdown events own the audit journal.
             // The test observer never calls those production callbacks itself.
@@ -740,6 +760,67 @@ tasks.named('runNpcAuthorityAcquisitionGameTest').configure {
     dependsOn prepareNpcAuthorityAcquisitionEnvironment
 }
 
+['Absolute', 'Vigil'].each { namedTemplate ->
+    def template = namedTemplate.toLowerCase(Locale.ROOT)
+    def prepareReachability = tasks.register("prepareDivine${namedTemplate}ReachabilityEnvironment") {
+        group = 'verification'
+        description = "Creates a fresh original native ${template} God encounter for paid Divine Energy reachability."
+        dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')
+        doLast {
+            if (!fullPackRuntime || withoutSociety || currencyCandidate || taczCandidate != null)
+                throw new GradleException('Divine reachability requires the pinned full pack with Hunter Society and no optional candidate runtime.')
+            def directory = layout.buildDirectory.dir('gametest-divine-reachability-' + template).get().asFile
+            // Only this task-owned disposable directory is recreated.
+            delete directory
+            directory.mkdirs()
+            def freshWorldRun = UUID.randomUUID().toString()
+            new File(directory, 'fresh-world.marker').text = freshWorldRun + '\n'
+            new File(directory, 'server.properties').text =
+                    'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
+            lockedPack.overrides.each { name, expectedHash ->
+                if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+                def source = file('../' + name)
+                def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+                if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+                def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+                if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes fresh Divine reachability directory.')
+                target.parent.toFile().mkdirs()
+                target.toFile().bytes = source.bytes
+            }
+            def repository = file('..').toPath().toAbsolutePath().normalize()
+            def hashes = { Collection<File> files ->
+                def result = new TreeMap<String, String>()
+                files.findAll { it.isFile() }.each { source ->
+                    def absolute = source.toPath().toAbsolutePath().normalize()
+                    if (!absolute.startsWith(repository)) throw new GradleException('Divine reachability source escapes the repository.')
+                    def name = repository.relativize(absolute).toString().replace(File.separatorChar, '/' as char)
+                    def digest = MessageDigest.getInstance('SHA-256')
+                    source.withInputStream { stream ->
+                        byte[] buffer = new byte[65536]
+                        int count
+                        while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+                    }
+                    result.put(name, digest.digest().encodeHex().toString())
+                }
+                result
+            }
+            def sources = new ArrayList<File>(sourceSets.main.allSource.files)
+            sources.addAll(sourceSets.gameTest.allSource.files)
+            sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json')])
+            def compiled = new ArrayList<File>(fileTree(sourceSets.main.java.destinationDirectory.get().asFile)
+                    .matching { include '**/*.class' }.files)
+            compiled.addAll(fileTree(sourceSets.gameTest.java.destinationDirectory.get().asFile)
+                    .matching { include '**/*.class' }.files)
+            if (compiled.isEmpty()) throw new GradleException('Divine reachability has no actual compiled classes.')
+            def manifest = [schema: 1, fresh_world_run: freshWorldRun, runtime_profile: gameTestProfile,
+                            template: template, source_files: hashes(sources), compiled_files: hashes(compiled)]
+            new File(directory, 'divine-reachability-source.json').text =
+                    groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+        }
+    }
+    tasks.named("runDivine${namedTemplate}ReachabilityGameTest").configure { dependsOn prepareReachability }
+}
+
 tasks.register('prepareOfflineCalendarRestartEnvironment') {
     group = 'verification'
     description = 'Prepares exact-source inputs for five native audit lifecycle JVMs; retains all prior disposable worlds.'
@@ -1082,6 +1163,32 @@ def verifyFamilySources = tasks.register('verifyFamilySources', Exec) {
     commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
             'tools/family_content.py', 'generate', '--check'
 }
+
+def prepareClashFeedbackClientEnvironment = tasks.register('prepareClashFeedbackClientEnvironment') {
+    group = 'verification'
+    description = 'Prepares a fresh isolated client for actual paid-clash rendering.'
+    dependsOn tasks.named('clientTestClasses'), tasks.named('classes')
+    doLast {
+        if (!fullPackRuntime || cityRuntime || transportRuntime || withoutSociety || currencyCandidate || taczCandidate != null)
+            throw new GradleException('Clash acceptance requires the pinned full Society profile without runtime candidates.')
+        def directory = layout.buildDirectory.dir('clash-feedback-client-world').get().asFile
+        if (directory.exists()) throw new GradleException('Preserve prior clash evidence before preparing another fresh client directory.')
+        directory.mkdirs()
+        // Match the qualified calendar fixture's native first-launch choices.
+        // This does not create the independently tested feedback preference file.
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            if (MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString() != expectedHash)
+                throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes isolated clash world.')
+            target.parent.toFile().mkdirs(); target.toFile().bytes = source.bytes
+        }
+    }
+}
+tasks.named('runClashFeedbackClient').configure { dependsOn prepareClashFeedbackClientEnvironment }
 
 def prepareCalendarClientEnvironment = tasks.register('prepareCalendarClientEnvironment') {
     group = 'verification'

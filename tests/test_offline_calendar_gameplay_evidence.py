@@ -262,6 +262,18 @@ class OfflineCalendarGameplayEvidenceTest(unittest.TestCase):
         with self.assertRaises(ValueError): verify.NativeEcologyReader(raw + b"extra").parse()
         with self.assertRaises(ValueError): verify.NativeEcologyReader(raw[:-1]).parse()
 
+    def test_versioned_cataclysmic_bytes_preserve_exactly_one_original_paid_practice(self):
+        selected = dict(selected_difficulty(), mode="CATACLYSMIC_V1")
+        parsed = verify.NativeEcologyReader(ecology(difficulty=selected)).parse()
+        self.assertEqual(parsed["difficulty"], selected)
+        verify.require_monster_mode(parsed, "CATACLYSMIC_V1")
+        with self.assertRaises(ValueError): verify.require_monster_mode(parsed, "NATURAL_DYNAMIC")
+        natural = verify.NativeEcologyReader(ecology(difficulty=selected_difficulty())).parse()
+        with self.assertRaises(ValueError): verify.require_monster_mode(natural, "CATACLYSMIC_V1")
+        for xp, practices in (("60", 2), ("60", 1), ("30", 2), ("0", 0)):
+            with self.subTest(xp=xp, practices=practices), self.assertRaises(ValueError):
+                verify.NativeEcologyReader(ecology(difficulty=selected, xp=xp, practices=practices)).parse()
+
     def test_static_and_dynamic_native_policy_cannot_claim_new_individual_practice(self):
         for mode in ("STATIC", "DYNAMIC"):
             selected = dict(selected_difficulty(), mode=mode)
@@ -271,7 +283,8 @@ class OfflineCalendarGameplayEvidenceTest(unittest.TestCase):
                 verify.NativeEcologyReader(ecology(difficulty=selected)).parse()
 
     def test_adopted_native_policy_rejects_unknown_mode_legacy_revision_and_future_selection(self):
-        for field, value in (("mode", "LEGACY"), ("mode", "CATCHUP"), ("revision", 0),
+        for field, value in (("mode", "LEGACY"), ("mode", "CATCHUP"), ("mode", "CATACLYSMIC"),
+                             ("mode", "CATACLYSMIC_V2"), ("revision", 0),
                              ("revision", -1), ("selected_after_day", 65), ("selected_after_day", -1)):
             selected = selected_difficulty(); selected[field] = value
             with self.subTest(field=field, value=value), self.assertRaises(ValueError):
@@ -304,7 +317,7 @@ class OfflineCalendarGameplayEvidenceTest(unittest.TestCase):
         with self.assertRaises(ValueError): verify.require_operation_owners(adopted, next_journal, next_frozen, selected)
 
     def test_both_original_and_adopted_planning_wrappers_bind_the_actual_partial_native_cursor(self):
-        for policy in (None, selected_difficulty()):
+        for policy in (None, selected_difficulty(), dict(selected_difficulty(), mode="CATACLYSMIC_V1")):
             for pending in (False, True):
                 wrapper = planning_wrapper(difficulty=policy, pending=pending)
                 with self.subTest(policy=policy, pending=pending):
@@ -313,6 +326,21 @@ class OfflineCalendarGameplayEvidenceTest(unittest.TestCase):
                 if pending:
                     raw = bytes(value & 255 for value in wrapper["nativeOwner"]["state"])
                     with self.assertRaises(ValueError): verify.NativeEcologyReader(raw).parse()
+
+    def test_cataclysmic_binding_keeps_the_exact_immutable_profile_and_operation(self):
+        journal, frozen, _ = native_binding_reference(1)
+        selected = dict(selected_difficulty(), mode="CATACLYSMIC_V1")
+        owners = verify.operation_owner_names(journal, frozen, selected)
+        # The original Java adapter asserts this same independent reference.
+        self.assertEqual(owners[-1], "monster_ecology_21ac42ca815c5ed9571b865af2249d98")
+        verify.require_operation_owners(owners, journal, frozen, selected)
+        for field, value in (("mode", "NATURAL_DYNAMIC"), ("mode", "CATACLYSMIC"),
+                             ("mode", "CATACLYSMIC_V2"), ("revision", 2), ("selected_after_day", 62)):
+            changed = dict(selected); changed[field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                verify.require_operation_owners(owners, journal, frozen, changed)
+        later, later_frozen, _ = native_binding_reference(2)
+        with self.assertRaises(ValueError): verify.require_operation_owners(owners, later, later_frozen, selected)
 
     def test_adopted_planning_wrapper_rejects_downgrade_missing_fields_and_native_policy_replacement(self):
         original = planning_wrapper(difficulty=selected_difficulty())
@@ -328,6 +356,16 @@ class OfflineCalendarGameplayEvidenceTest(unittest.TestCase):
         changed = planning_wrapper(); changed["difficultyMode"] = "STATIC"
         with self.assertRaises(ValueError): verify.ecology_planning_wrapper(changed)
         changed = deepcopy(original); changed["nativeOwner"] = planning_wrapper()["nativeOwner"]
+        with self.assertRaises(ValueError): verify.ecology_planning_wrapper(changed)
+
+    def test_versioned_profile_cannot_replace_a_pending_natural_or_later_profile(self):
+        selected = dict(selected_difficulty(), mode="CATACLYSMIC_V1")
+        original = planning_wrapper(difficulty=selected)
+        verify.ecology_planning_wrapper(original)
+        for mode in ("NATURAL_DYNAMIC", "CATACLYSMIC", "CATACLYSMIC_V2"):
+            changed = deepcopy(original); changed["difficultyMode"] = mode
+            with self.subTest(mode=mode), self.assertRaises(ValueError): verify.ecology_planning_wrapper(changed)
+        changed = deepcopy(original); changed["nativeOwner"] = planning_wrapper(difficulty=selected_difficulty())["nativeOwner"]
         with self.assertRaises(ValueError): verify.ecology_planning_wrapper(changed)
 
     def test_adopted_wrapper_preserves_actual_long_byte_and_byte_array_nbt_types(self):

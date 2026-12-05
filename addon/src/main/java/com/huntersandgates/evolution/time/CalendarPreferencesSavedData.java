@@ -14,7 +14,8 @@ import net.minecraft.world.level.saveddata.SavedData;
 /** Strict, bounded preferences beside the original clock. Unknown payloads stay intact and read-only. */
 public final class CalendarPreferencesSavedData extends SavedData {
     public static final String NAME = "huntersgates_calendar_preferences";
-    public static final int SCHEMA = 1;
+    public static final int SCHEMA = 2;
+    private static final int LEGACY_SCHEMA = 1;
     private CalendarPreferences state;
     private final CompoundTag original;
     private final boolean unreadable;
@@ -46,7 +47,8 @@ public final class CalendarPreferencesSavedData extends SavedData {
     public static CalendarPreferencesSavedData load(CompoundTag root, HolderLookup.Provider registries) {
         try {
             keys(root, "schema", "calendar_version", "world_seed", "revision", "country_offsets", "annual_notices", "opening_windows");
-            if (integer(root, "schema") != SCHEMA) throw new IllegalArgumentException("Unsupported calendar preferences schema");
+            int schema = integer(root, "schema");
+            if (schema != LEGACY_SCHEMA && schema != SCHEMA) throw new IllegalArgumentException("Unsupported calendar preferences schema");
             var offsets = new TreeMap<Integer, Integer>();
             for (Tag entry : list(root, "country_offsets", CalendarPreferences.MAX_COUNTRIES)) {
                 var tag = (CompoundTag) entry; keys(tag, "country", "minutes");
@@ -86,7 +88,11 @@ public final class CalendarPreferencesSavedData extends SavedData {
         return encode(state);
     }
     private static CompoundTag encode(CalendarPreferences state) {
-        var root = new CompoundTag(); root.putInt("schema", SCHEMA); root.putInt("calendar_version", state.calendarVersion());
+        // A world using only the three original services keeps the original
+        // canonical bytes. The appended service bit is never accepted as v1.
+        boolean workshop = state.openings().keySet().stream().anyMatch(key -> key.service() == CalendarPreferences.Service.WORKSHOPS)
+                || state.notices().stream().anyMatch(notice -> notice.closes(CalendarPreferences.Service.WORKSHOPS));
+        var root = new CompoundTag(); root.putInt("schema", workshop ? SCHEMA : LEGACY_SCHEMA); root.putInt("calendar_version", state.calendarVersion());
         root.putLong("world_seed", state.worldSeed()); root.putLong("revision", state.revision());
         var offsets = new ListTag();
         state.countryOffsets().forEach((country, minutes) -> {

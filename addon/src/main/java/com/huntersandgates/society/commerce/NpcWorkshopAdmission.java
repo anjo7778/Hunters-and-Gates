@@ -109,6 +109,10 @@ public final class NpcWorkshopAdmission {
         if(country<0||country>=countries.state().config().countryCount())return Optional.empty();
         String profession=person.career().name();
         if(!Set.of("BLACKSMITH","ENGINEER").contains(profession))return Optional.empty();
+        // This is a new reservation only. Revalidation and settlement of an
+        // already admitted original job retain their existing custody rules.
+        if(!com.huntersandgates.evolution.time.CalendarPreferencesServer.opening(server,country,
+                com.huntersandgates.evolution.time.CalendarPreferences.Service.WORKSHOPS).open())return Optional.empty();
         var workplace=CityAccess.resolve(level,profile.hunterId,country,profession,actor.blockPosition(),station,station).orElse(null);
         if(workplace==null)return Optional.empty();
         var stage=NativeStationWorkPlan.requirements(recipe).orElse(null);if(stage==null)return Optional.empty();

@@ -554,9 +554,20 @@ public final class NativeSocietyFactionEvolutionGameTests {
             if (data.getHunterProfile(id) != null) throw new AssertionError("Fixture identity already belongs to an existing actor");
             var profile = new SocietyHunterProfile(id, null, name, "E", "Fighter");
             profile.level = 1; profile.potential = 50; profile.awakeningPower = 100; profile.powerCeiling = 500;
+            // The native reputation owner initializes a new dossier on its next
+            // 200-tick pass. Complete that real one-time prerequisite before
+            // applying these disclosed fixture motives; never spoof its flag.
+            helper.assertTrue(com.nexshey.huntersociety.reputation.HunterReputationManager.ensureNpcDossier(profile)
+                            && profile.societyDossierAssigned,
+                    "The original native owner initializes this new fixture Hunter's dossier before controlled motives");
             profile.marketGold = gold; profile.combatFatigue = 0; profile.morality = criminal ? 10 : 90;
             profile.greed = criminal ? 90 : 20; profile.ambition = criminal ? 85 : 40;
             profile.discipline = 30; profile.bravery = 65; profile.loyalty = 50; profile.markIndependent();
+            helper.assertTrue(!com.nexshey.huntersociety.reputation.HunterReputationManager.ensureNpcDossier(profile)
+                            && profile.morality == (criminal ? 10 : 90) && profile.greed == (criminal ? 90 : 20)
+                            && profile.ambition == (criminal ? 85 : 40) && profile.discipline == 30
+                            && profile.bravery == 65 && profile.loyalty == 50,
+                    "Later original dossier checks preserve the same established personality prerequisites");
             HunterProgressionRules.recalculatePower(profile); data.putHunterProfile(profile); hunters.add(profile);
             var city = countries.country(homeCountry).cities().getFirst();
             countries.enroll(id, false, "", physical ? origin.getX() + 2 : city.x(), physical ? origin.getZ() + 2 : city.z(), true, null, cycle);

@@ -127,7 +127,7 @@ public final class NativeSocietyCalendarGameTests {
     }
 
     /** Uses ordinary owner operations for setup and restoration; no private clock/cache or preference setters. */
-    private static final class OwnerPolicy implements AutoCloseable {
+    static final class OwnerPolicy implements AutoCloseable {
         private final ServerPlayer owner;
         private final MinecraftServer server;
         private final GameProfile previousOwner;

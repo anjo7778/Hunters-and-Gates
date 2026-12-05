@@ -127,6 +127,7 @@ public final class NativeSocietyWorkshopSchedulerGameTests {
         final Map<String, ItemStack> originalStacks = new LinkedHashMap<>();
         final NativeStationWorkPlan.Stage stage;
         final IndustrialKnowledge.Key production;
+        final long countrySeed;
         CommerceState commerce;
         SocietyHunterProfile smith;
         HunterEntity actor;
@@ -141,9 +142,12 @@ public final class NativeSocietyWorkshopSchedulerGameTests {
         int peakMana, peakProgress;
         boolean enabled, sawFuel, sawReservation, sawLoaded, sawCaptured, sawHeld, closed;
 
+        Fixture(GameTestHelper helper) throws Exception { this(helper, SEED); }
+
         @SuppressWarnings("unchecked")
-        Fixture(GameTestHelper helper) throws Exception {
+        Fixture(GameTestHelper helper, long countrySeed) throws Exception {
             this.helper = helper;
+            this.countrySeed = countrySeed;
             level = helper.getLevel(); server = level.getServer();
             NpcGuildBootstrap.ensureNpcGuildsNow(server);
             data = SocietyServices.nativeData(server);
@@ -164,7 +168,7 @@ public final class NativeSocietyWorkshopSchedulerGameTests {
             previousPresentation = presentations.remove(server);
             previousProperty = System.getProperty(ENABLE);
             stage = NativeStationWorkPlan.requirements(RECIPE).orElseThrow();
-            production = new IndustrialKnowledge.Key(SEED, 0, stage.recipe(), stage.output());
+            production = new IndustrialKnowledge.Key(countrySeed, 0, stage.recipe(), stage.output());
             System.setProperty(ENABLE, "false");
             try {
                 prepare();
@@ -178,7 +182,7 @@ public final class NativeSocietyWorkshopSchedulerGameTests {
             var services = SocietyServices.state(server); commerce = services.commerce();
             services.life().settings(false, true);
             long cycle = data.getSimulationCycle();
-            var countries = new CountryState(SEED, new CountryConfig(2, 8192, 1));
+            var countries = new CountryState(countrySeed, new CountryConfig(2, 8192, 1));
             countryCache.put(server, new CountrySavedData(countries));
             smith = new SocietyHunterProfile(UUID.randomUUID(), null, "Autonomous workshop specialist", "E", "Fighter");
             smith.level = 1; smith.potential = 50; smith.awakeningPower = 100; smith.powerCeiling = 500;

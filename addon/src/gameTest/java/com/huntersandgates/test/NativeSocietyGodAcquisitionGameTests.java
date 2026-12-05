@@ -274,14 +274,12 @@ public final class NativeSocietyGodAcquisitionGameTests {
             var position = civic.fixtureOrigin.offset(1, 0, 0);
             helper.assertTrue(home.getEntitiesOfClass(DatapackGateEntity.class, new AABB(position).inflate(8)).isEmpty(),
                     "The fresh bounded gate site contains no prior native gate");
-            helper.assertTrue(GateOpener.openAt(home, position, 0, DUNGEON, DungeonRank.GOD),
+            helper.assertTrue(GateOpener.openAt(home, position, 0, dungeonId(), DungeonRank.GOD),
                     "The real Expansion public opener creates the God pilot gate");
             var gates = home.getEntitiesOfClass(DatapackGateEntity.class, new AABB(position).inflate(8));
             helper.assertTrue(gates.size() == 1, "Exactly one actual God gate opened");
             gate = gates.getFirst(); civic.gates.add(gate);
-            helper.assertTrue(NativeExpansionDepositContext.resolve(gate)
-                            .filter(value -> value.pilot().threat() == 9 && value.pilot().dungeon().equals(DUNGEON)).isPresent(),
-                    "The original native gate resolves to the actual God upper-deposit pilot");
+            verifyGateBinding();
             civic.near(hunter.player, gate);
             startedTick = stageTick = home.getGameTime();
             beforeEntry();
@@ -291,6 +289,22 @@ public final class NativeSocietyGodAcquisitionGameTests {
         String runProperty(){return PROPERTY;}
         String runDirectory(){return "gametest-god-acquisition";}
         Path evidenceFile(){return EVIDENCE;}
+        ResourceLocation dungeonId(){return DUNGEON;}
+        ResourceLocation lairId(){return LAIR;}
+        ResourceLocation bossType(){return BOSS;}
+        void verifyGateBinding(){
+            helper.assertTrue(NativeExpansionDepositContext.resolve(gate)
+                            .filter(value -> value.pilot().threat() == 9 && value.pilot().dungeon().equals(DUNGEON)).isPresent(),
+                    "The original native gate resolves to the actual God upper-deposit pilot");
+        }
+        void verifyInstanceDeposits(UUID id){
+            var deposits = GateDepositLedger.get(server);
+            helper.assertTrue(deposits.healthy() && deposits.size() == 1 && deposits.receipt(id)
+                            .filter(value -> value.nativeThreat() == 9 && value.plannedBlocks() == GateDepositPlan.count(9)
+                                    && value.dimension().equals(DESTINATION.location().toString())).isPresent()
+                            && deposits.confirmedPlacements(id).filter(values -> values.size() == GateDepositPlan.count(9)).isPresent(),
+                    "Native generation itself produces one complete genuine God ore-allocation witness");
+        }
         void beforeEntry() throws Exception {}
         void confirmEntry(){GateEntryManager.handleAction(hunter.player,gate.getStringUUID(),"solo");}
         boolean readyForBoss(){return true;}
@@ -305,7 +319,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
         void observe() {
             spawnListener = event -> {
                 if (event.getLevel() != dungeon || !(event.getEntity() instanceof LivingEntity body)
-                        || !BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).equals(BOSS)) return;
+                        || !BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).equals(bossType())) return;
                 boolean originalSpawn = StackWalker.getInstance().walk(frames -> frames.anyMatch(frame ->
                         frame.getClassName().equals(DungeonMobLevelAdapter.class.getName()) && frame.getMethodName().equals("spawnExact")));
                 if (originalSpawn) {
@@ -393,20 +407,15 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 if(!entryAcknowledged){SanctuaryRecoveryControls.acknowledgeTravel(helper,hunter.player);entryAcknowledged=true;}
                 var id = UUID.fromString(hunter.player.getPersistentData().getString("slr_dungeon_instance"));
                 instance = DungeonInstanceSavedData.get(server).getInstance(id).orElseThrow();
-                helper.assertTrue(instance.dungeonId().equals(DUNGEON) && instance.dimension().equals(DESTINATION)
+                helper.assertTrue(instance.dungeonId().equals(dungeonId()) && instance.dimension().equals(DESTINATION)
                                 && !instance.completed() && instance.participants().equals(Set.of(hunter.player.getUUID()))
                                 && id.toString().equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
                                 && DungeonInstanceSavedData.get(server).listInstances().size() == 1,
                         "The real God gate generates one fresh native instance and admits exactly its authorized participant");
-                var deposits = GateDepositLedger.get(server);
-                helper.assertTrue(deposits.healthy() && deposits.size() == 1 && deposits.receipt(id)
-                                .filter(value -> value.nativeThreat() == 9 && value.plannedBlocks() == GateDepositPlan.count(9)
-                                        && value.dimension().equals(DESTINATION.location().toString())).isPresent()
-                                && deposits.confirmedPlacements(id).filter(values -> values.size() == GateDepositPlan.count(9)).isPresent(),
-                        "Native generation itself produces one complete genuine God ore-allocation witness");
+                verifyInstanceDeposits(id);
                 if(!readyForBoss())return false;
-                var definition = DungeonDataManager.snapshot().room(LAIR).orElseThrow();
-                var rooms = instance.rooms().stream().filter(room -> room.roomId().equals(LAIR.toString())
+                var definition = DungeonDataManager.snapshot().room(lairId()).orElseThrow();
+                var rooms = instance.rooms().stream().filter(room -> room.roomId().equals(lairId().toString())
                         && room.structureId().equals(definition.structure())).toList();
                 helper.assertTrue(rooms.size() == 1 && definition.role().name().equalsIgnoreCase("boss"),
                         "Native generation placed the original authored God boss room exactly once");
@@ -435,7 +444,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 helper.assertTrue(encounter.trackedMobs().size() == 1, "The native boss wave creates exactly one tracked body");
                 var body = dungeon.getEntity(encounter.trackedMobs().iterator().next());
                 if (body == null) return false;
-                helper.assertTrue(body instanceof LivingEntity && BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).equals(BOSS),
+                helper.assertTrue(body instanceof LivingEntity && BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).equals(bossType()),
                         "The original native God mob pool spawns That Which Made Them");
                 boss = (LivingEntity) body;
                 var tag = boss.getPersistentData();

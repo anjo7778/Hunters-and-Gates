@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "db6_original_drop_ownership_and_pickup_boundary_review",
+  "status": "ACTUAL_DROP_LOSS_ESTABLISHED_REMOVAL_OR_RECIPIENT_UNOBSERVED",
+  "actual_source": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "original_log": {
+    "size_bytes": 595583,
+    "sha256": "1002c614d25541360a64f7bff585d0c5f01fff1f6b3c007f8a634ad7eef1da1d",
+    "git_blob": "8e1708d9576e513900d25d30c481a79017ea1e7a"
+  },
+  "complete_records": {
+    "size_bytes": 51748,
+    "sha256": "18b89a8e244d126efe58dd23e44f97c94e2a6eb7fe237b5ab140ff60cac0ded7",
+    "git_blob": "c2c0c9f2db647bb0a51e0d951b8c4e0ce6b0afb1"
+  },
+  "literal_source_proof": {
+    "size_bytes": 48273,
+    "sha256": "e901d09e06d4490d4655f99f40be8494ccbff61184ac4fb8d57c755b8e635720",
+    "git_blob": "7ff13995dfee3835ba6ffbe9c9a8b3b5d2fed9f2"
+  },
+  "bounded_native_source_availability": {
+    "size_bytes": 1127,
+    "sha256": "4b64f52e924771ea36f412c82de67762326ac22354eabb483f17971a30360296",
+    "git_blob": "fd525c0ef50aa2e126e19fb8810e416cffb410f8"
+  },
+  "findings": [
+    {
+      "topic": "Actual refusal and later state",
+      "fact": "First captured escrow invocation is body tick2320 / held drop tick2: the exact original loaded drop is selected, target is none, distance squared0.037661857529422714, and collectCore returns false at actual pickup_delay=true. Last captured invocation is body tick6300; held original drop reports tick10, removed=true/alive=false, and filtered drop count0. Across200 observed escrow ticks there is one collectCore return, false, zero true returns, no uncaptured calls/errors and no recorded lot."
+    },
+    {
+      "topic": "Physical drop creation versus authority",
+      "fact": "NativeAegisDiscovery541712 lines264–270 attaches original/finder/body/player/gate/party/instance custom proof. Its addDrop294–296 creates a normal ItemEntity and calls setDefaultPickUpDelay only; it does not assign native owner/target pickup restriction. ArtifactContent5a812 lines24–25 registers AEGIS_CORE as ordinary Item. This is a local creation-path finding, not an assertion that every other mod/event hook is absent."
+    },
+    {
+      "topic": "Escrow owner and mutation boundary",
+      "fact": "npcCoreOwner300–311 rejects removed/dead/replaced or unauthenticated objects and requires the exact admitted party/custom proof. npcTick313–316 invokes escrow only when the actual body tick is divisible by20. collectCore147–150 returns before any mutation on pickup delay. Its empty/discard operations165 occur only after all later guards and immediately before lot insertion/true return. The sole captured false call therefore cannot be attributed as the observed successful escrow collection or discard path."
+    },
+    {
+      "topic": "Possession is not authenticated ownership",
+      "fact": "UniqueAegisServicebdb719 awaken60–70 later compares the core against the real player UUID via NativeAegisDiscovery.authentic. An NPC-finder core possessed by a different player would not authenticate that awakening. These checks are later use/custody authority, not a physical pickup reservation in the examined creation path."
+    },
+    {
+      "topic": "Original fixture scope",
+      "fact": "The NPC afterDrops override986d665–703 arms only after its original copy/roster negatives, then performs the existing one-time clear/placement and waits for a lot. Its later player-inventory-zero assertion is unreachable while core remains null. The God base afterDrops742–759 explicit playerTouch call is in the overridden method; it is not evidence that this NPC phase invoked playerTouch. The original connected player remains a real ticking actor by setup250–282."
+    },
+    {
+      "topic": "Geometry is not a pickup witness",
+      "fact": "The phase0 first/last rows retain the same player position and different original-drop positions, near each other, but no actual pickup AABB, playerTouch invocation, recipient, matching inventory token, removal reason or removal call site. No exact pickup-radius/native default-delay-number claim is made without the missing pinned body. First/last player positions are not a continuous trajectory record."
+    },
+    {
+      "topic": "Existing observation lifecycle",
+      "fact": "Watch23bb holds exact original body/drop/party/commerce and the arming thread. Genuine fixture arm71–86 also retains actual player/boss/helpers. Terminal failure628, lot-present698 and fixture close1021 call finish; finish310–334 always closes, and close336–342 clears global/TL/helper context. This supplies a bounded reference/thread scope for a separately reviewed public-event witness; pre-arm history remains unknown."
+    }
+  ],
+  "minimal_witness_gap": {
+    "needed": "Actual original-drop pickup recipient/transfer and actual removal reason/call-site relationship, recorded while the exact existing watch is armed.",
+    "proposed_boundary": "A passive public pickup/removal event listener filtered by event ItemEntity reference == held original drop and the existing arming thread/world; preserve supplied original/remaining stack and recipient identity as observational values, plus one bounded removal stack/record if supported by the verified API.",
+    "preserves": "No event cancellation/result mutation, pickup delay/reservation/owner change, inventory write, authority recheck, target change, added actor, native cadence or deadline change.",
+    "status": "Proposal only. Client independently verifies exact NeoForge21.1.259 event declarations and posting semantics before implementation."
+  },
+  "native_input_limit": "Complete saved evidence tree50da (8,893 leaves, untruncated) has no ItemEntity/ItemPickup/pickup native source path; the only lexical match is unrelated transport MedicalPickup. Pending pinned I/O recovery selects Entity.java but not ItemEntity.java. This bounded search does not inspect every differently named blob or archive interior and does not prove universal absence.",
+  "exclusions": [
+    "No attribution of removal to the player, damage, merging, despawn or another actor.",
+    "No inference that all200 tick operand maps are known.",
+    "No conversion of LivingDamageEvent.Post.newDamage to measured health loss.",
+    "No production or observer code edit, original endpoint, ZIP/JAR acquisition, native/JVM process or ref action."
+  ]
+}

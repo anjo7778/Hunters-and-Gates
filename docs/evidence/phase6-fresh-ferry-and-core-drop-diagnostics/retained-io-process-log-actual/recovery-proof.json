@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "root_actual_original_retained_process_log_recovery",
+  "helper": {
+    "commit": "90e726976d72392ed4451da12c4b8c9101cebb01",
+    "tree": "046b44ed3decc616b3c31542a25fdde9fd255806",
+    "parents": [
+      "546d67750c45dfd7a026a24b5f53415f664241dd"
+    ],
+    "run_id": 47459210328,
+    "job_id": 145480278244,
+    "attempt": 1,
+    "terminal": "61c5a622c58a47e9c7354158fb2e51bcc6eda221"
+  },
+  "complete_helper_log": "0e493a5f67bddbbd8173e283b807ce1db06475f3",
+  "log_custody": "158b630effdc22fbc72cc12c55b9bae70fe9e41c",
+  "decoder": "cbf2ada6ee726c450eb66020968152fff3a6beab",
+  "decoder_peer": "753ea129e08e9e4b21e053b403a41efc801f16de",
+  "ready_spec": "37e4b352d008e4f4d2e2c6436b36b1bd965a23a1",
+  "original_artifact_id": 15904527193,
+  "single_original_budget": 1,
+  "artifact_budget_marker": "a7fab520d97b567125b2c8a52e3e2bd3687dd951",
+  "files": [
+    {
+      "name": "inspection.json",
+      "bytes": 9429,
+      "sha256": "21b92e11e64fe5b197d699b0df5cd6f04b3fa9001aa266e2c4983ca55ab206e2",
+      "git_blob": "1ef832e9033d7d753949f92ff3ccba22625f3d86",
+      "encoding": "utf-8",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "name": "original-source-inspection.json",
+      "bytes": 17593,
+      "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1",
+      "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c",
+      "encoding": "utf-8",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "name": "dependency-source-materialization.log",
+      "bytes": 3033,
+      "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",
+      "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0",
+      "encoding": "utf-8",
+      "complete_saved_readback_exact": true
+    }
+  ],
+  "omissions": [],
+  "text_state": {
+    "state": "strict_utf8",
+    "original_bytes_preserved": true
+  },
+  "all_required_original_bytes_verified": true,
+  "all_declared_exports_accounted_for": true,
+  "original_zip_bytes_independently_verified_by_parser": false,
+  "scope": "Complete original receipt and exact distinct3033-byte process log verified. Hosted ZIP CRC/member/posthash claims remain hosted; no repeated original source Actions-log request or materialization rerun. Failed source preparation remains failure."
+}

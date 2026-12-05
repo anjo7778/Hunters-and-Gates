@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "root_corrected_io_source_result_actual_failure_recovery",
+  "helper_commit": "a1a44a99cb1261a41936a5872d064c9a73c10bf4",
+  "tree": "d32e3132dde170d1fcf3bf6c9b4bc8b9acddff16",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "run_id": 47462104006,
+  "job_id": 145489884655,
+  "attempt": 1,
+  "terminal": "4c6638d4ae6d64feeda2231e1976a1e9db638e6d",
+  "saved_original_log": {
+    "size_bytes": 150055,
+    "sha256": "8afb8235894132ef88c1e9459c2b998686bee335084257e73d4b54ee4a123d9e",
+    "git_blob": "f8b6110a3e36f5b5867cf072fc4151f9083b9b86"
+  },
+  "log_custody": "42bd2c178bf7086702451a118cc3351430bc898e",
+  "decoder": {
+    "size_bytes": 33186,
+    "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+    "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518"
+  },
+  "producer": {
+    "size_bytes": 24274,
+    "sha256": "8c4fef5f5e930e04746fff91f645517718c57bc3ab5a9ede2c051993b9a75825",
+    "git_blob": "6d3e201b6c59dd141047a47525228288115194ec"
+  },
+  "ready_spec": {
+    "size_bytes": 11801,
+    "sha256": "a2ced92182ce39c81992880dc16c48bb38f5fe9dfd36da3af8c6aba4b3bbe1c8",
+    "git_blob": "2ca2f5dfa7b138b67a3955f1e055ac7e88772ac4"
+  },
+  "full_framing_payload_hashes_verified": true,
+  "recovered_files": [
+    {
+      "key": "ir.payload.inspection.json",
+      "sha": "eef6fd902d66d3bd3f9423e8bdcb11343f9b236e",
+      "size_bytes": 17928,
+      "sha256": "346a24c8f3efaa96c427e55b9040e7e8921d28aeb7ea941d75b5d69091dc79fd",
+      "git_blob": "eef6fd902d66d3bd3f9423e8bdcb11343f9b236e"
+    },
+    {
+      "key": "ir.payload.dependency-source-materialization.log",
+      "sha": "c61b2cdd815f782d2cc43c6a05a0ba1b2a6b1f98",
+      "size_bytes": 3772,
+      "sha256": "f7a9bdf60e271c4f135e45f8e4b783f697179a7b750fd888af835b1d927c0058",
+      "git_blob": "c61b2cdd815f782d2cc43c6a05a0ba1b2a6b1f98"
+    }
+  ],
+  "omissions": [],
+  "hosted_source_recovery_complete": false,
+  "complete_source_recovery_verified": false,
+  "process_log_transport": {
+    "state": "emitted",
+    "whole_retained_file_verified": true,
+    "hosted_capture_complete": true,
+    "capture_flags": {
+      "timed_out": false,
+      "overflow": false,
+      "eof": true,
+      "process_stopped": true,
+      "reader_stopped": true,
+      "reader_error": null,
+      "return_code": 1
+    },
+    "utf8_state": "valid"
+  },
+  "observed_failure": "IllegalStateException: Duplicate key gameSourcesWithNeoForge; collision between the extra requested output build/pinned-sources/sourcesWithNeoForge.zip and the default build/moddev/artifacts/neoforge-21.1.259-sources.jar.",
+  "scope": "Exact retained dependency-process log now directly exported and saved; no artifact acquisition and no Java source accepted. It supports investigating the duplicate result request, not relaxing the historical archive hash or changing gameplay.",
+  "actual_decoding_binding": {
+    "helper_commit": "a1a44a99cb1261a41936a5872d064c9a73c10bf4",
+    "run_id": 47462104006,
+    "job_id": 145489884655,
+    "attempt": 1,
+    "log_identity": {
+      "bytes": 150055,
+      "sha256": "8afb8235894132ef88c1e9459c2b998686bee335084257e73d4b54ee4a123d9e",
+      "git_blob": "f8b6110a3e36f5b5867cf072fc4151f9083b9b86"
+    }
+  }
+}

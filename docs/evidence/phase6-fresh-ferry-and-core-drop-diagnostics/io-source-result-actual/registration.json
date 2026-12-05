@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "exact_corrected_io_source_result_registration",
+  "commit": "a1a44a99cb1261a41936a5872d064c9a73c10bf4",
+  "tree": "d32e3132dde170d1fcf3bf6c9b4bc8b9acddff16",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "branch": "diagnostic/phase6-pinned-io-source-result-20261205",
+  "workflow": ".github/workflows/phase6-pinned-io-source-result.yml",
+  "run_id": 47462104006,
+  "job_id": 145489884655,
+  "job_name": "inspect-pinned-io-sources",
+  "attempt": 1,
+  "event": "push",
+  "state": "completed",
+  "conclusion": "failure",
+  "launch_intent": "a472152b1ed84791b6be22073e38850eeccfd800",
+  "launch_readback": "71bc585bb0c007b6e1eec5db63cb21e49cbd6a36",
+  "filled_contract": "e591f20ec95b173fd58744c428df05723e7642bd",
+  "original_log_owner": "/root",
+  "original_log_request_budget": 1,
+  "original_log_requests": 0,
+  "original_artifact_requests": 0,
+  "scope": "Result-key correction and retained process-log transport; source recovery outcome pending original decode; native game not run."
+}

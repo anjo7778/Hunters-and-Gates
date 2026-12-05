@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "candidate": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "tree": "f670de1f88f900518b0d65a13be515740d223340",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "counts": {
+    "parent_leaves": 7504,
+    "candidate_leaves": 7505,
+    "preserved": 7504,
+    "added": 1,
+    "replaced": 0,
+    "removed": 0,
+    "parent_workflows": 19
+  },
+  "directories": [
+    {
+      "scope": "parent",
+      "count": 941,
+      "root": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+    },
+    {
+      "scope": "candidate",
+      "count": 941,
+      "root": "f670de1f88f900518b0d65a13be515740d223340"
+    }
+  ],
+  "checks": [
+    {
+      "name": "candidate_tree_and_sole_parent",
+      "passed": true
+    },
+    {
+      "name": "executed_merge_tree_and_ordered_parents",
+      "passed": true
+    },
+    {
+      "name": "complete_recursive_trees",
+      "passed": true
+    },
+    {
+      "name": "every_leaf_tuple_matches_plan",
+      "passed": true
+    },
+    {
+      "name": "exact_single_workflow_addition",
+      "passed": true
+    },
+    {
+      "name": "all_7504_base_leaves_preserved",
+      "passed": true
+    },
+    {
+      "name": "all_parent_directory_hashes",
+      "passed": true
+    },
+    {
+      "name": "all_candidate_directory_hashes",
+      "passed": true
+    },
+    {
+      "name": "plan_exact_bindings",
+      "passed": true
+    },
+    {
+      "name": "spec_ready_only_full_reversal",
+      "passed": true
+    },
+    {
+      "name": "workflow_ready_only_full_reversal",
+      "passed": true
+    },
+    {
+      "name": "complete_embedded_ready_spec",
+      "passed": true
+    },
+    {
+      "name": "whole_producer_unchanged",
+      "passed": true
+    },
+    {
+      "name": "all_eight_source_pins_match_actual_parent_API",
+      "passed": true,
+      "detail": [
+        {
+          "path": "addon/build.gradle",
+          "sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+          "bytes": 71260,
+          "passed": true
+        },
+        {
+          "path": "addon/gradle.properties",
+          "sha": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+          "bytes": 252,
+          "passed": true
+        },
+        {
+          "path": "addon/settings.gradle",
+          "sha": "76ec4f65d627eb1c8282dca33231c1dd2af9da59",
+          "bytes": 270,
+          "passed": true
+        },
+        {
+          "path": "addon/gradlew",
+          "sha": "23d15a9367071145e9c79bb4ddf879d1fbe78b5d",
+          "bytes": 8733,
+          "passed": true
+        },
+        {
+          "path": "addon/gradle/wrapper/gradle-wrapper.jar",
+          "sha": "f8e1ee3125fe0768e9a76ee977ac089eb657005e",
+          "bytes": 45633,
+          "passed": true
+        },
+        {
+          "path": "addon/gradle/wrapper/gradle-wrapper.properties",
+          "sha": "50bfc3320d6fd57d60c5c7a7211428b783d55daa",
+          "bytes": 339,
+          "passed": true
+        },
+        {
+          "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json",
+          "sha": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "bytes": 7081,
+          "passed": true
+        },
+        {
+          "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json",
+          "sha": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "bytes": 3077,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "scope": "Static complete Git tree and ready-only fill; no source materialization or runtime claim.",
+  "checked_at_utc": "2026-12-05T01:44:14.456Z",
+  "plan": {
+    "size_bytes": 3277947,
+    "sha256": "b8f5b9ca0e019c67e0facb7a3c1dc735d30c302c7af73bacf87dfaad8b140282",
+    "git_blob": "e583160800682b0c825005cb80ba6804b5ce7717"
+  },
+  "checker": {
+    "size_bytes": 4732,
+    "sha256": "51fc74ad57e9fff3151c692fe22fefa3dc7661b7ef851e8347938c27d4f1ea27",
+    "git_blob": "1f48e38ec4c65de0245c5c1e962cb1f44be0a1a7"
+  },
+  "ready_spec": {
+    "size_bytes": 11683,
+    "sha256": "db7328350752d7f37ff7cec771556fe76d1e5eca084f9706db9cb04b77e53595",
+    "git_blob": "de32fa668a5a8634c1fb3923739495ce21cb4f8a"
+  },
+  "ready_workflow": {
+    "size_bytes": 39805,
+    "sha256": "6ae8027ebeada959face37e310aa0243ec18bcbd57a0473d4b2de7878c5efee4",
+    "git_blob": "56e1f0e9087a50cc095be2a2b60fb6933491bf0c"
+  },
+  "source_and_decoder_peer": "8baf54992b260ff95ea1ec4da6aa03c94352845c",
+  "fresh_api_response_computed_identities": {
+    "candidate_commit": {
+      "size_bytes": 1250,
+      "sha256": "d6a23b816c40eaf7e63b9399bce5a05f4ed788d7ae3c816e21642297b20996ff",
+      "git_blob": "95d91573ff3bbeace8275c22e59aeac8f3631979"
+    },
+    "parent_commit": {
+      "size_bytes": 2703,
+      "sha256": "2d7fa5fe71b6f4520577153f81cd0c1dc361ee899cd9ec0e3d526cb3350bcd48",
+      "git_blob": "3f4f184e7a48388f69dc724d9ff208c42cfe9a7c"
+    },
+    "candidate_tree": {
+      "size_bytes": 2421141,
+      "sha256": "326c7b785a9ccd135612215e907355d7c0663cbdf2aa806d2e87bbe15e8ec632",
+      "git_blob": "c64259e4712ca83ebbd3ed067acb379438da8290"
+    },
+    "parent_tree": {
+      "size_bytes": 2420869,
+      "sha256": "d498cf33906f365dddd93fee26e6d70a58dcabe6fa6459c5aa8db95d16612260",
+      "git_blob": "3367debe8cc025687e0a00c3f1241e9a69648178"
+    }
+  },
+  "api_identity_scope": "Exact decoded JSON hashes, not a claim that each response was separately uploaded.",
+  "limits": [
+    "No original request, ref, runtime or materialization performed.",
+    "Future default output must independently pass the unchanged historical archive identity gate."
+  ]
+}

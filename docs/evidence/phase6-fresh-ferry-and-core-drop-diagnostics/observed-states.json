@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "kind": "phase6_actual_diagnostics_checkpoint",
+  "frozen_at_utc": "2026-12-05 01:46:40 UTC",
+  "scope": "Frozen last-observed metadata and already-saved originals. Later run outcomes are not inferred or retroactively inserted.",
+  "integration": {
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "actual_pr_test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "qualification": {
+      "terminal": 21,
+      "success": 16,
+      "failure": 5,
+      "registry": "a45357e71e3ef730a79acb64b44a68c4346240aa"
+    },
+    "all21_original_log_requests_consumed": true,
+    "original_logs_saved": 18,
+    "original_log_retrievals_failed_no_retry": 3,
+    "final21_reader_retired": true,
+    "source_qualified": false
+  },
+  "eye_isolated": {
+    "commit": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+    "run_id": 47444323469,
+    "job_id": 145429779637,
+    "result": "success",
+    "combined_qualification": false
+  },
+  "ferry_fresh_opening": {
+    "registration": "457d37d737bda2f36c5cd92c1c9acd18c538ca1d",
+    "commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+    "run_id": 47461937434,
+    "job_id": 145489336418,
+    "last_observed_jobs": [
+      {
+        "id": 145489336418,
+        "name": "rendered-coastal-ferry",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47461937434,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install native display and software OpenGL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Prepare verified complete runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 7
+          },
+          {
+            "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8
+          },
+          {
+            "name": "Collect bounded scrubbed client diagnostics",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "pending",
+            "conclusion": null,
+            "number": 18
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "pending",
+            "conclusion": null,
+            "number": 19
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "pending",
+            "conclusion": null,
+            "number": 20
+          }
+        ]
+      }
+    ],
+    "original_log_requests": 0,
+    "result": "pending in last observed metadata"
+  },
+  "windows_receiver": {
+    "commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+    "run_id": 47458361666,
+    "job_id": 145477451146,
+    "result": "failure",
+    "original_log": {
+      "size_bytes": 595583,
+      "sha256": "1002c614d25541360a64f7bff585d0c5f01fff1f6b3c007f8a634ad7eef1da1d",
+      "git_blob": "8e1708d9576e513900d25d30c481a79017ea1e7a"
+    },
+    "custody": "0d5e7bda86931730459e340ba6ff0b7f0a83a111",
+    "complete_record_bundle": "51b800f94dc485ea73f3442ed65e65d7984fdb0a",
+    "analysis": "2af018034d335c5c9c82c1174489396831585234",
+    "meaning": "Native combat reached; first collection rejected original pickup delay; same original drop later removed/dead at tick10 with no lot. Actual removal operation and recipient remain unobserved; no pickup/target/cadence correction inferred."
+  },
+  "retained_io_log_reader": {
+    "commit": "90e726976d72392ed4451da12c4b8c9101cebb01",
+    "run_id": 47459210328,
+    "job_id": 145480278244,
+    "result": "success",
+    "recovery": "ef1c13ea0823ee8bd4c85438968a9c1bd12ab6f2",
+    "process_log": {
+      "size_bytes": 3033,
+      "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",
+      "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0"
+    },
+    "meaning": "Actual old result key rejected; available result name listed."
+  },
+  "io_result_candidate": {
+    "commit": "a1a44a99cb1261a41936a5872d064c9a73c10bf4",
+    "run_id": 47462104006,
+    "job_id": 145489884655,
+    "result": "failure",
+    "original_log": {
+      "size_bytes": 150055,
+      "sha256": "8afb8235894132ef88c1e9459c2b998686bee335084257e73d4b54ee4a123d9e",
+      "git_blob": "f8b6110a3e36f5b5867cf072fc4151f9083b9b86"
+    },
+    "recovery": "7a1f2b05698f92e49f715e282909209d2eea6c50",
+    "process_log": {
+      "size_bytes": 3772,
+      "sha256": "f7a9bdf60e271c4f135e45f8e4b783f697179a7b750fd888af835b1d927c0058",
+      "git_blob": "c61b2cdd815f782d2cc43c6a05a0ba1b2a6b1f98"
+    },
+    "source_bodies_accepted": 0,
+    "meaning": "Actual duplicate default/additional gameSourcesWithNeoForge output; whole process-log transport succeeds without artifact request."
+  },
+  "io_default_source": {
+    "registration": "9b36438866db3b5ac55bcbd6d97cfbdc4025a0d1",
+    "commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+    "run_id": 47463325956,
+    "job_id": 145493935241,
+    "last_observed_jobs": [
+      {
+        "id": 145493935241,
+        "name": "inspect-pinned-io-sources",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 47463325956,
+        "logs_url": null,
+        "steps": null
+      }
+    ],
+    "original_log_requests": 0,
+    "archive_accepted": false,
+    "result": "pending in last observed metadata"
+  },
+  "custody": {
+    "root_original_full_logs_consumed": 26,
+    "pending_root_log_ids": [
+      145489336418,
+      145493935241
+    ],
+    "original_artifact_ZIP_budgets_consumed": 11,
+    "retained_copy_ZIP_budgets_consumed": 1,
+    "full_custody": "6e43f0715e00d812acea2d40aaa362c25537065e"
+  },
+  "pr_progress": {
+    "body": "d4997ac6b74a725fbd4bf16686094c370559b81b",
+    "readback": "d78e61839214bed9d836dc0085a041aee649ee1a",
+    "protected_suffix_and6179_character_original_submission_preserved": true
+  },
+  "prohibitions": "No native JVM/local runtime, original endpoint repeat, actor/custody/funds/reach/chunk/deadline weakening, final qualification, merge, release or activation granted by this checkpoint.",
+  "evidence_branch_scope": "Append-only evidence checkpoint; inherited non-evidence differences preserved. Never merge this branch into integration."
+}

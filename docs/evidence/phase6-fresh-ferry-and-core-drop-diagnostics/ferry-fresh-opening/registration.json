@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "exact_supported_fresh_opening_ferry_registration",
+  "commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "tree": "b9c134684f265632614976753b855cc2eadacf4d",
+  "ordered_parents": [
+    "d17238bbd54c6a75834b05249d135f6175f77d0e"
+  ],
+  "branch": "diagnostic/phase6-ferry-fresh-opening-20261205",
+  "workflow": ".github/workflows/phase6-ferry-fresh-opening.yml",
+  "run_id": 47461937434,
+  "job_id": 145489336418,
+  "job_name": "rendered-coastal-ferry",
+  "attempt": 1,
+  "event": "push",
+  "state": "in_progress",
+  "launch_intent": "0021fbfa65268e582a6c25db276605a1dccf1a8a",
+  "launch_readback": "aada1ac9598690606c1925b4d92cbf327c1de50e",
+  "filled_contract": "11fbe476d38c52ec6e5d6817c55b0c7da8f83541",
+  "original_log_owner": "/root",
+  "original_log_request_budget": 1,
+  "original_log_requests": 0,
+  "original_artifact_requests": 0,
+  "scope": "FERRY-only supported fresh-opening fixture correction; full original native ferry journey and strict verifier. Runtime pending; no combined qualification."
+}

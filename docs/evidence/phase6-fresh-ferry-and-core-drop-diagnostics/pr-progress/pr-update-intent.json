@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "preserve_original_pr_suffix_progress_update",
+  "pr": 206,
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "previous_body": "82fbda11f6536b3a41370587ac3cd30daf12111b",
+  "new_body": "d4997ac6b74a725fbd4bf16686094c370559b81b",
+  "preserved_suffix": {
+    "size_bytes": 13220,
+    "sha256": "caa77bad671f4cbdff86fa33b9e04d0c94eaaef36eec0efe531ae35d8109f225",
+    "git_blob": "fb6ebbacaad2b5b78635724f4b0bcea00a1e5526"
+  },
+  "original_submission_characters": 6179,
+  "changed_only_component_progress": true,
+  "qualification": "unchanged16success5failure; integration source remains unqualified",
+  "new_actual_evidence": [
+    "457d37d737bda2f36c5cd92c1c9acd18c538ca1d",
+    "c2c0c9f2db647bb0a51e0d951b8c4e0ce6b0afb1",
+    "7a1f2b05698f92e49f715e282909209d2eea6c50"
+  ],
+  "no_title_base_or_head_change": true
+}

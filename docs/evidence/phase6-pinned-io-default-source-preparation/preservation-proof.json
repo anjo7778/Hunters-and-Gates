@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "io_default_source_static_preservation_proof",
+  "files": [
+    {
+      "name": "script",
+      "base": {
+        "size_bytes": 24274,
+        "sha256": "8c4fef5f5e930e04746fff91f645517718c57bc3ab5a9ede2c051993b9a75825",
+        "git_blob": "6d3e201b6c59dd141047a47525228288115194ec"
+      },
+      "output": {
+        "size_bytes": 24314,
+        "sha256": "0756b34777bf64360c87a36527baa2708f457b688cf15cf1f67b801a7e4772fc",
+        "git_blob": "b1e482ec5c6bded9c36d428b1fb5d021356fe64b"
+      },
+      "indexed_spans": 2,
+      "unified_hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "workflow",
+      "base": {
+        "size_bytes": 39881,
+        "sha256": "820a0431a69b389247cca7d7f52b95dfcb962d84f89945a849e552c2d6beae7f",
+        "git_blob": "05bd75a4caecca844960f3425ce82340753d9953"
+      },
+      "output": {
+        "size_bytes": 39806,
+        "sha256": "28edfa6ded5a2d53d667b01dc1f2fb53e17a526719ac376f52fc49bf7666c86f",
+        "git_blob": "d7f0aa955cff83111ecb2ef7a138545c7de0cfe2"
+      },
+      "indexed_spans": 6,
+      "unified_hunks": 3,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "spec",
+      "base": {
+        "size_bytes": 11802,
+        "sha256": "bfd92880cac402213bc8693c3647ad077a300d2b2573542987bf870561e310fa",
+        "git_blob": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f"
+      },
+      "output": {
+        "size_bytes": 11684,
+        "sha256": "a2ec451cf0cd478afb971ead4f7aa777263e985a30e25ee32017224be6a27caa",
+        "git_blob": "bb587102b39908d6a51b48300af45eddf918a360"
+      },
+      "indexed_spans": 3,
+      "unified_hunks": 3,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "decoder",
+      "base": {
+        "size_bytes": 33186,
+        "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+        "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518"
+      },
+      "output": {
+        "size_bytes": 33069,
+        "sha256": "1f163867f4dee4acb6b75f578dfb525a8c66134a544253796df686d2761ba457",
+        "git_blob": "f8f34e73b462ae0c22df5e5101201f2d377f444a"
+      },
+      "indexed_spans": 4,
+      "unified_hunks": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "all_forward_reverse_exact": true,
+  "actual_duplicate_error_bound_to_saved_log": true,
+  "only_duplicate_mini_request_removed": true,
+  "default_result_path_bound_to_actual_log": true,
+  "one_deeper_no_symlink_chain": true,
+  "known_member_pins": 10,
+  "selected_members": 20,
+  "source_pins": 8,
+  "unchanged_python_declarations": [
+    "require",
+    "identity",
+    "bounded",
+    "file_identity",
+    "NoRedirect",
+    "api",
+    "git",
+    "safe_relative",
+    "verify_source",
+    "prepare_project",
+    "inspect_sources",
+    "portable",
+    "main"
+  ],
+  "full_workflow_other_than_three_header_fields_and_exact_embeds": true,
+  "decoder_all_logic_exact_except_four_identity_label_spans": true,
+  "decoder_framing_and_strict_helpers_exact": true,
+  "decoder_hosted_archive_materialization_gates_exact": true,
+  "decoder_syntax_compiled_only": true,
+  "no_factory_or_hosted_log_or_native_execution": true,
+  "scope": "Exact source reconstruction and literal preservation only. Actual dependency materialization, archive/member equality, future process-log capture and source recovery remain pending."
+}

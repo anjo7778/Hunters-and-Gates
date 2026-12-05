@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "kind": "actual_d172_ferry_opening_preparation_analysis_and_correction",
+  "status": "ORIGINAL_FAILURE_RETAINED_FROZEN_CORRECTION_RUNTIME_PENDING",
+  "source_commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "baseline": {
+    "size_bytes": 125008,
+    "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+    "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+  },
+  "original_report": {
+    "size_bytes": 126075,
+    "sha256": "3924aa2782b0d52ba7301c5929baebd050b9d0a308489d67a6529b6de6cec94b",
+    "git_blob": "c58fa852e3ba6a8fbd7f38257a61ff06aac4f57e"
+  },
+  "exact_selection": {
+    "size_bytes": 68613,
+    "sha256": "fb50d2166ff50718caa5546acb04f4b632aa8846b3373df66b57ef291b6e7a49",
+    "git_blob": "b52e11a468f03aa59466c9cbe738dd36760653ae"
+  },
+  "actual": {
+    "step": "walk through the actual native open doors for coastal_ferry leg 1",
+    "error": "java.lang.IllegalStateException: The disposable native passenger died during boarding",
+    "fixture": "coastal_ferry",
+    "completed_checks": 47,
+    "screenshot_keys": [
+      "coastal_ferry_ticket",
+      "creation"
+    ],
+    "journey_receipts": [],
+    "sample70": {
+      "client_tick": 3316,
+      "player": [
+        2941.076434749074,
+        64,
+        -1673.0013377206512
+      ],
+      "selected_vehicle": "-5758107649280769995",
+      "target": [
+        2950.125,
+        64.05,
+        -1672.8125
+      ],
+      "distance_squared": 81.91469278500632,
+      "distance_m": 9.050673609461692,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "below_target": "Block{minecraft:air}",
+      "door_multiplier": 1,
+      "stationary": true,
+      "native_doors_open": true
+    },
+    "same_session_event_timing": [
+      {
+        "phase": "selection",
+        "nanos": "1240049430113",
+        "millis_after_selection": 0
+      },
+      {
+        "phase": "floor_start_begin",
+        "nanos": "1242340257271",
+        "millis_after_selection": 2290.827158
+      },
+      {
+        "phase": "floor_start_return",
+        "nanos": "1242340312985",
+        "millis_after_selection": 2290.882872
+      },
+      {
+        "phase": "native_timer_armed_after_original_write",
+        "nanos": "1242354573688",
+        "millis_after_selection": 2305.143575
+      },
+      {
+        "phase": "native_send_update_begin",
+        "nanos": "1243803521801",
+        "millis_after_selection": 3754.091688
+      },
+      {
+        "phase": "allow_packet_begin",
+        "nanos": "1243887677562",
+        "millis_after_selection": 3838.247449
+      },
+      {
+        "phase": "allow_packet_return",
+        "nanos": "1243893559241",
+        "millis_after_selection": 3844.129128
+      },
+      {
+        "phase": "client_exit_handler_begin",
+        "nanos": "1244228029593",
+        "millis_after_selection": 4178.59948
+      },
+      {
+        "phase": "native_stop_riding_return",
+        "nanos": "1244228385750",
+        "millis_after_selection": 4178.955637
+      }
+    ],
+    "authority": {
+      "sequence": 15,
+      "original_allow_result": false,
+      "door_multiplier": -1,
+      "operand_capture_available": true,
+      "operand_omissions": 0,
+      "scope": "Actual original short-circuit returns; no missing operand is reconstructed."
+    },
+    "last_native_wait": {
+      "server_tick": 3939,
+      "riding_native_vehicle": "",
+      "wall_elapsed_millis": 172569,
+      "native_millis": 1796429504619,
+      "remaining_native_millis": 418300,
+      "deadline_native_millis": 1796429922919,
+      "budget_millis": 577250,
+      "all_retained_riding_samples_empty": true,
+      "samples": 78
+    },
+    "source_timing_scope": "The optional native pause is scheduled only for returnFerry after authenticated boarding and 8m continuous movement. This first coastal_ferry boarding failure never reached it."
+  },
+  "findings": [
+    {
+      "source_lines": [
+        481,
+        528
+      ],
+      "finding": "The original selector already requires the exact itinerary, positive native door multiplier, stationary vehicle and native open predicate. It does not deliberately select a closed target."
+    },
+    {
+      "source_lines": [
+        585,
+        645
+      ],
+      "finding": "FERRY bypasses all rail supported-approach and fresh-opening branches, selects the current native door, then directly aims and requests ordinary forward/jump input. It has no full supported platform preparation followed by closure/reopening."
+    },
+    {
+      "source_lines": [
+        493,
+        499
+      ],
+      "finding": "A local native riding ID makes FERRY stop ordinary input and return through the original pending server-ack path before another selector scan. The existing native timer still emits the observed first position packet; this correction does not change that timer or add rail-only inner-floor input."
+    },
+    {
+      "source_lines": [
+        772,
+        953
+      ],
+      "finding": "The existing Metro/TRAIN preparation is scoped to a height-changing approach. Flat ferry access does not trigger it. Broadening the original rail boolean would additionally change rail observer, platform-height and inner-floor behavior, so the correction uses separate FERRY state and leaves every original rail method exact."
+    },
+    {
+      "source_lines": [
+        986,
+        1037
+      ],
+      "finding": "The unchanged support helpers inspect actual player/body collision tops and actual native platform blocks. The unchanged planner c6ef chooses collision-clear dry real PlatformHelper goals within the existing 1.8m door neighborhood; no candidate pose, floor or coordinate is invented."
+    }
+  ],
+  "correction": {
+    "candidate": {
+      "size_bytes": 140948,
+      "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+      "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+    },
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "patch": {
+      "size_bytes": 20781,
+      "sha256": "16d7a99e0a6537c85b4a7a33a407b04e40e021f1573c6221b87e3667fab5d241",
+      "git_blob": "e2187ac4aafdb600760672002840d3f645773b0c"
+    },
+    "indexed_derivation": {
+      "size_bytes": 20198,
+      "sha256": "02fe8e8bdea8bae863d9ef066ebc5c11e08812e794f29aa179143c7feb591b28",
+      "git_blob": "ac22cf09f3105969d2ea2ba945e2ccecdcdabb25"
+    },
+    "source_map": {
+      "size_bytes": 216,
+      "sha256": "7bfbc678def9f0d3e65e41969204ca154aa3a4158263e3185cb64f446997fd80",
+      "git_blob": "b16b759ae8db574304512b704fe708cec0befb8d"
+    },
+    "proof": {
+      "size_bytes": 3469,
+      "sha256": "8816de1eae9b14b723b97e292abf055ac0f6016096de880115d2845cc6062910",
+      "git_blob": "7fb31a1b10c7af0683dec6eb7f71ceff2c405141"
+    },
+    "checker": {
+      "size_bytes": 7961,
+      "sha256": "5ef643b0c6dc9c5b0b1fdf7152bfd447aef9228dabc65a0ea9eda253c8c53f96",
+      "git_blob": "377e2029da63177018279687dfc1af747d438c98"
+    },
+    "phases": [
+      "Bind exact current LocalPlayer and ClientLevel references, paid ticket, journey/leg and selected native vehicle/car/model/door box/world target.",
+      "Use the unchanged bounded planner, support recovery and segment guards to approach a real full-supported platform goal with ordinary aiming and keys.",
+      "At that actual goal, request zero forward/jump and crouch; observe actual crouch and retained full support before arming the wait.",
+      "Observe the same visible native vehicle's actual nonpositive door multiplier. A missing or different body never establishes closure.",
+      "Require the original complete selector to freshly select the exact same native door. Release authorization stays within that actor/world/paid-context/door.",
+      "Observe standing release while still on the same full support, then permit the original bounded final native-door input.",
+      "Reset state on actor/world/paid context or exact door change, invalid support/release, loss of an eligible released door, native local attachment, and existing failure cleanup."
+    ],
+    "bounds": {
+      "planner_changed": false,
+      "support_or_reach_bounds_changed": false,
+      "history_rows": 8,
+      "first_logged_phase_transitions_per_leg": 8,
+      "native_timers_clocks_deadlines_changed": false,
+      "native_pause_changed": false,
+      "native_riding_authority_packet_or_floor_mutation": false
+    },
+    "protected": {
+      "all_rail_and_air_helpers_exact": true,
+      "original_rail_mode_boolean_exact": true,
+      "original_native_wait_and_appendLeg_exact": true,
+      "original_ticket_funds_authentication_and_final_acceptance_exact": true,
+      "production_and_workflows_untouched": true
+    }
+  },
+  "limitations": [
+    "The report does not capture a door multiplier at the first floor-match instant. It establishes an open selection and a later actual closed-door rejection; it does not establish when between them the close occurred.",
+    "This addresses time spent approaching within an existing opening. It does not guarantee future timing, server admission, native floor behavior or full round-trip success.",
+    "The initial native local-riding branch is preserved. An earlier physical native attachment remains governed by that original branch and authority checks; it is not forcibly prevented or converted into a pass.",
+    "The last 16/84 decision samples and first/latest/floor-match native-start retention are finite. No unretained movement or door state is invented.",
+    "All timing arithmetic uses the original observation clocks. The last retained native wait still had 418300ms remaining; the original failure is passenger death, not a native-wait timeout.",
+    "No original endpoint, JVM/native run, ref or workflow launch was performed for this candidate. Root owns full-tree/wrapper qualification."
+  ]
+}

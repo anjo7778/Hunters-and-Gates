@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "kind": "ferry_supported_fresh_opening_author_handoff",
+  "status": "FROZEN_SOURCE_BOTH_INDEPENDENT_PEERS_CLEAR_RUNTIME_PENDING",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "parent": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "source_map": {
+    "size_bytes": 216,
+    "sha256": "7bfbc678def9f0d3e65e41969204ca154aa3a4158263e3185cb64f446997fd80",
+    "git_blob": "b16b759ae8db574304512b704fe708cec0befb8d"
+  },
+  "evidence_map": {
+    "size_bytes": 3159,
+    "sha256": "731113ceaf1f195eb6ca3c35b4e2d66fdb3afc3d80085974bdef4a9397fddf35",
+    "git_blob": "cb319b6ee8410e10f5fb0fef5521157c05c58bc5"
+  },
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/actual-basis-and-correction.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9869,
+      "sha256": "6c8d94c29d87651fb74d4b6dfabc47da5bd3d380dc90c262874b09c275c5137a",
+      "git_blob": "15db6615252d5d2f403e7c700934afec5624d82a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/actual-report-source-selection.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 68613,
+      "sha256": "fb50d2166ff50718caa5546acb04f4b632aa8846b3373df66b57ef291b6e7a49",
+      "git_blob": "b52e11a468f03aa59466c9cbe738dd36760653ae"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/author-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7961,
+      "sha256": "5ef643b0c6dc9c5b0b1fdf7152bfd447aef9228dabc65a0ea9eda253c8c53f96",
+      "git_blob": "377e2029da63177018279687dfc1af747d438c98"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/author-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3469,
+      "sha256": "8816de1eae9b14b723b97e292abf055ac0f6016096de880115d2845cc6062910",
+      "git_blob": "7fb31a1b10c7af0683dec6eb7f71ceff2c405141"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 20781,
+      "sha256": "16d7a99e0a6537c85b4a7a33a407b04e40e021f1573c6221b87e3667fab5d241",
+      "git_blob": "e2187ac4aafdb600760672002840d3f645773b0c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/candidate/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 140948,
+      "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+      "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/ci-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7264,
+      "sha256": "fcaedae161770c77a1d6e7486327da6fab8f75331f9c23fa42be400afa8ea90c",
+      "git_blob": "c1226808618afd02710d26c5996d25fc8b2990f6"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/ci-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6221,
+      "sha256": "6bf8ca1b71615dbec33b80b75af72b977de4567e334ecc19e703e1c47aa4051c",
+      "git_blob": "5e217860124994ee08612b2303d14167de73e581"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/ci-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7073,
+      "sha256": "5a6a57a4e502a208fccc11e4208fd9e674611715a04bcef50b4feed69510e71d",
+      "git_blob": "a4fea189e92a3bde0f52905cdfc492288a75abcf"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 20198,
+      "sha256": "02fe8e8bdea8bae863d9ef066ebc5c11e08812e794f29aa179143c7feb591b28",
+      "git_blob": "ac22cf09f3105969d2ea2ba945e2ccecdcdabb25"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/native-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3886,
+      "sha256": "635a42e196bced7aa73736bd6409deac67eeb6d11d04e7817a9a1e46c5890229",
+      "git_blob": "4ea4146b7e2432c0769380e1669b0fa76e16b7d9"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/native-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1829,
+      "sha256": "3bb5965876ca2d176da1160b9a18fe80e72cab737108ffff328618df326d6c71",
+      "git_blob": "fec946a15b773ccc9928186e6cb4d15eb856da19"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/native-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7268,
+      "sha256": "1c1a118978cbcdb5530009e097571bc088982f778b48f5252483acaa666dd957",
+      "git_blob": "cd4c66c7fcb8d12cd78b2071d509a77b18c4ff0d"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4226,
+      "sha256": "a1b8cce6b93f2c4dd3aa783450c2308b3bed048ca55010e7ce99cbe334ef173e",
+      "git_blob": "746c587d8f1e3c5078ebe2b4d014fe9b59884cd1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/source-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 216,
+      "sha256": "7bfbc678def9f0d3e65e41969204ca154aa3a4158263e3185cb64f446997fd80",
+      "git_blob": "b16b759ae8db574304512b704fe708cec0befb8d"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2861,
+      "sha256": "a99ef3d40b8a552975ad5fe5a5eced46ccb560bf52c24060f0de217e1b3e28f5",
+      "git_blob": "aeccbb9d8870f991f770aa3d316a74dc46df42bb"
+    }
+  ],
+  "active_source_replacements": 1,
+  "active_source_additions": 0,
+  "production_changes": 0,
+  "workflow_changes_by_author": 0,
+  "actual_report": {
+    "size_bytes": 126075,
+    "sha256": "3924aa2782b0d52ba7301c5929baebd050b9d0a308489d67a6529b6de6cec94b",
+    "git_blob": "c58fa852e3ba6a8fbd7f38257a61ff06aac4f57e"
+  },
+  "baseline": {
+    "size_bytes": 125008,
+    "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+    "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+  },
+  "candidate": {
+    "size_bytes": 140948,
+    "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+    "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+  },
+  "unchanged_planner": {
+    "size_bytes": 7103,
+    "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+    "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+  },
+  "peers": {
+    "ci": {
+      "size_bytes": 7073,
+      "sha256": "5a6a57a4e502a208fccc11e4208fd9e674611715a04bcef50b4feed69510e71d",
+      "git_blob": "a4fea189e92a3bde0f52905cdfc492288a75abcf"
+    },
+    "native": {
+      "size_bytes": 7268,
+      "sha256": "1c1a118978cbcdb5530009e097571bc088982f778b48f5252483acaa666dd957",
+      "git_blob": "cd4c66c7fcb8d12cd78b2071d509a77b18c4ff0d"
+    },
+    "workflow_ci": "f102fe82ecf46588f54866f780500bd555211402"
+  },
+  "qualified_runtime": null,
+  "new_source_commit": null,
+  "new_tree": null,
+  "launch": null,
+  "original_endpoint_requests": 0,
+  "ref_changes": 0,
+  "java_native_execution": 0,
+  "scope": "Source-authoring handoff with both independent source peers. Exact immutable one-file FERRY correction and bounded actual basis; root complete-tree/launch and original runtime remain separate. Source copies under evidence are documentation only. No whole evidence tree may replace integration source.",
+  "supersedes_ci_only_snapshot": {
+    "size_bytes": 6508,
+    "sha256": "05317f070fcd10c0af96b99b664416baebeb225468c1ce8b3497508dc28d5622",
+    "git_blob": "d6a0d2a3648bf23d4a45acc5a0cd58a2df85b59f"
+  }
+}

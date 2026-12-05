@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "complete_original_windows_damage_receiver_job_log_custody",
+  "owner": "/root",
+  "run_id": 47458361666,
+  "job_id": 145477451146,
+  "attempt": 1,
+  "commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "terminal_metadata": "94cf7555a8a7cce5363deb13b9f095215a7f6950",
+  "intent": "c864f3838290989da2eac6af0ef5152c50fbe6e8",
+  "consumed_marker": "585cc8f7c1fe3011b101648f8acd01770da3396e",
+  "requests": 1,
+  "maximum": 1,
+  "original_log": {
+    "git_blob": "8e1708d9576e513900d25d30c481a79017ea1e7a",
+    "bytes": 595583,
+    "sha256": "1002c614d25541360a64f7bff585d0c5f01fff1f6b3c007f8a634ad7eef1da1d"
+  },
+  "complete_decoded_utf8_saved_before_analysis": true,
+  "bom_preserved": true,
+  "complete_readback_exact": true,
+  "analysis_performed": false,
+  "no_retry": true
+}

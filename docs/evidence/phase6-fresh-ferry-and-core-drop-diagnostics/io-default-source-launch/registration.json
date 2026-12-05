@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "exact_default_io_source_registration",
+  "commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "tree": "f670de1f88f900518b0d65a13be515740d223340",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "branch": "diagnostic/phase6-pinned-io-default-source-20261205",
+  "workflow": ".github/workflows/phase6-pinned-io-default-source.yml",
+  "run_id": 47463325956,
+  "job_id": 145493935241,
+  "job_name": "inspect-pinned-io-sources",
+  "attempt": 1,
+  "event": "push",
+  "state": "queued",
+  "launch_intent": "0b9d5a52600a282137d9ec9f2af30df5d5824eef",
+  "launch_readback": "e6bf012fbfe6d6c880da144937c39d5cc1102b07",
+  "filled_contract": "fe711c9fee60daf0da57145f212ec457333bc9ff",
+  "original_log_owner": "/root",
+  "original_log_request_budget": 1,
+  "original_log_requests": 0,
+  "original_artifact_requests": 0,
+  "scope": "Use observed default source output without duplicate result; fixed archive/source identity and complete process-log transport. Recovery pending; no native gameplay."
+}

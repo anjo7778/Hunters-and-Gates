@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "pending_one_workflow_source_map",
+  "ready": false,
+  "sole_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "branch": "diagnostic/phase6-pinned-io-default-source-20261205",
+  "tree_elements": [
+    {
+      "path": ".github/workflows/phase6-pinned-io-default-source.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7f0aa955cff83111ecb2ef7a138545c7de0cfe2"
+    }
+  ],
+  "note": "After source and concrete-tree review, root may fill only the single ready scalar. This map retains the unfilled pending workflow; the actual ready workflow belongs to the separately verified candidate."
+}

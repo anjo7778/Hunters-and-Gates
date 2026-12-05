@@ -1,0 +1,11 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    enable {
+        version = '21.1.259'
+        disableRecompilation = false
+    }
+}

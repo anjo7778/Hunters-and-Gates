@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "one_original_log_request_intent",
+  "owner": "/root",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47459210328,
+  "job_id": 145480278244,
+  "attempt": 1,
+  "commit": "90e726976d72392ed4451da12c4b8c9101cebb01",
+  "terminal_metadata": "61c5a622c58a47e9c7354158fb2e51bcc6eda221",
+  "maximum": 1,
+  "requests_before": 0,
+  "policy": "Save full exact decoded UTF-8 including BOM before analysis. Transport failure consumes budget permanently; no retry or alternate original."
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "root_complete_ferry_preparation_source_review",
+  "parent": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "base": {
+    "size_bytes": 125008,
+    "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+    "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+  },
+  "candidate": {
+    "size_bytes": 140948,
+    "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+    "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+  },
+  "derivation": "ac22cf09f3105969d2ea2ba945e2ccecdcdabb25",
+  "all_ten_indexed_forward_and_reverse_spans": true,
+  "independent_source_peer": "a4fea189e92a3bde0f52905cdfc492288a75abcf",
+  "independent_source_proof": "5e217860124994ee08612b2303d14167de73e581",
+  "wrapper": {
+    "size_bytes": 2724,
+    "sha256": "d0c4c34b3944a1ff3db77b1ee9a7312a3b01d9076ea792868b6d7a4d41735078",
+    "git_blob": "45a413b108ce26512711380a5230b3a7716e48f5"
+  },
+  "wrapper_derivation": "37c4a2d11a530a31b535d47fd073c635d13cced6",
+  "independent_wrapper_peer": "f102fe82ecf46588f54866f780500bd555211402",
+  "scope": "FERRY-only real supported approach and ordinary key inputs. Original rail boolean and complete selector retained. Separate actor/world/paid ticket/leg/exact-door preparation observes supported crouch and actual same-vehicle closure before fresh full selector and actual standing release. Actual attachment resets preparation; no native timer/guard/custody/reach/planner/deadline change.",
+  "runtime": "pending full original ferry journey; source review does not establish efficacy",
+  "review_limit": "Original dry support planner and collision/chunk predicates are reused unchanged; no stronger loading guarantee inferred."
+}

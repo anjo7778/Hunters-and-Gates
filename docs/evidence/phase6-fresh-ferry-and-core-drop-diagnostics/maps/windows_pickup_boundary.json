@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-windows-db6-original-drop-pickup-boundary/",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-windows-db6-original-drop-pickup-boundary/review.json",
+      "size_bytes": 6342,
+      "sha256": "fdb20d0c929e22fa6883753090a3cad514f8177a726e9b9a6111c02a4b143ae2",
+      "git_blob": "bcce2ea02415c4072f344730dfb78219d1c98020"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-db6-original-drop-pickup-boundary/literal-source-and-original-proof.json",
+      "size_bytes": 48273,
+      "sha256": "e901d09e06d4490d4655f99f40be8494ccbff61184ac4fb8d57c755b8e635720",
+      "git_blob": "7ff13995dfee3835ba6ffbe9c9a8b3b5d2fed9f2"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-db6-original-drop-pickup-boundary/bounded-native-source-availability.json",
+      "size_bytes": 1127,
+      "sha256": "4b64f52e924771ea36f412c82de67762326ac22354eabb483f17971a30360296",
+      "git_blob": "fd525c0ef50aa2e126e19fb8810e416cffb410f8"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-windows-db6-original-drop-pickup-boundary/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bcce2ea02415c4072f344730dfb78219d1c98020"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-db6-original-drop-pickup-boundary/literal-source-and-original-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ff13995dfee3835ba6ffbe9c9a8b3b5d2fed9f2"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-db6-original-drop-pickup-boundary/bounded-native-source-availability.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd525c0ef50aa2e126e19fb8810e416cffb410f8"
+    }
+  ]
+}

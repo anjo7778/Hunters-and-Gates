@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "ferry_supported_fresh_opening_atomic_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-fresh-opening-20261205",
+  "commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "tree": "b9c134684f265632614976753b855cc2eadacf4d",
+  "ordered_parents": [
+    "d17238bbd54c6a75834b05249d135f6175f77d0e"
+  ],
+  "filled_contract": "11fbe476d38c52ec6e5d6817c55b0c7da8f83541",
+  "full_plan": "546d0dd9520ebcca04336529dfd142775f00b422",
+  "root_tree_proof": "aef48151f520d2f9c491037e531c87099c3beb24",
+  "independent_tree_peer": "be7882615ac004e8851df20f0d1e5816502cd659",
+  "fresh_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "action": "Atomic new branch create only",
+  "original_log_budget": 1,
+  "original_log_owner": "/root",
+  "original_artifact_requests": 0
+}

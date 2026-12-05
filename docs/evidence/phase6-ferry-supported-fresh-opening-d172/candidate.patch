@@ -1,0 +1,295 @@
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+index b8d399dc173ea37414ffce3f4c9c44796b6d6e2a..80ffc0f45a90187ec178e5febd05187f184dc074 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+@@ -160,6 +160,10 @@
+         long railPreparationEvents;
+         RailPreparedWindow railPreparedWindow;
+         final ArrayDeque<Map<String,Object>> railPreparationHistory=new ArrayDeque<>();
++        FerryPreparation ferryPreparation;
++        int ferryPreparationSequence;
++        long ferryPreparationEvents;
++        final ArrayDeque<Map<String,Object>> ferryPreparationHistory=new ArrayDeque<>();
+         Vec3 approachDoor;
+         List<Vec3> approachPath=List.of();
+         int approachPoint;
+@@ -186,6 +190,24 @@
+             this.sequence=sequence;this.door=door;this.player=player;this.goal=goal;this.support=support;
+         }
+     }
++    /** One paid ferry leg, actual client body and exact rendered native door. */
++    private static final class FerryPreparation {
++        final int sequence,leg;
++        final UUID ticket;
++        final String journey;
++        final net.minecraft.client.player.LocalPlayer player;
++        final net.minecraft.client.multiplayer.ClientLevel level;
++        final Door door;
++        List<Vec3> path=List.of();
++        int point;
++        Vec3 from,goal;
++        long plannedAt;
++        RailSupport recovery,support;
++        boolean pathReleased,held,heldRecorded,closed,released,entering;
++        FerryPreparation(int sequence,Ride ride,int leg,net.minecraft.client.player.LocalPlayer player,net.minecraft.client.multiplayer.ClientLevel level,Door door){
++            this.sequence=sequence;this.ticket=ride.ticket;this.journey=ride.name;this.leg=leg;this.player=player;this.level=level;this.door=door;
++        }
++    }
+     private record RailBoardingObservation(NativeTimetableObservation.Reading reading,
+             Map<String,Object> serverPlayer,String reason,Map<String,Object> triggerClient){}
+     private record EndpointRequest(ServerLevel level,ChunkPos position,UUID owner,
+@@ -471,7 +493,7 @@
+     void abandonEndpointExploration(){
+         stopWalking();
+         for(var ride:List.of(train,returnTrain,metro,flight,charter,ferry,returnFerry))
+-            for(var leg:ride.legs)leg.railPreparedWindow=null;
++            for(var leg:ride.legs){leg.railPreparedWindow=null;leg.ferryPreparation=null;}
+         var server=mc.getSingleplayerServer();
+         if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
+     }
+@@ -480,6 +502,7 @@
+      * calls startRiding or constructs replacement boarding geometry. */
+     private boolean walkIntoVehicle(Ride ride,Leg leg){
+         boolean rail=ride.filter.equals("RAIL")||ride.filter.equals("METRO");
++        boolean ferry=ride.filter.equals("FERRY");
+         if(RailPassengerProtocolObservation.enabled()){
+             int selectedCar=leg.door.get("car") instanceof Number value?value.intValue():-1;
+             RailPassengerProtocolObservation.select(rail||RailPassengerProtocolObservation.ferryEnabled()&&ride.filter.equals("FERRY"),
+@@ -491,6 +514,7 @@
+         boolean bounded=boundedNativeWait(ride);
+         if(bounded&&!nativeWait(ride,leg))return false;
+         if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
++            if(ferry)resetFerryPreparation(ride,leg,"native_local_attachment_observed");
+             if(rail&&bounded&&(leg.nativeReading==null||!leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))){
+                 continueRailRiderInput(ride,leg);return false;
+             }
+@@ -498,8 +522,11 @@
+             stopWalking();
+             return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
+         }
++        if(ferry&&leg.ferryPreparation!=null&&(!ferryContextMatches(ride,leg,leg.ferryPreparation)||mc.level==null||mc.screen!=null))
++            resetFerryPreparation(ride,leg,"client_or_paid_context_invalidated");
+         if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}
+         if(rail&&leg.railPreparedWindow!=null)holdRailPreparedWindow(ride,leg);
++        if(ferry)holdFerryPreparation(ride,leg);
+         long now=System.nanoTime();
+         // Keep a bounded recent window throughout the existing finite wait.
+         // A one-time first-four-minutes sample misses later native door stops.
+@@ -515,6 +542,7 @@
+             boolean route=extra.getThisRouteId()==leg.nativeRoute||extra.getNextRouteId()==leg.nativeRoute;
+             boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&vehicle.persistentVehicleData.checkCanOpenDoors();
+             if(rail&&!open)observePreparedRailClosure(ride,leg,vehicle);
++            if(ferry&&!open)observePreparedFerryClosure(ride,leg,vehicle);
+             if(origin)counts[1]++;
+             if(origin&&destination&&route)counts[2]++;
+             if(diagnostic&&fleetFacts.size()<6&&(origin||route)){
+@@ -600,6 +628,13 @@
+                 }
+                 return false;
+             }
++            if(ferry){
++                var prepared=leg.ferryPreparation;
++                if(prepared!=null&&prepared.released)resetFerryPreparation(ride,leg,"eligible_open_door_lost");
++                else if(prepared!=null&&prepared.support==null){resetFerryPath(prepared);prepared.recovery=null;}
++                mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
++                return false;
++            }
+             if(!airMode(ride)||!guideAirApproach(ride,leg,null))stopWalking();
+             return false;
+         }
+@@ -630,6 +665,7 @@
+         if(RailPassengerProtocolObservation.ferryEnabled()&&ride.filter.equals("FERRY"))
+             RailPassengerProtocolObservation.select(true,mc.player,ride.ticket,ride.name,ride.legs.indexOf(leg)+1,
+                     selected.vehicle,selected.car,selected.model);
++        if(ferry&&!guideFerryPreparation(ride,leg,selected))return false;
+         if(airMode(ride)){
+             if(atAirDoorPad(selected.target)){
+                 leg.approachPath=List.of();leg.approachPoint=0;
+@@ -645,6 +681,187 @@
+         return false;
+     }
+     private record RailSupport(BlockPos block,AABB top,Vec3 center) {}
++    /** Ferry preparation stays on ordinary loaded support until a fresh opening.
++     * It never changes a native rider, packet, door, timer, platform or ticket. */
++    private boolean ferryContextMatches(Ride ride,Leg leg,FerryPreparation prepared){
++        return prepared!=null&&prepared.player==mc.player&&prepared.level==mc.level&&prepared.ticket!=null&&prepared.ticket.equals(ride.ticket)
++                &&prepared.journey.equals(ride.name)&&prepared.leg==ride.legs.indexOf(leg)+1;
++    }
++    private void resetFerryPreparation(Ride ride,Leg leg,String reason){
++        var prepared=leg.ferryPreparation;leg.ferryPreparation=null;
++        if(prepared!=null)recordFerryPreparation(ride,leg,prepared,reason,null);
++    }
++    private static void resetFerryPath(FerryPreparation prepared){
++        prepared.path=List.of();prepared.point=0;prepared.from=null;prepared.plannedAt=0;prepared.pathReleased=false;
++    }
++    private boolean ferrySupportMatches(FerryPreparation prepared){
++        if(mc.player!=prepared.player||mc.level==null||mc.level!=prepared.level||prepared.support==null||prepared.goal==null||!mc.player.onGround())return false;
++        var body=mc.player.getBoundingBox();
++        return prepared.goal.subtract(mc.player.position()).horizontalDistanceSqr()<.01
++                &&Math.abs(prepared.goal.y-mc.player.getY())<.02
++                &&railSupports().stream().anyMatch(s->s.block.equals(prepared.support.block)&&s.top.equals(prepared.support.top)
++                        &&body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5
++                        &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5);
++    }
++    private void holdFerryPreparation(Ride ride,Leg leg){
++        var prepared=leg.ferryPreparation;
++        if(prepared==null||prepared.support==null||prepared.released)return;
++        if(!ferryContextMatches(ride,leg,prepared)||!ferrySupportMatches(prepared)){
++            resetFerryPreparation(ride,leg,"held_support_or_context_invalidated");return;
++        }
++        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
++        prepared.held=mc.player.isShiftKeyDown()&&mc.player.isCrouching()
++                &&!mc.options.keyUp.isDown()&&!mc.options.keyJump.isDown();
++        if(prepared.held&&!prepared.heldRecorded){
++            prepared.heldRecorded=true;recordFerryPreparation(ride,leg,prepared,"actual_crouched_hold",null);
++        }
++    }
++    private void observePreparedFerryClosure(Ride ride,Leg leg,VehicleExtension vehicle){
++        var prepared=leg.ferryPreparation;
++        if(!ferryContextMatches(ride,leg,prepared)||!prepared.held||prepared.closed||prepared.released
++                ||vehicle.getId()!=prepared.door.vehicle)return;
++        double multiplier=vehicle.vehicleExtraData.getDoorMultiplier();
++        if(multiplier<=0){
++            prepared.closed=true;recordFerryPreparation(ride,leg,prepared,"positive_same_vehicle_closure",multiplier);
++        }
++    }
++    private boolean releaseFerryEntry(Ride ride,Leg leg,FerryPreparation prepared){
++        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(false);
++        if(!prepared.entering){
++            if(!ferrySupportMatches(prepared)){resetFerryPreparation(ride,leg,"support_lost_before_standing_release");return false;}
++            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return false;
++            prepared.entering=true;recordFerryPreparation(ride,leg,prepared,"actual_standing_release",null);
++        }
++        boolean standing=!mc.player.isShiftKeyDown()&&!mc.player.isCrouching()&&!mc.options.keyShift.isDown();
++        if(standing&&Math.abs(mc.player.getY()-prepared.door.target.y)<.65
++                &&new Vec3(mc.player.getX(),prepared.door.target.y,mc.player.getZ()).distanceToSqr(prepared.door.target)<=1.8*1.8)return true;
++        resetFerryPreparation(ride,leg,"entry_pad_or_posture_invalidated");return false;
++    }
++    private boolean guideFerryPreparation(Ride ride,Leg leg,Door door){
++        var prepared=leg.ferryPreparation;
++        if(!ferryContextMatches(ride,leg,prepared)||!sameRailDoor(prepared.door,door)){
++            resetFerryPreparation(ride,leg,"selected_door_or_context_changed");
++            prepared=new FerryPreparation(++leg.ferryPreparationSequence,ride,ride.legs.indexOf(leg)+1,mc.player,mc.level,door);
++            leg.ferryPreparation=prepared;
++        }
++        // This caller has just passed the original complete open-door selector.
++        // A released authorization is local to this exact actor/ticket/leg/door.
++        if(prepared.released)return releaseFerryEntry(ride,leg,prepared);
++        if(prepared.support!=null){
++            if(!prepared.held||!prepared.closed)return false;
++            prepared.released=true;recordFerryPreparation(ride,leg,prepared,"fresh_same_door_revalidated",null);
++            return releaseFerryEntry(ride,leg,prepared);
++        }
++        var supports=railSupports();var body=mc.player.getBoundingBox();
++        var centerFloor=BlockPos.containing(mc.player.position().add(0,-1e-5,0));
++        boolean supported=supports.stream().anyMatch(s->s.block.equals(centerFloor)
++                &&mc.player.getX()>=s.top.minX&&mc.player.getX()<=s.top.maxX
++                &&mc.player.getZ()>=s.top.minZ&&mc.player.getZ()<=s.top.maxZ);
++        boolean firm=supports.stream().anyMatch(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5
++                &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5);
++        boolean standing=!mc.player.isShiftKeyDown()&&!mc.player.isCrouching()&&!mc.options.keyShift.isDown();
++        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);
++        if(!prepared.path.isEmpty()&&(prepared.point>=prepared.path.size()
++                ||!onRailApproachSegment(mc.player.position(),prepared.from,prepared.path.get(prepared.point))))resetFerryPath(prepared);
++        if((!prepared.pathReleased||!standing)&&(prepared.recovery!=null||!firm)){
++            setRailWaitingCrouch(true);
++            if(!mc.player.onGround()||!mc.player.isShiftKeyDown()||!mc.player.isCrouching())return false;
++            resetFerryPath(prepared);
++            if(prepared.recovery==null){if(supports.isEmpty())return false;prepared.recovery=supports.getFirst();}
++            var expected=prepared.recovery;
++            var original=supports.stream().filter(s->s.block.equals(expected.block)&&s.top.equals(expected.top)).findFirst().orElse(null);
++            if(original==null){prepared.recovery=null;return false;}
++            var delta=original.center.subtract(mc.player.position());
++            boolean centered=delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02
++                    &&body.minX>=original.top.minX+1e-5&&body.maxX<=original.top.maxX-1e-5
++                    &&body.minZ>=original.top.minZ+1e-5&&body.maxZ<=original.top.maxZ-1e-5;
++            if(!centered){
++                mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
++                mc.options.keyUp.setDown(true);return false;
++            }
++            prepared.recovery=null;
++        }
++        long now=System.nanoTime();
++        if(prepared.path.isEmpty()){
++            if(!mc.player.onGround()||!firm){setRailWaitingCrouch(true);return false;}
++            if(prepared.plannedAt==0||now-prepared.plannedAt>=1_000_000_000L){
++                prepared.plannedAt=now;
++                prepared.path=BoardingApproachPath.find(mc.level,mc.level::hasChunkAt,mc.player.position(),door.target,
++                        mc.player.getBbWidth(),mc.player.getBbHeight(),s->s.getBlock() instanceof org.mtr.block.PlatformHelper).orElse(List.of());
++                prepared.point=0;prepared.from=mc.player.position();
++                if(!prepared.path.isEmpty())prepared.goal=prepared.path.getLast();
++            }
++            if(prepared.path.isEmpty()){setRailWaitingCrouch(true);return false;}
++        }
++        var point=prepared.path.get(prepared.point);var goal=prepared.path.getLast();
++        if(!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())
++                ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,goal,mc.player.getBbWidth(),mc.player.getBbHeight())){
++            resetFerryPath(prepared);setRailWaitingCrouch(true);return false;
++        }
++        if(!prepared.pathReleased||!standing){
++            if(!firm||!mc.player.onGround()){resetFerryPath(prepared);setRailWaitingCrouch(true);return false;}
++            prepared.pathReleased=true;setRailWaitingCrouch(false);
++            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return false;
++        }
++        if(supported&&atAirDoorPad(door.target)&&firm&&mc.player.onGround()
++                &&goal.subtract(mc.player.position()).horizontalDistanceSqr()<.01&&Math.abs(goal.y-mc.player.getY())<.02){
++            var support=supports.stream().filter(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5
++                    &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5).findFirst().orElse(null);
++            if(support!=null){
++                prepared.goal=goal;prepared.support=support;resetFerryPath(prepared);
++                mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
++                recordFerryPreparation(ride,leg,prepared,"supported_goal_prepared",null);return false;
++            }
++        }
++        while(prepared.point<prepared.path.size()){
++            point=prepared.path.get(prepared.point);var delta=point.subtract(mc.player.position());
++            boolean last=prepared.point==prepared.path.size()-1;
++            if(!last&&delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02){
++                prepared.from=point;prepared.point++;continue;
++            }
++            if(last&&delta.horizontalDistanceSqr()<1e-8&&Math.abs(delta.y)<.02
++                    ||!onRailApproachSegment(mc.player.position(),prepared.from,point)
++                    ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())){
++                resetFerryPath(prepared);setRailWaitingCrouch(true);return false;
++            }
++            mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
++            mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
++            return false;
++        }
++        return false;
++    }
++    private void recordFerryPreparation(Ride ride,Leg leg,FerryPreparation prepared,String phase,Double multiplier){
++        var facts=new LinkedHashMap<String,Object>();
++        facts.put("schema",1);facts.put("phase",phase);facts.put("preparation",prepared.sequence);
++        facts.put("journey",prepared.journey);facts.put("leg",prepared.leg);facts.put("ticket",prepared.ticket.toString());
++        facts.put("owner",prepared.player.getUUID().toString());facts.put("same_current_actor",prepared.player==mc.player);facts.put("same_current_world",prepared.level==mc.level);
++        facts.put("observation_nanos",Long.toString(System.nanoTime()));
++        if(mc.level!=null)facts.put("client_tick",mc.level.getGameTime());
++        if(mc.player==prepared.player){
++            facts.put("actual_position",point(mc.player.position()));
++            facts.put("actual_crouching",mc.player.isCrouching());facts.put("actual_shift",mc.player.isShiftKeyDown());
++        }
++        facts.put("native_vehicle",Long.toString(prepared.door.vehicle));facts.put("native_model",prepared.door.model);facts.put("car",prepared.door.car);
++        facts.put("native_route",Long.toString(leg.nativeRoute));facts.put("origin_platform",Long.toString(leg.originPlatform));
++        facts.put("native_door_box",List.of(prepared.door.box.minX,prepared.door.box.minY,prepared.door.box.minZ,prepared.door.box.maxX,prepared.door.box.maxY,prepared.door.box.maxZ));
++        facts.put("world_target",point(prepared.door.target));if(prepared.goal!=null)facts.put("platform_goal",point(prepared.goal));
++        facts.put("crouched_hold_observed",prepared.held);facts.put("positive_closure_observed",prepared.closed);
++        facts.put("retained_prepared_support",prepared.support!=null);
++        facts.put("fresh_window_released",prepared.released);facts.put("actual_standing_release",prepared.entering);
++        if(multiplier!=null)facts.put("observed_door_multiplier",multiplier);
++        if(prepared.support!=null){
++            facts.put("retained_support_block",List.of(prepared.support.block.getX(),prepared.support.block.getY(),prepared.support.block.getZ()));
++            var top=prepared.support.top;facts.put("retained_collision_top",List.of(top.minX,top.minY,top.minZ,top.maxX,top.maxY,top.maxZ));
++        }
++        var safe=Map.copyOf(facts);leg.ferryPreparationEvents++;
++        if(leg.ferryPreparationHistory.size()==8)leg.ferryPreparationHistory.removeFirst();
++        leg.ferryPreparationHistory.addLast(safe);
++        h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_fresh_ferry_window",Map.of(
++                "schema",1,"history_limit",8,"events_total",leg.ferryPreparationEvents,"events_omitted",Math.max(0,leg.ferryPreparationEvents-8),
++                "history",List.copyOf(leg.ferryPreparationHistory),
++                "scope","Last eight FERRY-only preparation transitions; real full support, actual crouch, same-vehicle closure and fresh exact-door selection. Local attachment is not authority admission; native clocks, timers, guards and deadlines are unchanged."));
++        if(leg.ferryPreparationEvents<=8)LOG.info("HG_FERRY_FRESH_OPENING {}",new com.google.gson.Gson().toJson(safe));
++    }
+     /** Native client entry can precede its ordinary position packet. Finish a
+      * small real walking input inside that same car, then wait for the original
+      * authoritative rider check. No packet, rider or timer state is assigned. */

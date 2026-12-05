@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "ferry_only_preparation_static_preservation_proof",
+  "source": {
+    "size_bytes": 140948,
+    "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+    "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+  },
+  "base": {
+    "size_bytes": 125008,
+    "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+    "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+  },
+  "indexed_derivation": {
+    "size_bytes": 20198,
+    "sha256": "02fe8e8bdea8bae863d9ef066ebc5c11e08812e794f29aa179143c7feb591b28",
+    "git_blob": "ac22cf09f3105969d2ea2ba945e2ccecdcdabb25"
+  },
+  "patch": {
+    "size_bytes": 20781,
+    "sha256": "16d7a99e0a6537c85b4a7a33a407b04e40e021f1573c6221b87e3667fab5d241",
+    "git_blob": "e2187ac4aafdb600760672002840d3f645773b0c"
+  },
+  "indexed_spans": 10,
+  "unified_hunks": 10,
+  "complete_forward_reverse": true,
+  "protected_spans": [
+    {
+      "label": "complete_original_rail_air_native_wait_and_remaining_suffix",
+      "size_bytes": 76424,
+      "sha256": "431128e86b9824b8e74c6f36397b3ce4b2ebe9db0a8febc67551dbad2703de68",
+      "git_blob": "49afca1a10635e17b4a710ef52cb33adc9477282"
+    },
+    {
+      "label": "all_original_purchase_placement_leg_acceptance_pause_and_endpoint_actions",
+      "size_bytes": 24584,
+      "sha256": "33344e5b58e5963878fc4f8cc83e35888da71266c711a1f325dd99e549c3c5f8",
+      "git_blob": "4fbf30a1a79f20d31510862ca0c2b9dc6185bd13"
+    },
+    {
+      "label": "original_observer_selection",
+      "size_bytes": 435,
+      "sha256": "3b1d4f6b7ad8c44188847568912466a343e541bcb0b977a4ac1a225747751de2",
+      "git_blob": "89b549bd97f0df84fc012ea04f017990e15b7aca"
+    },
+    {
+      "label": "original_rail_native_rider_ack_branch",
+      "size_bytes": 495,
+      "sha256": "25012652d621989441020683a2c6a14fb335c7944d730e2df917978ff4e904aa",
+      "git_blob": "697a87e5a2d4a8200f618c2bfaab682c4d560b47"
+    },
+    {
+      "label": "original_rail_null_selection",
+      "size_bytes": 1334,
+      "sha256": "11315a92efee76afe3a5e7ee15003919cd7bd7456290596c5921a06feaa4f927",
+      "git_blob": "c0f955028836447bbdc64709204eb3db9667066f"
+    },
+    {
+      "label": "original_rail_prepared_selector_and_guide",
+      "size_bytes": 1748,
+      "sha256": "97ff97cf471d2d115975bab45243b48c74dc0372b32ce563a1474d2f1fc1c725",
+      "git_blob": "0c8ec317cb953b2670966080e074309f3ea3597a"
+    },
+    {
+      "label": "original_air_approach_and_final_input",
+      "size_bytes": 700,
+      "sha256": "4c72c1525cfcaeaef8a2eedce97d21e95114f1fe6587fb3582f3ff45e0b25372",
+      "git_blob": "8ca71d8d25a2e2a139c1ef18040434ac8ff895cb"
+    }
+  ],
+  "original_rail_mode_and_current_open_selector_exact": true,
+  "all_original_rail_air_native_wait_and_pause_bytes_retained": true,
+  "unchanged_planner": {
+    "size_bytes": 7103,
+    "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+    "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+  },
+  "positive_closure_only": true,
+  "actual_actor_world_paid_context_and_exact_door_bound": true,
+  "reset_lifecycle_explicit": true,
+  "history_limit": 8,
+  "maximum_logged_phase_transitions_per_leg": 8,
+  "all_added_gameplay_guidance_is_ferry_only": true,
+  "no_new_position_or_native_authority_or_chunk_ticket_action": true,
+  "scope": "Pure V8 source and patch verification only. No compiled Java, Mixin, native execution, synthetic gameplay acceptance or original endpoint."
+}

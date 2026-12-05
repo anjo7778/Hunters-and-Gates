@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "exact_pr_progress_update_readback",
+  "pr": 206,
+  "intent": "45e037c8c9785c4876a833a5f424ea3d7cd01e33",
+  "body": {
+    "size_bytes": 32346,
+    "sha256": "de6aeb0278f516dfaecf68c3275a582921e224414fb0fd10339151e1e6ab0b31",
+    "git_blob": "d4997ac6b74a725fbd4bf16686094c370559b81b"
+  },
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "title_preserved": true,
+  "protected_suffix_exact": true,
+  "original_submission_characters": 6179,
+  "qualification_unchanged": true,
+  "scope": "Observed diagnostic progress only; no source/merge/release change"
+}

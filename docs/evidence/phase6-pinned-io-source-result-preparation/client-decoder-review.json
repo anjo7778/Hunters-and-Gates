@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "independent_corrected_io_source_decoder_peer",
+  "reviewer": "merge_client_acceptance",
+  "status": "CLEAR_STATIC_SOURCE_SCOPE_RUNTIME_RECOVERY_PENDING",
+  "candidate": {
+    "size_bytes": 33186,
+    "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+    "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518"
+  },
+  "base": {
+    "size_bytes": 31057,
+    "sha256": "0bfdc73eaa8a8f1ff0d1d307ed1474af756e8f1d5002c70d84bd96ae0a8873d2",
+    "git_blob": "56609fff6b72ed70a388f75585a99b8aa9c52c73"
+  },
+  "paired_producer": {
+    "size_bytes": 24274,
+    "sha256": "8c4fef5f5e930e04746fff91f645517718c57bc3ab5a9ede2c051993b9a75825",
+    "git_blob": "6d3e201b6c59dd141047a47525228288115194ec"
+  },
+  "pending_spec": {
+    "size_bytes": 11802,
+    "sha256": "bfd92880cac402213bc8693c3647ad077a300d2b2573542987bf870561e310fa",
+    "git_blob": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f"
+  },
+  "indexed_derivation": {
+    "size_bytes": 62800,
+    "sha256": "1608e9d7b573b3afa7c623f3539a5a773a68fa4c82c215159b159cdee8eb8423",
+    "git_blob": "2bbd5fc1e9d87548b1c068c49bb7a5d8d13db5bd"
+  },
+  "unified_artifact_patch": {
+    "size_bytes": 59704,
+    "sha256": "8e2199a161162b76eaf5a3fc2ceb2846b460eb19006e789e7ceb182984b5cc61",
+    "git_blob": "da32c74216635a516addb8aa88b68f06fe8a6208"
+  },
+  "proof": {
+    "size_bytes": 3615,
+    "sha256": "7a2f31f1466e707dbcfc9104f40f4c50126be760a61eee9e3f52d275f48c7740",
+    "git_blob": "6f65e74e8c3d23b811b152422c6910470c3ccce8"
+  },
+  "checker": {
+    "size_bytes": 7445,
+    "sha256": "2a1e4c42049946bc8e92030e27bbf83bdd9f98670cc926487bb1e68bfec0ef0b",
+    "git_blob": "6c766825674574ca6fee7e2e6aeb11c65a08a84f"
+  },
+  "saved_failure_log": {
+    "size_bytes": 3033,
+    "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",
+    "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0"
+  },
+  "findings": [
+    {
+      "area": "evidence-supported result key",
+      "finding": "The saved exact 3033-byte subprocess log reports Unknown result: sourcesWithNeoForge and explicitly lists gameSourcesWithNeoForge. The decoder's embedded mini-project pins the latter. The pending specification changes only its distinct helper branch and this four-byte project-text correction plus its exact text identity; archive, versions, source checkout/ordered parents, eight source pins, twenty selected members and all bounds remain exact."
+    },
+    {
+      "area": "complete source preservation",
+      "finding": "All eighteen indexed decoder spans and all eleven decoder unified hunks independently reconstruct the full original and full candidate in both directions. The complete scalar/digest helpers, anchored frame-control loop, caller/saved-log identity checks and Java-source text accessor remain byte-identical. The fixed pending specification equals the separately fetched 1afce bytes as parsed JSON."
+    },
+    {
+      "area": "optional retained process log",
+      "finding": "The new fixed role is dependency-source-materialization.log, immediately after the inspection receipt when a stopped retained identity exists and its whole file fits. The decoder requires both process and output-reader stopped, the exact retained path, byte count equal to bytes_retained, and its byte/SHA256/Git identity. These requirements match the producer's post-stop file rehash and raw export. Absence creates an explicit unavailable state, not an invented file."
+    },
+    {
+      "area": "file completeness versus capture",
+      "finding": "The frame complete=true identifies the entire retained process-log file. hosted_capture_complete separately requires stopped producer/reader, EOF and no timeout, overflow or reader error; it does not mislabel a nonzero process exit as incomplete capture. Return code and all capture flags are returned unchanged. A complete retained file may therefore honestly contain only a bounded or interrupted subprocess capture."
+    },
+    {
+      "area": "bounds and omissions",
+      "finding": "The writer and decoder reserve 262144 bytes for the receipt, consider the optional process log before the twenty fixed source members, then use the same 4194304-byte aggregate decision. A process log may be retained up to4194304 bytes but cannot be emitted in full when it and the receipt reserve exceed the aggregate; the exact omission is authenticated in portable_files and COMPLETE. Emitted order, omitted entries and every frame identity must match exactly. No truncated prefix is accepted as a whole-file frame."
+    },
+    {
+      "area": "UTF8 and source scope",
+      "finding": "The process log remains authoritative raw bytes if strict UTF8 reports one of the four recognized encoding failures, with text null and no guessed charset/replacement. Inspection remains strict JSON/UTF8; complete Java sources still require valid strict text. The original source member identity, CRC/historical-pin and required-method checks are preserved. The Java-source accessor cannot treat the process log as a source member."
+    },
+    {
+      "area": "completion and custody",
+      "finding": "Complete recovery still requires the hosted complete state, exact source/checkout/post-read bindings, all twenty complete sources, all fixed frames with no portable omission, and all required source texts. The saved Actions log's exact UTF8/SHA256/Git identity and externally supplied helper/run/job/attempt are required before parsing. Numeric job identity and actual helper tree/sole parent remain external custody responsibilities; they are not invented by the payload."
+    }
+  ],
+  "limitations": [
+    "This peer covers the decoder delta and its static relationship with the fetched producer. CI owns the full producer/workflow acquisition and credential review; no duplicate producer clearance is implied.",
+    "Only pure source reconstruction was executed. The decoder factory and parseHostedLog were not invoked; no actual or synthetic transport log was accepted.",
+    "The exact historical archive gate remains 9400903 bytes/SHA256 cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3. Successful new materialization or source recovery is not claimed.",
+    "Whole archive and all-member CRC/source-worktree checks are hosted inspector claims bound by the receipt; the portable decoder independently verifies only emitted bytes and stated fixed identities.",
+    "No original Actions endpoint, ZIP acquisition, JVM/native execution, ref, gameplay acceptance, cause determination or source behavior correction was performed."
+  ],
+  "requested_source_edits": [],
+  "original_endpoint_requests": 0,
+  "ref_mutations": 0,
+  "parser_factory_invocations": 0
+}

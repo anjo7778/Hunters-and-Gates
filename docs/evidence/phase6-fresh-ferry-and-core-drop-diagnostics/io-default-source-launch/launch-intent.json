@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "default_io_source_atomic_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-pinned-io-default-source-20261205",
+  "commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "tree": "f670de1f88f900518b0d65a13be515740d223340",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "filled_contract": "fe711c9fee60daf0da57145f212ec457333bc9ff",
+  "full_plan": "e583160800682b0c825005cb80ba6804b5ce7717",
+  "root_tree_proof": "f08efcdd739eed4aef4cd69adc982a2ff109756d",
+  "independent_tree_peer": "a9798a76a17f517d74eb7aa9b0584df4ac5fe926",
+  "fresh_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "action": "Atomic new branch create only",
+  "original_log_budget": 1,
+  "original_log_owner": "/root",
+  "original_artifact_requests": 0,
+  "native_gameplay": false,
+  "archive_acceptance": "Mandatory historical identity remains pending"
+}

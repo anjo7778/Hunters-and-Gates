@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "root_filled_ferry_supported_fresh_opening_contract",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-fresh-opening-20261205",
+  "workflow": ".github/workflows/phase6-ferry-fresh-opening.yml",
+  "commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "tree": "b9c134684f265632614976753b855cc2eadacf4d",
+  "ordered_parents": [
+    "d17238bbd54c6a75834b05249d135f6175f77d0e"
+  ],
+  "source": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "baseline": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a",
+    "candidate": "80ffc0f45a90187ec178e5febd05187f184dc074",
+    "derivation": "ac22cf09f3105969d2ea2ba945e2ccecdcdabb25",
+    "scope": "FERRY-only supported ordinary approach, actual crouched hold, positive same-vehicle closure, full same-door fresh selector, actual standing release; per actor/world/ticket/leg/door state and complete lifecycle resets."
+  },
+  "workflow_blob": "45a413b108ce26512711380a5230b3a7716e48f5",
+  "whole_native_job": "Complete original9-step ferry job,45-minute job and35-minute native process/30-second kill; full runtime/resources/seed70/eight countries4096/three regionals; original24-second return pause and reopen/strict verifier/collector/14-day retention exact.",
+  "actual_basis": {
+    "commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+    "run_id": 47449385212,
+    "job_id": 145446965519,
+    "log": "4311e2f0a5a76f7d7868fabd293374bafd5485e3",
+    "whole_report": "c58fa852e3ba6a8fbd7f38257a61ff06aac4f57e",
+    "whole_protocol": "f356594bdf104c43a01e6fc6e583ef86ae51b3a3",
+    "analysis": "4cf5fead0c7a8b856aa518261dadcd50b379b58d",
+    "meaning": "First-leg first vehicle had no recorded floor-box match; second vehicle matched native floor but actual server door target was closed by admission. Preparation is a hypothesis under unchanged authority/timing gates."
+  },
+  "proofs": {
+    "full_plan": "546d0dd9520ebcca04336529dfd142775f00b422",
+    "root_tree": "aef48151f520d2f9c491037e531c87099c3beb24",
+    "independent_tree": "be7882615ac004e8851df20f0d1e5816502cd659",
+    "independent_tree_proof": "045513ea47c1944e3370e1fd8325c6bfc5965963",
+    "root_source": "bd4834ebe1891f2f1a9bcbcf251a92512060fb0b",
+    "source_peer": "a4fea189e92a3bde0f52905cdfc492288a75abcf",
+    "source_proof": "5e217860124994ee08612b2303d14167de73e581",
+    "native_source_peer": "cd4c66c7fcb8d12cd78b2071d509a77b18c4ff0d",
+    "native_source_proof": "fec946a15b773ccc9928186e6cb4d15eb856da19",
+    "wrapper_derivation": "37c4a2d11a530a31b535d47fd073c635d13cced6",
+    "independent_wrapper": "f102fe82ecf46588f54866f780500bd555211402",
+    "wrapper_proof": "d56fbe11858fc58231d1ea00ef71a4dad5b7997d"
+  },
+  "preservation": {
+    "base_leaves": 7506,
+    "candidate_leaves": 7507,
+    "preserved": 7505,
+    "replacements": 1,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "original_log": {
+    "owner": "/root",
+    "budget": 1,
+    "requests": 0,
+    "run_id": null,
+    "job_id": null,
+    "attempt": null
+  },
+  "original_artifact_requests": 0,
+  "acceptance": "Pending isolated full native ferry diagnostic. Not combined21 qualification.",
+  "prohibitions_preserved": "No actor relocation after the original initial placement, forced boarding, native floor/timer/packet/production guard/custody/funds/room/reach/chunk/planner/deadline/return-pause change. Ordinary movement only. No original endpoint repeat.",
+  "author_handoff": "2733f99b6d0a82c55683aaf1edc118c29ea2d333"
+}

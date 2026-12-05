@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_fresh_opening_complete_wrapper_peer",
+  "reviewer": "phase6_ci_audit",
+  "status": "clear_within_static_wrapper_scope",
+  "candidate": {
+    "size_bytes": 2724,
+    "sha256": "d0c4c34b3944a1ff3db77b1ee9a7312a3b01d9076ea792868b6d7a4d41735078",
+    "git_blob": "45a413b108ce26512711380a5230b3a7716e48f5"
+  },
+  "baseline": {
+    "size_bytes": 2734,
+    "sha256": "c4f577d6b3efe5d9517ff069a614b0b9b2aed032ced1b715731d02f5b843cde9",
+    "git_blob": "9b8a6f34bc890bb306acdef27892d7a396cfe91f"
+  },
+  "root_derivation": {
+    "size_bytes": 1693,
+    "sha256": "e7b3220e558ecb23f686717f03715255bff4f0344d2be54f1a8f46c443491e13",
+    "git_blob": "37c4a2d11a530a31b535d47fd073c635d13cced6"
+  },
+  "proof": {
+    "size_bytes": 2727,
+    "sha256": "8492fc754b4451f4551a45557cf3eaa5ee5f51bcfbaa1d0533ca5cef8a3ce7b8",
+    "git_blob": "d56fbe11858fc58231d1ea00ef71a4dad5b7997d"
+  },
+  "checker": {
+    "size_bytes": 3266,
+    "sha256": "9a6f228b24c81f27f0ab8665ae3750e803d630c61c0468c649e83c2cd4cee852",
+    "git_blob": "d1870bebd1d7968cd366879ab10cc8fdc32a32e3"
+  },
+  "findings": [
+    "Fresh saved-Git reads of candidate, baseline and full three-span derivation match their exact Git/SHA256/byte identities.",
+    "All three sequential-index spans reconstruct the complete candidate; reversing those spans in reverse order reconstructs the complete prior D172 wrapper.",
+    "Only display name, exact push branch and noncancelling concurrency-group metadata changed.",
+    "Complete 2466-byte jobs block is byte-identical; all nine steps and action pins remain exact.",
+    "Original full-pack preparation, Ubuntu/software-renderer resources,45-minute job/35-minute native command/30-second kill,seed70/eight countries/size4096/three regionals,existing ferry observer property,original return pause/reopen,strict verifier,always collector/upload and14-day retention remain unchanged.",
+    "The derivation offsets refer to each intermediate document after preceding listed edits. They are not all offsets into the initial baseline."
+  ],
+  "intended_branch": "diagnostic/phase6-ferry-fresh-opening-20261205",
+  "intended_path": ".github/workflows/phase6-ferry-fresh-opening.yml",
+  "intended_sole_parent": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "pending": [
+    "Separate FERRY fixture source candidate, its static source peer, actual full-tree/ordered-parent proof and native efficacy remain pending."
+  ],
+  "limits": [
+    "No YAML parser/runtime execution; exact text and complete-job byte checks only.",
+    "No original endpoints, native/JVM execution, source/ref mutation or launch."
+  ],
+  "original_requests": 0,
+  "source_edits": 0,
+  "ref_changes": 0
+}

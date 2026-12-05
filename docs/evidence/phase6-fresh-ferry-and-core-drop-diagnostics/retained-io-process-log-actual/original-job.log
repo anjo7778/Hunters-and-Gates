@@ -1,0 +1,694 @@
+﻿2026-12-05T01:10:52.6186780Z Current runner version: '2.338.2'
+2026-12-05T01:10:52.6208121Z ##[group]Runner Image Provisioner
+2026-12-05T01:10:52.6209143Z Hosted Compute Agent
+2026-12-05T01:10:52.6209658Z Version: 20261111.635
+2026-12-05T01:10:52.6210157Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T01:10:52.6210863Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T01:10:52.6211610Z Worker ID: {5777a61a-6f92-4e47-aeb0-958ec04538f6}
+2026-12-05T01:10:52.6212239Z Region: westus2
+2026-12-05T01:10:52.6212718Z Cloud: Azure
+2026-12-05T01:10:52.6213143Z ##[endgroup]
+2026-12-05T01:10:52.6214575Z ##[group]Operating System
+2026-12-05T01:10:52.6215083Z Ubuntu
+2026-12-05T01:10:52.6215563Z 26.04.1
+2026-12-05T01:10:52.6216030Z LTS
+2026-12-05T01:10:52.6216457Z ##[endgroup]
+2026-12-05T01:10:52.6216951Z ##[group]Runner Image
+2026-12-05T01:10:52.6217490Z Image: ubuntu-26.04
+2026-12-05T01:10:52.6217979Z Version: 20261129.15.1
+2026-12-05T01:10:52.6219038Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T01:10:52.6220315Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T01:10:52.6221088Z ##[endgroup]
+2026-12-05T01:10:52.6222243Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T01:10:52.6224030Z Actions: read
+2026-12-05T01:10:52.6224563Z Contents: read
+2026-12-05T01:10:52.6225035Z Metadata: read
+2026-12-05T01:10:52.6225485Z ##[endgroup]
+2026-12-05T01:10:52.6227243Z Secret source: Actions
+2026-12-05T01:10:52.6228039Z Cache mode: write
+2026-12-05T01:10:52.6228961Z Prepare workflow directory
+2026-12-05T01:10:52.6534330Z Prepare all required actions
+2026-12-05T01:10:52.6593322Z Getting action download info
+2026-12-05T01:10:53.0097284Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-05T01:10:53.2915793Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-05T01:10:53.3662679Z Download action repository 'actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-05T01:10:53.5933944Z Complete job name: inspect-original-materialization-log
+2026-12-05T01:10:53.6535378Z ##[group]Run import json, os, re
+2026-12-05T01:10:53.6535935Z [36;1mimport json, os, re[0m
+2026-12-05T01:10:53.6536460Z [36;1mspec = json.loads(os.environ['TERMINAL_SPEC_JSON'])[0m
+2026-12-05T01:10:53.6537143Z [36;1massert spec.get('ready') is True, 'UNFILLED_TEMPLATE_NOT_RUNNABLE'[0m
+2026-12-05T01:10:53.6537861Z [36;1massert spec.get('repository') == 'anjo7778/Hunters-and-Gates'[0m
+2026-12-05T01:10:53.6538601Z [36;1mfor key in ('source_commit', 'source_tree', 'event_head', 'source_parent'):[0m
+2026-12-05T01:10:53.6539415Z [36;1m    assert isinstance(spec.get(key), str) and re.fullmatch(r'[0-9a-f]{40}', spec[key])[0m
+2026-12-05T01:10:53.6540213Z [36;1mfor key in ('run_id', 'run_attempt', 'job_id', 'artifact_id', 'artifact_bytes'):[0m
+2026-12-05T01:10:53.6540933Z [36;1m    assert type(spec.get(key)) is int and spec[key] > 0[0m
+2026-12-05T01:10:53.6542034Z [36;1massert isinstance(spec.get('artifact_sha256'), str) and re.fullmatch(r'[0-9a-f]{64}', spec['artifact_sha256'])[0m
+2026-12-05T01:10:53.6582902Z shell: /usr/bin/python {0}
+2026-12-05T01:10:53.6583982Z env:
+2026-12-05T01:10:53.6584358Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T01:10:53.6593646Z   TERMINAL_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"546d67750c45dfd7a026a24b5f53415f664241dd","source_tree":"8feed3122ac09ef566a34458511a23327f9847cf","source_parent":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-pinned-io-source-inspection-20261205","source_workflow":".github/workflows/phase6-pinned-io-source-inspection.yml","source_workflow_git_blob":"a596eb034f39539fa8ae9c26e6a443110c35714b","run_id":47454429227,"run_attempt":1,"run_conclusion":"failure","job_id":145464166538,"job_name":"inspect-pinned-io-sources","job_conclusion":"failure","artifact_id":15904527193,"artifact_name":"phase6-pinned-io-source-47454429227","artifact_bytes":5964,"artifact_sha256":"59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad","helper_branch":"diagnostic/phase6-io-materialization-log-inspection-20261205","helper_parent":"546d67750c45dfd7a026a24b5f53415f664241dd","tested_source_commit":"d285f20293a1d60d08a8604749ab5467f4c59d6c","expected_receipt":{"path":"inspection.json","bytes":17593,"sha256":"963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1","git_blob":"5165dfd510d34b938633a1a782b7fc492aadf83c"},"expected_process_log":{"path":"dependency-source-materialization.log","bytes":3033,"sha256":"1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525","git_blob":"878fd233eed5fe53cca383ae2f0288a1d921d7f0"},"metadata_binding":"50037aa95fa73e89bab5a1faa888006f3c350140","original_actions_log":{"git_blob":"9eeb665d488ff8dda539011fcac3c4a81c322b65","bytes":140697,"sha256":"b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37","custody":"a0d53074c8de8c437a21e729404f48a1a1750872","scope":"Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member."},"event_head":"546d67750c45dfd7a026a24b5f53415f664241dd"}
+2026-12-05T01:10:53.6603313Z ##[endgroup]
+2026-12-05T01:10:53.7034384Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+2026-12-05T01:10:53.7035039Z with:
+2026-12-05T01:10:53.7035387Z   python-version: 3.12
+2026-12-05T01:10:53.7035776Z   check-latest: false
+2026-12-05T01:10:53.7038806Z   token: ***
+2026-12-05T01:10:53.7039170Z   update-environment: true
+2026-12-05T01:10:53.7039585Z   allow-prereleases: false
+2026-12-05T01:10:53.7039975Z   freethreaded: false
+2026-12-05T01:10:53.7040331Z env:
+2026-12-05T01:10:53.7040672Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T01:10:53.7049895Z   TERMINAL_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"546d67750c45dfd7a026a24b5f53415f664241dd","source_tree":"8feed3122ac09ef566a34458511a23327f9847cf","source_parent":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-pinned-io-source-inspection-20261205","source_workflow":".github/workflows/phase6-pinned-io-source-inspection.yml","source_workflow_git_blob":"a596eb034f39539fa8ae9c26e6a443110c35714b","run_id":47454429227,"run_attempt":1,"run_conclusion":"failure","job_id":145464166538,"job_name":"inspect-pinned-io-sources","job_conclusion":"failure","artifact_id":15904527193,"artifact_name":"phase6-pinned-io-source-47454429227","artifact_bytes":5964,"artifact_sha256":"59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad","helper_branch":"diagnostic/phase6-io-materialization-log-inspection-20261205","helper_parent":"546d67750c45dfd7a026a24b5f53415f664241dd","tested_source_commit":"d285f20293a1d60d08a8604749ab5467f4c59d6c","expected_receipt":{"path":"inspection.json","bytes":17593,"sha256":"963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1","git_blob":"5165dfd510d34b938633a1a782b7fc492aadf83c"},"expected_process_log":{"path":"dependency-source-materialization.log","bytes":3033,"sha256":"1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525","git_blob":"878fd233eed5fe53cca383ae2f0288a1d921d7f0"},"metadata_binding":"50037aa95fa73e89bab5a1faa888006f3c350140","original_actions_log":{"git_blob":"9eeb665d488ff8dda539011fcac3c4a81c322b65","bytes":140697,"sha256":"b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37","custody":"a0d53074c8de8c437a21e729404f48a1a1750872","scope":"Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member."},"event_head":"546d67750c45dfd7a026a24b5f53415f664241dd"}
+2026-12-05T01:10:53.7059423Z ##[endgroup]
+2026-12-05T01:10:54.1278808Z ##[group]Installed versions
+2026-12-05T01:10:54.1348271Z Successfully set up CPython (3.12.16)
+2026-12-05T01:10:54.1350435Z ##[endgroup]
+2026-12-05T01:10:54.1671582Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-05T01:10:54.1672681Z with:
+2026-12-05T01:10:54.1673365Z   ref: 546d67750c45dfd7a026a24b5f53415f664241dd
+2026-12-05T01:10:54.1674228Z   path: tested-source
+2026-12-05T01:10:54.1674947Z   persist-credentials: false
+2026-12-05T01:10:54.1675707Z   fetch-depth: 1
+2026-12-05T01:10:54.1676409Z   repository: anjo7778/Hunters-and-Gates
+2026-12-05T01:10:54.1682513Z   token: ***
+2026-12-05T01:10:54.1683189Z   ssh-strict: true
+2026-12-05T01:10:54.1683873Z   ssh-user: git
+2026-12-05T01:10:54.1684516Z   clean: true
+2026-12-05T01:10:54.1685203Z   sparse-checkout-cone-mode: true
+2026-12-05T01:10:54.1686010Z   fetch-tags: false
+2026-12-05T01:10:54.1686696Z   show-progress: true
+2026-12-05T01:10:54.1687384Z   lfs: false
+2026-12-05T01:10:54.1688025Z   submodules: false
+2026-12-05T01:10:54.1688747Z   set-safe-directory: true
+2026-12-05T01:10:54.1689508Z   allow-unsafe-pr-checkout: false
+2026-12-05T01:10:54.1690296Z env:
+2026-12-05T01:10:54.1690996Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T01:10:54.1712634Z   TERMINAL_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"546d67750c45dfd7a026a24b5f53415f664241dd","source_tree":"8feed3122ac09ef566a34458511a23327f9847cf","source_parent":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-pinned-io-source-inspection-20261205","source_workflow":".github/workflows/phase6-pinned-io-source-inspection.yml","source_workflow_git_blob":"a596eb034f39539fa8ae9c26e6a443110c35714b","run_id":47454429227,"run_attempt":1,"run_conclusion":"failure","job_id":145464166538,"job_name":"inspect-pinned-io-sources","job_conclusion":"failure","artifact_id":15904527193,"artifact_name":"phase6-pinned-io-source-47454429227","artifact_bytes":5964,"artifact_sha256":"59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad","helper_branch":"diagnostic/phase6-io-materialization-log-inspection-20261205","helper_parent":"546d67750c45dfd7a026a24b5f53415f664241dd","tested_source_commit":"d285f20293a1d60d08a8604749ab5467f4c59d6c","expected_receipt":{"path":"inspection.json","bytes":17593,"sha256":"963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1","git_blob":"5165dfd510d34b938633a1a782b7fc492aadf83c"},"expected_process_log":{"path":"dependency-source-materialization.log","bytes":3033,"sha256":"1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525","git_blob":"878fd233eed5fe53cca383ae2f0288a1d921d7f0"},"metadata_binding":"50037aa95fa73e89bab5a1faa888006f3c350140","original_actions_log":{"git_blob":"9eeb665d488ff8dda539011fcac3c4a81c322b65","bytes":140697,"sha256":"b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37","custody":"a0d53074c8de8c437a21e729404f48a1a1750872","scope":"Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member."},"event_head":"546d67750c45dfd7a026a24b5f53415f664241dd"}
+2026-12-05T01:10:54.1732014Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T01:10:54.1733321Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T01:10:54.1734580Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T01:10:54.1735717Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T01:10:54.1736875Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T01:10:54.1738083Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T01:10:54.1739162Z ##[endgroup]
+2026-12-05T01:10:54.2567401Z Syncing repository: anjo7778/Hunters-and-Gates
+2026-12-05T01:10:54.2568946Z ##[group]Getting Git version info
+2026-12-05T01:10:54.2570072Z Working directory is '/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source'
+2026-12-05T01:10:54.2596820Z [command]/usr/bin/git version
+2026-12-05T01:10:54.2666340Z git version 2.56.1
+2026-12-05T01:10:54.2685394Z ##[endgroup]
+2026-12-05T01:10:54.2697572Z Temporarily overriding HOME='/home/runner/work/_temp/15a95185-0c2e-4a09-bfba-7b1ac98827f6' before making global git config changes
+2026-12-05T01:10:54.2699618Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:10:54.2703142Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source
+2026-12-05T01:10:54.2759151Z ##[group]Determining repository object format
+2026-12-05T01:10:54.2762109Z ##[endgroup]
+2026-12-05T01:10:54.2763209Z ##[group]Initializing the repository
+2026-12-05T01:10:54.2766997Z [command]/usr/bin/git init /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source
+2026-12-05T01:10:54.2857257Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T01:10:54.2858247Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T01:10:54.2859323Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T01:10:54.2860401Z hint: call:
+2026-12-05T01:10:54.2861022Z hint:
+2026-12-05T01:10:54.2861926Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T01:10:54.2862807Z hint:
+2026-12-05T01:10:54.2863667Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T01:10:54.2865054Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T01:10:54.2866097Z hint:
+2026-12-05T01:10:54.2866705Z hint: 	git branch -m <name>
+2026-12-05T01:10:54.2867383Z hint:
+2026-12-05T01:10:54.2868278Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T01:10:54.2870004Z Initialized empty Git repository in /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/
+2026-12-05T01:10:54.2873110Z [command]/usr/bin/git remote add origin https://github.com/anjo7778/Hunters-and-Gates
+2026-12-05T01:10:54.2922582Z ##[endgroup]
+2026-12-05T01:10:54.2923914Z ##[group]Disabling automatic garbage collection
+2026-12-05T01:10:54.2925267Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T01:10:54.2971959Z ##[endgroup]
+2026-12-05T01:10:54.2972804Z ##[group]Setting up auth
+2026-12-05T01:10:54.2988413Z Removing SSH command configuration
+2026-12-05T01:10:54.2989980Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:10:54.3013883Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:10:54.4163830Z Removing HTTP extra header
+2026-12-05T01:10:54.4169492Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:10:54.4209218Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:10:54.4429522Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:10:54.4434574Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:10:54.4464781Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:10:54.4696876Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T01:10:54.4730406Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git.path /home/runner/work/_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config
+2026-12-05T01:10:54.4759116Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config
+2026-12-05T01:10:54.4790958Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/tested-source/.git.path /github/runner_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config
+2026-12-05T01:10:54.4819477Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/tested-source/.git/worktrees/*.path /github/runner_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config
+2026-12-05T01:10:54.4844901Z ##[endgroup]
+2026-12-05T01:10:54.4846033Z ##[group]Fetching the repository
+2026-12-05T01:10:54.4852487Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 546d67750c45dfd7a026a24b5f53415f664241dd
+2026-12-05T01:11:00.1301205Z From https://github.com/anjo7778/Hunters-and-Gates
+2026-12-05T01:11:00.1302241Z  * branch            546d67750c45dfd7a026a24b5f53415f664241dd -> FETCH_HEAD
+2026-12-05T01:11:00.1312695Z [command]/usr/bin/git rev-parse --verify --quiet 546d67750c45dfd7a026a24b5f53415f664241dd^{object}
+2026-12-05T01:11:00.1339664Z 546d67750c45dfd7a026a24b5f53415f664241dd
+2026-12-05T01:11:00.1342937Z ##[endgroup]
+2026-12-05T01:11:00.1345293Z ##[group]Determining the checkout info
+2026-12-05T01:11:00.1346189Z ##[endgroup]
+2026-12-05T01:11:00.1349156Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T01:11:00.1400501Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T01:11:00.1427245Z ##[group]Checking out the ref
+2026-12-05T01:11:00.1430055Z [command]/usr/bin/git checkout --progress --force 546d67750c45dfd7a026a24b5f53415f664241dd
+2026-12-05T01:11:01.0270504Z Note: switching to '546d67750c45dfd7a026a24b5f53415f664241dd'.
+2026-12-05T01:11:01.0270957Z 
+2026-12-05T01:11:01.0271258Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T01:11:01.0272122Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T01:11:01.0272813Z state without impacting any branches by switching back to a branch.
+2026-12-05T01:11:01.0273171Z 
+2026-12-05T01:11:01.0273394Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T01:11:01.0273999Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T01:11:01.0274353Z 
+2026-12-05T01:11:01.0274488Z   git switch -c <new-branch-name>
+2026-12-05T01:11:01.0274735Z 
+2026-12-05T01:11:01.0274920Z Or undo this operation with:
+2026-12-05T01:11:01.0275126Z 
+2026-12-05T01:11:01.0275244Z   git switch -
+2026-12-05T01:11:01.0275417Z 
+2026-12-05T01:11:01.0275705Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T01:11:01.0276110Z 
+2026-12-05T01:11:01.0276524Z HEAD is now at 546d677 Recover exact pinned native chunk and movement sources without running game acceptance
+2026-12-05T01:11:01.0338898Z ##[endgroup]
+2026-12-05T01:11:01.0394754Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T01:11:01.0420867Z 546d67750c45dfd7a026a24b5f53415f664241dd
+2026-12-05T01:11:01.0428901Z ##[group]Removing auth
+2026-12-05T01:11:01.0429376Z Removing SSH command configuration
+2026-12-05T01:11:01.0432624Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:11:01.0464598Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:11:01.0721008Z Removing HTTP extra header
+2026-12-05T01:11:01.0725633Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:11:01.0762664Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:11:01.1023169Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:11:01.1028054Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:11:01.1053152Z includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git.path
+2026-12-05T01:11:01.1054140Z includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/worktrees/*.path
+2026-12-05T01:11:01.1054893Z includeif.gitdir:/github/workspace/tested-source/.git.path
+2026-12-05T01:11:01.1055466Z includeif.gitdir:/github/workspace/tested-source/.git/worktrees/*.path
+2026-12-05T01:11:01.1063939Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git.path
+2026-12-05T01:11:01.1087682Z /home/runner/work/_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config
+2026-12-05T01:11:01.1097134Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git.path /home/runner/work/_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config
+2026-12-05T01:11:01.1131732Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/worktrees/*.path
+2026-12-05T01:11:01.1152819Z /home/runner/work/_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config
+2026-12-05T01:11:01.1168445Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config
+2026-12-05T01:11:01.1200685Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/tested-source/.git.path
+2026-12-05T01:11:01.1221138Z /github/runner_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config
+2026-12-05T01:11:01.1228077Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/tested-source/.git.path /github/runner_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config
+2026-12-05T01:11:01.1260016Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/tested-source/.git/worktrees/*.path
+2026-12-05T01:11:01.1280347Z /github/runner_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config
+2026-12-05T01:11:01.1287337Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/tested-source/.git/worktrees/*.path /github/runner_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config
+2026-12-05T01:11:01.1326554Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:11:01.1573642Z Removing credentials config '/home/runner/work/_temp/git-credentials-72e33aa5-a453-4934-8661-1ed002a486ed.config'
+2026-12-05T01:11:01.1584110Z ##[endgroup]
+2026-12-05T01:11:01.1705339Z ##[group]Run """Inspect one fixed retained source-materialization artifact; no dependency/native rerun or Actions-log request."""
+2026-12-05T01:11:01.1706615Z [36;1m"""Inspect one fixed retained source-materialization artifact; no dependency/native rerun or Actions-log request."""[0m
+2026-12-05T01:11:01.1707049Z [36;1mimport base64[0m
+2026-12-05T01:11:01.1707244Z [36;1mimport hashlib[0m
+2026-12-05T01:11:01.1707427Z [36;1mimport json[0m
+2026-12-05T01:11:01.1707600Z [36;1mimport os[0m
+2026-12-05T01:11:01.1707805Z [36;1mfrom pathlib import Path, PurePosixPath[0m
+2026-12-05T01:11:01.1708048Z [36;1mimport re[0m
+2026-12-05T01:11:01.1708214Z [36;1mimport stat[0m
+2026-12-05T01:11:01.1708391Z [36;1mimport subprocess[0m
+2026-12-05T01:11:01.1708588Z [36;1mimport urllib.error[0m
+2026-12-05T01:11:01.1708791Z [36;1mimport urllib.parse[0m
+2026-12-05T01:11:01.1708982Z [36;1mimport urllib.request[0m
+2026-12-05T01:11:01.1709177Z [36;1mimport zipfile[0m
+2026-12-05T01:11:01.1709387Z [36;1m[0m
+2026-12-05T01:11:01.1709569Z [36;1mREPO = "anjo7778/Hunters-and-Gates"[0m
+2026-12-05T01:11:01.1710054Z [36;1mAPI = "https://api.github.com/repos/" + REPO[0m
+2026-12-05T01:11:01.1710337Z [36;1mROOT = Path("tested-source").resolve()[0m
+2026-12-05T01:11:01.1710634Z [36;1mOUT = Path("io-materialization-log-originals").resolve()[0m
+2026-12-05T01:11:01.1711027Z [36;1mWORK = Path(os.environ["RUNNER_TEMP"]) / "phase6-io-materialization-log-originals"[0m
+2026-12-05T01:11:01.1711784Z [36;1mMAX_ZIP, MAX_MEMBER, MAX_TOTAL, MAX_MEMBERS = 128 << 20, 16 << 20, 512 << 20, 512[0m
+2026-12-05T01:11:01.1712134Z [36;1mPORTABLE_TOTAL = 4 << 20[0m
+2026-12-05T01:11:01.1712363Z [36;1mTOKEN = os.environ["GH_TOKEN"][0m
+2026-12-05T01:11:01.1712585Z [36;1mCANONICAL_SOURCES = {[0m
+2026-12-05T01:11:01.1712989Z [36;1m    ".github/workflows/phase6-pinned-io-source-inspection.yml": "a596eb034f39539fa8ae9c26e6a443110c35714b"[0m
+2026-12-05T01:11:01.1713383Z [36;1m}[0m
+2026-12-05T01:11:01.1713541Z [36;1m[0m
+2026-12-05T01:11:01.1713723Z [36;1mclass InspectionError(ValueError):[0m
+2026-12-05T01:11:01.1713962Z [36;1m    pass[0m
+2026-12-05T01:11:01.1714128Z [36;1m[0m
+2026-12-05T01:11:01.1714296Z [36;1mdef require(condition, message):[0m
+2026-12-05T01:11:01.1714532Z [36;1m    if not condition:[0m
+2026-12-05T01:11:01.1714744Z [36;1m        raise InspectionError(message)[0m
+2026-12-05T01:11:01.1714962Z [36;1m[0m
+2026-12-05T01:11:01.1715117Z [36;1mdef unique(pairs):[0m
+2026-12-05T01:11:01.1715302Z [36;1m    result = {}[0m
+2026-12-05T01:11:01.1715493Z [36;1m    for key, value in pairs:[0m
+2026-12-05T01:11:01.1715755Z [36;1m        require(key not in result, "Duplicate JSON key")[0m
+2026-12-05T01:11:01.1716017Z [36;1m        result[key] = value[0m
+2026-12-05T01:11:01.1716224Z [36;1m    return result[0m
+2026-12-05T01:11:01.1716415Z [36;1m[0m
+2026-12-05T01:11:01.1716571Z [36;1mdef invalid_constant(_):[0m
+2026-12-05T01:11:01.1716843Z [36;1m    raise InspectionError("Nonfinite JSON constant")[0m
+2026-12-05T01:11:01.1717098Z [36;1m[0m
+2026-12-05T01:11:01.1717249Z [36;1mdef decode(raw):[0m
+2026-12-05T01:11:01.1717562Z [36;1m    return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid_constant)[0m
+2026-12-05T01:11:01.1717880Z [36;1m[0m
+2026-12-05T01:11:01.1718070Z [36;1mSPEC = decode(os.environ["TERMINAL_SPEC_JSON"])[0m
+2026-12-05T01:11:01.1718340Z [36;1mOUT.mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T01:11:01.1718594Z [36;1mWORK.mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T01:11:01.1718821Z [36;1m[0m
+2026-12-05T01:11:01.1718976Z [36;1mdef identity(raw):[0m
+2026-12-05T01:11:01.1719256Z [36;1m    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),[0m
+2026-12-05T01:11:01.1719672Z [36;1m            "git_blob": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()}[0m
+2026-12-05T01:11:01.1719994Z [36;1m[0m
+2026-12-05T01:11:01.1720158Z [36;1mdef write_json(name, value):[0m
+2026-12-05T01:11:01.1720610Z [36;1m    raw = (json.dumps(value, indent=2, allow_nan=False) + "\n").encode()[0m
+2026-12-05T01:11:01.1720926Z [36;1m    (OUT / name).write_bytes(raw)[0m
+2026-12-05T01:11:01.1721143Z [36;1m    return raw[0m
+2026-12-05T01:11:01.1721316Z [36;1m[0m
+2026-12-05T01:11:01.1721645Z [36;1mdef read_bounded(path, limit):[0m
+2026-12-05T01:11:01.1721992Z [36;1m    require(path.is_file() and not path.is_symlink(), "Missing or linked inspection input")[0m
+2026-12-05T01:11:01.1722348Z [36;1m    with path.open("rb") as stream:[0m
+2026-12-05T01:11:01.1722608Z [36;1m        raw = stream.read(limit + 1)[0m
+2026-12-05T01:11:01.1722966Z [36;1m    require(len(raw) <= limit, "Inspection input exceeds explicit byte bound")[0m
+2026-12-05T01:11:01.1723276Z [36;1m    return raw[0m
+2026-12-05T01:11:01.1723453Z [36;1m[0m
+2026-12-05T01:11:01.1723669Z [36;1mclass NoRedirect(urllib.request.HTTPRedirectHandler):[0m
+2026-12-05T01:11:01.1724044Z [36;1m    def redirect_request(self, request, fp, code, message, headers, newurl):[0m
+2026-12-05T01:11:01.1724358Z [36;1m        return None[0m
+2026-12-05T01:11:01.1724656Z [36;1m[0m
+2026-12-05T01:11:01.1724855Z [36;1mOPENER = urllib.request.build_opener(NoRedirect())[0m
+2026-12-05T01:11:01.1725102Z [36;1m[0m
+2026-12-05T01:11:01.1725259Z [36;1mdef api(path):[0m
+2026-12-05T01:11:01.1725563Z [36;1m    require(path.startswith("/") and "://" not in path, "Invalid API-relative path")[0m
+2026-12-05T01:11:01.1725959Z [36;1m    request = urllib.request.Request(API + path, headers={[0m
+2026-12-05T01:11:01.1726340Z [36;1m        "Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",[0m
+2026-12-05T01:11:01.1726787Z [36;1m        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "phase6-rail-original-reader"})[0m
+2026-12-05T01:11:01.1727194Z [36;1m    with OPENER.open(request, timeout=60) as response:[0m
+2026-12-05T01:11:01.1727485Z [36;1m        raw = response.read((4 << 20) + 1)[0m
+2026-12-05T01:11:01.1727767Z [36;1m    require(len(raw) <= 4 << 20, "API JSON exceeds bound")[0m
+2026-12-05T01:11:01.1728027Z [36;1m    return decode(raw)[0m
+2026-12-05T01:11:01.1728225Z [36;1m[0m
+2026-12-05T01:11:01.1728377Z [36;1mFIXED = {[0m
+2026-12-05T01:11:01.1728549Z [36;1m    "schema": 1,[0m
+2026-12-05T01:11:01.1728775Z [36;1m    "repository": "anjo7778/Hunters-and-Gates",[0m
+2026-12-05T01:11:01.1729085Z [36;1m    "source_commit": "546d67750c45dfd7a026a24b5f53415f664241dd",[0m
+2026-12-05T01:11:01.1729419Z [36;1m    "source_tree": "8feed3122ac09ef566a34458511a23327f9847cf",[0m
+2026-12-05T01:11:01.1729745Z [36;1m    "source_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",[0m
+2026-12-05T01:11:01.1730024Z [36;1m    "source_role": "push_head",[0m
+2026-12-05T01:11:01.1730240Z [36;1m    "source_event": "push",[0m
+2026-12-05T01:11:01.1730565Z [36;1m    "source_branch": "diagnostic/phase6-pinned-io-source-inspection-20261205",[0m
+2026-12-05T01:11:01.1731015Z [36;1m    "source_workflow": ".github/workflows/phase6-pinned-io-source-inspection.yml",[0m
+2026-12-05T01:11:01.1731640Z [36;1m    "source_workflow_git_blob": "a596eb034f39539fa8ae9c26e6a443110c35714b",[0m
+2026-12-05T01:11:01.1731965Z [36;1m    "run_id": 47454429227,[0m
+2026-12-05T01:11:01.1732172Z [36;1m    "run_attempt": 1,[0m
+2026-12-05T01:11:01.1732377Z [36;1m    "run_conclusion": "failure",[0m
+2026-12-05T01:11:01.1732593Z [36;1m    "job_id": 145464166538,[0m
+2026-12-05T01:11:01.1732829Z [36;1m    "job_name": "inspect-pinned-io-sources",[0m
+2026-12-05T01:11:01.1733081Z [36;1m    "job_conclusion": "failure",[0m
+2026-12-05T01:11:01.1733297Z [36;1m    "artifact_id": 15904527193,[0m
+2026-12-05T01:11:01.1733561Z [36;1m    "artifact_name": "phase6-pinned-io-source-47454429227",[0m
+2026-12-05T01:11:01.1733831Z [36;1m    "artifact_bytes": 5964,[0m
+2026-12-05T01:11:01.1734159Z [36;1m    "artifact_sha256": "59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad",[0m
+2026-12-05T01:11:01.1734783Z [36;1m    "helper_branch": "diagnostic/phase6-io-materialization-log-inspection-20261205",[0m
+2026-12-05T01:11:01.1735206Z [36;1m    "helper_parent": "546d67750c45dfd7a026a24b5f53415f664241dd",[0m
+2026-12-05T01:11:01.1735579Z [36;1m    "tested_source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",[0m
+2026-12-05T01:11:01.1735882Z [36;1m    "expected_receipt": {[0m
+2026-12-05T01:11:01.1736106Z [36;1m        "path": "inspection.json",[0m
+2026-12-05T01:11:01.1736330Z [36;1m        "bytes": 17593,[0m
+2026-12-05T01:11:01.1736644Z [36;1m        "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1",[0m
+2026-12-05T01:11:01.1737021Z [36;1m        "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c"[0m
+2026-12-05T01:11:01.1737274Z [36;1m    },[0m
+2026-12-05T01:11:01.1737490Z [36;1m    "expected_process_log": {[0m
+2026-12-05T01:11:01.1737763Z [36;1m        "path": "dependency-source-materialization.log",[0m
+2026-12-05T01:11:01.1738024Z [36;1m        "bytes": 3033,[0m
+2026-12-05T01:11:01.1738339Z [36;1m        "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",[0m
+2026-12-05T01:11:01.1738724Z [36;1m        "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0"[0m
+2026-12-05T01:11:01.1739097Z [36;1m    },[0m
+2026-12-05T01:11:01.1739335Z [36;1m    "metadata_binding": "50037aa95fa73e89bab5a1faa888006f3c350140",[0m
+2026-12-05T01:11:01.1739636Z [36;1m    "original_actions_log": {[0m
+2026-12-05T01:11:01.1739895Z [36;1m        "git_blob": "9eeb665d488ff8dda539011fcac3c4a81c322b65",[0m
+2026-12-05T01:11:01.1740170Z [36;1m        "bytes": 140697,[0m
+2026-12-05T01:11:01.1740478Z [36;1m        "sha256": "b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37",[0m
+2026-12-05T01:11:01.1740853Z [36;1m        "custody": "a0d53074c8de8c437a21e729404f48a1a1750872",[0m
+2026-12-05T01:11:01.1741726Z [36;1m        "scope": "Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member."[0m
+2026-12-05T01:11:01.1742279Z [36;1m    },[0m
+2026-12-05T01:11:01.1742501Z [36;1m    "event_head": "546d67750c45dfd7a026a24b5f53415f664241dd"[0m
+2026-12-05T01:11:01.1742759Z [36;1m}[0m
+2026-12-05T01:11:01.1742917Z [36;1m[0m
+2026-12-05T01:11:01.1743086Z [36;1mdef validate_spec():[0m
+2026-12-05T01:11:01.1743444Z [36;1m    require(type(SPEC.get("schema")) is int and SPEC.get("ready") is True, "UNFILLED_TEMPLATE_NOT_RUNNABLE")[0m
+2026-12-05T01:11:01.1743972Z [36;1m    require(all(SPEC.get(key) == value and type(SPEC.get(key)) is type(value) for key, value in FIXED.items()),[0m
+2026-12-05T01:11:01.1744426Z [36;1m            "Fixed source-materialization custody specification differs")[0m
+2026-12-05T01:11:01.1744836Z [36;1m    require(SPEC["artifact_bytes"] <= MAX_ZIP, "Original ZIP exceeds inspection bound")[0m
+2026-12-05T01:11:01.1745376Z [36;1m    require(os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == "refs/heads/" + SPEC["helper_branch"],[0m
+2026-12-05T01:11:01.1745827Z [36;1m            "Wrong inspection event or ref")[0m
+2026-12-05T01:11:01.1746049Z [36;1m[0m
+2026-12-05T01:11:01.1746208Z [36;1mdef git(*args):[0m
+2026-12-05T01:11:01.1746456Z [36;1m    return subprocess.check_output(["git", *args], cwd=ROOT,[0m
+2026-12-05T01:11:01.1746817Z [36;1m        env={**os.environ, "GIT_NO_LAZY_FETCH": "1"}, timeout=30).decode().strip()[0m
+2026-12-05T01:11:01.1747105Z [36;1m[0m
+2026-12-05T01:11:01.1747259Z [36;1mdef source_proof():[0m
+2026-12-05T01:11:01.1747596Z [36;1m    require(git("rev-parse", "HEAD") == SPEC["source_commit"], "Checkout differs from tested source")[0m
+2026-12-05T01:11:01.1748064Z [36;1m    require(git("rev-parse", "HEAD^{tree}") == SPEC["source_tree"], "Checkout tree differs")[0m
+2026-12-05T01:11:01.1748553Z [36;1m    require(git("status", "--porcelain", "--untracked-files=all") == "", "Original checkout is not clean")[0m
+2026-12-05T01:11:01.1748918Z [36;1m    rows = [][0m
+2026-12-05T01:11:01.1749149Z [36;1m    for path, expected in CANONICAL_SOURCES.items():[0m
+2026-12-05T01:11:01.1749568Z [36;1m        raw = read_bounded(ROOT / path, 1 << 20)[0m
+2026-12-05T01:11:01.1749823Z [36;1m        found = identity(raw)[0m
+2026-12-05T01:11:01.1750192Z [36;1m        require(found["git_blob"] == expected, "Canonical original collector/report source bytes changed")[0m
+2026-12-05T01:11:01.1750589Z [36;1m        rows.append({"path": path, **found})[0m
+2026-12-05T01:11:01.1750822Z [36;1m    return rows[0m
+2026-12-05T01:11:01.1750997Z [36;1m[0m
+2026-12-05T01:11:01.1751171Z [36;1mdef download_original(target):[0m
+2026-12-05T01:11:01.1751735Z [36;1m    request = urllib.request.Request(API + "/actions/artifacts/" + str(SPEC["artifact_id"]) + "/zip",[0m
+2026-12-05T01:11:01.1752260Z [36;1m        headers={"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",[0m
+2026-12-05T01:11:01.1752733Z [36;1m                 "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "phase6-rail-original-reader"})[0m
+2026-12-05T01:11:01.1753078Z [36;1m    try:[0m
+2026-12-05T01:11:01.1753309Z [36;1m        response = OPENER.open(request, timeout=60)[0m
+2026-12-05T01:11:01.1753697Z [36;1m    except urllib.error.HTTPError as error:[0m
+2026-12-05T01:11:01.1754044Z [36;1m        require(error.code == 302, "Artifact API did not supply the expected redirect")[0m
+2026-12-05T01:11:01.1754401Z [36;1m        location = error.headers.get("Location", "")[0m
+2026-12-05T01:11:01.1754677Z [36;1m        parsed = urllib.parse.urlsplit(location)[0m
+2026-12-05T01:11:01.1755089Z [36;1m        require(parsed.scheme == "https" and parsed.hostname and not parsed.username and not parsed.password[0m
+2026-12-05T01:11:01.1755532Z [36;1m                and parsed.port in (None, 443), "Unsafe artifact redirect")[0m
+2026-12-05T01:11:01.1756010Z [36;1m        require(parsed.hostname.endswith((".blob.core.windows.net", ".amazonaws.com", ".githubusercontent.com")),[0m
+2026-12-05T01:11:01.1756451Z [36;1m                "Unexpected artifact storage host")[0m
+2026-12-05T01:11:01.1756864Z [36;1m        # Fresh request: no token, cookies or Authorization header. Onward redirects remain disabled.[0m
+2026-12-05T01:11:01.1757303Z [36;1m        response = OPENER.open(urllib.request.Request(location,[0m
+2026-12-05T01:11:01.1757680Z [36;1m            headers={"User-Agent": "phase6-rail-original-reader"}), timeout=60)[0m
+2026-12-05T01:11:01.1757991Z [36;1m    else:[0m
+2026-12-05T01:11:01.1758174Z [36;1m        response.close()[0m
+2026-12-05T01:11:01.1758529Z [36;1m        raise InspectionError("Artifact API unexpectedly returned a non-redirect response")[0m
+2026-12-05T01:11:01.1758877Z [36;1m    count = 0[0m
+2026-12-05T01:11:01.1759067Z [36;1m    sha256 = hashlib.sha256()[0m
+2026-12-05T01:11:01.1759370Z [36;1m    blob = hashlib.sha1(b"blob " + str(SPEC["artifact_bytes"]).encode() + b"\0")[0m
+2026-12-05T01:11:01.1759712Z [36;1m    with response, target.open("xb") as output:[0m
+2026-12-05T01:11:01.1759954Z [36;1m        while True:[0m
+2026-12-05T01:11:01.1760242Z [36;1m            part = response.read(min(1 << 20, SPEC["artifact_bytes"] + 1 - count))[0m
+2026-12-05T01:11:01.1760551Z [36;1m            if not part:[0m
+2026-12-05T01:11:01.1760756Z [36;1m                break[0m
+2026-12-05T01:11:01.1760949Z [36;1m            count += len(part)[0m
+2026-12-05T01:11:01.1761268Z [36;1m            require(count <= SPEC["artifact_bytes"], "Original ZIP exceeds exact API size")[0m
+2026-12-05T01:11:01.1761765Z [36;1m            sha256.update(part)[0m
+2026-12-05T01:11:01.1761985Z [36;1m            blob.update(part)[0m
+2026-12-05T01:11:01.1762201Z [36;1m            output.write(part)[0m
+2026-12-05T01:11:01.1762549Z [36;1m    require(count == SPEC["artifact_bytes"] and sha256.hexdigest() == SPEC["artifact_sha256"],[0m
+2026-12-05T01:11:01.1762939Z [36;1m            "Original ZIP differs from fixed size or digest")[0m
+2026-12-05T01:11:01.1763332Z [36;1m    return {"bytes": count, "sha256": sha256.hexdigest(), "git_blob": blob.hexdigest()}[0m
+2026-12-05T01:11:01.1763648Z [36;1m[0m
+2026-12-05T01:11:01.1763957Z [36;1mdef inspect_zip(path, destination):[0m
+2026-12-05T01:11:01.1764203Z [36;1m    destination.mkdir()[0m
+2026-12-05T01:11:01.1764429Z [36;1m    names, rows, total = set(), [], 0[0m
+2026-12-05T01:11:01.1764684Z [36;1m    with zipfile.ZipFile(path) as archive:[0m
+2026-12-05T01:11:01.1764941Z [36;1m        entries = archive.infolist()[0m
+2026-12-05T01:11:01.1765268Z [36;1m        require(0 < len(entries) <= MAX_MEMBERS, "Original member count exceeds bound")[0m
+2026-12-05T01:11:01.1765604Z [36;1m        for item in entries:[0m
+2026-12-05T01:11:01.1765895Z [36;1m            name, relative = item.filename, PurePosixPath(item.filename)[0m
+2026-12-05T01:11:01.1766367Z [36;1m            require(name and item.orig_filename == name and not relative.is_absolute() and ".." not in relative.parts[0m
+2026-12-05T01:11:01.1766904Z [36;1m                    and "\\" not in name and ":" not in name and not any(ord(c) < 32 or ord(c) == 127 for c in name)[0m
+2026-12-05T01:11:01.1767392Z [36;1m                    and relative.as_posix() == (name[:-1] if name.endswith("/") else name), "Unsafe ZIP member")[0m
+2026-12-05T01:11:01.1767942Z [36;1m            require(name.casefold() not in names and not item.flag_bits & 1[0m
+2026-12-05T01:11:01.1768383Z [36;1m                    and not stat.S_ISLNK(item.external_attr >> 16), "Duplicate, encrypted or linked ZIP member")[0m
+2026-12-05T01:11:01.1768907Z [36;1m            require(item.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED), "Unsupported ZIP method")[0m
+2026-12-05T01:11:01.1769319Z [36;1m            names.add(name.casefold())[0m
+2026-12-05T01:11:01.1769654Z [36;1m            require(0 <= item.file_size <= MAX_MEMBER, "Original member exceeds bound")[0m
+2026-12-05T01:11:01.1769982Z [36;1m            total += item.file_size[0m
+2026-12-05T01:11:01.1770277Z [36;1m            require(total <= MAX_TOTAL, "Expanded archive exceeds bound")[0m
+2026-12-05T01:11:01.1770593Z [36;1m            with archive.open(item) as stream:[0m
+2026-12-05T01:11:01.1770959Z [36;1m                raw = stream.read(MAX_MEMBER + 1)  # Reading through EOF checks the original CRC.[0m
+2026-12-05T01:11:01.1771477Z [36;1m            require(len(raw) == item.file_size, "Original member length differs")[0m
+2026-12-05T01:11:01.1771923Z [36;1m            row = {"name": name, "directory": item.is_dir(), "crc32": f"{item.CRC:08x}", **identity(raw)}[0m
+2026-12-05T01:11:01.1772270Z [36;1m            if item.is_dir():[0m
+2026-12-05T01:11:01.1772550Z [36;1m                require(not raw and item.CRC == 0, "Nonempty ZIP directory")[0m
+2026-12-05T01:11:01.1772904Z [36;1m                (destination / name).mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T01:11:01.1773184Z [36;1m            else:[0m
+2026-12-05T01:11:01.1773392Z [36;1m                target = destination / name[0m
+2026-12-05T01:11:01.1773671Z [36;1m                target.parent.mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T01:11:01.1773962Z [36;1m                target.write_bytes(raw)[0m
+2026-12-05T01:11:01.1774208Z [36;1m            rows.append(row)[0m
+2026-12-05T01:11:01.1774421Z [36;1m    return rows[0m
+2026-12-05T01:11:01.1774593Z [36;1m[0m
+2026-12-05T01:11:01.1774772Z [36;1mdef check_originals(destination, rows):[0m
+2026-12-05T01:11:01.1774997Z [36;1m    for row in rows:[0m
+2026-12-05T01:11:01.1775199Z [36;1m        if not row["directory"]:[0m
+2026-12-05T01:11:01.1775519Z [36;1m            require(identity(read_bounded(destination / row["name"], MAX_MEMBER)) ==[0m
+2026-12-05T01:11:01.1776002Z [36;1m                    {key: row[key] for key in ("bytes", "sha256", "git_blob")}, "Original member changed during inspection")[0m
+2026-12-05T01:11:01.1776379Z [36;1m[0m
+2026-12-05T01:11:01.1776544Z [36;1mdef export_frames(items):[0m
+2026-12-05T01:11:01.1776753Z [36;1m    consumed = 0[0m
+2026-12-05T01:11:01.1776983Z [36;1m    for name, payload, original, encoding in items:[0m
+2026-12-05T01:11:01.1777476Z [36;1m        header = {"schema": 1, "name": name, "source": SPEC["source_commit"], "run": SPEC["run_id"],[0m
+2026-12-05T01:11:01.1777956Z [36;1m                  "job": SPEC["job_id"], "artifact": SPEC["artifact_id"], "payload": identity(payload),[0m
+2026-12-05T01:11:01.1778446Z [36;1m                  "original": identity(original), "payload_format": encoding, "transport_encoding": "base64"}[0m
+2026-12-05T01:11:01.1778854Z [36;1m        if consumed + len(payload) > PORTABLE_TOTAL:[0m
+2026-12-05T01:11:01.1779333Z [36;1m            print("HG_RAIL_ORIGINAL_PORTABLE_OMITTED " + json.dumps({**header, "reason": "aggregate_4MiB_payload_budget"}, sort_keys=True))[0m
+2026-12-05T01:11:01.1779763Z [36;1m            continue[0m
+2026-12-05T01:11:01.1779970Z [36;1m        consumed += len(payload)[0m
+2026-12-05T01:11:01.1780287Z [36;1m        print("HG_RAIL_ORIGINAL_BASE64_BEGIN " + json.dumps(header, sort_keys=True))[0m
+2026-12-05T01:11:01.1780656Z [36;1m        encoded = base64.b64encode(payload).decode("ascii")[0m
+2026-12-05T01:11:01.1780955Z [36;1m        for start in range(0, len(encoded), 1024):[0m
+2026-12-05T01:11:01.1781222Z [36;1m            print(encoded[start:start + 1024])[0m
+2026-12-05T01:11:01.1781736Z [36;1m        print("HG_RAIL_ORIGINAL_BASE64_END " + json.dumps([0m
+2026-12-05T01:11:01.1782095Z [36;1m            {"name": name, "bytes": len(payload), "sha256": header["payload"]["sha256"],[0m
+2026-12-05T01:11:01.1782542Z [36;1m             "git_blob": header["payload"]["git_blob"], "artifact": SPEC["artifact_id"]}, sort_keys=True))[0m
+2026-12-05T01:11:01.1782883Z [36;1m[0m
+2026-12-05T01:11:01.1783044Z [36;1mdef saved_receipt():[0m
+2026-12-05T01:11:01.1783255Z [36;1m    pin = SPEC["expected_receipt"][0m
+2026-12-05T01:11:01.1783517Z [36;1m    blob = api("/git/blobs/" + pin["git_blob"])[0m
+2026-12-05T01:11:01.1783860Z [36;1m    require(blob.get("sha") == pin["git_blob"] and blob.get("size") == pin["bytes"][0m
+2026-12-05T01:11:01.1784266Z [36;1m            and blob.get("encoding") == "base64" and type(blob.get("content")) is str,[0m
+2026-12-05T01:11:01.1784625Z [36;1m            "Saved immutable source receipt metadata differs")[0m
+2026-12-05T01:11:01.1784932Z [36;1m    encoded = "".join(blob["content"].splitlines())[0m
+2026-12-05T01:11:01.1785293Z [36;1m    require(len(encoded) == 4 * ((pin["bytes"] + 2) // 3), "Saved receipt base64 length differs")[0m
+2026-12-05T01:11:01.1785659Z [36;1m    raw = base64.b64decode(encoded, validate=True)[0m
+2026-12-05T01:11:01.1785969Z [36;1m    require(base64.b64encode(raw).decode("ascii") == encoded[0m
+2026-12-05T01:11:01.1786348Z [36;1m            and identity(raw) == {key: pin[key] for key in ("bytes", "sha256", "git_blob")},[0m
+2026-12-05T01:11:01.1786709Z [36;1m            "Saved immutable source receipt bytes differ")[0m
+2026-12-05T01:11:01.1786961Z [36;1m    return raw[0m
+2026-12-05T01:11:01.1787135Z [36;1m[0m
+2026-12-05T01:11:01.1787289Z [36;1mdef main():[0m
+2026-12-05T01:11:01.1787469Z [36;1m    validate_spec()[0m
+2026-12-05T01:11:01.1787668Z [36;1m    source_rows = source_proof()[0m
+2026-12-05T01:11:01.1787961Z [36;1m    original_commit = api("/git/commits/" + SPEC["source_commit"])[0m
+2026-12-05T01:11:01.1788300Z [36;1m    helper = api("/git/commits/" + os.environ["GITHUB_SHA"])[0m
+2026-12-05T01:11:01.1788601Z [36;1m    require(SPEC["source_role"] == "push_head"[0m
+2026-12-05T01:11:01.1788889Z [36;1m            and original_commit["sha"] == SPEC["source_commit"][0m
+2026-12-05T01:11:01.1789217Z [36;1m            and original_commit["tree"]["sha"] == SPEC["source_tree"][0m
+2026-12-05T01:11:01.1789593Z [36;1m            and [p["sha"] for p in original_commit["parents"]] == [SPEC["source_parent"]],[0m
+2026-12-05T01:11:01.1789989Z [36;1m            "Original source-only helper identity or sole parent differs")[0m
+2026-12-05T01:11:01.1790328Z [36;1m    require(helper["sha"] == os.environ["GITHUB_SHA"][0m
+2026-12-05T01:11:01.1790658Z [36;1m            and [p["sha"] for p in helper["parents"]] == [SPEC["helper_parent"]],[0m
+2026-12-05T01:11:01.1791188Z [36;1m            "Custody helper is not the exact single-parent child of the source-only helper")[0m
+2026-12-05T01:11:01.1791651Z [36;1m    run = api("/actions/runs/" + str(SPEC["run_id"]))[0m
+2026-12-05T01:11:01.1791933Z [36;1m    job = api("/actions/jobs/" + str(SPEC["job_id"]))[0m
+2026-12-05T01:11:01.1792246Z [36;1m    artifact = api("/actions/artifacts/" + str(SPEC["artifact_id"]))[0m
+2026-12-05T01:11:01.1792715Z [36;1m    require(run["id"] == SPEC["run_id"] and run["head_sha"] == SPEC["source_commit"] and run["event"] == SPEC["source_event"][0m
+2026-12-05T01:11:01.1793240Z [36;1m            and run["run_attempt"] == SPEC["run_attempt"] and run["head_branch"] == SPEC["source_branch"][0m
+2026-12-05T01:11:01.1793713Z [36;1m            and run["path"] == SPEC["source_workflow"] and run["status"] == "completed"[0m
+2026-12-05T01:11:01.1794190Z [36;1m            and run["conclusion"] == SPEC["run_conclusion"], "Original source-only run identity or failure differs")[0m
+2026-12-05T01:11:01.1794718Z [36;1m    require(job["id"] == SPEC["job_id"] and job["run_id"] == SPEC["run_id"] and job["name"] == SPEC["job_name"][0m
+2026-12-05T01:11:01.1795285Z [36;1m            and job["status"] == "completed" and job["conclusion"] == SPEC["job_conclusion"][0m
+2026-12-05T01:11:01.1795732Z [36;1m            and job["head_sha"] == SPEC["source_commit"] and job["run_attempt"] == SPEC["run_attempt"],[0m
+2026-12-05T01:11:01.1796146Z [36;1m            "Original source-only job identity or failure differs")[0m
+2026-12-05T01:11:01.1796553Z [36;1m    require(artifact["id"] == SPEC["artifact_id"] and artifact["name"] == SPEC["artifact_name"][0m
+2026-12-05T01:11:01.1797093Z [36;1m            and artifact["size_in_bytes"] == SPEC["artifact_bytes"] and artifact["digest"] == "sha256:" + SPEC["artifact_sha256"][0m
+2026-12-05T01:11:01.1797603Z [36;1m            and not artifact["expired"] and artifact["workflow_run"]["id"] == SPEC["run_id"][0m
+2026-12-05T01:11:01.1798014Z [36;1m            and artifact["workflow_run"]["head_sha"] == SPEC["source_commit"][0m
+2026-12-05T01:11:01.1798479Z [36;1m            and artifact["workflow_run"]["head_branch"] == SPEC["source_branch"], "Retained artifact metadata differs")[0m
+2026-12-05T01:11:01.1798886Z [36;1m    prior = saved_receipt()[0m
+2026-12-05T01:11:01.1799223Z [36;1m    for name, value in (("original-run-api.json", run), ("original-job-api.json", job),[0m
+2026-12-05T01:11:01.1799713Z [36;1m                        ("original-artifact-api.json", artifact), ("original-source-api.json", original_commit),[0m
+2026-12-05T01:11:01.1800129Z [36;1m                        ("inspection-commit-api.json", helper)):[0m
+2026-12-05T01:11:01.1800393Z [36;1m        write_json(name, value)[0m
+2026-12-05T01:11:01.1800761Z [36;1m    zip_identity = download_original(OUT / "original.zip")  # One new artifact acquisition; no retry.[0m
+2026-12-05T01:11:01.1801156Z [36;1m    destination = WORK / "original-members"[0m
+2026-12-05T01:11:01.1801668Z [36;1m    members = inspect_zip(OUT / "original.zip", destination)[0m
+2026-12-05T01:11:01.1801987Z [36;1m    by_name = {row["name"]: row for row in members}[0m
+2026-12-05T01:11:01.1802327Z [36;1m    for pin in (SPEC["expected_receipt"], SPEC["expected_process_log"]):[0m
+2026-12-05T01:11:01.1802650Z [36;1m        row = by_name.get(pin["path"])[0m
+2026-12-05T01:11:01.1802922Z [36;1m        require(row is not None and not row["directory"][0m
+2026-12-05T01:11:01.1803270Z [36;1m                and all(row[key] == pin[key] for key in ("bytes", "sha256", "git_blob")),[0m
+2026-12-05T01:11:01.1803652Z [36;1m                "Required complete original member differs or is missing")[0m
+2026-12-05T01:11:01.1804124Z [36;1m    receipt = read_bounded(destination / SPEC["expected_receipt"]["path"], SPEC["expected_receipt"]["bytes"])[0m
+2026-12-05T01:11:01.1804694Z [36;1m    require(receipt == prior, "Original receipt is not byte-identical to the previously saved complete receipt")[0m
+2026-12-05T01:11:01.1805260Z [36;1m    original = decode(receipt.decode("utf-8", "strict"))[0m
+2026-12-05T01:11:01.1805636Z [36;1m    require(type(original) is dict, "Original source receipt is not an object")[0m
+2026-12-05T01:11:01.1806012Z [36;1m    materialization = original.get("materialization")[0m
+2026-12-05T01:11:01.1806345Z [36;1m    require(type(original) is dict and original.get("schema") == 1[0m
+2026-12-05T01:11:01.1806730Z [36;1m            and original.get("kind") == "pinned_native_io_java_source_inspection"[0m
+2026-12-05T01:11:01.1807196Z [36;1m            and original.get("status") == "inspection_error" and original.get("source_binding_verified") is True[0m
+2026-12-05T01:11:01.1807645Z [36;1m            and original.get("source_commit") == SPEC["tested_source_commit"][0m
+2026-12-05T01:11:01.1808000Z [36;1m            and original.get("helper_commit") == SPEC["source_commit"][0m
+2026-12-05T01:11:01.1808324Z [36;1m            and original.get("run_id") == str(SPEC["run_id"])[0m
+2026-12-05T01:11:01.1808653Z [36;1m            and original.get("run_attempt") == str(SPEC["run_attempt"])[0m
+2026-12-05T01:11:01.1808969Z [36;1m            and original.get("job") == SPEC["job_name"][0m
+2026-12-05T01:11:01.1809445Z [36;1m            and type(materialization) is dict and materialization.get("return_code") == 1[0m
+2026-12-05T01:11:01.1809946Z [36;1m            and materialization.get("process_stopped") is True and materialization.get("reader_stopped") is True,[0m
+2026-12-05T01:11:01.1810377Z [36;1m            "Exact failed source receipt context differs")[0m
+2026-12-05T01:11:01.1810670Z [36;1m    expected_log = SPEC["expected_process_log"][0m
+2026-12-05T01:11:01.1811085Z [36;1m    require(materialization.get("log") == {**{key: expected_log[key] for key in ("bytes", "sha256", "git_blob")},[0m
+2026-12-05T01:11:01.1811670Z [36;1m                                           "retained_path": expected_log["path"]},[0m
+2026-12-05T01:11:01.1812044Z [36;1m            "Original receipt does not bind the selected dependency-process log")[0m
+2026-12-05T01:11:01.1812366Z [36;1m    selected, items = [], [][0m
+2026-12-05T01:11:01.1812587Z [36;1m    for pin, output, role in ([0m
+2026-12-05T01:11:01.1812978Z [36;1m            (SPEC["expected_receipt"], "original-source-inspection.json", "original_source_recovery_receipt"),[0m
+2026-12-05T01:11:01.1813562Z [36;1m            (SPEC["expected_process_log"], "dependency-source-materialization.log", "original_dependency_process_log")):[0m
+2026-12-05T01:11:01.1814045Z [36;1m        raw = read_bounded(destination / pin["path"], pin["bytes"])[0m
+2026-12-05T01:11:01.1814442Z [36;1m        require(identity(raw) == {key: pin[key] for key in ("bytes", "sha256", "git_blob")},[0m
+2026-12-05T01:11:01.1814801Z [36;1m                "Selected original member changed")[0m
+2026-12-05T01:11:01.1815059Z [36;1m        (OUT / output).write_bytes(raw)[0m
+2026-12-05T01:11:01.1815383Z [36;1m        selected.append({"name": pin["path"], "output": output, "role": role,[0m
+2026-12-05T01:11:01.1815804Z [36;1m                         "original": identity(raw), "payload": identity(raw), "payload_format": "raw",[0m
+2026-12-05T01:11:01.1816190Z [36;1m                         "status": "retained_in_inspection_artifact",[0m
+2026-12-05T01:11:01.1816561Z [36;1m                         "retained_in_original_zip": True, "retained_in_inspection_artifact": True,[0m
+2026-12-05T01:11:01.1816953Z [36;1m                         "portable_completion_requires_end_marker": True})[0m
+2026-12-05T01:11:01.1817257Z [36;1m        items.append((output, raw, raw, "raw"))[0m
+2026-12-05T01:11:01.1817515Z [36;1m    check_originals(destination, members)[0m
+2026-12-05T01:11:01.1817947Z [36;1m    require(identity(read_bounded(OUT / "original.zip", MAX_ZIP)) == zip_identity, "Original ZIP changed during inspection")[0m
+2026-12-05T01:11:01.1818492Z [36;1m    require(source_proof() == source_rows, "Source helper checkout changed during inspection")[0m
+2026-12-05T01:11:01.1819087Z [36;1m    summary = {"schema": 1, "kind": "original_failed_dependency_log_custody_only",[0m
+2026-12-05T01:11:01.1819493Z [36;1m               "inspection_complete": True, "native_acceptance_granted": False,[0m
+2026-12-05T01:11:01.1819890Z [36;1m               "source": SPEC["source_commit"], "source_tree": SPEC["source_tree"],[0m
+2026-12-05T01:11:01.1820286Z [36;1m               "source_parent": SPEC["source_parent"], "source_role": SPEC["source_role"],[0m
+2026-12-05T01:11:01.1820704Z [36;1m               "inspection_commit": os.environ["GITHUB_SHA"], "fixed_original_spec": SPEC,[0m
+2026-12-05T01:11:01.1821177Z [36;1m               "original_run_conclusion": run["conclusion"], "original_job_conclusion": job["conclusion"],[0m
+2026-12-05T01:11:01.1821806Z [36;1m               "original_steps": job.get("steps", []), "original_zip": zip_identity,[0m
+2026-12-05T01:11:01.1822198Z [36;1m               "original_zip_retained_in_inspection_artifact": "original.zip",[0m
+2026-12-05T01:11:01.1822563Z [36;1m               "members": members, "all_member_crcs_checked": True,[0m
+2026-12-05T01:11:01.1822883Z [36;1m               "canonical_source_helper_workflow": source_rows,[0m
+2026-12-05T01:11:01.1823333Z [36;1m               "original_receipt_byte_identical_to_saved_git_blob": True,[0m
+2026-12-05T01:11:01.1823726Z [36;1m               "saved_receipt": identity(prior), "selected_original_exports": selected,[0m
+2026-12-05T01:11:01.1824126Z [36;1m               "all_original_member_hashes_unchanged_after_inspection": True,[0m
+2026-12-05T01:11:01.1824595Z [36;1m               "original_zip_hash_unchanged_after_inspection": True, "source_checkout_clean_before_and_after": True,[0m
+2026-12-05T01:11:01.1825049Z [36;1m               "portable_aggregate_payload_limit": PORTABLE_TOTAL,[0m
+2026-12-05T01:11:01.1825478Z [36;1m               "archive_limits": {"zip": MAX_ZIP, "member": MAX_MEMBER, "expanded": MAX_TOTAL, "members": MAX_MEMBERS},[0m
+2026-12-05T01:11:01.1825937Z [36;1m               "dependency_or_native_rerun": False, "actions_log_request": False,[0m
+2026-12-05T01:11:01.1826380Z [36;1m               "scope": ["One never-acquired retained artifact, not an original Actions-log retry.",[0m
+2026-12-05T01:11:01.1826875Z [36;1m                         "Complete5964-byte ZIP and all member CRC/hash custody precede selected output.",[0m
+2026-12-05T01:11:01.1827383Z [36;1m                         "The original inspection receipt must equal its already-saved Git copy byte for byte.",[0m
+2026-12-05T01:11:01.1827976Z [36;1m                         "The3033-byte dependency subprocess log is a distinct original artifact member, transported intact as raw bytes.",[0m
+2026-12-05T01:11:01.1828613Z [36;1m                         "No dependency pipeline, JVM, GameTest, native gameplay, verifier, collector, source mutation or ref action.",[0m
+2026-12-05T01:11:01.1829276Z [36;1m                         "Original source materialization failure remains failure; no cause is inferred before reading its complete subprocess log."]}[0m
+2026-12-05T01:11:01.1829793Z [36;1m    summary_raw = write_json("inspection.json", summary)[0m
+2026-12-05T01:11:01.1830160Z [36;1m    require(len(summary_raw) <= 1 << 20, "Inspection receipt exceeds portable bound")[0m
+2026-12-05T01:11:01.1830571Z [36;1m    items.insert(0, ("inspection.json", summary_raw, summary_raw, "raw"))[0m
+2026-12-05T01:11:01.1850609Z [36;1m    print("HG_RAIL_INSPECTION_SCOPE " + json.dumps([0m
+2026-12-05T01:11:01.1851291Z [36;1m        {"native_acceptance_granted": False, "original_job": job["conclusion"], "strict_replay": "not_requested",[0m
+2026-12-05T01:11:01.1852102Z [36;1m         "archive": zip_identity, "members": len(members)}, sort_keys=True))[0m
+2026-12-05T01:11:01.1852543Z [36;1m    export_frames(items)[0m
+2026-12-05T01:11:01.1852821Z [36;1m[0m
+2026-12-05T01:11:01.1853019Z [36;1mtry:[0m
+2026-12-05T01:11:01.1853231Z [36;1m    main()[0m
+2026-12-05T01:11:01.1853483Z [36;1mexcept Exception as error:[0m
+2026-12-05T01:11:01.1854121Z [36;1m    # No signed URL, token or arbitrary HTTP exception text is printed.[0m
+2026-12-05T01:11:01.1854778Z [36;1m    failure = {"schema": 1, "inspection_complete": False, "native_acceptance_granted": False,[0m
+2026-12-05T01:11:01.1855347Z [36;1m               "error_type": type(error).__name__}[0m
+2026-12-05T01:11:01.1855752Z [36;1m    if isinstance(error, InspectionError):[0m
+2026-12-05T01:11:01.1856168Z [36;1m        failure["reason"] = str(error)[:500][0m
+2026-12-05T01:11:01.1856586Z [36;1m    if isinstance(error, urllib.error.HTTPError):[0m
+2026-12-05T01:11:01.1857017Z [36;1m        failure["http_status"] = error.code[0m
+2026-12-05T01:11:01.1857447Z [36;1m    write_json("inspection-error.json", failure)[0m
+2026-12-05T01:11:01.1858022Z [36;1m    print("HG_RAIL_INSPECTION_FAILED " + json.dumps(failure, sort_keys=True))[0m
+2026-12-05T01:11:01.1858537Z [36;1m    raise SystemExit(1)[0m
+2026-12-05T01:11:01.1865758Z shell: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python {0}
+2026-12-05T01:11:01.1866046Z env:
+2026-12-05T01:11:01.1866234Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T01:11:01.1871648Z   TERMINAL_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"546d67750c45dfd7a026a24b5f53415f664241dd","source_tree":"8feed3122ac09ef566a34458511a23327f9847cf","source_parent":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-pinned-io-source-inspection-20261205","source_workflow":".github/workflows/phase6-pinned-io-source-inspection.yml","source_workflow_git_blob":"a596eb034f39539fa8ae9c26e6a443110c35714b","run_id":47454429227,"run_attempt":1,"run_conclusion":"failure","job_id":145464166538,"job_name":"inspect-pinned-io-sources","job_conclusion":"failure","artifact_id":15904527193,"artifact_name":"phase6-pinned-io-source-47454429227","artifact_bytes":5964,"artifact_sha256":"59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad","helper_branch":"diagnostic/phase6-io-materialization-log-inspection-20261205","helper_parent":"546d67750c45dfd7a026a24b5f53415f664241dd","tested_source_commit":"d285f20293a1d60d08a8604749ab5467f4c59d6c","expected_receipt":{"path":"inspection.json","bytes":17593,"sha256":"963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1","git_blob":"5165dfd510d34b938633a1a782b7fc492aadf83c"},"expected_process_log":{"path":"dependency-source-materialization.log","bytes":3033,"sha256":"1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525","git_blob":"878fd233eed5fe53cca383ae2f0288a1d921d7f0"},"metadata_binding":"50037aa95fa73e89bab5a1faa888006f3c350140","original_actions_log":{"git_blob":"9eeb665d488ff8dda539011fcac3c4a81c322b65","bytes":140697,"sha256":"b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37","custody":"a0d53074c8de8c437a21e729404f48a1a1750872","scope":"Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member."},"event_head":"546d67750c45dfd7a026a24b5f53415f664241dd"}
+2026-12-05T01:11:01.1877219Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T01:11:01.1877570Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T01:11:01.1877902Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T01:11:01.1878202Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T01:11:01.1878495Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T01:11:01.1878789Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T01:11:01.1880991Z   GH_TOKEN: ***
+2026-12-05T01:11:01.1881175Z ##[endgroup]
+2026-12-05T01:11:03.4802400Z HG_RAIL_INSPECTION_SCOPE {"archive": {"bytes": 5964, "git_blob": "f9fdfa865560dc49f83c33102a4a6940a7ba7fb6", "sha256": "59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad"}, "members": 2, "native_acceptance_granted": false, "original_job": "failure", "strict_replay": "not_requested"}
+2026-12-05T01:11:03.4805981Z HG_RAIL_ORIGINAL_BASE64_BEGIN {"artifact": 15904527193, "job": 145464166538, "name": "inspection.json", "original": {"bytes": 9429, "git_blob": "1ef832e9033d7d753949f92ff3ccba22625f3d86", "sha256": "21b92e11e64fe5b197d699b0df5cd6f04b3fa9001aa266e2c4983ca55ab206e2"}, "payload": {"bytes": 9429, "git_blob": "1ef832e9033d7d753949f92ff3ccba22625f3d86", "sha256": "21b92e11e64fe5b197d699b0df5cd6f04b3fa9001aa266e2c4983ca55ab206e2"}, "payload_format": "raw", "run": 47454429227, "schema": 1, "source": "546d67750c45dfd7a026a24b5f53415f664241dd", "transport_encoding": "base64"}
+2026-12-05T01:11:03.4820222Z ewogICJzY2hlbWEiOiAxLAogICJraW5kIjogIm9yaWdpbmFsX2ZhaWxlZF9kZXBlbmRlbmN5X2xvZ19jdXN0b2R5X29ubHkiLAogICJpbnNwZWN0aW9uX2NvbXBsZXRlIjogdHJ1ZSwKICAibmF0aXZlX2FjY2VwdGFuY2VfZ3JhbnRlZCI6IGZhbHNlLAogICJzb3VyY2UiOiAiNTQ2ZDY3NzUwYzQ1ZGZkN2EwMjZhMjRiNWY1MzQxNWY2NjQyNDFkZCIsCiAgInNvdXJjZV90cmVlIjogIjhmZWVkMzEyMmFjMDllZjU2NmEzNDQ1ODUxMWEyMzMyN2Y5ODQ3Y2YiLAogICJzb3VyY2VfcGFyZW50IjogImQyODVmMjAyOTNhMWQ2MGQwOGE4NjA0NzQ5YWI1NDY3ZjRjNTlkNmMiLAogICJzb3VyY2Vfcm9sZSI6ICJwdXNoX2hlYWQiLAogICJpbnNwZWN0aW9uX2NvbW1pdCI6ICI5MGU3MjY5NzZkNzIzOTJlZDQ0NTFkYTEyYzRiOGM5MTAxY2ViYjAxIiwKICAiZml4ZWRfb3JpZ2luYWxfc3BlYyI6IHsKICAgICJzY2hlbWEiOiAxLAogICAgInJlYWR5IjogdHJ1ZSwKICAgICJyZXBvc2l0b3J5IjogImFuam83Nzc4L0h1bnRlcnMtYW5kLUdhdGVzIiwKICAgICJzb3VyY2VfY29tbWl0IjogIjU0NmQ2Nzc1MGM0NWRmZDdhMDI2YTI0YjVmNTM0MTVmNjY0MjQxZGQiLAogICAgInNvdXJjZV90cmVlIjogIjhmZWVkMzEyMmFjMDllZjU2NmEzNDQ1ODUxMWEyMzMyN2Y5ODQ3Y2YiLAogICAgInNvdXJjZV9wYXJlbnQiOiAiZDI4NWYyMDI5M2ExZDYwZDA4YTg2MDQ3NDlhYjU0NjdmNGM1OWQ2YyIsCiAgICAic291cmNlX3JvbGUiOiAicHVzaF9oZWFkIiwKICAgICJzb3VyY2Vf
+2026-12-05T01:11:03.4840354Z ZXZlbnQiOiAicHVzaCIsCiAgICAic291cmNlX2JyYW5jaCI6ICJkaWFnbm9zdGljL3BoYXNlNi1waW5uZWQtaW8tc291cmNlLWluc3BlY3Rpb24tMjAyNjEyMDUiLAogICAgInNvdXJjZV93b3JrZmxvdyI6ICIuZ2l0aHViL3dvcmtmbG93cy9waGFzZTYtcGlubmVkLWlvLXNvdXJjZS1pbnNwZWN0aW9uLnltbCIsCiAgICAic291cmNlX3dvcmtmbG93X2dpdF9ibG9iIjogImE1OTZlYjAzNGYzOTUzOWZhOGFlOWMyNmU2YTQ0MzExMGMzNTcxNGIiLAogICAgInJ1bl9pZCI6IDQ3NDU0NDI5MjI3LAogICAgInJ1bl9hdHRlbXB0IjogMSwKICAgICJydW5fY29uY2x1c2lvbiI6ICJmYWlsdXJlIiwKICAgICJqb2JfaWQiOiAxNDU0NjQxNjY1MzgsCiAgICAiam9iX25hbWUiOiAiaW5zcGVjdC1waW5uZWQtaW8tc291cmNlcyIsCiAgICAiam9iX2NvbmNsdXNpb24iOiAiZmFpbHVyZSIsCiAgICAiYXJ0aWZhY3RfaWQiOiAxNTkwNDUyNzE5MywKICAgICJhcnRpZmFjdF9uYW1lIjogInBoYXNlNi1waW5uZWQtaW8tc291cmNlLTQ3NDU0NDI5MjI3IiwKICAgICJhcnRpZmFjdF9ieXRlcyI6IDU5NjQsCiAgICAiYXJ0aWZhY3Rfc2hhMjU2IjogIjU5Nzk1MzA3YWU3MDdmZTZlMDUwNWZmN2EzZTI0M2I3ZDMzNTZhNTkwNWQ4YTUyOWQ4ZDlkOTI5YmUzNGMwYWQiLAogICAgImhlbHBlcl9icmFuY2giOiAiZGlhZ25vc3RpYy9waGFzZTYtaW8tbWF0ZXJpYWxpemF0aW9uLWxvZy1pbnNwZWN0aW9uLTIwMjYxMjA1IiwKICAgICJoZWxwZXJfcGFyZW50IjogIjU0NmQ2Nzc1
+2026-12-05T01:11:03.4858912Z MGM0NWRmZDdhMDI2YTI0YjVmNTM0MTVmNjY0MjQxZGQiLAogICAgInRlc3RlZF9zb3VyY2VfY29tbWl0IjogImQyODVmMjAyOTNhMWQ2MGQwOGE4NjA0NzQ5YWI1NDY3ZjRjNTlkNmMiLAogICAgImV4cGVjdGVkX3JlY2VpcHQiOiB7CiAgICAgICJwYXRoIjogImluc3BlY3Rpb24uanNvbiIsCiAgICAgICJieXRlcyI6IDE3NTkzLAogICAgICAic2hhMjU2IjogIjk2MzI5MmM2MmM5ZDk5NDFhMGRmNjc3ZjY1NmZkMTIyYWViOTc0NDIxZWMxNmJjOWU2MDQ4NWNkZmIyYTlmYTEiLAogICAgICAiZ2l0X2Jsb2IiOiAiNTE2NWRmZDUxMGQzNGI5Mzg2MzNhMWE3ODJiN2ZjNDkyYWFkZjgzYyIKICAgIH0sCiAgICAiZXhwZWN0ZWRfcHJvY2Vzc19sb2ciOiB7CiAgICAgICJwYXRoIjogImRlcGVuZGVuY3ktc291cmNlLW1hdGVyaWFsaXphdGlvbi5sb2ciLAogICAgICAiYnl0ZXMiOiAzMDMzLAogICAgICAic2hhMjU2IjogIjFlMzkyYTk4OTk0ZDFlOTJjZmEwMTdlYWU1YmU0YWRiMDdkYmM0ZjZkYWNhNDllYjgwYTE1M2VhN2QxMzY1MjUiLAogICAgICAiZ2l0X2Jsb2IiOiAiODc4ZmQyMzNlZWQ1ZmU1M2NjYTM4M2FlMmYwMjg4YTFkOTIxZDdmMCIKICAgIH0sCiAgICAibWV0YWRhdGFfYmluZGluZyI6ICI1MDAzN2FhOTVmYTczZTg5YmFiNWExZmFhODg4MDA2ZjNjMzUwMTQwIiwKICAgICJvcmlnaW5hbF9hY3Rpb25zX2xvZyI6IHsKICAgICAgImdpdF9ibG9iIjogIjllZWI2NjVkNDg4ZmY4ZGRhNTM5MDExZmNhYzNjNGE4MWMzMjJiNjUiLAogICAgICAiYnl0
+2026-12-05T01:11:03.4885659Z ZXMiOiAxNDA2OTcsCiAgICAgICJzaGEyNTYiOiAiYjlhNjM0ZjY2ZTM5MTBlOWM1NjI4NGEyZDY4YzkwZTgxMmYzZWQ0YWY0NmQ3MTUzZmNjZGU2YTI0MjUwNGMzNyIsCiAgICAgICJjdXN0b2R5IjogImEwZDUzMDc0YzhkZThjNDM3YTIxZTcyOTQwNGY0OGExYTE3NTA4NzIiLAogICAgICAic2NvcGUiOiAiQWxyZWFkeSBjb25zdW1lZCBhbmQgc2F2ZWQgYnkgcm9vdC4gVGhpcyBpbnNwZWN0b3IgbmV2ZXIgcmVxdWVzdHMgdGhlIEFjdGlvbnMgbG9nOyB0aGUgc2VsZWN0ZWQzMDMzLWJ5dGUgc3VicHJvY2VzcyBsb2cgaXMgYSBkaXN0aW5jdCBvcmlnaW5hbCBhcnRpZmFjdCBtZW1iZXIuIgogICAgfSwKICAgICJldmVudF9oZWFkIjogIjU0NmQ2Nzc1MGM0NWRmZDdhMDI2YTI0YjVmNTM0MTVmNjY0MjQxZGQiCiAgfSwKICAib3JpZ2luYWxfcnVuX2NvbmNsdXNpb24iOiAiZmFpbHVyZSIsCiAgIm9yaWdpbmFsX2pvYl9jb25jbHVzaW9uIjogImZhaWx1cmUiLAogICJvcmlnaW5hbF9zdGVwcyI6IFsKICAgIHsKICAgICAgIm5hbWUiOiAiU2V0IHVwIGpvYiIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgImNvbmNsdXNpb24iOiAic3VjY2VzcyIsCiAgICAgICJudW1iZXIiOiAxLAogICAgICAic3RhcnRlZF9hdCI6ICIyMDI2LTEyLTA1VDAwOjMyOjA4WiIsCiAgICAgICJjb21wbGV0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMDozMjoxMVoiCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJSdW4gYWN0aW9ucy9jaGVja291dEBkMjM0NDFh
+2026-12-05T01:11:03.4905942Z NDhlNTE2YjZjMzRhZWE0ZmE0MTU1MWEzMGUzMGFmODAzIiwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgICAiY29uY2x1c2lvbiI6ICJzdWNjZXNzIiwKICAgICAgIm51bWJlciI6IDIsCiAgICAgICJzdGFydGVkX2F0IjogIjIwMjYtMTItMDVUMDA6MzI6MTFaIiwKICAgICAgImNvbXBsZXRlZF9hdCI6ICIyMDI2LTEyLTA1VDAwOjMyOjIwWiIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIlJ1biBhY3Rpb25zL3NldHVwLXB5dGhvbkBlY2U3Y2IwNmNhZWZhNWZmZjc0MTk4ZDg2NDk4MDZjNDY3OGM2MWExIiwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgICAiY29uY2x1c2lvbiI6ICJzdWNjZXNzIiwKICAgICAgIm51bWJlciI6IDMsCiAgICAgICJzdGFydGVkX2F0IjogIjIwMjYtMTItMDVUMDA6MzI6MjBaIiwKICAgICAgImNvbXBsZXRlZF9hdCI6ICIyMDI2LTEyLTA1VDAwOjMyOjIxWiIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIlJ1biBhY3Rpb25zL3NldHVwLWphdmFAYjZlZmZiMDVlNDU0YjI1MDA1Njk4ZDkxNjYwNmJkYzZmZmNiZjk2MSIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgImNvbmNsdXNpb24iOiAic3VjY2VzcyIsCiAgICAgICJudW1iZXIiOiA0LAogICAgICAic3RhcnRlZF9hdCI6ICIyMDI2LTEyLTA1VDAwOjMyOjIxWiIsCiAgICAgICJjb21wbGV0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMDozMjoyMVoiCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJSZWNvdmVyIGFu
+2026-12-05T01:11:03.4927264Z ZCBoYXNoIHRoZSBleGFjdCBwcmltYXJ5IHNvdXJjZSBhcmNoaXZlIHdpdGhvdXQgcnVubmluZyB0aGUgZ2FtZSIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgImNvbmNsdXNpb24iOiAiZmFpbHVyZSIsCiAgICAgICJudW1iZXIiOiA1LAogICAgICAic3RhcnRlZF9hdCI6ICIyMDI2LTEyLTA1VDAwOjMyOjIxWiIsCiAgICAgICJjb21wbGV0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMDozMjo0NloiCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJSZXRhaW4gdGhlIGNvbXBsZXRlIHBpbm5lZCBhcmNoaXZlIGFuZCBvcmlnaW5hbCBzZWxlY3RlZCBzb3VyY2UgYnl0ZXMiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJjb25jbHVzaW9uIjogInN1Y2Nlc3MiLAogICAgICAibnVtYmVyIjogNiwKICAgICAgInN0YXJ0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMDozMjo0NloiLAogICAgICAiY29tcGxldGVkX2F0IjogIjIwMjYtMTItMDVUMDA6MzI6NDdaIgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiUG9zdCBSdW4gYWN0aW9ucy9zZXR1cC1qYXZhQGI2ZWZmYjA1ZTQ1NGIyNTAwNTY5OGQ5MTY2MDZiZGM2ZmZjYmY5NjEiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJjb25jbHVzaW9uIjogInN1Y2Nlc3MiLAogICAgICAibnVtYmVyIjogMTAsCiAgICAgICJzdGFydGVkX2F0IjogIjIwMjYtMTItMDVUMDA6MzI6NDdaIiwKICAgICAgImNvbXBsZXRlZF9hdCI6ICIyMDI2LTEyLTA1VDAwOjMyOjQ3
+2026-12-05T01:11:03.4948944Z WiIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIlBvc3QgUnVuIGFjdGlvbnMvc2V0dXAtcHl0aG9uQGVjZTdjYjA2Y2FlZmE1ZmZmNzQxOThkODY0OTgwNmM0Njc4YzYxYTEiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJjb25jbHVzaW9uIjogInNraXBwZWQiLAogICAgICAibnVtYmVyIjogMTEsCiAgICAgICJzdGFydGVkX2F0IjogIjIwMjYtMTItMDVUMDA6MzI6NDdaIiwKICAgICAgImNvbXBsZXRlZF9hdCI6ICIyMDI2LTEyLTA1VDAwOjMyOjQ3WiIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIlBvc3QgUnVuIGFjdGlvbnMvY2hlY2tvdXRAZDIzNDQxYTQ4ZTUxNmI2YzM0YWVhNGZhNDE1NTFhMzBlMzBhZjgwMyIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgImNvbmNsdXNpb24iOiAic3VjY2VzcyIsCiAgICAgICJudW1iZXIiOiAxMiwKICAgICAgInN0YXJ0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMDozMjo0N1oiLAogICAgICAiY29tcGxldGVkX2F0IjogIjIwMjYtMTItMDVUMDA6MzI6NDdaIgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiQ29tcGxldGUgam9iIiwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgICAiY29uY2x1c2lvbiI6ICJzdWNjZXNzIiwKICAgICAgIm51bWJlciI6IDEzLAogICAgICAic3RhcnRlZF9hdCI6ICIyMDI2LTEyLTA1VDAwOjMyOjQ3WiIsCiAgICAgICJjb21wbGV0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMDozMjo0N1oiCiAgICB9CiAgXSwKICAib3Jp
+2026-12-05T01:11:03.4968015Z Z2luYWxfemlwIjogewogICAgImJ5dGVzIjogNTk2NCwKICAgICJzaGEyNTYiOiAiNTk3OTUzMDdhZTcwN2ZlNmUwNTA1ZmY3YTNlMjQzYjdkMzM1NmE1OTA1ZDhhNTI5ZDhkOWQ5MjliZTM0YzBhZCIsCiAgICAiZ2l0X2Jsb2IiOiAiZjlmZGZhODY1NTYwZGM0OWY4M2MzMzEwMmE0YTY5NDBhN2JhN2ZiNiIKICB9LAogICJvcmlnaW5hbF96aXBfcmV0YWluZWRfaW5faW5zcGVjdGlvbl9hcnRpZmFjdCI6ICJvcmlnaW5hbC56aXAiLAogICJtZW1iZXJzIjogWwogICAgewogICAgICAibmFtZSI6ICJkZXBlbmRlbmN5LXNvdXJjZS1tYXRlcmlhbGl6YXRpb24ubG9nIiwKICAgICAgImRpcmVjdG9yeSI6IGZhbHNlLAogICAgICAiY3JjMzIiOiAiMGE5ZGMxZTIiLAogICAgICAiYnl0ZXMiOiAzMDMzLAogICAgICAic2hhMjU2IjogIjFlMzkyYTk4OTk0ZDFlOTJjZmEwMTdlYWU1YmU0YWRiMDdkYmM0ZjZkYWNhNDllYjgwYTE1M2VhN2QxMzY1MjUiLAogICAgICAiZ2l0X2Jsb2IiOiAiODc4ZmQyMzNlZWQ1ZmU1M2NjYTM4M2FlMmYwMjg4YTFkOTIxZDdmMCIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogImluc3BlY3Rpb24uanNvbiIsCiAgICAgICJkaXJlY3RvcnkiOiBmYWxzZSwKICAgICAgImNyYzMyIjogImU5OTk2MGVmIiwKICAgICAgImJ5dGVzIjogMTc1OTMsCiAgICAgICJzaGEyNTYiOiAiOTYzMjkyYzYyYzlkOTk0MWEwZGY2NzdmNjU2ZmQxMjJhZWI5NzQ0MjFlYzE2YmM5ZTYwNDg1Y2RmYjJhOWZhMSIsCiAgICAgICJnaXRfYmxvYiI6ICI1MTY1
+2026-12-05T01:11:03.4986622Z ZGZkNTEwZDM0YjkzODYzM2ExYTc4MmI3ZmM0OTJhYWRmODNjIgogICAgfQogIF0sCiAgImFsbF9tZW1iZXJfY3Jjc19jaGVja2VkIjogdHJ1ZSwKICAiY2Fub25pY2FsX3NvdXJjZV9oZWxwZXJfd29ya2Zsb3ciOiBbCiAgICB7CiAgICAgICJwYXRoIjogIi5naXRodWIvd29ya2Zsb3dzL3BoYXNlNi1waW5uZWQtaW8tc291cmNlLWluc3BlY3Rpb24ueW1sIiwKICAgICAgImJ5dGVzIjogMzgzNzcsCiAgICAgICJzaGEyNTYiOiAiMjQ5NWEwN2M5NzA1MGU0YTBmNWYwOTA2OGFlZDlhZjgzYmQzNWM4MDM5Mjc2NTJlMmM4MDcxZTY1ZmExYTk3ZiIsCiAgICAgICJnaXRfYmxvYiI6ICJhNTk2ZWIwMzRmMzk1MzlmYThhZTljMjZlNmE0NDMxMTBjMzU3MTRiIgogICAgfQogIF0sCiAgIm9yaWdpbmFsX3JlY2VpcHRfYnl0ZV9pZGVudGljYWxfdG9fc2F2ZWRfZ2l0X2Jsb2IiOiB0cnVlLAogICJzYXZlZF9yZWNlaXB0IjogewogICAgImJ5dGVzIjogMTc1OTMsCiAgICAic2hhMjU2IjogIjk2MzI5MmM2MmM5ZDk5NDFhMGRmNjc3ZjY1NmZkMTIyYWViOTc0NDIxZWMxNmJjOWU2MDQ4NWNkZmIyYTlmYTEiLAogICAgImdpdF9ibG9iIjogIjUxNjVkZmQ1MTBkMzRiOTM4NjMzYTFhNzgyYjdmYzQ5MmFhZGY4M2MiCiAgfSwKICAic2VsZWN0ZWRfb3JpZ2luYWxfZXhwb3J0cyI6IFsKICAgIHsKICAgICAgIm5hbWUiOiAiaW5zcGVjdGlvbi5qc29uIiwKICAgICAgIm91dHB1dCI6ICJvcmlnaW5hbC1zb3VyY2UtaW5zcGVjdGlvbi5qc29uIiwKICAgICAgInJvbGUiOiAi
+2026-12-05T01:11:03.5005271Z b3JpZ2luYWxfc291cmNlX3JlY292ZXJ5X3JlY2VpcHQiLAogICAgICAib3JpZ2luYWwiOiB7CiAgICAgICAgImJ5dGVzIjogMTc1OTMsCiAgICAgICAgInNoYTI1NiI6ICI5NjMyOTJjNjJjOWQ5OTQxYTBkZjY3N2Y2NTZmZDEyMmFlYjk3NDQyMWVjMTZiYzllNjA0ODVjZGZiMmE5ZmExIiwKICAgICAgICAiZ2l0X2Jsb2IiOiAiNTE2NWRmZDUxMGQzNGI5Mzg2MzNhMWE3ODJiN2ZjNDkyYWFkZjgzYyIKICAgICAgfSwKICAgICAgInBheWxvYWQiOiB7CiAgICAgICAgImJ5dGVzIjogMTc1OTMsCiAgICAgICAgInNoYTI1NiI6ICI5NjMyOTJjNjJjOWQ5OTQxYTBkZjY3N2Y2NTZmZDEyMmFlYjk3NDQyMWVjMTZiYzllNjA0ODVjZGZiMmE5ZmExIiwKICAgICAgICAiZ2l0X2Jsb2IiOiAiNTE2NWRmZDUxMGQzNGI5Mzg2MzNhMWE3ODJiN2ZjNDkyYWFkZjgzYyIKICAgICAgfSwKICAgICAgInBheWxvYWRfZm9ybWF0IjogInJhdyIsCiAgICAgICJzdGF0dXMiOiAicmV0YWluZWRfaW5faW5zcGVjdGlvbl9hcnRpZmFjdCIsCiAgICAgICJyZXRhaW5lZF9pbl9vcmlnaW5hbF96aXAiOiB0cnVlLAogICAgICAicmV0YWluZWRfaW5faW5zcGVjdGlvbl9hcnRpZmFjdCI6IHRydWUsCiAgICAgICJwb3J0YWJsZV9jb21wbGV0aW9uX3JlcXVpcmVzX2VuZF9tYXJrZXIiOiB0cnVlCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJkZXBlbmRlbmN5LXNvdXJjZS1tYXRlcmlhbGl6YXRpb24ubG9nIiwKICAgICAgIm91dHB1dCI6ICJkZXBlbmRlbmN5LXNvdXJjZS1tYXRl
+2026-12-05T01:11:03.5024015Z cmlhbGl6YXRpb24ubG9nIiwKICAgICAgInJvbGUiOiAib3JpZ2luYWxfZGVwZW5kZW5jeV9wcm9jZXNzX2xvZyIsCiAgICAgICJvcmlnaW5hbCI6IHsKICAgICAgICAiYnl0ZXMiOiAzMDMzLAogICAgICAgICJzaGEyNTYiOiAiMWUzOTJhOTg5OTRkMWU5MmNmYTAxN2VhZTViZTRhZGIwN2RiYzRmNmRhY2E0OWViODBhMTUzZWE3ZDEzNjUyNSIsCiAgICAgICAgImdpdF9ibG9iIjogIjg3OGZkMjMzZWVkNWZlNTNjY2EzODNhZTJmMDI4OGExZDkyMWQ3ZjAiCiAgICAgIH0sCiAgICAgICJwYXlsb2FkIjogewogICAgICAgICJieXRlcyI6IDMwMzMsCiAgICAgICAgInNoYTI1NiI6ICIxZTM5MmE5ODk5NGQxZTkyY2ZhMDE3ZWFlNWJlNGFkYjA3ZGJjNGY2ZGFjYTQ5ZWI4MGExNTNlYTdkMTM2NTI1IiwKICAgICAgICAiZ2l0X2Jsb2IiOiAiODc4ZmQyMzNlZWQ1ZmU1M2NjYTM4M2FlMmYwMjg4YTFkOTIxZDdmMCIKICAgICAgfSwKICAgICAgInBheWxvYWRfZm9ybWF0IjogInJhdyIsCiAgICAgICJzdGF0dXMiOiAicmV0YWluZWRfaW5faW5zcGVjdGlvbl9hcnRpZmFjdCIsCiAgICAgICJyZXRhaW5lZF9pbl9vcmlnaW5hbF96aXAiOiB0cnVlLAogICAgICAicmV0YWluZWRfaW5faW5zcGVjdGlvbl9hcnRpZmFjdCI6IHRydWUsCiAgICAgICJwb3J0YWJsZV9jb21wbGV0aW9uX3JlcXVpcmVzX2VuZF9tYXJrZXIiOiB0cnVlCiAgICB9CiAgXSwKICAiYWxsX29yaWdpbmFsX21lbWJlcl9oYXNoZXNfdW5jaGFuZ2VkX2FmdGVyX2luc3BlY3Rpb24iOiB0cnVlLAog
+2026-12-05T01:11:03.5042897Z ICJvcmlnaW5hbF96aXBfaGFzaF91bmNoYW5nZWRfYWZ0ZXJfaW5zcGVjdGlvbiI6IHRydWUsCiAgInNvdXJjZV9jaGVja291dF9jbGVhbl9iZWZvcmVfYW5kX2FmdGVyIjogdHJ1ZSwKICAicG9ydGFibGVfYWdncmVnYXRlX3BheWxvYWRfbGltaXQiOiA0MTk0MzA0LAogICJhcmNoaXZlX2xpbWl0cyI6IHsKICAgICJ6aXAiOiAxMzQyMTc3MjgsCiAgICAibWVtYmVyIjogMTY3NzcyMTYsCiAgICAiZXhwYW5kZWQiOiA1MzY4NzA5MTIsCiAgICAibWVtYmVycyI6IDUxMgogIH0sCiAgImRlcGVuZGVuY3lfb3JfbmF0aXZlX3JlcnVuIjogZmFsc2UsCiAgImFjdGlvbnNfbG9nX3JlcXVlc3QiOiBmYWxzZSwKICAic2NvcGUiOiBbCiAgICAiT25lIG5ldmVyLWFjcXVpcmVkIHJldGFpbmVkIGFydGlmYWN0LCBub3QgYW4gb3JpZ2luYWwgQWN0aW9ucy1sb2cgcmV0cnkuIiwKICAgICJDb21wbGV0ZTU5NjQtYnl0ZSBaSVAgYW5kIGFsbCBtZW1iZXIgQ1JDL2hhc2ggY3VzdG9keSBwcmVjZWRlIHNlbGVjdGVkIG91dHB1dC4iLAogICAgIlRoZSBvcmlnaW5hbCBpbnNwZWN0aW9uIHJlY2VpcHQgbXVzdCBlcXVhbCBpdHMgYWxyZWFkeS1zYXZlZCBHaXQgY29weSBieXRlIGZvciBieXRlLiIsCiAgICAiVGhlMzAzMy1ieXRlIGRlcGVuZGVuY3kgc3VicHJvY2VzcyBsb2cgaXMgYSBkaXN0aW5jdCBvcmlnaW5hbCBhcnRpZmFjdCBtZW1iZXIsIHRyYW5zcG9ydGVkIGludGFjdCBhcyByYXcgYnl0ZXMuIiwKICAgICJObyBkZXBlbmRlbmN5IHBpcGVsaW5lLCBKVk0sIEdh
+2026-12-05T01:11:03.5053579Z bWVUZXN0LCBuYXRpdmUgZ2FtZXBsYXksIHZlcmlmaWVyLCBjb2xsZWN0b3IsIHNvdXJjZSBtdXRhdGlvbiBvciByZWYgYWN0aW9uLiIsCiAgICAiT3JpZ2luYWwgc291cmNlIG1hdGVyaWFsaXphdGlvbiBmYWlsdXJlIHJlbWFpbnMgZmFpbHVyZTsgbm8gY2F1c2UgaXMgaW5mZXJyZWQgYmVmb3JlIHJlYWRpbmcgaXRzIGNvbXBsZXRlIHN1YnByb2Nlc3MgbG9nLiIKICBdCn0K
+2026-12-05T01:11:03.5055653Z HG_RAIL_ORIGINAL_BASE64_END {"artifact": 15904527193, "bytes": 9429, "git_blob": "1ef832e9033d7d753949f92ff3ccba22625f3d86", "name": "inspection.json", "sha256": "21b92e11e64fe5b197d699b0df5cd6f04b3fa9001aa266e2c4983ca55ab206e2"}
+2026-12-05T01:11:03.5057648Z HG_RAIL_ORIGINAL_BASE64_BEGIN {"artifact": 15904527193, "job": 145464166538, "name": "original-source-inspection.json", "original": {"bytes": 17593, "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c", "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1"}, "payload": {"bytes": 17593, "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c", "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1"}, "payload_format": "raw", "run": 47454429227, "schema": 1, "source": "546d67750c45dfd7a026a24b5f53415f664241dd", "transport_encoding": "base64"}
+2026-12-05T01:11:03.5068331Z ewogICJzY2hlbWEiOiAxLAogICJraW5kIjogInBpbm5lZF9uYXRpdmVfaW9famF2YV9zb3VyY2VfaW5zcGVjdGlvbiIsCiAgInN0YXR1cyI6ICJpbnNwZWN0aW9uX2Vycm9yIiwKICAiZml4ZWRfc3BlYyI6IHsKICAgICJzY2hlbWEiOiAxLAogICAgInJlYWR5IjogdHJ1ZSwKICAgICJyZXBvc2l0b3J5IjogImFuam83Nzc4L0h1bnRlcnMtYW5kLUdhdGVzIiwKICAgICJzb3VyY2VfY29tbWl0IjogImQyODVmMjAyOTNhMWQ2MGQwOGE4NjA0NzQ5YWI1NDY3ZjRjNTlkNmMiLAogICAgInNvdXJjZV90cmVlIjogIjg2YTJjNzQzYjZlOTU2YzhkZDYxMmJkODQ2MTBlZWNjMmQxNGI3YWUiLAogICAgInNvdXJjZV9wYXJlbnRzIjogWwogICAgICAiODZiZmI2ODM4MDY1Y2M1NzAzY2Y1ZmI5ODlkMWJjNzBiNzZlN2MxNSIsCiAgICAgICIwZGJhOWFjMGQ5YjQ3MWNjOGVkNWFhZDBhMWIxYTg5YWQwYjcxYjBiIgogICAgXSwKICAgICJoZWxwZXJfYnJhbmNoIjogImRpYWdub3N0aWMvcGhhc2U2LXBpbm5lZC1pby1zb3VyY2UtaW5zcGVjdGlvbi0yMDI2MTIwNSIsCiAgICAiaGVscGVyX3BhcmVudCI6ICJkMjg1ZjIwMjkzYTFkNjBkMDhhODYwNDc0OWFiNTQ2N2Y0YzU5ZDZjIiwKICAgICJzb3VyY2VfcGlucyI6IFsKICAgICAgewogICAgICAgICJwYXRoIjogImFkZG9uL2J1aWxkLmdyYWRsZSIsCiAgICAgICAgImdpdF9ibG9iIjogImU0MTcyYWU0ZTNlYjE0OWY1ZDA5OTZlNzMxOGVhODZlNzNlNTZhYzMiLAogICAgICAgICJieXRlcyI6IDcxMjYwCiAgICAgIH0s
+2026-12-05T01:11:03.5087169Z CiAgICAgIHsKICAgICAgICAicGF0aCI6ICJhZGRvbi9ncmFkbGUucHJvcGVydGllcyIsCiAgICAgICAgImdpdF9ibG9iIjogIjY5NzZkZmEwMzk1MTM2YmRmNDI3ZDgyMjE4YmQ1MmYyYmQ1YTczOTciLAogICAgICAgICJieXRlcyI6IDI1MgogICAgICB9LAogICAgICB7CiAgICAgICAgInBhdGgiOiAiYWRkb24vc2V0dGluZ3MuZ3JhZGxlIiwKICAgICAgICAiZ2l0X2Jsb2IiOiAiNzZlYzRmNjVkNjI3ZWIxYzgyODJkY2EzMzIzMWMxZGQyYWY5ZGE1OSIsCiAgICAgICAgImJ5dGVzIjogMjcwCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAicGF0aCI6ICJhZGRvbi9ncmFkbGV3IiwKICAgICAgICAiZ2l0X2Jsb2IiOiAiMjNkMTVhOTM2NzA3MTE0NWU5Yzc5YmI0ZGRmODc5ZDFmYmU3OGI1ZCIsCiAgICAgICAgImJ5dGVzIjogODczMwogICAgICB9LAogICAgICB7CiAgICAgICAgInBhdGgiOiAiYWRkb24vZ3JhZGxlL3dyYXBwZXIvZ3JhZGxlLXdyYXBwZXIuamFyIiwKICAgICAgICAiZ2l0X2Jsb2IiOiAiZjhlMWVlMzEyNWZlMDc2OGU5YTc2ZWU5NzdhYzA4OWViNjU3MDA1ZSIsCiAgICAgICAgImJ5dGVzIjogNDU2MzMKICAgICAgfSwKICAgICAgewogICAgICAgICJwYXRoIjogImFkZG9uL2dyYWRsZS93cmFwcGVyL2dyYWRsZS13cmFwcGVyLnByb3BlcnRpZXMiLAogICAgICAgICJnaXRfYmxvYiI6ICI1MGJmYzMzMjBkNmZkNTdkNjBjNWM3YTcyMTE0MjhiNzgzZDU1ZGFhIiwKICAgICAgICAiYnl0ZXMiOiAzMzkKICAgICAgfSwKICAgICAgewogICAg
+2026-12-05T01:11:03.5107180Z ICAgICJwYXRoIjogImRvY3MvZXZpZGVuY2UvcGhhc2U2LWxhbmRtYXJrLXdvcmstb2JzZXJ2YXRpb24tMmJlMWE0NDYvcGlubmVkLXNvdXJjZS1pbnZlbnRvcnkuanNvbiIsCiAgICAgICAgImdpdF9ibG9iIjogIjk4MDI2MzNmNzU4OWE1YzI1ZTZjMjA0ZWQ0NmQxYTIxOTQyMDJjZmIiLAogICAgICAgICJieXRlcyI6IDcwODEKICAgICAgfSwKICAgICAgewogICAgICAgICJwYXRoIjogImRvY3MvZXZpZGVuY2UvcGhhc2U2LXJlYWRpbmVzcy1mYWlsdXJlLW9ic2VydmF0aW9uLTJiZTFhNDQ2L3Bpbm5lZC1zb3VyY2UtbWFuaWZlc3QuanNvbiIsCiAgICAgICAgImdpdF9ibG9iIjogImU5MDkzM2U4ODMzYmM1YjExOTFlMTc4NjkzNGNkZGE0NTRmNmU2MDgiLAogICAgICAgICJieXRlcyI6IDMwNzcKICAgICAgfQogICAgXSwKICAgICJhcmNoaXZlIjogewogICAgICAiZmlsZW5hbWUiOiAic291cmNlc1dpdGhOZW9Gb3JnZS56aXAiLAogICAgICAiaGlzdG9yaWNhbF9jYWNoZV9maWxlbmFtZSI6ICJzb3VyY2VzV2l0aE5lb0ZvcmdlX2MyNzc2NGI3YTMwZjJiZjcyODQ4NDA5OWY3ODJhMDQ2NWI1NzJhM2Zfb3V0cHV0LnppcCIsCiAgICAgICJieXRlcyI6IDk0MDA5MDMsCiAgICAgICJzaGEyNTYiOiAiY2MyMzAwZWE0ZDAxNDg1ZjZjYmIwZGUzMGE3MTI3NGE3ODA0NDc3YzRjZDY0NzA1NDM0NTBlYTJhN2RkODNmMyIKICAgIH0sCiAgICAiaGlzdG9yaWNhbF9hcmNoaXZlX2ludmVudG9yeSI6ICI5ODAyNjMzZjc1ODlhNWMyNWU2YzIwNGVkNDZkMWEyMTk0
+2026-12-05T01:11:03.5125960Z MjAyY2ZiIiwKICAgICJoaXN0b3JpY2FsX2lvX21lbWJlcl9tYW5pZmVzdCI6ICJlOTA5MzNlODgzM2JjNWIxMTkxZTE3ODY5MzRjZGRhNDU0ZjZlNjA4IiwKICAgICJub19yZXRhaW5lZF9jb3B5X3JldmlldyI6ICIwMjQzYWQ5ZTkwZTljZTRjMmIxMWZlOGI0ODZjY2I0NmJlZmFmNzJmIiwKICAgICJtYXRlcmlhbGl6YXRpb24iOiB7CiAgICAgICJraW5kIjogImlzb2xhdGVkX2RlcGVuZGVuY3lfc291cmNlX3BpcGVsaW5lIiwKICAgICAgIm1pbmVjcmFmdCI6ICIxLjIxLjEiLAogICAgICAibmVvZm9yZ2UiOiAiMjEuMS4yNTkiLAogICAgICAibW9kZGV2X3BsdWdpbiI6ICIyLjAuMTQ5IiwKICAgICAgImdyYWRsZSI6ICI5LjIuMSIsCiAgICAgICJncmFkbGVfZGlzdHJpYnV0aW9uX3NoYTI1NiI6ICI3MmY0NGM5ZjhlYmNiMWFmNDM4MzhmNDVlZTVjNGFhOWM1NDQ0ODk4YjM0NjhhYjNmNGFmN2I2MDc2YzViYzNmIiwKICAgICAgImphdmFfbWFqb3IiOiAyMSwKICAgICAgInByb2plY3RfZmlsZXMiOiBbCiAgICAgICAgewogICAgICAgICAgInBhdGgiOiAic2V0dGluZ3MuZ3JhZGxlIiwKICAgICAgICAgICJ0ZXh0IjogInBsdWdpbk1hbmFnZW1lbnQge1xuICAgIHJlcG9zaXRvcmllcyB7XG4gICAgICAgIGdyYWRsZVBsdWdpblBvcnRhbCgpXG4gICAgICAgIG1hdmVuIHsgdXJsID0gJ2h0dHBzOi8vbWF2ZW4ubmVvZm9yZ2VkLm5ldC9yZWxlYXNlcycgfVxuICAgIH1cbn1cbnJvb3RQcm9qZWN0Lm5hbWUgPSAncGhhc2U2LXBpbm5lZC1pby1zb3VyY2Ut
+2026-12-05T01:11:03.5144691Z aW5zcGVjdGlvbidcbiIsCiAgICAgICAgICAic2l6ZV9ieXRlcyI6IDE5NCwKICAgICAgICAgICJzaGEyNTYiOiAiOWU1OGQ0ZjkwYWEyYWU1NjBmMjQ5OTY1ODc4MTg3ZjQwYTkyZjhlYTEyYTE2ZjQ1ZTZlZmNlZGNkYzFmNjUxYiIsCiAgICAgICAgICAiZ2l0X2Jsb2IiOiAiNDYyZGZhZTI2YzQyYTUwYWNiYWQyYWU5ODVmNjUyZjE5MWE4NWMxNSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJwYXRoIjogImJ1aWxkLmdyYWRsZSIsCiAgICAgICAgICAidGV4dCI6ICJwbHVnaW5zIHtcbiAgICBpZCAnamF2YS1saWJyYXJ5J1xuICAgIGlkICduZXQubmVvZm9yZ2VkLm1vZGRldicgdmVyc2lvbiAnMi4wLjE0OSdcbn1cbmphdmEudG9vbGNoYWluLmxhbmd1YWdlVmVyc2lvbiA9IEphdmFMYW5ndWFnZVZlcnNpb24ub2YoMjEpXG5uZW9Gb3JnZSB7XG4gICAgZW5hYmxlIHtcbiAgICAgICAgdmVyc2lvbiA9ICcyMS4xLjI1OSdcbiAgICAgICAgZGlzYWJsZVJlY29tcGlsYXRpb24gPSBmYWxzZVxuICAgIH1cbiAgICBhZGRpdGlvbmFsTWluZWNyYWZ0QXJ0aWZhY3RzLnB1dCgnc291cmNlc1dpdGhOZW9Gb3JnZScsIHByb2plY3QuZmlsZSgnYnVpbGQvcGlubmVkLXNvdXJjZXMvc291cmNlc1dpdGhOZW9Gb3JnZS56aXAnKSlcbn1cbiIsCiAgICAgICAgICAic2l6ZV9ieXRlcyI6IDM2MiwKICAgICAgICAgICJzaGEyNTYiOiAiYmQxMjhiN2ZmOTBiNmYxNjM4Mjk2NzdmMjEwN2U3ZTZiOWQ4ZjM1N2Y3NjJkZDU4NTg5NTI1MDA4MTZlYmIzOSIsCiAg
+2026-12-05T01:11:03.5164791Z ICAgICAgICAiZ2l0X2Jsb2IiOiAiYmRkNWFkMDdlYjA0ZGQyMDY0MmRlNzFiYTgwYzE0MmM1MWFjOTgzNiIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJwYXRoIjogImdyYWRsZS5wcm9wZXJ0aWVzIiwKICAgICAgICAgICJ0ZXh0IjogIm9yZy5ncmFkbGUuanZtYXJncz0tWG14M0dcbm9yZy5ncmFkbGUuZGFlbW9uPWZhbHNlXG5vcmcuZ3JhZGxlLnBhcmFsbGVsPWZhbHNlXG5vcmcuZ3JhZGxlLmNhY2hpbmc9ZmFsc2VcbiIsCiAgICAgICAgICAic2l6ZV9ieXRlcyI6IDEwMSwKICAgICAgICAgICJzaGEyNTYiOiAiZmQxYTY5YmNjNTc0ODhlNzA4MWZiNTFhZjUyZDUxNmY5Nzk0Y2M4YzY3YTBkOWRmYWFiYWM5ODQ5OTY5OWE5YSIsCiAgICAgICAgICAiZ2l0X2Jsb2IiOiAiNGMxNzE0YWQ1NjhkODBjYmFhODQ5MWI2ODZkMjA2NDdlMzAzOWEyYSIKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJjb3B5X3dyYXBwZXIiOiBbCiAgICAgICAgewogICAgICAgICAgInNvdXJjZSI6ICJhZGRvbi9ncmFkbGV3IiwKICAgICAgICAgICJ0YXJnZXQiOiAiZ3JhZGxldyIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJzb3VyY2UiOiAiYWRkb24vZ3JhZGxlL3dyYXBwZXIvZ3JhZGxlLXdyYXBwZXIuamFyIiwKICAgICAgICAgICJ0YXJnZXQiOiAiZ3JhZGxlL3dyYXBwZXIvZ3JhZGxlLXdyYXBwZXIuamFyIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgInNvdXJjZSI6ICJhZGRvbi9ncmFkbGUvd3JhcHBlci9ncmFkbGUtd3JhcHBl
+2026-12-05T01:11:03.5183655Z ci5wcm9wZXJ0aWVzIiwKICAgICAgICAgICJ0YXJnZXQiOiAiZ3JhZGxlL3dyYXBwZXIvZ3JhZGxlLXdyYXBwZXIucHJvcGVydGllcyIKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJjb21tYW5kIjogWwogICAgICAgICJiYXNoIiwKICAgICAgICAiZ3JhZGxldyIsCiAgICAgICAgIi0tbm8tZGFlbW9uIiwKICAgICAgICAiLS1tYXgtd29ya2Vycz0yIiwKICAgICAgICAiLS1jb25zb2xlPXBsYWluIiwKICAgICAgICAiOmNyZWF0ZU1pbmVjcmFmdEFydGlmYWN0cyIKICAgICAgXSwKICAgICAgInJlc3VsdCI6ICJidWlsZC9waW5uZWQtc291cmNlcy9zb3VyY2VzV2l0aE5lb0ZvcmdlLnppcCIsCiAgICAgICJzY29wZSI6ICJPbmx5IGRlcGVuZGVuY3kgdHJhbnNmb3JtYXRpb24vZGVjb21waWxhdGlvbiBhbmQgbWF0ZXJpYWxpemF0aW9uLiBObyBhZGRvbiBjb21waWxhdGlvbiwgYXBwbGljYXRpb24vR2FtZVRlc3QvbmF0aXZlIGdhbWUgcnVuLCBhY2NlcHRhbmNlIHZlcmlmaWVyLCBqYXZhcCBvciBvcmlnaW5hbCBhcnRpZmFjdC9sb2cgcmVxdWVzdC4iCiAgICB9LAogICAgIm1lbWJlcnMiOiBbCiAgICAgIHsKICAgICAgICAibWVtYmVyIjogIm5ldC9taW5lY3JhZnQvd29ybGQvbGV2ZWwvY2h1bmsvc3RvcmFnZS9JT1dvcmtlci5qYXZhIiwKICAgICAgICAiZXhwZWN0ZWQiOiB7CiAgICAgICAgICAiYnl0ZXMiOiAxMTQzOCwKICAgICAgICAgICJzaGEyNTYiOiAiYTcyZWFkNzQwZGIwY2NjMjM5YTRkZThlM2VmOTZmZjRjM2E0YWFlM2JkM2M3YWIxOGFh
+2026-12-05T01:11:03.5203152Z ZjdiMDA5MzgyNDhmYyIKICAgICAgICB9LAogICAgICAgICJyZXF1aXJlZF9tZXRob2RzIjogWwogICAgICAgICAgImlzT2xkQ2h1bmtBcm91bmQiLAogICAgICAgICAgImNyZWF0ZU9sZERhdGFGb3JSZWdpb24iCiAgICAgICAgXSwKICAgICAgICAic2NvcGUiOiAiQWN0dWFsIG9sZC1kYXRhLXF1ZXJ5LCBzdG9yYWdlIHByb2R1Y2VyLCBkaXNwYXRjaCBvciBuYXRpdmUgZ2VuZXJhdGlvbiBjYWxsLXBhdGggc291cmNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC93b3JsZC9sZXZlbC9jaHVuay9zdG9yYWdlL0NodW5rU3RvcmFnZS5qYXZhIiwKICAgICAgICAiZXhwZWN0ZWQiOiBudWxsLAogICAgICAgICJyZXF1aXJlZF9tZXRob2RzIjogW10sCiAgICAgICAgInNjb3BlIjogIkFjdHVhbCBvbGQtZGF0YS1xdWVyeSwgc3RvcmFnZSBwcm9kdWNlciwgZGlzcGF0Y2ggb3IgbmF0aXZlIGdlbmVyYXRpb24gY2FsbC1wYXRoIHNvdXJjZS4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibWVtYmVyIjogIm5ldC9taW5lY3JhZnQvd29ybGQvbGV2ZWwvY2h1bmsvc3RvcmFnZS9SZWdpb25GaWxlU3RvcmFnZS5qYXZhIiwKICAgICAgICAiZXhwZWN0ZWQiOiBudWxsLAogICAgICAgICJyZXF1aXJlZF9tZXRob2RzIjogW10sCiAgICAgICAgInNjb3BlIjogIkFjdHVhbCBvbGQtZGF0YS1xdWVyeSwgc3RvcmFnZSBwcm9kdWNlciwgZGlzcGF0Y2ggb3IgbmF0aXZlIGdlbmVyYXRpb24gY2FsbC1wYXRoIHNvdXJjZS4i
+2026-12-05T01:11:03.5222003Z CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibWVtYmVyIjogIm5ldC9taW5lY3JhZnQvd29ybGQvbGV2ZWwvY2h1bmsvc3RvcmFnZS9SZWdpb25GaWxlLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IG51bGwsCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiQWN0dWFsIG9sZC1kYXRhLXF1ZXJ5LCBzdG9yYWdlIHByb2R1Y2VyLCBkaXNwYXRjaCBvciBuYXRpdmUgZ2VuZXJhdGlvbiBjYWxsLXBhdGggc291cmNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC9VdGlsLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IG51bGwsCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiQWN0dWFsIG9sZC1kYXRhLXF1ZXJ5LCBzdG9yYWdlIHByb2R1Y2VyLCBkaXNwYXRjaCBvciBuYXRpdmUgZ2VuZXJhdGlvbiBjYWxsLXBhdGggc291cmNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC91dGlsL3RocmVhZC9Qcm9jZXNzb3JNYWlsYm94LmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IHsKICAgICAgICAgICJieXRlcyI6IDQ2NzAsCiAgICAgICAgICAic2hhMjU2IjogIjMzZGY3NDA0MGQwODQ0NDg2MTZjNmVhMmQ4NzhlMTFmNGY2NTk2NDkxMjZkYjVmNzg4NmMyZDRkZjA5MjcwYTYiCiAgICAgICAgfSwKICAgICAgICAicmVxdWlyZWRfbWV0aG9kcyI6IFtdLAogICAgICAgICJzY29wZSI6
+2026-12-05T01:11:03.5241222Z ICJBY3R1YWwgb2xkLWRhdGEtcXVlcnksIHN0b3JhZ2UgcHJvZHVjZXIsIGRpc3BhdGNoIG9yIG5hdGl2ZSBnZW5lcmF0aW9uIGNhbGwtcGF0aCBzb3VyY2UuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0L3V0aWwvdGhyZWFkL1Byb2Nlc3NvckhhbmRsZS5qYXZhIiwKICAgICAgICAiZXhwZWN0ZWQiOiBudWxsLAogICAgICAgICJyZXF1aXJlZF9tZXRob2RzIjogW10sCiAgICAgICAgInNjb3BlIjogIkFjdHVhbCBvbGQtZGF0YS1xdWVyeSwgc3RvcmFnZSBwcm9kdWNlciwgZGlzcGF0Y2ggb3IgbmF0aXZlIGdlbmVyYXRpb24gY2FsbC1wYXRoIHNvdXJjZS4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibWVtYmVyIjogIm5ldC9taW5lY3JhZnQvdXRpbC90aHJlYWQvU3RyaWN0UXVldWUuamF2YSIsCiAgICAgICAgImV4cGVjdGVkIjogewogICAgICAgICAgImJ5dGVzIjogMjk0NSwKICAgICAgICAgICJzaGEyNTYiOiAiYTE1YjdkYTE4MWIyNTJjNGUxYmRjM2VjMjM2MTUxY2FkMTRmZWQ5OTIwMGM0MTI1MjQ2MzIwOGQyNzUyYWU3MiIKICAgICAgICB9LAogICAgICAgICJyZXF1aXJlZF9tZXRob2RzIjogW10sCiAgICAgICAgInNjb3BlIjogIkFjdHVhbCBvbGQtZGF0YS1xdWVyeSwgc3RvcmFnZSBwcm9kdWNlciwgZGlzcGF0Y2ggb3IgbmF0aXZlIGdlbmVyYXRpb24gY2FsbC1wYXRoIHNvdXJjZS4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibWVtYmVyIjogIm5ldC9taW5lY3JhZnQvc2VydmVyL2xl
+2026-12-05T01:11:03.5260251Z dmVsL1dvcmxkR2VuUmVnaW9uLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IG51bGwsCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiQWN0dWFsIG9sZC1kYXRhLXF1ZXJ5LCBzdG9yYWdlIHByb2R1Y2VyLCBkaXNwYXRjaCBvciBuYXRpdmUgZ2VuZXJhdGlvbiBjYWxsLXBhdGggc291cmNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC93b3JsZC9sZXZlbC9sZXZlbGdlbi9ibGVuZGluZy9CbGVuZGVyLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IG51bGwsCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiQWN0dWFsIG9sZC1kYXRhLXF1ZXJ5LCBzdG9yYWdlIHByb2R1Y2VyLCBkaXNwYXRjaCBvciBuYXRpdmUgZ2VuZXJhdGlvbiBjYWxsLXBhdGggc291cmNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC93b3JsZC9sZXZlbC9jaHVuay9zdGF0dXMvQ2h1bmtTdGF0dXNUYXNrcy5qYXZhIiwKICAgICAgICAiZXhwZWN0ZWQiOiB7CiAgICAgICAgICAiYnl0ZXMiOiAxMTUwNCwKICAgICAgICAgICJzaGEyNTYiOiAiNjAxMzNmNTM2ZDc5MTY1MDg5YjYyOGRjYmFlYzJhN2UyNzQ1ZmFjMWRiYTcwYWU1MTM4ODlmNzhiYzJiNzBiYyIKICAgICAgICB9LAogICAgICAgICJyZXF1aXJlZF9tZXRob2RzIjogW10sCiAgICAgICAgInNjb3BlIjogIkFjdHVhbCBvbGQtZGF0YS1xdWVy
+2026-12-05T01:11:03.5279205Z eSwgc3RvcmFnZSBwcm9kdWNlciwgZGlzcGF0Y2ggb3IgbmF0aXZlIGdlbmVyYXRpb24gY2FsbC1wYXRoIHNvdXJjZS4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibWVtYmVyIjogIm5ldC9taW5lY3JhZnQvc2VydmVyL2xldmVsL0NodW5rTWFwLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IHsKICAgICAgICAgICJieXRlcyI6IDYwMzczLAogICAgICAgICAgInNoYTI1NiI6ICI4MDUxMDYyYjBmMGIyNWIxZjY0NzA0MzcxYjBkMGZiMGU5YmZjMDZkZDI4OWVhZTI5NzE2M2JlZTUxNjRkNjQ4IgogICAgICAgIH0sCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiQWN0dWFsIG9sZC1kYXRhLXF1ZXJ5LCBzdG9yYWdlIHByb2R1Y2VyLCBkaXNwYXRjaCBvciBuYXRpdmUgZ2VuZXJhdGlvbiBjYWxsLXBhdGggc291cmNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC93b3JsZC9sZXZlbC9jaHVuay9zdG9yYWdlL0VudGl0eVN0b3JhZ2UuamF2YSIsCiAgICAgICAgImV4cGVjdGVkIjogewogICAgICAgICAgImJ5dGVzIjogNjUxMCwKICAgICAgICAgICJzaGEyNTYiOiAiYmNlYmFiNTQxYTM2NjIwN2E2ZjEwZjhkNDViNTQwYjk5NWI1YTFjYjg5NzIzYjJiNDRhMjA0Y2MwMzc3NGE4MCIKICAgICAgICB9LAogICAgICAgICJyZXF1aXJlZF9tZXRob2RzIjogW10sCiAgICAgICAgInNjb3BlIjogIlNlcGFyYXRlIGVudGl0eS1yZWFkaW5lc3Mgc3RvcmFnZSBwYXRoOyBu
+2026-12-05T01:11:03.5298003Z byBjYXVzZSB0cmFuc2ZlciBmcm9tIGxhbmRtYXJrLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC93b3JsZC9sZXZlbC9lbnRpdHkvUGVyc2lzdGVudEVudGl0eVNlY3Rpb25NYW5hZ2VyLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IHsKICAgICAgICAgICJieXRlcyI6IDIwMTQ0LAogICAgICAgICAgInNoYTI1NiI6ICIxMjEyMmM2Y2Q3ZTI2NDVmOWU4ZDFmM2Y0OTUyOThlNzBlNjhiOTYzMWRhNWQ1ZWE4ODMxOTk3MThjMjU1Mzk1IgogICAgICAgIH0sCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiU2VwYXJhdGUgZW50aXR5LXJlYWRpbmVzcyBzdG9yYWdlIHBhdGg7IG5vIGNhdXNlIHRyYW5zZmVyIGZyb20gbGFuZG1hcmsuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0L3dvcmxkL2xldmVsL2NodW5rL3N0b3JhZ2UvU2ltcGxlUmVnaW9uU3RvcmFnZS5qYXZhIiwKICAgICAgICAiZXhwZWN0ZWQiOiB7CiAgICAgICAgICAiYnl0ZXMiOiAxOTkxLAogICAgICAgICAgInNoYTI1NiI6ICI5YWMxMzcxNmJjZjkzOTY3ZjBhYWI2MGMyMjExMWFiNGM2OTQwODVhYzM2ZjZkZjA0YTZlYmEwYjQwYjc1MTUzIgogICAgICAgIH0sCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiU2VwYXJhdGUgZW50aXR5LXJlYWRpbmVzcyBzdG9yYWdlIHBhdGg7IG5vIGNhdXNlIHRyYW5zZmVyIGZy
+2026-12-05T01:11:03.5316801Z b20gbGFuZG1hcmsuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0L3NlcnZlci9uZXR3b3JrL1NlcnZlckdhbWVQYWNrZXRMaXN0ZW5lckltcGwuamF2YSIsCiAgICAgICAgImV4cGVjdGVkIjogbnVsbCwKICAgICAgICAicmVxdWlyZWRfbWV0aG9kcyI6IFtdLAogICAgICAgICJzY29wZSI6ICJFeGFjdCBjdXJyZW50IEFJUiB3YXRjaGRvZyBtb3ZlLXBhY2tldC9wb3NpdGlvbi9jaHVuay13YWl0IHNvdXJjZSBwYXRoOyBubyB0cmFuc2ZlciBvZiBsYW5kbWFyayBvciBwcmV2aW91cyBQcmVzZW5jZSBjYXVzZS4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibWVtYmVyIjogIm5ldC9taW5lY3JhZnQvd29ybGQvZW50aXR5L0VudGl0eS5qYXZhIiwKICAgICAgICAiZXhwZWN0ZWQiOiBudWxsLAogICAgICAgICJyZXF1aXJlZF9tZXRob2RzIjogW10sCiAgICAgICAgInNjb3BlIjogIkV4YWN0IGN1cnJlbnQgQUlSIHdhdGNoZG9nIG1vdmUtcGFja2V0L3Bvc2l0aW9uL2NodW5rLXdhaXQgc291cmNlIHBhdGg7IG5vIHRyYW5zZmVyIG9mIGxhbmRtYXJrIG9yIHByZXZpb3VzIFByZXNlbmNlIGNhdXNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC93b3JsZC9sZXZlbC9MZXZlbC5qYXZhIiwKICAgICAgICAiZXhwZWN0ZWQiOiBudWxsLAogICAgICAgICJyZXF1aXJlZF9tZXRob2RzIjogW10sCiAgICAgICAgInNjb3BlIjogIkV4YWN0IGN1cnJlbnQgQUlSIHdhdGNo
+2026-12-05T01:11:03.5335428Z ZG9nIG1vdmUtcGFja2V0L3Bvc2l0aW9uL2NodW5rLXdhaXQgc291cmNlIHBhdGg7IG5vIHRyYW5zZmVyIG9mIGxhbmRtYXJrIG9yIHByZXZpb3VzIFByZXNlbmNlIGNhdXNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC9zZXJ2ZXIvbGV2ZWwvU2VydmVyQ2h1bmtDYWNoZS5qYXZhIiwKICAgICAgICAiZXhwZWN0ZWQiOiB7CiAgICAgICAgICAiYnl0ZXMiOiAyMjYyMSwKICAgICAgICAgICJzaGEyNTYiOiAiMDI0NjVmZWQzMmZiNzZjZjJiYzQxNWM2ZWM1OGJhM2Q3Y2RmN2IyNTgwYWYyZGU2ZjliYTBjMjc4YzFiZjMwNiIKICAgICAgICB9LAogICAgICAgICJyZXF1aXJlZF9tZXRob2RzIjogW10sCiAgICAgICAgInNjb3BlIjogIkV4YWN0IGN1cnJlbnQgQUlSIHdhdGNoZG9nIG1vdmUtcGFja2V0L3Bvc2l0aW9uL2NodW5rLXdhaXQgc291cmNlIHBhdGg7IG5vIHRyYW5zZmVyIG9mIGxhbmRtYXJrIG9yIHByZXZpb3VzIFByZXNlbmNlIGNhdXNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC9zZXJ2ZXIvTWluZWNyYWZ0U2VydmVyLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IHsKICAgICAgICAgICJieXRlcyI6IDgzNjI5LAogICAgICAgICAgInNoYTI1NiI6ICJiOTA2YzY1OTcwOTVlMjA2YWRlNmE5ZGIzNGY3Njk5M2Y2NjdiZGYyYmZhY2FlY2E3OTNiYTljZTE0ZTU2OGVkIgogICAgICAgIH0sCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwK
+2026-12-05T01:11:03.5354336Z ICAgICAgICAic2NvcGUiOiAiRXhhY3QgY3VycmVudCBBSVIgd2F0Y2hkb2cgbW92ZS1wYWNrZXQvcG9zaXRpb24vY2h1bmstd2FpdCBzb3VyY2UgcGF0aDsgbm8gdHJhbnNmZXIgb2YgbGFuZG1hcmsgb3IgcHJldmlvdXMgUHJlc2VuY2UgY2F1c2UuIgogICAgICB9CiAgICBdLAogICAgImxpbWl0cyI6IHsKICAgICAgImFyY2hpdmVfYnl0ZXMiOiAxNjc3NzIxNiwKICAgICAgImNlbnRyYWxfZW50cmllcyI6IDMyNzY4LAogICAgICAibWVtYmVyX2J5dGVzIjogMjA5NzE1MiwKICAgICAgImV4cGFuZGVkX2J5dGVzIjogMjY4NDM1NDU2LAogICAgICAic2VsZWN0ZWRfc291cmNlX2J5dGVzIjogMjA5NzE1MiwKICAgICAgInBvcnRhYmxlX3RvdGFsX2J5dGVzIjogNDE5NDMwNCwKICAgICAgInJlY2VpcHRfYnl0ZXMiOiAyNjIxNDQsCiAgICAgICJtYW5pZmVzdF9ieXRlcyI6IDgzODg2MDgsCiAgICAgICJtYXRlcmlhbGl6YXRpb25fc2Vjb25kcyI6IDEyMDAsCiAgICAgICJtYXRlcmlhbGl6YXRpb25fbG9nX2J5dGVzIjogNDE5NDMwNCwKICAgICAgInNodXRkb3duX3NlY29uZHMiOiAxMCwKICAgICAgInNvdXJjZV9wYXRoX2NoYXJzIjogNTEyCiAgICB9LAogICAgImhvc3QiOiAidWJ1bnR1IiwKICAgICJzY29wZSI6ICJSZWFkLW9ubHkgcHJpbWFyeSB0ZXh0LXNvdXJjZSByZWNvdmVyeS4gRXhhY3QgaGlzdG9yaWNhbCBhcmNoaXZlIGFuZCBrbm93biBtZW1iZXIgaGFzaGVzIG11c3QgbWF0Y2g7IG1pc21hdGNoIGlzIGluc3BlY3Rpb24gZmFpbHVyZSwg
+2026-12-05T01:11:03.5372834Z bmV2ZXIgYSBzdWJzdGl0dXRlIHByaW1hcnkgaW5wdXQgb3IgcnVudGltZSBxdWFsaWZpY2F0aW9uLiIsCiAgICAiYWRkaXRpb25hbF9hY3R1YWxfc3RhY2tfc2NvcGUiOiAiRml2ZSBmaXhlZCBjdXJyZW50LXdhdGNoZG9nIG1lbWJlcnMgc2hhcmUgdGhpcyBzYW1lIHBpbm5lZCBhcmNoaXZlOyBubyBzZWNvbmQgYWNxdWlzaXRpb24gYW5kIG5vIGNhcCBjaGFuZ2UuIgogIH0sCiAgInNvdXJjZV9jb21taXQiOiAiZDI4NWYyMDI5M2ExZDYwZDA4YTg2MDQ3NDlhYjU0NjdmNGM1OWQ2YyIsCiAgInNvdXJjZV90cmVlIjogIjg2YTJjNzQzYjZlOTU2YzhkZDYxMmJkODQ2MTBlZWNjMmQxNGI3YWUiLAogICJoZWxwZXJfY29tbWl0IjogIjU0NmQ2Nzc1MGM0NWRmZDdhMDI2YTI0YjVmNTM0MTVmNjY0MjQxZGQiLAogICJydW5faWQiOiAiNDc0NTQ0MjkyMjciLAogICJydW5fYXR0ZW1wdCI6ICIxIiwKICAiam9iIjogImluc3BlY3QtcGlubmVkLWlvLXNvdXJjZXMiLAogICJzb3VyY2VfZmlsZXMiOiBbCiAgICB7CiAgICAgICJwYXRoIjogImFkZG9uL2J1aWxkLmdyYWRsZSIsCiAgICAgICJieXRlcyI6IDcxMjYwLAogICAgICAic2hhMjU2IjogIjE3ZmEwMTQyYWU3ZmVhZDE4NDIwM2YwMjhiZGVjNzdlNDE1MjhhNGY4NmM4YTBmMTNmMmUyNzU4ZWY2ZmNlMjkiLAogICAgICAiZ2l0X2Jsb2IiOiAiZTQxNzJhZTRlM2ViMTQ5ZjVkMDk5NmU3MzE4ZWE4NmU3M2U1NmFjMyIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogImFkZG9uL2dyYWRsZS5wcm9wZXJ0aWVz
+2026-12-05T01:11:03.5391660Z IiwKICAgICAgImJ5dGVzIjogMjUyLAogICAgICAic2hhMjU2IjogIjNjY2JmZDMwYWFkZjQ2YWJlMTVhNGMxNTIwOTA4NWJlNjQ3MTkyOTgyZDA0Yjk5MDgyYWFhZWUyMzE3M2Q1MjYiLAogICAgICAiZ2l0X2Jsb2IiOiAiNjk3NmRmYTAzOTUxMzZiZGY0MjdkODIyMThiZDUyZjJiZDVhNzM5NyIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogImFkZG9uL3NldHRpbmdzLmdyYWRsZSIsCiAgICAgICJieXRlcyI6IDI3MCwKICAgICAgInNoYTI1NiI6ICI2MmI2MzgwNDU3MmVlOTM2MzI4Y2RkOGU3YTkxMTI5MmE5ZmQ5OTAzZDhjNWFmNDdjZDQ2NjNlNmI0N2JjODBlIiwKICAgICAgImdpdF9ibG9iIjogIjc2ZWM0ZjY1ZDYyN2ViMWM4MjgyZGNhMzMyMzFjMWRkMmFmOWRhNTkiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJhZGRvbi9ncmFkbGV3IiwKICAgICAgImJ5dGVzIjogODczMywKICAgICAgInNoYTI1NiI6ICJiMTg3YjRjNTJlNzQ5ZjU3NjBhZmRkNmZhZGMzMWIyYTk4YWQzNWZiMjQ5YmYwZGZmMDNiNzI2NTBmMzIwNDA5IiwKICAgICAgImdpdF9ibG9iIjogIjIzZDE1YTkzNjcwNzExNDVlOWM3OWJiNGRkZjg3OWQxZmJlNzhiNWQiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJhZGRvbi9ncmFkbGUvd3JhcHBlci9ncmFkbGUtd3JhcHBlci5qYXIiLAogICAgICAiYnl0ZXMiOiA0NTYzMywKICAgICAgInNoYTI1NiI6ICI0MjNjYjQ2OWNjYzBlY2MzMWYwZTRlMWMzMDk5NzYxOThjY2I3MzRjZGNiYjcwMjlkNGJkYTBmMThmNTdlOGQ5
+2026-12-05T01:11:03.5410402Z IiwKICAgICAgImdpdF9ibG9iIjogImY4ZTFlZTMxMjVmZTA3NjhlOWE3NmVlOTc3YWMwODllYjY1NzAwNWUiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJhZGRvbi9ncmFkbGUvd3JhcHBlci9ncmFkbGUtd3JhcHBlci5wcm9wZXJ0aWVzIiwKICAgICAgImJ5dGVzIjogMzM5LAogICAgICAic2hhMjU2IjogIjYxZjY5YTYwYjgwNGQ3MGE2YmMyN2I0NTRkMjhjZDUyNDhiMDBmM2JlMmUzZGQ3MzU1Y2QxMGRmNWE4ODQzMjkiLAogICAgICAiZ2l0X2Jsb2IiOiAiNTBiZmMzMzIwZDZmZDU3ZDYwYzVjN2E3MjExNDI4Yjc4M2Q1NWRhYSIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogImRvY3MvZXZpZGVuY2UvcGhhc2U2LWxhbmRtYXJrLXdvcmstb2JzZXJ2YXRpb24tMmJlMWE0NDYvcGlubmVkLXNvdXJjZS1pbnZlbnRvcnkuanNvbiIsCiAgICAgICJieXRlcyI6IDcwODEsCiAgICAgICJzaGEyNTYiOiAiZmFhN2Q3Yzg5NzMwNmI0MmFkYzQxMThkMjE0ZDdhMmU3MGE4YjVhZTBkODg4NWIxM2Q1NzdhMTg3NWM1NGUxMSIsCiAgICAgICJnaXRfYmxvYiI6ICI5ODAyNjMzZjc1ODlhNWMyNWU2YzIwNGVkNDZkMWEyMTk0MjAyY2ZiIgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAiZG9jcy9ldmlkZW5jZS9waGFzZTYtcmVhZGluZXNzLWZhaWx1cmUtb2JzZXJ2YXRpb24tMmJlMWE0NDYvcGlubmVkLXNvdXJjZS1tYW5pZmVzdC5qc29uIiwKICAgICAgImJ5dGVzIjogMzA3NywKICAgICAgInNoYTI1NiI6ICJhNzNjYTk0ZDUyYTdhNzFmYzA3NzFkMjc4
+2026-12-05T01:11:03.5429135Z NmEwMDkwODc3NjJmMjM3NDkzODczOWJkYTkyNzQ1ZGE0ZDkzODY4IiwKICAgICAgImdpdF9ibG9iIjogImU5MDkzM2U4ODMzYmM1YjExOTFlMTc4NjkzNGNkZGE0NTRmNmU2MDgiCiAgICB9CiAgXSwKICAic291cmNlcyI6IFtdLAogICJwb3J0YWJsZV9maWxlcyI6IFtdLAogICJuYXRpdmVfYWNjZXB0YW5jZV9ncmFudGVkIjogZmFsc2UsCiAgIm5hdGl2ZV9nYW1lcGxheV9ydW4iOiBmYWxzZSwKICAiYWRkb25fY29tcGlsYXRpb25fb3JfdGVzdHNfcnVuIjogZmFsc2UsCiAgImphdmFwX3VzZWQiOiBmYWxzZSwKICAib3JpZ2luYWxfYWN0aW9uc19sb2dfb3JfYXJ0aWZhY3RfcmVxdWVzdGVkIjogZmFsc2UsCiAgInNjb3BlIjogIkV4YWN0IGhhc2gtcGlubmVkIHNvdXJjZSB0ZXh0IG9ubHkuIERlcGVuZGVuY3kgbWF0ZXJpYWxpemF0aW9uIGlzIG5vdCBydW50aW1lIHF1YWxpZmljYXRpb24gb3IgYSBjYXVzZSBkZXRlcm1pbmF0aW9uLiIsCiAgInNvdXJjZV9iaW5kaW5nX3ZlcmlmaWVkIjogdHJ1ZSwKICAiaXNvbGF0ZWRfcHJvamVjdF9maWxlcyI6IFsKICAgIHsKICAgICAgInBhdGgiOiAic2V0dGluZ3MuZ3JhZGxlIiwKICAgICAgImJ5dGVzIjogMTk0LAogICAgICAic2hhMjU2IjogIjllNThkNGY5MGFhMmFlNTYwZjI0OTk2NTg3ODE4N2Y0MGE5MmY4ZWExMmExNmY0NWU2ZWZjZWRjZGMxZjY1MWIiLAogICAgICAiZ2l0X2Jsb2IiOiAiNDYyZGZhZTI2YzQyYTUwYWNiYWQyYWU5ODVmNjUyZjE5MWE4NWMxNSIKICAgIH0sCiAgICB7CiAgICAgICJw
+2026-12-05T01:11:03.5447752Z YXRoIjogImJ1aWxkLmdyYWRsZSIsCiAgICAgICJieXRlcyI6IDM2MiwKICAgICAgInNoYTI1NiI6ICJiZDEyOGI3ZmY5MGI2ZjE2MzgyOTY3N2YyMTA3ZTdlNmI5ZDhmMzU3Zjc2MmRkNTg1ODk1MjUwMDgxNmViYjM5IiwKICAgICAgImdpdF9ibG9iIjogImJkZDVhZDA3ZWIwNGRkMjA2NDJkZTcxYmE4MGMxNDJjNTFhYzk4MzYiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJncmFkbGUucHJvcGVydGllcyIsCiAgICAgICJieXRlcyI6IDEwMSwKICAgICAgInNoYTI1NiI6ICJmZDFhNjliY2M1NzQ4OGU3MDgxZmI1MWFmNTJkNTE2Zjk3OTRjYzhjNjdhMGQ5ZGZhYWJhYzk4NDk5Njk5YTlhIiwKICAgICAgImdpdF9ibG9iIjogIjRjMTcxNGFkNTY4ZDgwY2JhYTg0OTFiNjg2ZDIwNjQ3ZTMwMzlhMmEiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJncmFkbGV3IiwKICAgICAgInNvdXJjZV9wYXRoIjogImFkZG9uL2dyYWRsZXciLAogICAgICAiYnl0ZXMiOiA4NzMzLAogICAgICAic2hhMjU2IjogImIxODdiNGM1MmU3NDlmNTc2MGFmZGQ2ZmFkYzMxYjJhOThhZDM1ZmIyNDliZjBkZmYwM2I3MjY1MGYzMjA0MDkiLAogICAgICAiZ2l0X2Jsb2IiOiAiMjNkMTVhOTM2NzA3MTE0NWU5Yzc5YmI0ZGRmODc5ZDFmYmU3OGI1ZCIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogImdyYWRsZS93cmFwcGVyL2dyYWRsZS13cmFwcGVyLmphciIsCiAgICAgICJzb3VyY2VfcGF0aCI6ICJhZGRvbi9ncmFkbGUvd3JhcHBlci9ncmFkbGUtd3JhcHBlci5qYXIi
+2026-12-05T01:11:03.5466727Z LAogICAgICAiYnl0ZXMiOiA0NTYzMywKICAgICAgInNoYTI1NiI6ICI0MjNjYjQ2OWNjYzBlY2MzMWYwZTRlMWMzMDk5NzYxOThjY2I3MzRjZGNiYjcwMjlkNGJkYTBmMThmNTdlOGQ5IiwKICAgICAgImdpdF9ibG9iIjogImY4ZTFlZTMxMjVmZTA3NjhlOWE3NmVlOTc3YWMwODllYjY1NzAwNWUiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJncmFkbGUvd3JhcHBlci9ncmFkbGUtd3JhcHBlci5wcm9wZXJ0aWVzIiwKICAgICAgInNvdXJjZV9wYXRoIjogImFkZG9uL2dyYWRsZS93cmFwcGVyL2dyYWRsZS13cmFwcGVyLnByb3BlcnRpZXMiLAogICAgICAiYnl0ZXMiOiAzMzksCiAgICAgICJzaGEyNTYiOiAiNjFmNjlhNjBiODA0ZDcwYTZiYzI3YjQ1NGQyOGNkNTI0OGIwMGYzYmUyZTNkZDczNTVjZDEwZGY1YTg4NDMyOSIsCiAgICAgICJnaXRfYmxvYiI6ICI1MGJmYzMzMjBkNmZkNTdkNjBjNWM3YTcyMTE0MjhiNzgzZDU1ZGFhIgogICAgfQogIF0sCiAgIm1hdGVyaWFsaXphdGlvbiI6IHsKICAgICJjb21tYW5kIjogWwogICAgICAiYmFzaCIsCiAgICAgICJncmFkbGV3IiwKICAgICAgIi0tbm8tZGFlbW9uIiwKICAgICAgIi0tbWF4LXdvcmtlcnM9MiIsCiAgICAgICItLWNvbnNvbGU9cGxhaW4iLAogICAgICAiOmNyZWF0ZU1pbmVjcmFmdEFydGlmYWN0cyIKICAgIF0sCiAgICAid29ya2luZ19kaXJlY3Rvcnlfc2NvcGUiOiAiaXNvbGF0ZWQgZGVwZW5kZW5jeSBwcm9qZWN0IG91dHNpZGUgdGVzdGVkLXNvdXJjZSIsCiAgICAidGltZW91dF9z
+2026-12-05T01:11:03.5484300Z ZWNvbmRzIjogMTIwMCwKICAgICJvdXRwdXRfY2FwX2J5dGVzIjogNDE5NDMwNCwKICAgICJ0YXJnZXRfZ2FtZV9vcl90ZXN0X2V4ZWN1dGVkIjogZmFsc2UsCiAgICAidGltZWRfb3V0IjogZmFsc2UsCiAgICAib3ZlcmZsb3ciOiBmYWxzZSwKICAgICJyZWFkZXJfZXJyb3IiOiBudWxsLAogICAgImVvZiI6IHRydWUsCiAgICAiYnl0ZXNfcmV0YWluZWQiOiAzMDMzLAogICAgInJldHVybl9jb2RlIjogMSwKICAgICJwcm9jZXNzX3N0b3BwZWQiOiB0cnVlLAogICAgInJlYWRlcl9zdG9wcGVkIjogdHJ1ZSwKICAgICJkdXJhdGlvbl9uYW5vcyI6IDIxOTAzMTY3OTQ5LAogICAgImxvZyI6IHsKICAgICAgImJ5dGVzIjogMzAzMywKICAgICAgInNoYTI1NiI6ICIxZTM5MmE5ODk5NGQxZTkyY2ZhMDE3ZWFlNWJlNGFkYjA3ZGJjNGY2ZGFjYTQ5ZWI4MGExNTNlYTdkMTM2NTI1IiwKICAgICAgImdpdF9ibG9iIjogIjg3OGZkMjMzZWVkNWZlNTNjY2EzODNhZTJmMDI4OGExZDkyMWQ3ZjAiLAogICAgICAicmV0YWluZWRfcGF0aCI6ICJkZXBlbmRlbmN5LXNvdXJjZS1tYXRlcmlhbGl6YXRpb24ubG9nIgogICAgfQogIH0sCiAgImVycm9yX3R5cGUiOiAiVmFsdWVFcnJvciIsCiAgImVycm9yX21lc3NhZ2UiOiAiRGVwZW5kZW5jeSBzb3VyY2UgcGlwZWxpbmUgZGlkIG5vdCBjb21wbGV0ZSIsCiAgImh0dHBfc3RhdHVzIjogbnVsbAp9Cg==
+2026-12-05T01:11:03.5493072Z HG_RAIL_ORIGINAL_BASE64_END {"artifact": 15904527193, "bytes": 17593, "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c", "name": "original-source-inspection.json", "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1"}
+2026-12-05T01:11:03.5495165Z HG_RAIL_ORIGINAL_BASE64_BEGIN {"artifact": 15904527193, "job": 145464166538, "name": "dependency-source-materialization.log", "original": {"bytes": 3033, "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0", "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525"}, "payload": {"bytes": 3033, "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0", "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525"}, "payload_format": "raw", "run": 47454429227, "schema": 1, "source": "546d67750c45dfd7a026a24b5f53415f664241dd", "transport_encoding": "base64"}
+2026-12-05T01:11:03.5505522Z RG93bmxvYWRpbmcgaHR0cHM6Ly9zZXJ2aWNlcy5ncmFkbGUub3JnL2Rpc3RyaWJ1dGlvbnMvZ3JhZGxlLTkuMi4xLWJpbi56aXAKLi4uLi4uLi4uLi4uMTAlLi4uLi4uLi4uLi4uLjIwJS4uLi4uLi4uLi4uLi4zMCUuLi4uLi4uLi4uLi4uNDAlLi4uLi4uLi4uLi4uLjUwJS4uLi4uLi4uLi4uLi42MCUuLi4uLi4uLi4uLi4uNzAlLi4uLi4uLi4uLi4uLjgwJS4uLi4uLi4uLi4uLi45MCUuLi4uLi4uLi4uLi4uMTAwJQoKV2VsY29tZSB0byBHcmFkbGUgOS4yLjEhCgpIZXJlIGFyZSB0aGUgaGlnaGxpZ2h0cyBvZiB0aGlzIHJlbGVhc2U6CiAtIFdpbmRvd3MgQVJNIHN1cHBvcnQKIC0gSW1wcm92ZWQgcHVibGlzaGluZyBBUElzCiAtIEJldHRlciBndWlkYW5jZSBmb3IgZGVwZW5kZW5jeSB2ZXJpZmljYXRpb24gZmFpbHVyZXMKCkZvciBtb3JlIGRldGFpbHMgc2VlIGh0dHBzOi8vZG9jcy5ncmFkbGUub3JnLzkuMi4xL3JlbGVhc2Utbm90ZXMuaHRtbAoKVG8gaG9ub3VyIHRoZSBKVk0gc2V0dGluZ3MgZm9yIHRoaXMgYnVpbGQgYSBzaW5nbGUtdXNlIERhZW1vbiBwcm9jZXNzIHdpbGwgYmUgZm9ya2VkLiBGb3IgbW9yZSBvbiB0aGlzLCBwbGVhc2UgcmVmZXIgdG8gaHR0cHM6Ly9kb2NzLmdyYWRsZS5vcmcvOS4yLjEvdXNlcmd1aWRlL2dyYWRsZV9kYWVtb24uaHRtbCNzZWM6ZGlzYWJsaW5nX3RoZV9kYWVtb24gaW4gdGhlIEdyYWRsZSBkb2N1bWVudGF0aW9uLgpEYWVtb24gd2lsbCBiZSBzdG9wcGVkIGF0IHRoZSBlbmQgb2YgdGhlIGJ1aWxkIAoKPiBU
+2026-12-05T01:11:03.5523621Z YXNrIDpjcmVhdGVNaW5lY3JhZnRBcnRpZmFjdHMKTG9hZGVkIDEzMSBhcnRpZmFjdHMgZnJvbSAvaG9tZS9ydW5uZXIvd29yay9IdW50ZXJzLWFuZC1HYXRlcy9IdW50ZXJzLWFuZC1HYXRlcy9waW5uZWQtaW8tc291cmNlLXByb2plY3QvYnVpbGQvdG1wL2NyZWF0ZU1pbmVjcmFmdEFydGlmYWN0cy9uZnJ0X2FydGlmYWN0X21hbmlmZXN0LnByb3BlcnRpZXMKVG90YWwgcnVudGltZTogMC4zM3MKCmphdmEubGFuZy5JbGxlZ2FsQXJndW1lbnRFeGNlcHRpb246IFVua25vd24gcmVzdWx0OiBzb3VyY2VzV2l0aE5lb0ZvcmdlLiBBdmFpbGFibGUgcmVzdWx0czogW2NsaWVudFJlc291cmNlcywgZ2FtZUphciwgZ2FtZUphck5vUmVjb21wLCBnYW1lSmFyTm9SZWNvbXBXaXRoTmVvRm9yZ2UsIGdhbWVKYXJXaXRoTmVvRm9yZ2UsIGdhbWVKYXJXaXRoU291cmNlcywgZ2FtZUphcldpdGhTb3VyY2VzQW5kTmVvRm9yZ2UsIGdhbWVTb3VyY2VzLCBnYW1lU291cmNlc1dpdGhOZW9Gb3JnZSwgc2VydmVyUmVzb3VyY2VzLCB2YW5pbGxhRGVvYmZ1c2NhdGVkXQoJYXQgbmV0Lm5lb2ZvcmdlZC5uZW9mb3JtLnJ1bnRpbWUuZ3JhcGguRXhlY3V0aW9uR3JhcGguZ2V0UmVzdWx0KEV4ZWN1dGlvbkdyYXBoLmphdmE6NzMpCglhdCBuZXQubmVvZm9yZ2VkLm5lb2Zvcm0ucnVudGltZS5lbmdpbmUuTmVvRm9ybUVuZ2luZS5jcmVhdGVSZXN1bHRzKE5lb0Zvcm1FbmdpbmUuamF2YTo2MjUpCglhdCBuZXQubmVvZm9yZ2VkLm5lb2Zvcm0ucnVudGltZS5jbGkuUnVuTmVvRm9y
+2026-12-05T01:11:03.5541597Z bUNvbW1hbmQuZXhlY3V0ZShSdW5OZW9Gb3JtQ29tbWFuZC5qYXZhOjQ2NSkKCWF0IG5ldC5uZW9mb3JnZWQubmVvZm9ybS5ydW50aW1lLmNsaS5SdW5OZW9Gb3JtQ29tbWFuZC5ydW5XaXRoTmVvRm9ybUVuZ2luZShSdW5OZW9Gb3JtQ29tbWFuZC5qYXZhOjE3OSkKCWF0IG5ldC5uZW9mb3JnZWQubmVvZm9ybS5ydW50aW1lLmNsaS5OZW9Gb3JtRW5naW5lQ29tbWFuZC5jYWxsKE5lb0Zvcm1FbmdpbmVDb21tYW5kLmphdmE6MTAwKQoJYXQgbmV0Lm5lb2ZvcmdlZC5uZW9mb3JtLnJ1bnRpbWUuY2xpLk5lb0Zvcm1FbmdpbmVDb21tYW5kLmNhbGwoTmVvRm9ybUVuZ2luZUNvbW1hbmQuamF2YToyMikKCWF0IHBpY29jbGkuQ29tbWFuZExpbmUuZXhlY3V0ZVVzZXJPYmplY3QoQ29tbWFuZExpbmUuamF2YToyMDQ1KQoJYXQgcGljb2NsaS5Db21tYW5kTGluZS5hY2Nlc3MkMTUwMChDb21tYW5kTGluZS5qYXZhOjE0OCkKCWF0IHBpY29jbGkuQ29tbWFuZExpbmUkUnVuTGFzdC5leGVjdXRlVXNlck9iamVjdE9mTGFzdFN1YmNvbW1hbmRXaXRoU2FtZVBhcmVudChDb21tYW5kTGluZS5qYXZhOjI0NjUpCglhdCBwaWNvY2xpLkNvbW1hbmRMaW5lJFJ1bkxhc3QuaGFuZGxlKENvbW1hbmRMaW5lLmphdmE6MjQ1NykKCWF0IHBpY29jbGkuQ29tbWFuZExpbmUkUnVuTGFzdC5oYW5kbGUoQ29tbWFuZExpbmUuamF2YToyNDE5KQoJYXQgcGljb2NsaS5Db21tYW5kTGluZSRBYnN0cmFjdFBhcnNlUmVzdWx0SGFuZGxlci5leGVjdXRlKENvbW1hbmRMaW5lLmphdmE6MjI3
+2026-12-05T01:11:03.5558859Z NykKCWF0IHBpY29jbGkuQ29tbWFuZExpbmUkUnVuTGFzdC5leGVjdXRlKENvbW1hbmRMaW5lLmphdmE6MjQyMSkKCWF0IHBpY29jbGkuQ29tbWFuZExpbmUuZXhlY3V0ZShDb21tYW5kTGluZS5qYXZhOjIxNzQpCglhdCBuZXQubmVvZm9yZ2VkLm5lb2Zvcm0ucnVudGltZS5jbGkuTWFpbi5tYWluKE1haW4uamF2YToxMjYpCgo+IFRhc2sgOmNyZWF0ZU1pbmVjcmFmdEFydGlmYWN0cyBGQUlMRUQKCkZBSUxVUkU6IEJ1aWxkIGZhaWxlZCB3aXRoIGFuIGV4Y2VwdGlvbi4KCiogV2hhdCB3ZW50IHdyb25nOgpFeGVjdXRpb24gZmFpbGVkIGZvciB0YXNrICc6Y3JlYXRlTWluZWNyYWZ0QXJ0aWZhY3RzJy4KPiBQcm9jZXNzICdjb21tYW5kICcvdXNyL2xpYi9qdm0vdGVtdXJpbi0yMS1qZGstYW1kNjQvYmluL2phdmEnJyBmaW5pc2hlZCB3aXRoIG5vbi16ZXJvIGV4aXQgdmFsdWUgMQoKKiBUcnk6Cj4gUnVuIHdpdGggLS1zdGFja3RyYWNlIG9wdGlvbiB0byBnZXQgdGhlIHN0YWNrIHRyYWNlLgo+IFJ1biB3aXRoIC0taW5mbyBvciAtLWRlYnVnIG9wdGlvbiB0byBnZXQgbW9yZSBsb2cgb3V0cHV0Lgo+IFJ1biB3aXRoIC0tc2NhbiB0byBnZW5lcmF0ZSBhIEJ1aWxkIFNjYW4gKHBvd2VyZWQgYnkgRGV2ZWxvY2l0eSkuCj4gR2V0IG1vcmUgaGVscCBhdCBodHRwczovL2hlbHAuZ3JhZGxlLm9yZy4KCkJVSUxEIEZBSUxFRCBpbiAyMHMKMSBhY3Rpb25hYmxlIHRhc2s6IDEgZXhlY3V0ZWQK
+2026-12-05T01:11:03.5567871Z HG_RAIL_ORIGINAL_BASE64_END {"artifact": 15904527193, "bytes": 3033, "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0", "name": "dependency-source-materialization.log", "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525"}
+2026-12-05T01:11:03.5641108Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+2026-12-05T01:11:03.5641585Z with:
+2026-12-05T01:11:03.5641800Z   name: phase6-original-io-process-log-47459210328
+2026-12-05T01:11:03.5642082Z   path: io-materialization-log-originals/
+2026-12-05T01:11:03.5642323Z   retention-days: 90
+2026-12-05T01:11:03.5642506Z   if-no-files-found: warn
+2026-12-05T01:11:03.5642700Z   compression-level: 6
+2026-12-05T01:11:03.5642880Z   overwrite: false
+2026-12-05T01:11:03.5643070Z   include-hidden-files: false
+2026-12-05T01:11:03.5643263Z env:
+2026-12-05T01:11:03.5643435Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T01:11:03.5648685Z   TERMINAL_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"546d67750c45dfd7a026a24b5f53415f664241dd","source_tree":"8feed3122ac09ef566a34458511a23327f9847cf","source_parent":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-pinned-io-source-inspection-20261205","source_workflow":".github/workflows/phase6-pinned-io-source-inspection.yml","source_workflow_git_blob":"a596eb034f39539fa8ae9c26e6a443110c35714b","run_id":47454429227,"run_attempt":1,"run_conclusion":"failure","job_id":145464166538,"job_name":"inspect-pinned-io-sources","job_conclusion":"failure","artifact_id":15904527193,"artifact_name":"phase6-pinned-io-source-47454429227","artifact_bytes":5964,"artifact_sha256":"59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad","helper_branch":"diagnostic/phase6-io-materialization-log-inspection-20261205","helper_parent":"546d67750c45dfd7a026a24b5f53415f664241dd","tested_source_commit":"d285f20293a1d60d08a8604749ab5467f4c59d6c","expected_receipt":{"path":"inspection.json","bytes":17593,"sha256":"963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1","git_blob":"5165dfd510d34b938633a1a782b7fc492aadf83c"},"expected_process_log":{"path":"dependency-source-materialization.log","bytes":3033,"sha256":"1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525","git_blob":"878fd233eed5fe53cca383ae2f0288a1d921d7f0"},"metadata_binding":"50037aa95fa73e89bab5a1faa888006f3c350140","original_actions_log":{"git_blob":"9eeb665d488ff8dda539011fcac3c4a81c322b65","bytes":140697,"sha256":"b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37","custody":"a0d53074c8de8c437a21e729404f48a1a1750872","scope":"Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member."},"event_head":"546d67750c45dfd7a026a24b5f53415f664241dd"}
+2026-12-05T01:11:03.5654433Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T01:11:03.5654784Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T01:11:03.5655130Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T01:11:03.5655435Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T01:11:03.5655744Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T01:11:03.5656058Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T01:11:03.5656320Z ##[endgroup]
+2026-12-05T01:11:03.7060869Z With the provided path, there will be 9 files uploaded
+2026-12-05T01:11:03.7071737Z Artifact name is valid!
+2026-12-05T01:11:03.7072407Z Root directory input is valid!
+2026-12-05T01:11:04.0859982Z Beginning upload of artifact content to blob storage
+2026-12-05T01:11:04.4758447Z Uploaded bytes 19338
+2026-12-05T01:11:04.5528117Z Finished uploading artifact content to blob storage!
+2026-12-05T01:11:04.5528885Z SHA256 digest of uploaded artifact zip is c50de80fccef8ba7b6ce1475a15fc7f76522a4b23d3333c8183e1901fa7cdcfd
+2026-12-05T01:11:04.5529911Z Finalizing artifact upload
+2026-12-05T01:11:05.0739714Z Artifact phase6-original-io-process-log-47459210328.zip successfully finalized. Artifact ID 15906742873
+2026-12-05T01:11:05.0741895Z Artifact phase6-original-io-process-log-47459210328 has been successfully uploaded! Final size is 19338 bytes. Artifact ID is 15906742873
+2026-12-05T01:11:05.0743931Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47459210328/artifacts/15906742873
+2026-12-05T01:11:05.0913209Z Post job cleanup.
+2026-12-05T01:11:05.1629207Z [command]/usr/bin/git version
+2026-12-05T01:11:05.1698044Z git version 2.56.1
+2026-12-05T01:11:05.1730987Z Temporarily overriding HOME='/home/runner/work/_temp/478a04de-993a-4119-a50b-85c31debdf14' before making global git config changes
+2026-12-05T01:11:05.1732233Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T01:11:05.1736145Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source
+2026-12-05T01:11:05.1767423Z Removing SSH command configuration
+2026-12-05T01:11:05.1773856Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T01:11:05.1812659Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T01:11:05.2120942Z Removing HTTP extra header
+2026-12-05T01:11:05.2127196Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T01:11:05.2163904Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T01:11:05.2447519Z Removing includeIf entries pointing to credentials config files
+2026-12-05T01:11:05.2452313Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T01:11:05.2487002Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T01:11:05.2869252Z Post job cleanup.
+2026-12-05T01:11:05.3980143Z Cleaning up orphan processes

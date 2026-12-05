@@ -1,0 +1,98 @@
+[
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/actual-basis-and-correction.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "15db6615252d5d2f403e7c700934afec5624d82a"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/actual-report-source-selection.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b52e11a468f03aa59466c9cbe738dd36760653ae"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/author-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "377e2029da63177018279687dfc1af747d438c98"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/author-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7fb31a1b10c7af0683dec6eb7f71ceff2c405141"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/candidate.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e2187ac4aafdb600760672002840d3f645773b0c"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/candidate/RenderedModernTransitJourneys.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "80ffc0f45a90187ec178e5febd05187f184dc074"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/ci-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c1226808618afd02710d26c5996d25fc8b2990f6"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/ci-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5e217860124994ee08612b2303d14167de73e581"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/ci-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a4fea189e92a3bde0f52905cdfc492288a75abcf"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/indexed-derivation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ac22cf09f3105969d2ea2ba945e2ccecdcdabb25"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/native-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4ea4146b7e2432c0769380e1669b0fa76e16b7d9"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/native-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fec946a15b773ccc9928186e6cb4d15eb856da19"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/native-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cd4c66c7fcb8d12cd78b2071d509a77b18c4ff0d"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "746c587d8f1e3c5078ebe2b4d014fe9b59884cd1"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/source-elements.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b16b759ae8db574304512b704fe708cec0befb8d"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-supported-fresh-opening-d172/source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "aeccbb9d8870f991f770aa3d316a74dc46df42bb"
+  }
+]

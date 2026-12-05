@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_ferry_wrapper_byte_proof",
+  "baseline": {
+    "size_bytes": 2734,
+    "sha256": "c4f577d6b3efe5d9517ff069a614b0b9b2aed032ced1b715731d02f5b843cde9",
+    "git_blob": "9b8a6f34bc890bb306acdef27892d7a396cfe91f"
+  },
+  "candidate": {
+    "size_bytes": 2724,
+    "sha256": "d0c4c34b3944a1ff3db77b1ee9a7312a3b01d9076ea792868b6d7a4d41735078",
+    "git_blob": "45a413b108ce26512711380a5230b3a7716e48f5"
+  },
+  "span_count": 3,
+  "index_semantics": "Each offset is relative to the document after earlier listed edits; reverse uses the same offsets in reverse edit order.",
+  "whole_forward_reverse_exact": true,
+  "exact_job_block": {
+    "size_bytes": 2466,
+    "sha256": "0d03e0213b69f76ef71496fff4ee5b37a8712577cdc36241f48a3bc09b36b62d",
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8"
+  },
+  "steps": [
+    "      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6",
+    "      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6",
+    "      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5",
+    "      - name: Install native display and software OpenGL",
+    "      - name: Prepare verified complete runtime",
+    "      - name: Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+    "      - name: Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+    "      - name: Collect bounded scrubbed client diagnostics",
+    "      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6"
+  ],
+  "declared_steps": 9,
+  "exact_original_job_bytes": true,
+  "invariant_strings": [
+    "timeout-minutes: 45",
+    "--kill-after=30s 35m",
+    "-PmodernSeed=70 -PmodernCountries=8 -PmodernCountrySize=4096 -PmodernRegionals=3",
+    "-PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true",
+    "JAVA_TOOL_OPTIONS: '-Dhuntersgates.ferryProtocolObservation=true'",
+    "-PmodernFerrySmoke=true -PnativeClockPauseProbe=true :runModernClientSmoke",
+    "python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source \"$GITHUB_SHA\" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause",
+    "python tools/verify_modern_smoke.py --collect-only",
+    "retention-days: 14"
+  ],
+  "branch": "diagnostic/phase6-ferry-fresh-opening-20261205",
+  "workflow_path": ".github/workflows/phase6-ferry-fresh-opening.yml",
+  "intended_sole_parent": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "scope": "Pure V8 byte comparisons only; no YAML execution, native runtime, original retrieval, source/ref or launch action."
+}

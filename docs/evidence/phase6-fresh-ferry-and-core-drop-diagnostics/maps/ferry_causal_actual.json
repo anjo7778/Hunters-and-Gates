@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "d172_actual_ferry_causal_evidence_tree_elements_v1",
+  "scope": "Five newly authored review files, all uploaded and exact Git readback verified. Source/originals referenced separately and unchanged; root owns attachment to an evidence tree.",
+  "original_source": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-d172-ferry-admission-review/actual-record-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76b78e1af988a558a555ffa8b6dd1875a318a91d",
+      "size_bytes": 8416,
+      "sha256": "9ede42c60d8e1763db0072f2076a51e350a40752b97408e52ec1ea5918a5f6b4"
+    },
+    {
+      "path": "docs/evidence/phase6-d172-ferry-admission-review/actual-record-checks.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c784c1e3caf6be585e7f4e0793346f7fc3dad112",
+      "size_bytes": 6170,
+      "sha256": "045b7ef8504c893c679034e349fdbada1e5e4c51c9c14caa264dc47f4ac46afc"
+    },
+    {
+      "path": "docs/evidence/phase6-d172-ferry-admission-review/original-literal-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e714adc5943d39fc23a56f41a8b2314b255d6c02",
+      "size_bytes": 84799,
+      "sha256": "409be9ed85d7a1817b8480eb1b3e3f01a16e143b8df7c9d6522e5ba205f036e1"
+    },
+    {
+      "path": "docs/evidence/phase6-d172-ferry-admission-review/source-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8066c80597981b20631abe4600c385368d8bd23",
+      "size_bytes": 101475,
+      "sha256": "e088c85a6b7f32bc79d1608e58327f2c3433f2af822ad2cace38ae104079e65d"
+    },
+    {
+      "path": "docs/evidence/phase6-d172-ferry-admission-review/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cf5fead0c7a8b856aa518261dadcd50b379b58d",
+      "size_bytes": 13775,
+      "sha256": "c0245a1d9ffa7b4a26a735cf0f3aeaa45f2f1257e06ffb12ebfaddb11dcb272f"
+    }
+  ],
+  "files": 5,
+  "total_size_bytes": 214635
+}

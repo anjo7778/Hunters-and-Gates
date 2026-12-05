@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "kind": "io_default_output_recovery_handoff",
+  "status": "FROZEN_READY_FALSE_STATIC_SOURCE_AND_NARROW_DECODER_PEER_CLEAR",
+  "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "ordered_source_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "helper_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "branch": "diagnostic/phase6-pinned-io-default-source-20261205",
+  "workflow_path": ".github/workflows/phase6-pinned-io-default-source.yml",
+  "producer": {
+    "size_bytes": 24314,
+    "sha256": "0756b34777bf64360c87a36527baa2708f457b688cf15cf1f67b801a7e4772fc",
+    "git_blob": "b1e482ec5c6bded9c36d428b1fb5d021356fe64b"
+  },
+  "workflow": {
+    "size_bytes": 39806,
+    "sha256": "28edfa6ded5a2d53d667b01dc1f2fb53e17a526719ac376f52fc49bf7666c86f",
+    "git_blob": "d7f0aa955cff83111ecb2ef7a138545c7de0cfe2"
+  },
+  "pending_spec": {
+    "size_bytes": 11684,
+    "sha256": "a2ec451cf0cd478afb971ead4f7aa777263e985a30e25ee32017224be6a27caa",
+    "git_blob": "bb587102b39908d6a51b48300af45eddf918a360"
+  },
+  "decoder": {
+    "size_bytes": 33069,
+    "sha256": "1f163867f4dee4acb6b75f578dfb525a8c66134a544253796df686d2761ba457",
+    "git_blob": "f8f34e73b462ae0c22df5e5101201f2d377f444a"
+  },
+  "mini_build": {
+    "size_bytes": 240,
+    "sha256": "af039690bcae836e3899d8b691037a8e6fa65e5fa375b4291d0e1515337d1d57",
+    "git_blob": "d8fa2f2689fd059706fe79143d664990a981097a"
+  },
+  "contract": {
+    "size_bytes": 14404,
+    "sha256": "da27ea366320efe773d769724772152e09945efbf3b03754675353c9b8447d0f",
+    "git_blob": "3f205ab3f4d85c3184dddbc3bc43fb591445c259"
+  },
+  "source_map": {
+    "size_bytes": 636,
+    "sha256": "9464ddf3a5161954e2622018fc9d29d3cf7eddaee9e81e9ea838d3594bb230c3",
+    "git_blob": "6c5d33a19abbee8adf48086bb15bc6738897f241"
+  },
+  "evidence_map": {
+    "size_bytes": 9224,
+    "sha256": "9ff42c298eb9ca8ce7d448c75981315c4306b7f06903b8f49d82e15a10ef82bf",
+    "git_blob": "39aa7c5f9c409a2c8289dbcd1e11c9f9ce857121"
+  },
+  "manifest": {
+    "size_bytes": 5084,
+    "sha256": "9582c500baabf633ea1bdf00b737384214f1dca393f6db78a14f24631c6c63a5",
+    "git_blob": "506b9f0765cec1808bc026d64b5137fadfd6e7a7"
+  },
+  "author": {
+    "size_bytes": 9815,
+    "sha256": "30d0ecc35db82479c39e9dc7b18732f9fa6c93ea31b17c1f150636ab2ae7daad",
+    "git_blob": "f83fdaa2d344f3495d4cb95b399c3446c2faf962"
+  },
+  "readme": {
+    "size_bytes": 4335,
+    "sha256": "de3f4f06073c38875c97dd104a17d3069a447bfaa9c3f5d0d39511a2459aac57",
+    "git_blob": "c387ab2190b967186f84be1d32ebdbdcb38d16e8"
+  },
+  "static_proof": {
+    "size_bytes": 3420,
+    "sha256": "c0021cff117063fb5aa1903a573f06756d5c051110cba73477e00f6c77d70e07",
+    "git_blob": "cc3d38d2605c3993128c32cdde8d5727841860ec"
+  },
+  "checker": {
+    "size_bytes": 10609,
+    "sha256": "7bc23f5f1cbc3bc15739667118cb5d7cba38d655d4c0b4341b6a0f3985ac9cd1",
+    "git_blob": "46aeff216dca925f08fdfec2823cd75def470b0d"
+  },
+  "full_derivation": {
+    "size_bytes": 52529,
+    "sha256": "2853e81c485de8600b650f5dcf66afc5439847eb6364168c7d775121c480227d",
+    "git_blob": "4206142946e914b51021ace88367fa73c87f0fd4"
+  },
+  "full_patch": {
+    "size_bytes": 46817,
+    "sha256": "ee52c74b61da15ce7d6b2435f9182138d731d06881a35d7e7e650a08bfe04480",
+    "git_blob": "95feebc961724c68118acbe15c4fed3ca2847969"
+  },
+  "independent_source_and_decoder_peer": {
+    "size_bytes": 3747,
+    "sha256": "eb21ebc7bd24d6a2d8feca86e40993d3d8db136132837112101a0782d7a83362",
+    "git_blob": "8baf54992b260ff95ea1ec4da6aa03c94352845c"
+  },
+  "independent_proof": {
+    "size_bytes": 8098,
+    "sha256": "b6b3fca2c3a83c051c5f872652edaf070ec05cc04a0f90bbea0996921d59b3f8",
+    "git_blob": "2b260dc648c1544fb376615920b5158ba3a2d486"
+  },
+  "independent_checker": {
+    "size_bytes": 7143,
+    "sha256": "fec641886a207a310de957caede2ab0d6706d0de3c0b288313cc2c16141ce9a9",
+    "git_blob": "006de0ed18418eea1df0c1c907102463e0426f91"
+  },
+  "actual_failed_process_log": {
+    "size_bytes": 3772,
+    "sha256": "f7a9bdf60e271c4f135e45f8e4b783f697179a7b750fd888af835b1d927c0058",
+    "git_blob": "c61b2cdd815f782d2cc43c6a05a0ba1b2a6b1f98"
+  },
+  "actual_failed_inspection": {
+    "size_bytes": 17928,
+    "sha256": "346a24c8f3efaa96c427e55b9040e7e8921d28aeb7ea941d75b5d69091dc79fd",
+    "git_blob": "eef6fd902d66d3bd3f9423e8bdcb11343f9b236e"
+  },
+  "actual_root_recovery": {
+    "size_bytes": 3249,
+    "sha256": "a58cb88ffab7fe589697e09816d05f954d0bb100a8f8104d86a0cef0635c4ae9",
+    "git_blob": "7a1f2b05698f92e49f715e282909209d2eea6c50"
+  },
+  "exact_generated_path": "build/moddev/artifacts/neoforge-21.1.259-sources.jar",
+  "retained_archive_path": "inputs/sourcesWithNeoForge.zip",
+  "required_archive": {
+    "filename": "sourcesWithNeoForge.zip",
+    "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  },
+  "fill": "Root alone may fill only ready=false to true after concrete source/whole-tree review. The new helper has sole parent D285; prior546d/a1a44 bytes and outcomes remain unchanged.",
+  "preservation": "20 source selections, ten historical member pins, eight source pins, versions, commands, process/ZIP/portable/custody bounds and gameplay acceptance unchanged. Only duplicate declaration removal, actual default output path, and its extra no-symlink ancestor alter preparation behavior.",
+  "scope": "Pure V8 source/hash/full reconstruction and syntax-only checks, saved evidence reads and immutable Git storage/readback. No decoder factory, accepted log, source materialization, JVM/native test, original endpoint, ref or launch by this author.",
+  "runtime_result": null,
+  "concrete_tree_review": "Separately owned by root and CI; not a native materialization or source-recovery result."
+}

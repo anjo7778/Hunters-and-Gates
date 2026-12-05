@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "independent_corrected_io_source_result_full_tree_peer",
+  "reviewer": "merge_client_acceptance",
+  "status": "CLEAR_COMPLETE_TREE_AND_READY_ONLY_FILL",
+  "candidate_commit": "a1a44a99cb1261a41936a5872d064c9a73c10bf4",
+  "candidate_tree": "d32e3132dde170d1fcf3bf6c9b4bc8b9acddff16",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "parent_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "ordered_base_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "plan": {
+    "size_bytes": 3277824,
+    "sha256": "bd0a04bd590e951e2b800d881048859d0c7b185c70209cb39e2bb91e4613b8a7",
+    "git_blob": "84d8322a2473a0acf33040f9634e22f57e250589"
+  },
+  "proof": {
+    "size_bytes": 5329,
+    "sha256": "cbc643aace821a7cd30a9bd3b6f89c4ac38a4ccfe90f5cc3675e4bd6791f3c60",
+    "git_blob": "a7cf3ad191ad8f934669f54aaff67a48c4675e33"
+  },
+  "checker": {
+    "size_bytes": 7119,
+    "sha256": "888d7c2131c94547524f0d2427e714b0644c2455e6f484819f4a7ce2b672c37a",
+    "git_blob": "47d1c1d0cbfd204171eab27dea3ece9f2abc5255"
+  },
+  "findings": [
+    "Fresh independent candidate and parent Git commit APIs bind the exact trees and ordered parents. Both complete recursive tree responses explicitly report truncated=false.",
+    "Every actual path/mode/type/SHA leaf tuple equals the full plan. Independently reencoding all 941 directories in each tree reproduces every Git tree SHA, including both roots.",
+    "All 7504 original D285 leaves are preserved. The sole addition is .github/workflows/phase6-pinned-io-source-result.yml at4c41de46bdd5b1c090198264e6640929a1c22468, giving7505 leaves. There are no replacements or removals; all19 prior workflows,2654 production leaves and124 clientTest leaves remain exact.",
+    "Ready workflow4c41 differs from reviewed pending05bd only by the single JSON ready:false→true value. Ready spec2ca2 similarly differs from pending1afce only by that one value; all source/archive/member/version/bound fields are unchanged.",
+    "The full workflow-embedded Python is byte-identical to6d3e. Its embedded ready specification equals the standalone2ca2 spec. Decoderd715 remains unchanged and embeds the exact pending1afce definition whose only runtime fill is ready=true.",
+    "All eight reviewed source pins, including wrapper binary size/Git identity and the historical source inventories, match actual candidate tree entries by path/type/size/SHA. The fixed source isD285, helper sole parent isD285, and the isolated push branch is diagnostic/phase6-pinned-io-source-result-20261205."
+  ],
+  "decoder_peer": "8e438c7885c424daad066414841737bfad39e8c9",
+  "limits": [
+    "Static complete-tree/fill clearance only. The previous result-key failure remains historical evidence; no new source materialization or archive match has occurred in this review.",
+    "The source archive must still meet the exact9400903-byte/cc2300 SHA256 gate. Known member pins and all source text/custody/transport limits remain enforceable by the reviewed producer and decoder.",
+    "Fresh API response text identities in the proof are computed identities of the fetched bytes, explicitly not claims that those response blobs were uploaded.",
+    "No branch/ref, original log/ZIP, native/JVM/Gradle execution, transport parser invocation or acceptance action was performed. Root owns launch and subsequent one-time original custody."
+  ],
+  "original_endpoint_requests": 0,
+  "ref_changes": 0,
+  "runtime_executions": 0
+}

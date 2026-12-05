@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "kind": "additive_evidence_tree_map",
+  "prefix": "docs/evidence/phase6-pinned-io-source-result-preparation/",
+  "file_count": 21,
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/producer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d3e201b6c59dd141047a47525228288115194ec"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/workflow.pending.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05bd75a4caecca844960f3425ce82340753d9953"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/spec.pending.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d715c89627b60b4e6d380bc906836080c3f60518"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/mini-project-build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94f72a1dd1c9ebd34d52f9206efa3522511f2225"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/full-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bbd5fc1e9d87548b1c068c49bb7a5d8d13db5bd"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/full-artifact-changes.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da32c74216635a516addb8aa88b68f06fe8a6208"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/preservation-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b260907f1291a80aa20711b282ef5e36788c5bb"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc2368bcdf01ebfb81b4a6444a1d945d2c6fc4b4"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01a9e58cc16ac3b0c6af2f0b3a37ab7ba64f2ced"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b675884df99f8934a53a3433ee24a7034c167301"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fafdf04c5508599dc97ef53e6de0b89226574ec4"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/pending-source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bc11d3283eaff5c6f3da123faf40f278b77d593"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/ci-producer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c08a8fc8357490cbbcb9b86ab4492579d5794aad"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/ci-producer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22eab9577b4b7325eb887fbe4dd1875031e39e01"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/ci-producer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bcfdc3c3e526fb1f880c451e89a81d6e7fc66eb2"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/client-decoder-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e438c7885c424daad066414841737bfad39e8c9"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/client-decoder-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f65e74e8c3d23b811b152422c6910470c3ccce8"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/client-decoder-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c766825674574ca6fee7e2e6aeb11c65a08a84f"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/actual-prior-dependency-source-materialization.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "878fd233eed5fe53cca383ae2f0288a1d921d7f0"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47ebcc7d985952c41010cbe3603fc86482d68c88"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/producer.py",
+      "size_bytes": 24274,
+      "sha256": "8c4fef5f5e930e04746fff91f645517718c57bc3ab5a9ede2c051993b9a75825",
+      "git_blob": "6d3e201b6c59dd141047a47525228288115194ec"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/workflow.pending.yml",
+      "size_bytes": 39881,
+      "sha256": "820a0431a69b389247cca7d7f52b95dfcb962d84f89945a849e552c2d6beae7f",
+      "git_blob": "05bd75a4caecca844960f3425ce82340753d9953"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/spec.pending.json",
+      "size_bytes": 11802,
+      "sha256": "bfd92880cac402213bc8693c3647ad077a300d2b2573542987bf870561e310fa",
+      "git_blob": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/decoder.js",
+      "size_bytes": 33186,
+      "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+      "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/mini-project-build.gradle",
+      "size_bytes": 366,
+      "sha256": "1614a2f3c46dcc9e30f527b05f59aa2a6849a844ece607ee17b0a3d10a83f2a5",
+      "git_blob": "94f72a1dd1c9ebd34d52f9206efa3522511f2225"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/full-indexed-derivation.json",
+      "size_bytes": 62800,
+      "sha256": "1608e9d7b573b3afa7c623f3539a5a773a68fa4c82c215159b159cdee8eb8423",
+      "git_blob": "2bbd5fc1e9d87548b1c068c49bb7a5d8d13db5bd"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/full-artifact-changes.patch",
+      "size_bytes": 59704,
+      "sha256": "8e2199a161162b76eaf5a3fc2ceb2846b460eb19006e789e7ceb182984b5cc61",
+      "git_blob": "da32c74216635a516addb8aa88b68f06fe8a6208"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/preservation-checker.js",
+      "size_bytes": 8889,
+      "sha256": "f36dd48a7de14d14f5bcadea43b8ac906712ee154c2010663e0877e4c45d26ea",
+      "git_blob": "1b260907f1291a80aa20711b282ef5e36788c5bb"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/preservation-proof.json",
+      "size_bytes": 3257,
+      "sha256": "d0236feef2ab5f9ccf791e88c2eeb3d0de8c12bab50269795654607dfcd0fbea",
+      "git_blob": "fc2368bcdf01ebfb81b4a6444a1d945d2c6fc4b4"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/pending-contract.json",
+      "size_bytes": 12779,
+      "sha256": "8be217f11ed24671a8170091f9842e4daa790c89e89341d3688871dffa185d96",
+      "git_blob": "01a9e58cc16ac3b0c6af2f0b3a37ab7ba64f2ced"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/author-review.json",
+      "size_bytes": 6636,
+      "sha256": "f3a44a946aa604caec75449a285b80ef0cc71c6c23c351998ca9a15619381a17",
+      "git_blob": "b675884df99f8934a53a3433ee24a7034c167301"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/README.md",
+      "size_bytes": 3700,
+      "sha256": "23d4e89e5b1c563769dd463c52390973dfe07fe66bf81e81010e5cfb9e5622d9",
+      "git_blob": "fafdf04c5508599dc97ef53e6de0b89226574ec4"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/pending-source-map.json",
+      "size_bytes": 549,
+      "sha256": "cdda7544c23d752e21db9be2958205b693f62d74f75a440ea52774d37ec13ff8",
+      "git_blob": "1bc11d3283eaff5c6f3da123faf40f278b77d593"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/ci-producer-review.json",
+      "size_bytes": 5836,
+      "sha256": "b71f3a6d7992676a03ae9ed5bc42b1197b6a97996227a0e22344f1218322ebfd",
+      "git_blob": "c08a8fc8357490cbbcb9b86ab4492579d5794aad"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/ci-producer-proof.json",
+      "size_bytes": 7529,
+      "sha256": "3cdd946a9948534f02ee038d4375808a54e2ae6e9d9434ea71c34cb6c5546a40",
+      "git_blob": "22eab9577b4b7325eb887fbe4dd1875031e39e01"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/ci-producer-checker.js",
+      "size_bytes": 5901,
+      "sha256": "4eebb77617cff2e303f1c8c3909f684328fe9e99bd7a4259c53ef96fec602f2b",
+      "git_blob": "bcfdc3c3e526fb1f880c451e89a81d6e7fc66eb2"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/client-decoder-review.json",
+      "size_bytes": 6699,
+      "sha256": "f02b57fda0741e21387082d88b6412b85694b242c237eeb47c1e804db4aad647",
+      "git_blob": "8e438c7885c424daad066414841737bfad39e8c9"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/client-decoder-proof.json",
+      "size_bytes": 3615,
+      "sha256": "7a2f31f1466e707dbcfc9104f40f4c50126be760a61eee9e3f52d275f48c7740",
+      "git_blob": "6f65e74e8c3d23b811b152422c6910470c3ccce8"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/client-decoder-checker.js",
+      "size_bytes": 7445,
+      "sha256": "2a1e4c42049946bc8e92030e27bbf83bdd9f98670cc926487bb1e68bfec0ef0b",
+      "git_blob": "6c766825674574ca6fee7e2e6aeb11c65a08a84f"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/actual-prior-dependency-source-materialization.log",
+      "size_bytes": 3033,
+      "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",
+      "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-result-preparation/manifest.json",
+      "size_bytes": 5250,
+      "sha256": "977ef7963e705893ff036d56abb5bdd6bd179d79276c83c9cd69aebf4088aa22",
+      "git_blob": "47ebcc7d985952c41010cbe3603fc86482d68c88"
+    }
+  ],
+  "scope": "All exact uploaded/read-back text artifacts; this map adds evidence only and grants no source/ref/launch or native qualification."
+}

@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "kind": "actual_d172_record_consistency_review_v1",
+  "scope": "Executed pure V8 checks of preserved original bytes and arithmetic only; no behavior model, JVM, native run, original endpoint, replay or acceptance grant.",
+  "identities": {
+    "report": {
+      "size_bytes": 126075,
+      "sha256": "3924aa2782b0d52ba7301c5929baebd050b9d0a308489d67a6529b6de6cec94b",
+      "git_blob": "c58fa852e3ba6a8fbd7f38257a61ff06aac4f57e"
+    },
+    "derived": {
+      "size_bytes": 31952,
+      "sha256": "3f9f8291b01d23871c1d8d38903978962c2d3643ec73fccb71ab127e921285e8",
+      "git_blob": "f356594bdf104c43a01e6fc6e583ef86ae51b3a3"
+    },
+    "job_log": {
+      "size_bytes": 713487,
+      "sha256": "4a5b80a3e4a6366fc8baf041d07f36b1e952cd8b05238bbe3f32cc4ef8e2feb5",
+      "git_blob": "4311e2f0a5a76f7d7868fabd293374bafd5485e3"
+    },
+    "controller": {
+      "size_bytes": 125008,
+      "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+      "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+    },
+    "helper": {
+      "size_bytes": 42965,
+      "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+      "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+    },
+    "guard": {
+      "size_bytes": 8402,
+      "sha256": "8913b8e48823c95978c62e8a433d9d6d3aea935417a71cb24cfd82db9a732542",
+      "git_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5"
+    },
+    "admission_mixin": {
+      "size_bytes": 11429,
+      "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861",
+      "git_blob": "72436487192a08f1359043fcc698c80a9c5258bf"
+    },
+    "native_mixin": {
+      "size_bytes": 8083,
+      "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+      "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+    },
+    "native_getter": {
+      "size_bytes": 1108,
+      "sha256": "15305c7ea9d697711d78696d3e6fb19cccce4346ff4a272e120690ca725a747a",
+      "git_blob": "7d7da592af8117de8e490af5cd80b6efe30b5fc6"
+    },
+    "native_binding": {
+      "size_bytes": 7735,
+      "sha256": "4ddea08666d8c2c9f8e5a6039eb5907a9ef1bf489893c93d7ca808d776f7f323",
+      "git_blob": "e7ba7e053d07351755125209b54ebd926d6cdda2"
+    },
+    "native_startup": {
+      "size_bytes": 7637,
+      "sha256": "61ac6488223f7b8fd0a51b0e93bdbd8d6d2c02922f24a4c35b330e57e06a9a73",
+      "git_blob": "4529e8ac090e1f4fe6ef06049adfa8cd32d99867"
+    },
+    "native_start_move": {
+      "size_bytes": 33481,
+      "sha256": "0ead7dd8ccd53397b894150e2405f91679e02d9d3666912de7976489b169efc3",
+      "git_blob": "760f5089fa807a5b3ffe28e09603b559d86e26f0"
+    }
+  },
+  "checks": [
+    "exact_report",
+    "exact_derived",
+    "exact_job_log",
+    "exact_controller",
+    "exact_helper",
+    "exact_guard",
+    "exact_admission_mixin",
+    "exact_native_mixin",
+    "exact_native_getter",
+    "exact_native_binding",
+    "exact_native_startup",
+    "exact_native_start_move",
+    "whole_derived_section_equals_whole_original",
+    "actual_source_and_failed_first_leg",
+    "all_27_protocol_events_complete",
+    "two_exact_current_session_contexts",
+    "12_actual_begin_return_pairs",
+    "all_scoped_start_counts",
+    "retained_detail_omissions_explicit",
+    "actual_one_box_match_sets_local_native_id",
+    "actual_closed_target_operand_rejects",
+    "only_reached_operand_order_claimed",
+    "actual_reject_exit_stop_sequence",
+    "exit_packet_true_is_negative_car",
+    "no_scoped_direct_move_clear_event_recorded",
+    "scheduled_consumer_links_only",
+    "native_wait_not_expired_and_no_retained_ack",
+    "later_legs_and_pause_unreached"
+  ],
+  "checks_passed": 28,
+  "actual_original_status": "failed",
+  "actual_error": "java.lang.IllegalStateException: The disposable native passenger died during boarding",
+  "protocol_event_count": 27,
+  "context_count": 2,
+  "start_returns": 720,
+  "start_detail_omissions": 715,
+  "anchors": [
+    {
+      "kind": "selected",
+      "nanos": "1240049430113",
+      "milliseconds_after_selection": 0
+    },
+    {
+      "kind": "first_box_match_return",
+      "nanos": "1242340312985",
+      "milliseconds_after_selection": 2290.882872
+    },
+    {
+      "kind": "native_timer_armed_after_original_write",
+      "call": 0,
+      "nanos": "1242354573688",
+      "milliseconds_after_selection": 2305.143575
+    },
+    {
+      "kind": "native_send_update_begin",
+      "call": 1,
+      "nanos": "1243803521801",
+      "milliseconds_after_selection": 3754.091688
+    },
+    {
+      "kind": "allow_packet_begin",
+      "call": 4,
+      "nanos": "1243887677562",
+      "milliseconds_after_selection": 3838.247449
+    },
+    {
+      "kind": "existing_reject_begin",
+      "call": 5,
+      "nanos": "1243893242323",
+      "milliseconds_after_selection": 3843.81221
+    },
+    {
+      "kind": "server_disembark_begin",
+      "call": 6,
+      "nanos": "1243893401313",
+      "milliseconds_after_selection": 3843.9712
+    },
+    {
+      "kind": "client_exit_handler_begin",
+      "call": 7,
+      "nanos": "1244228029593",
+      "milliseconds_after_selection": 4178.59948
+    },
+    {
+      "kind": "native_stop_riding_return",
+      "call": 8,
+      "nanos": "1244228385750",
+      "milliseconds_after_selection": 4178.955637
+    },
+    {
+      "kind": "allow_packet_begin",
+      "call": 12,
+      "nanos": "1244271404421",
+      "milliseconds_after_selection": 4221.974308
+    }
+  ],
+  "floor_match_to_admission_millis": 1547.364577,
+  "timer_to_send_millis": 1448.948113,
+  "native_millis_remaining_at_last_progress": 418300,
+  "no_wire_transaction_id": "Packet field equality and ordering are retained; scheduling/consumer and server guard are not promoted to a wire-level bijection.",
+  "limitations": [
+    "Finite scoped first/latest/first-match details, historical selected context association and omitted already-zero calls remain explicit.",
+    "No multiplier was captured at the local floor match; actual admission -1 does not backdate closure.",
+    "No full native floor resource/cache, missing getter bodies or future correction efficacy is inferred.",
+    "Existing guard remains required; negative car true is dismount."
+  ]
+}

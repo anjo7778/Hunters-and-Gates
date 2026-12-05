@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "root_complete_ferry_fresh_opening_wrapper_derivation",
+  "base": "9b8a6f34bc890bb306acdef27892d7a396cfe91f",
+  "candidate": "45a413b108ce26512711380a5230b3a7716e48f5",
+  "spans": [
+    {
+      "offset_utf16": 0,
+      "before": "name: Phase 6 ferry native protocol observation",
+      "after": "name: Phase 6 native ferry fresh-opening validation"
+    },
+    {
+      "offset_utf16": 69,
+      "before": "branches: ['diagnostic/phase6-ferry-protocol-observation-20261204']",
+      "after": "branches: ['diagnostic/phase6-ferry-fresh-opening-20261205']"
+    },
+    {
+      "offset_utf16": 177,
+      "before": "group: phase6-ferry-protocol-observation-${{ github.ref }}",
+      "after": "group: phase6-ferry-fresh-opening-${{ github.ref }}"
+    }
+  ],
+  "whole_forward_reverse_exact": true,
+  "whole_jobs_block_identity": {
+    "size_bytes": 2466,
+    "sha256": "0d03e0213b69f76ef71496fff4ee5b37a8712577cdc36241f48a3bc09b36b62d",
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8"
+  },
+  "declared_steps": 9,
+  "branch": "diagnostic/phase6-ferry-fresh-opening-20261205",
+  "workflow_path": ".github/workflows/phase6-ferry-fresh-opening.yml",
+  "intended_parent": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "scope": "Only display name, exact pushbranch and noncancelling concurrency group changed. All9 native ferry steps, full dependency pack,45minute job/35minute native runtime/30second kill, seed70/8countries/4096size/3regionals, existing actual protocol observation, original24second return-leg pause/reopen, strict verifier, collector and14day retention are unchanged.",
+  "source_correction": "separate client authoring pending; no native result"
+}

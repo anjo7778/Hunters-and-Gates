@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "kind": "actual_result_key_and_retained_log_transport_source_derivation",
+  "scope": "Prepared artifact lineage only; the new root-owned helper adds one workflow toD285 and leaves old546d unchanged.",
+  "actual_failure_log": {
+    "size_bytes": 3033,
+    "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",
+    "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0"
+  },
+  "files": [
+    {
+      "name": "script",
+      "path": "preparation/producer.py",
+      "base": {
+        "size_bytes": 22973,
+        "sha256": "1d056ffc23b0aedd29f92a9147496e65bf3f7f5e7931e099e0fab277bd7abd4c",
+        "git_blob": "bf1d7974910defa319d4d0390c1ddf09f350cb4c"
+      },
+      "output": {
+        "size_bytes": 24274,
+        "sha256": "8c4fef5f5e930e04746fff91f645517718c57bc3ab5a9ede2c051993b9a75825",
+        "git_blob": "6d3e201b6c59dd141047a47525228288115194ec"
+      },
+      "edits": [
+        {
+          "before_offset_utf16": 18855,
+          "after_offset_utf16": 18855,
+          "old_line_index": 341,
+          "new_line_index": 341,
+          "old": "",
+          "new": "    materialization = report.get(\"materialization\", {})\n    log = materialization.get(\"log\")\n    if log is not None:\n        require(materialization.get(\"process_stopped\") is True and materialization.get(\"reader_stopped\") is True,\n                \"Cannot export a live dependency-process log\")\n        require(log.get(\"retained_path\") == \"dependency-source-materialization.log\", \"Unexpected process-log path\")\n        path = OUT / log[\"retained_path\"]\n        facts = file_identity(path)\n        require(facts == {key: log[key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n                and facts[\"bytes\"] <= SPEC[\"limits\"][\"materialization_log_bytes\"],\n                \"Retained dependency-process log changed or exceeds bound\")\n        # Complete here means the whole retained file; materialization flags separately disclose truncated capture.\n        entry = {\"path\": log[\"retained_path\"], \"kind\": \"original_dependency_process_log\",\n                 **facts, \"complete\": True}\n        if used + facts[\"bytes\"] <= SPEC[\"limits\"][\"portable_total_bytes\"]:\n            entry[\"state\"] = \"emitted\"\n            used += facts[\"bytes\"]\n            candidates.append((entry, path))\n        else:\n            entry[\"state\"] = \"omitted_aggregate_portable_bound\"\n        report[\"portable_files\"].append(entry)\n",
+          "old_line_count": 0,
+          "new_line_count": 21
+        }
+      ],
+      "hunks": 1
+    },
+    {
+      "name": "workflow",
+      "path": "preparation/workflow.yml",
+      "base": {
+        "size_bytes": 38378,
+        "sha256": "6661a30c100e9304db05f5b52ba4a23b72d134b66b2d176504f5b578a6934c6c",
+        "git_blob": "9acbd5442101df056cc3629d444b02cb95113d6e"
+      },
+      "output": {
+        "size_bytes": 39881,
+        "sha256": "820a0431a69b389247cca7d7f52b95dfcb962d84f89945a849e552c2d6beae7f",
+        "git_blob": "05bd75a4caecca844960f3425ce82340753d9953"
+      },
+      "edits": [
+        {
+          "before_offset_utf16": 0,
+          "after_offset_utf16": 0,
+          "old_line_index": 0,
+          "new_line_index": 0,
+          "old": "name: Phase 6 exact pinned IOWorker source inspection\n",
+          "new": "name: Phase 6 exact pinned I/O source result recovery\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 66,
+          "after_offset_utf16": 66,
+          "old_line_index": 3,
+          "new_line_index": 3,
+          "old": "    branches: ['diagnostic/phase6-pinned-io-source-inspection-20261205']\n",
+          "new": "    branches: ['diagnostic/phase6-pinned-io-source-result-20261205']\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 182,
+          "after_offset_utf16": 178,
+          "old_line_index": 7,
+          "new_line_index": 7,
+          "old": "  group: phase6-pinned-io-source-inspection-${{ github.ref }}\n",
+          "new": "  group: phase6-pinned-io-source-result-${{ github.ref }}\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 443,
+          "after_offset_utf16": 435,
+          "old_line_index": 16,
+          "new_line_index": 16,
+          "old": "        {\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"source_parents\":[\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\"],\"helper_branch\":\"diagnostic/phase6-pinned-io-source-inspection-20261205\",\"helper_parent\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_pins\":[{\"path\":\"addon/build.gradle\",\"git_blob\":\"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3\",\"bytes\":71260},{\"path\":\"addon/gradle.properties\",\"git_blob\":\"6976dfa0395136bdf427d82218bd52f2bd5a7397\",\"bytes\":252},{\"path\":\"addon/settings.gradle\",\"git_blob\":\"76ec4f65d627eb1c8282dca33231c1dd2af9da59\",\"bytes\":270},{\"path\":\"addon/gradlew\",\"git_blob\":\"23d15a9367071145e9c79bb4ddf879d1fbe78b5d\",\"bytes\":8733},{\"path\":\"addon/gradle/wrapper/gradle-wrapper.jar\",\"git_blob\":\"f8e1ee3125fe0768e9a76ee977ac089eb657005e\",\"bytes\":45633},{\"path\":\"addon/gradle/wrapper/gradle-wrapper.properties\",\"git_blob\":\"50bfc3320d6fd57d60c5c7a7211428b783d55daa\",\"bytes\":339},{\"path\":\"docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json\",\"git_blob\":\"9802633f7589a5c25e6c204ed46d1a2194202cfb\",\"bytes\":7081},{\"path\":\"docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json\",\"git_blob\":\"e90933e8833bc5b1191e1786934cdda454f6e608\",\"bytes\":3077}],\"archive\":{\"filename\":\"sourcesWithNeoForge.zip\",\"historical_cache_filename\":\"sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip\",\"bytes\":9400903,\"sha256\":\"cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3\"},\"historical_archive_inventory\":\"9802633f7589a5c25e6c204ed46d1a2194202cfb\",\"historical_io_member_manifest\":\"e90933e8833bc5b1191e1786934cdda454f6e608\",\"no_retained_copy_review\":\"0243ad9e90e9ce4c2b11fe8b486ccb46befaf72f\",\"materialization\":{\"kind\":\"isolated_dependency_source_pipeline\",\"minecraft\":\"1.21.1\",\"neoforge\":\"21.1.259\",\"moddev_plugin\":\"2.0.149\",\"gradle\":\"9.2.1\",\"gradle_distribution_sha256\":\"72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f\",\"java_major\":21,\"project_files\":[{\"path\":\"settings.gradle\",\"text\":\"pluginManagement {\\n    repositories {\\n        gradlePluginPortal()\\n        maven { url = 'https://maven.neoforged.net/releases' }\\n    }\\n}\\nrootProject.name = 'phase6-pinned-io-source-inspection'\\n\",\"size_bytes\":194,\"sha256\":\"9e58d4f90aa2ae560f249965878187f40a92f8ea12a16f45e6efcedcdc1f651b\",\"git_blob\":\"462dfae26c42a50acbad2ae985f652f191a85c15\"},{\"path\":\"build.gradle\",\"text\":\"plugins {\\n    id 'java-library'\\n    id 'net.neoforged.moddev' version '2.0.149'\\n}\\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\\nneoForge {\\n    enable {\\n        version = '21.1.259'\\n        disableRecompilation = false\\n    }\\n    additionalMinecraftArtifacts.put('sourcesWithNeoForge', project.file('build/pinned-sources/sourcesWithNeoForge.zip'))\\n}\\n\",\"size_bytes\":362,\"sha256\":\"bd128b7ff90b6f163829677f2107e7e6b9d8f357f762dd5858952500816ebb39\",\"git_blob\":\"bdd5ad07eb04dd20642de71ba80c142c51ac9836\"},{\"path\":\"gradle.properties\",\"text\":\"org.gradle.jvmargs=-Xmx3G\\norg.gradle.daemon=false\\norg.gradle.parallel=false\\norg.gradle.caching=false\\n\",\"size_bytes\":101,\"sha256\":\"fd1a69bcc57488e7081fb51af52d516f9794cc8c67a0d9dfaabac98499699a9a\",\"git_blob\":\"4c1714ad568d80cbaa8491b686d20647e3039a2a\"}],\"copy_wrapper\":[{\"source\":\"addon/gradlew\",\"target\":\"gradlew\"},{\"source\":\"addon/gradle/wrapper/gradle-wrapper.jar\",\"target\":\"gradle/wrapper/gradle-wrapper.jar\"},{\"source\":\"addon/gradle/wrapper/gradle-wrapper.properties\",\"target\":\"gradle/wrapper/gradle-wrapper.properties\"}],\"command\":[\"bash\",\"gradlew\",\"--no-daemon\",\"--max-workers=2\",\"--console=plain\",\":createMinecraftArtifacts\"],\"result\":\"build/pinned-sources/sourcesWithNeoForge.zip\",\"scope\":\"Only dependency transformation/decompilation and materialization. No addon compilation, application/GameTest/native game run, acceptance verifier, javap or original artifact/log request.\"},\"members\":[{\"member\":\"net/minecraft/world/level/chunk/storage/IOWorker.java\",\"expected\":{\"bytes\":11438,\"sha256\":\"a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc\"},\"required_methods\":[\"isOldChunkAround\",\"createOldDataForRegion\"],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/ChunkStorage.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/RegionFileStorage.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/RegionFile.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/Util.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/util/thread/ProcessorMailbox.java\",\"expected\":{\"bytes\":4670,\"sha256\":\"33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/util/thread/ProcessorHandle.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/util/thread/StrictQueue.java\",\"expected\":{\"bytes\":2945,\"sha256\":\"a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/server/level/WorldGenRegion.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/levelgen/blending/Blender.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/status/ChunkStatusTasks.java\",\"expected\":{\"bytes\":11504,\"sha256\":\"60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/server/level/ChunkMap.java\",\"expected\":{\"bytes\":60373,\"sha256\":\"8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/EntityStorage.java\",\"expected\":{\"bytes\":6510,\"sha256\":\"bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80\"},\"required_methods\":[],\"scope\":\"Separate entity-readiness storage path; no cause transfer from landmark.\"},{\"member\":\"net/minecraft/world/level/entity/PersistentEntitySectionManager.java\",\"expected\":{\"bytes\":20144,\"sha256\":\"12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395\"},\"required_methods\":[],\"scope\":\"Separate entity-readiness storage path; no cause transfer from landmark.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java\",\"expected\":{\"bytes\":1991,\"sha256\":\"9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153\"},\"required_methods\":[],\"scope\":\"Separate entity-readiness storage path; no cause transfer from landmark.\"},{\"member\":\"net/minecraft/server/network/ServerGamePacketListenerImpl.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/world/entity/Entity.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/world/level/Level.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/server/level/ServerChunkCache.java\",\"expected\":{\"bytes\":22621,\"sha256\":\"02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306\"},\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/server/MinecraftServer.java\",\"expected\":{\"bytes\":83629,\"sha256\":\"b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed\"},\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"}],\"limits\":{\"archive_bytes\":16777216,\"central_entries\":32768,\"member_bytes\":2097152,\"expanded_bytes\":268435456,\"selected_source_bytes\":2097152,\"portable_total_bytes\":4194304,\"receipt_bytes\":262144,\"manifest_bytes\":8388608,\"materialization_seconds\":1200,\"materialization_log_bytes\":4194304,\"shutdown_seconds\":10,\"source_path_chars\":512},\"host\":\"ubuntu\",\"scope\":\"Read-only primary text-source recovery. Exact historical archive and known member hashes must match; mismatch is inspection failure, never a substitute primary input or runtime qualification.\",\"additional_actual_stack_scope\":\"Five fixed current-watchdog members share this same pinned archive; no second acquisition and no cap change.\"}\n",
+          "new": "        {\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"source_parents\":[\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\"],\"helper_branch\":\"diagnostic/phase6-pinned-io-source-result-20261205\",\"helper_parent\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_pins\":[{\"path\":\"addon/build.gradle\",\"git_blob\":\"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3\",\"bytes\":71260},{\"path\":\"addon/gradle.properties\",\"git_blob\":\"6976dfa0395136bdf427d82218bd52f2bd5a7397\",\"bytes\":252},{\"path\":\"addon/settings.gradle\",\"git_blob\":\"76ec4f65d627eb1c8282dca33231c1dd2af9da59\",\"bytes\":270},{\"path\":\"addon/gradlew\",\"git_blob\":\"23d15a9367071145e9c79bb4ddf879d1fbe78b5d\",\"bytes\":8733},{\"path\":\"addon/gradle/wrapper/gradle-wrapper.jar\",\"git_blob\":\"f8e1ee3125fe0768e9a76ee977ac089eb657005e\",\"bytes\":45633},{\"path\":\"addon/gradle/wrapper/gradle-wrapper.properties\",\"git_blob\":\"50bfc3320d6fd57d60c5c7a7211428b783d55daa\",\"bytes\":339},{\"path\":\"docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json\",\"git_blob\":\"9802633f7589a5c25e6c204ed46d1a2194202cfb\",\"bytes\":7081},{\"path\":\"docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json\",\"git_blob\":\"e90933e8833bc5b1191e1786934cdda454f6e608\",\"bytes\":3077}],\"archive\":{\"filename\":\"sourcesWithNeoForge.zip\",\"historical_cache_filename\":\"sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip\",\"bytes\":9400903,\"sha256\":\"cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3\"},\"historical_archive_inventory\":\"9802633f7589a5c25e6c204ed46d1a2194202cfb\",\"historical_io_member_manifest\":\"e90933e8833bc5b1191e1786934cdda454f6e608\",\"no_retained_copy_review\":\"0243ad9e90e9ce4c2b11fe8b486ccb46befaf72f\",\"materialization\":{\"kind\":\"isolated_dependency_source_pipeline\",\"minecraft\":\"1.21.1\",\"neoforge\":\"21.1.259\",\"moddev_plugin\":\"2.0.149\",\"gradle\":\"9.2.1\",\"gradle_distribution_sha256\":\"72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f\",\"java_major\":21,\"project_files\":[{\"path\":\"settings.gradle\",\"text\":\"pluginManagement {\\n    repositories {\\n        gradlePluginPortal()\\n        maven { url = 'https://maven.neoforged.net/releases' }\\n    }\\n}\\nrootProject.name = 'phase6-pinned-io-source-inspection'\\n\",\"size_bytes\":194,\"sha256\":\"9e58d4f90aa2ae560f249965878187f40a92f8ea12a16f45e6efcedcdc1f651b\",\"git_blob\":\"462dfae26c42a50acbad2ae985f652f191a85c15\"},{\"path\":\"build.gradle\",\"text\":\"plugins {\\n    id 'java-library'\\n    id 'net.neoforged.moddev' version '2.0.149'\\n}\\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\\nneoForge {\\n    enable {\\n        version = '21.1.259'\\n        disableRecompilation = false\\n    }\\n    additionalMinecraftArtifacts.put('gameSourcesWithNeoForge', project.file('build/pinned-sources/sourcesWithNeoForge.zip'))\\n}\\n\",\"size_bytes\":366,\"sha256\":\"1614a2f3c46dcc9e30f527b05f59aa2a6849a844ece607ee17b0a3d10a83f2a5\",\"git_blob\":\"94f72a1dd1c9ebd34d52f9206efa3522511f2225\"},{\"path\":\"gradle.properties\",\"text\":\"org.gradle.jvmargs=-Xmx3G\\norg.gradle.daemon=false\\norg.gradle.parallel=false\\norg.gradle.caching=false\\n\",\"size_bytes\":101,\"sha256\":\"fd1a69bcc57488e7081fb51af52d516f9794cc8c67a0d9dfaabac98499699a9a\",\"git_blob\":\"4c1714ad568d80cbaa8491b686d20647e3039a2a\"}],\"copy_wrapper\":[{\"source\":\"addon/gradlew\",\"target\":\"gradlew\"},{\"source\":\"addon/gradle/wrapper/gradle-wrapper.jar\",\"target\":\"gradle/wrapper/gradle-wrapper.jar\"},{\"source\":\"addon/gradle/wrapper/gradle-wrapper.properties\",\"target\":\"gradle/wrapper/gradle-wrapper.properties\"}],\"command\":[\"bash\",\"gradlew\",\"--no-daemon\",\"--max-workers=2\",\"--console=plain\",\":createMinecraftArtifacts\"],\"result\":\"build/pinned-sources/sourcesWithNeoForge.zip\",\"scope\":\"Only dependency transformation/decompilation and materialization. No addon compilation, application/GameTest/native game run, acceptance verifier, javap or original artifact/log request.\"},\"members\":[{\"member\":\"net/minecraft/world/level/chunk/storage/IOWorker.java\",\"expected\":{\"bytes\":11438,\"sha256\":\"a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc\"},\"required_methods\":[\"isOldChunkAround\",\"createOldDataForRegion\"],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/ChunkStorage.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/RegionFileStorage.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/RegionFile.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/Util.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/util/thread/ProcessorMailbox.java\",\"expected\":{\"bytes\":4670,\"sha256\":\"33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/util/thread/ProcessorHandle.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/util/thread/StrictQueue.java\",\"expected\":{\"bytes\":2945,\"sha256\":\"a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/server/level/WorldGenRegion.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/levelgen/blending/Blender.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/status/ChunkStatusTasks.java\",\"expected\":{\"bytes\":11504,\"sha256\":\"60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/server/level/ChunkMap.java\",\"expected\":{\"bytes\":60373,\"sha256\":\"8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/EntityStorage.java\",\"expected\":{\"bytes\":6510,\"sha256\":\"bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80\"},\"required_methods\":[],\"scope\":\"Separate entity-readiness storage path; no cause transfer from landmark.\"},{\"member\":\"net/minecraft/world/level/entity/PersistentEntitySectionManager.java\",\"expected\":{\"bytes\":20144,\"sha256\":\"12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395\"},\"required_methods\":[],\"scope\":\"Separate entity-readiness storage path; no cause transfer from landmark.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java\",\"expected\":{\"bytes\":1991,\"sha256\":\"9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153\"},\"required_methods\":[],\"scope\":\"Separate entity-readiness storage path; no cause transfer from landmark.\"},{\"member\":\"net/minecraft/server/network/ServerGamePacketListenerImpl.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/world/entity/Entity.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/world/level/Level.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/server/level/ServerChunkCache.java\",\"expected\":{\"bytes\":22621,\"sha256\":\"02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306\"},\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/server/MinecraftServer.java\",\"expected\":{\"bytes\":83629,\"sha256\":\"b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed\"},\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"}],\"limits\":{\"archive_bytes\":16777216,\"central_entries\":32768,\"member_bytes\":2097152,\"expanded_bytes\":268435456,\"selected_source_bytes\":2097152,\"portable_total_bytes\":4194304,\"receipt_bytes\":262144,\"manifest_bytes\":8388608,\"materialization_seconds\":1200,\"materialization_log_bytes\":4194304,\"shutdown_seconds\":10,\"source_path_chars\":512},\"host\":\"ubuntu\",\"scope\":\"Read-only primary text-source recovery. Exact historical archive and known member hashes must match; mismatch is inspection failure, never a substitute primary input or runtime qualification.\",\"additional_actual_stack_scope\":\"Five fixed current-watchdog members share this same pinned archive; no second acquisition and no cap change.\"}\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 33212,
+          "after_offset_utf16": 33204,
+          "old_line_index": 377,
+          "new_line_index": 377,
+          "old": "",
+          "new": "              materialization = report.get(\"materialization\", {})\n              log = materialization.get(\"log\")\n              if log is not None:\n                  require(materialization.get(\"process_stopped\") is True and materialization.get(\"reader_stopped\") is True,\n                          \"Cannot export a live dependency-process log\")\n                  require(log.get(\"retained_path\") == \"dependency-source-materialization.log\", \"Unexpected process-log path\")\n                  path = OUT / log[\"retained_path\"]\n                  facts = file_identity(path)\n                  require(facts == {key: log[key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n                          and facts[\"bytes\"] <= SPEC[\"limits\"][\"materialization_log_bytes\"],\n                          \"Retained dependency-process log changed or exceeds bound\")\n                  # Complete here means the whole retained file; materialization flags separately disclose truncated capture.\n                  entry = {\"path\": log[\"retained_path\"], \"kind\": \"original_dependency_process_log\",\n                           **facts, \"complete\": True}\n                  if used + facts[\"bytes\"] <= SPEC[\"limits\"][\"portable_total_bytes\"]:\n                      entry[\"state\"] = \"emitted\"\n                      used += facts[\"bytes\"]\n                      candidates.append((entry, path))\n                  else:\n                      entry[\"state\"] = \"omitted_aggregate_portable_bound\"\n                  report[\"portable_files\"].append(entry)\n",
+          "old_line_count": 0,
+          "new_line_count": 21
+        }
+      ],
+      "hunks": 3
+    },
+    {
+      "name": "spec",
+      "path": "preparation/spec.json",
+      "base": {
+        "size_bytes": 11802,
+        "sha256": "8ecb764bc9bc9a5fd42dc312cfca32bd1da733e4df417cc2c8eb1e70aec07c1a",
+        "git_blob": "2d00c3a137352187378ee7e079d1c091010aded1"
+      },
+      "output": {
+        "size_bytes": 11802,
+        "sha256": "bfd92880cac402213bc8693c3647ad077a300d2b2573542987bf870561e310fa",
+        "git_blob": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f"
+      },
+      "edits": [
+        {
+          "before_offset_utf16": 327,
+          "after_offset_utf16": 327,
+          "old_line_index": 10,
+          "new_line_index": 10,
+          "old": "  \"helper_branch\": \"diagnostic/phase6-pinned-io-source-inspection-20261205\",\n",
+          "new": "  \"helper_branch\": \"diagnostic/phase6-pinned-io-source-result-20261205\",\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 3048,
+          "after_offset_utf16": 3044,
+          "old_line_index": 81,
+          "new_line_index": 81,
+          "old": "        \"text\": \"plugins {\\n    id 'java-library'\\n    id 'net.neoforged.moddev' version '2.0.149'\\n}\\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\\nneoForge {\\n    enable {\\n        version = '21.1.259'\\n        disableRecompilation = false\\n    }\\n    additionalMinecraftArtifacts.put('sourcesWithNeoForge', project.file('build/pinned-sources/sourcesWithNeoForge.zip'))\\n}\\n\",\n        \"size_bytes\": 362,\n        \"sha256\": \"bd128b7ff90b6f163829677f2107e7e6b9d8f357f762dd5858952500816ebb39\",\n        \"git_blob\": \"bdd5ad07eb04dd20642de71ba80c142c51ac9836\"\n",
+          "new": "        \"text\": \"plugins {\\n    id 'java-library'\\n    id 'net.neoforged.moddev' version '2.0.149'\\n}\\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\\nneoForge {\\n    enable {\\n        version = '21.1.259'\\n        disableRecompilation = false\\n    }\\n    additionalMinecraftArtifacts.put('gameSourcesWithNeoForge', project.file('build/pinned-sources/sourcesWithNeoForge.zip'))\\n}\\n\",\n        \"size_bytes\": 366,\n        \"sha256\": \"1614a2f3c46dcc9e30f527b05f59aa2a6849a844ece607ee17b0a3d10a83f2a5\",\n        \"git_blob\": \"94f72a1dd1c9ebd34d52f9206efa3522511f2225\"\n",
+          "old_line_count": 4,
+          "new_line_count": 4
+        }
+      ],
+      "hunks": 2
+    },
+    {
+      "name": "decoder",
+      "path": "preparation/decoder.js",
+      "base": {
+        "size_bytes": 31057,
+        "sha256": "0bfdc73eaa8a8f1ff0d1d307ed1474af756e8f1d5002c70d84bd96ae0a8873d2",
+        "git_blob": "56609fff6b72ed70a388f75585a99b8aa9c52c73"
+      },
+      "output": {
+        "size_bytes": 33186,
+        "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+        "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518"
+      },
+      "edits": [
+        {
+          "before_offset_utf16": 268,
+          "after_offset_utf16": 268,
+          "old_line_index": 3,
+          "new_line_index": 3,
+          "old": " * Producer bf1d7974910defa319d4d0390c1ddf09f350cb4c; pending workflow 9acbd5442101df056cc3629d444b02cb95113d6e.\n",
+          "new": " * Producer 6d3e201b6c59dd141047a47525228288115194ec; pending workflow 05bd75a4caecca844960f3425ce82340753d9953.\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 494,
+          "after_offset_utf16": 494,
+          "old_line_index": 6,
+          "new_line_index": 6,
+          "old": "(function createPinnedIoSourceParser(U, G) {\n",
+          "new": "(function createPinnedIoSourceResultParser(U, G) {\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 553,
+          "after_offset_utf16": 559,
+          "old_line_index": 8,
+          "new_line_index": 8,
+          "old": "const PENDING_SPEC = {\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"source_parents\":[\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\"],\"helper_branch\":\"diagnostic/phase6-pinned-io-source-inspection-20261205\",\"helper_parent\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_pins\":[{\"path\":\"addon/build.gradle\",\"git_blob\":\"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3\",\"bytes\":71260},{\"path\":\"addon/gradle.properties\",\"git_blob\":\"6976dfa0395136bdf427d82218bd52f2bd5a7397\",\"bytes\":252},{\"path\":\"addon/settings.gradle\",\"git_blob\":\"76ec4f65d627eb1c8282dca33231c1dd2af9da59\",\"bytes\":270},{\"path\":\"addon/gradlew\",\"git_blob\":\"23d15a9367071145e9c79bb4ddf879d1fbe78b5d\",\"bytes\":8733},{\"path\":\"addon/gradle/wrapper/gradle-wrapper.jar\",\"git_blob\":\"f8e1ee3125fe0768e9a76ee977ac089eb657005e\",\"bytes\":45633},{\"path\":\"addon/gradle/wrapper/gradle-wrapper.properties\",\"git_blob\":\"50bfc3320d6fd57d60c5c7a7211428b783d55daa\",\"bytes\":339},{\"path\":\"docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json\",\"git_blob\":\"9802633f7589a5c25e6c204ed46d1a2194202cfb\",\"bytes\":7081},{\"path\":\"docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json\",\"git_blob\":\"e90933e8833bc5b1191e1786934cdda454f6e608\",\"bytes\":3077}],\"archive\":{\"filename\":\"sourcesWithNeoForge.zip\",\"historical_cache_filename\":\"sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip\",\"bytes\":9400903,\"sha256\":\"cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3\"},\"historical_archive_inventory\":\"9802633f7589a5c25e6c204ed46d1a2194202cfb\",\"historical_io_member_manifest\":\"e90933e8833bc5b1191e1786934cdda454f6e608\",\"no_retained_copy_review\":\"0243ad9e90e9ce4c2b11fe8b486ccb46befaf72f\",\"materialization\":{\"kind\":\"isolated_dependency_source_pipeline\",\"minecraft\":\"1.21.1\",\"neoforge\":\"21.1.259\",\"moddev_plugin\":\"2.0.149\",\"gradle\":\"9.2.1\",\"gradle_distribution_sha256\":\"72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f\",\"java_major\":21,\"project_files\":[{\"path\":\"settings.gradle\",\"text\":\"pluginManagement {\\n    repositories {\\n        gradlePluginPortal()\\n        maven { url = 'https://maven.neoforged.net/releases' }\\n    }\\n}\\nrootProject.name = 'phase6-pinned-io-source-inspection'\\n\",\"size_bytes\":194,\"sha256\":\"9e58d4f90aa2ae560f249965878187f40a92f8ea12a16f45e6efcedcdc1f651b\",\"git_blob\":\"462dfae26c42a50acbad2ae985f652f191a85c15\"},{\"path\":\"build.gradle\",\"text\":\"plugins {\\n    id 'java-library'\\n    id 'net.neoforged.moddev' version '2.0.149'\\n}\\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\\nneoForge {\\n    enable {\\n        version = '21.1.259'\\n        disableRecompilation = false\\n    }\\n    additionalMinecraftArtifacts.put('sourcesWithNeoForge', project.file('build/pinned-sources/sourcesWithNeoForge.zip'))\\n}\\n\",\"size_bytes\":362,\"sha256\":\"bd128b7ff90b6f163829677f2107e7e6b9d8f357f762dd5858952500816ebb39\",\"git_blob\":\"bdd5ad07eb04dd20642de71ba80c142c51ac9836\"},{\"path\":\"gradle.properties\",\"text\":\"org.gradle.jvmargs=-Xmx3G\\norg.gradle.daemon=false\\norg.gradle.parallel=false\\norg.gradle.caching=false\\n\",\"size_bytes\":101,\"sha256\":\"fd1a69bcc57488e7081fb51af52d516f9794cc8c67a0d9dfaabac98499699a9a\",\"git_blob\":\"4c1714ad568d80cbaa8491b686d20647e3039a2a\"}],\"copy_wrapper\":[{\"source\":\"addon/gradlew\",\"target\":\"gradlew\"},{\"source\":\"addon/gradle/wrapper/gradle-wrapper.jar\",\"target\":\"gradle/wrapper/gradle-wrapper.jar\"},{\"source\":\"addon/gradle/wrapper/gradle-wrapper.properties\",\"target\":\"gradle/wrapper/gradle-wrapper.properties\"}],\"command\":[\"bash\",\"gradlew\",\"--no-daemon\",\"--max-workers=2\",\"--console=plain\",\":createMinecraftArtifacts\"],\"result\":\"build/pinned-sources/sourcesWithNeoForge.zip\",\"scope\":\"Only dependency transformation/decompilation and materialization. No addon compilation, application/GameTest/native game run, acceptance verifier, javap or original artifact/log request.\"},\"members\":[{\"member\":\"net/minecraft/world/level/chunk/storage/IOWorker.java\",\"expected\":{\"bytes\":11438,\"sha256\":\"a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc\"},\"required_methods\":[\"isOldChunkAround\",\"createOldDataForRegion\"],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/ChunkStorage.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/RegionFileStorage.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/RegionFile.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/Util.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/util/thread/ProcessorMailbox.java\",\"expected\":{\"bytes\":4670,\"sha256\":\"33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/util/thread/ProcessorHandle.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/util/thread/StrictQueue.java\",\"expected\":{\"bytes\":2945,\"sha256\":\"a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/server/level/WorldGenRegion.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/levelgen/blending/Blender.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/status/ChunkStatusTasks.java\",\"expected\":{\"bytes\":11504,\"sha256\":\"60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/server/level/ChunkMap.java\",\"expected\":{\"bytes\":60373,\"sha256\":\"8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/EntityStorage.java\",\"expected\":{\"bytes\":6510,\"sha256\":\"bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80\"},\"required_methods\":[],\"scope\":\"Separate entity-readiness storage path; no cause transfer from landmark.\"},{\"member\":\"net/minecraft/world/level/entity/PersistentEntitySectionManager.java\",\"expected\":{\"bytes\":20144,\"sha256\":\"12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395\"},\"required_methods\":[],\"scope\":\"Separate entity-readiness storage path; no cause transfer from landmark.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java\",\"expected\":{\"bytes\":1991,\"sha256\":\"9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153\"},\"required_methods\":[],\"scope\":\"Separate entity-readiness storage path; no cause transfer from landmark.\"},{\"member\":\"net/minecraft/server/network/ServerGamePacketListenerImpl.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/world/entity/Entity.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/world/level/Level.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/server/level/ServerChunkCache.java\",\"expected\":{\"bytes\":22621,\"sha256\":\"02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306\"},\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/server/MinecraftServer.java\",\"expected\":{\"bytes\":83629,\"sha256\":\"b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed\"},\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"}],\"limits\":{\"archive_bytes\":16777216,\"central_entries\":32768,\"member_bytes\":2097152,\"expanded_bytes\":268435456,\"selected_source_bytes\":2097152,\"portable_total_bytes\":4194304,\"receipt_bytes\":262144,\"manifest_bytes\":8388608,\"materialization_seconds\":1200,\"materialization_log_bytes\":4194304,\"shutdown_seconds\":10,\"source_path_chars\":512},\"host\":\"ubuntu\",\"scope\":\"Read-only primary text-source recovery. Exact historical archive and known member hashes must match; mismatch is inspection failure, never a substitute primary input or runtime qualification.\",\"additional_actual_stack_scope\":\"Five fixed current-watchdog members share this same pinned archive; no second acquisition and no cap change.\"};\n",
+          "new": "const PENDING_SPEC = {\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"source_parents\":[\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\"],\"helper_branch\":\"diagnostic/phase6-pinned-io-source-result-20261205\",\"helper_parent\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_pins\":[{\"path\":\"addon/build.gradle\",\"git_blob\":\"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3\",\"bytes\":71260},{\"path\":\"addon/gradle.properties\",\"git_blob\":\"6976dfa0395136bdf427d82218bd52f2bd5a7397\",\"bytes\":252},{\"path\":\"addon/settings.gradle\",\"git_blob\":\"76ec4f65d627eb1c8282dca33231c1dd2af9da59\",\"bytes\":270},{\"path\":\"addon/gradlew\",\"git_blob\":\"23d15a9367071145e9c79bb4ddf879d1fbe78b5d\",\"bytes\":8733},{\"path\":\"addon/gradle/wrapper/gradle-wrapper.jar\",\"git_blob\":\"f8e1ee3125fe0768e9a76ee977ac089eb657005e\",\"bytes\":45633},{\"path\":\"addon/gradle/wrapper/gradle-wrapper.properties\",\"git_blob\":\"50bfc3320d6fd57d60c5c7a7211428b783d55daa\",\"bytes\":339},{\"path\":\"docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json\",\"git_blob\":\"9802633f7589a5c25e6c204ed46d1a2194202cfb\",\"bytes\":7081},{\"path\":\"docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json\",\"git_blob\":\"e90933e8833bc5b1191e1786934cdda454f6e608\",\"bytes\":3077}],\"archive\":{\"filename\":\"sourcesWithNeoForge.zip\",\"historical_cache_filename\":\"sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip\",\"bytes\":9400903,\"sha256\":\"cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3\"},\"historical_archive_inventory\":\"9802633f7589a5c25e6c204ed46d1a2194202cfb\",\"historical_io_member_manifest\":\"e90933e8833bc5b1191e1786934cdda454f6e608\",\"no_retained_copy_review\":\"0243ad9e90e9ce4c2b11fe8b486ccb46befaf72f\",\"materialization\":{\"kind\":\"isolated_dependency_source_pipeline\",\"minecraft\":\"1.21.1\",\"neoforge\":\"21.1.259\",\"moddev_plugin\":\"2.0.149\",\"gradle\":\"9.2.1\",\"gradle_distribution_sha256\":\"72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f\",\"java_major\":21,\"project_files\":[{\"path\":\"settings.gradle\",\"text\":\"pluginManagement {\\n    repositories {\\n        gradlePluginPortal()\\n        maven { url = 'https://maven.neoforged.net/releases' }\\n    }\\n}\\nrootProject.name = 'phase6-pinned-io-source-inspection'\\n\",\"size_bytes\":194,\"sha256\":\"9e58d4f90aa2ae560f249965878187f40a92f8ea12a16f45e6efcedcdc1f651b\",\"git_blob\":\"462dfae26c42a50acbad2ae985f652f191a85c15\"},{\"path\":\"build.gradle\",\"text\":\"plugins {\\n    id 'java-library'\\n    id 'net.neoforged.moddev' version '2.0.149'\\n}\\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\\nneoForge {\\n    enable {\\n        version = '21.1.259'\\n        disableRecompilation = false\\n    }\\n    additionalMinecraftArtifacts.put('gameSourcesWithNeoForge', project.file('build/pinned-sources/sourcesWithNeoForge.zip'))\\n}\\n\",\"size_bytes\":366,\"sha256\":\"1614a2f3c46dcc9e30f527b05f59aa2a6849a844ece607ee17b0a3d10a83f2a5\",\"git_blob\":\"94f72a1dd1c9ebd34d52f9206efa3522511f2225\"},{\"path\":\"gradle.properties\",\"text\":\"org.gradle.jvmargs=-Xmx3G\\norg.gradle.daemon=false\\norg.gradle.parallel=false\\norg.gradle.caching=false\\n\",\"size_bytes\":101,\"sha256\":\"fd1a69bcc57488e7081fb51af52d516f9794cc8c67a0d9dfaabac98499699a9a\",\"git_blob\":\"4c1714ad568d80cbaa8491b686d20647e3039a2a\"}],\"copy_wrapper\":[{\"source\":\"addon/gradlew\",\"target\":\"gradlew\"},{\"source\":\"addon/gradle/wrapper/gradle-wrapper.jar\",\"target\":\"gradle/wrapper/gradle-wrapper.jar\"},{\"source\":\"addon/gradle/wrapper/gradle-wrapper.properties\",\"target\":\"gradle/wrapper/gradle-wrapper.properties\"}],\"command\":[\"bash\",\"gradlew\",\"--no-daemon\",\"--max-workers=2\",\"--console=plain\",\":createMinecraftArtifacts\"],\"result\":\"build/pinned-sources/sourcesWithNeoForge.zip\",\"scope\":\"Only dependency transformation/decompilation and materialization. No addon compilation, application/GameTest/native game run, acceptance verifier, javap or original artifact/log request.\"},\"members\":[{\"member\":\"net/minecraft/world/level/chunk/storage/IOWorker.java\",\"expected\":{\"bytes\":11438,\"sha256\":\"a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc\"},\"required_methods\":[\"isOldChunkAround\",\"createOldDataForRegion\"],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/ChunkStorage.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/RegionFileStorage.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/RegionFile.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/Util.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/util/thread/ProcessorMailbox.java\",\"expected\":{\"bytes\":4670,\"sha256\":\"33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/util/thread/ProcessorHandle.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/util/thread/StrictQueue.java\",\"expected\":{\"bytes\":2945,\"sha256\":\"a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/server/level/WorldGenRegion.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/levelgen/blending/Blender.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/status/ChunkStatusTasks.java\",\"expected\":{\"bytes\":11504,\"sha256\":\"60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/server/level/ChunkMap.java\",\"expected\":{\"bytes\":60373,\"sha256\":\"8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648\"},\"required_methods\":[],\"scope\":\"Actual old-data-query, storage producer, dispatch or native generation call-path source.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/EntityStorage.java\",\"expected\":{\"bytes\":6510,\"sha256\":\"bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80\"},\"required_methods\":[],\"scope\":\"Separate entity-readiness storage path; no cause transfer from landmark.\"},{\"member\":\"net/minecraft/world/level/entity/PersistentEntitySectionManager.java\",\"expected\":{\"bytes\":20144,\"sha256\":\"12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395\"},\"required_methods\":[],\"scope\":\"Separate entity-readiness storage path; no cause transfer from landmark.\"},{\"member\":\"net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java\",\"expected\":{\"bytes\":1991,\"sha256\":\"9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153\"},\"required_methods\":[],\"scope\":\"Separate entity-readiness storage path; no cause transfer from landmark.\"},{\"member\":\"net/minecraft/server/network/ServerGamePacketListenerImpl.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/world/entity/Entity.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/world/level/Level.java\",\"expected\":null,\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/server/level/ServerChunkCache.java\",\"expected\":{\"bytes\":22621,\"sha256\":\"02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306\"},\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"},{\"member\":\"net/minecraft/server/MinecraftServer.java\",\"expected\":{\"bytes\":83629,\"sha256\":\"b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed\"},\"required_methods\":[],\"scope\":\"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause.\"}],\"limits\":{\"archive_bytes\":16777216,\"central_entries\":32768,\"member_bytes\":2097152,\"expanded_bytes\":268435456,\"selected_source_bytes\":2097152,\"portable_total_bytes\":4194304,\"receipt_bytes\":262144,\"manifest_bytes\":8388608,\"materialization_seconds\":1200,\"materialization_log_bytes\":4194304,\"shutdown_seconds\":10,\"source_path_chars\":512},\"host\":\"ubuntu\",\"scope\":\"Read-only primary text-source recovery. Exact historical archive and known member hashes must match; mismatch is inspection failure, never a substitute primary input or runtime qualification.\",\"additional_actual_stack_scope\":\"Five fixed current-watchdog members share this same pinned archive; no second acquisition and no cap change.\"};\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 10389,
+          "after_offset_utf16": 10395,
+          "old_line_index": 10,
+          "new_line_index": 10,
+          "old": "const ORDER=[\"inspection.json\",...SPEC.members.map(row=>\"sources/\"+row.member)];\nconst KINDS=ORDER.map((_,index)=>index===0?\"derived_receipt\":\"original_java_source\");\n",
+          "new": "const ORDER=[\"inspection.json\",\"dependency-source-materialization.log\",...SPEC.members.map(row=>\"sources/\"+row.member)];\nconst KINDS=ORDER.map((_,index)=>index===0?\"derived_receipt\":index===1?\"original_dependency_process_log\":\"original_java_source\");\n",
+          "old_line_count": 2,
+          "new_line_count": 2
+        },
+        {
+          "before_offset_utf16": 10733,
+          "after_offset_utf16": 10823,
+          "old_line_index": 14,
+          "new_line_index": 14,
+          "old": "  sourceBytes:SPEC.limits.selected_source_bytes,chunkChars:768});\n",
+          "new": "  sourceBytes:SPEC.limits.selected_source_bytes,processLogBytes:SPEC.limits.materialization_log_bytes,chunkChars:768});\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 12605,
+          "after_offset_utf16": 12749,
+          "old_line_index": 41,
+          "new_line_index": 41,
+          "old": "  digest(triplet(h),index===0?LIMITS.receiptBytes:LIMITS.sourceBytes,\"HEADER_IDENTITY\");\n",
+          "new": "  digest(triplet(h),index===0?LIMITS.receiptBytes:index===1?LIMITS.processLogBytes:LIMITS.sourceBytes,\"HEADER_IDENTITY\");\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 13834,
+          "after_offset_utf16": 14011,
+          "old_line_index": 53,
+          "new_line_index": 53,
+          "old": "  need(Array.isArray(report.source_files)&&report.source_files.length<=SPEC.source_pins.length&&Array.isArray(report.sources)&&report.sources.length<=SPEC.members.length&&Array.isArray(report.portable_files)&&report.portable_files.length<=SPEC.members.length,\"REPORT_ARRAYS\");\n",
+          "new": "  need(Array.isArray(report.source_files)&&report.source_files.length<=SPEC.source_pins.length&&Array.isArray(report.sources)&&report.sources.length<=SPEC.members.length&&Array.isArray(report.portable_files)&&report.portable_files.length<=SPEC.members.length+1,\"REPORT_ARRAYS\");\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 14540,
+          "after_offset_utf16": 14719,
+          "old_line_index": 61,
+          "new_line_index": 61,
+          "old": "",
+          "new": "  const retainedLog=obj(report.materialization)?report.materialization.log:undefined;\n  if(retainedLog!==undefined&&retainedLog!==null){\n    need(obj(retainedLog)&&report.materialization.process_stopped===true&&report.materialization.reader_stopped===true,\"PROCESS_LOG_STOPPED\");\n    digest(triplet(retainedLog),LIMITS.processLogBytes,\"PROCESS_LOG_IDENTITY\");\n    need(retainedLog.retained_path===ORDER[1]&&retainedLog.bytes===report.materialization.bytes_retained,\"PROCESS_LOG_BINDING\");\n    available.push({path:ORDER[1],kind:KINDS[1],...triplet(retainedLog),complete:true});\n  }\n",
+          "old_line_count": 0,
+          "new_line_count": 7
+        },
+        {
+          "before_offset_utf16": 14584,
+          "after_offset_utf16": 15345,
+          "old_line_index": 62,
+          "new_line_index": 69,
+          "old": "    const row=report.sources[i],fixed=SPEC.members[i],path=ORDER[i+1];\n",
+          "new": "    const row=report.sources[i],fixed=SPEC.members[i],path=ORDER[i+2];\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 16839,
+          "after_offset_utf16": 17600,
+          "old_line_index": 93,
+          "new_line_index": 100,
+          "old": "    const index=ORDER.indexOf(e.path)-1,row=report.sources[index],fixed=SPEC.members[index];\n",
+          "new": "    if(e.kind!==KINDS[1]){\n    const index=ORDER.indexOf(e.path)-2,row=report.sources[index],fixed=SPEC.members[index];\n",
+          "old_line_count": 1,
+          "new_line_count": 2
+        },
+        {
+          "before_offset_utf16": 17298,
+          "after_offset_utf16": 18086,
+          "old_line_index": 99,
+          "new_line_index": 107,
+          "old": "",
+          "new": "    }\n",
+          "old_line_count": 0,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 21839,
+          "after_offset_utf16": 22633,
+          "old_line_index": 156,
+          "new_line_index": 165,
+          "old": "  const completeRecovery=hostedComplete&&same(emitted,ORDER)&&omitted.length===0&&[...frames.values()].every(f=>f.header.complete&&f.utf8_validation.state===\"valid\");\n  return {hosted_complete:hostedComplete,complete_recovery:completeRecovery,expected_exports:emitted,omitted,portable_reserved_and_payload_bytes:used};\n",
+          "new": "  const logEntry=entries.find(e=>e.kind===KINDS[1]),m=report.materialization;\n  const processLogTransport={\n    state:logEntry?logEntry.state:\"unavailable_no_retained_identity\",\n    whole_retained_file_verified:logEntry?.state===\"emitted\",\n    hosted_capture_complete:logEntry?m.process_stopped&&m.reader_stopped&&m.eof&&!m.overflow&&!m.timed_out&&m.reader_error===null:null,\n    capture_flags:obj(m)?{timed_out:m.timed_out,overflow:m.overflow,eof:m.eof,process_stopped:m.process_stopped,reader_stopped:m.reader_stopped,reader_error:m.reader_error,return_code:m.return_code}:null,\n    utf8_state:logEntry?.state===\"emitted\"?frames.get(ORDER[1]).utf8_validation.state:\"unavailable\"\n  };\n  const completeRecovery=hostedComplete&&same(emitted,ORDER)&&omitted.length===0&&[...frames.values()].every(f=>f.header.complete&&(f.header.kind===KINDS[1]||f.utf8_validation.state===\"valid\"));\n  return {hosted_complete:hostedComplete,complete_recovery:completeRecovery,expected_exports:emitted,omitted,portable_reserved_and_payload_bytes:used,process_log_transport:processLogTransport};\n",
+          "old_line_count": 2,
+          "new_line_count": 10
+        },
+        {
+          "before_offset_utf16": 23770,
+          "after_offset_utf16": 25320,
+          "old_line_index": 178,
+          "new_line_index": 195,
+          "old": "    try{text=U.decodeUtf8Strict(raw,h.path===ORDER[0]?LIMITS.receiptBytes:LIMITS.sourceBytes);utf8Validation={state:\"valid\"};}\n",
+          "new": "    try{text=U.decodeUtf8Strict(raw,h.path===ORDER[0]?LIMITS.receiptBytes:h.path===ORDER[1]?LIMITS.processLogBytes:LIMITS.sourceBytes);utf8Validation={state:\"valid\"};}\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 23915,
+          "after_offset_utf16": 25506,
+          "old_line_index": 180,
+          "new_line_index": 197,
+          "old": "      need(h.path!==ORDER[0]&&!h.complete&&[\"RAIL_READER_INVALID_UTF8_LEAD\",\"RAIL_READER_INVALID_UTF8_CONTINUATION\",\"RAIL_READER_TRUNCATED_UTF8\",\"RAIL_READER_NONCANONICAL_UTF8\"].includes(error.message),\"UNEXPECTED_UTF8_FAILURE\");\n",
+          "new": "      need(h.path!==ORDER[0]&&(h.path===ORDER[1]||!h.complete)&&[\"RAIL_READER_INVALID_UTF8_LEAD\",\"RAIL_READER_INVALID_UTF8_CONTINUATION\",\"RAIL_READER_TRUNCATED_UTF8\",\"RAIL_READER_NONCANONICAL_UTF8\"].includes(error.message),\"UNEXPECTED_UTF8_FAILURE\");\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 27706,
+          "after_offset_utf16": 29318,
+          "old_line_index": 227,
+          "new_line_index": 244,
+          "old": "    inspection:report,files:[...frames.values()].map(({decoded,...f})=>f),\n",
+          "new": "    inspection:report,files:[...frames.values()].map(({decoded,...f})=>f),process_log_transport:facts.process_log_transport,\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 28829,
+          "after_offset_utf16": 30491,
+          "old_line_index": 235,
+          "new_line_index": 252,
+          "old": "",
+          "new": "      \"The optional dependency-process log is a distinct complete retained file, never the original Actions log. Its whole-file hashes and export/omission decision are verified separately from hosted capture flags. A whole retained file may contain a truncated subprocess capture; invalid UTF-8 remains raw bytes with no replacement or charset guess. If no stopped retained identity was established, no process-log row is invented.\",\n",
+          "old_line_count": 0,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 30008,
+          "after_offset_utf16": 32104,
+          "old_line_index": 245,
+          "new_line_index": 263,
+          "old": "  digest(triplet(h),index===0?LIMITS.receiptBytes:LIMITS.sourceBytes,\"FRAME_ACCESSOR_IDENTITY\");\n",
+          "new": "  digest(triplet(h),index===0?LIMITS.receiptBytes:index===1?LIMITS.processLogBytes:LIMITS.sourceBytes,\"FRAME_ACCESSOR_IDENTITY\");\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        },
+        {
+          "before_offset_utf16": 30495,
+          "after_offset_utf16": 32624,
+          "old_line_index": 254,
+          "new_line_index": 272,
+          "old": "return Object.freeze({parseHostedLog,frameBytes,sourceText,limits:LIMITS,fixed_binding:Object.freeze({source_commit:SPEC.source_commit,source_tree:SPEC.source_tree,ordered_source_parents:Object.freeze(SPEC.source_parents.slice()),helper_parent:SPEC.helper_parent,helper_branch:SPEC.helper_branch,helper_commit:null,run_id:null,job_id:null,attempt:null}),dependencies:Object.freeze({utilities:\"7852e040beff662ebf95dbcabb83d4003375c934\",git_helper:\"28038afa3843be48e4a18ebed257a9790242d5a4\"}),pending_spec_git_blob:\"2d00c3a137352187378ee7e079d1c091010aded1\"});\n",
+          "new": "return Object.freeze({parseHostedLog,frameBytes,sourceText,limits:LIMITS,fixed_binding:Object.freeze({source_commit:SPEC.source_commit,source_tree:SPEC.source_tree,ordered_source_parents:Object.freeze(SPEC.source_parents.slice()),helper_parent:SPEC.helper_parent,helper_branch:SPEC.helper_branch,helper_commit:null,run_id:null,job_id:null,attempt:null}),dependencies:Object.freeze({utilities:\"7852e040beff662ebf95dbcabb83d4003375c934\",git_helper:\"28038afa3843be48e4a18ebed257a9790242d5a4\"}),pending_spec_git_blob:\"1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f\"});\n",
+          "old_line_count": 1,
+          "new_line_count": 1
+        }
+      ],
+      "hunks": 11
+    }
+  ]
+}

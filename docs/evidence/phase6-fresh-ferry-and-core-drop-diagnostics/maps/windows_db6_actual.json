@@ -1,0 +1,32 @@
+[
+  {
+    "path": "docs/evidence/phase6-windows-db6aa-damage-evidence/verify-actual-records.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "23efbefd65e4f405c85ad4fd9430e1bd9e2cfcee"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-db6aa-damage-evidence/actual-records-checks.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ec2fcca69ee61e6dc073d0e7a446d847ce8ecd33"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-db6aa-damage-evidence/complete-original-records-and-literal-spans.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "51b800f94dc485ea73f3442ed65e65d7984fdb0a"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-db6aa-damage-evidence/exact-source-spans.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8363c1616ef6eb42b4fc0be5de4c7fad98d1cd35"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-db6aa-damage-evidence/analysis.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2af018034d335c5c9c82c1174489396831585234"
+  }
+]

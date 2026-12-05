@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "ferry_only_supported_fresh_opening_fixture_candidate",
+  "status": "FROZEN_SOURCE_FOR_INDEPENDENT_REVIEW_RUNTIME_PENDING",
+  "parent": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "base": {
+        "size_bytes": 125008,
+        "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+        "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+      },
+      "candidate": {
+        "size_bytes": 140948,
+        "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+        "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+      }
+    }
+  ],
+  "source_map": {
+    "size_bytes": 216,
+    "sha256": "7bfbc678def9f0d3e65e41969204ca154aa3a4158263e3185cb64f446997fd80",
+    "git_blob": "b16b759ae8db574304512b704fe708cec0befb8d"
+  },
+  "patch": {
+    "size_bytes": 20781,
+    "sha256": "16d7a99e0a6537c85b4a7a33a407b04e40e021f1573c6221b87e3667fab5d241",
+    "git_blob": "e2187ac4aafdb600760672002840d3f645773b0c"
+  },
+  "indexed_derivation": {
+    "size_bytes": 20198,
+    "sha256": "02fe8e8bdea8bae863d9ef066ebc5c11e08812e794f29aa179143c7feb591b28",
+    "git_blob": "ac22cf09f3105969d2ea2ba945e2ccecdcdabb25"
+  },
+  "planner": {
+    "path": "addon/src/nativeTestSupport/java/com/huntersandgates/test/BoardingApproachPath.java",
+    "size_bytes": 7103,
+    "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+    "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603",
+    "changed": false
+  },
+  "actual_report": {
+    "size_bytes": 126075,
+    "sha256": "3924aa2782b0d52ba7301c5929baebd050b9d0a308489d67a6529b6de6cec94b",
+    "git_blob": "c58fa852e3ba6a8fbd7f38257a61ff06aac4f57e"
+  },
+  "scope": [
+    "FERRY only, separate paid actor/world/leg/exact native-door preparation state; original rail mode boolean and all rail/air helpers remain exact.",
+    "Existing loaded-support planner, full-support recovery, actual crouch/zero input, observed same-vehicle closure and original full fresh same-door selector.",
+    "One fresh release scoped to actor/world/ticket/leg/vehicle/car/model/box/world target; no eligibility or closure inferred from absence.",
+    "Native local attachment keeps its original acknowledgement path and clears only the FERRY preparation state; no native floor, timer, packet or authority mutation.",
+    "Original route/room/reach/planner bounds, native wait/deadlines and 24-second return pause unchanged.",
+    "Bounded last-eight controller transitions with original observation times; runtime efficacy remains pending."
+  ],
+  "unmodified_production": true,
+  "unmodified_workflow": true,
+  "native_or_java_execution": false,
+  "original_endpoint_requests": false
+}

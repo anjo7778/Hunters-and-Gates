@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_supported_fresh_opening_source_peer",
+  "reviewer": "phase6_ci_audit",
+  "status": "clear_within_static_source_scope_runtime_pending",
+  "parent": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "base": {
+    "size_bytes": 125008,
+    "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+    "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+  },
+  "candidate": {
+    "size_bytes": 140948,
+    "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+    "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+  },
+  "manifest": {
+    "size_bytes": 2861,
+    "sha256": "a99ef3d40b8a552975ad5fe5a5eced46ccb560bf52c24060f0de217e1b3e28f5",
+    "git_blob": "aeccbb9d8870f991f770aa3d316a74dc46df42bb"
+  },
+  "patch": {
+    "size_bytes": 20781,
+    "sha256": "16d7a99e0a6537c85b4a7a33a407b04e40e021f1573c6221b87e3667fab5d241",
+    "git_blob": "e2187ac4aafdb600760672002840d3f645773b0c"
+  },
+  "indexed_derivation": {
+    "size_bytes": 20198,
+    "sha256": "02fe8e8bdea8bae863d9ef066ebc5c11e08812e794f29aa179143c7feb591b28",
+    "git_blob": "ac22cf09f3105969d2ea2ba945e2ccecdcdabb25"
+  },
+  "source_map": {
+    "size_bytes": 216,
+    "sha256": "7bfbc678def9f0d3e65e41969204ca154aa3a4158263e3185cb64f446997fd80",
+    "git_blob": "b16b759ae8db574304512b704fe708cec0befb8d"
+  },
+  "unchanged_planner": {
+    "size_bytes": 7103,
+    "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+    "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+  },
+  "proof": {
+    "size_bytes": 6221,
+    "sha256": "6bf8ca1b71615dbec33b80b75af72b977de4567e334ecc19e703e1c47aa4051c",
+    "git_blob": "5e217860124994ee08612b2303d14167de73e581"
+  },
+  "checker": {
+    "size_bytes": 7264,
+    "sha256": "fcaedae161770c77a1d6e7486327da6fab8f75331f9c23fa42be400afa8ea90c",
+    "git_blob": "c1226808618afd02710d26c5996d25fc8b2990f6"
+  },
+  "actual_evidence_handoff": "18dcee3d6f9cce571f3d14c852f4507a569a153a",
+  "findings": [
+    {
+      "area": "complete preservation",
+      "finding": "All ten unified hunks and all ten indexed spans independently reconstruct the entire candidate and entire original in both directions. Sixteen named original methods are byte-identical, including paid journey append, all leg steps, nativeWait, authenticated/native-scene/observe paths, rail preparation and rider-input methods, AIR guidance, and support/segment/input helpers."
+    },
+    {
+      "area": "separate mode",
+      "finding": "The original rail boolean remains exactly RAIL or METRO. New calls/state are guarded by FERRY; no railHeightChangingApproach, railPreparedWindow, native floor rider-input geometry, AIR preparation or observation mode is broadened."
+    },
+    {
+      "area": "context ownership",
+      "finding": "FerryPreparation holds the actual LocalPlayer and ClientLevel references, paid ticket UUID, journey, leg, and original Door. ferryContextMatches compares those current references/values; unchanged sameRailDoor compares exact signed vehicle/car/model/AABB/world-target values. Changing distance alone does not redefine a door."
+    },
+    {
+      "area": "supported preparation",
+      "finding": "The new guide reuses the exact unchanged bounded planner and support/segment helpers. Goal selection remains an actual dry collision-supported PlatformHelper position within the existing1.8m/0.65m pad bounds. At the prepared goal, the real actor must be on ground, within the existing centering tolerances and have its full body footprint inside the retained collision top. No replacement platform or native floor is constructed."
+    },
+    {
+      "area": "hold and closure",
+      "finding": "The held support is revalidated before closure selection. Only owned forward/jump keys are set false and ordinary crouch is requested; actual shift/crouching and key states establish held=true. An actual getDoorMultiplier<=0 from the same vehicle is required after holding; missing or merely ineligible vehicles do not mark closure."
+    },
+    {
+      "area": "fresh release",
+      "finding": "A held/closed preparation can release only when the caller has passed the unchanged complete native itinerary, positive door-target, stationary, native eligibility, cached actual doorway, platform and distance selector for the same exact door. Before first forward release it revalidates original support and actual standing input/posture. Existing direct final aim/forward/jump lines are unchanged; native entry and authorization remain original."
+    },
+    {
+      "area": "reset lifecycle",
+      "finding": "A changed actor/world/ticket/journey/leg/door creates a new preparation. Loss of held support/context resets; loss of an eligible released door resets. Native local attachment clears only FERRY preparation before the unchanged authoritative acknowledgement path. Existing failure cleanup clears both per-leg preparation references and existing ordinary keys. An absent door before support resets only unfinished path/recovery; it cannot manufacture a closed flag."
+    },
+    {
+      "area": "timers and authority",
+      "finding": "Existing native1000ms packet timer, production admission, original paid actor and one-time initial placement, nativeWait/timetable/total deadlines,24-second return pause, route/door geometry and all movement/capture/reopen/strict gates remain untouched. New System.nanoTime use is existing-style planner cadence/receipt timing, not an admission or deadline substitute."
+    },
+    {
+      "area": "bounded observations",
+      "finding": "Only one active preparation is retained per existing leg. Transition history retains last8 and logging retains first8; counters disclose omitted transitions. Readiness/closure/standing rows preserve their actual phase/time. These rows do not grant server authority or native acceptance."
+    }
+  ],
+  "source_only_limits": [
+    "The planner and support helpers use their existing supplied chunk-availability predicates and collision/fluid reads; no stronger client-loaded-chunk guarantee is invented. No explicit chunk request/ticket or new authority query is added.",
+    "The preparation deliberately waits for a fresh opening, under the unchanged native budget. Its actual duration, path availability, opening-to-packet margin and boarding efficacy remain unmeasured until the complete original ferry job.",
+    "The original first-boat no-box-match and second-boat closed-target refusal motivate the candidate; this static review does not claim that every geometry or timing failure is solved.",
+    "No Java compilation, native gameplay, YAML execution or synthetic behavior-model run occurred. Full candidate tree/ordered-parent verification and hosted qualification remain separate."
+  ],
+  "workflow_peer": "f102fe82ecf46588f54866f780500bd555211402",
+  "requested_source_edits": [],
+  "original_endpoint_requests": 0,
+  "ref_changes": 0,
+  "runtime_executions": 0
+}

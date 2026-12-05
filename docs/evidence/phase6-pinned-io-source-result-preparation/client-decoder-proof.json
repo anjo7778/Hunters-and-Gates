@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kind": "independent_corrected_io_decoder_source_preservation_proof",
+  "status": "PASS_SOURCE_ONLY",
+  "inputs": {
+    "base": {
+      "size_bytes": 31057,
+      "sha256": "0bfdc73eaa8a8f1ff0d1d307ed1474af756e8f1d5002c70d84bd96ae0a8873d2",
+      "git_blob": "56609fff6b72ed70a388f75585a99b8aa9c52c73"
+    },
+    "candidate": {
+      "size_bytes": 33186,
+      "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+      "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518"
+    },
+    "derivation": {
+      "size_bytes": 62800,
+      "sha256": "1608e9d7b573b3afa7c623f3539a5a773a68fa4c82c215159b159cdee8eb8423",
+      "git_blob": "2bbd5fc1e9d87548b1c068c49bb7a5d8d13db5bd"
+    },
+    "patch": {
+      "size_bytes": 59704,
+      "sha256": "8e2199a161162b76eaf5a3fc2ceb2846b460eb19006e789e7ceb182984b5cc61",
+      "git_blob": "da32c74216635a516addb8aa88b68f06fe8a6208"
+    },
+    "spec": {
+      "size_bytes": 11802,
+      "sha256": "bfd92880cac402213bc8693c3647ad077a300d2b2573542987bf870561e310fa",
+      "git_blob": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f"
+    },
+    "producer": {
+      "size_bytes": 24274,
+      "sha256": "8c4fef5f5e930e04746fff91f645517718c57bc3ab5a9ede2c051993b9a75825",
+      "git_blob": "6d3e201b6c59dd141047a47525228288115194ec"
+    }
+  },
+  "indexed_spans": 18,
+  "indexed_full_forward_and_reverse": true,
+  "unified_hunks": 11,
+  "unified_full_forward_and_reverse": true,
+  "unchanged_spans": [
+    {
+      "name": "scalar_and_digest_helpers",
+      "size_bytes": 1162,
+      "sha256": "103f5d0bff7e7448d53d3e8e61e66930b0c63e04264b175e9b808635ee1a94ed",
+      "git_blob": "0a105e130981d907fc229597bd4d11df88d65bee"
+    },
+    {
+      "name": "strict_frame_control",
+      "size_bytes": 2690,
+      "sha256": "914b6cca4a73b80818dcaa0899952d61488bcff2934132e78b98fa27f9b0c1bd",
+      "git_blob": "651776fa18ffa3d915fb5ebadb92467f773071a3"
+    },
+    {
+      "name": "caller_log_binding",
+      "size_bytes": 1325,
+      "sha256": "2d9bdc7777298442914a8cabe436a26cd5eb5df3d0a81012cb2df81a0e8a3b4a",
+      "git_blob": "8d32dbddb4a82688ca8f32667d795b4057baccc1"
+    },
+    {
+      "name": "source_text_accessor",
+      "size_bytes": 221,
+      "sha256": "6893e6f6d01f8b1d1d026a2d3d5eeeded7bf9240fd42d9eb86ca44e4fa0da24b",
+      "git_blob": "cfe317c25e31431fb5539e9c3b5f2836f437e120"
+    }
+  ],
+  "embedded_pending_spec_exact": true,
+  "spec_changed_only_branch_and_hash_bound_build_result": true,
+  "fixed_selected_members": 20,
+  "known_member_pins": 10,
+  "possible_frames": 22,
+  "archive": {
+    "filename": "sourcesWithNeoForge.zip",
+    "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  },
+  "limits": {
+    "archive_bytes": 16777216,
+    "central_entries": 32768,
+    "member_bytes": 2097152,
+    "expanded_bytes": 268435456,
+    "selected_source_bytes": 2097152,
+    "portable_total_bytes": 4194304,
+    "receipt_bytes": 262144,
+    "manifest_bytes": 8388608,
+    "materialization_seconds": 1200,
+    "materialization_log_bytes": 4194304,
+    "shutdown_seconds": 10,
+    "source_path_chars": 512
+  },
+  "process_log_before_sources": true,
+  "whole_file_and_capture_flags_distinct": true,
+  "exact_conditional_omission_accounting": true,
+  "factory_or_parser_invocations": 0,
+  "original_endpoint_requests": 0,
+  "java_or_native_execution": 0,
+  "scope": "Exact immutable source reconstruction and static writer/decoder contract; no synthetic or actual hosted log was parsed."
+}

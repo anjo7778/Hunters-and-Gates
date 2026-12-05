@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "pending_one_workflow_source_map",
+  "ready": false,
+  "sole_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "branch": "diagnostic/phase6-pinned-io-source-result-20261205",
+  "tree_elements": [
+    {
+      "path": ".github/workflows/phase6-pinned-io-source-result.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05bd75a4caecca844960f3425ce82340753d9953"
+    }
+  ],
+  "note": "Only root after review may fill the single ready scalar and use the resulting workflow blob in a concrete child tree."
+}

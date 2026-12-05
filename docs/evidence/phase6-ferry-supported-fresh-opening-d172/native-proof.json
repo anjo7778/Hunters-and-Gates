@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_preparation_exact_source_proof",
+  "base": {
+    "size_bytes": 125008,
+    "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+    "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+  },
+  "candidate": {
+    "size_bytes": 140948,
+    "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+    "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+  },
+  "patch": {
+    "size_bytes": 20781,
+    "sha256": "16d7a99e0a6537c85b4a7a33a407b04e40e021f1573c6221b87e3667fab5d241",
+    "git_blob": "e2187ac4aafdb600760672002840d3f645773b0c"
+  },
+  "indexed": {
+    "size_bytes": 20198,
+    "sha256": "02fe8e8bdea8bae863d9ef066ebc5c11e08812e794f29aa179143c7feb591b28",
+    "git_blob": "ac22cf09f3105969d2ea2ba945e2ccecdcdabb25"
+  },
+  "planner": {
+    "size_bytes": 7103,
+    "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+    "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+  },
+  "indexed_spans": 10,
+  "unified_hunks": 10,
+  "whole_forward_reverse_exact": true,
+  "original_tail_after_insertion": {
+    "bytes": 76424,
+    "identity": {
+      "size_bytes": 76424,
+      "sha256": "431128e86b9824b8e74c6f36397b3ce4b2ebe9db0a8febc67551dbad2703de68",
+      "git_blob": "49afca1a10635e17b4a710ef52cb33adc9477282"
+    },
+    "unchanged": true
+  },
+  "original_paid_journey_legs_endpoints": {
+    "bytes": 20062,
+    "identity": {
+      "size_bytes": 20062,
+      "sha256": "19e04031664f72c5825acc997fa3bce6d11a3a790e704f75ccb3dadfd1207181",
+      "git_blob": "b32b84fd07bea575fdef9c0321ea328f040aa0f2"
+    },
+    "unchanged": true
+  },
+  "scope": "Static full-file reconstruction and literal preservation only; no Java compilation, controller execution, native geometry test, original request or ref."
+}

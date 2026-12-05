@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "root_actual_default_io_source_whole_tree_proof",
+  "commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "tree": "f670de1f88f900518b0d65a13be515740d223340",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "parent_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "parent_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "parent_ordered_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "plan": "e583160800682b0c825005cb80ba6804b5ce7717",
+  "producer": "b1e482ec5c6bded9c36d428b1fb5d021356fe64b",
+  "decoder": "f8f34e73b462ae0c22df5e5101201f2d377f444a",
+  "root_fill_review": "594e96a05cd8358ed8816c7bdeb990c1737c1831",
+  "ready_spec": "de32fa668a5a8634c1fb3923739495ce21cb4f8a",
+  "ready_workflow": "56e1f0e9087a50cc095be2a2b60fb6933491bf0c",
+  "counts": {
+    "base_leaves": 7504,
+    "candidate_leaves": 7505,
+    "preserved": 7504,
+    "replacements": 0,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "changes": [
+    {
+      "path": ".github/workflows/phase6-pinned-io-default-source.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56e1f0e9087a50cc095be2a2b60fb6933491bf0c"
+    }
+  ],
+  "all_eight_source_pins_exact_in_parent": true,
+  "all_original_leaves_preserved": true,
+  "all_leaves_directories_root_actual_verified": true,
+  "remaining": "Independent source/concrete tree peer and actual pinned source recovery pending",
+  "no_ref_created": true
+}

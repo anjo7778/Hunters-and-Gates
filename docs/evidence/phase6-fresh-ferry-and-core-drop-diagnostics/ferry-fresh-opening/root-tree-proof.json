@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "root_actual_ferry_fresh_opening_whole_tree_proof",
+  "commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "tree": "b9c134684f265632614976753b855cc2eadacf4d",
+  "ordered_parents": [
+    "d17238bbd54c6a75834b05249d135f6175f77d0e"
+  ],
+  "parent_commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "parent_tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+  "parent_ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "plan": "546d0dd9520ebcca04336529dfd142775f00b422",
+  "source_peer": "a4fea189e92a3bde0f52905cdfc492288a75abcf",
+  "source_proof": "5e217860124994ee08612b2303d14167de73e581",
+  "root_source_review": "bd4834ebe1891f2f1a9bcbcf251a92512060fb0b",
+  "wrapper_peer": "f102fe82ecf46588f54866f780500bd555211402",
+  "wrapper_proof": "d56fbe11858fc58231d1ea00ef71a4dad5b7997d",
+  "counts": {
+    "base_leaves": 7506,
+    "candidate_leaves": 7507,
+    "preserved": 7505,
+    "replacements": 1,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "unchanged_scopes": {
+    "addon/src/main/": 2654,
+    "addon/src/gameTest/": 308,
+    "docs/": 3183,
+    ".github/workflows/": 21
+  },
+  "changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80ffc0f45a90187ec178e5febd05187f184dc074"
+    },
+    {
+      "path": ".github/workflows/phase6-ferry-fresh-opening.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45a413b108ce26512711380a5230b3a7716e48f5"
+    }
+  ],
+  "all_leaves_directories_root_actual_verified": true,
+  "remaining": "Independent concrete tree peer and actual native efficacy pending",
+  "no_ref_created": true
+}

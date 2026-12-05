@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "root_default_io_source_complete_ready_fill_review",
+  "draft_spec": {
+    "size_bytes": 11684,
+    "sha256": "a2ec451cf0cd478afb971ead4f7aa777263e985a30e25ee32017224be6a27caa",
+    "git_blob": "bb587102b39908d6a51b48300af45eddf918a360"
+  },
+  "ready_spec": {
+    "size_bytes": 11683,
+    "sha256": "db7328350752d7f37ff7cec771556fe76d1e5eca084f9706db9cb04b77e53595",
+    "git_blob": "de32fa668a5a8634c1fb3923739495ce21cb4f8a"
+  },
+  "draft_workflow": {
+    "size_bytes": 39806,
+    "sha256": "28edfa6ded5a2d53d667b01dc1f2fb53e17a526719ac376f52fc49bf7666c86f",
+    "git_blob": "d7f0aa955cff83111ecb2ef7a138545c7de0cfe2"
+  },
+  "ready_workflow": {
+    "size_bytes": 39805,
+    "sha256": "6ae8027ebeada959face37e310aa0243ec18bcbd57a0473d4b2de7878c5efee4",
+    "git_blob": "56e1f0e9087a50cc095be2a2b60fb6933491bf0c"
+  },
+  "producer": {
+    "size_bytes": 24314,
+    "sha256": "0756b34777bf64360c87a36527baa2708f457b688cf15cf1f67b801a7e4772fc",
+    "git_blob": "b1e482ec5c6bded9c36d428b1fb5d021356fe64b"
+  },
+  "decoder": {
+    "size_bytes": 33069,
+    "sha256": "1f163867f4dee4acb6b75f578dfb525a8c66134a544253796df686d2761ba457",
+    "git_blob": "f8f34e73b462ae0c22df5e5101201f2d377f444a"
+  },
+  "full_embedded_producer_exact": true,
+  "full_embedded_spec_exact": true,
+  "only_ready_false_to_true_in_each": true,
+  "whole_file_forward_reverse": [
+    {
+      "file": "script",
+      "spans": 2,
+      "whole_forward_reverse": true,
+      "base": "6d3e201b6c59dd141047a47525228288115194ec",
+      "output": "b1e482ec5c6bded9c36d428b1fb5d021356fe64b"
+    },
+    {
+      "file": "workflow",
+      "spans": 6,
+      "whole_forward_reverse": true,
+      "base": "05bd75a4caecca844960f3425ce82340753d9953",
+      "output": "d7f0aa955cff83111ecb2ef7a138545c7de0cfe2"
+    },
+    {
+      "file": "spec",
+      "spans": 3,
+      "whole_forward_reverse": true,
+      "base": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f",
+      "output": "bb587102b39908d6a51b48300af45eddf918a360"
+    },
+    {
+      "file": "decoder",
+      "spans": 4,
+      "whole_forward_reverse": true,
+      "base": "d715c89627b60b4e6d380bc906836080c3f60518",
+      "output": "f8f34e73b462ae0c22df5e5101201f2d377f444a"
+    }
+  ],
+  "actual_basis_log": "c61b2cdd815f782d2cc43c6a05a0ba1b2a6b1f98",
+  "observed_duplicate": "gameSourcesWithNeoForge",
+  "default_output": "build/moddev/artifacts/neoforge-21.1.259-sources.jar",
+  "mini_project": "Removed exactly the duplicate additionalMinecraftArtifacts line; no replacement API.",
+  "source_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_ordered_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "archive_pin": {
+    "filename": "sourcesWithNeoForge.zip",
+    "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  },
+  "scope": "Read the exact default output listed by the actual failed build; preserve whole archive/member identity and complete process-log transport. Fixed relative path adds one directory, so its existing no-symlink check includes that additional ancestor.",
+  "remaining": "Independent static producer/decoder peer and actual complete tree peer; no runtime/accepted source"
+}

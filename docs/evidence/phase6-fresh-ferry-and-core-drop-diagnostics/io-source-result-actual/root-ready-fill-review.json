@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "root_corrected_io_source_result_complete_ready_fill_review",
+  "draft_spec": {
+    "size_bytes": 11802,
+    "sha256": "bfd92880cac402213bc8693c3647ad077a300d2b2573542987bf870561e310fa",
+    "git_blob": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f"
+  },
+  "ready_spec": {
+    "size_bytes": 11801,
+    "sha256": "a2ced92182ce39c81992880dc16c48bb38f5fe9dfd36da3af8c6aba4b3bbe1c8",
+    "git_blob": "2ca2f5dfa7b138b67a3955f1e055ac7e88772ac4"
+  },
+  "draft_workflow": {
+    "size_bytes": 39881,
+    "sha256": "820a0431a69b389247cca7d7f52b95dfcb962d84f89945a849e552c2d6beae7f",
+    "git_blob": "05bd75a4caecca844960f3425ce82340753d9953"
+  },
+  "ready_workflow": {
+    "size_bytes": 39880,
+    "sha256": "2e29773610ff97b09afd4df497ea8e6e5add9c79fc5ecd94764cb959265fff0f",
+    "git_blob": "4c41de46bdd5b1c090198264e6640929a1c22468"
+  },
+  "producer": {
+    "size_bytes": 24274,
+    "sha256": "8c4fef5f5e930e04746fff91f645517718c57bc3ab5a9ede2c051993b9a75825",
+    "git_blob": "6d3e201b6c59dd141047a47525228288115194ec"
+  },
+  "decoder": {
+    "size_bytes": 33186,
+    "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+    "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518"
+  },
+  "full_embedded_producer_exact": true,
+  "full_embedded_spec_exact": true,
+  "only_ready_false_to_true_in_each": true,
+  "whole_file_forward_reverse": [
+    {
+      "file": "script",
+      "spans": 1,
+      "whole_forward_reverse": true,
+      "base": "bf1d7974910defa319d4d0390c1ddf09f350cb4c",
+      "output": "6d3e201b6c59dd141047a47525228288115194ec"
+    },
+    {
+      "file": "workflow",
+      "spans": 5,
+      "whole_forward_reverse": true,
+      "base": "9acbd5442101df056cc3629d444b02cb95113d6e",
+      "output": "05bd75a4caecca844960f3425ce82340753d9953"
+    },
+    {
+      "file": "spec",
+      "spans": 2,
+      "whole_forward_reverse": true,
+      "base": "2d00c3a137352187378ee7e079d1c091010aded1",
+      "output": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f"
+    },
+    {
+      "file": "decoder",
+      "spans": 18,
+      "whole_forward_reverse": true,
+      "base": "56609fff6b72ed70a388f75585a99b8aa9c52c73",
+      "output": "d715c89627b60b4e6d380bc906836080c3f60518"
+    }
+  ],
+  "producer_peer": "c08a8fc8357490cbbcb9b86ab4492579d5794aad",
+  "decoder_peer": "8e438c7885c424daad066414841737bfad39e8c9",
+  "decoder_peer_proof": "6f65e74e8c3d23b811b152422c6910470c3ccce8",
+  "actual_basis_log": "878fd233eed5fe53cca383ae2f0288a1d921d7f0",
+  "source_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_ordered_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "all_eight_source_pins_exact_in_actual_parent": true,
+  "archive_pin": {
+    "filename": "sourcesWithNeoForge.zip",
+    "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  },
+  "scope": "Exact result-key correction and complete retained subprocess-log transport only; original archive/member pins and all bounds remain fixed. Native/source recovery unmeasured.",
+  "remaining": "Concrete full-tree and ordered-parent independent peer before branch launch"
+}

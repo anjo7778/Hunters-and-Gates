@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "checks": [
+    {
+      "name": "patch_same_path_preparation/producer.py",
+      "passed": true
+    },
+    {
+      "name": "patch_same_path_preparation/workflow.yml",
+      "passed": true
+    },
+    {
+      "name": "patch_same_path_preparation/spec.json",
+      "passed": true
+    },
+    {
+      "name": "patch_same_path_preparation/decoder.js",
+      "passed": true
+    },
+    {
+      "name": "identities_producer",
+      "passed": true
+    },
+    {
+      "name": "indexed_forward_producer",
+      "passed": true
+    },
+    {
+      "name": "indexed_reverse_producer",
+      "passed": true
+    },
+    {
+      "name": "unified_forward_reverse_producer",
+      "passed": true
+    },
+    {
+      "name": "identities_workflow",
+      "passed": true
+    },
+    {
+      "name": "indexed_forward_workflow",
+      "passed": true
+    },
+    {
+      "name": "indexed_reverse_workflow",
+      "passed": true
+    },
+    {
+      "name": "unified_forward_reverse_workflow",
+      "passed": true
+    },
+    {
+      "name": "identities_spec",
+      "passed": true
+    },
+    {
+      "name": "indexed_forward_spec",
+      "passed": true
+    },
+    {
+      "name": "indexed_reverse_spec",
+      "passed": true
+    },
+    {
+      "name": "unified_forward_reverse_spec",
+      "passed": true
+    },
+    {
+      "name": "identities_decoder",
+      "passed": true
+    },
+    {
+      "name": "indexed_forward_decoder",
+      "passed": true
+    },
+    {
+      "name": "indexed_reverse_decoder",
+      "passed": true
+    },
+    {
+      "name": "unified_forward_reverse_decoder",
+      "passed": true
+    },
+    {
+      "name": "13_complete_shared_python_blocks",
+      "passed": true,
+      "details": [
+        "require",
+        "identity",
+        "bounded",
+        "file_identity",
+        "NoRedirect",
+        "api",
+        "git",
+        "safe_relative",
+        "verify_source",
+        "prepare_project",
+        "inspect_sources",
+        "portable",
+        "main"
+      ]
+    },
+    {
+      "name": "only_duplicate_declaration_removed",
+      "passed": true
+    },
+    {
+      "name": "all_mini_project_file_identities",
+      "passed": true
+    },
+    {
+      "name": "spec_no_other_changes",
+      "passed": true
+    },
+    {
+      "name": "exact_default_output_path_and_fail_closed_archive",
+      "passed": true
+    },
+    {
+      "name": "source_members_and_caps_preserved",
+      "passed": true
+    },
+    {
+      "name": "whole_embedded_python",
+      "passed": true
+    },
+    {
+      "name": "whole_embedded_spec",
+      "passed": true
+    },
+    {
+      "name": "decoder_pending_spec_exact",
+      "passed": true
+    },
+    {
+      "name": "decoder_four_literal_edits_only",
+      "passed": true
+    },
+    {
+      "name": "actual_saved_failure_directly_supports_change",
+      "passed": true
+    },
+    {
+      "name": "actual_process_log_exact_identity",
+      "passed": true
+    },
+    {
+      "name": "pending_and_correct_parent_branch",
+      "passed": true
+    }
+  ],
+  "files": [
+    {
+      "name": "producer",
+      "base": {
+        "size_bytes": 24274,
+        "sha256": "8c4fef5f5e930e04746fff91f645517718c57bc3ab5a9ede2c051993b9a75825",
+        "git_blob": "6d3e201b6c59dd141047a47525228288115194ec"
+      },
+      "candidate": {
+        "size_bytes": 24314,
+        "sha256": "0756b34777bf64360c87a36527baa2708f457b688cf15cf1f67b801a7e4772fc",
+        "git_blob": "b1e482ec5c6bded9c36d428b1fb5d021356fe64b"
+      },
+      "indexed_spans": 2,
+      "unified_hunks": 1
+    },
+    {
+      "name": "workflow",
+      "base": {
+        "size_bytes": 39881,
+        "sha256": "820a0431a69b389247cca7d7f52b95dfcb962d84f89945a849e552c2d6beae7f",
+        "git_blob": "05bd75a4caecca844960f3425ce82340753d9953"
+      },
+      "candidate": {
+        "size_bytes": 39806,
+        "sha256": "28edfa6ded5a2d53d667b01dc1f2fb53e17a526719ac376f52fc49bf7666c86f",
+        "git_blob": "d7f0aa955cff83111ecb2ef7a138545c7de0cfe2"
+      },
+      "indexed_spans": 6,
+      "unified_hunks": 3
+    },
+    {
+      "name": "spec",
+      "base": {
+        "size_bytes": 11802,
+        "sha256": "bfd92880cac402213bc8693c3647ad077a300d2b2573542987bf870561e310fa",
+        "git_blob": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f"
+      },
+      "candidate": {
+        "size_bytes": 11684,
+        "sha256": "a2ec451cf0cd478afb971ead4f7aa777263e985a30e25ee32017224be6a27caa",
+        "git_blob": "bb587102b39908d6a51b48300af45eddf918a360"
+      },
+      "indexed_spans": 3,
+      "unified_hunks": 3
+    },
+    {
+      "name": "decoder",
+      "base": {
+        "size_bytes": 33186,
+        "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+        "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518"
+      },
+      "candidate": {
+        "size_bytes": 33069,
+        "sha256": "1f163867f4dee4acb6b75f578dfb525a8c66134a544253796df686d2761ba457",
+        "git_blob": "f8f34e73b462ae0c22df5e5101201f2d377f444a"
+      },
+      "indexed_spans": 4,
+      "unified_hunks": 2
+    }
+  ],
+  "scope": "Static exact producer/workflow/spec adaptation and decoder logic preservation only. No producer, Gradle/JVM or parser factory/log execution.",
+  "checked_at_utc": "2026-12-05T01:42:52.915Z",
+  "checker": {
+    "size_bytes": 7143,
+    "sha256": "fec641886a207a310de957caede2ab0d6706d0de3c0b288313cc2c16141ce9a9",
+    "git_blob": "006de0ed18418eea1df0c1c907102463e0426f91"
+  },
+  "inputs": {
+    "producer": {
+      "size_bytes": 24314,
+      "sha256": "0756b34777bf64360c87a36527baa2708f457b688cf15cf1f67b801a7e4772fc",
+      "git_blob": "b1e482ec5c6bded9c36d428b1fb5d021356fe64b"
+    },
+    "workflow": {
+      "size_bytes": 39806,
+      "sha256": "28edfa6ded5a2d53d667b01dc1f2fb53e17a526719ac376f52fc49bf7666c86f",
+      "git_blob": "d7f0aa955cff83111ecb2ef7a138545c7de0cfe2"
+    },
+    "spec": {
+      "size_bytes": 11684,
+      "sha256": "a2ec451cf0cd478afb971ead4f7aa777263e985a30e25ee32017224be6a27caa",
+      "git_blob": "bb587102b39908d6a51b48300af45eddf918a360"
+    },
+    "decoder": {
+      "size_bytes": 33069,
+      "sha256": "1f163867f4dee4acb6b75f578dfb525a8c66134a544253796df686d2761ba457",
+      "git_blob": "f8f34e73b462ae0c22df5e5101201f2d377f444a"
+    },
+    "base_producer": {
+      "size_bytes": 24274,
+      "sha256": "8c4fef5f5e930e04746fff91f645517718c57bc3ab5a9ede2c051993b9a75825",
+      "git_blob": "6d3e201b6c59dd141047a47525228288115194ec"
+    },
+    "base_workflow": {
+      "size_bytes": 39881,
+      "sha256": "820a0431a69b389247cca7d7f52b95dfcb962d84f89945a849e552c2d6beae7f",
+      "git_blob": "05bd75a4caecca844960f3425ce82340753d9953"
+    },
+    "base_spec": {
+      "size_bytes": 11802,
+      "sha256": "bfd92880cac402213bc8693c3647ad077a300d2b2573542987bf870561e310fa",
+      "git_blob": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f"
+    },
+    "base_decoder": {
+      "size_bytes": 33186,
+      "sha256": "65d1fbb669e489c509a91941806eee91303e3e050648480d05f93e7cc90d1686",
+      "git_blob": "d715c89627b60b4e6d380bc906836080c3f60518"
+    },
+    "derivation": {
+      "size_bytes": 52529,
+      "sha256": "2853e81c485de8600b650f5dcf66afc5439847eb6364168c7d775121c480227d",
+      "git_blob": "4206142946e914b51021ace88367fa73c87f0fd4"
+    },
+    "patch": {
+      "size_bytes": 46817,
+      "sha256": "ee52c74b61da15ce7d6b2435f9182138d731d06881a35d7e7e650a08bfe04480",
+      "git_blob": "95feebc961724c68118acbe15c4fed3ca2847969"
+    },
+    "actual_process_log": {
+      "size_bytes": 3772,
+      "sha256": "f7a9bdf60e271c4f135e45f8e4b783f697179a7b750fd888af835b1d927c0058",
+      "git_blob": "c61b2cdd815f782d2cc43c6a05a0ba1b2a6b1f98"
+    },
+    "actual_inspection": {
+      "size_bytes": 17928,
+      "sha256": "346a24c8f3efaa96c427e55b9040e7e8921d28aeb7ea941d75b5d69091dc79fd",
+      "git_blob": "eef6fd902d66d3bd3f9423e8bdcb11343f9b236e"
+    }
+  },
+  "limitations": [
+    "No Python/Gradle/JVM/native execution or decoder factory/log parse.",
+    "Actual default-path archive availability and exact historical archive equality remain future gates.",
+    "No ref or original Actions log/artifact endpoint request."
+  ]
+}

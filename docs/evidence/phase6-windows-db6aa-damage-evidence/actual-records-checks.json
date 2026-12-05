@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "scope": "Integrity and actual-record/source checks only; no behavioral model or native execution.",
+  "checks": [
+    {
+      "name": "complete_original_log_identity",
+      "passed": true
+    },
+    {
+      "name": "root_complete_record_bundle_identity",
+      "passed": true
+    },
+    {
+      "name": "exact_four_complete_markers",
+      "passed": true
+    },
+    {
+      "name": "literal_span_HG_NPC_CORE_LIVE_TARGET",
+      "passed": true
+    },
+    {
+      "name": "entire_derived_json_HG_NPC_CORE_LIVE_TARGET",
+      "passed": true
+    },
+    {
+      "name": "root_full_value_and_literal_HG_NPC_CORE_LIVE_TARGET",
+      "passed": true
+    },
+    {
+      "name": "literal_span_HG_NPC_CORE_DAMAGE",
+      "passed": true
+    },
+    {
+      "name": "entire_derived_json_HG_NPC_CORE_DAMAGE",
+      "passed": true
+    },
+    {
+      "name": "root_full_value_and_literal_HG_NPC_CORE_DAMAGE",
+      "passed": true
+    },
+    {
+      "name": "literal_span_HG_NPC_CORE_COLLECTION",
+      "passed": true
+    },
+    {
+      "name": "entire_derived_json_HG_NPC_CORE_COLLECTION",
+      "passed": true
+    },
+    {
+      "name": "root_full_value_and_literal_HG_NPC_CORE_COLLECTION",
+      "passed": true
+    },
+    {
+      "name": "literal_span_HG_NPC_PHASE0_TERMINAL",
+      "passed": true
+    },
+    {
+      "name": "entire_derived_json_HG_NPC_PHASE0_TERMINAL",
+      "passed": true
+    },
+    {
+      "name": "collection_target_snapshot_not_captured",
+      "passed": true
+    },
+    {
+      "name": "ordinary_combat_calls_and_actual_execute_returns",
+      "passed": true
+    },
+    {
+      "name": "hurt_capture_limits_and_real_returns",
+      "passed": true
+    },
+    {
+      "name": "actual_event_counts_not_health_delta",
+      "passed": true
+    },
+    {
+      "name": "first_hurt_actual_receiver_and_call_results",
+      "passed": true
+    },
+    {
+      "name": "uncapped_watched_collection_counters",
+      "passed": true
+    },
+    {
+      "name": "first_original_drop_live_delayed_and_no_target",
+      "passed": true
+    },
+    {
+      "name": "last_original_drop_removed_and_absent_from_query",
+      "passed": true
+    },
+    {
+      "name": "no_observed_original_lot_before_or_after",
+      "passed": true
+    },
+    {
+      "name": "watched_identity_matches_all_complete_records",
+      "passed": true
+    },
+    {
+      "name": "actual_phase0_deadline_and_no_later_branch",
+      "passed": true
+    },
+    {
+      "name": "held_player_positions_equal_at_first_last_only",
+      "passed": true
+    },
+    {
+      "name": "exact_source_npc-source",
+      "passed": true
+    },
+    {
+      "name": "exact_source_god-source",
+      "passed": true
+    },
+    {
+      "name": "exact_source_escrow-source",
+      "passed": true
+    },
+    {
+      "name": "exact_source_discovery",
+      "passed": true
+    },
+    {
+      "name": "exact_source_artifact_content",
+      "passed": true
+    },
+    {
+      "name": "exact_source_unique_service",
+      "passed": true
+    },
+    {
+      "name": "exact_source_collection-helper",
+      "passed": true
+    },
+    {
+      "name": "exact_source_helper",
+      "passed": true
+    },
+    {
+      "name": "exact_source_dungeon-mixin",
+      "passed": true
+    },
+    {
+      "name": "exact_source_combat-mixin",
+      "passed": true
+    },
+    {
+      "name": "source_native_delay_and_periodic_collection",
+      "passed": true
+    },
+    {
+      "name": "source_original_collect_preserves_delay_before_custody",
+      "passed": true
+    },
+    {
+      "name": "source_npc_overrides_player_pickup_path",
+      "passed": true
+    },
+    {
+      "name": "source_npc_inventory_zero_assertion_is_after_lot_guard",
+      "passed": true
+    }
+  ],
+  "checks_count": 40,
+  "limitations": [
+    "No original ItemEntity removal event, removal reason, recipient, or original-token inventory transition is recorded.",
+    "No source test here establishes a native pickup radius or exact default-delay numeric value.",
+    "Recorded Post.newDamage scalar sum is not a measured health delta.",
+    "Success-only fixture assertions are not runtime evidence of player inventory on this failed path."
+  ],
+  "source_commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "tree": "2d489db6512298140b879d2de526a0352372420e",
+  "run_id": 47458361666,
+  "job_id": 145477451146,
+  "checked_at_utc": "2026-12-05T01:36:39.770Z",
+  "checker": {
+    "size_bytes": 7178,
+    "sha256": "1c36c697ccebcf6c05b54708580e6c6c95077c2b13746cac08ed99805eee8bfa",
+    "git_blob": "23efbefd65e4f405c85ad4fd9430e1bd9e2cfcee"
+  },
+  "literal_bundle": {
+    "size_bytes": 77487,
+    "sha256": "4de3959322daa1d322096488efb6ff65c85ac8f03c26cfa7b1f4c38825036fa3",
+    "git_blob": "51b800f94dc485ea73f3442ed65e65d7984fdb0a"
+  },
+  "source_bundle": {
+    "size_bytes": 70641,
+    "sha256": "476802678d407a78fa94f0b1b910ea6d89998ca20a56c55483804c4fd3989e79",
+    "git_blob": "8363c1616ef6eb42b4fc0be5de4c7fad98d1cd35"
+  },
+  "original_log": {
+    "size_bytes": 595583,
+    "sha256": "1002c614d25541360a64f7bff585d0c5f01fff1f6b3c007f8a634ad7eef1da1d",
+    "git_blob": "8e1708d9576e513900d25d30c481a79017ea1e7a"
+  },
+  "root_complete_record_bundle": {
+    "size_bytes": 51748,
+    "sha256": "18b89a8e244d126efe58dd23e44f97c94e2a6eb7fe237b5ab140ff60cac0ded7",
+    "git_blob": "c2c0c9f2db647bb0a51e0d951b8c4e0ce6b0afb1"
+  },
+  "source_excerpt_validation": [
+    {
+      "source": "986d661a0b758f5a9c7f1a160f7838e8338827db",
+      "spans": 2,
+      "passed": true
+    },
+    {
+      "source": "5f9da3bad81599cdb22eedc02c4ca8f818082c45",
+      "spans": 5,
+      "passed": true
+    },
+    {
+      "source": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "spans": 2,
+      "passed": true
+    },
+    {
+      "source": "5417125541833abf18c2217062576a75a232580b",
+      "spans": 2,
+      "passed": true
+    },
+    {
+      "source": "5a8123fab5027afd952942e366b1ec4f552b49fb",
+      "spans": 1,
+      "passed": true
+    },
+    {
+      "source": "bdb719e3863f136f8d6c98200c6b21b9983a40d6",
+      "spans": 1,
+      "passed": true
+    },
+    {
+      "source": "23bb3e48335c8dac49041152843f898a2d3f0cbb",
+      "spans": 4,
+      "passed": true
+    },
+    {
+      "source": "b0844d2888d8368dca805f6834d5566b3deb6648",
+      "spans": 5,
+      "passed": true
+    },
+    {
+      "source": "5a8edbf6afb883758439fd82180f24b4938ef502",
+      "spans": 1,
+      "passed": true
+    },
+    {
+      "source": "ad6544cb9e897e73835369a9e3b25016a76a444c",
+      "spans": 1,
+      "passed": true
+    }
+  ]
+}

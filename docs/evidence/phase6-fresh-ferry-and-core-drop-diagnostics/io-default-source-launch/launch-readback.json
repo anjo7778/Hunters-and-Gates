@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "default_io_source_atomic_launch_readback",
+  "intent": "0b9d5a52600a282137d9ec9f2af30df5d5824eef",
+  "filled_contract": "fe711c9fee60daf0da57145f212ec457333bc9ff",
+  "branch": "diagnostic/phase6-pinned-io-default-source-20261205",
+  "commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "tree": "f670de1f88f900518b0d65a13be515740d223340",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "exact_created_ref": {
+    "ref": "refs/heads/diagnostic/phase6-pinned-io-default-source-20261205",
+    "node_id": "REF_kwDOWB8r6NoAPnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtcGlubmVkLWlvLWRlZmF1bHQtc291cmNlLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-pinned-io-default-source-20261205",
+    "object": {
+      "sha": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b"
+    }
+  },
+  "original_log_requests": 0,
+  "original_artifact_requests": 0,
+  "runtime_result": "pending",
+  "archive_accepted": false,
+  "native_acceptance_granted": false
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "bounded_saved_ItemEntity_source_availability",
+  "tree_sha": "50da9017d9a95f6f24a54a5bbdc731f3970d59fc",
+  "truncated": false,
+  "leaves": 8893,
+  "path_pattern": "ItemEntity|ItemPickup|pickup|item-entity|item_entity",
+  "matches": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MedicalPickup.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fde0ae9d2abe0585fcd3d3ef0418fe71be871f9a",
+      "size": 1538,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/fde0ae9d2abe0585fcd3d3ef0418fe71be871f9a"
+    }
+  ],
+  "known_pending_recovery": {
+    "source_spec": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f",
+    "selected_member_count": 20,
+    "selects_ItemEntity": false,
+    "archive_not_recovered_in_prior_attempt": true
+  },
+  "limit": "This is a bounded path/known-inventory check, not a content search of every differently named blob or archive interior. No verified ItemEntity/playerTouch/pickup-removal primary body was recovered by this task. Native picker/radius/default-delay numeric value remains unclaimed."
+}

@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "kind": "pending_corrected_native_io_source_result_recovery_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-pinned-io-source-result-20261205",
+  "workflow_path": ".github/workflows/phase6-pinned-io-source-result.yml",
+  "sole_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source": {
+    "commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "ordered_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ]
+  },
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "run_id": null,
+  "job_id": null,
+  "attempt": null,
+  "original_helper_log": null,
+  "acquisition_state": "unlaunched_new_source_pipeline_no_archive_accepted",
+  "code": {
+    "producer": "6d3e201b6c59dd141047a47525228288115194ec",
+    "workflow": "05bd75a4caecca844960f3425ce82340753d9953",
+    "pending_spec": "1afce68ab6bba9e4eaf4c75d4052ea4ffb97c83f",
+    "decoder": "d715c89627b60b4e6d380bc906836080c3f60518",
+    "full_derivation": "2bbd5fc1e9d87548b1c068c49bb7a5d8d13db5bd",
+    "full_patch": "da32c74216635a516addb8aa88b68f06fe8a6208",
+    "static_checker": "1b260907f1291a80aa20711b282ef5e36788c5bb",
+    "static_proof": "fc2368bcdf01ebfb81b4a6444a1d945d2c6fc4b4",
+    "producer_peer": "c08a8fc8357490cbbcb9b86ab4492579d5794aad",
+    "producer_peer_proof": "22eab9577b4b7325eb887fbe4dd1875031e39e01",
+    "decoder_peer_proof": "6f65e74e8c3d23b811b152422c6910470c3ccce8",
+    "decoder_peer_checker": "6c766825674574ca6fee7e2e6aeb11c65a08a84f"
+  },
+  "decoder_peer": "8e438c7885c424daad066414841737bfad39e8c9",
+  "whole_tree_peer": null,
+  "expected_archive": {
+    "filename": "sourcesWithNeoForge.zip",
+    "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  },
+  "selected_members": [
+    {
+      "member": "net/minecraft/world/level/chunk/storage/IOWorker.java",
+      "expected": {
+        "bytes": 11438,
+        "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc"
+      }
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/ChunkStorage.java",
+      "expected": null
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/RegionFileStorage.java",
+      "expected": null
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/RegionFile.java",
+      "expected": null
+    },
+    {
+      "member": "net/minecraft/Util.java",
+      "expected": null
+    },
+    {
+      "member": "net/minecraft/util/thread/ProcessorMailbox.java",
+      "expected": {
+        "bytes": 4670,
+        "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6"
+      }
+    },
+    {
+      "member": "net/minecraft/util/thread/ProcessorHandle.java",
+      "expected": null
+    },
+    {
+      "member": "net/minecraft/util/thread/StrictQueue.java",
+      "expected": {
+        "bytes": 2945,
+        "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72"
+      }
+    },
+    {
+      "member": "net/minecraft/server/level/WorldGenRegion.java",
+      "expected": null
+    },
+    {
+      "member": "net/minecraft/world/level/levelgen/blending/Blender.java",
+      "expected": null
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/status/ChunkStatusTasks.java",
+      "expected": {
+        "bytes": 11504,
+        "sha256": "60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc"
+      }
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkMap.java",
+      "expected": {
+        "bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648"
+      }
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "expected": {
+        "bytes": 6510,
+        "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80"
+      }
+    },
+    {
+      "member": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "expected": {
+        "bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395"
+      }
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java",
+      "expected": {
+        "bytes": 1991,
+        "sha256": "9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153"
+      }
+    },
+    {
+      "member": "net/minecraft/server/network/ServerGamePacketListenerImpl.java",
+      "expected": null
+    },
+    {
+      "member": "net/minecraft/world/entity/Entity.java",
+      "expected": null
+    },
+    {
+      "member": "net/minecraft/world/level/Level.java",
+      "expected": null
+    },
+    {
+      "member": "net/minecraft/server/level/ServerChunkCache.java",
+      "expected": {
+        "bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306"
+      }
+    },
+    {
+      "member": "net/minecraft/server/MinecraftServer.java",
+      "expected": {
+        "bytes": 83629,
+        "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed"
+      }
+    }
+  ],
+  "historical_provenance": {
+    "archive_inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+    "io_member_manifest": "e90933e8833bc5b1191e1786934cdda454f6e608",
+    "bounded_no_retained_copy_review": "0243ad9e90e9ce4c2b11fe8b486ccb46befaf72f",
+    "limitation": "Historical member hashes are not body recovery. No actual retained source archive custody identity was found in the bounded saved-evidence search; this does not exclude unrelated archive interiors."
+  },
+  "materialization": {
+    "kind": "isolated_dependency_source_pipeline",
+    "command": [
+      "bash",
+      "gradlew",
+      "--no-daemon",
+      "--max-workers=2",
+      "--console=plain",
+      ":createMinecraftArtifacts"
+    ],
+    "mini_project_files": [
+      {
+        "path": "settings.gradle",
+        "size_bytes": 194,
+        "sha256": "9e58d4f90aa2ae560f249965878187f40a92f8ea12a16f45e6efcedcdc1f651b",
+        "git_blob": "462dfae26c42a50acbad2ae985f652f191a85c15"
+      },
+      {
+        "path": "build.gradle",
+        "size_bytes": 366,
+        "sha256": "1614a2f3c46dcc9e30f527b05f59aa2a6849a844ece607ee17b0a3d10a83f2a5",
+        "git_blob": "94f72a1dd1c9ebd34d52f9206efa3522511f2225"
+      },
+      {
+        "path": "gradle.properties",
+        "size_bytes": 101,
+        "sha256": "fd1a69bcc57488e7081fb51af52d516f9794cc8c67a0d9dfaabac98499699a9a",
+        "git_blob": "4c1714ad568d80cbaa8491b686d20647e3039a2a"
+      }
+    ],
+    "copied_wrapper": [
+      {
+        "source": "addon/gradlew",
+        "target": "gradlew"
+      },
+      {
+        "source": "addon/gradle/wrapper/gradle-wrapper.jar",
+        "target": "gradle/wrapper/gradle-wrapper.jar"
+      },
+      {
+        "source": "addon/gradle/wrapper/gradle-wrapper.properties",
+        "target": "gradle/wrapper/gradle-wrapper.properties"
+      }
+    ],
+    "versions": {
+      "minecraft": "1.21.1",
+      "neoforge": "21.1.259",
+      "moddev_plugin": "2.0.149",
+      "gradle": "9.2.1",
+      "java_major": 21
+    },
+    "scope": "Isolated dependency transformation/decompilation and sources materialization only; no addon compilation, target application, GameTest/native gameplay, acceptance verifier or javap invocation.",
+    "prerequisite": "The fixed exact whole archive byte length and SHA256 must match before sources are accepted. A differing output is retained as unverified input and reported as inspection_error; no substitute source is accepted.",
+    "api_limit": "The actual prior pinned-version subprocess rejected sourcesWithNeoForge and listed gameSourcesWithNeoForge. The corrected mini-project changes only that key; the existing output filename/path and mandatory whole-archive/member hashes remain exact. Actual corrected materialization and archive reproducibility remain hosted gates."
+  },
+  "bounds": {
+    "archive_bytes": 16777216,
+    "central_entries": 32768,
+    "member_bytes": 2097152,
+    "expanded_bytes": 268435456,
+    "selected_source_bytes": 2097152,
+    "portable_total_bytes": 4194304,
+    "receipt_bytes": 262144,
+    "manifest_bytes": 8388608,
+    "materialization_seconds": 1200,
+    "materialization_log_bytes": 4194304,
+    "shutdown_seconds": 10,
+    "source_path_chars": 512,
+    "workflow_minutes": 30,
+    "materialization_timeout_scope": "1,200-second process wait, followed on abnormal shutdown by up to 40 seconds of bounded process/reader waits; the 30-minute workflow limit is separate."
+  },
+  "custody": {
+    "original_artifact_or_actions_log_endpoints": "forbidden_not_in_producer",
+    "source_api": "Exact source/helper Git commit metadata only, token confined to api.github.com and no redirects.",
+    "child_credentials": "Environment allowlist excludes GitHub/Actions tokens and JVM/Gradle injection options.",
+    "archive": "Complete reproduced archive retained, every archive member fully read/CRC/hash checked under fixed central/expanded/member bounds, selected exact originals retained, post-read archive/source cleanliness checked.",
+    "retention_days": 90,
+    "portable": "Receipt first, then the whole stopped retained dependency-process log when its identity exists, then all selected source members in their original order. The unchanged reserved-receipt/4MiB aggregate is applied to whole files; explicit omission rows replace any oversized transport. Raw base64 and exact original length/SHA256/Git are checked; no truncation, charset guessing or replacement decoding.",
+    "original_archive_bytes_in_portable_transport": false,
+    "process_log_scope": "This is the isolated dependency subprocess log, not another Actions log. complete=true means the entire retained file. Timeout/overflow/EOF/reader-error/stopped flags separately describe capture completeness. Without a stopped retained identity, no process-log portable row is invented; inspection error/flags remain authoritative."
+  },
+  "actual_decode_binding": {
+    "fields": [
+      "helper_commit",
+      "run_id",
+      "job_id",
+      "attempt",
+      "log_identity"
+    ],
+    "external_proof": "Root independently binds reviewed helper tree/sole D285 parent, push branch, actual run/job/attempt, and exact saved UTF-8/BOM log identity. Numeric job ID is externally bound; payload records run/attempt and fixed job slug.",
+    "receipt_fixed_spec": "Exactly this spec with only ready false changed to true.",
+    "completion": "Only source_recovery_complete plus all20 complete original members, whole retained process-log transport, all22 expected frames, no omissions, strict UTF-8 for receipt and Java sources, and unchanged archive/source/process receipt checks yields complete_source_recovery_verified. Process-log invalid UTF-8 is explicit raw-only and does not silently substitute text."
+  },
+  "explicit_nonclaims": [
+    "No native acceptance, cause determination, production repair, timing change, ticket/loading change or release qualification.",
+    "No source archive or selected member body is recovered until the actual hosted output is verified.",
+    "No consumed original artifact or original job-log request will be retried.",
+    "The decoder checks payload and fixed receipt identities; whole archive CRCs and source API/process checks remain hosted inspector claims."
+  ],
+  "fill_rule": "After producer/decoder and concrete-tree review, root may change only ready=false to true in the embedded spec and standalone copy. The new helper is a sole child of exact D285 on its new branch; old546d stays unchanged. Candidate/run/job/log facts remain null until actually bound.",
+  "actual_basis": {
+    "failed_helper": "546d67750c45dfd7a026a24b5f53415f664241dd",
+    "run_id": 47454429227,
+    "job_id": 145464166538,
+    "attempt": 1,
+    "inspection_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c",
+    "recovered_process_log": {
+      "size_bytes": 3033,
+      "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",
+      "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0"
+    },
+    "root_recovery": "ef1c13ea0823ee8bd4c85438968a9c1bd12ab6f2",
+    "observed_error": "Unknown result: sourcesWithNeoForge.",
+    "listed_available_result": "gameSourcesWithNeoForge",
+    "interpretation": "The actual version rejected the previous additional-result key and explicitly listed the replacement. This establishes the key correction only; new materialization and whole-archive identity remain pending.",
+    "old_helper_unchanged": true
+  },
+  "review_status": "producer_and_decoder_static_peers_clear_concrete_tree_and_runtime_pending"
+}

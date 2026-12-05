@@ -16,6 +16,7 @@ public final class PvpBatchFixture {
     public static final String ENABLED_BATCH="huntersgates_opposing_players";
     public static final String CONCEALMENT_BATCH="huntersgates_concealment_opponents";
     public static final String ADAPTIVE_BATCH="huntersgates_adaptive_native_pvp";
+    public static final String EPIC_PHYSICAL_BATCH="huntersgates_epic_physical_underflow";
     public static final String DISABLED_BATCH="huntersgates_pvp_disabled";
     private record Scope(boolean enabled,boolean original) {}
     private record Restoration(boolean original,boolean restored) {}
@@ -83,7 +84,7 @@ public final class PvpBatchFixture {
     public static Registration observe(GameTestHelper helper,boolean opposingPlayers,Runnable cleanup){
         var server=checked(helper.getLevel());var scope=SCOPES.get(server);
         String batch=helper.testInfo.getTestFunction().batchName();
-        boolean enabled=ENABLED_BATCH.equals(batch)||CONCEALMENT_BATCH.equals(batch)||ADAPTIVE_BATCH.equals(batch),disabled=DISABLED_BATCH.equals(batch);
+        boolean enabled=ENABLED_BATCH.equals(batch)||CONCEALMENT_BATCH.equals(batch)||ADAPTIVE_BATCH.equals(batch)||EPIC_PHYSICAL_BATCH.equals(batch),disabled=DISABLED_BATCH.equals(batch);
         if(opposingPlayers!=enabled||((enabled||disabled)&&(scope==null||scope.enabled()!=enabled))
                 ||(!(enabled||disabled)&&scope!=null))throw new IllegalStateException("Test does not own a compatible serialized PvP batch");
         if(scope!=null&&server.isPvpAllowed()!=scope.enabled())throw new IllegalStateException("Native PvP policy changed inside an owned batch");

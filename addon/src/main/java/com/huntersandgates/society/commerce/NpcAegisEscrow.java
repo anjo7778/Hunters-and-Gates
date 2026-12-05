@@ -3,6 +3,7 @@ package com.huntersandgates.society.commerce;
 import com.huntersandgates.equipment.ArtifactActivation;
 import com.huntersandgates.equipment.ArtifactContent;
 import com.huntersandgates.equipment.NativeAegisDiscovery;
+import com.huntersandgates.equipment.NativeAegisHistory;
 import com.huntersandgates.equipment.UniqueAegisLedger;
 import com.huntersandgates.equipment.UniqueAegisService;
 import com.huntersandgates.society.SocietyServices;
@@ -162,11 +163,15 @@ public final class NpcAegisEscrow {
         var lot=new Lot(drop.getUUID(),owner,encoded,original.getHoverName().getString(),data.getSimulationCycle());
         lot.stockCountry=RegionalFreightService.residence(server,owner);
         if(!ItemStack.matches(drop.getItem(),original)||!ownerId.equals(NativeAegisDiscovery.npcCoreOwner(hunter,drop)))return false;
+        try(var observation=NativeAegisHistory.Society.coreRecovery(hunter,data,state,drop,lot)){
         drop.setItem(ItemStack.EMPTY);drop.discard();
+        observation.observe();
         state.lots.put(lot.id,lot);state.changed();data.setDirty();
         var profile=data.getHunterProfile(ownerId);
         profile.addCareerEvent("Recovered the original Aegis Core from a real native God raid encounter.");
+        observation.committed();
         return true;
+        }
     }
     private static boolean awaken(HunterEntity hunter,HunterSocietySavedData data,CommerceState state,
                                   SocietyHunterProfile profile,Lot core,Lot frame){
@@ -174,10 +179,12 @@ public final class NpcAegisEscrow {
         if(core==frame||!originalStored(core,owner)||!originalStored(frame,owner)
                 ||state.lots.get(core.id)!=core||state.lots.get(frame.id)!=frame
                 ||state.lots.values().stream().anyMatch(l->l.uniqueAegis&&l.status!=LotStatus.CLAIMED))return false;
+        try(var observation=NativeAegisHistory.Society.npcRestore(hunter,data,state,profile,core,frame)){
         var access=new UniqueAegisService.AwakeningAccess(){
             public ItemStack frame(){return read(server,frame);}
             public ItemStack core(){return read(server,core);}
             public boolean replace(ItemStack expectedFrame,ItemStack expectedCore,ItemStack restored){
+                observation.observe();
                 if(loaded(server,data,profile)!=hunter||!originalStored(core,owner)||!originalStored(frame,owner)
                         ||state.lots.get(core.id)!=core||state.lots.get(frame.id)!=frame
                         ||!ItemStack.matches(frame(),expectedFrame)||!ItemStack.matches(core(),expectedCore)
@@ -189,14 +196,19 @@ public final class NpcAegisEscrow {
                 frame.stack=encoded;frame.title=restored.getHoverName().getString();frame.uniqueAegis=true;
                 if(inputCost>0)frame.reserve=inputCost;
                 frame.ownedSinceCycle=data.getSimulationCycle();frame.lastActionCycle=-1;
+                observation.observe();
                 state.changed();data.setDirty();return true;
             }
         };
         boolean restored=UniqueAegisService.awakenNpc(hunter,owner.id(),access,
             actor->actor==hunter&&loaded(server,data,profile)==hunter&&CommerceService.canWork(server,profile)
                 &&state.lots.get(core.id)==core&&state.lots.get(frame.id)==frame)==ArtifactActivation.Result.ACTIVATED;
-        if(restored)profile.addCareerEvent("Restored the world-unique Eternal Aegis using the original discovered core and owned frame.");
+        if(restored){
+            profile.addCareerEvent("Restored the world-unique Eternal Aegis using the original discovered core and owned frame.");
+            observation.committed();
+        }
         return restored;
+        }
     }
     private static long frameCost(ItemStack core,Lot frame){
         var custom=core.get(DataComponents.CUSTOM_DATA);if(custom==null)return 0;

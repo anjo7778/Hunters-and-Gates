@@ -272,6 +272,7 @@ neoForge {
             loadedMods = [mods.huntersgates, mods.huntersgates_test]
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.npcAegisAcquisition', 'true'
+            systemProperty 'huntersgates.artifactHistoryAcquisition', providers.gradleProperty('artifactHistoryAcquisition').getOrElse('false')
             systemProperty 'huntersgates.gameTestFilter', '^huntersgates:npc_aegis_native_acquisition$'
             gameDirectory = layout.buildDirectory.dir('gametest-npc-aegis-acquisition').get().asFile
         }
@@ -732,6 +733,15 @@ def prepareNpcAegisAcquisitionEnvironment = tasks.register('prepareNpcAegisAcqui
         if (compiled.isEmpty()) throw new GradleException('NPC first Aegis acquisition has no actual compiled classes.')
         def manifest = [schema: 1, fresh_world_run: freshWorldRun, runtime_profile: gameTestProfile,
                         source_files: hashes(sources), compiled_files: hashes(compiled)]
+        if (providers.gradleProperty('artifactHistoryAcquisition').getOrElse('false').toBoolean()) {
+            def historySources = [file('../tools/verify_artifact_history.py'), file('../tools/test_verify_artifact_history.py'),
+                    file('../tools/verify_npc_aegis_acquisition.py'), file('../tools/verify_god_acquisition.py'),
+                    file('../tools/verify_npc_mining_restart.py'), file('../tools/verify_offline_calendar_restart.py'),
+                    file('../docs/ARTIFACT_CUSTODY_HISTORY.md')]
+            if (historySources.any { !it.isFile() }) throw new GradleException('Artifact history acceptance inputs are missing.')
+            manifest.put('artifact_history_enabled', true)
+            manifest.put('artifact_history_sources', hashes(historySources))
+        }
         new File(directory, 'npc-aegis-acquisition-source.json').text =
                 groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
     }

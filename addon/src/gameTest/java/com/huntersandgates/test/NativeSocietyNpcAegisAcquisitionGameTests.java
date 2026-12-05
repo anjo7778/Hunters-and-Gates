@@ -89,6 +89,7 @@ import static com.huntersandgates.society.commerce.CommerceState.*;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyNpcAegisAcquisitionGameTests {
     public static final String PROPERTY="huntersgates.npcAegisAcquisition";
+    public static final String ARTIFACT_HISTORY_PROPERTY="huntersgates.artifactHistoryAcquisition";
     public static final String TEST="huntersgates:npc_aegis_native_acquisition";
     private static final String BATCH="huntersgates_npc_aegis_native_acquisition";
     private static final Path EVIDENCE=Path.of("npc-aegis-acquisition-evidence.json");
@@ -98,7 +99,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             NativeSocietyNpcAegisAcquisitionGameTests::run)):List.of();
     }
     @BeforeBatch(batch=BATCH) public static void prepareCapital(ServerLevel level){
-        NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level);
+        if(Boolean.getBoolean(ARTIFACT_HISTORY_PROPERTY))NativeSocietyGateRightsGameTests.loadTheExistingCivicFixtureRegion(level);
+        else NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level);
     }
     @AfterBatch(batch=BATCH) public static void restoreCapital(ServerLevel level){
         NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level);
@@ -118,7 +120,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 helper.assertTrue(System.nanoTime()-started<TimeUnit.SECONDS.toNanos(240),
                     "Real NPC acquisition stays within its finite wall-clock bound: "+(current[0]==null?"capital":current[0].status()));
                 if(current[0]==null){
-                    if(!NativeSocietyGateLifecycleGameTests.capitalReady(helper.getLevel()))return;
+                    if(Boolean.getBoolean(ARTIFACT_HISTORY_PROPERTY)
+                        ?!NativeSocietyGateRightsGameTests.loadedCivicFixtureRegionReady(helper.getLevel())
+                        :!NativeSocietyGateLifecycleGameTests.capitalReady(helper.getLevel()))return;
                     current[0]=new Fixture(helper);current[0].prepare();
                 }else if(current[0].tick()){close.run();helper.succeed();}
             }catch(Throwable failure){
@@ -135,6 +139,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         static final int MAX_NATIVE_RETURN_RECOVERY_DAYS=7;
         final List<SocietyHunterProfile> profiles=new ArrayList<>();
         final java.util.Map<String,java.util.Map<String,Long>> checkpointReads=new LinkedHashMap<>();
+        final java.util.Map<String,Object> artifactPhases=new LinkedHashMap<>();
+        final Path artifactDirectory=Path.of("artifact-history-evidence/acquired");
         java.util.Map<String,Object> firstMeleeGuardFailure=java.util.Map.of();
         java.util.Map<String,Object> firstUnavailableMeleeGeometry=java.util.Map.of();
         int unavailableMeleeObservations,meleeGeometryRecoveries;
@@ -173,6 +179,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         ItemStack usedBearer,prerequisiteFrame;
 
         Fixture(GameTestHelper helper){super(helper);}
+        boolean artifactHistory(){return Boolean.getBoolean(ARTIFACT_HISTORY_PROPERTY)&&runProperty().equals(PROPERTY);}
+        @Override NativeSocietyGateRightsGameTests.Fixture createCivicFixture()throws Exception{
+            return artifactHistory()?new NativeSocietyGateRightsGameTests.Fixture(helper,true):super.createCivicFixture();
+        }
         @Override String runProperty(){return PROPERTY;}
         @Override String runDirectory(){return "gametest-npc-aegis-acquisition";}
         @Override Path evidenceFile(){return EVIDENCE;}
@@ -184,6 +194,12 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         }
         @Override void beforeEntry(){
             initializeOrdinaryParty();
+            if(artifactHistory()){
+                try{
+                    NativeSocietyArtifactHistoryGameTests.adoptControlled(server,civic.data);
+                    artifactCheckpoint("adopted");
+                }catch(Exception failure){throw new IllegalStateException("Original artifact history adoption prerequisite failed",failure);}
+            }
         }
         void initializeOrdinaryParty(){
             commerce=SocietyServices.state(server).commerce();openingCycle=civic.data.getSimulationCycle();
@@ -628,7 +644,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0
                     &&!UniqueAegisLedger.get(server).issued(),
                     "The NPC physically collects the sole original before the player; the raid body cannot restore it from a nonexistent home lease");
-                if(corePickupTick==0)corePickupTick=home.getGameTime();
+                if(corePickupTick==0){corePickupTick=home.getGameTime();if(artifactHistory())artifactCheckpoint("core-recovered");}
                 var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,hunter.player.getBoundingBox().inflate(192),
                     value->value.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString()));
                 if(portals.isEmpty())return false;
@@ -726,6 +742,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     &&core.status==LotStatus.CLAIMED&&core.stack.isEmpty()&&soleUnique()==1
                     &&UniqueAegisService.authorized(claim,finder(),read(frame));
                 helper.assertTrue(restoredEscrowReloaded,"Native commerce and unique ledger reload preserve the consumed core tombstone, funded input price and sole NPC bearer without minting again");
+                if(artifactHistory())artifactCheckpoint("restored");
                 threat=EntityType.ZOMBIE.create(home);helper.assertTrue(threat!=null,"Native hostile fixture exists");
                 threat.setPos(homeBody.getX()+2,homeBody.getY(),homeBody.getZ());threat.setNoAi(true);
                 helper.assertTrue(home.addFreshEntity(threat),"Real hostile body joins the same level");
@@ -753,12 +770,40 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 staleBearerDenied=!UniqueAegisService.authorized(listed,finder(),usedBearer);
                 helper.assertTrue(staleBearerDenied&&CommerceService.bid(hunter.player,civic.data,commerce,frame.id,frame.reserve).ok(),
                     "An actual funded buyer can bid on the NPC's first-discovered original while the stale held token is rejected");
+                if(artifactHistory())artifactCheckpoint("funded");
                 while(civic.data.getSimulationCycle()<frame.endsCycle)civic.data.nextSimulationCycle();
-                drain();
-                helper.assertTrue(frame.owner.equals(Owner.player(hunter.player.getUUID()))
-                    &&CommerceService.claimLot(hunter.player,civic.data,commerce,frame.id).ok(),
+                if(artifactHistory()){
+                    // Disclosed component scheduling only. The original one-work budget observes the
+                    // committed NPC payable before the later native payment pass. Earlier real player
+                    // payables remain ahead of it; no payment, work cursor or balance is fabricated.
+                    for(int work=0;work<64&&frame.status==LotStatus.AUCTION;work++)
+                        CommerceService.advance(server,civic.data,commerce,civic.data.getSimulationCycle(),1);
+                    helper.assertTrue(frame.owner.equals(Owner.player(hunter.player.getUUID()))
+                        &&commerce.payments().stream().anyMatch(p->p.owner.equals(Owner.hunter(finder()))&&p.amount==frame.uniqueLastPaid),
+                        "The actual one-work native settlement leaves its exact funded NPC payable observable before original delivery");
+                    artifactCheckpoint("auction-settled");
+                }else drain();
+                helper.assertTrue(frame.owner.equals(Owner.player(hunter.player.getUUID()))&&CommerceService.claimLot(hunter.player,civic.data,commerce,frame.id).ok(),
                     "Normal native settlement and inventory claim transfers the same original to the player after NPC discovery, use and sale");
-                tradeObserved=true;reloadAndVerify();writeNpcEvidence();return true;
+                if(artifactHistory())drain();
+                tradeObserved=true;reloadAndVerify();
+                if(artifactHistory()){artifactCheckpoint("withdrawn");afterPhase=4;return false;}
+                writeNpcEvidence();return true;
+            }
+            if(afterPhase==4&&artifactHistory()){
+                var history=UniqueAegisLedger.get(server).history().state();
+                helper.assertTrue(history!=null&&history.receipts().size()==4&&history.receipts().stream().map(r->r.observation().kind()).toList().equals(
+                    List.of(com.huntersandgates.equipment.UniqueAegisHistory.Kind.CORE_RECOVERED,
+                        com.huntersandgates.equipment.UniqueAegisHistory.Kind.RESTORED,
+                        com.huntersandgates.equipment.UniqueAegisHistory.Kind.AUCTION_SETTLED,
+                        com.huntersandgates.equipment.UniqueAegisHistory.Kind.ESCROW_WITHDRAWN)),
+                    "Only actual original recovery, restoration, paid settlement and terminal physical withdrawal become history");
+                var archive=((com.huntersandgates.history.ChronicleCarrier)(Object)civic.data).hg$getChronicleSnapshot().chronicle();
+                if(archive==null||history.receipts().stream().anyMatch(r->archive.snapshot().events().stream()
+                    .noneMatch(e->e.equals(com.huntersandgates.history.ArtifactChronicleSource.project(history,r)))))return false;
+                helper.assertTrue(archive.publicPage(0,com.huntersandgates.history.WorldChronicle.PAGE_SIZE).stream()
+                    .noneMatch(e->e.kind().name().startsWith("ARTIFACT_")),"Actual scheduled import keeps private custody out of public chronology");
+                artifactCheckpoint("archived");writeArtifactEvidence(true);writeNpcEvidence();return true;
             }
             throw new IllegalStateException("Unexpected NPC custody phase "+afterPhase);
         }
@@ -790,6 +835,20 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             returnRecoveryChecked=true;
         }
         void drain(){for(int i=0;i<64;i++)CommerceService.advance(server,civic.data,commerce,civic.data.getSimulationCycle(),32);}
+        void artifactCheckpoint(String name)throws Exception{
+            helper.assertTrue(!artifactPhases.containsKey(name),"Each original artifact checkpoint is written once");
+            artifactPhases.put(name,NativeSocietyArtifactHistoryGameTests.checkpoint(server,civic.data,artifactDirectory.resolve(name),List.of(hunter.player)));
+            writeArtifactEvidence(false);
+        }
+        void writeArtifactEvidence(boolean complete)throws Exception{
+            var report=new LinkedHashMap<String,Object>();report.put("schema",1);report.put("status",complete?"pass":"running");
+            report.put("scope","original_earned_npc_aegis_history");report.put("fresh_world_run",runId.toString());
+            report.put("scheduled_archive_observed",complete);report.put("phases",artifactPhases);
+            report.put("geography_prerequisite","Existing healthy world country owner and actual country0 capital; configured Chronicle seed/start preserved");
+            report.put("history_adoption_prerequisite","Explicit test-controlled optional adoption before native admission/discovery; no receipt is supplied");
+            report.put("settlement_observation","Original advance budget1 retains the actual new NPC payable behind existing player payables; ordinary delivery resumes afterward");
+            Files.writeString(artifactDirectory.resolve("result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n");
+        }
         ItemStack read(Lot lot){return ItemStack.parseOptional(server.registryAccess(),lot.stack);}
         long soleUnique(){return commerce.lots().stream().filter(l->l.uniqueAegis&&l.status!=LotStatus.CLAIMED).count();}
         void restoreNativeServices(Path file)throws Exception{

@@ -124,3 +124,7 @@ requiredMods=["slrdungeons"]
 [[mixins]]
 config="huntersgates.divine.mixins.json"
 requiredMods=["hunter_society","slrdungeons"]
+
+[[mixins]]
+config="huntersgates.epic-physical.mixins.json"
+requiredMods=["epicfight"]

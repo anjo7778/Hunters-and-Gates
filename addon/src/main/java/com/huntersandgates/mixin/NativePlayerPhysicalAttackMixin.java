@@ -1,6 +1,7 @@
 package com.huntersandgates.mixin;
 
 import com.huntersandgates.progression.NativePlayerPhysicalRuntime;
+import com.huntersandgates.progression.NativePhysicalObservations;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -20,7 +21,9 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class NativePlayerPhysicalAttackMixin {
     @WrapMethod(method = "attack(Lnet/minecraft/world/entity/Entity;)V", require = 1, expect = 1, allow = 1)
     private void hg$physicalAttackScope(Entity target, Operation<Void> original) {
-        NativePlayerPhysicalRuntime.originalAttack((Player) (Object) this, target, () -> original.call(target));
+        var actor = (Player) (Object) this;
+        NativePhysicalObservations.attack(actor, target,
+                () -> NativePlayerPhysicalRuntime.originalAttack(actor, target, () -> original.call(target)));
     }
 
     @WrapOperation(method = "attack(Lnet/minecraft/world/entity/Entity;)V",
@@ -29,6 +32,7 @@ public abstract class NativePlayerPhysicalAttackMixin {
     private double hg$physicalAttackAttribute(Player player, Holder<Attribute> type, Operation<Double> original) {
         double value = original.call(player, type);
         NativePlayerPhysicalRuntime.attackAttribute(player, type, value);
+        NativePhysicalObservations.attribute(player, type, value);
         return value;
     }
 
@@ -38,6 +42,7 @@ public abstract class NativePlayerPhysicalAttackMixin {
     private float hg$physicalAttackStrength(Player player, float partialTick, Operation<Float> original) {
         float value = original.call(player, partialTick);
         NativePlayerPhysicalRuntime.attackStrength(player, value);
+        NativePhysicalObservations.strength(player, value);
         return value;
     }
 
@@ -47,6 +52,7 @@ public abstract class NativePlayerPhysicalAttackMixin {
     private float hg$physicalBeforeItemBonus(Item item, Entity target, float cooledAttribute,
                                              DamageSource source, Operation<Float> original) {
         NativePlayerPhysicalRuntime.beforeItemBonus((Player) (Object) this, target, source, cooledAttribute);
+        NativePhysicalObservations.itemInput((Player) (Object) this, target, source, cooledAttribute);
         return original.call(item, target, cooledAttribute, source);
     }
 
@@ -56,6 +62,7 @@ public abstract class NativePlayerPhysicalAttackMixin {
     private float hg$physicalCriticalMultiplier(CriticalHitEvent event, Operation<Float> original) {
         float value = original.call(event);
         NativePlayerPhysicalRuntime.criticalMultiplier((Player) (Object) this, value);
+        NativePhysicalObservations.critical((Player) (Object) this, value);
         return value;
     }
 
@@ -63,8 +70,10 @@ public abstract class NativePlayerPhysicalAttackMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"),
             require = 1, expect = 1, allow = 1)
     private boolean hg$physicalPrimaryHit(Entity target, DamageSource source, float amount, Operation<Boolean> original) {
-        return NativePlayerPhysicalRuntime.originalPrimaryHit((Player) (Object) this, target, source, amount,
-                () -> original.call(target, source, amount));
+        var actor = (Player) (Object) this;
+        return NativePhysicalObservations.hit(true, actor, target, source, amount,
+                () -> NativePlayerPhysicalRuntime.originalPrimaryHit(actor, target, source, amount,
+                        () -> original.call(target, source, amount)));
     }
 
     @WrapOperation(method = "attack(Lnet/minecraft/world/entity/Entity;)V",
@@ -73,6 +82,7 @@ public abstract class NativePlayerPhysicalAttackMixin {
     private double hg$physicalSweepingRatio(Player player, Holder<Attribute> type, Operation<Double> original) {
         double value = original.call(player, type);
         NativePlayerPhysicalRuntime.sweepingRatio(player, type, value);
+        NativePhysicalObservations.sweep(player, type, value);
         return value;
     }
 
@@ -80,7 +90,9 @@ public abstract class NativePlayerPhysicalAttackMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"),
             require = 1, expect = 1, allow = 1)
     private boolean hg$physicalSweepHit(LivingEntity target, DamageSource source, float amount, Operation<Boolean> original) {
-        return NativePlayerPhysicalRuntime.originalSweepHit((Player) (Object) this, target, source, amount,
-                () -> original.call(target, source, amount));
+        var actor = (Player) (Object) this;
+        return NativePhysicalObservations.hit(false, actor, target, source, amount,
+                () -> NativePlayerPhysicalRuntime.originalSweepHit(actor, target, source, amount,
+                        () -> original.call(target, source, amount)));
     }
 }

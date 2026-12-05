@@ -1,6 +1,7 @@
 package com.huntersandgates.society;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.progression.NativePhysicalObservations;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -64,8 +65,12 @@ public final class EvolutionCombatScaling {
         var output = resolve(map, attacker, event);
         var durability = resolve(map, target, event);
         if (output == null || durability == null) return; // conflicting ownership: preserve native result
-        float projected = EvolutionCombatMath.damage(event.getNewDamage(), output, durability);
-        if (Float.isFinite(projected) && projected >= 0) event.setNewDamage(projected);
+        float input = event.getNewDamage();
+        float projected = EvolutionCombatMath.damage(input, output, durability);
+        if (Float.isFinite(projected) && projected >= 0) {
+            event.setNewDamage(projected);
+            NativePhysicalObservations.projected(event, attacker, input, event.getNewDamage(), output, durability);
+        }
     }
 
     private static EvolutionCombatMath.Scale resolve(

@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.progression.epic.mixin",
+  "plugin": "com.huntersandgates.progression.epic.mixin.EpicPhysicalMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EpicPhysicalAnimationMixin",
+    "EpicPhysicalPlayerPatchMixin",
+    "EpicPhysicalForgeEventMixin",
+    "EpicPhysicalDamageHookMixin",
+    "EpicPhysicalBaseDamageMixin",
+    "EpicPhysicalModifyBaseEventMixin",
+    "EpicPhysicalSourceMixin",
+    "EpicPhysicalExtraMixin",
+    "EpicPhysicalExtraDefinitionMixin",
+    "EpicPhysicalCalculatorMixin",
+    "EpicPhysicalContainerMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

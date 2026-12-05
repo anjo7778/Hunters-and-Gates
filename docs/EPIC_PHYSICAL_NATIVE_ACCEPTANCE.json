@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "scope": "Complete five-journey local Epic Fight native acceptance; not a complete checkpoint pass",
+  "result": "PASS",
+  "source_mode": "working_tree_diagnostic",
+  "base_revision": "b3ac8706301a55e8e1fc411f9274f610de1e25a5",
+  "native_profile": "gameTest-pack-no-cities-no-transport-society-no-tacz",
+  "source_manifest": {
+    "path": "build-support/native-scouting-epic-and-divine-first-source.json",
+    "sha256": "bc0da38e8a81cb1c0fa1d0a275e8fbbb6965aae2897c06f1a522220a11ece5e4",
+    "source_files": 5075,
+    "compiled_files": 3824
+  },
+  "unchanged_inputs": {
+    "source_changes": [],
+    "compiled_inputs_unchanged": true
+  },
+  "native_xml": {
+    "member": "gametest-results.xml",
+    "sha256": "d9fdf2dd5c658b927699d56f903a63a6af5983cc4d88193de46f778799b7f5a2",
+    "epic_cases": {
+      "CALCULATORS": {
+        "name": "originalcalculatorssettersandknownextraskeeptheirownterms",
+        "seconds": 2.389
+      },
+      "REFUSALS": {
+        "name": "realinterveningwritesunknownextrasandrestoredsessionscannotborrowcontinuation",
+        "seconds": 0.814
+      },
+      "PAYMENT": {
+        "name": "actualcomboearnsthesinglepaidinnateandcontinuesitsnativedamage",
+        "seconds": 0.648
+      },
+      "OFFHAND": {
+        "name": "genuinedualcombosobservetheoriginaloffhandswapandrestoreit",
+        "seconds": 0.445
+      },
+      "UNDERFLOW": {
+        "name": "recoverablenativeunderflowrejectsevenanidenticallaterzerowrite",
+        "seconds": 0.928
+      }
+    }
+  },
+  "independent_report": {
+    "path": "build-support/native-scouting-epic-and-divine-first-epic-original-readback.json",
+    "sha256": "2b062416187c4872864729ac5ebea3bc534df04c9e50b0aa6f43cb69f1938fc6",
+    "reader_sha256": "6b0f6313a83769abbd478267aacf8577a555bcdabb56e0ec2f895acf0570d6fb",
+    "complete_five_case_acceptance": true
+  },
+  "archive": {
+    "path": "build-support/native-scouting-epic-and-divine-first-scouting-epic-native-world.tar.gz",
+    "sha256": "8c4af589df05ca02e0e333e39709dcac60e7d694e6cb0665ecb07a5f5adf38e4",
+    "bytes": 1930436,
+    "original_files": 84,
+    "every_original_file_hash_reverified": true
+  },
+  "provider": {
+    "mod": "epicfight",
+    "version": "21.17.3.1",
+    "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526"
+  },
+  "original_proofs": [
+    {
+      "journey": "CALCULATORS",
+      "actor": "fe8b550b-2a3a-497c-9de1-21891d3fb203",
+      "steps": 5,
+      "hits": 5,
+      "actual_connected_ticks": 155,
+      "paid_native_requests": 0,
+      "offhand_observed": false,
+      "nonzero_absorption_observed": false,
+      "path": "calculators-fe8b550b-2a3a-497c-9de1-21891d3fb203.nbt",
+      "sha256": "bb293f31808848f764952a4d2f3b422333fb1e74dfe3cfd93e783502f3cd82dd"
+    },
+    {
+      "journey": "OFFHAND",
+      "actor": "407b6421-af66-41f3-81f6-01a3696aec92",
+      "steps": 4,
+      "hits": 4,
+      "actual_connected_ticks": 114,
+      "paid_native_requests": 0,
+      "offhand_observed": true,
+      "nonzero_absorption_observed": false,
+      "path": "offhand-407b6421-af66-41f3-81f6-01a3696aec92.nbt",
+      "sha256": "8376e572c1fad2d3ffe9fd8212de91f99ca246e5e3e13040ca2f5e4942b68b3a"
+    },
+    {
+      "journey": "PAYMENT",
+      "actor": "4c027987-888a-4129-a0f7-6017544c6533",
+      "steps": 4,
+      "hits": 4,
+      "actual_connected_ticks": 154,
+      "paid_native_requests": 2,
+      "offhand_observed": false,
+      "nonzero_absorption_observed": false,
+      "path": "payment-4c027987-888a-4129-a0f7-6017544c6533.nbt",
+      "sha256": "f872b9c6a620c54af6983ec0d0e179bc9f6c69690752e16250d9b99483ebdff6"
+    },
+    {
+      "journey": "REFUSALS",
+      "actor": "4f3c5e9d-6294-4f15-b948-3aa9e511950b",
+      "steps": 6,
+      "hits": 6,
+      "actual_connected_ticks": 172,
+      "paid_native_requests": 0,
+      "offhand_observed": false,
+      "nonzero_absorption_observed": false,
+      "path": "refusals-4f3c5e9d-6294-4f15-b948-3aa9e511950b.nbt",
+      "sha256": "a51d89288c61ca5eaecf844e5ab13f3075b800e831c43d913f4e752e09bd860d"
+    },
+    {
+      "journey": "UNDERFLOW",
+      "actor": "2adcde7f-0623-4927-8674-6f0b85ab9659",
+      "steps": 3,
+      "hits": 3,
+      "actual_connected_ticks": 121,
+      "paid_native_requests": 0,
+      "offhand_observed": false,
+      "nonzero_absorption_observed": false,
+      "path": "underflow-2adcde7f-0623-4927-8674-6f0b85ab9659.nbt",
+      "sha256": "970d5e8ab3295b179286b37dc7ee0ea302a07eecc19d4214476786ed2154f905"
+    }
+  ],
+  "surrounding_run": {
+    "process_exit": 1,
+    "seconds": 57.35,
+    "unrelated_required_failure": "Unsuccessful test: actuallocalinspectorworkretainsdistinctpausedandreloadedgatesurveys",
+    "full_checkpoint_pass": false
+  },
+  "limits": [
+    "Ephemeral SkillContainer getter observations do not establish persistence or restart ownership.",
+    "Known extra order is the unchanged original source-set iteration after calculation, not a separate invocation trace.",
+    "Only the observed original entity/item fields are validated; this is not a complete unchanged-state claim for all NBT.",
+    "Nonzero absorption is qualified only if the report explicitly records it as observed.",
+    "This is a working-tree diagnostic, not published-commit or hosted acceptance.",
+    "The sixth scouting case failed before its learning assertion; this receipt does not qualify it."
+  ]
+}

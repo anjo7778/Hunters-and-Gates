@@ -67,6 +67,7 @@ public final class UniqueAegisService {
         var core=player.getItemInHand(other).copy();
         var discovery=ledger.discovery().orElse(null);
         if(!NativeAegisDiscovery.authentic(discovery,player.getUUID(),core))return Result.INELIGIBLE;
+        try(var observation=NativeAegisHistory.playerRestore(player,hand,ledger,discovery,frame,core)){
         var claim=ledger.issue(player.getUUID(),discovery).orElse(null);
         if(claim==null)return Result.UNAVAILABLE;
         try{
@@ -74,13 +75,17 @@ public final class UniqueAegisService {
                 ledger.rollbackIssue(claim);return Result.SLOT_CHANGED;
             }
             var output=stamp(new ItemStack(ArtifactContent.ETERNAL_AEGIS.get()),claim);
+            observation.observe();
             player.setItemInHand(other,ItemStack.EMPTY);
+            observation.observe();
             player.setItemInHand(hand,output);
-            return ItemStack.matches(player.getItemInHand(hand),output)&&player.getItemInHand(other).isEmpty()
-                ?Result.ACTIVATED:Result.SLOT_CHANGED;
+            boolean completed=ItemStack.matches(player.getItemInHand(hand),output)&&player.getItemInHand(other).isEmpty();
+            if(completed)observation.committed();
+            return completed?Result.ACTIVATED:Result.SLOT_CHANGED;
         }catch(RuntimeException failure){
             LogUtils.getLogger().error("Unique Aegis issuance failed; retaining reserved world identity",failure);
             return Result.UNAVAILABLE;
+        }
         }
     }
     /** One atomic custody write consumes the original discovered core and owned frame. */
@@ -235,6 +240,7 @@ public final class UniqueAegisService {
         if(!authorized(claim,owner.getUUID(),before)||!offer.token().equals(claim.token()))return false;
         // The recipient explicitly accepts while the current bearer still
         // holds the exact item. Rotate ownership/token before either hand write.
+        try(var observation=NativeAegisHistory.handoff(owner,recipient,ledger,claim,before)){
         OFFERS.remove(server);
         var next=ledger.transition(claim,recipient.getUUID(),claim.readyAt()).orElse(null);
         if(next==null)return false;
@@ -243,12 +249,17 @@ public final class UniqueAegisService {
                 ledger.rollbackTransition(next,claim);return false;
             }
             var output=stamp(before,next);
+            observation.observe();
             owner.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+            observation.observe();
             recipient.setItemInHand(InteractionHand.MAIN_HAND,output);
-            return owner.getMainHandItem().isEmpty()&&ItemStack.matches(recipient.getMainHandItem(),output);
+            boolean completed=owner.getMainHandItem().isEmpty()&&ItemStack.matches(recipient.getMainHandItem(),output);
+            if(completed)observation.committed();
+            return completed;
         }catch(RuntimeException failure){
             LogUtils.getLogger().error("Unique Aegis transfer failed; retaining authoritative changed ownership",failure);
             return false;
+        }
         }
     }
     private UniqueAegisService(){}

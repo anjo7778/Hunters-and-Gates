@@ -220,6 +220,10 @@ public final class NativeSocietyGodAcquisitionGameTests {
             this.helper = helper; home = helper.getLevel(); server = home.getServer();
         }
 
+        NativeSocietyGateRightsGameTests.Fixture createCivicFixture() throws Exception {
+            return new NativeSocietyGateRightsGameTests.Fixture(helper);
+        }
+
         void prepare() throws Exception {
             helper.assertTrue(Boolean.getBoolean(runProperty())
                             && Path.of("").toAbsolutePath().getFileName().toString().equals(runDirectory())
@@ -233,7 +237,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
                             && GateDepositLedger.get(server).healthy() && GateDepositLedger.get(server).size() == expectedPriorDepositReceipts(),
                     "A fresh world has no Aegis discovery, exceptional roll or native ore receipt; never reset a consumed ledger");
             NativeSocietyEncounterGameTests.prepareNativeBridge(helper);
-            civic = new NativeSocietyGateRightsGameTests.Fixture(helper);
+            civic = createCivicFixture();
             hunter = civic.player(true);
             // Controlled entrant only. The boss retains its original native
             // health, mitigation, AI and drops. This is acquisition proof, not

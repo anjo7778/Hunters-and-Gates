@@ -98,7 +98,7 @@ public final class NativeGrowthCodec {
 
     private static CompoundTag writeEvolution(NativeEvolutionState state) {
         var tag = new CompoundTag();
-        tag.putInt("schema", state.localLogistics() != null ? 4 : state.talents() != null ? 3 : state.medicalSupport() == null ? 1 : 2);
+        tag.putInt("schema", state.scouting() != null ? 5 : state.localLogistics() != null ? 4 : state.talents() != null ? 3 : state.medicalSupport() == null ? 1 : 2);
         tag.putString("curve", "native-quadratic-continuation-v1");
         tag.putString("level", decimal(state.progress().level()));
         tag.putString("xp", decimal(state.progress().xp()));
@@ -111,6 +111,7 @@ public final class NativeGrowthCodec {
         if (state.medicalSupport() != null) tag.put("medical_support", writeMedicalSupport(state.medicalSupport()));
         if (state.talents() != null) tag.put("talents", NativeDisciplineCodec.write(state.talents()));
         if (state.localLogistics() != null) tag.put("local_logistics", writeLocalLogistics(state.localLogistics()));
+        if (state.scouting() != null) tag.put("scouting", NativeGateSurveyCodec.write(state.scouting()));
         return tag;
     }
 
@@ -119,7 +120,7 @@ public final class NativeGrowthCodec {
         var tag = outer.getCompound("evolution");
         require(tag, "schema", Tag.TAG_INT);
         int schema = tag.getInt("schema");
-        if ((schema != 1 && schema != 2 && schema != 3 && schema != 4)
+        if ((schema != 1 && schema != 2 && schema != 3 && schema != 4 && schema != 5)
                 || !string(tag, "curve").equals("native-quadratic-continuation-v1")) {
             throw new IllegalArgumentException("Unknown native continuation rules");
         }
@@ -129,15 +130,19 @@ public final class NativeGrowthCodec {
             throw new IllegalArgumentException("Discipline talents require their versioned continuation schema");
         if (schema < 4 && tag.contains("local_logistics"))
             throw new IllegalArgumentException("Local deliveries require their versioned continuation schema");
+        if (schema < 5 && tag.contains("scouting"))
+            throw new IllegalArgumentException("Gate surveys require their versioned continuation schema");
         if (schema >= 3) {
             var fields = new java.util.HashSet<>(Set.of("schema", "curve", "level", "xp", "fractional_xp", "efficiency_permille",
                     "initial_native_level", "initial_awakening_power", "initial_power_ceiling", "initial_combat_power"));
             if (tag.contains("medical_support")) fields.add("medical_support");
             if (schema == 3 || tag.contains("talents")) fields.add("talents");
-            if (schema == 4) fields.add("local_logistics");
+            if (schema == 4 || tag.contains("local_logistics")) fields.add("local_logistics");
+            if (schema == 5) fields.add("scouting");
             if (!tag.getAllKeys().equals(fields)) throw new IllegalArgumentException("Unknown or missing adopted discipline continuation fields");
             if (schema == 3 || tag.contains("talents")) require(tag, "talents", Tag.TAG_COMPOUND);
-            if (schema == 4) require(tag, "local_logistics", Tag.TAG_COMPOUND);
+            if (schema == 4 || tag.contains("local_logistics")) require(tag, "local_logistics", Tag.TAG_COMPOUND);
+            if (schema == 5) require(tag, "scouting", Tag.TAG_COMPOUND);
         }
         require(tag, "fractional_xp", Tag.TAG_INT);
         require(tag, "efficiency_permille", Tag.TAG_INT);
@@ -148,7 +153,8 @@ public final class NativeGrowthCodec {
                 number(tag, "initial_power_ceiling"), number(tag, "initial_combat_power"),
                 schema == 2 || schema >= 3 && tag.contains("medical_support") ? readMedicalSupport(tag) : null,
                 schema >= 3 && tag.contains("talents") ? NativeDisciplineCodec.read(tag.getCompound("talents")) : null,
-                schema == 4 ? readLocalLogistics(tag) : null);
+                schema >= 4 && tag.contains("local_logistics") ? readLocalLogistics(tag) : null,
+                schema == 5 ? NativeGateSurveyCodec.read(tag.getCompound("scouting")) : null);
     }
 
     private static CompoundTag writeLocalLogistics(NativeLocalLogisticsReceipt r) {

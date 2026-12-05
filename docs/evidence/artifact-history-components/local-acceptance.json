@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "scope": "four controlled original native artifact-history components and independent original-file readback; not earned acquisition or cross-file crash atomicity",
+  "published_base": "b3ac8706301a55e8e1fc411f9274f610de1e25a5",
+  "native_methods": [
+    "originalPaidCustodyAndNativeFileReopenRetainOnlyPrivateHistory",
+    "pausedAndMalformedOptionalHistoryPreserveOriginalNativeCustody",
+    "artifactCapacityAndObservedOwnerReplacementCannotMintCompletedHistory",
+    "originalSoleAdultHeirSettlementHasExactPrivateArtifactHistory"
+  ],
+  "result": {
+    "process_exit": 0,
+    "seconds": 46.11,
+    "source_unchanged": true,
+    "compiled_unchanged": true,
+    "inputs_sha256": "ecf2b4f0e9230d19deef49807c6745ba58c9a8ab30100b0f16c6876c608e9de2",
+    "native_cases": 4,
+    "reader_exit": 0,
+    "archive": {
+      "archive": "/workspace/scratch/af47a23e3dc5/build-support/artifact-history-components-first-native-world.tar.gz",
+      "archive_sha256": "0a857e5d9b31ca7e5bc0f97e4e7c24559bbfd25b7c588e3563ec853df9581593",
+      "archive_bytes": 1087241,
+      "original_bytes": 7695921,
+      "archive_readback_all_hashes_verified": true
+    }
+  },
+  "readback": {
+    "schema": 1,
+    "status": "pass",
+    "crash_atomicity_claimed": false,
+    "components": [
+      {
+        "case": "paid-custody",
+        "result_sha256": "9a7ee5aa8367c5d0a582ee6fff234e612ff57e54c465f598cb57f0737bf55508",
+        "phases": 8,
+        "original_files": 40,
+        "completed_receipts": 5,
+        "scope": "controlled original transactions and file reopen; not earned acquisition or crash recovery"
+      },
+      {
+        "case": "paused-and-quarantined",
+        "result_sha256": "9a5d022c7a4398e8c8e2859a48216d589ce5de45546be7c8ab3d25f6e4852e86",
+        "phases": 4,
+        "original_files": 20,
+        "completed_receipts": null,
+        "scope": "controlled original transactions and file reopen; not earned acquisition or crash recovery"
+      },
+      {
+        "case": "capacity-and-guards",
+        "result_sha256": "c5fcab57c471fc18f89222ca7457a73b59b95694c928c6e554d962992abd25df",
+        "phases": 3,
+        "original_files": 15,
+        "completed_receipts": 256,
+        "scope": "controlled original transactions and file reopen; not earned acquisition or crash recovery"
+      },
+      {
+        "case": "single-heir-estate",
+        "result_sha256": "c2da4119e4c764ca6c286e59cd0689b5d8ab48d857d29dd0cc0cc94aaa9c8eaf",
+        "phases": 3,
+        "original_files": 12,
+        "completed_receipts": 4,
+        "scope": "controlled original transactions and file reopen; not earned acquisition or crash recovery"
+      }
+    ]
+  },
+  "native_xml_sha256": "751d8da9af709d08af86c861766cd4bd48eabfec9fa34cc0b3ebc4544002e048",
+  "inputs_sha256": "ecf2b4f0e9230d19deef49807c6745ba58c9a8ab30100b0f16c6876c608e9de2",
+  "component_class_sha256": {
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyArtifactHistoryGameTests$1.class": "22ce977e65d830a53df72b4644182c7da15ee1e8b2aa1542350aee3f6a2b2376",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyArtifactHistoryGameTests$Fixture.class": "e53297970d2d9e227935764341cc2c2b52dc48c61c1c6f17232e346cb78e0963",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyArtifactHistoryGameTests.class": "d1a0568a2d95855a9391ad295818d050198fff61d276fbccf903fd30fcf071bf"
+  },
+  "artifact_source_sha256": {
+    "addon/build.gradle": "61c23042cd9fea2e8cc9cfb9218152a63d4c7c373fda7768694296a69ed650f5",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyArtifactHistoryGameTests.java": "d862f0273841000ee9cbb6d6867c5898b6e219ac4059ca68ea71b4e46a78f015",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateRightsGameTests.java": "be0bbd1d0f9c29a7d75f01a2f2744ad32e5286643fa59ba613cf5db2f15b002f",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "c5fe703135bbf4e2ba64deb818f6d1d1aaf3b9713aa5cf4c79b86d4d37c72b52",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "117fd71135bff4fd4bc20c0c3fe2db471bbab7edb8e0694fafbb8802c1beeb88",
+    "addon/src/main/java/com/huntersandgates/command/HistoryCommands.java": "f02e7898fb4a4bea5062df4c7b636e11e824e8e2ba1e877b2f712409c5728831",
+    "addon/src/main/java/com/huntersandgates/equipment/NativeAegisHistory.java": "54c2c5170a9cb79db2bf46a0bfb65c981d8a77c2f02210c5da6d8d37b2279179",
+    "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisHistory.java": "c942cc4c5b04dbfc1df07cf963060014aff79e2f4cc9479838809b358a6957a4",
+    "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisLedger.java": "f1c50608843f259134972772ca17f9ed5a15dd8d4a8920429d3457c826560ace",
+    "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisService.java": "3e5d545cc0e2ea46f20884bc7c95621a2e21376c3963a161b0bbe862f72d76a6",
+    "addon/src/main/java/com/huntersandgates/history/ArtifactChronicleSource.java": "ddffb4f882461627664b7e735a57297e654afe1a4e0ef7749424d0d85312cbd6",
+    "addon/src/main/java/com/huntersandgates/history/NativeChronicleRuntime.java": "683c84d3fb959a6b4fad9c52ddfb24448dbf45c2134bd6ea3d1f24d1bb3260f2",
+    "addon/src/main/java/com/huntersandgates/history/WorldChronicle.java": "9c054493c9b23c684e38bc6dbabca6883ad5066558a7c395bc71bbf93521bcf3",
+    "addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java": "7128e2c3caa5597ba4bd6c5f87eb6edb745c7c494a7acefad4dadee23a033f2d",
+    "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java": "8128d3ec057c36d29cdc674417f9724a4912919906d925acf648589a0e75b1c8",
+    "addon/src/test/java/com/huntersandgates/equipment/UniqueAegisHistoryTest.java": "f7ab504e334cee746059462752ab3cf29223e5385b3a424e0f5ae7b625953bf6",
+    "addon/src/test/java/com/huntersandgates/history/ArtifactChronicleSourceTest.java": "6c5531a9b9f7b96f13f0549a6a61c3fcb79def954cc4eabeaa447fcc7121aac2",
+    "docs/ARTIFACT_CUSTODY_HISTORY.md": "d4057f6b17cbd12d3e2e2aba80b698a52868f74bb3e645235ef1f02c375d84b6",
+    "tools/test_verify_artifact_history.py": "499c1325acb9b99d7caa76a74d57b7e239eeb340a3375d065564dfcc8149c545",
+    "tools/verify_artifact_history.py": "fa2e092f6a3e016d77318143e2597cda24f8de05896707af2c5cb0c079776956"
+  },
+  "runtime_success_does_not_cover": [
+    "fresh earned acquisition and automatic archive cadence",
+    "cold JVM restart of the artifact history",
+    "cross-file hard-crash atomicity",
+    "rendered owner command UI",
+    "elapsed legacy aging or earned family awakening"
+  ]
+}

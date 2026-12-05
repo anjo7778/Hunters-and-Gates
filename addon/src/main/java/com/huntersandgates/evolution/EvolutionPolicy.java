@@ -6,8 +6,17 @@ import java.util.Objects;
 public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
                               boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority,
                               boolean npcSystems, boolean npcTalents, boolean npcDivineEvolution,
-                              boolean playerPhysical, boolean npcLogistics) {
-    public enum Feature { NPC_GROWTH, MONSTER_GROWTH, FACTIONS, SUPERNATURAL_COMBAT, NPC_PARTIAL_AUTHORITY, NPC_COMPLETE_AUTHORITY, NPC_SYSTEMS, NPC_TALENTS, NPC_DIVINE_EVOLUTION, PLAYER_PHYSICAL, NPC_LOGISTICS }
+                              boolean playerPhysical, boolean npcLogistics, boolean npcScouting) {
+    public enum Feature { NPC_GROWTH, MONSTER_GROWTH, FACTIONS, SUPERNATURAL_COMBAT, NPC_PARTIAL_AUTHORITY, NPC_COMPLETE_AUTHORITY, NPC_SYSTEMS, NPC_TALENTS, NPC_DIVINE_EVOLUTION, PLAYER_PHYSICAL, NPC_LOGISTICS, NPC_SCOUTING }
+
+    /** Existing saved choices and callers acquire no survey option. */
+    public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
+                           boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority,
+                           boolean npcSystems, boolean npcTalents, boolean npcDivineEvolution,
+                           boolean playerPhysical, boolean npcLogistics) {
+        this(revision, npcGrowth, monsterGrowth, factions, supernaturalCombat, npcPartialAuthority, npcCompleteAuthority,
+                npcSystems, npcTalents, npcDivineEvolution, playerPhysical, npcLogistics, false);
+    }
 
     /** Physical-only callers preserve the absent logistics option. */
     public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
@@ -66,6 +75,7 @@ public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterG
             case NPC_DIVINE_EVOLUTION -> npcDivineEvolution;
             case PLAYER_PHYSICAL -> playerPhysical;
             case NPC_LOGISTICS -> npcLogistics;
+            case NPC_SCOUTING -> npcScouting;
         };
     }
 
@@ -85,6 +95,7 @@ public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterG
                 feature == Feature.NPC_TALENTS ? enabled : npcTalents,
                 feature == Feature.NPC_DIVINE_EVOLUTION ? enabled : npcDivineEvolution,
                 feature == Feature.PLAYER_PHYSICAL ? enabled : playerPhysical,
-                feature == Feature.NPC_LOGISTICS ? enabled : npcLogistics);
+                feature == Feature.NPC_LOGISTICS ? enabled : npcLogistics,
+                feature == Feature.NPC_SCOUTING ? enabled : npcScouting);
     }
 }

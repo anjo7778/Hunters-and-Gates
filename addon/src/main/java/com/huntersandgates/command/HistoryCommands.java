@@ -37,6 +37,14 @@ public final class HistoryCommands {
                 .requires(source -> source.getEntity() instanceof ServerPlayer)
                 .executes(context -> status(context.getSource()))
                 .then(Commands.literal("status").executes(context -> status(context.getSource())))
+                .then(Commands.literal("artifact")
+                        .requires(source -> source.getEntity() instanceof ServerPlayer player && CountryServer.canEdit(player))
+                        .executes(context -> artifact(context.getSource(), 0))
+                        .then(Commands.literal("status").executes(context -> artifact(context.getSource(), 0)))
+                        .then(Commands.literal("enable").executes(context -> artifactEdit(context.getSource(), true)))
+                        .then(Commands.literal("disable").executes(context -> artifactEdit(context.getSource(), false)))
+                        .then(Commands.literal("page").then(Commands.argument("page", IntegerArgumentType.integer(1, 32))
+                                .executes(context -> artifact(context.getSource(), IntegerArgumentType.getInteger(context, "page"))))))
                 .then(Commands.literal("eras").executes(context -> eras(context.getSource())))
                 .then(Commands.literal("open").executes(context -> {
                     var player = context.getSource().getPlayerOrException();
@@ -83,6 +91,20 @@ public final class HistoryCommands {
                                     say(context.getSource(), message);
                                     return 1;
                                 }))));
+    }
+
+    private static int artifact(CommandSourceStack source, int page) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var player = source.getPlayerOrException();
+        if (!CountryServer.canEdit(player)) return 0;
+        var lines = page == 0 ? com.huntersandgates.equipment.NativeAegisHistory.status(player)
+                : com.huntersandgates.equipment.NativeAegisHistory.page(player, page);
+        for (var line : lines) say(source, line);
+        return 1;
+    }
+    private static int artifactEdit(CommandSourceStack source, boolean enabled) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var result = com.huntersandgates.equipment.NativeAegisHistory.configure(source.getPlayerOrException(), enabled);
+        if (result.ok()) say(source, result.message()); else source.sendFailure(Component.literal(result.message()));
+        return result.ok() ? 1 : 0;
     }
 
     private static int status(CommandSourceStack source) {

@@ -81,7 +81,18 @@ public final class NativeSocietyGateRightsGameTests {
 
     @BeforeBatch(batch = BATCH)
     public static void loadTheActualCivicFixtureRegion(ServerLevel level) {
-        var city = new CountryState(56, new CountryConfig(1, 65_536, 0)).country(0).cities().getFirst();
+        loadCivicFixtureRegion(level, new CountryState(56, new CountryConfig(1, 65_536, 0)));
+    }
+
+    /** Additive fresh-acquisition prerequisite: never reroll existing world geography. */
+    static void loadTheExistingCivicFixtureRegion(ServerLevel level) {
+        var original = CountryServer.data(level.getServer());
+        if (!original.healthy()) throw new IllegalStateException("Original country owner is unavailable");
+        loadCivicFixtureRegion(level, original.state());
+    }
+
+    private static void loadCivicFixtureRegion(ServerLevel level, CountryState countries) {
+        var city = countries.country(0).cities().getFirst();
         ChunkPos center = new ChunkPos(new BlockPos(city.x(), 80, city.z()));
         for (int x = center.x - 1; x <= center.x + 1; x++) {
             for (int z = center.z - 1; z <= center.z + 1; z++) {
@@ -116,6 +127,10 @@ public final class NativeSocietyGateRightsGameTests {
             if (level.areEntitiesLoaded(chunk) && level.isPositionEntityTicking(center)) ready++;
         }
         return ready;
+    }
+
+    static boolean loadedCivicFixtureRegionReady(ServerLevel level) {
+        return ORIGINAL_FORCED_CHUNKS.size() == 9 && readyFixtureChunks(level) == 9;
     }
 
     private static void withReadyFixture(GameTestHelper helper, PreparedTest test) {
@@ -1204,8 +1219,12 @@ public final class NativeSocietyGateRightsGameTests {
         final List<GuildData> createdGuilds = new ArrayList<>();
         final List<Entity> gates = new ArrayList<>();
 
-        @SuppressWarnings("unchecked")
         Fixture(GameTestHelper helper) throws Exception {
+            this(helper, false);
+        }
+
+        @SuppressWarnings("unchecked")
+        Fixture(GameTestHelper helper, boolean useExistingCountries) throws Exception {
             this.helper = helper;
             server = helper.getLevel().getServer();
             data = HunterSocietySavedData.get(server.overworld());
@@ -1222,8 +1241,13 @@ public final class NativeSocietyGateRightsGameTests {
             countriesField.setAccessible(true);
             countryCache = (Map<MinecraftServer, CountrySavedData>) countriesField.get(null);
             previousCountries = CountryServer.data(server);
-            countries = new CountryState(56, new CountryConfig(1, 65_536, 0));
-            countryCache.put(server, new CountrySavedData(countries));
+            if (useExistingCountries) {
+                if (!previousCountries.healthy()) throw new IllegalStateException("Original country owner is unavailable");
+                countries = previousCountries.state();
+            } else {
+                countries = new CountryState(56, new CountryConfig(1, 65_536, 0));
+                countryCache.put(server, new CountrySavedData(countries));
+            }
             var capital = countries.country(0).cities().getFirst();
             // Keep every distinct-UUID gate in the same fully tracked capital chunk;
             // neighboring FULL chunks can still be awaiting their entity visibility update.

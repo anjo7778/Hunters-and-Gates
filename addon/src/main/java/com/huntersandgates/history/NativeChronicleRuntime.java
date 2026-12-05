@@ -20,6 +20,9 @@ public final class NativeChronicleRuntime {
     private static final java.util.Map<WorldChronicle, Integer> DIPLOMATIC_CURSORS = new java.util.WeakHashMap<>();
     private static final java.util.Map<WorldChronicle, Integer> MONSTER_CURSORS = new java.util.WeakHashMap<>();
     private static final java.util.Set<WorldChronicle> MONSTER_BLOCKED = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+    private record ArtifactCursor(com.huntersandgates.equipment.UniqueAegisLedger ledger,
+                                  com.huntersandgates.equipment.UniqueAegisHistory.State source, int next) {}
+    private static final java.util.Map<WorldChronicle, ArtifactCursor> ARTIFACT_CURSORS = new java.util.WeakHashMap<>();
 
     private NativeChronicleRuntime() {}
 
@@ -337,10 +340,14 @@ public final class NativeChronicleRuntime {
     public static void tick(MinecraftServer server, HunterSocietySavedData data) {
         if (server.getTickCount() % 20 != 0) return;
         var archive = carrier(data).hg$getChronicleSnapshot();
-        if (archive.status() != ChronicleStorage.Status.CONFIGURED) return;
+        if (archive.status() != ChronicleStorage.Status.CONFIGURED) {
+            importArtifactReceipts(server, data, null);
+            return;
+        }
         var history = archive.chronicle();
         importDiplomacy(server, data, history);
         importMonsterReports(server, data, history);
+        importArtifactReceipts(server, data, history);
         if (history.pendingCount() == 0) return;
         var result = history.drain(TICK_BUDGET);
         if (result.examined() > 1 || result.recorded() > 0 ||
@@ -384,6 +391,37 @@ public final class NativeChronicleRuntime {
     /** Session diagnostic: the historical snapshot importer has encountered a blocked observation. */
     public static boolean monsterImportBlocked(WorldChronicle history) {
         return MONSTER_BLOCKED.contains(history);
+    }
+
+    private static void importArtifactReceipts(MinecraftServer server, HunterSocietySavedData data, WorldChronicle history) {
+        var ledger = com.huntersandgates.equipment.UniqueAegisLedger.existing(server).orElse(null);
+        if (ledger == null || !ledger.healthy() || ledger.history().state() == null) return;
+        var source = ledger.history().state();
+        if (source.receipts().isEmpty()) return;
+        long cycle = Math.max(0, data.getSimulationCycle()), tick = Math.max(0, server.overworld().getGameTime());
+        try {
+            if (history == null) {
+                if (source.noteGap(com.huntersandgates.equipment.UniqueAegisHistory.GapKind.ARCHIVE_UNAVAILABLE, cycle, tick)) ledger.setDirty();
+                return;
+            }
+            var cursor = ARTIFACT_CURSORS.get(history);
+            int next = cursor != null && cursor.ledger() == ledger && cursor.source() == source ? cursor.next() : 0;
+            var result = ArtifactChronicleSource.advance(history, source, cycle, tick, next, ArtifactChronicleSource.MAX_BUDGET);
+            ARTIFACT_CURSORS.put(history, new ArtifactCursor(ledger, source, result.next()));
+            if (result.changed()) data.setDirty();
+            if (result.blocked() > 0 && source.noteGap(result.reason(), cycle, tick)) {
+                ledger.setDirty();
+                if (history.seed() == source.seed() && history.startCycle() == source.historyStart()) {
+                    history.noteCaptureFailure(result.firstSource(), Math.max(history.startCycle(), result.firstCycle()));
+                    data.setDirty();
+                }
+            }
+        } catch (RuntimeException unavailable) {
+            if (source.noteGap(com.huntersandgates.equipment.UniqueAegisHistory.GapKind.ARCHIVE_UNAVAILABLE, cycle, tick)) {
+                ledger.setDirty();
+                LogUtils.getLogger().error("Private artifact history could not import retained original observations; native custody continues", unavailable);
+            }
+        }
     }
 
     /** Actor names and internal IDs are not exposed by the initial public command. */

@@ -49,6 +49,9 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         if (evolution != null && evolution.localLogistics() != null
                 && !hunterId.equals(evolution.localLogistics().hunter()))
             throw new IllegalArgumentException("Local delivery belongs to another native Hunter");
+        if (evolution != null && evolution.scouting() != null
+                && !hunterId.equals(evolution.scouting().hunter()))
+            throw new IllegalArgumentException("Gate surveys belong to another native Hunter");
         if (evolution != null && evolution.talents() != null) {
             if (!hunterId.equals(evolution.talents().hunter()))
                 throw new IllegalArgumentException("Discipline talents belong to another native Hunter");
@@ -299,6 +302,17 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         if (!hunterId.equals(receipt.hunter())) throw new IllegalArgumentException("Foreign local delivery");
         if (evolution == null) return this;
         var next = evolution.localLogistics(receipt, mayGrow);
+        return next == evolution ? this : new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower,
+                basePowerCeiling, nativeMasteryPotential, trainingSessions, raids, wins, lastEvaluationCycle,
+                sequence, next);
+    }
+
+    /** Only the native inspection producer can authenticate the runtime completion. */
+    public NativeGrowthState surveyedGate(NativeGateSurveyReceipt receipt, boolean mayGrow) {
+        Objects.requireNonNull(receipt);
+        if (!hunterId.equals(receipt.hunter())) throw new IllegalArgumentException("Foreign Gate survey");
+        if (evolution == null) return this;
+        var next = evolution.surveyedGate(receipt, mayGrow);
         return next == evolution ? this : new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower,
                 basePowerCeiling, nativeMasteryPotential, trainingSessions, raids, wins, lastEvaluationCycle,
                 sequence, next);

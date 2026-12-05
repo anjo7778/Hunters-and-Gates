@@ -59,6 +59,16 @@ public final class EvolutionPolicyServer {
     public static boolean npcDivineEvolutionEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_DIVINE_EVOLUTION); }
     public static boolean playerPhysicalEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.PLAYER_PHYSICAL); }
     public static boolean npcLogisticsEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_LOGISTICS); }
+    public record ScoutingView(boolean healthy, boolean adopted, boolean enabled, long revision) {}
+    /** Reading the survey choice never creates settings or enrolls an actor. */
+    public static ScoutingView scouting(MinecraftServer server) {
+        if (server == null || !server.isSameThread() || server.overworld() == null)
+            return new ScoutingView(false, false, false, 0);
+        var saved = data(server, false);
+        if (saved == null) return new ScoutingView(true, false, false, 0);
+        if (!saved.healthy()) return new ScoutingView(false, false, false, 0);
+        return new ScoutingView(true, saved.scoutingConfigured(), saved.policy().npcScouting(), saved.policy().revision());
+    }
     public record LogisticsView(boolean healthy, boolean adopted, boolean enabled, long revision) {}
     /** Never creates settings, enrolls actors or replays professional work. */
     public static LogisticsView logistics(MinecraftServer server) {
@@ -109,11 +119,16 @@ public final class EvolutionPolicyServer {
                 case NPC_DIVINE_EVOLUTION -> "npc_divine";
                 case PLAYER_PHYSICAL -> "player_physical";
                 case NPC_LOGISTICS -> "npc_logistics";
+                case NPC_SCOUTING -> "npc_scouting";
             };
             root.then(Commands.literal(name).requires(EvolutionPolicyServer::owner)
                     .then(Commands.literal("enable").executes(ctx -> change(ctx.getSource(), feature, true)))
                     .then(Commands.literal("disable").executes(ctx -> change(ctx.getSource(), feature, false))));
         }
+        root.then(Commands.literal("scoutingstatus").requires(EvolutionPolicyServer::owner)
+                .then(Commands.argument("hunter", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .executes(ctx -> scoutingStatus(ctx.getSource(),
+                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "hunter")))));
         event.getDispatcher().register(root);
     }
     private static int status(CommandSourceStack source) {
@@ -134,10 +149,27 @@ public final class EvolutionPolicyServer {
                 + ", local porter learning " + (logistics(source.getServer()).adopted()
                     ? policy.npcLogistics() ? "enabled for new local deliveries" : "paused; new work is consumed without XP"
                     : "not adopted")
+                + ", Gate survey learning " + (scouting(source.getServer()).adopted()
+                    ? policy.npcScouting() ? "enabled for first recorded local assessments" : "paused; new surveys are consumed without XP"
+                    : "not adopted")
                 + ". Use /hunterclock offline status for the separate offline policy."), false);
         return 1;
     }
     private static String state(boolean enabled) { return enabled ? "enabled" : "disabled"; }
+    private static int scoutingStatus(CommandSourceStack source, String rawId) {
+        if (!owner(source)) { source.sendFailure(Component.literal("Only the world owner or server administrator can inspect survey learning.")); return 0; }
+        if (!net.neoforged.fml.ModList.get().isLoaded("hunter_society")) {
+            source.sendFailure(Component.literal("Hunter Society is not installed.")); return 0;
+        }
+        try {
+            var id = java.util.UUID.fromString(rawId);
+            if (!id.toString().equals(rawId)) throw new IllegalArgumentException("Use the current native Hunter UUID.");
+            String message = com.huntersandgates.society.NativeSocietyGrowthBridge.gateSurveyStatus(source.getServer(), id);
+            source.sendSuccess(() -> Component.literal(message), false); return 1;
+        } catch (IllegalArgumentException | IllegalStateException invalid) {
+            source.sendFailure(Component.literal(invalid.getMessage())); return 0;
+        }
+    }
     private static int change(CommandSourceStack source, EvolutionPolicy.Feature feature, boolean enabled) {
         try {
             var before = snapshot(source.getServer());

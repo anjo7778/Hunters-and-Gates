@@ -62,6 +62,53 @@ class EvolutionEvidenceTest(unittest.TestCase):
                 '<testsuite><testcase classname="fixture.OfflineCalendarBatchProcessTest" name="executed"/></testsuite>')
             self.assertEqual(len(evidence.REQUIRED_UNIT), evidence.verify_unit(directory))
 
+    def test_all_four_artifact_components_are_required_after_earlier_cases_pass(self):
+        required = frozenset(name.lower() for name in (
+            "originalPaidCustodyAndNativeFileReopenRetainOnlyPrivateHistory",
+            "pausedAndMalformedOptionalHistoryPreserveOriginalNativeCustody",
+            "artifactCapacityAndObservedOwnerReplacementCannotMintCompletedHistory",
+            "originalSoleAdultHeirSettlementHasExactPrivateArtifactHistory",
+        ))
+        self.assertTrue(required <= evidence.REQUIRED_NATIVE)
+        for missing in required:
+            with self.subTest(missing=missing):
+                names = evidence.REQUIRED_NATIVE - {missing}
+                path = self.report('<testsuite>' + ''.join(
+                    f'<testcase name="{name}" classname="huntersgates:empty"/>' for name in sorted(names)) + '</testsuite>')
+                with self.assertRaisesRegex(ValueError, missing):
+                    evidence.verify_native(path)
+        complete = self.report('<testsuite>' + ''.join(
+            f'<testcase name="{name}" classname="huntersgates:empty"/>' for name in sorted(evidence.REQUIRED_NATIVE)) + '</testsuite>')
+        self.assertEqual(len(evidence.REQUIRED_NATIVE), evidence.verify_native(complete))
+
+    def test_artifact_model_and_chronicle_compatibility_suites_cannot_be_omitted(self):
+        required = {"UniqueAegisHistoryTest", "ArtifactChronicleSourceTest", "WorldChronicleTest",
+                    "ChronicleInboxTest", "DiplomaticChronicleSourceTest"}
+        self.assertTrue(required <= evidence.REQUIRED_UNIT)
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for name in evidence.REQUIRED_UNIT:
+                (directory / ("TEST-" + name + ".xml")).write_text(
+                    f'<testsuite><testcase classname="fixture.{name}" name="executed"/></testsuite>')
+            for missing in required:
+                path = directory / ("TEST-" + missing + ".xml")
+                raw = path.read_bytes()
+                path.unlink()
+                with self.subTest(missing=missing), self.assertRaisesRegex(ValueError, missing):
+                    evidence.verify_unit(directory)
+                path.write_bytes(raw)
+            self.assertEqual(len(evidence.REQUIRED_UNIT), evidence.verify_unit(directory))
+
+    def test_local_scouting_requires_actual_execution_and_all_three_model_suites(self):
+        missing = "actualLocalInspectorWorkRetainsDistinctPausedAndReloadedGateSurveys".lower()
+        self.assertIn(missing, evidence.REQUIRED_NATIVE)
+        self.assertTrue({"NativeGateSurveyTest", "NativeGateSurveyCodecTest", "NpcScoutingPolicyTest"}
+                        <= evidence.REQUIRED_UNIT)
+        names = evidence.REQUIRED_NATIVE - {missing}
+        path = self.report('<testsuite>' + ''.join(f'<testcase name="{name}"/>' for name in names) + '</testsuite>')
+        with self.assertRaisesRegex(ValueError, missing):
+            evidence.verify_native(path)
+
 
 if __name__ == "__main__":
     unittest.main()

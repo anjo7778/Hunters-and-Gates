@@ -269,9 +269,10 @@ public final class NativeSocietyDivineReachabilityGameTests {
         }
         @Override boolean moveToEncounter(Vec3 position) throws Exception {
             if (nativeTransit == null) nativeTransit = new NativeDivineTransitNavigation(this);
+            if (nativeTransit.advanceSettlement()) return false;
             if (nativeTransit.observeCorridorTick()) return false;
             if (nativeTransit.reached(position)) { nativeTransit.complete(); return true; }
-            var step = nativeTransit.next(position); if (step == null) return false;
+            var step = nativeTransit.next(position); if (nativeTransit.advanceSettlement() || step == null) return false;
             var before = hunter.player.position();
             super.moveWithinOriginalParty(step);
             nativeTransit.moved(before, hunter.player.position());

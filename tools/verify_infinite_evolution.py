@@ -110,6 +110,16 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "realPaidLocalPorterWorkUsesOneNativeXpOwnerAndFileReceipt",
     "pausedLocalPorterWorkStaysConsumedBeforeAFreshPaidBatch",
     "localPorterEvidenceRejectsReplacedOwnersAndPublicTransfer",
+    "actualComboEarnsTheSinglePaidInnateAndContinuesItsNativeDamage",
+    "originalCalculatorsSettersAndKnownExtrasKeepTheirOwnTerms",
+    "realInterveningWritesUnknownExtrasAndRestoredSessionsCannotBorrowContinuation",
+    "recoverableNativeUnderflowRejectsEvenAnIdenticalLaterZeroWrite",
+    "genuineDualCombosObserveTheOriginalOffhandSwapAndRestoreIt",
+    "originalPaidCustodyAndNativeFileReopenRetainOnlyPrivateHistory",
+    "pausedAndMalformedOptionalHistoryPreserveOriginalNativeCustody",
+    "artifactCapacityAndObservedOwnerReplacementCannotMintCompletedHistory",
+    "originalSoleAdultHeirSettlementHasExactPrivateArtifactHistory",
+    "actualLocalInspectorWorkRetainsDistinctPausedAndReloadedGateSurveys",
 ))
 REQUIRED_WITHOUT_SOCIETY = frozenset({
     "actualmanualpracticewithoutsocietykeepspaidcastcostsandreturnswithoutmastery",
@@ -150,8 +160,12 @@ REQUIRED_UNIT = frozenset((
     "NativeNpcMiningStorageTest", "NativeNpcMiningPolicyTest", "NativeNpcMiningBytecodeTest",
     "NativePlayerLevelArithmeticTest", "RetainedDefenseJournalTest",
     "NativePlayerPhysicalMathTest", "PlayerPhysicalPolicyTest",
+    "NativeEpicPhysicalMathTest",
     "NativeLocalLogisticsReceiptTest", "NativeLocalLogisticsCodecTest", "NpcLogisticsPolicyTest",
+    "NativeGateSurveyTest", "NativeGateSurveyCodecTest", "NpcScoutingPolicyTest",
     "MonsterEssenceGrowthTest",
+    "UniqueAegisHistoryTest", "ArtifactChronicleSourceTest",
+    "WorldChronicleTest", "ChronicleInboxTest", "DiplomaticChronicleSourceTest",
 ))
 
 

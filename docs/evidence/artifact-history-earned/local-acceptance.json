@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "scope": "fresh native earned NPC Eternal Aegis acquisition with prospectively adopted private history and independent original-file readback; controlled fixture prerequisites disclosed",
+  "published_base": "b3ac8706301a55e8e1fc411f9274f610de1e25a5",
+  "source_mode": "working_tree_diagnostic",
+  "result": {
+    "process_exit": 0,
+    "seconds": 80.5,
+    "source_unchanged": true,
+    "compiled_unchanged": true,
+    "inputs_sha256": "906135794ac9774c3fd19dee83daf8c395a7c74430ab1052ab8b2336c917ea0a",
+    "original_acquisition": {
+      "schema": 1,
+      "scope": "native_npc_first_aegis_acquisition",
+      "status": "pass",
+      "test": "huntersgates:npc_aegis_native_acquisition",
+      "expected": 1,
+      "passed": 1,
+      "fresh_world_run": "e85b3c8b-ea13-4e97-ab49-a3d7027bbd02",
+      "npc_first_owner": true,
+      "original_use_and_resale": true,
+      "artifact_sha256": {
+        "native.xml": "f190c80be911ca10362737ad934a8fa9c31a8f02242a3636f7dd61e030859f70",
+        "evidence.json": "3eb4d63ec56e449b1bc9ee477bab33cbb3dd90e6d3cba7a0e79a3a1f258e91d5",
+        "fresh-world.marker": "c89974a6c0d88e2d83a6389adbf7ecda13d93a3459239568e9cb60e834c134bc",
+        "source-manifest.json": "2d6a46436cc36e05ab9c459c17387bb3213a6d33f51cf25788f4ec1a47eb3c45",
+        "native-data/npc-aegis-acquired-inventory.nbt": "d895d8637acec5e322951f532d28ea0c399e80d9b79113bab88df349d50fbbcc",
+        "native-data/huntersgates_unique_aegis.dat": "2537c7b92f916f4a39c8d600338c6379e50ec963ed991ce845f0e4ddd17c617c",
+        "native-data/npc-aegis-funded-escrow.nbt": "fa3327d29a2ae634a6170e8c9eec876b729422d89f0beba0349e29267aa2e586",
+        "native-data/npc-aegis-restored-escrow.nbt": "51c91770dd49af738abe4a01ec9dbe68d1ba7fef48d43bf197786f614ef3a62e",
+        "native-data/npc-aegis-restored-ledger.dat": "03667d3a6a8b07082c418d69e0484c1873bb6056c97c8357ed271b8eb6b84730"
+      },
+      "source_manifest_sha256": "2d6a46436cc36e05ab9c459c17387bb3213a6d33f51cf25788f4ec1a47eb3c45",
+      "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+      "source_files": 3213,
+      "compiled_files": 3816,
+      "workspace_bytes_verified": true
+    },
+    "original_reader_exit": 0,
+    "history_reader_exit": 0,
+    "archive": {
+      "archive": "/workspace/scratch/af47a23e3dc5/build-support/artifact-history-earned-first-native-world.tar.gz",
+      "archive_sha256": "107c53cef4f51e550fbef87d032527b5543df2e2c0e56378423032e940d0c89d",
+      "archive_bytes": 11779661,
+      "original_bytes": 25875604,
+      "archive_readback_all_hashes_verified": true
+    }
+  },
+  "history_readback": {
+    "schema": 1,
+    "status": "pass",
+    "crash_atomicity_claimed": false,
+    "acquisition": {
+      "scope": "fresh native earned NPC acquisition plus private final custody history",
+      "result_sha256": "bf89c5719f07278051b4e82fb2a1b4b3574428b30d505d30f88c232d949baef4",
+      "original_acquisition": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "e85b3c8b-ea13-4e97-ab49-a3d7027bbd02",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "f190c80be911ca10362737ad934a8fa9c31a8f02242a3636f7dd61e030859f70",
+          "evidence.json": "3eb4d63ec56e449b1bc9ee477bab33cbb3dd90e6d3cba7a0e79a3a1f258e91d5",
+          "fresh-world.marker": "c89974a6c0d88e2d83a6389adbf7ecda13d93a3459239568e9cb60e834c134bc",
+          "source-manifest.json": "2d6a46436cc36e05ab9c459c17387bb3213a6d33f51cf25788f4ec1a47eb3c45",
+          "native-data/npc-aegis-acquired-inventory.nbt": "d895d8637acec5e322951f532d28ea0c399e80d9b79113bab88df349d50fbbcc",
+          "native-data/huntersgates_unique_aegis.dat": "2537c7b92f916f4a39c8d600338c6379e50ec963ed991ce845f0e4ddd17c617c",
+          "native-data/npc-aegis-funded-escrow.nbt": "fa3327d29a2ae634a6170e8c9eec876b729422d89f0beba0349e29267aa2e586",
+          "native-data/npc-aegis-restored-escrow.nbt": "51c91770dd49af738abe4a01ec9dbe68d1ba7fef48d43bf197786f614ef3a62e",
+          "native-data/npc-aegis-restored-ledger.dat": "03667d3a6a8b07082c418d69e0484c1873bb6056c97c8357ed271b8eb6b84730"
+        },
+        "source_manifest_sha256": "2d6a46436cc36e05ab9c459c17387bb3213a6d33f51cf25788f4ec1a47eb3c45",
+        "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+        "source_files": 3213,
+        "compiled_files": 3816,
+        "workspace_bytes_verified": true
+      },
+      "phases": 7,
+      "private_receipts": 4,
+      "scheduled_original_import": true
+    }
+  },
+  "original_observations": {
+    "native_public_party_admission": true,
+    "npc_profile": "8a9e69bb-3d1e-4cba-9150-2d0615c0ad0e",
+    "npc_raid_body": "04655cbd-a37a-4473-b20b-5b73e93b9278",
+    "npc_rank": "S",
+    "npc_power": 12824,
+    "npc_system_or_god_access_granted": false,
+    "controlled_entrant_and_helpers": true,
+    "nonwinning_helpers_ai_paused": true,
+    "helper_survival_control": "exact_native_body_incoming_damage_cancellation",
+    "helper_survival_interventions": 260,
+    "helper_survival_damage_types": [
+      "fall",
+      "inWall",
+      "mob"
+    ],
+    "controlled_navigation_steps": 250,
+    "maximum_player_navigation_step": 4.0,
+    "boss_health_unmodified": true,
+    "boss_ai_unmodified": true,
+    "boss_initial_health": 5672.7998046875,
+    "native_god_protection_unchanged": true,
+    "native_npc_attacks": 97,
+    "native_npc_damage_hits": 91,
+    "native_npc_damage": 5162.247711181641,
+    "actual_death_events": 1,
+    "actual_drop_events": 1,
+    "original_core_drop": "b5ffdff6-d551-4fcc-9f91-e62ebe3e5267",
+    "core_collected_before_player": true,
+    "native_return": true,
+    "actual_funded_frame_price": 20,
+    "prerequisite_stock_preprovisioned": true,
+    "original_core_and_frame_consumed": true,
+    "npc_first_owner": true,
+    "actual_npc_ward": true,
+    "native_seven_day_resale": true,
+    "controlled_native_simulation_cycles": true,
+    "seven_elapsed_gameplay_days": false,
+    "native_cycle_before": 1,
+    "native_cycle_after": 18,
+    "cycle_control": "HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance",
+    "native_return_injured": false,
+    "native_return_recovery_cycles": 0,
+    "stale_bearer_denied": true,
+    "cooldown_preserved": true,
+    "production_ledger_reloaded_from_disk": true,
+    "inventory_reloaded_from_disk": true,
+    "original_event_replay_denied": true,
+    "sole_final_original": true,
+    "native_elapsed_ticks": 2867
+  },
+  "history_phase_manifest": {
+    "schema": 1,
+    "status": "pass",
+    "scope": "original_earned_npc_aegis_history",
+    "fresh_world_run": "e85b3c8b-ea13-4e97-ab49-a3d7027bbd02",
+    "scheduled_archive_observed": true,
+    "phases": {
+      "adopted": {
+        "native_cycle": 1,
+        "native_tick": 54,
+        "files": {
+          "data/hunter_society.dat": "05681472a89b81326ae19a3d1ceb46ff1f36ded1a37ce3a42c083b9b6358fe29",
+          "data/huntersgates_unique_aegis.dat": "2cfaec2121c41139be74525540900e43eb08acca1ff61aebf4f415aa4f87ce92",
+          "data/huntersgates_countries.dat": "40b5db4b13c6cd9d888fd4581e1868b09bb310af8a66916b567b1f94612295d2",
+          "playerdata/2c2ab455-98e2-4e30-825f-f631cf99b47a.dat": "1c74f17bb37df5d9c26c7215a7247f11b519ce02d27a0b73d6ed49af9b849f0c"
+        },
+        "players": [
+          "2c2ab455-98e2-4e30-825f-f631cf99b47a"
+        ]
+      },
+      "core-recovered": {
+        "native_cycle": 1,
+        "native_tick": 2553,
+        "files": {
+          "data/hunter_society.dat": "b29528a0f7dd71dcc31ca383024d692fa02d6aa881168a41e6ed2c561f7d5cd4",
+          "data/huntersgates_unique_aegis.dat": "0a9532077734fb5ff626e3e9bef9d6c1e0c8d886464d342f811cb672cd13b78f",
+          "data/huntersgates_countries.dat": "cb02dddc222df90ccbf3cb57af3420337a605be0ab03821f89e6bafb8c5da3b1",
+          "playerdata/2c2ab455-98e2-4e30-825f-f631cf99b47a.dat": "4fa9918d25c3f99a34369252ca0976d644eb36f82934e430a5a0c352493d3918"
+        },
+        "players": [
+          "2c2ab455-98e2-4e30-825f-f631cf99b47a"
+        ]
+      },
+      "restored": {
+        "native_cycle": 8,
+        "native_tick": 2687,
+        "files": {
+          "data/hunter_society.dat": "207c102273cc51f4a19ec3228cfd7d1d0bbad91c71dd0824842d7230af4d583b",
+          "data/huntersgates_unique_aegis.dat": "03667d3a6a8b07082c418d69e0484c1873bb6056c97c8357ed271b8eb6b84730",
+          "data/huntersgates_countries.dat": "fb15e264c2f18f52be7c1be307c51ec2d91930a25cf22d3f0ffd073cc69ed336",
+          "playerdata/2c2ab455-98e2-4e30-825f-f631cf99b47a.dat": "f66487c334e805019a6c200883c52f733952a6f880879be8762a322e013f4ef4"
+        },
+        "players": [
+          "2c2ab455-98e2-4e30-825f-f631cf99b47a"
+        ]
+      },
+      "funded": {
+        "native_cycle": 15,
+        "native_tick": 2908,
+        "files": {
+          "data/hunter_society.dat": "1e67b6e186f8756464daf39c1f1cfb77578a2d755afd276858d89e1a39e84e38",
+          "data/huntersgates_unique_aegis.dat": "355413e7e565182fb3dd61cc4ab38dad675ab5bdf0b867dc2205e434a1d1b11d",
+          "data/huntersgates_countries.dat": "01ca7ef4708136cd817352a42354d081de8dedae40171f5981be2f5cb565b731",
+          "playerdata/2c2ab455-98e2-4e30-825f-f631cf99b47a.dat": "da020274e07b3983d2a6684327e22b426a4faa7ccee582fde21273c3581bcd48"
+        },
+        "players": [
+          "2c2ab455-98e2-4e30-825f-f631cf99b47a"
+        ]
+      },
+      "auction-settled": {
+        "native_cycle": 18,
+        "native_tick": 2908,
+        "files": {
+          "data/hunter_society.dat": "d102cdec6b6557d7ac0c722d8747a9aa070b26ba6c37caebe83141e39cca53c1",
+          "data/huntersgates_unique_aegis.dat": "109d72d102357b0f2e70912f50b8d11ab7c697d8c51e9824dc504a14547c18a8",
+          "data/huntersgates_countries.dat": "01ca7ef4708136cd817352a42354d081de8dedae40171f5981be2f5cb565b731",
+          "playerdata/2c2ab455-98e2-4e30-825f-f631cf99b47a.dat": "da020274e07b3983d2a6684327e22b426a4faa7ccee582fde21273c3581bcd48"
+        },
+        "players": [
+          "2c2ab455-98e2-4e30-825f-f631cf99b47a"
+        ]
+      },
+      "withdrawn": {
+        "native_cycle": 18,
+        "native_tick": 2908,
+        "files": {
+          "data/hunter_society.dat": "e538d729520dbde1e7eb541afa7367414a09872523dbfb29836c5f68af2d15be",
+          "data/huntersgates_unique_aegis.dat": "2537c7b92f916f4a39c8d600338c6379e50ec963ed991ce845f0e4ddd17c617c",
+          "data/huntersgates_countries.dat": "01ca7ef4708136cd817352a42354d081de8dedae40171f5981be2f5cb565b731",
+          "playerdata/2c2ab455-98e2-4e30-825f-f631cf99b47a.dat": "90663c2ddb92e31347c0748b579e12bd547ee235f5619d8116f071d5e5d935cb"
+        },
+        "players": [
+          "2c2ab455-98e2-4e30-825f-f631cf99b47a"
+        ]
+      },
+      "archived": {
+        "native_cycle": 18,
+        "native_tick": 2921,
+        "files": {
+          "data/hunter_society.dat": "fe9d3d2106677a3bdd6177894d48d8bbca5e71957c7a48b72c54855f2d061694",
+          "data/huntersgates_unique_aegis.dat": "2537c7b92f916f4a39c8d600338c6379e50ec963ed991ce845f0e4ddd17c617c",
+          "data/huntersgates_countries.dat": "ccaebf8fb682bf723f49b119340438c89ce22fcd827974349771d64ba0547cce",
+          "playerdata/2c2ab455-98e2-4e30-825f-f631cf99b47a.dat": "7f92fd08bc0ffc7163bb408e60f4d44a142c232977283dc177d8543f8b6d21f4"
+        },
+        "players": [
+          "2c2ab455-98e2-4e30-825f-f631cf99b47a"
+        ]
+      }
+    },
+    "geography_prerequisite": "Existing healthy world country owner and actual country0 capital; configured Chronicle seed/start preserved",
+    "history_adoption_prerequisite": "Explicit test-controlled optional adoption before native admission/discovery; no receipt is supplied",
+    "settlement_observation": "Original advance budget1 retains the actual new NPC payable behind existing player payables; ordinary delivery resumes afterward"
+  },
+  "artifact_source_sha256": {
+    "addon/build.gradle": "61c23042cd9fea2e8cc9cfb9218152a63d4c7c373fda7768694296a69ed650f5",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyArtifactHistoryGameTests.java": "d862f0273841000ee9cbb6d6867c5898b6e219ac4059ca68ea71b4e46a78f015",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateRightsGameTests.java": "be0bbd1d0f9c29a7d75f01a2f2744ad32e5286643fa59ba613cf5db2f15b002f",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "c5fe703135bbf4e2ba64deb818f6d1d1aaf3b9713aa5cf4c79b86d4d37c72b52",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "117fd71135bff4fd4bc20c0c3fe2db471bbab7edb8e0694fafbb8802c1beeb88",
+    "addon/src/main/java/com/huntersandgates/command/HistoryCommands.java": "f02e7898fb4a4bea5062df4c7b636e11e824e8e2ba1e877b2f712409c5728831",
+    "addon/src/main/java/com/huntersandgates/equipment/NativeAegisHistory.java": "54c2c5170a9cb79db2bf46a0bfb65c981d8a77c2f02210c5da6d8d37b2279179",
+    "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisHistory.java": "c942cc4c5b04dbfc1df07cf963060014aff79e2f4cc9479838809b358a6957a4",
+    "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisLedger.java": "f1c50608843f259134972772ca17f9ed5a15dd8d4a8920429d3457c826560ace",
+    "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisService.java": "3e5d545cc0e2ea46f20884bc7c95621a2e21376c3963a161b0bbe862f72d76a6",
+    "addon/src/main/java/com/huntersandgates/history/ArtifactChronicleSource.java": "ddffb4f882461627664b7e735a57297e654afe1a4e0ef7749424d0d85312cbd6",
+    "addon/src/main/java/com/huntersandgates/history/NativeChronicleRuntime.java": "683c84d3fb959a6b4fad9c52ddfb24448dbf45c2134bd6ea3d1f24d1bb3260f2",
+    "addon/src/main/java/com/huntersandgates/history/WorldChronicle.java": "9c054493c9b23c684e38bc6dbabca6883ad5066558a7c395bc71bbf93521bcf3",
+    "addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java": "7128e2c3caa5597ba4bd6c5f87eb6edb745c7c494a7acefad4dadee23a033f2d",
+    "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java": "8128d3ec057c36d29cdc674417f9724a4912919906d925acf648589a0e75b1c8",
+    "addon/src/test/java/com/huntersandgates/equipment/UniqueAegisHistoryTest.java": "f7ab504e334cee746059462752ab3cf29223e5385b3a424e0f5ae7b625953bf6",
+    "addon/src/test/java/com/huntersandgates/history/ArtifactChronicleSourceTest.java": "6c5531a9b9f7b96f13f0549a6a61c3fcb79def954cc4eabeaa447fcc7121aac2",
+    "docs/ARTIFACT_CUSTODY_HISTORY.md": "d4057f6b17cbd12d3e2e2aba80b698a52868f74bb3e645235ef1f02c375d84b6",
+    "tools/test_verify_artifact_history.py": "499c1325acb9b99d7caa76a74d57b7e239eeb340a3375d065564dfcc8149c545",
+    "tools/verify_artifact_history.py": "fa2e092f6a3e016d77318143e2597cda24f8de05896707af2c5cb0c079776956"
+  },
+  "route_class_sha256": {
+    "addon/build/classes/java/main/com/huntersandgates/equipment/NativeAegisHistory$1.class": "66e0aa2482930ed870ee6f3b648ddd6ebd7cafe1244d1bbb31d5364a06dfe024",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/NativeAegisHistory$Capture.class": "c5509a94502787f267ff02cfc6f1d1dbd55f04666dc837e55329ed98a754e774",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/NativeAegisHistory$Edit.class": "c9209ed58c18589254ba9051a27cf8c1a2133cb8410cb640a835a85a03b77659",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/NativeAegisHistory$None.class": "3cf233b6561e2d872e8616b33c5ee4b3841b02bffcd7dc47d4b00aa1d96d71dd",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/NativeAegisHistory$Society$ActorWitness.class": "ca1586a40359c55f1aea6102583260edc1b97d46d0825e7b9423f3c5a5fa0678",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/NativeAegisHistory$Society$Auction.class": "4b1eed91d7a39642ab85de51b3d109418592e3c632d924735db1363c8dd5c865",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/NativeAegisHistory$Society$Context.class": "7b8fd9cdb7aa3277fd41d7852ce6abe07e737e92ef8f29650347744f0749073f",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/NativeAegisHistory$Society$Scope.class": "a8408f663fb7cdf3ecdc3d8df0d2905c762e4485c1c5b4c1238ed8dec3c143fe",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/NativeAegisHistory$Society.class": "fa192e3c61037b2b95e0387244272299a478549e142a504bbc1802e134241200",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/NativeAegisHistory.class": "90aa5a973388bfd5680e592bca6b1ea9ee2ec5a4ca4f7b555b052b4f7157d5ad",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$Actor.class": "ad7dce47ee5f390ad7b430e6ed86a76103247ddd2eb3791b7cb06717a1364239",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$ActorKind.class": "645b98a5d47d24b5f085016b099a61891dff71e7bb73cceecc52b853118b64fb",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$Append.class": "0925233584f7b45b449f41abdc6d2a0929accce388fe9e1f55c504bb1f2961d1",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$Baseline.class": "8eab83f0f0c96ef69a8055e6e4b576a35d92277a89e9dbda9c06851be43a166a",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$Gap.class": "f752cbd0701efdf865161fac5688439b2a8778bfcc29210102008b0be1c1e863",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$GapKind.class": "a50a1f1d4b6bc4b83ce67c1502db71cc537ac8f3dafba7fea3aff69aa1e2ce83",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$Kind.class": "9a37dbf7cf6d43bdc76c4dcd119c0930e67e48eb818995c6d7774e6f32d1b900",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$Mark.class": "9b2d91b6e20376c79878fd6661abd46144ed0164a0da090f08331c1ead7d5c97",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$Observation.class": "616d41148577436e3d1e10b9f8ec3d6c8de5a562ee714df8503eebb4b3fa80ff",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$Receipt.class": "bf88f345ab6e405bcfd04c06aca0c74c287d3e5c49a8a8d54b5aec4457b3871e",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$Snapshot.class": "576557bf6c2cc92885838069ed1847b3023f3f21e5a613bd22641fa8561542ba",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$Stage.class": "5aadf125d22fb1f91bffe1344f1306346fb092b772dec03617a0005b68551451",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$State.class": "e79913068608c040d52a2f302355c6f5f09b8e377d697a5b17cb8053115c3568",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory$Status.class": "b941bbec0008b852e465645f8b6cfa125ac1ebdb0cb133004253d833321cf803",
+    "addon/build/classes/java/main/com/huntersandgates/equipment/UniqueAegisHistory.class": "cb255e4726c14cfba3895bcdfb587290c5932a3c6d80d258a91658808a5bd305",
+    "addon/build/classes/java/main/com/huntersandgates/history/ArtifactChronicleSource$1.class": "2ee423f1754fba77c5a22b37dc32f3ad9bc313b099cc7233035560395d51326a",
+    "addon/build/classes/java/main/com/huntersandgates/history/ArtifactChronicleSource$Progress.class": "e98f6eb6dd11825af824c19eaced413f71eee6c08c064d05a7bf864e5cb7cb9f",
+    "addon/build/classes/java/main/com/huntersandgates/history/ArtifactChronicleSource.class": "cfbc338c611fd21526bb21dd21327ff2dec3251739d7781b6a5ae0acd967e9d3",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGateRightsGameTests$Fixture.class": "a92d5937f21509d3f2d653bfc698c1558a817ab455c76fc0404c969f5cf69d4c",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGateRightsGameTests$PreparedTest.class": "ab60344fc2b65453a408340f49db8acbc04a6bb46f3aff409da4f878346a60fa",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGateRightsGameTests.class": "2b07719749a804ceb4781d3ed528a05dc5816a3594b7c6ddd08e4eb5156be32b",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$1.class": "7519f3adf7415c8ffd4831f71150948dd112a48219b65e9aec707656da900f60",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Cleanup.class": "c9a4aec4eac6bd2f50ce903b62fd34c4526644485fe5fd2877d9feb4b7b7aa46",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Fixture.class": "01abdd26932c35ce2a33a187b36170b0bc0dfe11a0c58846dc3119cf1740a8db",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.class": "b814d6ade46569ead969486286cc5990ff42932cf9dde8295801d8fcd3b7c557",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$1.class": "ecc99677252dae04e389c5958813f8c227a204c81dc53eba0ea6e8a770b34898",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture$MeleeApproach.class": "bb7fe48482261c845aba7a0d7b64de58b47f8b8e8e7521bbe3fd75e66749e785",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture.class": "dc5262ef934bef5a6d68352c2a180212c457ecc7fd92bb1fadc3a78bba710a29",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.class": "c7b7808a5d5cd42dfffd816ab11df9861fba9809a9c84a467a607a2d6b4bd406"
+  },
+  "original_evidence_sha256": {
+    "build-support/artifact-history-earned-first-result.json": "ff848cf736f0f4902793915fa6510d9a12d2e67d4b776ed0c679a64a5b001345",
+    "build-support/artifact-history-earned-first-history-readback.json": "a400a27a36572dc18164750a0d79a4410fa053730d1e60c33f0d201ed452f97e",
+    "build-support/artifact-history-earned-first-inputs.json": "906135794ac9774c3fd19dee83daf8c395a7c74430ab1052ab8b2336c917ea0a",
+    "build-support/artifact-history-earned-first.log": "16218260657a7980a8e024694dfedc51c39410bc6e48e92a1c8105b7afa019eb",
+    "build-support/artifact-history-earned-first-native-world-originals/gametest-results.xml": "f190c80be911ca10362737ad934a8fa9c31a8f02242a3636f7dd61e030859f70",
+    "build-support/artifact-history-earned-first-native-world-originals/npc-aegis-acquisition-evidence.json": "3eb4d63ec56e449b1bc9ee477bab33cbb3dd90e6d3cba7a0e79a3a1f258e91d5",
+    "build-support/artifact-history-earned-first-native-world-originals/npc-aegis-acquisition-source.json": "2d6a46436cc36e05ab9c459c17387bb3213a6d33f51cf25788f4ec1a47eb3c45",
+    "build-support/artifact-history-earned-first-native-world-originals/artifact-history-evidence/acquired/result.json": "bf89c5719f07278051b4e82fb2a1b4b3574428b30d505d30f88c232d949baef4"
+  },
+  "runtime_success_does_not_cover": [
+    "unassisted population frequency or unmodified entrant prerequisites",
+    "seven elapsed gameplay days; resale uses disclosed original cycle transitions",
+    "cross-file hard-crash atomicity",
+    "separate cold-JVM restart of artifact history",
+    "rendered owner commands",
+    "active cities/transport/TACZ runtime profile",
+    "arbitrary other artifact histories or all EQ-01 behaviors",
+    "hosted CI acceptance for the later published source"
+  ]
+}

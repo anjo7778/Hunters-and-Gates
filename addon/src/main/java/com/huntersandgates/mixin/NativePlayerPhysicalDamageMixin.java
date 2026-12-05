@@ -1,6 +1,7 @@
 package com.huntersandgates.mixin;
 
 import com.huntersandgates.progression.NativePlayerPhysicalRuntime;
+import com.huntersandgates.progression.NativePhysicalObservations;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,6 +18,7 @@ public abstract class NativePlayerPhysicalDamageMixin {
     private boolean hg$bindNativePhysicalContainer(LivingEntity target, DamageContainer container,
                                                    Operation<Boolean> original) {
         NativePlayerPhysicalRuntime.incomingNativeContainer(target, container);
+        NativePhysicalObservations.incoming(target, container);
         return original.call(target, container);
     }
 }

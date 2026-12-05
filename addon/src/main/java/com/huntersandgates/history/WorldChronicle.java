@@ -66,7 +66,9 @@ public final class WorldChronicle {
         HUNTER_MEMORIAL_INSTALLED, CITY_REPAIR_NEEDED,
         STORY_CITY_AID_ACCEPTED, STORY_CITY_AID_COMPLETED, STORY_CITY_AID_ABANDONED,
         STORY_CITY_REPAIR_ACCEPTED, STORY_CITY_REPAIR_COMPLETED, STORY_CITY_REPAIR_ABANDONED,
-        STORY_CITY_RESCUE_ACCEPTED, STORY_CITY_RESCUE_DISPATCHED, STORY_CITY_RESCUE_COMPLETED, STORY_CITY_RESCUE_ABANDONED
+        STORY_CITY_RESCUE_ACCEPTED, STORY_CITY_RESCUE_DISPATCHED, STORY_CITY_RESCUE_COMPLETED, STORY_CITY_RESCUE_ABANDONED,
+        ARTIFACT_CORE_RECOVERED, ARTIFACT_RESTORED, ARTIFACT_PLAYER_HANDOFF,
+        ARTIFACT_ESCROW_DEPOSITED, ARTIFACT_ESCROW_WITHDRAWN, ARTIFACT_AUCTION_SETTLED, ARTIFACT_ESTATE_SETTLED
     }
     public enum Result { ADDED, DUPLICATE, CONFLICT, MISSING_CAUSE, FULL }
     public enum Offer { QUEUED, ALREADY_QUEUED, ALREADY_RECORDED, CONFLICT, FULL }
@@ -83,6 +85,17 @@ public final class WorldChronicle {
             subjects = checkedLinks(subjects);
             causes = checkedLinks(causes);
             if (causes.contains(id)) throw new IllegalArgumentException("Self cause");
+            if (kind.name().startsWith("ARTIFACT_")) {
+                int expected = switch (kind) {
+                    case ARTIFACT_CORE_RECOVERED, ARTIFACT_PLAYER_HANDOFF,
+                            ARTIFACT_ESCROW_DEPOSITED, ARTIFACT_ESCROW_WITHDRAWN -> 3;
+                    case ARTIFACT_AUCTION_SETTLED, ARTIFACT_ESTATE_SETTLED -> 5;
+                    case ARTIFACT_RESTORED -> subjects.size() == 2 ? 2 : 4;
+                    default -> throw new IllegalArgumentException("Unknown private artifact observation");
+                };
+                if (origin != Origin.COMMITTED || visibility != Visibility.PRIVATE || !causes.isEmpty() || subjects.size() != expected)
+                    throw new IllegalArgumentException("Invalid private artifact observation");
+            }
             if (kind == Kind.AWAKENING_WITNESSED_PRIVATE &&
                     (origin != Origin.COMMITTED || visibility != Visibility.PRIVATE ||
                             subjects.size() != 1 || !causes.isEmpty()))

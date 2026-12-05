@@ -118,9 +118,23 @@ def fixture():
     return row, originals
 
 
-def motion_fixture(player, body, start, end, coarse=None):
+def ground_fixture(body, coarse, *, height=None, block="minecraft:stone", shape=None):
+    """Synthetic original-owner floor result for independent corruption controls, never runtime evidence."""
+    cell = [math.floor(n) for n in coarse]; below = [cell[0], cell[1] - 1, cell[2]]
+    height = coarse[1] if height is None else height
+    if shape is None: shape = [[*below, below[0] + 1, height, below[2] + 1]]
+    return dict(owner="net.minecraft.world.entity.ai.navigation.PathNavigation.getGroundY",
+                floor_owner="net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getFloorLevel", body=body,
+                navigation_class="net.minecraft.world.entity.ai.navigation.GroundPathNavigation", coarse_node=list(coarse),
+                cell=cell, below=below, block=block, block_state="Block{" + block + "}",
+                below_air=block in ("minecraft:air", "minecraft:cave_air", "minecraft:void_air"), collision_shape=deepcopy(shape),
+                shape_context="BlockState.getCollisionShape(BlockGetter,BlockPos)", returned_y=height,
+                target=[coarse[0], height, coarse[2]], read_only=True)
+
+
+def motion_fixture(player, body, start, end, coarse=None, physical=None):
     """Reader-only data; this does not execute the native collision owner."""
-    coarse = list(end if coarse is None else coarse)
+    coarse = list(end if coarse is None else coarse); physical = list(coarse if physical is None else physical)
     def observed(identity):
         x, y, z = start
         ex, ey, ez = end
@@ -131,13 +145,17 @@ def motion_fixture(player, body, start, end, coarse=None):
                        block_position=[math.floor(ex), floor, math.floor(ez)], block="minecraft:stone", block_state="Block{minecraft:stone}",
                        collision_shape=[[math.floor(ex), floor, math.floor(ez), math.floor(ex) + 1, ey, math.floor(ez) + 1]], intersects_probe=True)
         return dict(id=identity, before=list(start), box=[x - .3, y, z - .3, x + .3, y + 1.8, z + .3],
-                    request=[coarse[i] - start[i] for i in range(3)], on_ground=True, max_up_step=.6,
+                    request=[physical[0] - start[0], 0 if physical[1] > start[1] + 1.0e-7 else physical[1] - start[1], physical[2] - start[2]],
+                    request_basis="horizontal_original_step" if physical[1] > start[1] + 1.0e-7 else "native_ground_target",
+                    on_ground=True, max_up_step=.6,
                     calculated=True, allowed=[end[i] - start[i] for i in range(3)], resolved=list(end),
-                    coarse_vertical_delta=coarse[1] - start[1], additional_step_height=end[1] - coarse[1], support=support,
+                    coarse_vertical_delta=coarse[1] - start[1], physical_vertical_delta=physical[1] - start[1],
+                    additional_step_height=end[1] - physical[1], support=support,
                     raw_block_shapes=[], raw_entity_shapes=[], resolved_block_shapes=[], resolved_entity_shapes=[],
                     sweep_block_shapes=[], sweep_entity_shapes=[], raw_no_collision=True, resolved_no_collision=True,
                     raw_block_clear=True, raw_entity_clear=True, resolved_block_clear=True, resolved_entity_clear=True, read_only=True)
-    return dict(owner="net.minecraft.world.entity.Entity.collide", coarse_node=coarse, player=observed(player), body=observed(body),
+    return dict(owner="net.minecraft.world.entity.Entity.collide", coarse_node=coarse, ground=ground_fixture(body, coarse, height=physical[1]),
+                player=observed(player), body=observed(body),
                 same_horizontal_node=True, same_resolved_feet=True, within_original_step=True, original_sturdy_floor=True,
                 original_supported=True, movement_scope="controlled_placement_after_native_collision", refusal="none")
 
@@ -170,7 +188,7 @@ def entry_fixture():
                         retained_route_chunks=dict(target=readiness_fixture([8.5, 97, 2.5], time)), ticket_count=4)
             value["candidate_search"] = candidate_fixture(value)
             return value
-        return dict(schema=7, instance=row["instance"], player=player, body=row["body"], rooms=[
+        return dict(schema=10, instance=row["instance"], player=player, body=row["body"], rooms=[
             dict(room="slrdungeons:the_absolute_being_entrance", structure="slrdungeons:test_entrance", bounds=[0, 96, 0, 3, 101, 4]),
             dict(room="slrdungeons:the_absolute_being_lair", structure="slrdungeons:test_lair", bounds=[8, 96, 0, 11, 101, 4])],
             connections=[[3, 97, 1, 8, 99, 3]], native_path_steps=3,
@@ -381,7 +399,7 @@ class DivineEntryScopeRejections(unittest.TestCase):
         step["motion"]["original_sturdy_floor"] = False
         shape = [4.4375, 97, 2.4375, 4.5625, 98, 2.5625]
         for key in ("player", "body"):
-            step["motion"][key]["on_ground"] = False
+            step["motion"][key].update(on_ground=True, max_up_step=1.0)
             step["motion"][key]["sweep_block_shapes"] = [shape.copy()]
             step["motion"][key]["support"].update(block="minecraft:iron_bars",
                     block_state="Block{minecraft:iron_bars}[east=false,north=false,south=false,waterlogged=false,west=false]",
@@ -424,7 +442,8 @@ class DivineEntryScopeRejections(unittest.TestCase):
     def test_coarse_native_elevation_is_distinct_from_the_extra_collision_step(self):
         row = self.thin_support_fixture(); body = row["native_transit"]["steps"][0]["motion"]["body"]
         self.assertEqual(1, body["coarse_vertical_delta"]); self.assertEqual(0, body["additional_step_height"])
-        self.assertLess(body["max_up_step"], body["coarse_vertical_delta"])
+        self.assertEqual(body["max_up_step"], body["coarse_vertical_delta"])
+        self.assertEqual(0, body["request"][1])  # original horizontal step, no supplied upward input
         verifier.verify_transit(row)
 
     def test_coarse_elevation_cannot_be_mislabeled_as_automatic_step_up(self):
@@ -445,7 +464,7 @@ class DivineEntryScopeRejections(unittest.TestCase):
         rejected = []
         for index in range(2, 2 + refusals):
             observed = motion_fixture(transit["player"], transit["body"], step["from"], [5.5, 98, 2.5], coarse)
-            observed.update(within_original_step=False, original_supported=False, refusal="native_feet_exceed_original_step")
+            observed.update(within_original_step=True, original_supported=False, refusal="original_support_absent")
             for key in ("player", "body"):
                 support = observed[key]["support"]
                 for field in ("block_position", "block", "block_state", "collision_shape"): support.pop(field)
@@ -463,7 +482,7 @@ class DivineEntryScopeRejections(unittest.TestCase):
         row = self.later_supported_node_fixture(); result = verifier.verify_transit(row)
         search = row["native_transit"]["steps"][1]["candidate_search"]
         self.assertEqual([2, 3], [candidate["node"] for candidate in search["candidates"]])
-        self.assertEqual("native_feet_exceed_original_step", search["candidates"][0]["reason"])
+        self.assertEqual("original_support_absent", search["candidates"][0]["reason"])
         self.assertEqual(3, result["measured_collide_steps"])
 
     def test_four_consecutive_candidates_remain_inside_the_existing_movement_bound(self):
@@ -480,7 +499,7 @@ class DivineEntryScopeRejections(unittest.TestCase):
 
     def test_skipped_reason_must_match_the_actual_native_collision_result(self):
         row = self.later_supported_node_fixture()
-        row["native_transit"]["steps"][1]["candidate_search"]["candidates"][0]["reason"] = "original_support_absent"
+        row["native_transit"]["steps"][1]["candidate_search"]["candidates"][0]["reason"] = "native_feet_exceed_original_step"
         with self.assertRaisesRegex(ValueError, "changed the actual collision refusal"): verifier.verify_transit(row)
 
     def test_candidate_cursor_cannot_hide_unconsumed_native_nodes(self):
@@ -726,6 +745,594 @@ class DivineEvidenceRejections(unittest.TestCase):
             path = Path(directory) / "native.dat"; field = b"\x03\x00\x01x\x00\x00\x00\x01"
             path.write_bytes(gzip.compress(b"\x0a\x00\x00" + field + field + b"\x00"))
             with self.assertRaises(ValueError): verifier.nbt(path)
+
+
+def landing_position_fixture(identity, feet, *, supported, grounded=False, tick=200, origin=None, velocity=None):
+    """Synthetic reader control only; no Java movement or native support query is executed."""
+    x, y, z = feet
+    support = dict(owner="net.minecraft.world.level.CollisionGetter.findSupportingBlock", entity=identity,
+                   context="net.minecraft.world.phys.shapes.CollisionContext.of(entity)",
+                   probe=[x - .3, y - 1.0e-6, z - .3, x + .3, y, z + .3], present=supported, intersects_probe=supported)
+    if supported:
+        floor = math.floor(y) if y % 1 else int(y) - 1
+        support.update(block_position=[math.floor(x), floor, math.floor(z)], block="minecraft:stone", block_state="Block{minecraft:stone}",
+                       collision_shape=[[math.floor(x), floor, math.floor(z), math.floor(x) + 1, y, math.floor(z) + 1]])
+    return dict(id=identity, dimension="sololeveling:dungeon_dimension_s", origin=list(feet if origin is None else origin), position=list(feet),
+                box=[x - .3, y, z - .3, x + .3, y + 1.8, z + .3], velocity=list([0, 0, 0] if velocity is None else velocity),
+                on_ground=grounded, entity_tick=tick, max_up_step=.6, block_shapes=[], entity_shapes=[], no_collision=True,
+                supported=supported, support=support, block_loaded=True, entities_loaded=True, position_ticking=True)
+
+
+def player_alignment_fixture(before, destination, *, supported, native_grounded, desired=None, obstruction=None):
+    """Synthetic packet/shape control, not a real native movement or support receipt."""
+    query = landing_position_fixture(before["id"], destination, supported=supported, grounded=before["on_ground"],
+                                     tick=before["entity_tick"], origin=before["position"], velocity=before["velocity"])
+    grounded = native_grounded and supported; called = before["position"] != destination
+    after = landing_position_fixture(before["id"], destination, supported=supported, grounded=grounded,
+                                     tick=before["entity_tick"], velocity=before["velocity"]) if called else deepcopy(before)
+    packet = dict(owner="net.minecraft.server.network.ServerGamePacketListenerImpl.handleMovePlayer",
+                  basis="bounded_horizontal_input_after_native_tick", before=deepcopy(before), position=list(destination),
+                  on_ground=grounded, teleport=7, called=True, returned=True, accepted=True, after=deepcopy(after)) if called else {}
+    desired = list(destination if desired is None else desired)
+    collision = motion_fixture(before["id"], before["id"], before["position"], destination, desired)["player"]
+    collision.update(request_basis="horizontal_original_input", on_ground=before["on_ground"], max_up_step=before["max_up_step"],
+                     support=deepcopy(query["support"]))
+    if obstruction is not None:
+        collision.update(raw_block_shapes=[list(obstruction)], raw_block_clear=False, raw_no_collision=False,
+                         sweep_block_shapes=[list(obstruction)])
+    return dict(before=deepcopy(before), desired=desired, collision=collision, deferred_vertical_step=False,
+                target=query, request=[destination[i] - before["position"][i] for i in range(3)],
+                on_ground=grounded, called=called, packet=packet, after=after)
+
+
+def settlement_fixture(*, full_block=False):
+    controls = DivineEntryScopeRejections(); controls.setUp()
+    row = controls.thin_support_fixture() if full_block else controls.stepped_fixture()
+    if full_block:
+        # Reader-only geometry: the first supported platform is one block above the
+        # next native floor. Its falling bodies retain their original .6 step limit.
+        transit = row["native_transit"]
+        for index in (1, 2):
+            current = transit["steps"][index]
+            current.update({"from": list(transit["steps"][index - 1]["to"]),
+                            "to": [current["to"][0], 97, current["to"][2]],
+                            "coarse_node": [current["to"][0], 97, current["to"][2]]})
+            current["motion"] = motion_fixture(transit["player"], transit["body"], current["from"], current["to"])
+            current["candidate_search"] = candidate_fixture(current)
+        transit["paths"][0].update(nodes=[[2.5, 97, 2.5]] + [list(s["to"]) for s in transit["steps"]],
+                                    target=list(transit["steps"][-1]["to"]), native_target=[8, 97, 2])
+    transit = row["native_transit"]; step = transit["steps"][1]; start = step["from"]; target = step["to"]
+    player, body = transit["player"], transit["body"]; started = step["tick"]
+    airborne = [target[0], start[1], target[2]]
+    collision = motion_fixture(player, body, start, airborne, target)
+    collision.update(original_supported=False, refusal="original_support_absent")
+    for key in ("player", "body"):
+        collision[key]["on_ground"] = False
+        collision[key]["support"] = landing_position_fixture(transit[key], airborne, supported=False)["support"]
+
+    def packet(before, after, basis):
+        return dict(owner="net.minecraft.server.network.ServerGamePacketListenerImpl.handleMovePlayer", basis=basis,
+                    before=deepcopy(before), position=list(after["position"]), on_ground=after["on_ground"], teleport=7,
+                    called=True, returned=True, accepted=True, after=deepcopy(after))
+    def move(before, after):
+        request = [target[0] - before["position"][0], 0, target[2] - before["position"][2]]
+        return dict(owner="net.minecraft.world.entity.Entity.move", mover="SELF", before=deepcopy(before), request=request,
+                    called=any(v != 0 for v in request), after=deepcopy(after), reached_column=True)
+    before_player = landing_position_fixture(player, start, supported=True)
+    before_body = landing_position_fixture(body, start, supported=True)
+    airborne_player = landing_position_fixture(player, airborne, supported=False)
+    airborne_body = landing_position_fixture(body, airborne, supported=False)
+    initial = dict(tick=started, teleport=7, player_before=before_player, body_before=before_body,
+                   target_player=landing_position_fixture(player, target, supported=True, origin=start),
+                   target_body=landing_position_fixture(body, target, supported=True, origin=start),
+                   airborne_player=landing_position_fixture(player, airborne, supported=False, origin=start),
+                   airborne_body=landing_position_fixture(body, airborne, supported=False, origin=start),
+                   packet=packet(before_player, airborne_player, "observed_unsupported_horizontal_input"),
+                   body_move=move(before_body, airborne_body))
+    frames = []; previous = list(airborne)
+    heights = (97.9216, 97.766368, 97.53584064, 97.2315238272, 97.0) if full_block else (97.3591, 97.203868, 97.0)
+    for index, height in enumerate(heights, 1):
+        current = [target[0], height, target[2]]; landed = height == 97.0
+        observations = {}
+        for key, identity in (("player", player), ("body", body)):
+            pre = landing_position_fixture(identity, previous, supported=False, tick=200 + index)
+            post = landing_position_fixture(identity, current, supported=landed, grounded=landed, tick=200 + index)
+            observations[key] = dict(tick=started + index - 1, sequence=index, teleport=7, before=pre, after=post)
+        rewound = landing_position_fixture(player, previous, supported=False, grounded=landed, tick=200 + index)
+        post_player, post_body = observations["player"]["after"], observations["body"]["after"]
+        frames.append(dict(tick=started + index, player_physics=observations["player"], body_physics=observations["body"],
+                           packet=packet(rewound, post_player, "observed_native_player_tick"),
+                           player_alignment=player_alignment_fixture(post_player, current, supported=landed, native_grounded=landed),
+                           body_move=move(post_body, post_body),
+                           player=deepcopy(post_player), body=deepcopy(post_body), terminal=landed,
+                           player_tick_distance=math.dist(previous, current),
+                           body_tick_distance=math.dist(previous, current), ground_current=deepcopy(collision["ground"])))
+        previous = current
+    step["motion"] = dict(movement_scope="native_movement_then_tick_settlement", mode="descent", physical_target=list(target),
+                          coarse_node=list(target), started_tick=started,
+                          max_ticks=32, initial_collision=collision, initial=initial, frames=frames,
+                          terminal=dict(tick=started + len(frames), player=deepcopy(frames[-1]["player"]), body=deepcopy(frames[-1]["body"])),
+                          complete=True, waiting="landed", refusal="")
+    step["candidate_search"] = dict(tick=started, path=step["path"], cursor=step["node"], selected=step["node"],
+                                    candidates=[dict(node=step["node"], coarse_node=list(target), player=list(start), body=list(start), reason="none")])
+    step["tick"] = started + len(frames)
+    step["node_readiness"] = readiness_fixture(target, step["tick"])
+    step["retained_route_chunks"]["target"] = readiness_fixture(transit["paths"][0]["target"], step["tick"])
+    following = transit["steps"][2]; following["tick"] = started + len(frames) + 1
+    following["node_readiness"] = readiness_fixture(following["to"], following["tick"])
+    following["retained_route_chunks"]["target"] = readiness_fixture(transit["paths"][0]["target"], following["tick"])
+    following["candidate_search"] = candidate_fixture(following)
+    return row
+
+
+class DivineNativeSettlementReaderControls(unittest.TestCase):
+    def setUp(self):
+        self.row = settlement_fixture(); self.step = self.row["native_transit"]["steps"][1]
+        self.motion = self.step["motion"]
+    def reject(self, change, message):
+        change()
+        with self.assertRaisesRegex(ValueError, message): verifier.verify_transit(self.row)
+    def test_native_airborne_frames_are_separate_from_terminal_supported_placement(self):
+        result = verifier.verify_transit(self.row)
+        self.assertEqual(2, result["measured_collide_steps"])
+        self.assertEqual(1, result["measured_native_settlements"])
+    def test_supported_origin_is_required_before_horizontal_departure(self):
+        state = self.motion["initial"]["player_before"]
+        self.reject(lambda: state.update(supported=False, support=landing_position_fixture(state["id"], state["position"], supported=False)["support"]),
+                    "did not begin on actual original support")
+    def test_airborne_input_cannot_fabricate_grounded_state(self):
+        self.reject(lambda: self.motion["initial"]["packet"].update(on_ground=True), "observed grounded source")
+    def test_original_packet_cannot_be_replaced_by_teleport(self):
+        self.reject(lambda: self.motion["initial"]["packet"].update(owner="ServerGamePacketListenerImpl.teleport"), "exact accepted original packet")
+    def test_rejected_native_packet_never_counts_as_actual_movement(self):
+        self.reject(lambda: self.motion["frames"][0]["packet"].update(accepted=False), "exact accepted original packet")
+    def test_original_packet_must_retain_the_observed_native_result(self):
+        self.reject(lambda: self.motion["frames"][0]["packet"]["position"].__setitem__(1, 97.0), "observed native result")
+    def test_packet_grounded_bit_must_come_from_that_exact_post_tick(self):
+        self.reject(lambda: self.motion["frames"][0]["packet"].update(on_ground=True), "observed grounded source")
+    def test_helper_input_cannot_contain_a_downward_nudge(self):
+        self.reject(lambda: self.motion["frames"][0]["body_move"]["request"].__setitem__(1, -.1), "invented a vertical displacement")
+    def test_pending_landing_cannot_reuse_a_native_player_tick(self):
+        self.reject(lambda: self.motion["frames"][1]["player_physics"].update(sequence=1), "stale native tick")
+    def test_pending_landing_cannot_reuse_a_native_helper_tick(self):
+        self.reject(lambda: self.motion["frames"][1]["body_physics"].update(sequence=1), "stale native tick")
+    def test_changed_connection_teleport_retires_observations(self):
+        self.reject(lambda: self.motion["frames"][1]["player_physics"].update(teleport=8), "replaced connection teleport")
+    def test_native_tick_from_the_future_cannot_settle_this_move(self):
+        self.reject(lambda: self.motion["frames"][0]["player_physics"].update(tick=1000), "stale native tick")
+    def test_two_inputs_in_one_native_tick_are_rejected(self):
+        self.reject(lambda: self.motion["frames"][1].update(tick=self.motion["frames"][0]["tick"]), "Repeated or unbounded")
+    def test_unsupported_inflight_frame_cannot_be_terminal(self):
+        self.reject(lambda: self.motion["frames"][0].update(terminal=True), "not-yet-landed")
+    def test_pending_native_operation_cannot_claim_node_completion(self):
+        self.reject(lambda: self.motion.update(complete=False), "in-flight or timed-out")
+    def test_zero_native_ticks_cannot_stand_in_for_landing(self):
+        self.reject(lambda: self.motion.update(started_tick=self.step["tick"]), "in-flight or timed-out")
+    def test_fixed_pending_timeout_cannot_be_extended(self):
+        self.reject(lambda: self.motion.update(max_ticks=100), "in-flight or timed-out")
+    def test_actual_body_identity_cannot_be_substituted_mid_fall(self):
+        self.reject(lambda: self.motion["frames"][0]["body_physics"]["after"].update(id=str(uuid.uuid4())), "another body or dimension")
+    def test_unloaded_inflight_frame_cannot_reuse_initial_node_readiness(self):
+        self.reject(lambda: self.motion["frames"][0]["player_physics"]["after"].update(position_ticking=False), "unticking or unloaded")
+    def test_helper_must_really_land_in_its_original_tick(self):
+        state = self.motion["frames"][-1]["body_physics"]["after"]
+        self.reject(lambda: state.update(supported=False, support=landing_position_fixture(state["id"], state["position"], supported=False)["support"]),
+                    "not-yet-landed")
+    def test_terminal_support_requires_its_actual_shape_intersection(self):
+        self.reject(lambda: self.motion["frames"][-1]["player"]["support"]["collision_shape"][0].__setitem__(4, 96.5),
+                    "landing snapshot|does not intersect")
+    def test_hypothetical_destination_cannot_be_presented_as_actual_post_tick(self):
+        self.reject(lambda: self.motion["frames"][0]["player_physics"]["after"]["origin"].__setitem__(0, 2.5), "hypothetical placement")
+    def test_native_tick_cannot_silently_replace_the_previous_accepted_player_position(self):
+        frame = self.motion["frames"][0]
+        for state in (frame["player_physics"]["before"], frame["packet"]["before"]):
+            state.update(landing_position_fixture(state["id"], [6.5, 97.4, 2.5], supported=False))
+        with self.assertRaisesRegex(ValueError, "preceding actually accepted"):
+            verifier.verify_transit(self.row)
+    def test_recorded_helper_distance_cannot_hide_its_actual_native_motion(self):
+        self.reject(lambda: self.motion["frames"][0].update(body_tick_distance=0), "total four-block bound")
+    def test_observed_native_refusal_cannot_be_relabelled_as_complete(self):
+        self.reject(lambda: self.motion.update(refusal="The original movement handler refused controlled input"), "in-flight or timed-out")
+    def test_lower_node_support_must_use_the_captured_actual_body_origin(self):
+        self.reject(lambda: self.motion["initial"]["target_player"].update(origin=[2.5, 97, 2.5]), "body context or footprint")
+    def test_airborne_support_query_cannot_borrow_a_foreign_context_origin(self):
+        self.reject(lambda: self.motion["initial"]["airborne_body"].update(origin=[2.5, 97, 2.5]), "body context or footprint")
+    def test_initial_native_ground_state_cannot_change_between_readonly_queries(self):
+        self.reject(lambda: self.motion["initial"]["player_before"].update(on_ground=True), "Initial native body state differs")
+    def test_lower_node_query_cannot_inflate_the_actual_body_footprint(self):
+        query = self.motion["initial"]["target_player"]
+        query["box"][0] -= .2; query["support"]["probe"][0] -= .2
+        with self.assertRaisesRegex(ValueError, "body context or footprint"):
+            verifier.verify_transit(self.row)
+
+
+class DivinePlayerAlignmentReaderControls(unittest.TestCase):
+    def setUp(self):
+        self.row = settlement_fixture(); self.step = self.row["native_transit"]["steps"][1]; self.motion = self.step["motion"]
+    def drift(self, index=0, dx=0.014596661908452487, dz=0.03821980499071153):
+        # Actual first-run push magnitudes in a synthetic reader fixture. The original archived run still failed.
+        frame = self.motion["frames"][index]; original = frame["player_physics"]["after"]
+        destination = list(original["position"]); point = [destination[0] + dx, destination[1], destination[2] + dz]
+        post = landing_position_fixture(original["id"], point, supported=original["supported"], grounded=original["on_ground"],
+                                        tick=original["entity_tick"], velocity=[dx, original["velocity"][1], dz])
+        frame["player_physics"]["after"] = post
+        frame["packet"].update(position=point, after=deepcopy(post))
+        frame["player_alignment"] = player_alignment_fixture(post, destination, supported=original["supported"],
+                                                             native_grounded=post["on_ground"])
+        frame["player"] = deepcopy(frame["player_alignment"]["after"])
+        frame["player_tick_distance"] = math.dist(frame["player_physics"]["before"]["position"], point) + math.dist(point, destination)
+        if index in (-1, len(self.motion["frames"]) - 1): self.motion["terminal"]["player"] = deepcopy(frame["player"])
+        return frame
+    def reject(self, change, message):
+        change()
+        with self.assertRaisesRegex(ValueError, message): verifier.verify_transit(self.row)
+    def test_native_airborne_drift_is_preserved_before_separate_horizontal_input(self):
+        frame = self.drift(); result = verifier.verify_transit(self.row)
+        self.assertFalse(frame["player_alignment"]["on_ground"])
+        self.assertNotEqual(frame["packet"]["position"], frame["player_alignment"]["packet"]["position"])
+        self.assertEqual(1, result["measured_native_settlements"])
+    def test_grounded_native_post_can_align_to_actual_supported_destination(self):
+        frame = self.drift(-1); verifier.verify_transit(self.row)
+        self.assertTrue(frame["player_physics"]["after"]["on_ground"])
+        self.assertTrue(frame["player_alignment"]["on_ground"])
+    def test_first_packet_cannot_hide_the_observed_native_drift(self):
+        frame = self.drift()
+        self.reject(lambda: frame["packet"].update(position=list(frame["player"]["position"])), "observed native result")
+    def test_alignment_cannot_use_teleport_instead_of_original_movement_handler(self):
+        frame = self.drift()
+        self.reject(lambda: frame["player_alignment"]["packet"].update(owner="ServerGamePacketListenerImpl.teleport"), "exact accepted original packet")
+    def test_alignment_cannot_supply_a_vertical_nudge(self):
+        frame = self.drift()
+        self.reject(lambda: frame["player_alignment"]["request"].__setitem__(1, -.01), "vertical correction")
+    def test_alignment_cannot_promote_airborne_native_post_to_grounded(self):
+        frame = self.drift()
+        self.reject(lambda: frame["player_alignment"].update(on_ground=True), "promoted airborne")
+    def test_grounded_native_post_does_not_prove_support_at_another_point(self):
+        frame = self.drift(-1); query = frame["player_alignment"]["target"]
+        query.update(supported=False, support=landing_position_fixture(query["id"], query["position"], supported=False)["support"])
+        with self.assertRaisesRegex(ValueError, "promoted airborne physics or absent support"):
+            verifier.verify_transit(self.row)
+    def test_final_support_does_not_replace_actual_native_post_support(self):
+        frame = self.drift(-1); post = frame["player_physics"]["after"]
+        post.update(supported=False, support=landing_position_fixture(post["id"], post["position"], supported=False)["support"])
+        frame["packet"]["after"] = deepcopy(post)
+        frame["player_alignment"]["before"] = deepcopy(post)
+        frame["player_alignment"]["packet"]["before"] = deepcopy(post)
+        with self.assertRaisesRegex(ValueError, "not-yet-landed"):
+            verifier.verify_transit(self.row)
+    def test_combined_native_and_alignment_distance_cannot_be_underreported(self):
+        frame = self.drift()
+        self.reject(lambda: frame.update(player_tick_distance=0), "total four-block bound")
+    def test_two_individually_bounded_packets_cannot_exceed_total_four_blocks(self):
+        self.drift(dx=2.1, dz=0)
+        with self.assertRaisesRegex(ValueError, "total four-block bound"):
+            verifier.verify_transit(self.row)
+    def test_alignment_packet_retains_the_same_teleport_session(self):
+        frame = self.drift()
+        self.reject(lambda: frame["player_alignment"]["packet"].update(teleport=8), "exact accepted original packet")
+    def test_alignment_target_cannot_borrow_another_native_body_context(self):
+        frame = self.drift()
+        self.reject(lambda: frame["player_alignment"]["target"].update(origin=[2.5, 97, 2.5]), "supporting context")
+    def test_alignment_support_cannot_inflate_the_native_footprint(self):
+        frame = self.drift(); query = frame["player_alignment"]["target"]
+        query["box"][0] -= .2; query["support"]["probe"][0] -= .2
+        with self.assertRaisesRegex(ValueError, "native support footprint"):
+            verifier.verify_transit(self.row)
+    def test_unchanged_column_needs_no_fabricated_extra_packet(self):
+        frame = self.motion["frames"][0]
+        self.assertFalse(frame["player_alignment"]["called"]); verifier.verify_transit(self.row)
+        self.reject(lambda: frame["player_alignment"]["after"]["velocity"].__setitem__(0, .1), "Uncalled player alignment")
+
+
+def ascent_fixture():
+    """Synthetic coarse chest node and actual-tick landing shape; not a native gameplay success."""
+    row, _ = entry_fixture(); transit = row["native_transit"]; step = transit["steps"][1]
+    player, body = transit["player"], transit["body"]; start = list(step["from"]); started = step["tick"]
+    coarse, target = [6.5, 98, 2.5], [6.5, 97.875, 2.5]
+    chest = [6.0625, 97, 2.0625, 6.9375, 97.875, 2.9375]
+    surface = ground_fixture(body, coarse, height=target[1], block="minecraft:chest", shape=[chest])
+
+    def position(identity, feet, *, supported, grounded=False, tick=200, origin=None, velocity=None):
+        value = landing_position_fixture(identity, feet, supported=supported, grounded=grounded, tick=tick, origin=origin, velocity=velocity)
+        if supported and feet[1] == target[1] and feet[0] == target[0]:
+            value["support"].update(block="minecraft:chest", block_state="Block{minecraft:chest}", collision_shape=[list(chest)])
+        return value
+    def packet(before, after, basis):
+        return dict(owner="net.minecraft.server.network.ServerGamePacketListenerImpl.handleMovePlayer", basis=basis,
+                    before=deepcopy(before), position=list(after["position"]), on_ground=after["on_ground"], teleport=7,
+                    called=True, returned=True, accepted=True, after=deepcopy(after))
+    def body_move(before, after):
+        request = [target[0] - before["position"][0], 0, target[2] - before["position"][2]]
+        return dict(owner="net.minecraft.world.entity.Entity.move", mover="SELF", before=deepcopy(before), request=request,
+                    called=any(v != 0 for v in request), after=deepcopy(after),
+                    reached_column=all(after["position"][i] == target[i] for i in (0, 2)))
+
+    blocked = [chest[0] - .3, start[1], start[2]]
+    collision = motion_fixture(player, body, start, blocked, coarse, target)
+    collision.update(ground=deepcopy(surface), same_horizontal_node=False, within_original_step=False,
+                     original_sturdy_floor=False, refusal="native_motion_short_of_node")
+    for key in ("player", "body"):
+        collision[key].update(raw_block_shapes=[list(chest)], raw_block_clear=False, raw_no_collision=False,
+                              sweep_block_shapes=[list(chest)])
+    before_player = position(player, start, supported=True, grounded=True)
+    before_body = position(body, start, supported=True, grounded=True)
+    initial = dict(tick=started, teleport=7, player_before=before_player, body_before=before_body,
+                   target_player=position(player, target, supported=True, grounded=True, origin=start),
+                   target_body=position(body, target, supported=True, grounded=True, origin=start),
+                   player_jump=dict(owner="net.minecraft.world.entity.player.Player.jumpFromGround", called=True,
+                                    before=deepcopy(before_player), after=position(player, start, supported=True, grounded=True, velocity=[0, .42, 0]),
+                                    jump_stat_before=0, jump_stat_after=1, exhaustion_before=0., exhaustion_after=.05),
+                   body_jump=dict(owner="net.minecraft.world.entity.ai.control.JumpControl.jump", called=True,
+                                  control_class="net.minecraft.world.entity.ai.control.JumpControl",
+                                  before=deepcopy(before_body), after=deepcopy(before_body)))
+    frames = []; previous = list(start); y, velocity = start[1], .42
+    for index in range(1, 33):
+        next_y = y + velocity; landed = velocity < 0 and next_y <= target[1]
+        if landed: next_y = target[1]
+        post_point = [previous[0], next_y, target[2]]
+        destination = [target[0] if next_y >= target[1] else blocked[0], next_y, target[2]]
+        desired = [target[0], next_y, target[2]]
+        observations = {}
+        for key, identity in (("player", player), ("body", body)):
+            pre = position(identity, previous, supported=index == 1, grounded=index == 1, tick=200 + index, velocity=[0, velocity, 0])
+            post = position(identity, post_point, supported=landed, grounded=landed, tick=200 + index,
+                            velocity=[0, 0 if landed else (velocity - .08) * .98, 0])
+            observations[key] = dict(tick=started + index, sequence=index, teleport=7, before=pre, after=post)
+        post_player, post_body = observations["player"]["after"], observations["body"]["after"]
+        alignment = player_alignment_fixture(post_player, destination, supported=landed, native_grounded=landed,
+                                              desired=desired, obstruction=chest if next_y < target[1] else None)
+        if landed:
+            for label in ("target", "after"):
+                alignment[label]["support"].update(block="minecraft:chest", block_state="Block{minecraft:chest}", collision_shape=[list(chest)])
+            alignment["collision"]["support"] = deepcopy(alignment["target"]["support"])
+            if alignment["called"]: alignment["packet"]["after"] = deepcopy(alignment["after"])
+        body_after = position(body, destination, supported=landed, grounded=landed, tick=200 + index,
+                              velocity=post_body["velocity"])
+        distance = math.dist(previous, post_point) + math.dist(post_point, destination)
+        frames.append(dict(tick=started + index, player_physics=observations["player"], body_physics=observations["body"],
+                           packet=packet(observations["player"]["before"], post_player, "observed_native_player_tick"),
+                           player_alignment=alignment, body_move=body_move(post_body, body_after),
+                           player=deepcopy(alignment["after"]), body=deepcopy(body_after), terminal=landed,
+                           player_tick_distance=distance, body_tick_distance=distance, ground_current=deepcopy(surface)))
+        previous = list(destination); y = next_y; velocity = (velocity - .08) * .98
+        if landed: break
+    assert frames[-1]["terminal"]
+    finished = frames[-1]["tick"]
+    step.update(tick=finished, to=list(target), coarse_node=list(coarse), native_sturdy_floor=False,
+                floor="minecraft:gold_block", feet="minecraft:chest")
+    step["motion"] = dict(movement_scope="native_movement_then_tick_settlement", mode="ascent", physical_target=list(target),
+                          coarse_node=list(coarse), started_tick=started, max_ticks=32, initial_collision=collision, initial=initial,
+                          frames=frames, terminal=dict(tick=finished, player=deepcopy(frames[-1]["player"]), body=deepcopy(frames[-1]["body"])),
+                          complete=True, waiting="landed", refusal="")
+    step["candidate_search"] = dict(tick=started, path=0, cursor=2, selected=2,
+                                    candidates=[dict(node=2, coarse_node=list(coarse), player=list(start), body=list(start), reason="none")])
+    step["node_readiness"] = readiness_fixture(coarse, finished)
+    path = transit["paths"][0]; path["nodes"][2] = list(coarse)
+    later_coarse, later_target = [8.5, 98, 2.5], [8.5, 97.875, 2.5]
+    path["nodes"][3] = list(later_coarse); path.update(target=list(later_coarse), native_target=[8, 98, 2])
+    for observed_step in transit["steps"]:
+        observed_step["retained_route_chunks"]["target"] = readiness_fixture(path["target"], observed_step["tick"])
+    following = transit["steps"][2]
+    following.update(tick=finished + 1, **{"from": list(target), "to": list(later_target)}, coarse_node=list(later_coarse))
+    following["motion"] = motion_fixture(player, body, target, later_target, later_coarse, later_target)
+    following["node_readiness"] = readiness_fixture(later_coarse, following["tick"])
+    following["retained_route_chunks"]["target"] = readiness_fixture(path["target"], following["tick"])
+    following["candidate_search"] = candidate_fixture(following)
+    return row
+
+
+class DivineNativeSurfaceAscentReaderControls(unittest.TestCase):
+    def setUp(self):
+        self.row = ascent_fixture(); self.step = self.row["native_transit"]["steps"][1]; self.motion = self.step["motion"]
+        self.ground = self.motion["initial_collision"]["ground"]
+    def reject(self, change, message):
+        change()
+        with self.assertRaisesRegex(ValueError, message): verifier.verify_transit(self.row)
+    def test_original_fractional_floor_is_distinct_from_integer_native_path_node(self):
+        result = verifier.verify_transit(self.row)
+        self.assertEqual(98, self.step["coarse_node"][1]); self.assertEqual(97.875, self.step["to"][1])
+        self.assertEqual(1, result["measured_native_settlements"])
+    def test_partial_original_horizontal_result_remains_in_flight_until_native_landing(self):
+        verifier.verify_transit(self.row)
+        frame = self.motion["frames"][0]
+        self.assertNotEqual(frame["player_alignment"]["desired"], frame["player"]["position"])
+        self.assertFalse(frame["body_move"]["reached_column"]); self.assertFalse(frame["terminal"])
+    def test_floor_height_requires_original_navigation_owner(self):
+        self.reject(lambda: self.ground.update(owner="fixture.chooseFloor"), "original navigation owner")
+    def test_floor_uses_original_below_cell(self):
+        self.reject(lambda: self.ground["below"].__setitem__(0, 7), "another block cell")
+    def test_floor_cannot_use_a_foreign_body_navigation(self):
+        self.reject(lambda: self.ground.update(body=self.row["native_transit"]["player"]), "original navigation owner")
+    def test_physical_floor_cannot_be_padded_to_integer_y(self):
+        self.reject(lambda: self.ground.update(returned_y=98, target=[6.5, 98, 2.5]), "invented a Y adjustment")
+    def test_floor_shape_cannot_omit_the_top_that_returns_the_height(self):
+        self.reject(lambda: self.ground["collision_shape"][0].__setitem__(4, 97.75), "invented a Y adjustment")
+    def test_chest_cannot_be_reported_as_native_air_fallback(self):
+        self.reject(lambda: self.ground.update(below_air=True), "Native air fallback")
+    def test_entity_context_cannot_replace_original_context_free_floor_query(self):
+        self.reject(lambda: self.ground.update(shape_context="CollisionContext.of(otherEntity)"), "original navigation owner")
+    def test_coarse_node_cannot_be_replaced_by_adjusted_feet(self):
+        self.reject(lambda: self.step["coarse_node"].__setitem__(1, 97.875), "exact observed coarse")
+    def test_physical_target_cannot_be_selected_independently_of_native_floor(self):
+        self.reject(lambda: self.motion.update(physical_target=[6.5, 98, 2.5]), "changed its original physical target")
+    def test_jump_cannot_supply_vertical_movement_in_the_initial_step_query(self):
+        self.reject(lambda: self.motion["initial_collision"]["body"]["request"].__setitem__(1, .875), "physical target/input basis")
+    def test_player_jump_requires_actual_grounded_input(self):
+        self.reject(lambda: self.motion["initial"]["player_jump"]["before"].update(on_ground=False), "original grounded jump")
+    def test_player_jump_requires_actual_native_statistic(self):
+        self.reject(lambda: self.motion["initial"]["player_jump"].update(jump_stat_after=2), "statistic and positive motion")
+    def test_player_jump_cannot_reset_original_exhaustion(self):
+        self.reject(lambda: self.motion["initial"]["player_jump"].update(exhaustion_before=2, exhaustion_after=0), "exhaustion was reset")
+    def test_player_jump_cannot_replace_original_owner_with_velocity_setter(self):
+        self.reject(lambda: self.motion["initial"]["player_jump"].update(owner="Entity.setDeltaMovement"), "original grounded jump")
+    def test_helper_jump_must_wait_for_native_physics(self):
+        self.reject(lambda: self.motion["initial"]["body_jump"]["after"]["velocity"].__setitem__(1, .42), "before its native tick")
+    def test_helper_jump_control_must_be_original_owner(self):
+        self.reject(lambda: self.motion["initial"]["body_jump"].update(owner="Mob.setJumping"), "original grounded jump")
+    def test_changed_native_floor_during_pending_jump_invalidates_it(self):
+        self.reject(lambda: self.motion["frames"][0]["ground_current"].update(returned_y=98), "changed its captured original floor")
+    def test_partial_horizontal_input_cannot_claim_full_native_column(self):
+        self.reject(lambda: self.motion["frames"][0]["body_move"].update(reached_column=True), "falsely claimed")
+    def test_partial_horizontal_packet_requires_actual_collision_result(self):
+        self.reject(lambda: self.motion["frames"][0]["player_alignment"]["collision"]["allowed"].__setitem__(0, 2), "actual native displacement")
+    def test_original_collision_query_cannot_borrow_another_footprint(self):
+        def change():
+            collision = self.motion["frames"][0]["player_alignment"]["collision"]
+            collision["box"][0] -= .1; collision["support"]["probe"][0] -= .1
+        self.reject(change, "actual original collision context")
+    def test_original_horizontal_collision_cannot_hide_a_vertical_step(self):
+        self.reject(lambda: self.motion["frames"][0]["player_alignment"].update(deferred_vertical_step=True), "artificial vertical input")
+    def test_landing_needs_the_helpers_genuine_grounded_native_post(self):
+        self.reject(lambda: self.motion["frames"][-1]["body_physics"]["after"].update(on_ground=False), "not-yet-landed")
+    def test_supported_but_not_yet_landed_player_cannot_finish_the_jump(self):
+        self.reject(lambda: self.motion["frames"][-1]["player_physics"]["after"].update(on_ground=False), "observed grounded source")
+    def test_native_jump_timeout_is_not_extended(self):
+        self.reject(lambda: self.motion.update(max_ticks=33), "timed-out operation")
+    def test_jump_input_cannot_change_original_teleport_session(self):
+        self.reject(lambda: self.motion["initial"].update(teleport=8), "replaced connection teleport")
+    def test_airborne_sample_cannot_advance_a_native_node(self):
+        self.reject(lambda: self.motion["frames"][0].update(terminal=True), "not-yet-landed")
+
+
+class DivineClippedDescentReaderControls(unittest.TestCase):
+    def test_full_block_clipped_fall_exceeding_up_step_waits_for_native_landing(self):
+        row = settlement_fixture(full_block=True)
+        motion = row["native_transit"]["steps"][1]["motion"]
+        for key in ("player", "body"):
+            body = motion["initial_collision"][key]
+            self.assertEqual(0, body["allowed"][1])
+            self.assertEqual(1, body["additional_step_height"])
+            self.assertGreater(body["additional_step_height"], body["max_up_step"])
+        result = verifier.verify_transit(row)
+        self.assertEqual(1, result["measured_native_settlements"])
+        self.assertEqual(5, len(motion["frames"]))
+
+    def test_clipped_downward_distance_cannot_be_reported_as_an_upward_step_refusal(self):
+        row = settlement_fixture(full_block=True)
+        row["native_transit"]["steps"][1]["motion"]["initial_collision"].update(
+            within_original_step=False, refusal="native_feet_exceed_original_step")
+        with self.assertRaisesRegex(ValueError, "reason contradicts its original native calculation"):
+            verifier.verify_transit(row)
+
+    def test_real_upward_displacement_still_requires_both_original_step_limits(self):
+        row = settlement_fixture(full_block=True)
+        row["native_transit"]["steps"][0]["motion"]["body"]["max_up_step"] = .6
+        with self.assertRaisesRegex(ValueError, "actual step limit"):
+            verifier.verify_transit(row)
+
+    def supported_higher_candidate(self):
+        controls = DivineEntryScopeRejections(); controls.setUp()
+        row = controls.later_supported_node_fixture()
+        candidate = row["native_transit"]["steps"][1]["candidate_search"]["candidates"][0]
+        motion = candidate["motion"]
+        for key in ("player", "body"):
+            body = motion[key]
+            body["support"] = landing_position_fixture(body["id"], body["resolved"], supported=True)["support"]
+        motion.update(original_supported=True, refusal="native_supported_feet_above_target")
+        candidate["reason"] = motion["refusal"]
+        return row, candidate
+
+    def test_supported_higher_ledge_refuses_the_lower_node_before_later_valid_candidate(self):
+        row, candidate = self.supported_higher_candidate()
+        self.assertEqual(0, candidate["motion"]["body"]["allowed"][1])
+        self.assertEqual(3, verifier.verify_transit(row)["measured_collide_steps"])
+
+    def test_supported_higher_endpoint_cannot_directly_complete_a_lower_node(self):
+        controls = DivineEntryScopeRejections(); controls.setUp(); row = controls.thin_support_fixture()
+        transit = row["native_transit"]; step = transit["steps"][1]
+        step["coarse_node"][1] = 97; transit["paths"][0]["nodes"][2][1] = 97
+        step["motion"] = motion_fixture(transit["player"], transit["body"], step["from"], step["to"], step["coarse_node"])
+        step["candidate_search"] = candidate_fixture(step)
+        with self.assertRaisesRegex(ValueError, "supported higher endpoint cannot consume"):
+            verifier.verify_transit(row)
+
+    def test_supported_higher_ledge_cannot_impersonate_an_unsupported_fall(self):
+        row, candidate = self.supported_higher_candidate()
+        candidate["reason"] = "original_support_absent"
+        candidate["motion"]["refusal"] = "original_support_absent"
+        with self.assertRaisesRegex(ValueError, "reason contradicts its original native calculation"):
+            verifier.verify_transit(row)
+
+    def test_full_block_fall_still_requires_original_grounded_post_for_each_body(self):
+        row = settlement_fixture(full_block=True)
+        row["native_transit"]["steps"][1]["motion"]["frames"][-1]["body_physics"]["after"]["on_ground"] = False
+        with self.assertRaisesRegex(ValueError, "not-yet-landed"):
+            verifier.verify_transit(row)
+
+
+class DivineCapturedInitialOccupancyControls(unittest.TestCase):
+    def setUp(self):
+        controls = DivineEntryScopeRejections(); controls.setUp(); self.row = deepcopy(controls.primary)
+        self.transit = self.row["native_transit"]; self.path = self.transit["paths"][0]; self.step = self.transit["steps"][0]
+        self.path["tick"] -= 4; self.path["chunk_readiness"]["tick"] = self.path["tick"]
+        # Reader-only analogue of the preserved native wait: both bodies occupied
+        # the original first node at capture; only the helper moved before input.
+        self.body_start = [3.6, 97, 2.6]
+        self.step["motion"]["body"] = motion_fixture(self.transit["player"], self.transit["body"],
+                self.body_start, self.step["to"])["body"]
+        self.step["candidate_search"] = candidate_fixture(self.step)
+
+    def reject_occupancy(self):
+        with self.assertRaisesRegex(ValueError, "without both bodies occupying them"):
+            verifier.verify_transit(self.row)
+
+    def test_same_path_initial_two_body_capture_survives_a_native_readiness_wait(self):
+        self.assertNotEqual(self.path["body"], self.step["motion"]["body"]["before"])
+        self.assertEqual(3, verifier.verify_transit(self.row)["measured_collide_steps"])
+
+    def test_initial_capture_requires_the_actual_helper_at_the_consumed_node(self):
+        self.path["body"] = list(self.body_start); self.reject_occupancy()
+
+    def test_initial_capture_requires_the_actual_player_at_the_consumed_node(self):
+        self.path["player"] = [3.5, 97, 2.5]; self.reject_occupancy()
+
+    def test_same_tick_changed_positions_cannot_claim_an_earlier_readiness_wait(self):
+        self.path["tick"] = self.step["tick"]; self.path["chunk_readiness"]["tick"] = self.path["tick"]
+        self.reject_occupancy()
+
+    def test_future_capture_cannot_authorize_an_earlier_consumed_node(self):
+        self.path["tick"] = self.step["tick"] + 1; self.path["chunk_readiness"]["tick"] = self.path["tick"]
+        with self.assertRaisesRegex(ValueError, "Movement did not select the exact observed"):
+            verifier.verify_transit(self.row)
+
+    def test_another_paths_old_occupancy_cannot_replace_current_capture(self):
+        later = deepcopy(self.path); later.update(path=1, tick=self.path["tick"] + 1, body=list(self.body_start))
+        later["chunk_readiness"]["tick"] = later["tick"]; self.transit["paths"].append(later)
+        for step in self.transit["steps"]:
+            step["path"] = 1; step["candidate_search"] = candidate_fixture(step)
+        self.reject_occupancy()
+
+    def test_initial_capture_cannot_consume_a_skipped_interior_node(self):
+        self.path["nodes"].insert(2, list(self.path["nodes"][0]))
+        for step in self.transit["steps"][1:]:
+            step["node"] += 1; step["candidate_search"] = candidate_fixture(step)
+        self.reject_occupancy()
+
+    def test_capture_clock_remains_bound_to_its_original_readiness_observation(self):
+        self.path["tick"] -= 1
+        with self.assertRaisesRegex(ValueError, "readiness.*time|readiness.*tick|readiness.*source"):
+            verifier.verify_transit(self.row)
+
+
+class DivineTransitCompiledHelperControls(unittest.TestCase):
+    def setUp(self):
+        self.profile = "pack-no-cities-no-transport-society-no-tacz"
+        self.helpers = ("NativeDivineTransitNavigation", "NativeDivineTransitMotion", "NativeDivineTransitGround", "NativeDivineTransitSettlement")
+        self.manifest = dict(source_files={"addon/src/gameTest/java/com/huntersandgates/test/" + name + ".java": "a" * 64 for name in self.helpers},
+                             compiled_files={"addon/build/classes/java/gameTest-" + self.profile + "/com/huntersandgates/test/" + name + ".class": "b" * 64
+                                             for name in self.helpers})
+    def reject_missing(self, helper, kind):
+        prefix = "addon/src/gameTest/java/com/huntersandgates/test/" if kind == "source_files" else "addon/build/classes/java/gameTest-" + self.profile + "/com/huntersandgates/test/"
+        suffix = ".java" if kind == "source_files" else ".class"
+        self.manifest[kind].pop(prefix + helper + suffix)
+        with self.assertRaisesRegex(ValueError, "absent from its compiled proof"):
+            verifier.verify_transit_sources(self.manifest, self.profile)
+    def test_all_four_actual_helpers_are_required_in_the_compiled_proof(self):
+        verifier.verify_transit_sources(self.manifest, self.profile)
+    def test_ground_source_cannot_be_omitted(self): self.reject_missing("NativeDivineTransitGround", "source_files")
+    def test_ground_compiled_class_cannot_be_omitted(self): self.reject_missing("NativeDivineTransitGround", "compiled_files")
+    def test_settlement_source_cannot_be_omitted(self): self.reject_missing("NativeDivineTransitSettlement", "source_files")
+    def test_settlement_compiled_class_cannot_be_omitted(self): self.reject_missing("NativeDivineTransitSettlement", "compiled_files")
 
 
 if __name__ == "__main__": unittest.main()

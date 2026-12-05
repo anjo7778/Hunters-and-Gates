@@ -9,6 +9,13 @@ on:
       - 'asset-library/**'
       - 'tools/verify_asset_library.py'
       - 'tools/verify_infinite_evolution.py'
+      - 'tools/capture_infinite_evolution_checkpoint.py'
+      - 'tests/test_checkpoint_input_capture.py'
+      - 'tools/verify_epic_physical.py'
+      - 'tests/test_epic_physical_evidence.py'
+      - 'tests/fixtures/epic_physical/**'
+      - 'docs/CHECKPOINT_INPUT_BINDING.md'
+      - 'docs/EPIC_PHYSICAL_EVIDENCE_READER.md'
       - 'tools/verify_npc_authority_acquisition.py'
       - 'tools/run_offline_calendar_restart.py'
       - 'tools/verify_offline_calendar_restart.py'
@@ -24,10 +31,19 @@ on:
       - 'tests/test_native_rest_client_evidence.py'
       - 'tools/verify_native_clash_feedback_client.py'
       - 'tests/test_native_clash_feedback_client_evidence.py'
+      - 'tools/verify_native_scouting.py'
+      - 'tests/test_native_scouting_evidence.py'
+      - 'docs/NATIVE_GATE_SCOUTING.md'
       - 'tools/verify_local_logistics_growth.py'
       - 'tests/test_local_logistics_growth_evidence.py'
       - 'tools/verify_monster_essence.py'
       - 'tests/test_monster_essence_evidence.py'
+      - 'tools/verify_artifact_history.py'
+      - 'tools/test_verify_artifact_history.py'
+      - 'tools/verify_npc_aegis_acquisition.py'
+      - 'tools/verify_god_acquisition.py'
+      - 'tests/test_npc_aegis_evidence.py'
+      - 'docs/ARTIFACT_CUSTODY_HISTORY.md'
       - '.github/workflows/infinite-evolution.yml'
   workflow_dispatch:
 
@@ -307,6 +323,10 @@ jobs:
           python -m unittest discover -s tests -p test_offline_calendar_restart_evidence.py -v
           python -m unittest discover -s tests -p test_offline_calendar_gameplay_evidence.py -v
           python -m unittest discover -s tests -p test_local_logistics_growth_evidence.py -v
+          python -m unittest discover -s tests -p test_native_scouting_evidence.py -v
+          python -m unittest discover -s tests -p test_checkpoint_input_capture.py -v
+          python -m unittest discover -s tests -p test_epic_physical_evidence.py -v
+          python -m unittest discover -s tools -p test_verify_artifact_history.py -v
           python tools/family_content.py generate --check
           python tools/verify_asset_library.py
       - name: Obtain the existing hash-pinned runtime
@@ -332,21 +352,48 @@ jobs:
           --tests '*NativeDiscipline*' --tests '*NpcTalents*' --tests '*CombatFeedback*' --tests '*ManaConcealment*'
           --tests '*RisingHunterTrendsTest' --tests '*PhonePublicTest'
           --tests '*AdaptiveTrial*' --tests '*Divine*' --tests '*NativeNpcMining*' --tests '*NativePlayerLevelArithmeticTest' --tests '*RetainedDefenseJournalTest'
-          --tests '*NativePlayerPhysicalMathTest' --tests '*PlayerPhysicalPolicyTest'
+          --tests '*NativePlayerPhysicalMathTest' --tests '*PlayerPhysicalPolicyTest' --tests '*NativeEpicPhysicalMathTest'
           --tests '*NativeLocalLogistics*' --tests '*NpcLogisticsPolicyTest'
+          --tests '*NativeGateSurvey*' --tests '*NpcScoutingPolicyTest'
           --tests '*MonsterEssenceGrowthTest'
+          --tests '*UniqueAegisHistoryTest' --tests '*ArtifactChronicleSourceTest'
+          --tests '*WorldChronicleTest' --tests '*ChronicleInboxTest' --tests '*DiplomaticChronicleSourceTest'
           --tests '*PowerOwnershipTest' --tests '*PowerPolicyScopeTest' --tests '*PowerPolicyCodecTest' --tests '*PowerSelectionTest'
-          :compileGameTestJava
+          :classes :compileGameTestJava :processGameTestResources
+      - name: Bind the published checkpoint to its actual compiled inputs
+        id: checkpoint_inputs
+        run: >-
+          python tools/capture_infinite_evolution_checkpoint.py capture
+          --source "$EXACT_SOURCE"
+          --output test-results/infinite-evolution/checkpoint-source.json
+          --github-output "$GITHUB_OUTPUT"
       - name: Execute native expansion cases in a disposable world
         working-directory: addon
         run: >-
           ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
           '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
           -PfullPackRuntime=true -PfreshGameTestWorld=true
-          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects|continuedLessons|continuedMentorship|automaticContinuedStudy|adulthoodHistoryOccursOnce|countryOffsetsAnnualNotices|unknownCalendarPreferences|actualPhoneCalendar|closedCalendarCounter|actualLocalDateWaitsForNativeEntrants|originalReloadAndChangedEpoch|nativeMedicalWork|disabledAndNeverAdoptedAppointments|onlyUncancelledAttributedRecovery|originalRaidFactsDrive|publicTrendReads|completePhoneProjectionRoundTrips|oversizedRisingComparisonStatus|originalDeepSleepKeeps|ordinaryNativeSprintCannotBeSilenced|nativeProjectileWoundsTeach|cancelledAbsorbedHiddenFriendly|nativeObstacleDetours|prospectiveClinicalQuest|disabledAndUnadoptedObjectives|acquiredSystemStores|originalPaidLessonsImprove|originalFundsFatigueCompatibility|changingOnlyAnAbsentPlayers|actualUsefulNativeTreatments|actualOwnerAdoptsIndependentComponents|concealmentRequiresEarnedMastery|realDamageAndPaidExpressions|actualSprintingAndNativeOwnerTicks|originalPaidSensingUses|paidConcealmentChangesOnly|originalManagedAiPaysFatigue|actualOwnerClockCarePause|adoptedLegacyAdultUses|ownerInspectionReadsOnlyAdoptedTalentRates|ownerDisciplineInspectionRoundTrips|actualWorkshopHoursDeferNewWork|retiredInstructor|retiredInstruction|retiredManager|retiredManagement|manualNativePracticeReopens|individualConsentAndObservedQueue|realPartyExitAndPlayerDeath|originalDungeonPositionReader|actualNativeMiningDeploymentAndHelperContracts|earnedManagedShadowPaysItsNativeSummon|ownerPolicyAdmitsOnlyFreshPaidOriginalClaims|observedOwnerReplacementCannotReviveNativePaymentScope|originalBillingDefaultsStayNativeOutsideAdmittedNpcClaims|nativeEarnedXpCrossesTheOverflowFrontierOnce|nativeUnsupportedBalancesPreserveXpAndReportOnce|nativeLargeEarnedDeltaKeepsWideRewardsAndFiniteCeiling|nativeWorldCapKeepsExcessXpAndExistingHigherLevels|nativeAdminGrammarPermissionsAndDecreaseRemainOriginal|retainedEpisodeWithdrawalUsesOriginalJournalAndNativeFile|retainedDefenseOwnerAndUnreadableHistoryStayFailClosed|nativePhysicalOptionKeepsLegacyDamageAndRestoresObservedModifiers|nativeCriticalAndSweepKeepTheirOriginalExtrasAndHealthOwner|nativeNestedCanceledAndReusedHitsCannotBorrowPhysicalContinuation|nativeVitalityProjectsOnlyRealCombatAndKeepsUnsupportedStats|originalEpicFightAttackRetainsItsCustomSourceAndDamageCalculator|nativePrimarySessionInvalidationCannotReviveInTheLaterSweep|rejectedNativeNestedAttackRetiresItsObservedInvalidSession|realPaidLocalPorterWorkUsesOneNativeXpOwnerAndFileReceipt|pausedLocalPorterWorkStaysConsumedBeforeAFreshPaidBatch|localPorterEvidenceRejectsReplacedOwnersAndPublicTransfer'
+          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects|continuedLessons|continuedMentorship|automaticContinuedStudy|adulthoodHistoryOccursOnce|countryOffsetsAnnualNotices|unknownCalendarPreferences|actualPhoneCalendar|closedCalendarCounter|actualLocalDateWaitsForNativeEntrants|originalReloadAndChangedEpoch|nativeMedicalWork|disabledAndNeverAdoptedAppointments|onlyUncancelledAttributedRecovery|originalRaidFactsDrive|publicTrendReads|completePhoneProjectionRoundTrips|oversizedRisingComparisonStatus|originalDeepSleepKeeps|ordinaryNativeSprintCannotBeSilenced|nativeProjectileWoundsTeach|cancelledAbsorbedHiddenFriendly|nativeObstacleDetours|prospectiveClinicalQuest|disabledAndUnadoptedObjectives|acquiredSystemStores|originalPaidLessonsImprove|originalFundsFatigueCompatibility|changingOnlyAnAbsentPlayers|actualUsefulNativeTreatments|actualOwnerAdoptsIndependentComponents|concealmentRequiresEarnedMastery|realDamageAndPaidExpressions|actualSprintingAndNativeOwnerTicks|originalPaidSensingUses|paidConcealmentChangesOnly|originalManagedAiPaysFatigue|actualOwnerClockCarePause|adoptedLegacyAdultUses|ownerInspectionReadsOnlyAdoptedTalentRates|ownerDisciplineInspectionRoundTrips|actualWorkshopHoursDeferNewWork|retiredInstructor|retiredInstruction|retiredManager|retiredManagement|manualNativePracticeReopens|individualConsentAndObservedQueue|realPartyExitAndPlayerDeath|originalDungeonPositionReader|actualNativeMiningDeploymentAndHelperContracts|earnedManagedShadowPaysItsNativeSummon|ownerPolicyAdmitsOnlyFreshPaidOriginalClaims|observedOwnerReplacementCannotReviveNativePaymentScope|originalBillingDefaultsStayNativeOutsideAdmittedNpcClaims|nativeEarnedXpCrossesTheOverflowFrontierOnce|nativeUnsupportedBalancesPreserveXpAndReportOnce|nativeLargeEarnedDeltaKeepsWideRewardsAndFiniteCeiling|nativeWorldCapKeepsExcessXpAndExistingHigherLevels|nativeAdminGrammarPermissionsAndDecreaseRemainOriginal|retainedEpisodeWithdrawalUsesOriginalJournalAndNativeFile|retainedDefenseOwnerAndUnreadableHistoryStayFailClosed|nativePhysicalOptionKeepsLegacyDamageAndRestoresObservedModifiers|nativeCriticalAndSweepKeepTheirOriginalExtrasAndHealthOwner|nativeNestedCanceledAndReusedHitsCannotBorrowPhysicalContinuation|nativeVitalityProjectsOnlyRealCombatAndKeepsUnsupportedStats|originalEpicFightAttackRetainsItsCustomSourceAndDamageCalculator|nativePrimarySessionInvalidationCannotReviveInTheLaterSweep|rejectedNativeNestedAttackRetiresItsObservedInvalidSession|realPaidLocalPorterWorkUsesOneNativeXpOwnerAndFileReceipt|pausedLocalPorterWorkStaysConsumedBeforeAFreshPaidBatch|localPorterEvidenceRejectsReplacedOwnersAndPublicTransfer|actualComboEarnsTheSinglePaidInnateAndContinuesItsNativeDamage|originalCalculatorsSettersAndKnownExtrasKeepTheirOwnTerms|realInterveningWritesUnknownExtrasAndRestoredSessionsCannotBorrowContinuation|recoverableNativeUnderflowRejectsEvenAnIdenticalLaterZeroWrite|genuineDualCombosObserveTheOriginalOffhandSwapAndRestoreIt|originalPaidCustodyAndNativeFileReopenRetainOnlyPrivateHistory|pausedAndMalformedOptionalHistoryPreserveOriginalNativeCustody|artifactCapacityAndObservedOwnerReplacementCannotMintCompletedHistory|originalSoleAdultHeirSettlementHasExactPrivateArtifactHistory|actualLocalInspectorWorkRetainsDistinctPausedAndReloadedGateSurveys'
           :runGameTestServer
+      - name: Require unchanged published source and compiled inputs
+        if: ${{ always() && steps.checkpoint_inputs.outcome == 'success' }}
+        run: >-
+          python tools/capture_infinite_evolution_checkpoint.py verify-unchanged
+          --source "$EXACT_SOURCE"
+          --manifest test-results/infinite-evolution/checkpoint-source.json
+          --expected-manifest-sha256 "${{ steps.checkpoint_inputs.outputs.manifest_sha256 }}"
+          --output test-results/infinite-evolution/checkpoint-inputs-unchanged.json
       - name: Require every named case at this exact commit
         run: python tools/verify_infinite_evolution.py --source "$EXACT_SOURCE"
+      - name: Independently verify every original Epic physical journey
+        run: >-
+          python tools/verify_epic_physical.py
+          --proof-dir addon/build/gametest-world/native-epic-physical-proof
+          --source-manifest test-results/infinite-evolution/checkpoint-source.json
+          --expected-source-sha256 "${{ steps.checkpoint_inputs.outputs.manifest_sha256 }}"
+          --repository .
+          --xml addon/build/gametest-world/gametest-results.xml
+          --output test-results/infinite-evolution/epic-physical.json
       - name: Decode original paid porter cargo, work and growth files
         run: |
           earned=(addon/build/gametest-world/local-logistics-evidence/earned-*)
@@ -354,6 +401,16 @@ jobs:
           test "${#earned[@]}" -eq 1
           test "${#paused[@]}" -eq 1
           python tools/verify_local_logistics_growth.py --earned "${earned[0]}" --paused "${paused[0]}" --output test-results/infinite-evolution/local-logistics.json
+      - name: Decode original local inspector work, Gate identities and native growth
+        run: >-
+          python tools/verify_native_scouting.py
+          addon/build/gametest-world/native-scouting-evidence
+          --output test-results/infinite-evolution/native-scouting.json
+      - name: Decode original private artifact custody and archived history files
+        run: >-
+          python tools/verify_artifact_history.py
+          --components addon/build/gametest-world/world/artifact-history-evidence
+          --output test-results/infinite-evolution/artifact-history-components.json
       - name: Retain test reports without publishing a modpack
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -370,8 +427,72 @@ jobs:
             addon/build/gametest-world/native-player-level-proof/
             addon/build/gametest-world/retained-defense-evidence/
             addon/build/gametest-world/native-player-physical-proof/
+            addon/build/gametest-world/native-epic-physical-proof/
+            addon/build/classes/java/main/
+            addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/
+            addon/build/resources/main/
+            addon/build/resources/gameTest/
             addon/build/gametest-world/local-logistics-evidence/
+            addon/build/gametest-world/native-scouting-evidence/
+            addon/build/gametest-world/world/artifact-history-evidence/
             addon/build/gametest-world/logs/latest.log
+
+  artifact-history-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+      JAVA_TOOL_OPTIONS: '-Xmx3g -XX:ActiveProcessorCount=2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Reject fabricated native acquisition and private-history evidence
+        run: |
+          python -m unittest discover -s tests -p test_npc_aegis_evidence.py -v
+          python -m unittest discover -s tools -p test_verify_artifact_history.py -v
+      - name: Obtain the existing hash-pinned runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run original earned NPC acquisition with prospective history explicitly enabled
+        working-directory: addon
+        run: >-
+          timeout --signal=TERM --kill-after=30s 12m
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
+          '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
+          -PfullPackRuntime=true -PartifactHistoryAcquisition=true
+          :runNpcAegisAcquisitionGameTest
+      - name: Require the unchanged original native acquisition at this exact commit
+        run: >-
+          python tools/verify_npc_aegis_acquisition.py --source "$EXACT_SOURCE"
+          --output test-results/artifact-history-source/original-acquisition
+      - name: Decode all seven original ownership and automatic archival checkpoints
+        run: >-
+          python tools/verify_artifact_history.py
+          --acquisition addon/build/gametest-npc-aegis-acquisition
+          --source-root .
+          --output test-results/artifact-history-source/private-history.json
+      - name: Retain original earned item, payment and private archive evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: infinite-evolution-artifact-history-source-${{ github.sha }}
+          if-no-files-found: warn
+          path: |
+            test-results/artifact-history-source/
+            addon/build/gametest-npc-aegis-acquisition/gametest-results.xml
+            addon/build/gametest-npc-aegis-acquisition/npc-aegis-acquisition-evidence.json
+            addon/build/gametest-npc-aegis-acquisition/npc-aegis-acquisition-source.json
+            addon/build/gametest-npc-aegis-acquisition/fresh-world.marker
+            addon/build/gametest-npc-aegis-acquisition/artifact-history-evidence/
+            addon/build/gametest-npc-aegis-acquisition/logs/latest.log
 
   npc-authority-source:
     runs-on: ubuntu-latest

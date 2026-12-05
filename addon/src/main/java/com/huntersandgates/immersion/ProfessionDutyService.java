@@ -1,11 +1,17 @@
 package com.huntersandgates.immersion;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.country.CountryState;
+import com.huntersandgates.evolution.EvolutionPolicyServer;
 import com.huntersandgates.monster.GateEmergencyAdvisory;
 import com.huntersandgates.monster.MonsterSocietyServer;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.NativeGateSurveyReceipt;
+import com.huntersandgates.society.NativeGrowthCarrier;
+import com.huntersandgates.society.NativeGrowthState;
+import com.huntersandgates.society.NativeSocietyGrowthBridge;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.life.LifeState;
 import com.huntersandgates.tournament.TournamentService;
@@ -18,6 +24,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.Entity;
 import net.solocraft.entity.HunterEntity;
 
 /** Native Society only. No second staff roster, economy, job scheduler or Gate lifecycle. */
@@ -101,9 +108,12 @@ public final class ProfessionDutyService {
         }
         var reading = GateScannerService.forInspector(body, CountryServer.data(server).state(), country);
         if (reading == null) return;
-        // Only the native work checkpoint is credited, at most once per society day.
-        // No raid completion, resource creation, reward or unverified public report.
-        if (services.life().recordProfessionalWork(id, cycle)) data.setDirty();
+        // Preserve the original nearest reading and the existing once-per-day work owner.
+        // Optional learning can observe only that exact successful work transaction.
+        var survey = SurveyWork.begin(server, data, services, profile, body, country, cycle, reading);
+        if (services.life().recordProfessionalWork(id, cycle)) {
+            data.setDirty(); if (survey != null) survey.completed();
+        }
     }
 
     public static Result interact(ServerPlayer viewer, UUID id) {
@@ -143,10 +153,13 @@ public final class ProfessionDutyService {
         if (duty == Duty.MEDICAL_CARE)
             return MedicalDutyService.treat(data,services,id,body,viewer,registration.country(),cycle);
         String message;
+        SurveyWork survey = null;
         if (duty == Duty.GATE_INSPECTION) {
             var reading = GateScannerService.forInspector(body, CountryServer.data(server).state(), registration.country());
             if (reading == null) return no("The inspector has no visible, measurable Gate nearby.");
             message = reading.reading() + " This is a provisional assessment, not entry permission.";
+            survey = SurveyWork.begin(server, data, services, data.getHunterProfile(id), body,
+                    registration.country(), cycle, reading);
         } else if (duty == Duty.SECURITY_ADVISORY) {
             var saved = MonsterSocietyServer.existingData(server);
             if (saved == null) return no("The emergency advisory records are unavailable.");
@@ -161,8 +174,126 @@ public final class ProfessionDutyService {
             message = verifiedLocalHeadline(services.civic(), registration.country(), cycle);
             if (message == null) return no("The reporter has no verified local news yet.");
         }
-        if (services.life().recordProfessionalWork(id, cycle)) data.setDirty();
+        if (services.life().recordProfessionalWork(id, cycle)) {
+            data.setDirty(); if (survey != null) survey.completed();
+        }
         return new Result(true, message);
+    }
+
+    /** Ephemeral observations surrounding only the original inspector work commit. */
+    private static final class SurveyWork {
+        final MinecraftServer server;
+        final HunterSocietySavedData data;
+        final SocietyServicesState services;
+        final LifeState life;
+        final LifeState.Person person;
+        final SocietyHunterProfile profile;
+        final NativeGrowthState growth;
+        final HunterEntity body;
+        final Entity gate;
+        final Object countryOwner, registration;
+        final CountryState countries;
+        final EvolutionPolicyServer.ScoutingView policy;
+        final int country, threat, workDaysBefore;
+        final long cycle, previousWorkCycle, tick;
+        boolean completed, invalidated;
+        NativeGateSurveyReceipt receipt;
+
+        private SurveyWork(MinecraftServer server, HunterSocietySavedData data, SocietyServicesState services,
+                           SocietyHunterProfile profile, HunterEntity body, int country, long cycle,
+                           GateScannerService.Measurement reading, EvolutionPolicyServer.ScoutingView policy,
+                           NativeGrowthState growth) {
+            this.server = server; this.data = data; this.services = services; this.life = services.life();
+            this.profile = profile; this.person = life.person(profile.hunterId); this.body = body;
+            this.gate = reading.gate(); this.threat = reading.threat(); this.country = country;
+            this.registration = services.civic().registration(profile.hunterId);
+            var saved = CountryServer.data(server); this.countryOwner = saved; this.countries = saved.state();
+            this.cycle = cycle; this.tick = server.overworld().getGameTime(); this.policy = policy; this.growth = growth;
+            this.previousWorkCycle = person.lastWorkCycle(); this.workDaysBefore = person.workDays();
+        }
+
+        static SurveyWork begin(MinecraftServer server, HunterSocietySavedData data, SocietyServicesState services,
+                                SocietyHunterProfile profile, HunterEntity body, int country, long cycle,
+                                GateScannerService.Measurement reading) {
+            // A failure of the optional source never changes the original professional action.
+            try {
+                var policy = EvolutionPolicyServer.scouting(server);
+                if (!policy.healthy() || !policy.adopted() || profile == null || reading == null) return null;
+                var holder = (NativeGrowthCarrier) (Object) profile; var growth = holder.hg$getGrowth();
+                if (holder.hg$getQuarantinedGrowth() != null || growth == null || growth.evolution() == null
+                        || !profile.hunterId.equals(growth.hunterId()) || services.life().person(profile.hunterId) == null) return null;
+                var work = new SurveyWork(server, data, services, profile, body, country, cycle, reading, policy, growth);
+                return work.current(false) ? work : null;
+            } catch (RuntimeException invalid) { return null; }
+        }
+
+        /** A failed observation cannot be revived by restoring a replaced object. */
+        boolean current(boolean committed) {
+            if (invalidated) return false;
+            boolean valid = server.isSameThread() && server.overworld() != null
+                    && data == SocietyServices.nativeData(server) && existingServices(data) == services
+                    && services.life() == life && life.person(profile.hunterId) == person
+                    && data.getHunterProfile(profile.hunterId) == profile && !profile.canonical
+                    && ((NativeGrowthCarrier) (Object) profile).hg$getGrowth() == growth
+                    && ((NativeGrowthCarrier) (Object) profile).hg$getQuarantinedGrowth() == null
+                    && data.getSimulationCycle() == cycle && server.overworld().getGameTime() == tick
+                    && services.civic().registration(profile.hunterId) == registration
+                    && publicDuty(services, profile.hunterId) == Duty.GATE_INSPECTION
+                    && services.civic().registration(profile.hunterId).country() == country
+                    && availableBody(server, data, profile, country) == body
+                    && body.getLastDamageSource() == null && !body.isOnFire() && !body.isPassenger()
+                    && !com.huntersandgates.society.commerce.CommerceService.securityReserved(profile.hunterId)
+                    && gate != null && server.overworld().getEntity(gate.getUUID()) == gate
+                    && server.overworld().isPositionEntityTicking(body.blockPosition())
+                    && server.overworld().isPositionEntityTicking(gate.blockPosition())
+                    && (committed ? person.lastWorkCycle() == cycle
+                        && person.workDays() == Math.min((long) Integer.MAX_VALUE, (long) workDaysBefore + 1)
+                        : person.lastWorkCycle() == previousWorkCycle && person.workDays() == workDaysBefore
+                        && life.canRecordProfessionalWork(profile.hunterId, cycle));
+            var journey = services.cityLife().hunterJourney(profile.hunterId);
+            valid = valid && (journey == null || journey.terminal());
+            if (valid) {
+                var saved = CountryServer.data(server);
+                var measured = saved == countryOwner && saved.healthy() && saved.state() == countries
+                        ? GateScannerService.forInspector(body, countries, country,
+                            candidate -> candidate.gate() == gate && candidate.threat() == threat) : null;
+                valid = measured != null;
+            }
+            if (!valid) invalidated = true;
+            return valid;
+        }
+
+        void completed() {
+            if (completed) return;
+            completed = true;
+            try {
+                if (!current(true)) return;
+                receipt = new NativeGateSurveyReceipt(profile.hunterId, body.getUUID(), gate.getUUID(), cycle,
+                        previousWorkCycle, workDaysBefore, person.workDays(), tick, policy.revision(), country, threat);
+                NativeSocietyGrowthBridge.gateSurveyCompleted(new SurveyCompletion(this));
+            } catch (RuntimeException invalid) { invalidated = true; }
+        }
+    }
+
+    /** Only the actual inspector commit can construct this single-use capability. */
+    public static final class SurveyCompletion {
+        private final SurveyWork work;
+        private boolean consumed, mayLearn;
+        private SurveyCompletion(SurveyWork work) { this.work = work; }
+        public MinecraftServer server() { return work.server; }
+        public HunterSocietySavedData owner() { return work.data; }
+        public SocietyHunterProfile hunter() { return work.profile; }
+        public NativeGrowthState baseline() { return work.growth; }
+        public boolean mayLearn() { return consumed && mayLearn; }
+        public NativeGateSurveyReceipt consume() {
+            if (consumed) return null;
+            consumed = true;
+            if (!work.completed || work.receipt == null || !work.current(true)) return null;
+            var current = EvolutionPolicyServer.scouting(work.server);
+            mayLearn = work.policy.enabled() && current.healthy() && current.adopted() && current.enabled()
+                    && current.revision() == work.policy.revision();
+            return work.receipt;
+        }
     }
 
     /** Bounded existing public history only. Recheck concealment; never quote private fields or raw detail. */

@@ -60,6 +60,7 @@ final class NativeDivineTransitNavigation {
     private long corridorAt = -1;
     private Vec3 corridorPosition;
     private int nativePathNodes;
+    private NativeDivineTransitSettlement settlement;
 
     NativeDivineTransitNavigation(NativeSocietyDivineReachabilityGameTests.Fixture fixture) throws ReflectiveOperationException {
         this.fixture = fixture; instance = fixture.instance.id(); rooms = fixture.instance.rooms();
@@ -241,6 +242,7 @@ final class NativeDivineTransitNavigation {
     }
 
     private void clearObservedPath() {
+        fixture.helper.assertTrue(settlement == null, "A pending native landing cannot silently replace its immutable path");
         pendingNode = null; observedNodes = List.of(); observedWaypoint = null; pathCursor = 0; selectedNode = -1; observedPath = -1;
         selectedFeet = null; selectedMotion = Map.of(); selectedReadiness = Map.of(); selectedSearch = Map.of();
         retireTickets();
@@ -256,7 +258,10 @@ final class NativeDivineTransitNavigation {
         fixture.helper.assertTrue(retained.size() <= 2, "Controlled transit retains only its original target and one admitted lookahead");
         return Set.copyOf(retained);
     }
-    void retireTickets() { retainedTarget = null; retainedLookahead = null; }
+    void retireTickets() {
+        retainedTarget = null; retainedLookahead = null;
+        if (settlement != null) settlement.close();
+    }
 
     private Map<String, Object> retainedReadiness() {
         var result = new LinkedHashMap<String, Object>();
@@ -311,6 +316,14 @@ final class NativeDivineTransitNavigation {
         if (collisionObservations.size() == 64) collisionObservations.remove(16);
         collisionObservations.add(Map.copyOf(observation));
         if (!motion.accepted()) {
+            if (NativeDivineTransitSettlement.eligible(fixture, motion, point)) {
+                rememberRefusal(motion.refusal(), observation);
+                // This is an accepted in-flight operation, never an accepted unsupported placement.
+                // Its cursor remains pending until both original movement/tick owners actually land.
+                settlement = new NativeDivineTransitSettlement(fixture, this, point, motion);
+                selectedFeet = motion.target(); selectedMotion = motion.observation(); selectedReadiness = nodeReadiness;
+                waiting = "none"; return motion.target();
+            }
             pendingNode = null; waiting = motion.refusal(); rememberRefusal(waiting, observation); return null;
         }
         var resolved = motion.feet();
@@ -335,7 +348,21 @@ final class NativeDivineTransitNavigation {
     String status() { return "instance=" + instance + ", routeRemaining=" + route.size() + ", next=" + route.peek()
             + ", nativePathNodes=" + nativePathNodes + ", steps=" + steps.size() + ", corridorChecks=" + corridorChecks.size()
             + ", waiting=" + waiting + ", pending=" + pendingNode + ", path=" + observedPath + ", cursor=" + pathCursor + "/" + observedNodes.size()
+            + ", settlement=" + (settlement == null ? "none" : settlement.status())
             + ", player=" + fixture.hunter.player.position() + ", actor=" + fixture.raidBody.position(); }
+
+    /** Each operation is ordinary-tick bounded. No native node is consumed while either body remains in flight. */
+    boolean advanceSettlement() throws ReflectiveOperationException {
+        if (settlement == null) return false;
+        current();
+        if (capturedAttempt != null) fixture.helper.assertTrue(attempt() == capturedAttempt,
+                "Actual in-flight movement retains the same original admitted attempt");
+        if (!settlement.advance()) { waiting = settlement.status(); return true; }
+        var finished = settlement; selectedMotion = finished.snapshot(); settlement = null;
+        selectedReadiness = readiness(selectedFeet); waiting = "none";
+        moved(finished.start(), fixture.hunter.player.position());
+        return true;
+    }
 
     void moved(Vec3 from, Vec3 to) {
         if (from.distanceToSqr(to) < 1.0e-12) {
@@ -353,7 +380,8 @@ final class NativeDivineTransitNavigation {
         row.put("from", coordinates(from)); row.put("to", coordinates(to));
         row.put("floor", block(foot.below())); row.put("feet", block(foot)); row.put("head", block(foot.above()));
         row.put("native_path_selected", true); row.put("native_collision_clear", true); row.put("native_supported", true);
-        row.put("native_sturdy_floor", selectedMotion.get("original_sturdy_floor"));
+        row.put("native_sturdy_floor", selectedMotion.containsKey("initial_collision")
+                ? ((Map<?, ?>) selectedMotion.get("initial_collision")).get("original_sturdy_floor") : selectedMotion.get("original_sturdy_floor"));
         row.put("coarse_node", coordinates(observedNodes.get(selectedNode))); row.put("motion", selectedMotion);
         row.put("node_readiness", selectedReadiness);
         row.put("candidate_search", selectedSearch);
@@ -369,7 +397,7 @@ final class NativeDivineTransitNavigation {
     }
 
     void complete() {
-        fixture.helper.assertTrue(!steps.isEmpty() && nativePathNodes == steps.size() && !corridorChecks.isEmpty(),
+        fixture.helper.assertTrue(settlement == null && !steps.isEmpty() && nativePathNodes == steps.size() && !corridorChecks.isEmpty(),
                 "Entry acceptance requires actual walkable corridor transit and a following native lifetime check");
         fixture.helper.assertTrue(!reachableConnectionOnly || corridorChecks.stream().anyMatch(c -> c.get("connection_only").equals(true)),
                 "A physically reached connection-only point needs its own actual later native lifetime check");
@@ -382,7 +410,7 @@ final class NativeDivineTransitNavigation {
     }
 
     private Map<String, Object> snapshot() {
-        var value = new LinkedHashMap<String, Object>(); value.put("schema", 7); value.put("instance", instance.toString());
+        var value = new LinkedHashMap<String, Object>(); value.put("schema", 10); value.put("instance", instance.toString());
         value.put("player", fixture.hunter.player.getStringUUID());
         value.put("body", fixture.raidBody.getStringUUID()); value.put("rooms", rooms.stream().map(r -> Map.of("room", r.roomId(),
                 "structure", r.structureId().toString(), "bounds", bounds(volume(r.bounds())))).toList());
@@ -410,6 +438,8 @@ final class NativeDivineTransitNavigation {
         row.put("readiness_observation_count", readinessObservationCount); row.put("readiness_observations", List.copyOf(readinessObservations));
         row.put("candidate_observation_count", candidateObservationCount); row.put("candidate_observations", List.copyOf(candidateObservations));
         row.put("first_refusals", List.copyOf(firstRefusals.values()));
+        row.put("pending_settlement", settlement == null ? Map.of() : settlement.snapshot());
+        row.put("pending_native_movement", settlement == null ? Map.of() : settlement.nativeMovementObservations());
         row.put("status_detail", status()); row.put("remaining_waypoints", route.stream().map(NativeDivineTransitNavigation::coordinates).toList());
         row.put("native_transit", snapshot());
         var json = new GsonBuilder().setPrettyPrinting().create().toJson(row) + "\n";

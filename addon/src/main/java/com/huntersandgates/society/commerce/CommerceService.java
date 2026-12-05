@@ -327,20 +327,25 @@ public final class CommerceService {
         var lot=new Lot(UUID.randomUUID(),owner,encode(original,player.server),name(original),cycle);
         lot.uniqueAegis=true;lot.stockCountry=RegionalFreightService.residence(player.server,owner);
         startAuction(lot,reserve,days,cycle);
+        try(var observation=com.huntersandgates.equipment.NativeAegisHistory.Society.deposit(player,data,state,lot,original)){
         var moved=com.huntersandgates.equipment.UniqueAegisService.rotateCustody(player.server,owner.id(),owner.id(),
             new com.huntersandgates.equipment.ArtifactActivation.Access(){
                 public ItemStack read(){return state.lots.get(lot.id)==lot?decode(lot.stack,player.server):player.getMainHandItem();}
                 public boolean replace(ItemStack expected,ItemStack replacement){
+                    observation.observe();
                     if(state.lots.containsKey(lot.id)||!ItemStack.matches(player.getMainHandItem(),expected))return false;
                     var encoded=encode(replacement,player.server);
                     player.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+                    observation.observe();
                     if(!player.getMainHandItem().isEmpty())return false;
                     lot.stack=encoded;state.lots.put(lot.id,lot);state.changed();data.setDirty();return true;
                 }
             });
+        if(moved==com.huntersandgates.equipment.ArtifactActivation.Result.ACTIVATED)observation.committed();
         return moved==com.huntersandgates.equipment.ArtifactActivation.Result.ACTIVATED
             ?ok("Authentic Eternal Aegis placed into unique auction custody; previous tokens invalidated.",lot.id)
             :fail("Unique custody could not be completed. Existing lineage is preserved for recovery.");
+        }
     }
 
     /** Move one actual proven dungeon drop to the existing exact guild item escrow.
@@ -463,14 +468,18 @@ public final class CommerceService {
         if (stack.isEmpty()) return fail("The original item's registry is unavailable. Its saved data has been preserved.");
         int empty = emptySlot(player);
         if (empty < 0) return fail("Keep one inventory slot empty to claim the complete item safely.");
+        try(var observation=com.huntersandgates.equipment.NativeAegisHistory.Society.withdraw(player,data,state,lot,empty,stack)){
         if(lot.uniqueAegis){
             if(!NpcAegisEscrow.rotateLot(player.server,data,state,lot,lot.owner))return fail("Unique custody requires recovery.");
             stack=decode(lot.stack,player.server);
         }
+        observation.observe();
         player.getInventory().setItem(empty, stack);
         if(!ItemStack.matches(player.getInventory().getItem(empty),stack))return fail("Claim could not be written safely.");
         lot.stack = new CompoundTag(); lot.status = LotStatus.CLAIMED; state.changed(); data.setDirty();
+        observation.committed();
         return ok("Item claimed with its original components and condition.", id);
+        }
     }
 
     public static Result claimOrder(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID id) {
@@ -1335,12 +1344,14 @@ public final class CommerceService {
         if(lot.uniqueAegis&&!NpcAegisEscrow.authentic(server,data,state,lot))return;
         Owner settledSeller=lot.bidder==null?null:lot.owner;
         Owner settledBuyer=lot.bidder;
+        try(var observation=com.huntersandgates.equipment.NativeAegisHistory.Society.auction(server,data,state,lot,cycle)){
         if (lot.bidder != null) {
             Owner sellerOwner=lot.owner;long paid=lot.bid;
             if(lot.uniqueAegis&&!NpcAegisEscrow.rotateLot(server,data,state,lot,lot.bidder))return;
             lot.owner=lot.bidder;
             if(lot.uniqueAegis)lot.uniqueLastPaid=paid;
-            payment(state,sellerOwner,paid,"Auction sale: "+trim(lot.title,72));
+            var payable=payment(state,sellerOwner,paid,"Auction sale: "+trim(lot.title,72));
+            observation.payment(payable);
             if(sellerOwner.kind()==Kind.HUNTER){var seller=data.getHunterProfile(sellerOwner.id());if(seller!=null)seller.marketSales++;}
             else if(sellerOwner.kind()==Kind.PLAYER){var seller=data.getOrCreatePlayerProfile(sellerOwner.id());seller.marketSales++;seller.marketEarnings=cappedAdd(seller.marketEarnings,paid);}
             lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
@@ -1356,6 +1367,8 @@ public final class CommerceService {
             lot.endsCycle=Math.max(lot.endsCycle,cycle);
         state.changed();data.setDirty();
         if(settledSeller!=null)recordCompletedTrade(server,data,settledSeller,settledBuyer);
+        if(settledSeller!=null)observation.committed();
+        }
     }
 
     /** Observe only committed existing settlements; quotation and unpaid offers are never history. */
@@ -1812,6 +1825,7 @@ public final class CommerceService {
         if(heir==null||heir.status!=HunterLifeStatus.ACTIVE||life.person(heir.hunterId)==null)return;
         var item=decode(lot.stack,server);
         var reviewed=EquipmentMarketValue.profile(item).orElse(null);
+        try(var observation=com.huntersandgates.equipment.NativeAegisHistory.Society.estate(server,data,state,lot,deceased,child,heir,other,cycle)){
         if(lot.uniqueAegis){
             if(!NpcAegisEscrow.rotateLot(server,data,state,lot,Owner.hunter(heir.hunterId)))return;
         }else if(reviewed==null||reviewed.unique()||!reviewed.finishedEquipment()||marketValue(item,data)<=0)return;
@@ -1823,6 +1837,8 @@ public final class CommerceService {
         life.familyMemory(heir.hunterId,cycle,"INHERITANCE",deceased.hunterId,
                 "Received an original equipment item from a deceased parent's estate.");
         state.changed();data.setDirty();
+        observation.committed();
+        }
     }
 
     private static void workOrder(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Order order, long cycle) {
@@ -2041,10 +2057,11 @@ public final class CommerceService {
         return payment.owner.equals(Owner.player(player.getUUID()))&&PlayerGuildFunds.balance(player)<=MAX_WALLET-payment.amount
                 &&PlayerGuildFunds.add(player,payment.amount);
     }
-    private static void payment(CommerceState state, Owner owner, long amount, String reason) {
-        if (amount <= 0) return;
+    private static Payment payment(CommerceState state, Owner owner, long amount, String reason) {
+        if (amount <= 0) return null;
         if (state.payments.size() >= CommerceState.MAX_PAYMENTS) throw new IllegalStateException("Payment escrow capacity must be checked before mutation");
         Payment payment = new Payment(UUID.randomUUID(), owner, amount, reason); state.payments.put(payment.id, payment); state.changed();
+        return payment;
     }
     private static long cappedAdd(long before, long amount) { return before > Long.MAX_VALUE - amount ? Long.MAX_VALUE : before + amount; }
     private static void prune(CommerceState state) {

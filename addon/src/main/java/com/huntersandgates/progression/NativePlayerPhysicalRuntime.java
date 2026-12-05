@@ -213,6 +213,7 @@ public final class NativePlayerPhysicalRuntime {
 
     private static void invalidateObservedActor(ServerPlayer actor) {
         if (actor == null) return;
+        NativePhysicalObservations.invalidActor(actor);
         for (var scope = ATTACK.get(); scope != null; scope = scope.parent)
             if (scope.actor == actor && !scope.closed) scope.invalid = true;
         var hit = HIT.get();
@@ -278,8 +279,8 @@ public final class NativePlayerPhysicalRuntime {
         if (!attack.supported() || !health.supported() || !Float.isFinite(player.getHealth())) return UNSUPPORTED;
         return "Player physical continuation is enabled. "
                 + (health.excessLog2() > 0 ? "Native vitality exceeds its physical health representation. " : "Native vitality fits its physical health representation. ")
-                + (attack.excessLog2() > 0 ? "Original basic and sweeping strikes can carry excess physical strength. " : "Original strike strength fits its physical representation. ")
-                + "Other attack paths retain their existing output formulas.";
+                + (attack.excessLog2() > 0 ? "Supported native physical strikes can carry excess physical strength. " : "Original strike strength fits its physical representation. ")
+                + "Native skills keep their own admission, damage calculations, and costs.";
     }
 
     private static void report(ServerPlayer player) {

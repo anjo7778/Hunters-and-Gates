@@ -33,7 +33,7 @@ INT_FIELDS = {"rank", "offered", "delivered", "stored_before", "stored_after", "
 TEXT_FIELDS = {"rule", "event", "hunter", "body", "guild", "gate", "crystal"}
 POLICY_FIELDS = {"schema", "revision", "npc_growth", "monster_growth", "factions", "supernatural_combat",
                  "npc_partial_authority", "npc_complete_authority", "npc_logistics"}
-POLICY_OPTIONAL = {"npc_systems", "npc_talents", "npc_divine_evolution", "player_physical"}
+POLICY_OPTIONAL = {"npc_systems", "npc_talents", "npc_divine_evolution", "player_physical", "npc_scouting"}
 
 
 def live_region(raw: bytes, region_x: int, region_z: int, *, entities: bool = False) -> dict:
@@ -114,7 +114,9 @@ def live_region_entities(raw: bytes, region_x: int, region_z: int) -> list[dict]
 def validate_policy(policy: dict, kinds: dict | None = None) -> None:
     require(type(policy) is dict and POLICY_FIELDS <= set(policy) <= POLICY_FIELDS | POLICY_OPTIONAL,
             "Unknown or missing adopted local learning policy fields")
-    require(type(policy["schema"]) is int and policy["schema"] == 7, "Unreviewed local policy schema")
+    require(type(policy["schema"]) is int and policy["schema"] in (7, 8), "Unreviewed local policy schema")
+    require(("npc_scouting" in policy) == (policy["schema"] == 8),
+            "Survey adoption must retain its exact known policy schema")
     integer(policy["revision"], 1)
     for key in set(policy) - {"schema", "revision"}:
         integer(policy[key], 0, 1)

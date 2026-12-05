@@ -378,5 +378,24 @@ class LocalLogisticsReaderControls(unittest.TestCase):
                 with self.assertRaises(ValueError): verify_case(root)
 
 
+
+class AdoptedScoutingPolicyCompatibility(unittest.TestCase):
+    def test_known_scouting_adoption_preserves_local_learning_policy(self):
+        for enabled in (0, 1):
+            value = policy(); value.update(schema=8, npc_scouting=enabled)
+            validate_policy(value)
+
+    def test_scouting_field_cannot_enter_old_schema_or_leave_adopted_schema(self):
+        for value in (dict(policy(), npc_scouting=0), dict(policy(), schema=8)):
+            with self.assertRaises(ValueError):
+                validate_policy(value)
+
+    def test_unknown_scouting_flag_and_future_policy_remain_rejected(self):
+        for extra in (dict(schema=8, npc_scouting=2), dict(schema=8, npc_scouting=True),
+                      dict(schema=9, npc_scouting=0)):
+            value = policy(); value.update(extra)
+            with self.assertRaises(ValueError):
+                validate_policy(value)
+
 if __name__ == "__main__":
     unittest.main()

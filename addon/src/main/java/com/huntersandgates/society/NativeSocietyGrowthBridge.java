@@ -296,6 +296,48 @@ public final class NativeSocietyGrowthBridge {
         }
     }
 
+    /** A private capability follows the real inspector's original professional-work commit. */
+    public static void gateSurveyCompleted(com.huntersandgates.immersion.ProfessionDutyService.SurveyCompletion completion) {
+        if (completion == null) return;
+        var receipt = completion.consume(); if (receipt == null) return;
+        var server = completion.server(); var owner = completion.owner(); var profile = completion.hunter();
+        if (server == null || !server.isSameThread() || profile == null
+                || owner != HunterSocietySavedData.get(server.overworld())
+                || owner.getHunterProfile(receipt.hunter()) != profile) return;
+        var carrier = carrier(profile); var state = carrier.hg$getGrowth();
+        if (carrier.hg$getQuarantinedGrowth() != null || state == null
+                || state != completion.baseline() || state.evolution() == null) return;
+        try {
+            var next = state.surveyedGate(receipt, completion.mayLearn() && evolutionGrowthActive(server, profile));
+            if (next == state) return;
+            carrier.hg$setGrowth(next); restoreContinuation(profile, next);
+            NativeSocietyPowerBridge.observeMastery(profile); HunterProgressionRules.recalculatePower(profile);
+            owner.setDirty();
+            if (!next.evolution().progress().level().equals(state.evolution().progress().level())) refreshMainPresence(server, profile);
+        } catch (RuntimeException invalid) {
+            quarantine(profile, NativeGrowthCodec.write(state), invalid); owner.setDirty();
+        }
+    }
+
+    /** Private owner command only; no growth enrollment, counter scan or reward. */
+    public static String gateSurveyStatus(MinecraftServer server, java.util.UUID id) {
+        if (server == null || !server.isSameThread()) throw new IllegalStateException("Survey records require the owning server thread.");
+        var data = HunterSocietySavedData.get(server.overworld()); var profile = data.getHunterProfile(id);
+        if (profile == null) return "No current native Hunter has that identity.";
+        var holder = carrier(profile); var state = holder.hg$getGrowth();
+        if (holder.hg$getQuarantinedGrowth() != null) return "The original growth record is preserved read-only and needs recovery.";
+        if (state == null || state.evolution() == null || state.evolution().scouting() == null)
+            return "No prospective Gate surveys are recorded for this Hunter. Existing work is not backfilled.";
+        var surveys = state.evolution().scouting(); var policy = EvolutionPolicyServer.scouting(server);
+        String status = !policy.healthy() ? "saved settings need recovery"
+                : !policy.enabled() || !evolutionGrowthActive(server, profile) ? "paused; new observations do not earn XP"
+                : surveys.full() ? "receipt capacity reached; new Gates earn no survey XP"
+                : "enabled for first recorded local Gate assessments";
+        return "Native Gate surveys: " + surveys.gates().size() + "/" + NativeGateSurveys.CAPACITY
+                + " retained identities; " + status + ". Latest completed work cycle " + surveys.latest().cycle()
+                + ". Original work and other progression keep their existing rules.";
+    }
+
     /** Dedicated original-source settlement. Native training/raid checkpoint admission remains unchanged. */
     public static void systemQuestCompleted(NativeNpcSystemBridge.CompletedQuest completion) {
         if (completion == null) return;

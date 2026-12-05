@@ -138,6 +138,19 @@ support refusal requires a faithful native movement/settlement fixture path.
 The complete expansion, Epic Fight continuation and other tracked scope remain
 in progress.
 
+Published `b3ac870` passed all eleven isolated workflow jobs, including its
+**856-unit/100-native checkpoint**, and both original four-process mining jobs.
+Its separate Divine entry failed and the dependent earned journey was skipped.
+The next combined local source passes **956 unit cases in 119 suites**, with all
+three source sets compiled. All five Epic physical cases now pass together with
+their independent original-file reader; all four artifact-history components
+and a separate fresh earned NPC Aegis route pass both relevant readers; and the
+local inspector survey passes its 12 original saved phases, including paused
+work and file-factory reopen. [The exact evidence and limits](RUNTIME_VERIFICATION_B3AC870.md)
+retain each failed prerequisite and separate these local results from fresh
+published-source CI. Divine entry and the full accepted expansion remain in
+progress.
+
 ## Current integration
 
 | Component | Implemented behavior | Verification boundary |
@@ -168,6 +181,9 @@ in progress.
 | Autonomous NPC mining | Independent default-off admission extends a fresh original paid claim with an existing eligible native team; original treasury, extraction, reserve, storage and crew owners remain | Published a014329 passes all three short native cases and both Linux/Windows four-JVM loaded-operation/paid production/original delivery/cold-denial sequences; this restart proof claims neither delivery XP nor natural Society-cycle cadence |
 | [Local porter learning](LOCAL_PORTER_LEARNING.md) | Independent default-off original local professional-work credit enters the same NPC progression; actual inserted/debited crystals, original membership and current gate remain authoritative | All three native cases pass; the corrected live-region reader independently verifies twelve original phases and twenty-four region files from the unchanged archived run. Disabled work is consumed, a later fresh paid batch earns once, and all 38 reader controls pass |
 | [Essence-supported monster growth](MONSTER_ESSENCE_GROWTH.md) | Separate default-off use of surplus original ESSENCE grants prospective XP in the original individual; no added mana or XP balance | 49 affected component cases and the 856-case full unit integration pass; actual three native solar days and five original factory reopens pass the independent original-file/source/class verifier. Essence-enabled process restart remains separate |
+| [Epic physical continuation](../../PLAYER_EPIC_PHYSICAL_CONTINUATION.md) | Exact optional-provider attack/collision and calculator observations extend the eligible physical component through original native damage, offhand and paid skill owners | All five actual native cases pass together; independent binary/float, original NBT, actual offhand and earned-payment checks pass. Custom unsupported calculators, nonzero absorption and restart are separate boundaries |
+| [Prospective artifact history](../../ARTIFACT_CUSTODY_HISTORY.md) | Explicit adoption records bounded committed Aegis custody facts in the original unique ledger and private Chronicle without replacing item, currency or ownership | Four native components and 87 original files pass; a separate fresh earned acquisition, native use and funded resale passes both original readers over 28 files. Broader artifact behavior remains separate |
+| [Local Gate survey learning](../../NATIVE_GATE_SCOUTING.md) | Independent default-off first prospective local inspector assessments enter the same native XP owner; repeated and paused Gates stay consumed | Actual eight work transactions, four Gates, exact three-assessment XP, original file-factory reopen and revoked-office denial pass across twelve original saved phases; natural daily scheduling and regional discovery remain separate |
 | [NPC Divine route](NPC_DIVINE_ROUTE.md) | Independent default-off source binds original eligible helpers, paid casts, actual boss damage/healing, native terminal events and finite paid ally wards | Scoped settings/holder ownership passes model gates and one actual marker component; later native diagnostics expose a fixture prerequisite and continuous transit issue, so all five entry components and the full earned qualification/Ascension journey remain pending |
 | [Mana concealment](MANA_CONCEALMENT.md) | Original paid Nen lease suppresses consented readings and weak distant sensing; native damage, paid expressions and lost concentration retire it | All six native cases pass within the full 63-case combined run, including actual connected player ticks; fresh hosted execution follows |
 

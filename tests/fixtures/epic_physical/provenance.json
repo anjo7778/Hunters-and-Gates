@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "origin": "Untouched original source-bound native outputs. Mutation tests operate on decoded copies only.",
+  "archive_sha256": "5a85e6847588b20c99c0325bfd326a47e51691267426791b47a69ccb0a674980",
+  "source_manifest_sha256": "09efba23318a648bdf71816407a215447547edb3d863137b06425ce97872f83c",
+  "compiled_manifest_sha256": "e8789188175833db11459809bedb84ef5bf5645ab868f3457cfb637039ae3e3a",
+  "native_xml_sha256": "de1ee80b12cd5189695f2a9d7c840c0c67a62a7d82f797140fd0fd309b1b3ec0",
+  "files": [
+    {
+      "path": "calculators-5ea5e45e-527c-4266-b3ae-bea249b17955.nbt",
+      "sha256": "9b751f155978e3bb2543087778f538f39cdc6be5735d1b7756d75fb68ca7aa19",
+      "bytes": 8955,
+      "native_outcome": "PASS"
+    },
+    {
+      "path": "offhand-b2584c4d-6bc2-4966-a2a4-615e900f5bea.nbt",
+      "sha256": "7530bc1db1a9b9846adb3eb020ad124512c574722676805d3bbcab7df979e6ed",
+      "bytes": 8108,
+      "native_outcome": "PASS"
+    },
+    {
+      "path": "payment-4b268826-1f1d-4422-9644-880bd7861798.nbt",
+      "sha256": "4b0435ff5ec59d158393a41562c078be2d62ed6f77338a6abe0aacff02bb98d2",
+      "bytes": 5948,
+      "native_outcome": "fixture_failure_pending_payment"
+    },
+    {
+      "path": "refusals-f88c0073-a8a4-4725-808c-627aab6a4791.nbt",
+      "sha256": "7b4d6a0d1112a06ed97ac6ec370a71a87d143b006ceef03a2c5115fecef402ff",
+      "bytes": 9641,
+      "native_outcome": "PASS"
+    },
+    {
+      "path": "underflow-b60ace2e-5114-4867-b1ba-bfa327e79ed1.nbt",
+      "sha256": "cccd40ed05c5a939b58ba7924abf96b9a16b700d52fe72fcadb0589db55f1a49",
+      "bytes": 12835,
+      "native_outcome": "PASS"
+    },
+    {
+      "path": "payment-b42c7e5b-5881-4494-86c4-a79474e49822.nbt",
+      "sha256": "319fc07bad13ba3256639375736537270d9e5989cff824292b50938fa2ee550b",
+      "bytes": 8585,
+      "native_outcome": "PASS",
+      "run": "corrected_payment"
+    }
+  ],
+  "limit": "Four native cases passed the first run. Corrected payment passed a later source-bound run. The original incomplete payment remains a rejected control. This is not a single five-case source freeze.",
+  "corrected_payment_run": {
+    "archive_sha256": "98479820024f346baa413be46b0fec279e28565621f1173f917ffce0a6894448",
+    "source_manifest_sha256": "37e4c326ceae1220b72451098b566be9d01cf9f7cc76e125864a8d1d824f2e31"
+  }
+}

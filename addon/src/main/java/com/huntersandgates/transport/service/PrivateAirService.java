@@ -22,13 +22,109 @@ public final class PrivateAirService {
     public record Offer(boolean available,String message,long fare,long aircraft,String route) {}
     private PrivateAirService() {}
 
+    /** Caller-owned diagnostic scope. It observes only the next original offer
+     * on this thread; nested or unrelated UI offers do not inherit its claim. */
+    private static volatile boolean offerObservationStarted;
+    private static final class OfferObservationHolder {
+        static final ThreadLocal<OfferObservation> CURRENT=new ThreadLocal<>();
+    }
+    public record OfferEligibility(String completion,int returnSite,String nativeRoute,
+                                   String link,int omittedLinkUnits,List<Integer> counts,
+                                   boolean saturated,boolean observerError) {}
+    public static final class OfferObservation implements AutoCloseable {
+        private final Thread thread=Thread.currentThread();
+        private OfferObservation previous;
+        private java.util.function.Consumer<OfferEligibility> sink;
+        private final int[] counts=new int[10];
+        private boolean entered,returned,finished,closed,saturated,error;
+        private int returnSite,omittedLinkUnits;
+        private String nativeRoute,link;
+        private OfferObservation(OfferObservation previous,java.util.function.Consumer<OfferEligibility> sink){
+            this.previous=previous;this.sink=sink;
+        }
+        @Override public void close(){
+            try{
+                if(thread!=Thread.currentThread()||closed)return;
+                finishOfferObservation(this);
+                try{
+                    if(OfferObservationHolder.CURRENT.get()==this){
+                        if(previous==null)OfferObservationHolder.CURRENT.remove();
+                        else OfferObservationHolder.CURRENT.set(previous);
+                    }
+                }finally{closed=true;sink=null;previous=null;}
+            }catch(Throwable ignored){closed=true;sink=null;previous=null;}
+        }
+    }
+    public static OfferObservation beginOfferObservation(java.util.function.Consumer<OfferEligibility> sink){
+        OfferObservation previous=null,next=null;
+        try{
+            if(sink==null||!Boolean.getBoolean("huntersgates.modernSmoke")
+                    ||!Boolean.getBoolean("huntersgates.journeyCharterAvailabilityObservation"))return null;
+            previous=OfferObservationHolder.CURRENT.get();next=new OfferObservation(previous,sink);
+            OfferObservationHolder.CURRENT.set(next);offerObservationStarted=true;return next;
+        }catch(Throwable ignored){
+            try{if(next!=null&&OfferObservationHolder.CURRENT.get()==next){
+                if(previous==null)OfferObservationHolder.CURRENT.remove();
+                else OfferObservationHolder.CURRENT.set(previous);
+            }}catch(Throwable unavailable){}
+            return null;
+        }
+    }
+    private static OfferObservation offerObservation(){
+        if(!offerObservationStarted)return null;
+        try{
+            var observation=OfferObservationHolder.CURRENT.get();
+            if(observation==null||observation.closed||observation.entered
+                    ||observation.thread!=Thread.currentThread())return null;
+            observation.entered=true;return observation;
+        }catch(Throwable ignored){return null;}
+    }
+    private static void offerCount(OfferObservation observation,int index){
+        if(observation==null)return;
+        try{if(observation.counts[index]<65535)observation.counts[index]++;else observation.saturated=true;}
+        catch(Throwable ignored){observation.error=true;}
+    }
+    private static boolean offerRejected(OfferObservation observation,int index,boolean rejected){
+        if(rejected)offerCount(observation,index);return rejected;
+    }
+    private static void offerRoute(OfferObservation observation,String link,long nativeRoute){
+        if(observation==null)return;
+        try{
+            observation.nativeRoute=Long.toString(nativeRoute);int end=Math.min(48,link.length());
+            if(end>0&&end<link.length()&&Character.isHighSurrogate(link.charAt(end-1))&&Character.isLowSurrogate(link.charAt(end)))end--;
+            observation.link=link.substring(0,end);observation.omittedLinkUnits=link.length()-end;
+        }catch(Throwable ignored){observation.error=true;}
+    }
+    private static Offer offerResult(OfferObservation observation,Offer result,int site){
+        if(observation!=null)try{
+            observation.returned=true;observation.returnSite=site;
+            if(site==7)offerCount(observation,9);
+        }catch(Throwable ignored){observation.error=true;}
+        return result;
+    }
+    private static void finishOfferObservation(OfferObservation observation){
+        if(observation==null)return;
+        try{
+            if(observation.finished||observation.closed||observation.thread!=Thread.currentThread())return;
+            observation.finished=true;var sink=observation.sink;if(sink==null)return;
+            var counts=new ArrayList<Integer>(10);for(int value:observation.counts)counts.add(value);
+            sink.accept(new OfferEligibility(observation.entered?(observation.returned?"normal":"abrupt"):"uninvoked",
+                    observation.returnSite,observation.nativeRoute,observation.link,observation.omittedLinkUnits,
+                    List.copyOf(counts),observation.saturated,observation.error));
+        }catch(Throwable ignored){try{
+            observation.error=true;var sink=observation.sink;if(sink!=null)sink.accept(null);
+        }catch(Throwable unavailable){}}
+    }
+
     public static Offer offer(ServerPlayer player,String origin,String destination){
+        var observation=offerObservation();
+        try{
         var level=player.serverLevel();var state=TransportService.state(player.server);
         var from=InfrastructureServer.facility(level,origin).orElse(null);
         var to=InfrastructureServer.facility(level,destination).orElse(null);
         if(state==null||from==null||to==null||from.kind()!=FacilityKind.AIRPORT||to.kind()!=FacilityKind.AIRPORT
                 ||!RailInfrastructureServer.nativeReady(level)||!InfrastructureServer.isReady(level,origin))
-            return unavailable("Private departures open at completed airports with operating flights.");
+            return offerResult(observation,unavailable("Private departures open at completed airports with operating flights."),1);
         // Inspect only real registered public flights. Do not generate taxi
         // routes or accidentally reuse a prior exclusive reservation as stock.
         var route=state.routes().stream().filter(TransportState::publicPassengerRoute)
@@ -36,28 +132,32 @@ public final class PrivateAirService {
                 .sorted(Comparator.comparingLong(Route::fare).thenComparing(Route::id)).findFirst().orElse(null);
         if(route==null||!InfrastructureServer.isReady(level,destination)
                 ||!state.options().internationalTravel()&&from.countryId()!=to.countryId())
-            return unavailable("A charter requires a direct operating public flight to this airport.");
-        if(route.fare()>TransportState.MAX_MONEY/8)return unavailable("This aircraft's charter fare exceeds the account limit.");
+            return offerResult(observation,unavailable("A charter requires a direct operating public flight to this airport."),2);
+        if(route.fare()>TransportState.MAX_MONEY/8)return offerResult(observation,unavailable("This aircraft's charter fare exceeds the account limit."),3);
         var plan=RailInfrastructureServer.planFor(level).orElseThrow();
         var simulator=MtrNativeAdapter.simulator(level).orElse(null);
-        if(simulator==null)return unavailable("The native aircraft fleet is starting.");
+        if(simulator==null)return offerResult(observation,unavailable("The native aircraft fleet is starting."),4);
         var originStop=plan.stop(origin).orElse(null);var targetStop=plan.stop(destination).orElse(null);
         Platform platform=platform(simulator,originStop),target=platform(simulator,targetStop);
         String link=route.roadEdges().stream().filter(id->id.startsWith("mtr/")).findFirst().orElse("");
-        if(platform==null||target==null||link.isEmpty())return unavailable("The aircraft's departure or arrival gate is unavailable.");
+        if(platform==null||target==null||link.isEmpty())return offerResult(observation,unavailable("The aircraft's departure or arrival gate is unavailable."),5);
         long nativeRoute=MtrNativeAdapter.stableId("route/"+link);
+        offerRoute(observation,link,nativeRoute);
         for(var entry:MtrJourneyServer.fleet(simulator,plan).entrySet().stream().sorted(Map.Entry.comparingByKey()).toList()){
+            offerCount(observation,0);
             Vehicle aircraft=entry.getValue();UUID record=recordId(level,aircraft.getId());
-            if(aircraft.vehicleExtraData.getThisPlatformId()!=platform.getId()
-                    ||aircraft.vehicleExtraData.getNextPlatformId()!=target.getId()
-                    ||aircraft.vehicleExtraData.getDoorMultiplier()<=0
-                    ||aircraft.vehicleExtraData.getThisRouteId()!=nativeRoute&&aircraft.vehicleExtraData.getNextRouteId()!=nativeRoute
-                    ||riders(aircraft)!=0||!state.passengers(record).isEmpty()||reservation(state,aircraft.getId())!=null)continue;
+            if(offerRejected(observation,1,aircraft.vehicleExtraData.getThisPlatformId()!=platform.getId())
+                    ||offerRejected(observation,2,aircraft.vehicleExtraData.getNextPlatformId()!=target.getId())
+                    ||offerRejected(observation,3,aircraft.vehicleExtraData.getDoorMultiplier()<=0)
+                    ||offerRejected(observation,4,aircraft.vehicleExtraData.getThisRouteId()!=nativeRoute&&aircraft.vehicleExtraData.getNextRouteId()!=nativeRoute)
+                    ||offerRejected(observation,5,riders(aircraft)!=0)||offerRejected(observation,6,!state.passengers(record).isEmpty())
+                    ||offerRejected(observation,7,reservation(state,aircraft.getId())!=null))continue;
             var old=state.vehicle(record);
-            if(old==null&&state.vehicles().size()>=TransportState.MAX_VEHICLES)continue;
-            return new Offer(true,"Exclusive aircraft; invited guests may use matching flight tickets.",Math.max(500,route.fare()*8),aircraft.getId(),route.id());
+            if(offerRejected(observation,8,old==null&&state.vehicles().size()>=TransportState.MAX_VEHICLES))continue;
+            return offerResult(observation,new Offer(true,"Exclusive aircraft; invited guests may use matching flight tickets.",Math.max(500,route.fare()*8),aircraft.getId(),route.id()),7);
         }
-        return unavailable("Wait for an empty aircraft at this airport with open doors for the selected destination.");
+        return offerResult(observation,unavailable("Wait for an empty aircraft at this airport with open doors for the selected destination."),6);
+        }finally{finishOfferObservation(observation);}
     }
 
     public static TransportService.TripResult reserve(ServerPlayer player,String origin,String destination,long aircraftId,long maximumFare){

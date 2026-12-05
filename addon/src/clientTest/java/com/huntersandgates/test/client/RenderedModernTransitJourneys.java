@@ -1711,7 +1711,10 @@ public final class RenderedModernTransitJourneys {
                         String origin=ride.origin.id(),destination=ride.destination.id();
                         JourneyCharterAvailabilityObservation.arguments(availabilityObserver,observation,origin,destination);
                         JourneyCharterAvailabilityObservation.operationBegin(availabilityObserver,observation);
-                        var offer=PrivateAirService.offer(player,origin,destination);
+                        var eligibility=JourneyCharterAvailabilityObservation.beginEligibility(availabilityObserver,observation);
+                        PrivateAirService.Offer offer;
+                        try{offer=PrivateAirService.offer(player,origin,destination);}
+                        finally{JourneyCharterAvailabilityObservation.endEligibility(eligibility);}
                         JourneyCharterAvailabilityObservation.returnedOffer(availabilityObserver,observation,offer);
                         return offer;
                     }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.serverAbrupt(availabilityObserver,observation,error);throw error;}

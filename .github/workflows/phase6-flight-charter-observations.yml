@@ -1,0 +1,53 @@
+name: Phase 6 flight timing and charter eligibility observation
+
+on:
+  push:
+    branches:
+      - diagnostic/phase6-flight-charter-observations-20261205
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6-flight-charter-observations-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rendered-journeys:
+    if: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install native display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare verified complete runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise actual modern creation, paid journeys and same-world save/reopen
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 -PjourneyCharterAvailabilityObservation=true -PrailProtocolObservation=true -PrailAdmissionBoundaryObservation=true -PrailBoardingControllerObservation=true -PmodernSlowTickObservation=true :runModernClientSmoke
+      - name: Independently verify original frames, every paid leg and native reload evidence
+        run: python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
+      - name: Collect bounded scrubbed client diagnostics
+        if: always()
+        run: python tools/verify_modern_smoke.py --collect-only
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: huntersgates-modern-journeys-${{ github.sha }}
+          path: addon/build/modern-test-world/modern-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+

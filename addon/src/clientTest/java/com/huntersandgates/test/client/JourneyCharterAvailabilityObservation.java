@@ -29,6 +29,8 @@ final class JourneyCharterAvailabilityObservation {
     private long lastTransition;
     private Call firstQuote,lastQuote,firstOffer,lastOffer,firstAvailable,firstAbrupt;
     private Call activeOffer,activeReading,lastReading;
+    private Call firstEligibility,lastEligibility;
+    private long eligibilityUnavailable;
     private String selectedQuote;
     private List<String> nativeLeg;
 
@@ -43,6 +45,7 @@ final class JourneyCharterAvailabilityObservation {
         final Object[] errors=new Object[3];
         final Boolean[] lookup=new Boolean[2];
         List<Object> result;
+        List<Object> eligibility;
         Boolean selected;
         Call(Object owner,Object context,long id,long step,String kind,String player,String requested,long began){
             this.owner=owner;this.context=context;this.id=id;this.step=step;this.kind=kind;
@@ -207,6 +210,39 @@ final class JourneyCharterAvailabilityObservation {
             observation.changed();
         }catch(Throwable error){observation.error(error);}}
     }
+    static PrivateAirService.OfferObservation beginEligibility(JourneyCharterAvailabilityObservation observation,Call call){
+        if(observation==null||call==null)return null;
+        synchronized(observation){try{
+            if(!observation.accepts(call)||!"offer".equals(call.kind))return null;
+            var scope=PrivateAirService.beginOfferObservation(value->eligibility(observation,call,value));
+            if(scope==null){observation.eligibilityUnavailable=observation.increment(observation.eligibilityUnavailable);observation.changed();}
+            return scope;
+        }catch(Throwable error){observation.error(error);return null;}}
+    }
+    static void endEligibility(PrivateAirService.OfferObservation scope){
+        try{if(scope!=null)scope.close();}catch(Throwable ignored){}
+    }
+    private static void eligibility(JourneyCharterAvailabilityObservation observation,Call call,PrivateAirService.OfferEligibility value){
+        if(observation==null||call==null)return;
+        synchronized(observation){try{
+            if(!observation.accepts(call))return;
+            if(value==null||"uninvoked".equals(value.completion())){
+                observation.eligibilityUnavailable=observation.increment(observation.eligibilityUnavailable);observation.changed();return;
+            }
+            call.eligibility=java.util.Collections.unmodifiableList(java.util.Arrays.asList(value.completion(),value.returnSite(),
+                    value.nativeRoute(),value.link()==null?null:List.of(value.link(),value.omittedLinkUnits()),
+                    value.counts(),value.saturated(),value.observerError()));
+            if(observation.firstEligibility==null)observation.firstEligibility=call;
+            observation.lastEligibility=call;observation.changed();
+        }catch(Throwable error){observation.error(error);}}
+    }
+    private List<Object> eligibilityRows(){
+        var rows=new ArrayList<Object>();
+        for(Call call:new Call[]{firstEligibility,lastEligibility})if(call!=null
+                &&(rows.isEmpty()||call!=firstEligibility))
+            rows.add(java.util.Arrays.asList(id(call),Long.toString(call.step),call.eligibility));
+        return rows;
+    }
     static void returnedOffer(JourneyCharterAvailabilityObservation observation,Call call,PrivateAirService.Offer offer){
         if(observation==null||call==null)return;
         synchronized(observation){try{
@@ -251,7 +287,7 @@ final class JourneyCharterAvailabilityObservation {
             observation.context=null;observation.firstQuote=null;observation.lastQuote=null;
             observation.firstOffer=null;observation.lastOffer=null;observation.firstAvailable=null;observation.firstAbrupt=null;
             observation.activeOffer=null;observation.activeReading=null;observation.lastReading=null;observation.nativeLeg=null;
-            observation.selectedQuote=null;
+            observation.selectedQuote=null;observation.firstEligibility=null;observation.lastEligibility=null;
             try{observation.publication.close(observation.owner);}catch(Throwable ignored){}
         }}
     }
@@ -333,6 +369,12 @@ final class JourneyCharterAvailabilityObservation {
         out.put("reading_result_columns",List.of("server_tick","native_ms","observed_ns","entry_ms","deadline_ms","riding_vehicle"));
         out.put("quotes",rows(firstQuote,lastQuote));out.put("quote_roles",java.util.Arrays.asList(id(firstQuote),id(lastQuote),selectedQuote));
         out.put("offers",rows(firstOffer,lastOffer));
+        out.put("eligibility",eligibilityRows());out.put("eligibility_unavailable",Long.toString(eligibilityUnavailable));
+        out.put("eligibility_columns",List.of("call","step","value"));
+        out.put("eligibility_value_columns",List.of("completion","return_site","native_route","link","counts","saturated","observer_error"));
+        out.put("eligibility_return_sites","0:unclassified|1:context|2:route|3:fare|4:simulator|5:gate|6:exhausted|7:eligible");
+        out.put("eligibility_count_columns","entries|origin|destination|doors|route|riders|passengers|reserved|registry|eligible");
+        out.put("eligibility_scope","first/latest finished explicit bodies; caller return/join separate; first failing predicates;65,535 per counter; no fresh reads");
         out.put("offer_roles",java.util.Arrays.asList(id(firstOffer),id(lastOffer),id(firstAvailable),id(firstAbrupt),id(activeOffer)));
         out.put("available_summary",availableSummary());out.put("abrupt_summary",abruptSummary());
         out.put("offer_summary_scope","extra roles omit args/other phases; null=absent/already in offers");

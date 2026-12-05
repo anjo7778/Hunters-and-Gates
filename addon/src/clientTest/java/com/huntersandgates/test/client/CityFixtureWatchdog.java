@@ -300,6 +300,20 @@ final class CityFixtureWatchdog implements AutoCloseable {
                         details.addProperty("rail_controller_observation_scope","last frozen scalar transition; publication closed at timeout; no world or future query");
                     }
                 }catch(Throwable error){details.addProperty("rail_controller_observation_error",symbol(error.getClass().getName()));}
+                if (fixture == Fixture.MODERN) {
+                    try {
+                        if (Boolean.getBoolean("huntersgates.modernSlowTickObservation")) {
+                            ModernSlowTickObservation.finish(); // Stop only our daemon; no join or fresh stack request.
+                            java.util.Map<String,Object> slowTicks = ModernSlowTickObservation.snapshot();
+                            if (!slowTicks.isEmpty()) {
+                                JsonObject terminalSlowTicks = new GsonBuilder().serializeNulls().create().toJsonTree(slowTicks).getAsJsonObject();
+                                terminalSlowTicks.addProperty("copied_at", Instant.now().toString());
+                                terminalSlowTicks.addProperty("terminal_publication_scope", "Observer stop requested, then existing bounded first4/latest12 rows copied. copied_at is a report-assembly observation point, not a new stack sample, completed file write or atomic native state. An in-flight JVM request need not be retained. The older runtime_cost publication remains unchanged; no world, future or fresh stack query.");
+                                failed.add("modern_slow_tick_terminal_observation", terminalSlowTicks);
+                            }
+                        }
+                    } catch (Throwable error) { details.addProperty("modern_slow_tick_terminal_error", symbol(error.getClass().getName())); }
+                }
                 writeAtomically(output.resolve("result.json"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));
             }
         } catch (Throwable error) {

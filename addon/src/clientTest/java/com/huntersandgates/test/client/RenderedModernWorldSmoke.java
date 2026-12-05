@@ -567,6 +567,7 @@ public final class RenderedModernWorldSmoke {
         step=steps.poll();
         if(step==null){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);if(!watchdog.finish())return false;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
         LOG.info("Modern verification: {}",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;
+        try{ModernSlowTickObservation.fixtureStep(step.name);}catch(Throwable ignored){} // Observer only; original step and failure flow remain authoritative.
         JourneyCharterAvailabilityObservation.step(charterObservation,stepToken);
         RailBoardingControllerObservation.step(railControllerObservation,stepToken);
         stepNeedsStart=true;report("running",null);return true;

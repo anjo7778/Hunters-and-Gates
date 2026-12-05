@@ -92,6 +92,7 @@ jobs:
           import sys
           sys.path.insert(0, 'tools')
           from compatibility import scrub
+          from retain_native_observations import retain as retain_native_observations
 
           run = Path('addon/build/gametest-npc-aegis-acquisition')
           output = Path(os.environ['NPC_EVIDENCE_OUTPUT'])
@@ -123,6 +124,7 @@ jobs:
               target.write_bytes(data)
               retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
           log = run / 'logs/latest.log'
+          retain_native_observations(log, output, 'npc-aegis', root=Path.cwd())
           log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}
           if log.is_file() and not log.is_symlink():
               size = log.stat().st_size
@@ -246,6 +248,7 @@ jobs:
           import sys
           sys.path.insert(0, 'tools')
           from compatibility import scrub
+          from retain_native_observations import retain as retain_native_observations
 
           run = Path('addon/build/gametest-npc-aegis-acquisition')
           output = Path(os.environ['NPC_EVIDENCE_OUTPUT'])
@@ -277,6 +280,7 @@ jobs:
               target.write_bytes(data)
               retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
           log = run / 'logs/latest.log'
+          retain_native_observations(log, output, 'npc-aegis', root=Path.cwd())
           log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}
           if log.is_file() and not log.is_symlink():
               size = log.stat().st_size

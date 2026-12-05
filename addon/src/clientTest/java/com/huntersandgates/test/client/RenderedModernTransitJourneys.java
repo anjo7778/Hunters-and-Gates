@@ -60,6 +60,7 @@ public final class RenderedModernTransitJourneys {
     private final RenderedModernRoadJourneys.Harness h;
     private final RenderedModernRoadJourneys ui;
     private final Minecraft mc;
+    private final JourneyCharterAvailabilityObservation charterObservation;
     private final Queue<ChunkPos> exploration=new ArrayDeque<>();
     private EndpointRequest pendingEndpoint;
     private final List<Ride> completed=new ArrayList<>();
@@ -86,6 +87,7 @@ public final class RenderedModernTransitJourneys {
         volatile CityTerminalNetwork.Snapshot ticketReply;
         volatile long charterAircraft;
         CompletableFuture<PrivateAirService.Offer> charterOfferPending;
+        JourneyCharterAvailabilityObservation.Call charterOfferObservation;
         List<Route> routes=List.of();
         List<Leg> legs=List.of();
         Set<UUID> ticketsBefore=Set.of();
@@ -121,6 +123,7 @@ public final class RenderedModernTransitJourneys {
         NativeTimetableObservation nativeObserver;
         NativeAirTimetableObservation airWaitObserver;
         CompletableFuture<NativeTimetableObservation.Reading> nativePending;
+        JourneyCharterAvailabilityObservation.Call nativeCallObservation;
         NativeTimetableObservation.Reading nativeReading;
         final List<Map<String,Object>> nativeProgress=new ArrayList<>();
         Map<String,Object> nativeWait=Map.of();
@@ -244,7 +247,11 @@ public final class RenderedModernTransitJourneys {
 
     public RenderedModernTransitJourneys(RenderedModernRoadJourneys.Harness harness,RenderedModernRoadJourneys terminal,
             boolean observeAirGeometry){
-        h=harness;ui=terminal;mc=h.mc();
+        this(harness,terminal,observeAirGeometry,null);
+    }
+    RenderedModernTransitJourneys(RenderedModernRoadJourneys.Harness harness,RenderedModernRoadJourneys terminal,
+            boolean observeAirGeometry,JourneyCharterAvailabilityObservation charterObservation){
+        h=harness;ui=terminal;mc=h.mc();this.charterObservation=charterObservation;
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event)->{
             if(event.getLevel() instanceof ServerLevel level&&pendingEndpoint!=null
                     &&pendingEndpoint.level()==level)releaseEndpoint();
@@ -431,10 +438,17 @@ public final class RenderedModernTransitJourneys {
         }
         pairs.sort(Comparator.comparingLong(Candidate::distance).thenComparing(c->c.from.id()));
         for(var pair:pairs.stream().limit(128).toList()){
-            var quote=TransportService.quote(p.server,pair.from.id(),pair.to.id(),TransportState.MAX_MONEY,ride.modes);
+            var quoteServer=p.server;String quoteOrigin=pair.from.id(),quoteDestination=pair.to.id();
+            var quoteObservation=JourneyCharterAvailabilityObservation.quote(ride==charter?charterObservation:null,quoteOrigin,quoteDestination);
+            TransportService.Quote quote;
+            try{quote=TransportService.quote(quoteServer,quoteOrigin,quoteDestination,TransportState.MAX_MONEY,ride.modes);}
+            catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.serverAbrupt(charterObservation,quoteObservation,error);throw error;}
+            JourneyCharterAvailabilityObservation.returnedQuote(charterObservation,quoteObservation,quote);
             if(quote.available()&&quote.legs().size()==ride.expectedLegs&&quote.legs().stream().allMatch(r->r.distance()<=MAX_CHECKPOINTS*CHECKPOINT_METRES)){
-                ride.origin=pair.from;ride.destination=pair.to;ride.routes=quote.legs();break;
+                ride.origin=pair.from;ride.destination=pair.to;ride.routes=quote.legs();
+                JourneyCharterAvailabilityObservation.selected(charterObservation,quoteObservation,true);break;
             }
+            JourneyCharterAvailabilityObservation.selected(charterObservation,quoteObservation,false);
         }
         require(ride.origin!=null,"No bounded native itinerary satisfies "+ride.name);
         var plan=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();var legs=new ArrayList<Leg>();
@@ -521,8 +535,9 @@ public final class RenderedModernTransitJourneys {
     /** Failure cleanup is queued on the actual server; no shared native future is cancelled. */
     void abandonEndpointExploration(){
         stopWalking();
+        JourneyCharterAvailabilityObservation.close(charterObservation);charter.charterOfferObservation=null;
         for(var ride:List.of(train,returnTrain,metro,flight,charter,ferry,returnFerry))
-            for(var leg:ride.legs){leg.railPreparedWindow=null;leg.ferryPreparation=null;
+            for(var leg:ride.legs){leg.nativeCallObservation=null;leg.railPreparedWindow=null;leg.ferryPreparation=null;
                 if(leg.ferryVisitScan!=null)leg.ferryVisitScan.collecting=false;leg.ferryVisitScan=null;}
         var server=mc.getSingleplayerServer();
         if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
@@ -1572,16 +1587,36 @@ public final class RenderedModernTransitJourneys {
         nativeWait(ride,leg);
         if(leg.nativeReading==null)return false;
         if(ride.charterOfferPending!=null&&ride.charterOfferPending.isDone()) {
-            var offer=ride.charterOfferPending.join();ride.charterOfferPending=null;
+            PrivateAirService.Offer offer;
+            try{offer=ride.charterOfferPending.join();}
+            catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.consumeAbrupt(charterObservation,ride.charterOfferObservation,error);throw error;}
+            ride.charterOfferPending=null;
+            JourneyCharterAvailabilityObservation.consumed(charterObservation,ride.charterOfferObservation);ride.charterOfferObservation=null;
             if(offer.available()){ride.charterAircraft=offer.aircraft();return true;}
         }
         if(ride.charterOfferPending==null) {
             var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,"Charter availability lost its actual native player/server");
             UUID playerId=mc.player.getUUID();
-            ride.charterOfferPending=server.submit(()->{
-                var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Actual charter customer absent");
-                return PrivateAirService.offer(player,ride.origin.id(),ride.destination.id());
-            });
+            var availabilityObserver=ride==charter?charterObservation:null;
+            var observation=JourneyCharterAvailabilityObservation.submit(availabilityObserver,"offer",playerId,0,0,0,0);
+            ride.charterOfferObservation=observation;
+            try{
+                ride.charterOfferPending=server.submit(()->{
+                    JourneyCharterAvailabilityObservation.serverBegin(availabilityObserver,observation);
+                    try{
+                        var player=server.getPlayerList().getPlayer(playerId);
+                        JourneyCharterAvailabilityObservation.lookup(availabilityObserver,observation,player!=null,player!=null&&player.server==server);
+                        require(player!=null,"Actual charter customer absent");
+                        String origin=ride.origin.id(),destination=ride.destination.id();
+                        JourneyCharterAvailabilityObservation.arguments(availabilityObserver,observation,origin,destination);
+                        JourneyCharterAvailabilityObservation.operationBegin(availabilityObserver,observation);
+                        var offer=PrivateAirService.offer(player,origin,destination);
+                        JourneyCharterAvailabilityObservation.returnedOffer(availabilityObserver,observation,offer);
+                        return offer;
+                    }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.serverAbrupt(availabilityObserver,observation,error);throw error;}
+                });
+                JourneyCharterAvailabilityObservation.submitted(availabilityObserver,observation);
+            }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.submitAbrupt(availabilityObserver,observation,error);throw error;}
         }
         return false;
     }
@@ -1592,13 +1627,18 @@ public final class RenderedModernTransitJourneys {
             // the original observer, entry, deadline, wall start and history,
             // then obtain a fresh timestamp for this new exact watchdog step.
             leg.nativeObservationStep=leg.boardingStep;leg.nativePending=null;leg.nativeRequestedAt=0;
+            JourneyCharterAvailabilityObservation.detached(charterObservation,leg.nativeCallObservation);leg.nativeCallObservation=null;
         }
         if(airMode(ride)){
             long now=System.nanoTime();if(leg.nativeAirWaitStartedAt==0)leg.nativeAirWaitStartedAt=now;
             require(now-leg.nativeAirWaitStartedAt<2_700_000_000_000L,"Approved AIR boarding 45-minute wall limit exceeded");
         }
         if(leg.nativePending!=null&&leg.nativePending.isDone()){
-            var reading=leg.nativePending.join();leg.nativePending=null;
+            NativeTimetableObservation.Reading reading;
+            try{reading=leg.nativePending.join();}
+            catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.consumeAbrupt(charterObservation,leg.nativeCallObservation,error);throw error;}
+            leg.nativePending=null;
+            JourneyCharterAvailabilityObservation.consumed(charterObservation,leg.nativeCallObservation);leg.nativeCallObservation=null;
             long entryTick=((Number)reading.entry().get("entry_server_tick")).longValue();
             long elapsed=reading.nativeMillis()-reading.bound().entryMillis();
             require(elapsed>=0&&elapsed%50==0&&Math.abs(elapsed-Math.multiplyExact(reading.serverTick()-entryTick,50))<=50,
@@ -1635,16 +1675,31 @@ public final class RenderedModernTransitJourneys {
         if(leg.nativePending==null&&(leg.nativeReading==null||now-leg.nativeRequestedAt>=(airMode(ride)?5_000_000_000L:2_000_000_000L))){
             var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,"Native surface wait lost its actual server/player");
             var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;
-            leg.nativePending=server.submit(()->{
-                var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native surface passenger left during wait");
-                if(airMode(ride)){
-                    if(leg.airWaitObserver==null)leg.airWaitObserver=new NativeAirTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);
-                    return leg.airWaitObserver.read(player,requested);
-                }
-                if(leg.nativeObserver==null)leg.nativeObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,
-                        ride.filter.equals("FERRY")?org.mtr.core.data.TransportMode.BOAT:org.mtr.core.data.TransportMode.TRAIN);
-                return leg.nativeObserver.read(player,requested);
-            });
+            var availabilityObserver=ride==charter?charterObservation:null;
+            var observation=JourneyCharterAvailabilityObservation.submit(availabilityObserver,"reading",playerId,requested,
+                    leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);
+            leg.nativeCallObservation=observation;
+            try{
+                leg.nativePending=server.submit(()->{
+                    JourneyCharterAvailabilityObservation.serverBegin(availabilityObserver,observation);
+                    try{
+                        var player=server.getPlayerList().getPlayer(playerId);
+                        JourneyCharterAvailabilityObservation.lookup(availabilityObserver,observation,player!=null,player!=null&&player.server==server);
+                        require(player!=null,"Native surface passenger left during wait");
+                        if(airMode(ride)){
+                            if(leg.airWaitObserver==null)leg.airWaitObserver=new NativeAirTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);
+                            JourneyCharterAvailabilityObservation.operationBegin(availabilityObserver,observation);
+                            var reading=leg.airWaitObserver.read(player,requested);
+                            JourneyCharterAvailabilityObservation.returnedReading(availabilityObserver,observation,reading);
+                            return reading;
+                        }
+                        if(leg.nativeObserver==null)leg.nativeObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,
+                                ride.filter.equals("FERRY")?org.mtr.core.data.TransportMode.BOAT:org.mtr.core.data.TransportMode.TRAIN);
+                        return leg.nativeObserver.read(player,requested);
+                    }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.serverAbrupt(availabilityObserver,observation,error);throw error;}
+                });
+                JourneyCharterAvailabilityObservation.submitted(availabilityObserver,observation);
+            }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.submitAbrupt(availabilityObserver,observation,error);throw error;}
         }
         return leg.nativeReading!=null;
     }

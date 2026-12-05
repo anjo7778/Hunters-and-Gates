@@ -49,7 +49,11 @@ public final class NativeTransportRecoveryGameTests {
             try {
                 if (!published[0]) {
                     if (!fixture.entityChunksReady()) {
-                        if (++readyTicks[0] >= 180) helper.fail("Native recovery fixture entity chunks did not become ready");
+                        int wait = ++readyTicks[0];
+                        if (wait == 1 || wait == 60 || wait == 120 || wait == 180) {
+                            com.mojang.logging.LogUtils.getLogger().info("HG_ROADSIDE_RECOVERY_READINESS wait={} {}", wait, fixture.chunkReadinessObservation());
+                        }
+                        if (wait >= 180) helper.fail("Native recovery fixture entity chunks did not become ready");
                         return;
                     }
                     fixture.publish(helper); published[0] = true;
@@ -192,6 +196,27 @@ public final class NativeTransportRecoveryGameTests {
         boolean entityChunksReady() {
             return chunks.stream().allMatch(key -> level.areEntitiesLoaded(key)
                     && level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key) * 16 + 8, garage.groundY() + 1, ChunkPos.getZ(key) * 16 + 8)));
+        }
+        // Observe both native predicates independently, without obtaining chunks,
+        // requesting tickets, processing pending tasks or changing readiness.
+        String chunkReadinessObservation() {
+            int loaded = 0, ticking = 0, both = 0, forced = 0;
+            var unavailable = new ArrayList<String>();
+            for (long key : chunks) {
+                var position = new ChunkPos(key);
+                boolean l = level.areEntitiesLoaded(key);
+                boolean t = level.isPositionEntityTicking(new BlockPos(position.getMiddleBlockX(), garage.groundY() + 1, position.getMiddleBlockZ()));
+                boolean f = level.getForcedChunks().contains(key);
+                if (l) loaded++;
+                if (t) ticking++;
+                if (l && t) both++;
+                if (f) forced++;
+                if ((!l || !t || !f) && unavailable.size() < 16)
+                    unavailable.add(position + ":loaded=" + l + ",ticking=" + t + ",forced=" + f);
+            }
+            return "dimension=" + level.dimension().location() + " gameTime=" + level.getGameTime()
+                    + " required=" + chunks.size() + " loaded=" + loaded + " ticking=" + ticking + " both=" + both
+                    + " forced=" + forced + " unavailableSample=" + unavailable;
         }
         void publish(GameTestHelper helper) {
             publish(helper, "huntersgates:delivery_van", new Actor(ActorKind.PLAYER, owner.player.getUUID()));

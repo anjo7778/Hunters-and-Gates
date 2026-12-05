@@ -25,6 +25,7 @@ import net.minecraft.world.phys.Vec3;
  * No transport registration, ticket, payment, NPC job or production route is created. */
 final class NativeConstructionTrafficTrial implements AutoCloseable {
     static final boolean ENABLED=Boolean.getBoolean("huntersgates.cityConstructionTrafficProof");
+    static final boolean CORNERS=Boolean.getBoolean("huntersgates.cityConstructionTrafficCorners");
     private final ServerLevel level;
     private final RoadConstructionPlan plan;
     private final RoadVehicleRoute.Path path;
@@ -43,6 +44,7 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
     private long firstGameTick,lastGameTick;
     private double progress=2,travel,maximumStep;
     private boolean closed;
+    private final List<Map<String,Object>> actualCornerMotion=new ArrayList<>();
     private static void require(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
 
     private NativeConstructionTrafficTrial(ServerLevel level,com.google.gson.JsonObject previous)throws Exception {
@@ -56,20 +58,44 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
         var facilities=InfrastructureServer.planFor(level).orElseThrow();
         var rail=RailInfrastructureServer.planFor(level).orElseThrow();
         var router=new RoadVehicleRoute(plan);RoadVehicleRoute.Path selected=null;
-        // Use the existing frozen route owner; do not construct another path graph.
-        for(var span:plan.spans()){
-            var a=plan.vertices().get(span.from()).point();var b=plan.vertices().get(span.to()).point();
-            long length=Math.abs((long)a.x()-b.x())+Math.abs((long)a.z()-b.z());if(length<96||length>512)continue;
-            var candidate=router.route(a,b).orElse(null);if(candidate==null||candidate.distance()<96||candidate.distance()>512)continue;
-            double limit=Math.min(128,candidate.distance()-8);boolean available=true;
+        // Course selection only queries the authoritative frozen road router.
+        // The corner profile adds no production route/graph and retains all
+        // original elapsed preparation, active handling and cleanup bounds.
+        java.util.function.Predicate<RoadVehicleRoute.Path> available=candidate->{
+            double limit=CORNERS?candidate.distance()-8:Math.min(128,candidate.distance()-8);
             for(int d=0;d<=limit+8;d++){
                 var sample=candidate.sample(d,2);int x=(int)Math.floor(sample.x()),z=(int)Math.floor(sample.z());
                 if(facilities.reservesChunk(x>>4,z>>4)||rail.reservesChunk(x>>4,z>>4)
-                        ||plan.surface(x,z).filter(column->!column.shoulder()).isEmpty()){available=false;break;}
+                        ||plan.surface(x,z).filter(column->!column.shoulder()).isEmpty())return false;
             }
-            if(available){selected=candidate;break;}
+            return true;
+        };
+        if(CORNERS){
+            var neighbours=new TreeMap<Integer,SortedSet<Integer>>();
+            for(var span:plan.spans()){
+                neighbours.computeIfAbsent(span.from(),ignored->new TreeSet<>()).add(span.to());
+                neighbours.computeIfAbsent(span.to(),ignored->new TreeSet<>()).add(span.from());
+            }
+            int queries=0;
+            search:for(var junction:neighbours.entrySet())for(int first:junction.getValue())for(int last:junction.getValue()){
+                if(first==last)continue;
+                var a=plan.vertices().get(first).point();var corner=plan.vertices().get(junction.getKey()).point();var c=plan.vertices().get(last).point();
+                long firstLength=Math.abs((long)a.x()-corner.x())+Math.abs((long)a.z()-corner.z());
+                long lastLength=Math.abs((long)c.x()-corner.x())+Math.abs((long)c.z()-corner.z());
+                if(firstLength<32||lastLength<40||firstLength+lastLength<128||firstLength+lastLength>256
+                        ||(long)(corner.x()-a.x())*(c.x()-corner.x())+(long)(corner.z()-a.z())*(c.z()-corner.z())!=0)continue;
+                if(++queries>128)break search;
+                var candidate=router.route(a,c).orElse(null);
+                if(candidate!=null&&candidate.points().size()==3&&candidate.points().get(1).equals(corner)&&available.test(candidate)){selected=candidate;break search;}
+            }
+        }else for(var span:plan.spans()){
+            var a=plan.vertices().get(span.from()).point();var b=plan.vertices().get(span.to()).point();
+            long length=Math.abs((long)a.x()-b.x())+Math.abs((long)a.z()-b.z());if(length<96||length>512)continue;
+            var candidate=router.route(a,b).orElse(null);if(candidate==null||candidate.distance()<96||candidate.distance()>512)continue;
+            if(available.test(candidate)){selected=candidate;break;}
         }
-        require(selected!=null,"No original finite construction-road course is available");path=selected;end=Math.min(128,path.distance()-8);
+        require(selected!=null,"No original finite "+(CORNERS?"corner":"straight")+" construction-road course is available");
+        path=selected;end=CORNERS?path.distance()-8:Math.min(128,path.distance()-8);
         var positions=new LinkedHashSet<ChunkPos>();
         for(int d=0;d<=end+8;d++){
             var sample=path.sample(d,2);
@@ -116,7 +142,7 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
             passenger=EntityType.VILLAGER.create(level);require(passenger!=null,"Native passenger factory unavailable");
             passenger.setPos(start);passenger.finalizeSpawn(level,level.getCurrentDifficultyAt(passenger.blockPosition()),MobSpawnType.COMMAND,null);passenger.setPersistenceRequired();
             require(level.addFreshEntity(passenger)&&passenger.startRiding(bus,true),"The same actual native NPC must board the bus");
-            firstActorTick=bus.tickCount;firstGameTick=lastGameTick=level.getGameTime();startPosition=lastPosition=bus.position();return null;
+            firstActorTick=bus.tickCount;firstGameTick=lastGameTick=level.getGameTime();startPosition=lastPosition=bus.position();recordActualCornerMotion();return null;
         }
         require(++ticks<=1750,"Native generated-road bus did not finish: progress="+progress+" position="+bus.position());
         require(level.getGameTime()>lastGameTick,"Only one handling observation per actual native game tick is allowed");lastGameTick=level.getGameTime();
@@ -125,6 +151,7 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
         double moved=bus.position().distanceTo(lastPosition);require(moved<2,"Native bus motion cannot be replaced by fixture relocation");
         travel+=moved;maximumStep=Math.max(maximumStep,moved);lastPosition=bus.position();
         progress=path.project(bus.getX(),bus.getZ(),progress);
+        recordActualCornerMotion();
         if(progress>=end-AutomobilityAdapter.parkingApproach(bus)){
             AutomobilityAdapter.halt(bus);if(Math.abs(bus.getHSpeed())<.02&&bus.onGround())parked++;
         }else{
@@ -137,7 +164,11 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
         require(pavementBefore.equals(pavementHash()),"Driving must preserve the actual native generated pavement");
         var result=new LinkedHashMap<String,Object>();result.put("name","actual_native_bus_and_same_npc_traverse_generated_road");
         result.put("road_plan",plan.fingerprint());result.put("route",path.fingerprint());result.put("references",path.references());
-        result.put("course_end",end);result.put("native_chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());result.put("pavement_sha256",pavementBefore);
+        result.put("course_end",end);
+        if(CORNERS){
+            result.put("corner_points",path.points().stream().map(point->List.of(point.x(),point.z())).toList());
+            result.put("actual_corner_motion",List.copyOf(actualCornerMotion));
+        }result.put("native_chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());result.put("pavement_sha256",pavementBefore);
         result.put("vehicle_uuid",bus.getUUID().toString());result.put("passenger_uuid",passenger.getUUID().toString());
         result.put("generation_wall_ms",generationMillis);result.put("settlement_wall_ms",settlementMillis);
         result.put("previous_source_body_uuids",previousSourceBodies.stream().map(UUID::toString).toList());result.put("previous_source_bodies_absent",true);
@@ -152,6 +183,13 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
         result.put("owned_chunk_tickets_released",owned.stream().noneMatch(c->level.getForcedChunks().contains(c.toLong())));
         require(Boolean.TRUE.equals(result.get("source_bodies_removed"))&&Boolean.TRUE.equals(result.get("source_hitboxes_removed"))&&Boolean.TRUE.equals(result.get("owned_chunk_tickets_released")),"Exact native fixture cleanup must complete before accepting the journey");
         return result;
+    }
+    private void recordActualCornerMotion(){
+        if(!CORNERS)return;
+        require(actualCornerMotion.size()<=1750,"Native corner observations must stay inside the original active tick bound");
+        var at=bus.position();
+        actualCornerMotion.add(Map.of("tick",ticks,"game_tick",level.getGameTime(),"actor_tick",bus.tickCount,
+                "position",List.of(at.x,at.y,at.z),"yaw",bus.getYRot(),"progress",progress));
     }
     private String pavementHash()throws Exception{
         var hash=MessageDigest.getInstance("SHA-256");

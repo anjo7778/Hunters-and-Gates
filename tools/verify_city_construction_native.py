@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,hashlib,json,re,math
 from uuid import UUID
 OWNERS={'huntersgates_countries','huntersgates_physical_cities','huntersgates_city_provider','huntersgates_modern_world','huntersgates_infrastructure','huntersgates_road_network','huntersgates_road_construction','huntersgates_rail_infrastructure','huntersgates_waterway_survey'}
-def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=None,traffic=False):
+def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=None,traffic=False,corners=False):
     data=json.loads(result.read_text(encoding='utf-8'))
     if data.get('schema') not in (2,3) or data.get('status')!='passed' or data.get('source')!=source:raise ValueError('Missing, failed or stale native construction evidence')
     if data.get('mode','fresh')!=('reopen' if reopen else 'fresh'):raise ValueError('Wrong native persistence mode')
@@ -17,6 +17,8 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
         if hashlib.sha256((world/'data'/name).read_bytes()).hexdigest()!=sha:raise ValueError('Actual owner bytes differ from final native save')
     expected={'existing_owners_and_final_native_grades_active','facility_is_not_ready_from_metadata','actual_original_hospital_constructed_and_ready','original_native_water_columns_retained','native_fleet_assignments_reject_disconnected_country_hubs','actual_native_roads_surface_constructed'}
     if data['schema']==3:expected.add('original_native_deferred_terrain_completed_and_owned_blocks_preserved')
+    if corners and not traffic:raise ValueError('Corner proof requires explicit traffic mode')
+    if bool(data.get('traffic_corners',False))!=corners:raise ValueError('Wrong explicit native handling profile')
     if traffic:
         if data.get('traffic_mode') is not True:raise ValueError('Missing explicit generated-road traffic mode')
         expected.add('actual_native_bus_and_same_npc_traverse_generated_road')
@@ -38,7 +40,7 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
         if not re.fullmatch('[0-9a-f]{64}',active.get(key,'')):raise ValueError('Missing original physical plan identity')
     if not before.get('facility') or before['facility']!=built.get('facility') or type(before.get('required_chunks')) is not int or not 1<=before['required_chunks']<=100 or built.get('full_chunks')!=before['required_chunks']:raise ValueError('Actual completion does not match the originally unbuilt facility')
     if any(type(built.get(k)) is not int or built[k]<2 for k in ['beds','doors','rooms']) or not re.fullmatch('[0-9a-f]{64}',built.get('block_sha256','')):raise ValueError('Missing furnished physical hospital observation')
-    if traffic:_traffic(values['actual_native_bus_and_same_npc_traverse_generated_road'],active)
+    if traffic:_traffic(values['actual_native_bus_and_same_npc_traverse_generated_road'],active,corners)
     if data['schema']==3:
         _terrain(values['original_native_deferred_terrain_completed_and_owned_blocks_preserved'],world,reopen,road,before)
     if reopen:
@@ -48,12 +50,12 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
         if earlier.get('source')!=source or earlier.get('status')!='passed' or earlier.get('native_stop_completed') is not True or earlier.get('mode')!='fresh':raise ValueError('Missing source-matched original fresh proof')
         old={x['name']:x for x in earlier.get('checks',[])}
         if traffic:
-            if earlier.get('traffic_mode') is not True:raise ValueError('Original fresh world lacks generated-road traffic evidence')
+            if earlier.get('traffic_mode') is not True or bool(earlier.get('traffic_corners',False))!=corners:raise ValueError('Original fresh world lacks the same explicit generated-road traffic profile')
             first=old.get('actual_native_bus_and_same_npc_traverse_generated_road',{});current=values['actual_native_bus_and_same_npc_traverse_generated_road']
             retired=[first.get('vehicle_uuid'),first.get('passenger_uuid'),*first.get('hitbox_uuids',[])]
             if current.get('previous_source_body_uuids')!=retired:raise ValueError('Reopen did not check the actual previously retired source bodies')
             if set(retired)&{current.get('vehicle_uuid'),current.get('passenger_uuid'),*current.get('hitbox_uuids',[])}:raise ValueError('Reopen cannot reuse a retired source body')
-            for field in ['road_plan','route','references','course_end','native_chunks','pavement_sha256']:
+            for field in ['road_plan','route','references','course_end','native_chunks','pavement_sha256']+(['corner_points'] if corners else []):
                 if first.get(field)!=current.get(field):raise ValueError('Generated native course changed across actual reopen: '+field)
         if old.get('existing_owners_and_final_native_grades_active')!=active or old.get('actual_original_hospital_constructed_and_ready')!=built or old.get('actual_native_roads_surface_constructed')!=road:raise ValueError('Actual construction or physical blocks changed across reopen')
         if data['schema']!=earlier.get('schema'):raise ValueError('Native proof profile changed across reopen')
@@ -92,7 +94,7 @@ def _terrain(terrain,world,reopen,road,before):
     chunk=terrain['chunk'];name=f'r.{chunk[0]//32}.{chunk[1]//32}.mca'
     if not (world/'region'/name).is_file() or not (world/'dimensions/huntersgates/city_tellus_reference/region'/name).is_file():raise ValueError('No actual saved native terrain/reference region pair')
 
-def _traffic(record,active):
+def _traffic(record,active,corners=False):
     if record.get('road_plan')!=active['roads'] or not re.fullmatch('[0-9a-f]{64}',record.get('pavement_sha256','')):raise ValueError('Missing original road owner or actual pavement fingerprint')
     route=record.get('route','')
     if not route.startswith(active['roads'][:32]+'-'):raise ValueError('Traffic route belongs to another original road plan')
@@ -118,14 +120,51 @@ def _traffic(record,active):
     if record['actor_ticks']<record['ticks'] or record['native_game_ticks']!=record['ticks'] or record['parked_ticks']>record['ticks']:raise ValueError('Traffic must retain actual body and game tick continuity')
     for key in ['course_end','travelled','displacement','projected_progress','maximum_step','final_speed']:
         if type(record.get(key)) not in (int,float) or not math.isfinite(record[key]):raise ValueError('Missing finite actual traffic observation: '+key)
-    if not 88<=record['course_end']<=128 or not 64<=record['projected_progress']<=record['course_end']+4:raise ValueError('Native bus did not complete its bounded original course')
+    low,high=(120,248) if corners else (88,128)
+    if not low<=record['course_end']<=high or not 64<=record['projected_progress']<=record['course_end']+4:raise ValueError('Native bus did not complete its explicit bounded native course')
     if not 60<=record['displacement']<=record['travelled']+1e-6 or not record['travelled']<=2*record['ticks'] or not 0<record['maximum_step']<2 or not abs(record['final_speed'])<.02:raise ValueError('Stationary, relocated or unbraked native traffic is not accepted')
     chunks=record.get('native_chunks',[])
     if not isinstance(chunks,list) or not 1<=len(chunks)<=64 or any(not isinstance(c,list) or len(c)!=2 or any(type(n) is not int for n in c) for c in chunks) or len({tuple(c) for c in chunks})!=len(chunks):raise ValueError('Missing bounded unique actual native course chunks')
     refs=record.get('references',[])
     if not isinstance(refs,list) or not 2<=len(refs)<=256 or any(not isinstance(x,str) or not x or len(x)>128 for x in refs) or len(set(refs))!=len(refs):raise ValueError('Missing original bounded route references')
 
+    if corners:_traffic_corners(record)
+
+def _traffic_corners(record):
+    points=record.get('corner_points')
+    if not isinstance(points,list) or len(points)!=3 or any(not isinstance(p,list) or len(p)!=2 or any(type(x) is not int or abs(x)>2_000_000 for x in p) for p in points):raise ValueError('A native corner needs three exact original road points')
+    a,b,c=points;u=[b[i]-a[i] for i in range(2)];v=[c[i]-b[i] for i in range(2)]
+    first=sum(abs(x) for x in u);last=sum(abs(x) for x in v)
+    if first<32 or last<40 or not 128<=first+last<=256 or sum(u[i]*v[i] for i in range(2))!=0 or any(all(x!=0 for x in d) for d in (u,v)):raise ValueError('Original corner geometry is not the bounded native right-angle course')
+    if record['course_end']!=first+last-8:raise ValueError('Native corner course stopped before the original final approach')
+    original=[f'point/{i}/{p[0]}/{p[1]}' for i,p in enumerate(points)]
+    if [x for x in record['references'] if x.startswith('point/')]!=original:raise ValueError('Corner points do not match the original saved route')
+    trace=record.get('actual_corner_motion')
+    if not isinstance(trace,list) or len(trace)!=record['ticks']+1 or not 21<=len(trace)<=1751:raise ValueError('Every actual native bus tick is required')
+    travelled=0;maximum=0;near=False
+    for index,row in enumerate(trace):
+        if not isinstance(row,dict) or row.get('tick')!=index or type(row.get('tick')) is not int or any(type(row.get(k)) is not int for k in ('game_tick','actor_tick')):raise ValueError('Missing real native corner tick identity')
+        position=row.get('position')
+        if not isinstance(position,list) or len(position)!=3 or any(type(x) not in (int,float) or not math.isfinite(x) for x in position) or not -64<=position[1]<=320:raise ValueError('Missing finite native corner body position')
+        if any(type(row.get(k)) not in (int,float) or not math.isfinite(row[k]) for k in ('yaw','progress')):raise ValueError('Missing actual native heading/progress')
+        if row['game_tick']!=trace[0]['game_tick']+index:raise ValueError('Native corner trace must not skip or manufacture a world tick')
+        if index:
+            previous=trace[index-1]
+            if not 1<=row['actor_tick']-previous['actor_tick']<=2:raise ValueError('Native body ticks must continue throughout the turn')
+            step=math.dist(position,previous['position'])
+            if step>=2:raise ValueError('Relocation cannot stand in for native turning')
+            travelled+=step;maximum=max(maximum,step)
+        if [math.floor(position[0])>>4,math.floor(position[2])>>4] not in record['native_chunks']:raise ValueError('A turn observation escaped its actual loaded native course')
+        near=near or math.hypot(position[0]-b[0]-.5,position[2]-b[1]-.5)<=6
+    if not near or trace[-1]['progress']<max(first+24,record['course_end']-12):raise ValueError('The actual body did not traverse the native corner')
+    if abs(travelled-record['travelled'])>1e-5 or abs(maximum-record['maximum_step'])>1e-5 or abs(math.dist(trace[0]['position'],trace[-1]['position'])-record['displacement'])>1e-5:raise ValueError('Native turn summary differs from actual body observations')
+    if trace[-1]['actor_tick']-trace[0]['actor_tick']!=record['actor_ticks']:raise ValueError('Corner body tick summary differs from native observations')
+    for row,direction in ((trace[0],u),(trace[-1],v)):
+        expected=-math.degrees(math.atan2(direction[0],direction[1]));error=(row['yaw']-expected+180)%360-180
+        if abs(error)>20:raise ValueError('Native bus heading did not follow both actual road legs')
+    if abs((trace[-1]['yaw']-trace[0]['yaw']+180)%360-180)<60:raise ValueError('A straight or sliding body is not a native turn')
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('result',type=Path);p.add_argument('--world',type=Path,required=True);p.add_argument('--source',required=True);p.add_argument('--reopen',action='store_true');p.add_argument('--original',type=Path);p.add_argument('--traffic',action='store_true');a=p.parse_args()
-    data=verify(a.result,a.world,a.source,a.reopen,a.original,a.traffic);print('Verified',len(data['checks']),'native construction component checks; full transport/city acceptance remains separate')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('result',type=Path);p.add_argument('--world',type=Path,required=True);p.add_argument('--source',required=True);p.add_argument('--reopen',action='store_true');p.add_argument('--original',type=Path);p.add_argument('--traffic',action='store_true');p.add_argument('--traffic-corners',action='store_true');a=p.parse_args()
+    data=verify(a.result,a.world,a.source,a.reopen,a.original,a.traffic,a.traffic_corners);print('Verified',len(data['checks']),'native construction component checks; full transport/city acceptance remains separate')
 if __name__=='__main__':main()

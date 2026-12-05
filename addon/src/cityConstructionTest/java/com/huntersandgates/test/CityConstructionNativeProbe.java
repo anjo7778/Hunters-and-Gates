@@ -180,6 +180,7 @@ public final class CityConstructionNativeProbe {
         if(trafficTrial!=null){trafficTrial.close();trafficTrial=null;}
         var data=new LinkedHashMap<String,Object>();data.put("schema",NativeTellusTerrainPair.ENABLED?3:2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
         data.put("traffic_mode",NativeConstructionTrafficTrial.ENABLED);
+        data.put("traffic_corners",NativeConstructionTrafficTrial.CORNERS);
         data.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));
         if(REOPEN&&previousHash!=null)data.put("previous_result_sha256",previousHash);
         if(failure!=null){data.put("error",failure.toString());failure.printStackTrace();}

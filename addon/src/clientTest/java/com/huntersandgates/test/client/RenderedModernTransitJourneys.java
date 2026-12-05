@@ -468,6 +468,8 @@ public final class RenderedModernTransitJourneys {
         // Restore the original ferry's one native FULL request per server poll.
         // Its native managed wait drains the existing generation dependency graph;
         // only the ordinary native request owns its temporary retention ticket.
+        LOG.info("HG_NATIVE_ENDPOINT_BEGIN policy=native_sync_ferry chunk={} serverTick={} explicitRequests={} remaining={}",
+                next,tick,explicitRequests,exploration.size());
         var chunk=level.getChunk(next.x,next.z);
         require(chunk!=null&&chunk.getPos().equals(next)
                         &&chunk.getPersistedStatus().isOrAfter(ChunkStatus.FULL),

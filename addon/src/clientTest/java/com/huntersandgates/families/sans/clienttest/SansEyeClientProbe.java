@@ -87,6 +87,30 @@ public final class SansEyeClientProbe {
     private static final class Draw {
         long frame,tick;String renderer="",player="",side="none",kind="NONE";
         int layerCalls,quads,sourceId,coreArgb;boolean steady;double opacity;
+        // Passive native return observations, serialized only for the first gap.
+        boolean cueQueried,ordinaryLayerReturned,canRenderAfter,headVisibleAfter;
+        int playerRendererResult=-1;
+        float layerPartial;
+        SansEyePulse.Cue returnedCue;
+        Map<String,Object> gapPredicates(){
+            var out=new LinkedHashMap<String,Object>();
+            out.put("actual_cue_query_returned",cueQueried);
+            if(returnedCue!=null){
+                out.put("returned_cue",Map.of("kind",returnedCue.kind().name(),"age",returnedCue.age(),
+                        "lifetime",returnedCue.lifetime(),"source_id",returnedCue.sourceId(),
+                        "side",returnedCue.side().name(),"steady",returnedCue.steady(),
+                        "argb",returnedCue.argb(),"valid",returnedCue.valid()));
+            }
+            out.put("ordinary_layer_returned",ordinaryLayerReturned);
+            if(ordinaryLayerReturned){
+                out.put("can_render_after",canRenderAfter);out.put("head_visible_after",headVisibleAfter);
+                out.put("native_partial_tick",Float.toString(layerPartial));
+                out.put("computed_cue_opacity",SansEyePulse.opacity(returnedCue,layerPartial));
+            }
+            out.put("player_renderer_returned",playerRendererResult>=0);
+            if(playerRendererResult>=0)out.put("player_renderer_quads",playerRendererResult);
+            return Map.copyOf(out);
+        }
         List<Double> center=List.of();float[] head=new float[0];Map<String,Object> cast=Map.of();
         Map<String,Object> data(){
             var out=new LinkedHashMap<String,Object>();out.put("frame",frame);out.put("world_tick",tick);
@@ -118,7 +142,8 @@ public final class SansEyeClientProbe {
         }
         private static Map<String,Object> gap(long frame,Draw draw,Wire wire){
             return Map.of("frame",frame,"matching_draw",draw!=null&&draw.frame==frame,
-                    "draw",draw==null?Map.of():draw.data(),"wire",wireData(wire));
+                    "draw",draw==null?Map.of():draw.data(),"wire",wireData(wire),
+                    "native_predicates",draw!=null&&draw.frame==frame?draw.gapPredicates():Map.of());
         }
     }
 
@@ -174,6 +199,24 @@ public final class SansEyeClientProbe {
     }
     public static void endLayer(AbstractClientPlayer player){
         if(instance!=null&&instance.pass!=null&&instance.pass.player()==player)instance.pass=null;
+    }
+    private static Draw activeLayer(AbstractClientPlayer player){
+        var self=instance;
+        if(self==null||self.pass==null||self.pass.player()!=player||self.building==null
+                ||self.building.frame!=self.pass.frame())return null;
+        return self.building;
+    }
+    public static void actualCueReturn(AbstractClientPlayer player,SansEyePulse.Cue cue){
+        var draw=activeLayer(player);if(draw==null)return;
+        draw.cueQueried=true;draw.returnedCue=cue;
+    }
+    public static void actualPlayerRendererReturn(AbstractClientPlayer player,int quads){
+        var draw=activeLayer(player);if(draw!=null)draw.playerRendererResult=quads;
+    }
+    public static void ordinaryLayerReturn(AbstractClientPlayer player,boolean canRender,boolean headVisible,float partial){
+        var draw=activeLayer(player);if(draw==null)return;
+        draw.ordinaryLayerReturned=true;draw.canRenderAfter=canRender;draw.headVisibleAfter=headVisible;
+        draw.layerPartial=partial;
     }
     public static void eye(PoseStack pose,SansEyePulse.Cue cue,double partialTick){
         if(instance==null||instance.pass==null||instance.building==null||cue==null)return;

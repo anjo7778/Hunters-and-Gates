@@ -74,6 +74,30 @@ All 200 native player inputs produced an uncanceled attack event and positive di
 
 The complete native snapshots also show the surviving helpers inside the lair, acquiring targets and making ordinary movement and skill decisions. Their decision/payment timestamps do not prove individual successful hits. The next diagnostic extension retains exact-original-helper `LivingDamageEvent.Post` aggregates and bounded native skill, ranged-attack, power and loaded-geometry observations in the existing snapshot schedule. These observations do not issue attacks or alter gameplay, acceptance or the final evidence schema. Fresh complete native custody and the original hosted gates remain mandatory.
 
+### Actual helper damage and remaining combat block
+
+The passive diagnostic replay at `55a517ecb26ddad47bf21cdeabf3370c79364e04`, tree `e7ee4571b93e0fb802a9656222046353395d2871`, failed the unchanged custody assertion in one original native case lasting 42.693 seconds. It admitted all eight exact prepared profiles, and all seven living original actors advanced 3,999 native ticks. The retired Fighter remained inactive. Every sampled live-body scheduling predicate was healthy; the original source gate remained unloaded. Peak tickets were twelve of sixteen, with no new helper-ticket acquisition in this layout.
+
+| Original actor | Positive native damage Posts | Sum of Post amounts |
+| --- | ---: | ---: |
+| Fighter finder | 116 | 4,027.467307 |
+| Mage | 232 | 5,776.052104 |
+| Fighter support | 246 | 5,958.082509 |
+| Tanker | 210 | 4,047.608275 |
+| Assassin | 112 | 3,093.983958 |
+| Ranger | 42 | 673.667913 |
+| Healer | 16 | 37.865301 |
+| Retired Fighter control | 0 | 0 |
+| Total | 974 | 23,614.727367 |
+
+These actual Post amounts can include overkill; they are not net health loss. The fixed counters identify the exact original source and direct-source objects, and cover native nonboss bodies in the same dungeon. They do not independently prove each damaged target's ancestry or identify the individual skill that caused every event. Their 6,146 raw observation rows form 222 complete groups, with no parse errors, duplicate fields, truncations, invalid amounts or latched faults. Maximum payload was 408 bytes and maximum field count was 45, within the unchanged 640-byte and 48-field limits.
+
+The player supplied 196 fully charged, uncanceled inputs, each with a positive directly attributed Post, totaling 28,523.587288 damage. Inputs ran from custody tick two through 3,996. Nine intervals exceeded the original twenty-tick minimum by 94 ticks in total; the next allowed input would have occurred at 4,016. The 200-input ceiling therefore did not bind. The complete trace does not record every early-return guard, so it cannot assign each intervening delay to a specific cause.
+
+Twenty successful registered native births were witnessed: ten before boss death and ten during custody, reaching depth six and continuing until custody tick 3,902. The committed First Draft root died to the final player input at 3,996. At the deadline, the finder instead targeted a surviving Last Experiment at 1,653.4829 of 3,378 health. The sole original core remained unchanged, loaded, past its pickup delay, visible and 1.5 metres from the finder. The live combat target still prevented collection under the original production rule. Final acquisition evidence and the strict verifier were not reached.
+
+Source, compiled classes, original launch inputs, XML and complete-log hashes were independently verified. Memory sampling including its terminal record showed no new host OOM event. Native code and observations explain the helpers' support/retreat choices, fatigue and God/Champion damage scaling without establishing an additional integration defect. No further gameplay correction is supported by this replay. The required original native acquisition remains blocked; this diagnostic does not relax the combat, assistance, custody, authority or evidence contract.
+
 ## Native authority and acquisition
 
 The NPC route follows a party that Hunter Society has already admitted through its public gate flow. It verifies the actual surviving player participant, the original generated God gate and instance, the gate's committed party roster, the player's native helper roster, and the exact native helper body/profile pair. An NPC profile, copied helper tag, simulated offscreen raid, or arbitrary body is insufficient. The addon does not insert NPCs into the native instance participant list, create entry permission, change a Hunter's family, or grant the player-only System or God qualification.

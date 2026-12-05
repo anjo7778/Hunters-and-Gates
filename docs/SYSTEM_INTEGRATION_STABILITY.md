@@ -195,6 +195,18 @@ the existing owners:
   bounded passive observations are being extended within the existing snapshot
   limits to distinguish actual combat contribution from ticking and decisions.
   No completed custody or hosted qualification is claimed.
+  The resulting `55a517ec` replay also failed the original deadline, in a
+  42.693-second native case. Its seven living originals produced 974 positive
+  damage Posts totaling 23,614.727367; the player's 196 positive inputs totaled
+  28,523.587288. Those Post amounts can include overkill and do not attribute
+  every helper event to a separately proven target lineage. All living originals
+  advanced 3,999 ticks. The original core was ready, visible and 1.5 metres from
+  the finder, whose surviving Last Experiment target still prevented collection.
+  Twenty native births were witnessed, including ten during custody. All
+  diagnostics remained complete within the original field and payload bounds.
+  No additional scheduling, input, authority, resource or combat-integration
+  defect was established, and no further gameplay patch follows from this
+  diagnostic. The native acquisition remains a release block.
 - The paid-weapon fixture separates its original auction principal from an
   independently witnessed native salary. Exact paired native market callbacks
   must retain the original canonical profile, owner, cycle, tick, economics and

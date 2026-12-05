@@ -150,7 +150,7 @@ public final class PhoneNetwork {
                     PhonePreferences.unavailable("Open an owned smartphone to edit preferences."));
         }
         Open withPreferences(PhonePreferences.View preferences){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v17"));
+        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v18"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {
                 boolean available = b.readBoolean();
@@ -186,9 +186,13 @@ public final class PhoneNetwork {
                 var crises = new ArrayList<PhonePublic.Crisis>(n);
                 for (int i = 0; i < n; i++) crises.add(new PhonePublic.Crisis(b.readUtf(PhonePublic.MAX_LABEL),
                         b.readUtf(PhonePublic.MAX_LABEL), b.readUtf(PhonePublic.MAX_LABEL), cycle(b), b.readUtf(PhonePublic.MAX_DETAIL)));
+                n = count(b, PhonePublic.MAX_TRENDS, standingsAvailable);
+                var rising = new ArrayList<PhonePublic.TrendStatus>(n);
+                for (int i = 0; i < n; i++) rising.add(new PhonePublic.TrendStatus(b.readUtf(PhonePublic.MAX_LABEL), b.readBoolean(),
+                        b.readUtf(PhonePublic.MAX_DETAIL), b.readUtf(PhonePublic.MAX_DETAIL)));
                 return new Open(new PhoneFeed.Snapshot(available, reports),
                         new PhoneInbox.View(communications, alerts, contacts, messages),
-                        new PhonePublic.Snapshot(standingsAvailable, crisesAvailable, ranks, crises), readBank(b), readMarket(b), readMap(b), readEstate(b), readCredentials(b), readSafety(b), readTravel(b), readFinance(b),readChat(b),readPreferences(b));
+                        new PhonePublic.Snapshot(standingsAvailable, crisesAvailable, ranks, crises, rising), readBank(b), readMarket(b), readMap(b), readEstate(b), readCredentials(b), readSafety(b), readTravel(b), readFinance(b),readChat(b),readPreferences(b));
             }
             @Override public void encode(RegistryFriendlyByteBuf b, Open payload) {
                 b.writeBoolean(payload.feed().available()); b.writeVarInt(payload.feed().reports().size());
@@ -218,6 +222,11 @@ public final class PhoneNetwork {
                     b.writeUtf(crisis.name(), PhonePublic.MAX_LABEL); b.writeUtf(crisis.phase(), PhonePublic.MAX_LABEL);
                     b.writeUtf(crisis.region(), PhonePublic.MAX_LABEL); b.writeVarLong(crisis.day());
                     b.writeUtf(crisis.advisory(), PhonePublic.MAX_DETAIL);
+                }
+                b.writeVarInt(publicView.rising().size());
+                for (var trend : publicView.rising()) {
+                    b.writeUtf(trend.scope(), PhonePublic.MAX_LABEL); b.writeBoolean(trend.available());
+                    b.writeUtf(trend.notice(), PhonePublic.MAX_DETAIL); b.writeUtf(trend.windows(), PhonePublic.MAX_DETAIL);
                 }
                 writeBank(b, payload.bank());
                 writeMarket(b, payload.market());

@@ -19,7 +19,9 @@ import net.solocraft.entity.HunterEntity;
 
 /**
  * Basic conventional first aid. Only current physical health changes through
- * native heal(). No mana, cure, resurrection, stat/XP/gold or injury-day writes.
+ * native heal(). No mana, cure, resurrection, gold or injury-day writes.
+ * Adopted continued-growth actors may earn bounded support XP from a measured
+ * hostile wound after this original professional appointment commits.
  * Reuses the biography's persisted daily work receipt for a finite service.
  */
 final class MedicalDutyService {
@@ -68,12 +70,15 @@ final class MedicalDutyService {
         if (!eligiblePatient(data,medic,patient,country))
             return no("Basic first aid requires a living, wounded patient nearby and outside combat.");
         if (!IN_FLIGHT.add(medicId)) return no("This medic is already treating a patient.");
-        try {
+        try (var support = MedicalSupportEvidence.begin(data, services, medicId, medic, patient, country, cycle)) {
             float before = patient.getHealth();
             patient.heal(FirstAidPolicy.amount(before,patient.getMaxHealth()));
             if (patient.getHealth() <= before)
                 return no("No physical recovery occurred. No professional work was credited.");
-            if (services.life().recordProfessionalWork(medicId,cycle)) data.setDirty();
+            if (services.life().recordProfessionalWork(medicId,cycle)) {
+                data.setDirty();
+                if (support != null) support.completed();
+            }
             return new ProfessionDutyService.Result(true,
                     "Basic first aid completed. Native injury recovery and mana are unchanged.");
         } finally {

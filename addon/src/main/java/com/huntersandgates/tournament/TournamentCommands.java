@@ -75,6 +75,7 @@ public final class TournamentCommands {
                         .then(Commands.argument("days", IntegerArgumentType.integer(1, 365))
                                 .executes(context -> action(context, "frequency", "",
                                         Integer.toString(IntegerArgumentType.getInteger(context, "days"))))))
+                .then(annual())
                 .then(Commands.literal("enabled")
                         .then(Commands.argument("enabled", BoolArgumentType.bool())
                                 .executes(context -> action(context, "enabled", "",
@@ -91,12 +92,33 @@ public final class TournamentCommands {
                 .executes(context -> action(context, verb, text(context, "event"), "")));
     }
 
+    private static LiteralArgumentBuilder<CommandSourceStack> annual() {
+        var rank = Commands.argument("rank", StringArgumentType.word())
+                .suggests((context, builder) -> SharedSuggestionProvider.suggest(Arrays.stream(HumanPotential.Rank.values()).map(Enum::name), builder))
+                .executes(context -> action(context, "annual", "", annual(context)))
+                .then(Commands.argument("arena", StringArgumentType.greedyString())
+                        .executes(context -> action(context, "annual", text(context, "arena"), annual(context))));
+        var entry = Commands.argument("entry", StringArgumentType.word())
+                .suggests((context, builder) -> SharedSuggestionProvider.suggest(List.of("newcomer", "open"), builder)).then(rank);
+        var kind = Commands.argument("kind", StringArgumentType.word())
+                .suggests((context, builder) -> SharedSuggestionProvider.suggest(List.of("national", "international", "academy", "guild", "training"), builder)).then(entry);
+        var day = Commands.argument("day", IntegerArgumentType.integer(1, 31)).then(kind);
+        var month = Commands.argument("month", IntegerArgumentType.integer(1, 12)).then(day);
+        return Commands.literal("annual").then(Commands.literal("set").then(month))
+                .then(Commands.literal("disable").then(Commands.argument("arena", StringArgumentType.greedyString())
+                        .executes(context -> action(context, "annual_disable", text(context, "arena"), ""))));
+    }
+
     private static String text(CommandContext<CommandSourceStack> context, String name) {
         return StringArgumentType.getString(context, name);
     }
 
     private static String rules(CommandContext<CommandSourceStack> context) {
         return text(context, "kind") + " " + text(context, "entry") + " " + text(context, "rank");
+    }
+
+    private static String annual(CommandContext<CommandSourceStack> context) {
+        return IntegerArgumentType.getInteger(context, "month") + "-" + IntegerArgumentType.getInteger(context, "day") + " " + rules(context);
     }
 
     private static int action(CommandContext<CommandSourceStack> context, String verb, String target, String value)
@@ -127,6 +149,8 @@ public final class TournamentCommands {
                 "/huntertournament claim <event> — collect an earned, funded prize once.",
                 "Organizer: arena create [name] | arena list | create <training|academy|national|international|guild> <newcomer|open> <rank> [arena]",
                 "Organizer: enroll <event> <hunter UUID> | start <event> | fund <event> <gold> | frequency <1–365> | enabled <true|false>",
+                "Organizer: annual set <month> <day> <kind> <newcomer|open> <rank> [arena] | annual disable <arena>",
+                "Annual dates use the venue country's 365-day local calendar. Earlier occurrences are excluded; real sponsorship still funds prizes.",
                 "Newcomer eligibility uses your real assessment. Open rank limits enforce effective power; mana concealment only changes disclosure."))
             source.sendSuccess(() -> Component.literal(line), false);
         return 1;

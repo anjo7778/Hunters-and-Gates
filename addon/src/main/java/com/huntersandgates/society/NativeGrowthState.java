@@ -8,7 +8,8 @@ import java.util.UUID;
 
 /**
  * Private extension of an existing Hunter Society profile. Native cumulative
- * outcomes are the only producer; this type owns neither native XP nor a timer.
+ * outcomes and authenticated support work are its producers; it creates no
+ * parallel XP balance, activity counters or timer.
  * Persist this entire value alongside its native profile before exposing it.
  */
 public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve curve,
@@ -42,6 +43,9 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
             throw new IllegalArgumentException("Invalid native hunter growth baseline");
         }
         validateCounters(trainingSessions, raids, wins);
+        if (evolution != null && evolution.medicalSupport() != null
+                && !hunterId.equals(evolution.medicalSupport().hunter()))
+            throw new IllegalArgumentException("Medical support belongs to another native Hunter");
         // Reuse the ledger's saved-profile/curve invariant without creating a
         // second ledger or copying any native XP, ownership or identity state.
         new NpcGrowthLedger.Entry(hunterId, growth, curve, sequence);
@@ -237,6 +241,17 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         return new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower, basePowerCeiling,
                 nativeMasteryPotential, sessions, observedRaids, observedWins, lastEvaluationCycle,
                 saturatedAdd(sequence, consumed), nextEvolution);
+    }
+
+    /** The runtime adapter requires an actual committed treatment; this value never scans old work totals. */
+    public NativeGrowthState medicalSupport(NativeMedicalSupportReceipt receipt, boolean mayGrow) {
+        Objects.requireNonNull(receipt);
+        if (!hunterId.equals(receipt.hunter())) throw new IllegalArgumentException("Foreign medical support receipt");
+        if (evolution == null) return this;
+        var next = evolution.medicalSupport(receipt, mayGrow);
+        if (next == evolution) return this;
+        return new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower, basePowerCeiling,
+                nativeMasteryPotential, trainingSessions, raids, wins, lastEvaluationCycle, sequence, next);
     }
 
     /** Native Hunter Society exposes E..S; our private extension retains higher ranks. */

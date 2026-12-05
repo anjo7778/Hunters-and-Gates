@@ -652,7 +652,7 @@ public final class NativeSocietyTournamentGameTests {
         });
     }
 
-    private static final class Fixture implements AutoCloseable {
+    static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;
         final MinecraftServer server;
         final ServerLevel level;
@@ -679,6 +679,9 @@ public final class NativeSocietyTournamentGameTests {
         boolean observedAiDamage;
 
         Fixture(GameTestHelper helper, int count) {
+            this(helper, count, null);
+        }
+        Fixture(GameTestHelper helper, int count, BlockPos selectedCenter) {
             this.helper = helper; this.count = count; level = helper.getLevel(); server = level.getServer();
             preparationTick = helper.getTick();
             nativeData = HunterSocietySavedData.get(server.overworld());
@@ -689,7 +692,7 @@ public final class NativeSocietyTournamentGameTests {
             server.overworld().getDataStorage().set(TournamentSavedData.NAME, new TournamentSavedData(state));
             carrier.hg$setServices(services); carrier.hg$setQuarantinedServices(null);
             services.life().settings(false, true);
-            BlockPos center = helper.absolutePos(new BlockPos(0, 2, 48));
+            BlockPos center = selectedCenter == null ? helper.absolutePos(new BlockPos(0, 2, 48)) : selectedCenter.immutable();
             arena = new Arena(level.dimension().location().toString(), center.getX(), center.getY(), center.getZ(), 8);
             try {
                 for (long chunk : level.getForcedChunks()) originalForced.add(chunk);

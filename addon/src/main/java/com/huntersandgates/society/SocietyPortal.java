@@ -820,9 +820,16 @@ public final class SocietyPortal {
                     result.add(row("standings", "Public achievement standings", List.of("International and " + countryName(viewer, national),
                             "Only actual recorded activities and disclosed identities appear.", "Enter a country's full name to change its national standings."),
                             List.of(action("standings_country", "Choose country", "Enter the full country name shown in Countries."))));
-                    for (int scope : new int[]{-1, national}) for (var entry : CivicService.leaderboards(viewer.server, state.civic(), scope, 3))
-                        result.add(row("board-" + scope + "-" + entry.id(), (scope < 0 ? "International" : countryName(viewer, scope))
-                                        + " · " + display(entry.category()), List.of(entry.name() + " · " + entry.score(), entry.title(), entry.source()), List.of()));
+                    for (int scope : new int[]{-1, national}) {
+                        var board = CivicService.leaderboardView(viewer.server, state.civic(), scope, 3);
+                        String scopeName = scope < 0 ? "International" : countryName(viewer, scope);
+                        result.add(row("rising-status-" + scope, scopeName + " · Rising Hunters",
+                                List.of(board.rising().notice(), board.rising().windowDescription(),
+                                        "Each disclosed archived raid, rescue or discovery counts once."), List.of()));
+                        for (var entry : board.entries()) result.add(row("board-" + scope + "-" + entry.category() + "-" + entry.id(),
+                                scopeName + " · " + display(entry.category()),
+                                List.of(entry.name() + " · " + entry.score(), entry.title(), entry.source()), List.of()));
+                    }
                 }
                 result.section(Section.CHALLENGES);
                 for (var challenge : CivicService.competitions(state.civic())) result.add(row(challenge.id().toString(),

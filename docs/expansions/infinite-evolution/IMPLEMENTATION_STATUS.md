@@ -18,22 +18,43 @@ ordinary audit lifecycle on both Linux and Windows. All four jobs in
 completed successfully. Those results qualify that earlier source, not the new
 implementation below. The complete 25-group expansion remains in progress.
 
+The next combined source, `eca39d4`, passed **384 affected unit cases, 35 native
+checkpoint cases and the independent fragment-acquisition journey** in
+[run 47445002033](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47445002033).
+Its actual integrated client completed 62 checks, and both operating systems
+reached all five enabled offline stages. Three final verification jobs failed:
+the offline checker incorrectly reused the first operation's binding for the
+second, and the client checker omitted an existing addon dependency pin and
+needed to normalize wrapped chat whitespace. The [retained evidence and exact
+corrections](RUNTIME_VERIFICATION_2026_12_04.md) distinguish these failures from
+the passing runtime observations. A fresh committed-source run is required.
+
 ## Current integration
 
 | Component | Implemented behavior | Verification boundary |
 | --- | --- | --- |
-| [Limited offline ecology](OFFLINE_ECOLOGY.md) | Explicit finite cap, clean-stop capture, original solar/clock/ecology installation before world admission, durable owner acknowledgements, protected dependency fingerprints and terminal receipts | Local five-process diagnostic reached every intended native barrier; exact committed Linux/Windows qualification is separate |
+| [Limited offline ecology](OFFLINE_ECOLOGY.md) | Explicit finite cap, clean-stop capture, original solar/clock/ecology installation before world admission, durable owner acknowledgements, protected dependency fingerprints and terminal receipts | Original Linux/Windows processes reached all intended barriers; corrected per-operation verifier awaits a new exact-source gate |
 | Offline recovery | Interrupted installation resumes without duplicate native practice or supply cost; explicit operation-bound resume/cancel conserves committed and cancelled time | Independent verifier recomputes all four departure digests and terminal owner digests from original files; process failure reports remain retained |
 | Continued paid mentorship | Canonical exact level comparisons beyond primitive limits; real tuition, fatigue, native training counters and XP continue after the original Advanced certificate | Three original native action cases passed, including 41 paid lessons, denial/replay controls and original Society save/load |
 | Family history | First observed adulthood crossing is recorded once; later birthdays no longer invent a repeated milestone or independent career choice | Focused unit and original native lineage gates |
 | [Calendar preferences](CALENDAR_PREFERENCES.md) | Existing phone/commands show exact local date/time, explicit presets, original-country offsets, annual notices, optional national holiday closures and prospective service hours | 24 focused cases pass; four native disk/phone/command/stock cases form the native acceptance gate |
-| Integrated native waiting | Independent actual singleplayer client profile exercises completion, owner cancellation, movement interruption, original save/rejoin and native chat rendering | Client sources compile; hosted rendered execution and independent original-file verification are required before claiming whole-route acceptance |
+| Integrated native waiting | Actual singleplayer client exercises completion, owner cancellation, movement interruption, original save/rejoin and native chat rendering | 62 native checks passed and original screenshots were inspected; corrected lock/text verification awaits a new exact-source gate |
+| [Annual tournaments](ANNUAL_TOURNAMENTS.md) | Optional original-venue local annual date, prospective admission, whole-date native eligibility retry, original events and finite sponsor escrow, bounded occurrence receipts | 32 unit cases and both native midnight/admission and disk save/refund/epoch cases passed locally; fresh exact-commit hosted qualification follows |
+| [Medical support XP](MEDICAL_SUPPORT_XP.md) | Original medic appointments award useful attributed hostile-wound recovery into the same native continued progression; exact health/work receipts prevent replay and preserve disabled periods | All three native producer-path cases and 68 affected unit cases passed locally; conditional optional-provider hooks and strict receipt persistence are included in the combined source |
+| [Rising Hunters](RISING_HUNTERS.md) | Public achievement momentum across equal completed Society-cycle windows, original archive provenance, current identity/disclosure checks and truthful availability in portal/phone | 19 units, two original raid/archive/disk/portal cases and two real phone wire cases passed locally; no hidden talent estimate or XP award |
+
+The local runtime without optional Hunter Society also passed its three selected
+portal, phone and policy checks. Two existing Society-dependent test cases were
+separated from that absent-provider profile; the original managed-payment case
+keeps its assertions and remains required in the full-runtime suite. The new
+medical hooks remain behind the existing conditional provider configuration.
 
 Calendar preferences never replace the existing exact clock. Opening restrictions
 affect only selected new purchases, player academy enrollment and examinations.
 Existing wages, work, inventory, transport and native elapsed simulation retain
-their owners. Annual tournament scheduling and additional schedule consumers are
-separate integrations; an annual notice is not a tournament result or reward.
+their owners. Annual tournament scheduling uses its original event ledger;
+additional schedule consumers remain separate integrations. An annual notice
+does not create a tournament result or reward.
 
 ## First source checkpoint
 
@@ -116,8 +137,8 @@ that depends on it.
 
 | Groups | Status |
 | --- | --- |
-| IE-01 / IE-02 | Native continued level/XP implemented; complete multidimensional development and additional reward sources remain |
-| IE-03 / IE-04 | Continued paid mentorship and truthful family milestones added; existing careers, injury recovery, retirement, public achievement standings and historical legends preserved; evolving discipline talents, physiology/longevity and rising-talent trends remain |
+| IE-01 / IE-02 | Native continued level/XP and attributed medical-support rewards implemented; complete multidimensional development and additional reward sources remain |
+| IE-03 / IE-04 | Continued paid mentorship, truthful family milestones and disclosed rising-Hunter achievement trends added; existing careers, injury recovery, retirement and historical legends preserved; evolving discipline talents and physiology/longevity remain |
 | SU-01 | Rare NPC System ownership/services remain unimplemented and disabled |
 | ME-01 | Conserved individual growth implemented; authored forms, full adaptation and divine qualification remain |
 | ME-02 / ME-03 | Existing ecology/crises calendar-integrated; expanded realms and all difficulty presets remain |
@@ -128,7 +149,7 @@ that depends on it.
 | EQ-01 / DG-01 | Existing artifact/dungeon owners preserved; expanded histories and dungeon rules remain |
 | LS-01 / AV-01 | Existing lifestyle/presentation preserved; full expansion additions and rendering remain |
 | BG-01 | Continued general progression and selective fragment/trial NPC Authority implemented; God qualification, Ascension and higher-dimensional routes remain |
-| LT-01 | Solar clock, exact local date/time, seasonal reference, original-country offsets, owner-authored holiday closures and selected prospective service hours implemented; annual tournaments, environmental seasons and additional native schedule consumers remain |
+| LT-01 | Solar clock, exact local date/time, seasonal reference, original-country offsets, owner-authored holiday closures, selected prospective service hours and annual tournament scheduling implemented; annual native cases pass locally, while environmental seasons and additional native schedule consumers remain |
 | LT-02 | Bounded actual-native manual wait and cancellation plus explicit Limited ecology offline integration implemented; integrated rendered qualification, other skip activities and Passive/Full cross-domain processing remain |
 | HS-01 / WS-01 | Original identities/history/budgeted ecology preserved; complete cross-domain long-time processing remains |
 

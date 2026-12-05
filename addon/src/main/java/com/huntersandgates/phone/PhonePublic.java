@@ -9,7 +9,7 @@ import java.util.UUID;
 
 /** Read-only display projections. No concealed identity, coordinates of undiscovered gates or hidden stats. */
 public final class PhonePublic {
-    public static final int MAX_RANKS = 48, MAX_CRISISES = 20, MAX_LABEL = 80, MAX_DETAIL = 160;
+    public static final int MAX_RANKS = 54, MAX_TRENDS = 2, MAX_CRISISES = 20, MAX_LABEL = 80, MAX_DETAIL = 160;
     public record RankSource(UUID id, String category, String name, long score, String title, String evidence) {}
     public record Rank(String scope, String category, int place, String name, long score, String title, String evidence) {
         public Rank {
@@ -19,17 +19,25 @@ public final class PhonePublic {
         }
     }
     public record CrisisSource(UUID id, String name, String phase, String region, long day, String advisory) {}
+    public record TrendStatus(String scope, boolean available, String notice, String windows) {
+        public TrendStatus {
+            text(scope, MAX_LABEL); text(notice, MAX_DETAIL); text(windows, MAX_DETAIL);
+        }
+    }
     public record Crisis(String name, String phase, String region, long day, String advisory) {
         public Crisis {
             text(name, MAX_LABEL); text(phase, MAX_LABEL); text(region, MAX_LABEL); text(advisory, MAX_DETAIL);
             if (day < 0) throw new IllegalArgumentException("Invalid public crisis day");
         }
     }
-    public record Snapshot(boolean ranksAvailable, boolean crisesAvailable, List<Rank> ranks, List<Crisis> crises) {
+    public record Snapshot(boolean ranksAvailable, boolean crisesAvailable, List<Rank> ranks, List<Crisis> crises, List<TrendStatus> rising) {
+        public Snapshot(boolean ranksAvailable, boolean crisesAvailable, List<Rank> ranks, List<Crisis> crises) {
+            this(ranksAvailable, crisesAvailable, ranks, crises, List.of());
+        }
         public Snapshot {
-            ranks = List.copyOf(ranks); crises = List.copyOf(crises);
-            if (ranks.size() > MAX_RANKS || crises.size() > MAX_CRISISES
-                    || (!ranksAvailable && !ranks.isEmpty()) || (!crisesAvailable && !crises.isEmpty()))
+            ranks = List.copyOf(ranks); crises = List.copyOf(crises); rising = List.copyOf(rising);
+            if (ranks.size() > MAX_RANKS || crises.size() > MAX_CRISISES || rising.size() > MAX_TRENDS
+                    || (!ranksAvailable && (!ranks.isEmpty() || !rising.isEmpty())) || (!crisesAvailable && !crises.isEmpty()))
                 throw new IllegalArgumentException("Invalid public phone snapshot");
         }
     }

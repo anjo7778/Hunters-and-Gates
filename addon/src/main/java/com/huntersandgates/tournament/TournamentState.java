@@ -104,13 +104,14 @@ public final class TournamentState {
     }
     record Saved(int schema, long revision, boolean enabled, int eventIntervalDays, long nextOfferCycle,
                  long eventFloor, List<UUID> issued, List<ArenaSite> arenas, List<Event> events, List<Standing> standings,
-                 List<GuildStanding> guildStandings) {}
+                 List<GuildStanding> guildStandings, List<AnnualTournamentSchedule> annualSchedules) {}
 
     private final Map<UUID, ArenaSite> arenas = new LinkedHashMap<>();
     private final Map<UUID, Event> events = new LinkedHashMap<>();
     private final Map<UUID, Standing> standings = new LinkedHashMap<>();
     private final Map<UUID, GuildStanding> guildStandings = new LinkedHashMap<>();
     private final Set<UUID> issued = new java.util.LinkedHashSet<>();
+    private final Map<UUID, AnnualTournamentSchedule> annualSchedules = new LinkedHashMap<>();
     private long revision, nextOfferCycle, eventFloor = -1;
     private boolean enabled = true;
     private int eventIntervalDays = 7;
@@ -122,6 +123,8 @@ public final class TournamentState {
     public int eventIntervalDays() { return eventIntervalDays; }
     public long nextOfferCycle() { return nextOfferCycle; }
     public long eventFloor() { return eventFloor; }
+    public List<AnnualTournamentSchedule> annualSchedules() { return List.copyOf(annualSchedules.values()); }
+    public AnnualTournamentSchedule annualSchedule(UUID venue) { return annualSchedules.get(venue); }
     public List<ArenaSite> arenas() { return List.copyOf(arenas.values()); }
     public ArenaSite arenaSite(UUID id) { return arenas.get(id); }
     public List<Event> events() { return List.copyOf(events.values()); }
@@ -152,6 +155,35 @@ public final class TournamentState {
         nextOfferCycle = offer; revision = next; return true;
     }
 
+    public boolean configureAnnual(UUID venue, int month, int day, Rules rules, UUID epoch, int offsetMinutes, long localDay) {
+        if (!arenas.containsKey(venue)) throw new IllegalArgumentException("Choose an existing registered tournament venue");
+        return annual(AnnualTournamentSchedule.configure(annualSchedules.get(venue), venue, month, day, rules, epoch, offsetMinutes, localDay));
+    }
+    public boolean disableAnnual(UUID venue) {
+        var existing = annualSchedules.get(venue); return existing != null && annual(existing.disabled());
+    }
+    public boolean observeAnnual(UUID venue, UUID epoch, long localDay, int offsetMinutes, AnnualTournamentSchedule.Notice baseline) {
+        var existing = annualSchedules.get(venue); return existing != null && annual(existing.observe(epoch, localDay, offsetMinutes, baseline));
+    }
+    public boolean blockAnnual(UUID venue, AnnualTournamentSchedule.Notice reason) {
+        var existing = annualSchedules.get(venue); return existing != null && annual(existing.blocked(reason));
+    }
+    private boolean annual(AnnualTournamentSchedule next) {
+        if (next.equals(annualSchedules.get(next.venue())) || revision == Long.MAX_VALUE) return false;
+        long updated = Math.addExact(revision, 1); annualSchedules.put(next.venue(), next); revision = updated; return true;
+    }
+    /** Opening and its occurrence receipt are one original tournament-state revision. No money is created. */
+    public Event createAnnual(UUID venue, long cycle, long seed) {
+        var schedule = annualSchedules.get(venue); var site = arenas.get(venue);
+        if (schedule == null || site == null || !schedule.enabled() || schedule.eligibleYear() == 0 || !enabled
+                || revision == Long.MAX_VALUE) return null;
+        var consumed = schedule.opened(cycle);
+        var event = create(schedule.occurrenceId(), "Annual " + schedule.rules().kind().name().toLowerCase(java.util.Locale.ROOT)
+                + " Cup · Year " + schedule.eligibleYear(), schedule.rules(), site.arena(), cycle, seed, 0);
+        if (event != null) annualSchedules.put(venue, consumed);
+        return event;
+    }
+
     public Event create(UUID id, String name, Rules rules, Arena arena, long cycle, long seed, long prizePool) {
         return create(id, name, rules, arena, cycle, seed, prizePool, null);
     }
@@ -174,9 +206,13 @@ public final class TournamentState {
     }
     /** Read-only admission query; browsing never reserves an entrant or changes a bracket. */
     public boolean canEnroll(UUID eventId, Entrant entrant) {
-        Event event = events.get(eventId);
+        return canEnrollPreview(events.get(eventId), entrant);
+    }
+    /** Read-only native admission for the annual adapter's detached registration preview. */
+    boolean canEnrollPreview(Event event, Entrant entrant) {
         return entrant != null && revision < Long.MAX_VALUE && event != null && enabled
                 && event.status() == Status.ENROLLMENT && event.entrants().size() < event.rules().capacity()
+                && event.entrant(entrant.id()) == null
                 && activeEvent(entrant.id()) == null && eligible(event.rules(), entrant, standings.get(entrant.id()))
                 && trackingCapacity(event.rules(), entrant)
                 && (event.rules().format() != Format.GUILD || event.entrants().stream().noneMatch(e -> e.guild().equals(entrant.guild())));
@@ -284,11 +320,11 @@ public final class TournamentState {
                 event.prizePool(), event.sponsor(), !refund, refund)); revision = next; return amount;
     }
 
-    Saved save() { return new Saved(1, revision, enabled, eventIntervalDays, nextOfferCycle, eventFloor,
-            List.copyOf(issued), arenas(), events(), List.copyOf(standings.values()), List.copyOf(guildStandings.values())); }
+    Saved save() { return new Saved(annualSchedules.isEmpty() ? 1 : 2, revision, enabled, eventIntervalDays, nextOfferCycle, eventFloor,
+            List.copyOf(issued), arenas(), events(), List.copyOf(standings.values()), List.copyOf(guildStandings.values()), annualSchedules()); }
     static TournamentState restore(Saved saved) {
         Objects.requireNonNull(saved);
-        if (saved.schema() != 1 || saved.revision() < 0 || saved.eventIntervalDays() < 1 || saved.eventIntervalDays() > 365
+        if (saved.schema() != 1 && saved.schema() != 2 || saved.revision() < 0 || saved.eventIntervalDays() < 1 || saved.eventIntervalDays() > 365
                 || saved.nextOfferCycle() < 0 || saved.eventFloor() < -1 || saved.arenas().size() > MAX_ARENAS
                 || saved.issued().size() > MAX_ISSUED || saved.events().size() > MAX_EVENTS || saved.standings().size() > MAX_STANDINGS || saved.guildStandings().size() > MAX_GUILDS) invalid("Invalid tournament checkpoint");
         TournamentState result = new TournamentState(); result.enabled = saved.enabled(); result.eventIntervalDays = saved.eventIntervalDays();
@@ -311,6 +347,17 @@ public final class TournamentState {
             }
         }
         validateStandings(result);
+        if (saved.schema() == 1 && saved.annualSchedules() != null && !saved.annualSchedules().isEmpty()
+                || saved.schema() == 2 && (saved.annualSchedules() == null || saved.annualSchedules().isEmpty()
+                || saved.annualSchedules().size() > MAX_ARENAS)) invalid("Invalid annual tournament checkpoint");
+        if (saved.annualSchedules() != null) for (var annual : saved.annualSchedules()) {
+            var site = result.arenas.get(annual.venue()); var receipt = annual.receipt();
+            if (site == null || result.annualSchedules.putIfAbsent(annual.venue(), annual) != null
+                    || receipt != null && (!result.issued.contains(receipt.event())
+                    || result.events.containsKey(receipt.event()) && (!result.events.get(receipt.event()).arena().equals(site.arena())
+                    || result.events.get(receipt.event()).createdCycle() != receipt.nativeCycle())))
+                invalid("Annual occurrence does not belong to its original native tournament");
+        }
         return result;
     }
 

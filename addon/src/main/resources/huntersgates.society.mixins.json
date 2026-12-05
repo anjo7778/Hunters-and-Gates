@@ -8,6 +8,8 @@
     "SocietyHunterProfileMixin",
     "HunterSocietySavedDataMixin",
     "SocietyServicesSavedDataMixin",
+    "MedicalSupportHealthMixin",
+    "MedicalSupportPlayerDamageMixin",
     "WorkshopDataStorageAccessor",
     "WorkshopChunkMapInvoker",
     "AtomicSocietyFileSaveMixin",

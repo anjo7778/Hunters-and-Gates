@@ -46,6 +46,9 @@ public final class CivicService {
     public record CouncilDecisionView(int country,long cycle,int voters,String decision) {}
     public record GuildSanction(UUID guild,String name,int country,int cases,int members,String reason) {}
     public record LeaderboardEntry(String category,UUID id,String name,int country,long score,String title,String source) {}
+    public record LeaderboardView(List<LeaderboardEntry> entries, RisingHunterTrends.View rising) {
+        public LeaderboardView { entries = List.copyOf(entries); Objects.requireNonNull(rising); }
+    }
     public record CompetitionView(UUID id,int country,String first,String second,String status,long endsCycle,long firstClears,long secondClears,String winner) {}
     public record Snapshot(long revision, int crimeIntensity, boolean canEdit, Registration ownLicense,
                            List<Law> laws, List<Recognition> recognition, List<PublicProfile> hunters,
@@ -383,8 +386,12 @@ public final class CivicService {
     public static List<CompetitionView> competitions(CivicState state){return CivicCompetitionService.views(state);}
     /** National or international public standings from actual native counters, never hidden combat strength. */
     public static List<LeaderboardEntry> leaderboards(MinecraftServer server,CivicState state,int country,int limit) {
+        return leaderboardView(server,state,country,limit).entries();
+    }
+    public static LeaderboardView leaderboardView(MinecraftServer server,CivicState state,int country,int limit) {
         requireThread(server);if(limit<1 || limit>128)throw new IllegalArgumentException("Choose 1–128 leaderboard entries.");
-        var data=SocietyServices.nativeData(server);var regions=countries(server);if(data==null || regions==null)return List.of();
+        var data=SocietyServices.nativeData(server);var regions=countries(server);
+        if(data==null || regions==null)return new LeaderboardView(List.of(),RisingHunterTrends.unavailable(RisingHunterTrends.Status.NATIVE_UNAVAILABLE));
         var entries=new ArrayList<LeaderboardEntry>();
         for(Registration person:state.registrations()) {
             if(person.concealed() || person.status()==LicenseStatus.UNREGISTERED || country>=0 && person.country()!=country)continue;
@@ -412,10 +419,44 @@ public final class CivicService {
             if(guild.emergencySuccesses>0)entries.add(new LeaderboardEntry("GUILD_RESCUES",guild.slrGuildId,safeName(actual.name),home,guild.emergencySuccesses,
                     "Emergency Response Guild","Native recorded successful emergency operations"));
         }
-        return entries.stream().sorted(Comparator.comparing(LeaderboardEntry::category)
+        var rising=risingHunters(server,state,country,limit);
+        for(var entry:rising.entries()) entries.add(new LeaderboardEntry(RisingHunterTrends.CATEGORY,entry.id(),entry.name(),entry.country(),
+                entry.increase(),"Disclosed achievement momentum",entry.evidence()));
+        return new LeaderboardView(entries.stream().sorted(Comparator.comparing(LeaderboardEntry::category)
                 .thenComparing(Comparator.comparingLong(LeaderboardEntry::score).reversed()).thenComparing(LeaderboardEntry::name).thenComparing(LeaderboardEntry::id))
                 .collect(java.util.stream.Collectors.groupingBy(LeaderboardEntry::category,java.util.LinkedHashMap::new,java.util.stream.Collectors.toList()))
-                .values().stream().flatMap(values -> values.stream().limit(limit)).toList();
+                .values().stream().flatMap(values -> values.stream().limit(limit)).toList(),rising);
+    }
+    /** Pure public projection of the original native archive and current disclosed registration. */
+    public static RisingHunterTrends.View risingHunters(MinecraftServer server,CivicState state,int country,int limit) {
+        requireThread(server);
+        var data=SocietyServices.nativeData(server);var regions=countries(server);
+        if(data==null || regions==null || state==null)
+            return RisingHunterTrends.unavailable(RisingHunterTrends.Status.NATIVE_UNAVAILABLE);
+        if(country < -1 || country >= regions.config().countryCount())
+            return RisingHunterTrends.unavailable(RisingHunterTrends.Status.NATIVE_UNAVAILABLE);
+        var services=(com.huntersandgates.society.SocietyServicesCarrier)(Object)data;
+        if(services.hg$getServices()==null || services.hg$getQuarantinedServices()!=null || services.hg$getServices().civic()!=state)
+            return RisingHunterTrends.unavailable(RisingHunterTrends.Status.NATIVE_UNAVAILABLE);
+        var archive=((com.huntersandgates.history.ChronicleCarrier)(Object)data).hg$getChronicleSnapshot();
+        if(archive.status()==com.huntersandgates.history.ChronicleStorage.Status.ABSENT)
+            return RisingHunterTrends.unavailable(RisingHunterTrends.Status.HISTORY_UNCONFIGURED);
+        if(archive.status()!=com.huntersandgates.history.ChronicleStorage.Status.CONFIGURED || archive.chronicle().seed()!=regions.seed())
+            return RisingHunterTrends.unavailable(RisingHunterTrends.Status.HISTORY_UNREADABLE);
+        var identities=new ArrayList<RisingHunterTrends.NativeIdentity>();
+        for(var person:state.registrations()) {
+            if(person.concealed() || person.status()!=LicenseStatus.ACTIVE || person.country()>=regions.config().countryCount()
+                    || country>=0 && person.country()!=country)continue;
+            var hunter=data.getHunterProfile(person.id());
+            if(hunter!=null && person.id().equals(hunter.hunterId)) identities.add(new RisingHunterTrends.NativeIdentity(hunter.hunterId,false,
+                    hunter.status==HunterLifeStatus.ACTIVE && !hunter.retirementRequested));
+            var player=data.getPlayerProfile(person.id());
+            if(player!=null && person.id().equals(player.playerId)) {
+                var body=server.getPlayerList().getPlayer(person.id());
+                identities.add(new RisingHunterTrends.NativeIdentity(player.playerId,true,body==null || body.isAlive()));
+            }
+        }
+        return RisingHunterTrends.project(archive.chronicle(),data.getSimulationCycle(),country,limit,state.registrations(),identities);
     }
     public static void nativeRaidRecorded(MinecraftServer server,HunterSocietySavedData data,java.util.Map<UUID,Long> before,boolean success) {
         requireThread(server);if(data!=SocietyServices.nativeData(server))return;

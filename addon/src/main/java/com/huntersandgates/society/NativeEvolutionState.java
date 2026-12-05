@@ -6,7 +6,15 @@ import java.util.Objects;
 /** Optional versioned continuation inside the existing native growth owner. */
 public record NativeEvolutionState(EvolutionProgress progress, int efficiencyPermille,
                                    int initialNativeLevel, long initialAwakeningPower,
-                                   long initialPowerCeiling, long initialCombatPower) {
+                                   long initialPowerCeiling, long initialCombatPower,
+                                   NativeMedicalSupportReceipt medicalSupport) {
+    /** Existing actors retain the absent source receipt until an actual appointment commits. */
+    public NativeEvolutionState(EvolutionProgress progress, int efficiencyPermille,
+                                int initialNativeLevel, long initialAwakeningPower,
+                                long initialPowerCeiling, long initialCombatPower) {
+        this(progress, efficiencyPermille, initialNativeLevel, initialAwakeningPower,
+                initialPowerCeiling, initialCombatPower, null);
+    }
     public NativeEvolutionState {
         Objects.requireNonNull(progress, "progress");
         if (efficiencyPermille < 1 || efficiencyPermille > 10_000
@@ -30,7 +38,17 @@ public record NativeEvolutionState(EvolutionProgress progress, int efficiencyPer
 
     public NativeEvolutionState award(long rawAmount) {
         return new NativeEvolutionState(progress.award(rawAmount, efficiencyPermille), efficiencyPermille,
-                initialNativeLevel, initialAwakeningPower, initialPowerCeiling, initialCombatPower);
+                initialNativeLevel, initialAwakeningPower, initialPowerCeiling, initialCombatPower, medicalSupport);
+    }
+
+    /** Original professional-work cycles are monotonic; disabled appointments remain consumed. */
+    NativeEvolutionState medicalSupport(NativeMedicalSupportReceipt receipt, boolean mayGrow) {
+        Objects.requireNonNull(receipt);
+        if (medicalSupport != null && (receipt.cycle() <= medicalSupport.cycle()
+                || receipt.wound().equals(medicalSupport.wound()))) return this;
+        return new NativeEvolutionState(mayGrow ? progress.award(receipt.rawXp(), efficiencyPermille) : progress,
+                efficiencyPermille, initialNativeLevel, initialAwakeningPower, initialPowerCeiling,
+                initialCombatPower, receipt);
     }
 
     public BigInteger exactAwakeningPower() { return scale(initialAwakeningPower); }

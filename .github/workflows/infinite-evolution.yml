@@ -120,6 +120,9 @@ jobs:
           --tests '*Authority*' --tests '*Supernatural*' --tests '*ManualWait*'
           --tests '*NativeSprintLease*' --tests '*StoryTimeProtection*' --tests '*SavedPlayerTimeProtection*'
           --tests '*AcademyQualificationsTest' --tests '*LifeStateTest' --tests '*FamilyStateTest'
+          --tests '*AnnualTournamentScheduleTest' --tests '*TournamentStateTest'
+          --tests '*NativeMedicalSupport*'
+          --tests '*RisingHunterTrendsTest' --tests '*PhonePublicTest'
           :compileGameTestJava
       - name: Execute native expansion cases in a disposable world
         working-directory: addon
@@ -127,7 +130,7 @@ jobs:
           ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
           '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
           -PfullPackRuntime=true -PfreshGameTestWorld=true
-          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects|continuedLessons|continuedMentorship|automaticContinuedStudy|adulthoodHistoryOccursOnce|countryOffsetsAnnualNotices|unknownCalendarPreferences|actualPhoneCalendar|closedCalendarCounter'
+          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects|continuedLessons|continuedMentorship|automaticContinuedStudy|adulthoodHistoryOccursOnce|countryOffsetsAnnualNotices|unknownCalendarPreferences|actualPhoneCalendar|closedCalendarCounter|actualLocalDateWaitsForNativeEntrants|originalReloadAndChangedEpoch|nativeMedicalWork|disabledAndNeverAdoptedAppointments|onlyUncancelledAttributedRecovery|originalRaidFactsDrive|publicTrendReads|completePhoneProjectionRoundTrips|oversizedRisingComparisonStatus'
           :runGameTestServer
       - name: Require every named case at this exact commit
         run: python tools/verify_infinite_evolution.py --source "$EXACT_SOURCE"

@@ -31,4 +31,23 @@ final class PhonePublicTest {
         assertThrows(IllegalArgumentException.class,() -> new PhonePublic.Snapshot(false,false,List.of(),
                 List.of(new PhonePublic.Crisis("Breach","BREACH","North",0,"Keep clear."))));
     }
+    @Test void risingComparisonStatusNeverCreatesAFakeRankAndRetainsBoundedUnavailableReasons() {
+        var unavailable = new PhonePublic.TrendStatus("International", false,
+                "Unavailable: relevant disclosed achievement facts are pending archival.", "Two equal completed Society-cycle windows.");
+        var view = new PhonePublic.Snapshot(true, false, List.of(), List.of(), List.of(unavailable));
+        assertTrue(view.ranks().isEmpty()); assertFalse(view.rising().getFirst().available());
+        assertThrows(IllegalArgumentException.class, () -> new PhonePublic.Snapshot(false, false, List.of(), List.of(), List.of(unavailable)));
+        assertThrows(IllegalArgumentException.class, () -> new PhonePublic.Snapshot(true, false, List.of(), List.of(), List.of(unavailable, unavailable, unavailable)));
+        assertThrows(IllegalArgumentException.class, () -> new PhonePublic.TrendStatus("International", false, "x".repeat(161), "Windows"));
+    }
+    @Test void ninthCategoryFitsWithoutDroppingOriginalNativeStandings() {
+        var records = new java.util.ArrayList<PhonePublic.RankSource>();
+        for (var category : List.of("COMPETITION_WINS", "DISCOVERIES", "EMERGENCY_RESPONSES", "GUILD_CLEARS", "GUILD_RESCUES",
+                "RAID_CLEARS", "RESCUES", "RISING_HUNTERS", "SOLO_CLEARS"))
+            for (int n = 1; n <= 3; n++) records.add(rank(n, category, "Hunter " + n, 4 - n));
+        var projected = PhonePublic.ranks("International", records);
+        assertEquals(27, projected.size()); assertEquals(9, projected.stream().map(PhonePublic.Rank::category).distinct().count());
+        assertTrue(projected.stream().anyMatch(r -> r.category().equals("SOLO CLEARS")));
+        assertTrue(projected.stream().anyMatch(r -> r.category().equals("RISING HUNTERS")));
+    }
 }

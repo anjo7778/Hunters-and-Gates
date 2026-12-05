@@ -4,6 +4,7 @@ import com.huntersandgates.society.NpcGrowthLedger.Curve;
 import com.huntersandgates.society.NpcGrowthProfile.HumanRank;
 import java.math.BigInteger;
 import java.util.EnumMap;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -14,6 +15,8 @@ public final class NativeGrowthCodec {
     public static final int SCHEMA = 1;
     public static final int EVOLUTION_SCHEMA = 2;
     private static final int MAX_DECIMAL_DIGITS = 4_096;
+    private static final Set<String> MEDICAL_SUPPORT_FIELDS = Set.of("rule", "event", "hunter", "wound",
+            "patient", "aggressor", "cycle", "restored_milli_health");
 
     private NativeGrowthCodec() {}
 
@@ -82,7 +85,7 @@ public final class NativeGrowthCodec {
 
     private static CompoundTag writeEvolution(NativeEvolutionState state) {
         var tag = new CompoundTag();
-        tag.putInt("schema", 1);
+        tag.putInt("schema", state.medicalSupport() == null ? 1 : 2);
         tag.putString("curve", "native-quadratic-continuation-v1");
         tag.putString("level", decimal(state.progress().level()));
         tag.putString("xp", decimal(state.progress().xp()));
@@ -92,6 +95,7 @@ public final class NativeGrowthCodec {
         tag.putLong("initial_awakening_power", state.initialAwakeningPower());
         tag.putLong("initial_power_ceiling", state.initialPowerCeiling());
         tag.putLong("initial_combat_power", state.initialCombatPower());
+        if (state.medicalSupport() != null) tag.put("medical_support", writeMedicalSupport(state.medicalSupport()));
         return tag;
     }
 
@@ -99,17 +103,57 @@ public final class NativeGrowthCodec {
         require(outer, "evolution", Tag.TAG_COMPOUND);
         var tag = outer.getCompound("evolution");
         require(tag, "schema", Tag.TAG_INT);
-        if (tag.getInt("schema") != 1
+        int schema = tag.getInt("schema");
+        if ((schema != 1 && schema != 2)
                 || !string(tag, "curve").equals("native-quadratic-continuation-v1")) {
             throw new IllegalArgumentException("Unknown native continuation rules");
         }
+        if (schema == 1 && tag.contains("medical_support"))
+            throw new IllegalArgumentException("Medical support requires its versioned continuation schema");
         require(tag, "fractional_xp", Tag.TAG_INT);
         require(tag, "efficiency_permille", Tag.TAG_INT);
         require(tag, "initial_native_level", Tag.TAG_INT);
         return new NativeEvolutionState(new EvolutionProgress(integer(tag, "level"), integer(tag, "xp"),
                 tag.getInt("fractional_xp")), tag.getInt("efficiency_permille"),
                 tag.getInt("initial_native_level"), number(tag, "initial_awakening_power"),
-                number(tag, "initial_power_ceiling"), number(tag, "initial_combat_power"));
+                number(tag, "initial_power_ceiling"), number(tag, "initial_combat_power"),
+                schema == 2 ? readMedicalSupport(tag) : null);
+    }
+
+    private static CompoundTag writeMedicalSupport(NativeMedicalSupportReceipt receipt) {
+        var tag = new CompoundTag();
+        tag.putString("rule", NativeMedicalSupportReceipt.RULE);
+        tag.putString("event", receipt.event().toString());
+        tag.putString("hunter", receipt.hunter().toString());
+        tag.putString("wound", receipt.wound().toString());
+        tag.putString("patient", receipt.patient().toString());
+        tag.putString("aggressor", receipt.aggressor().toString());
+        tag.putLong("cycle", receipt.cycle());
+        tag.putInt("restored_milli_health", receipt.restoredMilliHealth());
+        return tag;
+    }
+
+    private static NativeMedicalSupportReceipt readMedicalSupport(CompoundTag evolution) {
+        require(evolution, "medical_support", Tag.TAG_COMPOUND);
+        var tag = evolution.getCompound("medical_support");
+        if (!tag.getAllKeys().equals(MEDICAL_SUPPORT_FIELDS))
+            throw new IllegalArgumentException("Unknown or missing medical support fields");
+        if (!string(tag, "rule").equals(NativeMedicalSupportReceipt.RULE))
+            throw new IllegalArgumentException("Unknown medical support rules");
+        require(tag, "restored_milli_health", Tag.TAG_INT);
+        var receipt = new NativeMedicalSupportReceipt(identity(tag, "hunter"), identity(tag, "wound"),
+                identity(tag, "patient"), identity(tag, "aggressor"), number(tag, "cycle"),
+                tag.getInt("restored_milli_health"));
+        if (!identity(tag, "event").equals(receipt.event()))
+            throw new IllegalArgumentException("Medical support source identity mismatch");
+        return receipt;
+    }
+
+    private static UUID identity(CompoundTag tag, String field) {
+        String text = string(tag, field);
+        UUID id = UUID.fromString(text);
+        if (!id.toString().equals(text)) throw new IllegalArgumentException("Noncanonical medical support identity");
+        return id;
     }
 
     private static BigInteger integer(CompoundTag tag, String key) {

@@ -142,6 +142,7 @@ sourceSets {
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
+            java.exclude '**/NativeNpcAuthorityAcquisitionGameTests.java'
             java.exclude '**/NativeWeaponFundsObservation.java'
             java.exclude '**/NativeTransportCityLifeGameTests.java'
             java.exclude '**/NativeTransportNpcMtrGameTests.java'
@@ -1108,7 +1109,9 @@ def prepareCalendarClientEnvironment = tasks.register('prepareCalendarClientEnvi
         def sources = new LinkedHashSet<File>()
         sources.addAll(sourceSets.main.allSource.files); sources.addAll(sourceSets.clientTest.allSource.files)
         sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
-                       file('../tools/verify_calendar_client.py'), file('../tests/test_calendar_client_evidence.py')])
+                       file('../tools/verify_calendar_client.py'), file('../tools/fetch_addon_dependencies.py'),
+                       file('../tools/packlib.py'), file('../tools/verify_offline_calendar_restart.py'),
+                       file('../tests/test_calendar_client_evidence.py')])
         def compiled = new LinkedHashSet<File>()
         [sourceSets.main.output, sourceSets.clientTest.output].each { output ->
             output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }

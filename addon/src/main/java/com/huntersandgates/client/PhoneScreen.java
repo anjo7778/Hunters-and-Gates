@@ -264,7 +264,7 @@ public final class PhoneScreen extends Screen {
             case NEWS -> view.feed().reports().size();
             case INBOX -> view.inbox().messages().size();
             case CONTACTS -> view.inbox().contacts().size();
-            case RANKINGS -> view.publicView().ranks().size();
+            case RANKINGS -> view.publicView().ranks().size() + view.publicView().rising().size();
             case ALERTS -> view.publicView().crises().size();
             case BANK -> bank.available() ? 1 : 0;
             case MARKET -> marketMatches.size();
@@ -393,11 +393,19 @@ public final class PhoneScreen extends Screen {
                 add(content, "Known from: " + c.service(), 0xffa8bdd5);
             }
             case RANKINGS -> {
-                var r = view.publicView().ranks().get(page);
-                add(content, r.scope() + " · " + r.category(), 0xffa8bdd5);
-                add(content, "#" + r.place() + "  " + r.name(), 0xffe5f1ff);
-                add(content, "Recorded score: " + r.score() + " · " + r.title(), 0xff91dbb8);
-                add(content, r.evidence(), 0xffd2deed);
+                if (page < view.publicView().rising().size()) {
+                    var trend = view.publicView().rising().get(page);
+                    add(content, trend.scope() + " · RISING HUNTERS", 0xffe5f1ff);
+                    add(content, trend.available() ? "DISCLOSED ACHIEVEMENT MOMENTUM" : "COMPARISON UNAVAILABLE", 0xff91dbb8);
+                    add(content, trend.notice(), 0xffd2deed);
+                    add(content, trend.windows(), 0xffa8bdd5);
+                } else {
+                    var r = view.publicView().ranks().get(page - view.publicView().rising().size());
+                    add(content, r.scope() + " · " + r.category(), 0xffa8bdd5);
+                    add(content, "#" + r.place() + "  " + r.name(), 0xffe5f1ff);
+                    add(content, "Recorded score: " + r.score() + " · " + r.title(), 0xff91dbb8);
+                    add(content, r.evidence(), 0xffd2deed);
+                }
             }
             case ALERTS -> {
                 var c = view.publicView().crises().get(page);

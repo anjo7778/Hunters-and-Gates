@@ -87,6 +87,30 @@ def protected_fixture():
     return root, types, inventory
 
 
+def native_binding_reference(sequence):
+    """Small read-only reference from the two original Windows JVM operations.
+
+    This fixes the native Java binding representation; it is not a substitute
+    for the independently retained original files in gameplay acceptance.
+    """
+    journal = {"seed": 606, "journal": "e474ef91-e947-4edf-9cab-1af7062a0878", "sequence": sequence,
+               "status": "APPLIED", "departure": {"mode": "LIMITED", "settings": deepcopy(verify.SETTINGS),
+                "cap": "0.001", "epoch": "1fedcad9-d86d-4071-bfab-323dab1d6ff9", "revision": 1}}
+    if sequence == 1:
+        journal["departure"].update(operation="ad79ddf9-edd9-3861-978a-92a1e084135d",
+            stopped_at="2026-12-04T23:21:06.580208800Z", position=point(Fraction(17_999)))
+        journal["first_return"] = "2026-12-04T23:21:25.246908100Z"
+        ecology = "2e76cda6d5c47101197b95b8f0c37604"
+    else:
+        journal["departure"].update(operation="f9ff8e0f-b0d3-31aa-b290-65a0344a5cc1",
+            stopped_at="2026-12-04T23:22:06.587706Z", position=point(Fraction(17_999) + Fraction(500, 21)))
+        journal["first_return"] = "2026-12-04T23:22:26.283333400Z"
+        journal["prior_through"] = "2026-12-04T23:21:25.246908100Z"
+        ecology = "23323b9acbe3f85794d868be0ac4c244"
+    frozen = {"domains": list(verify.DOMAINS), "monster_growth": 1, "ecology_day": 62 + sequence}
+    return journal, frozen, ["calendar_native", "calendar_saved", "monster_ecology_" + ecology]
+
+
 class OfflineCalendarGameplayEvidenceTest(unittest.TestCase):
     def test_controlled_pending_and_applied_accounting_are_accepted(self):
         for status in ("STOPPED", "PENDING", "APPLIED"):
@@ -129,6 +153,40 @@ class OfflineCalendarGameplayEvidenceTest(unittest.TestCase):
         for key, value in (("revision", 7), ("committed_ticks", 99), ("schema", 1), ("disposition", "CANCELLED")):
             changed = deepcopy(batch); changed[key] = value
             with self.subTest(key=key), self.assertRaises(ValueError): verify.terminal_batch(changed, journal)
+
+    def test_each_native_operation_has_its_own_independently_recomputed_owner_binding(self):
+        for sequence in (1, 2):
+            journal, frozen, expected = native_binding_reference(sequence)
+            with self.subTest(sequence=sequence):
+                self.assertEqual(verify.operation_owner_names(journal, frozen), expected)
+                verify.require_operation_owners(expected, journal, frozen)
+                journal["status"] = "PENDING"
+                self.assertEqual(verify.operation_owner_names(journal, frozen), expected)
+
+    def test_first_operation_roster_cannot_be_reused_for_a_second_genuine_absence(self):
+        first, _, previous = native_binding_reference(1)
+        later, frozen, expected = native_binding_reference(2)
+        self.assertEqual(first["journal"], later["journal"])
+        self.assertNotEqual(previous, expected)
+        with self.assertRaises(ValueError): verify.require_operation_owners(previous, later, frozen)
+
+    def test_owner_binding_rejects_changed_admission_and_frozen_ecology_policy(self):
+        journal, frozen, expected = native_binding_reference(2)
+        for field, value in (("sequence", 1), ("seed", 607), ("first_return", journal["prior_through"]),
+                             ("prior_through", "2026-12-04T23:21:25.246908101Z")):
+            changed = deepcopy(journal); changed[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify.require_operation_owners(expected, changed, frozen)
+        for field, value in (("ecology_day", 63), ("monster_growth", 0), ("domains", ["calendar"])):
+            changed = deepcopy(frozen); changed[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify.require_operation_owners(expected, journal, changed)
+
+    def test_missing_extra_or_renamed_native_operation_owners_are_rejected(self):
+        journal, frozen, expected = native_binding_reference(1)
+        for names in (expected[:-1], expected + ["extra"], ["changed", *expected[1:]], expected[::-1]):
+            with self.subTest(names=names), self.assertRaises(ValueError):
+                verify.require_operation_owners(names, journal, frozen)
 
     def test_terminal_owner_fingerprint_cannot_change_after_consumption(self):
         journal = checkpoint()["journal"]; batch = terminal(journal)

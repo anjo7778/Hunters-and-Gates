@@ -1,6 +1,11 @@
 package com.huntersandgates.tournament;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.evolution.time.CalendarLocalTime;
+import com.huntersandgates.evolution.time.CalendarPosition;
+import com.huntersandgates.evolution.time.CalendarPreferencesServer;
+import com.huntersandgates.evolution.time.LivingTimeServer;
+import com.huntersandgates.evolution.time.LivingTimeSettings;
 import com.huntersandgates.platform.HumanPotential.Rank;
 import com.huntersandgates.platform.EntityDepartureCleanup;
 import com.huntersandgates.mixin.TournamentProjectileOwnerAccess;
@@ -41,6 +46,8 @@ public final class TournamentService {
     private static final Map<MinecraftServer, TournamentSavedData> DATA = new WeakHashMap<>();
     private static final Map<MinecraftServer, Map<UUID, Bout>> BOUTS = new WeakHashMap<>();
     private static final Map<MinecraftServer, Map<UUID, Long>> NEXT = new WeakHashMap<>();
+    private static final Map<MinecraftServer, Map<UUID, CalendarObservation>> ANNUAL_CLOCKS = new WeakHashMap<>();
+    private record CalendarObservation(UUID epoch, long revision, LivingTimeSettings settings, CalendarPosition position, long gameTime) {}
     private static final Map<LivingEntity, Recovery> RECOVERY = new WeakHashMap<>();
     private static final Map<LivingEntity, Arena> SPECTATORS = new WeakHashMap<>();
     private record DepartingProjectile(Projectile projectile, LivingEntity actor, Entity nativeOwner) {}
@@ -126,6 +133,15 @@ public final class TournamentService {
                         : String.join("\n", state.arenas().stream().map(a -> a.name() + " — " + a.id() + " at " + a.arena().x() + ", " + a.arena().y() + ", " + a.arena().z()).toList()));
                 case "tournament_arena_create" -> { owner(player); yield createArena(player, state, value); }
                 case "tournament_create" -> { owner(player); yield create(player, state, target, value); }
+                case "tournament_annual" -> { owner(player); yield configureAnnual(player, state, target, value); }
+                case "tournament_annual_disable" -> {
+                    owner(player); ArenaSite site = venue(player, state, target);
+                    if (site == null) yield no("Choose an existing registered venue.");
+                    state.disableAnnual(site.id());
+                    var observations = ANNUAL_CLOCKS.get(player.server);
+                    if (observations != null) observations.remove(site.id());
+                    yield ok("Annual date disabled for " + site.name() + ". Original events and occurrence receipts are retained.");
+                }
                 case "tournament_start" -> { owner(player); yield start(player.server, uuid(target)); }
                 case "tournament_enroll" -> { owner(player); yield enrollNpc(player.server, state, uuid(target), uuid(value)); }
                 case "tournament_enroll_selected" -> {
@@ -181,8 +197,15 @@ public final class TournamentService {
     }
     private static Result create(ServerPlayer player, TournamentState state, String target, String value) {
         ArenaSite site = venue(player, state, target); if (site == null) return no("Build or choose an arena first.");
+        Rules rules = selectedRules(player, site, value);
+        String name = (rules.format() == Format.GUILD ? "Guild Championship" : title(rules.kind().name()) + " Cup") + " · " + rules.cap();
+        Event event = state.create(UUID.randomUUID(), name, rules, site.arena(), cycle(player.server), player.server.overworld().getRandom().nextLong(), 0);
+        return event == null ? no("This arena already has an event or the event ledger is full.")
+                : ok("Registration opened for " + name + ". Event: " + event.id() + ". Independent Hunters may enter individual events; prizes require sponsor funding.");
+    }
+    private static Rules selectedRules(ServerPlayer player, ArenaSite site, String value) {
         String[] words = value.strip().split("\\s+");
-        if (words.length != 3) return no("Enter event type, division and ceiling, for example: national open B.");
+        if (words.length != 3) throw new IllegalArgumentException("Enter event type, division and ceiling, for example: national open B.");
         Format format = words[0].equalsIgnoreCase("guild") ? Format.GUILD : Format.INDIVIDUAL;
         Kind kind = format == Format.GUILD ? Kind.NATIONAL : Kind.valueOf(words[0].toUpperCase(Locale.ROOT));
         Division division = switch (words[1].toLowerCase(Locale.ROOT)) {
@@ -190,13 +213,34 @@ public final class TournamentService {
             default -> throw new IllegalArgumentException("Choose newcomer or open.");
         };
         Rank cap = Rank.valueOf(words[2].toUpperCase(Locale.ROOT));
-        var countries = CountryServer.data(player.server); if (!countries.healthy()) return no("Country records are unavailable.");
+        var countries = CountryServer.data(player.server); if (!countries.healthy()) throw new IllegalArgumentException("Country records are unavailable.");
         int country = countries.state().countryAt(site.arena().x(), site.arena().z());
-        Rules rules = new Rules(kind, division, format, cap, country, 8, 2400, 400);
-        String name = (format == Format.GUILD ? "Guild Championship" : title(kind.name()) + " Cup") + " · " + cap;
-        Event event = state.create(UUID.randomUUID(), name, rules, site.arena(), cycle(player.server), player.server.overworld().getRandom().nextLong(), 0);
-        return event == null ? no("This arena already has an event or the event ledger is full.")
-                : ok("Registration opened for " + name + ". Event: " + event.id() + ". Independent Hunters may enter individual events; prizes require sponsor funding.");
+        if (country < 0) throw new IllegalArgumentException("The venue must remain within a registered country's boundaries.");
+        return new Rules(kind, division, format, cap, country, 8, 2400, 400);
+    }
+    private static Result configureAnnual(ServerPlayer player, TournamentState state, String target, String value) {
+        ArenaSite site = venue(player, state, target); if (site == null) return no("Build or choose an existing venue first.");
+        if (state.revision() == Long.MAX_VALUE) return no("The original tournament record revision is exhausted.");
+        String[] input = value.strip().split("\\s+", 2);
+        if (input.length != 2 || !input[0].matches("[0-9]{1,2}-[0-9]{1,2}"))
+            return no("Enter month-day, event type, division and ceiling, for example: 06-15 national open B.");
+        String[] date = input[0].split("-");
+        Rules rules = selectedRules(player, site, input[1]);
+        var clock = LivingTimeServer.status(player.server); var preferences = CalendarPreferencesServer.status(player.server);
+        if (!clock.healthy() || !clock.enabled() || clock.paused() || clock.position() == null
+                || !player.server.overworld().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DAYLIGHT))
+            return no("Enable a healthy running Living Time calendar before configuring an annual date.");
+        if (!preferences.healthy()) return no(preferences.notice());
+        int offset = preferences.preferences().offset(rules.country());
+        var local = CalendarLocalTime.at(clock.position(), offset);
+        if (!local.hasDate()) return no("This country's local calendar has not reached its first date.");
+        state.configureAnnual(site.id(), Integer.parseInt(date[0]), Integer.parseInt(date[1]), rules, clock.epoch(), offset, local.civilDay());
+        // The authorized configuration itself is an actual live observation. Its future date may
+        // arrive before the next 200-tick scheduler sample. Other venues keep their own baselines.
+        ANNUAL_CLOCKS.computeIfAbsent(player.server, ignored -> new HashMap<>()).put(site.id(),
+                new CalendarObservation(clock.epoch(), clock.settingsRevision(), clock.settings(), clock.position(), now(player.server)));
+        return ok("Annual date saved for " + site.name() + ". Earlier and current occurrences are excluded. On its future local date, "
+                + "registration waits for the real venue, nearby observers and two eligible native Hunters. Prizes require original sponsor funding.");
     }
     private static Result enrollPlayer(ServerPlayer player, TournamentState state, UUID id) {
         Event event = state.event(id); if (event == null) return no("That event does not exist.");
@@ -679,12 +723,14 @@ public final class TournamentService {
                 } else if (cycle(server) - event.createdCycle() >= 3) cancel(server, event.id());
             }
         }
-        if (tick % 200 == 0) schedule(server, state);
+        if (tick % 200 == 0) { scheduleAnnual(server, state); schedule(server, state); }
         if (state.revision() != before) saved.setDirty();
     }
     private static void schedule(MinecraftServer server, TournamentState state) {
         long cycle = cycle(server); if (!state.offerDue(cycle)) return;
         for (ArenaSite site : state.arenas()) {
+            var annual = state.annualSchedule(site.id());
+            if (annual != null && annual.enabled() && annual.eligibleYear() > 0) continue;
             ServerLevel level = TournamentArena.level(server, site.arena());
             if (!TournamentArena.ready(level, site.arena()) || state.events().stream().anyMatch(e -> e.active() && e.arena().equals(site.arena()))
                     || level.players().stream().noneMatch(p -> near(p, site.arena(), 96))) continue;
@@ -702,11 +748,76 @@ public final class TournamentService {
             state.recordOffer(cycle); break;
         }
     }
+
+    /** Prospective live calendar admission. Original tournament owners still execute every real effect. */
+    private static void scheduleAnnual(MinecraftServer server, TournamentState state) {
+        if (state.annualSchedules().stream().noneMatch(AnnualTournamentSchedule::enabled) || !state.enabled()) {
+            ANNUAL_CLOCKS.remove(server); return;
+        }
+        var clock = LivingTimeServer.status(server); var preferences = CalendarPreferencesServer.status(server);
+        if (!clock.healthy() || !clock.enabled() || clock.paused() || clock.position() == null || !preferences.healthy()
+                || !server.overworld().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DAYLIGHT)) {
+            ANNUAL_CLOCKS.remove(server); return;
+        }
+        var current = new CalendarObservation(clock.epoch(), clock.settingsRevision(), clock.settings(), clock.position(), now(server));
+        var observations = ANNUAL_CLOCKS.computeIfAbsent(server, ignored -> new HashMap<>());
+        for (var configured : state.annualSchedules()) {
+            if (!configured.enabled()) continue;
+            var previous = observations.put(configured.venue(), current);
+            AnnualTournamentSchedule.Notice baseline = previous == null ? AnnualTournamentSchedule.Notice.RELOADED : null;
+            if (previous != null) try {
+                if (!previous.epoch().equals(current.epoch()) || previous.revision() != current.revision()
+                        || !previous.settings().equals(current.settings()) || current.gameTime() < previous.gameTime()
+                        || !previous.position().advance(current.gameTime() - previous.gameTime(), previous.settings()).equals(current.position()))
+                    baseline = AnnualTournamentSchedule.Notice.CLOCK_CHANGED;
+            } catch (IllegalArgumentException | ArithmeticException discontinuity) { baseline = AnnualTournamentSchedule.Notice.CLOCK_CHANGED; }
+            int offset = preferences.preferences().offset(configured.rules().country());
+            var local = CalendarLocalTime.at(clock.position(), offset);
+            state.observeAnnual(configured.venue(), clock.epoch(), local.civilDay(), offset, baseline);
+            var annual = state.annualSchedule(configured.venue());
+            if (annual.eligibleYear() == 0 || !annual.epoch().equals(clock.epoch())) continue;
+            ArenaSite site = state.arenaSite(annual.venue());
+            ServerLevel level = site == null ? null : TournamentArena.level(server, site.arena());
+            if (site == null || !TournamentArena.ready(level, site.arena())
+                    || state.events().stream().anyMatch(e -> e.active() && e.arena().equals(site.arena()))) {
+                state.blockAnnual(annual.venue(), AnnualTournamentSchedule.Notice.VENUE_UNAVAILABLE); continue;
+            }
+            if (level.players().stream().noneMatch(player -> near(player, site.arena(), 96))) {
+                state.blockAnnual(annual.venue(), AnnualTournamentSchedule.Notice.NO_OBSERVER); continue;
+            }
+            var countries = CountryServer.data(server);
+            if (!countries.healthy() || countries.state().countryAt(site.arena().x(), site.arena().z()) != annual.rules().country()) {
+                state.blockAnnual(annual.venue(), AnnualTournamentSchedule.Notice.COUNTRY_UNAVAILABLE); continue;
+            }
+            long cycle = cycle(server); var admitted = new ArrayList<Entrant>(); var identities = new ArrayList<UUID>();
+            for (var profile : TournamentSocietyBridge.candidates(level, site.arena())) {
+                try {
+                    var preview = new Event(annual.occurrenceId(), "Annual registration preview", annual.rules(), site.arena(),
+                            cycle, cycle / TournamentState.SEASON_DAYS, 0, Status.ENROLLMENT, admitted, List.of(), null, 0, null, false, false, -1, -1);
+                    var entrant = TournamentSocietyBridge.npc(server, profile); var actor = TournamentSocietyBridge.loaded(server, entrant);
+                    if (state.canEnrollPreview(preview, entrant) && entryIssue(server, preview, entrant, actor).isEmpty()) {
+                        admitted.add(entrant); identities.add(profile.hunterId);
+                    }
+                } catch (IllegalArgumentException unavailable) { /* Native eligibility owns the refusal. */ }
+                if (identities.size() >= Math.max(2, annual.rules().capacity() - 1)) break;
+            }
+            if (identities.size() < 2) {
+                state.blockAnnual(annual.venue(), AnnualTournamentSchedule.Notice.NO_ELIGIBLE_ENTRANTS); continue;
+            }
+            if (state.revision() > Long.MAX_VALUE - 1 - identities.size()) {
+                state.blockAnnual(annual.venue(), AnnualTournamentSchedule.Notice.NATIVE_ADMISSION); continue;
+            }
+            Event event = state.createAnnual(annual.venue(), cycle, level.getRandom().nextLong());
+            if (event == null) { state.blockAnnual(annual.venue(), AnnualTournamentSchedule.Notice.NATIVE_ADMISSION); continue; }
+            for (UUID identity : identities) try { enrollNpc(server, state, event.id(), identity); }
+                catch (IllegalArgumentException unavailable) { /* Recheck the original live identity after admission. */ }
+        }
+    }
     public static void stopped(MinecraftServer server) {
         for (Bout bout : new ArrayList<>(BOUTS.getOrDefault(server, Map.of()).values())) cancel(server, bout.event);
         for (LivingEntity actor : new ArrayList<>(RECOVERY.keySet())) if (actor.getServer() == server) { cleanup(actor); restoreReturn(actor); RECOVERY.remove(actor); }
         for (LivingEntity actor : new ArrayList<>(SPECTATORS.keySet())) if (actor.getServer() == server) { restoreReturn(actor); SPECTATORS.remove(actor); }
-        DATA.remove(server); BOUTS.remove(server); NEXT.remove(server);
+        DATA.remove(server); BOUTS.remove(server); NEXT.remove(server); ANNUAL_CLOCKS.remove(server);
         DEPARTING_PROJECTILES.values().removeIf(captured -> captured.actor().getServer() == server);
     }
     private static void notify(LivingEntity actor, String text) { if (actor instanceof ServerPlayer player) player.displayClientMessage(Component.literal(text), false); }
@@ -751,10 +862,17 @@ public final class TournamentService {
                 button("surrender", "Surrender", "Concede the bout safely."),
                 button("limiter_release", "Release limiter", "Disqualify yourself and remove this bout's temporary limiter.")));
         rows.section(Section.VENUES);
-        for (ArenaSite site : state.arenas()) rows.add(row(site.id().toString(), site.name(),
-                List.of("Venue at " + site.arena().x() + ", " + site.arena().y() + ", " + site.arena().z(),
-                        "Marked combat ring, spectator galleries and medical area."),
-                CountryServer.canEdit(player) ? new SocietyView.Action[]{button("create", "Create event", "Example: national open B")} : new SocietyView.Action[]{}));
+        for (ArenaSite site : state.arenas()) {
+            var lines = new ArrayList<String>();
+            lines.add("Venue at " + site.arena().x() + ", " + site.arena().y() + ", " + site.arena().z());
+            lines.add("Marked combat ring, spectator galleries and medical area.");
+            lines.addAll(annualLines(player.server, state.annualSchedule(site.id())));
+            rows.add(row(site.id().toString(), site.name(), lines, CountryServer.canEdit(player)
+                    ? new SocietyView.Action[]{button("create", "Create event", "Example: national open B"),
+                        button("annual", "Annual date", "Enter month-day, type, division and ceiling. Example: 06-15 national open B. Earlier/current occurrences are excluded."),
+                        button("annual_disable", "Disable annual date", "Stop future annual registrations and retain original events and receipts.")}
+                    : new SocietyView.Action[]{}));
+        }
         for (Event event : state.events().stream().sorted(Comparator.comparingLong(Event::createdCycle).reversed()).toList()) {
             var actions = new ArrayList<SocietyView.Action>();
             if (event.status() == Status.ENROLLMENT) {
@@ -810,10 +928,47 @@ public final class TournamentService {
     }
     public static List<SocietyView.Row> policyRows(ServerPlayer player) {
         var saved = data(player.server); if (!saved.healthy()) return List.of();
-        var state = saved.state(); return List.of(row("tournament_policy", "Tournament scheduling",
+        var state = saved.state(); var rows = new ArrayList<SocietyView.Row>(); rows.add(row("tournament_policy", "Tournament scheduling",
                 List.of("Competitions " + (state.enabled() ? "enabled" : "paused") + " · proposal interval " + state.eventIntervalDays() + " society days",
                         "Events use registered loaded venues and existing willing Hunters. Unwatched remote fights are never simulated for rewards."),
                 CountryServer.canEdit(player) ? new SocietyView.Action[]{button("enabled", "Toggle scheduling", "Enable or safely pause competitions."),
                         button("frequency", "Event frequency", "Enter 1–365 society days.")} : new SocietyView.Action[]{}));
+        for (ArenaSite site : state.arenas()) rows.add(row(site.id().toString(), site.name() + " · annual tournament",
+                annualLines(player.server, state.annualSchedule(site.id())), CountryServer.canEdit(player)
+                        ? new SocietyView.Action[]{button("annual", "Annual date", "Example: 06-15 national open B. Uses this venue's original country and local calendar."),
+                            button("annual_disable", "Disable annual date", "Keep original occurrences and stop future annual registrations.")}
+                        : new SocietyView.Action[]{}));
+        return List.copyOf(rows);
+    }
+
+    private static List<String> annualLines(MinecraftServer server, AnnualTournamentSchedule annual) {
+        if (annual == null) return List.of("No annual date configured. The owner may select a future local calendar date for this venue.");
+        var lines = new ArrayList<String>();
+        lines.add((annual.enabled() ? "Annual " : "Disabled annual ") + annual.dateText() + " · country " + annual.rules().country()
+                + " local date · " + title(annual.rules().kind().name()) + " · ceiling " + annual.rules().cap());
+        lines.add("Registration requires the loaded venue, nearby observers and two eligible native Hunters. Existing sponsorship funds prizes.");
+        lines.add(switch (annual.notice()) {
+            case CONFIGURED -> "Configured prospectively; earlier and current occurrences were excluded.";
+            case RELOADED -> "Reloaded prospectively; unavailable time and the current date were excluded.";
+            case CLOCK_CHANGED -> "Clock continuity changed; earlier/current occurrences were excluded. A changed epoch requires owner reconfiguration.";
+            case OFFSET_CHANGED -> "Country offset changed; earlier and current occurrences were excluded.";
+            case PENDING -> "Today's annual registration remains eligible while native admission checks run.";
+            case VENUE_UNAVAILABLE -> "Today's date is still eligible; waiting for this loaded, intact, available venue.";
+            case NO_OBSERVER -> "Today's date is still eligible; waiting for a nearby player at the real venue.";
+            case NO_ELIGIBLE_ENTRANTS -> "Today's date is still eligible; waiting for two willing, licensed, uninjured native Hunters with legal equipment.";
+            case COUNTRY_UNAVAILABLE -> "Today's date is still eligible; the venue's original country must be available and unchanged.";
+            case NATIVE_ADMISSION -> "Today's date is still eligible; the original event ledger or capacity currently prevents registration.";
+            case OPENED -> "The annual occurrence opened an original tournament registration. Results require its real physical bouts.";
+            case MISSED_DATE -> "The last eligible date ended before native admission succeeded; that occurrence is excluded.";
+            case DISABLED -> "Annual registration is disabled. Saved occurrences and existing events are retained.";
+        });
+        if (annual.eligibleYear() > 0) lines.add("Eligible occurrence: Year " + annual.eligibleYear() + ". It expires when this local date ends.");
+        if (annual.receipt() != null) lines.add("Last annual registration: Year " + annual.receipt().year() + " · event " + annual.receipt().event());
+        if (annual.enabled()) {
+            var clock = LivingTimeServer.status(server);
+            if (!clock.healthy() || !clock.enabled() || clock.paused()) lines.add("Annual admission is paused with the current calendar.");
+            else if (!annual.epoch().equals(clock.epoch())) lines.add("The calendar epoch changed. The owner must configure this date again before future admission.");
+        }
+        return List.copyOf(lines);
     }
 }

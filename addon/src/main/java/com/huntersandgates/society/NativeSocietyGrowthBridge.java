@@ -212,6 +212,33 @@ public final class NativeSocietyGrowthBridge {
         profile.xp = state.evolution().progress().nativeXpCarrier();
     }
 
+    /** Only the original medical service can construct this completed native-health/work capability. */
+    public static void medicalSupportCompleted(com.huntersandgates.immersion.MedicalSupportEvidence.Completion completion) {
+        if (completion == null) return;
+        var receipt = completion.consume(); if (receipt == null) return;
+        var server = completion.server(); var owner = completion.owner(); var profile = completion.hunter();
+        if (profile == null || !receipt.hunter().equals(profile.hunterId)) return;
+        var growthOwner = carrier(profile);
+        if (growthOwner.hg$getQuarantinedGrowth() != null) return;
+        var state = growthOwner.hg$getGrowth();
+        // No adoption, counter conversion or retrospective scan is performed by support work.
+        if (state == null || state.evolution() == null) return;
+        try {
+            var next = state.medicalSupport(receipt, evolutionGrowthActive(server, profile));
+            if (next == state) return;
+            carrier(profile).hg$setGrowth(next);
+            restoreContinuation(profile, next);
+            NativeSocietyPowerBridge.observeMastery(profile);
+            HunterProgressionRules.recalculatePower(profile);
+            owner.setDirty();
+            if (!next.evolution().progress().level().equals(state.evolution().progress().level()))
+                refreshMainPresence(server, profile);
+        } catch (RuntimeException invalid) {
+            quarantine(profile, NativeGrowthCodec.write(state), invalid);
+            owner.setDirty();
+        }
+    }
+
     /** Server-only canonical progression lookup; no private state is sent to clients. */
     public static Optional<EvolutionProgress> evolutionProgress(MinecraftServer server, UUID hunterId) {
         if (server == null || hunterId == null || !server.isSameThread() || server.overworld() == null) {

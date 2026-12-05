@@ -23,7 +23,9 @@ public final class PhoneWireGameTests {
                 new PhoneInbox.View(true,false,List.of(new PhoneInbox.Contact("Known Hunter","Conversation")),
                         List.of(new PhoneInbox.Message("Service","Commission","READY",2))),
                 new PhonePublic.Snapshot(true,true,List.of(new PhonePublic.Rank("International","RESCUES",1,"Hunter",4,"Hunter","Actual recorded rescue")),
-                        List.of(new PhonePublic.Crisis("Breach","BREACH","Region",2,"Keep clear"))),
+                        List.of(new PhonePublic.Crisis("Breach","BREACH","Region",2,"Keep clear")),
+                        List.of(new PhonePublic.TrendStatus("International",true,"Disclosed achievement momentum.","Completed Society cycles 0–29 vs 30–59."),
+                                new PhonePublic.TrendStatus("Region",false,"Relevant facts are pending archival.","Completed Society cycles 0–29 vs 30–59."))),
                 new PhoneBank.View(true,100,20,1,List.of(new PhoneBank.Payment(20,"Refund")),token,"Native wallet"),
                 new PhoneMarket.View(true,3,List.of(new PhoneMarket.Row("Sword","minecraft:iron_sword",1,3,250,"AUCTION",20,0,20,20,3,false,false,PhoneMarket.Action.BID_MINIMUM),
                         new PhoneMarket.Row("Bread","minecraft:bread",12,0,0,"LOCAL SHOP",0,0,0,0,0,false,false,PhoneMarket.Action.BUY_SHOP,
@@ -93,6 +95,22 @@ public final class PhoneWireGameTests {
             boolean rejected=false;try{PhoneNetwork.Open.CODEC.decode(wire);}catch(DecoderException expected){rejected=true;}
             helper.assertTrue(rejected,"Oversized public feed rejected before allocating or decoding records");
         }finally{wire.release();}
+        helper.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=40)
+    public static void oversizedRisingComparisonStatusFailsBeforeRecordAllocation(GameTestHelper helper){
+        for(int count:new int[]{-1,PhonePublic.MAX_TRENDS+1,Integer.MAX_VALUE}){
+            var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),helper.getLevel().registryAccess());
+            try{
+                wire.writeBoolean(false);wire.writeVarInt(0); // public feed
+                wire.writeBoolean(false);wire.writeBoolean(false);wire.writeVarInt(0);wire.writeVarInt(0); // inbox
+                wire.writeBoolean(true);wire.writeVarInt(0); // public ranks
+                wire.writeBoolean(false);wire.writeVarInt(0); // crises
+                wire.writeVarInt(count);
+                boolean rejected=false;try{PhoneNetwork.Open.CODEC.decode(wire);}catch(DecoderException expected){rejected=true;}
+                helper.assertTrue(rejected,"A malformed rising-status count is rejected before allocation or later phone payload parsing");
+            }finally{wire.release();}
+        }
         helper.succeed();
     }
 }

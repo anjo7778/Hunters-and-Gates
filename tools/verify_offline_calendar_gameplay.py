@@ -399,6 +399,40 @@ def terminal_batch(root: dict, journal: dict) -> None:
             "Original terminal batch does not exactly prove its consumed journal")
 
 
+def operation_owner_names(journal: dict, frozen: dict) -> list[str]:
+    """Recompute the pinned original ecology adapter's operation/policy binding.
+
+    The original native ecology file is shared across operations, but its batch
+    adapter ID freezes the complete admitted journal and policy. A second real
+    departure must therefore get a different adapter ID. Reusing the first
+    operation's roster would erase that protection instead of proving identity.
+    """
+    stop = journal["departure"]; point = stop["position"]; settings = stop["settings"]
+    require(journal["status"] in ("PENDING", "APPLIED") and frozen["domains"] == DOMAINS
+            and frozen["monster_growth"] in (0, 1), "Missing admitted native ecology binding")
+    position_text = (f"CalendarPosition[solarDay={point['day']}, phase={point['phase']}, "
+                     f"numerator={point['numerator']}, denominator={point['denominator']}]")
+    settings_text = (f"LivingTimeSettings[enabled={'true' if settings['enabled'] else 'false'}, "
+                     f"daylightMinutes={settings['daylight']}, nightMinutes={settings['night']}, "
+                     f"sunriseMinutes={settings['sunrise']}, sunsetMinutes={settings['sunset']}]")
+    policy_text = f"OfflineProgressionPolicy[mode={stop['mode']}, maximumCalendarDays={stop['cap']}]"
+    departure_text = (f"Departure[operationId={stop['operation']}, stoppedAt={stop['stopped_at']}, "
+                      f"clockEpoch={stop['epoch']}, settingsRevision={stop['revision']}, "
+                      f"position={position_text}, settings={settings_text}, policy={policy_text}]")
+    admitted_text = (f"OfflineCalendarJournal[worldSeed={journal['seed']}, journalId={journal['journal']}, "
+                     f"sequence={journal['sequence']}, priorSealedThrough={journal.get('prior_through', 'null')}, "
+                     f"departure={departure_text}, firstReturn={journal['first_return']}, status=PENDING]")
+    binding = (f"ecology-owner-v1\n1\n{admitted_text}\n{frozen['ecology_day']}\ntrue\n"
+               f"{'true' if frozen['monster_growth'] else 'false'}")
+    ecology = "monster_ecology_" + hashlib.sha256(binding.encode("utf-8")).hexdigest()[:32]
+    return ["calendar_native", "calendar_saved", ecology]
+
+
+def require_operation_owners(owners: list[str], journal: dict, frozen: dict) -> None:
+    require(owners == operation_owner_names(journal, frozen),
+            "Native owner roster does not bind this exact admitted operation, ecology day and growth policy")
+
+
 def bound_departure(current: dict, original: dict, society: dict, departed_society: dict) -> None:
     require(current["journal"]["departure"] == original["journal"]["departure"]
             and current["departure"] == original["departure"],
@@ -537,6 +571,7 @@ def verify_run(path: Path, expected_source: str | None = None, required_os: str 
         prior_moment = "cut" if stage == "install-crash" else "ready" if stage == "resume" else "final_save"
 
     cut = journal("install-crash", "cut"); cut_batch = snap("install-crash", "cut", "batch")
+    require_operation_owners(cut_batch["required_owners"], cut, snap("install-crash", "cut", "gameplay")["departure"])
     require(cut["status"] == "PENDING" and cut["sequence"] == 1 and cut["departure"] == first["departure"]
             and cut_batch["admission"] == cut and cut_batch["committed_ticks"] == 0
             and cut_batch["disposition"] == "RUNNING" and cut_batch["intent"]["applying"] == 1
@@ -565,11 +600,13 @@ def verify_run(path: Path, expected_source: str | None = None, required_os: str 
     applied = {}
     for stage in ("resume", "reopen", "disable"):
         report = reports[stage]; current = journal(stage, "ready"); applied[stage] = current
+        require_operation_owners(current["resolution"]["required_owners"], current,
+                                 snap(stage, "ready", "gameplay")["departure"])
         require(current["status"] == "APPLIED" and current["sequence"] == (2 if stage == "disable" else 1)
+                and report["sequence"] == current["sequence"]
                 and report["operation"] == current["departure"]["operation"]
                 and report["first_return"] == current["first_return"] and report["admitted_ticks"] == 100
                 and report["committed_ticks"] == 100 and report["owner_count"] == 3
-                and current["resolution"]["required_owners"] == cut_batch["required_owners"]
                 and report.get("terminal_batch_retired") is True and snap(stage, "ready", "batch") is None,
                 "Original terminal operation was not applied and consumed exactly once")
         clock = native_clock(snap(stage, "ready", "clock"), snap(stage, "ready", "level"))

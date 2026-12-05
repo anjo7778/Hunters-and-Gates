@@ -10,6 +10,7 @@ from pathlib import Path
 import struct
 import subprocess
 
+from fetch_addon_dependencies import dependencies
 from verify_offline_calendar_restart import NbtReader, PROFILE, bounded, digest, identifier, require, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -113,6 +114,32 @@ def original_files(directory: Path, summary: dict) -> tuple[dict, dict, dict]:
     return wait, clock, level
 
 
+def native_provider_pins(repository: Path) -> dict[str, str]:
+    """Use the original combined locks and this full-pack profile's exact filter."""
+    lock = json.loads((repository / "pack.lock.json").read_text())
+    return {mod["filename"]: sha(mod["sha256"]) for mod in dependencies(repository, lock)
+            if mod.get("runtimeGroup") not in ("cities", "transport")}
+
+
+def native_provider_roster(mods: list[dict], pins: dict[str, str]) -> None:
+    require(type(mods) is list and len(mods) == len(pins) >= 11
+            and all(type(mod) is dict and set(mod) == {"name", "sha256"} for mod in mods)
+            and len({mod["name"] for mod in mods}) == len(mods)
+            and {mod["name"] for mod in mods} == set(pins), "Missing, extra or duplicate original native providers")
+    for mod in mods:
+        require(pins[mod["name"]] == sha(mod["sha256"]), "Native provider differs from its original combined dependency pin")
+
+
+def visible_text(lines: list[str], name: str) -> None:
+    require(type(lines) is list and lines and len(lines) <= 100 and all(type(line) is str and len(line) <= 512 for line in lines),
+            "Missing original renderer's visible native chat components")
+    # The original chat renderer returns newest visual line first and indents
+    # wrapped continuations. Normalize only whitespace in those actual lines.
+    rendered = " ".join(" ".join(reversed(lines)).split())
+    require(("Native wait completed: 1200/1200" if name == "wait_completed" else "365-day calendar, no leap day") in rendered,
+            "Requested calendar/receipt text was not in the actual visible chat window")
+
+
 def verify(evidence: Path, source: str | None) -> dict:
     result = json.loads(bounded(evidence / "result.json", 16 * 1024 * 1024))
     require(result.get("schema") == 1 and result.get("status") == "passed", "Actual integrated client did not pass")
@@ -132,11 +159,10 @@ def verify(evidence: Path, source: str | None) -> dict:
         for relative, expected in manifest[group].items():
             path = (ROOT / relative).resolve()
             require(path.is_relative_to(ROOT) and digest(path) == sha(expected), "Changed source/compiled native input: " + relative)
-    lock = json.loads((ROOT / "pack.lock.json").read_text())
-    pins = {mod["filename"]: mod["sha256"] for mod in lock["mods"]}
-    require(len(manifest.get("native_mods", [])) >= 11, "Missing original native providers")
+    pins = native_provider_pins(ROOT)
+    native_provider_roster(manifest.get("native_mods"), pins)
     for mod in manifest["native_mods"]:
-        require(pins.get(mod["name"]) == sha(mod["sha256"]) == digest(ROOT / "addon/.runtime-libs" / mod["name"]),
+        require(pins[mod["name"]] == digest(ROOT / "addon/.runtime-libs" / mod["name"]),
                 "Original native dependency bytes differ")
     values = result.get("receipt_evidence", {})
     require(set(values) == {*LABELS, "rejoined_files"}, "Missing integrated native scenarios")
@@ -167,12 +193,7 @@ def verify(evidence: Path, source: str | None) -> dict:
         width, height = struct.unpack(">II", raw[16:24])
         require(width == shot["width"] >= 640 and height == shot["height"] >= 360 and shot["sampled_colors"] > 32,
                 "Insufficient rendered framebuffer")
-        lines = shot.get("visible_chat_lines")
-        require(type(lines) is list and lines and len(lines) <= 100 and all(type(line) is str and len(line) <= 512 for line in lines),
-                "Missing original renderer's visible native chat components")
-        rendered = " ".join(reversed(lines))
-        require(("Native wait completed: 1200/1200" if name == "wait_completed" else "365-day calendar, no leap day") in rendered,
-                "Requested calendar/receipt text was not in the actual visible chat window")
+        visible_text(shot.get("visible_chat_lines"), name)
     return {"status": "passed", "source": result["source_commit"], "native_requests": len(LABELS),
             "completed_actual_ticks": values["completed"]["reached_ticks"], "screenshots": len(shots)}
 

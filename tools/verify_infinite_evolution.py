@@ -45,6 +45,15 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "unknownCalendarPreferencesRemainVerbatimThroughNativeStorage",
     "actualPhoneCalendarPreservesClockRejectsStaleEditsAndUsesOriginalOwnerCommands",
     "closedCalendarCounterPreservesNativeWalletStockAndWagesBeforeOriginalPurchase",
+    "actualLocalDateWaitsForNativeEntrantsAndOriginalEscrowSurvivesDiskReopen",
+    "originalReloadAndChangedEpochExcludeHistoricalAnnualDates",
+    "nativeMedicalWorkAwardsExactXpAndPersistsItsOwnReplayCheckpoint",
+    "disabledAndNeverAdoptedAppointmentsCannotBankSupportXp",
+    "onlyUncancelledAttributedRecoveryCanEarnMedicalSupportXp",
+    "originalRaidFactsDriveReadOnlyPortalAndPhoneMomentumAcrossNativeDiskReopen",
+    "publicTrendReadsPreserveAbsentQuarantinedAndGapHistory",
+    "completePhoneProjectionRoundTripsWithNoOptionalLinkage",
+    "oversizedRisingComparisonStatusFailsBeforeRecordAllocation",
 ))
 REQUIRED_UNIT = frozenset((
     "EvolutionPolicyTest", "EvolutionProgressTest", "NativeEvolutionStateTest",
@@ -63,6 +72,9 @@ REQUIRED_UNIT = frozenset((
     "AcademyQualificationsTest", "LifeStateTest", "FamilyStateTest",
     "CalendarPhoneFormTest", "CalendarInputsTest", "CalendarLocalTimeTest", "CalendarOpeningTest",
     "CalendarPreferencesSavedDataTest", "CalendarPreferencesTest",
+    "AnnualTournamentScheduleTest", "TournamentStateTest",
+    "NativeMedicalSupportReceiptTest", "NativeMedicalSupportCodecTest",
+    "RisingHunterTrendsTest", "PhonePublicTest",
 ))
 
 

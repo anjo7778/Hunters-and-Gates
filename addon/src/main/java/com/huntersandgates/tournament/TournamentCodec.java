@@ -21,7 +21,9 @@ public final class TournamentCodec {
     private static final Gson GSON = new GsonBuilder().serializeNulls().disableHtmlEscaping().create();
     private TournamentCodec() {}
     public static String write(TournamentState state) {
-        String json = GSON.toJson(state.save());
+        var root = GSON.toJsonTree(state.save()).getAsJsonObject();
+        if (root.get("schema").getAsInt() == 1) root.remove("annualSchedules");
+        String json = GSON.toJson(root);
         if (json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) throw new IllegalStateException("Oversized tournament checkpoint");
         return json;
     }
@@ -32,7 +34,10 @@ public final class TournamentCodec {
             reader.setLenient(false);
             JsonObject root = parse(reader, 0, new int[]{750_000}).getAsJsonObject();
             if (reader.peek() != JsonToken.END_DOCUMENT) throw new IllegalArgumentException("Trailing tournament JSON");
-            fields(root, "schema", "revision", "enabled", "eventIntervalDays", "nextOfferCycle", "eventFloor", "issued", "arenas", "events", "standings", "guildStandings");
+            int schema = number(root.get("schema")).intValueExact();
+            if (schema == 1) fields(root, "schema", "revision", "enabled", "eventIntervalDays", "nextOfferCycle", "eventFloor", "issued", "arenas", "events", "standings", "guildStandings");
+            else if (schema == 2) fields(root, "schema", "revision", "enabled", "eventIntervalDays", "nextOfferCycle", "eventFloor", "issued", "arenas", "events", "standings", "guildStandings", "annualSchedules");
+            else throw new IllegalArgumentException("Unsupported tournament schema");
             ints(root, "schema", "eventIntervalDays"); longs(root, "revision", "nextOfferCycle", "eventFloor"); flags(root, "enabled");
             for (var raw : array(root, "issued", TournamentState.MAX_ISSUED)) uuid(raw);
             for (var raw : array(root, "arenas", TournamentState.MAX_ARENAS)) {
@@ -44,9 +49,7 @@ public final class TournamentCodec {
                         "prizePool", "sponsor", "prizeClaimed", "refundClaimed", "startedTick", "closedTick");
                 uuid(value.get("id")); strings(value, "name", "status"); longs(value, "createdCycle", "season", "seed", "prizePool", "startedTick", "closedTick");
                 flags(value, "prizeClaimed", "refundClaimed"); nullableUuid(value.get("champion")); nullableUuid(value.get("sponsor"));
-                arena(value.getAsJsonObject("arena")); var rules = value.getAsJsonObject("rules");
-                fields(rules, "kind", "division", "format", "cap", "country", "capacity", "boutTicks", "recoveryTicks");
-                strings(rules, "kind", "division", "format", "cap"); ints(rules, "country", "capacity"); longs(rules, "boutTicks", "recoveryTicks");
+                arena(value.getAsJsonObject("arena")); rules(value.getAsJsonObject("rules"));
                 for (var entry : array(value, "entrants", TournamentState.MAX_ENTRANTS)) {
                     var entrant = entry.getAsJsonObject(); fields(entrant, "id", "player", "name", "country", "guild", "trueRank", "registeredRank", "newcomer", "registered");
                     uuid(entrant.get("id")); nullableUuid(entrant.get("guild")); strings(entrant, "name", "trueRank", "registeredRank"); ints(entrant, "country"); flags(entrant, "player", "newcomer", "registered");
@@ -66,10 +69,26 @@ public final class TournamentCodec {
                 var value = raw.getAsJsonObject(); fields(value, "guild", "matches", "wins", "titles", "points", "season", "seasonWins", "seasonTitles", "seasonPoints");
                 uuid(value.get("guild")); totals(value);
             }
+            if (schema == 2) for (var raw : array(root, "annualSchedules", TournamentState.MAX_ARENAS)) {
+                var value = raw.getAsJsonObject();
+                fields(value, "venue", "enabled", "calendarVersion", "month", "day", "rules", "epoch", "offsetMinutes",
+                        "observedDay", "throughYear", "eligibleYear", "notice", "receipt");
+                uuid(value.get("venue")); uuid(value.get("epoch")); flags(value, "enabled");
+                ints(value, "calendarVersion", "month", "day", "offsetMinutes");
+                longs(value, "observedDay", "throughYear", "eligibleYear"); strings(value, "notice"); rules(value.getAsJsonObject("rules"));
+                if (!value.get("receipt").isJsonNull()) {
+                    var receipt = value.getAsJsonObject("receipt"); fields(receipt, "epoch", "year", "civilDay", "nativeCycle", "event");
+                    uuid(receipt.get("epoch")); uuid(receipt.get("event")); longs(receipt, "year", "civilDay", "nativeCycle");
+                }
+            }
             return TournamentState.restore(GSON.fromJson(root, TournamentState.Saved.class));
         } catch (Exception invalid) { throw new IllegalArgumentException("Invalid tournament checkpoint: " + invalid.getMessage(), invalid); }
     }
     private static void totals(JsonObject value) { longs(value, "matches", "wins", "titles", "points", "season", "seasonWins", "seasonTitles", "seasonPoints"); }
+    private static void rules(JsonObject value) {
+        fields(value, "kind", "division", "format", "cap", "country", "capacity", "boutTicks", "recoveryTicks");
+        strings(value, "kind", "division", "format", "cap"); ints(value, "country", "capacity"); longs(value, "boutTicks", "recoveryTicks");
+    }
     private static void arena(JsonObject value) { fields(value, "dimension", "x", "y", "z", "radius"); strings(value, "dimension"); ints(value, "x", "y", "z", "radius"); }
     private static JsonElement parse(JsonReader input, int depth, int[] budget) throws Exception {
         if (depth > 10 || --budget[0] < 0) throw new IllegalArgumentException("Tournament checkpoint structural limit");

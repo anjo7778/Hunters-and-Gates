@@ -120,6 +120,7 @@ public final class LifeState {
         public UUID predecessor() { return predecessor; }
         public UUID successor() { return successor; }
         public List<Memory> memories() { return List.copyOf(memories); }
+        public long lastWorkCycle() { return lastWorkCycle; }
         /** Read-only checkpoint of an accepted in-person conversation. */
         public long lastConversationWith(UUID player) { return playerConversations.getOrDefault(player, -1L); }
     }

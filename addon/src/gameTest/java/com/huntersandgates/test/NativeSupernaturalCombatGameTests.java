@@ -17,7 +17,6 @@ import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
 import com.huntersandgates.progression.PowerProgression;
-import com.nexshey.huntersociety.combat.HunterCombatAIManager;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -143,28 +142,6 @@ public final class NativeSupernaturalCombatGameTests {
     @GameTest(template="formation_arena",batch=PvpBatchFixture.ENABLED_BATCH,setupTicks=4,timeoutTicks=260)
     public static void paidOpposingProjectilesClashAndRealOpposingDomainsContestOnlyTheirOverlap(GameTestHelper h){new OpposingTrial(h).start();}
 
-    @GameTest(template="empty",batch="huntersgates_supernatural_native_payment",timeoutTicks=60)
-    public static void originalManagedDecisionProvesFatigueAndCannotReuseAPaymentAfterSessionCleanup(GameTestHelper h){
-        try(var scope=new PolicyScope(h,true);var f=NativeSocietyCombatGameTests.fixture(h,PowerFamily.fromId("fire").orElseThrow())){
-            var receipts=new ArrayList<NativeCastCommits.Receipt>();
-            int fatigue=f.hunter().getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE);
-            try(var watch=NativeCastCommits.observe(f.hunter(),40,receipts::add).orElseThrow()){
-                f.hunter().getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION,h.getLevel().getGameTime()-20);
-                HunterCombatAIManager.tickEntity(f.hunter());
-                h.assertTrue(receipts.size()==1&&receipts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.MANAGED_FATIGUE
-                        &&receipts.getFirst().paidAmount()>0&&f.hunter().getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE)==fatigue+receipts.getFirst().paidAmount(),"The original managed AI commits actual fatigue exactly once, without a player mana account");
-                var bodies=constructs(f.hunter());
-                PowerEngine.StepLease lease;
-                if(!bodies.isEmpty())lease=constructLease(bodies.getFirst());
-                else lease=PowerRuntime.domainsNear(f.observer().player).stream().filter(d->d.actor()==f.hunter()).findFirst().orElseThrow().lease();
-                h.assertTrue(NativeCastCommits.paidLease(f.hunter(),lease),"The real native source retains its own exact committed fatigue proof");
-                var unproven=PowerEngine.lease(f.hunter(),receipts.getFirst().abilityId(),receipts.getFirst().ability().steps().getFirst());
-                h.assertTrue(!NativeCastCommits.paidLease(f.hunter(),unproven),"An outside lease cannot borrow an earlier native cast identity");
-                PowerCombat.clear(f.hunter());h.assertTrue(!NativeCastCommits.paidLease(f.hunter(),lease),"Session cleanup retires the exact old proof permission");
-            }
-        }h.succeed();
-    }
-
     private static final class OpposingTrial {
         final GameTestHelper h;TestHunters first,second;PolicyScope scope;PvpBatchFixture.Registration registration;
         NativeCastCommits.Subscription firstWatch,secondWatch;final List<NativeCastCommits.Receipt> firstReceipts=new ArrayList<>(),secondReceipts=new ArrayList<>();
@@ -282,14 +259,14 @@ public final class NativeSupernaturalCombatGameTests {
     }
     private static PowerCatalog.Ability ability(String id){return PowerCatalog.get().abilities().get(id);}
     private static void cast(TestHunters actor,String id){HunterAbilityRegistry.cast(actor.player,PowerAbilities.byId(id).name());}
-    private static List<PowerConstructEntity> constructs(LivingEntity actor){return actor.level().getEntitiesOfClass(PowerConstructEntity.class,actor.getBoundingBox().inflate(40),e->e.ownedBy(actor)&&!e.isRemoved());}
+    static List<PowerConstructEntity> constructs(LivingEntity actor){return actor.level().getEntitiesOfClass(PowerConstructEntity.class,actor.getBoundingBox().inflate(40),e->e.ownedBy(actor)&&!e.isRemoved());}
     private static PowerConstructEntity only(GameTestHelper h,LivingEntity actor){var list=constructs(actor);h.assertTrue(list.size()==1,"Expected one real native projectile, got "+list.size());return list.getFirst();}
-    private static PowerEngine.StepLease constructLease(PowerConstructEntity entity){
+    static PowerEngine.StepLease constructLease(PowerConstructEntity entity){
         try{var field=PowerConstructEntity.class.getDeclaredField("lease");field.setAccessible(true);return (PowerEngine.StepLease)field.get(entity);}
         catch(ReflectiveOperationException failure){throw new AssertionError(failure);}
     }
     /** Test-only saved-policy owner isolation. No production world is adopted or enabled. */
-    private static final class PolicyScope implements AutoCloseable {
+    static final class PolicyScope implements AutoCloseable {
         final MinecraftServer server;final Map<MinecraftServer,EvolutionPolicyData> cache;final EvolutionPolicyData before,saved=new EvolutionPolicyData();final boolean existed;boolean closed;
         @SuppressWarnings("unchecked") PolicyScope(GameTestHelper h,boolean enabled){
             server=h.getLevel().getServer();

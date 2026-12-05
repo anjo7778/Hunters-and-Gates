@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "terminal_bound_c5526_reader_prepared_files",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/producer.py",
+      "size_bytes": 32468,
+      "sha256": "e33b8f6eef5f0de119df8cc2c6f6f7572912e272589b6c9e9a146b4fe4bdd74f",
+      "git_blob": "f45347d3989b7c575d71463c3378a097b64678d8"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/workflow.pending.yml",
+      "size_bytes": 41130,
+      "sha256": "22aff0495092a176bc3952ab37d29dcfd5a241e5fdaf1eb968432d35a36804e5",
+      "git_blob": "ef6631734ac83a8fe9c01542407a1c1da24dd4f1"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/spec.pending.json",
+      "size_bytes": 1798,
+      "sha256": "af70ca1aec3d1c68dbb64680f0bdea6f14c69bc285c789e831e3eaa3c88f055e",
+      "git_blob": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/decoder.js",
+      "size_bytes": 35595,
+      "sha256": "1adfdd85b2e619aed69bc4975fb1f1f11a942b328deef4061f2546b1f4894c85",
+      "git_blob": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/pending-to-terminal.derivation.json",
+      "size_bytes": 15672,
+      "sha256": "ad674e516a16bf41da1aa27b4b39d47a15c94aa1ed58d2f2db7a65a10f338f22",
+      "git_blob": "53c36dfd1a686721717a909d7b4b971c8a21fdc6"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/static-checker.js",
+      "size_bytes": 8929,
+      "sha256": "df41a072d896619a5c8b1d09a202e34fd4d537e5d217944101099fc34a48eaa2",
+      "git_blob": "c0bf52b5733c9c6c1a6060f0d95420cc13331f8c"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/static-proof.json",
+      "size_bytes": 10928,
+      "sha256": "154a1a8d6868fadbc40ecbccba07c97b111feaf45c3fb509f19a3c375f3ac958",
+      "git_blob": "ee65c13b8bc81729d68d5b7472d47b8311f77b66"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/actual-binding.json",
+      "size_bytes": 8800,
+      "sha256": "6e234ac5ac5129b226b9bbd1c0579795267589c33351c6ec12bc22f602308a12",
+      "git_blob": "2b2f46b4ef0f239bd1e8c261e61e54cf544481a1"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/static-inputs.json",
+      "size_bytes": 2877,
+      "sha256": "47f26022e1a48359423ef4173784cb09248d373010478c88e5beead4bbdacc55",
+      "git_blob": "90e2d538768d8947f75202c0b4ab994517b9ce12"
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-original-report-reader/terminal-bound/contract.pending.json",
+      "size_bytes": 6886,
+      "sha256": "4a78c933854303daec82a1d490beeae76d358efbb7ff1585f05d5defd233d99c",
+      "git_blob": "c06ec2b73da3533ba62d722d33f1771fe0336796"
+    }
+  ],
+  "source_unchanged": false,
+  "source_delta": "Ten exact metadata/prose spans against the conditionally reviewed pending pair; all processing behavior unchanged.",
+  "ready": false
+}

@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "kind": "terminal_bound_c5526_whole_report_reader_pending_activation",
+  "ready": false,
+  "baseline_pending_contract": {
+    "size_bytes": 6633,
+    "sha256": "527f5ecc9f4a11b37fdd22f2ea7788cf4b78ca85fe2e76b2e9762c3a647478c5",
+    "git_blob": "f7aaba546a75a48525a2e503b1e9f4bf19da9181"
+  },
+  "baseline_pending_map": {
+    "size_bytes": 3943,
+    "sha256": "2f38bb786297e0b590f805f384ca4ab6ef4786d9c622f2e1694e3c4dac53fc51",
+    "git_blob": "38e370fdd5a698cdee3f2bfcebc698661ff51114"
+  },
+  "code": {
+    "producer": {
+      "size_bytes": 32468,
+      "sha256": "e33b8f6eef5f0de119df8cc2c6f6f7572912e272589b6c9e9a146b4fe4bdd74f",
+      "git_blob": "f45347d3989b7c575d71463c3378a097b64678d8"
+    },
+    "workflow": {
+      "size_bytes": 41130,
+      "sha256": "22aff0495092a176bc3952ab37d29dcfd5a241e5fdaf1eb968432d35a36804e5",
+      "git_blob": "ef6631734ac83a8fe9c01542407a1c1da24dd4f1"
+    },
+    "spec": {
+      "size_bytes": 1798,
+      "sha256": "af70ca1aec3d1c68dbb64680f0bdea6f14c69bc285c789e831e3eaa3c88f055e",
+      "git_blob": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5"
+    },
+    "decoder": {
+      "size_bytes": 35595,
+      "sha256": "1adfdd85b2e619aed69bc4975fb1f1f11a942b328deef4061f2546b1f4894c85",
+      "git_blob": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+    }
+  },
+  "fixed_spec": {
+    "schema": 1,
+    "ready": false,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "source_tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+    "event_head": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "source_parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+    "source_role": "push_head",
+    "source_event": "push",
+    "source_branch": "diagnostic/phase6-journey-rail-admission-controller-20261205",
+    "source_workflow": ".github/workflows/phase6-journey-rail-admission-controller.yml",
+    "run_id": 47535042505,
+    "run_attempt": 1,
+    "run_terminal_required": true,
+    "run_conclusion": "failure",
+    "job_id": 145720480230,
+    "job_name": "rendered-journeys",
+    "job_conclusion": "failure",
+    "artifact_id": 15941385115,
+    "artifact_name": "huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "artifact_bytes": 12120467,
+    "artifact_sha256": "0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619",
+    "expected_seed": 24,
+    "expected_country_size": 1024,
+    "helper_branch": "diagnostic/phase6-c5526-rail-originals-20261205",
+    "helper_parent": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "original_full_job_log": {
+      "git_blob": "fbb46beca5c37e9879c70b1130155f97d9e577e1",
+      "bytes": 2925358,
+      "sha256": "36b16c40b30e7a120b248118fe947d111005f5d2910d08ea8a19837ca663e873",
+      "scope": "Complete original job log preserved unchanged and fully read back by root before analysis; its sole original endpoint is permanently consumed. This helper makes no job-log request.",
+      "retrieval_receipt_blob": "9a9bf9a6803bd7c04e515ac540635430595d2122"
+    },
+    "terminal_metadata_blob": "19354f61514ee1c7577d092b3bf861e55dc0e500",
+    "artifact_metadata_blob": "19354f61514ee1c7577d092b3bf861e55dc0e500"
+  },
+  "intended_workflow_path": ".github/workflows/phase6-c5526-rail-originals.yml",
+  "helper_branch": "diagnostic/phase6-c5526-rail-originals-20261205",
+  "helper_parent": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "helper_job": "inspect-original-c5526-rail",
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "helper_run_id": null,
+  "helper_job_id": null,
+  "actual_binding": {
+    "size_bytes": 8800,
+    "sha256": "6e234ac5ac5129b226b9bbd1c0579795267589c33351c6ec12bc22f602308a12",
+    "git_blob": "2b2f46b4ef0f239bd1e8c261e61e54cf544481a1"
+  },
+  "terminal": {
+    "size_bytes": 21826,
+    "sha256": "beea23cdbb099f7f8ac66907af541180461dad1df5b8b24b7f77a3912eb572d7",
+    "git_blob": "19354f61514ee1c7577d092b3bf861e55dc0e500"
+  },
+  "root_log_custody": {
+    "size_bytes": 1435,
+    "sha256": "afd9f577ced94d73c7c966295bfafeb420a1b6915098bcb8371251accbc696c8",
+    "git_blob": "9a9bf9a6803bd7c04e515ac540635430595d2122"
+  },
+  "derivation": {
+    "size_bytes": 15672,
+    "sha256": "ad674e516a16bf41da1aa27b4b39d47a15c94aa1ed58d2f2db7a65a10f338f22",
+    "git_blob": "53c36dfd1a686721717a909d7b4b971c8a21fdc6"
+  },
+  "checker": {
+    "size_bytes": 8929,
+    "sha256": "df41a072d896619a5c8b1d09a202e34fd4d537e5d217944101099fc34a48eaa2",
+    "git_blob": "c0bf52b5733c9c6c1a6060f0d95420cc13331f8c"
+  },
+  "proof": {
+    "size_bytes": 10928,
+    "sha256": "154a1a8d6868fadbc40ecbccba07c97b111feaf45c3fb509f19a3c375f3ac958",
+    "git_blob": "ee65c13b8bc81729d68d5b7472d47b8311f77b66"
+  },
+  "inputs": {
+    "size_bytes": 2877,
+    "sha256": "47f26022e1a48359423ef4173784cb09248d373010478c88e5beead4bbdacc55",
+    "git_blob": "90e2d538768d8947f75202c0b4ab994517b9ce12"
+  },
+  "prior_conditional_reviews": {
+    "producer": "13f9d625a60c172a21b6569dea87f539c19b8804",
+    "decoder": "d112368c148374aa829f1d8265fd22bc7acd1026"
+  },
+  "final_reviews": {
+    "producer": null,
+    "decoder": null
+  },
+  "status": "Terminal metadata and actual artifact are bound. Final independent terminal-fill peers, root ready-only fill, concrete composition and original allocation remain separate gates.",
+  "conclusion_compatibility": "Actual run/job failure matches both unchanged decoder failure checks. No outcome-dependent compatibility code revision was necessary; the observed result-summary comparison remains factual.",
+  "original_budget": {
+    "owner": "/root",
+    "artifact_id": 15941385115,
+    "allocated_at_author_freeze": false,
+    "requests_by_author": 0,
+    "allowed_attempts_after_root_allocation": 1,
+    "automatic_retry": false
+  },
+  "original_log_budget": {
+    "job_id": 145720480230,
+    "consumed": true,
+    "retry_allowed": false,
+    "owner": "/root",
+    "saved_original": "fbb46beca5c37e9879c70b1130155f97d9e577e1",
+    "custody": "9a9bf9a6803bd7c04e515ac540635430595d2122"
+  },
+  "preservation": "Whole original report, optional watchdog and existing opaque whole movement-section export; no bespoke encoded-row extraction. All inherited transport/ZIP/gzip/strict framing limits and explicit missing states remain exact.",
+  "gates": "Root alone may allocate and launch after final peers, exact ready-only inverse and independent actual-tree review. This ready=false package makes no download, log request, native run or ref change.",
+  "outcome_boundary": "Native command success plus strict verifier failure is terminal job metadata. Whole report contents, native/controller capture availability and the cause of the fixture failure remain unrecovered.",
+  "actions": {
+    "original_requests": 0,
+    "retained_copy_requests": 0,
+    "decoder_factory": false,
+    "report_parse": false,
+    "native_runtime": false,
+    "refs": false,
+    "launch": false
+  }
+}

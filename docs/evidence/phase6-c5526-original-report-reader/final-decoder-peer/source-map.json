@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "c5526_final_decoder_peer_map",
+  "files": [
+    {
+      "path": "c5526-final-decoder-peer.json",
+      "size_bytes": 7772,
+      "sha256": "611bcdff47cd31aa78a650c4ab6b75963208799cfe960839700076b3625edee9",
+      "git_blob": "42cb2f7ef1e47feb87fc24dbce4b79b2d106b04c"
+    },
+    {
+      "path": "c5526-final-decoder-peer-checker.js",
+      "size_bytes": 5859,
+      "sha256": "ad20b56ca1b003dff601d7295da12f7470c1020634b06606e280f11331c60f03",
+      "git_blob": "27d68cbe89b70feef729e32df57ad83a801652ba"
+    },
+    {
+      "path": "c5526-final-decoder-peer-proof.json",
+      "size_bytes": 4601,
+      "sha256": "7c77e9032e6ad8196dca806ab4506d8ec2aafc4f4005de2bbefda971defbfe33",
+      "git_blob": "0151c9933dc0574b76ed3d3430badc6b568266a4"
+    },
+    {
+      "path": "c5526-final-decoder-peer-inputs.json",
+      "size_bytes": 2936,
+      "sha256": "7d84a0fe1f98974d8e50cd5b9c976cbdccdc8ed294d83b50f06f3d6389c99daa",
+      "git_blob": "7e7cb8060a7a45b67d8089f8e7dd14d5ca5d2017"
+    }
+  ]
+}

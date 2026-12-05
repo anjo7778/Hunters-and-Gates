@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "root_c5526_reader_launch_hold_before_budget",
+  "blocker": {
+    "size_bytes": 4686,
+    "sha256": "9f7410c8a9c41d25894394918249a51437b4c7a36e1623df99dc8e99ba090b02",
+    "git_blob": "dcc261f20dfb185105b6fcb0a17b58ed29ff7c06"
+  },
+  "blocked_producer": {
+    "size_bytes": 32468,
+    "sha256": "e33b8f6eef5f0de119df8cc2c6f6f7572912e272589b6c9e9a146b4fe4bdd74f",
+    "git_blob": "f45347d3989b7c575d71463c3378a097b64678d8"
+  },
+  "blocked_pending_workflow": {
+    "size_bytes": 41130,
+    "sha256": "22aff0495092a176bc3952ab37d29dcfd5a241e5fdaf1eb968432d35a36804e5",
+    "git_blob": "ef6631734ac83a8fe9c01542407a1c1da24dd4f1"
+  },
+  "blocked_ready_workflow": {
+    "size_bytes": 41128,
+    "sha256": "f3e7de68b6e444a5dd1c71c0c33d65e7169a545b77728a44fb8f19bdc7aed044",
+    "git_blob": "042793ef4b35ada02be6631b7c9b3d7757c3cbce"
+  },
+  "spec_values_remain_actual_and_bound": true,
+  "reason": "Six Python FIXED fields remain None while validate_spec requires exact value/type equality against the populated terminal/artifact spec.",
+  "remedy": "Bind those six constants from the actual already-preserved terminal/artifact receipts, regenerate exact embedded producer, independently verify complete FIXED/spec equality and unchanged validation/transport, then derive new ready workflow.",
+  "original_zip_budget_allocated": false,
+  "source_candidate_composed": false,
+  "branch_created": false,
+  "native_rerun": false
+}

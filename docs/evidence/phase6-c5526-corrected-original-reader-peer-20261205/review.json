@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "independent_c5526_corrected_terminal_reader_producer_source_custody_ready_review",
+  "verdict": "CLEAR",
+  "scope": "Corrected terminal binding of the independently reviewed pending whole-report reader, including root's exact ready variants. Decoder semantic pairing remains the complementary CI review.",
+  "code": {
+    "producer": "b51bd9dfdd125efdc46fb5acbbb7684666860782",
+    "workflow_ready_false": "aa3093f9e131837118eb56c0777a12b881674ed6",
+    "spec_ready_false": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5",
+    "decoder_unchanged": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913",
+    "workflow_ready_true": "8be447ed03fa178955c4c9bdcdd2f844b23ba169",
+    "spec_ready_true": "c981cc2291c27124e01deb6de367f59a8ef0d597"
+  },
+  "findings": [
+    "The initial terminal fill left six Python FIXED values None. That concrete pre-download rejection was reported before acquisition and is preserved in dcc261f20dfb185105b6fcb0a17b58ed29ff7c06. Those old producer/workflow/ready-workflow inputs are superseded and not cleared.",
+    "The corrected twelve-span delta changes exactly six Python constants plus their exact embedded copies. All25 FIXED fields match standalone and ready specs in value and scalar type; the original strict predicate is unchanged.",
+    "Complete22-span forward/reverse reconstruction against the conditionally reviewed pending package is exact: producer8,workflow11,spec1,decoder2. All19 non-main Python function/class definitions remain byte-identical. The complete main body differs only in the reviewed explanatory prose.",
+    "All38 source pins and the entire executable archive/member/CRC/gzip/framing/export pipeline remain exact. The final fill reuses the prior independent full-body/narrow-directory source binding rather than claiming new source acquisition.",
+    "Both workflows embed the complete corrected producer exactly; standalone, embedded and decoder specifications agree. The corrected ready delta contains only two readiness Booleans and one matching comment.",
+    "Saved terminal/run/job/source/custody metadata exactly binds push head c5526/solef205, run47535042505/job145720480230, both terminal failure, native command step7 success, strict step8 failure and custody9–10 success.",
+    "Artifact15941385115 is exactly12,120,467bytes with SHA-2560f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619 and the fixed source/run/name. Its listing is wholly retained in terminal19354, which truthfully supplies both metadata pointers.",
+    "The complete native job log remains root-preserved and permanently consumed; this reader makes no original log request. Failure-compatible decoder checks remain consistent with actual run/job failure and do not assert a report cause or gameplay pass."
+  ],
+  "retained_limits": "128MiB ZIP;16MiB member;512MiB expanded;512 members;4MiB portable compressed aggregate;15-minute helper;90-day retention;unchanged strict selectors/missing/refusal semantics and no verifier/native replay.",
+  "proof": {
+    "size_bytes": 7297,
+    "sha256": "39557351d466d17149d7308db70e4391fa9a8c056cc34b2de50fe1ad5c341ecd",
+    "git_blob": "76b038fb1919c5b1792a53a0f8375b2647e6b5a0"
+  },
+  "checker": {
+    "size_bytes": 11147,
+    "sha256": "261eec8a1938905de1f41d7ee9f7e22d18a43210851d457998b8476edc6138fe",
+    "git_blob": "7c33feea400aa308ba3367636d49638e24c41859"
+  },
+  "inputs": {
+    "size_bytes": 5172,
+    "sha256": "e9a8954ddbd5051829d97cfe65a02c5c784a8a74545a01dc5af56a0bd012ddea",
+    "git_blob": "cd1b93c5ff1b686a94595a81df0e15c11a10ad02"
+  },
+  "binding": {
+    "size_bytes": 6015,
+    "sha256": "531253fc485f4c2fda66c68060b44f70f5630d462a0e6337a54c88463ef56d8d",
+    "git_blob": "5a516e02077a4092ea83ed1debff8cd73c397c60"
+  },
+  "checks": 1233,
+  "remaining_root_gates": "Fresh source/artifact and branch absence binding; exact unreferenced candidate/ordered-parent review; root-owned single ZIP allocation and durable consumption before endpoint; branch creation/readback and helper-log registration. This source peer neither allocates nor launches.",
+  "actions": {
+    "original_requests": 0,
+    "decoder_factory": false,
+    "report_parse": false,
+    "python_execution": false,
+    "native_runtime": false,
+    "trees": false,
+    "refs": false
+  }
+}

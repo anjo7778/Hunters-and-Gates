@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "corrected_c5526_reader_ready_workflow_exact_boolean_comment_delta",
+  "superseded_workflow": {
+    "size_bytes": 41128,
+    "sha256": "f3e7de68b6e444a5dd1c71c0c33d65e7169a545b77728a44fb8f19bdc7aed044",
+    "git_blob": "042793ef4b35ada02be6631b7c9b3d7757c3cbce"
+  },
+  "blocked_original_producer": {
+    "size_bytes": 32468,
+    "sha256": "e33b8f6eef5f0de119df8cc2c6f6f7572912e272589b6c9e9a146b4fe4bdd74f",
+    "git_blob": "f45347d3989b7c575d71463c3378a097b64678d8"
+  },
+  "blocker": {
+    "size_bytes": 4686,
+    "sha256": "9f7410c8a9c41d25894394918249a51437b4c7a36e1623df99dc8e99ba090b02",
+    "git_blob": "dcc261f20dfb185105b6fcb0a17b58ed29ff7c06"
+  },
+  "corrected_producer": {
+    "size_bytes": 32618,
+    "sha256": "bab0271c08fecf7f630f0346c4d4cd7e7e74b60b43bb146a9e4c44dd7a50f21f",
+    "git_blob": "b51bd9dfdd125efdc46fb5acbbb7684666860782"
+  },
+  "corrected_producer_derivation": {
+    "size_bytes": 4886,
+    "sha256": "6aab81925333f5e4ec4ea90a74704b3eaf97b46d046209f327229debc3f59aa2",
+    "git_blob": "7db79ce23d5d75d9e9f2a87f21f066abe7f21e90"
+  },
+  "workflow_before": {
+    "size_bytes": 41280,
+    "sha256": "9b69dd7f9a3e35f556f00566bcd30d7fd297984e40bcddfa1a389460c4b726d1",
+    "git_blob": "aa3093f9e131837118eb56c0777a12b881674ed6"
+  },
+  "workflow_after": {
+    "size_bytes": 41278,
+    "sha256": "1f2f98308ffb6194af19af1a3013b15ca84e121a63fa2ab0f558eaddc957f054",
+    "git_blob": "8be447ed03fa178955c4c9bdcdd2f844b23ba169"
+  },
+  "edits": [
+    {
+      "at": 53,
+      "before": "# TERMINAL BOUND: ready=false;",
+      "after": "# TERMINAL BOUND: ready=true;"
+    },
+    {
+      "at": 548,
+      "before": "\"ready\":false",
+      "after": "\"ready\":true"
+    }
+  ],
+  "unchanged_ready_spec": {
+    "size_bytes": 1797,
+    "sha256": "0b360e556fc264653839c0659f94a4866b23e3f9034de55777213a23e79ea2a2",
+    "git_blob": "c981cc2291c27124e01deb6de367f59a8ef0d597"
+  },
+  "unchanged_decoder": {
+    "size_bytes": 35595,
+    "sha256": "1adfdd85b2e619aed69bc4975fb1f1f11a942b328deef4061f2546b1f4894c85",
+    "git_blob": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+  },
+  "complete_forward_and_reverse_exact": true,
+  "ready_spec_derivation": {
+    "size_bytes": 2371,
+    "sha256": "684c7c980c1bbeba11ba0c5a98b1ff8ac9dbe7d48bc810c270632427c3d5f9e6",
+    "git_blob": "0bb240804511cbd77e2fc90e02acf2b7ac6f8f9c"
+  },
+  "scope": "Source preparation only. Fresh metadata, complete actual composition peer and consumed-before-endpoint budget gates remain required.",
+  "zip_budget_allocated": false,
+  "ref_actions": 0,
+  "original_requests": 0
+}

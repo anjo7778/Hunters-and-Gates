@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "kind": "actual_terminal_bound_c5526_whole_report_reader_source_and_custody",
+  "original_source": {
+    "commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+    "ordered_parents": [
+      "f205fd1c8b3f6332983616c77af81b6957345a85"
+    ],
+    "role": "push_head",
+    "event": "push"
+  },
+  "actual_saved_receipts": {
+    "terminal": {
+      "size_bytes": 21826,
+      "sha256": "beea23cdbb099f7f8ac66907af541180461dad1df5b8b24b7f77a3912eb572d7",
+      "git_blob": "19354f61514ee1c7577d092b3bf861e55dc0e500"
+    },
+    "sourceBinding": {
+      "size_bytes": 4481,
+      "sha256": "163329963b0c1badc1c09fac0e1acd927a3fa307b0c984d87588206bf0128f76",
+      "git_blob": "7c7ec4765101139a3a89e4f312ce6c7ad0379648"
+    },
+    "custody": {
+      "size_bytes": 1435,
+      "sha256": "afd9f577ced94d73c7c966295bfafeb420a1b6915098bcb8371251accbc696c8",
+      "git_blob": "9a9bf9a6803bd7c04e515ac540635430595d2122"
+    },
+    "consumed": {
+      "size_bytes": 499,
+      "sha256": "5cfae212b0da1c0dbf6a867a33a157295b34631c466c61e168954f6d441a5726",
+      "git_blob": "44b9edeb644daef5db224da0ec59cac1f927e89c"
+    }
+  },
+  "artifact_metadata_location": {
+    "blob": "19354f61514ee1c7577d092b3bf861e55dc0e500",
+    "json_pointer": "/artifacts/artifacts/0",
+    "note": "The same exact saved terminal body includes complete run/jobs/artifact API metadata, so both specification metadata pointers intentionally name it."
+  },
+  "actual_artifact": {
+    "id": 15941385115,
+    "node_id": "MDg6QXJ0aWZhY3QxNTk0MTM4NTExNQ==",
+    "name": "huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "size_in_bytes": 12120467,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15941385115",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15941385115/zip",
+    "expired": false,
+    "digest": "sha256:0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619",
+    "created_at": "2026-12-05T16:04:01Z",
+    "updated_at": "2026-12-05T16:04:01Z",
+    "expires_at": "2026-12-19T16:04:00Z",
+    "workflow_run": {
+      "id": 47535042505,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-journey-rail-admission-controller-20261205",
+      "head_sha": "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+    }
+  },
+  "root_original_log_custody": {
+    "original": {
+      "size_bytes": 2925358,
+      "sha256": "36b16c40b30e7a120b248118fe947d111005f5d2910d08ea8a19837ca663e873",
+      "git_blob": "fbb46beca5c37e9879c70b1130155f97d9e577e1"
+    },
+    "whole_body_unmodified": true,
+    "full_readback_exact": true,
+    "original_endpoint_consumed": true,
+    "no_log_body_refetch_by_author": true,
+    "receipt": "9a9bf9a6803bd7c04e515ac540635430595d2122"
+  },
+  "original_log_scope": "The author rehashed the complete saved custody receipt, not the 2.9 MB original log. Its bytes/whole readback are root's authenticated custody assertion.",
+  "source_pin_preservation": {
+    "count": 38,
+    "canonical_block": {
+      "size_bytes": 5607,
+      "sha256": "6eab8074ff928890068b3bdcf10685ba2e3c9e223bf89f1821f4af509263ce1d",
+      "git_blob": "6e1207f29d40decbc46d1abc82f46bfa63628b29"
+    },
+    "prior_source_binding": {
+      "size_bytes": 39052,
+      "sha256": "29b0c2878b484cdf018952af160eaa3e0d89a21ecc5e3774b69a43d1a1bf0a32",
+      "git_blob": "56f34d9109a88531ef52199d5c17d3dad55c35a3"
+    },
+    "prior_native_peer": "13f9d625a60c172a21b6569dea87f539c19b8804",
+    "prior_decoder_peer": "d112368c148374aa829f1d8265fd22bc7acd1026",
+    "current_status": "Exact unchanged canonical-source and decoder pin blocks from the conditionally reviewed source; no new source directory or full-tree acquisition by this final-fill task."
+  },
+  "fixed_spec": {
+    "schema": 1,
+    "ready": false,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "source_tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+    "event_head": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "source_parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+    "source_role": "push_head",
+    "source_event": "push",
+    "source_branch": "diagnostic/phase6-journey-rail-admission-controller-20261205",
+    "source_workflow": ".github/workflows/phase6-journey-rail-admission-controller.yml",
+    "run_id": 47535042505,
+    "run_attempt": 1,
+    "run_terminal_required": true,
+    "run_conclusion": "failure",
+    "job_id": 145720480230,
+    "job_name": "rendered-journeys",
+    "job_conclusion": "failure",
+    "artifact_id": 15941385115,
+    "artifact_name": "huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "artifact_bytes": 12120467,
+    "artifact_sha256": "0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619",
+    "expected_seed": 24,
+    "expected_country_size": 1024,
+    "helper_branch": "diagnostic/phase6-c5526-rail-originals-20261205",
+    "helper_parent": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "original_full_job_log": {
+      "git_blob": "fbb46beca5c37e9879c70b1130155f97d9e577e1",
+      "bytes": 2925358,
+      "sha256": "36b16c40b30e7a120b248118fe947d111005f5d2910d08ea8a19837ca663e873",
+      "scope": "Complete original job log preserved unchanged and fully read back by root before analysis; its sole original endpoint is permanently consumed. This helper makes no job-log request.",
+      "retrieval_receipt_blob": "9a9bf9a6803bd7c04e515ac540635430595d2122"
+    },
+    "terminal_metadata_blob": "19354f61514ee1c7577d092b3bf861e55dc0e500",
+    "artifact_metadata_blob": "19354f61514ee1c7577d092b3bf861e55dc0e500"
+  },
+  "code": {
+    "producer": {
+      "size_bytes": 32468,
+      "sha256": "e33b8f6eef5f0de119df8cc2c6f6f7572912e272589b6c9e9a146b4fe4bdd74f",
+      "git_blob": "f45347d3989b7c575d71463c3378a097b64678d8"
+    },
+    "workflow": {
+      "size_bytes": 41130,
+      "sha256": "22aff0495092a176bc3952ab37d29dcfd5a241e5fdaf1eb968432d35a36804e5",
+      "git_blob": "ef6631734ac83a8fe9c01542407a1c1da24dd4f1"
+    },
+    "spec": {
+      "size_bytes": 1798,
+      "sha256": "af70ca1aec3d1c68dbb64680f0bdea6f14c69bc285c789e831e3eaa3c88f055e",
+      "git_blob": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5"
+    },
+    "decoder": {
+      "size_bytes": 35595,
+      "sha256": "1adfdd85b2e619aed69bc4975fb1f1f11a942b328deef4061f2546b1f4894c85",
+      "git_blob": "a68d6c2eadfdb73ecb2a0e90aeac7f28c354c913"
+    }
+  },
+  "derivation": {
+    "size_bytes": 15672,
+    "sha256": "ad674e516a16bf41da1aa27b4b39d47a15c94aa1ed58d2f2db7a65a10f338f22",
+    "git_blob": "53c36dfd1a686721717a909d7b4b971c8a21fdc6"
+  },
+  "proof": {
+    "size_bytes": 10928,
+    "sha256": "154a1a8d6868fadbc40ecbccba07c97b111feaf45c3fb509f19a3c375f3ac958",
+    "git_blob": "ee65c13b8bc81729d68d5b7472d47b8311f77b66"
+  },
+  "checker": {
+    "size_bytes": 8929,
+    "sha256": "df41a072d896619a5c8b1d09a202e34fd4d537e5d217944101099fc34a48eaa2",
+    "git_blob": "c0bf52b5733c9c6c1a6060f0d95420cc13331f8c"
+  },
+  "unchanged_processing": {
+    "decoder_after_fixed_spec": {
+      "size_bytes": 32970,
+      "sha256": "49c303d2240f30a3d62970d8cd16ae41b7d2e020a69c7c3eb450afbcee2e6047",
+      "git_blob": "d63c0a3d1de41c2891771d8b55e19c493a5cb8b8"
+    },
+    "decoder_selected_through_footer": {
+      "size_bytes": 24192,
+      "sha256": "7d1662a02c29394f1dab3b6633e742136705ca88ce5fbe033f727827159afe78",
+      "git_blob": "a4ef7d8e0ba29acf7de4cf6fa95a34168b4cfdd0"
+    },
+    "decoder_parser_through_footer": {
+      "size_bytes": 6421,
+      "sha256": "d77d4754ec508df5476ee18add2f12af39306ea60779420b1f7eafd35adfe937",
+      "git_blob": "b76e5adac395ad16c9f712d1fd355e28aaf9c9ee"
+    },
+    "producer_inherited_definitions": 19,
+    "producer_changes": "Docstring and one receipt-scope prose literal only",
+    "both_failure_guards": "Unchanged; actual run and original job conclusions are failure",
+    "whole_report": "Complete result.json remains the original, with optional watchdog and existing opaque whole movement section. New native/controller rows need no transport semantics.",
+    "limits": "All archive/member/report/gzip/frame/portable/time/retention limits and strict missing/refusal states unchanged."
+  },
+  "outcome_boundary": "Saved API metadata establishes native command success and strict verifier failure. The report and watchdog are not recovered yet; no native case count, observer content, gameplay repair or cause is asserted.",
+  "actions": {
+    "original_endpoint_requests": 0,
+    "archive_allocations": 0,
+    "retained_copy_requests": 0,
+    "decoder_factory": false,
+    "report_parse": false,
+    "native_runtime": false,
+    "refs": false,
+    "launch": false
+  }
+}

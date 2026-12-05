@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "c5526_terminal_reader_concrete_fixed_spec_blocker",
+  "verdict": "BLOCKED_CURRENT_BYTES",
+  "producer": {
+    "size_bytes": 32468,
+    "sha256": "e33b8f6eef5f0de119df8cc2c6f6f7572912e272589b6c9e9a146b4fe4bdd74f",
+    "git_blob": "f45347d3989b7c575d71463c3378a097b64678d8"
+  },
+  "spec": {
+    "size_bytes": 1798,
+    "sha256": "af70ca1aec3d1c68dbb64680f0bdea6f14c69bc285c789e831e3eaa3c88f055e",
+    "git_blob": "595b9c666fd6f5264720f1c0304bba8a0b77dbc5"
+  },
+  "ready_spec": {
+    "size_bytes": 1797,
+    "sha256": "0b360e556fc264653839c0659f94a4866b23e3f9034de55777213a23e79ea2a2",
+    "git_blob": "c981cc2291c27124e01deb6de367f59a8ef0d597"
+  },
+  "workflow": {
+    "size_bytes": 41130,
+    "sha256": "22aff0495092a176bc3952ab37d29dcfd5a241e5fdaf1eb968432d35a36804e5",
+    "git_blob": "ef6631734ac83a8fe9c01542407a1c1da24dd4f1"
+  },
+  "ready_workflow": {
+    "size_bytes": 41128,
+    "sha256": "f3e7de68b6e444a5dd1c71c0c33d65e7169a545b77728a44fb8f19bdc7aed044",
+    "git_blob": "042793ef4b35ada02be6631b7c9b3d7757c3cbce"
+  },
+  "exact_FIXED": "FIXED = {\n    \"schema\": 1,\n    \"repository\": \"anjo7778/Hunters-and-Gates\",\n    \"source_commit\": \"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\n    \"source_tree\": \"6ecc300e4ea175bbc49881cb1e4c173f1090a40a\",\n    \"event_head\": \"c5526fa75a0f7e34846b0f512a47be13b93b1da6\",\n    \"source_parent\": \"f205fd1c8b3f6332983616c77af81b6957345a85\",\n    \"source_role\": \"push_head\",\n    \"source_event\": \"push\",\n    \"source_branch\": \"diagnostic/phase6-journey-rail-admission-controller-20261205\",\n    \"source_workflow\": \".github/workflows/phase6-journey-rail-admission-controller.yml\",\n    \"run_id\": 47535042505,\n    \"run_attempt\": 1,\n    \"run_terminal_required\": True,\n    \"run_conclusion\": None,\n    \"job_id\": 145720480230,\n    \"job_name\": \"rendered-journeys\",\n    \"job_conclusion\": None,\n    \"artifact_id\": None,\n    \"artifact_name\": None,\n    \"artifact_bytes\": None,\n    \"artifact_sha256\": None,\n    \"expected_seed\": 24,\n    \"expected_country_size\": 1024,\n    \"helper_branch\": \"diagnostic/phase6-c5526-rail-originals-20261205\",\n    \"helper_parent\": \"c5526fa75a0f7e34846b0f512a47be13b93b1da6\"\n}",
+  "exact_validate_spec": "def validate_spec():\n    require(type(SPEC.get(\"schema\")) is int and SPEC.get(\"ready\") is True, \"UNFILLED_TEMPLATE_NOT_RUNNABLE\")\n    require(all(SPEC.get(key) == value and type(SPEC.get(key)) is type(value) for key, value in FIXED.items()),\n            \"Fixed original journey specification differs\")\n    require(SPEC[\"artifact_bytes\"] <= MAX_ZIP, \"Original ZIP exceeds inspection bound\")\n    require(os.environ.get(\"GITHUB_EVENT_NAME\") == \"push\" and os.environ.get(\"GITHUB_REF\") == \"refs/heads/\" + SPEC[\"helper_branch\"],\n            \"Wrong inspection event or ref\")\n\n",
+  "mismatches": [
+    {
+      "field": "run_conclusion",
+      "producer_FIXED": null,
+      "spec": "failure",
+      "producer_type": "NoneType",
+      "spec_type": "string"
+    },
+    {
+      "field": "job_conclusion",
+      "producer_FIXED": null,
+      "spec": "failure",
+      "producer_type": "NoneType",
+      "spec_type": "string"
+    },
+    {
+      "field": "artifact_id",
+      "producer_FIXED": null,
+      "spec": 15941385115,
+      "producer_type": "NoneType",
+      "spec_type": "number"
+    },
+    {
+      "field": "artifact_name",
+      "producer_FIXED": null,
+      "spec": "huntersgates-modern-journeys-c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+      "producer_type": "NoneType",
+      "spec_type": "string"
+    },
+    {
+      "field": "artifact_bytes",
+      "producer_FIXED": null,
+      "spec": 12120467,
+      "producer_type": "NoneType",
+      "spec_type": "number"
+    },
+    {
+      "field": "artifact_sha256",
+      "producer_FIXED": null,
+      "spec": "0f138931a08b637099d8a83ed08b974f5996dc00ec98dbfbdddf3da719ffb619",
+      "producer_type": "NoneType",
+      "spec_type": "string"
+    }
+  ],
+  "consequence": "Both pending-ready and root-ready filled specs fail the unchanged all-FIXED exact value/type predicate before source binding or original archive acquisition. The non-null values cannot equal None and its NoneType.",
+  "required_narrow_correction": "Bind the six Python FIXED constants to the same saved terminal/artifact values and replace the exact embedded producer in the workflow. Preserve the strict validation predicate, all source pins and every archive/transport operation. Rebind derivation/proof/ready variants before peer closure.",
+  "original_requests": 0,
+  "python_execution": false,
+  "decoder_factory": false,
+  "source_mutation_by_peer": false
+}

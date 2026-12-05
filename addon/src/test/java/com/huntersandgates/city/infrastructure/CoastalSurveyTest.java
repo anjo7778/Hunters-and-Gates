@@ -86,4 +86,17 @@ class CoastalSurveyTest {
         assertThrows(IllegalStateException.class,()->observe(f,(x,z)->{throw new IllegalStateException("Original native terrain unavailable");}));
     }
 
+    @Test void worldCoordinateCutoffsAreRefusedBeforeConstructingOrSamplingTheFootprint(){
+        for(int sign:new int[]{1,-1}){
+            int center=sign*1998900;
+            Bounds bounds=sign>0?new Bounds(1990000,-8192,2000000,8192):new Bounds(-2000000,-8192,-1990000,8192);
+            var f=fixture(center,0,1024,bounds);
+            var observed=assertDoesNotThrow(()->observe(f,(x,z)->{
+                assertTrue(bounds.contains(x,z),"Native sampler may never be queried outside the existing country/world boundary");
+                return new CityTerrainSurvey.Heights(80,80);
+            }));
+            assertTrue(observed.coasts().isEmpty());assertTrue(observed.calls()>0);
+        }
+    }
+
 }

@@ -32,10 +32,15 @@ public final class CoastalSurvey {
             // uses the same 24 candidate slots outward from that footprint.
             boolean fromPerimeter=searchTrappedByCity(city,directions);
             outer:for(int distance:new int[]{192,320,448})for(int[] direction:directions){
-                var box=candidate(city,direction,distance,fromPerimeter);
-                int x=box.minX(),z=box.minZ();
-                if(!owner.bounds().contains(x-16,z-16)||!owner.bounds().contains(x+79,z+47)||InfrastructurePlan.intersectsRoad(box,roads,16))continue;
-                if(cities.sites().stream().anyMatch(c->intersectsProtectedCity(box,c)))continue;
+                var corner=candidateCorner(city,direction,distance,fromPerimeter);
+                int x=corner[0],z=corner[1];
+                // The native footprint has world-coordinate guards. Refuse a
+                // foreign/beyond-world candidate before constructing it; never
+                // clamp its required envelope or ask the terrain sampler there.
+                if(!owner.bounds().contains(x-16,z-16)||!owner.bounds().contains(x+79,z+47))continue;
+                var box=new InfrastructurePlan.Footprint(x,z,x+63,z+31);
+                if(InfrastructurePlan.intersectsRoad(box,roads,16))continue;
+                if(cities.sites().stream().anyMatch(c->intersectsProtectedCity(x,z,c)))continue;
                 if(result.stream().anyMatch(s->s.footprint.intersects(box,128)))continue;
                 var points=points(box);int[] center=points.get(4);
                 var sample=sample(center[0],center[1],cache,sampler);if(sample==null)break outer;
@@ -50,11 +55,13 @@ public final class CoastalSurvey {
         return List.copyOf(result);
     }
     private static boolean searchTrappedByCity(CitySitePlan.Site city,int[][] directions){
-        for(int distance:new int[]{192,320,448})for(int[] direction:directions)
-            if(!intersectsProtectedCity(candidate(city,direction,distance,false),city))return false;
+        for(int distance:new int[]{192,320,448})for(int[] direction:directions){
+            var corner=candidateCorner(city,direction,distance,false);
+            if(!intersectsProtectedCity(corner[0],corner[1],city))return false;
+        }
         return true;
     }
-    private static InfrastructurePlan.Footprint candidate(CitySitePlan.Site city,int[] direction,int distance,boolean fromPerimeter){
+    private static int[] candidateCorner(CitySitePlan.Site city,int[] direction,int distance,boolean fromPerimeter){
         int anchorX=city.centerX(),anchorZ=city.centerZ();
         if(fromPerimeter){
             if(direction[0]<0)anchorX=city.minChunkX()*16;
@@ -64,11 +71,11 @@ public final class CoastalSurvey {
         }
         int x=Math.floorDiv(anchorX+direction[0]*distance-32,16)*16;
         int z=Math.floorDiv(anchorZ+direction[1]*distance-16,16)*16;
-        return new InfrastructurePlan.Footprint(x,z,x+63,z+31);
+        return new int[]{x,z};
     }
-    private static boolean intersectsProtectedCity(InfrastructurePlan.Footprint box,CitySitePlan.Site city){
-        return box.minX()<=city.maxChunkX()*16+31&&box.maxX()>=city.minChunkX()*16-16
-                &&box.minZ()<=city.maxChunkZ()*16+31&&box.maxZ()>=city.minChunkZ()*16-16;
+    private static boolean intersectsProtectedCity(int x,int z,CitySitePlan.Site city){
+        return x<=city.maxChunkX()*16+31&&x+63>=city.minChunkX()*16-16
+                &&z<=city.maxChunkZ()*16+31&&z+31>=city.minChunkZ()*16-16;
     }
     private static CityTerrainSurvey.Sample sample(int x,int z,Map<Long,CityTerrainSurvey.Sample> cache,CityTerrainSurvey.Sampler sampler){
         long key=((long)x<<32)|(z&0xffffffffL);var sample=cache.get(key);if(sample!=null)return sample;

@@ -24,11 +24,11 @@ no new admission, country, property, clock, ticket or transport owner.
 
 The production descriptor is restricted to stock CityWorld **7.3.1**, Roads
 **2.0.0**, Minecraft **1.21.1**, NeoForge **21.1.259** and addon
-**0.6.0-alpha.3**. It retains the declared optional Tellus **0.8.4** compatibility;
+**0.6.0-alpha.5**. It retains the declared optional Tellus **0.8.4** compatibility;
 the current build and original accepted profile still verify all three exact
 native dependency binaries from `addon/modern-city-dependencies.lock.json`.
-This is not a Tellus-absence qualification. The existing preview descriptor is
-unchanged, including its separate explicit terrain-candidate range.
+This is not a Tellus-absence qualification. The preview descriptor retains its
+separate explicit terrain-candidate range.
 
 The provider retains its existing All Rights Reserved declaration and the
 notices record the dependencies' declared licenses and source identities.

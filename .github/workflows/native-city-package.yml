@@ -64,7 +64,7 @@ jobs:
           -PcityProviderPackaged=true :jar :verifyCityProviderJar
       - name: Retain the first exact artifact hashes
         run: >-
-          sha256sum addon/build/libs/huntersgates-0.6.0-alpha.3.jar
+          sha256sum addon/build/libs/huntersgates-0.6.0-alpha.5.jar
           addon/build/libs/huntersgates-city-provider-0.1.0-parking-pilot.1.jar
           > addon/build/city-package-repeat-checksums.txt
       - name: Rebuild the paired artifacts from the same committed source
@@ -110,7 +110,7 @@ jobs:
             addon/build/city-parking-packaged-launch.json
             addon/build/city-package-repeat-checksums.txt
             addon/build/reports/city-provider-package.json
-            addon/build/libs/huntersgates-0.6.0-alpha.3.jar
+            addon/build/libs/huntersgates-0.6.0-alpha.5.jar
             addon/build/libs/huntersgates-city-provider-0.1.0-parking-pilot.1.jar
             addon/build/moddev/cityParkingPackaged*RunVmArgs.txt
             addon/build/moddev/cityParkingPackaged*RunProgramArgs.txt

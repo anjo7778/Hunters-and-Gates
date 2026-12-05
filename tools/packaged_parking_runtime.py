@@ -18,7 +18,7 @@ import native_parking_profiles as profiles
 import publish_power_release as core_package
 import wukong_provider
 
-CORE_VERSION = "0.6.0-alpha.3"
+CORE_VERSION = "0.6.0-alpha.5"
 CORE_PATH = f"addon/build/libs/huntersgates-{CORE_VERSION}.jar"
 PROVIDER_PATH = "addon/build/libs/" + city_package.FILENAME
 LAUNCH_INPUT = "addon/build/city-parking-packaged-launch.json"

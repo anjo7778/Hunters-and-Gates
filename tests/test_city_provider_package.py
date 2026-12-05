@@ -159,7 +159,7 @@ class CityProviderPackageTests(unittest.TestCase):
     def test_literal_build_properties_reject_hidden_duplicate_or_alternate_pins(self):
         original = (ROOT / "addon/gradle.properties").read_bytes()
         package.validate_build_properties(original)
-        for extra in (b"mod_version=0.6.0-alpha.3\n", b"mod_version:0.7.0\n",
+        for extra in (b"mod_version=0.6.0-alpha.5\n", b"mod_version:0.7.0\n",
                       b"mod\\u005fversion=0.7.0\n", b"other=value\\\nmod_version=0.7.0\n"):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 package.validate_build_properties(original + b"\n" + extra)
@@ -193,7 +193,7 @@ class ProviderCommittedSourceTests(unittest.TestCase):
         value = self.snapshot()
         self.assertEqual(value["source"]["revision"], self.git("rev-parse", "HEAD").decode().strip())
         properties = self.root / "addon/gradle.properties"
-        properties.write_bytes(properties.read_bytes().replace(b"mod_version=0.6.0-alpha.3", b"mod_version=0.7.0"))
+        properties.write_bytes(properties.read_bytes().replace(b"mod_version=0.6.0-alpha.5", b"mod_version=0.7.0"))
         self.git("add", "addon/gradle.properties"); self.commit()
         self.assertEqual(self.git("status", "--porcelain", "--untracked-files=no"), b"")
         with self.assertRaisesRegex(ValueError, "source properties"): self.snapshot()

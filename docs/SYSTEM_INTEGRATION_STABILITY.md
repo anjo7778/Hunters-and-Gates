@@ -1,5 +1,20 @@
 # System integration and stability
 
+## Release identity — December 5, 2026
+
+The current system-integration candidate uses **0.6.0-alpha.5**. Phase 7 PR #204
+still contains distinct timber, forge and phone work under its alpha.3 candidate;
+Food/Credits PR #200 retains its separate alpha.4 candidate. This integration
+does not merge or release either full lane. Its new version prevents those
+different source and protocol contracts from sharing one published addon identity.
+
+The optional `0.1.0-parking-pilot.1` provider remains a separate unpublished
+artifact whose production descriptor requires exactly this alpha.5 core. The
+packaged proof, publication and delivery tools use the same exact pair. Their
+final receipts must bind the actual reviewed source and artifact bytes; previous
+alpha.3 candidate results remain historical. Active pack pins still select the
+published alpha.1 release. No existing release or tag is replaced by this change.
+
 ## Combined development candidate — December 4, 2026
 
 The current isolated branch combines the original shared stability work from
@@ -69,6 +84,84 @@ steps inside the same native-street execution leaf. The original job inventory,
 assertions and time limits remain unchanged. Current native/rendered
 acceptance must come from receipts for the final reviewed tree; this document
 does not claim those runs passed or authorize publication or activation.
+
+## Completion corrections — December 5, 2026
+
+PR #218 supersedes the earlier isolated #216 stack. Its original head
+`0f1de6a084603f14277a203869bab7c54090e176`, tested as merge checkout
+`19e8d141e50279a94698582601d4bef92272f959`, completed
+[powers run 47469166015](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47469166015)
+with nineteen of twenty-three execution leaves passing. The remaining leaves
+were the three original NPC-acquisition profiles and native-modern's exact
+paid-weapon accounting assertion. The original full passenger journey and
+rendered client passed. Independent compatibility and the separate packaged
+native four-process qualification also passed for that source; those outcomes
+do not qualify these later corrections.
+
+The combined successor preserves all original gameplay deadlines and uses
+the existing owners:
+
+- Native NPC acquisition uses its original guarded altar and boss inputs,
+  then lets ordinary native combat proceed during core custody. An unpublished
+  experiment waiting for every live nonboss target before boss inputs was
+  withdrawn: its actual trace delivered all 10,000 native finder ticks while
+  withholding the original controller for 9,410 ticks. The original controller,
+  verifier, geometry, native authority and combat/custody limits remain the
+  acceptance contract; passive tick observations do not supply a pass.
+- Failed native encounter rollback checks exact registration in the original
+  entity section as well as the native UUID owner. Public lookup alone excludes
+  HIDDEN registered bodies. The existing synchronous failed-wave scope,
+  canonical encounter, pending marker, live-body and committed-mob protections
+  remain required; this change does not authorize later cleanup sweeps.
+- During original core custody, the observer can retreat to a supported point
+  independently of the grounded NPC pickup search. Its bounded search checks
+  loaded room geometry, actual body separation and horizontal clearance from
+  the falling core. Every actual observer move is recorded and independently
+  verified; the original NPC search, native pickup and final ownership proof
+  remain required. See [the native acquisition contract](PHASE6_NPC_UNIQUE_ACQUISITION.md).
+- The custody trace at `6fc987f73b5f0d9294d5cc17cc2aed44d32d5b80`
+  recorded continuing native attacks and all six surviving companions rejoining
+  within 200 ticks. The remaining real enemies outlasted the original custody
+  deadline; that failed run does not establish an AI or ownership defect.
+  The fixture therefore explicitly adds stationary assistance by the existing
+  admitted player after verified NPC-attributed boss death. Only the finder's
+  exact live, committed nonboss target can receive an ordinary native attack,
+  with an immutable witness captured from actual native encounter tracking
+  during that boss's death event, before native completion clears the tracking
+  sets. Native `slrKeepFloorAfterBoss` deliberately preserves these creatures;
+  each later input must retain the witnessed body and original instance,
+  encounter and marker identities under that same enabled rule.
+  Assistance comes from the current supported, core-clear position within actual reach,
+  line of sight and full cooldown. Each input is recorded, with at least twenty
+  native ticks between inputs and at most two hundred inside the unchanged
+  4,000-tick custody window. This is player-assisted post-boss custody; original
+  NPC discovery, physical collection and the full funded ownership route still
+  require their separate native proof.
+- The paid-weapon fixture separates its original auction principal from an
+  independently witnessed native salary. Exact paired native market callbacks
+  must retain the original canonical profile, owner, cycle, tick, economics and
+  payable rows. Before and after claim, the buyer retains exactly the original
+  980 principal plus witnessed salary; the seller receives exactly 20 and the
+  original payable disappears. Unexplained money still fails. This reconciles
+  the test-only correction reviewed in PR #219.
+- The Sans steady-eye measurement starts only after actual submitted native
+  geometry matches the received steady state. Its once-started observation
+  window, opacity thresholds and uninterrupted-cast assertions are unchanged.
+  This prevents a preceding render frame from contaminating a later state's
+  complete observation window.
+- A used-vehicle payment's definite recipient refusal retains the entire
+  debited price through the existing transport refund owner before attempting
+  the ordinary refund. Capacity and revision checks precede debit. Ambiguous
+  provider exceptions cannot authorize automatic compensation. See
+  [the payment contract](SYSTEM_TRANSPORT_PAYMENTS.md) for exact semantics and
+  the separate optional-bank reconciliation requirement.
+
+These are candidate corrections, not a new acceptance receipt. Require the
+complete twenty-three-leaf powers run and independent compatibility receipt
+for the exact final source, plus the separate packaged and published-byte
+delivery gates. Native city support remains the documented parking, road-taxi
+and road-freight pilot; broader facility integration and existing-world
+generator migration are separate city development work.
 
 ## Historical INT-01 foundation
 

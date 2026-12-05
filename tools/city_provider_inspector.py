@@ -54,7 +54,7 @@ FIXED_TIME = (1980, 2, 1, 0, 0, 0)  # Gradle's preserveFileTimestamps=false valu
 SHA = re.compile(r"[0-9a-f]{64}\Z")
 REVISION = re.compile(r"[0-9a-f]{40}\Z")
 SCOPE = "optional_stock_cityworld_parking_package_only"
-BUILD_PROPERTIES = {"mod_id": "huntersgates", "mod_version": "0.6.0-alpha.3",
+BUILD_PROPERTIES = {"mod_id": "huntersgates", "mod_version": "0.6.0-alpha.5",
                     "minecraft_version": "1.21.1", "neo_version": "21.1.259"}
 SETTINGS_VALUE = {
     "features": {"includeSchematics": True}, "world": {"maxBuildingFloors": 32, "wildDecoration": "VANILLA"},
@@ -77,7 +77,7 @@ METADATA = {
               "description": "Optional CityWorld parking endpoints for Hunters and Gates. Select Parking Pilot when creating a new world; service commissioning remains explicit."}],
     "dependencies": {MOD_ID: [{"modId": name, "type": kind, "versionRange": version, "ordering": ordering, "side": "BOTH"}
         for name, kind, version, ordering in (
-            ("huntersgates", "required", "[0.6.0-alpha.3]", "AFTER"),
+            ("huntersgates", "required", "[0.6.0-alpha.5]", "AFTER"),
             ("minecraft", "required", "[1.21.1]", "NONE"), ("neoforge", "required", "[21.1.259]", "NONE"),
             ("cityworld", "required", "[7.3.1]", "AFTER"), ("roads", "required", "[2.0.0]", "AFTER"),
             ("tellus", "optional", "[0.8.4]", "AFTER"))]},

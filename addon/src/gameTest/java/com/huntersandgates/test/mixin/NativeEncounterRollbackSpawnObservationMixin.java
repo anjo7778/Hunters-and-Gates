@@ -1,6 +1,7 @@
 package com.huntersandgates.test.mixin;
 
 import com.huntersandgates.test.NativeEncounterRollbackGameTests;
+import com.huntersandgates.test.NativeHiddenEncounterRollbackGameTests;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.Entity;
@@ -21,5 +22,6 @@ public abstract class NativeEncounterRollbackSpawnObservationMixin {
     private static void huntersgates$observeOriginalSpawn(Entity entity, Operation<Void> original) {
         original.call(entity);
         NativeEncounterRollbackGameTests.afterNativeSpawnStabilized(entity);
+        NativeHiddenEncounterRollbackGameTests.afterNativeSpawnStabilized(entity);
     }
 }

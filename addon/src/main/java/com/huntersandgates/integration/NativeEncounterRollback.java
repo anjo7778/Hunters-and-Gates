@@ -41,7 +41,10 @@ public final class NativeEncounterRollback {
                 && (!tag.contains("slrdungeons_ability_add", Tag.TAG_BYTE)
                     || tag.getByte("slrdungeons_ability_add") != 0);
         int markerMatches = (int) encounter.markers().stream().filter(value -> marker.equals(value.id())).count();
-        return new FailedEncounterRollback.Observation(body, body.getUUID(), level.getEntity(body.getUUID()),
+        // The public lookup excludes registered bodies in HIDDEN sections.
+        // Require the native UUID owner and the exact existing section member.
+        return new FailedEncounterRollback.Observation(body, body.getUUID(),
+                NativeEntityRegistration.contains(level, body) ? body : null,
                 body.level(), instance.encounter(encounter.key()).orElse(null),
                 tag.getString("slr_dungeon_instance"), tag.getString("slr_dungeon_encounter"), markerMatches,
                 true, body.isAlive(), body.isRemoved(), instance.dimension().equals(level.dimension()),

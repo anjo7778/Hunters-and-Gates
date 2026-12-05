@@ -1381,7 +1381,7 @@ def prepareCityProviderPackage = tasks.register('prepareCityProviderPackage', Ex
     outputs.file cityProviderPackageMetadata
     outputs.upToDateWhen { false }
     doFirst {
-        if (project.version.toString() != '0.6.0-alpha.3' || mod_id != 'huntersgates'
+        if (project.version.toString() != '0.6.0-alpha.5' || mod_id != 'huntersgates'
                 || minecraft_version != '1.21.1' || neo_version != '21.1.259')
             throw new GradleException('The optional provider requires the exact reviewed addon, Minecraft and NeoForge build properties.')
         if (cityTerrainCandidate != null || currencyCandidate || taczCandidate != null)

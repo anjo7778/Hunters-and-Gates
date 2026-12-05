@@ -61,7 +61,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.ChunkPos;
@@ -73,13 +75,17 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.entity.HunterEntity;
 import net.solocraft.entity.Portal12Entity;
+import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
 import static com.huntersandgates.society.commerce.CommerceState.*;
 
 /**
@@ -137,6 +143,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         static final int CHECKPOINT_FILE_LIMIT=8*1024*1024;
         static final long CHECKPOINT_NBT_BUDGET=64L*1024*1024;
         static final int MAX_NATIVE_RETURN_RECOVERY_DAYS=7;
+        static final double CORE_OBSERVER_COLUMN_MARGIN=.5;
+        static final int CORE_ASSISTANCE_LIMIT=200,CORE_ASSISTANCE_INTERVAL=20,CORE_ASSISTANCE_DAMAGE_LIMIT=8;
+        static final int CORE_ORIGIN_LIMIT=64,CORE_ORIGIN_ENCOUNTER_LIMIT=64,CORE_ORIGIN_TRACKED_LIMIT=256;
+        static final List<String> CORE_ORIGIN_TAGS=List.of("slr_dungeon_spawned","slr_dungeon_instance",
+            "slr_dungeon_encounter","slr_dungeon_marker","slr_dungeon_pending_track","slrdungeons_ability_add");
+        static final List<Vec3> CORE_OBSERVER_COLUMNS=List.of(new Vec3(3,0,0),new Vec3(-3,0,0),
+            new Vec3(0,0,3),new Vec3(0,0,-3),new Vec3(3,0,3),new Vec3(-3,0,3),
+            new Vec3(3,0,-3),new Vec3(-3,0,-3));
         final List<SocietyHunterProfile> profiles=new ArrayList<>();
         final java.util.Map<String,java.util.Map<String,Long>> checkpointReads=new LinkedHashMap<>();
         java.util.Map<String,Object> firstMeleeGuardFailure=java.util.Map.of();
@@ -148,6 +162,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         int unavailableAltarObservations,altarGeometryRecoveries;
         long firstAltarGeometryRecovery=-1;
         boolean waitingForAltarGeometry;
+        int combatNativePostTicks;
+        java.util.Map<String,Object> firstCombatPostTicks=java.util.Map.of(),lastCombatPostTicks=java.util.Map.of();
+        java.util.Map<String,Object> firstCombatPostTargetTicks=java.util.Map.of(),lastCombatPostTargetTicks=java.util.Map.of();
+        String combatTickReadFailure="none";
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         record PausedHelper(HunterEntity body,UUID bodyId,SocietyHunterProfile profile,UUID profileId,boolean priorNoAi,boolean fixtureCreated){}
         final java.util.Map<HunterEntity,PausedHelper> pausedHelpers=new java.util.IdentityHashMap<>();
@@ -190,6 +208,32 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         int returnInjuryDays,recoveryCycles;
         boolean returnInjured,returnRecoveryChecked,originalFrameHeldUntilRecovery;
         ItemStack usedBearer,prerequisiteFrame;
+        ItemStack assistanceOriginalMain=ItemStack.EMPTY,assistanceOriginalOff=ItemStack.EMPTY;
+        java.util.Map<String,Object> assistanceOriginalPlayerStats=java.util.Map.of();
+        final List<java.util.Map<String,Object>> assistanceRecords=new ArrayList<>();
+        int assistanceAttempts,assistanceAttackEvents,assistanceCanceledInputs,assistanceDamageEvents,assistanceTargetDeaths;
+        double assistanceAttributedDamage;
+        long lastAssistanceTick=Long.MIN_VALUE;
+        AssistanceInput activeAssistance;
+        Consumer<AttackEntityEvent> assistanceAttackObserver;
+        Consumer<LivingDamageEvent.Post> assistanceDamageObserver;
+        Consumer<LivingDeathEvent> assistanceOriginObserver;
+        LivingDeathEvent assistanceOriginDeath;
+        long assistanceOriginTick=-1;
+        int assistanceOriginCaptures,assistanceOriginEncounters,assistanceOriginTracked;
+        boolean assistanceOriginOverflow,assistanceOriginIncomplete,assistanceOriginKeepFloor;
+        record CommittedTarget(int ordinal,LivingEntity body,UUID id,EntityType<?> type,
+                DungeonInstanceSavedData.Instance instance,DungeonInstanceSavedData.EncounterState encounter,
+                DungeonInstanceSavedData.EncounterMarker marker,CompoundTag tags,java.util.Map<String,Object> receipt){}
+        final java.util.Map<LivingEntity,CommittedTarget> assistanceOrigins=new java.util.IdentityHashMap<>();
+        static final class AssistanceInput {
+            final LivingEntity target;
+            final List<java.util.Map<String,Object>> damage=new ArrayList<>();
+            AttackEntityEvent event;
+            int attackEvents;
+            boolean nativeFrame,damageOverflow;
+            AssistanceInput(LivingEntity target){this.target=target;}
+        }
 
         Fixture(GameTestHelper helper){super(helper);}
         @Override String runProperty(){return PROPERTY;}
@@ -203,6 +247,38 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         }
         @Override void observe(){
             super.observe();
+            // Observe only the synchronous native input below. Never post,
+            // cancel, replace or infer damage events from a health difference.
+            assistanceAttackObserver=event->{
+                var input=activeAssistance;
+                if(input==null||event.getEntity()!=hunter.player||event.getTarget()!=input.target)return;
+                input.attackEvents++;
+                if(input.event==null){input.event=event;input.nativeFrame=nativePlayerAttackOnStack();}
+            };
+            assistanceDamageObserver=event->{
+                var input=activeAssistance;
+                if(input==null||event.getEntity()!=input.target||event.getSource().getEntity()!=hunter.player
+                        ||event.getSource().getDirectEntity()!=hunter.player||!event.getSource().is(DamageTypes.PLAYER_ATTACK))return;
+                if(input.damage.size()>=CORE_ASSISTANCE_DAMAGE_LIMIT){input.damageOverflow=true;return;}
+                var damage=new LinkedHashMap<String,Object>();
+                damage.put("target",event.getEntity().getStringUUID());damage.put("source",hunter.player.getStringUUID());
+                damage.put("direct_source",event.getSource().getDirectEntity().getStringUUID());
+                damage.put("damage_type",event.getSource().typeHolder().unwrapKey().orElseThrow().location().toString());
+                double amount=event.getNewDamage();damage.put("amount",amount);
+                damage.put("native_player_attack_frame",nativePlayerAttackOnStack());
+                input.damage.add(damage);
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,true,AttackEntityEvent.class,assistanceAttackObserver);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDamageEvent.Post.class,assistanceDamageObserver);
+            assistanceOriginObserver=event->{
+                if(event.getEntity()==boss&&event.getSource().getEntity()==raidBody
+                        &&event.getSource().getDirectEntity()==raidBody&&event.getSource().is(DamageTypes.MOB_ATTACK))
+                    captureCommittedTargets(event);
+            };
+            // The native completion listener is LOWEST. This read-only HIGHEST
+            // observation sees committed tracking before KEEP_FLOOR preserves
+            // living bodies while native completion clears those tracking sets.
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,false,LivingDeathEvent.class,assistanceOriginObserver);
             // Observe the original native drop before any pickup tick. These listeners
             // never cancel, retarget, preserve, replace or collect an item.
             coreDropObserver=event->{
@@ -226,6 +302,17 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     ItemStack.matches(event.getOriginalStack(),observedCoreStack)?"original_stack":"different_stack");
             };
             coreTickObserver=event->{
+                if(event.getEntity()==raidBody&&stage==4){
+                    combatNativePostTicks++;
+                    try{
+                        var bodyTicks=nativeCombatTickState(raidBody);
+                        var targetTicks=nativeCombatTickState(raidBody.getTarget());
+                        if(firstCombatPostTicks.isEmpty()){
+                            firstCombatPostTicks=bodyTicks;firstCombatPostTargetTicks=targetTicks;
+                        }
+                        lastCombatPostTicks=bodyTicks;lastCombatPostTargetTicks=targetTicks;
+                    }catch(RuntimeException failure){combatTickReadFailure=failure.getClass().getName();}
+                }
                 if(event.getEntity()==raidBody&&raidBody.tickCount%20==0&&originalDrop!=null
                         &&coreTrace!=null&&coreTrace.accepts(observedCoreDrop,"native_tick"))observeCoreEligibility();
             };
@@ -356,6 +443,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             prerequisiteFrame=new ItemStack(ArtifactContent.AEGIS_FRAME.get());
             hunter.player.setItemInHand(InteractionHand.OFF_HAND,prerequisiteFrame);
             hunter.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ArtifactContent.GUARDIAN_PENDANT.get()));
+            assistanceOriginalMain=hunter.player.getMainHandItem().copy();
+            assistanceOriginalOff=hunter.player.getOffhandItem().copy();
+            assistanceOriginalPlayerStats=assistancePlayerStats();
             helperObserver=event->{
                 if(event.getLevel()==dungeon&&event.getEntity() instanceof HunterEntity body
                     &&StackWalker.getInstance().walk(frames->frames.anyMatch(f->f.getClassName().equals(GateEntryManager.class.getName())
@@ -800,6 +890,98 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         static List<Double> boxCoordinates(net.minecraft.world.phys.AABB box){
             return List.of(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ);
         }
+        /** Failure-only reads of the seven already captured objects. No native
+         * profile/admission lookup, entity scan, or replacement is performed. */
+        void originalHelperFailureFacts(LinkedHashMap<String,Object> facts){
+            facts.put("captured_helper_count",pausedHelpers.size());
+            int index=0;
+            for(var saved:pausedHelpers.values().stream().sorted(java.util.Comparator.comparing(value->value.bodyId().toString())).limit(7).toList()){
+                var body=saved.body();var target=body.getTarget();var tag=body.getPersistentData();
+                var state=new LinkedHashMap<String,Object>();
+                state.put("body",saved.bodyId().toString());state.put("profile",saved.profileId().toString());
+                state.put("loaded",dungeon.getEntity(saved.bodyId())==body);state.put("same_uuid",saved.bodyId().equals(body.getUUID()));
+                state.put("alive",body.isAlive());state.put("removed",String.valueOf(body.getRemovalReason()));
+                state.put("no_ai",body.isNoAi());state.put("position",coordinates(body.position()));
+                state.put("health",List.of(body.getHealth(),body.getMaxHealth()));
+                facts.put("helper_"+index+"_body",state);
+                var combat=new LinkedHashMap<String,Object>();
+                combat.put("uuid",target==null?"none":target.getStringUUID());
+                combat.put("type",target==null?"none":net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());
+                combat.put("alive",target!=null&&target.isAlive());
+                combat.put("position",target==null?List.of():coordinates(target.position()));
+                combat.put("health",target==null?List.of():List.of(target.getHealth(),target.getMaxHealth()));
+                combat.put("last_decision",tag.contains("hs_ai_last_decision",Tag.TAG_LONG)?tag.getLong("hs_ai_last_decision"):"missing");
+                combat.put("global_ready",tag.contains("hs_ai_global_ready",Tag.TAG_LONG)?tag.getLong("hs_ai_global_ready"):"missing");
+                facts.put("helper_"+index+"_target",combat);index++;
+            }
+        }
+        void finderGeometryFailureFacts(LinkedHashMap<String,Object> facts,LivingEntity target){
+            facts.put("target_distance_squared",target==null?"none":raidBody.distanceToSqr(target));
+            facts.put("target_line_of_sight",target==null?"none":
+                loadedCoreFootprint(new AABB(raidBody.getEyePosition(),target.getEyePosition()))
+                    ?raidBody.hasLineOfSight(target):"unobserved_unloaded_or_wide");
+            var path=raidBody.getNavigation().getPath();var end=path==null?null:path.getEndNode();
+            facts.put("npc_path_end",end==null?List.of():List.of(end.x,end.y,end.z));
+        }
+        /** Passive reads of the exact original objects. No chunk load, ticket,
+         * movement, AI, target, native clock or cooldown is changed. The first
+         * and last Post snapshots prove actual native body-tick delivery. */
+        java.util.Map<String,Object> nativeCombatTickState(Entity body){
+            if(body==null)return java.util.Map.of();
+            var chunk=body.chunkPosition();var row=new LinkedHashMap<String,Object>();
+            row.put("body",body.getStringUUID());row.put("ticks",body.tickCount);
+            row.put("home_tick",home.getGameTime());row.put("dungeon_tick",dungeon.getGameTime());
+            row.put("position",coordinates(body.position()));row.put("chunk",List.of(chunk.x,chunk.z));
+            row.put("entity_ticking",dungeon.isPositionEntityTicking(body.blockPosition()));
+            row.put("entities_loaded",dungeon.areEntitiesLoaded(chunk.toLong()));
+            row.put("forced",dungeon.getForcedChunks().contains(chunk.toLong()));
+            row.put("fixture_ticket",tickets.containsKey(chunk.toLong()));
+            row.put("inside_lair",lair!=null&&lair.bounds().contains(body.blockPosition()));
+            return java.util.Map.copyOf(row);
+        }
+        void observeCombatTickDeadline(long now){
+            new NativeFailureObservation("npc_original_boss_native_ticks",line->
+                org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line)).capture(()->{
+                    var facts=new LinkedHashMap<String,Object>();var tag=raidBody.getPersistentData();
+                    facts.put("home_game_time",now);facts.put("dungeon_game_time",dungeon.getGameTime());
+                    facts.put("actual_finder_post_ticks",combatNativePostTicks);
+                    facts.put("first_finder_post",firstCombatPostTicks);facts.put("last_finder_post",lastCombatPostTicks);
+                    facts.put("first_post_target",firstCombatPostTargetTicks);facts.put("last_post_target",lastCombatPostTargetTicks);
+                    facts.put("deadline_finder",nativeCombatTickState(raidBody));
+                    facts.put("deadline_target",nativeCombatTickState(raidBody.getTarget()));
+                    facts.put("lair_min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()));
+                    facts.put("lair_max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()));
+                    facts.put("fixture_ticket_count",tickets.size());facts.put("tick_read_failure",combatTickReadFailure);
+                    for(String key:List.of("hs_ai_last_decision","hs_ai_global_ready","hs_move_next_think",
+                            "hs_move_next_attack","hs_move_attack_commit_until","hs_move_last_attack"))
+                        facts.put(key,tag.contains(key,Tag.TAG_LONG)?tag.getLong(key):"missing");
+                    String intent=tag.getString("hs_move_intent");
+                    facts.put("hs_move_intent",intent.substring(0,Math.min(64,intent.length())));
+                    return facts;
+                });
+        }
+        void observeCombatDeadline(long now){
+            observeCombatTickDeadline(now);
+            new NativeFailureObservation("npc_original_boss_combat",line->
+                org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line)).capture(()->{
+                    var facts=new LinkedHashMap<String,Object>();var target=raidBody.getTarget();
+                    facts.put("elapsed_native_ticks",now-stageTick);facts.put("total_elapsed_ticks",now-startedTick);
+                    facts.put("npc_uuid",raidBody.getStringUUID());facts.put("npc_position",coordinates(raidBody.position()));
+                    facts.put("npc_loaded",dungeon.getEntity(raidBody.getUUID())==raidBody);facts.put("npc_no_ai",raidBody.isNoAi());
+                    facts.put("npc_health",List.of(raidBody.getHealth(),raidBody.getMaxHealth()));
+                    facts.put("npc_navigation_done",raidBody.getNavigation().isDone());
+                    facts.put("boss_uuid",boss.getStringUUID());facts.put("boss_health",List.of(boss.getHealth(),boss.getMaxHealth()));
+                    facts.put("target_uuid",target==null?"none":target.getStringUUID());
+                    facts.put("target_type",target==null?"none":net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());
+                    facts.put("target_position",target==null?List.of():coordinates(target.position()));
+                    facts.put("target_health",target==null?List.of():List.of(target.getHealth(),target.getMaxHealth()));
+                    facts.put("ordinary_refusal_observed",ordinaryMeleeRefused);facts.put("controlled_attacks",attacks);
+                    facts.put("altar_open",DivineAltars.isOpen((DungeonMobEntity)boss));
+                    facts.put("altar_window_ticks",DivineAltars.windowTicksLeft((DungeonMobEntity)boss));
+                    facts.put("native_hits",nativeHits);facts.put("altar_strikes",altarStrikes);
+                    finderGeometryFailureFacts(facts,target);originalHelperFailureFacts(facts);return facts;
+                });
+        }
         boolean approachForNpcMelee(boolean expectProtected)throws Exception{
             var god=(DungeonMobEntity)boss;
             boolean protectedBefore=GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody));
@@ -838,6 +1020,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             return true;
         }
         @Override void fight(long now)throws Exception{
+            if(now-stageTick>=10_000)observeCombatDeadline(now);
             helper.assertTrue(now-stageTick<10_000&&attacks<400&&raidBody.isAlive(),"Real native NPC combat is finite: "+status());
             helper.assertTrue(originalGateUnloaded&&gateAbsent(),"The real NPC fight never reloads or force-loads its original remote gate");
             var god=(DungeonMobEntity)boss;
@@ -872,8 +1055,484 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         }
         boolean observedMissingReturn,observedUncollectedCore;
         int custodyObserverSteps,custodyCollectionApproaches;
+        int observerRetreatSearches,observerRetreatUnavailable,observerRetreatDeferred,observerRetreatMaxCandidates;
+        final List<java.util.Map<String,Object>> observerRetreatMoves=new ArrayList<>();
         long custodyCombatTicks;
+        int custodyDiagnosticSnapshots,custodyDiagnosticTargetRecords,custodyDiagnosticTargetChanges;
+        int custodyDiagnosticHealthDecreases,custodyDiagnosticHealthIncreases;
+        long custodyDiagnosticTicks,lastCustodyDiagnosticTick=Long.MIN_VALUE,lastCustodyDiagnosticSnapshot=Long.MIN_VALUE;
+        double custodyDiagnosticObservedHealthLoss,custodyDiagnosticObservedHealthGain;
+        float custodyDiagnosticPreviousHealth;
+        LivingEntity custodyDiagnosticPreviousTarget;
+        net.minecraft.world.level.pathfinder.Path custodyDiagnosticPreviousPath;
+        boolean custodyDiagnosticInitialized,custodyDiagnosticReadFailure;
+        record ObserverRetreat(Vec3 position,int column,int depth,int checked){}
         record CoreApproach(Vec3 npc,Vec3 observer){}
+        /** Bounded copies of existing scalar tags. Never invokes a native
+         * decision, authority lookup, profile initializer or power helper. */
+        java.util.Map<String,Object> custodyStoredTags(CompoundTag tag,String... keys){
+            var row=new LinkedHashMap<String,Object>();
+            for(String key:keys){
+                Object value="missing";
+                if(tag.hasUUID(key))value=tag.getUUID(key).toString();
+                else if(tag.get(key) instanceof net.minecraft.nbt.NumericTag number)value=number.getAsNumber();
+                else if(tag.contains(key,Tag.TAG_STRING)){
+                    String text=tag.getString(key);value=text.substring(0,Math.min(96,text.length()));
+                    if(text.length()>96)row.put(key+"_truncated",true);
+                }
+                row.put(key,value);
+            }
+            return row;
+        }
+        java.util.Map<String,Object> custodyProfileState(SocietyHunterProfile profile){
+            var row=new LinkedHashMap<String,Object>();
+            row.put("profile",profile.hunterId.toString());row.put("canonical",civic.data.getHunterProfile(profile.hunterId)==profile);
+            row.put("status",String.valueOf(profile.status));row.put("operational_state",String.valueOf(profile.operationalState));
+            row.put("class",String.valueOf(profile.hunterClass));row.put("rank",String.valueOf(profile.rank));
+            row.put("fatigue",profile.combatFatigue);row.put("aggression",profile.aggression);
+            row.put("strategy",String.valueOf(profile.combatStrategy));row.put("personality",String.valueOf(profile.combatPersonality));
+            return row;
+        }
+        void observeCustodyHelpers(int snapshot){
+            int index=0;
+            for(var saved:pausedHelpers.values().stream().sorted(java.util.Comparator.comparing(value->value.bodyId().toString())).limit(7).toList()){
+                new NativeFailureObservation("npc_custody_"+snapshot+"_helper_"+index++,line->LogUtils.getLogger().info(line)).capture(()->{
+                    var facts=new LinkedHashMap<String,Object>();var body=saved.body();var target=body.getTarget();
+                    facts.put("snapshot",snapshot);facts.put("helper_limit",7);facts.put("body",saved.bodyId().toString());
+                    facts.put("native_ticks",body.tickCount);facts.put("loaded",dungeon.getEntity(saved.bodyId())==body);
+                    facts.put("alive",body.isAlive());facts.put("removed",String.valueOf(body.getRemovalReason()));
+                    facts.put("no_ai",body.isNoAi());facts.put("position",coordinates(body.position()));
+                    facts.put("health",List.of(body.getHealth(),body.getMaxHealth()));facts.put("profile",custodyProfileState(saved.profile()));
+                    facts.put("stored_ai",custodyStoredTags(body.getPersistentData(),"hs_ai_fatigue","hs_ai_last_decision",
+                        "hs_ai_global_ready","hs_move_intent","hs_move_last_attack"));
+                    facts.put("target",target==null?"none":target.getStringUUID());
+                    facts.put("target_type",target==null?"none":net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());
+                    facts.put("target_position",target==null?List.of():coordinates(target.position()));
+                    facts.put("target_health",target==null?List.of():List.of(target.getHealth(),target.getMaxHealth()));
+                    return facts;
+                });
+            }
+        }
+        /** At most 22 passive snapshots: first, every 200 original custody
+         * ticks, and the existing deadline. Target changes have a separate
+         * sixteen-record cap. Health differences are observations, not damage
+         * attribution. Nothing here changes native combat or acceptance. */
+        void observeCustodyCombat(long now){
+            if(lastCustodyDiagnosticTick==now)return;
+            lastCustodyDiagnosticTick=now;
+            try{
+                long elapsed=now-stageTick;var target=raidBody.getTarget();custodyDiagnosticTicks++;
+                float health=target==null?0:target.getHealth();
+                if(custodyDiagnosticInitialized&&target==custodyDiagnosticPreviousTarget&&target!=null){
+                    if(health<custodyDiagnosticPreviousHealth){custodyDiagnosticHealthDecreases++;custodyDiagnosticObservedHealthLoss+=custodyDiagnosticPreviousHealth-health;}
+                    if(health>custodyDiagnosticPreviousHealth){custodyDiagnosticHealthIncreases++;custodyDiagnosticObservedHealthGain+=health-custodyDiagnosticPreviousHealth;}
+                }
+                boolean changed=custodyDiagnosticInitialized&&target!=custodyDiagnosticPreviousTarget;
+                if(changed)custodyDiagnosticTargetChanges++;
+                if((!custodyDiagnosticInitialized||changed)&&custodyDiagnosticTargetRecords<16){
+                    int record=++custodyDiagnosticTargetRecords;
+                    new NativeFailureObservation("npc_custody_target_"+record,line->LogUtils.getLogger().info(line)).capture(()->{
+                        var facts=new LinkedHashMap<String,Object>();facts.put("record",record);facts.put("record_limit",16);
+                        facts.put("transition",custodyDiagnosticInitialized?"actual_reference_change":"first_observation");
+                        facts.put("custody_elapsed_ticks",elapsed);facts.put("dungeon_game_time",dungeon.getGameTime());
+                        facts.put("previous",custodyDiagnosticPreviousTarget==null?"none":custodyDiagnosticPreviousTarget.getStringUUID());
+                        facts.put("previous_health_at_prior_tick",custodyDiagnosticPreviousHealth);
+                        facts.put("current",target==null?"none":target.getStringUUID());facts.put("current_health",health);
+                        facts.put("current_type",target==null?"none":net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());
+                        return facts;
+                    });
+                }
+                custodyDiagnosticInitialized=true;custodyDiagnosticPreviousTarget=target;custodyDiagnosticPreviousHealth=health;
+                if(custodyDiagnosticSnapshots>=22||lastCustodyDiagnosticSnapshot==now
+                        ||custodyDiagnosticSnapshots>0&&elapsed%200!=0&&elapsed<4000)return;
+                int snapshot=++custodyDiagnosticSnapshots;lastCustodyDiagnosticSnapshot=now;
+                var path=raidBody.getNavigation().getPath();boolean samePath=path==custodyDiagnosticPreviousPath;
+                new NativeFailureObservation("npc_original_custody_snapshot_"+snapshot,line->LogUtils.getLogger().info(line)).capture(()->{
+                    var facts=new LinkedHashMap<String,Object>();var tag=raidBody.getPersistentData();
+                    facts.put("snapshot",snapshot);facts.put("snapshot_limit",22);facts.put("period_ticks",200);facts.put("scalar_string_limit",96);
+                    facts.put("custody_elapsed_ticks",elapsed);facts.put("total_elapsed_ticks",now-startedTick);
+                    facts.put("home_game_time",now);facts.put("dungeon_game_time",dungeon.getGameTime());
+                    facts.put("captured_admission",java.util.Map.of("body",admittedParty.body().toString(),"finder",admittedParty.finder().toString(),
+                        "player",admittedParty.player().toString(),"party",admittedParty.party().toString(),"instance",admittedParty.instance().toString()));
+                    var active=hunter.player.getPersistentData();var rows=active.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
+                    facts.put("original_identity",java.util.Map.of("same_captured_body_uuid",admittedParty.body().equals(raidBody.getUUID()),
+                        "observed_original_body",nativeHelpers.contains(raidBody),"original_profile",admittedParty.finder().equals(finderProfile.hunterId),
+                        "player",hunter.player.getStringUUID(),"roster_rows",rows.size(),"unique_original_row",rows.size()<=64&&exactHelperRow(rows,raidBody.getUUID(),finderProfile.hunterId)));
+                    facts.put("stored_active_party",custodyStoredTags(active,"hs_active_gate_party_id","slr_dungeon_instance","hs_active_gate","hs_active_gate_entered"));
+                    facts.put("npc_native_ticks",nativeCombatTickState(raidBody));facts.put("npc_no_ai",raidBody.isNoAi());
+                    facts.put("npc_health",List.of(raidBody.getHealth(),raidBody.getMaxHealth()));facts.put("npc_velocity",coordinates(raidBody.getDeltaMovement()));
+                    facts.put("npc_bounds",boxCoordinates(raidBody.getBoundingBox()));facts.put("npc_dimensions",List.of(raidBody.getBbWidth(),raidBody.getBbHeight(),raidBody.getEyeHeight()));
+                    facts.put("npc_profile",custodyProfileState(finderProfile));
+                    facts.put("stored_native_ai",custodyStoredTags(tag,"hs_ai_fatigue","hs_ai_initialized","hs_ai_last_decision","hs_ai_global_ready","hs_ai_combat_started"));
+                    facts.put("stored_native_skill",custodyStoredTags(tag,"hs_ai_last_skill","hs_ai_personality","hs_ai_strategy"));
+                    var carrier=(com.huntersandgates.society.NativeGrowthCarrier)(Object)finderProfile;var powers=carrier.hg$getPowers();
+                    facts.put("stored_power_state",powers==null?java.util.Map.of("present",false):java.util.Map.of("present",true,
+                        "profile",powers.hunterId().toString(),"family",powers.familyId(),"global_ready_at",powers.globalReadyAt(),
+                        "earned_mastery",powers.earnedMastery().name(),"portfolio_families",powers.portfolio().families().size(),
+                        "cooldown_count",powers.readyAt().size(),"observed_cooldown_limit",4));
+                    var deadlines=new LinkedHashMap<String,Long>();
+                    if(powers!=null)powers.readyAt().entrySet().stream().sorted(java.util.Map.Entry.comparingByKey()).limit(4)
+                        .forEach(entry->deadlines.put(entry.getKey(),entry.getValue()));
+                    facts.put("stored_power_deadlines",deadlines);
+                    facts.put("stored_movement_clocks",custodyStoredTags(tag,"hs_move_next_think","hs_move_next_attack","hs_move_last_attack","hs_move_attack_commit_until","hs_move_last_fatigue"));
+                    facts.put("stored_movement_destination",custodyStoredTags(tag,"hs_move_intent","hs_move_target","hs_move_intent_until","hs_move_last_command","hs_move_dest_x","hs_move_dest_y","hs_move_dest_z"));
+                    facts.put("stored_attack_check",custodyStoredTags(tag,"hs_move_pending_attack_check","hs_move_pending_attack_hp","hs_move_pending_attack_frontal"));
+                    facts.put("stored_reasoning",custodyStoredTags(tag,"hs_reason_last_opening_score","hs_reason_last_opening","hs_reason_target","hs_reason_successful_attacks","hs_reason_missed_attacks","hs_reason_frontal_failures"));
+                    var pathFacts=new LinkedHashMap<String,Object>();pathFacts.put("present",path!=null);pathFacts.put("navigation_done",raidBody.getNavigation().isDone());
+                    pathFacts.put("reference_identity_hash",path==null?0:System.identityHashCode(path));
+                    pathFacts.put("same_reference_as_prior_snapshot",snapshot==1?"unobserved":samePath);
+                    pathFacts.put("node_count",path==null?-1:path.getNodeCount());pathFacts.put("next_node_index",path==null?-1:path.getNextNodeIndex());
+                    pathFacts.put("can_reach",path!=null&&path.canReach());
+                    var next=path==null||path.isDone()?null:path.getNextNode();var end=path==null?null:path.getEndNode();
+                    pathFacts.put("next_node",next==null?List.of():List.of(next.x,next.y,next.z));
+                    pathFacts.put("end_node",end==null?List.of():List.of(end.x,end.y,end.z));
+                    pathFacts.put("target",path==null?List.of():List.of(path.getTarget().getX(),path.getTarget().getY(),path.getTarget().getZ()));facts.put("native_path",pathFacts);
+                    facts.put("target_native_ticks",nativeCombatTickState(target));facts.put("target_uuid",target==null?"none":target.getStringUUID());
+                    facts.put("target_type",target==null?"none":net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());
+                    facts.put("target_alive",target!=null&&target.isAlive());facts.put("target_health",target==null?List.of():List.of(target.getHealth(),target.getMaxHealth()));
+                    facts.put("target_velocity",target==null?List.of():coordinates(target.getDeltaMovement()));
+                    facts.put("target_native_state",target instanceof DungeonMobEntity mob?String.valueOf(mob.state()):"not_dungeon_mob");
+                    facts.put("target_bounds",target==null?List.of():boxCoordinates(target.getBoundingBox()));
+                    facts.put("target_dimensions",target==null?List.of():List.of(target.getBbWidth(),target.getBbHeight(),target.getEyeHeight()));
+                    facts.put("target_current_enemy",target instanceof Mob mob&&mob.getTarget()!=null?mob.getTarget().getStringUUID():"none");
+                    facts.put("target_provenance",target==null?java.util.Map.of():custodyStoredTags(target.getPersistentData(),
+                        "slr_dungeon_instance","slr_dungeon_encounter","slr_dungeon_marker","slr_dungeon_pending_track","slrdungeons_ability_add"));
+                    boolean loadedSight=target!=null&&target.level()==dungeon&&loadedCoreFootprint(new AABB(raidBody.getEyePosition(),target.getEyePosition()));
+                    facts.put("target_geometry",java.util.Map.of("distance_squared",target==null?-1:raidBody.distanceToSqr(target),
+                        "basic_reach_from_native_widths",target==null?-1:1.25+.5*raidBody.getBbWidth()+.5*target.getBbWidth(),
+                        "loaded_sight_footprint",loadedSight,"line_of_sight",loadedSight?raidBody.hasLineOfSight(target):"unobserved"));
+                    facts.put("observed_health_changes",java.util.Map.of("ticks",custodyDiagnosticTicks,"target_changes",custodyDiagnosticTargetChanges,
+                        "target_records",custodyDiagnosticTargetRecords,"target_record_limit",16,"health_decrease_observations",custodyDiagnosticHealthDecreases,
+                        "health_increase_observations",custodyDiagnosticHealthIncreases,"health_decreases",custodyDiagnosticObservedHealthLoss,"health_increases",custodyDiagnosticObservedHealthGain));
+                    return facts;
+                });
+                custodyDiagnosticPreviousPath=path;observeCustodyHelpers(snapshot);
+            }catch(RuntimeException failure){
+                if(custodyDiagnosticReadFailure)return;custodyDiagnosticReadFailure=true;
+                new NativeFailureObservation("npc_custody_diagnostic_read",line->LogUtils.getLogger().info(line))
+                    .capture(()->java.util.Map.of("observation_read_failure",failure.getClass().getName()));
+            }
+        }
+        boolean liveOriginalCoreForObserver(ItemEntity drop){
+            return drop==observedCoreDrop&&originalDrop!=null&&originalDrop.equals(drop.getUUID())
+                &&originalDrops.stream().anyMatch(original->original==drop)&&drop.level()==dungeon
+                &&drop.isAlive()&&!drop.isRemoved()&&dungeon.getEntity(originalDrop)==drop
+                &&ItemStack.matches(originalCore,drop.getItem())&&drop.getItem().getCount()==1
+                &&raidBody.isAlive()&&!raidBody.isRemoved()&&raidBody.level()==dungeon
+                &&dungeon.getEntity(raidBody.getUUID())==raidBody&&nativeHelpers.contains(raidBody)
+                &&hunter.player.isAlive()&&!hunter.player.isRemoved()&&hunter.player.serverLevel()==dungeon
+                &&admittedParty.body().equals(raidBody.getUUID())&&admittedParty.player().equals(hunter.player.getUUID())
+                &&admittedParty.finder().equals(finderProfile.hunterId)&&admittedParty.instance().equals(instance.id())
+                &&admittedParty.equals(NativeAegisDiscovery.npcParty(raidBody,instance.id()));
+        }
+        /** Independent observer search: eight columns and fourteen floor levels,
+         * never the NPC's thirty-nine pickup slots or an item-physics control. */
+        ObserverRetreat coreObserverRetreat(ItemEntity drop){
+            Vec3 selected=null;int column=-1,depth=-1,checked=0;
+            double closest=Double.POSITIVE_INFINITY;
+            int top=BlockPos.containing(drop.position()).getY();
+            for(int index=0;index<CORE_OBSERVER_COLUMNS.size();index++)for(int down=0;down<14;down++){
+                checked++;var offset=CORE_OBSERVER_COLUMNS.get(index);
+                var position=new Vec3(drop.getX()+offset.x,top-down,drop.getZ()+offset.z);
+                double distance=hunter.player.position().distanceToSqr(position);
+                if(distance>16||!lair.bounds().contains(BlockPos.containing(position))
+                        ||!supportedCorePosition(hunter.player,position))continue;
+                var box=hunter.player.getBoundingBox().move(position.subtract(hunter.player.position()));
+                if(raidBody.getBoundingBox().intersects(box)||!outsideCorePickup(box,drop.getBoundingBox())
+                        ||!outsideCorePickupColumn(box,drop.getBoundingBox()))continue;
+                if(distance<closest){selected=position;closest=distance;column=index;depth=down;}
+            }
+            return new ObserverRetreat(selected,column,depth,checked);
+        }
+        java.util.Map<String,Object> observerNpcState(){
+            var target=raidBody.getTarget();var path=raidBody.getNavigation().getPath();var row=new LinkedHashMap<String,Object>();
+            row.put("position",coordinates(raidBody.position()));row.put("velocity",coordinates(raidBody.getDeltaMovement()));
+            row.put("bounds",boxCoordinates(raidBody.getBoundingBox()));
+            row.put("target",target==null?"none":target.getStringUUID());row.put("target_alive",target!=null&&target.isAlive());
+            row.put("no_ai",raidBody.isNoAi());row.put("health",raidBody.getHealth());
+            row.put("path_node_count",path==null?-1:path.getNodeCount());row.put("path_next_node",path==null?-1:path.getNextNodeIndex());
+            row.put("path_target",path==null?List.of():List.of(path.getTarget().getX(),path.getTarget().getY(),path.getTarget().getZ()));
+            return java.util.Map.copyOf(row);
+        }
+        java.util.Map<String,Object> observerCoreState(ItemEntity drop){
+            var row=new LinkedHashMap<String,Object>();
+            row.put("position",coordinates(drop.position()));row.put("velocity",coordinates(drop.getDeltaMovement()));
+            row.put("bounds",boxCoordinates(drop.getBoundingBox()));
+            row.put("age",drop.getAge());row.put("ticks",drop.tickCount);
+            row.put("pickup_delay",(int)drop.saveWithoutId(new CompoundTag()).getShort("PickupDelay"));
+            row.put("count",drop.getItem().getCount());row.put("stack_matches_original",ItemStack.matches(originalCore,drop.getItem()));
+            return java.util.Map.copyOf(row);
+        }
+        static boolean nativePlayerAttackOnStack(){
+            return StackWalker.getInstance().walk(frames->frames.anyMatch(frame->
+                frame.getClassName().equals(Player.class.getName())&&frame.getMethodName().equals("attack")));
+        }
+        java.util.Map<String,Object> assistancePlayerStats(){
+            var state=hunter.state();
+            return java.util.Map.of("level",state.Level,"strength",state.Strength,"vitality",state.Vitality,
+                "intelligence",state.Intelligence,"speed",state.Speed,"perception",state.perception);
+        }
+        java.util.Map<String,Object> assistancePlayerState(){
+            var player=hunter.player;var state=new LinkedHashMap<String,Object>();
+            state.put("position",coordinates(player.position()));state.put("eye",coordinates(player.getEyePosition()));
+            state.put("bounds",boxCoordinates(player.getBoundingBox()));state.put("velocity",coordinates(player.getDeltaMovement()));
+            state.put("attack_damage",player.getAttributeValue(Attributes.ATTACK_DAMAGE));
+            state.put("attack_speed",player.getAttributeValue(Attributes.ATTACK_SPEED));
+            state.put("entity_range",player.entityInteractionRange());
+            state.put("attack_scale",player.getAttackStrengthScale(.5F));state.put("attack_delay",player.getCurrentItemAttackStrengthDelay());
+            state.put("primary_stats",assistancePlayerStats());return java.util.Map.copyOf(state);
+        }
+        static java.util.Map<String,Object> assistanceTargetState(LivingEntity target){
+            var state=new LinkedHashMap<String,Object>();
+            state.put("position",coordinates(target.position()));state.put("bounds",boxCoordinates(target.getBoundingBox()));
+            state.put("velocity",coordinates(target.getDeltaMovement()));state.put("health",target.getHealth());
+            state.put("max_health",target.getMaxHealth());state.put("alive",target.isAlive());
+            state.put("removed",target.isRemoved());state.put("ticks",target.tickCount);return java.util.Map.copyOf(state);
+        }
+        boolean assistanceHeldOriginals(){
+            return ItemStack.matches(assistanceOriginalMain,hunter.player.getMainHandItem())
+                &&ItemStack.matches(assistanceOriginalOff,hunter.player.getOffhandItem());
+        }
+        static boolean absentOrNativeFalse(CompoundTag tag,String key){
+            return !tag.contains(key)||tag.contains(key,Tag.TAG_BYTE)&&tag.getByte(key)==0;
+        }
+        static CompoundTag assistanceOriginTags(LivingEntity body){
+            var original=body.getPersistentData();var copy=new CompoundTag();
+            for(String key:CORE_ORIGIN_TAGS)if(original.contains(key))copy.put(key,original.get(key).copy());
+            return copy;
+        }
+        void overflowAssistanceOrigin(){assistanceOriginOverflow=true;assistanceOrigins.clear();}
+        void captureCommittedTargets(LivingDeathEvent event){
+            assistanceOriginCaptures++;
+            if(assistanceOriginCaptures!=1){assistanceOrigins.clear();return;}
+            assistanceOriginDeath=event;assistanceOriginTick=home.getGameTime();
+            try{
+            assistanceOriginIncomplete=instance!=null&&!instance.completed();
+            assistanceOriginKeepFloor=SlrGameRules.enabled(dungeon,SlrGameRules.KEEP_FLOOR,true);
+            if(stage!=4||!originalGateUnloaded||assistanceOriginTick<=gateUnloadTick||!assistanceOriginIncomplete
+                    ||!assistanceOriginKeepFloor||lair==null
+                    ||DungeonInstanceSavedData.get(server).getInstance(instance.id()).orElse(null)!=instance)return;
+            var nativeEncounters=instance.encounters();
+            if(nativeEncounters.size()>CORE_ORIGIN_ENCOUNTER_LIMIT){overflowAssistanceOrigin();return;}
+            for(var nativeEncounter:nativeEncounters){
+                assistanceOriginEncounters++;
+                if(nativeEncounter.boss()||!nativeEncounter.activated()||nativeEncounter.completed())continue;
+                if(nativeEncounter.markers().size()>CORE_ORIGIN_ENCOUNTER_LIMIT){overflowAssistanceOrigin();return;}
+                if(nativeEncounter.markers().stream().noneMatch(value->lair.bounds().contains(value.position())))continue;
+                var tracked=nativeEncounter.trackedMobs();
+                if(tracked.size()>CORE_ORIGIN_TRACKED_LIMIT-assistanceOriginTracked){overflowAssistanceOrigin();return;}
+                for(UUID id:tracked.stream().sorted().toList()){
+                    assistanceOriginTracked++;
+                    if(!(dungeon.getEntity(id) instanceof DungeonMobEntity body)||body==boss||id.equals(boss.getUUID())
+                            ||!body.isAlive()||body.isRemoved()||body.level()!=dungeon||!id.equals(body.getUUID())
+                            ||!lair.bounds().contains(body.blockPosition()))continue;
+                    var tag=body.getPersistentData();
+                    if(!tag.contains("slr_dungeon_spawned",Tag.TAG_BYTE)||tag.getByte("slr_dungeon_spawned")!=1
+                            ||!absentOrNativeFalse(tag,"slr_dungeon_pending_track")||!absentOrNativeFalse(tag,"slrdungeons_ability_add")
+                            ||!instance.id().toString().equals(tag.getString("slr_dungeon_instance"))
+                            ||!nativeEncounter.key().equals(tag.getString("slr_dungeon_encounter")))continue;
+                    var matching=nativeEncounter.markers().stream()
+                        .filter(value->value.id().equals(tag.getString("slr_dungeon_marker"))).toList();
+                    if(matching.size()!=1||!lair.bounds().contains(matching.getFirst().position()))continue;
+                    if(assistanceOrigins.containsKey(body)||assistanceOrigins.size()>=CORE_ORIGIN_LIMIT){overflowAssistanceOrigin();return;}
+                    var nativeMarker=matching.getFirst();int ordinal=assistanceOrigins.size()+1;
+                    var receipt=new LinkedHashMap<String,Object>();
+                    receipt.put("ordinal",ordinal);receipt.put("target",body.getStringUUID());
+                    receipt.put("target_type",net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).toString());
+                    receipt.put("instance",instance.id().toString());receipt.put("encounter",nativeEncounter.key());receipt.put("marker",nativeMarker.id());
+                    receipt.put("tracked_at_capture",true);receipt.put("encounter_activated_at_capture",nativeEncounter.activated());
+                    receipt.put("encounter_completed_at_capture",nativeEncounter.completed());receipt.put("unique_marker_at_capture",true);
+                    receipt.put("same_loaded_body_at_capture",dungeon.getEntity(id)==body);
+                    receipt.put("native_spawned_at_capture",true);receipt.put("pending_track_at_capture",tag.getBoolean("slr_dungeon_pending_track"));
+                    receipt.put("ability_add_at_capture",tag.getBoolean("slrdungeons_ability_add"));receipt.put("inside_original_lair_at_capture",true);
+                    assistanceOrigins.put(body,new CommittedTarget(ordinal,body,id,body.getType(),instance,nativeEncounter,
+                        nativeMarker,assistanceOriginTags(body),java.util.Map.copyOf(receipt)));
+                }
+            }
+            }finally{
+                LogUtils.getLogger().info("HG_NPC_CORE_COMMITTED_ORIGIN boss={} source={} captured_elapsed_ticks={} captures={} encounters={} tracked={} witnesses={} incomplete={} keep_floor={} overflow={}",
+                    boss.getStringUUID(),raidBody.getStringUUID(),assistanceOriginTick-startedTick,assistanceOriginCaptures,
+                    assistanceOriginEncounters,assistanceOriginTracked,assistanceOrigins.size(),assistanceOriginIncomplete,
+                    assistanceOriginKeepFloor,assistanceOriginOverflow);
+            }
+        }
+        java.util.Map<String,Object> assistanceOriginReceipt(){
+            var receipt=new LinkedHashMap<String,Object>();var captured=assistanceOriginDeath;
+            receipt.put("policy","original_boss_death_before_native_completion");receipt.put("witness_limit",CORE_ORIGIN_LIMIT);
+            receipt.put("encounter_scan_limit",CORE_ORIGIN_ENCOUNTER_LIMIT);receipt.put("tracked_scan_limit",CORE_ORIGIN_TRACKED_LIMIT);
+            receipt.put("captures",assistanceOriginCaptures);receipt.put("captured_elapsed_ticks",assistanceOriginTick-startedTick);
+            receipt.put("original_boss",captured==null?"none":captured.getEntity().getStringUUID());receipt.put("npc_body",raidBody.getStringUUID());
+            receipt.put("event_source",captured==null||captured.getSource().getEntity()==null?"none":captured.getSource().getEntity().getStringUUID());
+            receipt.put("event_direct_source",captured==null||captured.getSource().getDirectEntity()==null?"none":captured.getSource().getDirectEntity().getStringUUID());
+            receipt.put("event_damage_type",captured==null?"none":captured.getSource().typeHolder().unwrapKey().orElseThrow().location().toString());
+            receipt.put("instance",instance.id().toString());receipt.put("same_final_death_event",captured!=null&&captured==observedDeath);
+            receipt.put("instance_incomplete_at_capture",assistanceOriginIncomplete);receipt.put("keep_floor_at_capture",assistanceOriginKeepFloor);
+            receipt.put("encounters_checked",assistanceOriginEncounters);receipt.put("tracked_bodies_checked",assistanceOriginTracked);
+            receipt.put("overflow",assistanceOriginOverflow);receipt.put("witnesses",assistanceOrigins.values().stream()
+                .sorted(java.util.Comparator.comparingInt(CommittedTarget::ordinal)).map(CommittedTarget::receipt).toList());return receipt;
+        }
+        /** One ordinary stationary player input, only against the exact current
+         * originally committed nonboss target. Native callbacks own every change. */
+        void assistCurrentCommittedTarget(ItemEntity drop,long now){
+            if(stage!=5||afterPhase!=0||core!=null||now-stageTick<=0||now-stageTick>=4000
+                    ||assistanceAttempts>=CORE_ASSISTANCE_LIMIT
+                    ||lastAssistanceTick!=Long.MIN_VALUE&&now-lastAssistanceTick<CORE_ASSISTANCE_INTERVAL)return;
+            boolean death=realDeaths==1&&realDrops==1&&!boss.isAlive()&&observedDeath!=null&&observedDrops!=null
+                &&observedDeath.getEntity()==boss&&observedDrops.getEntity()==boss
+                &&!observedDeath.isCanceled()&&!observedDrops.isCanceled()
+                &&observedDeath.getSource().getEntity()==raidBody&&observedDrops.getSource().getEntity()==raidBody
+                &&observedDeath.getSource().is(DamageTypes.MOB_ATTACK)&&observedDrops.getSource().is(DamageTypes.MOB_ATTACK);
+            boolean restored=helperAiRestoredAt>=stageTick&&helperAiRestoration.size()==pausedHelpers.size();
+            if(!death||!restored||!liveOriginalCoreForObserver(drop)||!assistanceHeldOriginals()
+                    ||DungeonInstanceSavedData.get(server).getInstance(instance.id()).orElse(null)!=instance
+                    ||assistanceOriginOverflow||assistanceOriginCaptures!=1||assistanceOriginDeath!=observedDeath
+                    ||assistanceOriginTick<=gateUnloadTick||assistanceOriginTick>stageTick
+                    ||!assistanceOriginIncomplete||!assistanceOriginKeepFloor||!instance.completed()
+                    ||!SlrGameRules.enabled(dungeon,SlrGameRules.KEEP_FLOOR,true))return;
+            var target=raidBody.getTarget();
+            if(!(target instanceof DungeonMobEntity)||target==boss||target.getUUID().equals(boss.getUUID())
+                    ||!target.isAlive()||target.isRemoved()||target.level()!=dungeon
+                    ||dungeon.getEntity(target.getUUID())!=target||nativeHelpers.contains(target)
+                    ||!com.nexshey.huntersociety.combat.HunterThreatRules.isHostile(raidBody,target))return;
+            var tag=target.getPersistentData();
+            boolean pending=tag.getBoolean("slr_dungeon_pending_track"),ability=tag.getBoolean("slrdungeons_ability_add");
+            boolean allied=target.isAlliedTo(hunter.player)||hunter.player.isAlliedTo(target)
+                ||target.isAlliedTo(raidBody)||raidBody.isAlliedTo(target);
+            String encounterId=tag.getString("slr_dungeon_encounter"),markerId=tag.getString("slr_dungeon_marker");
+            if(!tag.contains("slr_dungeon_spawned",Tag.TAG_BYTE)||tag.getByte("slr_dungeon_spawned")!=1
+                    ||!absentOrNativeFalse(tag,"slr_dungeon_pending_track")||!absentOrNativeFalse(tag,"slrdungeons_ability_add")
+                    ||allied||!instance.id().toString().equals(tag.getString("slr_dungeon_instance")))return;
+            var nativeEncounter=instance.encounter(encounterId).orElse(null);
+            var origin=assistanceOrigins.get(target);
+            if(origin==null||origin.body()!=target||!origin.id().equals(target.getUUID())||origin.type()!=target.getType()
+                    ||origin.instance()!=instance||nativeEncounter!=origin.encounter()||nativeEncounter.boss()
+                    ||!nativeEncounter.completed()||!origin.tags().equals(assistanceOriginTags(target)))return;
+            var matchingMarkers=nativeEncounter.markers().stream().filter(value->markerId.equals(value.id())).toList();
+            if(matchingMarkers.size()!=1||matchingMarkers.getFirst()!=origin.marker())return;
+            var nativeMarker=matchingMarkers.getFirst();
+            boolean inside=lair.bounds().contains(nativeMarker.position())
+                &&lair.bounds().contains(target.blockPosition())&&lair.bounds().contains(raidBody.blockPosition())
+                &&lair.bounds().contains(hunter.player.blockPosition())&&lair.bounds().contains(drop.blockPosition());
+            boolean supported=supportedCorePosition(hunter.player,hunter.player.position());
+            boolean collisionFree=supported&&dungeon.noCollision(hunter.player,hunter.player.getBoundingBox());
+            boolean column=outsideCorePickup(hunter.player.getBoundingBox(),drop.getBoundingBox())
+                &&outsideCorePickupColumn(hunter.player.getBoundingBox(),drop.getBoundingBox());
+            boolean separate=!hunter.player.getBoundingBox().intersects(raidBody.getBoundingBox());
+            boolean loadedSight=loadedCoreFootprint(new AABB(hunter.player.getEyePosition(),target.getEyePosition()));
+            boolean sight=loadedSight&&hunter.player.hasLineOfSight(target);
+            if(!inside||!supported||!collisionFree||!column||!separate||!sight
+                    ||!hunter.player.canInteractWithEntity(target,0)||hunter.player.getAttackStrengthScale(.5F)!=1.0F)return;
+            var beforePlayer=assistancePlayerState();var beforeNpc=observerNpcState();var beforeCore=observerCoreState(drop);
+            var beforeTarget=assistanceTargetState(target);var coreTag=drop.getPersistentData().copy();
+            var beforePosition=hunter.player.position();int beforeNavigation=navigationSteps;
+            double reachSquared=target.getBoundingBox().distanceToSqr(hunter.player.getEyePosition());
+            if(raidBody.getTarget()!=target||!target.isAlive()||!liveOriginalCoreForObserver(drop))return;
+            var originWitness=new LinkedHashMap<String,Object>();originWitness.put("ordinal",origin.ordinal());
+            originWitness.put("same_death_event",assistanceOriginDeath==observedDeath);originWitness.put("same_body_object",origin.body()==target);
+            originWitness.put("same_instance_object",origin.instance()==instance);originWitness.put("same_encounter_object",origin.encounter()==nativeEncounter);
+            originWitness.put("same_marker_object",origin.marker()==nativeMarker);originWitness.put("origin_tags_unchanged",origin.tags().equals(assistanceOriginTags(target)));
+            originWitness.put("keep_floor_enabled",SlrGameRules.enabled(dungeon,SlrGameRules.KEEP_FLOOR,true));
+            originWitness.put("instance_completed",instance.completed());originWitness.put("encounter_completed",nativeEncounter.completed());
+            originWitness.put("currently_tracked",nativeEncounter.trackedMobs().contains(target.getUUID()));
+            if(assistanceAttempts==0)helper.assertTrue(assistancePlayerStats().equals(assistanceOriginalPlayerStats),
+                "The first stationary assist uses the original configured player primary stats");
+            var input=new AssistanceInput(target);assistanceAttempts++;lastAssistanceTick=now;activeAssistance=input;
+            try{hunter.player.attack(target);}finally{activeAssistance=null;}
+            var afterPlayer=assistancePlayerState();var afterNpc=observerNpcState();var afterCore=observerCoreState(drop);
+            var afterTarget=assistanceTargetState(target);
+            boolean held=assistanceHeldOriginals();
+            boolean preserved=liveOriginalCoreForObserver(drop)&&beforeCore.equals(afterCore)&&coreTag.equals(drop.getPersistentData());
+            var guards=new LinkedHashMap<String,Object>();
+            guards.put("boss_death_and_drops_verified",death);guards.put("helper_ai_restored",restored);
+            guards.put("original_live_core_and_party",true);guards.put("committed_nonboss_target",true);
+            guards.put("matching_marker",nativeMarker!=null);guards.put("exact_current_target",true);
+            guards.put("pending_track",pending);guards.put("ability_add",ability);guards.put("allied",allied);
+            guards.put("inside_original_lair",inside);guards.put("supported",supported);guards.put("collision_free",collisionFree);
+            guards.put("loaded_sight",loadedSight);guards.put("line_of_sight",sight);guards.put("column_clear",column);
+            guards.put("separate_from_npc",separate);guards.put("held_originals_before",true);guards.put("held_originals_after",held);
+            guards.put("original_core_preserved",preserved);
+            var attackEvent=new LinkedHashMap<String,Object>();
+            attackEvent.put("count",input.attackEvents);attackEvent.put("actor",input.event==null?"none":input.event.getEntity().getStringUUID());
+            attackEvent.put("target",input.event==null?"none":input.event.getTarget().getStringUUID());
+            attackEvent.put("canceled",input.event!=null&&input.event.isCanceled());
+            attackEvent.put("native_player_attack_frame",input.nativeFrame);
+            var record=new LinkedHashMap<String,Object>();
+            record.put("ordinal",assistanceAttempts);record.put("elapsed_ticks",now-startedTick);record.put("custody_elapsed_ticks",now-stageTick);
+            record.put("player",hunter.player.getStringUUID());record.put("npc_body",raidBody.getStringUUID());
+            record.put("finder",finderProfile.hunterId.toString());record.put("original_boss",boss.getStringUUID());
+            record.put("core",drop.getStringUUID());record.put("instance",instance.id().toString());
+            record.put("target",target.getStringUUID());record.put("target_type",net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());
+            record.put("encounter",encounterId);record.put("marker",markerId);record.put("guards",guards);
+            record.put("origin_witness",originWitness);
+            record.put("original_player_stats",assistanceOriginalPlayerStats);
+            record.put("player_before",beforePlayer);record.put("player_after",afterPlayer);
+            record.put("npc_before",beforeNpc);record.put("npc_after",afterNpc);record.put("core_before",beforeCore);record.put("core_after",afterCore);
+            record.put("target_before",beforeTarget);record.put("target_after",afterTarget);
+            record.put("navigation_steps_before",beforeNavigation);record.put("navigation_steps_after",navigationSteps);
+            record.put("eye_to_target_box_distance_squared",reachSquared);record.put("attack_event",attackEvent);
+            record.put("damage_records",List.copyOf(input.damage));assistanceRecords.add(record);
+            assistanceAttackEvents+=input.attackEvents;
+            if(input.event!=null&&input.event.isCanceled())assistanceCanceledInputs++;
+            assistanceDamageEvents+=input.damage.size();
+            for(var event:input.damage)assistanceAttributedDamage+=((Number)event.get("amount")).doubleValue();
+            if(!target.isAlive()&&target.getHealth()<=0)assistanceTargetDeaths++;
+            LogUtils.getLogger().info("HG_NPC_CORE_PLAYER_ASSISTANCE {}",new GsonBuilder().create().toJson(record));
+            helper.assertTrue(!input.damageOverflow&&input.attackEvents==1&&input.nativeFrame
+                    &&input.damage.stream().allMatch(event->Boolean.TRUE.equals(event.get("native_player_attack_frame"))
+                        &&Double.isFinite(((Number)event.get("amount")).doubleValue())&&((Number)event.get("amount")).doubleValue()>=0),
+                "Every stationary input has one native attack event and at most eight complete damage events: attackEvents="
+                    +input.attackEvents+" damageOverflow="+input.damageOverflow);
+            helper.assertTrue(beforePosition.equals(hunter.player.position())&&navigationSteps==beforeNavigation&&held&&preserved,
+                "Stationary assistance preserves the original observer position, held components and live core without restoring native callbacks");
+        }
+        void retreatCoreObserver(ItemEntity drop,long now)throws Exception{
+            if(!liveOriginalCoreForObserver(drop))return;
+            helper.assertTrue(observerRetreatSearches<4000&&observerRetreatMoves.size()<4000,
+                "Independent observer control stays within the original custody clock");
+            observerRetreatSearches++;
+            var retreat=coreObserverRetreat(drop);
+            observerRetreatMaxCandidates=Math.max(observerRetreatMaxCandidates,retreat.checked());
+            if(retreat.position()==null){observerRetreatUnavailable++;return;}
+            var before=hunter.player.position();var beforeBox=hunter.player.getBoundingBox();
+            var npcBefore=observerNpcState();var coreBefore=observerCoreState(drop);
+            var path=raidBody.getNavigation().getPath();var metadata=drop.getPersistentData().copy();
+            int navigationBefore=navigationSteps,observerStepsBefore=custodyObserverSteps;
+            boolean arrived=moveObserverWithinOriginalParty(retreat.position());
+            var after=hunter.player.position();
+            var npcAfter=observerNpcState();var coreAfter=observerCoreState(drop);
+            boolean samePath=path==raidBody.getNavigation().getPath();
+            boolean sameMetadata=metadata.equals(drop.getPersistentData());
+            if(!arrived||after.equals(before)){
+                helper.assertTrue(before.equals(after)&&beforeBox.equals(hunter.player.getBoundingBox())
+                        &&navigationSteps==navigationBefore&&custodyObserverSteps==observerStepsBefore
+                        &&npcBefore.equals(npcAfter)&&coreBefore.equals(coreAfter)&&samePath&&sameMetadata,
+                    "A deferred observer retreat moves no original body or core and cannot conceal a navigation step");
+                observerRetreatDeferred++;return;
+            }
+            boolean live=liveOriginalCoreForObserver(drop),supported=supportedCorePosition(hunter.player,after);
+            boolean clear=outsideCorePickupColumn(hunter.player.getBoundingBox(),drop.getBoundingBox());
+            boolean separate=!raidBody.getBoundingBox().intersects(hunter.player.getBoundingBox());
+            boolean loaded=loadedCoreFootprint(hunter.player.getBoundingBox().minmax(hunter.player.getBoundingBox().move(0,-1.0E-4,0)));
+            boolean collisionFree=loaded&&dungeon.noCollision(hunter.player,hunter.player.getBoundingBox());
+            helper.assertTrue(live&&npcBefore.equals(npcAfter)&&coreBefore.equals(coreAfter)&&samePath&&sameMetadata
+                    &&supported&&clear&&separate&&collisionFree&&after.equals(retreat.position())&&before.distanceToSqr(after)<=16
+                    &&navigationSteps==navigationBefore+1&&custodyObserverSteps==observerStepsBefore+1,
+                "Observer-only retreat preserves the exact native NPC, target, path reference/progress and original delayed core");
+            var facts=new LinkedHashMap<String,Object>();
+            facts.put("elapsed_ticks",now-startedTick);facts.put("custody_elapsed_ticks",now-stageTick);
+            facts.put("search_ordinal",observerRetreatSearches);facts.put("navigation_step",navigationSteps);
+            facts.put("player",hunter.player.getStringUUID());facts.put("npc_body",raidBody.getStringUUID());
+            facts.put("core",drop.getStringUUID());facts.put("instance",instance.id().toString());
+            facts.put("player_before",coordinates(before));facts.put("player_after",coordinates(after));
+            facts.put("player_box_before",boxCoordinates(beforeBox));facts.put("player_box_after",boxCoordinates(hunter.player.getBoundingBox()));
+            facts.put("core_box",boxCoordinates(drop.getBoundingBox()));facts.put("column",retreat.column());facts.put("floor_depth",retreat.depth());
+            facts.put("candidates_checked",retreat.checked());facts.put("npc_before",npcBefore);facts.put("npc_after",npcAfter);
+            facts.put("core_before",coreBefore);facts.put("core_after",coreAfter);
+            facts.put("same_loaded_originals",live);facts.put("npc_path_reference_unchanged",samePath);facts.put("core_metadata_unchanged",sameMetadata);
+            facts.put("supported",supported);facts.put("collision_free",collisionFree);facts.put("loaded_footprint",loaded);
+            facts.put("column_clear",clear);facts.put("separate_from_npc",separate);observerRetreatMoves.add(java.util.Map.copyOf(facts));
+            LogUtils.getLogger().info("HG_NPC_CORE_OBSERVER_RETREAT {}",new GsonBuilder().create().toJson(facts));
+        }
         /** A controlled approach to the original delayed entity, never a direct
          * collection call. The same39 NPC slots must also preserve the native
          * room admission and leave the observer outside vanilla pickup reach. */
@@ -882,7 +1541,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             Vec3 currentObserver=hunter.player.position();
             var currentObserverBox=hunter.player.getBoundingBox();
             boolean observerReady=supportedCorePosition(hunter.player,currentObserver)
-                &&outsideCorePickup(currentObserverBox,drop.getBoundingBox());
+                &&outsideCorePickup(currentObserverBox,drop.getBoundingBox())&&outsideCorePickupColumn(currentObserverBox,drop.getBoundingBox());
             for(double height:new double[]{0,.5,1})for(var offset:List.of(
                     Vec3.ZERO,new Vec3(.8,0,0),new Vec3(-.8,0,0),new Vec3(0,0,.8),new Vec3(0,0,-.8),
                     new Vec3(1.5,0,0),new Vec3(-1.5,0,0),new Vec3(0,0,1.5),new Vec3(0,0,-1.5),
@@ -899,7 +1558,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     :coreObserverPosition(position,drop.position(),currentObserver);
                 var observerBox=hunter.player.getBoundingBox().move(observer.subtract(currentObserver));
                 if(!supportedCorePosition(hunter.player,observer)||npcBox.intersects(observerBox)
-                        ||!outsideCorePickup(observerBox,drop.getBoundingBox()))continue;
+                        ||!outsideCorePickup(observerBox,drop.getBoundingBox())||!outsideCorePickupColumn(observerBox,drop.getBoundingBox()))continue;
                 candidates.add(new CoreApproach(position,observer));
             }
             return candidates.stream().min(java.util.Comparator.comparingDouble(candidate->candidate.npc().distanceToSqr(raidBody.position()))).orElse(null);
@@ -908,6 +1567,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             // This is the pinned ordinary Player.aiStep pickup query, not a new
             // pickup prohibition or a change to the original item's delay.
             return !observer.inflate(1,.5,1).intersects(originalDrop);
+        }
+        static boolean outsideCorePickupColumn(AABB observer,AABB originalDrop){
+            var pickup=observer.inflate(1,.5,1);var column=originalDrop.inflate(CORE_OBSERVER_COLUMN_MARGIN,0,CORE_OBSERVER_COLUMN_MARGIN);
+            return pickup.maxX<=column.minX||pickup.minX>=column.maxX||pickup.maxZ<=column.minZ||pickup.minZ>=column.maxZ;
         }
         static Vec3 coreObserverPosition(Vec3 npc,Vec3 drop,Vec3 currentObserver){
             Vec3 direction=new Vec3(npc.x-drop.x,0,npc.z-drop.z);
@@ -918,7 +1581,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         }
         boolean coreObserverReady(ItemEntity drop){
             return supportedCorePosition(hunter.player,hunter.player.position())
-                &&outsideCorePickup(hunter.player.getBoundingBox(),drop.getBoundingBox());
+                &&outsideCorePickup(hunter.player.getBoundingBox(),drop.getBoundingBox())
+                &&outsideCorePickupColumn(hunter.player.getBoundingBox(),drop.getBoundingBox());
         }
         boolean coreCollectorReady(ItemEntity drop){
             if(raidBody.distanceToSqr(drop)>4||!supportedCorePosition(raidBody,raidBody.position())
@@ -989,6 +1653,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             LogUtils.getLogger().info("HG_RETURN_PORTAL_OBSERVATION {}",new GsonBuilder().create().toJson(row));
         }
         @Override boolean afterDrops(long now)throws Exception{
+            if(afterPhase==0)observeCustodyCombat(now);
             if(afterPhase==0&&now-stageTick>=4000){
                 new NativeFailureObservation("npc_original_custody_combat",line->
                     org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line)).capture(()->{
@@ -1036,11 +1701,17 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 restoreOriginalHelperAi();
                 core=commerce.lot(originalDrop);
                 if(core==null){
+                    if(!liveOriginalCoreForObserver(drop))return false;
                     // The original native combat target must be allowed to
                     // settle. Clearing it or resetting this body every tick
                     // prevents real nearby enemies from being fought.
                     boolean fighting=raidBody.getTarget()!=null&&raidBody.getTarget().isAlive();
                     if(fighting)custodyCombatTicks++;
+                    if(!coreObserverReady(drop)){
+                        retreatCoreObserver(drop,now);
+                        return false; // The observer retreats before any NPC pickup search, even while the original is falling.
+                    }
+                    if(fighting)assistCurrentCommittedTarget(drop,now);
                     boolean observerReady=coreObserverReady(drop);
                     if(!observerReady||!fighting&&!coreCollectorReady(drop)){
                         var pickup=coreApproach(drop); // The same39 candidate slots, at most once this tick.
@@ -1304,6 +1975,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "Original-event redelivery after native disk reload cannot rediscover, restore, copy or reclaim the transferred lineage");
         }
         void writeNpcEvidence()throws Exception{
+            helper.assertTrue(assistanceOriginCaptures==1&&!assistanceOriginOverflow&&assistanceOriginDeath==observedDeath
+                    &&assistanceOriginDeath!=null&&!assistanceOriginDeath.isCanceled()&&assistanceOriginIncomplete&&assistanceOriginKeepFloor
+                    &&assistanceOriginTick>gateUnloadTick&&assistanceOriginTick<=stageTick,
+                "The complete bounded committed-body capture binds the same final original death, including the zero-input case");
             var claim=UniqueAegisLedger.get(server).current().orElseThrow();var discovery=UniqueAegisLedger.get(server).discovery().orElseThrow();
             var row=new LinkedHashMap<String,Object>();
             row.put("schema",1);row.put("test",TEST);row.put("scope","native_npc_first_aegis_acquisition");row.put("status","pass");
@@ -1331,6 +2006,25 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("navigation_tickets_released",navigationTicketsReleased);
             row.put("original_helper_preserved_during_navigation",admittedParty.body().equals(raidBody.getUUID()));
             row.put("controlled_navigation_steps",navigationSteps);row.put("maximum_player_navigation_step",largestNavigationStep);
+            var assistance=new LinkedHashMap<String,Object>();
+            assistance.put("policy","stationary_original_player_melee_current_committed_nonboss");
+            assistance.put("attack_limit",CORE_ASSISTANCE_LIMIT);assistance.put("minimum_interval_ticks",CORE_ASSISTANCE_INTERVAL);
+            assistance.put("custody_tick_limit",4000);assistance.put("attempts",assistanceAttempts);
+            assistance.put("attack_events",assistanceAttackEvents);assistance.put("canceled_inputs",assistanceCanceledInputs);
+            assistance.put("damage_events",assistanceDamageEvents);assistance.put("attributed_damage",assistanceAttributedDamage);
+            assistance.put("target_deaths",assistanceTargetDeaths);assistance.put("records",List.copyOf(assistanceRecords));
+            assistance.put("committed_origin",assistanceOriginReceipt());
+            row.put("core_player_assistance",assistance);
+            var observer=new LinkedHashMap<String,Object>();
+            observer.put("policy","independent_supported_observer_retreat_from_original_core_column");
+            observer.put("columns",8);observer.put("floor_levels",14);observer.put("candidate_limit",112);
+            observer.put("original_npc_pickup_slots",39);observer.put("custody_tick_limit",4000);
+            observer.put("horizontal_margin",CORE_OBSERVER_COLUMN_MARGIN);observer.put("searches",observerRetreatSearches);
+            observer.put("unavailable",observerRetreatUnavailable);observer.put("deferred",observerRetreatDeferred);
+            observer.put("max_candidates_checked",observerRetreatMaxCandidates);observer.put("observer_only_steps",custodyObserverSteps);
+            observer.put("lair_min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()));
+            observer.put("lair_max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()));
+            observer.put("moves",List.copyOf(observerRetreatMoves));row.put("core_observer_retreat",observer);
             row.put("npc_melee_geometry_policy","recheck_native_geometry_within_original_combat_budget");
             row.put("npc_melee_geometry_unavailable_observations",unavailableMeleeObservations);row.put("npc_melee_geometry_recoveries",meleeGeometryRecoveries);
             row.put("first_unavailable_melee_geometry",firstUnavailableMeleeGeometry);row.put("first_melee_geometry_recovery_elapsed_ticks",firstMeleeGeometryRecovery);
@@ -1379,7 +2073,12 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("npc_ledger_checkpoint_sha256",sha256(Path.of("npc-aegis-restored-ledger.dat")));
             row.put("unique_ledger_sha256",sha256(server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
                 .resolve("data").resolve(UniqueAegisLedger.NAME+".dat")));
-            Files.writeString(EVIDENCE,new GsonBuilder().setPrettyPrinting().create().toJson(row)+"\n");
+            // Keep every bounded input receipt inside the original byte cap;
+            // whitespace is not evidence and no record is truncated to fit.
+            String encoded=new GsonBuilder().create().toJson(row)+"\n";
+            helper.assertTrue(encoded.getBytes(java.nio.charset.StandardCharsets.UTF_8).length<=2*1024*1024,
+                "Complete original NPC evidence, including every observer move, retains the existing two-MiB bound");
+            Files.writeString(EVIDENCE,encoded);
             LogUtils.getLogger().info("HG_NPC_AEGIS_ACQUISITION_PASS {}",row);
         }
         @Override String status(){return super.status()+" npcPhase="+afterPhase+" altarStrikes="+altarStrikes+" helpers="+nativeHelpers.size()
@@ -1387,6 +2086,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
+            activeAssistance=null;
+            if(assistanceAttackObserver!=null)NeoForge.EVENT_BUS.unregister(assistanceAttackObserver);
+            if(assistanceDamageObserver!=null)NeoForge.EVENT_BUS.unregister(assistanceDamageObserver);
+            if(assistanceOriginObserver!=null)NeoForge.EVENT_BUS.unregister(assistanceOriginObserver);
             if(coreTrace!=null)coreTrace.close();
             if(coreDropObserver!=null)NeoForge.EVENT_BUS.unregister(coreDropObserver);
             if(coreRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(coreRemovalObserver);

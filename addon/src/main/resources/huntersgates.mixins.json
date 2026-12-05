@@ -20,6 +20,8 @@
     "NativeSystemArchiveMixin",
     "NativeEncounterRollbackMixin",
     "NativePendingDungeonMobRemovalMixin",
+    "NativeEntitySectionsAccessor",
+    "NativeEntitySectionStorageAccessor",
     "SanctuaryBlockMixin",
     "GateOriginalOreMutationMixin",
     "ContributedCastCommitMixin",

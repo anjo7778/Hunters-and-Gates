@@ -1,5 +1,13 @@
 # System integration — combined development candidate
 
+The current integration release candidate is **0.6.0-alpha.5**. Phase 7 PR #204
+and Food/Credits PR #200 retain their distinct alpha.3 and alpha.4 source lanes;
+neither full feature lane is included by this version assignment. The optional
+parking provider remains the unpublished `0.1.0-parking-pilot.1` candidate and
+requires this exact core version. Historical candidate and evidence records
+below keep their original identities. Final acceptance, publication and
+managed-pack activation remain required; the active alpha.1 definition is unchanged.
+
 Current work continues on `integration/system-stability-completion-20261204`.
 The shared stability and CityWorld provider sources are reconciled, including
 bounded native street discovery, exact path reconstruction, current physical

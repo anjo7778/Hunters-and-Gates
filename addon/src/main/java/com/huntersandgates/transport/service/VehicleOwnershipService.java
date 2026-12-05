@@ -168,10 +168,17 @@ public final class VehicleOwnershipService {
         var city=CityLifeService.state(server);
         if((payer.kind()==ActorKind.PUBLIC||payer.kind()==ActorKind.CIVILIAN)&&(city==null||city.externalOutflow()>CityLifeState.MAX_MONEY-amount))return false;
         if((payee.kind()==ActorKind.PUBLIC||payee.kind()==ActorKind.CIVILIAN)&&(city==null||city.externalInflow()>CityLifeState.MAX_MONEY-amount))return false;
-        if(!TransportService.spend(server,payer,amount))return false;
-        // Native wallet operations above have no callbacks or asynchronous work between this preflight and commit.
-        if(!TransportService.credit(server,payee,amount))throw new IllegalStateException("Preflighted native vehicle payment recipient changed on server thread");
-        return true;
+        var state=TransportService.state(server);
+        boolean paid=TransportPaymentSettlement.settle(state,payer,amount,
+                ()->TransportService.spend(server,payer,amount),
+                ()->TransportService.credit(server,payee,amount),
+                ()->SocietyServices.changed(server));
+        // A false result is a known refusal. The funded claim is already in
+        // the original save owner before this ordinary refund attempt. A
+        // rejecting/offline payer leaves it claimable; an indeterminate
+        // provider exception propagates and must never enter this path.
+        if(!paid&&state!=null&&state.refund(payer)>0)TransportService.claimRefund(server,payer);
+        return paid;
     }
     public static TransportService.TripResult rent(ServerPlayer player,String facility,String model,int days){
         var state=TransportService.state(player.server);var site=InfrastructureServer.facility(player.serverLevel(),facility).orElse(null);

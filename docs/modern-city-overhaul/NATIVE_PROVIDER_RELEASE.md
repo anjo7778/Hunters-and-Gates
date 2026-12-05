@@ -48,7 +48,7 @@ SHA/size, core SHA/size and receipt SHA outputs. Every provider source input is
 also checked against that Git commit before publication.
 
 The current main tree must equal the tested source tree. The original
-`huntersgates-v0.6.0-alpha.3` core release must already be published, point directly
+`huntersgates-v0.6.0-alpha.5` core release must already be published, point directly
 to the same source commit/tree, and contain its original two assets with the
 tested SHA, size and immutable URL. A missing, draft, annotated, differently
 targeted or differently packaged core blocks provider publication.

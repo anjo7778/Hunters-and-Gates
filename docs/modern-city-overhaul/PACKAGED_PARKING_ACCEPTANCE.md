@@ -18,7 +18,7 @@ classes enter through these two inspected artifacts:
 
 | Component | Exact artifact | Bound |
 | --- | --- | --- |
-| Original addon | `huntersgates-0.6.0-alpha.3.jar` | 20 MiB |
+| Original addon | `huntersgates-0.6.0-alpha.5.jar` | 20 MiB |
 | Optional provider | `huntersgates-city-provider-0.1.0-parking-pilot.1.jar` | 256 KiB |
 
 The packaged runtime configuration does not inherit `localRuntime`. It includes

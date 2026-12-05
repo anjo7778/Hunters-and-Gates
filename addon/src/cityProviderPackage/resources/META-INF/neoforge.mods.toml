@@ -11,7 +11,7 @@ description="Optional CityWorld parking endpoints for Hunters and Gates. Select 
 [[dependencies.huntersgates_city_provider]]
 modId="huntersgates"
 type="required"
-versionRange="[0.6.0-alpha.3]"
+versionRange="[0.6.0-alpha.5]"
 ordering="AFTER"
 side="BOTH"
 

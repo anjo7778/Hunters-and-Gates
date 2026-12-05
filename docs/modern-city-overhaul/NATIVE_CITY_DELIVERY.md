@@ -11,8 +11,8 @@ reports published-byte Windows qualification as **unexecuted**.
 
 `tools/packlib.py`, `native_city_profile.py` and `city_provider_inspector.py` are
 byte-for-byte copies of the tested Minecraft Test Studio 0.5.5 backend at
-`b5d458e5c81c6701e41ad61ba17c876f6ac123c8`, tree
-`fcab776d8227d8fb6ff11c215ca3edf8e9f6781a`. The unchanged Automobility patch helper
+`6bb0c14c1042334989d1d7e2de4f4ed07fcc4a55`, tree
+`1736a8b5dc2db17dc30b601e405deeafd288718d`. The unchanged Automobility patch helper
 is also bound by `tools/studio-delivery-source.json`. The new definition helper
 checks those exact SHA-256 and Git blob identities before staging or actual
 delivery. It adapts Studio's bounded Git tree/blob definition reader without
@@ -35,7 +35,7 @@ The optional profile has a closed identity:
 | Studio transaction root | `modpacks/hunters-and-gates-native-city-parking` |
 | Shared Prism instance | `MTS-Hunters-and-Gates-Native-City-Parking` |
 | World preset | `huntersgates_city_provider:parking_pilot` |
-| Initial addon/provider | `0.6.0-alpha.3` / `0.1.0-parking-pilot.1` |
+| Initial addon/provider | `0.6.0-alpha.5` / `0.1.0-parking-pilot.1` |
 
 The preset is for an explicitly selected **new world**. It contains the exact
 accepted stock CityWorld settings, including 32 maximum building floors and

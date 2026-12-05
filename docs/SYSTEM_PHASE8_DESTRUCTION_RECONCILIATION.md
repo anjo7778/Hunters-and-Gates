@@ -32,11 +32,13 @@ limits. The existing `CountryServer.publishedCountries` read-only publication
 API, city-provider admission, and country checkpoint protection remain intact.
 
 The four textual conflicts were resolved individually: the country worker
-combines telemetry with its current clock and publication APIs; the current
-`0.6.0-alpha.3` development version is preserved; the roadmap records the initial
+combines telemetry with its current clock and publication APIs; that source's
+`0.6.0-alpha.3` development version was preserved; the roadmap records the initial
 Phase 8 baseline; and the continuation file identifies earlier source-specific
 records as historical. Active manifests, dependency locks, managed-pack pins
-and release candidate pins are unchanged.
+and release candidate pins were unchanged. The later system-integration version
+is recorded in `SYSTEM_INTEGRATION_STABILITY.md`; this checkpoint retains its
+original source and validation identity.
 
 ## Local checks on the reconciled source
 

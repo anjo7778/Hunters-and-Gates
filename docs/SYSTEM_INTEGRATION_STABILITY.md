@@ -17,6 +17,131 @@ published alpha.1 release. No existing release or tag is replaced by this change
 
 ## Latest completed hosted checkpoint — December 5, 2026
 
+Published PR #218 head `50a0b5c7c4a07c887c6d06b7c3fc6643fa0b797b`
+ran as synthetic merge `0b6d3561560d72f6cbdf2746cb23ef5feacdbb62`,
+tree `8f9f97f19b25922ff41fd45410f1fe003445e4f9`, with ordered parents
+`86bfb6838065cc5703cf5fb989d1bc70b76e7c15` and that head. The original
+[Powers run 47519195484, attempt 1](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47519195484)
+is terminal: **18 of 23 required execution leaves passed; five failed**.
+Of the original 100 critical steps, 88 passed, eight failed and four were skipped.
+The acceptance collector failed and the prerelease publisher was skipped.
+
+The exact-source collector reproduces all 21 errors in the authentic original
+receipt. Artifact `15933369632` is 1,137 bytes, SHA256
+`12ed743072feb4e176658b1e19c76bb3222005a69f940d9546202b35d8cd63c2`.
+[Independent compatibility 47519195429](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47519195429)
+passed for the same tuple. The original receipt-pair matcher ran once and
+rejected the pair with the sole error `powers: receipt did not pass`.
+
+Verified component progress on this original tree includes:
+
+- The full ordinary System report passed **1,061 cases**, including all paid
+  repair, ambient terrain and shared dungeon-entry regressions. The main and
+  Linux God acquisition cases and their strict receipts passed.
+- Staff passed all five native cases, all four stances, all 21 original
+  client/server combo comparisons and all 29 actual framebuffer captures.
+- The Society-present city profile passed **1,139 native cases and 1,256 unit
+  cases**, followed by both original provider and Roads verifiers. Its previous
+  arsenal prerequisite failure did not recur; its cause is not inferred from
+  that success.
+- [Packaged qualification 47519195416](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47519195416)
+  passed the four actual JVM phases, original paid parking acquisition and cold reopen,
+  and repeated paired builds with identical bytes. The core SHA256 is
+  `2f97f7bdc5614d9286fde4a8731ee02cfd5cc5d01f9e97529fa8a5faf1c08f8e`;
+  the provider SHA256 is
+  `76f353c150f559f516c59613911c1826ba2d7055255b80758e806a178f1a5071`.
+  PR publication and definition staging remained correctly skipped.
+
+The five blocking leaves are the main, Linux and Windows NPC acquisition
+profiles; the Society-absent provider profile; and the rendered modern journey.
+Main and Linux NPCs reached the original 4,000-tick deadline during live combat,
+before original-core custody. Their retained helpers remained registered and
+continued native ticks; this is not evidence of another helper-retention defect.
+Windows genuinely collected the original core, returned through the native exit,
+bought its frame, preserved escrow and ledger identity, and used the issued item.
+That actual use occurred at custody tick 3,867; the unchanged greater-than-220-tick
+ward-expiry observation could not complete by custody tick 4,000. Its original
+strict acquisition still failed. Gameplay statistics, gear, damage, action cadence,
+helper counts, custody limits and evidence bounds are unchanged.
+
+The absent profile passed 677 native cases and all 1,256 unit cases, but its
+separate original provider component found no urban road within the unchanged
+512-block native search. The original server properties did not declare a seed;
+the failed world used `-8920918336137767028`. The relevant provider source was
+identical to an earlier passing run. This establishes an uncontrolled positive
+fixture input, not a demonstrated terrain-engine regression or permission to
+expand the search.
+
+The rendered journey completed its paid bus, cross-country taxi and outbound
+international train, with actual receipts and original frames. Its return train
+was paid, boarded and moving, then failed the original head-distance check at
+tick 34,236: the current native head was 61.940922 metres from the server's latest
+passenger position, beyond the unchanged 55-metre allowance. The last completed
+checkpoint was 512 metres; the next step was named 768 metres but retained travel
+was only 640.857570 metres. The wrapper exited normally after the producer
+recorded failure, and the independent verifier correctly rejected that failed
+result. Only 34 of 58 required named captures exist; return arrival, metro, AIR,
+private aircraft and common-world reopen were not reached. The execution step
+lasted 34 minutes 34 seconds, within the original 75-minute fixture budget.
+Original artifact `15933674494` is 10,777,657 bytes, SHA256
+`0c2469cea966e00c11e223a5d5d4f5d0e626a7d825fd7fadfdbed490aff09da1`.
+
+### Reviewed successor: declared provider input and coherent rail sampling
+
+Local commit `d0f06acc95106c0a0e89e0b42c0eb5fb6fe492f9`, tree
+`6e18a9317502d33e03d0c49d0de3aec9c726b134`, declares seed **9** for the
+original dedicated provider component and requires the actual overworld and
+test dimension to use that seed. It retains the original flat negative control,
+CityWorld settings, 512-block search, 30-second search budget, 180-second probe
+limit, cold metadata/no-load checks and all original paving assertions. The
+broader multi-seed generation and journey gates are unchanged.
+
+Both local profiles passed that original component and its unchanged verifier,
+each once in a fresh world. The actual saved worlds confirm seed 9. Both produced
+the real road at chunk `[12, 10]`, street level 64, with 220 paved columns,
+160 clear columns and 304 asphalt blocks. The absent component took 25.972
+seconds; the present component took 20.832 seconds. Their receipt SHA256 values
+are respectively
+`8fb69da9960ab3ab8d4c0b9dbca11b204f7addfdad0e20047f7cd7fd97e5e460`
+and `55425b76f6f64cd4b4050be6115e21170668ab0213bc70c1ae1a022ed830bf6b`.
+An initial 2,048-MiB invocation was killed during startup and produced no component
+result. It remains preserved as incomplete. The reviewed 1,536-MiB invocations
+ran preparation separately, retained the original probe limits, and completed
+without a new sampled host OOM event. These are local component proofs, not
+replacement hosted receipts.
+
+Local commit `6d566e61ebe4b276d16cbbc39508b06a3ca7cd9b`, tree
+`43442c12a838106ec2e07fb9f0a94a60049ac02f`, addresses a separate observer
+timing defect. Pinned native and vanilla code show that rendering moves the local
+passenger, ordinary player packets update its server position, and the fixture
+submits its server observation through a separate queue. No packet-delivery
+barrier makes those views simultaneous. The original failure does not retain
+the matching client pose or later recovery, so its specific delay mechanism and
+eventual outcome remain unknown; no production movement defect is inferred.
+
+The correction extends the existing coherent-sample policy only to the exact
+single-car `TRAIN` fixture, `light_rail_3r_rht`. It requires two original bogies,
+one matching non-gangway rider in car zero, and the actual native pitch/reversal
+transform. A lighting-free read is compared with the original client renderer
+across 54 pre-world cases with four basis points and again in the existing
+boarded/moving capture callbacks. A delayed sample earns no time, position,
+distance or checkpoint history. Every accepted sample still passes the original
+55-metre head bound and `8 + 12 * elapsedTicks` jump bound. Original step/total
+deadlines, physical-distance minimums, journeys, captures, inputs and strict
+Python verifiers remain unchanged. Permanent desynchronization cannot earn
+movement credit. TRAIN receipts expose deferrals and renderer comparisons.
+
+Scoped client compilation and all **10 sampler unit controls passed** once on
+that clean local commit, including the recorded failed-pair deferral and
+coherent teleport/out-of-body, invalid-value, same-tick and permanent-lag
+negative controls. Any synthetic later coherent unit input is labelled as a
+control, not recovery evidence from the failed native run. The actual new rail
+renderer comparisons and complete journey still require fresh original hosted
+qualification. Neither local correction overrides the failed original Powers
+receipt or authorizes merge, paired publication, Windows delivery or activation.
+
+## Historical hosted checkpoint — December 5, 2026
+
 Published PR #218 head `203744e609b914f1c5f1d496b1dcdf5bfd0c4a91`
 ran as synthetic merge `669d37bb9c879d9fdd83770fc89f0d87bf9a7c4f`,
 tree `e463b624cc2be4d9cfb6d44eaaf299353964d209`, with ordered parents

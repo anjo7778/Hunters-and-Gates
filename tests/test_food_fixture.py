@@ -16,6 +16,27 @@ class FoodFixtureTests(unittest.TestCase):
     def setUp(self):
         self.lock = json.loads((ROOT / "addon/food-test.lock.json").read_text())
 
+    def test_presser_diagnostic_keeps_symbolic_facts_and_not_constants(self):
+        sample = """  private void findActiveRecipe();
+    descriptor: ()V
+    Code:
+       0: getstatic #7 // Field recipes:Ljava/util/List;
+       3: ldc #9 // String omitted constant
+       5: invokeinterface #10, 1 // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+    LineNumberTable:
+      line 127: 5
+"""
+        facts = fixture.presser_symbolic_facts(sample)
+        self.assertIn("private void findActiveRecipe();", facts)
+        self.assertIn("descriptor: ()V", facts)
+        self.assertIn("0: getstatic recipes:Ljava/util/List;", facts)
+        self.assertIn("5: invokeinterface java/util/List.iterator:()Ljava/util/Iterator;", facts)
+        self.assertIn("line 127: 5", facts)
+        self.assertNotIn("omitted constant", "\n".join(facts))
+        self.assertEqual(121, len(fixture.presser_symbolic_facts(sample * 100)))
+        unrelated = sample.replace("findActiveRecipe", "unrelated") * 100
+        self.assertEqual("private void findActiveRecipe();", fixture.presser_symbolic_facts(unrelated + sample)[0])
+
     def test_actual_lock_pins_all_external_mods_and_transitive_dependencies(self):
         mods = fixture.validate_lock(self.lock)
         self.assertEqual(9, len(mods))

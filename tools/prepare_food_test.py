@@ -9,8 +9,10 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 import tomllib
 import urllib.parse
@@ -204,11 +206,79 @@ def prepare(root: Path, *, offline: bool = False) -> dict:
     return report
 
 
+def presser_symbolic_facts(disassembly: str) -> list[str]:
+    """Retain bounded ABI/call-site facts, not donor code or constants."""
+    groups: list[tuple[str, list[str]]] = []
+    member = ""
+    facts: list[str] = []
+    for line in disassembly.splitlines():
+        if re.match(r"^  \S.*;$", line):
+            member = line.strip()
+            facts = []
+            groups.append((member, facts))
+            if "(" in member or "java.util." in member or "Presser" in member:
+                facts.append(member)
+        elif line.strip().startswith("descriptor:") and "(" in member:
+            facts.append(line.strip())
+        else:
+            match = re.match(r"^\s+(\d+):\s+(getstatic|putstatic|getfield|putfield|invoke\w+)\s+.*//\s+(?:Field|Method|InterfaceMethod)\s+(.+)$", line)
+            if match:
+                offset, opcode, reference = match.groups()
+                if (opcode in ("getstatic", "putstatic") or "java/util/" in reference
+                        or "Presser" in reference or "findActiveRecipe" in reference):
+                    facts.append(f"{offset}: {opcode} {reference}")
+            elif "findActiveRecipe(" in member and re.match(r"^\s+line 127:\s+\d+$", line):
+                facts.append(line.strip())
+
+    def priority(group: tuple[str, list[str]]) -> int:
+        name, rows = group
+        if "findActiveRecipe(" in name:
+            return 0
+        if any(token in name for token in ("serverTick(", "init(", "PresserBlockEntity(", "PresserRecipe(")):
+            return 1
+        if any("java/util/" in row or "getstatic" in row or "putstatic" in row for row in rows):
+            return 2
+        return 3
+
+    ordered = [row for _, rows in sorted(groups, key=priority) for row in rows]
+    return ordered[:120] + (["[symbolic facts capped at 120]"] if len(ordered) > 120 else [])
+
+def inspect_presser(root: Path) -> None:
+    """Inspect the exact verified donor in hosted CI without redistributing its JAR."""
+    lock = json.loads((root / "addon/food-test.lock.json").read_text(encoding="utf-8"))
+    mod = next(mod for mod in validate_lock(lock) if mod["modId"] == "korean_food")
+    path = root / "addon/.food-test-libs" / mod["filename"]
+    data = path.read_bytes()
+    verify_artifact(mod, data)
+    print(f"HG_PRESSER_PIN {mod['filename']} size={len(data)} sha256={mod['sha256']}")
+    with zipfile.ZipFile(io.BytesIO(data)) as jar:
+        names = {name: hashlib.sha256(jar.read(name)).hexdigest() for name in jar.namelist()
+                 if name in {"club/someoneice/koreanfood/common/PresserBlockEntity.class",
+                             "club/someoneice/koreanfood/common/PresserRecipe.class"}}
+    for cls in ("club.someoneice.koreanfood.common.PresserBlockEntity",
+                "club.someoneice.koreanfood.common.PresserRecipe"):
+        if cls.replace(".", "/") + ".class" not in names:
+            print(f"HG_PRESSER_CLASS_ABSENT {cls}")
+            continue
+        try:
+            result = subprocess.run(["javap", "-p", "-s", "-c", "-l", "-classpath", str(path), cls],
+                                    capture_output=True, text=True, check=True, timeout=10)
+        except (OSError, subprocess.SubprocessError) as exc:
+            print(f"HG_PRESSER_INSPECTION_UNAVAILABLE {cls}: {type(exc).__name__}")
+            continue
+        print(f"HG_PRESSER_SYMBOLS {cls} class_sha256={names[cls.replace('.', '/') + '.class']}")
+        for fact in presser_symbolic_facts(result.stdout):
+            print(f"HG_PRESSER_SYMBOL {fact}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", help="Verify previously downloaded bytes without network access.")
     arguments = parser.parse_args()
-    report = prepare(Path(__file__).resolve().parents[1], offline=arguments.offline)
+    root = Path(__file__).resolve().parents[1]
+    report = prepare(root, offline=arguments.offline)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        inspect_presser(root)
     print(f"Verified {report['artifactsVerified']} isolated food artifacts; native gameplay remains a separate gate.")
     for finding in report["findings"]:
         print(finding)

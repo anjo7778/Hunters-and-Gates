@@ -3,7 +3,9 @@ package com.huntersandgates.city.ui;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.ModernWorldServer;
+import com.huntersandgates.citylife.TrainingService;
 import com.huntersandgates.society.network.SocietyNetwork;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import io.netty.handler.codec.DecoderException;
 import java.util.*;
 import java.util.function.Consumer;
@@ -34,9 +36,8 @@ public final class CityTerminalNetwork {
     public static void register(RegisterPayloadHandlersEvent event){
         var registrar=event.registrar("1");
         registrar.playToServer(Request.TYPE,Request.CODEC,(request,context)->{
-            if(!(context.player() instanceof ServerPlayer player)||!BUDGET.computeIfAbsent(player,ignored->new Budget()).take(request.request()))return;
-            if(!permitted(player,request.facility()))return;
-            context.reply(new Reply(request.request(),CityTerminalPortal.handle(player,request)));
+            if(!(context.player() instanceof ServerPlayer player))return;
+            Reply reply=handle(player,request);if(reply!=null)context.reply(reply);
         });
         registrar.playToClient(Reply.TYPE,Reply.CODEC,(reply,context)->RECEIVER.accept(reply));
         registrar.playToServer(InstitutionRequest.TYPE,InstitutionRequest.CODEC,(request,context)->{
@@ -44,10 +45,26 @@ public final class CityTerminalNetwork {
             context.reply(new SocietyNetwork.Reply(request.action().requestId(),CityInstitutionService.handle(player,request.facility(),request.action())));
         });
     }
+    /** Uses the connection's player; replay/rate rejection retains the original silent budget boundary. */
+    public static Reply handle(ServerPlayer player,Request request){
+        if(!BUDGET.computeIfAbsent(player,ignored->new Budget()).take(request.request()))return null;
+        if(!permitted(player,request.facility(),request.section()==Section.TRAINING
+                &&(request.verb().equals("read")||request.verb().equals("stop_training"))))
+            return new Reply(request.request(),new Snapshot(request.facility(),"City terminal","",request.section(),
+                    "This terminal is out of range or unavailable. Return to the terminal, or select Training for your active session.",
+                    net.neoforged.fml.ModList.get().isLoaded("hunter_society")?Math.max(0,PlayerGuildFunds.balance(player)):0,
+                    0,0,0,List.of()));
+        return new Reply(request.request(),CityTerminalPortal.handle(player,request));
+    }
     private static boolean permitted(ServerPlayer player,String id){
+        return permitted(player,id,false);
+    }
+    private static boolean permitted(ServerPlayer player,String id,boolean trainingControl){
         if(!ModernWorldServer.enabled(player.serverLevel()))return false;
         var facility=InfrastructureServer.facility(player.serverLevel(),id).orElse(null);
-        return facility!=null&&InfrastructureServer.isReady(player.serverLevel(),id)&&player.blockPosition().distSqr(facility.terminal())<=24*24;
+        return facility!=null&&InfrastructureServer.isReady(player.serverLevel(),id)
+                &&(player.blockPosition().distSqr(facility.terminal())<=24*24
+                ||trainingControl&&TrainingService.activeAt(player,id));
     }
     private static final class Budget{
         long previous=-1,updated=System.nanoTime();double tokens=12;

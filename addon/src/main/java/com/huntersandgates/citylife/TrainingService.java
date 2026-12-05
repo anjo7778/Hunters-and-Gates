@@ -188,6 +188,11 @@ public final class TrainingService {
         state.changed();SocietyServices.changed(server);
     }
     public static boolean active(Entity actor) { return session(actor)!=null; }
+    /** The live owner, rather than a saved reservation, authorizes a participant's terminal controls. */
+    public static boolean activeAt(ServerPlayer actor,String facilityId) {
+        Session session=session(actor);
+        return session!=null&&actor.isAlive()&&actor.serverLevel()==session.level&&session.reservation.facility().equals(facilityId);
+    }
     public static void executed(LivingEntity actor,PowerCatalog.Ability ability){
         Session session=session(actor);if(session!=null&&session.reservation.scenario()==Equipment.LABORATORY&&session.experiments.size()<4)
             session.experiments.add(ability.id());

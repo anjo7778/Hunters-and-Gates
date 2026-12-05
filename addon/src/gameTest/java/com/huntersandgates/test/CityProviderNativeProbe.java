@@ -193,6 +193,7 @@ public final class CityProviderNativeProbe {
             // adult profession so job-site acquisition cannot replace its visit.
             // Ordinary brain, body, gravity, door handling and tick budgets remain.
             walker.setVillagerData(walker.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.NITWIT));
+            walker.refreshBrain(city); // Vanilla reinitialization for the selected initial profession, before admission.
             require(city.addFreshEntity(walker),"Actual native walker world admission failed");
             walkStart=walker.position();walkCandidates=List.copyOf(beds);
             architectureObservation=Map.of("schematic",lot.schematicName(),"materials",census,"entrance",List.of(door.getX(),door.getY(),door.getZ()));

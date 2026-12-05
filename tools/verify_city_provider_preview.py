@@ -60,6 +60,12 @@ def verify_terrain(result):
             raise ValueError("Invalid actual geographic column observation")
     if sum(sample["dry_support"] for sample in rural["samples"]) != rural["supported_columns"]:
         raise ValueError("Actual rural column observations disagree with supported count")
+    if construction:
+        natural=rural.get("natural_columns")
+        if (type(natural) is not int or not 8<=natural<=rural['supported_columns']
+                or any(type(sample.get('natural_support')) is not bool or sample['natural_support'] and not sample['dry_support'] for sample in rural['samples'])
+                or sum(sample['natural_support'] for sample in rural['samples'])!=natural):
+            raise ValueError('Native countryside lacks actual dry natural-soil coverage')
 
 
 def verify_creation(result):
@@ -79,12 +85,22 @@ def verify_creation(result):
     if len(roofs)!=1:
         raise ValueError("Missing/duplicate actual FULL-chunk skyline roof survey")
     roof=roofs[0]
-    if (roof.get("all_roof_columns_full") is not True or type(roof.get("roof_columns")) is not int or roof['roof_columns']!=25
+    if (roof.get("policy")!='oblique_roof_street_fit_v1' or roof.get("all_roof_columns_full") is not True
+            or type(roof.get("roof_columns")) is not int or roof['roof_columns']!=25
             or any(type(roof.get(k)) is not int or not -64<roof[k]<320 for k in ['camera_column_roof_y','max_observed_city_roof_y'])
             or roof['max_observed_city_roof_y']<roof['camera_column_roof_y']
-            or type(roof.get('camera_y')) not in (int,float) or not math.isfinite(roof['camera_y'])
-            or not roof['max_observed_city_roof_y']+16<=roof['camera_y']<=312):
-        raise ValueError("Native skyline camera must clear actual loaded roof columns")
+            or any(type(roof.get(k)) not in (int,float) or not math.isfinite(roof[k]) for k in ['pavement_y','camera_y','camera_eye_y','look_y','center_distance'])
+            or not roof['camera_column_roof_y']+16<=roof['camera_y']<=312
+            or not 24<=roof['camera_y']-roof['pavement_y']<=96
+            or not .5<=roof['camera_eye_y']-roof['camera_y']<=3
+            or not roof['pavement_y']<=roof['look_y']<=roof['max_observed_city_roof_y']
+            or not 64<=roof['center_distance']<=144):
+        raise ValueError("Native skyline camera must clear its actual column and show street-level context")
+    aim=math.atan2(roof['look_y']-roof['camera_eye_y'],roof['center_distance'])
+    for height in [roof['pavement_y'],roof['max_observed_city_roof_y']]:
+        if abs(math.atan2(height-roof['camera_eye_y'],roof['center_distance'])-aim)>math.radians(32)+1e-6:
+            raise ValueError('Native skyline framing cannot fit both original pavement and observed rooftops')
+
 
 
 def verify_native_city_frame(frame):
@@ -96,7 +112,7 @@ def verify_native_city_frame(frame):
     if (frame.get("readiness_sample") != "after_level_before_framebuffer_readback"
             or frame.get("native_render_complete") is not True
             or type(frame.get("rendered_sections")) is not int or frame["rendered_sections"] < 1
-            or type(distance) is not int or not 8 <= distance <= 32
+            or type(distance) is not int or not 10 <= distance <= 32
             or type(required) is not int or not (2 * (distance // 2) + 1) ** 2 <= required <= (2 * distance + 3) ** 2 + 9
             or type(loaded) is not int or loaded != required):
         raise ValueError("Native city frame lacks its completed full visible chunk view")

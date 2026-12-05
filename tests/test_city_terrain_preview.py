@@ -62,10 +62,12 @@ class TerrainPreviewContractTest(unittest.TestCase):
         data = self.evidence()
         data["civilization_mode"] = "native_construction_2"
         data["checks"][0].update(codec="cityworld:hg_civilization", provider_version="7.3.1+hg.civilization.2/adapter-2")
-        data["checks"][1].update(outside_city_and_infrastructure=True,chunk=[0,0])
+        data["checks"][1].update(outside_city_and_infrastructure=True,chunk=[0,0],natural_columns=16)
+        for sample in data["checks"][1]["samples"]:sample["natural_support"]=True
         data["checks"].extend([
             {"step":"observed native skyline camera clearance","all_roof_columns_full":True,"roof_columns":25,
-             "camera_column_roof_y":72,"max_observed_city_roof_y":180,"camera_y":212},
+             "policy":"oblique_roof_street_fit_v1","pavement_y":72,"camera_column_roof_y":72,"max_observed_city_roof_y":180,
+             "camera_y":132,"camera_eye_y":133.62,"look_y":126,"center_distance":136},
             {"step": "applied actual native creation controls", "preset": "huntersgates:modern_civilization",
              "countries": 4, "physical_cities": True, "city_toggle_editable": False},
             {"step": "native creation handoff reached saved authoritative owners", "countries": 4,
@@ -97,11 +99,17 @@ class TerrainPreviewContractTest(unittest.TestCase):
             data=self.construction();data['checks'][1][key]=value
             with self.assertRaisesRegex(ValueError,'countryside'):verifier.verify_terrain(data)
     def test_construction_roof_survey_cannot_use_unloaded_columns_or_crop_towers(self):
-        for key,value in [('all_roof_columns_full',False),('roof_columns',0),('camera_column_roof_y',-64),('camera_y',190)]:
+        for key,value in [('all_roof_columns_full',False),('roof_columns',0),('camera_column_roof_y',-64),('camera_y',190),('policy','unknown'),('camera_y',80),('look_y',250)]:
             data=self.construction();roof=next(x for x in data['checks'] if x['step']=='observed native skyline camera clearance');roof[key]=value
             with self.assertRaisesRegex(ValueError,'skyline'):verifier.verify_creation(data)
         data=self.construction();data['checks']=[x for x in data['checks'] if x['step']!='observed native skyline camera clearance']
         with self.assertRaisesRegex(ValueError,'roof'):verifier.verify_creation(data)
+
+    def test_urban_bare_cover_does_not_supply_natural_countryside(self):
+        data=self.construction();data['checks'][1]['natural_columns']=0
+        with self.assertRaisesRegex(ValueError,'soil'):verifier.verify_terrain(data)
+        data=self.construction();data['checks'][1]['samples'][0]['natural_support']=False
+        with self.assertRaisesRegex(ValueError,'soil'):verifier.verify_terrain(data)
 
     def test_preview_profile_cannot_silently_fall_back(self):
         for mode, terrain in (("unknown", "tellus"), ("native_construction_2", "vanilla")):
@@ -110,7 +118,7 @@ class TerrainPreviewContractTest(unittest.TestCase):
 
     def test_construction_frame_requires_full_loaded_native_view_and_completed_renderer(self):
         complete = dict(name="downtown", readiness_sample="after_level_before_framebuffer_readback", native_render_complete=True, rendered_sections=100,
-                        native_view_distance=8, required_view_chunk_count=289, loaded_view_chunk_count=289)
+                        native_view_distance=10, required_view_chunk_count=441, loaded_view_chunk_count=441)
         verifier.verify_native_city_frame(complete)
         for key, value in (("loaded_view_chunk_count", 288), ("native_render_complete", False),
                            ("required_view_chunk_count", 49), ("native_view_distance", 3),

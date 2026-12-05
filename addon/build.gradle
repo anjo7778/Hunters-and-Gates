@@ -1359,7 +1359,7 @@ def prepareCityProviderPreview = tasks.register('prepareCityProviderPreview') {
         if (new File(directory, 'saves').exists())
             throw new GradleException('Preview world already exists; preserve it and select a fresh test worktree.')
         directory.mkdirs()
-        new File(directory,'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:8\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        new File(directory,'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:'+(cityConstructionEnabled?'10':'8')+'\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
     }
 }
 tasks.named('runCityProviderPreview').configure { dependsOn prepareCityProviderPreview }

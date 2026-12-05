@@ -17,7 +17,7 @@ import uuid
 import zlib
 
 from verify_npc_mining_restart import (
-    SERVICES, NativeNbt, integer, inventory, native_economy, native_id, nbt, progress,
+    MARKER, SERVICES, NativeNbt, identity_rows, integer, inventory, marker, native_economy, native_id, nbt, progress,
     reported_id, safe_file, unique, verify_transforms,
 )
 from verify_offline_calendar_restart import bounded, digest, require, sha
@@ -210,6 +210,56 @@ def validate_award(before: dict, after: dict, receipt: dict, enabled: bool) -> N
                 "A previous or disabled local event was replayed")
 
 
+def validate_operation_state(op: dict, report: dict, claim: dict, phase: str, cycle: int,
+                             types: dict | None = None, path: tuple = ()) -> dict:
+    """Original active admission and its explicit stop have different native fields."""
+    require(phase in {"baseline", "extracted", "delivered", "replayed"}, "Unknown native operation phase")
+    require(native_id(op["gateId"]) == claim["gate"] and native_id(op["guildId"]) == report["guild"]
+            and native_id(op["teamId"]) == report["team"] and op["claimedAtTick"] == claim["claim_tick"],
+            "A different paid operation or original team supplied the phase")
+    permission = op.get(MARKER)
+    require(type(permission) is dict and type(permission.get("crew")) is list and len(permission["crew"]) == 4,
+            "Missing bounded original NPC mining admission")
+    require(native_id(permission["guild_owner"]) == report["guild_owner"]
+            and [native_id(member) for member in permission["crew"]] == report["crew"],
+            "The original mining owner or admitted crew changed")
+    expected = dict(session=permission["id"], gate=op["gateId"], guild=op["guildId"],
+                    guild_owner=permission["guild_owner"], team=op["teamId"],
+                    crew=[{"id": member} for member in permission["crew"]], claim_tick=claim["claim_tick"],
+                    initial_cycle=permission["start_cycle"], admission=permission)
+    terminal = phase == "replayed"
+    marker(permission, expected, end="POLICY_CHANGED" if terminal else "NONE", types=types, path=(*path, MARKER))
+    require(0 <= integer(permission["start_cycle"]) <= integer(cycle), "Native mining admission uses a future cycle")
+    if terminal:
+        require(op["active"] == 0 and op["startCycle"] == -1 and op["crew"] == []
+                and op["stored"] == op["sessionCrystals"] == op["sessionAccidents"] == 0,
+                "Stopped native operation retained or resumed a work session")
+        require("billingPlayerId" not in op or native_id(op["billingPlayerId"]) == report["guild_owner"],
+                "A stopped operation acquired a foreign or observer billing identity")
+    else:
+        require("billingPlayerId" not in op and op["active"] == 1
+                and op["startCycle"] == permission["start_cycle"] and identity_rows(op["crew"]) == report["crew"],
+                "Actual production or delivery became billed, inactive or rebound")
+    if types is not None:
+        expected_types = {"gateId": 11, "guildId": 11, "teamId": 11, "claimedAtTick": 4,
+                          "active": 1, "startCycle": 4, "crew": 9, "stored": 3,
+                          "reserve": 3, "gateRank": 3, "sessionCrystals": 3,
+                          "sessionAccidents": 3, "lastMineTick": 4}
+        if "billingPlayerId" in op:
+            expected_types["billingPlayerId"] = 11
+        require(all(types.get((*path, key)) == kind for key, kind in expected_types.items()),
+                "Wrong original operation primitive type")
+    return permission
+
+
+def validate_terminal_transition(delivered: dict, replay: dict, delivered_tick: int) -> None:
+    expected = dict(delivered[MARKER], end="POLICY_CHANGED")
+    require(replay[MARKER] == expected and replay["lastMineTick"] == delivered_tick,
+            "File reopen rebound the original admission or advanced the stopped mining clock")
+    require(replay["reserve"] == delivered["reserve"] and replay["stored"] == delivered["stored"] == 0,
+            "The terminal replay observation changed actual delivered cargo or finite reserve")
+
+
 def read_phase(case: Path, report: dict, name: str) -> dict:
     row = report["phases"][name]
     require(type(row) is dict and set(row) == {"game_time", "cycle", "gate", "native_files", "observer", "body"}, "Unknown native phase shape")
@@ -232,8 +282,11 @@ def read_phase(case: Path, report: dict, name: str) -> dict:
     account = unique(society["guilds"], "slrGuildId", report["guild"])
     porter = unique(society["hunters"], "hunterId", report["porter"])
     require(native_id(guild["ownerUUID"]) == report["guild_owner"] and native_id(op["guildId"]) == report["guild"]
-            and native_id(porter["slrGuildId"]) == report["guild"] and "billingPlayerId" not in op,
-            "Native financial, operation or porter identity changed or acquired a billing player")
+            and native_id(porter["slrGuildId"]) == report["guild"],
+            "Native financial, operation or porter identity changed")
+    _, batch, phase = name.split("-")
+    operation_path = ("data", "gateMiningOperations", str(society["gateMiningOperations"].index(op)))
+    validate_operation_state(op, report, report[f"batch_{batch}"], phase, row["cycle"], kinds, operation_path)
     require(society["simulationCycle"] == row["cycle"] and porter["status"] == "ACTIVE"
             and porter["presenceAnchored"] == 1 and porter["presenceAmbient"] == 0, "Original native clock or anchored active porter changed")
     team = unique(guild["teams"], "id", report["team"])
@@ -288,6 +341,8 @@ def check_batch(report: dict, batch: int, states: dict) -> dict:
         require(native_id(op["gateId"]) == claim["gate"] and op["claimedAtTick"] == claim["claim_tick"] and op["gateRank"] == claim["rank"],
                 "A different operation, paid claim or rank supplied the local source")
     initial, output, settled = before["op"], extracted["op"], delivered["op"]
+    require(initial[MARKER] == output[MARKER] == settled[MARKER], "Original paid admission changed before delivery")
+    validate_terminal_transition(settled, replay["op"], delivered["row"]["game_time"])
     require(initial["active"] == 1 and initial["reserve"] == economy["reserve"] and initial["stored"] == initial["sessionCrystals"] == 0
             and initial["lastMineTick"] == claim["claim_tick"] and before["account"]["treasury"] == claim["balance_after_claim"],
             "Original baseline already contains output or an altered mining clock")
@@ -337,7 +392,9 @@ def check_batch(report: dict, batch: int, states: dict) -> dict:
         expected = original_inventory.copy(); expected["minecraft:stone"] -= 64; expected[crystal] += count
         require(inventory(state["guild"]["storage"], crystal) == +expected
                 and state["op"]["stored"] == 0 and state["op"]["reserve"] == output["reserve"]
-                and state["account"]["treasury"] == extracted["account"]["treasury"], "Local collection changed or duplicated actual output/cost")
+                and all(state["account"][key] == extracted["account"][key]
+                        for key in ("treasury", "totalOperatingExpenses", "miningCrystals")),
+                "Local collection changed or duplicated actual output/cost")
         chest = inventory(state["chest"], crystal)
         expected_prior = 0 if batch == 1 else report["batch_1_count"]
         require(chest == Counter({"minecraft:stone": 64, crystal: expected_prior}), "Original stone/prior-output chest custody differs")
@@ -351,7 +408,9 @@ def check_batch(report: dict, batch: int, states: dict) -> dict:
         require(replay["policy"]["npc_logistics"] == 1, "Paused replay denial was not observed after re-enabling")
     report[f"batch_{batch}_count"] = count
     return {"batch": batch, "gate": claim["gate"], "crystals": count, "paid_operating_cost": economy["operating_cost"],
-            "earned": enabled, "source": receipt["event"], "exact_progress": list(progression(replay["evolution"]))}
+            "earned": enabled, "source": receipt["event"], "exact_progress": list(progression(replay["evolution"])),
+            "terminal_session": native_id(replay["op"][MARKER]["id"]),
+            "terminal_billing_identity": native_id(replay["op"]["billingPlayerId"]) if "billingPlayerId" in replay["op"] else None}
 
 
 def verify_case(directory: Path) -> dict:

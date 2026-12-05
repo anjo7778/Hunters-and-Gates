@@ -120,12 +120,21 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "artifactCapacityAndObservedOwnerReplacementCannotMintCompletedHistory",
     "originalSoleAdultHeirSettlementHasExactPrivateArtifactHistory",
     "actualLocalInspectorWorkRetainsDistinctPausedAndReloadedGateSurveys",
+    "actualNativeQuoteDebitReceiptAndFreePathsKeepTheirOriginalOwners",
+    "numericLimitsRefuseBeforeEffectsAndObservedInvalidityCannotRevive",
+    "originalPaidSoulChannelAndRealUpkeepRetainTheirExactPayment",
+    "actualPaidSiphonKeepsOriginalIeeeTransferAndItsDistinctIntegerPayment",
+    "originalAshglassCombatAwardsXpAndRestoresFireAfterNativeReturn",
+    "originalAshglassEscapeAndFileReopenKeepSuppressionUntilActualExit",
+    "unadoptedForeignAndDelayedAshglassAdmissionCannotSpendOrCreateARecord",
 ))
 REQUIRED_WITHOUT_SOCIETY = frozenset({
     "actualmanualpracticewithoutsocietykeepspaidcastcostsandreturnswithoutmastery",
 })
 REQUIRED_UNIT = frozenset((
     "EvolutionPolicyTest", "EvolutionProgressTest", "NativeEvolutionStateTest",
+    "NativeManaArithmeticTest", "NativePercentRulesTest",
+    "SuppressionGatePolicyTest", "SuppressionGateRuleTest", "SuppressionGateProfileTest",
     "EvolutionCombatMathTest", "EvolutionPresentationTest", "MonsterEvolutionTest",
     "FactionDecisionRulesTest", "CalendarPositionTest", "LivingTimeStateTest",
     "LivingTimeSavedDataTest", "EcologyDayAnchorTest", "TimeSkipGuardTest",

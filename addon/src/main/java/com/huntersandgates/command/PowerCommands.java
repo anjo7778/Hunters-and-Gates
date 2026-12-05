@@ -125,14 +125,17 @@ public final class PowerCommands {
                         .filter(slot -> ability.name().equals(NativeHunterAccess.equipped(player, slot)))
                         .mapToObj(String::valueOf).collect(Collectors.joining(", "));
                 int cooldown = AbilityCooldowns.remainingSeconds(player, HuntersGates.ID, ability.id());
+                int manaQuote=com.huntersandgates.power.NativeCastCommits.previewPlayerMana(player,
+                        com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id()));
                 success(source, ability.name() + " (" + ability.id() + "): "
                         + (NativeHunterAccess.hasLearned(player, ability.name()) ? "Learned" : "Not learned yet")
                         + " | Slots: " + (slots.isEmpty() ? "Not equipped" : slots)
-                        + " | Mana cost: " + com.huntersandgates.power.NativeCastCommits.previewPlayerMana(player,
-                                com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id()))
+                        + " | Mana cost: " + (manaQuote<0?"Unavailable at the current native payment limit":Integer.toString(manaQuote))
                         + " | Cooldown: " + cooldown + " s");
             }
         }
+        String manaLimit=com.huntersandgates.power.NativeManaPayments.status(player);
+        if(!manaLimit.isEmpty())success(source,manaLimit);
         String blocker = hunterBlocker(player);
         if (blocker != null) success(source, "Next step: " + blocker);
         else if (family.isEmpty()) success(source, player.hasData(PowerProfiles.FAMILY)

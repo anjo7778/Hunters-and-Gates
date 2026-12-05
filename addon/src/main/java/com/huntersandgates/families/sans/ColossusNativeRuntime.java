@@ -72,7 +72,7 @@ final class ColossusNativeRuntime {
             if(amount<=0||!allowed())return false;
             double current=HunterMana.current(owner),maximum=HunterMana.maximum(owner);
             return Double.isFinite(current)&&Double.isFinite(maximum)&&maximum>0&&current>=amount
-                    &&HunterMana.spend(owner,amount);
+                    &&com.huntersandgates.power.NativeManaPayments.spend(owner,amount);
         }
     };
     void advance(int earnedLimit){

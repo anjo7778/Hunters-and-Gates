@@ -83,6 +83,7 @@ final class NativeDivineScopeControls {
                     "The preceding independent native fixture finished before this fresh admission: " + control);
             NativeDivineEntryObservation.begin(this);
         }
+        @Override boolean ordinaryEntryCombat() { return true; }
         @Override String runProperty() { return NativeDivineEntryGameTests.PROPERTY; }
         @Override String runDirectory() { return "gametest-npc-divine-entry"; }
         @Override Path evidenceFile() { return control.evidence(); }
@@ -113,6 +114,7 @@ final class NativeDivineScopeControls {
             row.put("hunter", finderProfile.hunterId.toString()); row.put("body", raidBody.getStringUUID());
             row.put("gate", gate.getStringUUID()); row.put("instance", instance.id().toString()); row.put("boss", boss.getStringUUID());
             row.put("admission_revision", originalAdmission.powerPolicyRevision());
+            row.put("native_entry_combat", nativeEntryCombatEvidence());
             row.put("paid_casts", paid.values().stream().map(NativeDivineAuthorityTrials::receipt).toList());
             row.put("native_closed_window_refused", closedBeamDenied); row.put("actual_first_paid_hit_observed", true);
             row.put("scope_outcome_observed", observedScopeOutcome);

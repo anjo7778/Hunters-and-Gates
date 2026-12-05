@@ -37,12 +37,14 @@ public final class NativeCastCommits {
         private final long tick,policyRevision;
         private final PaymentKind payment;
         private final int paid;
+        private final double manaBefore,manaAfter;
         private final boolean borrowed;
         private Receipt(Frame frame){
             eventId=frame.eventId;
             actorId=frame.actor.getUUID();session=frame.session;holder=frame.holder;level=frame.level;
             ability=frame.ability;fingerprint=frame.fingerprint;tick=level.getGameTime();
             policyRevision=PowerPolicyServer.revision(level.getServer());payment=frame.payment;paid=frame.paid;
+            manaBefore=frame.manaBefore;manaAfter=frame.manaAfter;
             borrowed=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY&&s.text("mode","").equals("replay"));
         }
         public UUID eventId(){return eventId;} public UUID actorId(){return actorId;} public UUID castSession(){return session;}
@@ -51,6 +53,8 @@ public final class NativeCastCommits {
         public String abilityId(){return ability.id();} public String catalogueFingerprint(){return fingerprint;}
         public long tick(){return tick;} public long policyRevision(){return policyRevision;}
         public PaymentKind paymentKind(){return payment;} public int paidAmount(){return paid;} public boolean borrowed(){return borrowed;}
+        /** Actual original MP snapshots for a positive PLAYER_MANA receipt; managed fatigue has no player MP. */
+        public double playerManaBefore(){return manaBefore;} public double playerManaAfter(){return manaAfter;}
     }
     public interface Subscription extends AutoCloseable { @Override void close(); }
     /** Opaque current-native-invocation/controller binding; not a receipt or an old-allocation payment stamp. */
@@ -114,7 +118,7 @@ public final class NativeCastCommits {
             if(amount<1||!Double.isFinite(current)||current-amount+1e-9<maximum*reservePercent/100.0)return false;
             spending=true;
             try{
-                if(!HunterMana.spend(frame.actor,amount))return false;
+                if(!NativeManaPayments.spend(frame.actor,amount))return false;
                 next.put(channel,now+rule.intervalTicks());return active();
             }finally{spending=false;}
         }
@@ -129,6 +133,7 @@ public final class NativeCastCommits {
     private static final class Frame {
         final LivingEntity actor;final ServerLevel level;final PowerCatalog.Ability ability;
         final UUID session,eventId=UUID.randomUUID();final PowerHolder holder;final Object nativeOwner;
+        final NativeManaPayments.Owner manaOwner;final NativeManaPayments.Scope manaScope;
         final String fingerprint;final PaymentKind payment;
         final List<Watch> audience;
         final List<Deferred> deferred=new ArrayList<>();
@@ -137,16 +142,25 @@ public final class NativeCastCommits {
         ProfileFunding profileFunding;
         final boolean funded,profiled;final int fixedPlayerMana;Funding funding;boolean open=true,profileCommitted;
         AbilityExecutor.AbilityContext context;boolean executing,useful,executed,spent,cooldown,managedCommitted;int paid;
+        int admittedPlayerMana;boolean manaInvalid;double manaBefore=Double.NaN,manaAfter=Double.NaN;
         Frame(LivingEntity actor,PowerCatalog.Ability ability,PowerHolder holder,Object nativeOwner,PaymentKind payment){
             this.actor=actor;this.level=(ServerLevel)actor.level();this.ability=ability;this.holder=holder;
             this.nativeOwner=nativeOwner;this.payment=payment;session=PowerCombat.castSession(actor);fingerprint=PowerCatalog.fingerprint();
+            manaOwner=payment==PaymentKind.PLAYER_MANA?NativeManaPayments.captureOwner(actor):null;
+            manaScope=payment==PaymentKind.PLAYER_MANA?NativeManaPayments.observeInvalidity(actor,manaOwner,()->manaInvalid=true):null;
+            boolean initialized=false;
+            try{
             funded=FamilyModules.requiresFunding(ability);
             refinement=payment==PaymentKind.PLAYER_MANA?SansSustainedProfiles.snapshot(actor,ability):SansSustainedProfiles.local(actor);
             blasters=payment==PaymentKind.PLAYER_MANA?SansBlasterProfiles.snapshot(actor,ability,refinement):SansBlasterProfiles.local(actor,ability);
             profiled=payment==PaymentKind.PLAYER_MANA&&!funded&&(blasters.modified()||refinement.active());
             fixedPlayerMana=payment!=PaymentKind.PLAYER_MANA?-1:quotedPlayerMana(actor,ability,blasters,refinement,profiled);
+            admittedPlayerMana=payment!=PaymentKind.PLAYER_MANA?-1:percentPriced(ability)||profiled?fixedPlayerMana
+                    :NativeManaPayments.quote(actor,AbilityCost.valueOf(ability.cost()));
             audience=WATCHES.getOrDefault(level.getServer(),List.of()).stream()
                     .filter(w->w.live()&&w.source==actor&&w.session.equals(session)&&w.qualifies()).toList();
+            initialized=true;
+            }finally{if(!initialized&&manaScope!=null)manaScope.close();}
         }
     }
     private record Deferred(PowerEngine.StepLease lease,Consumer<Receipt> action) {}
@@ -262,9 +276,9 @@ public final class NativeCastCommits {
     private static int quotedPlayerMana(LivingEntity actor,PowerCatalog.Ability ability,SansBlasterProfiles.Quote blasters,
                                        SansSustainedProfiles.Quote refinement,boolean profiled){
         return refinement.active()?refinement.admissionPercent()>0
-                ?NativePercentRules.quote(HunterMana.maximum(actor),refinement.admissionPercent()):HunterMana.cost(actor,AbilityCost.valueOf(ability.cost()))
+                ?NativePercentRules.quote(HunterMana.maximum(actor),refinement.admissionPercent()):NativeManaPayments.quote(actor,AbilityCost.valueOf(ability.cost()))
                 :percentPriced(ability)?exactPrice(ability,actor,blasters):profiled
-                ?SansBlasterProfiles.weightedPrice(HunterMana.cost(actor,AbilityCost.valueOf(ability.cost())),blasters.entryPriceMultiplier()):-1;
+                ?SansBlasterProfiles.weightedPrice(NativeManaPayments.quote(actor,AbilityCost.valueOf(ability.cost())),blasters.entryPriceMultiplier()):-1;
     }
     /** Read-only native quote for the next cast. It creates no frame, reservation, payment or entitlement. */
     public static int previewPlayerMana(ServerPlayer actor,PowerCatalog.Ability ability){
@@ -273,13 +287,37 @@ public final class NativeCastCommits {
         var blasters=SansBlasterProfiles.snapshot(actor,ability,refinement);
         boolean profiled=!FamilyModules.requiresFunding(ability)&&(blasters.modified()||refinement.active());
         int quoted=quotedPlayerMana(actor,ability,blasters,refinement,profiled);
-        return quoted<0&&!percentPriced(ability)&&!profiled?HunterMana.cost(actor,AbilityCost.valueOf(ability.cost())):quoted;
+        return quoted<0&&!percentPriced(ability)&&!profiled?NativeManaPayments.quote(actor,AbilityCost.valueOf(ability.cost())):quoted;
     }
-    public static int playerManaCost(Entity actor,int original){
+    public static int playerManaCost(Entity actor,NativeManaArithmetic.Quote original){
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native cost boundary required");
         var frame=current();
-        return frame!=null&&frame.actor==actor&&(percentPriced(frame.ability)||frame.profiled)
-                ?frame.fixedPlayerMana:original;
+        if(frame==null||frame.actor!=actor)return original.amount();
+        manaOwnerReady(frame);
+        // Existing explicit percentage/profile pricing replaces the native band
+        // quote; an irrelevant saturated band must not replace its own exact fee.
+        int amount=percentPriced(frame.ability)||frame.profiled?frame.fixedPlayerMana:original.amount();
+        if(!(percentPriced(frame.ability)||frame.profiled)&&!original.supported()){
+            frame.manaInvalid=true;NativeManaPayments.reject(actor,original.limit());
+        }
+        frame.admittedPlayerMana=amount;
+        return amount;
+    }
+    private static boolean manaOwnerReady(Frame frame){
+        if(frame.payment!=PaymentKind.PLAYER_MANA)return true;
+        if(!NativeManaPayments.sameOwner(frame.actor,frame.manaOwner))frame.manaInvalid=true;
+        return !frame.manaInvalid;
+    }
+    private static boolean manaReady(Frame frame){return manaOwnerReady(frame)&&(frame.payment!=PaymentKind.PLAYER_MANA||HunterMana.isFree(frame.actor)
+            ||frame.admittedPlayerMana>0&&NativeManaPayments.ready(frame.actor,frame.admittedPlayerMana));}
+    private static boolean manaAdmission(Frame frame){
+        if(!manaOwnerReady(frame))return false;
+        if(frame.payment!=PaymentKind.PLAYER_MANA||HunterMana.isFree(frame.actor))return true;
+        if(frame.admittedPlayerMana<=0){
+            NativeManaPayments.reject(frame.actor,Double.isFinite(HunterMana.maximum(frame.actor))
+                    ?NativeManaArithmetic.Limit.QUOTE_RANGE:NativeManaArithmetic.Limit.INVALID_INPUT);return false;
+        }
+        return !frame.manaInvalid&&NativeManaPayments.admissible(frame.actor,frame.admittedPlayerMana);
     }
     private static boolean exactManaReady(Frame frame){
         return !(percentPriced(frame.ability)||frame.profiled)||frame.fixedPlayerMana>0
@@ -293,7 +331,8 @@ public final class NativeCastCommits {
     /** Internal exact native pre-cost boundary; ordinary contributed paths remain unchanged. */
     public static boolean playerBeforePayment(AbilityExecutor.AbilityContext context){
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native prepayment boundary required");
-        var frame=current();if(frame!=null&&frame.profiled)return frame.context==context&&frame.executed&&frame.useful&&context.executionModifierUsed()>0
+        var frame=current();if(frame!=null&&!manaOwnerReady(frame))return false;
+        if(frame!=null&&frame.profiled)return frame.context==context&&frame.executed&&frame.useful&&context.executionModifierUsed()>0
                 &&valid(frame)&&exactManaReady(frame)&&!frame.profileAllocations.isEmpty()&&(frame.profileFunding==null||frame.profileFunding.ready())
                 &&frame.profileAllocations.stream().allMatch(a->a.entity.isAddedToLevel()&&!a.entity.isRemoved()&&a.lease.planningValid(frame.actor));
         if(frame==null||!frame.funded)return true;
@@ -303,7 +342,8 @@ public final class NativeCastCommits {
     }
     public static boolean playerMayCooldown(AbilityExecutor.AbilityContext context){
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native cooldown boundary required");
-        var frame=current();if(frame!=null&&frame.profiled)return frame.context==context&&frame.spent&&frame.paid==frame.fixedPlayerMana&&valid(frame);
+        var frame=current();if(frame!=null&&!manaOwnerReady(frame))return false;
+        if(frame!=null&&frame.profiled)return frame.context==context&&frame.spent&&frame.paid==frame.fixedPlayerMana&&valid(frame);
         if(frame==null||!frame.funded)return true;
         if(frame.context==context&&frame.spent&&valid(frame)&&frame.funding!=null&&frame.funding.active()
                 &&frame.funding.controller.leaseValid())return true;
@@ -331,7 +371,7 @@ public final class NativeCastCommits {
     // Mixin hooks are merged into the native registry. No other Java caller can open/advance an issuer scope.
     private static boolean boundary(String owner){return WALKER.walk(s->s.map(StackWalker.StackFrame::getDeclaringClass)
             .dropWhile(c->c==NativeCastCommits.class).findFirst().map(c->c.getName().equals(owner)).orElse(false));}
-    private static boolean valid(Frame frame){return owningThread(frame.actor)&&frame.actor.level()==frame.level&&canonical(frame.ability)
+    private static boolean valid(Frame frame){return !frame.manaInvalid&&manaOwnerReady(frame)&&owningThread(frame.actor)&&frame.actor.level()==frame.level&&canonical(frame.ability)
             &&Objects.equals(frame.fingerprint,PowerCatalog.fingerprint())&&PowerCombat.isCurrentSession(frame.actor,frame.session)
             &&Objects.equals(frame.holder,holder(frame.actor))&&PowerCombat.canUseAbility(frame.actor,frame.ability.id())
             &&frame.blasters.eligible(frame.actor)&&frame.refinement.eligible(frame.actor)
@@ -363,6 +403,7 @@ public final class NativeCastCommits {
     /** Internal pinned native wrapper, not a callable cast/mint API. */
     public static boolean playerCast(Entity actor,String name,Operation<Boolean> original){
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native cast boundary required");
+        NativeManaPayments.observeOpenOwners(actor);
         int depth=DEPTH.get();DEPTH.set(depth+1);
         try{
         var nativeAbility=HunterAbilityRegistry.byName(name).orElse(null);
@@ -376,8 +417,13 @@ public final class NativeCastCommits {
                 &&depth<MAX_DEPTH?new Frame(player,ability,holder(player),null,PaymentKind.PLAYER_MANA):null;
         // Even an unsupported/refused nested cast must hide its parent's context.
         if(frame==null){var hidden=CALLS.get();CALLS.set(new ArrayDeque<>());try{return original.call(actor,name);}finally{CALLS.set(hidden);}}
+        try{
+        // A numeric refusal is handled: native dispatch must not reinterpret the
+        // registered ability as an unknown name and enter a fallback producer.
+        if(!manaAdmission(frame))return true;
         if(!frame.blasters.eligible(frame.actor)||!frame.refinement.mayBegin(frame.actor)||frame.profiled&&HunterMana.isFree(frame.actor)||!exactManaReady(frame))return false;
         return invoke(frame,()->original.call(actor,name));
+        }finally{frame.manaScope.close();}
         }finally{if(depth==0)DEPTH.remove();else DEPTH.set(depth);}
     }
     static void execute(AbilityExecutor.AbilityContext context,PowerCatalog.Ability ability,Runnable original){
@@ -385,13 +431,28 @@ public final class NativeCastCommits {
         boolean matches=frame!=null&&frame.actor==context.player()&&frame.ability==ability&&frame.context==null
                 &&HunterAbilityRegistry.byName(ability.name()).orElse(null)==context.ability();
         if(!matches){original.run();return;}
-        frame.context=context;frame.executing=true;
+        frame.context=context;
+        if(!manaReady(frame)){context.noEffect();return;}
+        frame.executing=true;
         try{original.run();frame.executed=context.executionModifierUsed()>0;}finally{frame.executing=false;}
     }
     static void useful(AbilityExecutor.AbilityContext context,PowerCatalog.Ability ability,boolean useful){
         var frame=current();if(frame!=null&&frame.context==context&&frame.ability==ability&&frame.executing)frame.useful=useful;
     }
-    public static void playerSpent(AbilityExecutor.AbilityContext context,int amount,boolean success){
+    public static boolean playerSpend(AbilityExecutor.AbilityContext context,Entity actor,int amount,BooleanSupplier original){
+        if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native spend boundary required");
+        var frame=current();
+        if(frame==null||frame.actor!=actor||frame.context!=context)return original.getAsBoolean();
+        if(!manaOwnerReady(frame))return false;
+        if(frame.manaInvalid||amount!=frame.admittedPlayerMana){
+            frame.manaInvalid=true;NativeManaPayments.reject(actor,NativeManaArithmetic.Limit.QUOTE_CHANGED);return false;
+        }
+        var payment=NativeManaPayments.payment(actor,amount,original);
+        if(payment.paid()){frame.manaBefore=payment.before();frame.manaAfter=payment.after();}
+        playerSpent(context,amount,payment.paid());
+        return payment.paid();
+    }
+    private static void playerSpent(AbilityExecutor.AbilityContext context,int amount,boolean success){
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native spend boundary required");
         var frame=current();if(frame!=null&&frame.context==context&&frame.executed&&amount>0&&!HunterMana.isFree(frame.actor)){
             frame.spent=success;frame.paid=amount;

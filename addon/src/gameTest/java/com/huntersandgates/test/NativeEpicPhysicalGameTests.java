@@ -33,6 +33,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -55,6 +56,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -204,6 +206,7 @@ public final class NativeEpicPhysicalGameTests {
         final Map<DamageContainer, Hit> hits = new IdentityHashMap<>();
         final ListTag completed = new ListTag();
         final Observer observer = new Observer(this);
+        final NativeEpicPhysicalDamageTrace damageTrace = new NativeEpicPhysicalDamageTrace();
         final CompoundTag evidence = new CompoundTag();
         PolicyScope policy;
         Step step;
@@ -344,7 +347,9 @@ public final class NativeEpicPhysicalGameTests {
                 target = enemy(origin.add(0, 0, 1.7), false);
                 player().connection.teleport(origin.x, origin.y, origin.z, 0, 0);
             }
+            damageTrace.watch(target);
             step = new Step(plan, target, actor().ticks);
+            damageTrace.boundary("STEP_CREATED", target, damageContext(target, null));
             step.proof.putString("mode", plan.mode().name()); step.proof.putBoolean("innate", plan.innate());
             step.proof.putUUID("target", target.getUUID()); step.proof.putFloat("initial_health", target.getHealth());
             patch().setModelYRot(0, true); patch().setAttackTarget(target);
@@ -365,7 +370,9 @@ public final class NativeEpicPhysicalGameTests {
             step.proof.put("native_innate_before_request", skillOwner(innate));
             step.proof.put("native_actor_before_request", player().saveWithoutId(new CompoundTag()));
             step.proof.put("selected_policy_owner", policy.selected.save(new CompoundTag(), level.registryAccess()));
+            damageTrace.boundary("REQUEST_BEFORE", step.target, damageContext(step.target, null));
             check(container.requestCasting(patch, new CompoundTag()), "Exactly one original skill request admits " + step.plan);
+            damageTrace.boundary("REQUEST_AFTER", step.target, damageContext(step.target, null));
             step.proof.put("native_innate_after_request", skillOwner(innate));
             step.stackAfter = innate.getStack(); step.resourceAfter = innate.getResource();
             if (step.plan.innate()) {
@@ -407,6 +414,7 @@ public final class NativeEpicPhysicalGameTests {
         }
 
         void completeStep() throws Exception {
+            damageTrace.boundary("COMPLETE_BEFORE_ASSERTIONS", step.target, damageContext(step.target, null));
             check(patch().getEpicFightDamageSource() == null, "Original patch cleanup clears its source after the native call");
             check(player().getMainHandItem() == step.mainAtRequest && player().getOffhandItem() == step.offhandAtRequest,
                     "The original patch restores both exact equipped item identities after all actual native hits");
@@ -467,6 +475,7 @@ public final class NativeEpicPhysicalGameTests {
             step.proof.putBoolean("requested_animation_ended_naturally", step.requestedAnimationEnded);
             step.proof.putBoolean("original_combo_cancel_window", !requiresNativeEnd());
             completed.add(step.proof.copy());
+            damageTrace.boundary("COMPLETE_AFTER_ASSERTIONS", step.target, damageContext(step.target, null));
             for (var restore : step.restorations) restore.run();
             if (journey == Journey.REFUSALS && index == plans.size() - 1) sourceReuseControl(step.hits.getFirst().source);
             index++; step = null; currentHit = null; save();
@@ -552,7 +561,9 @@ public final class NativeEpicPhysicalGameTests {
             mob.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200_000); mob.setHealth(mob.getMaxHealth());
             mob.getAttribute(Attributes.ARMOR).setBaseValue(0); mob.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(0);
             mob.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
-            check(level.addFreshEntity(mob), "Actual native target joins the original level"); targets.add(mob); return mob;
+            damageTrace.watch(mob); damageTrace.boundary("TARGET_BEFORE_JOIN", mob, damageContext(mob, null));
+            check(level.addFreshEntity(mob), "Actual native target joins the original level"); targets.add(mob);
+            damageTrace.boundary("TARGET_AFTER_JOIN", mob, damageContext(mob, null)); return mob;
         }
         NativeAttributeProjection.Sample sample(ServerPlayer actor, Holder<Attribute> type) {
             var attribute = actor.getAttribute(type); double value = attribute.getValue();
@@ -578,16 +589,50 @@ public final class NativeEpicPhysicalGameTests {
             check(Double.isFinite(actual) && Double.isFinite(expected) && Math.abs(actual - expected) <= Math.max(.001, Math.abs(expected) * .00002),
                     message + ": actual=" + actual + " expected=" + expected);
         }
+        CompoundTag damageContext(LivingEntity target, DamageSource source) {
+            var context = new CompoundTag();
+            context.putString("journey", journey.name()); context.putInt("step_index", index);
+            context.putInt("actual_connected_player_ticks", actors.isEmpty() ? 0 : actor().ticks);
+            if (!actors.isEmpty()) { context.putUUID("actor", player().getUUID()); context.putInt("actor_identity_hash", System.identityHashCode(player())); }
+            context.putInt("actor_native_ticks", actors.isEmpty() ? 0 : player().tickCount);
+            context.putBoolean("step_present", step != null);
+            if (step != null) {
+                context.putString("mode", step.plan.mode().name()); context.putBoolean("innate", step.plan.innate());
+                context.putUUID("selected_target", step.target.getUUID()); context.putInt("request_tick", step.requestTick);
+                context.putBoolean("request_item_captured", step.mainAtRequest != null);
+            }
+            String classification = source == null ? "boundary_without_damage_source"
+                    : step == null || target != step.target ? "outside_current_selected_target"
+                    : step.requestTick < 0 || step.mainAtRequest == null ? "before_selected_request"
+                    : source.getEntity() != player() ? "outside_selected_source_owner"
+                    : !(source instanceof EpicFightDamageSource) ? "outside_selected_epic_source_class"
+                    : "selected_epic_candidate";
+            context.putString("observation_classification", classification);
+            context.putBoolean("selected_epic_candidate", classification.equals("selected_epic_candidate"));
+            return context;
+        }
+        void traceDamage(String stage, LivingEntity target, DamageSource source, DamageContainer container,
+                         float original, float current, Boolean cancelled) {
+            try {
+                if (damageTrace.watches(target)) damageTrace.damage(stage, target, source, container, original, current, cancelled,
+                        damageContext(target, source));
+            } catch (RuntimeException failure) { damageTrace.observationError(failure); }
+        }
         void save() throws Exception {
             if (path == null) return;
-            var tag = evidence.copy(); tag.putInt("schema", 2); tag.putString("journey", journey.name()); tag.putUUID("actor", player().getUUID());
-            tag.putInt("actual_connected_player_ticks", actor().ticks); tag.putInt("native_entity_ticks", player().tickCount);
-            tag.put("completed_steps", completed.copy());
-            if (step != null) {
-                var pending = step.proof.copy(); var rows = new ListTag(); for (var hit : step.hits) rows.add(hitProof(hit));
-                pending.put("hits", rows); tag.put("pending_step", pending);
+            try {
+                var tag = evidence.copy(); tag.putInt("schema", 2); tag.putString("journey", journey.name()); tag.putUUID("actor", player().getUUID());
+                tag.putInt("actual_connected_player_ticks", actor().ticks); tag.putInt("native_entity_ticks", player().tickCount);
+                tag.put("completed_steps", completed.copy());
+                if (step != null) {
+                    var pending = step.proof.copy(); var rows = new ListTag(); for (var hit : step.hits) rows.add(hitProof(hit));
+                    pending.put("hits", rows); tag.put("pending_step", pending);
+                }
+                NbtIo.writeCompressed(tag, path);
+            } finally {
+                // Independent diagnostics survive an original-proof write failure and precede fixture cleanup.
+                damageTrace.save(path, damageContext(step == null ? null : step.target, null));
             }
-            NbtIo.writeCompressed(tag, path);
         }
         public void close() {
             if (closed) return;
@@ -626,7 +671,17 @@ public final class NativeEpicPhysicalGameTests {
             if (fixture.step != null && fixture.step.requestTick >= 0 && fixture.step.mainAtRequest != null
                     && event.getEntity() == fixture.player()) fixture.step.critical = event.isCriticalHit() ? event.getDamageMultiplier() : 1;
         }
+        @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true) public void incomingFirst(LivingIncomingDamageEvent event) {
+            fixture.traceDamage("INCOMING_HIGHEST", event.getEntity(), event.getSource(), event.getContainer(),
+                    event.getOriginalAmount(), event.getAmount(), event.isCanceled());
+        }
+        @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true) public void incomingLast(LivingIncomingDamageEvent event) {
+            fixture.traceDamage("INCOMING_LOWEST", event.getEntity(), event.getSource(), event.getContainer(),
+                    event.getOriginalAmount(), event.getAmount(), event.isCanceled());
+        }
         @SubscribeEvent(priority = EventPriority.HIGHEST) public void before(LivingDamageEvent.Pre event) {
+            fixture.traceDamage("PRE_HIGHEST", event.getEntity(), event.getSource(), event.getContainer(),
+                    event.getOriginalDamage(), event.getNewDamage(), null);
             var step = fixture.step;
             if (step == null || step.requestTick < 0 || step.mainAtRequest == null
                     || event.getEntity() != step.target || event.getSource().getEntity() != fixture.player()
@@ -656,6 +711,8 @@ public final class NativeEpicPhysicalGameTests {
             hit.enteringEpic = event.getNewDamage();
         }
         @SubscribeEvent(priority = EventPriority.LOWEST) public void afterNative(LivingDamageEvent.Pre event) {
+            fixture.traceDamage("PRE_LOWEST", event.getEntity(), event.getSource(), event.getContainer(),
+                    event.getOriginalDamage(), event.getNewDamage(), null);
             if (fixture.reusedSource == event.getSource() && fixture.reusedTarget == event.getEntity()) {
                 fixture.reusedOriginal = event.getOriginalDamage(); fixture.reusedFinalPre = event.getNewDamage(); return;
             }
@@ -672,6 +729,8 @@ public final class NativeEpicPhysicalGameTests {
             }
         }
         @SubscribeEvent(priority = EventPriority.LOWEST) public void post(LivingDamageEvent.Post event) {
+            fixture.traceDamage("POST_LOWEST", event.getEntity(), event.getSource(), null,
+                    event.getOriginalDamage(), event.getNewDamage(), null);
             if (fixture.reusedSource == event.getSource() && fixture.reusedTarget == event.getEntity()) {
                 fixture.reusedPost = event.getNewDamage(); return;
             }

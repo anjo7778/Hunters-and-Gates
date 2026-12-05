@@ -201,3 +201,65 @@ native run, not a new gameplay run or a second-JVM continuation claim.
 This local source does not close freight delivery, scouting, discovery,
 shielding, control or shared combat contribution, and does not claim complete
 IE-02 support.
+
+## Original post-stop lifecycle correction
+
+The `35e4165` checkpoint completed the earned case but failed the paused case
+after its second genuine delivery. A separate local diagnostic failed after
+the paused case's first genuine delivery. Both retained the same original
+operation object, its inactive `POLICY_CHANGED` admission, an empty current
+crew, `startCycle = -1`, zero current session crystals/accidents and stored
+cargo, and the native stop tick. The operation's billing identity had become
+the original guild owner's UUID. It was not the unrelated connected observer.
+The fixture's unconditional null-billing assertion therefore rejected a stopped
+native state after the original services/profile factory reopen.
+
+The local failed-world archive is
+`logistics-failure-observations-first-native-world.tar.gz`, SHA-256
+`1c677385e40673bfaef0b5e7b15c498e7d47aa7c872fe21a8f0864d28b72084d`.
+The hosted checkpoint archive is `checkpoint-35e4165.zip`, SHA-256
+`c471eb3f1278d7d74e724096c49600c95acc63f7597285f3a499f6f5bf67211b`.
+These remain failed observations. Their recorded state does not establish a
+callback attribution for the billing-field transition.
+
+The corrected fixture continues requiring no billing player throughout actual
+production and delivery. Only after genuine delivery and the explicit original
+stop does it accept either no billing identity or that exact guild owner. It
+also requires the exact current operation and the captured admission closed
+with `POLICY_CHANGED`, disabled autonomous mining, cleared original work fields,
+unchanged native stop tick, and the existing money, reserve, cargo, growth and
+professional-work replay checks. It neither clears billing nor restarts a
+session, changes money, restores resources or writes a mining timestamp.
+
+The independent reader now checks the actual active and terminal admission
+records and their native field types in every phase. It binds the same session,
+crew, original owner, paid claim and policy revision across all four snapshots;
+only the explicit stop reason may change. A foreign or observer biller, billed
+active phase, replaced admission, revived crew/session, changed stop tick or
+changed cargo/reserve is rejected. Fourteen additional corruption controls
+bring the local reader suite to 55 controls. These are reader controls, not
+gameplay observations. The fresh corrected native run described below was
+performed after that initial source freeze.
+
+That run compiled successfully and passed both actual native journeys and the
+independent twelve-phase reader. Its three genuine batches each produced one
+C crystal for the original 65-gold operating debit. Earned delivery reached
+level 1 / XP 1 / fraction 50. Paused delivery retained XP 0 / fraction 0 after
+reenabling, and a distinct freshly paid gate then reached level 1 / XP 1 /
+fraction 50. Both paused replay snapshots actually retained the original guild
+owner billing default; the earned replay retained null. No observer became a
+payer. All captured source, compiled class, processed resource and pinned JAR
+inputs remained unchanged throughout the run.
+
+The corrected world archive is
+`logistics-terminal-lifecycle-second-native-world.tar.gz`, SHA-256
+`8496d58501819795a51b7df3cbbcbcd0b4836995bf0d61c0ca36b7ca7f8553c1`.
+Its source manifest is
+`3aa8c9e3c3d88429d306888f20542935721c28064c164db65b4eb7d20bf4ffda`.
+After independent source review, the reader additionally requires original
+`reserve` and `gateRank` TAG_INT fields, rejecting numerically equal TAG_DOUBLE
+substitutions. All 56 reader controls passed, and that stricter reader passed
+the same immutable twelve-phase archive with all 78 phase files. This later
+field-type check required no gameplay rerun or rewritten evidence. The scope
+remains a native save/factory reopen and disclosed consumer cycle, with no
+second-JVM or natural Society-day claim.

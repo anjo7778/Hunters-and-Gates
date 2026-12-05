@@ -78,8 +78,11 @@ public final class SansMenuNetwork {
         for(var a:PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals("sans")).sorted(Comparator.comparing(PowerCatalog.Ability::name)).toList()){
             boolean learned=NativeHunterAccess.hasLearned(p,a.name());int slots=0;
             for(int i=1;i<=16;i++)if(a.name().equals(NativeHunterAccess.equipped(p,i)))slots|=1<<(i-1);
-            abilities.add(new Ability(a.id(),a.name(),learned,NativeCastCommits.previewPlayerMana(p,a),
-                    AbilityCooldowns.remainingSeconds(p,HuntersGates.ID,a.id()),slots,lock(p,a,learned)));
+            int manaQuote=NativeCastCommits.previewPlayerMana(p,a);
+            String reason=lock(p,a,learned);
+            if(manaQuote<0)reason=reason.isEmpty()?"Unavailable at the current native mana payment limit.":reason+" Native mana price is also unsupported.";
+            abilities.add(new Ability(a.id(),a.name(),learned,manaQuote,
+                    AbilityCooldowns.remainingSeconds(p,HuntersGates.ID,a.id()),slots,reason));
         }
         int selected=0,available=0;
         for(var mode:SansSustainedProfiles.Mode.values())if(mode!=SansSustainedProfiles.Mode.NONE){
@@ -94,6 +97,7 @@ public final class SansMenuNetwork {
         String progress=SansQualification.newTranscendent(p)?"New Transcendent qualification earned.":SansQualification.lockReason(p,JudgmentTrialProgress.Trial.TRANSCENDENCE);
         if(progress.isBlank())progress="Ready for the separate Transcendence trial.";
         progress+=" Authority and God: unavailable native qualification provider.";
+        String manaLimit=NativeManaPayments.status(p);if(!manaLimit.isEmpty())progress+=" "+manaLimit;
         return new State(open,p.getUUID(),p.level().dimension().location(),p.level().getGameTime(),amount(HunterMana.current(p)),amount(HunterMana.maximum(p)),
                 NativeHunterAccess.level(p),PowerProgression.earned(p,"sans").displayName(),SansAutomaticControls.reserve(p),automation,variants,
                 quote.profile(0).id(),SansBlasterPlacement.snapshot(p).mode().id(),quote.extended(),selected,available,Math.max(0,Math.min(63,SansQualification.branchMask(p))),

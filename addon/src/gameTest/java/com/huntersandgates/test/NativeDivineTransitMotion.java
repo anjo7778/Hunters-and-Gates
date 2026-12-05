@@ -55,6 +55,24 @@ final class NativeDivineTransitMotion {
         return Map.copyOf(result);
     }
 
+    /** A landing preference, not a new support authority: the recorded original shape covers the whole original feet slab. */
+    static boolean fullFootprint(Map<String, Object> position) {
+        if (!Boolean.TRUE.equals(position.get("supported"))) return false;
+        var support = (Map<?, ?>) position.get("support");
+        var probe = (List<?>) support.get("probe");
+        var shape = Shapes.empty();
+        for (var value : (List<?>) support.get("collision_shape")) {
+            var bounds = (List<?>) value;
+            shape = Shapes.or(shape, Shapes.create(new AABB(number(bounds, 0), number(bounds, 1), number(bounds, 2),
+                    number(bounds, 3), number(bounds, 4), number(bounds, 5))));
+        }
+        var slab = Shapes.create(new AABB(number(probe, 0), number(probe, 1), number(probe, 2),
+                number(probe, 3), number(probe, 4), number(probe, 5)));
+        return !Shapes.joinIsNotEmpty(slab, shape, BooleanOp.ONLY_FIRST);
+    }
+
+    private static double number(List<?> values, int index) { return ((Number) values.get(index)).doubleValue(); }
+
     static Result inspect(NativeSocietyDivineReachabilityGameTests.Fixture fixture, Vec3 coarse) throws ReflectiveOperationException {
         var ground = NativeDivineTransitGround.inspect(fixture, coarse); var target = ground.target();
         Body player = inspect(fixture.hunter.player, coarse, target, false), body = inspect(fixture.raidBody, coarse, target, false);

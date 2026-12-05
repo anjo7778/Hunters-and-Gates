@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "Untouched actual native observations; corruption tests operate only on decoded copies.",
+  "source_manifest_sha256": "5c53fc3394a0f750500758027045018ba42123e67b1455eca19eea29c2a38bd9",
+  "source_base": "35e41652b872d5c9d663a65ec17efd9e8c245fd7",
+  "source_mode": "working_tree_diagnostic",
+  "archive_sha256": "9757cfe77cb3432963145c43b857a5e150a6fadfa55eb62a5cd4ff02ec3f2dad",
+  "catalogue_sha256": "c860891f4dfb70836b0b6a27ee3a559f2cf23495ae45c2ded3cd4bf343872cf0",
+  "members": [
+    {
+      "member": "gametest-results.xml",
+      "bytes": 706,
+      "sha256": "33a1357153ffd0952445637c9455163fd621425fd5afbd35c246aabfe76f1096",
+      "file": "gametest-results.xml"
+    },
+    {
+      "member": "native-mana-integrity-proof/channels-8875b2a7-b5f4-488e-9774-cd6b419357a7.nbt",
+      "bytes": 25352,
+      "sha256": "eea54a5a657319bc7a3983d34cd0eac6f96c43baf34c1921ccd2be832f5d107b",
+      "file": "channels-8875b2a7-b5f4-488e-9774-cd6b419357a7.nbt"
+    },
+    {
+      "member": "native-mana-integrity-proof/limits-48e579b2-409b-4268-9bb9-04c0664b59ae.nbt",
+      "bytes": 7134,
+      "sha256": "4ed2e698350466aee67b3e48bbdd197adb9964540bef690e2324092f3331a649",
+      "file": "limits-48e579b2-409b-4268-9bb9-04c0664b59ae.nbt"
+    },
+    {
+      "member": "native-mana-integrity-proof/ordinary-ba24cea6-e6c0-4e2d-8b7c-e6b3474e21ea.nbt",
+      "bytes": 5343,
+      "sha256": "3b3606254c57a6ecedd7f1002e2badf9da5d44ec1a2cc032274a52db8c33a04b",
+      "file": "ordinary-ba24cea6-e6c0-4e2d-8b7c-e6b3474e21ea.nbt"
+    },
+    {
+      "member": "native-mana-integrity-proof/transfer-b2d0cb36-541e-4ac6-8bd3-6c54eb615ff7.nbt",
+      "bytes": 7588,
+      "sha256": "a328e4844491d664685f5d71da5eafaec02e5911955ba6ce2a8a693c39b7a132",
+      "file": "transfer-b2d0cb36-541e-4ac6-8bd3-6c54eb615ff7.nbt"
+    }
+  ]
+}

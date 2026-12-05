@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "scope": "Actual local porter paid producer, professional work and original factory replay lifecycle",
+  "native_cases": 2,
+  "actual_paid_batches": 3,
+  "original_phases": 12,
+  "original_phase_files": 78,
+  "controls": 56,
+  "source_manifest_sha256": "3aa8c9e3c3d88429d306888f20542935721c28064c164db65b4eb7d20bf4ffda",
+  "native_fixture_sha256": "d6f0b82a3f3688043608db4c99d62eb72fd3554d0c8666db66a7168e7a0a7b1c",
+  "native_xml_sha256": "688bb62d5ec0974af0efca546bb03d0b3a437cfc48a9abefb8349ed275c98cdd",
+  "native_result_sha256": "097496c780057d4abcaded9884943c709379142c46bb2e0834c6820e87d13b3c",
+  "archive": {
+    "archive": "/workspace/scratch/af47a23e3dc5/build-support/logistics-terminal-lifecycle-second-native-world.tar.gz",
+    "archive_sha256": "8496d58501819795a51b7df3cbbcbcd0b4836995bf0d61c0ca36b7ca7f8553c1",
+    "archive_bytes": 16537490,
+    "original_bytes": 32406513,
+    "archive_readback_all_hashes_verified": true
+  },
+  "unchanged": {
+    "changed_sources": [],
+    "compiled_inputs_unchanged": true,
+    "processed_resources_unchanged": true,
+    "native_jars_unchanged": true
+  },
+  "readback_sha256": "cbe94110726f470a1cd326c6091a666705b340d49eaea03fc472e1590765d943",
+  "reader_sha256": "daab9af3801845809b7cc99dcd0bc7c91fc2de51a8ba458350d372d79f77ab53",
+  "reader_only_strict_field_recheck": true,
+  "cases": [
+    {
+      "mode": "earned",
+      "result_sha256": "37e5768c46a8c84c60ca834d287115ca13679f21e2ac60f9473bf6cc092d5979",
+      "pid": 272,
+      "batches": [
+        {
+          "batch": 1,
+          "gate": "8da3bb0e-ce0f-4cd4-8b71-8560ca3029cd",
+          "crystals": 1,
+          "paid_operating_cost": 65,
+          "earned": true,
+          "source": "4ad0c245-bc90-35bf-b197-4c98961abc2b",
+          "exact_progress": [
+            1,
+            1,
+            50
+          ],
+          "terminal_session": "b622c3c8-7d72-44c0-84c7-ef55af0fd7a5",
+          "terminal_billing_identity": null
+        }
+      ],
+      "original_native_files_decoded": true,
+      "process_restart_claimed": false,
+      "natural_society_cycle_cadence_qualified": false
+    },
+    {
+      "mode": "paused",
+      "result_sha256": "ba527e3b0ca1cc06554bf5d7c7ceaa760f9f08cf4ddf768376b271a8594fcd9e",
+      "pid": 272,
+      "batches": [
+        {
+          "batch": 1,
+          "gate": "22f723d7-c70d-4b6c-94b3-3d25a44f500c",
+          "crystals": 1,
+          "paid_operating_cost": 65,
+          "earned": false,
+          "source": "eb2370ce-319e-3d8e-b763-487f2ca840fe",
+          "exact_progress": [
+            1,
+            0,
+            0
+          ],
+          "terminal_session": "1a60158c-e854-4948-b59b-de0ebc04daf6",
+          "terminal_billing_identity": "c6f78448-db3d-417b-9bab-f4b3434ed5bd"
+        },
+        {
+          "batch": 2,
+          "gate": "8d2bd25a-1429-4b7d-a0b3-823856271016",
+          "crystals": 1,
+          "paid_operating_cost": 65,
+          "earned": true,
+          "source": "651d6b38-6e7f-3046-b58e-3219d9836e68",
+          "exact_progress": [
+            1,
+            1,
+            50
+          ],
+          "terminal_session": "9544b9a0-97c9-48d8-b296-a4bb344fec94",
+          "terminal_billing_identity": "c6f78448-db3d-417b-9bab-f4b3434ed5bd"
+        }
+      ],
+      "original_native_files_decoded": true,
+      "process_restart_claimed": false,
+      "natural_society_cycle_cadence_qualified": false
+    }
+  ],
+  "limits": [
+    "Original save/factory reload, not a second JVM",
+    "One disclosed original consumer-cycle increment per actual extraction, not natural Society-day cadence",
+    "No multi-file crash-atomicity claim",
+    "No complete IE-02 or whole-expansion claim"
+  ]
+}

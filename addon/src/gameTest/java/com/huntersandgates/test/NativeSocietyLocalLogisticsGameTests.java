@@ -8,6 +8,7 @@ import com.huntersandgates.evolution.EvolutionPolicyServer;
 import com.huntersandgates.immersion.NativeMiningWork;
 import com.huntersandgates.immersion.NativeNpcMiningAdmission;
 import com.huntersandgates.immersion.NativeNpcMiningCarrier;
+import com.huntersandgates.immersion.NativeNpcMiningSession;
 import com.huntersandgates.immersion.ProfessionDutyService;
 import com.huntersandgates.society.NativeGrowthCarrier;
 import com.huntersandgates.society.NativeGrowthCodec;
@@ -125,6 +126,7 @@ public final class NativeSocietyLocalLogisticsGameTests {
         final List<UUID> actors=new ArrayList<>();final List<UUID> observers=new ArrayList<>();final boolean mobs;
         GuildData guild;SocietyGuildProfile account;GuildTeam team;UUID porter;HunterEntity initialBody;
         GateMiningOperation operation;TestHunters observer;BlockPos chest;
+        NativeNpcMiningSession claimedSession;
         SocietyServicesState claimedServices;SocietyHunterProfile claimedPorter;
         NativeGrowthState baseline,completed;long claimTick,paidBalance,initialExpenses,initialMining,initialWork,deliveredAt=-1;
         int reserve,produced,phase,batch=1;long productionAt=-1,consumerCycle=-1;boolean moved,closed,baselineSaved;
@@ -252,6 +254,7 @@ public final class NativeSocietyLocalLogisticsGameTests {
                             &&operation.crewIds.equals(team.memberIds)&&permission.session()!=null&&permission.session().active()
                             &&before-balance()==GateOperationsManager.claimCost(operation.gateRank),
                     "The exact original paid claim owns its current four-person team without a billing player");
+            claimedSession=permission.session();
             claimTick=operation.claimedAtTick;paidBalance=balance();reserve=operation.reserve;
             initialExpenses=account.totalOperatingExpenses;initialMining=account.miningCrystals;
             initialWork=services().life().person(porter).workDays();
@@ -300,8 +303,21 @@ public final class NativeSocietyLocalLogisticsGameTests {
                 snapshot("batch-"+batch+"-baseline");return false;
             }
             if(mode.equals("guards")){if(!presence())return false;guardControls();return true;}
-            check(operation.billingPlayerId==null&&base.data.getGateMiningOperation(operation.gateId)==operation,
-                    "The exact original operation remains unbilled; no real observer substitutes for an NPC payer");
+            check(base.data.getGateMiningOperation(operation.gateId)==operation,
+                    "The exact original operation remains current throughout collection and its terminal replay observation");
+            if(deliveredAt<0){
+                check(operation.billingPlayerId==null,
+                        "Actual production and delivery remain unbilled; no real observer substitutes for an NPC payer");
+            }else{
+                var permission=((NativeNpcMiningCarrier)(Object)operation).hg$getNpcMining();
+                check(permission!=null&&!permission.absent()&&!permission.quarantined()
+                                &&claimedSession.closed(NativeNpcMiningSession.End.POLICY_CHANGED).equals(permission.session())
+                                &&!services().autonomousMining()&&!operation.active&&operation.startCycle==-1&&operation.crewIds.isEmpty()
+                                &&operation.stored==0&&operation.sessionCrystals==0&&operation.sessionAccidents==0
+                                &&operation.lastMineTick==deliveredAt
+                                &&(operation.billingPlayerId==null||operation.billingPlayerId.equals(guild.ownerUUID)),
+                        "The original stopped session stays terminal; native guild-owner billing default cannot authorize renewed work or an observer payer");
+            }
             if(productionAt<0){
                 check(growth().equals(baseline),"Waiting and actual mining cannot grant a local delivery award");
                 check(services().life().person(porter).workDays()==initialWork,"No idle or headless porter observation creates work");

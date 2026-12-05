@@ -173,8 +173,17 @@ public final class NativeSocietyDivineReachabilityGameTests {
                 com.mojang.logging.LogUtils.getLogger().info("HG_DIVINE_NATIVE_KEEPALIVE template={} challenge={} accepted=true replies={}",
                         template, challenge.getId(), nativeKeepAliveReplies.size());
             }
+            if (entryCombat != null) {
+                entryCombat.healthy();
+                if (stage == 3) {
+                    helper.assertTrue(home.getGameTime() - stageTick < 400,
+                            "Original hall sources must finish within the unchanged boss-activation deadline: " + status());
+                    if (!entryCombat.drained()) return false;
+                }
+            }
             return super.tick();
         }
+        boolean ordinaryEntryCombat() { return false; }
         boolean vigil() { return template.equals("vigil"); }
         int maximumKeepaliveReplies() { return 32; }
         @Override String runProperty() { return PROPERTY; }
@@ -260,10 +269,26 @@ public final class NativeSocietyDivineReachabilityGameTests {
                             && !finderProfile.save().contains("huntersgates_divine_evolution")
                             && !MonarchIdentity.complete(hunter.player),
                     "Earlier Complete Authority and the actual player roster give no new God certificate or complete Monarch identity");
-            realNativeDecisionReady = raidBody.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY);
-            isolateDecisions(); return true;
+            if (!ordinaryEntryCombat()) {
+                realNativeDecisionReady = raidBody.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY);
+                isolateDecisions();
+            }
+            return true;
         }
         NativeDivineTransitNavigation nativeTransit;
+        NativeDivineEntryCombat entryCombat;
+        private void beginBossMeasurement() {
+            if (!ordinaryEntryCombat()) return;
+            helper.assertTrue(entryCombat != null, "Ordinary hall combat was observed prospectively before native entry");
+            entryCombat.hold();
+            // Capture the current original readiness after real navigation/combat; never restore its entry-time value.
+            realNativeDecisionReady = raidBody.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY);
+            isolateDecisions();
+        }
+        Map<String, Object> nativeEntryCombatEvidence() {
+            helper.assertTrue(entryCombat != null, "This opted-in route retains its original hall observations");
+            return entryCombat.evidence();
+        }
         @Override Set<Long> additionalNavigationTickets() {
             return nativeTransit == null ? Set.of() : nativeTransit.retainedTickets();
         }
@@ -271,7 +296,7 @@ public final class NativeSocietyDivineReachabilityGameTests {
             if (nativeTransit == null) nativeTransit = new NativeDivineTransitNavigation(this);
             if (nativeTransit.advanceSettlement()) return false;
             if (nativeTransit.observeCorridorTick()) return false;
-            if (nativeTransit.reached(position)) { nativeTransit.complete(); return true; }
+            if (nativeTransit.reached(position)) { nativeTransit.complete(); beginBossMeasurement(); return true; }
             var step = nativeTransit.next(position); if (nativeTransit.advanceSettlement() || step == null) return false;
             var before = hunter.player.position();
             super.moveWithinOriginalParty(step);
@@ -290,7 +315,9 @@ public final class NativeSocietyDivineReachabilityGameTests {
         void isolateDecisions() { raidBody.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, Long.MAX_VALUE); }
         @Override void observe() {
             super.observe();
+            if (ordinaryEntryCombat()) entryCombat = new NativeDivineEntryCombat(this);
             beamSpawn = event -> {
+                if (entryCombat != null && !entryCombat.measurementReady()) return;
                 if (event.getLevel() != dungeon || !(event.getEntity() instanceof PowerConstructEntity beam) || !beam.beam()) return;
                 var lease = lease(beam);
                 if (lease == null || !BEAM.equals(lease.abilityId())) return;
@@ -298,6 +325,7 @@ public final class NativeSocietyDivineReachabilityGameTests {
                 beams.put(beam, lease);
             };
             beamDamage = event -> {
+                if (entryCombat != null && !entryCombat.measurementReady()) return;
                 if (event.getEntity() != boss || event.getSource().getEntity() != raidBody || event.getNewDamage() <= 0
                         || !event.getSource().is(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.parse("sololeveling:mage")))) return;
                 boolean actualBeam = StackWalker.getInstance().walk(frames -> frames.anyMatch(frame ->
@@ -506,6 +534,7 @@ public final class NativeSocietyDivineReachabilityGameTests {
                 nativeTransit.writeObservations(evidenceFile());
                 nativeTransit.retireTickets();
             }
+            if (entryCombat != null) entryCombat.close();
             if (beamSpawn != null) NeoForge.EVENT_BUS.unregister(beamSpawn);
             if (beamDamage != null) NeoForge.EVENT_BUS.unregister(beamDamage);
             if (raidBody != null) PowerCombat.clear(raidBody);

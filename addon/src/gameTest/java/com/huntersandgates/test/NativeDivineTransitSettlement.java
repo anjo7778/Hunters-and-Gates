@@ -37,7 +37,7 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
     private final String mode, playerMode, bodyMode;
     private final long started;
     private final int teleport, startedServerTick;
-    private final Map<String, Object> collision, targetPlayer, targetBody;
+    private final Map<String, Object> collision, targetPlayer, targetBody, obstacleHop;
     private final List<Map<String, Object>> frames = new ArrayList<>();
     private final List<Map<String, Object>> nativeMovement = new ArrayList<>();
     private int nativeMovementCount;
@@ -75,6 +75,37 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
     static boolean eligible(NativeSocietyDivineReachabilityGameTests.Fixture fixture,
                             NativeDivineTransitMotion.Result result, Vec3 coarse) throws ReflectiveOperationException {
         return plan(fixture, result) != null;
+    }
+
+    /** Two genuine path nodes: an admitted raised obstacle and a later supported landing, never an invented midpoint. */
+    static Map<String, Object> hopPlan(NativeSocietyDivineReachabilityGameTests.Fixture fixture,
+                                      NativeDivineTransitMotion.Result intermediate,
+                                      NativeDivineTransitMotion.Result landing) throws ReflectiveOperationException {
+        var ascent = plan(fixture, intermediate);
+        if (ascent == null || !ascent.player.equals("ascent") || !ascent.body.equals("ascent")
+                || !List.of("original_support_absent", "native_bodies_resolve_different_feet", "native_motion_short_of_node")
+                        .contains(landing.refusal())) return Map.of();
+        var raised = new LinkedHashMap<String, Object>(); var targets = new LinkedHashMap<String, Object>();
+        boolean narrow = false;
+        for (String key : List.of("player", "body")) {
+            LivingEntity entity = key.equals("player") ? fixture.hunter.player : fixture.raidBody;
+            @SuppressWarnings("unchecked") var motion = (Map<String, Object>) landing.observation().get(key);
+            var before = vector(motion.get("before"));
+            if (!entity.position().equals(before) || !entity.onGround() || landing.target().distanceToSqr(before) > 16.000001
+                    || Math.abs(landing.target().y - before.y) > EPSILON
+                    || !motion.get("request_basis").equals("native_ground_target")
+                    || !Boolean.TRUE.equals(motion.get("calculated")) || !Boolean.TRUE.equals(motion.get("raw_no_collision"))
+                    || !Boolean.TRUE.equals(motion.get("resolved_no_collision"))) return Map.of();
+            var high = NativeDivineTransitMotion.position(entity, intermediate.target());
+            var target = NativeDivineTransitMotion.position(entity, landing.target());
+            if (!Boolean.TRUE.equals(target.get("no_collision")) || !NativeDivineTransitMotion.fullFootprint(target)) return Map.of();
+            narrow |= !NativeDivineTransitMotion.fullFootprint(high);
+            raised.put(key, high); targets.put(key, target);
+        }
+        if (!narrow) return Map.of();
+        return Map.of("intermediate_coarse", intermediate.observation().get("coarse_node"),
+                "intermediate_collision", intermediate.observation(), "intermediate_targets", Map.copyOf(raised),
+                "landing_targets", Map.copyOf(targets));
     }
 
     private static Plan plan(NativeSocietyDivineReachabilityGameTests.Fixture fixture,
@@ -122,8 +153,15 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
     NativeDivineTransitSettlement(NativeSocietyDivineReachabilityGameTests.Fixture fixture,
                                  NativeDivineTransitNavigation route, Vec3 coarse,
                                  NativeDivineTransitMotion.Result result) throws ReflectiveOperationException {
+        this(fixture, route, coarse, result, Map.of());
+    }
+
+    NativeDivineTransitSettlement(NativeSocietyDivineReachabilityGameTests.Fixture fixture,
+                                 NativeDivineTransitNavigation route, Vec3 coarse,
+                                 NativeDivineTransitMotion.Result result, Map<String, Object> obstacleHop) throws ReflectiveOperationException {
         this.fixture = fixture; this.route = route; this.coarse = coarse; target = result.target();
-        var plan = plan(fixture, result);
+        this.obstacleHop = Map.copyOf(obstacleHop);
+        var plan = obstacleHop.isEmpty() ? plan(fixture, result) : new Plan("obstacle_hop", "hop", "hop");
         fixture.helper.assertTrue(plan != null, "Only original supported per-body motion admits a bounded pending leg");
         mode = plan.mode; playerMode = plan.player; bodyMode = plan.body;
         player = fixture.hunter.player; body = fixture.raidBody; listener = player.connection;
@@ -154,16 +192,16 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
             row.put("body_before", NativeDivineTransitMotion.position(body));
             row.put("target_player", targetPlayer); row.put("target_body", targetBody);
             // Query both actual bodies before either input; neither supplies the other's height or support.
-            Vec3 playerInput = playerMode.equals("ascent") ? null : horizontalInitial(row, "player", player);
-            Vec3 bodyInput = bodyMode.equals("ascent") ? null : horizontalInitial(row, "body", body);
-            if (playerMode.equals("ascent")) playerArc = jumpPlayer(row, "player_jump", 1);
+            Vec3 playerInput = jumping(playerMode) ? null : horizontalInitial(row, "player", player);
+            Vec3 bodyInput = jumping(bodyMode) ? null : horizontalInitial(row, "body", body);
+            if (jumping(playerMode)) playerArc = jumpPlayer(row, "player_jump", 1);
             else {
                 boolean called = !player.position().equals(playerInput); row.put("player_initial_called", called);
                 if (called) packet(row, playerInput, player.onGround() && supported(row.get("horizontal_player")),
                         "own_unchanged_height_initial_input");
                 else row.put("packet", Map.of());
             }
-            if (bodyMode.equals("ascent")) bodyArc = jumpBody(row, "body_jump", 1);
+            if (jumping(bodyMode)) bodyArc = jumpBody(row, "body_jump", 1);
             else {
                 alignBody(row);
                 check(body.position().distanceToSqr(bodyInput) < 1.0e-14,
@@ -221,8 +259,8 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
         row.put("player", NativeDivineTransitMotion.position(player)); row.put("body", NativeDivineTransitMotion.position(body));
         lastInput = now; recordControlledStep(rewound, player.position());
         previousPlayer = player.position(); previousBody = body.position();
-        boolean playerArrived = arrived(physics, row.get("player"), start, playerMode) && player.onGround();
-        boolean bodyArrived = arrived(nativeBody, row.get("body"), bodyStart, bodyMode);
+        boolean playerArrived = arrived(physics, row.get("player"), start, playerMode, playerArc) && player.onGround();
+        boolean bodyArrived = arrived(nativeBody, row.get("body"), bodyStart, bodyMode, bodyArc);
         row.put("player_arrived", playerArrived); row.put("body_arrived", bodyArrived);
         playerReachedTarget |= playerArrived; bodyReachedTarget |= bodyArrived;
         boolean landed = playerArrived && bodyArrived;
@@ -234,10 +272,12 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
         complete = true; waiting = "landed"; close(); return true;
     }
 
-    private boolean arrived(Physics physics, Object currentValue, Vec3 origin, String direction) {
+    private boolean arrived(Physics physics, Object currentValue, Vec3 origin, String direction, Arc arc) {
         @SuppressWarnings("unchecked") var current = (Map<String, Object>) currentValue;
         double nativeY = vector(physics.after.get("position")).y;
-        boolean progressed = direction.equals("level") ? Math.abs(nativeY - origin.y) <= EPSILON
+        boolean progressed = direction.equals("hop") ? arc != null && arc.rise != null && physics.sequence > arc.rise.sequence
+                && physics.serverTick > arc.rise.serverTick && Math.abs(nativeY - origin.y) <= EPSILON
+                : direction.equals("level") ? Math.abs(nativeY - origin.y) <= EPSILON
                 : direction.equals("ascent") ? nativeY > origin.y + EPSILON : nativeY < origin.y - EPSILON;
         return vector(current.get("position")).distanceToSqr(target) < 1.0e-14 && supported(current)
                 && Boolean.TRUE.equals(physics.after.get("on_ground")) && supported(physics.after)
@@ -269,6 +309,7 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
     /** Retry one ended native arc, without resetting its clock or modifying any original motion state. */
     private void retry(Map<String, Object> retries, String key, Arc arc, Physics physics, LivingEntity entity,
                        boolean reachedTarget) throws ReflectiveOperationException {
+        if (mode.equals("obstacle_hop")) return; // This bounded hop proves one actual arc per body, not a net-ascent retry.
         if (arc == null || reachedTarget || arc.input >= MAX_JUMP_INPUTS || arc.rise == null || arc.landing == null) return;
         var current = NativeDivineTransitMotion.position(entity);
         if (!Boolean.TRUE.equals(physics.after.get("on_ground")) || !supported(physics.after)
@@ -344,7 +385,7 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
         // During ascent a clipped horizontal result remains in flight until ordinary physics clears the obstacle.
         var destination = deferred || justJumped ? before : resolved; row.put("deferred_vertical_step", deferred);
         row.put("deferred_after_jump", justJumped);
-        if (!playerMode.equals("ascent")) check(!deferred && destination.distanceToSqr(desired) < 1.0e-14,
+        if (!jumping(playerMode)) check(!deferred && destination.distanceToSqr(desired) < 1.0e-14,
                 "Original player alignment cannot bypass a newly blocked native column");
         bounded(before, destination);
         var query = NativeDivineTransitMotion.position(player, destination); row.put("target", query);
@@ -360,7 +401,7 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
         else row.put("packet", Map.of());
         row.put("after", NativeDivineTransitMotion.position(player));
         check(player.position().distanceToSqr(destination) < 1.0e-14 && player.position().y == before.y
-                        && (playerMode.equals("ascent") || horizontal(player.position(), target)),
+                        && (jumping(playerMode) || horizontal(player.position(), target)),
                 "Original player alignment retains measured height and the actual collision-admitted horizontal endpoint");
     }
 
@@ -397,7 +438,7 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
         row.put("after", NativeDivineTransitMotion.position(body));
         bounded(before, body.position());
         row.put("reached_column", horizontal(body.position(), target));
-        check((bodyMode.equals("ascent") || horizontal(body.position(), target)) && fixture.dungeon.noCollision(body),
+        check((jumping(bodyMode) || horizontal(body.position(), target)) && fixture.dungeon.noCollision(body),
                 "Original helper movement did not reach its bounded native column; actual=" + body.position());
     }
 
@@ -537,6 +578,7 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
         var row = new LinkedHashMap<String, Object>(); row.put("movement_scope", "native_movement_then_tick_settlement");
         row.put("coarse_node", coordinates(coarse)); row.put("physical_target", coordinates(target)); row.put("mode", mode);
         row.put("body_modes", Map.of("player", playerMode, "body", bodyMode));
+        if (!obstacleHop.isEmpty()) row.put("obstacle_hop", obstacleHop);
         row.put("max_jump_inputs_per_body", MAX_JUMP_INPUTS);
         row.put("jump_input_counts", Map.of("player", playerArc == null ? 0 : playerArc.input, "body", bodyArc == null ? 0 : bodyArc.input));
         row.put("started_tick", started); row.put("started_server_tick", startedServerTick); row.put("max_ticks", MAX_TICKS);
@@ -551,6 +593,7 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
     }
     private static int entityTick(Map<String, Object> state) { return ((Number) state.get("entity_tick")).intValue(); }
     private static boolean supported(Object value) { return Boolean.TRUE.equals(((Map<?, ?>) value).get("supported")); }
+    private static boolean jumping(String direction) { return direction.equals("ascent") || direction.equals("hop"); }
     private static boolean horizontal(Vec3 first, Vec3 second) {
         return Math.abs(first.x - second.x) < EPSILON && Math.abs(first.z - second.z) < EPSILON;
     }

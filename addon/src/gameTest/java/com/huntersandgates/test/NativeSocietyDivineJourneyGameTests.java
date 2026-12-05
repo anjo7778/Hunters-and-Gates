@@ -195,6 +195,7 @@ public final class NativeSocietyDivineJourneyGameTests {
         Fixture(GameTestHelper helper) {
             super(helper, "earned_journey"); previousDivine = EvolutionPolicyServer.npcDivineEvolutionEnabled(server);
         }
+        @Override boolean ordinaryEntryCombat() { return true; }
         @Override String runProperty() { return PROPERTY; }
         @Override String runDirectory() { return "gametest-npc-divine-journey"; }
         @Override Path evidenceFile() { return Path.of("npc-divine-journey-evidence.json"); }
@@ -293,8 +294,8 @@ public final class NativeSocietyDivineJourneyGameTests {
                             : NativeDivineEvolutionStorage.state(finderProfile) != null && NativeDivineEvolutionStorage.state(finderProfile).ascension() == null),
                     "Only the actual earlier earned certificates are present at this later admission");
             originalInstances.add(instance.id());
-            realNativeDecisionReady = raidBody.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY);
-            isolateDecisions(); return true;
+            // Original hall combat keeps the current native decision/cooldown owners until actual transit completes.
+            return true;
         }
         @Override void verifyBeforeBossDamage() {
             helper.assertTrue(initialBossHealth > 20 && (leg == 0 ? !UniqueAegisLedger.get(server).discovered()
@@ -493,7 +494,8 @@ public final class NativeSocietyDivineJourneyGameTests {
                 row.put("dungeon", dungeonId().toString()); row.put("encounter", encounter.key()); row.put("marker", marker.id());
                 row.put("closed_paid_beam_denied", closedBeamDenied); row.put("native_hits", nativeHits); row.put("native_damage", damage);
                 row.put("altar_strikes", altarStrikes); row.put("actual_deaths", realDeaths); row.put("actual_drops", realDrops);
-                row.put("paid_casts", paid.values().stream().map(NativeDivineAuthorityTrials::receipt).toList()); row.put("positive_beam_observations", List.copyOf(damageFacts));
+                row.put("native_entry_combat", nativeEntryCombatEvidence());
+            row.put("paid_casts", paid.values().stream().map(NativeDivineAuthorityTrials::receipt).toList()); row.put("positive_beam_observations", List.copyOf(damageFacts));
                 row.put("support_wound_tick", supportWoundAt); row.put("support_hp_loss", playerWoundBefore - playerWoundAfter);
                 encounters.add(Map.copyOf(row)); returnPhase = 1;
             }

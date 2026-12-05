@@ -93,7 +93,8 @@ public final class SansNativeReactions {
         if(!SansPassiveRules.awakened(p)||HunterMana.isFree(p)||!PAYING.add(p.getUUID()))return false;
         try{
             double maximum=HunterMana.maximum(p);int cost=NativePercentRules.quote(maximum,percent);
-            return cost>0&&NativePercentRules.affordable(HunterMana.current(p),maximum,cost,reserve)&&HunterMana.spend(p,cost);
+            return cost>0&&NativePercentRules.affordable(HunterMana.current(p),maximum,cost,reserve)
+                    &&com.huntersandgates.power.NativeManaPayments.spend(p,cost);
         }finally{PAYING.remove(p.getUUID());}
     }
     private static void counterHit(DealDamageEvent.Pre event) {

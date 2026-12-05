@@ -139,7 +139,8 @@ public final class SansNativePassives {
                 ||event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
                 ||AbilityCooldowns.isOnCooldown(p,HuntersGates.ID,"sans_last_breath"))return;
         int quote=candidate.quote();
-        if(quote<1||HunterMana.isFree(p)||!HunterMana.canAfford(p,quote)||!HunterMana.spend(p,quote))return;
+        if(quote<1||HunterMana.isFree(p)||!HunterMana.canAfford(p,quote)
+                ||!com.huntersandgates.power.NativeManaPayments.spend(p,quote))return;
         AbilityCooldowns.set(p,HuntersGates.ID,"sans_last_breath",4800);
         p.setHealth(Math.max(1,p.getMaxHealth()*(candidate.immortal()?.25f:.15f)));event.setCanceled(true);
         if(candidate.immortal()) {p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);PowerOperations.cleanseMovement(p);}

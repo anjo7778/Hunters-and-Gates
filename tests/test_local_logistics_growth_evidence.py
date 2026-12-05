@@ -12,8 +12,8 @@ import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from verify_local_logistics_growth import (
-    INT_FIELDS, TEXT_FIELDS, awarded, live_region, live_region_entities, progression, receipt_event, strict_json,
-    validate_award, validate_policy, validate_receipt, verify_case,
+    INT_FIELDS, MARKER, TEXT_FIELDS, awarded, live_region, live_region_entities, progression, receipt_event, strict_json,
+    validate_award, validate_operation_state, validate_policy, validate_receipt, validate_terminal_transition, verify_case,
 )
 
 
@@ -88,6 +88,129 @@ def flushed_region(chunks, *, mode=2, padded=False):
     if padded:
         raw.extend(bytes((-len(raw)) % 4096))
     return bytes(raw)
+
+
+class NativeOperationLifecycleControls(unittest.TestCase):
+    """Corruption controls only; these values are not retained native observations."""
+    def setUp(self):
+        uid = lambda n: str(uuid.UUID(int=n))
+        wire = lambda n: struct.unpack(">iiii", uuid.UUID(int=n).bytes)
+        self.report = dict(guild=uid(1), guild_owner=uid(2), team=uid(3), crew=[uid(n) for n in range(10, 14)])
+        self.claim = dict(gate=uid(4), claim_tick=99)
+        permission = dict(schema=1, id=wire(5), gate=wire(4), guild=wire(1), guild_owner=wire(2), team=wire(3),
+                          crew=[wire(n) for n in range(10, 14)], claim_tick=99, admitted_tick=99,
+                          start_cycle=0, policy_revision=1, end="NONE")
+        self.delivered = dict(gateId=wire(4), guildId=wire(1), teamId=wire(3), claimedAtTick=99,
+                              active=1, startCycle=0, crew=[{"id": member} for member in permission["crew"]],
+                              stored=0, reserve=71, gateRank=3, sessionCrystals=1, sessionAccidents=0, lastMineTick=6099)
+        self.delivered[MARKER] = permission
+        self.replay = deepcopy(self.delivered)
+        self.replay.update(active=0, startCycle=-1, crew=[], sessionCrystals=0, lastMineTick=6181)
+        self.replay[MARKER]["end"] = "POLICY_CHANGED"
+
+    def validate(self, op, phase="replayed", types=None):
+        validate_operation_state(op, self.report, self.claim, phase, 1, types)
+
+    def types(self, op):
+        result = {(key,): kind for key, kind in dict(gateId=11, guildId=11, teamId=11, claimedAtTick=4,
+                  active=1, startCycle=4, crew=9, stored=3, reserve=3, gateRank=3,
+                  sessionCrystals=3, sessionAccidents=3, lastMineTick=4).items()}
+        if "billingPlayerId" in op: result[("billingPlayerId",)] = 11
+        result.update({(MARKER, key): kind for key, kind in dict(schema=3, id=11, gate=11, guild=11,
+                      guild_owner=11, team=11, crew=9, claim_tick=4, admitted_tick=4, start_cycle=4, policy_revision=4, end=8).items()})
+        result.update({(MARKER, "crew", str(i)): 11 for i in range(4)})
+        return result
+
+    def test_original_active_phases_and_terminal_null_default_are_distinct(self):
+        for phase in ("baseline", "extracted", "delivered"):
+            self.validate(self.delivered, phase, self.types(self.delivered))
+        self.validate(self.replay, types=self.types(self.replay))
+        validate_terminal_transition(self.delivered, self.replay, 6181)
+
+    def test_only_stopped_original_guild_owner_default_is_accepted(self):
+        self.replay["billingPlayerId"] = self.replay[MARKER]["guild_owner"]
+        self.validate(self.replay, types=self.types(self.replay))
+        validate_terminal_transition(self.delivered, self.replay, 6181)
+
+    def test_owner_billing_is_rejected_during_every_active_phase(self):
+        self.delivered["billingPlayerId"] = self.delivered[MARKER]["guild_owner"]
+        for phase in ("baseline", "extracted", "delivered"):
+            with self.subTest(phase=phase), self.assertRaises(ValueError):
+                self.validate(self.delivered, phase)
+
+    def test_terminal_observer_or_worker_or_foreign_billing_is_rejected(self):
+        for identity in (10, 20, 99):
+            self.replay["billingPlayerId"] = struct.unpack(">iiii", uuid.UUID(int=identity).bytes)
+            with self.subTest(identity=identity), self.assertRaises(ValueError):
+                self.validate(self.replay)
+
+    def test_terminal_session_cannot_reactivate_or_retain_work_fields(self):
+        for field, value in (("active", 1), ("startCycle", 0), ("crew", self.delivered["crew"]),
+                             ("stored", 1), ("sessionCrystals", 1), ("sessionAccidents", 1)):
+            changed = deepcopy(self.replay); changed[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError): self.validate(changed)
+
+    def test_terminal_reason_must_be_the_actual_explicit_policy_stop(self):
+        for end in ("NONE", "NATIVE_COMPLETION", "IDENTITY_CHANGED", "UNAVAILABLE", "RIGHTS_CHANGED", "CLOCK_CHANGED", "future"):
+            changed = deepcopy(self.replay); changed[MARKER]["end"] = end
+            with self.subTest(end=end), self.assertRaises(ValueError): self.validate(changed)
+
+    def test_live_phase_cannot_borrow_a_closed_marker(self):
+        changed = deepcopy(self.delivered); changed[MARKER]["end"] = "POLICY_CHANGED"
+        with self.assertRaises(ValueError): self.validate(changed, "delivered")
+
+    def test_original_operation_and_admission_owners_are_independently_bound(self):
+        other = struct.unpack(">iiii", uuid.UUID(int=99).bytes)
+        for key in ("gateId", "guildId", "teamId"):
+            changed = deepcopy(self.replay); changed[key] = other
+            with self.subTest(key=key), self.assertRaises(ValueError): self.validate(changed)
+        for key in ("gate", "guild", "guild_owner", "team"):
+            changed = deepcopy(self.replay); changed[MARKER][key] = other
+            with self.subTest(marker=key), self.assertRaises(ValueError): self.validate(changed)
+
+    def test_admitted_crew_cannot_be_replaced_reordered_or_duplicated(self):
+        crew = self.replay[MARKER]["crew"]
+        for members in (crew[:3], crew[::-1], [crew[0]] * 4):
+            changed = deepcopy(self.replay); changed[MARKER]["crew"] = members
+            with self.subTest(crew=members), self.assertRaises(ValueError): self.validate(changed)
+
+    def test_future_admission_and_wrong_claim_are_rejected(self):
+        for key, value in (("claim_tick", 100), ("admitted_tick", 100), ("start_cycle", 2), ("policy_revision", 0)):
+            changed = deepcopy(self.replay); changed[MARKER][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError): self.validate(changed)
+
+    def test_native_primitive_types_are_required_for_terminal_fields(self):
+        self.replay["billingPlayerId"] = self.replay[MARKER]["guild_owner"]
+        original = self.types(self.replay)
+        for key in original:
+            wrong = original.copy(); wrong[key] = 3 if original[key] != 3 else 4
+            with self.subTest(key=key), self.assertRaises(ValueError): self.validate(self.replay, types=wrong)
+
+    def test_replay_cannot_substitute_an_otherwise_valid_admission(self):
+        for key, value in (("id", struct.unpack(">iiii", uuid.UUID(int=99).bytes)), ("policy_revision", 2), ("start_cycle", 1)):
+            changed = deepcopy(self.replay); changed[MARKER][key] = value
+            self.validate(changed)
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate_terminal_transition(self.delivered, changed, 6181)
+
+    def test_equal_float_reserve_or_rank_cannot_substitute_native_int(self):
+        for key in ("reserve", "gateRank"):
+            changed = deepcopy(self.replay); changed[key] = float(changed[key])
+            wrong_types = self.types(changed); wrong_types[(key,)] = 6
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.validate(changed, types=wrong_types)
+
+    def test_native_stop_clock_is_exact_and_cannot_be_rewound_or_advanced(self):
+        for tick in (6099, 6180, 6182, 12181):
+            changed = deepcopy(self.replay); changed["lastMineTick"] = tick
+            with self.subTest(tick=tick), self.assertRaises(ValueError):
+                validate_terminal_transition(self.delivered, changed, 6181)
+
+    def test_terminal_observation_cannot_change_finite_reserve_or_cargo(self):
+        for key, value in (("reserve", 70), ("reserve", 72), ("stored", 1)):
+            changed = deepcopy(self.replay); changed[key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                validate_terminal_transition(self.delivered, changed, 6181)
 
 
 class LiveRegionReaderControls(unittest.TestCase):

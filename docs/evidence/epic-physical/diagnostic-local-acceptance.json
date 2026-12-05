@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "status": "local_five_case_native_and_strict_reader_pass",
+  "scope": "Observation-only diagnostic fixture; strict Epic damage/health acceptance remains unchanged",
+  "source_mode": "working_tree_diagnostic",
+  "base_commit": "35e41652b872d5c9d663a65ec17efd9e8c245fd7",
+  "native_heap_mib": 896,
+  "gradle_heap_mib": 384,
+  "source_manifest_sha256": "433989922346bb64120b917a61d11fea86302fd85f498582eeceaa75c3919495",
+  "compiled_inputs": 3878,
+  "processed_resources": 1568,
+  "native_jar_inventory": 15,
+  "all_input_inventories_unchanged": true,
+  "native": {
+    "cases": 5,
+    "process_exit": 0,
+    "seconds": 55.53,
+    "original_xml_sha256": "66a45afc50eca94e1a76926f716ca66debf65d9d8027b9dc08db09cbb62edb36",
+    "original_proofs": {
+      "calculators-208bfc92-0bed-43a1-97ef-1d43ba9c3909.nbt": "b0a839db99ca2284b8a397b310c79cd00d7b65c751d3a4c1d2aa2c49538eb735",
+      "offhand-3ff63ad2-5d31-4fd5-bd48-f7c5d5ff1944.nbt": "5518b4a11e4d112e6a758e994ee0748655270ec6835d133d059d7eb28f7a052e",
+      "payment-58977d5d-bd37-4480-bef2-75641ef774e1.nbt": "28833b6645f0425322be747115fdc52f3c9ae54eedb9b05bdd6a37967eeead07",
+      "refusals-2c73fe0a-30f3-4c2a-b704-c274a87fd0f0.nbt": "c66135b6e856e2dad63f5d102eecbf4ae1deb4be2dd5fa1337a88784ba096cd0",
+      "underflow-981a40e9-979e-4eb4-a17b-8ac05a09c5bb.nbt": "5a6f9388ec55eae4cd74683c9e0ff339244e5da95b154ffa6ddb4cd18b219c16"
+    }
+  },
+  "strict_independent_reader": {
+    "process_exit": 0,
+    "sha256": "913fff302217ba2308d6711c6994c4b476b08dae5accbf2574940d55a5186fa1",
+    "report_sha256": "ec0c0f86819ccbe4173bf31cd1f57a19371c9711dfd1d41cc77cccba8b21c29a"
+  },
+  "diagnostic_sidecars": {
+    "calculators-208bfc92-0bed-43a1-97ef-1d43ba9c3909.nbt": "bc63bf15a450272762f898b72753c4c3f487e04cf61cff3d046a586983f52d82",
+    "offhand-3ff63ad2-5d31-4fd5-bd48-f7c5d5ff1944.nbt": "075037baedafcf2099235dfc79d9fc07ea28e50a3e128cb86ffda341be8809d3",
+    "payment-58977d5d-bd37-4480-bef2-75641ef774e1.nbt": "3d29254730888dd824be3441c6a6c78fbba0b244ad3c88b7ecc8bd2e1941f32d",
+    "refusals-2c73fe0a-30f3-4c2a-b704-c274a87fd0f0.nbt": "04bbcb2cfab6120bd17266825eb838f29dc5a5a685c5d18e7c1a1a67a0ef0758",
+    "underflow-981a40e9-979e-4eb4-a17b-8ac05a09c5bb.nbt": "fb5f1c240dec56e4f2f58ed3ce70d4c94c812b8b714106357ff00e15d7dd3d4e"
+  },
+  "diagnostic_readback": {
+    "receipt_sha256": "db2573fc6f6738e17a146b38cd9edf5792aec65b286e66f1fc76009926313149",
+    "complete_original_sidecars": 5,
+    "retained_records": 259,
+    "attempted_records": 259,
+    "dropped_records": 0,
+    "observation_errors": 0,
+    "unmatched_post_records": 0,
+    "ambiguous_post_records": 0,
+    "outside_selected_scope": "Only the explicit reused-source control produced outside-selected callbacks in this fresh run."
+  },
+  "archive": {
+    "archive_sha256": "d585854be9faac87c3167827ecbe973298ee0f50adaa365611300d9323fa7ec1",
+    "archive_bytes": 1807520,
+    "original_bytes": 9397403,
+    "archive_readback_all_hashes_verified": true
+  },
+  "previous_attempt": {
+    "native_process_exit": 137,
+    "native_tests_started": false,
+    "proofs_produced": 0,
+    "result_sha256": "b127fb536cc5433b4cb19d0e4dadcd8c945c184a208856f60845ffb193fad166",
+    "archive_sha256": "0156ff3d179cb938d7af6ff1f7048c9b0f6324bcde96efba13d7def02eeab4ad",
+    "termination_cause": "not established by retained output"
+  },
+  "older_hosted_result": {
+    "source": "35e41652b872d5c9d663a65ec17efd9e8c245fd7",
+    "original_archive_sha256": "c471eb3f1278d7d74e724096c49600c95acc63f7597285f3a499f6f5bf67211b",
+    "independent_failed_journeys": [
+      "CALCULATORS",
+      "PAYMENT",
+      "REFUSALS"
+    ],
+    "additional_damage_producer": "unresolved; fresh isolated run did not reproduce the gaps"
+  },
+  "limits": [
+    "Local source qualification does not certify a later published revision.",
+    "The sidecar does not replace schema-2 original proofs or strict health equality.",
+    "Post/container association remains an explicitly unambiguous candidate join, not a native exposed container getter.",
+    "No source producer is inferred for older callbacks that were not captured.",
+    "No rendered client, cold restart, multi-client frame cost or complete expansion claim."
+  ]
+}

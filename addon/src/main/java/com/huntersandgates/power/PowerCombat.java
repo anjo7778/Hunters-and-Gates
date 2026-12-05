@@ -122,9 +122,10 @@ public final class PowerCombat {
                 && com.huntersandgates.progression.PowerProgression.owns(serverPlayer,family.id());
     }
 
-    /** NPC-only ability admission; the player's native progression and resource rules remain authoritative. */
+    /** Scoped admission; the player's native progression and resource rules remain authoritative. */
     public static boolean canUseAbility(LivingEntity actor, String abilityId) {
         if (actor==null||com.huntersandgates.endgame.PrivateSanctuary.isSanctuary(actor.level())) return false;
+        if (!com.huntersandgates.dungeon.suppression.SuppressionGateRuntime.allowsAbility(actor, abilityId)) return false;
         if (EntityDepartureCleanup.pending(actor)) return false;
         if (!com.huntersandgates.tournament.TournamentSuppression.allowsAbility(actor, abilityId)) return false;
         if (!(actor instanceof HunterEntity hunter)) return true;
@@ -141,6 +142,7 @@ public final class PowerCombat {
 
     /** Only an already-issued REVIVE lease uses this during the native lethal-damage event. */
     public static boolean canUseAbilityAtDeath(LivingEntity actor,String abilityId,PowerFamily family){
+        if (!com.huntersandgates.dungeon.suppression.SuppressionGateRuntime.allowsAbility(actor, abilityId)) return false;
         if(EntityDepartureCleanup.pending(actor))return false;
         if(com.huntersandgates.tournament.TournamentSuppression.limited(actor))return false;
         if(actor==null||family==null||actor.isRemoved()||!(actor.level() instanceof ServerLevel level)
@@ -161,6 +163,7 @@ public final class PowerCombat {
     /** Public operation helpers cannot attach an unrelated operation to a permitted low-stage ability. */
     public static boolean canUseStep(LivingEntity actor, String abilityId, PowerCatalog.Step step) {
         if (actor==null||com.huntersandgates.endgame.PrivateSanctuary.isSanctuary(actor.level())) return false;
+        if (!com.huntersandgates.platform.PowerEngine.suppressionAllowsStep(actor, abilityId, step)) return false;
         if (!com.huntersandgates.tournament.TournamentSuppression.allowsStep(actor, step)) return false;
         if (com.huntersandgates.tournament.TournamentSuppression.limited(actor)) {
             String parent = com.huntersandgates.platform.PowerEngine.authorizationId(actor, abilityId, step);

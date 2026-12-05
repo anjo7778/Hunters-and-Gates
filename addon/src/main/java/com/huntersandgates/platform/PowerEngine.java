@@ -28,6 +28,7 @@ public final class PowerEngine {
     public static boolean borrowAllowed(LivingEntity actor,String sourceId,String authorization){
         var source=PowerCatalog.get().abilities().get(sourceId);
         if(source==null||!source.tier().equals("awakening")||source.steps().stream().anyMatch(s->s.type()!=PowerCatalog.Operator.PROJECTILE&&s.type()!=PowerCatalog.Operator.BEAM&&s.type()!=PowerCatalog.Operator.CHAIN))return false;
+        if(!com.huntersandgates.dungeon.suppression.SuppressionGateRuntime.allowsFamily(actor,source.family()))return false;
         if(!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
         var holder=actor instanceof ServerPlayer p?com.huntersandgates.policy.PowerHolder.player(p.getUUID()):actor instanceof net.solocraft.entity.HunterEntity h?SocietyPowerAccess.holder(h):null;
         if(holder==null||!com.huntersandgates.policy.PowerPolicyServer.mayBorrow(level.getServer(),holder,source.family()))return false;
@@ -58,11 +59,21 @@ public final class PowerEngine {
         var definition=definition(actor,abilityId);
         return definition!=null&&definition.steps().stream().anyMatch(step->step.type()==type);
     }
+    /** A copied technique keeps both the original authorization and its actual source-family restriction. */
+    public static boolean suppressionAllowsStep(LivingEntity actor,String operationId,PowerCatalog.Step step){
+        String authorized=authorizationId(actor,operationId,step);
+        if(!com.huntersandgates.dungeon.suppression.SuppressionGateRuntime.allowsAbility(actor,authorized))return false;
+        var source=definition(actor,authorized);
+        return source==null||com.huntersandgates.dungeon.suppression.SuppressionGateRuntime.allowsFamily(actor,source.family());
+    }
     /** A delayed operation keeps the exact validated step and its original actor/session; callers cannot forge leases. */
     public static final class StepLease {
         private final UUID owner,session,nativeHunterId,nativeCastIdentity;
         private final ServerLevel level;
         private final String abilityId,borrowedDefinition;
+        private final LivingEntity originalActor;
+        private final String sourceFamily;
+        private final com.huntersandgates.dungeon.suppression.SuppressionGateRule.ObservedDenial suppression;
         private final PowerFamily family;
         private final PowerCatalog.Step step;
         private final java.util.function.BooleanSupplier scope;
@@ -81,6 +92,8 @@ public final class PowerEngine {
             retainedProfilePayment=NativeCastCommits.retainedProfilePermission(actor,abilityId);
             nativeCastIdentity=NativeCastCommits.currentInvocationIdentity(actor,abilityId);
             var invocation=CURRENT.get();borrowedDefinition=invocation!=null&&invocation.actor==actor&&invocation.definition!=invocation.authorization?invocation.definition.id():"";
+            originalActor=actor;sourceFamily=invocation!=null&&invocation.actor==actor?invocation.definition.family():family.id();
+            suppression=new com.huntersandgates.dungeon.suppression.SuppressionGateRule.ObservedDenial();
             scope=null;
             funding=NativeCastCommits.effectPermission(actor,abilityId,step);
         }
@@ -89,6 +102,7 @@ public final class PowerEngine {
             nativeCastIdentity=source.nativeCastIdentity;
             blasters=source.blasters;refinement=source.refinement;pendingProfile=source.pendingProfile;retainedProfilePayment=source.retainedProfilePayment;
             abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;
+            originalActor=source.originalActor;sourceFamily=source.sourceFamily;suppression=source.suppression;
             var parent=source.scope;scope=()->(parent==null||parent.getAsBoolean())&&guard.getAsBoolean();
             funding=source.funding;
         }
@@ -97,6 +111,7 @@ public final class PowerEngine {
             nativeCastIdentity=source.nativeCastIdentity;
             blasters=source.blasters;refinement=source.refinement;pendingProfile=source.pendingProfile;retainedProfilePayment=source.retainedProfilePayment;
             abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;
+            originalActor=source.originalActor;sourceFamily=source.sourceFamily;suppression=source.suppression;
             var parent=source.scope;scope=()->(parent==null||parent.getAsBoolean())&&guard.getAsBoolean();
             funding=token::active;
         }
@@ -117,7 +132,12 @@ public final class PowerEngine {
         public boolean livePaidProfileSource(LivingEntity actor){return identity(actor)&&refinement.active()&&retainedProfilePayment.getAsBoolean();}
         public boolean profilePending(LivingEntity actor){return identity(actor)&&pendingProfile.getAsBoolean();}
         private boolean identity(LivingEntity actor){
-            return actor!=null&&actor.getUUID().equals(owner)&&actor.level()==level&&level.getServer().isSameThread()
+            // Observe the same original actor before other eligibility can short-circuit.
+            // Narrowed copies share the one-way denial; restoration permits a fresh cast only.
+            if(actor==originalActor&&actor.level() instanceof ServerLevel current&&current.getServer().isSameThread())
+                suppression.observe(com.huntersandgates.dungeon.suppression.SuppressionGateRuntime.allowsFamily(actor,family.id())
+                        &&com.huntersandgates.dungeon.suppression.SuppressionGateRuntime.allowsFamily(actor,sourceFamily));
+            return !suppression.denied()&&actor!=null&&actor.getUUID().equals(owner)&&actor.level()==level&&level.getServer().isSameThread()
                     &&!actor.isRemoved()&&PowerCombat.isCurrentSession(actor,session)&&(scope==null||scope.getAsBoolean())
                     &&(!(actor instanceof net.solocraft.entity.HunterEntity hunter)||java.util.Objects.equals(nativeHunterId,SocietyPowerAccess.identity(hunter).orElse(null)));
         }
@@ -132,7 +152,7 @@ public final class PowerEngine {
         }
         public boolean valid(LivingEntity actor){return planningValid(actor)&&funding.getAsBoolean();}
         public boolean validAtDeath(LivingEntity actor){
-            return step.type()==PowerCatalog.Operator.REVIVE&&identity(actor)
+            return identity(actor)&&step.type()==PowerCatalog.Operator.REVIVE
                     &&PowerCombat.canUseAbilityAtDeath(actor,abilityId,family);
         }
         public boolean permits(LivingEntity actor,PowerCatalog.Step candidate){return candidate==step&&valid(actor);}
@@ -148,6 +168,7 @@ public final class PowerEngine {
     }
     public static boolean execute(LivingEntity caster,PowerCatalog.Ability ability) {
         if(caster==null||ability==null||!PowerCombat.canUseAbility(caster,ability.id())
+                ||!com.huntersandgates.dungeon.suppression.SuppressionGateRuntime.allowsFamily(caster,ability.family())
                 ||!com.huntersandgates.citylife.TrainingService.permits(caster,ability)
                 ||!NativeCastCommits.allowsFundedExecution(caster,ability)
                 ||(com.huntersandgates.tournament.TournamentSuppression.limited(caster)&&PowerCatalog.get().abilities().get(ability.id())!=ability)

@@ -19,9 +19,10 @@ public final class PowerSustain {
     public static boolean spend(LivingEntity actor,PowerEngine.StepLease lease,AutomationControls controls){
         if(lease==null||!lease.valid(actor)||!supportsUpkeep(PowerCatalog.get().abilities().get(lease.abilityId())))return false;
         if(actor instanceof ServerPlayer){
-            int cost=HunterMana.cost(actor,AbilityCost.NOMINAL);double current=HunterMana.current(actor),maximum=HunterMana.maximum(actor);
+            int cost=com.huntersandgates.power.NativeManaPayments.quote(actor,AbilityCost.NOMINAL);double current=HunterMana.current(actor),maximum=HunterMana.maximum(actor);
             if(cost<0||!Double.isFinite(current)||!Double.isFinite(maximum)||maximum<=0)return false;
-            return (HunterMana.isFree(actor)||current-cost>=maximum*controls.reservePercent()/100.0)&&HunterMana.spend(actor,cost);
+            return (HunterMana.isFree(actor)||cost>0&&current-cost>=maximum*controls.reservePercent()/100.0)
+                    &&com.huntersandgates.power.NativeManaPayments.spend(actor,cost);
         }
         return actor instanceof HunterEntity hunter&&SocietyPowerAccess.sustain(hunter,lease.abilityId(),controls.reservePercent());
     }

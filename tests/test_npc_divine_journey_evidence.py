@@ -15,6 +15,68 @@ sys.path.insert(0, str(ROOT / "tools"))
 import verify_npc_divine_journey as verifier
 
 
+def hall_fixture(row, authority="COMPLETE", paid=False):
+    """Synthetic native-owner relationships only; never a gameplay result."""
+    def uid(label): return str(uuid.uuid5(uuid.UUID(row["body"]), label))
+    transit = row.get("native_transit")
+    first = min(p["tick"] for p in transit["paths"]) - 1 if transit else min(p["tick"] for p in row["paid_casts"]) - 20
+    held = max(s["tick"] for s in transit["steps"]) + 1 if transit else first + 15
+    drained = held + 1
+    party, player = uid("party"), transit["player"] if transit else uid("player")
+    def session(body): return str(uuid.uuid5(uuid.UUID(body), "native_runtime"))
+    def state(body, hunter, tick, selected, ready=0, uses=0, bound=True):
+        return dict(tick=tick, body=body, hunter=hunter, skills_used=uses, native_ready=ready, native_ready_type=4,
+                    fatigue=0, fatigue_type=3, last_skill="", last_skill_type=0, power_ready=0, cooldowns={},
+                    power_present=True, power_hunter=hunter, power_family=verifier.FAMILY, power_families=[verifier.FAMILY],
+                    authority=authority if selected else "NONE", no_ai=False, observer_session=session(body) if bound else "",
+                    runtime=dict(present=True, session=session(body), family=verifier.FAMILY, hunter=hunter,
+                                 retiring=False, current=True, eligible=True))
+    actors = []
+    for i in range(8):
+        body, hunter = (row["body"], row["hunter"]) if i == 0 else (uid("body" + str(i)), uid("hunter" + str(i)))
+        admission = dict(tick=first, body=body, hunter=hunter, body_tick=0, profile_present=True, controlled_profile=True,
+                         capacity_before=i, canonical_profile=True, body_profile_same=True, helper_join_seen=True, live_loaded_body=True,
+                         name="Synthetic reader helper", profile_name="Synthetic reader helper", raid_helper=True, raid_helper_type=1,
+                         body_profile=hunter, body_profile_type=8, owner=player, owner_uuid_present=True, owner_type=11,
+                         gate=row["gate"], gate_uuid_present=True, gate_type=11, party=party, party_uuid_present=True, party_type=11,
+                         instance=row["instance"], instance_type=8, roster_type=9, roster_element_type=10, roster_size=8,
+                         body_rows=1, live_profile_rows=1)
+        initial = state(body, hunter, first, i == 0, bound=False)
+        binding = dict(tick=first, source="first_entity_pre", body=body, hunter=hunter, session=session(body),
+                       holder="NATIVE_HUNTER:" + hunter, native_owner_same=True, runtime_owner_unchanged_after_watch=True,
+                       original_state=deepcopy(initial))
+        actors.append(dict(body=body, hunter=hunter, cast_session=session(body), session_bound=True, session_binding=binding,
+                           first_tick=first, first_entity_tick=0,
+                           admission=admission, watch_started_tick=first, watch_started_at="first_entity_pre",
+                           initial=initial, at_hold=state(body, hunter, held, i == 0),
+                           at_drain=state(body, hunter, drained, i == 0, 2**63 - 1 if i == 0 else 0)))
+    phase = dict(schema=3, scope="original_hall_combat_before_controlled_boss_measurement", instance=row["instance"], gate=row["gate"],
+                 party=party, player=player, selected_body=row["body"],
+                 started_tick=first - 1, held_tick=held, drained_tick=drained, actors=actors, payments=[], outcomes=[], effects=[],
+                 residuals=[dict(tick=drained, counts=[dict(body=a["body"], timed=0, operations=0, sources=0) for a in actors])])
+    if paid:
+        at = first + 1; actor = actors[0]
+        target = dict(present=True, id=uid("actual_target"), type="slrdungeons:the_last_experiment", health=50., alive=True,
+                      same_level=True, current_loaded_object=True, position=[3.5, 97., 2.5])
+        for key, value in (("slr_dungeon_instance", row["instance"]), ("slr_dungeon_encounter", "r1:hall_pack:hall_pack_wave"),
+                           ("slr_dungeon_marker", "hall_0_0"), ("slr_dungeon_role", "normal")):
+            target[key] = value; target[key + "_type"] = 8
+        after = state(row["body"], row["hunter"], at, True, at + 10, 1)
+        after.update(fatigue=7, last_skill="HG:divine_energy_1", last_skill_type=8, power_ready=at + 10, cooldowns={"divine_energy_1": at + 100})
+        for key in ("at_hold", "at_drain"):
+            actor[key].update(skills_used=1, power_ready=after["power_ready"], cooldowns=after["cooldowns"].copy())
+        actor["at_hold"]["native_ready"] = at + 10
+        receipt = dict(id=uid("hall_payment"), ability="divine_energy_1", tick=at, body=row["body"], holder="NATIVE_HUNTER:" + row["hunter"],
+                       paid=7, kind="MANAGED_FATIGUE", policy_revision=row["paid_casts"][0]["policy_revision"], cast_session=actor["cast_session"],
+                       catalogue_fingerprint="b" * 64, ability_family=verifier.FAMILY, authority=authority,
+                       current_native_target=target, original_state_after=after, phase="navigation")
+        phase["payments"].append(receipt)
+        phase["effects"].append(dict(id=uid("beam"), owner=row["body"], type="huntersgates:power_construct", kind="power_construct",
+                                     cast=receipt["id"], spawn_tick=at, ended_tick=drained, removal="DISCARDED"))
+        phase["outcomes"].append(dict(sequence=0, kind="damage", tick=at + 1, source=row["body"], target=deepcopy(target), damage=3., damage_type="mage"))
+    return phase
+
+
 def fixture():
     counter = iter(range(1, 10_000))
     def new(): return str(uuid.UUID(int=next(counter)))
@@ -33,6 +95,8 @@ def fixture():
                                closed_paid_beam_denied=True, native_hits=4, native_damage=40., altar_strikes=7, actual_deaths=1, actual_drops=1,
                                paid_casts=paid, positive_beam_observations=observations, support_wound_tick=at + 35 if i in (2, 4) else -1,
                                support_hp_loss=3. if i in (2, 4) else 0.))
+    for i, encounter in enumerate(encounters):
+        encounter["native_entry_combat"] = hall_fixture(encounter, "NONE" if i == 0 else "PARTIAL" if i == 1 else "COMPLETE")
     patients = [new() for _ in range(10)]; pairs = []
     for stage, count, at in (("PARTIAL", 12, 1000), ("COMPLETE", 24, 21_000)):
         body = new()
@@ -188,7 +252,7 @@ def entry_fixture():
                         retained_route_chunks=dict(target=readiness_fixture([8.5, 97, 2.5], time)), ticket_count=4)
             value["candidate_search"] = candidate_fixture(value)
             return value
-        return dict(schema=12, instance=row["instance"], player=player, body=row["body"], rooms=[
+        return dict(schema=13, instance=row["instance"], player=player, body=row["body"], rooms=[
             dict(room="slrdungeons:the_absolute_being_entrance", structure="slrdungeons:test_entrance", bounds=[0, 96, 0, 3, 101, 4]),
             dict(room="slrdungeons:the_absolute_being_lair", structure="slrdungeons:test_lair", bounds=[8, 96, 0, 11, 101, 4])],
             connections=[[3, 97, 1, 8, 99, 3]], native_path_steps=3,
@@ -230,6 +294,7 @@ def entry_fixture():
             if control == "unrelated": row.update(unrelated_hunter=new(), unrelated_body=new(), actual_original_acquired_family="lightning",
                                                    original_enrollment_producer="NativePowerStorage.ensure")
         prior[row["instance"]] = row["own_ore_receipt"]; controls[control] = row
+    for row in [primary, *controls.values()]: row["native_entry_combat"] = hall_fixture(row)
     return primary, controls
 
 
@@ -1830,5 +1895,612 @@ class DivineNativeJumpRetryReaderControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "actually accepted native result"):
             verifier.verify_transit(row)
 
+
+class DivineHallPhaseRejections(unittest.TestCase):
+    def setUp(self):
+        self.row, self.controls = entry_fixture()
+        self.row["native_entry_combat"] = hall_fixture(self.row, paid=True)
+        self.phase = self.row["native_entry_combat"]
+    def verify(self): return verifier.verify_entry_controls(self.row, self.controls)
+    def reject(self, change):
+        change()
+        with self.assertRaises(ValueError): self.verify()
+    def test_real_hall_payments_remain_distinct_from_nine_controlled_boss_payments(self):
+        result = self.verify()
+        self.assertEqual(9, result["distinct_paid_casts"])
+        self.assertEqual(1, result["native_entry_combat_scope"]["marker"]["hall_paid_casts"])
+        self.assertEqual(1, result["native_entry_combat_scope"]["marker"]["actual_hall_damage_events"])
+    def test_layout_without_a_natural_hall_cast_is_not_fabricated_coverage(self):
+        self.row["native_entry_combat"] = hall_fixture(self.row)
+        self.assertEqual(0, self.verify()["native_entry_combat_scope"]["marker"]["hall_paid_casts"])
+    def test_original_fatigue_recovery_is_retained_during_the_wait(self):
+        self.phase["actors"][0]["at_hold"]["fatigue"] = 50
+        self.phase["actors"][0]["at_drain"]["fatigue"] = 49
+        self.verify()
+    def companion_payment(self):
+        actor = self.phase["actors"][1]; paid = deepcopy(self.phase["payments"][0]); at = self.phase["held_tick"]
+        paid.update(id=str(uuid.uuid5(uuid.UUID(actor["body"]), "later_actual_cast")), body=actor["body"],
+                    holder="NATIVE_HUNTER:" + actor["hunter"], cast_session=actor["cast_session"], tick=at,
+                    authority="NONE", phase="residual_wait")
+        after = paid["original_state_after"]
+        after.update(tick=at, body=actor["body"], hunter=actor["hunter"], authority="NONE", no_ai=False,
+                     power_hunter=actor["hunter"], native_ready=at + 10, power_ready=at + 10, cooldowns={"divine_energy_1": at + 100})
+        after["observer_session"] = actor["cast_session"]
+        after["runtime"].update(session=actor["cast_session"], hunter=actor["hunter"])
+        actor["at_drain"].update(skills_used=1, native_ready=at + 10, power_ready=at + 10, cooldowns=after["cooldowns"].copy())
+        self.phase["payments"].append(paid); return paid
+    @staticmethod
+    def later_binding(actor, paid, source="native_frame_audience"):
+        before = deepcopy(paid["original_state_after"])
+        before.update(observer_session="", skills_used=actor["initial"]["skills_used"], fatigue=0, last_skill="", last_skill_type=0,
+                      native_ready=0, power_ready=0, cooldowns={})
+        actor.update(session_bound=True, cast_session=paid["cast_session"], watch_started_tick=paid["tick"], watch_started_at=source)
+        binding = dict(tick=paid["tick"], source=source, body=actor["body"], hunter=actor["hunter"], session=paid["cast_session"],
+                       holder="NATIVE_HUNTER:" + actor["hunter"], native_owner_same=True,
+                       runtime_owner_unchanged_after_watch=True, original_state=before)
+        if source == "native_frame_audience":
+            binding.update(frame_session=paid["cast_session"], frame_holder=binding["holder"], frame_owner_same=True)
+        actor["session_binding"] = binding
+    def test_eligible_companion_may_make_a_real_recorded_cast_during_residual_wait(self):
+        self.companion_payment()
+        self.assertEqual(2, self.verify()["native_entry_combat_scope"]["marker"]["hall_paid_casts"])
+    def test_selected_held_actor_cannot_borrow_companions_residual_wait(self):
+        self.reject(lambda: self.phase["payments"][0].update(phase="residual_wait", tick=self.phase["held_tick"]))
+    def test_companion_payment_after_hold_cannot_be_mislabeled_as_navigation(self):
+        paid = self.companion_payment()
+        def change():
+            paid["phase"] = "navigation"; paid["tick"] += 1; paid["original_state_after"]["tick"] += 1
+        self.reject(change)
+    def test_companion_new_cooldown_cannot_be_omitted_from_final_native_owner(self):
+        self.companion_payment()
+        self.reject(lambda: self.phase["actors"][1]["at_drain"].update(cooldowns={}))
+    def test_missing_phase_is_not_silently_omitted(self):
+        self.reject(lambda: self.row.pop("native_entry_combat"))
+    def test_an_earlier_hall_payment_cannot_be_reused_as_boss_measurement(self):
+        self.reject(lambda: self.phase["payments"][0].update(id=self.row["paid_casts"][0]["id"]))
+    def test_hall_identity_cannot_cross_original_instances(self):
+        self.reject(lambda: self.phase.update(instance=self.controls["gate"]["instance"]))
+    def test_early_boss_hold_cannot_disable_original_hall_decisions(self):
+        self.reject(lambda: self.phase["actors"][0]["at_hold"].update(native_ready=2**63 - 1))
+    def test_initially_held_hunter_is_not_ordinary_hall_combat(self):
+        self.reject(lambda: self.phase["actors"][0]["initial"].update(native_ready=2**63 - 1))
+    def test_a_late_observer_cannot_reconstruct_first_native_tick(self):
+        self.reject(lambda: self.phase["actors"][0].update(first_entity_tick=2))
+    def test_hall_payment_cannot_cross_native_sessions(self):
+        self.reject(lambda: self.phase["payments"][0].update(cast_session=self.phase["actors"][1]["cast_session"]))
+    def test_foreign_hall_source_cannot_use_selected_native_profile(self):
+        self.reject(lambda: self.phase["payments"][0].update(body=self.phase["actors"][1]["body"]))
+    def test_original_cooldowns_cannot_be_reset_at_the_hold(self):
+        def change():
+            for state in ("at_hold", "at_drain"): self.phase["actors"][0][state]["cooldowns"] = {}
+        self.reject(change)
+    def test_original_cooldowns_cannot_be_reset_while_draining(self):
+        self.reject(lambda: self.phase["actors"][0]["at_drain"].update(power_ready=0))
+    def test_hall_receipt_cannot_borrow_future_policy_revision(self):
+        self.reject(lambda: self.phase["payments"][0].update(policy_revision=self.row["paid_casts"][0]["policy_revision"] + 1))
+    def test_effect_unload_is_not_natural_completion(self):
+        self.reject(lambda: self.phase["effects"][0].update(removal="UNLOADED_TO_CHUNK"))
+    def test_effect_still_alive_after_drain_is_not_completion(self):
+        self.reject(lambda: self.phase["effects"][0].update(ended_tick=self.phase["drained_tick"] + 1))
+    def test_original_effect_cannot_borrow_later_boss_receipt(self):
+        self.reject(lambda: self.phase["effects"][0].update(cast=self.row["paid_casts"][0]["id"]))
+    def test_duplicate_original_effect_is_rejected(self):
+        self.reject(lambda: self.phase["effects"].append(deepcopy(self.phase["effects"][0])))
+    def test_native_residual_owner_must_reach_zero(self):
+        self.reject(lambda: self.phase["residuals"][-1]["counts"][0].update(timed=1))
+    def test_no_party_member_can_be_omitted_from_residual_checks(self):
+        self.reject(lambda: self.phase["residuals"][-1]["counts"].pop())
+    def test_party_residuals_cannot_duplicate_a_different_owner(self):
+        self.reject(lambda: self.phase["residuals"][-1]["counts"][1].update(body=self.phase["actors"][0]["body"]))
+    def test_unobserved_dead_actor_is_not_an_actual_hall_outcome(self):
+        self.reject(lambda: self.phase["outcomes"][0]["target"].update(current_loaded_object=False))
+    def test_missing_native_provenance_is_not_a_typed_nonempty_value(self):
+        self.reject(lambda: self.phase["payments"][0]["current_native_target"].update(slr_dungeon_instance_type=0))
+    def test_death_cancellation_cannot_be_inferred_from_a_damage_label(self):
+        def change():
+            outcome = self.phase["outcomes"][0]; outcome["kind"] = "death"
+        self.reject(change)
+    def test_true_cancelled_death_is_not_counted_as_an_uncancelled_death(self):
+        outcome = self.phase["outcomes"][0]; outcome.pop("damage"); outcome.update(kind="death", cancelled=True)
+        self.assertEqual(0, self.verify()["native_entry_combat_scope"]["marker"]["actual_uncancelled_hall_death_events"])
+    def test_native_counter_change_is_required_for_each_typed_payment(self):
+        self.reject(lambda: self.phase["payments"][0]["original_state_after"].update(skills_used=0))
+    def test_live_hall_phase_cannot_be_hidden_by_future_drain_tick(self):
+        self.reject(lambda: self.phase.update(drained_tick=self.row["paid_casts"][0]["tick"] + 1))
+    def test_earned_first_leg_cannot_borrow_later_complete_authority(self):
+        row, _ = fixture()
+        row["encounters"][0]["native_entry_combat"] = hall_fixture(row["encounters"][0], "COMPLETE", paid=True)
+        with self.assertRaisesRegex(ValueError, "later Authority"):
+            verifier.verify_evidence(row)
+
+    @staticmethod
+    def absent_power(state):
+        state["power_present"] = False; state["authority"] = "NONE"
+        state["runtime"] = dict(present=False); state["observer_session"] = ""
+        for key in ("power_hunter", "power_family", "power_families", "power_ready", "cooldowns"):
+            state.pop(key, None)
+
+    def absent_companion(self):
+        actor = self.phase["actors"][1]
+        actor["admission"]["controlled_profile"] = False
+        actor["watch_started_tick"] = -1; actor["watch_started_at"] = ""
+        actor.update(cast_session="", session_bound=False, session_binding={})
+        for key in ("initial", "at_hold", "at_drain"): self.absent_power(actor[key])
+        return actor
+
+    def test_original_roster_companion_may_be_outside_the_controlled_fixture_profiles(self):
+        self.phase["actors"][1]["admission"]["controlled_profile"] = False
+        self.assertEqual(1, self.verify()["native_entry_combat_scope"]["marker"]["native_unprepared_companions"])
+
+    def test_original_companion_without_addon_powers_remains_explicitly_absent(self):
+        self.absent_companion()
+        proof = self.verify()["native_entry_combat_scope"]["marker"]
+        self.assertEqual(1, proof["initially_absent_addon_power_companions"])
+        self.assertEqual(1, proof["hall_paid_casts"])
+
+    def test_original_no_power_companion_damage_is_not_an_addon_payment(self):
+        actor = self.absent_companion()
+        hit = deepcopy(self.phase["outcomes"][0]); hit.update(sequence=1, source=actor["body"])
+        self.phase["outcomes"].append(hit)
+        proof = self.verify()["native_entry_combat_scope"]["marker"]
+        self.assertEqual(2, proof["actual_hall_damage_events"]); self.assertEqual(1, proof["hall_paid_casts"])
+
+    def test_absent_power_cannot_be_reported_as_a_zero_cooldown_owner(self):
+        actor = self.absent_companion()
+        self.reject(lambda: actor["initial"].update(power_ready=0, cooldowns={}))
+
+    def test_selected_divine_actor_cannot_use_companion_power_absence(self):
+        self.reject(lambda: self.absent_power(self.phase["actors"][0]["initial"]))
+
+    def test_canonical_native_companion_cannot_borrow_another_profiles_power(self):
+        self.reject(lambda: self.phase["actors"][1]["initial"].update(power_hunter=self.row["hunter"]))
+
+    def test_a_seeded_name_does_not_replace_the_canonical_native_owner_check(self):
+        self.reject(lambda: self.phase["actors"][1]["admission"].update(canonical_profile=False))
+
+    def test_a_copied_body_profile_does_not_replace_actual_native_roster_membership(self):
+        self.reject(lambda: self.phase["actors"][1]["admission"].update(live_profile_rows=0))
+
+    def test_duplicate_native_body_rows_do_not_authenticate_one_matching_profile(self):
+        self.reject(lambda: self.phase["actors"][1]["admission"].update(body_rows=2))
+
+    def test_native_companion_cannot_borrow_a_different_active_party(self):
+        self.reject(lambda: self.phase["actors"][1]["admission"].update(party=self.controls["gate"]["instance"]))
+
+    def test_original_first_tick_cannot_be_reconstructed_at_a_later_body_tick(self):
+        self.reject(lambda: self.phase["actors"][1]["admission"].update(body_tick=2))
+
+    def test_native_tag_defaults_are_not_typed_helper_admission(self):
+        self.reject(lambda: self.phase["actors"][1]["admission"].update(raid_helper_type=0))
+
+    def test_matching_text_cannot_replace_an_actual_native_owner_uuid(self):
+        self.reject(lambda: self.phase["actors"][1]["admission"].update(owner_uuid_present=False))
+
+    def test_helper_admission_cannot_borrow_a_previous_native_instance(self):
+        self.reject(lambda: self.phase["actors"][1]["admission"].update(instance=self.controls["gate"]["instance"]))
+
+    def test_native_roster_capture_count_cannot_be_reused_for_another_body(self):
+        self.reject(lambda: self.phase["actors"][1]["admission"].update(capacity_before=0))
+
+    def test_existing_addon_owner_requires_the_first_real_observation_watch(self):
+        self.reject(lambda: self.phase["actors"][1].update(watch_started_tick=-1, watch_started_at=""))
+
+    def test_first_native_managed_call_can_observe_original_later_family_assignment(self):
+        paid = self.companion_payment(); actor = self.phase["actors"][1]
+        self.absent_power(actor["initial"]); self.absent_power(actor["at_hold"])
+        self.later_binding(actor, paid)
+        actor["admission"]["controlled_profile"] = False
+        self.assertEqual(2, self.verify()["native_entry_combat_scope"]["marker"]["hall_paid_casts"])
+
+    def test_actual_managed_payment_cannot_precede_its_watch(self):
+        paid = self.companion_payment(); actor = self.phase["actors"][1]
+        self.absent_power(actor["initial"]); self.absent_power(actor["at_hold"])
+        self.later_binding(actor, paid)
+        def change():
+            actor["watch_started_tick"] += 1; actor["session_binding"]["tick"] += 1
+            actor["session_binding"]["original_state"]["tick"] += 1
+        self.reject(change)
+
+    def test_later_managed_watch_cannot_claim_the_first_entity_tick(self):
+        paid = self.companion_payment(); actor = self.phase["actors"][1]
+        self.absent_power(actor["initial"]); self.absent_power(actor["at_hold"])
+        self.later_binding(actor, paid)
+        def change():
+            actor["watch_started_at"] = "first_entity_pre"; actor["session_binding"]["source"] = "first_entity_pre"
+            for key in ("frame_session", "frame_holder", "frame_owner_same"): actor["session_binding"].pop(key)
+        self.reject(change)
+
+    def test_actual_companion_payment_requires_a_present_native_power_owner(self):
+        paid = self.companion_payment()
+        self.reject(lambda: self.absent_power(paid["original_state_after"]))
+
+    def test_original_other_family_companion_payment_is_separate_from_divine_measurements(self):
+        paid = self.companion_payment(); actor = self.phase["actors"][1]
+        paid.update(ability="fire_1", ability_family="fire")
+        for state in (actor["initial"], actor["session_binding"]["original_state"], actor["at_hold"], actor["at_drain"], paid["original_state_after"]):
+            state.update(power_family="fire", power_families=["fire"])
+            state["runtime"]["family"] = "fire"
+            if state["cooldowns"]: state["cooldowns"] = {"fire_1": next(iter(state["cooldowns"].values()))}
+        proof = self.verify()
+        self.assertEqual(9, proof["distinct_paid_casts"])
+        self.assertEqual(2, proof["native_entry_combat_scope"]["marker"]["hall_paid_casts"])
+
+    def test_other_family_companion_cannot_borrow_an_unowned_portfolio(self):
+        paid = self.companion_payment()
+        self.reject(lambda: paid.update(ability="fire_1", ability_family="fire"))
+
+    def test_selected_divine_measurement_owner_cannot_use_other_family_hall_payments(self):
+        self.reject(lambda: self.phase["payments"][0].update(ability="fire_1", ability_family="fire"))
+
+    def test_a_companion_cannot_reuse_the_selected_actors_payment_identity(self):
+        paid = self.companion_payment()
+        self.reject(lambda: paid.update(id=self.phase["payments"][0]["id"]))
+
+
+class DivineHallSessionRejections(unittest.TestCase):
+    """Observer binding controls only; these do not establish a native runtime or gameplay receipt."""
+    setUp = DivineHallPhaseRejections.setUp
+    verify = DivineHallPhaseRejections.verify
+    reject = DivineHallPhaseRejections.reject
+    companion_payment = DivineHallPhaseRejections.companion_payment
+    absent_power = staticmethod(DivineHallPhaseRejections.absent_power)
+    absent_companion = DivineHallPhaseRejections.absent_companion
+    later_binding = staticmethod(DivineHallPhaseRejections.later_binding)
+
+    def unbound_power_owner(self, *, no_ai=True):
+        actor = self.phase["actors"][1]
+        actor.update(cast_session="", session_bound=False, session_binding={}, watch_started_tick=-1, watch_started_at="")
+        for key in ("initial", "at_hold", "at_drain"):
+            actor[key].update(no_ai=no_ai, observer_session="", runtime=dict(present=False))
+        return actor
+
+    def later_frame(self):
+        paid = self.companion_payment(); actor = self.phase["actors"][1]
+        self.absent_power(actor["initial"]); self.absent_power(actor["at_hold"])
+        self.later_binding(actor, paid)
+        return actor, paid
+
+    def test_two_absent_companions_have_no_duplicate_or_manufactured_session(self):
+        self.absent_companion(); actor = self.phase["actors"][2]
+        actor.update(cast_session="", session_bound=False, session_binding={}, watch_started_tick=-1, watch_started_at="")
+        for key in ("initial", "at_hold", "at_drain"): self.absent_power(actor[key])
+        proof = self.verify()["native_entry_combat_scope"]["marker"]
+        self.assertEqual(2, proof["unbound_native_companions"])
+        self.assertEqual(2, proof["initially_absent_addon_power_companions"])
+
+    def test_present_power_with_native_no_ai_does_not_create_a_runtime(self):
+        self.unbound_power_owner()
+        self.assertEqual(1, self.verify()["native_entry_combat_scope"]["marker"]["unbound_native_companions"])
+
+    def test_eligible_body_without_native_state_remains_unbound(self):
+        self.unbound_power_owner(no_ai=False)
+        self.assertEqual(1, self.verify()["native_entry_combat_scope"]["marker"]["unbound_native_companions"])
+
+    def test_existing_ineligible_state_is_observed_without_adopting_it(self):
+        actor = self.unbound_power_owner()
+        raw = dict(present=True, session=str(uuid.uuid4()), family=verifier.FAMILY, hunter=actor["hunter"],
+                   current=True, retiring=False, eligible=False)
+        for key in ("initial", "at_hold", "at_drain"): actor[key]["runtime"] = deepcopy(raw)
+        self.assertEqual(1, self.verify()["native_entry_combat_scope"]["marker"]["unbound_native_companions"])
+
+    def test_initial_absence_cannot_contain_a_generated_uuid(self):
+        actor = self.absent_companion()
+        self.reject(lambda: actor.update(cast_session=str(uuid.uuid4())))
+
+    def test_unbound_actor_cannot_keep_a_watch(self):
+        actor = self.absent_companion()
+        self.reject(lambda: actor.update(watch_started_tick=actor["first_tick"], watch_started_at="first_entity_pre"))
+
+    def test_unbound_actor_cannot_keep_a_binding_record(self):
+        binding = deepcopy(self.phase["actors"][1]["session_binding"]); actor = self.absent_companion()
+        self.reject(lambda: actor.update(session_binding=binding))
+
+    def test_unbound_is_not_a_numeric_flag(self):
+        actor = self.absent_companion()
+        self.reject(lambda: actor.update(session_bound=0))
+
+    def test_absent_runtime_cannot_be_a_zero_value_state(self):
+        actor = self.absent_companion()
+        self.reject(lambda: actor["initial"]["runtime"].update(session="", family="", hunter="", current=False, retiring=False, eligible=False))
+
+    def test_initial_capture_does_not_already_own_the_watch(self):
+        actor = self.phase["actors"][1]
+        self.reject(lambda: actor["initial"].update(observer_session=actor["cast_session"]))
+
+    def test_first_pre_watch_cannot_create_its_missing_runtime(self):
+        actor = self.phase["actors"][1]
+        def change():
+            actor["initial"]["runtime"] = dict(present=False)
+            actor["session_binding"]["original_state"] = deepcopy(actor["initial"])
+        self.reject(change)
+
+    def test_watch_must_leave_the_exact_runtime_owner_unchanged(self):
+        self.reject(lambda: self.phase["actors"][1]["session_binding"].update(runtime_owner_unchanged_after_watch=False))
+
+    def test_binding_cannot_borrow_another_native_profile(self):
+        self.reject(lambda: self.phase["actors"][1]["session_binding"].update(hunter=self.row["hunter"]))
+
+    def test_binding_cannot_use_the_body_as_the_native_holder(self):
+        actor = self.phase["actors"][1]
+        self.reject(lambda: actor["session_binding"].update(holder="ENTITY_HUNTER:" + actor["body"]))
+
+    def test_no_ai_runtime_cannot_be_labeled_eligible_for_a_watch(self):
+        actor = self.phase["actors"][1]
+        def change():
+            actor["initial"]["no_ai"] = True
+            actor["session_binding"]["original_state"] = deepcopy(actor["initial"])
+        self.reject(change)
+
+    def test_retiring_runtime_cannot_be_labeled_current(self):
+        self.reject(lambda: self.phase["actors"][1]["at_drain"]["runtime"].update(retiring=True))
+
+    def test_current_runtime_cannot_belong_to_another_hunter(self):
+        self.reject(lambda: self.phase["actors"][1]["at_drain"]["runtime"].update(hunter=self.row["hunter"]))
+
+    def test_bound_session_cannot_rebind_after_original_retirement(self):
+        self.reject(lambda: self.phase["actors"][1]["at_drain"]["runtime"].update(session=str(uuid.uuid4())))
+
+    def test_bound_runtime_cannot_be_erased_at_drain(self):
+        self.reject(lambda: self.phase["actors"][1]["at_drain"].update(runtime=dict(present=False)))
+
+    def test_bound_runtime_cannot_become_unbound_again(self):
+        self.reject(lambda: self.phase["actors"][1]["at_drain"].update(observer_session=""))
+
+    def test_bound_native_owner_cannot_lose_eligibility_then_claim_completion(self):
+        self.reject(lambda: self.phase["actors"][1]["at_drain"]["runtime"].update(eligible=False))
+
+    def test_bound_original_state_family_cannot_change_in_place(self):
+        actor = self.phase["actors"][1]
+        def change():
+            actor["at_drain"].update(power_family="fire", power_families=["fire"])
+            actor["at_drain"]["runtime"]["family"] = "fire"
+        self.reject(change)
+
+    def test_actual_frame_can_bind_a_genuinely_later_runtime_once(self):
+        self.later_frame()
+        proof = self.verify()["native_entry_combat_scope"]["marker"]
+        self.assertEqual(1, proof["later_native_runtime_bindings"])
+        self.assertEqual(2, proof["hall_paid_casts"])
+
+    def test_later_pre_can_observe_a_runtime_created_by_an_original_owner(self):
+        actor, paid = self.later_frame()
+        self.later_binding(actor, paid, "entity_tick_pre")
+        self.assertEqual(1, self.verify()["native_entry_combat_scope"]["marker"]["later_native_runtime_bindings"])
+
+    def test_actual_frame_session_cannot_be_substituted(self):
+        actor, _ = self.later_frame()
+        self.reject(lambda: actor["session_binding"].update(frame_session=str(uuid.uuid4())))
+
+    def test_actual_frame_holder_cannot_be_substituted(self):
+        actor, _ = self.later_frame()
+        self.reject(lambda: actor["session_binding"].update(frame_holder="NATIVE_HUNTER:" + self.row["hunter"]))
+
+    def test_actual_frame_native_owner_must_be_the_captured_object(self):
+        actor, _ = self.later_frame()
+        self.reject(lambda: actor["session_binding"].update(frame_owner_same=False))
+
+    def test_managed_head_before_session_acquisition_is_not_the_new_frame_seam(self):
+        actor, _ = self.later_frame()
+        self.reject(lambda: actor.update(watch_started_at="managed_cast_head"))
+
+    def test_actual_frame_cannot_omit_its_passed_session(self):
+        actor, _ = self.later_frame()
+        self.reject(lambda: actor["session_binding"].pop("frame_session"))
+
+    def test_a_pre_hook_cannot_claim_unobserved_frame_arguments(self):
+        actor = self.phase["actors"][1]
+        self.reject(lambda: actor["session_binding"].update(frame_session=actor["cast_session"], frame_holder=actor["session_binding"]["holder"], frame_owner_same=True))
+
+    def test_a_payment_cannot_precede_actual_session_binding(self):
+        actor, paid = self.later_frame()
+        def change():
+            paid["tick"] -= 1; paid["original_state_after"]["tick"] -= 1
+            paid["phase"] = "navigation"
+        self.reject(change)
+
+    def test_a_paid_receipt_requires_the_bound_runtime_in_its_actual_after_state(self):
+        _, paid = self.later_frame()
+        self.reject(lambda: paid["original_state_after"].update(observer_session=""))
+
+    def test_bound_payment_cannot_switch_its_original_runtime_family(self):
+        actor, paid = self.later_frame()
+        def change():
+            paid.update(ability="fire_1", ability_family="fire")
+            for state in (paid["original_state_after"], actor["at_drain"]):
+                state.update(power_family="fire", power_families=["fire"], cooldowns={"fire_1": 999})
+                state["runtime"]["family"] = "fire"
+        self.reject(change)
+
+    def test_supposedly_eligible_runtime_requires_actual_power_presence(self):
+        actor = self.phase["actors"][1]
+        def change():
+            for key in ("power_hunter", "power_family", "power_families", "power_ready", "cooldowns"): actor["initial"].pop(key)
+            actor["initial"]["power_present"] = False
+        self.reject(change)
+
+    def test_selected_actor_keeps_original_power_prerequisite_when_unbound(self):
+        actor = self.phase["actors"][0]
+        self.reject(lambda: self.absent_power(actor["initial"]))
+
+
+def obstacle_hop_fixture():
+    """Synthetic reader-only native arc between two real-path-shaped nodes; not gameplay or jump-height qualification."""
+    row = ascent_fixture(); transit = row["native_transit"]; step = transit["steps"][1]
+    player, body = transit["player"], transit["body"]; start = list(step["from"]); started = step["motion"]["started_tick"]
+    raised, target = [5.5, 98, 2.5], [6.5, 97, 2.5]
+    bar = [5.4375, 97, 2.4375, 5.5625, 98, 2.5625]; blocked = [bar[0] - .3, 97, 2.5]
+    high_ground = ground_fixture(body, raised, block="minecraft:iron_bars", shape=[bar])
+    ground = ground_fixture(body, target)
+    precursor = motion_fixture(player, body, start, blocked, raised, raised)
+    precursor.update(ground=deepcopy(high_ground), same_horizontal_node=False, within_original_step=False,
+                     original_sturdy_floor=False, refusal="native_motion_short_of_node")
+    collision = motion_fixture(player, body, start, blocked, target, target)
+    collision.update(same_horizontal_node=False, refusal="native_motion_short_of_node")
+    for key in ("player", "body"):
+        precursor[key].update(raw_block_shapes=[list(bar)], raw_block_clear=False, raw_no_collision=False, sweep_block_shapes=[list(bar)])
+        collision[key]["sweep_block_shapes"] = [list(bar)]
+    initial = deepcopy(step["motion"]["initial"])
+    for key, identity in (("player", player), ("body", body)):
+        initial["target_" + key] = landing_position_fixture(identity, target, supported=True, grounded=True, origin=start)
+    raised_queries = {}
+    for key, identity in (("player", player), ("body", body)):
+        query = landing_position_fixture(identity, raised, supported=True, grounded=True, origin=start)
+        query["support"].update(block="minecraft:iron_bars", block_state="Block{minecraft:iron_bars}", collision_shape=[list(bar)])
+        raised_queries[key] = query
+    hop = dict(path=0, window_cursor=2, max_candidates=4, intermediate_node=2, landing_node=3,
+               intermediate_coarse=list(raised), intermediate_collision=precursor, intermediate_targets=raised_queries,
+               landing_targets={key: deepcopy(initial["target_" + key]) for key in ("player", "body")})
+    frames = []; previous = list(start); y, velocity = start[1], .42
+    for index in range(1, 33):
+        next_y = y + velocity; landed = velocity < 0 and next_y <= target[1]
+        if landed: next_y = target[1]
+        post_point = [previous[0], next_y, target[2]]
+        clipped = next_y < bar[4] and previous[0] < bar[0]
+        destination = [blocked[0] if clipped else target[0], next_y, target[2]]
+        desired = [target[0], next_y, target[2]]
+        observations = {}
+        for key, identity in (("player", player), ("body", body)):
+            pre = landing_position_fixture(identity, previous, supported=index == 1, grounded=index == 1,
+                                           tick=200 + index, velocity=[0, velocity, 0])
+            post = landing_position_fixture(identity, post_point, supported=landed, grounded=landed,
+                                            tick=200 + index, velocity=[0, 0 if landed else (velocity - .08) * .98, 0])
+            observations[key] = dict(tick=started + index, server_tick=started + index,
+                event_owner="net.neoforged.neoforge.event.tick." + ("PlayerTickEvent.Post" if key == "player" else "EntityTickEvent.Post"),
+                sequence=index, teleport=7, before=pre, after=post)
+        post_player, post_body = observations["player"]["after"], observations["body"]["after"]
+        alignment = player_alignment_fixture(post_player, destination, supported=landed, native_grounded=landed, desired=desired)
+        if clipped: alignment["collision"]["sweep_block_shapes"] = [list(bar)]
+        body_after = landing_position_fixture(body, destination, supported=landed, grounded=landed,
+                                              tick=200 + index, velocity=post_body["velocity"])
+        request = [target[0] - post_body["position"][0], 0, target[2] - post_body["position"][2]]
+        moved = dict(owner="net.minecraft.world.entity.Entity.move", mover="SELF", deferred_after_jump=False,
+                     before=deepcopy(post_body), request=request, called=any(v != 0 for v in request),
+                     after=deepcopy(body_after), reached_column=destination[0] == target[0])
+        packet = dict(owner="net.minecraft.server.network.ServerGamePacketListenerImpl.handleMovePlayer",
+                      basis="observed_native_player_tick", before=deepcopy(observations["player"]["before"]),
+                      position=list(post_point), on_ground=landed, teleport=7, called=True, returned=True, accepted=True, after=deepcopy(post_player))
+        distance = math.dist(previous, post_point) + math.dist(post_point, destination)
+        frames.append(dict(tick=started + index, server_tick=started + index, player_physics=observations["player"], body_physics=observations["body"],
+                           packet=packet, player_alignment=alignment, body_move=moved, player=deepcopy(alignment["after"]), body=deepcopy(body_after),
+                           terminal=landed, player_arrived=landed, body_arrived=landed, jump_retries={},
+                           player_tick_distance=distance, body_tick_distance=distance, ground_current=deepcopy(ground)))
+        previous = list(destination); y = next_y; velocity = (velocity - .08) * .98
+        if landed: break
+    assert frames[-1]["terminal"]
+    finish = frames[-1]["tick"]
+    step.update(tick=finish, to=list(target), coarse_node=list(target), node=3, native_sturdy_floor=True,
+                floor="minecraft:stone", feet="minecraft:air")
+    step["motion"] = dict(movement_scope="native_movement_then_tick_settlement", mode="obstacle_hop", body_modes=dict(player="hop", body="hop"),
+                          obstacle_hop=hop, max_jump_inputs_per_body=3, jump_input_counts=dict(player=1, body=1),
+                          physical_target=list(target), coarse_node=list(target), started_tick=started, started_server_tick=started,
+                          max_ticks=32, initial_collision=collision, initial=initial, frames=frames,
+                          terminal=dict(tick=finish, server_tick=finish, physics_server_tick=finish,
+                                        player=deepcopy(frames[-1]["player"]), body=deepcopy(frames[-1]["body"])),
+                          complete=True, waiting="landed", refusal="")
+    step["candidate_search"] = dict(tick=started, path=0, cursor=2, selected=3, candidates=[
+        dict(node=2, coarse_node=list(raised), player=list(start), body=list(start), reason="native_motion_short_of_node",
+             node_readiness=readiness_fixture(raised, started), motion=deepcopy(precursor)),
+        dict(node=3, coarse_node=list(target), player=list(start), body=list(start), reason="none")])
+    step["node_readiness"] = readiness_fixture(target, finish)
+    path = transit["paths"][0]; path["nodes"] = [[2.5, 97, 2.5], [4.5, 97, 2.5], list(raised), list(target), [8.5, 97, 2.5]]
+    path.update(target=[8.5, 97, 2.5], native_target=[8, 97, 2])
+    following = transit["steps"][2]; following.update(tick=finish + 1, node=4, **{"from": list(target), "to": [8.5, 97, 2.5]}, coarse_node=[8.5, 97, 2.5])
+    following["motion"] = motion_fixture(player, body, target, following["to"])
+    following["node_readiness"] = readiness_fixture(following["coarse_node"], following["tick"])
+    following["candidate_search"] = candidate_fixture(following)
+    for actual in transit["steps"]: actual["retained_route_chunks"]["target"] = readiness_fixture(path["target"], actual["tick"])
+    return row
+
+
+class DivineOriginalObstacleHopReaderControls(unittest.TestCase):
+    def setUp(self):
+        self.row = obstacle_hop_fixture(); self.transit = self.row["native_transit"]; self.step = self.transit["steps"][1]
+        self.motion = self.step["motion"]; self.hop = self.motion["obstacle_hop"]
+    def reject(self, action, message=None):
+        action()
+        with self.assertRaisesRegex(ValueError, message) if message else self.assertRaises((ValueError, KeyError, TypeError, IndexError)):
+            verifier.verify_transit(self.row)
+    def test_same_height_hop_keeps_actual_arc_separate_from_true_ascent(self):
+        result = verifier.verify_transit(self.row)
+        self.assertEqual(1, result["measured_native_obstacle_hops"])
+        self.assertEqual(0, result["measured_native_ascent_settlements"])
+        self.assertEqual(0, result["measured_native_descent_settlements"])
+        self.assertEqual(0, result["measured_native_jump_retries"])
+    def test_existing_true_ascent_is_not_counted_as_a_hop(self):
+        result = verifier.verify_transit(ascent_fixture())
+        self.assertEqual(1, result["measured_native_ascent_settlements"])
+        self.assertEqual(0, result["measured_native_obstacle_hops"])
+    def test_hop_requires_intermediate_provenance(self): self.reject(lambda: self.motion.pop("obstacle_hop"))
+    def test_hop_cannot_relabel_net_ascent(self): self.reject(lambda: self.motion.update(mode="ascent"))
+    def test_hop_cannot_borrow_another_path(self): self.reject(lambda: self.hop.update(path=1), "immutable path")
+    def test_hop_cannot_reorder_intermediate_and_landing(self): self.reject(lambda: self.hop.update(intermediate_node=3), "node order")
+    def test_hop_cannot_enlarge_candidate_window(self): self.reject(lambda: self.hop.update(max_candidates=5), "four-candidate")
+    def test_hop_window_is_bound_to_actual_cursor(self): self.reject(lambda: self.hop.update(window_cursor=1), "four-candidate")
+    def test_hop_landing_is_bound_to_actual_chosen_node(self): self.reject(lambda: self.hop.update(landing_node=4), "node order")
+    def test_hop_cannot_invent_an_intermediate_coordinate(self): self.reject(lambda: self.hop["intermediate_coarse"].__setitem__(0, 5.6), "invented intermediate")
+    def test_hop_cannot_copy_a_different_collision_observation(self): self.reject(lambda: self.hop["intermediate_collision"].update(original_sturdy_floor=True), "different node")
+    def test_hop_cannot_omit_original_intermediate_refusal(self): self.reject(lambda: self.step["candidate_search"]["candidates"].pop(0))
+    def test_hop_cannot_substitute_player_support_for_helper(self):
+        self.reject(lambda: self.hop["landing_targets"].update(body=deepcopy(self.hop["landing_targets"]["player"])), "another body")
+    def test_hop_rejects_unknown_raw_support_field(self): self.reject(lambda: self.hop["intermediate_targets"]["body"].update(future=True))
+    def test_hop_cannot_use_stale_body_query(self): self.reject(lambda: self.hop["intermediate_targets"]["body"].update(entity_tick=199), "stale or foreign")
+    def test_hop_cannot_borrow_later_velocity_context(self):
+        self.reject(lambda: self.hop["intermediate_targets"]["body"]["velocity"].__setitem__(0, .1), "stale or foreign")
+    def test_hop_support_cannot_relax_original_step_allowance(self):
+        self.reject(lambda: self.hop["intermediate_targets"]["body"].update(max_up_step=1.0), "stale or foreign")
+    def test_hop_cannot_query_from_another_origin(self): self.reject(lambda: self.hop["intermediate_targets"]["body"].update(origin=[4.4, 97, 2.5]), "stale or foreign")
+    def test_hop_cannot_inflate_intermediate_footprint(self):
+        def change():
+            query = self.hop["intermediate_targets"]["body"]
+            query["box"][0] -= .2; query["support"]["probe"][0] -= .2
+        self.reject(change, "full body footprint")
+    def test_thin_intersection_is_not_whole_landing_support(self):
+        def change():
+            for key in ("player", "body"):
+                query = self.motion["initial"]["target_" + key]
+                query["support"]["collision_shape"] = [[6.45, 96, 2.45, 6.55, 97, 2.55]]
+                self.hop["landing_targets"][key] = deepcopy(query)
+        self.reject(change, "whole-footprint")
+    def test_hop_landing_support_cannot_have_a_small_uncovered_gap(self):
+        def change():
+            query = self.motion["initial"]["target_body"]
+            query["support"]["collision_shape"] = [[6.0, 96, 2.0, 6.49, 97, 3.0], [6.51, 96, 2.0, 7.0, 97, 3.0]]
+            self.hop["landing_targets"]["body"] = deepcopy(query)
+        self.reject(change, "whole-footprint")
+    def test_adjacent_original_shape_parts_may_cover_whole_landing(self):
+        query = self.motion["initial"]["target_body"]
+        query["support"]["collision_shape"] = [[6.0, 96, 2.0, 6.5, 97, 3.0], [6.5, 96, 2.0, 7.0, 97, 3.0]]
+        self.hop["landing_targets"]["body"] = deepcopy(query)
+        verifier.verify_transit(self.row)
+    def test_hop_cannot_use_an_unsupported_target_with_forged_full_flag(self):
+        self.reject(lambda: self.hop["landing_targets"]["body"].update(supported=False), "support flag")
+    def test_full_original_intermediate_cannot_be_relabeled_as_decoration(self):
+        def change():
+            for key in ("player", "body"):
+                self.hop["intermediate_targets"][key]["support"]["collision_shape"] = [[5, 97, 2, 6, 98, 3]]
+        self.reject(change, "full-surface ascent")
+    def test_hop_cannot_claim_helper_rise_from_player_event(self):
+        self.reject(lambda: self.motion["frames"][0]["body_physics"].update(event_owner="net.neoforged.neoforge.event.tick.PlayerTickEvent.Post"), "event owner")
+    def test_hop_requires_two_current_paired_landing_events(self):
+        self.reject(lambda: self.motion["frames"][-1]["body_physics"].update(server_tick=self.motion["frames"][-1]["server_tick"] - 1))
+    def test_hop_cannot_complete_on_unsupported_native_post(self):
+        def change():
+            post = self.motion["frames"][-1]["body_physics"]["after"]
+            post.update(supported=False, support=landing_position_fixture(post["id"], post["position"], supported=False)["support"])
+        self.reject(change, "not-yet-landed")
+    def test_hop_cannot_extend_native_clock(self): self.reject(lambda: self.motion.update(max_ticks=33), "timed-out")
+    def test_hop_cannot_invent_a_second_input(self): self.reject(lambda: self.motion["jump_input_counts"].update(body=2), "jump counts")
+    def test_hop_cannot_turn_velocity_into_native_rise(self):
+        # Removing all earlier events leaves a supported final position but no own observed airborne arc.
+        def change():
+            self.motion["frames"] = [self.motion["frames"][-1]]
+            frame = self.motion["frames"][0]
+            for key in ("player", "body"):
+                frame[key + "_physics"]["before"] = deepcopy(self.motion["initial"][key + "_before"])
+                frame[key + "_physics"]["before"]["entity_tick"] = frame[key + "_physics"]["after"]["entity_tick"]
+            frame["packet"]["before"] = deepcopy(frame["player_physics"]["before"])
+            frame["player_tick_distance"] = math.dist(self.step["from"], self.step["to"])
+            frame["body_tick_distance"] = math.dist(self.step["from"], self.step["to"])
+        self.reject(change, "not-yet-landed")
 
 if __name__ == "__main__": unittest.main()

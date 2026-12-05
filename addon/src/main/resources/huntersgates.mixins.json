@@ -71,7 +71,15 @@
     "NativePlayerSetLevelRewardMixin",
     "NativeAttributeProjectionMixin",
     "NativePlayerPhysicalAttackMixin",
-    "NativePlayerPhysicalDamageMixin"
+    "NativePlayerPhysicalDamageMixin",
+    "NativeManaQuoteObservationMixin",
+    "SuppressionInstanceReadAccess",
+    "SuppressionGateMixin",
+    "SuppressionGeneratorMixin",
+    "SuppressionAutomaticGateMixin",
+    "SuppressionSkillDispatchMixin",
+    "SuppressionSkillRegistryMixin",
+    "SuppressionMageCastMixin"
   ],
   "injectors": {
     "defaultRequire": 1

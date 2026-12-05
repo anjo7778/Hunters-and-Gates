@@ -1,0 +1,116 @@
+{
+  "format_version": 3,
+  "generation": "preset",
+  "ranks": [
+    "D"
+  ],
+  "structure": "huntersgates:gates/ashglass_vault_v1",
+  "size": [
+    21,
+    8,
+    23
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "level": 22,
+  "default_mob_pool": "slrdungeons:kobold_fortress_normal",
+  "boss_mob_pool": "slrdungeons:kobold_fortress_boss",
+  "shell": {
+    "enabled": true,
+    "block": "minecraft:bedrock",
+    "thickness": 1,
+    "cover_floor": true,
+    "cover_ceiling": true
+  },
+  "regions": [
+    {
+      "id": "vault",
+      "type": "combat",
+      "min": [
+        1,
+        1,
+        1
+      ],
+      "max": [
+        19,
+        6,
+        21
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "id": "entry",
+      "type": "player_start",
+      "position": [
+        10,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "return",
+      "type": "return_portal",
+      "position": [
+        10,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "guard_left",
+      "type": "mob_spawn",
+      "group": "guards",
+      "position": [
+        6,
+        1,
+        11
+      ]
+    },
+    {
+      "id": "guard_right",
+      "type": "mob_spawn",
+      "group": "guards",
+      "position": [
+        14,
+        1,
+        11
+      ]
+    },
+    {
+      "id": "warden",
+      "type": "boss_spawn",
+      "group": "warden",
+      "position": [
+        10,
+        1,
+        19
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "vault",
+      "trigger_region": "vault",
+      "waves": [
+        {
+          "id": "guards",
+          "marker_group": "guards",
+          "pool": "slrdungeons:kobold_fortress_normal",
+          "count": 2
+        },
+        {
+          "id": "warden",
+          "marker_group": "warden",
+          "pool": "slrdungeons:kobold_fortress_boss",
+          "count": 1,
+          "boss": true,
+          "delay_ticks": 20
+        }
+      ]
+    }
+  ]
+}

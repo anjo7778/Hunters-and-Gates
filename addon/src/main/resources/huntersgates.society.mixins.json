@@ -91,7 +91,9 @@
     "NativeNpcMiningOperationMixin",
     "NativeNpcMiningInvokers",
     "NativeNpcMiningLifecycleMixin",
-    "NativeNpcMiningCompatibilityMixin"
+    "NativeNpcMiningCompatibilityMixin",
+    "SuppressionNpcSkillsMixin",
+    "SuppressionSocietyGateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

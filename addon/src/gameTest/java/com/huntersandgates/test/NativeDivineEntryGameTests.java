@@ -86,6 +86,7 @@ public final class NativeDivineEntryGameTests {
             super(helper, "absolute"); priorDivine = EvolutionPolicyServer.npcDivineEvolutionEnabled(server);
             NativeDivineEntryObservation.begin(this);
         }
+        @Override boolean ordinaryEntryCombat() { return true; }
         @Override String runProperty() { return PROPERTY; }
         @Override String runDirectory() { return "gametest-npc-divine-entry"; }
         @Override Path evidenceFile() { return Path.of("npc-divine-entry-evidence.json"); }
@@ -106,6 +107,7 @@ public final class NativeDivineEntryGameTests {
             row.put("gate", gate.getStringUUID()); row.put("instance", instance.id().toString()); row.put("boss", boss.getStringUUID());
             row.put("own_ore_receipt", NativeDivineScopeControls.nativeDepositHash(server, instance.id()));
             row.put("native_transit", nativeTransitEvidence());
+            row.put("native_entry_combat", nativeEntryCombatEvidence());
             row.put("paid_casts", paid.values().stream().map(NativeDivineAuthorityTrials::receipt).toList());
             row.put("native_closed_window_refused", closedBeamDenied); row.put("unrelated_candidate_harmless", harmlessCandidate);
             row.put("observed_bound_marker_invalidity_retired", invalidityRetired); row.put("actual_native_disconnect_abandoned", true);
@@ -120,7 +122,7 @@ public final class NativeDivineEntryGameTests {
                 firstAssertionObserved = true; NativeDivineEntryObservation.fixture("first_closed_beam_assertion");
             }
             helper.assertTrue(attempt != null && field(attempt, "boss") == boss && field(attempt, "admission") != null,
-                    "The first genuinely paid closed-window beam bound its exact original native encounter without causing damage"
+                    "The first controlled boss-measurement payment bound its exact original native encounter without causing damage"
                             + ": attempt=" + (attempt != null) + ", boss=" + (attempt != null && field(attempt, "boss") == boss)
                             + ", admission=" + (attempt != null && field(attempt, "admission") != null));
             if (!harmlessCandidate) {

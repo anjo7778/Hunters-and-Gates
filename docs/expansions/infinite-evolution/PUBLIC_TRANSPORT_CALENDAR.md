@@ -184,6 +184,15 @@ checks; correcting the composite format does not relax those file checks.
 
 The reader also recomputes the pinned native taxi fare, duration and UUID derivations,
 the rational local clock and the exact elapsed native progression through closing.
+The displayed minute has two explicit original sources. While Living Time is
+enabled, `LivingTimeServer.status` exposes its saved rational position. When it is
+disabled, that same original method exposes `CalendarPosition.fromNativeDayTime`
+of the overworld's integer `DayTime`. The reader independently follows that branch
+using the saved enabled flag and original `level.dat` `TAG_LONG`. It requires the
+exact supported nonnegative native date and exact reported day/minute, with no
+tolerance. The inactive rational checkpoint remains independently validated and
+continues to supply its original elapsed-progress evidence; it is not overwritten
+or reinterpreted as the disabled display.
 It compares all immutable ticket fields and native wallet/escrow/revenue conservation
 through file reopen. Saved physical positions and bounded native motion observations
 must agree with the reached destination and original local dismount. Corruption
@@ -221,6 +230,39 @@ fingerprint, strict vertex wire type, missing/reordered points and road cells,
 wrong plan prefix, and coherently rewritten route identity/distance values. These
 synthetic controls exercise rejection; the preserved original files establish
 the measured native outcomes.
+
+### Hosted disabled-display reader correction
+
+Source `35e41652b872d5c9d663a65ec17efd9e8c245fd7`, run `47512348510`,
+job `145650261093` passed both actual native cases and the unchanged-input check.
+The independent reader then rejected only the refund case's last two phase
+observations. After the original owner disabled Living Time, the saved rational
+checkpoint was daylight `1/180` (66⅔ solar units, civil minute 364), while original
+`level.dat.DayTime` was integer 66. Production status therefore correctly reported
+civil minute 363. The reader had incorrectly required the inactive checkpoint's
+minute instead. The other ten phases agreed.
+
+The original hosted ZIP is retained under
+`build-support/hosted-35e4165-transport/transport-calendar-35e4165.zip`, SHA-256
+`14343fcecdbe3f41b0ca95bc7d496a68ba2a21620530015504d63e780e8e10df`.
+Its source manifest SHA-256 is
+`ae106dc8c3cb047af6103e440ac35403388a77703169dfbd0a4dfa9f76de1ea7`;
+the unchanged-input receipt SHA-256 is
+`42e65d1af7834f5c4836dc87851f183ba696fd58951dac12ad5fa6133c3e1ce9`.
+The correction changes only the reader's disabled display source, its controls,
+and this explanation. No production clock, fixture observation, booking condition,
+native result or original file is changed.
+
+The focused reader gate now has 44 controls. New cases distinguish active
+fractional minutes from disabled integral minutes, cover the exact civil-midnight
+and supported-date bounds, and reject altered reported minutes, missing/wrong-type
+native `DayTime`, changed native day, malformed retained fractions and changed
+epochs. The same hosted ZIP and the earlier local archive both pass all 12 phases
+and 88 original phase files when reread in memory with all original hashes retained.
+The exact readback outcomes are saved separately
+in `build-support/transport-disabled-display-baseline/original-readback.json`.
+This does not rerun native gameplay or turn the original failed hosted job into a
+successful job.
 
 ```sh
 ./gradlew :addon:compileGameTestJava :addon:runGameTestServer \

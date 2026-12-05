@@ -145,7 +145,7 @@ public final class FamilyExecution {
         // Reserve cadence before native callbacks to exclude nested same-source debits.
         nextSpends.put(channel,now+rule.intervalTicks());spending=true;
         try{
-            boolean paid=net.solocraft.api.HunterMana.spend(actor,amount)&&valid()&&controller.leaseValid();
+            boolean paid=com.huntersandgates.power.NativeManaPayments.spend(actor,amount)&&valid()&&controller.leaseValid();
             if(paid&&entry.damageBudgets().containsKey(channel)){
                 exposureCredits.add(channel);
                 if(nodes!=null)blasterCredits.put(channel,nodes);else blasterCredits.remove(channel);

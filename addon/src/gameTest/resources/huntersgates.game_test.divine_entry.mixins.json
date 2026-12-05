@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.test.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["NativeDivineEntryRuntimeObservationMixin", "NativeDivineEntryPartyObservationMixin"],
+  "mixins": ["NativeDivineEntryRuntimeObservationMixin", "NativeDivineEntryPartyObservationMixin", "NativeDivineHallCastObservationMixin"],
   "injectors": {"defaultRequire": 1}
 }

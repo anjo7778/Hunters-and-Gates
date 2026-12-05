@@ -1,0 +1,184 @@
+{
+  "archive": {
+    "archive_readback_all_hashes_verified": true,
+    "bytes": 1846801,
+    "original_bytes": 10803696,
+    "path": "build-support/native-mana-integrated-first-native-world.tar.gz",
+    "sha256": "9757cfe77cb3432963145c43b857a5e150a6fadfa55eb62a5cd4ff02ec3f2dad"
+  },
+  "base_commit": "35e41652b872d5c9d663a65ec17efd9e8c245fd7",
+  "catalogue_sha256": "c860891f4dfb70836b0b6a27ee3a559f2cf23495ae45c2ded3cd4bf343872cf0",
+  "claims": {
+    "above_int_native_price_support": false,
+    "all_original_direct_mana_writers_covered": false,
+    "earned_fixture_stats_or_family_access": false,
+    "exact_integer_native_debit_and_receipt": true,
+    "exact_real_fractional_conservation": false,
+    "extreme_fractional_credit_or_transfer_support": false,
+    "fresh_published_commit_ci": false,
+    "new_mana_balance": false,
+    "new_progression_owner": false,
+    "ordinary_fractional_native_arithmetic_preserved": true,
+    "rendered_client_feedback": false,
+    "second_jvm_restart": false,
+    "whole_expansion_complete": false,
+    "whole_ie01_complete": false
+  },
+  "compiled_file_count": 3845,
+  "full_unit_gate": {
+    "errors": 0,
+    "failures": 0,
+    "seconds": 96.25,
+    "skipped": 0,
+    "suites": 328,
+    "tests": 1756
+  },
+  "independent_readback": {
+    "all_current_inputs_unchanged": true,
+    "complete_four_case_acceptance": true,
+    "controls_log_sha256": "5ebe01175b8533c35d10e4e3243515403c66b49625b1fe1b5e062acf84fd6645",
+    "corruption_control_file": "tests/test_native_mana_integrity_evidence.py",
+    "corruption_control_sha256": "197e03339cf77b5632ca5eb537fd9b8f59c5991916f608ff4e8f8bc190322020",
+    "corruption_controls": 65,
+    "errors": 0,
+    "failures": 0,
+    "independent_parent_reread_matches_original_reader_report": true,
+    "original_proof_and_xml_bytes_equal_archive_and_packaged_fixtures": true,
+    "qualification": "build-support/native-mana-evidence-reader-handoff/qualification.json",
+    "qualification_sha256": "4dad3d0c2d845415ace86a157b1b4e7a5dd5d4946c85acae650c2e8182b22302",
+    "reader": "tools/verify_native_mana_integrity.py",
+    "reader_sha256": "87a6c64680fd79d6ba50ee19d636dc653cc16ed6e6ab1265c30d4c0fb152afc6",
+    "report": "build-support/native-mana-final-root-readback.json",
+    "report_sha256": "3550bea994e70b673764562f03e72430006addac72486881a88be2e5a630c6c3",
+    "result": "PASS",
+    "skips": 0
+  },
+  "inputs_unchanged": true,
+  "key_source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeManaIntegrityGameTests.java": "f34e830d92b13c1f050d7cc9b856bfe82c0607566e779027bd09aa50cbd2b2e3",
+    "addon/src/main/java/com/huntersandgates/mixin/ContributedCastCommitMixin.java": "c6415ffe22ea3c9c10b989ebc8a4f90782439be46a20eaf694681368c8bf3605",
+    "addon/src/main/java/com/huntersandgates/mixin/NativeManaQuoteObservationMixin.java": "6a8377cba13fd7cf3a5a45be782474ddbf8c61d16684b548edd38847bb2f14be",
+    "addon/src/main/java/com/huntersandgates/platform/PowerOperations.java": "42bad9e53e81efdee88d51fd7058199833a24c79bfb476ea9d19069d144923a7",
+    "addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java": "1faf48802ef6879e868cb629473ff0bdd46f1da76a7d94186db9d25bd98b782b",
+    "addon/src/main/java/com/huntersandgates/power/NativeManaArithmetic.java": "14550a54db9dbda158febc6a1970f667e33757f1783ceb89d60dc410cdbfb626",
+    "addon/src/main/java/com/huntersandgates/power/NativeManaPayments.java": "58a27f55e9619e6d9642e1b39dbd4e27477ddcaa1b138db895f761c18e6b5414"
+  },
+  "limits": [
+    "These are controlled existing native level/family prerequisites, not newly earned stats or newly acquired abilities.",
+    "Java object/connection/canonical PlayerList identity is asserted by the bound actual fixture; NBT proves values only.",
+    "Source age/refund counters and funded lease identity are actual ephemeral owner observations, not restart receipts.",
+    "Only the ordinary player's capability serializer roundtrip is tested; no second-JVM mana recovery is claimed.",
+    "Ordinary IEEE Siphon/refund rounding is preserved. Exact-real fractional conservation and extreme credit/transfer protection are not claimed.",
+    "The reader recomputes payment/quote/channel-budget and HP settlement math; it does not recompute every installed combat listener.",
+    "Private numeric status is observed synchronously; an outbound notice count of zero does not prove client rendering."
+  ],
+  "native": {
+    "journeys": [
+      {
+        "actual_native_hits": 1,
+        "actual_paid_integer_receipts": [
+          440
+        ],
+        "actual_player_post_counts": [
+          70
+        ],
+        "actual_source_ticks": 0,
+        "journey": "ORDINARY",
+        "native_case": "actualnativequotedebitreceiptandfreepathskeeptheiroriginalowners",
+        "native_seconds": 0.324,
+        "observed_in_flight_controls": [],
+        "original_nbt": "ordinary-ba24cea6-e6c0-4e2d-8b7c-e6b3474e21ea.nbt",
+        "original_nbt_sha256": "3b3606254c57a6ecedd7f1002e2badf9da5d44ec1a2cc032274a52db8c33a04b"
+      },
+      {
+        "actual_native_hits": 4,
+        "actual_paid_integer_receipts": [
+          440
+        ],
+        "actual_player_post_counts": [
+          70
+        ],
+        "actual_source_ticks": 0,
+        "journey": "LIMITS",
+        "native_case": "numericlimitsrefusebeforeeffectsandobservedinvaliditycannotrevive",
+        "native_seconds": 0.688,
+        "observed_in_flight_controls": [
+          "MANA",
+          "CAPABILITY",
+          "REGISTRATION"
+        ],
+        "original_nbt": "limits-48e579b2-409b-4268-9bb9-04c0664b59ae.nbt",
+        "original_nbt_sha256": "4ed2e698350466aee67b3e48bbdd197adb9964540bef690e2324092f3331a649"
+      },
+      {
+        "actual_native_hits": 6,
+        "actual_paid_integer_receipts": [
+          1100,
+          550
+        ],
+        "actual_player_post_counts": [
+          172
+        ],
+        "actual_source_ticks": 102,
+        "journey": "CHANNELS",
+        "native_case": "originalpaidsoulchannelandrealupkeepretaintheirexactpayment",
+        "native_seconds": 2.782,
+        "observed_in_flight_controls": [],
+        "original_nbt": "channels-8875b2a7-b5f4-488e-9774-cd6b419357a7.nbt",
+        "original_nbt_sha256": "eea54a5a657319bc7a3983d34cd0eac6f96c43baf34c1921ccd2be832f5d107b"
+      },
+      {
+        "actual_native_hits": 2,
+        "actual_paid_integer_receipts": [
+          440,
+          440
+        ],
+        "actual_player_post_counts": [
+          170,
+          170
+        ],
+        "actual_source_ticks": 0,
+        "journey": "TRANSFER",
+        "native_case": "actualpaidsiphonkeepsoriginalieeetransferanditsdistinctintegerpayment",
+        "native_seconds": 0.898,
+        "observed_in_flight_controls": [],
+        "original_nbt": "transfer-b2d0cb36-541e-4ac6-8bd3-6c54eb615ff7.nbt",
+        "original_nbt_sha256": "a328e4844491d664685f5d71da5eafaec02e5911955ba6ce2a8a693c39b7a132"
+      }
+    ],
+    "native_xml_sha256": "33a1357153ffd0952445637c9455163fd621425fd5afbd35c246aabfe76f1096",
+    "passed_cases": 4,
+    "process_exit": 0,
+    "process_seconds": 53.15,
+    "required_cases": 4
+  },
+  "native_jar_count": 15,
+  "observed_boundaries": {
+    "capability_roundtrip_tested": true,
+    "fractional_siphon_actual_credit": 20.000000000000057,
+    "fractional_siphon_actual_debit": 20.0,
+    "ordinary_siphon_transfer_body_unchanged": true,
+    "outbound_notice_count": 0,
+    "private_status_observed_synchronously": true,
+    "siphon_distinct_integer_cast_fee": 440,
+    "soul_drain_actual_native_pulses": 6,
+    "soul_drain_original_ieee_refund_gain": 549.9999999999964,
+    "soul_marionette_actual_integer_upkeep": 110,
+    "soul_marionette_precision_refusal_actual_age": 41
+  },
+  "original_gate_result": {
+    "note": "The retained original runner result predates independent reader completion; the later readback below supplies that verdict.",
+    "path": "build-support/native-mana-integrated-first-result.json",
+    "sha256": "2ab02a7577ccc0f91f57028ee6ddaf0e45c9a027ba09193b72f573e6f7b9e922"
+  },
+  "pinned_slr_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+  "processed_resource_count": 1566,
+  "schema": 1,
+  "scope": "Native mana A1/A2 integer quote/debit integrity and authenticated follow-up consumers",
+  "source_manifest": {
+    "path": "build-support/native-mana-integrated-first-source.json",
+    "sha256": "5c53fc3394a0f750500758027045018ba42123e67b1455eca19eea29c2a38bd9"
+  },
+  "source_mode": "working_tree_diagnostic",
+  "status": "passed_local_native_and_independent_original_files"
+}

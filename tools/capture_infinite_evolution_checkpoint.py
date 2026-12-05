@@ -21,6 +21,14 @@ CLASS_ROOTS = ("addon/build/classes/java/main", "addon/build/classes/java/gameTe
 RESOURCE_ROOTS = ("addon/build/resources/main", "addon/build/resources/gameTest")
 REQUIRED_CLASSES = (
     CLASS_ROOTS[0] + "/com/huntersandgates/HuntersGates.class",
+    CLASS_ROOTS[0] + "/com/huntersandgates/power/NativeManaPayments.class",
+    CLASS_ROOTS[0] + "/com/huntersandgates/mixin/NativeManaQuoteObservationMixin.class",
+    CLASS_ROOTS[1] + "/com/huntersandgates/test/NativeManaIntegrityGameTests.class",
+    CLASS_ROOTS[0] + "/com/huntersandgates/dungeon/suppression/SuppressionGateRuntime.class",
+    CLASS_ROOTS[0] + "/com/huntersandgates/dungeon/suppression/SuppressionGateProfile.class",
+    CLASS_ROOTS[0] + "/com/huntersandgates/mixin/SuppressionGateMixin.class",
+    CLASS_ROOTS[0] + "/com/huntersandgates/society/mixin/SuppressionSocietyGateMixin.class",
+    CLASS_ROOTS[1] + "/com/huntersandgates/test/NativeSocietySuppressionGateGameTests.class",
     CLASS_ROOTS[1] + "/com/huntersandgates/test/NativeEpicPhysicalGameTests.class",
     CLASS_ROOTS[1] + "/com/huntersandgates/test/PvpBatchFixture.class",
 )
@@ -28,6 +36,8 @@ REQUIRED_RESOURCES = (
     RESOURCE_ROOTS[0] + "/META-INF/neoforge.mods.toml",
     RESOURCE_ROOTS[0] + "/huntersgates.mixins.json",
     RESOURCE_ROOTS[0] + "/huntersgates.epic-physical.mixins.json",
+    RESOURCE_ROOTS[0] + "/data/huntersgates/slr/dungeons/ashglass_vault_v1.json",
+    RESOURCE_ROOTS[0] + "/data/huntersgates/structure/gates/ashglass_vault_v1.nbt",
     RESOURCE_ROOTS[1] + "/META-INF/neoforge.mods.toml",
 )
 MAX_FILES = 30_000

@@ -118,6 +118,7 @@ jobs:
             addon/build/gametest-npc-divine-entry/npc-divine-scope-*-evidence.json
             addon/build/gametest-npc-divine-entry/npc-divine-entry-source.json
             addon/build/gametest-npc-divine-entry/*-transit-*.json
+            addon/build/gametest-npc-divine-entry/*-hall-combat-*.json
             addon/build/gametest-npc-divine-entry/fresh-world.marker
             addon/build/gametest-npc-divine-entry/logs/latest.log
 
@@ -175,6 +176,7 @@ jobs:
             addon/build/gametest-npc-divine-journey/npc-divine-journey-evidence.json
             addon/build/gametest-npc-divine-journey/npc-divine-journey-source.json
             addon/build/gametest-npc-divine-journey/*-transit-*.json
+            addon/build/gametest-npc-divine-journey/*-hall-combat-*.json
             addon/build/gametest-npc-divine-journey/fresh-world.marker
             addon/build/gametest-npc-divine-journey/divine-earned-checkpoint/
             addon/build/gametest-npc-divine-journey/logs/latest.log

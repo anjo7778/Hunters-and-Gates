@@ -196,6 +196,21 @@ def calendar(node: Node, country: int, point: dict) -> dict:
     return {"open": admitted, "revision": node.child("revision").number(), "window": windows[(country, "PUBLIC_TRANSPORT")], "raw": node.value}
 
 
+def displayed_clock(point: dict, level: Node) -> dict:
+    """Match status's two original sources without changing the saved checkpoint.
+
+    LivingTimeServer.status uses the exact saved rational position while enabled,
+    and CalendarPosition.fromNativeDayTime(level.getDayTime()) while disabled.
+    The latter intentionally excludes the retained native fractional solar unit.
+    """
+    if point["enabled"]:
+        return point
+    maximum_day = ((1 << 63) - 1 - 24000) // 24000
+    native = level.child("DayTime").number(4, 0, (maximum_day + 1) * 24000 - 1)
+    day, unit = divmod(native, 24000)
+    return {**point, "civil_day": day + (unit >= 18000), "minute": ((unit + 6000) % 24000) * 60 // 1000}
+
+
 def wallet(node: Node, identity: str) -> dict:
     require(node.child("UUID").identity() == identity and node.child("Dimension").text(64) == "minecraft:overworld", "Foreign original player file")
     value = node.child("neoforge:attachments", 10).child("sololeveling:player_variables", 10).child("golds", 6).value
@@ -225,10 +240,11 @@ def read_phase(directory: Path, report: dict, name: str) -> dict:
     point = clock(decoded[CLOCK].child("data", 10))
     require(point["seed"] == level.child("WorldGenSettings", 10).child("seed").number(low=-(1 << 63))
             and 0 <= now - point["game_time"] <= 1, "Clock/world ownership or native observation order differs")
-    prefs = calendar(decoded[PREFERENCES].child("data", 10), report["country"], point)
+    displayed = displayed_clock(point, level)
+    prefs = calendar(decoded[PREFERENCES].child("data", 10), report["country"], displayed)
     require(type(observation["calendar_open"]) is bool and observation["calendar_open"] is prefs["open"]
             and type(observation["clock_enabled"]) is bool and observation["clock_enabled"] is point["enabled"]
-            and observation["local_day"] == point["civil_day"] and observation["local_minute"] == point["minute"],
+            and observation["local_day"] == displayed["civil_day"] and observation["local_minute"] == displayed["minute"],
             "Reported local admission disagrees with independently decoded saved time and policy")
     country_node = decoded[COUNTRIES].child("data", 10)
     require(country_node.child("schema").number(3) == 1, "Unknown original country envelope")

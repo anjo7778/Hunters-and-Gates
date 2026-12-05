@@ -16,6 +16,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public abstract class HiddenDungeonSeedMixin {
     @Redirect(method = "seedNear", at = @At(value = "INVOKE", target = "Lfr/saruki/slrdungeons/compat/solocraft/GateOpener;openAt(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;FLnet/minecraft/resources/ResourceLocation;Lfr/saruki/slrdungeons/api/DungeonRank;)Z"))
     private static boolean hg$ordinaryVariation(ServerLevel level, BlockPos spot, float yaw, ResourceLocation dungeon, DungeonRank rank) {
-        return GateOpener.openAt(level, spot, yaw, HiddenDungeonService.select(level, spot, dungeon, rank.name()), rank);
+        var selected = HiddenDungeonService.select(level, spot, dungeon, rank.name());
+        return GateOpener.openAt(level, spot, yaw,
+                com.huntersandgates.dungeon.suppression.SuppressionGateRuntime.select(level, spot, selected, rank.name()), rank);
     }
 }

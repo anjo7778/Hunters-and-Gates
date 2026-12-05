@@ -202,7 +202,7 @@ def verify_transit(row: dict):
     value = row.get("native_transit")
     exact(value, {"schema", "instance", "player", "body", "rooms", "connections", "steps", "corridor_checks", "native_path_steps", "paths",
                   "connection_cells", "connection_only_cells", "reachable_connection_only", "native_connection_only_proved"})
-    require(type(value["schema"]) is int and value["schema"] == 12 and value["instance"] == row["instance"]
+    require(type(value["schema"]) is int and value["schema"] == 13 and value["instance"] == row["instance"]
             and value["body"] == row["body"], "Transit belongs to another native admission")
     require(identity(value["player"]) != identity(value["body"]), "The actual player and helper bodies must differ")
 
@@ -482,11 +482,34 @@ def verify_transit(row: dict):
                 and observed["refusal"] == expected, "Rejected candidate reason contradicts its original native calculation")
         return expected, data
 
+    def support_covers_footprint(item):
+        support = item["support"]
+        if item["supported"] is not True: return False
+        remaining = [shape_boxes([support["probe"]])[0]]
+        for cover in shape_boxes(support["collision_shape"]):
+            next_remaining = []
+            for box in remaining:
+                lo = [max(box[i], cover[i]) for i in range(3)]
+                hi = [min(box[i + 3], cover[i + 3]) for i in range(3)]
+                if any(lo[i] >= hi[i] for i in range(3)):
+                    next_remaining.append(box); continue
+                core = list(box)
+                for axis in range(3):
+                    if core[axis] < lo[axis]:
+                        piece = list(core); piece[axis + 3] = lo[axis]; next_remaining.append(piece); core[axis] = lo[axis]
+                    if core[axis + 3] > hi[axis]:
+                        piece = list(core); piece[axis] = hi[axis]; next_remaining.append(piece); core[axis + 3] = hi[axis]
+            require(len(next_remaining) <= 4096, "Native supporting-shape coverage exceeded the bounded independent geometry check")
+            remaining = next_remaining
+            if not remaining: return True
+        return not remaining
+
     def settlement(step):
         observed = step["motion"]; coarse = point(step["coarse_node"])
+        mode = observed.get("mode"); hopping = mode == "obstacle_hop"
         exact(observed, {"movement_scope", "coarse_node", "physical_target", "mode", "body_modes", "max_jump_inputs_per_body", "jump_input_counts",
                          "started_tick", "started_server_tick", "max_ticks", "initial_collision", "initial",
-                         "frames", "terminal", "complete", "waiting", "refusal"})
+                         "frames", "terminal", "complete", "waiting", "refusal"} | ({"obstacle_hop"} if hopping else set()))
         started = integer(observed["started_tick"])
         require(observed["movement_scope"] == "native_movement_then_tick_settlement" and observed["coarse_node"] == coarse
                 and observed["max_ticks"] == 32 and observed["complete"] is True and observed["waiting"] == "landed"
@@ -498,7 +521,7 @@ def verify_transit(row: dict):
         starts = {"player": step["from"], "body": collision["body"]["before"]}
         reason, calculations = rejected_motion(collision, coarse, starts)
         target = ground(collision["ground"], coarse); mode = observed["mode"]
-        require(mode in ("ascent", "descent") and observed["physical_target"] == target
+        require(mode in ("ascent", "descent", "obstacle_hop") and observed["physical_target"] == target
                 and collision["original_sturdy_floor"] is step["native_sturdy_floor"],
                 "Native settlement changed its original physical target or movement mode")
         require(reason != "none", "Native settlement silently replaced an already successful original step")
@@ -507,10 +530,14 @@ def verify_transit(row: dict):
         modes = observed["body_modes"]; exact(modes, {"player", "body"})
         for key in ("player", "body"):
             direction = "ascent" if target[1] > starts[key][1] + 1.0e-7 else "descent" if target[1] < starts[key][1] - 1.0e-7 else "level"
-            require(modes[key] == direction, "A body borrowed another body's initial height or directional obligation")
+            require(modes[key] == ("hop" if hopping else direction) and (not hopping or direction == "level"),
+                    "A body borrowed another body's initial height or directional obligation")
             item = collision[key]; resolved = calculations[key]["resolved"]
             require(item["resolved_no_collision"] is True, "Settlement bypassed a blocked original destination")
-            if direction == "ascent":
+            if hopping:
+                require(item["on_ground"] is True and item["request_basis"] == "native_ground_target" and item["raw_no_collision"] is True,
+                        "Obstacle hop lost its genuinely grounded same-height takeoff or clear landing")
+            elif direction == "ascent":
                 require(item["on_ground"] is True and item["request_basis"] == "horizontal_original_step",
                         "A native ascent requires its own genuine grounded start and original horizontal step")
             else:
@@ -519,7 +546,8 @@ def verify_transit(row: dict):
                         and item["allowed"][1] <= 1.0e-7 and resolved[1] + 1.0e-7 >= target[1]
                         and (direction != "level" or equal(resolved, target)),
                         "Settlement invented a vertical nudge or bypassed a blocked original destination")
-        require(mode in modes.values() and all(v in (mode, "level") for v in modes.values()),
+        require(hopping and all(v == "hop" for v in modes.values())
+                or mode in modes.values() and all(v in (mode, "level") for v in modes.values()),
                 "Opposite-direction or level-only observations cannot invent a pending native leg")
 
         def leg(a, b):
@@ -575,7 +603,7 @@ def verify_transit(row: dict):
                     "Player alignment invented or omitted the separately witnessed post-jump wait")
             chosen = before if deferred or just_jumped else result["resolved"]
             require(type(item["deferred_vertical_step"]) is bool and item["deferred_vertical_step"] is deferred
-                    and (modes["player"] == "ascent" or not deferred and equal(chosen, desired)),
+                    and (modes["player"] in ("ascent", "hop") or not deferred and equal(chosen, desired)),
                     "A native horizontal step was converted into artificial vertical input")
             query = item["target"]; destination = state(query, "player", actual=False); request = point(item["request"])
             require(item["before"] == prior and equal(query["origin"], before),
@@ -617,7 +645,7 @@ def verify_transit(row: dict):
                     and -1.0e-7 <= after[1] - before[1] <= item["before"]["max_up_step"] + 1.0e-7,
                     "Helper alignment invented a vertical displacement or omitted the actual native move")
             reached = all(abs(after[i] - target[i]) < 1.0e-7 for i in (0, 2))
-            require(type(item["reached_column"]) is bool and item["reached_column"] is reached and (modes["body"] == "ascent" or reached),
+            require(type(item["reached_column"]) is bool and item["reached_column"] is reached and (modes["body"] in ("ascent", "hop") or reached),
                     "Helper alignment falsely claimed the selected original column")
             if not item["called"]: require(item["before"] == item["after"], "Uncalled native movement changed its body")
             leg(before, after); return before, after
@@ -654,9 +682,9 @@ def verify_transit(row: dict):
         initial = observed["initial"]
         fields = {"tick", "server_tick", "teleport", "player_before", "body_before", "target_player", "target_body", "player_after", "body_after"}
         for key in ("player", "body"):
-            fields |= {key + "_jump"} if modes[key] == "ascent" else {"horizontal_" + key, "horizontal_collision_" + key}
-        if modes["player"] != "ascent": fields |= {"packet", "player_initial_called"}
-        if modes["body"] != "ascent": fields |= {"body_move"}
+            fields |= {key + "_jump"} if modes[key] in ("ascent", "hop") else {"horizontal_" + key, "horizontal_collision_" + key}
+        if modes["player"] not in ("ascent", "hop"): fields |= {"packet", "player_initial_called"}
+        if modes["body"] not in ("ascent", "hop"): fields |= {"body_move"}
         exact(initial, fields)
         started_server = integer(observed["started_server_tick"])
         require(integer(initial["tick"]) == started and integer(initial["server_tick"]) == started_server,
@@ -672,7 +700,7 @@ def verify_transit(row: dict):
             require(equal(state(initial["target_" + key], key, actual=False), target)
                     and initial["target_" + key]["supported"] is True,
                     "The selected original physical node has no actual supporting shape")
-            labels = ("target_",) if modes[key] == "ascent" else ("target_", "horizontal_")
+            labels = ("target_",) if modes[key] in ("ascent", "hop") else ("target_", "horizontal_")
             for label in labels:
                 query = initial[label + key]
                 state(query, key, actual=False)
@@ -681,7 +709,7 @@ def verify_transit(row: dict):
                         "Hypothetical support query changed the actual native body context or footprint")
             leg(starts[key], target)
             after = initial[key + "_after"]; state(after, key)
-            if modes[key] == "ascent":
+            if modes[key] in ("ascent", "hop"):
                 jump = initial[key + "_jump"]
                 native_jump(jump, key, original, 1)
                 require(after == jump["after"], "Native ascent lacks one original grounded jump input without a feet adjustment")
@@ -712,14 +740,58 @@ def verify_transit(row: dict):
                     require(initial["body_move"]["before"] == original and initial["body_move"]["after"] == after
                             and equal(before_body, starts[key]) and equal(after_body, desired),
                             "The exact helper did not reach its own unchanged-height initial input")
+        if hopping:
+            hop = observed["obstacle_hop"]
+            exact(hop, {"path", "window_cursor", "max_candidates", "intermediate_node", "landing_node",
+                        "intermediate_coarse", "intermediate_collision", "intermediate_targets", "landing_targets"})
+            path = paths[step["path"]]; search = step["candidate_search"]
+            cursor = integer(hop["window_cursor"]); intermediate = integer(hop["intermediate_node"])
+            require(integer(hop["path"]) == step["path"] and hop["max_candidates"] == 4
+                    and type(hop["max_candidates"]) is int and cursor == search["cursor"]
+                    and cursor <= intermediate < integer(hop["landing_node"]) == step["node"] < cursor + 4,
+                    "Obstacle hop changed its immutable path, node order or four-candidate window")
+            raised = point(hop["intermediate_coarse"])
+            require(raised == path["nodes"][intermediate] and coarse == path["nodes"][step["node"]],
+                    "Obstacle hop substituted an invented intermediate or landing node")
+            precursor = hop["intermediate_collision"]
+            require(precursor == search["candidates"][intermediate - cursor].get("motion"),
+                    "Obstacle hop borrowed a different node's original collision admission")
+            raised_reason, raised_calculations = rejected_motion(precursor, raised, starts)
+            raised_target = ground(precursor["ground"], raised)
+            require(raised_reason in ("original_support_absent", "native_bodies_resolve_different_feet", "native_motion_short_of_node"),
+                    "Obstacle hop cannot invent an obstruction or bypass a hard original refusal")
+            for key in ("intermediate_targets", "landing_targets"): exact(hop[key], {"player", "body"})
+            narrow = False
+            for key in ("player", "body"):
+                original = initial[key + "_before"]; high = hop["intermediate_targets"][key]; landing = hop["landing_targets"][key]
+                item = precursor[key]
+                require(item["on_ground"] is True and item["request_basis"] == "horizontal_original_step"
+                        and item["resolved_no_collision"] is True and raised_target[1] > starts[key][1] + 1.0e-7,
+                        "Obstacle hop lacks that body's genuine native ascent prerequisite")
+                require(equal(item["box"], original["box"]) and item["max_up_step"] == original["max_up_step"],
+                        "Obstacle hop borrowed another collision footprint or step allowance")
+                for query, expected in ((high, raised_target), (landing, target)):
+                    require(equal(state(query, key, actual=False), expected) and query["supported"] is True
+                            and equal(query["origin"], starts[key]) and query["entity_tick"] == original["entity_tick"]
+                            and query["on_ground"] is original["on_ground"]
+                            and query["max_up_step"] == original["max_up_step"] and query["velocity"] == original["velocity"],
+                            "Obstacle hop used stale or foreign supporting-shape evidence")
+                    translated = [original["box"][i] + expected[i % 3] - starts[key][i % 3] for i in range(6)]
+                    require(equal(query["box"], translated), "Obstacle hop changed the original full body footprint")
+                    leg(starts[key], expected)
+                require(landing == initial["target_" + key] and support_covers_footprint(landing),
+                        "Obstacle hop landing lacks actual whole-footprint original support")
+                narrow |= not support_covers_footprint(high)
+            require(narrow, "An ordinary full-surface ascent was relabeled as a decoration obstacle hop")
+            leg(raised_target, target)
         previous_player = list(initial["player_after"]["position"]); previous_body = list(initial["body_after"]["position"])
         last_tick = started; last_server = started_server - 1; last_frame_server = started_server - 1
         sequences = {"player": 0, "body": 0}; latest = None
         entity_ticks = {key: integer(initial[key + "_before"]["entity_tick"]) for key in ("player", "body")}
-        arcs = {key: new_arc(initial[key + "_jump"], started, started_server) if modes[key] == "ascent" else None
+        arcs = {key: new_arc(initial[key + "_jump"], started, started_server) if modes[key] in ("ascent", "hop") else None
                 for key in ("player", "body")}
         ever_arrived = {"player": False, "body": False}
-        last_player_jump_stat = initial["player_jump"]["jump_stat_after"] if modes["player"] == "ascent" else None
+        last_player_jump_stat = initial["player_jump"]["jump_stat_after"] if modes["player"] in ("ascent", "hop") else None
         for frame in bounded_list(observed["frames"], 1, 32):
             exact(frame, {"tick", "server_tick", "player_physics", "body_physics", "packet", "player_alignment", "body_move", "player", "body", "terminal",
                           "player_arrived", "body_arrived", "jump_retries",
@@ -825,7 +897,11 @@ def verify_transit(row: dict):
             arrivals = {}
             for key, end in (("player", player_end), ("body", body_end)):
                 native_post = frame[key + "_physics"]["after"]; native_y = native_post["position"][1]
-                progressed = (abs(native_y - starts[key][1]) <= 1.0e-7 if modes[key] == "level"
+                progressed = (arcs[key] is not None and arcs[key]["rise"] is not None
+                              and frame[key + "_physics"]["sequence"] > arcs[key]["rise"]["sequence"]
+                              and frame[key + "_physics"]["server_tick"] > arcs[key]["rise"]["server_tick"]
+                              and abs(native_y - starts[key][1]) <= 1.0e-7 if modes[key] == "hop"
+                              else abs(native_y - starts[key][1]) <= 1.0e-7 if modes[key] == "level"
                               else native_y > starts[key][1] + 1.0e-7 if modes[key] == "ascent"
                               else native_y < starts[key][1] - 1.0e-7)
                 arrived = (equal(end, target) and frame[key]["supported"] and native_post["on_ground"] and native_post["supported"]
@@ -1004,8 +1080,8 @@ def verify_transit(row: dict):
         outside = all(not inside(check[key], rooms) for key in ("position", "player", "body"))
         require(check["connection_only"] is outside, "Overlapping room geometry was mislabeled as connection-only native proof")
         exclusive_checks.append(outside)
-        require(checked < row["paid_casts"][0]["tick"], "Corridor lifetime was not observed before the first native paid outcome")
-    require(last < row["paid_casts"][0]["tick"], "Entry travel occurred after its claimed first native payment")
+        require(checked < row["paid_casts"][0]["tick"], "Corridor lifetime was not observed before the first controlled boss measurement")
+    require(last < row["paid_casts"][0]["tick"], "Entry travel occurred after its first controlled boss payment")
     proved = any(exclusive_checks)
     require(value["native_connection_only_proved"] is proved
             and (not value["reachable_connection_only"] or proved)
@@ -1025,7 +1101,11 @@ def verify_transit(row: dict):
     retries = sum(len(frame["jump_retries"]) for step in retried for frame in step["motion"]["frames"])
     return dict(connection_cells=len(cells), connection_only_cells=only_cells, native_connection_only_proved=proved,
                 native_connection_checks=len(exclusive_checks), measured_collide_steps=len(steps) - settled,
-                measured_native_settlements=settled, measured_asymmetric_native_settlements=asynchronous,
+                measured_native_settlements=settled,
+                measured_native_ascent_settlements=sum(step["motion"].get("mode") == "ascent" for step in steps),
+                measured_native_descent_settlements=sum(step["motion"].get("mode") == "descent" for step in steps),
+                measured_native_obstacle_hops=sum(step["motion"].get("mode") == "obstacle_hop" for step in steps),
+                measured_asymmetric_native_settlements=asynchronous,
                 measured_helper_only_native_settlements=helper_only, measured_native_jump_retries=retries,
                 measured_native_retry_settlements=len(retried))
 
@@ -1047,6 +1127,7 @@ def verify_evidence(row: dict, mode="journey") -> dict:
                 "The original entry control reordered or rewrote its actual native payments")
         require(re.fullmatch(r"[a-f0-9]{64}", row.get("own_ore_receipt", "")) is not None, "Missing exact original native ore receipt")
         verify_transit(row)
+        verify_entry_combat(row, seen, "COMPLETE")
         integer(row.get("native_elapsed_ticks"), 1, 12_000); return row
     require(row.get("family") == FAMILY and row.get("authority_or_divine_state_seeded") is False, "Earned route was replaced with seeded progression")
     for flag in ("controlled_earlier_transcendent_mastery", "controlled_ordinary_party_endowment", "controlled_survival_and_navigation",
@@ -1065,6 +1146,7 @@ def verify_evidence(row: dict, mode="journey") -> dict:
         local = {}
         for cast in bounded_list(enc.get("paid_casts"), 4, 25):
             payment(cast, hunter, seen, body=enc["body"]); local[cast["id"]] = cast
+        verify_entry_combat(enc, seen, "NONE" if i == 0 else "PARTIAL" if i == 1 else "COMPLETE")
         positive = set()
         for hit in bounded_list(enc.get("positive_beam_observations"), 3, 64):
             key = identity(hit.get("cast")); identity(hit.get("beam")); integer(hit.get("tick")); integer(hit.get("window_ticks"), 1)
@@ -1104,11 +1186,293 @@ def verify_evidence(row: dict, mode="journey") -> dict:
     return row
 
 
+def verify_entry_combat(row: dict, seen: set, expected_authority: str) -> dict:
+    """Separate prospective hall observations from the later controlled boss payments."""
+    phase = row.get("native_entry_combat")
+    exact(phase, ("schema", "scope", "instance", "gate", "party", "player", "selected_body", "started_tick",
+                  "held_tick", "drained_tick", "actors", "payments", "outcomes", "residuals", "effects"))
+    require(type(phase["schema"]) is int and phase["schema"] == 3 and
+            phase["scope"] == "original_hall_combat_before_controlled_boss_measurement", "Unknown original hall phase")
+    require(phase["instance"] == row["instance"] and phase["gate"] == row["gate"] and phase["selected_body"] == row["body"],
+            "Hall evidence belongs to another native entry")
+    identity(phase["party"]); identity(phase["player"])
+    started, held, drained = (integer(phase[key]) for key in ("started_tick", "held_tick", "drained_tick"))
+    first_measurement = min(integer(value["tick"]) for value in row["paid_casts"])
+    require(started <= held <= drained <= first_measurement and drained - held < 400,
+            "Earlier hall effects or payments crossed the unchanged boss-measurement boundary")
+    if "native_transit" in row:
+        transit = row["native_transit"]
+        require(phase["player"] == transit["player"] and started <= min(p["tick"] for p in transit["paths"])
+                and max(s["tick"] for s in transit["steps"]) <= held
+                and max(p["tick"] for p in transit["paths"]) <= held,
+                "The boss hold preceded actual native transit completion")
+    actors, hunters, sessions, capacities = {}, set(), set(), set()
+    state_keys = ("tick", "body", "hunter", "skills_used", "native_ready", "native_ready_type", "fatigue", "fatigue_type",
+                  "last_skill", "last_skill_type", "power_present", "authority", "no_ai", "runtime", "observer_session")
+    power_keys = ("power_hunter", "power_family", "power_families", "power_ready", "cooldowns")
+
+    def state(value, actor, tick):
+        require(type(value) is dict and type(value.get("power_present")) is bool, "Missing actual addon-power presence")
+        exact(value, (*state_keys, *power_keys) if value["power_present"] else state_keys)
+        require(value["body"] == actor["body"] and value["hunter"] == actor["hunter"] and integer(value["tick"]) == tick,
+                "Copied or mistimed native hall owner state")
+        integer(value["skills_used"]); integer(value["native_ready"]); integer(value["fatigue"], 0, 100)
+        require(type(value["no_ai"]) is bool and value["authority"] in ("NONE", "PARTIAL", "COMPLETE"), "Invalid native hall actor state")
+        for field, tag_type in (("native_ready", 4), ("fatigue", 3), ("last_skill", 8)):
+            require(type(value[field + "_type"]) is int and value[field + "_type"] in (0, tag_type), "Malformed native hall state tag")
+            if value[field + "_type"] == 0: require(value[field] == ("" if tag_type == 8 else 0), "Absent native tag was reinterpreted")
+        require(type(value["last_skill"]) is str and len(value["last_skill"]) <= 160, "Unbounded native skill observation")
+        if value["power_present"]:
+            require(value["power_hunter"] == actor["hunter"], "Addon power belongs to another native companion")
+            families = bounded_list(value["power_families"], 1, 64)
+            require(all(type(f) is str and re.fullmatch(r"[a-z][a-z0-9_]{0,79}", f) for f in families)
+                    and families == sorted(set(families)) and value["power_family"] in families, "Invalid actual native power portfolio")
+            integer(value["power_ready"])
+            require(type(value["cooldowns"]) is dict and len(value["cooldowns"]) <= 64, "Unbounded native cooldown owner")
+            for ability, until in value["cooldowns"].items():
+                require(re.fullmatch(r"[a-z][a-z0-9_]{0,79}", ability) is not None, "Unknown native cooldown identity"); integer(until)
+        else:
+            require(value["authority"] == "NONE", "Absent addon powers borrowed native Authority")
+        runtime = value["runtime"]
+        require(type(runtime) is dict and type(runtime.get("present")) is bool, "Missing actual native combat-runtime presence")
+        exact(runtime, ("present", "session", "family", "hunter", "retiring", "current", "eligible") if runtime["present"] else ("present",))
+        if runtime["present"]:
+            identity(runtime["session"])
+            require(type(runtime["family"]) is str and (runtime["family"] == "" or re.fullmatch(r"[a-z][a-z0-9_]{0,79}", runtime["family"]) is not None),
+                    "Malformed original runtime family")
+            if runtime["hunter"] != "": identity(runtime["hunter"])
+            require(all(type(runtime[key]) is bool for key in ("retiring", "current", "eligible")), "Missing original runtime lifetime flags")
+            if runtime["current"]:
+                require(not runtime["retiring"] and runtime["hunter"] == actor["hunter"], "A retired or foreign original runtime is not current")
+            if runtime["eligible"]:
+                require(runtime["current"] and value["power_present"] and not value["no_ai"]
+                        and runtime["family"] == value["power_family"] and runtime["hunter"] == value["power_hunter"],
+                        "An absent, NoAI or foreign native owner cannot have an eligible runtime")
+        observed_session = value["observer_session"]
+        require(type(observed_session) is str and observed_session in ("", actor["cast_session"]), "Native state borrowed another observer session")
+        if observed_session:
+            require(actor["session_bound"] and runtime["present"] and runtime["session"] == observed_session
+                    and runtime["current"] and runtime["eligible"], "An observed bound session lost its original eligible runtime")
+        return value
+
+    admission_keys = ("tick", "body", "hunter", "body_tick", "profile_present", "controlled_profile", "capacity_before",
+                      "canonical_profile", "body_profile_same", "helper_join_seen", "live_loaded_body", "name", "profile_name",
+                      "raid_helper", "raid_helper_type", "body_profile", "body_profile_type", "owner", "owner_uuid_present", "owner_type",
+                      "gate", "gate_uuid_present", "gate_type", "party", "party_uuid_present", "party_type", "instance", "instance_type",
+                      "roster_type", "roster_element_type", "roster_size", "body_rows", "live_profile_rows")
+    for actor in bounded_list(phase["actors"], 8, 8):
+        exact(actor, ("body", "hunter", "cast_session", "session_bound", "session_binding", "first_tick", "first_entity_tick", "admission", "watch_started_tick",
+                      "watch_started_at", "initial", "at_hold", "at_drain"))
+        body, hunter = (identity(actor[key]) for key in ("body", "hunter"))
+        require(type(actor["session_bound"]) is bool, "Missing explicit observer-session binding")
+        if actor["session_bound"]:
+            session = identity(actor["cast_session"])
+            require(session not in sessions, "Duplicate original hall actor/session"); sessions.add(session)
+        else: require(actor["cast_session"] == "" and actor["session_binding"] == {}, "Unbound companion manufactured a combat session")
+        require(body not in actors and hunter not in hunters, "Duplicate original hall actor/session")
+        actors[body] = actor; hunters.add(hunter)
+        tick = integer(actor["first_tick"]); integer(actor["first_entity_tick"], 0, 1)
+        require(started <= tick <= held and ("native_transit" not in row or tick <= min(p["tick"] for p in row["native_transit"]["paths"])),
+                "Hall observation was reconstructed after the original first AI tick")
+        admission = actor["admission"]; exact(admission, admission_keys)
+        require(admission["body"] == body and admission["hunter"] == hunter and integer(admission["tick"]) == tick
+                and integer(admission["body_tick"], 0, 1) == actor["first_entity_tick"], "Copied or late native helper admission")
+        capacity = integer(admission["capacity_before"], 0, 7)
+        require(capacity not in capacities, "Reused native helper capture capacity"); capacities.add(capacity)
+        require(all(admission[key] is True for key in ("profile_present", "canonical_profile", "body_profile_same",
+                    "helper_join_seen", "live_loaded_body", "raid_helper")) and type(admission["controlled_profile"]) is bool,
+                "Hall companion was not authenticated by its original current native roster")
+        for key in ("name", "profile_name"):
+            require(type(admission[key]) is str and len(admission[key]) <= 256, "Unbounded native helper name")
+        require(type(admission["raid_helper_type"]) is int and admission["raid_helper_type"] == 1
+                and type(admission["body_profile_type"]) is int and admission["body_profile_type"] == 8
+                and admission["body_profile"] == hunter, "Copied or untyped native helper profile tag")
+        for key, expected in (("owner", phase["player"]), ("gate", phase["gate"]), ("party", phase["party"])):
+            require(admission[key] == expected and admission[key + "_uuid_present"] is True
+                    and type(admission[key + "_type"]) is int and admission[key + "_type"] == 11, "Foreign or untyped native party binding")
+        require(admission["instance"] == phase["instance"] and type(admission["instance_type"]) is int and admission["instance_type"] == 8
+                and all(type(admission[key]) is int and admission[key] == expected for key, expected in
+                        (("roster_type", 9), ("roster_element_type", 10), ("roster_size", 8), ("body_rows", 1), ("live_profile_rows", 1))),
+                "Missing, dead, duplicated or foreign original helper roster row")
+        watch = integer(actor["watch_started_tick"], -1)
+        require((watch == -1 and actor["watch_started_at"] == "") or
+                tick <= watch <= drained and actor["watch_started_at"] in ("first_entity_pre", "entity_tick_pre", "native_frame_audience"),
+                "Native payment observation crossed its captured actor lifetime")
+        if actor["watch_started_at"] == "first_entity_pre": require(watch == tick, "First-tick payment watch was backdated")
+        initial, hold, drain = (state(actor[key], actor, time) for key, time in (("initial", tick), ("at_hold", held), ("at_drain", drained)))
+        require(initial["observer_session"] == "", "Initial actor capture allocated or borrowed an observation session")
+        initially_eligible = initial["runtime"]["present"] and initial["runtime"]["eligible"]
+        if initially_eligible:
+            require(actor["session_bound"] and watch == tick and actor["watch_started_at"] == "first_entity_pre",
+                    "An existing eligible native runtime missed its first observation watch")
+        if actor["session_bound"]:
+            binding = actor["session_binding"]; via_frame = actor["watch_started_at"] == "native_frame_audience"
+            binding_keys = ("tick", "source", "body", "hunter", "session", "holder", "native_owner_same",
+                            "runtime_owner_unchanged_after_watch", "original_state")
+            exact(binding, (*binding_keys, "frame_session", "frame_holder", "frame_owner_same") if via_frame else binding_keys)
+            require(watch >= 0 and integer(binding["tick"]) == watch and binding["source"] == actor["watch_started_at"]
+                    and binding["body"] == body and binding["hunter"] == hunter and binding["session"] == actor["cast_session"]
+                    and binding["holder"] == "NATIVE_HUNTER:" + hunter and binding["native_owner_same"] is True
+                    and binding["runtime_owner_unchanged_after_watch"] is True,
+                    "A payment watch created, replaced or borrowed its native runtime/holder")
+            bound_state = state(binding["original_state"], actor, watch)
+            require(bound_state["observer_session"] == "" and bound_state["runtime"]["present"]
+                    and bound_state["runtime"]["eligible"] and bound_state["runtime"]["session"] == actor["cast_session"],
+                    "First binding lacks its pre-existing eligible native runtime")
+            if via_frame:
+                require(binding["frame_session"] == actor["cast_session"] and binding["frame_holder"] == binding["holder"]
+                        and binding["frame_owner_same"] is True, "The actual Frame changed its acquired session, holder or native owner")
+            if actor["watch_started_at"] == "first_entity_pre":
+                require(initially_eligible and bound_state == initial, "First-Pre binding manufactured a runtime between observations")
+            if actor["watch_started_at"] == "entity_tick_pre":
+                require(watch > tick, "A later Pre observation was relabeled as the initial capture")
+            require(drain["observer_session"] == actor["cast_session"], "A bound runtime was forgotten before final drain")
+            for observed in (hold, drain):
+                if observed["observer_session"]:
+                    require(observed["runtime"]["family"] == bound_state["runtime"]["family"],
+                            "A bound runtime changed its original family")
+            if hold["observer_session"] == "":
+                require(held <= watch, "A bound runtime reverted to unbound after admission")
+            else: require(watch <= held, "The held snapshot borrowed a future binding")
+        else:
+            require(watch == -1 and actor["watch_started_at"] == "" and hold["observer_session"] == drain["observer_session"] == "",
+                    "An unbound companion acquired a watch or borrowed a runtime")
+        require(initial["skills_used"] <= hold["skills_used"] <= drain["skills_used"],
+                "The measurement transition reset a real native counter")
+        if body == row["body"]:
+            require(hunter == row["hunter"] and initial["power_present"] and hold["power_present"] and drain["power_present"]
+                    and FAMILY in initial["power_families"] and FAMILY in hold["power_families"] and FAMILY in drain["power_families"]
+                    and not initial["no_ai"] and not hold["no_ai"] and not drain["no_ai"]
+                    and initial["authority"] == hold["authority"] == drain["authority"] == expected_authority
+                    and hold["skills_used"] == drain["skills_used"] and hold["power_ready"] == drain["power_ready"]
+                    and hold["cooldowns"] == drain["cooldowns"]
+                    and initial["native_ready"] < 2**63 - 1 and hold["native_ready"] < 2**63 - 1
+                    and hold["native_ready_type"] == drain["native_ready_type"] == 4 and drain["native_ready"] == 2**63 - 1,
+                    "Hall combat borrowed later Authority or started the controlled hold before transit ended")
+    require(row["body"] in actors, "The measured boss actor lacks its own hall observation")
+
+    def target(value):
+        require(type(value) is dict and type(value.get("present")) is bool, "Missing actual native target observation")
+        if not value["present"]: exact(value, ("present",)); return
+        tags = ("slr_dungeon_instance", "slr_dungeon_encounter", "slr_dungeon_marker", "slr_dungeon_role")
+        exact(value, ("present", "id", "type", "health", "alive", "same_level", "current_loaded_object", "position",
+                      *tags, *(key + "_type" for key in tags)))
+        identity(value["id"]); require(re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", value["type"]) is not None, "Invalid native target type")
+        finite(value["health"])
+        for flag in ("alive", "same_level", "current_loaded_object"): require(type(value[flag]) is bool, "Invalid actual target state")
+        for coordinate in bounded_list(value["position"], 3, 3):
+            require(finite(coordinate, -30_000_000) <= 30_000_000, "Invalid native target position")
+        for key in tags:
+            require(type(value[key]) is str and len(value[key]) <= 160 and type(value[key + "_type"]) is int
+                    and value[key + "_type"] in (0, 8), "Malformed native target provenance")
+            if value[key + "_type"] == 0: require(value[key] == "", "Absent target provenance was invented")
+
+    local = {}; counts = {body: 0 for body in actors}; counters = {body: actor["initial"]["skills_used"] for body, actor in actors.items()}
+    prior_tick = started; controlled_ids = {p["id"] for p in row["paid_casts"]}; latest = {}; navigation_latest = {}; revisions = {}
+    first_revision = min(p["policy_revision"] for p in row["paid_casts"] if p["tick"] == first_measurement)
+    for paid in bounded_list(phase["payments"], 0, 256):
+        exact(paid, ("id", "ability", "tick", "body", "holder", "paid", "kind", "policy_revision", "cast_session",
+                     "catalogue_fingerprint", "ability_family", "authority", "current_native_target", "original_state_after", "phase"))
+        actor = actors.get(paid["body"]); require(actor is not None and paid["id"] not in controlled_ids, "A hall receipt became a controlled boss payment")
+        standard = {key: paid[key] for key in ("id", "ability", "tick", "body", "holder", "paid", "kind", "policy_revision")}
+        if paid["body"] == row["body"]:
+            payment(standard, actor["hunter"], seen, body=actor["body"])
+            require(paid["ability_family"] == FAMILY, "The selected Divine actor borrowed another family")
+        else:
+            key = identity(paid["id"]); integer(paid["tick"]); integer(paid["paid"], 1, 100); integer(paid["policy_revision"])
+            require(key not in seen and paid["holder"] == "NATIVE_HUNTER:" + actor["hunter"] and paid["kind"] == "MANAGED_FATIGUE"
+                    and type(paid["ability"]) is str and re.fullmatch(r"[a-z][a-z0-9_]{0,79}", paid["ability"]) is not None,
+                    "A companion payment was replayed, foreign or outside its actual native resource")
+            seen.add(key)
+        require(prior_tick <= paid["tick"] <= drained and paid["cast_session"] == actor["cast_session"]
+                and actor["session_bound"]
+                and re.fullmatch(r"[a-f0-9]{64}", paid["catalogue_fingerprint"]) is not None,
+                "Hall payment borrowed another session, catalogue or later time")
+        require(paid["phase"] in ("navigation", "residual_wait")
+                and (paid["tick"] <= held if paid["phase"] == "navigation" else held <= paid["tick"] and paid["body"] != row["body"]),
+                "A hall payment changed its actually observed phase or bypassed the selected actor hold")
+        require(paid["authority"] in ("NONE", "PARTIAL", "COMPLETE") and
+                (paid["ability"] != "divine_energy_authority" or paid["authority"] != "NONE"), "Unqualified hall Authority receipt")
+        after = state(paid["original_state_after"], actor, paid["tick"])
+        require(after["power_present"] and paid["ability_family"] in after["power_families"]
+                and after["observer_session"] == actor["cast_session"] and 0 <= actor["watch_started_tick"] <= paid["tick"],
+                "A hall receipt lacks its actual native power owner and prior watch")
+        require(after["runtime"]["family"] == actor["session_binding"]["original_state"]["runtime"]["family"],
+                "A hall payment replaced the bound runtime family")
+        require(after["authority"] == paid["authority"] and after["skills_used"] > counters[paid["body"]]
+                and after["native_ready"] < 2**63 - 1 and after["skills_used"] <= actor["at_hold" if paid["phase"] == "navigation" else "at_drain"]["skills_used"],
+                "The actual hall receipt has no corresponding original committed use")
+        if paid["body"] == row["body"]: require(paid["authority"] == expected_authority, "A hall receipt borrows later earned Authority")
+        target(paid["current_native_target"]); counters[paid["body"]] = after["skills_used"]; counts[paid["body"]] += 1
+        require(paid["policy_revision"] <= first_revision, "A hall receipt borrows a future original owner revision")
+        local[paid["id"]] = paid; latest[paid["body"]] = after; prior_tick = paid["tick"]
+        if paid["phase"] == "navigation": navigation_latest[paid["body"]] = after
+        revisions.setdefault(paid["tick"], []).append(paid["policy_revision"])
+    previous_revision = 0
+    for tick in sorted(revisions):
+        require(min(revisions[tick]) >= previous_revision, "Original hall payment revisions moved backwards across native ticks")
+        previous_revision = max(revisions[tick])
+    for body, after in navigation_latest.items():
+        require(actors[body]["at_hold"]["power_present"] and actors[body]["at_hold"]["power_ready"] == after["power_ready"]
+                and actors[body]["at_hold"]["cooldowns"] == after["cooldowns"]
+                and actors[body]["at_hold"]["native_ready"] >= after["native_ready"],
+                "The measurement hold rewound actual paid readiness")
+    for body, after in latest.items():
+        require(actors[body]["at_drain"]["power_present"] and actors[body]["at_drain"]["power_ready"] == after["power_ready"]
+                and actors[body]["at_drain"]["cooldowns"] == after["cooldowns"],
+                "Draining earlier sources reset a genuinely paid native cooldown")
+    for body, actor in actors.items():
+        require(actor["at_drain"]["skills_used"] >= min(2**63 - 1, actor["initial"]["skills_used"] + counts[body]),
+                "Hall payments exceed original committed skill uses")
+    effects = set()
+    for effect in bounded_list(phase["effects"], 0, 256):
+        exact(effect, ("id", "owner", "type", "spawn_tick", "kind", "cast", "ended_tick", "removal"))
+        eid = identity(effect["id"]); require(eid not in effects and effect["owner"] in actors, "Duplicate or foreign native residual source"); effects.add(eid)
+        require(effect["kind"] in ("power_construct", "native_projectile") and
+                re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", effect["type"]) is not None, "Unknown native residual type")
+        require(started <= integer(effect["spawn_tick"]) <= integer(effect["ended_tick"]) <= drained
+                and effect["removal"] in ("DISCARDED", "KILLED"), "An active or unloaded earlier source was treated as finished")
+        if effect["cast"]:
+            identity(effect["cast"]); require(effect["cast"] not in controlled_ids, "Later boss payment relabeled an earlier residual source")
+            if effect["cast"] in local: require(local[effect["cast"]]["body"] == effect["owner"], "A residual source borrowed another native payment")
+    residuals = bounded_list(phase["residuals"], 1, 400); previous = held
+    for sample in residuals:
+        exact(sample, ("tick", "counts")); tick = integer(sample["tick"])
+        require(previous <= tick <= drained, "Residual wait observations left their original phase"); previous = tick
+        found = set()
+        for count in bounded_list(sample["counts"], 8, 8):
+            exact(count, ("body", "timed", "operations", "sources"))
+            require(count["body"] in actors and count["body"] not in found, "Residual counts omitted or duplicated a native owner"); found.add(count["body"])
+            for key in ("timed", "operations", "sources"): integer(count[key], 0, 256)
+    require(residuals[-1]["tick"] == drained and all(count[key] == 0 for count in residuals[-1]["counts"]
+            for key in ("timed", "operations", "sources")), "The controlled boss phase began with an earlier live owned effect")
+    hits = deaths = 0
+    for index, outcome in enumerate(bounded_list(phase["outcomes"], 0, 512)):
+        kind = outcome.get("kind"); require(kind in ("damage", "death"), "Unknown actual hall outcome")
+        exact(outcome, ("sequence", "kind", "tick", "source", "target", "damage_type", "damage" if kind == "damage" else "cancelled"))
+        require(integer(outcome["sequence"]) == index and outcome["source"] in actors
+                and started <= integer(outcome["tick"]) <= drained, "A hall outcome changed its original actor or phase")
+        target(outcome["target"]); require(outcome["target"]["present"] and outcome["target"]["same_level"]
+                and outcome["target"]["current_loaded_object"], "An actual outcome lacks its original loaded target")
+        require(type(outcome["damage_type"]) is str and 0 < len(outcome["damage_type"]) <= 160, "Invalid original damage source")
+        if kind == "damage": require(finite(outcome["damage"]) > 0, "Nonpositive hall damage receipt"); hits += 1
+        else:
+            require(type(outcome["cancelled"]) is bool, "Missing original death cancellation state")
+            if not outcome["cancelled"]: deaths += 1
+    return dict(hall_paid_casts=len(local), actual_hall_damage_events=hits, actual_uncancelled_hall_death_events=deaths,
+                native_unprepared_companions=sum(not a["admission"]["controlled_profile"] for a in actors.values()),
+                initially_absent_addon_power_companions=sum(not a["initial"]["power_present"] for a in actors.values()),
+                unbound_native_companions=sum(not a["session_bound"] for a in actors.values()),
+                later_native_runtime_bindings=sum(a["session_bound"] and a["watch_started_at"] != "first_entity_pre" for a in actors.values()),
+                original_residual_wait_ticks=drained - held)
+
+
 def verify_entry_controls(primary: dict, rows: dict) -> dict:
     verify_evidence(primary, "entry"); exact(rows, ENTRY_CONTROLS)
     transit_proofs = {"marker": verify_transit(primary)}
     identities = {key: {primary[key]} for key in ("hunter", "body", "gate", "instance", "boss")}
     seen = {row["id"] for row in primary["paid_casts"]}
+    hall_proofs = {"marker": verify_entry_combat(primary, seen, "COMPLETE")}
     prior = {primary["instance"]: primary["own_ore_receipt"]}
     for control in ENTRY_CONTROLS:
         row = rows[control]
@@ -1133,6 +1497,7 @@ def verify_entry_controls(primary: dict, rows: dict) -> dict:
         require(all(value["policy_revision"] >= admitted_revision for value in paid), "A native control payment precedes its original admission revision")
         integer(row.get("native_elapsed_ticks"), 1, 12_000)
         transit_proofs[control] = verify_transit(row)
+        hall_proofs[control] = verify_entry_combat(row, seen, "COMPLETE")
         if control == "gate":
             require(row.get("original_gate_removal") == "DISCARDED", "A legitimate native gate unload was mislabeled as replacement")
             for flag in ("same_id_new_object", "original_party_fields_unchanged", "captured_gate_not_rebound", "actual_gate_leave_retired"):
@@ -1151,8 +1516,8 @@ def verify_entry_controls(primary: dict, rows: dict) -> dict:
                     and re.fullmatch(r"[a-z][a-z0-9_]{0,79}", row.get("actual_original_acquired_family", "")) is not None
                     and row.get("original_enrollment_producer") == "NativePowerStorage.ensure", "The enrollment control did not use another actual native holder")
         else: require(after == before + 2, "A -> B -> A must preserve both actual original owner transactions")
-    return {"sequential_native_components": 5, "original_ore_receipts_retained": len(prior), "distinct_paid_casts": len(seen),
-            "native_transit_scope": transit_proofs}
+    return {"sequential_native_components": 5, "original_ore_receipts_retained": len(prior), "distinct_paid_casts": len(primary["paid_casts"]) + sum(len(r["paid_casts"]) for r in rows.values()),
+            "native_transit_scope": transit_proofs, "native_entry_combat_scope": hall_proofs}
 
 
 def nbt(path: Path):

@@ -12,7 +12,7 @@ import unittest
 import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from verify_transport_calendar import PHASES, NATIVE_CASES, calendar, clock, decode_nbt, named, road_proof, verify_case, verify_xml
+from verify_transport_calendar import PHASES, NATIVE_CASES, calendar, clock, decode_nbt, displayed_clock, named, road_proof, verify_case, verify_xml
 
 
 def field(kind, value):
@@ -87,7 +87,7 @@ def fixture(directory, case="physical-journey"):
         transport = {"schema": (3, 2), "clock": (8, "minecraft_game_seconds_v1"), "routes": (9, (10, [route_tag])), "trips": (9, (10, [] if initial else [ticket_tag])),
                      "vehicles": (9, (10, [vehicle_tag] if moving else [])), "refunds": (9, (10, [])), "revenue": (9, (10, [{"country": (3, 0), "amount": (4, 1)}] if arrived else []))}
         country = {"seed": 42, "countries": [{"id": 0, "bounds": {"minX": -1024, "maxX": 1024, "minZ": -1024, "maxZ": 1024}}]}
-        phase_files = {"level.dat": {"Data": (10, {"Time": (4, now), "WorldGenSettings": (10, {"seed": (4, 42)})})},
+        phase_files = {"level.dat": {"Data": (10, {"Time": (4, now), "DayTime": (4, now // 6), "WorldGenSettings": (10, {"seed": (4, 42)})})},
                        "data/hunter_society.dat": {"data": (10, {"simulationCycle": (4, 0), "huntersgates_society_services": (10, {"schema": (3, 3), "policy_revision": (4, 0), "transport": (10, transport)})})},
                        "data/huntersgates_calendar_preferences.dat": {"data": (10, calendar_tag(initial))},
                        "data/huntersgates_living_time.dat": {"data": (10, clock_tag(now, not refunded))},
@@ -98,7 +98,8 @@ def fixture(directory, case="physical-journey"):
             if moving and who == owner: player["RootVehicle"] = (10, {"Attach": identity(body_id), "Entity": (10, deepcopy(body_tag))})
             phase_files[f"playerdata/{who}.dat"] = player
         if physical: phase_files["observed-native-body.nbt"] = body_tag
-        report["native_phases"][name] = {"game_time": now, "native_cycle": 0, "local_day": 0, "local_minute": 360 + now // 100,
+        displayed_minute = 360 + (now // 6) * 60 // 1000 if refunded else 360 + now // 100
+        report["native_phases"][name] = {"game_time": now, "native_cycle": 0, "local_day": 0, "local_minute": displayed_minute,
                                            "calendar_open": name == "booked", "clock_enabled": not refunded, "files": {}}
         files[name] = phase_files
     if case == "physical-journey":
@@ -131,6 +132,53 @@ class TransportCalendarReaderTests(unittest.TestCase):
                 path = Path(name); fixture(path, case); result = verify_case(path)
                 self.assertEqual(result["phases"], len(PHASES[case])); self.assertTrue(result["original_gold_conserved"])
                 self.assertFalse(result["process_restart_claimed"])
+
+    def test_enabled_exact_fraction_and_disabled_native_integral_display_are_distinct(self):
+        enabled = clock(decode_nbt(nbt(clock_tag(400))))
+        disabled = clock(decode_nbt(nbt(clock_tag(400, False))))
+        level = decode_nbt(nbt({"DayTime": (4, 66)}))
+        self.assertEqual(enabled["minute"], 364)
+        self.assertEqual(displayed_clock(enabled, level)["minute"], 364)
+        self.assertEqual(displayed_clock(disabled, level)["minute"], 363)
+        self.assertEqual(disabled["minute"], 364)
+        self.assertEqual(disabled["elapsed"], Fraction(400))
+        self.assertEqual(disabled["raw"]["position"], enabled["raw"]["position"])
+
+    def test_disabled_native_day_and_midnight_are_derived_without_float_or_tolerance(self):
+        point = clock(decode_nbt(nbt(clock_tag(400, False))))
+        for native, day, minute in ((0, 0, 360), (66, 0, 363), (67, 0, 364),
+                                   (17999, 0, 1439), (18000, 1, 0), (23999, 1, 359), (24000, 1, 360)):
+            with self.subTest(native=native):
+                displayed = displayed_clock(point, decode_nbt(nbt({"DayTime": (4, native)})))
+                self.assertEqual((displayed["civil_day"], displayed["minute"]), (day, minute))
+                self.assertEqual((point["civil_day"], point["minute"]), (0, 364))
+
+    def test_disabled_display_requires_native_long_and_supported_calendar_range(self):
+        point = clock(decode_nbt(nbt(clock_tag(400, False))))
+        maximum_day = ((1 << 63) - 1 - 24000) // 24000
+        for value in ({}, {"DayTime": (3, 66)}, {"DayTime": (6, 66.)}, {"DayTime": (4, -1)},
+                      {"DayTime": (4, (maximum_day + 1) * 24000)}):
+            with self.subTest(value=value), self.assertRaises((ValueError, KeyError, TypeError)):
+                displayed_clock(point, decode_nbt(nbt(value)))
+        accepted = displayed_clock(point, decode_nbt(nbt({"DayTime": (4, (maximum_day + 1) * 24000 - 1)})))
+        self.assertEqual((accepted["civil_day"], accepted["minute"]), (maximum_day + 1, 359))
+
+    def test_disabled_report_cannot_substitute_the_inactive_saved_fraction(self):
+        self.altered(lambda r, f: r["native_phases"]["refunded"].update(local_minute=371), "closed-refund")
+
+    def test_enabled_report_cannot_substitute_integer_native_display(self):
+        self.altered(lambda r, f: r["native_phases"]["booked"].update(local_minute=369))
+
+    def test_disabled_native_display_cannot_ignore_changed_daytime_or_type(self):
+        for value in ((4, 184), (3, 183), (6, 183.), (4, 24183)):
+            with self.subTest(value=value):
+                self.altered(lambda r, f, v=value: f["refunded"]["level.dat"]["Data"][1].update(DayTime=v), "closed-refund")
+
+    def test_disabled_display_does_not_relax_frozen_rational_or_epoch_guards(self):
+        for mutation in (lambda value: value["position"][1].update(numerator=(8, "01")),
+                         lambda value: value.update(epoch=(8, str(uuid.UUID(int=77))))):
+            with self.subTest(mutation=mutation):
+                self.altered(lambda r, f, m=mutation: m(f["refunded"]["data/huntersgates_living_time.dat"]["data"][1]), "closed-refund")
 
     def rewrite_route(self, report, files, change):
         """Coherently update every saved route/ticket and reported selection."""

@@ -11,6 +11,7 @@ public final class NativePercentRules {
     public static boolean affordable(double current,double maximum,int quote,int reservePercent){
         return Double.isFinite(current)&&Double.isFinite(maximum)&&maximum>0&&quote>0
                 &&reservePercent>=0&&reservePercent<=90&&current>=quote
+                &&com.huntersandgates.power.NativeManaArithmetic.debit(current,quote).supported()
                 &&current-quote>=maximum*(reservePercent/100.0);
     }
 }

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "owned_dependency_empty_mask_reference_refinement",
+  "baseline": {
+    "size_bytes": 42781,
+    "sha256": "bb6d453c8a4f9848f18071a94d207bd76ad739b99ff2ebc71cc5dcd5c7bc8331",
+    "git_blob": "2eaaefb43296a11098a8ac8559f6eb36f489deb7"
+  },
+  "candidate": {
+    "size_bytes": 42779,
+    "sha256": "cfbc72a5aab00c38205238b2ad259ac235cc6aa9788ecbe761885d2fa799ce70",
+    "git_blob": "f3a78256106e66e031c9cf09ed093664debc3397"
+  },
+  "edit": {
+    "index_utf16": 15635,
+    "old": "                mask=new DependencyCall(previous,previousOld,task,holder,new DependencyTarget[0]);",
+    "new": "                mask=new DependencyCall(previous,previousOld,null,null,new DependencyTarget[0]);"
+  },
+  "reason": "The empty nested blocker needs only restoration state; it retains no unrelated task or holder references. Native call arguments and all scope matching remain unchanged."
+}

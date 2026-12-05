@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "operation": "atomic create after fresh absence",
+  "branch": "diagnostic/phase6-ferry-current-visit-originals-20261205",
+  "expected_sha": "589ee4773cc0fb73c6662cfa555ac35bdc089157",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-ferry-current-visit-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAQ3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtZmVycnktY3VycmVudC12aXNpdC1vcmlnaW5hbHMtMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-ferry-current-visit-originals-20261205",
+    "object": {
+      "sha": "589ee4773cc0fb73c6662cfa555ac35bdc089157",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/589ee4773cc0fb73c6662cfa555ac35bdc089157"
+    }
+  },
+  "created_response": {
+    "branch": "diagnostic/phase6-ferry-current-visit-originals-20261205"
+  },
+  "absence_receipt": "44a1d755dab6e7030f53c482dac060f954dbfdf7",
+  "launch_intent": "60c74ae6b8d272f016329ba58a203a18146dd8cd",
+  "artifact_consumed": "b4b6ad3af7e173e276fb297b4f261306c0e185dc",
+  "contract": "58823527b38f7549a4fa8a7dac4cecc4cb8a5ee3",
+  "commit_tree": "0088e7f3c5df053b650c2a1f63980a21e5976d38",
+  "ordered_parents": [
+    "f17427ed6250b529999c92a4d1f3759df0da42cc"
+  ],
+  "native_acceptance": false
+}

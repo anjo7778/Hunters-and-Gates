@@ -1,0 +1,1718 @@
+{
+  "schema": 1,
+  "kind": "phase6_checkpoint9_frozen_root_inventory",
+  "version": 5,
+  "base_evidence_head": "4716ba728a5fce0fd4668962c9a415020f6e5856",
+  "frozen_at_utc": "2026-12-05 07:01:17 UTC",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/checkpoint8/cas_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e078a002ae83c6cac355fa46dcb68fb9f8551879",
+      "size_bytes": 1583,
+      "sha256": "ae68a8461d8a33d8d3cc3200cf418ecd2db6588a541a714e92ba07cab722ee50",
+      "role": "ev8.cas_intent",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/checkpoint8/cas_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa3bbda9e379d64aadf41662ebce1b8e8a39c6da",
+      "size_bytes": 1132,
+      "sha256": "970f7129df3ff9826be36534bbe5d4478452030268c8a423a08f095faeea99f9",
+      "role": "ev8.cas_readback",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/checkpoint8/composition_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a650198d776f3e8932b21c206143cbf5b1ac187",
+      "size_bytes": 9285,
+      "sha256": "13a57d912ce4df4719ff5d328edf374b6d451f8abda3b46891476f93df2802b0",
+      "role": "ev8.composition_checker",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/checkpoint8/composition_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e4a833c1a0d6e34f7d872851dca5884826e83f0",
+      "size_bytes": 3826,
+      "sha256": "f2292c0c4d67e51eb36fafb58c9830f88a14e50ce685e5d311ddb0c4eb645307",
+      "role": "ev8.composition_proof",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/checkpoint8/concrete_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffe86ca698fa8da3de1770f91b6bf5effb644481",
+      "size_bytes": 8265,
+      "sha256": "cc940340e73ccb62817ab976256da4e5926a7f203711c52483a5b93d57ad9298",
+      "role": "ev8.concrete_peer_checker",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/checkpoint8/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "678f9c710f3b56a8067e9f4ec061b0378da4cd74",
+      "size_bytes": 5028,
+      "sha256": "2efe59b2136da13ca2e7a3f832fc29649391d41e4864c6279add2f3631030b82",
+      "role": "ev8.concrete_peer_proof",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/checkpoint8/concrete_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e54baccee8bc481274554fd995d3a211d77c1093",
+      "size_bytes": 4495,
+      "sha256": "a0f515e3de84ad093dfd4444edd2b82ae4ef19f089d086d20d3edf74f8e28508",
+      "role": "ev8.concrete_peer",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/checkpoint8/final_additions_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70c613e39f9f5efdb3ea80e5e5fa57d1074408e9",
+      "size_bytes": 447257,
+      "sha256": "dc8a9a3727dfad08cddecc15d31d63630f5cb36681db6aab4b9ff45c4ceb0418",
+      "role": "ev8.final_additions_map",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/checkpoint8/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "700334c43340a66672fc7d330ba03f4adb9fbddc",
+      "size_bytes": 4401199,
+      "sha256": "acb3eddc536289d7c3da46c406d45f56f54570870413df8ba5c4fbbf38cb3173",
+      "role": "ev8.full_plan",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/checkpoint8/root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7c56a47f6a2b9585bb3c764857a6c958214fedb",
+      "size_bytes": 1533,
+      "sha256": "fa1397467c56687cdd887763eb476b1eb0c73bd514298431af68c63c38a3bcd0",
+      "role": "ev8.root_tree_proof",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/checkpoint9-frozen-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efcf95d35dd41ebc3f0c9988f3913783b11eb276",
+      "size_bytes": 82445,
+      "sha256": "63ba611bbc0d21301bac0c7c549f8e396b39b03d077f8c78ab6261658f0d0887",
+      "role": "ev9.frozen_custody",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/checkpoint9-frozen-state.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48c591682a62d40ac9bba5c0d9717b2c3d5bc5b2",
+      "size_bytes": 7997,
+      "sha256": "9781f0992bdfc839f2135b2758c0831407f42d5799dadd0f46cfc7c2dabb6f5a",
+      "role": "ev9.frozen_state",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-clamp-preparation/native-abi-prereview.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e93a3257e4c0266a181b5423c69ec0841b26d69f",
+      "size_bytes": 22942,
+      "sha256": "292831d3d9e248edbe49491a1492ff041a9a4044a2af3beb29a3172d3e0cabbe",
+      "role": "fl.native_prereview",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-clamp-preparation/ready-false-wrapper-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f2d97ed505512e4260e605f238d42da6748ad13",
+      "size_bytes": 1730,
+      "sha256": "68ebc952c391ec7edc17545743b1d3a58f49d7f13fdadfa396030dec249b39a9",
+      "role": "fl.wrapper_pending_contract",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-clamp-preparation/workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5edc59260b60c10c67cfd71adde8630f5ed07acc",
+      "size_bytes": 2757,
+      "sha256": "30950c86cdea30f737716a1eac1f15e70321b52d800495d8c4a99465373caba7",
+      "role": "fl.workflow",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-clamp-preparation/wrapper-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1866d3c246b0360a407d6e8880593aa9e7588f3",
+      "size_bytes": 2315,
+      "sha256": "c5adfe72b33e77c874dc1cd2bb958a297ad4a7a46fe2c8695327af00cb02ec51",
+      "role": "fl.wrapper_checker",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-clamp-preparation/wrapper-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9d5c7c943f527a9770161b216c7c9220039559b",
+      "size_bytes": 1604,
+      "sha256": "54377f4fc60e21f74149a9a122c1236b158bafbc78d1dc056fb19c0d8045c7d3",
+      "role": "fl.wrapper_derivation",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-clamp-preparation/wrapper-independent-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8421f4d714b154b35f0fb5f2ab85588ba4290199",
+      "size_bytes": 5785,
+      "sha256": "7f55de4c79177a2dd2cad3e11744bcd2ad1dbaee9546863855d9410b0c5a16d2",
+      "role": "fl.wrapper_peer_checker",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-clamp-preparation/wrapper-independent-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fe950620b62ab9ba855d003ed420aaa08d14fef",
+      "size_bytes": 4080,
+      "sha256": "aaed1e199db0d0fd229f044e3fae99e4b7ff3ee4a03f5acc6464f980c06e2cef",
+      "role": "fl.wrapper_peer_proof",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-clamp-preparation/wrapper-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f29f7448d48705dddd65b130784ac38a8d16ab7f",
+      "size_bytes": 3125,
+      "sha256": "43a142e31ad1dd94bc035d0700ad27e519ca935c513923e474d71dfe0c7642ff",
+      "role": "fl.wrapper_peer",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-clamp-preparation/wrapper-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "338ad11d95a38de6da8cb3f713f120b0a4dc0de3",
+      "size_bytes": 1673,
+      "sha256": "39595e7cee3476116b7cd912bdeed87e95c4160a11fbcfe0a83a0c6d093fcb00",
+      "role": "fl.wrapper_proof",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/absence_receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44a1d755dab6e7030f53c482dac060f954dbfdf7",
+      "size_bytes": 631,
+      "sha256": "599cb6271662adeb7e952b62b2c3c38afb4cf2a2dcb93ccf142f9ebffeb44a08",
+      "role": "fv.absence_receipt",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/artifact_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4b6ad3af7e173e276fb297b4f261306c0e185dc",
+      "size_bytes": 610,
+      "sha256": "59ea7acd48806bd0aecc4e4a5029d95f5b71f1ec67e21b2e89e677a3ebb93778",
+      "role": "fv.artifact_consumed",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/artifact_metadata_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05e7c100da94e972e6b4496692806b9a3cc84219",
+      "size_bytes": 1223,
+      "sha256": "b395a803abc2b1e71b925f7164dffe9a62b1f99a07e1ca9cf1f29a5ae0969ff6",
+      "role": "fv.artifact_metadata_binding",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/concrete_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61946ef1db9c48d16b5dc82b2154c2badd7be3e6",
+      "size_bytes": 7302,
+      "sha256": "f180798c7f125be4713c71ac38020b4c5b00257667cc8904437f760df25c3e80",
+      "role": "fv.concrete_peer_checker",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cab311c2f5d0c362741d10effb5df795a2bac5cf",
+      "size_bytes": 13065,
+      "sha256": "d80c791d0b143e2b589ce60fe77c6ad91eac192d2a3fe2274e0c4efb7d332c60",
+      "role": "fv.concrete_peer_proof",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/concrete_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9841b24057a86f7b784043aadd2f8789cd51d1d3",
+      "size_bytes": 5304,
+      "sha256": "5127838713f6dcb67854e02127efa30648c588ca86f05971d01a84bfec1d4685",
+      "role": "fv.concrete_peer",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/decoder_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1c576db205bc7f74bde31af29313f25b0a4131b",
+      "size_bytes": 3166,
+      "sha256": "5ed59e408b39a25e5423799a4ce4a20b47cba2b1585b321f4348628c5134c341",
+      "role": "fv.decoder_binding",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/evidence_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b36a4391121a37a903b3f03810b7f1a93817e72",
+      "size_bytes": 7588,
+      "sha256": "b5f6c1d8bc874d9759ac5b2711e500d1cdabc162735b05eb604bf5b2366f222f",
+      "role": "fv.evidence_map",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58823527b38f7549a4fa8a7dac4cecc4cb8a5ee3",
+      "size_bytes": 8277,
+      "sha256": "b173ac295512daba73a2a59649dd1072f3aa7bb5def31161b49dbbfb6c23c36f",
+      "role": "fv.filled_contract",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/fresh_original_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "572f8e429b4a4b4cab6fad83ff713f5c08bf56b8",
+      "size_bytes": 18969,
+      "sha256": "9fbeed93d5d031cfa9b7a04f51bf30248533602f97dce22c49f357b57389d810",
+      "role": "fv.fresh_original_metadata",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bfe61f70849773cd009ff3a90ebaf060e2f6abf",
+      "size_bytes": 3280686,
+      "sha256": "b54357f39984a7f236d8dacde6a3a07ff7854d529524dca0cb39238032db9abf",
+      "role": "fv.full_plan",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "895f86d1193fb33cacbb905fbaa12492762a69b8",
+      "size_bytes": 5909,
+      "sha256": "5d77716817a4e94387434c774bfffe997d934a85c9ac4c1aa34bee65de3f289c",
+      "role": "fv.handoff",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60c74ae6b8d272f016329ba58a203a18146dd8cd",
+      "size_bytes": 1030,
+      "sha256": "1ca7899dfaaf3743a57ded63bb7c05deafa1f09e64c5e9dc7ead1727104aac24",
+      "role": "fv.launch_intent",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "675bd1a62017201c20cc9137af7410f892024869",
+      "size_bytes": 1371,
+      "sha256": "9d8243e883dc0eeda3878309ce9e52befc164c33931a24ec971225b7d1b6776f",
+      "role": "fv.launch_readback",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/log_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a5f7c83eac48ff7add204eb13b95f7e9c2663aa",
+      "size_bytes": 308,
+      "sha256": "0e0a15e287ca3ca5aec4c4a10c6f83a66c87b301f0b68ce4db053cbdaba07c48",
+      "role": "fv.log_consumed",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/log_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a80c10c9c13734cb07be037ac089361cda8f09a3",
+      "size_bytes": 620,
+      "sha256": "97193fdc46b02a51c9d3fe95490ec89e727761bfbf3965d085e2c825d5d727ea",
+      "role": "fv.log_intent",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/original_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "699f1c6c90c3dbd757d4970b16395e87f5b0d7c0",
+      "size_bytes": 638,
+      "sha256": "26c92cc8dacfd714616a8b593a5d29460e5bc22ccd7e4abe61fec6e02147bc60",
+      "role": "fv.original_custody",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/original_log.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d66b663155b2af88f90f602d13baf02190473c2",
+      "size_bytes": 127049,
+      "sha256": "027c5cc3c3a4426c7acfe98a4da0fd478f29c96a6e8d4aa01cff8541785a37a1",
+      "role": "fv.original_log",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/originals/derived-protocol-sections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "772b17dc8e33ab5cc1a5e872b07ae4b6b142ea21",
+      "size_bytes": 32368,
+      "sha256": "5533501ad3506be5a2590c0e14eb58b620c52585fc2816deb411d80b32cfa402",
+      "role": "fv.payload.derived-protocol-sections.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/originals/derived-protocol-sections.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d4f9cbc0da81b78286ba2a556693095b09c759d",
+      "size_bytes": 4038,
+      "sha256": "aedc71df4a205d0bac2776db492f17662658d302c632979a6280522854102168",
+      "role": "compressed original transport retained separately",
+      "identity_verification": "binary Git create SHA plus complete base64-text saved/readback and strict redecode/re-hash; direct binary blob readback not performed",
+      "base64_copy": {
+        "size_bytes": 5384,
+        "sha256": "ca70b41d4f29b5e566966736822e4bd8a10662f5e49480356cda5c437a457ecd",
+        "git_blob": "f7a79d077740f96bc61aff375e7ca9aa4ef86514"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/originals/derived-protocol-sections.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7a79d077740f96bc61aff375e7ca9aa4ef86514",
+      "size_bytes": 5384,
+      "sha256": "ca70b41d4f29b5e566966736822e4bd8a10662f5e49480356cda5c437a457ecd",
+      "role": "fv.base64.derived-protocol-sections.json.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/originals/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "060c50bb7daf82455f280b19f11f9a1c32a8ad3c",
+      "size_bytes": 16167,
+      "sha256": "aca101b20956f770cb115ab1bc329a044c36b064f4d0d46d75b4f4371a5df3ff",
+      "role": "fv.payload.inspection.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/originals/original-result.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "858e684abf90aaac58dbdd52f19895c2438bddee",
+      "size_bytes": 14637,
+      "sha256": "88ae19f6bcd533bfd0794a15e4966ac073396c2109b02693c8ef5f8b99f68278",
+      "role": "compressed original transport retained separately",
+      "identity_verification": "binary Git create SHA plus complete base64-text saved/readback and strict redecode/re-hash; direct binary blob readback not performed",
+      "base64_copy": {
+        "size_bytes": 19516,
+        "sha256": "12093849145e0e8d16a6d6b55689620eeb783d09437a760f7c62797a1fc315fe",
+        "git_blob": "ae6e582855dd43b64a2143c428f889e4d843a2c9"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/originals/original-result.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae6e582855dd43b64a2143c428f889e4d843a2c9",
+      "size_bytes": 19516,
+      "sha256": "12093849145e0e8d16a6d6b55689620eeb783d09437a760f7c62797a1fc315fe",
+      "role": "fv.base64.original-result.json.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/originals/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59e4085e331b98b06654fafa7490084fcaccd381",
+      "size_bytes": 149933,
+      "sha256": "cd7ff65bc6c7549e3e86d2764eb1c22dd5e42cc8bda4047dfb07cebeffe4d64c",
+      "role": "fv.payload.result.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/ready_fill.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27b3d9103706cb9c13713709853a77e2923ec998",
+      "size_bytes": 1840,
+      "sha256": "0bad5689863e99dd97739e8ee029f119a82950cd7f24f58bee0932f5c7b62fcb",
+      "role": "fv.ready_fill",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/ready_spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39fcff5cc8cb5b884544509d0fb69bc92f7dac77",
+      "size_bytes": 1585,
+      "sha256": "45445c48e72d8335b563aafc24728ea3a59928f33bc85e9d43269eb2e0c0ad0e",
+      "role": "fv.ready_spec",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/ready_workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e516bf70a2efde1b18fdfbc92a7826e7b88833e",
+      "size_bytes": 36628,
+      "sha256": "36918da07e72ae3eb9a5c12feca7d99e360da48f27a4ac9dae33f34a1db332f9",
+      "role": "fv.ready_workflow",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c7c15d0355a5e51bf5119cb0c71225111b7c05c",
+      "size_bytes": 4926,
+      "sha256": "a0289fd219336dc97a9f4c29705ed786eaacd844bcc2838a1fd07b83dc85df27",
+      "role": "fv.recovery",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbc00d18cc9c9c4529878f7146e405a3d57e1ff0",
+      "size_bytes": 15567,
+      "sha256": "45cd89941d2e9d5586dc30d7963f387df194bd074eac80746efdc2329dd1a169",
+      "role": "fv.registration",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/root_source_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cdb0a649987dae2fcc31b7d4a569f65dd1c69d05",
+      "size_bytes": 2537,
+      "sha256": "89c19bb3882e81e97671e1b00239ba55d5835b3bef4ef70ef81103dade7f7893",
+      "role": "fv.root_source_review",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/root_static_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21f2069331ff7934f591d075f9938ebfbcdd7bf3",
+      "size_bytes": 99668,
+      "sha256": "f5ecdbfd2ccfb1f3b17829a9309417094a6baa047ca18081d5cd8f2c6063d2de",
+      "role": "fv.root_static_proof",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30b4dff6c4e7e7640a7135dec2ac22850111d243",
+      "size_bytes": 1563,
+      "sha256": "6df2a74783649fe91ac426fabf34a4694f48f65208a102a4b6b05f723eeacc1d",
+      "role": "fv.root_tree_proof",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/terminal_tree_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ffd120fe5e8f018c20b1a2a5d132cd2f9a05321",
+      "size_bytes": 718,
+      "sha256": "bd30d151919ccb14c424a9a1399d2eb7e3387878ee5bb30a30774887cd402e33",
+      "role": "fv.terminal_tree_binding",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-reader/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02019c0e910dd2bf4eefac4d6d68920e0d76e0b3",
+      "size_bytes": 18609,
+      "sha256": "e9258d68a5d1dd5cfc8acd38d2f52f08b377a65cdb1246fbbc68aeb01dc8b415",
+      "role": "fv.terminal",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-run/artifact_metadata_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec6e81f7ab4499dd438a87514c7cd71fa3920771",
+      "size_bytes": 1278,
+      "sha256": "f1f97c7948525223d6efcf39c57c9521d9d052b52fb5ad885460a4b88ca0644b",
+      "role": "fc.artifact_metadata_binding",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-run/log_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e5ec30efc5c314c166718572b74cdf6447c5965",
+      "size_bytes": 308,
+      "sha256": "031e6a2046e7bd8a84a54bd62429b5c22f621da118a35c5f6391d182ced27752",
+      "role": "fc.log_consumed",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-run/log_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6a7f3cd0959fcc6fe2967d0f9552b842cb60081",
+      "size_bytes": 627,
+      "sha256": "9a73e62b6d406ac11d564ba7c8a9279a071bac5ce9f94748012c3a17550ffb7d",
+      "role": "fc.log_intent",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-run/original_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "496f3a285788cbfbeb43f61216b08d607272b890",
+      "size_bytes": 638,
+      "sha256": "291d8e817f1eabd474556fd6567b62f47a3ed41a77b1a05d7e170c35f420feb8",
+      "role": "fc.original_custody",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-run/original_log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfccceaa47ad0fe06899d497d98eba7e0d9c7003",
+      "size_bytes": 824431,
+      "sha256": "17edff9c04a24697717ffc0b151e428fabdb8e5869d3558251e2b08623b1f625",
+      "role": "fc.original_log",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-run/terminal_tree_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c517bc00f629873f2170f17f42109b58f3b752e",
+      "size_bytes": 753,
+      "sha256": "b2493b777b4e2aed1524d494f253d6c4b56e5ade23c16521425e1dfee9b4ef79",
+      "role": "fc.terminal_tree_binding",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/ferry-run/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab9998dee34b6be11fc973a48dfea6a4353d3095",
+      "size_bytes": 19358,
+      "sha256": "0283345c270d90b8e373ff2c10805e16a55020db5c612b22e04f38d63971e818",
+      "role": "fc.terminal",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/input-maps/ferry-complete-report-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24494607759eff499c42c02e9e1d95c8634c8c79",
+      "size_bytes": 2577,
+      "sha256": "d6c485290233a2ba9eb268d03afbce4dc148fee5162c9d4214a640081d3e4591",
+      "role": "ev9.ferry_complete_analysis_map",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/input-maps/ferry-episode-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7bfbaebb28d7febbd6b857df74d41683dddd2b2",
+      "size_bytes": 4902,
+      "sha256": "273815414adc80ba6ef40c6498ca0dadf2aeb6b7884877f6ca92a560feab1603",
+      "role": "ev9.ferry_episode_map",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/input-maps/journey-analysis-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f2e671536759da6e52678289ad3e084d8043f13",
+      "size_bytes": 7381,
+      "sha256": "e0be621160557248aa4c36af4b3fa19f92481514ca3979750e846c996ad4b421",
+      "role": "ev9.journey_analysis_map",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/input-maps/journey-final-source-and-peers.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f134554860ab8fb23363428f40e6d8ae85648e63",
+      "size_bytes": 15352,
+      "sha256": "1d6197c14e389dbe248fc97ae079f2aa7d9394a7e165a512a51d54fe680fc695",
+      "role": "jv.final_evidence_map",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/input-maps/journey-vehicle-selector.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "887689e18248a875505e10f98d146b8abd63bf56",
+      "size_bytes": 1828,
+      "sha256": "7d42f84485759b5158afa732ce4a11c7027d0252e8b62130f3c5991af511baf0",
+      "role": "jv.selector_map",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/input-maps/journey-vehicle-wrapper.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0afb2f677123eb2410ce3060832d44abdb07c84",
+      "size_bytes": 3290,
+      "sha256": "168cd08245bee84f9d7371eb961025b3baf38cfc140e8df2b1e73bdffb6a0a9b",
+      "role": "jv.wrapper_map",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/input-maps/modern-independent-analysis-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab4f72cc2ef8c0f3f1cd0ff786a2a169307432a3",
+      "size_bytes": 2258,
+      "sha256": "d2ee639009a98c1a48ad074262f4fae187ec00ae860ffee4733c2ed7edc1ab0c",
+      "role": "ev9.modern_independent_analysis_map",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/input-maps/modern-owned-dependency.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57291798dbcca8ed611bf98c5da9c8716666376b",
+      "size_bytes": 11310,
+      "sha256": "0a43449cfb61ff68d610e34866cb1ed8f83970bbc05de6c48c3491484050fc9b",
+      "role": "mo.final_evidence_map",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/input-maps/modern-primary-analysis-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bab20206e9b9ce690f07a8d04974e88b148fc43",
+      "size_bytes": 2372,
+      "sha256": "bdd5f0f9f4bcddeb131073329265859fd36712285c79c34b066ee93a036e4184",
+      "role": "ev9.modern_native_analysis_map",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/input-maps/windows-eye-carry-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02c1bda5bfc86615c32584b8e2d70c77f456c90e",
+      "size_bytes": 1406,
+      "sha256": "b710371c6a94ad9b9c1f02994d69cf4733a1b265c9509220b62bd2d40e32bf92",
+      "role": "integration.windows_evidence_map",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-originals/derived-movement-sections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd9784ef908a1be0b6fdb419dd2400afe485c394",
+      "size_bytes": 2899,
+      "sha256": "52d9c604a05909a218140a6eacbb5ee2d27c6eb094e6187b6b89c54e6f2b4bfd",
+      "role": "jr.payload.derived-movement-sections.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-originals/diagnostic-watchdog-modern-smoke.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48a7f6965162090c5ec62d016fb7b2852ff8ac2a",
+      "size_bytes": 26354,
+      "sha256": "fafc93ccc8037148475d1cf5906eb2bd5e80602c17935fb220754dd3737c1ec5",
+      "role": "jr.payload.diagnostic-watchdog-modern-smoke.txt",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-originals/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27202930c07cdb8dfab1da3310f6c1a70f7a3a56",
+      "size_bytes": 23087,
+      "sha256": "f3f2b42249b26e779ad71bab353b2142d37d409b09bd1fa26339ada204397358",
+      "role": "jr.payload.inspection.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-originals/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30cc84550b10a05736d381687eb9887302c5c84a",
+      "size_bytes": 79473,
+      "sha256": "cb2574628e9d586a4336a709a6dd8f5fbd54960dac17133407353116f96c0976",
+      "role": "jr.payload.result.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-originals/transport/derived-movement-sections.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e6d1da7218593adeaaf844fb127741ff36f9ddf",
+      "size_bytes": 1300,
+      "sha256": "8cdeb3971f99fccdea3370f9cd918c61dbf25b1c3db7a0c39ec7a7b938441be5",
+      "role": "exact compressed transport payload",
+      "identity_verification": "binary Git creation SHA matched; full saved base64 copy read back, strict decoded and rehashed; no direct binary readback",
+      "verified_base64_copy": {
+        "size_bytes": 1736,
+        "sha256": "09e6742322e69b64c79aaba5972ca6ad054e5e4b7758cd86c493ad4a638331e3",
+        "git_blob": "b587c0fe65095a2678ad422567780131c9c2ee5a"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-originals/transport/derived-movement-sections.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b587c0fe65095a2678ad422567780131c9c2ee5a",
+      "size_bytes": 1736,
+      "sha256": "09e6742322e69b64c79aaba5972ca6ad054e5e4b7758cd86c493ad4a638331e3",
+      "role": "jr.base64.derived-movement-sections.json.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-originals/transport/original-result.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da89f9d6ccf407c805c1deafa40a973203d1dab1",
+      "size_bytes": 14419,
+      "sha256": "916742c7531b8f2e9ba837cd8a8901458e9e93bb529fdf9b4b9bbed4cd50cc1a",
+      "role": "exact compressed transport payload",
+      "identity_verification": "binary Git creation SHA matched; full saved base64 copy read back, strict decoded and rehashed; no direct binary readback",
+      "verified_base64_copy": {
+        "size_bytes": 19228,
+        "sha256": "77a0cf2013dc3507aa283c01f150becbeb61941532f2f382862680ebad43a7d3",
+        "git_blob": "1071e775aa01aea3073b9a60c446e127b90c50e2"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-originals/transport/original-result.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1071e775aa01aea3073b9a60c446e127b90c50e2",
+      "size_bytes": 19228,
+      "sha256": "77a0cf2013dc3507aa283c01f150becbeb61941532f2f382862680ebad43a7d3",
+      "role": "jr.base64.original-result.json.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-reader/artifact_metadata_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "164a6ea50ac2f6ab426e2e4d7cff55877d716290",
+      "size_bytes": 1240,
+      "sha256": "8d99ba54a3d4b7aaed4a218b1543d5aa29f878d1d1bbadcc85e4156034d01730",
+      "role": "jr.artifact_metadata_binding",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-reader/decoder-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6598bacb152b7245c6062916d54b0c0347ebf4c0",
+      "size_bytes": 3170,
+      "sha256": "2142912345e9d6901459ed3b742c518b2115c9889fed505f90b1243f4c0020ef",
+      "role": "jr.decoder_binding",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-reader/log_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "159a48d6f8d54d2885df0fc22619fbcca6756b79",
+      "size_bytes": 308,
+      "sha256": "e1a64f1c6d115b9ecdf3e09096a07cb435f453f26f1566220096103cede5a50a",
+      "role": "jr.log_consumed",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-reader/log_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ca69e63a0829fb8aaa7d21489572f28829c56ce",
+      "size_bytes": 620,
+      "sha256": "0953ebf671916c42f87f00961af75481e986d49b20c966b7459ce3534b04f5fc",
+      "role": "jr.log_intent",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-reader/original_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bdcb00c664259f7fa26e08e7929cd91ae332a41",
+      "size_bytes": 638,
+      "sha256": "572de43bfa014184d3ec886949ad23e313e0f7f95f1e39b539efee2ffc37ca0d",
+      "role": "jr.original_custody",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-reader/original_log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "669e942163d11756877f944aa66c12ab6a03e0b7",
+      "size_bytes": 170225,
+      "sha256": "91633faf51031d518876b1db7b85e5e08db43328030b984ee0074ad4e1807aa3",
+      "role": "jr.original_log",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-reader/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8978fb8cda5192f2366ad727e4d53df50d0fdf7c",
+      "size_bytes": 5228,
+      "sha256": "dd3b245fa7ff7a0c5bf985f8f4b06e6d2685b10792f598cc132893c448e54ab9",
+      "role": "jr.recovery",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-reader/terminal_tree_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38d5933fc6574a07a73b30e7500bbeb8f92ff2f3",
+      "size_bytes": 718,
+      "sha256": "ab19424a352e9d7a8aba8c1d2b2e45ae090e3a74fd53195cc70ad1a0868e1eaf",
+      "role": "jr.terminal_tree_binding",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-reader/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac657d81072841e050da3b7730f10ff0d06b7c19",
+      "size_bytes": 18402,
+      "sha256": "03da67cb5b0ca2c3a110abff421354f6808fad6c25cbf4aed15ec990c68661e7",
+      "role": "jr.terminal",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle-wrapper-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b21ea0af17e3b294845563f40c3bfefddfcc6a90",
+      "size_bytes": 1300,
+      "sha256": "892429cf585269e7e1903ad51e9b3e75a9d993831bf6cbb241dfa0e92dc56ee7",
+      "role": "jv.wrapper_handoff",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle/filled-launch-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c8400fb226db668c9b81bc2ce86c23db4f3fd8f",
+      "size_bytes": 3086,
+      "sha256": "adb2bd794165cc12eef20724ce477529954c602cf747aff284cf0aa5b42ea5ad",
+      "role": "jv.filled_contract",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle/final-author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9745b80dfa42bd3fb99b670ce8bfe7d35d6c0d11",
+      "size_bytes": 6249,
+      "sha256": "0b5ca32f4ef6d33ca907f7c9b6433e6d9be2d11ae8ce95fb0da8de3576bd6660",
+      "role": "jv.final_handoff",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle/final-evidence-map-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66aec80a4c7c4d0fda62934a2e8696673f1bd314",
+      "size_bytes": 17247,
+      "sha256": "084f0362608e3b72a48b084fd04a4588b946b89cb297f0a1e027366e0723e4af",
+      "role": "jv.composition_proof",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle/fresh-branch-absence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dccc33ee0d258ab18dcd6f57b3a40534919d4836",
+      "size_bytes": 602,
+      "sha256": "fba0547a2768e82ace743c3f185ae7ac18cf2e7ba6be92c4e0bc6e264c8b63d9",
+      "role": "jv.absence_receipt",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle/full-tree-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de48c8cd63105bb31ca778094448b0855e017c10",
+      "size_bytes": 3284843,
+      "sha256": "8049ae7d7b859fb3a9a2e2a2d0db3b77c158cf776c69394dba36f0f1958e18ff",
+      "role": "jv.full_plan",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle/initial-registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7a98f119441e8ee09e8bc7ae5f7408de611b369",
+      "size_bytes": 18634,
+      "sha256": "d81c7a9d144348ec3c08f8db6693e48e4a2a641aa8f76b75ccbab4a762450268",
+      "role": "jv.registration",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle/launch-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf981438e4f4690db39940155c7b8f3850b1fb8a",
+      "size_bytes": 832,
+      "sha256": "19c2c64eb5840673c8b486698b5bf02b9e27355381ebbf9e0df00e74842672cf",
+      "role": "jv.launch_intent",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle/launch-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1aaa50e7939c6191193ba4f1908c4a32f482f76e",
+      "size_bytes": 1499,
+      "sha256": "06765d66ed4ec8e9cd6b824f6f0dfaab608fbbf8a0a9e9fb68e2cb007cf5380f",
+      "role": "jv.launch_readback",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle/root-final-static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62f015e4f137fe1ef172a1965f42d77289b05b55",
+      "size_bytes": 146955,
+      "sha256": "e6bc2c7a8c9f02a324f40d1f3c5c4b90badab522e9d9994eaceb8380fcca7b27",
+      "role": "jv.root_final_static_proof",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle/root-output-projection-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a93300d7cf1ca39f32582794dc17785514c7eea",
+      "size_bytes": 7564,
+      "sha256": "d8476b2ab6464d9a071b27ef4392ebe6954b5a1cffb17c8128fc80e09297d6d0",
+      "role": "jv.root_projection_proof",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle/root-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab2c05a7b619de082671af97820b9d63b9175d84",
+      "size_bytes": 3213,
+      "sha256": "d8977f175d5f1b5167e139d4ea47fd87b28b712edcc6cea2f8ba6c01c66738da",
+      "role": "jv.root_source_review",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/journey-vehicle/root-tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dce5290683002243bfc216fc48deb1a7bfcbb296",
+      "size_bytes": 1214,
+      "sha256": "fbb578dfdf27043e942b66d1142573cd5a690464aba7b5496e4a485755fc053e",
+      "role": "jv.root_tree_proof",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89d83500889f1b4355555eb1709711a18503d15b",
+      "size_bytes": 1069,
+      "sha256": "c06ac3ac3ea5754b10ea297256d9ed0b7ee4288410c10940b08e1ea7acb50881",
+      "role": "mr.payload.full-coarse-survey-cost.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/full-cold_signal-async-readiness.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b71fe518ee949512c9166839ba9d5e5fed6a79c",
+      "size_bytes": 7794,
+      "sha256": "b3d7ad4fc82583f5cbb2b7cf2f084171ddc656f450677297001a996ece374d3f",
+      "role": "mr.payload.full-cold_signal-async-readiness.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/full-landmark-async-readiness.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b99dd603917bf08eb2d2abeacbd0ecdc2d4a34f8",
+      "size_bytes": 11525,
+      "sha256": "f5419d593146fd0a8723858ec5e4f013df060ac7d0a0e68e08f15b8b59b7690f",
+      "role": "mr.payload.full-landmark-async-readiness.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/full-landmark-failure-observation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4d4f6c663ad3be5a6e5919c6fef20b76a7be70c",
+      "size_bytes": 86658,
+      "sha256": "abbc374bc7732bc1c9570c8d4f3694f83cd9e4e2795cd3c3b44bb552921b7761",
+      "role": "mr.payload.full-landmark-failure-observation.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7635d338a031e3946c024521fb127149e05f2ed",
+      "size_bytes": 133292,
+      "sha256": "02ec0c66e57aeed783c45995bf66daeec9c256a04be61e09fd302a1fb5cadb0c",
+      "role": "mr.payload.full-native.xml",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1461915886134fc9f1475776e6c8feb5e6f813e0",
+      "size_bytes": 301,
+      "sha256": "710fc1dcdd3042d6ff68230d57f7d62318bc648067e9aeafe7cd529cb84de086",
+      "role": "mr.payload.full-terrain-cost.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/full-weapon-funds-observations.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c409e33a313b6b8ff4b7211a973eeb27fb4d089",
+      "size_bytes": 65132,
+      "sha256": "e40e07390d873650ce4fe5779dae36819f6ce218e9702e04a181712fbb264a07",
+      "role": "mr.payload.full-weapon-funds-observations.log",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b15364c14808ccbdc87b0d2c0c64a070c8edebe1",
+      "size_bytes": 28697,
+      "sha256": "99eee6fd650df47f42851bb3e068cec71b0b31a37d88c1db3c21793514becd12",
+      "role": "mr.payload.inspection.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14ae112bff8c97aa43cdf1b723b96276fd4889b7",
+      "size_bytes": 167,
+      "sha256": "ac4ffbfbb39a119f4990e4d24c3589b7af375e5a09d8ee74a305359a8bcf42ca",
+      "role": "mr.payload.source.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-coarse-survey-cost.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93a81782106575274c33f1eb2f751d7972ab5706",
+      "size_bytes": 449,
+      "sha256": "d3ba1f881d9c0c580c5cfa65ae5e9a1ae9557d63e6055244647573f11b32be98",
+      "role": "exact compressed transport payload",
+      "identity_verification": "binary Git creation SHA matched; full saved base64 copy read back, strict decoded and rehashed; no direct binary readback",
+      "verified_base64_copy": {
+        "size_bytes": 600,
+        "sha256": "917ac2d39175e576a1d57872961ff330764029b36127a3c111aa22c9a117ffbb",
+        "git_blob": "ffb55b3613011431e9056a1295ac5032da0b1587"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-coarse-survey-cost.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffb55b3613011431e9056a1295ac5032da0b1587",
+      "size_bytes": 600,
+      "sha256": "917ac2d39175e576a1d57872961ff330764029b36127a3c111aa22c9a117ffbb",
+      "role": "mr.base64.original-full-coarse-survey-cost.json.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-cold_signal-async-readiness.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46daf55acd6d9a341ea349e872c229c7ae288655",
+      "size_bytes": 1908,
+      "sha256": "163a552c27883b0ea974a7e585fdf3ac362aed113d913e64e647e5fbbf6ebfe6",
+      "role": "exact compressed transport payload",
+      "identity_verification": "binary Git creation SHA matched; full saved base64 copy read back, strict decoded and rehashed; no direct binary readback",
+      "verified_base64_copy": {
+        "size_bytes": 2544,
+        "sha256": "e03a090151eaeac0eefe8a122596df9c08d973f827c10fd441207d35b14e15cc",
+        "git_blob": "d19b2710e99682d6487a12393517ebe5eabef90b"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-cold_signal-async-readiness.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d19b2710e99682d6487a12393517ebe5eabef90b",
+      "size_bytes": 2544,
+      "sha256": "e03a090151eaeac0eefe8a122596df9c08d973f827c10fd441207d35b14e15cc",
+      "role": "mr.base64.original-full-cold_signal-async-readiness.json.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-landmark-async-readiness.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d53bdb643ab0b35186c4e7b89247d4c1b034cb14",
+      "size_bytes": 2441,
+      "sha256": "de538158a49a2d8fcbec654aa2c2ebdc2565da1bbc0b4ed6b84da259ada18e76",
+      "role": "exact compressed transport payload",
+      "identity_verification": "binary Git creation SHA matched; full saved base64 copy read back, strict decoded and rehashed; no direct binary readback",
+      "verified_base64_copy": {
+        "size_bytes": 3256,
+        "sha256": "52c1641f30634248f5e502ab7bb4a8662c01d7727305be333b05f576be3a1c9c",
+        "git_blob": "2e6900640d5993d445d982b435054cde73ac07d9"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-landmark-async-readiness.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e6900640d5993d445d982b435054cde73ac07d9",
+      "size_bytes": 3256,
+      "sha256": "52c1641f30634248f5e502ab7bb4a8662c01d7727305be333b05f576be3a1c9c",
+      "role": "mr.base64.original-full-landmark-async-readiness.json.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-landmark-failure-observation.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74c84e0afb81d3f58a13f401111e12cda73660cb",
+      "size_bytes": 5045,
+      "sha256": "541fb8436330e5b6772186706c665819815aaf73e1d1ff38a83145025c0d1532",
+      "role": "exact compressed transport payload",
+      "identity_verification": "binary Git creation SHA matched; full saved base64 copy read back, strict decoded and rehashed; no direct binary readback",
+      "verified_base64_copy": {
+        "size_bytes": 6728,
+        "sha256": "dab58191aeb4eb2721881304ed09ce59a9677454ecf59d974dfe4d550cf176b8",
+        "git_blob": "d9f5aaa4e70a1794e030e274003d685134973743"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-landmark-failure-observation.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9f5aaa4e70a1794e030e274003d685134973743",
+      "size_bytes": 6728,
+      "sha256": "dab58191aeb4eb2721881304ed09ce59a9677454ecf59d974dfe4d550cf176b8",
+      "role": "mr.base64.original-full-landmark-failure-observation.json.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-native.xml.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eaf6f467d73448103f0ea5d9eeee728877545230",
+      "size_bytes": 27569,
+      "sha256": "2a90708095b59308b29e3972e0b3bf2e21a518d19b5307ca4249ee8bc8a6cf3a",
+      "role": "exact compressed transport payload",
+      "identity_verification": "binary Git creation SHA matched; full saved base64 copy read back, strict decoded and rehashed; no direct binary readback",
+      "verified_base64_copy": {
+        "size_bytes": 36760,
+        "sha256": "a10d136b2a525e03a0002507c7bcb719276ad31b65ad5544e4250239843ee5d8",
+        "git_blob": "f8ab25cb7d6448432c65c6d7861cf7414d85ac7c"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-native.xml.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8ab25cb7d6448432c65c6d7861cf7414d85ac7c",
+      "size_bytes": 36760,
+      "sha256": "a10d136b2a525e03a0002507c7bcb719276ad31b65ad5544e4250239843ee5d8",
+      "role": "mr.base64.original-full-native.xml.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-terrain-cost.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdf9a366db7714571d8a943e4634975b66986a08",
+      "size_bytes": 232,
+      "sha256": "87fb764ee9672642266a5d673378735d06e0f70bbbf092d1172ad122ab395708",
+      "role": "exact compressed transport payload",
+      "identity_verification": "binary Git creation SHA matched; full saved base64 copy read back, strict decoded and rehashed; no direct binary readback",
+      "verified_base64_copy": {
+        "size_bytes": 312,
+        "sha256": "d127c1083d63f2c85fbdf7cb34ab5d46eafcb9ffb51c989ae69bed042ee77f8e",
+        "git_blob": "6ef165f4b94e05cb6a3d14704e5e87311e6fa882"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-terrain-cost.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ef165f4b94e05cb6a3d14704e5e87311e6fa882",
+      "size_bytes": 312,
+      "sha256": "d127c1083d63f2c85fbdf7cb34ab5d46eafcb9ffb51c989ae69bed042ee77f8e",
+      "role": "mr.base64.original-full-terrain-cost.json.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-weapon-funds-observations.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c63516b6895d6826d8d9297e5547cbe7ea22019",
+      "size_bytes": 1960,
+      "sha256": "92297ac41cfdb26dd7be2e4ee65278997ba202dde4b6cfa571ffb14502f3cee7",
+      "role": "exact compressed transport payload",
+      "identity_verification": "binary Git creation SHA matched; full saved base64 copy read back, strict decoded and rehashed; no direct binary readback",
+      "verified_base64_copy": {
+        "size_bytes": 2616,
+        "sha256": "d685e463b2a59308202f7a19eab65d550cbb51a080475846eaff67e8df52f545",
+        "git_blob": "ef158e294459237c60612b600cba540c36a40f02"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-full-weapon-funds-observations.log.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef158e294459237c60612b600cba540c36a40f02",
+      "size_bytes": 2616,
+      "sha256": "d685e463b2a59308202f7a19eab65d550cbb51a080475846eaff67e8df52f545",
+      "role": "mr.base64.original-full-weapon-funds-observations.log.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-source.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d0d4b0e723c78f1f310e5eb2ae9ed948cc091d1",
+      "size_bytes": 153,
+      "sha256": "c381a38c3dc063617966039579883503c7c45d0e4e4836c2be45a072ae8fb71c",
+      "role": "exact compressed transport payload",
+      "identity_verification": "binary Git creation SHA matched; full saved base64 copy read back, strict decoded and rehashed; no direct binary readback",
+      "verified_base64_copy": {
+        "size_bytes": 204,
+        "sha256": "f43c9d15ef17b6a1779ef739629e6cea5a97b573fde57687d7178750a2ba3433",
+        "git_blob": "9a5461e26e2e452928a519ba4324eb2b2b48e5e4"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-source.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a5461e26e2e452928a519ba4324eb2b2b48e5e4",
+      "size_bytes": 204,
+      "sha256": "f43c9d15ef17b6a1779ef739629e6cea5a97b573fde57687d7178750a2ba3433",
+      "role": "mr.base64.original-source.json.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-weapon-funds-retention.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c386c9a818f14e9b5501d76a40af30ff3a12464e",
+      "size_bytes": 409,
+      "sha256": "8737dc3bd54658091cc39f1aa0a477c1a2b486462a084a70b39e5af02f6eb30d",
+      "role": "exact compressed transport payload",
+      "identity_verification": "binary Git creation SHA matched; full saved base64 copy read back, strict decoded and rehashed; no direct binary readback",
+      "verified_base64_copy": {
+        "size_bytes": 548,
+        "sha256": "87b635ccff7d24b3393a925e2a977dd435961ec136d6a69f19b9cafd147f8d9e",
+        "git_blob": "d4e93c60ce9e8e501ee2e7423b70f674bb7c0f1f"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/transport/original-weapon-funds-retention.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4e93c60ce9e8e501ee2e7423b70f674bb7c0f1f",
+      "size_bytes": 548,
+      "sha256": "87b635ccff7d24b3393a925e2a977dd435961ec136d6a69f19b9cafd147f8d9e",
+      "role": "mr.base64.original-weapon-funds-retention.json.gz",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-originals/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bebbf1725f24f8f9027fe67d5501b0dd31bdd3c",
+      "size_bytes": 1305,
+      "sha256": "3e14afe07dfe1987820b6ee6e2914636d4ec5884f4ed7a1254283518cd89af52",
+      "role": "mr.payload.weapon-funds-retention.json",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/absence-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fadf3c0257eea5cdc35a85270683cbd2acc8fa9",
+      "size_bytes": 602,
+      "sha256": "63bc5d3ea69494c74444fc163eb269cf22481fe4ba3f408102eaf11b760cc538",
+      "role": "mo.absence_receipt",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/complete-tree-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "991c08f68bc77b02bdcede19d6b096427646d851",
+      "size_bytes": 3284411,
+      "sha256": "098780de3a11d80e749bcde0dd906ad03ccb93b7ca1ac517b4600a4309d27f74",
+      "role": "mo.full_plan",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/corrected-original-request-failure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7361635afe798fe49494c10153fe6ba89a3496c8",
+      "size_bytes": 1363,
+      "sha256": "4c66d059e30a9555d2816dfa3e769871713247eddbc85aa180f6880373a985f1",
+      "role": "mo.original_failure",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/filled-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "915a0b213452d77a23ef8cef2056197af085657d",
+      "size_bytes": 3266,
+      "sha256": "851f0c7b466210c17930743a8b307dcf1804381cb134ccc296bd0451b5757548",
+      "role": "mo.filled_contract",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/final-author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7693bbc68c29db460a58838c15eb23a2dcf48b3",
+      "size_bytes": 4727,
+      "sha256": "dca50218979c2e919b938032558e0a61719102e3e2aad00975b459a14a3e8584",
+      "role": "mo.final_handoff",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/launch-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "279a452bc6e6e04833c1514e90750e4e473e0149",
+      "size_bytes": 832,
+      "sha256": "c138b23edce94984d190b0f15f6e7ee37ce3e222df47be7a0b18a79bd3422046",
+      "role": "mo.launch_intent",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/launch-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bca2d8ffe268ca89021256fca4e2acafeb6b565",
+      "size_bytes": 1499,
+      "sha256": "3fc5e87144e81ce1f869bdd826746980988057c58ed83776642db3dfeaff6576",
+      "role": "mo.launch_readback",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/original-artifact-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1768886d112fdbf31ea532903346985d32cdb71b",
+      "size_bytes": 1256,
+      "sha256": "bb0fbd2d01ac0d069c2308013c4efe0673b2c081c30e40de8ca880e4e3d6344b",
+      "role": "mo.artifact_metadata_binding",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/original-log-consumed-before-request.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2155a2c99c391f66149cd25753422c4bab64745",
+      "size_bytes": 308,
+      "sha256": "c1b755845524d51d473c6aec0c78f791b46d8be0547ef7b007b20d6038366c0f",
+      "role": "mo.log_consumed",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/original-log-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1467d4a3ffb35f9965a8eb3c5f188205b63bf373",
+      "size_bytes": 613,
+      "sha256": "eaaad8309047d2a49ce2ee3162af28f45704fb3f06af80a2c477b2e58ceddf0f",
+      "role": "mo.log_intent",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/original-tool-error-response.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f782bfb971579da3526777e7554adc7c339d860",
+      "size_bytes": 114,
+      "sha256": "638662db8c5347c77a12603f4be7a9cd9456cd77d44923cbd06bc5addd59ae2a",
+      "role": "mo.original_transport_error_response",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root.",
+      "classification": "Tool Transport-closed error response only. No native log bytes recovered."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/root-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fb55d0b93fc2ba190f533165557ae3072c05588",
+      "size_bytes": 2407,
+      "sha256": "84562c014673c5ac04409a08cf98e891750e8101a68b3cb5dae094b5e1fd56fa",
+      "role": "mo.root_source_review",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/root-static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9893eec1363f436e632d3e327e74ec2c300529c",
+      "size_bytes": 16944,
+      "sha256": "f2e6c9a99f499daaa953266d57315e8ac2325ee103bc463a4d2d6267d6e700d7",
+      "role": "mo.root_static_proof",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/root-tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d04a9227a8ea049397aab52d4fc958cbbb40596f",
+      "size_bytes": 1214,
+      "sha256": "482ede4cef1564e7bd28b6c224da82604600986ad9d5a493456094d25fc6b639",
+      "role": "mo.root_tree_proof",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/run-registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9aeac5c595ead8be4faeb13c2a97a014c92e4f8",
+      "size_bytes": 18880,
+      "sha256": "b25fbf9e812f74e639c62042ae006f7e5af6d0e16a7d06d6e1bbe00c09ba3ae6",
+      "role": "mo.registration",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/superseded-incorrect-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d19b214fa886faa039601a2007614d54be696dd4",
+      "size_bytes": 635,
+      "sha256": "c09ac8d8b99419edf85f2dd37cadbe1c4a6170d22beaa26136de6a05926cf835",
+      "role": "mo.superseded_original_custody",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root.",
+      "classification": "Superseded incorrect receipt. The114-byte saved body is a tool error, not actual job-log content; authoritative correction is7361635afe798fe49494c10153fe6ba89a3496c8."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bd285168bf9f0e0a26046171f516b4f1f28f3eb",
+      "size_bytes": 19900,
+      "sha256": "62f9cac7b946ee7ec7faa36cc3dd2a8204cc830105f921c5aa012be8ec18fb03",
+      "role": "mo.terminal",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-owned-dependency/terminal-tree-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c587901cf10012ee69257e7d8043c4e4cbec0f6c",
+      "size_bytes": 718,
+      "sha256": "a65285799826701ccd08bb6d2b4de3e72f5e4d0c1b2de64a79dd67017a55f8f7",
+      "role": "mo.terminal_tree_binding",
+      "identity_verification": "Complete UTF-8 saved Git body and full identity readback retained by root."
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-reader/artifact_metadata_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1578ca29decb2c04b61def4e4891f9a753d88655",
+      "size_bytes": 1230,
+      "sha256": "dd68b854457c19d8f9564b82d65cc0bee95a1bef6562c22c0ffb4b226097b981",
+      "role": "mr.artifact_metadata_binding",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-reader/decoder-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d489e7e8f993bd880977e434ff8c2bdeb03439c",
+      "size_bytes": 4693,
+      "sha256": "c6ab54dc39069f51bd2baa04f8d1c4fca2a07cc5b06f71b908caca49f6aafee7",
+      "role": "mr.decoder_binding",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-reader/log_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f615ca8c018c8582ac10165f4b74e52959c1ebf0",
+      "size_bytes": 308,
+      "sha256": "85e7bff2526939dfc8f90bd7017eb2a048cf6804277b3e2b403286459598b2e6",
+      "role": "mr.log_consumed",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-reader/log_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f13ef66d2dadcdf53921adf16757906a8cdbfbc8",
+      "size_bytes": 620,
+      "sha256": "4faf05844d34f6033aacc9618c811508cd027177a66cf54a13bdd4959d92df67",
+      "role": "mr.log_intent",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-reader/original_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87149afed9717984b4665c9e43b80b24281c2cb4",
+      "size_bytes": 638,
+      "sha256": "ef1033756e3a759a20093ed64a7309d21fedd464a3333bfee64e2f4d5ec7bd43",
+      "role": "mr.original_custody",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-reader/original_log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e99fde3feb892a62b402c7c0fff2c98c19ab41ec",
+      "size_bytes": 187035,
+      "sha256": "87d8b9ebba8864baeccd70632ec2b02a30a9fa853dc1fbb63b9f675ba40923d3",
+      "role": "mr.original_log",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-reader/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "350530560994f73d1ce144252ec93ccc2f497860",
+      "size_bytes": 16407,
+      "sha256": "cea69e6c855e27e532a61c081daea490336ae936596c132117167adc3679e72b",
+      "role": "mr.recovery",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-reader/terminal_tree_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fed2d07890785efc4d92244c25ae142776b41be",
+      "size_bytes": 718,
+      "sha256": "3af554660ed80353a54417362bf808dd0a4c9250edd9f71e8e70fa4dd05ef673",
+      "role": "mr.terminal_tree_binding",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/modern-reader/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8bd3f98f9060ab4249b7e48c0441a3e167790f3",
+      "size_bytes": 18339,
+      "sha256": "2e10036083265df9a40c641ae3ec8f7be580ceb88048dea0229bc468e3112b7b",
+      "role": "mr.terminal",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/pr-progress11-body.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccf652cc346612b7a8f3cd7b58a4627de3170a97",
+      "size_bytes": 20047,
+      "sha256": "163259f4b0ad5ed07435e40634f12b8e8763a3b2c81990de988d3e1c8774700c",
+      "role": "p6.pr_progress11_body",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/pr-progress11-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ef0988f1b3899d6aa0f9db82f30c0915be25a86",
+      "size_bytes": 897,
+      "sha256": "d30ef3f1bf8ceec5ea60435f913692282b2c258e2707d9fec0b65607d6fcfce1",
+      "role": "p6.pr_progress11_intent",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/pr-progress11-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "279106c0782a1f306107793a98f2efd1000302ea",
+      "size_bytes": 756,
+      "sha256": "b829f741b6d7d104ee70c8311f25718e1253431ffd232b693c6df5883157f985",
+      "role": "p6.pr_progress11_readback",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/pr206/progress10-body.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "968bfdf669bff6d3780901f8c3673468c5666295",
+      "size_bytes": 20080,
+      "sha256": "30ff9846c49f30b245a2fa74f5b37c08f8cfe1a1fec1ebc885d10d9627b36612",
+      "role": "p6.pr_progress10_body",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/pr206/progress10-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0579c474c1bc6001d5c13ee682402c4333d99337",
+      "size_bytes": 1047,
+      "sha256": "08c88c6365ffbfa087664612c9ae6cc18f1af015a6cc9bcde10305e564a7b2a0",
+      "role": "p6.pr_progress10_intent",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-timeouts-and-native-tick-provenance/root/pr206/progress10-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "611da1d323276d742658bbd446fc48337c63c58d",
+      "size_bytes": 647,
+      "sha256": "e6eed196cb538fe8d90a3d3e872b7e70818425ae30315fdd17d5c51fbac10a16",
+      "role": "p6.pr_progress10_readback",
+      "identity_verification": "root full saved Git UTF-8 readback and full rehash"
+    }
+  ],
+  "scope": "Complete saved evidence after checkpoint8, including historical snapshots and explicit supersession of the Modern529b tool-error misclassification. No new native acceptance.",
+  "native_acceptance": false
+}

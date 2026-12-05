@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "kind": "f174_original_report_actual_floor_clear_and_admission_causal_boundary",
+  "status": "FAILED_FIRST_LEG_DROWNING_AFTER_REAL_RELEASE_AND_TWO_LOCAL_ATTACHMENTS",
+  "source": {
+    "commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+    "tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+    "sole_parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+    "controller": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+    "protocol_helper": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+    "world_smoke": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+    "workflow": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a",
+    "strict_verifier": {
+      "size_bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    "actual_verifier_path_entry": {
+      "path": "tools/verify_modern_ferry.py",
+      "sha": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "size": 11589,
+      "ref": "f17427ed6250b529999c92a4d1f3759df0da42cc"
+    },
+    "tree_binding": {
+      "size_bytes": 753,
+      "sha256": "b2493b777b4e2aed1524d494f253d6c4b56e5ade23c16521425e1dfee9b4ef79",
+      "git_blob": "6c517bc00f629873f2170f17f42109b58f3b752e"
+    }
+  },
+  "original": {
+    "run_id": 47481780036,
+    "job_id": 145554154029,
+    "attempt": 1,
+    "event": "push",
+    "log": {
+      "size_bytes": 824431,
+      "sha256": "17edff9c04a24697717ffc0b151e428fabdb8e5869d3558251e2b08623b1f625",
+      "git_blob": "cfccceaa47ad0fe06899d497d98eba7e0d9c7003"
+    },
+    "custody": {
+      "size_bytes": 638,
+      "sha256": "291d8e817f1eabd474556fd6567b62f47a3ed41a77b1a05d7e170c35f420feb8",
+      "git_blob": "496f3a285788cbfbeb43f61216b08d607272b890"
+    },
+    "terminal": {
+      "size_bytes": 19358,
+      "sha256": "0283345c270d90b8e373ff2c10805e16a55020db5c612b22e04f38d63971e818",
+      "git_blob": "ab9998dee34b6be11fc973a48dfea6a4353d3095"
+    }
+  },
+  "recovered": {
+    "report": {
+      "size_bytes": 149933,
+      "sha256": "cd7ff65bc6c7549e3e86d2764eb1c22dd5e42cc8bda4047dfb07cebeffe4d64c",
+      "git_blob": "59e4085e331b98b06654fafa7490084fcaccd381"
+    },
+    "whole_protocol_derived": {
+      "size_bytes": 32368,
+      "sha256": "5533501ad3506be5a2590c0e14eb58b620c52585fc2816deb411d80b32cfa402",
+      "git_blob": "772b17dc8e33ab5cc1a5e872b07ae4b6b142ea21"
+    },
+    "inspection": {
+      "size_bytes": 16167,
+      "sha256": "aca101b20956f770cb115ab1bc329a044c36b064f4d0d46d75b4f4371a5df3ff",
+      "git_blob": "060c50bb7daf82455f280b19f11f9a1c32a8ad3c"
+    },
+    "recovery": {
+      "size_bytes": 4926,
+      "sha256": "a0289fd219336dc97a9f4c29705ed786eaacd844bcc2838a1fd07b83dc85df27",
+      "git_blob": "2c7c15d0355a5e51bf5119cb0c71225111b7c05c"
+    },
+    "watchdog": "Missing exact original diagnostic-watchdog-modern-smoke.txt member; not an omitted transported value and not evidence of no stall or failure."
+  },
+  "literal": {
+    "size_bytes": 474761,
+    "sha256": "56cc2d18e7c1da9328c46000e965c1dc4592bc8af4ad52512af3abfde2dde551",
+    "git_blob": "7a7f12a574c6dbd0d5cfd81831551d686ca8d370"
+  },
+  "checker": {
+    "size_bytes": 12233,
+    "sha256": "2d81c03f56deddad480f2c8e59c71cc879366bd1ecd25879ae1693c3a72aeb06",
+    "git_blob": "668a945a78810d6848f1d5d9b5d39d3803ba113f"
+  },
+  "proof": {
+    "size_bytes": 73257,
+    "sha256": "7d2b9a81b09fd541c32ddb7349377e8eaf5adafeba2b6bd7fbf8a595993b40da",
+    "git_blob": "3e8e7020b7ea2e3cf3d6f3fe468f021364c09baf"
+  },
+  "upstream_supporting_binding": {
+    "size_bytes": 225210,
+    "sha256": "22638008ff583936dabab08e8f6b7819d9ee0bf8bf85932d3a90e5762de3185e",
+    "git_blob": "017dcb4cf103a5c989505bc1a1c03abe95860e0f"
+  },
+  "acceptance": {
+    "native_step7": "Original Gradle command exit0 only.",
+    "strict_step8": "FAILURE: exact coastal-ferry run did not pass.",
+    "report_status": "failed",
+    "fixture_error": "The disposable native passenger died during boarding",
+    "actual_drowning": "Full saved original log3199–3202 records server/client drowning followed by walkIntoVehicle line543 failure.",
+    "checks_reached": "Paid original ticket and platform wait completed; no leg1 boarding checkpoint or later outbound/return/pause/reopen acceptance.",
+    "paid_ticket": {
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "ticket": "d2f5b792-d695-444a-b2b7-420b1d0b8cd6",
+      "gold_before": 1000000,
+      "gold_after": 999998
+    }
+  },
+  "coverage": {
+    "protocol_events": 36,
+    "protocol_events_dropped": 0,
+    "observer_errors": 0,
+    "selected_contexts": 1,
+    "selected_vehicle": "770785701698063435",
+    "selected_car": 0,
+    "selected_model": "oak_boat_medium_two_level",
+    "start_calls": 151,
+    "start_returns": 151,
+    "can_mount_true": 151,
+    "can_mount_returns": 151,
+    "box_returns": 26,
+    "box_true": 2,
+    "retained_start_calls": [
+      1,
+      151,
+      6
+    ],
+    "intermediate_start_details_omitted": 148,
+    "already_zero_native_calls_omitted": 282,
+    "guide_observations": 0,
+    "guide_scope": "The rail guide is not the FERRY preparation/entry mechanism; an empty rail-guide collection does not mean no FERRY ordinary input.",
+    "preparation": {
+      "console_first": 8,
+      "report_last": 8,
+      "total": 11,
+      "report_omitted": 3,
+      "exact_overlap": 5,
+      "complete_union": 11
+    },
+    "limits": [
+      "Counts concern the armed actor, selected vehicle/car and retained session only, not every visible vehicle.",
+      "All36 retained observed protocol events are present, but other passive exclusions,282 already-zero noops,148 detailed start omissions and returns after terminal closure remain explicit.",
+      "Two original box returns were true; only the first matching call6 is retained in detail. No exact input/output is assigned to the second true call.",
+      "Fresh preparation client_world game time can decrease5202→5200; monotonic recorded nanos/log order are used. System.currentTimeMillis native send timer, simulator-native timetable millis, game ticks and monotonic nanos are distinct clocks."
+    ]
+  },
+  "causal_sequence": [
+    {
+      "event": "Actual same-visit preparation",
+      "detail": "Real positive closure, later current eligible opening, supported platform goal, same-goal recenter, actual crouched hold, fresh same-door revalidation and actual standing release were recorded. ConsoleFIRST8 plus reportLAST8 reconstruct all11 transitions.",
+      "standing_release_nanos": "1121297539957"
+    },
+    {
+      "event": "First native center match",
+      "detail": "Actual startRiding call6 canMount returned true and the original boxContains returned true for local[1.2742848862942537,1,-0.4953678783131181] in AABB[1.125,1,-1,1.5,1,0.75]. Native vehicle/siding/car became the selected body.",
+      "begin_nanos": "1121804558160",
+      "return_nanos": "1121804624498"
+    },
+    {
+      "event": "Native movement arms timer",
+      "detail": "The original movePlayer writes its now+1000ms timer only after nonzero native relative movement. The actual first timer snapshot retains the same native local point.",
+      "nanos": "1121809688219",
+      "timer": "1796448257070"
+    },
+    {
+      "event": "First local attachment is cleared before an entry packet",
+      "detail": "Native sendUpdate(true) produced packet car−1. The exact observed ordinal1 zero-write is dominated by the actual four-clamp aggregate isEmpty branch; vehicle ID became0. This is the first observed interruption, not a later server rejection.",
+      "send_begin_nanos": "1121811925589",
+      "clear_nanos": "1121816082923",
+      "after_first_floor_return_nanos": "11458425"
+    },
+    {
+      "event": "First exit accepted",
+      "detail": "Actual server call4 for car−1 returns true with no admission operands. That true is exit permission, not boarding acceptance.",
+      "nanos": "1121986355379"
+    },
+    {
+      "event": "Later local attachment",
+      "detail": "A second timer records selected ID/local[1.3455886064534752,1,-0.4700300002500626]. The detailed successful start call is omitted. Controller later sees local attachment at[2938.056758676649,63.5,-1670.800000011921], resets preparation and stops ordinary input while awaiting server riding acknowledgement.",
+      "timer_nanos": "1122451091362",
+      "controller_attachment_nanos": "1122581151717"
+    },
+    {
+      "event": "Actual non-exit send and rejection",
+      "detail": "The actual native non-exit send begins1.580248445s after the later timer. Call8 reaches server authority with car0 and local[-0.699999988079071,0.5,-1.300000011920929]. Original route/origin/distance/platform operands pass up to doorTarget−1; actual rejection returns false.",
+      "send_nanos": "1124031339807",
+      "server_begin_nanos": "1124073305184",
+      "return_nanos": "1124083967628",
+      "distance_squared": 63.65303960731683,
+      "origin_ready": true,
+      "route_available": true,
+      "this_platform": "5612728541553446898",
+      "required_platform": "5612728541553446898",
+      "door_multiplier": -1
+    },
+    {
+      "event": "Real rejection-disembark-Exit-stop",
+      "detail": "Existing reject dispatches original serverDisembark; actual client Exit then invokes native stopRiding, sends exit and zeroes the selected native ID. This is observed call delivery, not inferred from falling.",
+      "client_exit_nanos": "1124197208565",
+      "native_zero_return_nanos": "1124197579412"
+    },
+    {
+      "event": "Post-exit preparation invalidates while falling",
+      "detail": "Preparation2 observes another actual same-vehicle closed state with no retained support; later current_origin_visit_not_revalidated clears its ordinary input. Sample126 has water below atY63.5, sample127Y52.548..., sample128gravelY50; drowning follows.",
+      "prep2_closed_nanos": "1124231369515",
+      "invalidated_nanos": "1124533135978"
+    }
+  ],
+  "actual_timing_nanos": {
+    "first_floor_return_to_empty_clear_nanos": "11458425",
+    "first_floor_return_to_first_timer_nanos": "5063721",
+    "second_timer_to_nonexit_send_nanos": "1580248445",
+    "standing_to_first_floor_return_nanos": "507084541"
+  },
+  "server_progress": {
+    "retained_rows": 126,
+    "first_tick": 676,
+    "last_tick": 5824,
+    "all_recorded_riding_ids_empty": true,
+    "last_native_millis": 1796448065244,
+    "frozen_deadline": 1796448329344,
+    "remaining_at_last_recorded_row": 264100,
+    "scope": "No recorded server progress row ever acknowledges riding. This is not a continuous query; no server state at every intervening instant is asserted. Failure is actual death, not the one-rotation deadline."
+  },
+  "native_source_boundary": {
+    "installed_binding": "a997bff08227a2f61d37b54ad8710eca0ba5a935",
+    "selected_bytecode": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5",
+    "known": "Exact original movePlayer derives native movement from elapsed time and actual input/yaw, arms now+1000ms if needed, then in the non-gangway branch calls clampPosition four times using actual supplied list5 and x/z corner coordinates±0.30000001192092896. Empty result list19 causes original sendUpdate(true) and ID clears; nonempty results update local x/z and maximumY before the original world-position operation.",
+    "unknown": "Private clampPosition/bestPosition installed bodies and actual supplied tagged floor/door list, four x/z inputs, pre/post added offsets and movement inputs are absent from retained F174 observations. Selected start AABB equals the actual selected doorway coordinates but is not the later movement list. The source cannot identify which box/tag or movement point caused all four actual clamp invocations to leave an empty aggregate.",
+    "controller": "FERRY entry is still authorized by the unchanged current eligible-open list and standing support gate; its aim is the selected doorway center. Unlike the rail-only unacknowledged-rider helper, FERRY currently stops input when the local ID is observed. The first empty clear happens before that later controller observation, so simply copying the rail branch is not an evidence-backed cure.",
+    "upstream": "Same-version immutable primary source and boat files are supporting-only. No current source, model dimensions or direct source/class equivalence is promoted to installed runtime proof."
+  },
+  "next_authorized_diagnostic": {
+    "purpose": "Distinguish actual native clamp operand rejection from movement delta/box classification/model-list absence before proposing a behavior repair.",
+    "scope": "For the exact armed FERRY actor/session/selected vehicle/car/current context, pass original movePlayer and each of its four static clampPosition calls once. Snapshot only bounded actual already-supplied tagged boxes, actual x/z arguments, native state already at these operations, and appended result offsets/list counts; preserve original return/exception/finally behavior.",
+    "retention": "Finite first/latest/first-empty move summaries within existing context/history constraints; explicit operand omission/errors and unchanged131072-byte whole-output fallback.",
+    "prohibited": "No extra world/support/native predicate queries, result re-evaluation, altered pose/input/actors/tickets/delay/clock/deadline/geometry, forced boarding, immunity, pacing or production gate weakening.",
+    "root_authorization": "Root explicitly authorized this passive capture after actual evidence freeze; no source or runtime outcome is claimed here."
+  },
+  "scope": "Independent read-only analysis of preserved originals and immutable source. No original log/ZIP request, ref, native execution or behavioral repair."
+}

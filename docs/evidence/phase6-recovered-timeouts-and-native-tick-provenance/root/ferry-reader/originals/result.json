@@ -1,0 +1,5111 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "source_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "recorded_at": "2026-12-05T05:24:47.049373702Z",
+  "current_step": "walk through the actual native open doors for coastal_ferry leg 1",
+  "error": "java.lang.IllegalStateException: The disposable native passenger died during boarding",
+  "screen": "net.minecraft.client.gui.screens.DeathScreen",
+  "ticket_transactions": {
+    "coastal_ferry": {
+      "other_actor_tickets": [],
+      "mode": "FERRY",
+      "other_actor_ticket_count": 0,
+      "new_player_tickets": [
+        "d2f5b792-d695-444a-b2b7-420b1d0b8cd6"
+      ],
+      "gold_before": 1000000,
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "client_gold": 999998,
+      "server_message": "Ticket reserved for 2 gold; boarding eligibility in 0 game seconds.",
+      "destination": "f/5/1/port/0",
+      "gold_after": 999998,
+      "origin": "f/5/1/island_estate/0"
+    }
+  },
+  "fixture": "coastal_ferry",
+  "fixture_total_limit_millis": 2700000,
+  "memory": [
+    {
+      "step": "startup",
+      "elapsed_seconds": 26,
+      "gc_collections": 65,
+      "heap_committed_bytes": 5519704064,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4473225216,
+      "gc_millis": 2368
+    },
+    {
+      "step": "startup",
+      "elapsed_seconds": 41,
+      "gc_collections": 65,
+      "heap_committed_bytes": 5519704064,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4494196736,
+      "gc_millis": 2368
+    },
+    {
+      "step": "fresh world joined",
+      "elapsed_seconds": 227,
+      "gc_collections": 94,
+      "heap_committed_bytes": 5595201536,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 2386558976,
+      "gc_millis": 4441
+    },
+    {
+      "step": "explore only coastal_ferry endpoint footprints",
+      "elapsed_seconds": 242,
+      "gc_collections": 97,
+      "heap_committed_bytes": 5599395840,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4634705920,
+      "gc_millis": 4570
+    },
+    {
+      "step": "explore only coastal_ferry endpoint footprints",
+      "elapsed_seconds": 257,
+      "gc_collections": 99,
+      "heap_committed_bytes": 5632950272,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3686793216,
+      "gc_millis": 4819
+    },
+    {
+      "step": "explore only coastal_ferry endpoint footprints",
+      "elapsed_seconds": 272,
+      "gc_collections": 103,
+      "heap_committed_bytes": 5632950272,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3854565376,
+      "gc_millis": 5031
+    },
+    {
+      "step": "explore only coastal_ferry endpoint footprints",
+      "elapsed_seconds": 287,
+      "gc_collections": 107,
+      "heap_committed_bytes": 5632950272,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3678404608,
+      "gc_millis": 5161
+    },
+    {
+      "step": "explore only coastal_ferry endpoint footprints",
+      "elapsed_seconds": 302,
+      "gc_collections": 109,
+      "heap_committed_bytes": 5632950272,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3525304328,
+      "gc_millis": 5268
+    },
+    {
+      "step": "explore only coastal_ferry endpoint footprints",
+      "elapsed_seconds": 317,
+      "gc_collections": 113,
+      "heap_committed_bytes": 5632950272,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3509017600,
+      "gc_millis": 5432
+    },
+    {
+      "step": "explore only coastal_ferry endpoint footprints",
+      "elapsed_seconds": 332,
+      "gc_collections": 117,
+      "heap_committed_bytes": 5658116096,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3886022656,
+      "gc_millis": 5730
+    },
+    {
+      "step": "explore only coastal_ferry endpoint footprints",
+      "elapsed_seconds": 347,
+      "gc_collections": 121,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4936695808,
+      "gc_millis": 5953
+    },
+    {
+      "step": "explore only coastal_ferry endpoint footprints",
+      "elapsed_seconds": 362,
+      "gc_collections": 124,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3898605568,
+      "gc_millis": 6238
+    },
+    {
+      "step": "explore only coastal_ferry endpoint footprints",
+      "elapsed_seconds": 378,
+      "gc_collections": 129,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3401580544,
+      "gc_millis": 6475
+    },
+    {
+      "step": "explore only coastal_ferry endpoint footprints",
+      "elapsed_seconds": 393,
+      "gc_collections": 133,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3940548608,
+      "gc_millis": 6646
+    },
+    {
+      "step": "explore only coastal_ferry endpoint footprints",
+      "elapsed_seconds": 408,
+      "gc_collections": 136,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5118869576,
+      "gc_millis": 6835
+    },
+    {
+      "step": "approach the generated coastal_ferry origin platform",
+      "elapsed_seconds": 423,
+      "gc_collections": 143,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4936695808,
+      "gc_millis": 7193
+    },
+    {
+      "step": "approach the generated coastal_ferry origin platform",
+      "elapsed_seconds": 438,
+      "gc_collections": 147,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3862915328,
+      "gc_millis": 7294
+    },
+    {
+      "step": "approach the generated coastal_ferry origin platform",
+      "elapsed_seconds": 453,
+      "gc_collections": 151,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4860013952,
+      "gc_millis": 7391
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 468,
+      "gc_collections": 160,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3256547824,
+      "gc_millis": 7783
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 483,
+      "gc_collections": 169,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3396799288,
+      "gc_millis": 8179
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 498,
+      "gc_collections": 181,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4572076352,
+      "gc_millis": 8566
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 513,
+      "gc_collections": 192,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3113616432,
+      "gc_millis": 8723
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 528,
+      "gc_collections": 201,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4763384192,
+      "gc_millis": 8850
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 543,
+      "gc_collections": 210,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4441849536,
+      "gc_millis": 9233
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 558,
+      "gc_collections": 220,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5085593600,
+      "gc_millis": 9665
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 573,
+      "gc_collections": 231,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 3790450568,
+      "gc_millis": 10083
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 588,
+      "gc_collections": 236,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5004974320,
+      "gc_millis": 10301
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 603,
+      "gc_collections": 239,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4857004032,
+      "gc_millis": 10523
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 618,
+      "gc_collections": 247,
+      "heap_committed_bytes": 5683281920,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4915193888,
+      "gc_millis": 10918
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 633,
+      "gc_collections": 258,
+      "heap_committed_bytes": 5838471168,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5099186024,
+      "gc_millis": 11384
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 648,
+      "gc_collections": 271,
+      "heap_committed_bytes": 5838471168,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4390795600,
+      "gc_millis": 11860
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 663,
+      "gc_collections": 282,
+      "heap_committed_bytes": 5838471168,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4109549376,
+      "gc_millis": 11963
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 678,
+      "gc_collections": 293,
+      "heap_committed_bytes": 5838471168,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4099318160,
+      "gc_millis": 12089
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 693,
+      "gc_collections": 304,
+      "heap_committed_bytes": 5838471168,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5314170008,
+      "gc_millis": 12201
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 708,
+      "gc_collections": 314,
+      "heap_committed_bytes": 5838471168,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5521923232,
+      "gc_millis": 12310
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 723,
+      "gc_collections": 323,
+      "heap_committed_bytes": 5838471168,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 4508876800,
+      "gc_millis": 12447
+    },
+    {
+      "step": "walk through the actual native open doors for coastal_ferry leg 1",
+      "elapsed_seconds": 739,
+      "gc_collections": 331,
+      "heap_committed_bytes": 5838471168,
+      "heap_max_bytes": 8589934592,
+      "heap_used_bytes": 5003514408,
+      "gc_millis": 12762
+    }
+  ],
+  "runtime_cost": {
+    "observer_errors": 0,
+    "environment": {
+      "vm_name": "OpenJDK 64-Bit Server VM",
+      "os_arch": "amd64",
+      "heap_max_bytes": 8589934592,
+      "java_version": "21.0.13.1",
+      "jvm_limits": [
+        "-Xms512m",
+        "-Xmx8192m"
+      ],
+      "available_processors": 4,
+      "os_name": "Linux",
+      "scope": "JVM-visible processor availability and heap limit; the processor count may be explicitly capped and is not a physical-host core count. The rendered fixture uses its existing 30 FPS cap and five-chunk view/simulation settings."
+    },
+    "resource_scope": "Once per 20 active ticks (plus the first tick of each window), sum ServerChunkCache visible chunk-holder map sizes and PersistentEntitySectionManager visible entity-store counts across loaded levels, and sample MemoryMXBean heap use/commitment. These are not all FULL/ticking chunks, saved civilians, or offscreen native fleet records. Heap samples cover this complete client/server JVM, not the addon alone, and can miss between-sample peaks; they exclude nonheap/native memory and do not force garbage collection.",
+    "scope": "Active MinecraftServer.tickServer calls, including native mods/save/network work; scheduler sleep and paused integrated-server loops are outside. Includes setup, actual journeys and reopen. Transport counts are returned work-list IDs, not asserted completed trips. Diagnostic timing on the recorded JVM, not a machine-independent FPS claim.",
+    "dropped_sessions": 0,
+    "active_transport_passes": 0,
+    "windows": {
+      "reopen": {
+        "loaded_chunk_holders_high_water": 0,
+        "transport_nonempty_work_lists": 0,
+        "resource_observation_nanos": 0,
+        "levels_high_water": 0,
+        "visible_entities_high_water": 0,
+        "transport_max_work_items": 0,
+        "transport_passes": {
+          "p95_upper_nanos": 0,
+          "count": 0,
+          "p99_upper_nanos": 0,
+          "sum_nanos": 0,
+          "min_nanos": 0,
+          "mean_nanos": 0.0,
+          "max_nanos": 0,
+          "p50_upper_nanos": 0,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transport_returned_work_items": 0,
+        "resource_samples": 0,
+        "server_ticks": {
+          "p95_upper_nanos": 0,
+          "count": 0,
+          "p99_upper_nanos": 0,
+          "sum_nanos": 0,
+          "min_nanos": 0,
+          "mean_nanos": 0.0,
+          "max_nanos": 0,
+          "p50_upper_nanos": 0,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transport_work_lists": 0,
+        "sampled_jvm_heap_committed_high_water_bytes": 0,
+        "transport_max_requested_budget": 0,
+        "sampled_jvm_heap_used_high_water_bytes": 0,
+        "transport_budget_violations": 0,
+        "last_game_tick": -1,
+        "first_game_tick": -1
+      },
+      "journeys": {
+        "loaded_chunk_holders_high_water": 6820,
+        "transport_nonempty_work_lists": 265,
+        "resource_observation_nanos": 55592188,
+        "levels_high_water": 19,
+        "visible_entities_high_water": 150,
+        "transport_max_work_items": 1,
+        "transport_passes": {
+          "p95_upper_nanos": 65535,
+          "count": 5640,
+          "p99_upper_nanos": 131071,
+          "sum_nanos": 133991485,
+          "min_nanos": 6480,
+          "mean_nanos": 23757.3554964539,
+          "max_nanos": 4038481,
+          "p50_upper_nanos": 32767,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            19,
+            983,
+            4254,
+            303,
+            62,
+            7,
+            2,
+            3,
+            3,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transport_returned_work_items": 265,
+        "resource_samples": 283,
+        "server_ticks": {
+          "p95_upper_nanos": 67108863,
+          "count": 5640,
+          "p99_upper_nanos": 134217727,
+          "sum_nanos": 289362331458,
+          "min_nanos": 1138067,
+          "mean_nanos": 5.1305377918085106E7,
+          "max_nanos": 32569905719,
+          "p50_upper_nanos": 67108863,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            109,
+            163,
+            261,
+            138,
+            123,
+            4719,
+            107,
+            11,
+            5,
+            2,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transport_work_lists": 5640,
+        "sampled_jvm_heap_committed_high_water_bytes": 5838471168,
+        "transport_max_requested_budget": 8,
+        "sampled_jvm_heap_used_high_water_bytes": 5519078400,
+        "transport_budget_violations": 0,
+        "last_game_tick": 5831,
+        "first_game_tick": 192
+      },
+      "setup": {
+        "loaded_chunk_holders_high_water": 3055,
+        "transport_nonempty_work_lists": 0,
+        "resource_observation_nanos": 1158515,
+        "levels_high_water": 19,
+        "visible_entities_high_water": 6,
+        "transport_max_work_items": 0,
+        "transport_passes": {
+          "p95_upper_nanos": 65535,
+          "count": 95,
+          "p99_upper_nanos": 2097151,
+          "sum_nanos": 3805744,
+          "min_nanos": 13770,
+          "mean_nanos": 40060.46315789474,
+          "max_nanos": 1671412,
+          "p50_upper_nanos": 32767,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            26,
+            64,
+            3,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transport_returned_work_items": 0,
+        "resource_samples": 10,
+        "server_ticks": {
+          "p95_upper_nanos": 268435455,
+          "count": 192,
+          "p99_upper_nanos": 536870911,
+          "sum_nanos": 7860580545,
+          "min_nanos": 5223844,
+          "mean_nanos": 4.0940523671875E7,
+          "max_nanos": 665449574,
+          "p50_upper_nanos": 33554431,
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            55,
+            65,
+            50,
+            2,
+            8,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "transport_work_lists": 95,
+        "sampled_jvm_heap_committed_high_water_bytes": 5595201536,
+        "transport_max_requested_budget": 8,
+        "sampled_jvm_heap_used_high_water_bytes": 4932501504,
+        "transport_budget_violations": 0,
+        "last_game_tick": 191,
+        "first_game_tick": 0
+      }
+    },
+    "observer": "native_head_return_v1",
+    "active_ticks": 1,
+    "unbalanced_contexts": 0,
+    "totals": {
+      "loaded_chunk_holders_high_water": 6820,
+      "transport_nonempty_work_lists": 265,
+      "resource_observation_nanos": 56750703,
+      "levels_high_water": 19,
+      "visible_entities_high_water": 150,
+      "transport_max_work_items": 1,
+      "transport_passes": {
+        "p95_upper_nanos": 65535,
+        "count": 5735,
+        "p99_upper_nanos": 131071,
+        "sum_nanos": 137797229,
+        "min_nanos": 6480,
+        "mean_nanos": 24027.415693112467,
+        "max_nanos": 4038481,
+        "p50_upper_nanos": 32767,
+        "buckets": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          19,
+          1009,
+          4318,
+          306,
+          62,
+          7,
+          3,
+          3,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "transport_returned_work_items": 265,
+      "resource_samples": 293,
+      "server_ticks": {
+        "p95_upper_nanos": 67108863,
+        "count": 5832,
+        "p99_upper_nanos": 134217727,
+        "sum_nanos": 297222912003,
+        "min_nanos": 1138067,
+        "mean_nanos": 5.096414814866255E7,
+        "max_nanos": 32569905719,
+        "p50_upper_nanos": 67108863,
+        "buckets": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          109,
+          163,
+          269,
+          193,
+          188,
+          4769,
+          109,
+          19,
+          8,
+          3,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "transport_work_lists": 5735,
+      "sampled_jvm_heap_committed_high_water_bytes": 5838471168,
+      "transport_max_requested_budget": 8,
+      "sampled_jvm_heap_used_high_water_bytes": 5519078400,
+      "transport_budget_violations": 0,
+      "last_game_tick": 5831,
+      "first_game_tick": 0
+    },
+    "clock": "System.nanoTime",
+    "limits": {
+      "max_sessions": 4,
+      "histogram_buckets": 64,
+      "resource_interval_ticks": 20,
+      "windows": 3
+    },
+    "sessions": [
+      {
+        "last_game_tick": 5831,
+        "tick_samples": 5832,
+        "first_game_tick": 0,
+        "index": 1
+      }
+    ],
+    "schema": 1
+  },
+  "native_waits": {
+    "coastal_ferry": {
+      "schedule_revalidations": 126,
+      "quantum_millis": 50,
+      "entry_fleet": [
+        {
+          "door_multiplier": -1,
+          "current_platform": "0",
+          "siding": "4056638662263355337",
+          "current_route": "0",
+          "next_platform": "0",
+          "head": [
+            2943.0,
+            63.0,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": false,
+          "vehicle": "770785701698063435"
+        },
+        {
+          "door_multiplier": 1,
+          "current_platform": "5612728541553446898",
+          "siding": "5222158266189102368",
+          "current_route": "6456240991227426451",
+          "next_platform": "-828801884811704727",
+          "head": [
+            2952.5,
+            63.0,
+            -1671.4999996503086
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-5677801806138649424"
+        }
+      ],
+      "entry_server_tick": 676,
+      "schema": 1,
+      "budget_ticks": 10430,
+      "final_client_visibility": {},
+      "stop_grace_millis": 10000,
+      "fixture_total_limit_millis": 2700000,
+      "origin_platform": "5612728541553446898",
+      "native_route": "6456240991227426451",
+      "stall_wall_limit_millis": 240000,
+      "entry_native_millis": 1796447807844,
+      "schedules": [
+        {
+          "vehicle": "770785701698063435",
+          "depot": "-6192325726921147533",
+          "repeat_infinitely": false,
+          "routes": [
+            {
+              "platforms": [
+                "-828801884811704727",
+                "5612728541553446898"
+              ],
+              "route": "1445749655785454749"
+            },
+            {
+              "platforms": [
+                "5612728541553446898",
+                "-828801884811704727",
+                "5612728541553446898"
+              ],
+              "route": "6456240991227426451"
+            },
+            {
+              "platforms": [
+                "5612728541553446898",
+                "-828801884811704727"
+              ],
+              "route": "3507863179053775743"
+            }
+          ],
+          "siding": "4056638662263355337",
+          "repeat_millis": 1200000,
+          "circuit_millis": 128702,
+          "manual": false,
+          "path_sections": 20,
+          "active_at_entry": false,
+          "serves_itinerary": true,
+          "max_vehicles": 1,
+          "maximum_gap_millis": 133334,
+          "use_real_time": false,
+          "departures": [
+            0,
+            133333,
+            266666,
+            400000,
+            533333,
+            666666,
+            800000,
+            933333,
+            1066666
+          ]
+        },
+        {
+          "vehicle": "-5677801806138649424",
+          "depot": "1612196485444484738",
+          "repeat_infinitely": false,
+          "routes": [
+            {
+              "platforms": [
+                "5612728541553446898",
+                "-828801884811704727",
+                "5612728541553446898"
+              ],
+              "route": "6456240991227426451"
+            }
+          ],
+          "siding": "5222158266189102368",
+          "repeat_millis": 1200000,
+          "circuit_millis": 72979,
+          "manual": false,
+          "path_sections": 12,
+          "active_at_entry": true,
+          "serves_itinerary": true,
+          "max_vehicles": 1,
+          "maximum_gap_millis": 83334,
+          "use_real_time": false,
+          "departures": [
+            0,
+            83333,
+            166666,
+            250000,
+            333333,
+            416666,
+            500000,
+            583333,
+            666666,
+            750000,
+            833333,
+            916666,
+            1000000,
+            1083333,
+            1166666
+          ]
+        }
+      ],
+      "destination_platform": "-828801884811704727",
+      "component_section_count": 8,
+      "final_schedules": [
+        {
+          "vehicle": "770785701698063435",
+          "depot": "-6192325726921147533",
+          "repeat_infinitely": false,
+          "routes": [
+            {
+              "platforms": [
+                "-828801884811704727",
+                "5612728541553446898"
+              ],
+              "route": "1445749655785454749"
+            },
+            {
+              "platforms": [
+                "5612728541553446898",
+                "-828801884811704727",
+                "5612728541553446898"
+              ],
+              "route": "6456240991227426451"
+            },
+            {
+              "platforms": [
+                "5612728541553446898",
+                "-828801884811704727"
+              ],
+              "route": "3507863179053775743"
+            }
+          ],
+          "path_sections": 20,
+          "manual": false,
+          "circuit_millis": 128702,
+          "repeat_millis": 1200000,
+          "siding": "4056638662263355337",
+          "serves_itinerary": true,
+          "active_at_capture": true,
+          "max_vehicles": 1,
+          "maximum_gap_millis": 133334,
+          "use_real_time": false,
+          "departures": [
+            0,
+            133333,
+            266666,
+            400000,
+            533333,
+            666666,
+            800000,
+            933333,
+            1066666
+          ]
+        },
+        {
+          "vehicle": "-5677801806138649424",
+          "depot": "1612196485444484738",
+          "repeat_infinitely": false,
+          "routes": [
+            {
+              "platforms": [
+                "5612728541553446898",
+                "-828801884811704727",
+                "5612728541553446898"
+              ],
+              "route": "6456240991227426451"
+            }
+          ],
+          "path_sections": 12,
+          "manual": false,
+          "circuit_millis": 72979,
+          "repeat_millis": 1200000,
+          "siding": "5222158266189102368",
+          "serves_itinerary": true,
+          "active_at_capture": false,
+          "max_vehicles": 1,
+          "maximum_gap_millis": 83334,
+          "use_real_time": false,
+          "departures": [
+            0,
+            83333,
+            166666,
+            250000,
+            333333,
+            416666,
+            500000,
+            583333,
+            666666,
+            750000,
+            833333,
+            916666,
+            1000000,
+            1083333,
+            1166666
+          ]
+        }
+      ],
+      "progress": [
+        {
+          "server_tick": 676,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 0,
+          "native_millis": 1796447807844
+        },
+        {
+          "server_tick": 830,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 2044,
+          "native_millis": 1796447815544
+        },
+        {
+          "server_tick": 871,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 4100,
+          "native_millis": 1796447817594
+        },
+        {
+          "server_tick": 911,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 6093,
+          "native_millis": 1796447819594
+        },
+        {
+          "server_tick": 952,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 8141,
+          "native_millis": 1796447821644
+        },
+        {
+          "server_tick": 993,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 10192,
+          "native_millis": 1796447823694
+        },
+        {
+          "server_tick": 1034,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 12241,
+          "native_millis": 1796447825744
+        },
+        {
+          "server_tick": 1075,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 14296,
+          "native_millis": 1796447827794
+        },
+        {
+          "server_tick": 1116,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 16341,
+          "native_millis": 1796447829844
+        },
+        {
+          "server_tick": 1157,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 18391,
+          "native_millis": 1796447831894
+        },
+        {
+          "server_tick": 1196,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 20375,
+          "native_millis": 1796447833844
+        },
+        {
+          "server_tick": 1238,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 22441,
+          "native_millis": 1796447835944
+        },
+        {
+          "server_tick": 1278,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 24441,
+          "native_millis": 1796447837944
+        },
+        {
+          "server_tick": 1319,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 26492,
+          "native_millis": 1796447839994
+        },
+        {
+          "server_tick": 1360,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 28544,
+          "native_millis": 1796447842044
+        },
+        {
+          "server_tick": 1401,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 30600,
+          "native_millis": 1796447844094
+        },
+        {
+          "server_tick": 1442,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 32642,
+          "native_millis": 1796447846144
+        },
+        {
+          "server_tick": 1482,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 34642,
+          "native_millis": 1796447848144
+        },
+        {
+          "server_tick": 1524,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 36741,
+          "native_millis": 1796447850244
+        },
+        {
+          "server_tick": 1565,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 38803,
+          "native_millis": 1796447852294
+        },
+        {
+          "server_tick": 1606,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 40841,
+          "native_millis": 1796447854344
+        },
+        {
+          "server_tick": 1646,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 42841,
+          "native_millis": 1796447856344
+        },
+        {
+          "server_tick": 1687,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 44891,
+          "native_millis": 1796447858394
+        },
+        {
+          "server_tick": 1727,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 46891,
+          "native_millis": 1796447860394
+        },
+        {
+          "server_tick": 1767,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 48891,
+          "native_millis": 1796447862394
+        },
+        {
+          "server_tick": 1809,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 50991,
+          "native_millis": 1796447864494
+        },
+        {
+          "server_tick": 1851,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 53091,
+          "native_millis": 1796447866594
+        },
+        {
+          "server_tick": 1892,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 55141,
+          "native_millis": 1796447868644
+        },
+        {
+          "server_tick": 1932,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 57141,
+          "native_millis": 1796447870644
+        },
+        {
+          "server_tick": 1972,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 59141,
+          "native_millis": 1796447872644
+        },
+        {
+          "server_tick": 2013,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 61191,
+          "native_millis": 1796447874694
+        },
+        {
+          "server_tick": 2054,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 63241,
+          "native_millis": 1796447876744
+        },
+        {
+          "server_tick": 2095,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 65291,
+          "native_millis": 1796447878794
+        },
+        {
+          "server_tick": 2137,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 67396,
+          "native_millis": 1796447880894
+        },
+        {
+          "server_tick": 2177,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 69416,
+          "native_millis": 1796447882894
+        },
+        {
+          "server_tick": 2218,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 71441,
+          "native_millis": 1796447884944
+        },
+        {
+          "server_tick": 2259,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 73495,
+          "native_millis": 1796447886994
+        },
+        {
+          "server_tick": 2300,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 75542,
+          "native_millis": 1796447889044
+        },
+        {
+          "server_tick": 2340,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 77542,
+          "native_millis": 1796447891044
+        },
+        {
+          "server_tick": 2381,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 79593,
+          "native_millis": 1796447893094
+        },
+        {
+          "server_tick": 2422,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 81641,
+          "native_millis": 1796447895144
+        },
+        {
+          "server_tick": 2465,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 83796,
+          "native_millis": 1796447897294
+        },
+        {
+          "server_tick": 2505,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 85792,
+          "native_millis": 1796447899294
+        },
+        {
+          "server_tick": 2546,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 87841,
+          "native_millis": 1796447901344
+        },
+        {
+          "server_tick": 2586,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 89841,
+          "native_millis": 1796447903344
+        },
+        {
+          "server_tick": 2627,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 91891,
+          "native_millis": 1796447905394
+        },
+        {
+          "server_tick": 2667,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 93891,
+          "native_millis": 1796447907394
+        },
+        {
+          "server_tick": 2709,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 95991,
+          "native_millis": 1796447909494
+        },
+        {
+          "server_tick": 2749,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 97996,
+          "native_millis": 1796447911494
+        },
+        {
+          "server_tick": 2791,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 100092,
+          "native_millis": 1796447913594
+        },
+        {
+          "server_tick": 2832,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 102141,
+          "native_millis": 1796447915644
+        },
+        {
+          "server_tick": 2873,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 104195,
+          "native_millis": 1796447917694
+        },
+        {
+          "server_tick": 2913,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 106191,
+          "native_millis": 1796447919694
+        },
+        {
+          "server_tick": 2953,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 108192,
+          "native_millis": 1796447921694
+        },
+        {
+          "server_tick": 2993,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 110192,
+          "native_millis": 1796447923694
+        },
+        {
+          "server_tick": 3036,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 112342,
+          "native_millis": 1796447925844
+        },
+        {
+          "server_tick": 3076,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 114341,
+          "native_millis": 1796447927844
+        },
+        {
+          "server_tick": 3116,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 116341,
+          "native_millis": 1796447929844
+        },
+        {
+          "server_tick": 3156,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 118341,
+          "native_millis": 1796447931844
+        },
+        {
+          "server_tick": 3198,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 120441,
+          "native_millis": 1796447933944
+        },
+        {
+          "server_tick": 3200,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 153065,
+          "native_millis": 1796447934044
+        },
+        {
+          "server_tick": 3201,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 153101,
+          "native_millis": 1796447934094
+        },
+        {
+          "server_tick": 3242,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 155141,
+          "native_millis": 1796447936144
+        },
+        {
+          "server_tick": 3282,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 157141,
+          "native_millis": 1796447938144
+        },
+        {
+          "server_tick": 3323,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 159191,
+          "native_millis": 1796447940194
+        },
+        {
+          "server_tick": 3363,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 161191,
+          "native_millis": 1796447942194
+        },
+        {
+          "server_tick": 3403,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 163197,
+          "native_millis": 1796447944194
+        },
+        {
+          "server_tick": 3443,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 165202,
+          "native_millis": 1796447946194
+        },
+        {
+          "server_tick": 3484,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 167241,
+          "native_millis": 1796447948244
+        },
+        {
+          "server_tick": 3526,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 169342,
+          "native_millis": 1796447950344
+        },
+        {
+          "server_tick": 3566,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 171340,
+          "native_millis": 1796447952344
+        },
+        {
+          "server_tick": 3602,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 173324,
+          "native_millis": 1796447954144
+        },
+        {
+          "server_tick": 3648,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 175441,
+          "native_millis": 1796447956444
+        },
+        {
+          "server_tick": 3688,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 177443,
+          "native_millis": 1796447958444
+        },
+        {
+          "server_tick": 3728,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 179441,
+          "native_millis": 1796447960444
+        },
+        {
+          "server_tick": 3769,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 181491,
+          "native_millis": 1796447962494
+        },
+        {
+          "server_tick": 3810,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 183542,
+          "native_millis": 1796447964544
+        },
+        {
+          "server_tick": 3852,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 185641,
+          "native_millis": 1796447966644
+        },
+        {
+          "server_tick": 3892,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 187645,
+          "native_millis": 1796447968644
+        },
+        {
+          "server_tick": 3935,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 189791,
+          "native_millis": 1796447970794
+        },
+        {
+          "server_tick": 3976,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 191841,
+          "native_millis": 1796447972844
+        },
+        {
+          "server_tick": 4017,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 193891,
+          "native_millis": 1796447974894
+        },
+        {
+          "server_tick": 4059,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 195993,
+          "native_millis": 1796447976994
+        },
+        {
+          "server_tick": 4100,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 198044,
+          "native_millis": 1796447979044
+        },
+        {
+          "server_tick": 4141,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 200094,
+          "native_millis": 1796447981094
+        },
+        {
+          "server_tick": 4183,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 202191,
+          "native_millis": 1796447983194
+        },
+        {
+          "server_tick": 4223,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 204191,
+          "native_millis": 1796447985194
+        },
+        {
+          "server_tick": 4264,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 206241,
+          "native_millis": 1796447987244
+        },
+        {
+          "server_tick": 4305,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 208294,
+          "native_millis": 1796447989294
+        },
+        {
+          "server_tick": 4345,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 210291,
+          "native_millis": 1796447991294
+        },
+        {
+          "server_tick": 4386,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 212345,
+          "native_millis": 1796447993344
+        },
+        {
+          "server_tick": 4427,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 214395,
+          "native_millis": 1796447995394
+        },
+        {
+          "server_tick": 4468,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 216440,
+          "native_millis": 1796447997444
+        },
+        {
+          "server_tick": 4511,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 218591,
+          "native_millis": 1796447999594
+        },
+        {
+          "server_tick": 4553,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 220691,
+          "native_millis": 1796448001694
+        },
+        {
+          "server_tick": 4594,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 222741,
+          "native_millis": 1796448003744
+        },
+        {
+          "server_tick": 4635,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 224793,
+          "native_millis": 1796448005794
+        },
+        {
+          "server_tick": 4675,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 226791,
+          "native_millis": 1796448007794
+        },
+        {
+          "server_tick": 4716,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 228847,
+          "native_millis": 1796448009844
+        },
+        {
+          "server_tick": 4757,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 230893,
+          "native_millis": 1796448011894
+        },
+        {
+          "server_tick": 4799,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 232991,
+          "native_millis": 1796448013994
+        },
+        {
+          "server_tick": 4840,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 235045,
+          "native_millis": 1796448016044
+        },
+        {
+          "server_tick": 4881,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 237095,
+          "native_millis": 1796448018094
+        },
+        {
+          "server_tick": 4921,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 239092,
+          "native_millis": 1796448020094
+        },
+        {
+          "server_tick": 4961,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 241093,
+          "native_millis": 1796448022094
+        },
+        {
+          "server_tick": 5001,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 243097,
+          "native_millis": 1796448024094
+        },
+        {
+          "server_tick": 5041,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 245092,
+          "native_millis": 1796448026094
+        },
+        {
+          "server_tick": 5083,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 247191,
+          "native_millis": 1796448028194
+        },
+        {
+          "server_tick": 5124,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 249245,
+          "native_millis": 1796448030244
+        },
+        {
+          "server_tick": 5165,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 251291,
+          "native_millis": 1796448032294
+        },
+        {
+          "server_tick": 5207,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 253394,
+          "native_millis": 1796448034394
+        },
+        {
+          "server_tick": 5255,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 255792,
+          "native_millis": 1796448036794
+        },
+        {
+          "server_tick": 5295,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 257791,
+          "native_millis": 1796448038794
+        },
+        {
+          "server_tick": 5335,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 259791,
+          "native_millis": 1796448040794
+        },
+        {
+          "server_tick": 5376,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 261841,
+          "native_millis": 1796448042844
+        },
+        {
+          "server_tick": 5417,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 263891,
+          "native_millis": 1796448044894
+        },
+        {
+          "server_tick": 5457,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 265896,
+          "native_millis": 1796448046894
+        },
+        {
+          "server_tick": 5498,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 267969,
+          "native_millis": 1796448048944
+        },
+        {
+          "server_tick": 5539,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 269992,
+          "native_millis": 1796448050994
+        },
+        {
+          "server_tick": 5579,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 271991,
+          "native_millis": 1796448052994
+        },
+        {
+          "server_tick": 5621,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 274092,
+          "native_millis": 1796448055094
+        },
+        {
+          "server_tick": 5661,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 276092,
+          "native_millis": 1796448057094
+        },
+        {
+          "server_tick": 5703,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 278190,
+          "native_millis": 1796448059194
+        },
+        {
+          "server_tick": 5744,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 280246,
+          "native_millis": 1796448061244
+        },
+        {
+          "server_tick": 5784,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 282241,
+          "native_millis": 1796448063244
+        },
+        {
+          "server_tick": 5824,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 284242,
+          "native_millis": 1796448065244
+        }
+      ],
+      "policy": "finite_native_ferry_rotation_v1",
+      "deadline_native_millis": 1796448329344,
+      "residual_millis": 83029,
+      "final_fleet": [
+        {
+          "door_multiplier": -1,
+          "current_platform": "-828801884811704727",
+          "siding": "4056638662263355337",
+          "current_route": "6456240991227426451",
+          "next_platform": "5612728541553446898",
+          "head": [
+            2952.5,
+            63.0,
+            -1575.5
+          ],
+          "next_route": "3507863179053775743",
+          "on_route": true,
+          "vehicle": "770785701698063435"
+        },
+        {
+          "door_multiplier": -1,
+          "current_platform": "5612728541553446898",
+          "siding": "5222158266189102368",
+          "current_route": "0",
+          "next_platform": "5612728541553446898",
+          "head": [
+            2927.0,
+            63.0,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-5677801806138649424"
+        }
+      ],
+      "rotation_millis": 438449,
+      "budget_millis": 521500,
+      "native_transport_mode": "BOAT"
+    }
+  },
+  "native_journey_observations": {
+    "coastal_ferry_leg1_fresh_ferry_window": {
+      "history": [
+        {
+          "origin_platform": "5612728541553446898",
+          "native_route": "6456240991227426451",
+          "native_model": "oak_boat_medium_two_level",
+          "schema": 1,
+          "preparation": 1,
+          "observation_nanos": "1121131823353",
+          "same_current_world": true,
+          "native_door_box": [
+            1.125,
+            1.0,
+            -1.0,
+            1.5,
+            1.0,
+            0.75
+          ],
+          "native_vehicle": "770785701698063435",
+          "client_tick": 5201,
+          "journey": "coastal_ferry",
+          "crouched_hold_observed": false,
+          "retained_prepared_support": true,
+          "current_visit_opening_observed": true,
+          "actual_position": [
+            2939.5039912539432,
+            64.0,
+            -1674.5
+          ],
+          "leg": 1,
+          "car": 0,
+          "retained_support_block": [
+            2939,
+            63,
+            -1675
+          ],
+          "world_target": [
+            2938.875,
+            64.05,
+            -1672.8125
+          ],
+          "actual_standing_release": false,
+          "platform_goal": [
+            2939.5,
+            64.0,
+            -1674.5
+          ],
+          "retained_collision_top": [
+            2939.0,
+            63.0,
+            -1675.0,
+            2940.0,
+            64.0,
+            -1674.0
+          ],
+          "ticket": "d2f5b792-d695-444a-b2b7-420b1d0b8cd6",
+          "fresh_window_released": false,
+          "actual_crouching": true,
+          "positive_closure_observed": true,
+          "phase": "same_goal_entry_pad_recentering",
+          "same_current_actor": true,
+          "actual_shift": true,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+        },
+        {
+          "origin_platform": "5612728541553446898",
+          "native_route": "6456240991227426451",
+          "native_model": "oak_boat_medium_two_level",
+          "schema": 1,
+          "preparation": 1,
+          "observation_nanos": "1121162406212",
+          "same_current_world": true,
+          "native_door_box": [
+            1.125,
+            1.0,
+            -1.0,
+            1.5,
+            1.0,
+            0.75
+          ],
+          "native_vehicle": "770785701698063435",
+          "client_tick": 5202,
+          "journey": "coastal_ferry",
+          "crouched_hold_observed": true,
+          "retained_prepared_support": true,
+          "current_visit_opening_observed": true,
+          "actual_position": [
+            2939.4887788269593,
+            64.0,
+            -1674.5
+          ],
+          "leg": 1,
+          "car": 0,
+          "retained_support_block": [
+            2939,
+            63,
+            -1675
+          ],
+          "world_target": [
+            2938.875,
+            64.05,
+            -1672.8125
+          ],
+          "actual_standing_release": false,
+          "platform_goal": [
+            2939.5,
+            64.0,
+            -1674.5
+          ],
+          "retained_collision_top": [
+            2939.0,
+            63.0,
+            -1675.0,
+            2940.0,
+            64.0,
+            -1674.0
+          ],
+          "ticket": "d2f5b792-d695-444a-b2b7-420b1d0b8cd6",
+          "fresh_window_released": false,
+          "actual_crouching": true,
+          "positive_closure_observed": true,
+          "phase": "actual_entry_pad_restored",
+          "same_current_actor": true,
+          "actual_shift": true,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+        },
+        {
+          "origin_platform": "5612728541553446898",
+          "native_route": "6456240991227426451",
+          "native_model": "oak_boat_medium_two_level",
+          "schema": 1,
+          "preparation": 1,
+          "observation_nanos": "1121163231740",
+          "same_current_world": true,
+          "native_door_box": [
+            1.125,
+            1.0,
+            -1.0,
+            1.5,
+            1.0,
+            0.75
+          ],
+          "native_vehicle": "770785701698063435",
+          "client_tick": 5202,
+          "journey": "coastal_ferry",
+          "crouched_hold_observed": true,
+          "retained_prepared_support": true,
+          "current_visit_opening_observed": true,
+          "actual_position": [
+            2939.4887788269593,
+            64.0,
+            -1674.5
+          ],
+          "leg": 1,
+          "car": 0,
+          "retained_support_block": [
+            2939,
+            63,
+            -1675
+          ],
+          "world_target": [
+            2938.875,
+            64.05,
+            -1672.8125
+          ],
+          "actual_standing_release": false,
+          "platform_goal": [
+            2939.5,
+            64.0,
+            -1674.5
+          ],
+          "retained_collision_top": [
+            2939.0,
+            63.0,
+            -1675.0,
+            2940.0,
+            64.0,
+            -1674.0
+          ],
+          "ticket": "d2f5b792-d695-444a-b2b7-420b1d0b8cd6",
+          "fresh_window_released": false,
+          "actual_crouching": true,
+          "positive_closure_observed": true,
+          "phase": "actual_crouched_hold",
+          "same_current_actor": true,
+          "actual_shift": true,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+        },
+        {
+          "origin_platform": "5612728541553446898",
+          "native_route": "6456240991227426451",
+          "native_model": "oak_boat_medium_two_level",
+          "schema": 1,
+          "preparation": 1,
+          "observation_nanos": "1121163801731",
+          "same_current_world": true,
+          "native_door_box": [
+            1.125,
+            1.0,
+            -1.0,
+            1.5,
+            1.0,
+            0.75
+          ],
+          "native_vehicle": "770785701698063435",
+          "client_tick": 5202,
+          "journey": "coastal_ferry",
+          "crouched_hold_observed": true,
+          "retained_prepared_support": true,
+          "current_visit_opening_observed": true,
+          "actual_position": [
+            2939.4887788269593,
+            64.0,
+            -1674.5
+          ],
+          "leg": 1,
+          "car": 0,
+          "retained_support_block": [
+            2939,
+            63,
+            -1675
+          ],
+          "world_target": [
+            2938.875,
+            64.05,
+            -1672.8125
+          ],
+          "actual_standing_release": false,
+          "platform_goal": [
+            2939.5,
+            64.0,
+            -1674.5
+          ],
+          "retained_collision_top": [
+            2939.0,
+            63.0,
+            -1675.0,
+            2940.0,
+            64.0,
+            -1674.0
+          ],
+          "ticket": "d2f5b792-d695-444a-b2b7-420b1d0b8cd6",
+          "fresh_window_released": true,
+          "actual_crouching": true,
+          "positive_closure_observed": true,
+          "phase": "fresh_same_door_revalidated",
+          "same_current_actor": true,
+          "actual_shift": true,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+        },
+        {
+          "origin_platform": "5612728541553446898",
+          "native_route": "6456240991227426451",
+          "native_model": "oak_boat_medium_two_level",
+          "schema": 1,
+          "preparation": 1,
+          "observation_nanos": "1121297539957",
+          "same_current_world": true,
+          "native_door_box": [
+            1.125,
+            1.0,
+            -1.0,
+            1.5,
+            1.0,
+            0.75
+          ],
+          "native_vehicle": "770785701698063435",
+          "client_tick": 5200,
+          "journey": "coastal_ferry",
+          "crouched_hold_observed": true,
+          "retained_prepared_support": true,
+          "current_visit_opening_observed": true,
+          "actual_position": [
+            2939.475937771925,
+            64.0,
+            -1674.5
+          ],
+          "leg": 1,
+          "car": 0,
+          "retained_support_block": [
+            2939,
+            63,
+            -1675
+          ],
+          "world_target": [
+            2938.875,
+            64.05,
+            -1672.8125
+          ],
+          "actual_standing_release": true,
+          "platform_goal": [
+            2939.5,
+            64.0,
+            -1674.5
+          ],
+          "retained_collision_top": [
+            2939.0,
+            63.0,
+            -1675.0,
+            2940.0,
+            64.0,
+            -1674.0
+          ],
+          "ticket": "d2f5b792-d695-444a-b2b7-420b1d0b8cd6",
+          "fresh_window_released": true,
+          "actual_crouching": false,
+          "positive_closure_observed": true,
+          "phase": "actual_standing_release",
+          "same_current_actor": true,
+          "actual_shift": false,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+        },
+        {
+          "origin_platform": "5612728541553446898",
+          "native_route": "6456240991227426451",
+          "native_model": "oak_boat_medium_two_level",
+          "schema": 1,
+          "preparation": 1,
+          "observation_nanos": "1122581151717",
+          "same_current_world": true,
+          "native_door_box": [
+            1.125,
+            1.0,
+            -1.0,
+            1.5,
+            1.0,
+            0.75
+          ],
+          "native_vehicle": "770785701698063435",
+          "client_tick": 5230,
+          "journey": "coastal_ferry",
+          "crouched_hold_observed": true,
+          "retained_prepared_support": true,
+          "current_visit_opening_observed": true,
+          "actual_position": [
+            2938.056758676649,
+            63.5,
+            -1670.800000011921
+          ],
+          "leg": 1,
+          "car": 0,
+          "retained_support_block": [
+            2939,
+            63,
+            -1675
+          ],
+          "world_target": [
+            2938.875,
+            64.05,
+            -1672.8125
+          ],
+          "actual_standing_release": true,
+          "platform_goal": [
+            2939.5,
+            64.0,
+            -1674.5
+          ],
+          "retained_collision_top": [
+            2939.0,
+            63.0,
+            -1675.0,
+            2940.0,
+            64.0,
+            -1674.0
+          ],
+          "ticket": "d2f5b792-d695-444a-b2b7-420b1d0b8cd6",
+          "fresh_window_released": true,
+          "actual_crouching": false,
+          "positive_closure_observed": true,
+          "phase": "native_local_attachment_observed",
+          "same_current_actor": true,
+          "actual_shift": false,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+        },
+        {
+          "fresh_window_released": false,
+          "native_door_box": [
+            1.125,
+            1.0,
+            -1.0,
+            1.5,
+            1.0,
+            0.75
+          ],
+          "phase": "positive_same_vehicle_closure",
+          "actual_position": [
+            2938.056758676649,
+            63.5,
+            -1670.800000011921
+          ],
+          "client_tick": 5260,
+          "observed_door_multiplier": -1.0,
+          "origin_platform": "5612728541553446898",
+          "leg": 1,
+          "native_vehicle": "770785701698063435",
+          "ticket": "d2f5b792-d695-444a-b2b7-420b1d0b8cd6",
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "actual_shift": false,
+          "world_target": [
+            2938.875,
+            64.05,
+            -1672.8125
+          ],
+          "same_current_world": true,
+          "journey": "coastal_ferry",
+          "observation_nanos": "1124231369515",
+          "crouched_hold_observed": false,
+          "retained_prepared_support": false,
+          "actual_standing_release": false,
+          "car": 0,
+          "positive_closure_observed": true,
+          "schema": 1,
+          "preparation": 2,
+          "same_current_actor": true,
+          "native_route": "6456240991227426451",
+          "current_visit_opening_observed": false,
+          "native_model": "oak_boat_medium_two_level",
+          "actual_crouching": false
+        },
+        {
+          "fresh_window_released": false,
+          "native_vehicle": "770785701698063435",
+          "actual_position": [
+            2938.056758676649,
+            61.93658889829421,
+            -1670.800000011921
+          ],
+          "crouched_hold_observed": false,
+          "preparation": 2,
+          "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "leg": 1,
+          "native_route": "6456240991227426451",
+          "actual_standing_release": false,
+          "ticket": "d2f5b792-d695-444a-b2b7-420b1d0b8cd6",
+          "schema": 1,
+          "actual_shift": true,
+          "actual_crouching": true,
+          "car": 0,
+          "native_model": "oak_boat_medium_two_level",
+          "origin_platform": "5612728541553446898",
+          "client_tick": 5266,
+          "positive_closure_observed": true,
+          "world_target": [
+            2938.875,
+            64.05,
+            -1672.8125
+          ],
+          "journey": "coastal_ferry",
+          "current_visit_opening_observed": false,
+          "retained_prepared_support": false,
+          "phase": "current_origin_visit_not_revalidated",
+          "same_current_actor": true,
+          "native_door_box": [
+            1.125,
+            1.0,
+            -1.0,
+            1.5,
+            1.0,
+            0.75
+          ],
+          "observation_nanos": "1124533135978",
+          "same_current_world": true
+        }
+      ],
+      "events_total": 11,
+      "schema": 1,
+      "events_omitted": 3,
+      "scope": "Last eight FERRY-only preparation transitions; actual same-stop closed/open visit evidence is separate from full support and posture. Non-open candidates only guide supported approach; entry requires the unchanged current eligible-door list. Local attachment is not authority admission; native clocks, timers, guards and deadlines are unchanged.",
+      "history_limit": 8
+    },
+    "coastal_ferry_leg1_boarding_decisions": {
+      "observations_total": 139,
+      "scope": "Existing client-native itinerary, doors and platform predicates; no native state mutations or chunk requests",
+      "interval_millis": 2000,
+      "history_limit": 16,
+      "kind": "read_only_native_boarding_decisions_v1",
+      "schema": 1,
+      "history": [
+        {
+          "last_server_tick": 5165,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": false,
+              "head": [
+                2936.5,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": false,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448032294,
+          "player": [
+            2942.815750340739,
+            64.0,
+            -1674.5
+          ],
+          "below_player": "Block{mtr:platform}[door_type\u003dnone,facing\u003dnorth,side\u003d0]",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "-828801884811704727",
+              "head": [
+                2936.5,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5171,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 124,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5207,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": false,
+              "head": [
+                2936.5,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": true,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": 1
+            }
+          ],
+          "doors": [
+            {
+              "target": [
+                2938.875,
+                64.05,
+                -1670.1875
+              ],
+              "platform_valid": false,
+              "below_target": "Block{minecraft:air}",
+              "distance_squared": 6.694141258005835,
+              "native_bounds": [
+                -1.5,
+                1.0,
+                -1.0,
+                -1.125,
+                1.0,
+                0.75
+              ],
+              "vehicle": "770785701698063435",
+              "model": "oak_boat_medium_two_level",
+              "vertical_difference": 0.04999999999999716
+            },
+            {
+              "target": [
+                2938.875,
+                64.05,
+                -1672.8125
+              ],
+              "platform_valid": true,
+              "below_target": "Block{minecraft:air}",
+              "distance_squared": 0.004145604961002858,
+              "native_bounds": [
+                1.125,
+                1.0,
+                -1.0,
+                1.5,
+                1.0,
+                0.75
+              ],
+              "vehicle": "770785701698063435",
+              "model": "oak_boat_medium_two_level",
+              "vertical_difference": 0.04999999999999716
+            }
+          ],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448034394,
+          "player": [
+            2938.861390810257,
+            64.0,
+            -1672.7742848862943
+          ],
+          "below_player": "Block{minecraft:air}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": 1,
+              "current_platform": "5612728541553446898",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "-828801884811704727",
+              "head": [
+                2936.5,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5220,
+          "route": "6456240991227426451",
+          "selected": "770785701698063435",
+          "counts": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            1
+          ],
+          "on_ground": true,
+          "sample": 125,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5255,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": false,
+              "head": [
+                2936.5,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": true,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448036794,
+          "player": [
+            2938.056758676649,
+            63.5,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:water}[level\u003d0]",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "-828801884811704727",
+              "head": [
+                2936.5,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5260,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "on_ground": false,
+          "sample": 126,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5295,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": false,
+              "head": [
+                2936.5,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": true,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448038794,
+          "player": [
+            2938.056758676649,
+            52.54847282020098,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:water}[level\u003d0]",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "-828801884811704727",
+              "head": [
+                2936.5,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5300,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "on_ground": false,
+          "sample": 127,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5335,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": true,
+              "head": [
+                2941.510204,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": false,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448040794,
+          "player": [
+            2938.056758676649,
+            50.0,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:gravel}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "-828801884811704727",
+              "head": [
+                2936.5,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5340,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 128,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5376,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": true,
+              "head": [
+                2952.2015373333334,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": false,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448042844,
+          "player": [
+            2938.056758676649,
+            50.0,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:gravel}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "-828801884811704727",
+              "head": [
+                2949.307804,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5382,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 129,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5417,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": true,
+              "head": [
+                2944.5,
+                63.0,
+                -1659.6981653078524
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": false,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448044894,
+          "player": [
+            2938.056758676649,
+            50.0,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:gravel}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "-828801884811704727",
+              "head": [
+                2944.5,
+                63.0,
+                -1662.1981653078526
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5422,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 130,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5457,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": true,
+              "head": [
+                2944.5,
+                63.0,
+                -1644.6981653078524
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": false,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448046894,
+          "player": [
+            2938.056758676649,
+            50.0,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:gravel}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "-828801884811704727",
+              "head": [
+                2944.5,
+                63.0,
+                -1645.5314986411865
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5462,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 131,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5498,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": true,
+              "head": [
+                2944.5,
+                63.0,
+                -1626.7814986411859
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": false,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448048944,
+          "player": [
+            2938.056758676649,
+            50.0,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:gravel}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "-828801884811704727",
+              "head": [
+                2944.5,
+                63.0,
+                -1628.4481653078535
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5506,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 132,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5539,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": true,
+              "head": [
+                2944.5,
+                63.0,
+                -1609.6981653078524
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": false,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448050994,
+          "player": [
+            2938.056758676649,
+            50.0,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:gravel}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "-828801884811704727",
+              "head": [
+                2944.5,
+                63.0,
+                -1611.3648319745205
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5545,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 133,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5579,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": true,
+              "head": [
+                2945.3664348259554,
+                63.0,
+                -1593.1095284056348
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": false,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448052994,
+          "player": [
+            2938.056758676649,
+            50.0,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:gravel}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "-828801884811704727",
+              "head": [
+                2944.9787672580524,
+                63.0,
+                -1594.7301380093356
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5586,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 134,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5621,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": true,
+              "head": [
+                2956.574348718983,
+                63.0,
+                -1578.672643869416
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": false,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448055094,
+          "player": [
+            2938.056758676649,
+            50.0,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:gravel}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "-828801884811704727",
+              "head": [
+                2954.137428605189,
+                63.0,
+                -1580.271987495943
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5631,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 135,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5661,
+          "fleet": [
+            {
+              "destination": "-828801884811704727",
+              "origin": "5612728541553446898",
+              "moving": true,
+              "head": [
+                2965.5639419242743,
+                63.0,
+                -1575.5
+              ],
+              "next_route": "6456240991227426451",
+              "native_doors_open": false,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448057094,
+          "player": [
+            2938.056758676649,
+            50.0,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:gravel}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "-828801884811704727",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2967.230608590941,
+                63.0,
+                -1575.5
+              ],
+              "next_route": "3507863179053775743",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5671,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 136,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5703,
+          "fleet": [
+            {
+              "destination": "5612728541553446898",
+              "origin": "-828801884811704727",
+              "moving": true,
+              "head": [
+                2952.8764720255012,
+                63.0,
+                -1575.5
+              ],
+              "next_route": "3507863179053775743",
+              "native_doors_open": false,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": -1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448059194,
+          "player": [
+            2938.056758676649,
+            50.0,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:gravel}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": -1,
+              "current_platform": "-828801884811704727",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2953.4727058246144,
+                63.0,
+                -1575.5
+              ],
+              "next_route": "3507863179053775743",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5714,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 137,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5744,
+          "fleet": [
+            {
+              "destination": "5612728541553446898",
+              "origin": "-828801884811704727",
+              "moving": false,
+              "head": [
+                2952.5,
+                63.0,
+                -1575.5
+              ],
+              "next_route": "3507863179053775743",
+              "native_doors_open": true,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": 1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448061244,
+          "player": [
+            2938.056758676649,
+            50.0,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:gravel}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": 1,
+              "current_platform": "-828801884811704727",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2952.5,
+                63.0,
+                -1575.5
+              ],
+              "next_route": "3507863179053775743",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5750,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 138,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        },
+        {
+          "last_server_tick": 5784,
+          "fleet": [
+            {
+              "destination": "5612728541553446898",
+              "origin": "-828801884811704727",
+              "moving": false,
+              "head": [
+                2952.5,
+                63.0,
+                -1575.5
+              ],
+              "next_route": "3507863179053775743",
+              "native_doors_open": true,
+              "route": "6456240991227426451",
+              "vehicle": "770785701698063435",
+              "door_multiplier": 1
+            }
+          ],
+          "doors": [],
+          "journey": "coastal_ferry",
+          "last_native_millis": 1796448063244,
+          "player": [
+            2938.056758676649,
+            50.0,
+            -1670.800000011921
+          ],
+          "below_player": "Block{minecraft:gravel}",
+          "last_native_fleet": [
+            {
+              "door_multiplier": 1,
+              "current_platform": "-828801884811704727",
+              "siding": "4056638662263355337",
+              "current_route": "6456240991227426451",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2952.5,
+                63.0,
+                -1575.5
+              ],
+              "next_route": "3507863179053775743",
+              "on_route": true,
+              "vehicle": "770785701698063435"
+            },
+            {
+              "door_multiplier": -1,
+              "current_platform": "5612728541553446898",
+              "siding": "5222158266189102368",
+              "current_route": "0",
+              "next_platform": "5612728541553446898",
+              "head": [
+                2927.0,
+                63.0,
+                -1671.5
+              ],
+              "next_route": "6456240991227426451",
+              "on_route": false,
+              "vehicle": "-5677801806138649424"
+            }
+          ],
+          "horizontal_collision": false,
+          "client_tick": 5792,
+          "route": "6456240991227426451",
+          "selected": "none",
+          "counts": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "on_ground": true,
+          "sample": 139,
+          "destination_platform": "-828801884811704727",
+          "origin_platform": "5612728541553446898",
+          "counts_order": [
+            "visible_vehicles",
+            "at_origin",
+            "matching_itinerary",
+            "open_stopped_fleet",
+            "native_door_boxes",
+            "platform_valid_boxes"
+          ]
+        }
+      ]
+    }
+  },
+  "native_rail_protocol_observation": {
+    "schema": 1,
+    "kind": "bounded_original_rail_protocol_observation_v1",
+    "contexts": [
+      {
+        "id": 1,
+        "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "session": 1,
+        "actual_client_object_identity": "362834615",
+        "first_actual_server_object_identity": "829139335",
+        "ticket": "d2f5b792-d695-444a-b2b7-420b1d0b8cd6",
+        "journey": "coastal_ferry",
+        "leg": 1,
+        "selected_vehicle": "770785701698063435",
+        "selected_car": 0,
+        "selected_model": "oak_boat_medium_two_level"
+      }
+    ],
+    "contexts_total": 1,
+    "contexts_dropped": 0,
+    "context_limit": 16,
+    "calls_total": 16,
+    "sessions_total": 1,
+    "different_server_object_calls_omitted": 0,
+    "server_reference_scope": "First actual ServerPlayer argument matching the armed client UUID; subsequent observations require that same object. This is not another authority validation.",
+    "already_zero_native_calls_omitted": 282,
+    "observation_closed": true,
+    "events_total": 36,
+    "events_dropped": 0,
+    "first_limit": 16,
+    "last_limit": 80,
+    "observer_errors": 0,
+    "first_events": [
+      {
+        "sequence": 1,
+        "observation_nanos": "1120680651647",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 0,
+        "kind": "controller_selected_context",
+        "facts": {}
+      },
+      {
+        "sequence": 2,
+        "observation_nanos": "1121809688219",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 0,
+        "kind": "native_timer_armed_after_original_write",
+        "facts": {
+          "native_vehicle": "770785701698063435",
+          "native_siding": "4056638662263355337",
+          "native_car": 0,
+          "send_position_update_time": "1796448257070",
+          "native_cooldown": 0,
+          "native_shift_holding_ticks": 0.0,
+          "native_local_position": [
+            1.2742848862942537,
+            1.0,
+            -0.4953678783131181
+          ],
+          "original_move_vehicle": "770785701698063435"
+        }
+      },
+      {
+        "sequence": 3,
+        "observation_nanos": "1121811925589",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 1,
+        "kind": "native_send_update_begin",
+        "facts": {
+          "native_vehicle": "770785701698063435",
+          "native_siding": "4056638662263355337",
+          "native_car": 0,
+          "send_position_update_time": "1796448257070",
+          "native_cooldown": 0,
+          "native_shift_holding_ticks": 0.0,
+          "native_local_position": [
+            1.2742848862942537,
+            1.0,
+            -0.4953678783131181
+          ],
+          "original_exit_argument": true
+        }
+      },
+      {
+        "sequence": 4,
+        "observation_nanos": "1121815709812",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 2,
+        "kind": "native_packet_send_scheduling_begin",
+        "facts": {
+          "packet_vehicle": "770785701698063435",
+          "packet_siding": "4056638662263355337",
+          "packet_car": -1,
+          "packet_player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "packet_local_position": [
+            1.2742848862942537,
+            1.0,
+            -0.4953678783131181
+          ],
+          "packet_characters": 357
+        }
+      },
+      {
+        "sequence": 5,
+        "observation_nanos": "1121815935976",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 3,
+        "kind": "native_transport_consumer_begin",
+        "facts": {
+          "scheduled_call": 2,
+          "scope": "Original byte-array consumer invocation; no client/world reads here.",
+          "segment_bytes": 1024
+        }
+      },
+      {
+        "sequence": 6,
+        "observation_nanos": "1121815988484",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 3,
+        "kind": "native_transport_consumer_return",
+        "facts": {
+          "returned_normally": true
+        }
+      },
+      {
+        "sequence": 7,
+        "observation_nanos": "1121815992269",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 2,
+        "kind": "native_packet_send_scheduling_return",
+        "facts": {
+          "returned_normally": true
+        }
+      },
+      {
+        "sequence": 8,
+        "observation_nanos": "1121816060560",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 1,
+        "kind": "native_send_update_return",
+        "facts": {
+          "native_vehicle": "770785701698063435",
+          "native_siding": "4056638662263355337",
+          "native_car": 0,
+          "send_position_update_time": "0",
+          "native_cooldown": 0,
+          "native_shift_holding_ticks": 0.0,
+          "native_local_position": [
+            1.2742848862942537,
+            1.0,
+            -0.4953678783131181
+          ],
+          "returned_normally": true
+        }
+      },
+      {
+        "sequence": 9,
+        "observation_nanos": "1121816082923",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 0,
+        "kind": "native_move_player_empty_clamp_clear_after_original_write",
+        "facts": {
+          "native_vehicle": "0",
+          "native_siding": "0",
+          "native_car": 0,
+          "send_position_update_time": "0",
+          "native_cooldown": 0,
+          "native_shift_holding_ticks": 0.0,
+          "native_local_position": [
+            1.2742848862942537,
+            1.0,
+            -0.4953678783131181
+          ],
+          "original_move_vehicle": "770785701698063435"
+        }
+      },
+      {
+        "sequence": 10,
+        "observation_nanos": "1121982466642",
+        "thread": "Server thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 4,
+        "kind": "allow_packet_begin",
+        "facts": {
+          "packet_vehicle": "770785701698063435",
+          "packet_siding": "4056638662263355337",
+          "packet_car": -1,
+          "packet_player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "packet_local_position": [
+            1.2742848862942537,
+            1.0,
+            -0.4953678783131181
+          ],
+          "packet_characters": 357
+        }
+      },
+      {
+        "sequence": 11,
+        "observation_nanos": "1121986355379",
+        "thread": "Server thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 4,
+        "kind": "allow_packet_return",
+        "facts": {
+          "returned_normally": true,
+          "original_boolean_result": true,
+          "evaluated_operands": {},
+          "operand_order": [],
+          "operand_capture_available": true,
+          "operand_omissions": 0,
+          "operand_scope": "Original call returns in original order only. Absent operands were not captured; short-circuited operands remain unknown. No reconstructed re-evaluation."
+        }
+      },
+      {
+        "sequence": 12,
+        "observation_nanos": "1122451091362",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 0,
+        "kind": "native_timer_armed_after_original_write",
+        "facts": {
+          "native_vehicle": "770785701698063435",
+          "native_siding": "4056638662263355337",
+          "native_car": 0,
+          "send_position_update_time": "1796448257712",
+          "native_cooldown": 0,
+          "native_shift_holding_ticks": 0.0,
+          "native_local_position": [
+            1.3455886064534752,
+            1.0,
+            -0.4700300002500626
+          ],
+          "original_move_vehicle": "770785701698063435"
+        }
+      },
+      {
+        "sequence": 13,
+        "observation_nanos": "1124031339807",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 5,
+        "kind": "native_send_update_begin",
+        "facts": {
+          "native_vehicle": "770785701698063435",
+          "native_siding": "4056638662263355337",
+          "native_car": 0,
+          "send_position_update_time": "1796448257712",
+          "native_cooldown": 1,
+          "native_shift_holding_ticks": 0.0,
+          "native_local_position": [
+            -0.699999988079071,
+            0.5,
+            -1.300000011920929
+          ],
+          "original_exit_argument": false
+        }
+      },
+      {
+        "sequence": 14,
+        "observation_nanos": "1124031539061",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 6,
+        "kind": "native_packet_send_scheduling_begin",
+        "facts": {
+          "packet_vehicle": "770785701698063435",
+          "packet_siding": "4056638662263355337",
+          "packet_car": 0,
+          "packet_player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "packet_local_position": [
+            -0.699999988079071,
+            0.5,
+            -1.300000011920929
+          ],
+          "packet_characters": 355
+        }
+      },
+      {
+        "sequence": 15,
+        "observation_nanos": "1124031566071",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 7,
+        "kind": "native_transport_consumer_begin",
+        "facts": {
+          "scheduled_call": 6,
+          "scope": "Original byte-array consumer invocation; no client/world reads here.",
+          "segment_bytes": 1024
+        }
+      },
+      {
+        "sequence": 16,
+        "observation_nanos": "1124031591919",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 7,
+        "kind": "native_transport_consumer_return",
+        "facts": {
+          "returned_normally": true
+        }
+      }
+    ],
+    "last_events": [
+      {
+        "sequence": 17,
+        "observation_nanos": "1124031595354",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 6,
+        "kind": "native_packet_send_scheduling_return",
+        "facts": {
+          "returned_normally": true
+        }
+      },
+      {
+        "sequence": 18,
+        "observation_nanos": "1124031623175",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 5,
+        "kind": "native_send_update_return",
+        "facts": {
+          "native_vehicle": "770785701698063435",
+          "native_siding": "4056638662263355337",
+          "native_car": 0,
+          "send_position_update_time": "0",
+          "native_cooldown": 1,
+          "native_shift_holding_ticks": 0.0,
+          "native_local_position": [
+            -0.699999988079071,
+            0.5,
+            -1.300000011920929
+          ],
+          "returned_normally": true
+        }
+      },
+      {
+        "sequence": 19,
+        "observation_nanos": "1124073305184",
+        "thread": "Server thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 8,
+        "kind": "allow_packet_begin",
+        "facts": {
+          "packet_vehicle": "770785701698063435",
+          "packet_siding": "4056638662263355337",
+          "packet_car": 0,
+          "packet_player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "packet_local_position": [
+            -0.699999988079071,
+            0.5,
+            -1.300000011920929
+          ],
+          "packet_characters": 355
+        }
+      },
+      {
+        "sequence": 20,
+        "observation_nanos": "1124083282407",
+        "thread": "Server thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 9,
+        "kind": "existing_reject_begin",
+        "facts": {
+          "already_selected_reason": "Wait at your departure platform for the booked service\u0027s open doors.",
+          "binding": "Exact armed actor; actual vehicle argument is retained without treating -1 as a vehicle sentinel.",
+          "actual_vehicle": "770785701698063435"
+        }
+      },
+      {
+        "sequence": 21,
+        "observation_nanos": "1124083520618",
+        "thread": "Server thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 10,
+        "kind": "server_disembark_begin",
+        "facts": {
+          "binding": "Exact armed actor; actual vehicle argument is retained independently of the selected body.",
+          "original_connection_present": true,
+          "actual_vehicle": "770785701698063435"
+        }
+      },
+      {
+        "sequence": 22,
+        "observation_nanos": "1124083759100",
+        "thread": "Server thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 10,
+        "kind": "server_disembark_return",
+        "facts": {
+          "returned_normally": true
+        }
+      },
+      {
+        "sequence": 23,
+        "observation_nanos": "1124083948981",
+        "thread": "Server thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 9,
+        "kind": "existing_reject_return",
+        "facts": {
+          "returned_normally": true,
+          "original_boolean_result": false
+        }
+      },
+      {
+        "sequence": 24,
+        "observation_nanos": "1124083967628",
+        "thread": "Server thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 8,
+        "kind": "allow_packet_return",
+        "facts": {
+          "returned_normally": true,
+          "original_boolean_result": false,
+          "evaluated_operands": {
+            "route_available": true,
+            "door_multiplier": -1,
+            "destination_platform_present": true,
+            "origin_platform_present": true,
+            "required_origin_platform": "5612728541553446898",
+            "distance_squared": 63.65303960731683,
+            "origin_ready": true,
+            "departure_cycle": "27",
+            "server_cycle": "262",
+            "this_platform": "5612728541553446898",
+            "destination_stop_present": true,
+            "origin_stop_present": true
+          },
+          "operand_order": [
+            "server_cycle",
+            "origin_stop_present",
+            "origin_platform_present",
+            "destination_stop_present",
+            "destination_platform_present",
+            "route_available",
+            "departure_cycle",
+            "origin_ready",
+            "distance_squared",
+            "this_platform",
+            "required_origin_platform",
+            "door_multiplier"
+          ],
+          "operand_capture_available": true,
+          "operand_omissions": 0,
+          "operand_scope": "Original call returns in original order only. Absent operands were not captured; short-circuited operands remain unknown. No reconstructed re-evaluation."
+        }
+      },
+      {
+        "sequence": 25,
+        "observation_nanos": "1124197208565",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 11,
+        "kind": "client_exit_handler_begin",
+        "facts": {
+          "actual_vehicle": "770785701698063435",
+          "binding": "Exact armed client object; actual Exit argument may differ from current/selected native ID."
+        }
+      },
+      {
+        "sequence": 26,
+        "observation_nanos": "1124197285338",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 12,
+        "kind": "native_stop_riding_begin",
+        "facts": {
+          "native_vehicle": "770785701698063435",
+          "native_siding": "4056638662263355337",
+          "native_car": 0,
+          "send_position_update_time": "0",
+          "native_cooldown": 0,
+          "native_shift_holding_ticks": 0.0,
+          "native_local_position": [
+            -0.699999988079071,
+            0.5,
+            -1.300000011920929
+          ],
+          "original_exit_argument": true
+        }
+      },
+      {
+        "sequence": 27,
+        "observation_nanos": "1124197293070",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 13,
+        "kind": "native_send_update_begin",
+        "facts": {
+          "native_vehicle": "770785701698063435",
+          "native_siding": "4056638662263355337",
+          "native_car": 0,
+          "send_position_update_time": "0",
+          "native_cooldown": 0,
+          "native_shift_holding_ticks": 0.0,
+          "native_local_position": [
+            -0.699999988079071,
+            0.5,
+            -1.300000011920929
+          ],
+          "original_exit_argument": true
+        }
+      },
+      {
+        "sequence": 28,
+        "observation_nanos": "1124197517431",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 14,
+        "kind": "native_packet_send_scheduling_begin",
+        "facts": {
+          "packet_vehicle": "770785701698063435",
+          "packet_siding": "4056638662263355337",
+          "packet_car": -1,
+          "packet_player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "packet_local_position": [
+            -0.699999988079071,
+            0.5,
+            -1.300000011920929
+          ],
+          "packet_characters": 356
+        }
+      },
+      {
+        "sequence": 29,
+        "observation_nanos": "1124197544741",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 14,
+        "kind": "native_packet_send_scheduling_return",
+        "facts": {
+          "returned_normally": true
+        }
+      },
+      {
+        "sequence": 30,
+        "observation_nanos": "1124197568646",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 13,
+        "kind": "native_send_update_return",
+        "facts": {
+          "native_vehicle": "770785701698063435",
+          "native_siding": "4056638662263355337",
+          "native_car": 0,
+          "send_position_update_time": "0",
+          "native_cooldown": 0,
+          "native_shift_holding_ticks": 0.0,
+          "native_local_position": [
+            -0.699999988079071,
+            0.5,
+            -1.300000011920929
+          ],
+          "returned_normally": true
+        }
+      },
+      {
+        "sequence": 31,
+        "observation_nanos": "1124197579412",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 12,
+        "kind": "native_stop_riding_return",
+        "facts": {
+          "native_vehicle": "0",
+          "native_siding": "0",
+          "native_car": 0,
+          "send_position_update_time": "0",
+          "native_cooldown": 0,
+          "native_shift_holding_ticks": 0.0,
+          "native_local_position": [
+            -0.699999988079071,
+            0.5,
+            -1.300000011920929
+          ],
+          "returned_normally": true
+        }
+      },
+      {
+        "sequence": 32,
+        "observation_nanos": "1124197599191",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 11,
+        "kind": "client_exit_handler_return",
+        "facts": {
+          "returned_normally": true
+        }
+      },
+      {
+        "sequence": 33,
+        "observation_nanos": "1124197734030",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 15,
+        "kind": "native_transport_consumer_begin",
+        "facts": {
+          "scheduled_call": 14,
+          "scope": "Original byte-array consumer invocation; no client/world reads here.",
+          "segment_bytes": 1024
+        }
+      },
+      {
+        "sequence": 34,
+        "observation_nanos": "1124197763824",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 15,
+        "kind": "native_transport_consumer_return",
+        "facts": {
+          "returned_normally": true
+        }
+      },
+      {
+        "sequence": 35,
+        "observation_nanos": "1124221216112",
+        "thread": "Server thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 16,
+        "kind": "allow_packet_begin",
+        "facts": {
+          "packet_vehicle": "770785701698063435",
+          "packet_siding": "4056638662263355337",
+          "packet_car": -1,
+          "packet_player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "packet_local_position": [
+            -0.699999988079071,
+            0.5,
+            -1.300000011920929
+          ],
+          "packet_characters": 356
+        }
+      },
+      {
+        "sequence": 36,
+        "observation_nanos": "1124221330360",
+        "thread": "Server thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 16,
+        "kind": "allow_packet_return",
+        "facts": {
+          "returned_normally": true,
+          "original_boolean_result": true,
+          "evaluated_operands": {},
+          "operand_order": [],
+          "operand_capture_available": true,
+          "operand_omissions": 0,
+          "operand_scope": "Original call returns in original order only. Absent operands were not captured; short-circuited operands remain unknown. No reconstructed re-evaluation."
+        }
+      }
+    ],
+    "guide_context_limit": 3,
+    "guide_contexts_dropped": 0,
+    "guide_first_limit": 2,
+    "guide_last_limit": 6,
+    "guide_plan_node_limit": 32,
+    "guide_observations": [],
+    "guide_scope": "Original returned path and actual guide branches only; compound branch labels do not identify an unrecorded operand. Same-phase/waypoint inputs coalesce. Latest nonnull-body row is retained separately with its own observed time/phase; it is not a new sample at a later bodyless invalidation. No additional support/world/authority query.",
+    "admission_operand_limit": 24,
+    "output_bytes_limit": 131072,
+    "scope": "Actual original-call sequence only; scheduling, per-segment transport invocation, authority result and exit delivery are distinct. No packet receipt or native admission is inferred from motion or a scheduling return.",
+    "limits": "Racing cross-thread scalar observations; finite retention can omit intermediate events or older contexts. Call returns after terminal closure are not captured; original delayed callbacks are still forwarded. Passive nanos never govern fixture/native work. Instrumentation overhead is not measured; no prior failure cause is established.",
+    "observation_profile": "FERRY",
+    "local_start_context_limit": 3,
+    "local_start_calls_total": 151,
+    "local_start_returns_observed": 151,
+    "local_start_contexts_dropped": 0,
+    "local_start_observations": [
+      {
+        "latest_call": 151,
+        "box_contains_returns": 26,
+        "retained_calls": [
+          {
+            "box_contains_true": 0,
+            "native_after": {
+              "native_vehicle": "0",
+              "native_siding": "0",
+              "native_car": 0,
+              "send_position_update_time": "0",
+              "native_cooldown": 5,
+              "native_shift_holding_ticks": 0.0,
+              "native_local_position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "return_nanos": "1120793302833",
+            "can_mount_vehicle": "770785701698063435",
+            "session": 1,
+            "native_before": {
+              "native_vehicle": "0",
+              "native_siding": "0",
+              "native_car": 0,
+              "send_position_update_time": "0",
+              "native_cooldown": 5,
+              "native_shift_holding_ticks": 0.0,
+              "native_local_position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "returned_normally": true,
+            "start_call": 1,
+            "context": 1,
+            "thread": "Render thread",
+            "first_matching_box_call": {},
+            "original_can_mount_result": true,
+            "box_contains_returns": 1,
+            "arguments": {
+              "vehicle": "770785701698063435",
+              "depot": "-6192325726921147533",
+              "local_position": [
+                3.0,
+                1.0,
+                0.4380079577363176
+              ],
+              "yaw": 1.5707963267948966,
+              "car": 0,
+              "siding": "4056638662263355337"
+            },
+            "first_box_call": {
+              "original_call_index": 1,
+              "local_position": [
+                3.0,
+                1.0,
+                0.4380079577363176
+              ],
+              "box": [
+                1.125,
+                1.0,
+                -1.0,
+                1.5,
+                1.0,
+                0.75
+              ],
+              "original_result": false
+            },
+            "can_mount_captured": true,
+            "can_mount_returns": 1,
+            "begin_nanos": "1120792918115"
+          },
+          {
+            "box_contains_true": 0,
+            "native_after": {
+              "native_vehicle": "0",
+              "native_siding": "0",
+              "native_car": 0,
+              "send_position_update_time": "0",
+              "native_cooldown": 5,
+              "native_shift_holding_ticks": 0.0,
+              "native_local_position": [
+                -0.699999988079071,
+                0.5,
+                -1.300000011920929
+              ]
+            },
+            "return_nanos": "1152650291115",
+            "can_mount_vehicle": "770785701698063435",
+            "session": 1,
+            "native_before": {
+              "native_vehicle": "0",
+              "native_siding": "0",
+              "native_car": 0,
+              "send_position_update_time": "0",
+              "native_cooldown": 5,
+              "native_shift_holding_ticks": 0.0,
+              "native_local_position": [
+                -0.699999988079071,
+                0.5,
+                -1.300000011920929
+              ]
+            },
+            "returned_normally": true,
+            "start_call": 151,
+            "context": 1,
+            "thread": "Render thread",
+            "first_matching_box_call": {},
+            "original_can_mount_result": true,
+            "box_contains_returns": 0,
+            "arguments": {
+              "vehicle": "770785701698063435",
+              "depot": "-6192325726921147533",
+              "local_position": [
+                -95.30000001192093,
+                -13.0,
+                17.841362587049378
+              ],
+              "yaw": -1.5707963267948966,
+              "car": 0,
+              "siding": "4056638662263355337"
+            },
+            "first_box_call": {},
+            "can_mount_captured": true,
+            "can_mount_returns": 1,
+            "begin_nanos": "1152650268171"
+          },
+          {
+            "box_contains_true": 1,
+            "native_after": {
+              "native_vehicle": "770785701698063435",
+              "native_siding": "4056638662263355337",
+              "native_car": 0,
+              "send_position_update_time": "0",
+              "native_cooldown": 5,
+              "native_shift_holding_ticks": 0.0,
+              "native_local_position": [
+                1.2742848862942537,
+                1.0,
+                -0.4953678783131181
+              ]
+            },
+            "return_nanos": "1121804624498",
+            "can_mount_vehicle": "770785701698063435",
+            "session": 1,
+            "native_before": {
+              "native_vehicle": "0",
+              "native_siding": "0",
+              "native_car": 0,
+              "send_position_update_time": "0",
+              "native_cooldown": 5,
+              "native_shift_holding_ticks": 0.0,
+              "native_local_position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "returned_normally": true,
+            "start_call": 6,
+            "context": 1,
+            "thread": "Render thread",
+            "first_matching_box_call": {
+              "original_call_index": 1,
+              "local_position": [
+                1.2742848862942537,
+                1.0,
+                -0.4953678783131181
+              ],
+              "box": [
+                1.125,
+                1.0,
+                -1.0,
+                1.5,
+                1.0,
+                0.75
+              ],
+              "original_result": true
+            },
+            "original_can_mount_result": true,
+            "box_contains_returns": 1,
+            "arguments": {
+              "vehicle": "770785701698063435",
+              "depot": "-6192325726921147533",
+              "local_position": [
+                1.2742848862942537,
+                1.0,
+                -0.4953678783131181
+              ],
+              "yaw": 1.5707963267948966,
+              "car": 0,
+              "siding": "4056638662263355337"
+            },
+            "first_box_call": {
+              "original_call_index": 1,
+              "local_position": [
+                1.2742848862942537,
+                1.0,
+                -0.4953678783131181
+              ],
+              "box": [
+                1.125,
+                1.0,
+                -1.0,
+                1.5,
+                1.0,
+                0.75
+              ],
+              "original_result": true
+            },
+            "can_mount_captured": true,
+            "can_mount_returns": 1,
+            "begin_nanos": "1121804558160"
+          }
+        ],
+        "can_mount_returns": 151,
+        "intermediate_call_details_omitted": 148,
+        "can_mount_true_calls": 151,
+        "returns_observed": 151,
+        "exceptional_returns": 0,
+        "session": 1,
+        "first_call": 1,
+        "first_floor_match_call": 6,
+        "context": 1,
+        "box_contains_true": 2
+      }
+    ],
+    "local_start_scope": "Actual startRiding calls for the armed actor and selected vehicle/car only. First/latest/first floor-match return per retained context; first/first matching original box calls within each. Counts include other observed returns, not unevaluated predicates. Native field snapshots are not an authority acknowledgement. In-flight or omitted calls cannot prove absence."
+  },
+  "observer_protection": {
+    "entry_entity_invulnerable": false,
+    "entity_or_ability_state_modified": false,
+    "entry_server_tick": 192,
+    "entry_game_mode": "spectator",
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "cancelled_mob_damage_events": 0,
+    "entry_ability_invulnerable": true,
+    "policy": "noncombat_customer_mob_damage_guard_v1",
+    "active": false,
+    "scope": "Only Mob-sourced incoming damage to this exact disposable customer during transport observation. Fall, drowning, vehicle and world damage remain authoritative."
+  },
+  "scope": "Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.",
+  "world": {
+    "countries": 8,
+    "facilities": 81,
+    "coastal_exclusions": [],
+    "identities": {
+      "construction": "a12d9164c403d98439b4c827999180ea73ca33a1824bab0e90dae36958d3bca7",
+      "roads": "245d475c42c5bed0eee61fac0d6451d90911f2d093a80dd0fafdf1917ecb36bf",
+      "facilities": "dbeb68a1fc0118464ded9518e6ffbf603c7021fc26fad3fd8e50f6e07b775c56",
+      "cities": "f458821092d3af2d00e9a2791e5d10c7cd3d5b2331ce316d80abd76801a7a3c7",
+      "rail": "57166cc51102433fcdd17c4464448530a53b2480dc35f545ca92f0d864bd39f3"
+    },
+    "showcase_country": 1,
+    "country_size": 4096,
+    "admitted_sites": [
+      {
+        "capital": true,
+        "city": 0,
+        "country": 1
+      },
+      {
+        "capital": false,
+        "city": 1,
+        "country": 5
+      }
+    ],
+    "native_rail_segments": 75,
+    "road_vertices": 1565,
+    "regional_sites_per_country": 3,
+    "coastal_sites": 2,
+    "rail_omissions": [
+      "f/1/0/airport/0:no_clear_native_airport_approach:[1:[f/1/0/resource_depot/0], -1:[road_clearance/41/-4390]]"
+    ],
+    "seed": 70
+  },
+  "facilities": {},
+  "services": {},
+  "reload": {},
+  "journeys": {},
+  "explicit_chunk_requests": 0,
+  "checks": [
+    "acknowledged the visible native MTR beta warning through Escape",
+    "title screen ready",
+    "open ordinary new-world screen with exact native runtimes",
+    "native world settings ready",
+    "choose reproducible normal terrain and disposable observation rules",
+    "open Hunters and Gates creation tab",
+    "open creation settings",
+    "creation settings ready",
+    "open country editor",
+    "country editor ready",
+    "choose the declared countries with capitals and regional cities",
+    "enable the actual physical city creation option",
+    "apply the native creation draft",
+    "request creation screenshot",
+    "creation screenshot captured",
+    "return from country editor",
+    "return to native world creation",
+    "create the real modern world",
+    "fresh world joined",
+    "retain the actual customer identity",
+    "verify the automatic full-world activation",
+    "require naturally admitted connected ferry ports",
+    "automatic native ferry registration and depot paths ready",
+    "begin observed ferry journey cost window",
+    "protect the disposable noncombat ferry observer from mob attacks",
+    "select normally generated coastal_ferry stops",
+    "explore only coastal_ferry endpoint footprints",
+    "verify completed coastal_ferry endpoints",
+    "close the previous native menu before coastal_ferry tickets",
+    "approach the real coastal_ferry tickets lectern",
+    "coastal_ferry tickets physical lectern synchronized",
+    "coastal_ferry tickets native counter approach settled",
+    "coastal_ferry tickets actual client ray reaches its lectern",
+    "use the actual coastal_ferry tickets lectern",
+    "coastal_ferry tickets authenticated menu opened",
+    "open the native TRAVEL section for coastal_ferry tickets",
+    "coastal_ferry tickets requested section ready",
+    "filter actual coastal_ferry departures",
+    "record coastal_ferry native wallet and existing tickets",
+    "buy actual coastal_ferry ticket",
+    "verify one paid coastal_ferry ticket",
+    "request coastal_ferry_ticket screenshot",
+    "coastal_ferry_ticket screenshot captured",
+    "close coastal_ferry ticket menu",
+    "approach the generated coastal_ferry origin platform",
+    "coastal_ferry actual platform synchronized",
+    "wait for the paid coastal_ferry leg 1 departure"
+  ],
+  "screenshots": {
+    "coastal_ferry_ticket": {
+      "message": "Ticket reserved for 2 gold; boarding eligibility in 0 game seconds.",
+      "section": "TRAVEL",
+      "width": 1280,
+      "view": "CityTerminalScreen",
+      "gold": 999998,
+      "sha256": "c26a7e5081188698ecbb92de5da0d4e33ba1f818d3b01b8efb0561f2ffb340be",
+      "world_frame": 2110,
+      "sampled_colors": 506,
+      "height": 720,
+      "filename": "coastal_ferry_ticket.png"
+    },
+    "creation": {
+      "creation": true,
+      "result_status": "draft_applied",
+      "screen": "huntersgates_countries",
+      "sha256": "0467ef35d4d33edd6a092e675938cbc79ebb2803a972ae275b82e0ec512d269d",
+      "filename": "creation.png",
+      "world_frame": 0,
+      "width": 1280,
+      "physical_cities": true,
+      "dashboard_contrast": true,
+      "sampled_colors": 112,
+      "page": "CREATION",
+      "height": 720,
+      "view": "CountryScreen"
+    }
+  }
+}

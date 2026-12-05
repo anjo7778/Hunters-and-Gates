@@ -1,0 +1,11 @@
+(function(base,candidate,derivation,H){
+"use strict";const d=JSON.parse(derivation),checks=[];const ok=(n,v)=>{if(!v)throw Error(n);checks.push(n);};
+ok("fixed baseline8057",H.identity(base).git_blob==="8057afe49d5bb603e617de1fa3bef07c7e42ff2a");
+ok("full baseline identity",JSON.stringify(H.identity(base))===JSON.stringify(d.baseline));ok("full candidate identity",JSON.stringify(H.identity(candidate))===JSON.stringify(d.candidate));
+ok("exact three header edits",d.edits.length===3);ok("fixed sole parent",d.base_commit==="f17427ed6250b529999c92a4d1f3759df0da42cc");
+ok("fixed new branch",d.branch==="diagnostic/phase6-ferry-native-floor-clamp-observation-20261205");ok("fixed new path",d.candidate_path===".github/workflows/phase6-ferry-native-floor-clamp-observation.yml");
+let text=base;for(const e of d.edits){ok("header-only offset "+e.label,e.index_utf16>=0&&e.index_utf16<text.indexOf("jobs:\n"));ok("one original header literal "+e.label,text.indexOf(e.before)===e.index_utf16&&text.indexOf(e.before,e.index_utf16+1)<0);ok("exact forward literal "+e.label,text.slice(e.index_utf16,e.index_utf16+e.before.length)===e.before);text=text.slice(0,e.index_utf16)+e.after+text.slice(e.index_utf16+e.before.length);}ok("whole forward",text===candidate);
+for(const e of [...d.edits].reverse()){ok("exact reverse literal "+e.label,text.slice(e.index_utf16,e.index_utf16+e.after.length)===e.after);text=text.slice(0,e.index_utf16)+e.before+text.slice(e.index_utf16+e.after.length);}ok("whole reverse",text===base);
+const suffix=base.slice(base.indexOf("jobs:\n"));ok("whole original jobs exact",candidate.slice(candidate.indexOf("jobs:\n"))===suffix);ok("whole jobs2466",H.identity(suffix).size_bytes===2466);ok("fixed whole jobs identity",H.identity(suffix).git_blob==="0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8");ok("recorded whole jobs identity",JSON.stringify(H.identity(suffix))===JSON.stringify(d.whole_jobs));ok("nine original steps",suffix.match(/^      - /gm).length===9);
+return{schema:1,kind:"ferry_native_floor_clamp_wrapper_static_proof",passed:true,checks_passed:checks.length,checks,baseline:H.identity(base),candidate:H.identity(candidate),whole_jobs:H.identity(suffix),edits:3,scope:"Whole immutable wrapper forward/reverse checks only. No source/native/runtime/ref/original endpoint action."};
+})

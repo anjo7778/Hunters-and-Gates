@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "owned_dependency_repeated_static_prose_compaction",
+  "baseline": {
+    "size_bytes": 42779,
+    "sha256": "cfbc72a5aab00c38205238b2ad259ac235cc6aa9788ecbe761885d2fa799ce70",
+    "git_blob": "f3a78256106e66e031c9cf09ed093664debc3397"
+  },
+  "candidate": {
+    "size_bytes": 42643,
+    "sha256": "3202d1ab2e1539ce1687fd07888cbe48867b904b0b4b440c7ada05bec909304d",
+    "git_blob": "419f10b24c478b08056392b79614a76c10df41c4"
+  },
+  "edit": {
+    "label": "retain explanatory context prose once in receipt, not per row",
+    "index_utf16": 17984,
+    "old": "                \"holder_identity_hint\",target.holderIdentity(),\"phase\",target.phase(),\n                \"scope\",\"Same held owner; task reference matched at entry; actual native holder argument; synchronous call stack only\");",
+    "new": "                \"holder_identity_hint\",target.holderIdentity(),\"phase\",target.phase());"
+  },
+  "retained_common_explanation": "Same held owner; task reference matched at entry; actual native holder argument; synchronous call stack only",
+  "preserved": "All six actual origin/sequence/identity/phase fields remain exact. No matching, native calls, scope lifetime, counters, 8-key retention, or 32 KiB/512-character guard changes.",
+  "reason": "Remove repeated static prose from up to ten dependency maps so a conservative fully populated ASCII projection fits the unchanged bound; this is a static serialization projection, not runtime evidence."
+}

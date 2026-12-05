@@ -1,0 +1,34 @@
+[
+  {
+    "path": "docs/evidence/phase6-modern-owned-dependency-observer/independent-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3de47ba7e1bea683b36a5902161027f6222530c3",
+    "size_bytes": 13104,
+    "sha256": "5efd8e7e062b92eb3dd17327fd23ef108750a5e78b1305d87bb06a81f4e0d146"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-owned-dependency-observer/independent-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2fd41cd8b084092d2078b83e5bbba03b22b2a448",
+    "size_bytes": 128656,
+    "sha256": "5462d03680f1ebec7ef02d0939072537b2ad204fbab8f700b78477bd0fea0792"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-owned-dependency-observer/independent-source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fc1017fbf5bae50c1250c6c14043f75b1d319695",
+    "size_bytes": 78147,
+    "sha256": "3b6a6d5c0d79f226b02cde89f030282cb6af4b4c2ed92049356e3e1a91aa1259"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-owned-dependency-observer/independent-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "eda4a3966fc5e470eb775be8001c967b813dde96",
+    "size_bytes": 7604,
+    "sha256": "529565e21a1c596b0a96eccc34382a572fba54840d7827831835fd4abfe18b5d"
+  }
+]

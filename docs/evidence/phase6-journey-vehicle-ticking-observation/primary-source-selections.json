@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "kind": "journey_vehicle_witness_exact_original_source_selections",
+  "base_commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "selections": [
+    {
+      "label": "Original ServerLevel tick declared locals, outer gates, per-entity lambda and manager receiver",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "first_line": 333,
+      "last_line": 434,
+      "start_utf8_byte": 15762,
+      "end_utf8_byte": 19979,
+      "selection": {
+        "size_bytes": 4217,
+        "sha256": "fa8c07aee2d031904858d9b8532a31574da0d8156fc71374ffe6e411c78697e2",
+        "git_blob": "f67aeb6dc39eeec1f649091744db102b309b9144"
+      },
+      "text": "    public void tick(BooleanSupplier p_8794_) {\n        ProfilerFiller profilerfiller = this.getProfiler();\n        this.handlingTick = true;\n        TickRateManager tickratemanager = this.tickRateManager();\n        boolean flag = tickratemanager.runsNormally();\n        if (flag) {\n            profilerfiller.push(\"world border\");\n            this.getWorldBorder().tick();\n            profilerfiller.popPush(\"weather\");\n            this.advanceWeatherCycle();\n        }\n\n        int i = this.getGameRules().getInt(GameRules.RULE_PLAYERS_SLEEPING_PERCENTAGE);\n        if (this.sleepStatus.areEnoughSleeping(i) && this.sleepStatus.areEnoughDeepSleeping(i, this.players)) {\n            if (this.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) {\n                long j = this.levelData.getDayTime() + 24000L;\n                this.setDayTime(net.neoforged.neoforge.event.EventHooks.onSleepFinished(this, j - j % 24000L, this.getDayTime()));\n            }\n\n            this.wakeUpAllPlayers();\n            if (this.getGameRules().getBoolean(GameRules.RULE_WEATHER_CYCLE) && this.isRaining()) {\n                this.resetWeatherCycle();\n            }\n        }\n\n        this.updateSkyBrightness();\n        if (flag) {\n            this.tickTime();\n        }\n\n        profilerfiller.popPush(\"tickPending\");\n        if (!this.isDebug() && flag) {\n            long k = this.getGameTime();\n            profilerfiller.push(\"blockTicks\");\n            this.blockTicks.tick(k, 65536, this::tickBlock);\n            profilerfiller.popPush(\"fluidTicks\");\n            this.fluidTicks.tick(k, 65536, this::tickFluid);\n            profilerfiller.pop();\n        }\n\n        profilerfiller.popPush(\"raid\");\n        if (flag) {\n            this.raids.tick();\n        }\n\n        profilerfiller.popPush(\"chunkSource\");\n        this.getChunkSource().tick(p_8794_, true);\n        profilerfiller.popPush(\"blockEvents\");\n        if (flag) {\n            this.runBlockEvents();\n        }\n\n        this.handlingTick = false;\n        profilerfiller.pop();\n        boolean flag1 = !this.players.isEmpty() || net.neoforged.neoforge.common.world.chunk.ForcedChunkManager.hasForcedChunks(this); // Neo: Replace vanilla's has forced chunk check with neo's that checks both the vanilla and neo added ones\n        if (flag1) {\n            this.resetEmptyTime();\n        }\n\n        if (flag1 || this.emptyTime++ < 300) {\n            profilerfiller.push(\"entities\");\n            if (this.dragonFight != null && flag) {\n                profilerfiller.push(\"dragonFight\");\n                this.dragonFight.tick();\n                profilerfiller.pop();\n            }\n\n            this.entityTickList.forEach(p_308566_ -> {\n                if (!p_308566_.isRemoved()) {\n                    if (this.shouldDiscardEntity(p_308566_)) {\n                        p_308566_.discard();\n                    } else if (!tickratemanager.isEntityFrozen(p_308566_)) {\n                        profilerfiller.push(\"checkDespawn\");\n                        p_308566_.checkDespawn();\n                        profilerfiller.pop();\n                        if (this.chunkSource.chunkMap.getDistanceManager().inEntityTickingRange(p_308566_.chunkPosition().toLong())) {\n                            Entity entity = p_308566_.getVehicle();\n                            if (entity != null) {\n                                if (!entity.isRemoved() && entity.hasPassenger(p_308566_)) {\n                                    return;\n                                }\n\n                                p_308566_.stopRiding();\n                            }\n\n                            profilerfiller.push(\"tick\");\n                            if (!p_308566_.isRemoved() && !(p_308566_ instanceof net.neoforged.neoforge.entity.PartEntity)) {\n                                this.guardEntityTick(this::tickNonPassenger, p_308566_);\n                            }\n                            profilerfiller.pop();\n                        }\n                    }\n                }\n            });\n            profilerfiller.pop();\n            this.tickBlockEntities();\n        }\n\n        profilerfiller.push(\"entityManagement\");\n        this.entityManager.tick();\n        profilerfiller.pop();\n    }\n"
+    },
+    {
+      "label": "Native discard-policy method",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "first_line": 462,
+      "last_line": 466,
+      "start_utf8_byte": 20900,
+      "end_utf8_byte": 21178,
+      "selection": {
+        "size_bytes": 278,
+        "sha256": "d3f332a169d64025fe33c37b59770d1006f6f4baf71d83ac25522c29a5b3d294",
+        "git_blob": "5c59fb22ce14694fd94a8bf85172bfebc536dcae"
+      },
+      "text": "    private boolean shouldDiscardEntity(Entity p_143343_) {\n        return this.server.isSpawningAnimals() || !(p_143343_ instanceof Animal) && !(p_143343_ instanceof WaterAnimal)\n            ? !this.server.areNpcsEnabled() && p_143343_ instanceof Npc\n            : true;\n    }\n"
+    },
+    {
+      "label": "Original tickNonPassenger and separate two-Entity tickPassenger conflict",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "first_line": 766,
+      "last_line": 800,
+      "start_utf8_byte": 34429,
+      "end_utf8_byte": 35992,
+      "selection": {
+        "size_bytes": 1563,
+        "sha256": "d0305d1fe453efb833bcb5527d914cf013d313d00e3a8d4e4c878396091c6eb2",
+        "git_blob": "466c830d9d0009483081dcfcba62eb500b17c329"
+      },
+      "text": "    public void tickNonPassenger(Entity p_8648_) {\n        p_8648_.setOldPosAndRot();\n        ProfilerFiller profilerfiller = this.getProfiler();\n        p_8648_.tickCount++;\n        this.getProfiler().push(() -> BuiltInRegistries.ENTITY_TYPE.getKey(p_8648_.getType()).toString());\n        profilerfiller.incrementCounter(\"tickNonPassenger\");\n        // Neo: Permit cancellation of Entity#tick via EntityTickEvent.Pre\n        if (!net.neoforged.neoforge.event.EventHooks.fireEntityTickPre(p_8648_).isCanceled()) {\n            p_8648_.tick();\n            net.neoforged.neoforge.event.EventHooks.fireEntityTickPost(p_8648_);\n        }\n        this.getProfiler().pop();\n\n        for (Entity entity : p_8648_.getPassengers()) {\n            this.tickPassenger(p_8648_, entity);\n        }\n    }\n\n    private void tickPassenger(Entity p_8663_, Entity p_8664_) {\n        if (p_8664_.isRemoved() || p_8664_.getVehicle() != p_8663_) {\n            p_8664_.stopRiding();\n        } else if (p_8664_ instanceof Player || this.entityTickList.contains(p_8664_)) {\n            p_8664_.setOldPosAndRot();\n            p_8664_.tickCount++;\n            ProfilerFiller profilerfiller = this.getProfiler();\n            profilerfiller.push(() -> BuiltInRegistries.ENTITY_TYPE.getKey(p_8664_.getType()).toString());\n            profilerfiller.incrementCounter(\"tickPassenger\");\n            p_8664_.rideTick();\n            profilerfiller.pop();\n\n            for (Entity entity : p_8664_.getPassengers()) {\n                this.tickPassenger(p_8664_, entity);\n            }\n        }\n    }\n"
+    },
+    {
+      "label": "Position-based range method is a distinct second global callsite",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "first_line": 1689,
+      "last_line": 1691,
+      "start_utf8_byte": 69672,
+      "end_utf8_byte": 69904,
+      "selection": {
+        "size_bytes": 232,
+        "sha256": "ffa0a81a721797a13f449e28b860ea073b56d2b72151f9e04a0368238948aba7",
+        "git_blob": "e56973ce1f79f6c412093e96d1f2d3163bae6edb"
+      },
+      "text": "    public boolean isPositionEntityTicking(BlockPos p_143341_) {\n        return this.entityManager.canPositionTick(p_143341_) && this.chunkSource.chunkMap.getDistanceManager().inEntityTickingRange(ChunkPos.asLong(p_143341_));\n    }\n"
+    },
+    {
+      "label": "Original concrete ServerLevel lifecycle callback bodies",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "first_line": 1726,
+      "last_line": 1740,
+      "start_utf8_byte": 70965,
+      "end_utf8_byte": 71479,
+      "selection": {
+        "size_bytes": 514,
+        "sha256": "94a271a582e5e7abab62c295b0965064200761da8b7e227bb01348e345f88565",
+        "git_blob": "2bf52ca7cec8aa632fffff58421194b598d16fe7"
+      },
+      "text": "    final class EntityCallbacks implements LevelCallback<Entity> {\n        public void onCreated(Entity p_143355_) {\n        }\n\n        public void onDestroyed(Entity p_143359_) {\n            ServerLevel.this.getScoreboard().entityRemoved(p_143359_);\n        }\n\n        public void onTickingStart(Entity p_143363_) {\n            ServerLevel.this.entityTickList.add(p_143363_);\n        }\n\n        public void onTickingEnd(Entity p_143367_) {\n            ServerLevel.this.entityTickList.remove(p_143367_);\n        }\n"
+    },
+    {
+      "label": "Entity manager generic bound and callback/lookup fields",
+      "source": {
+        "size_bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "first_line": 32,
+      "last_line": 53,
+      "start_utf8_byte": 1122,
+      "end_utf8_byte": 2616,
+      "selection": {
+        "size_bytes": 1494,
+        "sha256": "9838d4c744ec95eb26bb0ad8cfd19952bf8478f65e34a1118777b63466c3b52a",
+        "git_blob": "09ceef9f5805f74e675e0fc747f2f1a9d626c21a"
+      },
+      "text": "public class PersistentEntitySectionManager<T extends EntityAccess> implements AutoCloseable {\n    static final Logger LOGGER = LogUtils.getLogger();\n    final Set<UUID> knownUuids = Sets.newHashSet();\n    final LevelCallback<T> callbacks;\n    private final EntityPersistentStorage<T> permanentStorage;\n    private final EntityLookup<T> visibleEntityStorage;\n    final EntitySectionStorage<T> sectionStorage;\n    private final LevelEntityGetter<T> entityGetter;\n    private final Long2ObjectMap<Visibility> chunkVisibility = new Long2ObjectOpenHashMap<>();\n    private final Long2ObjectMap<PersistentEntitySectionManager.ChunkLoadStatus> chunkLoadStatuses = new Long2ObjectOpenHashMap<>();\n    private final LongSet chunksToUnload = new LongOpenHashSet();\n    private final Queue<ChunkEntities<T>> loadingInbox = Queues.newConcurrentLinkedQueue();\n\n    public PersistentEntitySectionManager(Class<T> p_157503_, LevelCallback<T> p_157504_, EntityPersistentStorage<T> p_157505_) {\n        this.visibleEntityStorage = new EntityLookup<>();\n        this.sectionStorage = new EntitySectionStorage<>(p_157503_, this.chunkVisibility);\n        this.chunkVisibility.defaultReturnValue(Visibility.HIDDEN);\n        this.chunkLoadStatuses.defaultReturnValue(PersistentEntitySectionManager.ChunkLoadStatus.FRESH);\n        this.callbacks = p_157504_;\n        this.permanentStorage = p_157505_;\n        this.entityGetter = new LevelEntityGetterAdapter<>(this.visibleEntityStorage, this.sectionStorage);\n    }\n"
+    },
+    {
+      "label": "Exact native lifecycle methods",
+      "source": {
+        "size_bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "first_line": 126,
+      "last_line": 132,
+      "start_utf8_byte": 5248,
+      "end_utf8_byte": 5432,
+      "selection": {
+        "size_bytes": 184,
+        "sha256": "e572704fe0138c7cc8dd05ca5258abdd259936416a5073a701432dce88d19d07",
+        "git_blob": "dbf859cb9185a914453f978f3892f56b53cb4293"
+      },
+      "text": "    void startTicking(T p_157565_) {\n        this.callbacks.onTickingStart(p_157565_);\n    }\n\n    void stopTicking(T p_157571_) {\n        this.callbacks.onTickingEnd(p_157571_);\n    }\n"
+    },
+    {
+      "label": "Actual registration lookup and separate blocker lookup",
+      "source": {
+        "size_bytes": 70719,
+        "sha256": "fafd4d13fe8647de2ff883b789376f67e52cb91fe0c0f0e4c0065d1d3c89ec41",
+        "git_blob": "33be2c873a69e71acb3f0742ea6096b9e16545f8"
+      },
+      "first_line": 755,
+      "last_line": 807,
+      "start_utf8_byte": 60990,
+      "end_utf8_byte": 66714,
+      "selection": {
+        "size_bytes": 5724,
+        "sha256": "961ee10659b86be4995772c9341e4436ca1c45343560df6bfad92a970ffd7101",
+        "git_blob": "7bfa65af66e6bfcedaed602397afd894dbf4e77f"
+      },
+      "text": "    public static Map<String,String> diagnostics(ServerLevel level,UUID vehicleId){\n        var state=TransportService.state(level.getServer());var vehicle=state==null?null:state.vehicle(vehicleId);\n        if(vehicle==null)return Map.of(\"state\",\"unknown_registration\");\n        Entity raw=level.getEntity(vehicle.entityId());\n        if(!(raw instanceof AutomobileEntity auto))return Map.of(\"state\",\"no_loaded_native_vehicle\",\"status\",vehicle.status().name());\n        Map<String,String> result=new java.util.LinkedHashMap<>();\n        result.put(\"position\",auto.position().toString());result.put(\"speed\",Float.toString(auto.getHSpeed()));\n        result.put(\"yaw\",Float.toString(auto.getYRot()));result.put(\"nativeTicks\",Integer.toString(auto.tickCount));\n        result.put(\"nativeHitboxes\",auto.hitboxes.stream().filter(h->!h.isRemoved()).limit(8).map(h->h.getBoundingBox().toString()).toList().toString());\n        result.put(\"input\",auto.input.accelerating+\"/\"+auto.input.braking+\"/\"+auto.input.steering);\n        result.put(\"front\",auto.getFrontAttachment().getClass().getSimpleName());\n        if(auto.getFrontAttachment() instanceof CityAutopilotAttachment driver){\n            result.put(\"driverStop\",driver.stopReason());result.put(\"driverCommand\",driver.commandDescription());\n            if(driver.blockingVehicle()!=null){\n                result.put(\"blockingVehicle\",driver.blockingVehicle().toString());\n                Entity obstacle=level.getEntity(driver.blockingVehicle());\n                if(obstacle instanceof AutomobileEntity other){\n                    result.put(\"blockingPosition\",other.position().toString());result.put(\"blockingYaw\",Float.toString(other.getYRot()));\n                    result.put(\"blockingSpeed\",Float.toString(other.getHSpeed()));result.put(\"blockingNativeTicks\",Integer.toString(other.tickCount));\n                    result.put(\"blockingEntityTicking\",Boolean.toString(level.isPositionEntityTicking(other.blockPosition())));\n                    result.put(\"blockingHitboxes\",other.hitboxes.stream().filter(h->!h.isRemoved()).limit(8).map(h->h.getBoundingBox().toString()).toList().toString());\n                    result.put(\"blockingPassengers\",other.getPassengers().stream().limit(8).map(p->p.getClass().getSimpleName()+\"/\"+p.getUUID()).toList().toString());\n                    if(other.getFrontAttachment() instanceof CityAutopilotAttachment otherDriver){\n                        result.put(\"blockingDriverStop\",otherDriver.stopReason());result.put(\"blockingDriverCommand\",otherDriver.commandDescription());\n                    }\n                    Drive otherDrive=ACTIVE.getOrDefault(level,Map.of()).get(other.getUUID());\n                    Trip otherTrip=otherDrive==null?null:state.trip(otherDrive.tripId());\n                    result.put(\"blockingTrip\",otherTrip==null?\"none\":otherTrip.id()+\"/\"+otherTrip.actor()+\"/\"+otherTrip.status()+\"/route=\"+otherTrip.currentRoute());\n                }\n            }\n        }\n        result.put(\"controller\",String.valueOf(auto.getControllingPassenger()==null?null:auto.getControllingPassenger().getUUID()));\n        result.put(\"passengers\",auto.getPassengers().stream().map(e->e.getUUID().toString()).toList().toString());\n        result.put(\"boardingTicks\",Long.toString(Math.max(0,auto.getPersistentData().getLong(BOARD_UNTIL)-level.getGameTime())));\n        result.put(\"stuckTicks\",Integer.toString(auto.getPersistentData().getInt(STUCK)));\n        Drive drive=ACTIVE.getOrDefault(level,Map.of()).get(auto.getUUID());\n        if(drive==null){result.put(\"state\",\"not_in_active_driver_registry\");return Map.copyOf(result);}\n        Trip trip=state.trip(drive.tripId());Route route=trip==null?null:state.route(trip.currentRoute());\n        double progress=drive.path.project(auto.getX(),auto.getZ(),Math.max(0,auto.getPersistentData().getDouble(PROGRESS)));\n        var target=lookAhead(drive.path,progress,auto);Vec3 targetPos=new Vec3(target.x(),target.y(),target.z());\n        result.put(\"progress\",progress+\"/\"+drive.path.distance());result.put(\"target\",targetPos.toString());\n        result.put(\"routeAvailable\",Boolean.toString(state.available(route)));\n        result.put(\"loadedAhead\",Boolean.toString(loadedAhead(level,auto.blockPosition(),BlockPos.containing(targetPos))));\n        result.put(\"pavementAhead\",Boolean.toString(pavementAhead(level,drive.path,progress,Math.max(1.25,auto.getBbWidth()/2.0))));\n        result.put(\"clear\",Boolean.toString(AutomobilityAdapter.clearRoad(level,RoadConstructionServer.planFor(level).orElse(null),targetPos,Math.max(2.5,auto.getBbWidth()),Math.max(3,auto.getBbHeight()))));\n        result.put(\"clearancePolicy\",\"completed_per_column_grade\");\n        double width=Math.max(2.5,auto.getBbWidth()),height=Math.max(3,auto.getBbHeight());\n        var clearance=new net.minecraft.world.phys.AABB(targetPos.x-width/2,targetPos.y+.1,targetPos.z-width/2,targetPos.x+width/2,targetPos.y+height,targetPos.z+width/2);\n        result.putAll(blockDiagnostics(level,clearance));\n        result.put(\"clearanceEntities\",level.getEntities((Entity)null,clearance).stream().limit(12).map(e->e.getClass().getSimpleName()+\"/\"+e.getUUID()+\"@\"+e.position()+(e instanceof HitboxEntity hitbox&&hitbox.automobile()!=null?\" owner=\"+hitbox.automobile().getUUID():\"\")).toList().toString());\n        result.put(\"clearanceEntityShapes\",Integer.toString(level.getEntityCollisions(null,clearance).size()));\n        result.putAll(com.huntersandgates.transport.roads.RoadFurnitureServer.diagnostics(level,auto.position(),targetPos,auto.getLookAngle(),auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList()));\n        result.put(\"state\",\"active\");return Map.copyOf(result);\n"
+    },
+    {
+      "label": "Already verified road body and original completion checks",
+      "source": {
+        "size_bytes": 57072,
+        "sha256": "75cd3ba68803653d2360ada91650f043aa6065bd55563ef50d9cca551f3b65ff",
+        "git_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+      },
+      "first_line": 201,
+      "last_line": 227,
+      "start_utf8_byte": 12898,
+      "end_utf8_byte": 15754,
+      "selection": {
+        "size_bytes": 2856,
+        "sha256": "cc7fc76ab93551ae8b1fcbe51ac98c78d7bef7110ce26f6e18d622ea41e90cd1",
+        "git_blob": "d8e3ffa3751c0e9c6dce25bb952a9f45621ff3d9"
+      },
+      "text": "        h.serverAction(\"verify the real \"+ride.name+\" vehicle and native passenger seat\",p->{\n            var ticket=TransportService.trip(p.server,ride.ticket);var state=TransportService.state(p.server);\n            require(ticket!=null&&ticket.materialized()&&p.getVehicle() instanceof AutomobileEntity,\"Native boarding did not create an actual passenger journey\");\n            var vehicle=state.vehicle(ticket.vehicle());var body=(AutomobileEntity)p.getVehicle();\n            require(vehicle!=null&&vehicle.entityId().equals(body.getUUID())&&vehicle.id().equals(ticket.vehicle()),\"Boarded vehicle is not the ticket's saved native identity\");\n            String expected=ride.mode==TransportState.Mode.BUS?\"huntersgates:city_bus\":\"huntersgates:city_taxi\";\n            require(vehicle.model().equals(expected)&&body.getFrame().model().modelId().equals(modelId(expected)),\"Passenger service used an unexpected original vehicle model\");\n            ride.vehicle=vehicle.id();ride.entity=body.getUUID();ride.startTick=ride.lastTick=p.serverLevel().getGameTime();\n            ride.previousPosition=body.position();riding=ride;sample(p,ride);\n        });\n        h.action(\"show the actual \"+ride.name+\" passenger vehicle\",()->{mc.options.hideGui=true;mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);});\n        h.waitFor(ride.name+\" native client passenger synchronized\",()->ridingScene(ride));\n        h.capture(ride.name+\"_boarded\",false,()->ridingScene(ride));\n        h.serverAwait(\"observe initial continuous \"+ride.name+\" road movement\",p->observe(p,ride,Math.min(48,ride.path.distance()/4.0)));\n        h.capture(ride.name+\"_moving\",false,()->ridingScene(ride));\n        for(int i=1;i<=MAX_CHECKPOINTS;i++){\n            final int checkpoint=i*CHECKPOINT_METRES;\n            h.serverAwait(ride.name+\" travelled checkpoint \"+checkpoint+\"m\",p->observe(p,ride,Math.min(checkpoint,ride.path.distance())));\n        }\n        h.serverAwait(\"verify actual \"+ride.name+\" alighting at the generated destination\",p->{\n            if(!observe(p,ride,ride.path.distance()))return false;\n            if(!ride.arrived)return false;\n            require(!p.isPassenger()&&p.distanceToSqr(Vec3.atBottomCenterOf(ride.destination.entrance()))<9,\"The completed ticket did not alight at its actual destination\");\n            require(ride.travelled>=Math.max(32,ride.path.distance()*.70),\"The native vehicle did not visibly travel the surveyed route\");\n            require(!crossBorder||ride.countries.contains(ride.origin.countryId())&&ride.countries.contains(ride.destination.countryId()),\"The taxi did not physically enter both countries\");\n            require(PlayerGuildFunds.balance(p)==ride.goldAfter,\"A road journey charged native gold again after its ticket purchase\");\n            riding=null;h.receipt(ride.name+\"_journey\",journeyReceipt(ride));return true;\n"
+    },
+    {
+      "label": "Original road held body, identifiers, scalar clock and diagnostic call",
+      "source": {
+        "size_bytes": 57072,
+        "sha256": "75cd3ba68803653d2360ada91650f043aa6065bd55563ef50d9cca551f3b65ff",
+        "git_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+      },
+      "first_line": 314,
+      "last_line": 348,
+      "start_utf8_byte": 23934,
+      "end_utf8_byte": 27498,
+      "selection": {
+        "size_bytes": 3564,
+        "sha256": "97423269f89cbcc2e500639b0e8986c5c9dcc85b186880329f0d9ff334c335b8",
+        "git_blob": "9d60ab4f54eb317bd31c994c91c9d658bcbcabbb"
+      },
+      "text": "    private boolean observe(ServerPlayer p,Ride ride,double checkpoint){\n        if(ride.arrived)return true;\n        var ticket=TransportService.trip(p.server,ride.ticket);require(ticket!=null,\"A paid road ticket disappeared during travel\");\n        if(ticket.status()==TransportState.Status.ARRIVED){\n            ride.arrived=true;ride.arrivalTick=p.serverLevel().getGameTime();\n            ride.countries.add(CountryServer.data(p.server).state().countryAt(p.getX(),p.getZ()));\n            ride.samples.add(Map.of(\"tick\",ride.arrivalTick,\"event\",\"native destination alighting\",\"position\",point(p.position())));return true;\n        }\n        require(!ticket.terminal()&&ticket.materialized()&&p.getVehicle() instanceof AutomobileEntity,\"Physical road travel was replaced by a nonphysical or failed outcome\");\n        AutomobileEntity auto=(AutomobileEntity)p.getVehicle();\n        require(auto.getUUID().equals(ride.entity)&&ticket.vehicle().equals(ride.vehicle),\"A native passenger vehicle was replaced in the middle of a journey\");\n        long now=p.serverLevel().getGameTime(),elapsed=Math.max(0,now-ride.lastTick);\n        double movement=auto.position().distanceTo(ride.previousPosition);\n        require(movement<=4+2*elapsed,\"In-journey displacement exceeds the native physics continuity bound: \"+movement+\" blocks in \"+elapsed+\" ticks\");\n        ride.travelled+=movement;ride.maxObservedStep=Math.max(ride.maxObservedStep,movement);\n        double projected=ride.path.project(auto.getX(),auto.getZ(),ride.progress);\n        require(projected>=ride.progress-8,\"Vehicle progress jumped backward outside its native steering allowance\");\n        ride.progress=Math.max(ride.progress,projected);ride.previousPosition=auto.position();ride.lastTick=now;\n        if(now-ride.lastDiagnostic>=100){\n            ride.lastDiagnostic=now;\n            var diagnostics=com.huntersandgates.transport.vehicle.RoadTrafficServer.diagnostics(p.serverLevel(),ride.vehicle);\n            LOG.info(\"Native road journey {}: tick={} travelled={} diagnostics={}\",ride.name,now,ride.travelled,diagnostics);\n            Map<String,Object> observation=new LinkedHashMap<>();\n            observation.put(\"kind\",\"native_road\");observation.put(\"observed_tick\",now);observation.put(\"mode\",ride.mode.name());\n            observation.put(\"player\",p.getUUID().toString());observation.put(\"ticket\",ride.ticket.toString());\n            observation.put(\"native_vehicle\",ride.vehicle.toString());observation.put(\"native_entity\",auto.getUUID().toString());\n            observation.put(\"ticket_status\",ticket.status().name());observation.put(\"origin\",ride.origin.id());observation.put(\"destination\",ride.destination.id());\n            observation.put(\"position\",point(auto.position()));observation.put(\"passenger_position\",point(p.position()));\n            observation.put(\"projected_progress\",ride.progress);observation.put(\"observed_distance\",ride.travelled);observation.put(\"road_distance\",ride.path.distance());\n            observation.put(\"fare\",ride.paid);observation.put(\"gold_after_purchase\",ride.goldAfter);observation.put(\"current_gold\",PlayerGuildFunds.balance(p));\n            observation.put(\"diagnostics\",diagnostics);h.nativeJourneyEvidence(ride.name+\"_road\",Map.copyOf(observation));\n        }\n        ride.countries.add(CountryServer.data(p.server).state().countryAt(auto.getX(),auto.getZ()));\n        if(ride.samples.isEmpty()||ride.samples.size()<256&&(now-((Number)ride.samples.getLast().get(\"tick\")).longValue()>=100))sample(p,ride);\n        return ride.progress>=checkpoint;\n"
+    },
+    {
+      "label": "Announced Mixin runtime version",
+      "source": {
+        "size_bytes": 650253,
+        "sha256": "b703952ff9ad0fba0a7cc0a5e0dc568bbc0905e27b0ede9935d28de1e3d51270",
+        "git_blob": "865326ece447969faee1ac0250bf1d2be59363a2"
+      },
+      "first_line": 1128,
+      "last_line": 1128,
+      "start_utf8_byte": 130516,
+      "end_utf8_byte": 130844,
+      "selection": {
+        "size_bytes": 328,
+        "sha256": "c3d617888d06e655599585c1cbaba96b32d6bded99b243a55d4fbb254979debb",
+        "git_blob": "680a26c115f06647a2fd9b495daea663a444a0b1"
+      },
+      "text": "2026-12-05T04:26:13.6896946Z [04:26:13] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%23126!/ Service=ModLauncher Env=CLIENT\n"
+    },
+    {
+      "label": "Announced MixinExtras runtime version",
+      "source": {
+        "size_bytes": 650253,
+        "sha256": "b703952ff9ad0fba0a7cc0a5e0dc568bbc0905e27b0ede9935d28de1e3d51270",
+        "git_blob": "865326ece447969faee1ac0250bf1d2be59363a2"
+      },
+      "first_line": 1166,
+      "last_line": 1166,
+      "start_utf8_byte": 135061,
+      "end_utf8_byte": 135239,
+      "selection": {
+        "size_bytes": 178,
+        "sha256": "e60ba8eaaa98deb25b28b43c7b014be331ccb28d5da0a70ef905f972343bee44",
+        "git_blob": "062cad8aab9d28700bfb11980806ad3083d28405"
+      },
+      "text": "2026-12-05T04:26:17.3848155Z [04:26:17] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).\n"
+    }
+  ],
+  "full_native_source_map": {
+    "size_bytes": 26543,
+    "sha256": "582cbc58f7efc72edba0a61158db4c011bdcef29ec5fbfa99edfee0ed0f4ba4f",
+    "git_blob": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513"
+  },
+  "selector_primary_bundle": {
+    "size_bytes": 222124,
+    "sha256": "3ac6c5f9c7f788dc2d67901163ae387a9cd5db245d5dfee793cea2d61edb0ca2",
+    "git_blob": "ed009c50d3e9fbbe15db74d20eba498d7eea330d"
+  },
+  "selector_review": {
+    "size_bytes": 9463,
+    "sha256": "573fbbd62a6841e8ea942451c674cbcebf14d9a1b74385190fe39307a92ce552",
+    "git_blob": "ed327440d9bffe8eea296b07ea73931f766416ae"
+  },
+  "selector_review_final_map": "887689e18248a875505e10f98d146b8abd63bf56",
+  "wrap_method_primary": {
+    "url": "https://api.github.com/repos/LlamaLad7/MixinExtras/contents/src/main/java/com/llamalad7/mixinextras/injector/wrapmethod/WrapMethod.java?ref=b78912113b5b037dfd27d4b651231fd6895243bb",
+    "identity": {
+      "size_bytes": 2056,
+      "sha256": "8007a3fba4d1a017b5ceb0ee64c483c4ad73e64e63292b55b997f73bb6b5c439",
+      "git_blob": "d5231961315150a6ddd6068cb99dea9263328dad"
+    },
+    "text": "package com.llamalad7.mixinextras.injector.wrapmethod;\n\nimport com.llamalad7.mixinextras.injector.wrapoperation.Operation;\n\nimport java.lang.annotation.ElementType;\nimport java.lang.annotation.Retention;\nimport java.lang.annotation.RetentionPolicy;\nimport java.lang.annotation.Target;\n\n/**\n * Allows you to wrap a whole method. To wrap individual operations within a method, including method calls, see\n * {@link com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation @WrapOperation}.\n * <p>\n * Your handler method receives the target method's arguments and an {@link Operation} representing the method\n * being wrapped.\n * You should return the same type as the wrapped method does:\n * <blockquote><pre>\n * {@code private (static) ReturnType handler(&lt;params of the original method&gt;,Operation&lt;ReturnType&gt; original)}\n * </pre></blockquote>\n * When {@code call}ing the {@code original}, you must pass everything before the {@code original} in your handler's\n * parameters. You can optionally pass different values to change what the {@code original} uses.\n * <p>\n * This chains when used by multiple people, unlike\n * {@link org.spongepowered.asm.mixin.Overwrite @Overwrite}.\n * <p>\n * <b>If you never use the {@code original} then you risk other people's changes being silently ignored.</b>\n * <p>\n * <b>NOTE:</b> While this injector in general does not support Sugar, it does have special support for using\n * {@link com.llamalad7.mixinextras.sugar.Share @Share} to share values between wrappers and the target method.\n * <p>\n * See <a href=\"https://github.com/LlamaLad7/MixinExtras/wiki/WrapMethod\">the wiki article</a> for more info.\n */\n@Target(ElementType.METHOD)\n@Retention(RetentionPolicy.RUNTIME)\npublic @interface WrapMethod {\n    String[] method();\n\n    boolean remap() default true;\n\n    int require() default -1;\n\n    int expect() default 1;\n\n    int allow() default -1;\n\n    /**\n     * Application order relative to other @WrapMethod injectors.\n     * Only respected on Mixin 0.8.7+\n     */\n    int order() default 1000;\n}\n\n"
+  },
+  "limits": [
+    "Exact source selections establish original static control flow; successful installed application and native runtime execution remain unproved.",
+    "ServerLevel and PersistentEntitySectionManager were individually historical-hash matched in the retained regenerated archive. The whole historical archive was not recovered; no installed bytecode equivalence is claimed.",
+    "Announced library versions are bound to immutable release-source tags, not a fresh extraction of installed libraries."
+  ]
+}

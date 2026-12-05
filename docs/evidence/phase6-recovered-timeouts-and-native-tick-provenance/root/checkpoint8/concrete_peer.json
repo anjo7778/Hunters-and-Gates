@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "kind": "independent_checkpoint8_actual_full_tree_peer",
+  "reviewer": "merge_client_acceptance",
+  "verdict": "clear",
+  "candidate": {
+    "commit": "4716ba728a5fce0fd4668962c9a415020f6e5856",
+    "tree": "c4ca1e5d4643731b688a44aa26ae943f89a4a1a4",
+    "ordered_parents": [
+      "82e82c48fc3a4d2327e47e342f221b470e407f54"
+    ]
+  },
+  "parent": {
+    "commit": "82e82c48fc3a4d2327e47e342f221b470e407f54",
+    "tree": "161d87a103e767e7b987af3475eaac133dc1ecd5",
+    "ordered_parents": [
+      "0d05aebf4c9de9a8aa79e3958e019ff763a9b8ec"
+    ]
+  },
+  "authenticated_additions": {
+    "git_blob": "70c613e39f9f5efdb3ea80e5e5fa57d1074408e9",
+    "size_bytes": 447257,
+    "sha256": "dc8a9a3727dfad08cddecc15d31d63630f5cb36681db6aab4b9ff45c4ceb0418",
+    "entries": 471
+  },
+  "independent_proof": {
+    "size_bytes": 5028,
+    "sha256": "2efe59b2136da13ca2e7a3f832fc29649391d41e4864c6279add2f3631030b82",
+    "git_blob": "678f9c710f3b56a8067e9f4ec061b0378da4cd74"
+  },
+  "reproducible_checker": {
+    "size_bytes": 8265,
+    "sha256": "cc940340e73ccb62817ab976256da4e5926a7f203711c52483a5b93d57ad9298",
+    "git_blob": "ffe86ca698fa8da3de1770f91b6bf5effb644481"
+  },
+  "actual_verification": {
+    "static_checks_passed": 192040,
+    "fresh_complete_recursive_API_responses": 2,
+    "both_truncated_flags": false,
+    "parent": {
+      "leaves": 9423,
+      "directories_including_root": 1201,
+      "recursive_entries": 10623
+    },
+    "candidate": {
+      "leaves": 9894,
+      "directories_including_root": 1322,
+      "recursive_entries": 11215
+    },
+    "preserved_prior_leaves": 9423,
+    "exact_new_docs_evidence_leaves": 471,
+    "replacements": 0,
+    "deletions": 0,
+    "every_leaf_path_mode_type_sha_compared": true,
+    "every_directory_path_and_sha_reencoded": true,
+    "both_root_hashes_reencoded": true,
+    "intended_parent_plus_additions_tree_independently_reencoded": true,
+    "ordered_parent_lists_exact": true,
+    "unchanged_prior_non_evidence_leaves": 4572,
+    "unchanged_prior_workflow_leaves": 19,
+    "unchanged_prior_production_leaves": 2653,
+    "actual_README": "3882fae9f3dafe20c1b653462bc0824179dc2527",
+    "actual_INDEX": "c33768e94b7280ec254a50b136505a7d0d1c67c9",
+    "actual_frozen_state": "65e8408210ccb24d921678b975b2c39d38595dc2",
+    "INDEX_entries": 470,
+    "INDEX_excludes_itself": true,
+    "all_INDEX_entries_match_actual_candidate_and_exact_size_SHA256": true
+  },
+  "frozen_scope": {
+    "frozen_at_utc": "2026-12-05 05:21:26 UTC",
+    "ferry_status": "in_progress",
+    "ferry_last_observed_at_utc": "2026-12-05 05:16:50 UTC",
+    "journey_reader_status": "queued",
+    "modern_reader_status": "queued",
+    "reader_last_observed_at_utc": "2026-12-05 05:20:15 UTC",
+    "later_Ferry_result_not_inserted": true,
+    "original_budget_allocation_not_promoted_to_physical_acquisition": true,
+    "checkpoint7_bytes_preserved": true,
+    "interpretation": "The existing isolated Windows pass and all pending/failed episodes keep their documented scope. This composition grants no combined, released-pack or final Phase6 qualification."
+  },
+  "plan_fetch_boundary": {
+    "root_supplied_plan": {
+      "git_blob": "700334c43340a66672fc7d330ba03f4adb9fbddc",
+      "size_bytes": 4401199,
+      "sha256": "acb3eddc536289d7c3da46c406d45f56f54570870413df8ba5c4fbbf38cb3173"
+    },
+    "independent_plan_fetch_requests": 1,
+    "independent_plan_fetch_result": "No decoded full content returned",
+    "independent_plan_fetch_repeated": false,
+    "independent_plan_body_rehashed": false,
+    "identity_provenance": "The full plan identity and its save/readback are root-supplied facts. This peer does not claim an independent plan-body hash.",
+    "accepted_independent_basis": "Root explicitly authorized fresh complete immutable parent/candidate recursive APIs plus the authenticated471 additions map. Those inputs directly determine and verify every intended leaf tuple, every directory and both roots.",
+    "root_supplied_composition_proof_reference": "d7c56a47f6a2b9585bb3c764857a6c958214fedb"
+  },
+  "operational_scope": {
+    "large_tree_slot_released": true,
+    "large_recursive_vectors_cleared": true,
+    "original_log_or_artifact_endpoints_requested": 0,
+    "native_or_JVM_execution": false,
+    "source_mutation": false,
+    "tree_or_ref_mutation": false,
+    "root_owns_fresh_ref_check_and_CAS": true,
+    "evidence_branch_must_not_be_merged_as_source": true
+  },
+  "material_findings": [],
+  "changes_requested": []
+}

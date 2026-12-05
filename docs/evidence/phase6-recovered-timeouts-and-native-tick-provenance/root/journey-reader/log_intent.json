@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "at_utc": "2026-12-05 05:39:10 UTC",
+  "run_id": 47483094686,
+  "job_id": 145558377055,
+  "commit": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+  "tree": "f31f227b7a27794ab7822f4dbb638381b7ba5c6d",
+  "terminal": "ac657d81072841e050da3b7730f10ff0d06b7c19",
+  "tree_binding": "38d5933fc6574a07a73b30e7500bbeb8f92ff2f3",
+  "original_endpoint": "fetch_workflow_job_logs",
+  "maximum": 1,
+  "requests_before": 0,
+  "required_order": "consume budget; invoke endpoint once; preserve complete exact UTF-8 including BOMs; full Git readback; then decode/analyze",
+  "retry_allowed": false
+}

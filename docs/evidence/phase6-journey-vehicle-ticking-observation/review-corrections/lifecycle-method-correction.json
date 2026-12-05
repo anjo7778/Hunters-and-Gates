@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "narrow_lifecycle_abi_correction",
+  "supersedes_only": {
+    "size_bytes": 2213,
+    "sha256": "ca020a07df1f79e488cc821786082f7eb19b5c17a88e41e3e274a7cfeb806af3",
+    "git_blob": "89b798b2886604d2b188480b1847e2feb89da759"
+  },
+  "corrected": {
+    "size_bytes": 1725,
+    "sha256": "c7cca8ab441ccfa775deb08d95e087a7e345ed7cbe3ee19ae8c4c997dd91237a",
+    "git_blob": "db62b4a2760f7733440885617efed90b10d65ea3"
+  },
+  "reason": "Manager<T extends EntityAccess> proves own method descriptors. LevelCallback interface generic declaration is unavailable; no invocation descriptor is inferred. Exact original manager methods are forwarded once/finally; native_ticking_start/end counters mean manager-method wrapper entries/normal returns/abrupt unwinds, not direct callback acknowledgements under arbitrary injections.",
+  "index_semantics": "UTF-16 index in immediately preceding text; reverse in reverse order at identical indices",
+  "edits": [
+    {
+      "label": "WrapMethod imports; remove unproven callback type and operation annotation",
+      "index_utf16": 121,
+      "before": "import com.llamalad7.mixinextras.injector.wrapoperation.Operation;\nimport com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;\nimport net.minecraft.world.entity.Entity;\nimport net.minecraft.world.level.entity.EntityAccess;\nimport net.minecraft.world.level.entity.LevelCallback;\nimport net.minecraft.world.level.entity.PersistentEntitySectionManager;\nimport org.spongepowered.asm.mixin.Mixin;\nimport org.spongepowered.asm.mixin.injection.At;",
+      "after": "import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;\nimport com.llamalad7.mixinextras.injector.wrapoperation.Operation;\nimport net.minecraft.world.entity.Entity;\nimport net.minecraft.world.level.entity.EntityAccess;\nimport net.minecraft.world.level.entity.PersistentEntitySectionManager;\nimport org.spongepowered.asm.mixin.Mixin;"
+    },
+    {
+      "label": "two proven original lifecycle methods; exact original arguments and finally",
+      "index_utf16": 464,
+      "before": "/** Original erased callback calls; owner is the actual manager receiver captured from ServerLevel.tick. */\n@Mixin(value=PersistentEntitySectionManager.class,remap=false)\npublic abstract class JourneyVehicleLifecycleMixin {\n    @WrapOperation(method=\"startTicking(Lnet/minecraft/world/level/entity/EntityAccess;)V\",\n            at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/world/level/entity/LevelCallback;onTickingStart(Lnet/minecraft/world/level/entity/EntityAccess;)V\"),\n            remap=false,require=1,allow=1)\n    private void hg$originalTickingStart(LevelCallback<?> callback,EntityAccess entity,Operation<Void> original){\n        var scope=JourneyVehicleTickingObservation.lifecycle(this,entity,true);\n        boolean returned=false;\n        try{original.call(callback,entity);returned=true;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,null,entity instanceof Entity body?body:null,null);}\n    }\n\n    @WrapOperation(method=\"stopTicking(Lnet/minecraft/world/level/entity/EntityAccess;)V\",\n            at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/world/level/entity/LevelCallback;onTickingEnd(Lnet/minecraft/world/level/entity/EntityAccess;)V\"),\n            remap=false,require=1,allow=1)\n    private void hg$originalTickingEnd(LevelCallback<?> callback,EntityAccess entity,Operation<Void> original){\n        var scope=JourneyVehicleTickingObservation.lifecycle(this,entity,false);\n        boolean returned=false;\n        try{original.call(callback,entity);returned=true;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,null,entity instanceof Entity body?body:null,null);}\n    }\n}\n",
+      "after": "/** Original manager methods, not direct callback acknowledgements; owner is the original ServerLevel.tick receiver. */\n@Mixin(value=PersistentEntitySectionManager.class,remap=false)\npublic abstract class JourneyVehicleLifecycleMixin {\n    @WrapMethod(method=\"startTicking(Lnet/minecraft/world/level/entity/EntityAccess;)V\",\n            remap=false,require=1,allow=1)\n    private void hg$originalTickingStart(EntityAccess entity,Operation<Void> original){\n        var scope=JourneyVehicleTickingObservation.lifecycle(this,entity,true);\n        boolean returned=false;\n        try{original.call(entity);returned=true;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,null,entity instanceof Entity body?body:null,null);}\n    }\n\n    @WrapMethod(method=\"stopTicking(Lnet/minecraft/world/level/entity/EntityAccess;)V\",\n            remap=false,require=1,allow=1)\n    private void hg$originalTickingEnd(EntityAccess entity,Operation<Void> original){\n        var scope=JourneyVehicleTickingObservation.lifecycle(this,entity,false);\n        boolean returned=false;\n        try{original.call(entity);returned=true;}\n        finally{JourneyVehicleTickingObservation.finish(scope,returned,null,entity instanceof Entity body?body:null,null);}\n    }\n}\n"
+    }
+  ],
+  "all_other_six_source_files_unchanged": true
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "ferry_native_floor_clamp_wrapper_static_proof",
+  "passed": true,
+  "checks_passed": 26,
+  "checks": [
+    "fixed baseline8057",
+    "full baseline identity",
+    "full candidate identity",
+    "exact three header edits",
+    "fixed sole parent",
+    "fixed new branch",
+    "fixed new path",
+    "header-only offset title",
+    "one original header literal title",
+    "exact forward literal title",
+    "header-only offset branch",
+    "one original header literal branch",
+    "exact forward literal branch",
+    "header-only offset concurrency",
+    "one original header literal concurrency",
+    "exact forward literal concurrency",
+    "whole forward",
+    "exact reverse literal concurrency",
+    "exact reverse literal branch",
+    "exact reverse literal title",
+    "whole reverse",
+    "whole original jobs exact",
+    "whole jobs2466",
+    "fixed whole jobs identity",
+    "recorded whole jobs identity",
+    "nine original steps"
+  ],
+  "baseline": {
+    "size_bytes": 2745,
+    "sha256": "ea0f2332f0da5e44aced969b9c608609dd80ef56bdcb3fdce29de10832c288d2",
+    "git_blob": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a"
+  },
+  "candidate": {
+    "size_bytes": 2757,
+    "sha256": "30950c86cdea30f737716a1eac1f15e70321b52d800495d8c4a99465373caba7",
+    "git_blob": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+  },
+  "whole_jobs": {
+    "size_bytes": 2466,
+    "sha256": "0d03e0213b69f76ef71496fff4ee5b37a8712577cdc36241f48a3bc09b36b62d",
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8"
+  },
+  "edits": 3,
+  "scope": "Whole immutable wrapper forward/reverse checks only. No source/native/runtime/ref/original endpoint action."
+}

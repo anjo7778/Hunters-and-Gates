@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "saved_native_visibility_and_ticking_source_boundary",
+  "scope": "Bounded complementary source check for client Journey analysis. No actual Journey actor result or shared cause is inferred.",
+  "historical_individual_member_map": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+  "whole_historical_archive_recovered": false,
+  "installed_runtime_class_identity_claim": false,
+  "findings": [
+    "ServerLevel.getEntity(UUID) delegates to the entity getter. This is not a tick-eligibility or removed-state query.",
+    "The manager constructs the getter over visible storage and sections, and handles tracking/accessibility separately from ticking.",
+    "ServerLevel.isPositionEntityTicking(position) requires manager visibility.isTicking AND distance-manager entity-ticking range. A false return does not disclose the false conjunct.",
+    "ServerChunkCache.getChunkNow returns an already-present LevelChunk or null; its result does not prove entity simulation. The separate cache isPositionTicking predicate uses a ticking chunk future and shouldTickBlocksAt, not the same entity predicate.",
+    "ServerLevel processes its entityTickList subject to removed/discard/frozen/range and riding branches. Fresh UUID lookup alone cannot establish that this entity was actually ticked.",
+    "A head-position readiness sample is a position predicate at that sample, not an actual taxi self-removal/ticking call or relation between the server lookup and the passenger's currently held vehicle.",
+    "LevelEntityGetterAdapter and Visibility method bodies were not newly recovered or reviewed by this bounded selection. The manager's explicit separate branches suffice for the non-equivalence; no accessor side-effect claim is extended beyond selected bodies."
+  ],
+  "selections": [
+    {
+      "name": "ServerLevel",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "line_start": 1288,
+      "line_end": 1310,
+      "text": "        }\n    }\n\n    @Nullable\n    @Override\n    public Entity getEntity(int p_8597_) {\n        return this.getEntities().get(p_8597_);\n    }\n\n    @Deprecated\n    @Nullable\n    public Entity getEntityOrPart(int p_143318_) {\n        Entity entity = this.getEntities().get(p_143318_);\n        return entity != null ? entity : this.dragonParts.get(p_143318_);\n    }\n\n    @Nullable\n    public Entity getEntity(UUID p_8792_) {\n        return this.getEntities().get(p_8792_);\n    }\n\n    @Nullable\n    public BlockPos findNearestMapStructure(TagKey<Structure> p_215012_, BlockPos p_215013_, int p_215014_, boolean p_215015_) {\n"
+    },
+    {
+      "name": "ServerLevel",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "line_start": 1640,
+      "line_end": 1700,
+      "text": "        } catch (Exception exception) {\n            return \"\";\n        }\n    }\n\n    @Override\n    public LevelEntityGetter<Entity> getEntities() {\n        return this.entityManager.getEntityGetter();\n    }\n\n    public void addLegacyChunkEntities(Stream<Entity> p_143312_) {\n        this.entityManager.addLegacyChunkEntities(p_143312_);\n    }\n\n    public void addWorldGenChunkEntities(Stream<Entity> p_143328_) {\n        this.entityManager.addWorldGenChunkEntities(p_143328_);\n    }\n\n    public void startTickingChunk(LevelChunk p_184103_) {\n        p_184103_.unpackTicks(this.getLevelData().getGameTime());\n    }\n\n    public void onStructureStartsAvailable(ChunkAccess p_196558_) {\n        this.server.execute(() -> this.structureCheck.onStructureLoad(p_196558_.getPos(), p_196558_.getAllStarts()));\n    }\n\n    public PathTypeCache getPathTypeCache() {\n        return this.pathTypesByPosCache;\n    }\n\n    @Override\n    public void close() throws IOException {\n        super.close();\n        this.entityManager.close();\n    }\n\n    @Override\n    public String gatherChunkSourceStats() {\n        return \"Chunks[S] W: \" + this.chunkSource.gatherStats() + \" E: \" + this.entityManager.gatherStats();\n    }\n\n    public boolean areEntitiesLoaded(long p_143320_) {\n        return this.entityManager.areEntitiesLoaded(p_143320_);\n    }\n\n    private boolean isPositionTickingWithEntitiesLoaded(long p_184111_) {\n        return this.areEntitiesLoaded(p_184111_) && this.chunkSource.isPositionTicking(p_184111_);\n    }\n\n    public boolean isPositionEntityTicking(BlockPos p_143341_) {\n        return this.entityManager.canPositionTick(p_143341_) && this.chunkSource.chunkMap.getDistanceManager().inEntityTickingRange(ChunkPos.asLong(p_143341_));\n    }\n\n    public boolean isNaturalSpawningAllowed(BlockPos p_201919_) {\n        return this.entityManager.canPositionTick(p_201919_);\n    }\n\n    public boolean isNaturalSpawningAllowed(ChunkPos p_201917_) {\n        return this.entityManager.canPositionTick(p_201917_);\n    }\n\n"
+    },
+    {
+      "name": "ServerLevel",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "line_start": 330,
+      "line_end": 397,
+      "text": "        return this.structureManager;\n    }\n\n    public void tick(BooleanSupplier p_8794_) {\n        ProfilerFiller profilerfiller = this.getProfiler();\n        this.handlingTick = true;\n        TickRateManager tickratemanager = this.tickRateManager();\n        boolean flag = tickratemanager.runsNormally();\n        if (flag) {\n            profilerfiller.push(\"world border\");\n            this.getWorldBorder().tick();\n            profilerfiller.popPush(\"weather\");\n            this.advanceWeatherCycle();\n        }\n\n        int i = this.getGameRules().getInt(GameRules.RULE_PLAYERS_SLEEPING_PERCENTAGE);\n        if (this.sleepStatus.areEnoughSleeping(i) && this.sleepStatus.areEnoughDeepSleeping(i, this.players)) {\n            if (this.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) {\n                long j = this.levelData.getDayTime() + 24000L;\n                this.setDayTime(net.neoforged.neoforge.event.EventHooks.onSleepFinished(this, j - j % 24000L, this.getDayTime()));\n            }\n\n            this.wakeUpAllPlayers();\n            if (this.getGameRules().getBoolean(GameRules.RULE_WEATHER_CYCLE) && this.isRaining()) {\n                this.resetWeatherCycle();\n            }\n        }\n\n        this.updateSkyBrightness();\n        if (flag) {\n            this.tickTime();\n        }\n\n        profilerfiller.popPush(\"tickPending\");\n        if (!this.isDebug() && flag) {\n            long k = this.getGameTime();\n            profilerfiller.push(\"blockTicks\");\n            this.blockTicks.tick(k, 65536, this::tickBlock);\n            profilerfiller.popPush(\"fluidTicks\");\n            this.fluidTicks.tick(k, 65536, this::tickFluid);\n            profilerfiller.pop();\n        }\n\n        profilerfiller.popPush(\"raid\");\n        if (flag) {\n            this.raids.tick();\n        }\n\n        profilerfiller.popPush(\"chunkSource\");\n        this.getChunkSource().tick(p_8794_, true);\n        profilerfiller.popPush(\"blockEvents\");\n        if (flag) {\n            this.runBlockEvents();\n        }\n\n        this.handlingTick = false;\n        profilerfiller.pop();\n        boolean flag1 = !this.players.isEmpty() || net.neoforged.neoforge.common.world.chunk.ForcedChunkManager.hasForcedChunks(this); // Neo: Replace vanilla's has forced chunk check with neo's that checks both the vanilla and neo added ones\n        if (flag1) {\n            this.resetEmptyTime();\n        }\n\n        if (flag1 || this.emptyTime++ < 300) {\n            profilerfiller.push(\"entities\");\n            if (this.dragonFight != null && flag) {\n                profilerfiller.push(\"dragonFight\");\n                this.dragonFight.tick();\n                profilerfiller.pop();\n"
+    },
+    {
+      "name": "ServerChunkCache",
+      "source": {
+        "size_bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0"
+      },
+      "line_start": 280,
+      "line_end": 306,
+      "text": "        boolean flag1 = this.chunkMap.promoteChunkMap();\n        this.chunkMap.runGenerationTasks();\n        if (!flag && !flag1) {\n            return false;\n        } else {\n            this.clearCache();\n            return true;\n        }\n    }\n\n    public boolean isPositionTicking(long p_143240_) {\n        ChunkHolder chunkholder = this.getVisibleChunkIfPresent(p_143240_);\n        if (chunkholder == null) {\n            return false;\n        } else {\n            return !this.level.shouldTickBlocksAt(p_143240_) ? false : chunkholder.getTickingChunkFuture().getNow(ChunkHolder.UNLOADED_LEVEL_CHUNK).isSuccess();\n        }\n    }\n\n    public void save(boolean p_8420_) {\n        this.runDistanceManagerUpdates();\n        this.chunkMap.saveAllChunks(p_8420_);\n    }\n\n    @Override\n    public void close() throws IOException {\n        this.save(true);\n"
+    },
+    {
+      "name": "PersistentEntitySectionManager",
+      "source": {
+        "size_bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "line_start": 78,
+      "line_end": 108,
+      "text": "    private boolean addEntity(T p_157539_, boolean p_157540_) {\n        if (p_157539_ instanceof Entity entity && net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(entity, entity.level(), p_157540_)).isCanceled()) return false;\n        return addEntityWithoutEvent(p_157539_, p_157540_);\n    }\n\n    private boolean addEntityWithoutEvent(T p_157539_, boolean p_157540_) {\n        if (!this.addEntityUuid(p_157539_)) {\n            return false;\n        } else {\n            long i = SectionPos.asLong(p_157539_.blockPosition());\n            EntitySection<T> entitysection = this.sectionStorage.getOrCreateSection(i);\n            entitysection.add(p_157539_);\n            p_157539_.setLevelCallback(new PersistentEntitySectionManager.Callback(p_157539_, i, entitysection));\n            if (!p_157540_) {\n                this.callbacks.onCreated(p_157539_);\n            }\n\n            Visibility visibility = getEffectiveStatus(p_157539_, entitysection.getStatus());\n            if (visibility.isAccessible()) {\n                this.startTracking(p_157539_);\n            }\n\n            if (visibility.isTicking()) {\n                this.startTicking(p_157539_);\n            }\n\n            return true;\n        }\n    }\n\n    static <T extends EntityAccess> Visibility getEffectiveStatus(T p_157536_, Visibility p_157537_) {\n"
+    },
+    {
+      "name": "PersistentEntitySectionManager",
+      "source": {
+        "size_bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "line_start": 121,
+      "line_end": 186,
+      "text": "            this.addEntity(p_157605_, false);\n            if (p_157605_ instanceof Entity entity) entity.onAddedToLevel();\n        });\n    }\n\n    void startTicking(T p_157565_) {\n        this.callbacks.onTickingStart(p_157565_);\n    }\n\n    void stopTicking(T p_157571_) {\n        this.callbacks.onTickingEnd(p_157571_);\n    }\n\n    void startTracking(T p_157576_) {\n        this.visibleEntityStorage.add(p_157576_);\n        this.callbacks.onTrackingStart(p_157576_);\n    }\n\n    void stopTracking(T p_157581_) {\n        this.callbacks.onTrackingEnd(p_157581_);\n        this.visibleEntityStorage.remove(p_157581_);\n    }\n\n    public void updateChunkStatus(ChunkPos p_287590_, FullChunkStatus p_287623_) {\n        Visibility visibility = Visibility.fromFullChunkStatus(p_287623_);\n        this.updateChunkStatus(p_287590_, visibility);\n    }\n\n    public void updateChunkStatus(ChunkPos p_157528_, Visibility p_157529_) {\n        long i = p_157528_.toLong();\n        if (p_157529_ == Visibility.HIDDEN) {\n            this.chunkVisibility.remove(i);\n            this.chunksToUnload.add(i);\n        } else {\n            this.chunkVisibility.put(i, p_157529_);\n            this.chunksToUnload.remove(i);\n            this.ensureChunkQueuedForLoad(i);\n        }\n\n        this.sectionStorage.getExistingSectionsInChunk(i).forEach(p_157545_ -> {\n            Visibility visibility = p_157545_.updateChunkStatus(p_157529_);\n            boolean flag = visibility.isAccessible();\n            boolean flag1 = p_157529_.isAccessible();\n            boolean flag2 = visibility.isTicking();\n            boolean flag3 = p_157529_.isTicking();\n            if (flag2 && !flag3) {\n                p_157545_.getEntities().filter(p_157603_ -> !p_157603_.isAlwaysTicking()).forEach(this::stopTicking);\n            }\n\n            if (flag && !flag1) {\n                p_157545_.getEntities().filter(p_157601_ -> !p_157601_.isAlwaysTicking()).forEach(this::stopTracking);\n            } else if (!flag && flag1) {\n                p_157545_.getEntities().filter(p_157599_ -> !p_157599_.isAlwaysTicking()).forEach(this::startTracking);\n            }\n\n            if (!flag2 && flag3) {\n                p_157545_.getEntities().filter(p_157597_ -> !p_157597_.isAlwaysTicking()).forEach(this::startTicking);\n            }\n        });\n    }\n\n    private void ensureChunkQueuedForLoad(long p_157556_) {\n        PersistentEntitySectionManager.ChunkLoadStatus persistententitysectionmanager$chunkloadstatus = this.chunkLoadStatuses.get(p_157556_);\n        if (persistententitysectionmanager$chunkloadstatus == PersistentEntitySectionManager.ChunkLoadStatus.FRESH) {\n            this.requestChunkLoad(p_157556_);\n        }\n"
+    },
+    {
+      "name": "PersistentEntitySectionManager",
+      "source": {
+        "size_bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "line_start": 303,
+      "line_end": 324,
+      "text": "    }\n\n    public boolean isLoaded(UUID p_157551_) {\n        return this.knownUuids.contains(p_157551_);\n    }\n\n    public LevelEntityGetter<T> getEntityGetter() {\n        return this.entityGetter;\n    }\n\n    public boolean canPositionTick(BlockPos p_202168_) {\n        return this.chunkVisibility.get(ChunkPos.asLong(p_202168_)).isTicking();\n    }\n\n    public boolean canPositionTick(ChunkPos p_202166_) {\n        return this.chunkVisibility.get(p_202166_.toLong()).isTicking();\n    }\n\n    public boolean areEntitiesLoaded(long p_157508_) {\n        return this.chunkLoadStatuses.get(p_157508_) == PersistentEntitySectionManager.ChunkLoadStatus.LOADED;\n    }\n\n"
+    },
+    {
+      "name": "PersistentEntitySectionManager",
+      "source": {
+        "size_bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "line_start": 32,
+      "line_end": 53,
+      "text": "public class PersistentEntitySectionManager<T extends EntityAccess> implements AutoCloseable {\n    static final Logger LOGGER = LogUtils.getLogger();\n    final Set<UUID> knownUuids = Sets.newHashSet();\n    final LevelCallback<T> callbacks;\n    private final EntityPersistentStorage<T> permanentStorage;\n    private final EntityLookup<T> visibleEntityStorage;\n    final EntitySectionStorage<T> sectionStorage;\n    private final LevelEntityGetter<T> entityGetter;\n    private final Long2ObjectMap<Visibility> chunkVisibility = new Long2ObjectOpenHashMap<>();\n    private final Long2ObjectMap<PersistentEntitySectionManager.ChunkLoadStatus> chunkLoadStatuses = new Long2ObjectOpenHashMap<>();\n    private final LongSet chunksToUnload = new LongOpenHashSet();\n    private final Queue<ChunkEntities<T>> loadingInbox = Queues.newConcurrentLinkedQueue();\n\n    public PersistentEntitySectionManager(Class<T> p_157503_, LevelCallback<T> p_157504_, EntityPersistentStorage<T> p_157505_) {\n        this.visibleEntityStorage = new EntityLookup<>();\n        this.sectionStorage = new EntitySectionStorage<>(p_157503_, this.chunkVisibility);\n        this.chunkVisibility.defaultReturnValue(Visibility.HIDDEN);\n        this.chunkLoadStatuses.defaultReturnValue(PersistentEntitySectionManager.ChunkLoadStatus.FRESH);\n        this.callbacks = p_157504_;\n        this.permanentStorage = p_157505_;\n        this.entityGetter = new LevelEntityGetterAdapter<>(this.visibleEntityStorage, this.sectionStorage);\n    }\n"
+    },
+    {
+      "name": "ServerLevel",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "line_start": 398,
+      "line_end": 433,
+      "text": "            }\n\n            this.entityTickList.forEach(p_308566_ -> {\n                if (!p_308566_.isRemoved()) {\n                    if (this.shouldDiscardEntity(p_308566_)) {\n                        p_308566_.discard();\n                    } else if (!tickratemanager.isEntityFrozen(p_308566_)) {\n                        profilerfiller.push(\"checkDespawn\");\n                        p_308566_.checkDespawn();\n                        profilerfiller.pop();\n                        if (this.chunkSource.chunkMap.getDistanceManager().inEntityTickingRange(p_308566_.chunkPosition().toLong())) {\n                            Entity entity = p_308566_.getVehicle();\n                            if (entity != null) {\n                                if (!entity.isRemoved() && entity.hasPassenger(p_308566_)) {\n                                    return;\n                                }\n\n                                p_308566_.stopRiding();\n                            }\n\n                            profilerfiller.push(\"tick\");\n                            if (!p_308566_.isRemoved() && !(p_308566_ instanceof net.neoforged.neoforge.entity.PartEntity)) {\n                                this.guardEntityTick(this::tickNonPassenger, p_308566_);\n                            }\n                            profilerfiller.pop();\n                        }\n                    }\n                }\n            });\n            profilerfiller.pop();\n            this.tickBlockEntities();\n        }\n\n        profilerfiller.push(\"entityManagement\");\n        this.entityManager.tick();\n        profilerfiller.pop();\n"
+    },
+    {
+      "name": "ServerChunkCache",
+      "source": {
+        "size_bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0"
+      },
+      "line_start": 173,
+      "line_end": 202,
+      "text": "    public LevelChunk getChunkNow(int p_8357_, int p_8358_) {\n        if (Thread.currentThread() != this.mainThread) {\n            return null;\n        } else {\n            this.level.getProfiler().incrementCounter(\"getChunkNow\");\n            long i = ChunkPos.asLong(p_8357_, p_8358_);\n\n            for (int j = 0; j < 4; j++) {\n                if (i == this.lastChunkPos[j] && this.lastChunkStatus[j] == ChunkStatus.FULL) {\n                    ChunkAccess chunkaccess = this.lastChunk[j];\n                    return chunkaccess instanceof LevelChunk ? (LevelChunk)chunkaccess : null;\n                }\n            }\n\n            ChunkHolder chunkholder = this.getVisibleChunkIfPresent(i);\n            if (chunkholder == null) {\n                return null;\n            } else {\n                if (chunkholder.currentlyLoading != null) return chunkholder.currentlyLoading; // Forge: If the requested chunk is loading, bypass the future chain to prevent a deadlock.\n                ChunkAccess chunkaccess1 = chunkholder.getChunkIfPresent(ChunkStatus.FULL);\n                if (chunkaccess1 != null) {\n                    this.storeInCache(i, chunkaccess1, ChunkStatus.FULL);\n                    if (chunkaccess1 instanceof LevelChunk) {\n                        return (LevelChunk)chunkaccess1;\n                    }\n                }\n\n                return null;\n            }\n        }\n"
+    }
+  ]
+}

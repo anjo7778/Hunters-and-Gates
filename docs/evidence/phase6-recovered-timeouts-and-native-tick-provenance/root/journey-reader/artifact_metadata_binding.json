@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-05 05:39:10 UTC",
+  "run_id": 47483094686,
+  "job_id": 145558377055,
+  "helper_commit": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+  "helper_tree": "f31f227b7a27794ab7822f4dbb638381b7ba5c6d",
+  "artifacts": [
+    {
+      "id": 15917064317,
+      "name": "phase6-original-journey-movement-47483094686",
+      "size_in_bytes": 5764662,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15917064317",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15917064317/zip",
+      "expired": false,
+      "created_at": "2026-12-05T05:28:21Z",
+      "expires_at": "2027-03-05T05:17:53Z",
+      "updated_at": "2026-12-05T05:28:21Z",
+      "digest": "sha256:d61d96a16a39fa44921f517f20faa890a13bbb82a012c6d16751063233c903d2",
+      "workflow_run": {
+        "id": 47483094686,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/phase6-journey-movement-originals-20261205",
+        "head_sha": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b"
+      }
+    }
+  ],
+  "retained_copy_body_requests": 0,
+  "scope": "metadata only; no retained ZIP acquisition"
+}

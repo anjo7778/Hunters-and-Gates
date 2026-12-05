@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "journey286_actual_recovered_originals_static_analysis_proof",
+  "checks": 378,
+  "originals": {
+    "report": {
+      "size_bytes": 79473,
+      "sha256": "cb2574628e9d586a4336a709a6dd8f5fbd54960dac17133407353116f96c0976",
+      "git_blob": "30cc84550b10a05736d381687eb9887302c5c84a"
+    },
+    "watchdog": {
+      "size_bytes": 26354,
+      "sha256": "fafc93ccc8037148475d1cf5906eb2bd5e80602c17935fb220754dd3737c1ec5",
+      "git_blob": "48a7f6965162090c5ec62d016fb7b2852ff8ac2a"
+    },
+    "movementWrapper": {
+      "size_bytes": 2899,
+      "sha256": "52d9c604a05909a218140a6eacbb5ee2d27c6eb094e6187b6b89c54e6f2b4bfd",
+      "git_blob": "cd9784ef908a1be0b6fdb419dd2400afe485c394"
+    },
+    "visibilityBinding": {
+      "size_bytes": 20782,
+      "sha256": "456423c7dd5b2d3f31cb0dfcd362ef4b010e6c9b5776198738a5b22507c87e14",
+      "git_blob": "d14c7b077362d3d46bf02377fad2b887e2c87be9"
+    },
+    "originalLog": {
+      "size_bytes": 650253,
+      "sha256": "b703952ff9ad0fba0a7cc0a5e0dc568bbc0905e27b0ede9935d28de1e3d51270",
+      "git_blob": "865326ece447969faee1ac0250bf1d2be59363a2"
+    }
+  },
+  "exact_original_report_sections": 7,
+  "exact_original_road_rows": 81,
+  "source_files": 10,
+  "source_spans": 26,
+  "calculations": {
+    "original_total_remaining_millis": 3460801,
+    "original_step_overshoot_millis": 89,
+    "elapsed_before_current_step_millis": 799110,
+    "sampled_stationary_group_elapsed_nanos": "167300520100",
+    "sampled_stationary_group_elapsed_seconds": 167.3005201,
+    "checkpoint_projected_shortfall_metres": 25.646062566246997,
+    "movement_snapshot_minus_armed_nanos": 569029024175,
+    "report_road_tick_to_last_console_tick": 101,
+    "runtime_last_completed_tick_to_last_console_tick": 7,
+    "runtime_completed_tick_seconds": 525.536142425,
+    "runtime_mean_completed_tick_millis": 45.97464285058175,
+    "runtime_max_completed_tick_seconds": 2.939397704,
+    "journey_window_completed_tick_seconds": 446.489613966,
+    "transport_pass_seconds": 0.362035132,
+    "observed_memory_delta_seconds": 1012,
+    "observed_memory_gc_millis_delta": 20091,
+    "current_step_sample_delta_seconds": 225,
+    "current_step_sample_gc_millis_delta": 5673,
+    "sampled_heap_high_water_bytes": 6175125056,
+    "sampled_heap_max_bytes": 8589934592,
+    "thread_count": 34,
+    "io_named_timed_waiting_threads": 8,
+    "max_captured_frames_per_thread": 40
+  },
+  "constraints": [
+    "All computations use saved original bytes and selected primary source; no native model or fabricated acceptance input ran.",
+    "Flat counters and pose are sample facts, not every-tick call proof; no Java-object continuity or reset history is inferred.",
+    "Source excerpts distinguish whole current regenerated inputs from historical individual matches and do not claim installed bytecode identity.",
+    "No original endpoint, ZIP acquisition, behavior patch, timer or fixture-bound change was performed."
+  ]
+}

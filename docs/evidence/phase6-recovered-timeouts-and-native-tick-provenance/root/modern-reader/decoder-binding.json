@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "decoder": {
+    "size_bytes": 25618,
+    "sha256": "8855df53f6fc2ba5e63178954fd974c83e259b183fb0d71978a6f7af307fdf92",
+    "git_blob": "42dbf4fcbbd9ec234f1cfdbd48aaef8d12b94abe"
+  },
+  "utility": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "gzip_wrapper": {
+    "size_bytes": 4394,
+    "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+    "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+  },
+  "pako": {
+    "size_bytes": 111926,
+    "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+    "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "expected": {
+    "originalSpec": {
+      "schema": 1,
+      "ready": true,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+      "source_tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+      "event_head": "d21626fbcd48edea0596330955e480b6d56af0f5",
+      "base_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "source_event": "push",
+      "source_branch": "diagnostic/phase6-native-async-readiness-observation-20261205",
+      "source_workflow": ".github/workflows/phase6-native-async-readiness-observation.yml",
+      "run_id": 47478037348,
+      "run_attempt": 1,
+      "run_terminal_required": true,
+      "job_id": 145542068938,
+      "job_name": "native-modern",
+      "job_conclusion": "failure",
+      "artifact_id": 15915677722,
+      "artifact_name": "huntersgates-modern-native-d21626fbcd48edea0596330955e480b6d56af0f5",
+      "artifact_bytes": 41858,
+      "artifact_sha256": "aae69a09faff107a7dac5a268a02e856aa9ee5cbb5bc493b378a1f070b399242",
+      "helper_branch": "diagnostic/phase6-modern-async-originals-20261205",
+      "helper_parent": "d21626fbcd48edea0596330955e480b6d56af0f5",
+      "original_full_job_log": {
+        "state": "retrieval_failed",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "original_request_count": 1,
+        "endpoint_consumed": true,
+        "retry_allowed": false,
+        "retrieval_receipt_blob": "101f36665070e4d9f5174c7f742d06f45bfce786",
+        "scope": "The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint.",
+        "consumed_receipt_blob": "54b8dae60e8447f53f9fb7aaf2dfab7b48379c2e"
+      },
+      "source_parents": [
+        "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "source_checkout_role": "diagnostic_push_head",
+      "run_conclusion": "failure",
+      "required_job_steps": [
+        {
+          "number": 6,
+          "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "number": 7,
+          "name": "Reject stale transport test holders when switching to the city-only runtime",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 8,
+          "name": "Verify optional Society absence with city and transport engines installed",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 9,
+          "name": "Restore the full test profile without inheriting absence-run outputs",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 10,
+          "name": "Preserve exact-source native acceptance records",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "terminal_metadata_blob": "6f3f9537675bdd9c926bf7867cfc56ff1578f8b5"
+    },
+    "inspectionCommit": "29e2aecc1094bd38acb45eebc68bd2f33d1f2f10",
+    "inspectionRun": 47483188270,
+    "inspectionJob": 145558676349,
+    "readerLog": {
+      "bytes": 187035,
+      "sha256": "87d8b9ebba8864baeccd70632ec2b02a30a9fa853dc1fbb63b9f675ba40923d3",
+      "git_blob": "e99fde3feb892a62b402c7c0fff2c98c19ab41ec"
+    }
+  },
+  "actual_terminal": "d8bd3f98f9060ab4249b7e48c0441a3e167790f3",
+  "full_log_custody": "87149afed9717984b4665c9e43b80b24281c2cb4",
+  "decoder_peer": "365bc1a7796df93c8505af436ff72cf51ed54517",
+  "scope": "Pure decoding of one fully saved original helper log; no original endpoint or native execution"
+}

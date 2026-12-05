@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "kind": "planning_only_exact_Windows4857_and_Eyefffa_source_elements",
+  "base_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "actual_test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "base_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_elements": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a4ac376ddc2f78cd6c999688727f267dbdba56c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c01e10fb00c79e44a663bc809554217785e98b8"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad6544cb9e897e73835369a9e3b25016a76a444c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a8edbf6afb883758439fd82180f24b4938ef502"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11f89db4f9526aaaffe936e50b771527a3ee7b2c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0844d2888d8368dca805f6834d5566b3deb6648"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f9da3bad81599cdb22eedc02c4ca8f818082c45"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4542abe7e51b282355c8a795f489791f5776d9e8"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0229838cde9385553927c0c0aaf21b98d04b918c"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88ff676aa52f446477830241311d58f84be0fd82"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88"
+    }
+  ],
+  "exclude": [
+    "diagnostic launch workflows",
+    "docs/evidence"
+  ],
+  "ready_for_application": false,
+  "authorization": "Inventory only; no combined source candidate, ref, runtime qualification or behavior change is authorized by this file."
+}

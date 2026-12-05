@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "root_ready_only_fill_after_F174_reader_source_review",
+  "pending_spec": {
+    "size_bytes": 1586,
+    "sha256": "9aed1d0067f8844f720e373a6ace853aec67bac0ca11b5c6db59692a3dcb9113",
+    "git_blob": "813a952af29d08803c6ce5a6ff522a6994b8fb70"
+  },
+  "ready_spec": {
+    "size_bytes": 1585,
+    "sha256": "45445c48e72d8335b563aafc24728ea3a59928f33bc85e9d43269eb2e0c0ad0e",
+    "git_blob": "39fcff5cc8cb5b884544509d0fb69bc92f7dac77"
+  },
+  "pending_workflow": {
+    "size_bytes": 36629,
+    "sha256": "04d3e69026308896b1182bc7abf5800a0783bfcb45f90e62e03fe65f590f5551",
+    "git_blob": "c62fbbdb7123db75e424b6a53d1512f50003634a"
+  },
+  "ready_workflow": {
+    "size_bytes": 36628,
+    "sha256": "36918da07e72ae3eb9a5c12feca7d99e360da48f27a4ac9dae33f34a1db332f9",
+    "git_blob": "7e516bf70a2efde1b18fdfbc92a7826e7b88833e"
+  },
+  "producer": {
+    "size_bytes": 28388,
+    "sha256": "2d371dea39215414f019eb61f5f031629bcabac82645bd94ea43e5453753b9f8",
+    "git_blob": "b559dd772624301269aa3ca93fa6b7ba63a80620"
+  },
+  "decoder": {
+    "size_bytes": 29373,
+    "sha256": "21c26011aa0cbb06236c268bc8cb9f4209e6125d4b2ef0f72c448602a42d5379",
+    "git_blob": "ab24c7792ca185731af94d8cbd5c90a5dbc3cc70"
+  },
+  "root_source_review": "cdb0a649987dae2fcc31b7d4a569f65dd1c69d05",
+  "pair_peer": "f7ee5d2ef907d13f812359530922427ee802089b",
+  "only_change": "One ready=false to true Boolean in the pretty standalone spec and its semantically exact compact workflow environment scalar. Existing formatting/key order retained; complete forward/reverse strings equal for both artifacts.",
+  "standalone_and_workflow_spec_values_equal_before_and_after": true,
+  "whole_embedded_producer_unchanged": true,
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false
+}

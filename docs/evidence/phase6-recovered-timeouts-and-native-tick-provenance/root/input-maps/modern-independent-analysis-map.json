@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "independent_D216_modern_scope_peer_map",
+  "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "file_count": 4,
+  "total_bytes": 103136,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-d216-modern-scope-peer/literal-source-selections.json",
+      "size_bytes": 80416,
+      "sha256": "426996e23e4655c5a7dcadf9a15c47d2825c25631b883e0bb6719b95507b3d83",
+      "git_blob": "911e059011ddc02269e83d8be9d4ee6fd3202e99"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-scope-peer/scope-checker.js",
+      "size_bytes": 6880,
+      "sha256": "3bf6577c170baba79aa4480b705dcbbd8cad1e9917df74e7a8fa56a43ae14476",
+      "git_blob": "a61d58be506471d4ca734fe3aa8f8d0ec13f78ac"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-scope-peer/scope-proof.json",
+      "size_bytes": 6038,
+      "sha256": "33b28a4e81c2cc1875473bf6e9c289a0c771774f42150be0d39db45859aed474",
+      "git_blob": "08590ae0151cebb96b4d5a85a5f573d2798dd5a1"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-scope-peer/independent-interpretation.json",
+      "size_bytes": 9802,
+      "sha256": "6745fe401056ec920507182c839165133c1808f30d451c567b07159e3206bc74",
+      "git_blob": "20be8146cd15119a9d3bd66a8395ebec5133b0c9"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-d216-modern-scope-peer/literal-source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "911e059011ddc02269e83d8be9d4ee6fd3202e99"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-scope-peer/scope-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a61d58be506471d4ca734fe3aa8f8d0ec13f78ac"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-scope-peer/scope-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08590ae0151cebb96b4d5a85a5f573d2798dd5a1"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-scope-peer/independent-interpretation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20be8146cd15119a9d3bd66a8395ebec5133b0c9"
+    }
+  ],
+  "scope": "Post-checkpoint independent saved-original interpretation; original endpoints are untouched. No source edit, native execution or behavior repair."
+}

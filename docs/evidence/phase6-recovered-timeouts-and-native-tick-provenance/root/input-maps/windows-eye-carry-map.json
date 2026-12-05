@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "planning_only_carry_forward_evidence_map",
+  "source_base": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "actual_test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-windows-eye-carry-forward-0dba/source-elements.json",
+      "size_bytes": 4098,
+      "sha256": "72625792a2a6f15215eab968d527c35703e4b699f052c8f0877d5a62c4c9b891",
+      "git_blob": "740fa45625c6b17a75deed4e8449f4137b46b5ec"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-eye-carry-forward-0dba/complete-source-inventory.json",
+      "size_bytes": 32878,
+      "sha256": "cd3173127f27bfc8c6772ba3056bd3b8a07b2b27a421088ef7892c0b1030a4d5",
+      "git_blob": "e89b8e2ceee280c0694d2354a7668f19de6dbcd0"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-eye-carry-forward-0dba/narrow-source-binding-proof.json",
+      "size_bytes": 57686,
+      "sha256": "6567a3bc53213082ea17734b79b0e0dc2b977073d43a5567f741656b5eb330e9",
+      "git_blob": "97a48736b3c0df03274a82fcb92c2f16e3ea05d4"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-eye-carry-forward-0dba/README.md",
+      "size_bytes": 9221,
+      "sha256": "cb6fbf496941f507cf3fbaa1b1443b3b1e874a5f7a0d0dac02c0abc0143d8b2d",
+      "git_blob": "5428c8d6475ae079f6d50d3ee135ace08e6d5b95"
+    }
+  ],
+  "all_uploaded_and_exact_readback": true,
+  "no_source_edit_or_runtime": true
+}

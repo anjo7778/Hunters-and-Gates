@@ -1,0 +1,391 @@
+{
+  "schema": 1,
+  "kind": "independent_saved_ferry_clamp_operand_abi_and_source_boundary",
+  "status": "SOURCE_DESIGN_SUPPORT_ONLY_FINAL_OBSERVER_NOT_YET_REVIEWED",
+  "inputs": {
+    "selected_native_bytecode": {
+      "size_bytes": 159786,
+      "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+      "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+    },
+    "native_binding": {
+      "size_bytes": 24752,
+      "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270",
+      "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+    },
+    "existing_executed_source_helper": {
+      "size_bytes": 42965,
+      "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+      "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+    },
+    "existing_mixin": {
+      "size_bytes": 8083,
+      "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+      "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+    },
+    "upstream_bundle": {
+      "size_bytes": 225210,
+      "sha256": "22638008ff583936dabab08e8f6b7819d9ee0bf8bf85932d3a90e5762de3185e",
+      "git_blob": "017dcb4cf103a5c989505bc1a1c03abe95860e0f"
+    }
+  },
+  "pinned_jar": {
+    "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "size": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "pinned_native_class": {
+    "member": "org/mtr/client/VehicleRidingMovement.class",
+    "size": 19746,
+    "sha256": "9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73"
+  },
+  "public_move_method": {
+    "name": "movePlayer",
+    "descriptor": "(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V",
+    "code_size": 1123,
+    "code_sha256": "65722038ea66f52d2bc9e54aaaf5f1e9d7be485a8713c14ec4a61e05e3ea5f26"
+  },
+  "clamp_target": {
+    "owner": "org/mtr/client/VehicleRidingMovement",
+    "name": "clampPosition",
+    "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V",
+    "opcode": "invokestatic",
+    "instruction_offsets": [
+      740,
+      767,
+      794,
+      821
+    ],
+    "supplied_list_slot": 5,
+    "shared_result_list_slot": 19,
+    "aggregate_is_empty_offset": 826,
+    "false_branch_target": 851,
+    "empty_send_exit_offset": 833,
+    "empty_vehicle_id_clear_offset": 845
+  },
+  "exact_selections": [
+    {
+      "label": "All four actual clamp operands and aggregate empty-clear branch",
+      "source": {
+        "size_bytes": 159786,
+        "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+        "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+      },
+      "first_line": 1309,
+      "last_line": 1374,
+      "start_utf8_byte": 86383,
+      "end_utf8_byte": 90457,
+      "selection": {
+        "size_bytes": 4074,
+        "sha256": "754d708ecba7118d8fab628832bdcd91c484575b93ffd663d7fe8c894b3367ea",
+        "git_blob": "e96dc7532e18baf22772237becaff247d012eca6"
+      },
+      "text": " 714 0x3a             13           \n 716 0x19             05           \n 718 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D\n 721 0x18             0f           \n 723 0x63                          \n 724 ldc2_w           0192         (6, b'?\\xd333@\\x00\\x00\\x00')\n 727 0x67                          \n 728 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D\n 731 0x18             11           \n 733 0x63                          \n 734 ldc2_w           0192         (6, b'?\\xd333@\\x00\\x00\\x00')\n 737 0x67                          \n 738 0x19             13           \n 740 invokestatic     0197         org/mtr/client/VehicleRidingMovement.clampPosition:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V\n 743 0x19             05           \n 745 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D\n 748 0x18             0f           \n 750 0x63                          \n 751 ldc2_w           0192         (6, b'?\\xd333@\\x00\\x00\\x00')\n 754 0x63                          \n 755 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D\n 758 0x18             11           \n 760 0x63                          \n 761 ldc2_w           0192         (6, b'?\\xd333@\\x00\\x00\\x00')\n 764 0x67                          \n 765 0x19             13           \n 767 invokestatic     0197         org/mtr/client/VehicleRidingMovement.clampPosition:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V\n 770 0x19             05           \n 772 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D\n 775 0x18             0f           \n 777 0x63                          \n 778 ldc2_w           0192         (6, b'?\\xd333@\\x00\\x00\\x00')\n 781 0x63                          \n 782 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D\n 785 0x18             11           \n 787 0x63                          \n 788 ldc2_w           0192         (6, b'?\\xd333@\\x00\\x00\\x00')\n 791 0x63                          \n 792 0x19             13           \n 794 invokestatic     0197         org/mtr/client/VehicleRidingMovement.clampPosition:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V\n 797 0x19             05           \n 799 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D\n 802 0x18             0f           \n 804 0x63                          \n 805 ldc2_w           0192         (6, b'?\\xd333@\\x00\\x00\\x00')\n 808 0x67                          \n 809 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D\n 812 0x18             11           \n 814 0x63                          \n 815 ldc2_w           0192         (6, b'?\\xd333@\\x00\\x00\\x00')\n 818 0x63                          \n 819 0x19             13           \n 821 invokestatic     0197         org/mtr/client/VehicleRidingMovement.clampPosition:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V\n 824 0x19             13           \n 826 invokevirtual    019a         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.isEmpty:()Z\n 829 ifeq             0016         target=851\n 832 iconst_1                      \n 833 invokestatic     00a3         org/mtr/client/VehicleRidingMovement.sendUpdate:(Z)V\n 836 lconst_0                      \n 837 putstatic        004e         org/mtr/client/VehicleRidingMovement.ridingDepotId:J\n 840 lconst_0                      \n 841 putstatic        00e9         org/mtr/client/VehicleRidingMovement.ridingSidingId:J\n 844 lconst_0                      \n 845 putstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J\n 848 goto             0087         target=983\n 851 0xe                           \n"
+    },
+    {
+      "label": "Pinned shaded-list size/get ABI in an already-selected native method",
+      "source": {
+        "size_bytes": 159786,
+        "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+        "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+      },
+      "first_line": 130,
+      "last_line": 141,
+      "start_utf8_byte": 8937,
+      "end_utf8_byte": 9791,
+      "selection": {
+        "size_bytes": 854,
+        "sha256": "5abb4e40a0944c780d2935fe0423a8809e17c6f432d0379392d1d72a00634e22",
+        "git_blob": "7a09bd2e1fe964f1e932c006261bbf2d1710441f"
+      },
+      "text": "  35 0x15             06           \n  37 aload_0                       \n  38 getfield         000c         org/mtr/packet/PacketBufferSender.byteBufObjects:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;\n  41 invokevirtual    004a         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.size:()I\n  44 0xa2             004f         target=123\n  47 aload_0                       \n  48 getfield         000c         org/mtr/packet/PacketBufferSender.byteBufObjects:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;\n  51 0x15             06           \n  53 invokevirtual    004e         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.get:(I)Ljava/lang/Object;\n  56 checkcast        001c         io/netty/buffer/ByteBuf\n  59 0x3a             07           \n  61 0x19             07           \n"
+    },
+    {
+      "label": "Existing six AABB scalar fields in actual source observer",
+      "source": {
+        "size_bytes": 42965,
+        "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+        "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+      },
+      "first_line": 218,
+      "last_line": 230,
+      "start_utf8_byte": 12618,
+      "end_utf8_byte": 13620,
+      "selection": {
+        "size_bytes": 1002,
+        "sha256": "896e3cbc949442a819d9c2677bd158ccf6b0da552ff369d465e6b6dbe2d56743",
+        "git_blob": "0859213ae9d72a6fba7a21f7978b1d7e90eb56d0"
+      },
+      "text": "    /** One instruction inside the original floor iterator; zero or many original calls are possible. */\n    public static void startBoxContains(AABB box,double x,double y,double z,boolean result){\n        if(!FERRY_ENABLED||closed)return;\n        try{\n            Start capture=START.get();if(capture==null||capture.context==0)return;\n            capture.boxCalls++;if(result)capture.boxMatches++;\n            if(!capture.firstBox.isEmpty()&&(!result||!capture.firstMatchingBox.isEmpty()))return;\n            Map<String,Object> row=Map.of(\"original_result\",result,\"original_call_index\",capture.boxCalls,\n                    \"box\",List.of(finite(box.minX),finite(box.minY),finite(box.minZ),\n                            finite(box.maxX),finite(box.maxY),finite(box.maxZ)),\n                    \"local_position\",List.of(finite(x),finite(y),finite(z)));\n            if(capture.firstBox.isEmpty())capture.firstBox=row;\n            if(result&&capture.firstMatchingBox.isEmpty())capture.firstMatchingBox=row;\n"
+    }
+  ],
+  "native_vec3_fields": [
+    {
+      "line": 1075,
+      "text": " 167 getfield         0156         net/minecraft/world/phys/Vec3.x:D"
+    },
+    {
+      "line": 1078,
+      "text": " 174 getfield         0158         net/minecraft/world/phys/Vec3.z:D"
+    },
+    {
+      "line": 1185,
+      "text": " 405 getfield         0156         net/minecraft/world/phys/Vec3.x:D"
+    },
+    {
+      "line": 1187,
+      "text": " 410 getfield         0156         net/minecraft/world/phys/Vec3.x:D"
+    },
+    {
+      "line": 1191,
+      "text": " 421 getfield         0156         net/minecraft/world/phys/Vec3.x:D"
+    },
+    {
+      "line": 1193,
+      "text": " 426 getfield         0156         net/minecraft/world/phys/Vec3.x:D"
+    },
+    {
+      "line": 1200,
+      "text": " 445 getfield         0172         net/minecraft/world/phys/Vec3.y:D"
+    },
+    {
+      "line": 1202,
+      "text": " 450 getfield         0172         net/minecraft/world/phys/Vec3.y:D"
+    },
+    {
+      "line": 1206,
+      "text": " 461 getfield         0172         net/minecraft/world/phys/Vec3.y:D"
+    },
+    {
+      "line": 1208,
+      "text": " 466 getfield         0172         net/minecraft/world/phys/Vec3.y:D"
+    },
+    {
+      "line": 1215,
+      "text": " 485 getfield         0158         net/minecraft/world/phys/Vec3.z:D"
+    },
+    {
+      "line": 1217,
+      "text": " 490 getfield         0158         net/minecraft/world/phys/Vec3.z:D"
+    },
+    {
+      "line": 1221,
+      "text": " 501 getfield         0158         net/minecraft/world/phys/Vec3.z:D"
+    },
+    {
+      "line": 1223,
+      "text": " 506 getfield         0158         net/minecraft/world/phys/Vec3.z:D"
+    },
+    {
+      "line": 1391,
+      "text": " 893 getfield         0156         net/minecraft/world/phys/Vec3.x:D"
+    },
+    {
+      "line": 1398,
+      "text": " 910 getfield         0156         net/minecraft/world/phys/Vec3.x:D"
+    },
+    {
+      "line": 1402,
+      "text": " 919 getfield         0172         net/minecraft/world/phys/Vec3.y:D"
+    },
+    {
+      "line": 1406,
+      "text": " 929 getfield         0158         net/minecraft/world/phys/Vec3.z:D"
+    },
+    {
+      "line": 1413,
+      "text": " 946 getfield         0158         net/minecraft/world/phys/Vec3.z:D"
+    },
+    {
+      "line": 1447,
+      "text": "1037 getfield         0156         net/minecraft/world/phys/Vec3.x:D"
+    },
+    {
+      "line": 1449,
+      "text": "1042 getfield         0172         net/minecraft/world/phys/Vec3.y:D"
+    },
+    {
+      "line": 1451,
+      "text": "1047 getfield         0158         net/minecraft/world/phys/Vec3.z:D"
+    }
+  ],
+  "public_move_full_selected_text": {
+    "size_bytes": 28940,
+    "sha256": "53e145ea29e0afbe8034449fa5f97993e9595892ddf818c2b62fd2d2b22f50a3",
+    "git_blob": "0b2f0168f213767a622c652dbb38cf1583207196"
+  },
+  "supported_accessors": [
+    {
+      "type": "org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList",
+      "members": [
+        "size()I",
+        "get(I)Ljava/lang/Object;",
+        "isEmpty()Z"
+      ],
+      "provenance": "Exact references in retained pinned selected native bytecode; no new class-body acquisition."
+    },
+    {
+      "type": "net/minecraft/world/phys/Vec3",
+      "members": [
+        "x:D",
+        "y:D",
+        "z:D"
+      ],
+      "provenance": "Exact field references in the same pinned movePlayer native method."
+    },
+    {
+      "type": "net.minecraft.world.phys.AABB",
+      "members": [
+        "minX",
+        "minY",
+        "minZ",
+        "maxX",
+        "maxY",
+        "maxZ"
+      ],
+      "provenance": "Existing frozen fcf708 helper source reads these exact scalar fields; this receipt does not newly extract AABB.class."
+    },
+    {
+      "type": "org.mtr.libraries.it.unimi.dsi.fastutil.objects.ObjectBooleanImmutablePair<?>",
+      "members": [
+        "left()",
+        "rightBoolean()"
+      ],
+      "provenance": "Same-version immutable upstream VehicleRidingMovement source only. The selected installed disassembly does not expose these declarations; hosted compile/linkage remains required."
+    }
+  ],
+  "immutable_upstream": {
+    "repository": "Minecraft-Transit-Railway/Minecraft-Transit-Railway",
+    "commit": "f05d99efab6f27b3868913438fce2da381e5798f",
+    "version": "4.1.0-beta.2",
+    "individual_full_files": [
+      {
+        "key": "properties",
+        "path": "gradle.properties",
+        "url": "https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway/blob/f05d99efab6f27b3868913438fce2da381e5798f/gradle.properties",
+        "identity": {
+          "size_bytes": 749,
+          "sha256": "25abb877befb1b08820efbb9e7349d30751ed5e27a3354cc1cb1ef8a6d32a3fa",
+          "git_blob": "b3a9abae262ac81f91137ff4b564356b060e16ab"
+        }
+      },
+      {
+        "key": "riding",
+        "path": "src/main/java/org/mtr/client/VehicleRidingMovement.java",
+        "url": "https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway/blob/f05d99efab6f27b3868913438fce2da381e5798f/src/main/java/org/mtr/client/VehicleRidingMovement.java",
+        "identity": {
+          "size_bytes": 20941,
+          "sha256": "f128d2535050f801d7aca84c892d1633148ed35663488665ee565cb37d9adbd1",
+          "git_blob": "14e4e5f1a7cdc69b7c094ac0a30cde84576356e3"
+        }
+      },
+      {
+        "key": "render_vehicles",
+        "path": "src/main/java/org/mtr/render/RenderVehicles.java",
+        "url": "https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway/blob/f05d99efab6f27b3868913438fce2da381e5798f/src/main/java/org/mtr/render/RenderVehicles.java",
+        "identity": {
+          "size_bytes": 39077,
+          "sha256": "d4dd795ea47e4a31d85e07001d59bcfc9bb24eab5bece436c91dc561d4f5cd1d",
+          "git_blob": "0b8b3efd2815fb094729c1d2d1b60ffeec754fec"
+        }
+      },
+      {
+        "key": "render_helper",
+        "path": "src/main/java/org/mtr/render/RenderVehicleHelper.java",
+        "url": "https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway/blob/f05d99efab6f27b3868913438fce2da381e5798f/src/main/java/org/mtr/render/RenderVehicleHelper.java",
+        "identity": {
+          "size_bytes": 8499,
+          "sha256": "ba1cfb14fb620220f732091c8afaa54eade8c9e21ed4ade9c2ce88184c273b28",
+          "git_blob": "2c71d30243f0e40d10a40a5239e5635929d273f5"
+        }
+      },
+      {
+        "key": "boat_properties",
+        "path": "src/main/resources/assets/mtr/properties/vehicle/boat_medium.json",
+        "url": "https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway/blob/f05d99efab6f27b3868913438fce2da381e5798f/src/main/resources/assets/mtr/properties/vehicle/boat_medium.json",
+        "identity": {
+          "size_bytes": 1357,
+          "sha256": "1cc68ca1bbfe1b54139339de589de2d2da7644578811a108f825c5241eb44f52",
+          "git_blob": "d0b9724ef6016306b2e33075b619c3ea45dd031b"
+        }
+      },
+      {
+        "key": "boat_model",
+        "path": "src/main/resources/assets/mtr/models/vehicle/boat_medium.bbmodel",
+        "url": "https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway/blob/f05d99efab6f27b3868913438fce2da381e5798f/src/main/resources/assets/mtr/models/vehicle/boat_medium.bbmodel",
+        "identity": {
+          "size_bytes": 64084,
+          "sha256": "ecc74913462b86965bacf3c4739b7b46ab64e287beda4b022152bbce0a0473f1",
+          "git_blob": "a525ae11015945d06ca3f8a77dc891bbb90ac7aa"
+        }
+      },
+      {
+        "key": "boat_definition",
+        "path": "src/main/resources/assets/mtr/properties/definition/boat_2.json",
+        "url": "https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway/blob/f05d99efab6f27b3868913438fce2da381e5798f/src/main/resources/assets/mtr/properties/definition/boat_2.json",
+        "identity": {
+          "size_bytes": 149,
+          "sha256": "f49e59a274de798897147970e55e4686e8c180a0563303450e71b5205cd073e9",
+          "git_blob": "a1fcced6a8523712ea04a74fd5b8ca8c8406ac49"
+        }
+      },
+      {
+        "key": "loader",
+        "path": "src/main/java/org/mtr/client/CustomResourceLoader.java",
+        "url": "https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway/blob/f05d99efab6f27b3868913438fce2da381e5798f/src/main/java/org/mtr/client/CustomResourceLoader.java",
+        "identity": {
+          "size_bytes": 18595,
+          "sha256": "9f0da19e6ea04c6a780565e7ffed92e07f95c76f823ba12a6e5d5924192198d8",
+          "git_blob": "b9ecbb2e0ebaf7b2b898ffa99edf22128058002e"
+        }
+      },
+      {
+        "key": "vehicle_cache",
+        "path": "src/main/java/org/mtr/resource/VehicleResourceCache.java",
+        "url": "https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway/blob/f05d99efab6f27b3868913438fce2da381e5798f/src/main/java/org/mtr/resource/VehicleResourceCache.java",
+        "identity": {
+          "size_bytes": 2808,
+          "sha256": "bf2c655ceb3f4065bcd9a21de7617e0164081cafc748eaaa1e27223b058ef1a5",
+          "git_blob": "ea7c140532ef089726269d561e1fa0c03dbb3fef"
+        }
+      },
+      {
+        "key": "vehicle_resource",
+        "path": "src/main/java/org/mtr/resource/VehicleResource.java",
+        "url": "https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway/blob/f05d99efab6f27b3868913438fce2da381e5798f/src/main/java/org/mtr/resource/VehicleResource.java",
+        "identity": {
+          "size_bytes": 16217,
+          "sha256": "15c5fa8624473770dba324eac103a52e258deb2648a6924e5f1093cb41db4303",
+          "git_blob": "a2fca9c7d8c449f61309603dcd9ad2d52a45c47e"
+        }
+      },
+      {
+        "key": "model_properties_part",
+        "path": "src/main/java/org/mtr/resource/ModelPropertiesPart.java",
+        "url": "https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway/blob/f05d99efab6f27b3868913438fce2da381e5798f/src/main/java/org/mtr/resource/ModelPropertiesPart.java",
+        "identity": {
+          "size_bytes": 25381,
+          "sha256": "0d73447ce49faaafc338a6aed272b94d83d21d62805a23dc624b788dc3603a41",
+          "git_blob": "4379b687bfba29b738296e3a8adac3521c9485ae"
+        }
+      }
+    ],
+    "installed_equivalence": false,
+    "model_registration_equivalence": false
+  },
+  "supporting_semantics": [
+    "The upstream start list is untagged and differs from the tagged move list. RenderVehicles appends floors with true and eligible open doorways with false; source definitions are not an authenticated installed list.",
+    "The supporting bestPosition chooses the highest containing box or a nearest box subject to its existing vertical rule. A true floor tag adds a clamp vector; a false doorway tag adds only if original containment succeeds. These calculations must not be repeated by the observer.",
+    "The four actual native clamp calls consume supplied x/z corners and aggregate their results before the observed empty-clear branch. A center-point start match alone does not establish any later clamp result.",
+    "The installed private bestPosition/clampPosition bodies and actual model-to-supplied-list equivalence remain unobserved. New capture must label actual inputs, classifications and outputs rather than derive a cause from upstream source."
+  ],
+  "design_review_notes": [
+    "Use actual supplied list and x/z operands; forward every original clamp call once with original list identity, argument order, result and exception behavior.",
+    "Only bounded size/get reads and checked pair/box/vector classification; unexpected/null entries, accessor failures and truncation remain explicit observer states.",
+    "Do not invoke an extra isSprinting/getYRot/boxContains/bestPosition/world predicate. Original millisElapsed, supplied corners and existing scalar state suffice.",
+    "Tag first-empty only from the actual retained empty-clear hook/context, not from an inferred aggregate state.",
+    "Keep nested unscoped owner masks, exact actor/selected vehicle/car/session matching and transient-only native list references cleared in finally.",
+    "Per-move caps do not prove the existing complete 131072-byte output fits; assess the full serialized record and preserve the original explicit overflow fallback.",
+    "No source mutation, original endpoint request, new archive/JAR, ref, Java or native execution occurred."
+  ]
+}

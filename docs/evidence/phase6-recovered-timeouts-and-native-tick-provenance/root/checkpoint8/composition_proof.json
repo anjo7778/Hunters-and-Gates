@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "kind": "independent_checkpoint8_complete_document_composition_proof",
+  "checks_passed": 3480,
+  "inputs": {
+    "base_map": {
+      "size_bytes": 335177,
+      "sha256": "d86461c4ab2cb28e10512eea14fffce2a72eb213a67fd465be8fb63e36f56740",
+      "git_blob": "a725b5eada34878acd6ecb96d197c5256f071fc0"
+    },
+    "root_inventory": {
+      "size_bytes": 22122,
+      "sha256": "ff64d593c7f250a8ff542d196b64b25b7bca590ec0cfad630acf54df78f6efc0",
+      "git_blob": "7355c24751e32f283eb4ba2a0047693bbbc22515"
+    },
+    "frozen_state": {
+      "size_bytes": 9502,
+      "sha256": "3b44ed4e76610d43d656f7bf285302a0f64f4d973b3b8189c8c38f412e03bae9",
+      "git_blob": "65e8408210ccb24d921678b975b2c39d38595dc2"
+    },
+    "custody": {
+      "size_bytes": 74961,
+      "sha256": "a9015bcdb9713df79b26cdd5fa85605516f9a7490db84cdcda89d54f86517cae",
+      "git_blob": "d060870a8040284b92ac2153d9dbc3e46417775b"
+    },
+    "readme": {
+      "size_bytes": 8716,
+      "sha256": "a74d8b46165f3cac446b93797307787699b5904ff56d9b114d4dc156cd3f97d8",
+      "git_blob": "3882fae9f3dafe20c1b653462bc0824179dc2527"
+    },
+    "index": {
+      "size_bytes": 344650,
+      "sha256": "33cd65e974e89c9f4d96ede4e99dfda2cc1bd60b05fc2d6ff805668df866899a",
+      "git_blob": "c33768e94b7280ec254a50b136505a7d0d1c67c9"
+    },
+    "additions": {
+      "size_bytes": 447257,
+      "sha256": "dc8a9a3727dfad08cddecc15d31d63630f5cb36681db6aab4b9ff45c4ceb0418",
+      "git_blob": "70c613e39f9f5efdb3ea80e5e5fa57d1074408e9"
+    }
+  },
+  "base_evidence_head": "82e82c48fc3a4d2327e47e342f221b470e407f54",
+  "frozen_at_utc": "2026-12-05 05:21:26 UTC",
+  "counts": {
+    "base_rows": 421,
+    "root_launch_rows": 47,
+    "inventory_itself": 1,
+    "payloads": 469,
+    "README": 1,
+    "INDEX": 1,
+    "indexed_files": 470,
+    "final_additions": 471,
+    "unique_blobs": 404,
+    "total_bytes": 34883099
+  },
+  "all_421_base_rows_exact": true,
+  "all_47_root_row_fields_exact": true,
+  "no_new_path_collision": true,
+  "prior_two_prose_relocations_preserved": true,
+  "all_new_paths_docs_evidence_only": true,
+  "INDEX_complete_and_self_excluded": true,
+  "root_supplied_identities_not_represented_as_new_body_fetches": true,
+  "no_full_plans_or_original_logs_refetched": true,
+  "no_original_endpoint_or_ref_or_native_action": true,
+  "parent_tree_preservation_scope": "Not performed by this composition proof. Root owns complete parent/candidate tree verification and CAS.",
+  "reproducible_checker": {
+    "size_bytes": 9285,
+    "sha256": "13a57d912ce4df4719ff5d328edf374b6d451f8abda3b46891476f93df2802b0",
+    "git_blob": "3a650198d776f3e8932b21c206143cbf5b1ac187"
+  },
+  "document_blob_readbacks": {
+    "README": {
+      "size_bytes": 8716,
+      "sha256": "a74d8b46165f3cac446b93797307787699b5904ff56d9b114d4dc156cd3f97d8",
+      "git_blob": "3882fae9f3dafe20c1b653462bc0824179dc2527",
+      "exact_readback": true
+    },
+    "INDEX": {
+      "size_bytes": 344650,
+      "sha256": "33cd65e974e89c9f4d96ede4e99dfda2cc1bd60b05fc2d6ff805668df866899a",
+      "git_blob": "c33768e94b7280ec254a50b136505a7d0d1c67c9",
+      "exact_readback": true
+    },
+    "all_additions_map": {
+      "size_bytes": 447257,
+      "sha256": "dc8a9a3727dfad08cddecc15d31d63630f5cb36681db6aab4b9ff45c4ceb0418",
+      "git_blob": "70c613e39f9f5efdb3ea80e5e5fa57d1074408e9",
+      "exact_readback": true
+    }
+  },
+  "superseded_unreferenced_composition_drafts": {
+    "index": "2eeb79905517e142a9d4369e0e5a47771b30c2ab",
+    "map": "980f6d3c8cef1ca484139aad6efd3b22820f8b0d",
+    "scope": "Only overwritten root-row verification labels corrected before final handoff; all payload identities and frozen facts unchanged."
+  },
+  "freeze_scope": "No status after2026-12-05 05:21:26 UTC is incorporated. The exact earlier per-run observation times remain distinct."
+}

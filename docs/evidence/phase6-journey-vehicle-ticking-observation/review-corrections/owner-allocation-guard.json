@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "unscoped_original_world_tick_allocation_refinement",
+  "baseline": {
+    "size_bytes": 24381,
+    "sha256": "194e3dd9f6bbc7bf92e49f343425450a123699d0c965a77ef88422154da750d7",
+    "git_blob": "de8e6024faf44c913e57c874b39436b388c6c8cf"
+  },
+  "candidate": {
+    "size_bytes": 24402,
+    "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+    "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+  },
+  "reason": "No token or ThreadLocal work for a top-level unrelated/wrong-thread/closed watch. A pre-existing owner scope still forces a nested mask with unchanged finally restoration. Previously these excluded top-level calls incremented no evidence counters; the original method is still forwarded once.",
+  "edits": [
+    {
+      "label": "skip only unscoped ineligible top-level world ticks",
+      "index_utf16": 8699,
+      "before": "            if (w == null && previous == null) return null;",
+      "after": "            if ((!live(w) || level != w.world) && previous == null) return null;"
+    }
+  ],
+  "all_other_six_source_files_unchanged": true
+}

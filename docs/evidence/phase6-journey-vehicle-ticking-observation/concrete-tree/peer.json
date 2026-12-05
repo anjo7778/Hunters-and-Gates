@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_journey_vehicle_witness_tree_peer",
+  "verdict": "CLEAR",
+  "reviewer": "merge_client_acceptance",
+  "review_scope": "Independent actual Git tree composition authored by root; this reviewer authored the frozen source, while merge_native_systems independently reviewed source/API/call semantics.",
+  "candidate": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "candidate_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+  "ordered_parents": [
+    "286959d27d47b25adcb912190cd5af2ab163de9c"
+  ],
+  "base": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "base_tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+  "base_ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "full_plan": {
+    "size_bytes": 3284843,
+    "sha256": "8049ae7d7b859fb3a9a2e2a2d0db3b77c158cf776c69394dba36f0f1958e18ff",
+    "git_blob": "de48c8cd63105bb31ca778094448b0855e017c10",
+    "independently_fetched_once_complete": true,
+    "independently_rehashed": true
+  },
+  "independent_checker": {
+    "size_bytes": 8046,
+    "sha256": "83069f47b1cca34d6ee808df325752b58ab0635ed07dcd2311f6c4e024260e3b",
+    "git_blob": "e7b9f64eebda0c0e15e9db81fca50ef3d1e677c3"
+  },
+  "independent_proof": {
+    "size_bytes": 10084,
+    "sha256": "b1c4c83844b55052799b4448dc5a3f34f6508fa7a1eef94cd4f77b5016485360",
+    "git_blob": "90eb32d80631bef71bb500e63629993ebdf83cea"
+  },
+  "evidence": [
+    "Fresh complete parent/candidate commit APIs bind exact roots and ordered parents. Both fresh recursive tree APIs explicitly reported truncated=false.",
+    "Every path/mode/type/SHA tuple from actual parent and candidate equals the full authenticated plan; the candidate also equals an independent composition of all parent tuples plus exactly the reviewed seven source tuples and one wrapper tuple.",
+    "All 941 directory paths and hashes in each tree, including roots, independently re-encode from complete leaves using Git byte order and raw object IDs.",
+    "All 7,509 unchanged parent leaves, 3 exact replacements and 5 exact additions are accounted for; no deletion or additional replacement occurs.",
+    "All 2,654 main production leaves, 308 gameTest leaves and all 20 prior workflows are byte-identity preserved. Only the intended clientTest observer files and additive wrapper differ."
+  ],
+  "counts": {
+    "base_leaves": 7512,
+    "candidate_leaves": 7517,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7509,
+    "replacements": 3,
+    "additions": 5,
+    "deletions": 0
+  },
+  "protected_areas": {
+    "addon/src/main/": 2654,
+    "addon/src/gameTest/": 308,
+    ".github/workflows/": 20
+  },
+  "exact_replacements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "98e4ffb586fa52cd987bf8ef0c918957eeec6984"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "before": {
+        "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82e0a5fe82d6b9d38091b5b1d04aefb65fe6548e"
+      },
+      "after": {
+        "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8c8f220af1f898e49f019323e84520fa8dc1c65e"
+      }
+    }
+  ],
+  "exact_additions": [
+    {
+      "path": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58f4434726ae98f714bb6f289074399b48f154d2"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db62b4a2760f7733440885617efed90b10d65ea3"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0467fbbc1320e8741163a9eba3f68f0bad69aa84"
+    }
+  ],
+  "source_map": {
+    "size_bytes": 1511,
+    "sha256": "754966b280506569421dc40d7ad212e0372d40d9c1ce7e1a1e099a7899842bf1",
+    "git_blob": "dd244150fe18bf926e30547ee2653c00a54c9e76"
+  },
+  "manifest": {
+    "size_bytes": 9234,
+    "sha256": "61e83f90399e993f7ba741a8e43d9ff375ee697863bb680c8e8aa57db90eeebf",
+    "git_blob": "eb3768b591d12cc3e8609998e4cc87d7f7ef6d03"
+  },
+  "workflow": {
+    "size_bytes": 2330,
+    "sha256": "df4380d63524990311637c04cf8440fddd900bb199d17137add3f3dd1a70c193",
+    "git_blob": "58f4434726ae98f714bb6f289074399b48f154d2"
+  },
+  "separate_source_peer": {
+    "review": "2b353d16917aa04917727e0d87097f4776ba103f",
+    "proof": "fd5911cd055552f63abc6bf603fcf9d959e445de",
+    "checker": "04d16266e3914cc68b93ccce68f280ef0a7ab799",
+    "binding": "e9cbb78a35bd2c97ebd925d0f81ed14a09a68173",
+    "status": "Final independent source CLEAR communicated by native peer; IDs recorded here separately from this tree proof. Full text readback for final evidence packaging follows."
+  },
+  "temporal_scope": "The immutable root plan's source_peer_pending=true is its preparation-time state. This review does not rewrite that plan; the later native peer is separately identified. No runtime or launch outcome is inferred.",
+  "limitations": [
+    "No native compilation, Mixin application, installed class layout or gameplay acceptance is established by source/tree comparison.",
+    "Lifecycle counters describe original manager-method entry/normal/abrupt completion, not direct LevelCallback acknowledgement. Per-site totals may span the boarded reference and successive verified held references.",
+    "The complete output bound remains 65,536 UTF-8 bytes and 2,048 lines with explicit refusal. Static projection fits one saturated ASCII case and explicitly refuses an escaped-width case; it is not native behavior simulation.",
+    "Fresh API JSON identities in the proof identify the complete read texts; their raw API bodies are not separately claimed uploaded by this peer."
+  ],
+  "actions": {
+    "original_log_requests": 0,
+    "artifact_or_zip_requests": 0,
+    "native_or_jvm_runs": 0,
+    "ref_changes": 0,
+    "launches": 0
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_floor_clamp_header_wrapper_peer",
+  "verdict": "CLEAR",
+  "reviewer": "merge_client_acceptance",
+  "baseline": {
+    "size_bytes": 2745,
+    "sha256": "ea0f2332f0da5e44aced969b9c608609dd80ef56bdcb3fdce29de10832c288d2",
+    "git_blob": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a"
+  },
+  "candidate": {
+    "size_bytes": 2757,
+    "sha256": "30950c86cdea30f737716a1eac1f15e70321b52d800495d8c4a99465373caba7",
+    "git_blob": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+  },
+  "sole_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
+  "path": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+  "whole_jobs": {
+    "size_bytes": 2466,
+    "sha256": "0d03e0213b69f76ef71496fff4ee5b37a8712577cdc36241f48a3bc09b36b62d",
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8"
+  },
+  "derivation": {
+    "size_bytes": 1604,
+    "sha256": "54377f4fc60e21f74149a9a122c1236b158bafbc78d1dc056fb19c0d8045c7d3",
+    "git_blob": "e9d5c7c943f527a9770161b216c7c9220039559b"
+  },
+  "pending_contract": {
+    "size_bytes": 1730,
+    "sha256": "68ebc952c391ec7edc17545743b1d3a58f49d7f13fdadfa396030dec249b39a9",
+    "git_blob": "9f2d97ed505512e4260e605f238d42da6748ad13"
+  },
+  "checker": {
+    "size_bytes": 5785,
+    "sha256": "7f55de4c79177a2dd2cad3e11744bcd2ad1dbaee9546863855d9410b0c5a16d2",
+    "git_blob": "8421f4d714b154b35f0fb5f2ab85588ba4290199"
+  },
+  "proof": {
+    "size_bytes": 4080,
+    "sha256": "aaed1e199db0d0fd229f044e3fae99e4b7ff3ee4a03f5acc6464f980c06e2cef",
+    "git_blob": "9fe950620b62ab9ba855d003ed420aaa08d14fef"
+  },
+  "findings": [
+    "Full immutable baseline and candidate were fetched and independently size/SHA256/Git rehashed. Exactly the title, push branch and noncancelling concurrency group change; full line comparison has changes only at lines 1, 5 and 11.",
+    "All three sequential indexed edits reconstruct the whole candidate and reverse exactly to the baseline. The positions are in successive intermediate texts; no claim of baseline-relative offsets is made.",
+    "The complete 2,466-byte jobs suffix, including jobs:, equals the original byte for byte. All nine original steps, action pins, credentials setting, 45-minute job, 35-minute native command, 30-second kill grace, full pack, seed70/countries8/size4096/regionals3, existing ferryProtocolObservation opt-in, original24-second pause/reopen invocation, strict source/clock verification, collector and14-day complete-directory artifact retention remain exact.",
+    "The external contract stays ready=false with all source/candidate/run/owner-budget unknowns explicitly null. Its source parent is exact F174; this wrapper review does not fill those fields."
+  ],
+  "scope": "Header-only wrapper source copy peer. The four-clamp observer source, concrete tree, installed application, native observation and acceptance are separate reviews. No source revision requested.",
+  "actions": {
+    "original_requests": 0,
+    "artifact_requests": 0,
+    "ref_changes": 0,
+    "runtime_runs": 0
+  }
+}

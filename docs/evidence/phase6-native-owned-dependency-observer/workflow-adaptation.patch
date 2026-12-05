@@ -1,0 +1,23 @@
+diff --git a/workflow-adaptation.yml b/workflow-adaptation.yml
+index b4ebbb4..d606262 100644
+--- a/workflow-adaptation.yml
++++ b/workflow-adaptation.yml
+@@ -1,15 +1,15 @@
+-name: Phase 6 native async readiness observation
++name: Phase 6 native owned dependency observation
+ 
+ on:
+   push:
+     branches:
+-      - diagnostic/phase6-native-async-readiness-observation-20261205
++      - diagnostic/phase6-native-owned-dependency-observation-20261205
+ 
+ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: phase6-native-async-readiness-observation-${{ github.ref }}
++  group: phase6-native-owned-dependency-observation-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ jobs:

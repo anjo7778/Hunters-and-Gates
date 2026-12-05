@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "decoder": {
+    "size_bytes": 30382,
+    "sha256": "e465639af48ffa345e5dddf21dc053bf73b9582e816aab263c30544d21c8904f",
+    "git_blob": "69d6530cba77a84ca5b676af1a0f1d20f46366f0"
+  },
+  "utility": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "gzip_wrapper": {
+    "size_bytes": 4394,
+    "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+    "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+  },
+  "pako": {
+    "size_bytes": 111926,
+    "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+    "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "expected": {
+    "originalSpec": {
+      "schema": 1,
+      "ready": true,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+      "source_tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+      "event_head": "286959d27d47b25adcb912190cd5af2ab163de9c",
+      "source_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "source_role": "push_head",
+      "source_event": "push",
+      "source_branch": "diagnostic/phase6-journey-movement-chunk-observation-20261205",
+      "source_workflow": ".github/workflows/phase6-journey-movement-chunk-observation.yml",
+      "run_id": 47478348972,
+      "run_attempt": 1,
+      "run_terminal_required": true,
+      "run_conclusion": "failure",
+      "job_id": 145543057965,
+      "job_name": "rendered-journeys",
+      "job_conclusion": "failure",
+      "artifact_id": 15916250395,
+      "artifact_name": "huntersgates-modern-journeys-286959d27d47b25adcb912190cd5af2ab163de9c",
+      "artifact_bytes": 5731656,
+      "artifact_sha256": "dccff0133e92a23df9b6706e68fe0b2a75158ca9e9b0bf1acadf21e139e34172",
+      "expected_seed": 24,
+      "expected_country_size": 1024,
+      "helper_branch": "diagnostic/phase6-journey-movement-originals-20261205",
+      "helper_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+      "original_full_job_log": {
+        "git_blob": "865326ece447969faee1ac0250bf1d2be59363a2",
+        "bytes": 650253,
+        "sha256": "b703952ff9ad0fba0a7cc0a5e0dc568bbc0905e27b0ede9935d28de1e3d51270",
+        "scope": "Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.",
+        "retrieval_receipt_blob": "756f35ea2874ead996d5bf79954f7a0461b4b842"
+      }
+    },
+    "inspectionCommit": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+    "inspectionRun": 47483094686,
+    "inspectionJob": 145558377055,
+    "readerLog": {
+      "bytes": 170225,
+      "sha256": "91633faf51031d518876b1db7b85e5e08db43328030b984ee0074ad4e1807aa3",
+      "git_blob": "669e942163d11756877f944aa66c12ab6a03e0b7"
+    }
+  },
+  "actual_terminal": "ac657d81072841e050da3b7730f10ff0d06b7c19",
+  "full_log_custody": "2bdcb00c664259f7fa26e08e7929cd91ae332a41",
+  "source_decoder_peer": "7dd8032b2e1c40fa7b5d4bffc60b2b4bf3d7f092",
+  "scope": "Pure decoding of one fully saved original helper log; no original endpoint or native execution"
+}

@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "final_journey_vehicle_witness_source_and_review_handoff",
+  "source_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "final_source_manifest": {
+    "size_bytes": 9234,
+    "sha256": "61e83f90399e993f7ba741a8e43d9ff375ee697863bb680c8e8aa57db90eeebf",
+    "git_blob": "eb3768b591d12cc3e8609998e4cc87d7f7ef6d03"
+  },
+  "runtime_source_map": {
+    "size_bytes": 1511,
+    "sha256": "754966b280506569421dc40d7ad212e0372d40d9c1ce7e1a1e099a7899842bf1",
+    "git_blob": "dd244150fe18bf926e30547ee2653c00a54c9e76"
+  },
+  "status": "Final source, independent source/API/call peer, wrapper copy peer and actual concrete tree composition peer are complete. Native application/observation and acceptance remain separate root-owned results.",
+  "source_review": {
+    "author": {
+      "size_bytes": 6979,
+      "sha256": "c27e697f484e5d5cd8ac5afa41f64c82694d3dfd10b119b35de19997d99ec1fb",
+      "git_blob": "e6b283310641e361e9e6af4732abb1ed5e531598"
+    },
+    "checker": {
+      "size_bytes": 18105,
+      "sha256": "37dfd72ca58b83fce0f28e3802ed0b11d47d9de0d2d61b3fbfa6840b261c3ac8",
+      "git_blob": "9fdb2ef8fb6505c3dd64cf3420fe84194707ce2f"
+    },
+    "proof": {
+      "size_bytes": 139049,
+      "sha256": "ab7c927f88ef23448fd68f4cd0013be62afba37c2887fd2d62a2610f49f145d6",
+      "git_blob": "05d92fe92b07fd0e4c16e7d4a48c67833f192025"
+    },
+    "checks": 2501,
+    "indexed_spans": 11,
+    "unified_hunks": 11
+  },
+  "native_peer": {
+    "review": {
+      "size_bytes": 10257,
+      "sha256": "89d46d672724a0b96bef1270e24689dba3b6222445155e0acdfe5ef395027c5d",
+      "git_blob": "2b353d16917aa04917727e0d87097f4776ba103f"
+    },
+    "proof": {
+      "size_bytes": 47960,
+      "sha256": "26025d6bcde1a8f9af1ac883c46866c6d2cca43d54d80cc7c2013bf4a06e638e",
+      "git_blob": "fd5911cd055552f63abc6bf603fcf9d959e445de"
+    },
+    "checker": {
+      "size_bytes": 18962,
+      "sha256": "4d9555e078ecb760b62efeb8bbb09945c58bf61f848fcb3c4414e0b983a122ee",
+      "git_blob": "04d16266e3914cc68b93ccce68f280ef0a7ab799"
+    },
+    "binding": {
+      "size_bytes": 68092,
+      "sha256": "c99eebb4c3485845b4c1687ca99c0e2f0c2d6573a5e67c3fd00f580c3bd82f39",
+      "git_blob": "e9cbb78a35bd2c97ebd925d0f81ed14a09a68173"
+    },
+    "all_four_complete_texts_independently_fetched_and_rehashed_here": true
+  },
+  "serialization": {
+    "checker": {
+      "size_bytes": 9555,
+      "sha256": "071383ef56ba240a211f73e65e0591a6d5cb8adbc9ba582daa0744e583cdfcdc",
+      "git_blob": "08415a0ad5cbf625ee0671029a32a80a4e171100"
+    },
+    "proof": {
+      "size_bytes": 6908,
+      "sha256": "893087ed9193feac9d23ad393fa6db873622556366f7169ce10c9320d1ee74da",
+      "git_blob": "f1be535f53d410c13b02d1885b8af2413afe376c"
+    },
+    "complete_parent_guard_bytes": 65536,
+    "complete_parent_guard_lines": 2048,
+    "ASCII_projection": {
+      "bytes": 54375,
+      "lines": 1325
+    },
+    "escaped_projection_refused": {
+      "bytes": 70055,
+      "lines": 1325
+    },
+    "scope": "111-key static width proof, not Java/Gson/native observation. Actual complete-parent bound remains authoritative."
+  },
+  "concrete_composition": {
+    "candidate": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+    "review": {
+      "size_bytes": 7858,
+      "sha256": "c06416e9d5696b02fbb74d45e44e2585d057c3d5a345e9ba738a0a67753da499",
+      "git_blob": "c68c349b7af8c90e469b0c6400e28f0e0ef98a26"
+    },
+    "proof": {
+      "size_bytes": 10084,
+      "sha256": "b1c4c83844b55052799b4448dc5a3f34f6508fa7a1eef94cd4f77b5016485360",
+      "git_blob": "90eb32d80631bef71bb500e63629993ebdf83cea"
+    },
+    "checker": {
+      "size_bytes": 8046,
+      "sha256": "83069f47b1cca34d6ee808df325752b58ab0635ed07dcd2311f6c4e024260e3b",
+      "git_blob": "e7b9f64eebda0c0e15e9db81fca50ef3d1e677c3"
+    },
+    "full_plan": "de48c8cd63105bb31ca778094448b0855e017c10",
+    "full_plan_independently_rehashed": true,
+    "counts": {
+      "parent_leaves": 7512,
+      "candidate_leaves": 7517,
+      "directories_each": 941,
+      "preserved": 7509,
+      "replaced": 3,
+      "added": 5,
+      "deleted": 0
+    }
+  },
+  "wrapper": {
+    "source": "58f4434726ae98f714bb6f289074399b48f154d2",
+    "whole_jobs_bytes": 2038,
+    "whole_jobs_git_blob": "9887f937a2dc361a4e990396ea56589f9fe1a6c4",
+    "peer": "d1688e948f25548aba84debb3b0e7e5d20063677",
+    "evidence_map": "d0afb2f677123eb2410ce3060832d44abdb07c84"
+  },
+  "superseded_full_inputs": {
+    "lifecycle": {
+      "size_bytes": 2213,
+      "sha256": "ca020a07df1f79e488cc821786082f7eb19b5c17a88e41e3e274a7cfeb806af3",
+      "git_blob": "89b798b2886604d2b188480b1847e2feb89da759"
+    },
+    "helper_before_top_level_scope_guard": {
+      "size_bytes": 24381,
+      "sha256": "194e3dd9f6bbc7bf92e49f343425450a123699d0c965a77ef88422154da750d7",
+      "git_blob": "de8e6024faf44c913e57c874b39436b388c6c8cf"
+    },
+    "role": "Complete byte inputs only for the two declared review corrections and reproducible reversal; neither is a runtime candidate leaf."
+  },
+  "unchanged": [
+    "production/gameTest/WorldSmoke/plugin/TOML/canonical workflows",
+    "all clocks, deadlines, fixtures, actor/authority/custody/movement/ticket/funds logic",
+    "all original movement observer counters, retention and future semantics"
+  ],
+  "interpretation": [
+    "Manager-method entry/normal/abrupt observation does not imply a directly observed LevelCallback acknowledgement.",
+    "Per-site totals span boarded and successive verified held references within the retained subject; held_reference_changes and per-row reference fields distinguish that scope.",
+    "Zero, non-invocation, false, abrupt, active-cap refusal and omissions remain separate. Pre-owner/pre-subject/closed/out-of-scope calls are unobserved.",
+    "Static source and actual Git tree equality do not prove installed class/selector application or gameplay acceptance.",
+    "Frozen preparation manifests retain their historical ready=false/null fields. Root launch and original custody are separate additive records; this handoff does not rewrite them."
+  ],
+  "endpoint_actions": {
+    "original_requests": 0,
+    "artifact_or_zip_requests": 0,
+    "ref_changes": 0,
+    "native_or_jvm_execution": 0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "D216_actual_source_bound_analysis_map",
+  "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "original_log_state": "permanently_unavailable_consumed",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-modern-d216-actual/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 17364,
+      "sha256": "9e7e3458e147b090a31533863d3a4bd3894ee9e48678507aee5c5598c3341670",
+      "git_blob": "df55c407435b712fbe4b3b0ea16e92f3a89e4883"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-d216-actual/complete-original-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 126895,
+      "sha256": "24178ff4d8504e1192335955d2691d23066e3900701bf420b46dd351fb315d0e",
+      "git_blob": "09ee9bd3a65e8d33b60e34bb25e4f42444db8cdc"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-d216-actual/primary-source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 117900,
+      "sha256": "01703a1a58bbbd337b832632dfbb9727be6399197e20a2728d1a6df26ede005c",
+      "git_blob": "a33c1c87e291fba66352bef091fbbaa5c3f0fc50"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-d216-actual/check-actual.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10506,
+      "sha256": "2339d2275674804e719b5eefa3920795361e3cf32c3940e66012e8cebfb6412b",
+      "git_blob": "7e8e2c4f1829386e3a599bd9d56d06676e8c7e73"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-d216-actual/actual-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2380,
+      "sha256": "a05c9eb985315290aa8be5586ea084d00a8ce2998f1588565d9e3be84fb8a038",
+      "git_blob": "f52dd72da9c50d2d3324ae6dd108979e1e57344f"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-d216-actual/journey-ticking-source-boundary.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 20782,
+      "sha256": "456423c7dd5b2d3f31cb0dfcd362ef4b010e6c9b5776198738a5b22507c87e14",
+      "git_blob": "d14c7b077362d3d46bf02377fad2b887e2c87be9"
+    }
+  ],
+  "independent_peer": {
+    "analysis": "20be8146cd15119a9d3bd66a8395ebec5133b0c9",
+    "literal_source": "911e059011ddc02269e83d8be9d4ee6fd3202e99",
+    "proof": "08590ae0151cebb96b4d5a85a5f573d2798dd5a1"
+  },
+  "native_acceptance": false,
+  "source_changes_authored_by_analysis": false
+}

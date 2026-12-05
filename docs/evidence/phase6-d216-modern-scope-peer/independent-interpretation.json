@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "kind": "independent_D216_modern_actual_evidence_interpretation",
+  "reviewer": "/root/phase6_ci_audit",
+  "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "outcome": "The saved episode supports narrower actual dependency-call provenance, not a behavior repair, clock change, ticket change or proof of permanent deferral.",
+  "inputs": {
+    "landmark_async": {
+      "size_bytes": 11525,
+      "sha256": "f5419d593146fd0a8723858ec5e4f013df060ac7d0a0e68e08f15b8b59b7690f",
+      "git_blob": "b99dd603917bf08eb2d2abeacbd0ecdc2d4a34f8"
+    },
+    "landmark_failure": {
+      "size_bytes": 86658,
+      "sha256": "abbc374bc7732bc1c9570c8d4f3694f83cd9e4e2795cd3c3b44bb552921b7761",
+      "git_blob": "a4d4f6c663ad3be5a6e5919c6fef20b76a7be70c"
+    },
+    "signal_async": {
+      "size_bytes": 7794,
+      "sha256": "b3d7ad4fc82583f5cbb2b7cf2f084171ddc656f450677297001a996ece374d3f",
+      "git_blob": "3b71fe518ee949512c9166839ba9d5e5fed6a79c"
+    },
+    "xml": {
+      "size_bytes": 133292,
+      "sha256": "02ec0c66e57aeed783c45995bf66daeec9c256a04be61e09fd302a1fb5cadb0c",
+      "git_blob": "d7635d338a031e3946c024521fb127149e05f2ed"
+    },
+    "helper": {
+      "size_bytes": 35661,
+      "sha256": "040f0b8e3c6fd6000aa31a1ead24738e682c2569189554e31c92efd86b15d8ae",
+      "git_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+    }
+  },
+  "literal_bundle": {
+    "size_bytes": 80416,
+    "sha256": "426996e23e4655c5a7dcadf9a15c47d2825c25631b883e0bb6719b95507b3d83",
+    "git_blob": "911e059011ddc02269e83d8be9d4ee6fd3202e99"
+  },
+  "proof": {
+    "size_bytes": 6038,
+    "sha256": "33b28a4e81c2cc1875473bf6e9c289a0c771774f42150be0d39db45859aed474",
+    "git_blob": "08590ae0151cebb96b4d5a85a5f573d2798dd5a1"
+  },
+  "checker": {
+    "size_bytes": 6880,
+    "sha256": "3bf6577c170baba79aa4480b705dcbbd8cad1e9917df74e7a8fa56a43ae14476",
+    "git_blob": "a61d58be506471d4ca734fe3aa8f8d0ec13f78ac"
+  },
+  "conclusions": [
+    {
+      "finding": "One actual XML failure, cold signal passed in this episode.",
+      "evidence": "1111 complete testcase records,1102 distinct literal classname/name pairs,one landmark failure,zero errors or skips. The cold_signal testcase has no failure. This does not alter the earlier0dba absence-profile failure or the unexecuted absence step in D216.",
+      "anchors": [
+        "complete_original_xml_landmark_failure",
+        "complete_original_xml_cold_signal_pass"
+      ]
+    },
+    {
+      "finding": "The landmark's tick-based window advanced rapidly relative to wall time.",
+      "evidence": "The actual async record has admission_return_nano1043100849223 and terminal.nano1043969652536:868803313ns. Native game time advances363587→365886,2299ticks, and terminal fixture_ticks=2300. The failure observer separately preserves the original2300 observation bound/2400 test timeout and a later877280903ns admission-relative snapshot. These are distinct non-atomic observation instants.",
+      "limit": "This is evidence of a short wall-time opportunity in this episode, not proof that the native dependency would eventually complete, a throughput measurement for every dependency, or authority to pace/wait/widen the test.",
+      "anchors": [
+        "complete_landmark_async_original",
+        "failure_header",
+        "failure_snapshot_clock_ticket_before"
+      ]
+    },
+    {
+      "finding": "The center remained unready at the retained endpoints, with the ordinary ticket present.",
+      "evidence": "2300 matching readiness returns are counted, but only first/latest booleans are retained; both arefalse. Zero builds and the original failure assertion remain actual. First/last ticket text is slrdungeons_landmark level31,force ticksfalse at the same original admission game time. Exact center entity-ticking future is pending at the terminal read.",
+      "limit": "There is no per-return boolean tally, so this receipt does not assert every one of2300 returns was false. Ticket level/target is not future completion.",
+      "anchors": [
+        "complete_landmark_async_original",
+        "failure_snapshot_clock_ticket_before"
+      ]
+    },
+    {
+      "finding": "Zero retained old-region/join calls are a scope exclusion, not absence of native work.",
+      "evidence": "The exact59d7 helper near() accepts only |x-centerX|<=2 and |z-centerZ|<=2. beginOld counts outside calls then excludes them; REGION requests and join records require an admitted OLD context. Actual near_fixture_old_checks=0,outside_old_checks=1,old_region entries/returns=0,original_region_join_calls=0. The independent failure-only worldgen stack nevertheless contains the wrapped native isOldChunkAround join.",
+      "limit": "The excluded call's coordinates,radius,returned region future and exact dependency membership were not retained. A zero unretained-new-key count does not remove spatial filtering.",
+      "anchors": [
+        "near_and_future_state",
+        "existing_old_context_and_request_gates",
+        "future_replacement_and_join_gates",
+        "complete_landmark_async_original",
+        "complete_original_worldgen_worker_snapshot"
+      ]
+    },
+    {
+      "finding": "An actual dependency outside that radius exists, but its causal linkage is missing.",
+      "evidence": "The held center task's existing23x23 dependency cache was scanned529/529cells without read errors. It has49 pending/unsuccessful cells; only16examples are retained,33omitted. First example381247/381247 is offset(-3,-3) from381250/381250 and has started_workBIOMES,latest completedSTRUCTURE_REFERENCES. Center work itself isSTRUCTURE_REFERENCES with an empty scheduled layer at the racing before/after reads.",
+      "limit": "The cache membership is real, but no recorded reference ties this particular first example to the excluded old-check or the worldgen join. Enumeration order and positional proximity cannot supply that identity.",
+      "anchors": [
+        "complete_center_dependency_cache",
+        "failure_snapshot_clock_ticket_before",
+        "complete_failure_after_boundary_tail"
+      ]
+    },
+    {
+      "finding": "Shared native I/O activity neither proves a lost task nor closes the missing dependency.",
+      "evidence": "A second worker stack is inside createOldDataForRegion's scan.join. Held chunk-worker scans show3733actual returns; retained current key onWorker-Main-7 is pending, while another current scan key is complete. The helper explicitly labels scan rows as shared-worker activity without parent-region membership. The held chunk mailbox grows16838→21300queued entries while run wrappers enter5482/exit5481 with2442overlap observations. Later outstanding-runner stack is waiting for executor work.",
+      "limit": "These are racing shared-worker observations,not an atomic state or exact request queue. They do not establish deadlock,executor loss,dependency completion,or permanent starvation. Current/latest replacement is not all-future retention.",
+      "anchors": [
+        "complete_landmark_async_original",
+        "future_replacement_and_join_gates",
+        "snapshot_scope_and_nonatomic_stack",
+        "complete_original_worldgen_worker_snapshot"
+      ]
+    },
+    {
+      "finding": "The successful cold-signal result is a distinct observed episode.",
+      "evidence": "Its admitted-to-terminal interval is354303050ns with765native game ticks. Latest original operands are entity_ticking=true/entities_loaded=true,and exact retained entity-ticking future is completed normally atread. The XML passes.",
+      "limit": "The first-completion observation is not exact completion time; zero retained entity-state-put calls does not imply no native readiness work. No cause or remedy is transferred from prior failure episodes.",
+      "anchors": [
+        "complete_signal_async_original",
+        "complete_original_xml_cold_signal_pass"
+      ]
+    },
+    {
+      "finding": "A concrete missing observation can be stated without changing behavior.",
+      "evidence": "Bind the actual held-center generation task's existing scheduleChunkInLayer/applyStep holder path to its actual nested old-check,then retain that original returned region future/join relationship and bounded actual coordinates. This can include an actual dependency outside±2 because membership is demonstrated by the original call path, rather than by broadening a spatial guess.",
+      "limit": "This is preparation scope for an independently reviewed passive observer only: preserve every original call/result/exception,existing requests/queries/joins,ordinary ticket,cold region,2300/2400 clocks,caps,cleanup and reentrancy. No extra native query,callback,wait,pacing,world load or altered assertion is supported."
+    }
+  ],
+  "provenance_limits": [
+    "This bounded interpretation independently rehashed/read saved original JSON/XML plus exact59d7 helper. It is not a new original endpoint or archive acquisition.",
+    "The31 individually historical-matched source map49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513 and12contemporary regenerated map73639ab3ecc2c337bfc7eb56a8cd8be19422b40d remain distinct upstream evidence classes. This receipt does not independently re-audit those maps or treat regenerated source as a historical full archive match.",
+    "The original full Actions log retrieval failed and is permanently consumed; no retry,alternate log endpoint or inferred unseen log facts.",
+    "No source edit,ref,synthetic case,native execution,fixture change,clock/ticket/cold-start change or behavior repair was performed."
+  ],
+  "correction_to_early_message": "An early agent message said all2300 readiness returns werefalse. The complete record retains only first/latest values. That wording was immediately corrected; this frozen receipt uses only the supported count and retained endpoints."
+}

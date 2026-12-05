@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "journey_vehicle_ticking_full_original_job_pending_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "proposed_branch": "diagnostic/phase6-journey-vehicle-ticking-observation-20261205",
+  "workflow_path": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+  "sole_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "workflow": {
+    "size_bytes": 2330,
+    "sha256": "df4380d63524990311637c04cf8440fddd900bb199d17137add3f3dd1a70c193",
+    "git_blob": "58f4434726ae98f714bb6f289074399b48f154d2"
+  },
+  "baseline": {
+    "size_bytes": 2327,
+    "sha256": "06d745f55ec61d1bc30072aa0465c82bb070e0713816ec566c2eadd21425836e",
+    "git_blob": "443934e26d808d38acad2ffee19af0c683856d68"
+  },
+  "complete_jobs": {
+    "size_bytes": 2038,
+    "sha256": "6a1336a8c64a312776db283016172c8fa1fcd81bb0a4449d14d70be3ba020011",
+    "git_blob": "9887f937a2dc361a4e990396ea56589f9fe1a6c4"
+  },
+  "source_map": null,
+  "source_manifest": null,
+  "source_review": null,
+  "wrapper_peer": null,
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "full_tree_peer": null,
+  "run_id": null,
+  "job_id": null,
+  "original_log": null,
+  "preserved": "All nine original steps,90-minute job,78-minute runtime+30-second kill,fullpack,seed24,8GiB client,2workers,opt-in,strict verifier,collector,pinned actions and14-day upload remain byte-identical.",
+  "supplied_count_qualification": {
+    "supplied_jobs_bytes": 1936,
+    "actual_jobs_bytes": 2038,
+    "actual_jobs_without_existing_optin_bytes": 1942,
+    "note": "Actual full frozen baseline is authoritative. No runtime opt-in or other job content is removed; only three header edits."
+  },
+  "scope": "Header-only wrapper preparation. Root owns source composition,complete-tree review,refs,launch and every original endpoint. Existing wrapper has no executable ready switch; this author contract is pending, not a substitute for the source/full-tree gates."
+}

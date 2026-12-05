@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "journey_vehicle_ticking_passive_source_author_review",
+  "status": "frozen source; independent native peer and actual hosted application remain pending",
+  "source_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "manifest": {
+    "size_bytes": 9234,
+    "sha256": "61e83f90399e993f7ba741a8e43d9ff375ee697863bb680c8e8aa57db90eeebf",
+    "git_blob": "eb3768b591d12cc3e8609998e4cc87d7f7ef6d03"
+  },
+  "source_map": {
+    "size_bytes": 1511,
+    "sha256": "754966b280506569421dc40d7ad212e0372d40d9c1ce7e1a1e099a7899842bf1",
+    "git_blob": "dd244150fe18bf926e30547ee2653c00a54c9e76"
+  },
+  "full_derivation": {
+    "size_bytes": 41769,
+    "sha256": "3d698eea5d5e8a85b5b6b1e3dccd7cd9d09635f4117dc24ae7c87cda472574d5",
+    "git_blob": "ca6c877dc4f3d0e6ecf74db06c18099a0426912a"
+  },
+  "full_patch": {
+    "size_bytes": 42153,
+    "sha256": "a53060470a683f133991fa836db51d16c7f2b9df95ee775e376ddd378455cd9c",
+    "git_blob": "f1d86f33d4e739987c427454634070c1b53a13b8"
+  },
+  "checker": {
+    "size_bytes": 18105,
+    "sha256": "37dfd72ca58b83fce0f28e3802ed0b11d47d9de0d2d61b3fbfa6840b261c3ac8",
+    "git_blob": "9fdb2ef8fb6505c3dd64cf3420fe84194707ce2f"
+  },
+  "proof": {
+    "size_bytes": 139049,
+    "sha256": "ab7c927f88ef23448fd68f4cd0013be62afba37c2887fd2d62a2610f49f145d6",
+    "git_blob": "05d92fe92b07fd0e4c16e7d4a48c67833f192025"
+  },
+  "source_api_selections": {
+    "size_bytes": 33116,
+    "sha256": "2581628d750f3f13b8c5580167d842ba254627d5efad821283c88ba7a48ebf6a",
+    "git_blob": "bbce7c58b295b763f2965e1c613f623d097532ed"
+  },
+  "serialization_checker": {
+    "size_bytes": 9555,
+    "sha256": "071383ef56ba240a211f73e65e0591a6d5cb8adbc9ba582daa0744e583cdfcdc",
+    "git_blob": "08415a0ad5cbf625ee0671029a32a80a4e171100"
+  },
+  "serialization_proof": {
+    "size_bytes": 6908,
+    "sha256": "893087ed9193feac9d23ad393fa6db873622556366f7169ce10c9320d1ee74da",
+    "git_blob": "f1be535f53d410c13b02d1885b8af2413afe376c"
+  },
+  "wrapper": "58f4434726ae98f714bb6f289074399b48f154d2",
+  "wrapper_peer": "d1688e948f25548aba84debb3b0e7e5d20063677",
+  "wrapper_handoff": "b21ea0af17e3b294845563f40c3bfefddfcc6a90",
+  "original_episode_analysis": "4da55096f8eb53a7a582bd301ef47aa55153b3c7",
+  "original_episode_map": "3f2e671536759da6e52678289ad3e084d8043f13",
+  "findings": [
+    "Original286 failed the ordinary border_taxi256m STEP deadline. This package supplies missing held-versus-lookup reference and native lifecycle/eligibility evidence; it proposes no gameplay fix and transfers no older AIR cause.",
+    "Current RoadTrafficServer diagnostics performs a fresh registration UUID lookup (first of two getEntity calls in that method). The new ordinal0 wrapper forwards it once and compares its actual return to boarded and latest fixture-held references. The separate blocker lookup is untouched. No second lookup is introduced.",
+    "The fixture passes only its already-verified boarding local and existing observe local, paid-ticket/vehicle/entity UUIDs, and original clock scalar. Its movement, projection, funds, continuity, room, route, deadline, camera, admission, and receipt operations remain exact.",
+    "One subject is retained; earlier subjects are explicitly counted as not retained. The boarded Entity, latest verified held Entity, and actual owning entity-manager receiver are the three additional native references, alongside the unchanged held phase actor/world/thread context. An unequal same-UUID lookup is not adopted. Per-site counters can aggregate successive verified held references; retained rows identify their actual entry-time relation.",
+    "Original ServerLevel.tick is called once with the original BooleanSupplier and restored owner mask in finally. Unscoped unrelated/wrong-thread/closed top-level calls do not allocate a mask. Nested calls continue to mask/restore. The existing entityManager.tick receiver proves manager ownership without a new lookup.",
+    "Lifecycle wrappers target source-proven PersistentEntitySectionManager.startTicking/stopTicking(EntityAccess)V. Site names native_ticking_start/end mean manager-method wrapper entry/normal/abrupt. The whole retained methods contain the callback call, but no direct LevelCallback invocation descriptor or arbitrary transformed callback acknowledgement is claimed.",
+    "The pinned descriptor regex requires source-declared TickRateManager/ProfilerFiller captures in unspecified order, exactly one non-array Entity argument, and void return. Static wrappers observe original subject isRemoved(three aggregate sites, carrier ignored by reference), discard, frozen and range calls; tickNonPassenger and actual original Entity.tick have separate observations. No predicate is reevaluated. Non-invocation/active refusal/abrupt/normal false are distinct.",
+    "All11 forwarding handlers call their original operation exactly once with unchanged receiver/arguments, and return the original result. No original exception is caught by mixins; observer errors are contained. Ten handlers use finally for scopes/completion; the manager receiver bridge only records before its unchanged original void call.",
+    "Existing movement counters/history/caps remain separate. Vehicle data is appended before the unchanged COMPLETE parent Gson byte/line check. All original phase/report close routes clear the new references; in-flight masks restore in their original finally.",
+    "Static whole-source checker passes2501checks:11 indexed/11 unified full reversals,74 original declarations (69 directly byte-identical and5 changed only by declared passive bridges). The two narrow review corrections have independent complete reversals."
+  ],
+  "serialization_summary": {
+    "ASCII_complete_bytes": 54375,
+    "complete_lines": 1325,
+    "max_escape_complete_bytes": 70055,
+    "payload_limit_bytes": 65536,
+    "payload_limit_lines": 2048,
+    "meaning": "Width projection only. Saturated ASCII profile fits; escape-expanded profile exceeds byte cap and therefore requires the unchanged actual payload_bound refusal. No universal successful-retention or Java/Gson execution claim."
+  },
+  "remaining_limits": [
+    "Installed bytecode/mapping namespace, descriptor captures, actual Mixin application and native efficacy remain hosted gates. No local JVM, native, original endpoint, artifact acquisition or ref action was performed.",
+    "Calls before subject/owner binding, outside the exact world/thread/verified-reference/owner scope, after close, or refused by active capacity are not observed. Lifecycle state existing before arm is unknown. Zero predicate observations never means false.",
+    "Fresh UUID accessibility and a lifecycle-method normal return do not establish later entity ticking. A changed lookup object is directly detected but unheld objects are not followed by UUID.",
+    "Source and serialization controls are not fabricated runtime cases; computed projection identities are explicitly not uploaded native artifacts."
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "kind": "phase6_evidence_checkpoint9_frozen_observations",
+  "frozen_at_utc": "2026-12-05 07:01:17 UTC",
+  "phase6_complete": false,
+  "prior_checkpoint": {
+    "commit": "4716ba728a5fce0fd4668962c9a415020f6e5856",
+    "tree": "c4ca1e5d4643731b688a44aa26ae943f89a4a1a4",
+    "frozen_at_utc": "2026-12-05 05:21:26 UTC",
+    "historical_records_unchanged": true
+  },
+  "qualification": {
+    "pr": 206,
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "final21": {
+      "success": 16,
+      "failure": 5,
+      "original_logs_spent": 21,
+      "saved": 18,
+      "failed_requests": 3
+    },
+    "qualified": false
+  },
+  "windows": {
+    "commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+    "run_id": 47480017459,
+    "job_id": 145548470777,
+    "isolated_status": "success",
+    "strict_cases": {
+      "npc": 1,
+      "unit": 9,
+      "native": 55
+    },
+    "first_call": "Original drop tick6 had pickup delay and returned false.",
+    "successful_call": "Original drop tick46 had no pickup delay, line of sight and full original owner lot; collection returned true and original drop was discarded.",
+    "guard": "Player pickup guard unexercised: zero recorded Player Pre/Post/verdict callbacks.",
+    "outcome": "b28777367926aaeca7b617b2734a926161755b9f",
+    "carry_forward_map": "02c1bda5bfc86615c32584b8e2d70c77f456c90e",
+    "combined_acceptance": false
+  },
+  "eye": {
+    "commit": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+    "run_id": 47444323469,
+    "job_id": 145429779637,
+    "isolated_status": "success",
+    "combined_acceptance": false
+  },
+  "ferry": {
+    "commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+    "run_id": 47481780036,
+    "job_id": 145554154029,
+    "status": "failure",
+    "native_command_process_exit": "success",
+    "actual_scenario": "failed: drowned",
+    "strict_step": "failure",
+    "original_log": "cfccceaa47ad0fe06899d497d98eba7e0d9c7003",
+    "reader_commit": "589ee4773cc0fb73c6662cfa555ac35bdc089157",
+    "reader_run_id": 47486871349,
+    "reader_job_id": 145570428349,
+    "reader_status": "success",
+    "complete_result": "59e4085e331b98b06654fafa7490084fcaccd381",
+    "derived_sections": "772b17dc8e33ab5cc1a5e872b07ae4b6b142ea21",
+    "recovery": "2c7c15d0355a5e51bf5119cb0c71225111b7c05c",
+    "analysis": "23b49837b0f5b24c8afd8dbd3a1b83a3b78553ca",
+    "facts": [
+      "Current-visit closure, opening, held support and standing release were observed.",
+      "First actual successful floor return to actual empty-clamp clear was11.458425ms.",
+      "Later non-exit admission rejected with actual door_multiplier=-1; this is a separate later event.",
+      "No behavior fix follows from these facts alone."
+    ],
+    "next_observer": {
+      "source_state": "two-file passive clamp source frozen; proofs and independent peers still in progress at checkpoint freeze",
+      "wrapper": "5edc59260b60c10c67cfd71adde8630f5ed07acc",
+      "native_prereview": "e93a3257e4c0266a181b5423c69ec0841b26d69f",
+      "candidate_commit": null,
+      "run_id": null,
+      "original_requests": 0
+    }
+  },
+  "modern_d216": {
+    "commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+    "status": "failure",
+    "native_original_log": "unavailable: spent request failed Transport closed",
+    "reader_commit": "29e2aecc1094bd38acb45eebc68bd2f33d1f2f10",
+    "reader_status": "success",
+    "recovery": "350530560994f73d1ce144252ec93ccc2f497860",
+    "native_xml": "d7635d338a031e3946c024521fb127149e05f2ed",
+    "testcase_records": 1111,
+    "unique_class_name_pairs": 1102,
+    "failures": 1,
+    "cold_case": "passed",
+    "scope": "Existing observations show pending original tickets/futures and shared worker activity; they do not establish task ownership, lost work, deadlock or a production cause."
+  },
+  "modern_owned_dependency": {
+    "commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+    "tree": "4056a1cca7e8ade5fcc6bb9b302c625c4da26484",
+    "sole_parent": "d21626fbcd48edea0596330955e480b6d56af0f5",
+    "run_id": 47488706602,
+    "job_id": 145576254814,
+    "status": "failure",
+    "terminal": "6bd285168bf9f0e0a26046171f516b4f1f28f3eb",
+    "step6": "failure",
+    "steps7_9": "skipped",
+    "collector_and_upload": "success",
+    "cause": "Unknown; no actual original job log recovered.",
+    "original_log": null,
+    "original_request_status": "spent; tool returned114-byte Transport closed error response",
+    "error_response": "2f782bfb971579da3526777e7554adc7c339d860",
+    "failure_correction": "7361635afe798fe49494c10153fe6ba89a3496c8",
+    "superseded_incorrect_custody": "d19b214fa886faa039601a2007614d54be696dd4",
+    "correction": "The initial receipt classified the tool error string as log bytes. It is explicitly superseded, not actual native evidence.",
+    "original_zip": {
+      "artifact_id": 15919424039,
+      "size_bytes": 42612,
+      "sha256": "bc1dbdf950294b7b49f959c8e2e60f055744d7bb5f1a10e799e6461ed808e605",
+      "requested": false
+    },
+    "reader_preparation": "Fixed19-source-pin reader pair in preparation/review. No candidate commit/ref/run/original request yet at checkpoint freeze.",
+    "source_map": "f390297dd423b7f314c8742b3185c4b17dd2081d",
+    "final_evidence_map": "57291798dbcca8ed611bf98c5da9c8716666376b",
+    "native_acceptance": false
+  },
+  "journey_286": {
+    "commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+    "status": "failure",
+    "cause": "Actual taxi256m STEP timeout; old AIR TOTAL timeout is a different episode.",
+    "recovery": "8978fb8cda5192f2366ad727e4d53df50d0fdf7c",
+    "complete_result": "30cc84550b10a05736d381687eb9887302c5c84a",
+    "complete_watchdog": "48a7f6965162090c5ec62d016fb7b2852ff8ac2a",
+    "analysis": "4da55096f8eb53a7a582bd301ef47aa55153b3c7",
+    "scope": "Four flat pose/tick groups span167.3005201s while world ticks advance, followed by resumption. The previous movement observer did not establish original taxi object tick eligibility or body entry."
+  },
+  "journey_vehicle": {
+    "commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+    "sole_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+    "run_id": 47490471534,
+    "job_id": 145581813559,
+    "status": "in_progress",
+    "observed_at_utc": "2026-12-05 06:59:10 UTC",
+    "native_step7": "in_progress",
+    "registration": "c7a98f119441e8ee09e8bc7ae5f7408de611b369",
+    "final_evidence_map": "f134554860ab8fb23363428f40e6d8ae85648e63",
+    "original_log_status": "pending terminal; unrequested; maximum1 root-owned",
+    "native_acceptance": false
+  },
+  "custody": {
+    "root_original_job_logs_consumed": 44,
+    "root_pending_logs": [
+      {
+        "job_id": 145581813559,
+        "run_id": 47490471534,
+        "owner": "/root",
+        "scope": "journey_vehicle_ticking",
+        "maximum": 1,
+        "commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4"
+      }
+    ],
+    "original_ZIPs_consumed": 17,
+    "retained_copy_ZIPs_consumed": 2,
+    "no_original_retry": true
+  },
+  "remaining": [
+    "Evidence-backed remaining behavior corrections and combined source composition.",
+    "Fresh21 required checks on exact combined head/test-merge source, then ordinary merge.",
+    "Twelve release prerequisites plus publisher on exact release source; immutable public alpha.2 JAR.",
+    "Separate16-archive/schema3 activation and released-pack native server verification.",
+    "Windows install, update, rollback, resync and missing-addon repair.",
+    "Truthful final documentation from actual acceptance receipts."
+  ],
+  "scope": "Additive immutable evidence only. No acceptance is inferred from a source review, a helper success, a zero process exit, or a different isolated source. Historical pending snapshots remain unchanged. This evidence branch includes inherited non-document changes and must not be merged as production."
+}

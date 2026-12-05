@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "independent_journey_vehicle_ticking_wrapper_review",
+  "verdict": "CLEAR for the reviewed wrapper bytes only",
+  "reviewer": "merge_client_acceptance",
+  "baseline": {
+    "size_bytes": 2327,
+    "sha256": "06d745f55ec61d1bc30072aa0465c82bb070e0713816ec566c2eadd21425836e",
+    "git_blob": "443934e26d808d38acad2ffee19af0c683856d68"
+  },
+  "candidate": {
+    "size_bytes": 2330,
+    "sha256": "df4380d63524990311637c04cf8440fddd900bb199d17137add3f3dd1a70c193",
+    "git_blob": "58f4434726ae98f714bb6f289074399b48f154d2"
+  },
+  "derivation": {
+    "size_bytes": 1341,
+    "sha256": "fb66bf2f0bd34380106160cd98ad1939875ecb6dea8a6bfd01f6b8e3b5933e27",
+    "git_blob": "a7c08f10d7792adfb2e1e0992aa47978073b8635"
+  },
+  "patch": {
+    "size_bytes": 595,
+    "sha256": "a346dbd959f2bc105a1bc49cb0315777f405e169f4a8d60074236b541e9a8dc6",
+    "git_blob": "7d68ac1e44ec30d887d3da70391308bd578ea39e"
+  },
+  "pending_contract": {
+    "size_bytes": 1968,
+    "sha256": "7e42c9bcff5c08d23a60e7c7272f6b319bd72a8c795871709a3f825edba09548",
+    "git_blob": "926b83110568b7b78a63b4e5a5b32b766172fc76"
+  },
+  "checker": {
+    "size_bytes": 3832,
+    "sha256": "ae095b61812cf9913a1d5cff499af251b7a3fdc956365966e4b0a7b998b65b75",
+    "git_blob": "aeadb37c21e842e65ca9319913347452c06afc79"
+  },
+  "proof": {
+    "size_bytes": 4428,
+    "sha256": "9e7ac331befb615bf8ee8d09b603a1f0505195bd4f3cf6f875c4f64dfe558dcc",
+    "git_blob": "3e99511bf368382203d9e9d095f826438ad34748"
+  },
+  "findings": [
+    "All three indexed header edits reconstruct the complete candidate and baseline in both directions. The single unified hunk independently reconstructs both full files.",
+    "The complete jobs suffix INCLUDING jobs: and the existing runtime opt-in is byte-identical: 2,038 bytes, Git blob 9887f937a2dc361a4e990396ea56589f9fe1a6c4. All nine declared steps remain exact.",
+    "Only display name, unique push branch and concurrency group change. Noncancelling concurrency, permissions, pinned checkout/setup/upload, default push checkout, 90-minute job, 78-minute runtime and 30-second termination grace, two workers, 8-GiB client, full-pack/city/transport, seed24, strict verifier, always collector/upload and 14-day retention remain unchanged.",
+    "The earlier supplied 1,936-byte figure describes the canonical inner body without this diagnostic opt-in and jobs key. It is not used to omit any original bytes.",
+    "Contract binds sole parent286959d27d47b25adcb912190cd5af2ab163de9c and the requested branch/path; ready remains false and actual source/candidate/tree/run/job/log fields remain null. The external contract is metadata, not an executable ready gate."
+  ],
+  "limits": [
+    "No source/actor/lifecycle or native ABI clearance is implied by this wrapper copy review.",
+    "No workflow/parser/native execution, original endpoint, artifact request, reference update or launch occurred.",
+    "Root retains source/full-tree/launch and original custody decisions."
+  ]
+}

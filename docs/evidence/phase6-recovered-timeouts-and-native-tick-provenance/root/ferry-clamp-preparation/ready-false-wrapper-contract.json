@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "ferry_native_floor_clamp_observation_pending_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "proposed_branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
+  "workflow_path": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+  "sole_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "base_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "workflow": {
+    "size_bytes": 2757,
+    "sha256": "30950c86cdea30f737716a1eac1f15e70321b52d800495d8c4a99465373caba7",
+    "git_blob": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+  },
+  "baseline": {
+    "size_bytes": 2745,
+    "sha256": "ea0f2332f0da5e44aced969b9c608609dd80ef56bdcb3fdce29de10832c288d2",
+    "git_blob": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a"
+  },
+  "whole_jobs": {
+    "size_bytes": 2466,
+    "sha256": "0d03e0213b69f76ef71496fff4ee5b37a8712577cdc36241f48a3bc09b36b62d",
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8"
+  },
+  "wrapper_derivation": "e9d5c7c943f527a9770161b216c7c9220039559b",
+  "wrapper_checker": "c1866d3c246b0360a407d6e8880593aa9e7588f3",
+  "wrapper_proof": "338ad11d95a38de6da8cb3f713f120b0a4dc0de3",
+  "source_manifest": null,
+  "source_map": null,
+  "source_peer": null,
+  "wrapper_peer": null,
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "full_tree_peer": null,
+  "run_id": null,
+  "job_id": null,
+  "original_log_owner": "/root",
+  "original_log_budget": null,
+  "original_zip_budget": 0,
+  "scope": "Header-only preparation for the unchanged full F174 native Ferry job after passive clamp observer composition. Root alone owns refs, launch and original endpoints. No behavior repair or native acceptance claim."
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "journey_vehicle_ticking_atomic_new_branch_readback",
+  "launch_intent": "cf981438e4f4690db39940155c7b8f3850b1fb8a",
+  "contract": "1c8400fb226db668c9b81bc2ce86c23db4f3fd8f",
+  "fresh_absence_receipt": "dccc33ee0d258ab18dcd6f57b3a40534919d4836",
+  "create_response": {
+    "branch": "diagnostic/phase6-journey-vehicle-ticking-observation-20261205"
+  },
+  "readback": {
+    "ref": "refs/heads/diagnostic/phase6-journey-vehicle-ticking-observation-20261205",
+    "node_id": "REF_kwDOWB8r6NoASXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtam91cm5leS12ZWhpY2xlLXRpY2tpbmctb2JzZXJ2YXRpb24tMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-journey-vehicle-ticking-observation-20261205",
+    "object": {
+      "sha": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/ed600a3db3aa4094b83d755060bef2c96b2bcdf4"
+    }
+  },
+  "candidate_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "candidate_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+  "ordered_parents": [
+    "286959d27d47b25adcb912190cd5af2ab163de9c"
+  ],
+  "root_complete_tree_proof": "dce5290683002243bfc216fc48deb1a7bfcbb296",
+  "independent_source_peer": "2b353d16917aa04917727e0d87097f4776ba103f",
+  "independent_complete_tree_peer": "c68c349b7af8c90e469b0c6400e28f0e0ef98a26",
+  "main_and_release_untouched": true,
+  "native_acceptance": false
+}

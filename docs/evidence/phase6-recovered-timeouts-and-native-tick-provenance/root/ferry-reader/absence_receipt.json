@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "branch": "diagnostic/phase6-ferry-current-visit-originals-20261205",
+  "expected_absent": true,
+  "actual": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "launch_intent": "60c74ae6b8d272f016329ba58a203a18146dd8cd",
+  "artifact_budget_consumed": "b4b6ad3af7e173e276fb297b4f261306c0e185dc"
+}

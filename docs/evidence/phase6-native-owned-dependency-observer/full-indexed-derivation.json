@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "kind": "native_owned_dependency_complete_indexed_derivation",
+  "base_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "artifacts": [
+    {
+      "key": "helper",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "baseline": {
+        "size_bytes": 35661,
+        "sha256": "040f0b8e3c6fd6000aa31a1ead24738e682c2569189554e31c92efd86b15d8ae",
+        "git_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+      },
+      "candidate": {
+        "size_bytes": 42643,
+        "sha256": "3202d1ab2e1539ce1687fd07888cbe48867b904b0b4b440c7ada05bec909304d",
+        "git_blob": "419f10b24c478b08056392b79614a76c10df41c4"
+      },
+      "edits": [
+        {
+          "label": "owned dependency ThreadLocal",
+          "index_utf16": 1576,
+          "old": "    private static final ThreadLocal<OldCall> OLD=new ThreadLocal<>();\n",
+          "new": "    private static final ThreadLocal<OldCall> OLD=new ThreadLocal<>();\n    private static final ThreadLocal<DependencyCall> DEPENDENCY=new ThreadLocal<>();\n"
+        },
+        {
+          "label": "bounded scope task fields",
+          "index_utf16": 3150,
+          "old": "        String firstTicket=\"\",lastTicket=\"\",bindingFailure=\"\";\n",
+          "new": "        String firstTicket=\"\",lastTicket=\"\",bindingFailure=\"\";\n        Object centerGenerationTask;\n        long centerTaskReturns,centerTaskReplacements,dependencyEntries,dependencyReturns,dependencyThrows,nearOldCalls,ownedOldCalls;\n        Map<String,Object> firstCenterTask=Map.of(),lastCenterTask=Map.of();\n"
+        },
+        {
+          "label": "current future provenance",
+          "index_utf16": 4525,
+          "old": "        Map<String,Object> first=Map.of();\n",
+          "new": "        Map<String,Object> first=Map.of(),parentDependencyContext=Map.of();\n"
+        },
+        {
+          "label": "request provenance field",
+          "index_utf16": 4607,
+          "old": "    private record Target(Scope scope,Object owner,String role,long sequence,long parentOldSequence) {}\n",
+          "new": "    private record Target(Scope scope,Object owner,String role,long sequence,long parentOldSequence,Map<String,Object> dependencyContext) {}\n"
+        },
+        {
+          "label": "old and dependency context objects",
+          "index_utf16": 5228,
+          "old": "        final int x,z,radius;\n        OldCall(OldCall previous,Object worker,Scope[] scopes,long[] sequences,int x,int z,int radius){\n            this.previous=previous;this.worker=worker;this.scopes=scopes;this.sequences=sequences;this.x=x;this.z=z;this.radius=radius;\n        }\n    }\n    public static final class Join {",
+          "new": "        final int x,z,radius;\n        final List<Map<String,Object>> provenance;\n        OldCall(OldCall previous,Object worker,Scope[] scopes,long[] sequences,int x,int z,int radius,List<Map<String,Object>> provenance){\n            this.previous=previous;this.worker=worker;this.scopes=scopes;this.sequences=sequences;this.x=x;this.z=z;this.radius=radius;this.provenance=provenance;\n        }\n    }\n    private record DependencyTarget(Scope scope,long taskSequence,long callSequence,int taskIdentity,int holderIdentity,String phase) {}\n    public static final class DependencyCall {\n        final DependencyCall previous;\n        final OldCall previousOld;\n        final Object task,holder;\n        final DependencyTarget[] targets;\n        DependencyCall(DependencyCall previous,OldCall previousOld,Object task,Object holder,DependencyTarget[] targets){\n            this.previous=previous;this.previousOld=previousOld;this.task=task;this.holder=holder;this.targets=targets;\n        }\n    }\n    public static final class Join {"
+        },
+        {
+          "label": "new bounded task/dependency methods",
+          "index_utf16": 14003,
+          "old": "    public static OldCall beginOld(Object worker,ChunkPos position,int radius){\n",
+          "new": "    /** Receives only an actual normal native task return; never looks up or requests a task. */\n    public static void centerTaskReturned(Object map,ChunkPos position,Object task,boolean full){\n        if(!full||position==null||task==null)return;\n        try{for(var scope:active)if(scope.open&&scope.chunkMap==map&&position.x==scope.x&&position.z==scope.z){\n            synchronized(scope.lock){\n                if(!scope.open)continue;\n                if(scope.centerGenerationTask!=null&&scope.centerGenerationTask!=task)scope.centerTaskReplacements++;\n                scope.centerGenerationTask=task;long sequence=++scope.centerTaskReturns;\n                var row=Map.<String,Object>of(\"sequence\",sequence,\"nano\",Long.toString(System.nanoTime()),\n                        \"task_identity_hint\",System.identityHashCode(task),\"x\",position.x,\"z\",position.z,\n                        \"caller_id\",Thread.currentThread().getId(),\"scope_thread\",scope.ownerThread==Thread.currentThread());\n                if(scope.firstCenterTask.isEmpty())scope.firstCenterTask=row;scope.lastCenterTask=row;\n            }\n        }}catch(Throwable ignored){observationError();}\n    }\n    /** Masks nested work before matching the actual task and native dependency-holder argument. */\n    public static DependencyCall beginDependency(Object task,Object holder,String phase){\n        DependencyCall previous=null,mask=null;OldCall previousOld=null;\n        try{\n            previous=DEPENDENCY.get();previousOld=OLD.get();\n            if(active.length==0&&previous==null&&previousOld==null)return null;\n            if(previous!=null||previousOld!=null){\n                mask=new DependencyCall(previous,previousOld,task,holder,new DependencyTarget[0]);\n                DEPENDENCY.set(mask);OLD.remove();\n            }\n            if(phase==null||holder==null)return mask;\n            var targets=new ArrayList<DependencyTarget>(MAX_SCOPES);\n            for(var scope:active)if(scope.open)synchronized(scope.lock){\n                if(!scope.open||scope.centerGenerationTask!=task)continue;\n                targets.add(new DependencyTarget(scope,scope.centerTaskReturns,++scope.dependencyEntries,\n                        System.identityHashCode(task),System.identityHashCode(holder),phase));\n            }\n            if(targets.isEmpty())return mask;\n            mask=new DependencyCall(previous,previousOld,task,holder,targets.toArray(DependencyTarget[]::new));\n            DEPENDENCY.set(mask);OLD.remove();return mask;\n        }catch(Throwable unavailable){\n            observationError();\n            if(mask!=null)return mask;\n            try{DEPENDENCY.remove();OLD.remove();}catch(Throwable ignored){observationError();}\n            return null;\n        }\n    }\n    public static void endDependency(DependencyCall call,boolean returned){\n        if(call==null)return;\n        try{for(var target:call.targets){var scope=target.scope();synchronized(scope.lock){if(scope.open){\n            if(returned)scope.dependencyReturns++;else scope.dependencyThrows++;\n        }}}}catch(Throwable ignored){observationError();}\n        finally{\n            try{if(DEPENDENCY.get()==call){if(call.previous==null)DEPENDENCY.remove();else DEPENDENCY.set(call.previous);\n                if(call.previousOld==null)OLD.remove();else OLD.set(call.previousOld);}}\n            catch(Throwable ignored){observationError();}\n        }\n    }\n    private static Map<String,Object> dependencyProvenance(Scope scope,Object worker){\n        var call=DEPENDENCY.get();if(call==null||call.task==null||call.holder==null)return Map.of();\n        var held=heldWorker(scope,worker);if(held==null||!held.role.equals(\"chunk\"))return Map.of();\n        for(var target:call.targets)if(target.scope()==scope)return Map.of(\n                \"origin\",\"actual_owned_center_task_dependency\",\"task_sequence\",target.taskSequence(),\n                \"dependency_sequence\",target.callSequence(),\"task_identity_hint\",target.taskIdentity(),\n                \"holder_identity_hint\",target.holderIdentity(),\"phase\",target.phase(),\n                \"scope\",\"Same held owner; task reference matched at entry; actual native holder argument; synchronous call stack only\");\n        return Map.of();\n    }\n\n    public static OldCall beginOld(Object worker,ChunkPos position,int radius){\n"
+        },
+        {
+          "label": "old context provenance retention",
+          "index_utf16": 18447,
+          "old": "            var matches=new ArrayList<Scope>(MAX_SCOPES);var sequences=new ArrayList<Long>(MAX_SCOPES);\n            for(var scope:active)if(scope.open&&heldWorker(scope,worker)!=null){\n                synchronized(scope.lock){\n                    if(!scope.open)continue;\n                    if(!near(scope,position.x,position.z)){scope.oldOutside++;continue;}\n                    matches.add(scope);long sequence=++scope.oldCalls;sequences.add(sequence);\n                    var row=Map.<String,Object>of(\"sequence\",sequence,\"x\",position.x,\"z\",position.z,\"radius\",radius,\n                            \"entry_nano\",Long.toString(System.nanoTime()),\"return_state\",\"not_observed\");\n                    if(scope.firstOld.isEmpty())scope.firstOld=row;scope.lastOld=row;\n                }\n            }\n            if(matches.isEmpty()&&previous==null)return null;\n            long[] ids=new long[sequences.size()];for(int i=0;i<ids.length;i++)ids[i]=sequences.get(i);\n            var call=new OldCall(previous,worker,matches.toArray(Scope[]::new),ids,position.x,position.z,radius);OLD.set(call);return call;",
+          "new": "            var matches=new ArrayList<Scope>(MAX_SCOPES);var sequences=new ArrayList<Long>(MAX_SCOPES);\n            var provenance=new ArrayList<Map<String,Object>>(MAX_SCOPES);\n            for(var scope:active)if(scope.open&&heldWorker(scope,worker)!=null){\n                synchronized(scope.lock){\n                    if(!scope.open)continue;\n                    boolean nearby=near(scope,position.x,position.z);\n                    if(!nearby)scope.oldOutside++;\n                    var owned=dependencyProvenance(scope,worker);\n                    if(!nearby&&owned.isEmpty())continue;\n                    if(nearby)scope.nearOldCalls++;\n                    if(!owned.isEmpty())scope.ownedOldCalls++;\n                    matches.add(scope);long sequence=++scope.oldCalls;sequences.add(sequence);\n                    provenance.add(owned);\n                    var row=Map.<String,Object>of(\"sequence\",sequence,\"x\",position.x,\"z\",position.z,\"radius\",radius,\n                            \"entry_nano\",Long.toString(System.nanoTime()),\"return_state\",\"not_observed\",\"dependency_context\",owned);\n                    if(scope.firstOld.isEmpty())scope.firstOld=row;scope.lastOld=row;\n                }\n            }\n            if(matches.isEmpty()&&previous==null)return null;\n            long[] ids=new long[sequences.size()];for(int i=0;i<ids.length;i++)ids[i]=sequences.get(i);\n            var call=new OldCall(previous,worker,matches.toArray(Scope[]::new),ids,position.x,position.z,radius,List.copyOf(provenance));OLD.set(call);return call;"
+        },
+        {
+          "label": "old completion provenance",
+          "index_utf16": 20658,
+          "old": "            row.put(\"return_nano\",Long.toString(System.nanoTime()));row.put(\"returned_normally\",returned);if(returned)row.put(\"value\",value);\n",
+          "new": "            row.put(\"return_nano\",Long.toString(System.nanoTime()));row.put(\"returned_normally\",returned);if(returned)row.put(\"value\",value);\n            row.put(\"dependency_context\",call.provenance.get(i));\n"
+        },
+        {
+          "label": "request provenance variable",
+          "index_utf16": 21519,
+          "old": "                if(!scope.open)continue;String role=null;long parent=0;\n",
+          "new": "                if(!scope.open)continue;String role=null;long parent=0;Map<String,Object> provenance=Map.of();\n"
+        },
+        {
+          "label": "region receives exact old context",
+          "index_utf16": 21778,
+          "old": "                    for(int i=0;i<old.scopes.length;i++)if(old.scopes[i]==scope){role=worker==null?\"unresolved_worker\":worker.role;parent=old.sequences[i];break;}\n",
+          "new": "                    for(int i=0;i<old.scopes.length;i++)if(old.scopes[i]==scope){role=worker==null?\"unresolved_worker\":worker.role;parent=old.sequences[i];provenance=old.provenance.get(i);break;}\n"
+        },
+        {
+          "label": "target context parameter",
+          "index_utf16": 22465,
+          "old": "                synchronized(scope.lock){if(scope.open)targets.add(new Target(scope,owner,role,++scope.requests[kind],parent));}\n",
+          "new": "                synchronized(scope.lock){if(scope.open)targets.add(new Target(scope,owner,role,++scope.requests[kind],parent,provenance));}\n"
+        },
+        {
+          "label": "retain context on exact returned future",
+          "index_utf16": 25807,
+          "old": "                row.parentOldSequence=target.parentOldSequence();\n                row.relation=call.kind==REGION?\"actual getOrCreate return inside observed near-fixture isOldChunkAround\"\n",
+          "new": "                row.parentOldSequence=target.parentOldSequence();row.parentDependencyContext=target.dependencyContext();\n                row.relation=call.kind==REGION?\"actual getOrCreate return inside admitted original isOldChunkAround; see parent context\"\n"
+        },
+        {
+          "label": "preserve near counter and report exact provenance",
+          "index_utf16": 34278,
+          "old": "                row.put(\"original_calls\",kinds);row.put(\"near_fixture_old_checks\",scope.oldCalls);row.put(\"outside_old_checks\",scope.oldOutside);\n",
+          "new": "                row.put(\"original_calls\",kinds);row.put(\"near_fixture_old_checks\",scope.nearOldCalls);row.put(\"outside_old_checks\",scope.oldOutside);\n                var dependency=new LinkedHashMap<String,Object>();\n                dependency.put(\"original_center_full_task_returns\",scope.centerTaskReturns);\n                dependency.put(\"task_replacements\",scope.centerTaskReplacements);\n                dependency.put(\"first_task_return\",scope.firstCenterTask);dependency.put(\"latest_task_return\",scope.lastCenterTask);\n                dependency.put(\"dependency_entries\",scope.dependencyEntries);dependency.put(\"dependency_returns\",scope.dependencyReturns);\n                dependency.put(\"dependency_throws\",scope.dependencyThrows);dependency.put(\"owned_old_checks\",scope.ownedOldCalls);\n                dependency.put(\"admitted_old_checks\",scope.oldCalls);\n                dependency.put(\"coverage\",\"Actual normal center FULL-task returns after arm, exact task/holder call context; pre-arm or unobserved tasks are unknown. No asynchronous context propagation.\");\n                row.put(\"owned_dependency_context\",dependency);\n"
+        },
+        {
+          "label": "current future parent provenance in output",
+          "index_utf16": 37717,
+          "old": "                    value.put(\"key_replacements\",future.replacements);value.put(\"parent_old_call_sequence\",future.parentOldSequence);\n",
+          "new": "                    value.put(\"key_replacements\",future.replacements);value.put(\"parent_old_call_sequence\",future.parentOldSequence);\n                    value.put(\"parent_dependency_context\",future.parentDependencyContext);\n"
+        },
+        {
+          "label": "release owned task reference",
+          "index_utf16": 42127,
+          "old": "                    scope.open=false;scope.level=null;scope.helper=null;scope.chunkMap=null;scope.entityManager=null;scope.entityStorage=null;\n",
+          "new": "                    scope.open=false;scope.level=null;scope.helper=null;scope.chunkMap=null;scope.entityManager=null;scope.entityStorage=null;scope.centerGenerationTask=null;\n"
+        },
+        {
+          "label": "reject missing actual task identity",
+          "index_utf16": 15799,
+          "old": "            if(phase==null||holder==null)return mask;",
+          "new": "            if(phase==null||task==null||holder==null)return mask;"
+        },
+        {
+          "label": "empty nested mask retains no unrelated task or holder",
+          "index_utf16": 15635,
+          "old": "                mask=new DependencyCall(previous,previousOld,task,holder,new DependencyTarget[0]);",
+          "new": "                mask=new DependencyCall(previous,previousOld,null,null,new DependencyTarget[0]);"
+        },
+        {
+          "label": "retain explanatory context prose once in receipt, not per row",
+          "index_utf16": 17984,
+          "old": "                \"holder_identity_hint\",target.holderIdentity(),\"phase\",target.phase(),\n                \"scope\",\"Same held owner; task reference matched at entry; actual native holder argument; synchronous call stack only\");",
+          "new": "                \"holder_identity_hint\",target.holderIdentity(),\"phase\",target.phase());"
+        }
+      ]
+    },
+    {
+      "key": "ticking_mixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "baseline": {
+        "size_bytes": 1224,
+        "sha256": "e7695eb268dce6fbd0006cf9d676c88dfb08ca8b9608058cf3e689f746ac8b99",
+        "git_blob": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071"
+      },
+      "candidate": {
+        "size_bytes": 2053,
+        "sha256": "1d2dbd36e943a083584a9ffbdf1fedca13b3c20fc29ad8c2e725e609c9413c7e",
+        "git_blob": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6"
+      },
+      "edits": [
+        {
+          "label": "imports",
+          "index_utf16": 285,
+          "old": "import net.minecraft.server.level.ChunkHolder;\n",
+          "new": "import net.minecraft.server.level.ChunkHolder;\nimport net.minecraft.server.level.ChunkGenerationTask;\nimport net.minecraft.world.level.ChunkPos;\nimport net.minecraft.world.level.chunk.status.ChunkStatus;\nimport org.spongepowered.asm.mixin.injection.At;\nimport org.spongepowered.asm.mixin.injection.Inject;\nimport org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;\n"
+        },
+        {
+          "label": "actual task return hook",
+          "index_utf16": 877,
+          "old": "public abstract class NativeAsyncTickingObservationMixin {\n",
+          "new": "public abstract class NativeAsyncTickingObservationMixin {\n    @Inject(method=\"scheduleGenerationTask(Lnet/minecraft/world/level/chunk/status/ChunkStatus;Lnet/minecraft/world/level/ChunkPos;)Lnet/minecraft/server/level/ChunkGenerationTask;\",\n            at=@At(\"RETURN\"),require=1,allow=1)\n    private void huntersgates$centerTask(ChunkStatus status,ChunkPos position,CallbackInfoReturnable<ChunkGenerationTask> result){\n        NativeAsyncReadinessObservation.centerTaskReturned(this,position,result.getReturnValue(),status==ChunkStatus.FULL);\n    }\n"
+        }
+      ]
+    },
+    {
+      "key": "owned_mixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "baseline": null,
+      "candidate": {
+        "size_bytes": 1353,
+        "sha256": "d5a6784e15b55a382bceb3c3f1e45017bba2d43a91be2bceed1706d7dbcb81fb",
+        "git_blob": "394a8e826c907358a592bf35f45dbc555b2d4857"
+      },
+      "edits": [
+        {
+          "label": "new actual dependency wrapper",
+          "index_utf16": 0,
+          "old": "",
+          "new": "package com.huntersandgates.test.mixin;\n\nimport com.huntersandgates.test.NativeAsyncReadinessObservation;\nimport com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;\nimport com.llamalad7.mixinextras.injector.wrapoperation.Operation;\nimport net.minecraft.server.level.ChunkGenerationTask;\nimport net.minecraft.server.level.GenerationChunkHolder;\nimport net.minecraft.world.level.chunk.status.ChunkStatus;\nimport org.spongepowered.asm.mixin.Mixin;\n\n/** The original synchronous dependency call supplies the task and actual holder identities. */\n@Mixin(ChunkGenerationTask.class)\npublic abstract class NativeAsyncOwnedDependencyObservationMixin {\n    @WrapMethod(method=\"scheduleChunkInLayer(Lnet/minecraft/world/level/chunk/status/ChunkStatus;ZLnet/minecraft/server/level/GenerationChunkHolder;)Z\",require=1,allow=1)\n    private boolean huntersgates$ownedDependency(ChunkStatus status,boolean generation,GenerationChunkHolder holder,Operation<Boolean> original){\n        String phase=status==ChunkStatus.BIOMES?\"biomes\":status==ChunkStatus.NOISE?\"noise\":null;\n        var call=NativeAsyncReadinessObservation.beginDependency(this,holder,phase);boolean returned=false;\n        try{boolean value=original.call(status,generation,holder);returned=true;return value;}\n        finally{NativeAsyncReadinessObservation.endDependency(call,returned);}\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "key": "config",
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "baseline": {
+        "size_bytes": 515,
+        "sha256": "c24c6fcb70e863603b1edfd42106d195a54754a0dc3b0a8dc936406e59b117d9",
+        "git_blob": "7a85d43f11c7764df1ce7928853642e9e7525246"
+      },
+      "candidate": {
+        "size_bytes": 565,
+        "sha256": "df364f025acb5e10806f20b16a4194b4be95ba3cb1c880076cdda5b07ebf350a",
+        "git_blob": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56"
+      },
+      "edits": [
+        {
+          "label": "register dependency observer under existing gate",
+          "index_utf16": 379,
+          "old": "    \"NativeAsyncTickingObservationMixin\",\n",
+          "new": "    \"NativeAsyncTickingObservationMixin\",\n    \"NativeAsyncOwnedDependencyObservationMixin\",\n"
+        }
+      ]
+    },
+    {
+      "key": "workflow",
+      "path": ".github/workflows/phase6-native-owned-dependency-observation.yml",
+      "baseline": {
+        "size_bytes": 7546,
+        "sha256": "c866951bcffb10d319ddf3964e6f053f44678186f04d54922358d224548aa836",
+        "git_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+      },
+      "candidate": {
+        "size_bytes": 7549,
+        "sha256": "086c755ff5767eefc2d5b310c15e8b9a9055b34ef4cd6fbf64a2f6311eabb0d4",
+        "git_blob": "d606262bfb9b1c91e249c0d800a72b11dd1ae3f7"
+      },
+      "edits": [
+        {
+          "label": "diagnostic name",
+          "index_utf16": 0,
+          "old": "name: Phase 6 native async readiness observation",
+          "new": "name: Phase 6 native owned dependency observation"
+        },
+        {
+          "label": "isolated branch",
+          "index_utf16": 77,
+          "old": "      - diagnostic/phase6-native-async-readiness-observation-20261205",
+          "new": "      - diagnostic/phase6-native-owned-dependency-observation-20261205"
+        },
+        {
+          "label": "concurrency group",
+          "index_utf16": 193,
+          "old": "  group: phase6-native-async-readiness-observation-${{ github.ref }}",
+          "new": "  group: phase6-native-owned-dependency-observation-${{ github.ref }}"
+        }
+      ]
+    }
+  ]
+}

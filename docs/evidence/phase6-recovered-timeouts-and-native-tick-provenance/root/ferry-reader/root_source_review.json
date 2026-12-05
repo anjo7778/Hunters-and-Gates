@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "decision": "CLEAR",
+  "producer": {
+    "size_bytes": 28388,
+    "sha256": "2d371dea39215414f019eb61f5f031629bcabac82645bd94ea43e5453753b9f8",
+    "git_blob": "b559dd772624301269aa3ca93fa6b7ba63a80620"
+  },
+  "decoder": {
+    "size_bytes": 29373,
+    "sha256": "21c26011aa0cbb06236c268bc8cb9f4209e6125d4b2ef0f72c448602a42d5379",
+    "git_blob": "ab24c7792ca185731af94d8cbd5c90a5dbc3cc70"
+  },
+  "workflow": {
+    "size_bytes": 36629,
+    "sha256": "04d3e69026308896b1182bc7abf5800a0783bfcb45f90e62e03fe65f590f5551",
+    "git_blob": "c62fbbdb7123db75e424b6a53d1512f50003634a"
+  },
+  "pending_spec": {
+    "size_bytes": 1586,
+    "sha256": "9aed1d0067f8844f720e373a6ace853aec67bac0ca11b5c6db59692a3dcb9113",
+    "git_blob": "813a952af29d08803c6ce5a6ff522a6994b8fb70"
+  },
+  "baseline_episode": "dbee10",
+  "actual_episode": "f17427",
+  "independent_decoder_pair_peer": "f7ee5d2ef907d13f812359530922427ee802089b",
+  "root_static_proof": "21f2069331ff7934f591d075f9938ebfbcdd7bf3",
+  "canonical_files": 13,
+  "canonical_bytes": 493262,
+  "review": [
+    "All four complete forward/reverse derivations bind the exact prior reviewed reader. Producer core definitions/NoRedirect and all executable decoder functions retain byte equality; only fixed episode/source/output bindings and scope text change.",
+    "Each of the13 canonical full source bodies was rehashed and its path/blob checked against the root-verified complete actual F174 source tree. The13 pins include exact Transit9c032 and8057 source workflow.",
+    "F174 native command step7 success and strict step8 failure remain separate actual terminal facts; source scope describes standing release followed by first-leg passenger death, and makes no admission/floor/Exit causal claim.",
+    "The reader is fixed to original ZIP15916983479,169782B,SHA256cdf4ee84f10acf8118427b2d96aae34128a54f90579195a91649a654689dfa41 and preserves original report/watchdog/whole derived rail observation, all inherited limits and90-day ZIP custody.",
+    "Original native log is already spent and fully preserved cfccceaa. The reader never requests it or replays native/verifier work. Root exclusively owns one fixed ZIP allocation and one terminal helper original log.",
+    "Ready-only fill and full actual candidate tree/ordered parent peer, fresh original metadata and fresh absent-branch atomic creation are still required before any acquisition."
+  ],
+  "native_acceptance": false,
+  "no_native_execution": true,
+  "no_original_requests": true,
+  "no_ref_actions": true
+}

@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "kind": "journey286_actual_recovered_state_evidence_map",
+  "source_commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "run_id": 47478348972,
+  "job_id": 145543057965,
+  "file_count": 13,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc5c29c48b27062ca7c8a93f4f832923b6ab7b3b",
+      "size_bytes": 9535,
+      "sha256": "b6dc079b9d01d3b99b3f82b4ac299f1b8e2a64412a67f8690290ec1594075f11",
+      "git_blob": "bc5c29c48b27062ca7c8a93f4f832923b6ab7b3b",
+      "role": "readme",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4da55096f8eb53a7a582bd301ef47aa55153b3c7",
+      "size_bytes": 21033,
+      "sha256": "33754dd7682eb2171eeb10d525fb0ca07ca3ed3e5931b6208f69923705ac9fd5",
+      "git_blob": "4da55096f8eb53a7a582bd301ef47aa55153b3c7",
+      "role": "analysis",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a1f4ade4e560df87f3c6f7c84de0f76f4637c90",
+      "size_bytes": 73780,
+      "sha256": "5854cbd12be87e784c054e68b63996ea5d3f7bbdfc3e238c464fa7b27e6d8727",
+      "git_blob": "4a1f4ade4e560df87f3c6f7c84de0f76f4637c90",
+      "role": "sourceSelections",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/literal-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bec076abd8ef1d62d5972bcafaa193ff91b7df96",
+      "size_bytes": 80813,
+      "sha256": "db1c5b0e959a2d42491d54c9ac22de70105f1b407fc66a6d1aa468e4483f9629",
+      "git_blob": "bec076abd8ef1d62d5972bcafaa193ff91b7df96",
+      "role": "literalSelections",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/independent-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "155f4db3cc11cd535f63de00c323f719acb4b272",
+      "size_bytes": 9345,
+      "sha256": "1e19e27bb0196c86d3aaac322482572e213c1db558a9c59df1f566557d309ab4",
+      "git_blob": "155f4db3cc11cd535f63de00c323f719acb4b272",
+      "role": "checker",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/independent-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04e910500ab32d228101133f9f2c3395a9da5a0d",
+      "size_bytes": 2960,
+      "sha256": "9a3b92bb134d3ba85db3a16109eddaed3d4380f4a5a0e9a57f71159320464c62",
+      "git_blob": "04e910500ab32d228101133f9f2c3395a9da5a0d",
+      "role": "proof",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/original-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30cc84550b10a05736d381687eb9887302c5c84a",
+      "size_bytes": 79473,
+      "sha256": "cb2574628e9d586a4336a709a6dd8f5fbd54960dac17133407353116f96c0976",
+      "git_blob": "30cc84550b10a05736d381687eb9887302c5c84a",
+      "role": "report",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/original-watchdog-modern-smoke.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48a7f6965162090c5ec62d016fb7b2852ff8ac2a",
+      "size_bytes": 26354,
+      "sha256": "fafc93ccc8037148475d1cf5906eb2bd5e80602c17935fb220754dd3737c1ec5",
+      "git_blob": "48a7f6965162090c5ec62d016fb7b2852ff8ac2a",
+      "role": "watchdog",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/derived-whole-movement-section.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd9784ef908a1be0b6fdb419dd2400afe485c394",
+      "size_bytes": 2899,
+      "sha256": "52d9c604a05909a218140a6eacbb5ee2d27c6eb094e6187b6b89c54e6f2b4bfd",
+      "git_blob": "cd9784ef908a1be0b6fdb419dd2400afe485c394",
+      "role": "movementWrapper",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/native-visibility-ticking-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d14c7b077362d3d46bf02377fad2b887e2c87be9",
+      "size_bytes": 20782,
+      "sha256": "456423c7dd5b2d3f31cb0dfcd362ef4b010e6c9b5776198738a5b22507c87e14",
+      "git_blob": "d14c7b077362d3d46bf02377fad2b887e2c87be9",
+      "role": "visibilityBinding",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/hosted-inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27202930c07cdb8dfab1da3310f6c1a70f7a3a56",
+      "size_bytes": 23087,
+      "sha256": "f3f2b42249b26e779ad71bab353b2142d37d409b09bd1fa26339ada204397358",
+      "git_blob": "27202930c07cdb8dfab1da3310f6c1a70f7a3a56",
+      "role": "inspection",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/root-recovery-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8978fb8cda5192f2366ad727e4d53df50d0fdf7c",
+      "size_bytes": 5228,
+      "sha256": "dd3b245fa7ff7a0c5bf985f8f4b06e6d2685b10792f598cc132893c448e54ab9",
+      "git_blob": "8978fb8cda5192f2366ad727e4d53df50d0fdf7c",
+      "role": "recovery",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286959-recovered-state/root-decoder-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6598bacb152b7245c6062916d54b0c0347ebf4c0",
+      "size_bytes": 3170,
+      "sha256": "2142912345e9d6901459ed3b742c518b2115c9889fed505f90b1243f4c0020ef",
+      "git_blob": "6598bacb152b7245c6062916d54b0c0347ebf4c0",
+      "role": "decoderBinding",
+      "verification": "Complete saved Git content independently hashed; unchanged bytes uploaded or re-read as applicable."
+    }
+  ],
+  "scope": "Additive docs evidence only. Preserves actual original failure and separate raw/derived/source/analysis roles. No tree/ref, original endpoint, native run or behavior correction."
+}

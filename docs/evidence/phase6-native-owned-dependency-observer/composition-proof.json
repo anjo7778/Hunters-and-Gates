@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "status": "clear_composition_only",
+  "checks": 162613,
+  "base_commit": {
+    "sha": "d21626fbcd48edea0596330955e480b6d56af0f5",
+    "tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+    "parents": [
+      "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    ],
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T04:15:36Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T04:15:36Z"
+    },
+    "message": "diagnostic: observe original Modern async readiness and actual I/O workers"
+  },
+  "candidate_commit": {
+    "sha": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+    "tree": "4056a1cca7e8ade5fcc6bb9b302c625c4da26484",
+    "parents": [
+      "d21626fbcd48edea0596330955e480b6d56af0f5"
+    ],
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T06:19:28Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T06:19:28Z"
+    },
+    "message": "Observe actual owned native generation dependency calls for Phase 6"
+  },
+  "base": {
+    "leafCount": 7514,
+    "directoryCount": 941,
+    "root": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+    "canonical_tuple_identity": {
+      "size_bytes": 1227224,
+      "sha256": "45d128f6cd5a9b56c45f560b398e48bd775cd162b22a06a99606048dbe9a67dc",
+      "git_blob": "08df8018023d7cb864398a28c834690e251cec95"
+    },
+    "directory_map_identity": {
+      "size_bytes": 93850,
+      "sha256": "1bb269dcc1f84ca5fb64965d554d25f073d2c188fa67eddebd596de9ebe1cd92",
+      "git_blob": "191d86a7472a5c034caa2f509bff76aa2e8a96a0"
+    }
+  },
+  "candidate": {
+    "leafCount": 7516,
+    "directoryCount": 941,
+    "root": "4056a1cca7e8ade5fcc6bb9b302c625c4da26484",
+    "canonical_tuple_identity": {
+      "size_bytes": 1227572,
+      "sha256": "3af0008d28172dc2b57abf52dfa4afe5fb453a2dac39f078b35d54a0f74d0427",
+      "git_blob": "af1da3388e1f26dec5c57515dda3cb755ec49305"
+    },
+    "directory_map_identity": {
+      "size_bytes": 93850,
+      "sha256": "9e2cbc03e9d2ea04bf3a9652b6eec61c57cddc9011b8905b92c4ea2088cddf2e",
+      "git_blob": "c20800776692274b52e144feee1750d7a737cf0f"
+    }
+  },
+  "preserved_leaves": 7511,
+  "additions": [
+    {
+      "path": ".github/workflows/phase6-native-owned-dependency-observation.yml",
+      "candidate": {
+        "path": ".github/workflows/phase6-native-owned-dependency-observation.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d606262bfb9b1c91e249c0d800a72b11dd1ae3f7"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "candidate": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "394a8e826c907358a592bf35f45dbc555b2d4857"
+      }
+    }
+  ],
+  "replacements": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "baseline": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+      },
+      "candidate": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "419f10b24c478b08056392b79614a76c10df41c4"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "baseline": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071"
+      },
+      "candidate": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "baseline": {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a85d43f11c7764df1ce7928853642e9e7525246"
+      },
+      "candidate": {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56"
+      }
+    }
+  ],
+  "deletions": [],
+  "exact_source_map": {
+    "size_bytes": 2533,
+    "sha256": "167da4f4edda91504e519051e8f5cc6d97fdfe20c80e3bce351ec6fb6030a95e",
+    "git_blob": "f390297dd423b7f314c8742b3185c4b17dd2081d"
+  },
+  "exact_source_manifest": {
+    "size_bytes": 5605,
+    "sha256": "698d957cd0d458e96320259b3c8259556ce063c8e8544f59c718ab5da2e76503",
+    "git_blob": "779a6c2881cb5110a44aa370a4b1a23f381d1515"
+  },
+  "whole_jobs": {
+    "size_bytes": 7257,
+    "sha256": "2f504c6ea2c2ded35781c0afce311f9cb61d96d2c58bce45d5181402a68043ee",
+    "git_blob": "6b800ac282df75c0c1107a619b84a821da42ec89"
+  },
+  "protected_leaf_counts": {
+    "production": 2654,
+    "client_test": 124,
+    "workflows": 20
+  },
+  "scope": "Independent verification of root-created commit/tree composition. The source author is this reviewer; source behavior/API was separately reviewed by CI and is not independently cleared by this tree receipt.",
+  "limits": [
+    "No refs, original log/archive endpoints, native execution or acceptance claim.",
+    "All actual complete recursive API leaf tuples and every directory hash/root were compared with plan and independently reencoded.",
+    "Runtime/installed Mixin application and diagnostic interpretation remain pending."
+  ],
+  "plan_identity": {
+    "size_bytes": 3284411,
+    "sha256": "098780de3a11d80e749bcde0dd906ad03ccb93b7ca1ac517b4600a4309d27f74",
+    "git_blob": "991c08f68bc77b02bdcede19d6b096427646d851"
+  },
+  "hash_utility_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "checker": {
+    "size_bytes": 7191,
+    "sha256": "d5224261324659ee1e2cfe89bdf7d1c22b653c332e0c3f72bb04c9558eb40730",
+    "git_blob": "4fc0149d8d4f4cef328d436e06eb6080a75e3d48"
+  }
+}

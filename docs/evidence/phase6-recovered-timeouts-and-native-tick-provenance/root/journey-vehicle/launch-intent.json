@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "new_branch_single_push_journey_vehicle_ticking_launch_intent",
+  "at_utc": "2026-12-05 06:44:11 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-journey-vehicle-ticking-observation-20261205",
+  "expected_ref_state": "absent",
+  "candidate_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "candidate_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+  "ordered_parents": [
+    "286959d27d47b25adcb912190cd5af2ab163de9c"
+  ],
+  "contract": "1c8400fb226db668c9b81bc2ce86c23db4f3fd8f",
+  "workflow_path": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "original_zip_budget": 0,
+  "main_and_release_untouched": true,
+  "no_rerun_or_cancellation": true,
+  "native_acceptance": false
+}

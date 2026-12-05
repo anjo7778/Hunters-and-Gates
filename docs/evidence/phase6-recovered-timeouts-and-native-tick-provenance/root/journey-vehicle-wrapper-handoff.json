@@ -1,0 +1,29 @@
+{
+  "kind": "phase6-journey-vehicle-ticking-wrapper-handoff",
+  "workflow": {
+    "size_bytes": 2330,
+    "sha256": "df4380d63524990311637c04cf8440fddd900bb199d17137add3f3dd1a70c193",
+    "git_blob": "58f4434726ae98f714bb6f289074399b48f154d2"
+  },
+  "path": ".github/workflows/phase6-journey-vehicle-ticking-observation.yml",
+  "branch": "diagnostic/phase6-journey-vehicle-ticking-observation-20261205",
+  "sole_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "ready": false,
+  "source_map": null,
+  "candidate_commit": null,
+  "run_id": null,
+  "pending_contract": {
+    "size_bytes": 2006,
+    "sha256": "a86d5e265b4b2df4b6ab1c4bf22c5132e83a8be5c7980338d166abd70f956f99",
+    "git_blob": "5ee9c0d040368e3a7c7c24e780155d1da4a39ff4"
+  },
+  "evidence_map": {
+    "size_bytes": 3290,
+    "sha256": "168cd08245bee84f9d7371eb961025b3baf38cfc140e8df2b1e73bdffb6a0a9b",
+    "git_blob": "d0afb2f677123eb2410ce3060832d44abdb07c84"
+  },
+  "files": 11,
+  "independent_peer": "d1688e948f25548aba84debb3b0e7e5d20063677",
+  "source_abi_separate": "Pinned selector analysis7ae8c43362c50af2c8ceab9289b621b637cfe0a7/mapa82a5874c383afb4e09be6cb002f9b21d0132ba2 is separate; no source candidate authored by this wrapper.",
+  "owner": "Root alone composes, reviews full tree, launches and acquires originals."
+}

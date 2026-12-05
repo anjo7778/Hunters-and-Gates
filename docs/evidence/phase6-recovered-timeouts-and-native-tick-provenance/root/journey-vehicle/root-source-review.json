@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "verdict": "STATIC_SOURCE_CLEAR_FOR_CONCRETE_COMPOSITION; independent source/tree peer and hosted mapping/application remain pending",
+  "source_manifest": {
+    "size_bytes": 9234,
+    "sha256": "61e83f90399e993f7ba741a8e43d9ff375ee697863bb680c8e8aa57db90eeebf",
+    "git_blob": "eb3768b591d12cc3e8609998e4cc87d7f7ef6d03"
+  },
+  "source_map": {
+    "size_bytes": 1511,
+    "sha256": "754966b280506569421dc40d7ad212e0372d40d9c1ce7e1a1e099a7899842bf1",
+    "git_blob": "dd244150fe18bf926e30547ee2653c00a54c9e76"
+  },
+  "root_static_proof": {
+    "size_bytes": 146955,
+    "sha256": "e6bc2c7a8c9f02a324f40d1f3c5c4b90badab522e9d9994eaceb8380fcca7b27",
+    "git_blob": "62f015e4f137fe1ef172a1965f42d77289b05b55"
+  },
+  "source_api_binding": {
+    "size_bytes": 33116,
+    "sha256": "2581628d750f3f13b8c5580167d842ba254627d5efad821283c88ba7a48ebf6a",
+    "git_blob": "bbce7c58b295b763f2965e1c613f623d097532ed"
+  },
+  "selector_primary_review": {
+    "size_bytes": 9463,
+    "sha256": "573fbbd62a6841e8ea942451c674cbcebf14d9a1b74385190fe39307a92ce552",
+    "git_blob": "ed327440d9bffe8eea296b07ea73931f766416ae"
+  },
+  "wrapper_peer": "d1688e948f25548aba84debb3b0e7e5d20063677",
+  "base_commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "base_tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+  "ordered_parents": [
+    "286959d27d47b25adcb912190cd5af2ab163de9c"
+  ],
+  "source_files": 7,
+  "source_replacements": 3,
+  "source_additions": 4,
+  "workflow_additions": 1,
+  "findings": [
+    "Only three existing clientTest files change: three movement lifecycle/report bridges, three road bridges and three registrations. Four added clientTest source files contain the passive vehicle witness and11original-call forwarding handlers.",
+    "Actual original verified boarded/latest-held references and original diagnostics lookup distinguish UUID continuity from reference identity. Lookup result is compared without adoption; native identity hashes remain diagnostic hints. Counters cover boarded and successive verified held references, not solely the final reference.",
+    "Owner binds through actual original ServerLevel.tick and its existing entity-manager receiver. Predicate handlers use the narrowed pinned descriptor pattern and argsOnly Entity with exact aggregate counts; named runtime application remains a hosted gate.",
+    "Lifecycle wraps proven manager startTicking/stopTicking EntityAccess method descriptors. Method-level normal completion is reported without claiming a separately captured callback acknowledgement or guessing LevelCallback's generic erasure.",
+    "Original calls,results and exceptions forward once; nested owner scopes restore in finally, with no top-level allocation for unrelated/closed scopes. Native reference/active-call/history caps and parent65,536byte/2,048line complete-output refusal remain authoritative.",
+    "All production/gameTest/WorldSmoke/TOML/plugin/canonical workflows, original trip/ticket/route/actor/funds/clock/timeout/cleanup behavior and old movement counter scope remain unchanged."
+  ],
+  "source_peer_pending": true,
+  "installed_abi_proven": false,
+  "native_acceptance": false,
+  "original_requests": 0,
+  "ref_actions": 0
+}

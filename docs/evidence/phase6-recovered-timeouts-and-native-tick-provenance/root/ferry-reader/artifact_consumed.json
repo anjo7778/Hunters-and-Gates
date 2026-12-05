@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "artifact_id": 15916983479,
+  "original_run_id": 47481780036,
+  "original_job_id": 145554154029,
+  "helper_commit": "589ee4773cc0fb73c6662cfa555ac35bdc089157",
+  "helper_branch": "diagnostic/phase6-ferry-current-visit-originals-20261205",
+  "maximum": 1,
+  "budget_consumed_before_launch": true,
+  "physical_endpoint_invocation": "Delegated only to the single fixed reviewed hosted producer after atomic branch creation",
+  "no_retry": true,
+  "filled_contract": "58823527b38f7549a4fa8a7dac4cecc4cb8a5ee3",
+  "launch_intent": "60c74ae6b8d272f016329ba58a203a18146dd8cd"
+}

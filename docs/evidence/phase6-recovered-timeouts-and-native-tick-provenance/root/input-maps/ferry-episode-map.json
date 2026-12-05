@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "kind": "f174_current_origin_visit_saved_episode_evidence_map",
+  "source_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "file_count": 9,
+  "total_bytes": 1438986,
+  "analysis_blob": "88aceefce08723fed179870597381aa1af7bcc69",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/original-job.log",
+      "size_bytes": 824431,
+      "sha256": "17edff9c04a24697717ffc0b151e428fabdb8e5869d3558251e2b08623b1f625",
+      "git_blob": "cfccceaa47ad0fe06899d497d98eba7e0d9c7003"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/original-log-custody.json",
+      "size_bytes": 638,
+      "sha256": "291d8e817f1eabd474556fd6567b62f47a3ed41a77b1a05d7e170c35f420feb8",
+      "git_blob": "496f3a285788cbfbeb43f61216b08d607272b890"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/terminal-metadata.json",
+      "size_bytes": 19358,
+      "sha256": "0283345c270d90b8e373ff2c10805e16a55020db5c612b22e04f38d63971e818",
+      "git_blob": "ab9998dee34b6be11fc973a48dfea6a4353d3095"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/complete-source-tree-binding.json",
+      "size_bytes": 753,
+      "sha256": "b2493b777b4e2aed1524d494f253d6c4b56e5ade23c16521425e1dfee9b4ef79",
+      "git_blob": "6c517bc00f629873f2170f17f42109b58f3b752e"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/original-artifact-metadata.json",
+      "size_bytes": 1278,
+      "sha256": "f1f97c7948525223d6efcf39c57c9521d9d052b52fb5ad885460a4b88ca0644b",
+      "git_blob": "ec6e81f7ab4499dd438a87514c7cd71fa3920771"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/literal-selections.json",
+      "size_bytes": 561611,
+      "sha256": "81235988ad88f8db963526b117828f672f381364bad9093c3c1b0118f0854130",
+      "git_blob": "a2bb2aac17ae99043c897e3dda195fbdc93c9f05"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/analysis.json",
+      "size_bytes": 18939,
+      "sha256": "2d2ed92a65d5a79d1aeac3a302cdc1383b521bc888f54852a94e6a736fa4ccbb",
+      "git_blob": "88aceefce08723fed179870597381aa1af7bcc69"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/actual-evidence-proof.json",
+      "size_bytes": 4592,
+      "sha256": "a157513544fd818c2def2b581495d4dfd36fa7611ef4abc851c1ce6ff403707b",
+      "git_blob": "04ea3ba6522bab5e84782f91e0324144b6086105"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/actual-evidence-checker.js",
+      "size_bytes": 7386,
+      "sha256": "427bd26c2f23741d4de256cb3baf6bfa6a767977cc6399d686fac73a6aa71a7c",
+      "git_blob": "c74882e4bf4ba763e4dbb1312c2f7c0548863887"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/original-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfccceaa47ad0fe06899d497d98eba7e0d9c7003"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "496f3a285788cbfbeb43f61216b08d607272b890"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab9998dee34b6be11fc973a48dfea6a4353d3095"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/complete-source-tree-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c517bc00f629873f2170f17f42109b58f3b752e"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/original-artifact-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec6e81f7ab4499dd438a87514c7cd71fa3920771"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/literal-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2bb2aac17ae99043c897e3dda195fbdc93c9f05"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88aceefce08723fed179870597381aa1af7bcc69"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/actual-evidence-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04ea3ba6522bab5e84782f91e0324144b6086105"
+    },
+    {
+      "path": "docs/evidence/phase6-f174-current-origin-visit-outcome/actual-evidence-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c74882e4bf4ba763e4dbb1312c2f7c0548863887"
+    }
+  ],
+  "scope": "Evidence-only paths, including root's already-consumed original log; no additional original request. Complete report/archive recovery remains separate."
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "run_id": 47483188270,
+  "job_id": 145558676349,
+  "maximum": 1,
+  "budget_consumed_before_endpoint": true,
+  "no_retry_or_alternate_original": true,
+  "log_intent": "f13ef66d2dadcdf53921adf16757906a8cdbfbc8",
+  "terminal": "d8bd3f98f9060ab4249b7e48c0441a3e167790f3"
+}

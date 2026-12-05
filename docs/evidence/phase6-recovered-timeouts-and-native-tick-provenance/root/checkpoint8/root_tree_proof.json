@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_checkpoint8_tree_verification",
+  "candidate_commit": "4716ba728a5fce0fd4668962c9a415020f6e5856",
+  "candidate_tree": "c4ca1e5d4643731b688a44aa26ae943f89a4a1a4",
+  "ordered_parents": [
+    "82e82c48fc3a4d2327e47e342f221b470e407f54"
+  ],
+  "base_commit": "82e82c48fc3a4d2327e47e342f221b470e407f54",
+  "base_tree": "161d87a103e767e7b987af3475eaac133dc1ecd5",
+  "base_ordered_parents": [
+    "0d05aebf4c9de9a8aa79e3958e019ff763a9b8ec"
+  ],
+  "full_plan": {
+    "size_bytes": 4401199,
+    "sha256": "acb3eddc536289d7c3da46c406d45f56f54570870413df8ba5c4fbbf38cb3173",
+    "git_blob": "700334c43340a66672fc7d330ba03f4adb9fbddc"
+  },
+  "actual_recursive_apis_complete": true,
+  "parent_leaves": 9423,
+  "candidate_leaves": 9894,
+  "parent_directories_including_root": 1201,
+  "candidate_directories_including_root": 1322,
+  "all_parent_and_candidate_actual_leaf_tuples_verified": true,
+  "every_parent_and_candidate_directory_and_root_reencoded": true,
+  "all_parent_leaves_preserved": true,
+  "additions": 471,
+  "replacements": 0,
+  "deletions": 0,
+  "all_additions_under_docs_evidence": true,
+  "source_changes": 0,
+  "ref_actions": 0,
+  "native_acceptance": false,
+  "frozen_state": "65e8408210ccb24d921678b975b2c39d38595dc2",
+  "frozen_custody": "d060870a8040284b92ac2153d9dbc3e46417775b",
+  "original_frozen_rows_preserved_verbatim": true,
+  "scope": "Complete Git composition review only. Frozen05:21:26 observations are historical; later Ferry failure is outside this checkpoint."
+}

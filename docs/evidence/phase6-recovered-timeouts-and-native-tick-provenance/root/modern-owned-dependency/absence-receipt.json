@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "at_utc": "2026-12-05 06:23:42 UTC",
+  "branch": "diagnostic/phase6-native-owned-dependency-observation-20261205",
+  "expected_absent": true,
+  "actual": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "launch_intent": "279a452bc6e6e04833c1514e90750e4e473e0149"
+}

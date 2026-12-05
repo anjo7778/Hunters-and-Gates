@@ -1,0 +1,18 @@
+--- a/workflow.yml
++++ b/workflow.yml
+@@ -1,12 +1,12 @@
+-name: Phase 6 actual Journey movement chunk observation
++name: Phase 6 actual Journey vehicle ticking observation
+ 
+ on:
+   push:
+-    branches: ['diagnostic/phase6-journey-movement-chunk-observation-20261205']
++    branches: ['diagnostic/phase6-journey-vehicle-ticking-observation-20261205']
+ permissions:
+   contents: read
+ concurrency:
+-  group: phase6-journey-movement-chunk-observation-${{ github.ref }}
++  group: phase6-journey-vehicle-ticking-observation-${{ github.ref }}
+   cancel-in-progress: false
+ jobs:
+   rendered-journeys:

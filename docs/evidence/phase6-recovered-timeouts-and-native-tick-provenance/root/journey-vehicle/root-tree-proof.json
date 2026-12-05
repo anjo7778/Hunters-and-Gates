@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "root_complete_journey_vehicle_ticking_tree_verification",
+  "candidate_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "candidate_tree": "c81d0623d471cf68404e5cababeb5fb76612e10e",
+  "ordered_parents": [
+    "286959d27d47b25adcb912190cd5af2ab163de9c"
+  ],
+  "base_commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "base_tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+  "base_leaves": 7512,
+  "candidate_leaves": 7517,
+  "base_directories_including_root": 941,
+  "candidate_directories_including_root": 941,
+  "preserved_leaves": 7509,
+  "additions": 5,
+  "replacements": 3,
+  "deletions": 0,
+  "actual_recursive_complete": true,
+  "every_actual_leaf_tuple_compared": true,
+  "every_actual_directory_and_root_reencoded": true,
+  "full_plan": {
+    "size_bytes": 3284843,
+    "sha256": "8049ae7d7b859fb3a9a2e2a2d0db3b77c158cf776c69394dba36f0f1958e18ff",
+    "git_blob": "de48c8cd63105bb31ca778094448b0855e017c10"
+  },
+  "production_gameTest_canonical_workflows_unchanged": true,
+  "scope": "Exactly seven clientTest source changes and one additive isolated diagnostic workflow; no native acceptance or ref mutation.",
+  "independent_source_and_tree_peers_pending": true
+}

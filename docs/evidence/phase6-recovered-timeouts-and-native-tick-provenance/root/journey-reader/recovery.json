@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "kind": "complete_original_Journey286_report_recovery",
+  "original_spec": {
+    "size_bytes": 1589,
+    "sha256": "ea33340eb530c9b0f7e767cb9d8a64f37431df85d4d691f3c4727479ed9e49c9",
+    "git_blob": "cebec3d22dfbc1902c01a9d537ebb95ed20fd41b"
+  },
+  "original_artifact_id": 15916250395,
+  "original_zip_attempts": 1,
+  "helper_commit": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+  "helper_run_id": 47483094686,
+  "helper_job_id": 145558377055,
+  "helper_log": {
+    "size_bytes": 170225,
+    "sha256": "91633faf51031d518876b1db7b85e5e08db43328030b984ee0074ad4e1807aa3",
+    "git_blob": "669e942163d11756877f944aa66c12ab6a03e0b7"
+  },
+  "helper_log_custody": "2bdcb00c664259f7fa26e08e7929cd91ae332a41",
+  "decoder": {
+    "size_bytes": 30382,
+    "sha256": "e465639af48ffa345e5dddf21dc053bf73b9582e816aab263c30544d21c8904f",
+    "git_blob": "69d6530cba77a84ca5b676af1a0f1d20f46366f0"
+  },
+  "decoder_binding": "6598bacb152b7245c6062916d54b0c0347ebf4c0",
+  "frames": 4,
+  "aggregate_omissions": [],
+  "all_declared_exports_accounted_for": true,
+  "payload_bytes": 65160,
+  "raw_report_parse": {
+    "state": "strict_utf8_json_parsed",
+    "gzip_original_bytes_verified": true,
+    "unrelated_numbers_rewritten": false
+  },
+  "whole_derived_observer_replay": {
+    "derived_document_bytes_verified": true,
+    "raw_original_report_available": true,
+    "section_key": "journey_movement_chunk_observation",
+    "section_present": true,
+    "whole_value_replayed_from_original": true,
+    "native_acceptance_granted": false,
+    "scope": "Derived JSON is separate from the authoritative complete original report. Missing, stale, capped or unavailable original observer evidence is not absence of native calls.",
+    "parse": {
+      "state": "strict_utf8_json_parsed",
+      "gzip_uncompressed_bytes_verified": true,
+      "raw_report_values_not_rewritten": true
+    }
+  },
+  "files": [
+    {
+      "name": "inspection.json",
+      "output": "inspection.json",
+      "role": "hosted custody receipt",
+      "identity": {
+        "size_bytes": 23087,
+        "sha256": "f3f2b42249b26e779ad71bab353b2142d37d409b09bd1fa26339ada204397358",
+        "git_blob": "27202930c07cdb8dfab1da3310f6c1a70f7a3a56"
+      },
+      "complete_utf8_git_readback": true
+    },
+    {
+      "name": "result.json",
+      "output": "original-result.json.gz",
+      "role": "complete exact original report",
+      "identity": {
+        "size_bytes": 79473,
+        "sha256": "cb2574628e9d586a4336a709a6dd8f5fbd54960dac17133407353116f96c0976",
+        "git_blob": "30cc84550b10a05736d381687eb9887302c5c84a"
+      },
+      "complete_utf8_git_readback": true,
+      "compressed_payload": {
+        "bytes": 14419,
+        "sha256": "916742c7531b8f2e9ba837cd8a8901458e9e93bb529fdf9b4b9bbed4cd50cc1a",
+        "git_blob": "da89f9d6ccf407c805c1deafa40a973203d1dab1"
+      },
+      "compressed_binary_created_sha": "da89f9d6ccf407c805c1deafa40a973203d1dab1",
+      "compressed_binary_direct_readback_performed": false,
+      "complete_base64_copy": {
+        "size_bytes": 19228,
+        "sha256": "77a0cf2013dc3507aa283c01f150becbeb61941532f2f382862680ebad43a7d3",
+        "git_blob": "1071e775aa01aea3073b9a60c446e127b90c50e2"
+      },
+      "complete_base64_readback_and_strict_redecode_rehash": true
+    },
+    {
+      "name": "diagnostic-watchdog-modern-smoke.txt",
+      "output": "original-watchdog-modern-smoke.txt",
+      "role": "exact original watchdog",
+      "identity": {
+        "size_bytes": 26354,
+        "sha256": "fafc93ccc8037148475d1cf5906eb2bd5e80602c17935fb220754dd3737c1ec5",
+        "git_blob": "48a7f6965162090c5ec62d016fb7b2852ff8ac2a"
+      },
+      "complete_utf8_git_readback": true
+    },
+    {
+      "name": "derived-movement-sections.json",
+      "output": "derived-movement-sections.json.gz",
+      "role": "separate derived wrapper carrying the complete original observation value",
+      "identity": {
+        "size_bytes": 2899,
+        "sha256": "52d9c604a05909a218140a6eacbb5ee2d27c6eb094e6187b6b89c54e6f2b4bfd",
+        "git_blob": "cd9784ef908a1be0b6fdb419dd2400afe485c394"
+      },
+      "complete_utf8_git_readback": true,
+      "compressed_payload": {
+        "bytes": 1300,
+        "sha256": "8cdeb3971f99fccdea3370f9cd918c61dbf25b1c3db7a0c39ec7a7b938441be5",
+        "git_blob": "5e6d1da7218593adeaaf844fb127741ff36f9ddf"
+      },
+      "compressed_binary_created_sha": "5e6d1da7218593adeaaf844fb127741ff36f9ddf",
+      "compressed_binary_direct_readback_performed": false,
+      "complete_base64_copy": {
+        "size_bytes": 1736,
+        "sha256": "09e6742322e69b64c79aaba5972ca6ad054e5e4b7758cd86c493ad4a638331e3",
+        "git_blob": "b587c0fe65095a2678ad422567780131c9c2ee5a"
+      },
+      "complete_base64_readback_and_strict_redecode_rehash": true
+    }
+  ],
+  "retained_artifact_metadata": "164a6ea50ac2f6ab426e2e4d7cff55877d716290",
+  "independent_second_zip_download": false,
+  "direct_binary_blob_readback": false,
+  "native_acceptance": false,
+  "scope": "Complete original result/watchdog bytes preserved before interpretation. Whole observation value is separately derived and replayed against original report; explicit original snapshot and omission limits remain authoritative."
+}

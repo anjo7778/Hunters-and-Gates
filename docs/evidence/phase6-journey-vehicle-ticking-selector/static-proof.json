@@ -1,0 +1,899 @@
+{
+  "kind": "phase6-journey-selector-static-proof-v1",
+  "result": "CLEAR_WITH_NAMED_RUNTIME_AND_APPLICATION_LIMITS",
+  "checks": [
+    {
+      "name": "MemberInfo unique",
+      "pass": true
+    },
+    {
+      "name": "MemberInfo exact identity",
+      "pass": true
+    },
+    {
+      "name": "MemberInfo commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "TargetSelectors unique",
+      "pass": true
+    },
+    {
+      "name": "TargetSelectors exact identity",
+      "pass": true
+    },
+    {
+      "name": "TargetSelectors commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo unique",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo exact identity",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "Local unique",
+      "pass": true
+    },
+    {
+      "name": "Local exact identity",
+      "pass": true
+    },
+    {
+      "name": "Local commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "WrapOperation unique",
+      "pass": true
+    },
+    {
+      "name": "WrapOperation exact identity",
+      "pass": true
+    },
+    {
+      "name": "WrapOperation commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "TargetSelector unique",
+      "pass": true
+    },
+    {
+      "name": "TargetSelector exact identity",
+      "pass": true
+    },
+    {
+      "name": "TargetSelector commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher unique",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher exact identity",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjectionInfo unique",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjectionInfo exact identity",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjectionInfo commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "LocalSugarApplicator unique",
+      "pass": true
+    },
+    {
+      "name": "LocalSugarApplicator exact identity",
+      "pass": true
+    },
+    {
+      "name": "LocalSugarApplicator commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator unique",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator exact identity",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasLateInjectionInfo unique",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasLateInjectionInfo exact identity",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasLateInjectionInfo commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasInjectionInfo unique",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasInjectionInfo exact identity",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasInjectionInfo commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjector unique",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjector exact identity",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjector commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "Injector unique",
+      "pass": true
+    },
+    {
+      "name": "Injector exact identity",
+      "pass": true
+    },
+    {
+      "name": "Injector commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "LateInjectionApplicatorExtension unique",
+      "pass": true
+    },
+    {
+      "name": "LateInjectionApplicatorExtension exact identity",
+      "pass": true
+    },
+    {
+      "name": "LateInjectionApplicatorExtension commit-pinned URL",
+      "pass": true
+    },
+    {
+      "name": "15 complete primary source bodies",
+      "pass": true
+    },
+    {
+      "name": "actual saved runtime log identity",
+      "pass": true
+    },
+    {
+      "name": "actual saved ServerLevel identity",
+      "pass": true
+    },
+    {
+      "name": "tag raw identity https://api.github.com/repos/FabricMC/Mixin/git/matching-refs/tags/0.16.4",
+      "pass": true
+    },
+    {
+      "name": "tag parse equality https://api.github.com/repos/FabricMC/Mixin/git/matching-refs/tags/0.16.4",
+      "pass": true
+    },
+    {
+      "name": "tag raw identity https://api.github.com/repos/LlamaLad7/MixinExtras/git/matching-refs/tags/0.5.5",
+      "pass": true
+    },
+    {
+      "name": "tag parse equality https://api.github.com/repos/LlamaLad7/MixinExtras/git/matching-refs/tags/0.5.5",
+      "pass": true
+    },
+    {
+      "name": "exact Fabric release tag",
+      "pass": true
+    },
+    {
+      "name": "exact MixinExtras release tag",
+      "pass": true
+    },
+    {
+      "name": "journey_log full source 1128",
+      "pass": true
+    },
+    {
+      "name": "journey_log literal 1128",
+      "pass": true
+    },
+    {
+      "name": "journey_log byte bounds 1128",
+      "pass": true
+    },
+    {
+      "name": "journey_log selection hash 1128",
+      "pass": true
+    },
+    {
+      "name": "journey_log full source 1166",
+      "pass": true
+    },
+    {
+      "name": "journey_log literal 1166",
+      "pass": true
+    },
+    {
+      "name": "journey_log byte bounds 1166",
+      "pass": true
+    },
+    {
+      "name": "journey_log selection hash 1166",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel full source 390",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel literal 390",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel byte bounds 390",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel selection hash 390",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel full source 1686",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel literal 1686",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel byte bounds 1686",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel selection hash 1686",
+      "pass": true
+    },
+    {
+      "name": "TargetSelector full source 385",
+      "pass": true
+    },
+    {
+      "name": "TargetSelector literal 385",
+      "pass": true
+    },
+    {
+      "name": "TargetSelector byte bounds 385",
+      "pass": true
+    },
+    {
+      "name": "TargetSelector selection hash 385",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher full source 30",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher literal 30",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher byte bounds 30",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher selection hash 30",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher full source 112",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher literal 112",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher byte bounds 112",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher selection hash 112",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher full source 176",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher literal 176",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher byte bounds 176",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher selection hash 176",
+      "pass": true
+    },
+    {
+      "name": "TargetSelectors full source 205",
+      "pass": true
+    },
+    {
+      "name": "TargetSelectors literal 205",
+      "pass": true
+    },
+    {
+      "name": "TargetSelectors byte bounds 205",
+      "pass": true
+    },
+    {
+      "name": "TargetSelectors selection hash 205",
+      "pass": true
+    },
+    {
+      "name": "MemberInfo full source 781",
+      "pass": true
+    },
+    {
+      "name": "MemberInfo literal 781",
+      "pass": true
+    },
+    {
+      "name": "MemberInfo byte bounds 781",
+      "pass": true
+    },
+    {
+      "name": "MemberInfo selection hash 781",
+      "pass": true
+    },
+    {
+      "name": "WrapOperation full source 121",
+      "pass": true
+    },
+    {
+      "name": "WrapOperation literal 121",
+      "pass": true
+    },
+    {
+      "name": "WrapOperation byte bounds 121",
+      "pass": true
+    },
+    {
+      "name": "WrapOperation selection hash 121",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjectionInfo full source 1",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjectionInfo literal 1",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjectionInfo byte bounds 1",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjectionInfo selection hash 1",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo full source 380",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo literal 380",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo byte bounds 380",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo selection hash 380",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo full source 500",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo literal 500",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo byte bounds 500",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo selection hash 500",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasLateInjectionInfo full source 1",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasLateInjectionInfo literal 1",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasLateInjectionInfo byte bounds 1",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasLateInjectionInfo selection hash 1",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasInjectionInfo full source 1",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasInjectionInfo literal 1",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasInjectionInfo byte bounds 1",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasInjectionInfo selection hash 1",
+      "pass": true
+    },
+    {
+      "name": "LateInjectionApplicatorExtension full source 1",
+      "pass": true
+    },
+    {
+      "name": "LateInjectionApplicatorExtension literal 1",
+      "pass": true
+    },
+    {
+      "name": "LateInjectionApplicatorExtension byte bounds 1",
+      "pass": true
+    },
+    {
+      "name": "LateInjectionApplicatorExtension selection hash 1",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjector full source 37",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjector literal 37",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjector byte bounds 37",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjector selection hash 37",
+      "pass": true
+    },
+    {
+      "name": "Injector full source 357",
+      "pass": true
+    },
+    {
+      "name": "Injector literal 357",
+      "pass": true
+    },
+    {
+      "name": "Injector byte bounds 357",
+      "pass": true
+    },
+    {
+      "name": "Injector selection hash 357",
+      "pass": true
+    },
+    {
+      "name": "Local full source 1",
+      "pass": true
+    },
+    {
+      "name": "Local literal 1",
+      "pass": true
+    },
+    {
+      "name": "Local byte bounds 1",
+      "pass": true
+    },
+    {
+      "name": "Local selection hash 1",
+      "pass": true
+    },
+    {
+      "name": "LocalSugarApplicator full source 23",
+      "pass": true
+    },
+    {
+      "name": "LocalSugarApplicator literal 23",
+      "pass": true
+    },
+    {
+      "name": "LocalSugarApplicator byte bounds 23",
+      "pass": true
+    },
+    {
+      "name": "LocalSugarApplicator selection hash 23",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator full source 141",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator literal 141",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator byte bounds 141",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator selection hash 141",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator full source 320",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator literal 320",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator byte bounds 320",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator selection hash 320",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel full source 333",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel literal 333",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel byte bounds 333",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel selection hash 333",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel full source 784",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel literal 784",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel byte bounds 784",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel selection hash 784",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel full source 79",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel literal 79",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel byte bounds 79",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel selection hash 79",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel full source 84",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel literal 84",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel byte bounds 84",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel selection hash 84",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel full source 86",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel literal 86",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel byte bounds 86",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel selection hash 86",
+      "pass": true
+    },
+    {
+      "name": "journey_log actual Mixin0.8.7",
+      "pass": true
+    },
+    {
+      "name": "journey_log actual Fabric0.16.4",
+      "pass": true
+    },
+    {
+      "name": "journey_log actual Extras0.5.5",
+      "pass": true
+    },
+    {
+      "name": "TargetSelector trailing slash pattern dispatch",
+      "pass": true
+    },
+    {
+      "name": "TargetSelector MemberMatcher route",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher descriptor source",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher unlimited method candidates",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher zero minimum candidates",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher Java regex find",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher explicit non-remappable limit",
+      "pass": true
+    },
+    {
+      "name": "MemberMatcher compile original regex",
+      "pass": true
+    },
+    {
+      "name": "TargetSelectors scan all methods",
+      "pass": true
+    },
+    {
+      "name": "TargetSelectors static handler includes both targets",
+      "pass": true
+    },
+    {
+      "name": "TargetSelectors nested traversal disabled",
+      "pass": true
+    },
+    {
+      "name": "MemberInfo default becomes single",
+      "pass": true
+    },
+    {
+      "name": "WrapOperation method string array",
+      "pass": true
+    },
+    {
+      "name": "WrapOperation no Desc target member",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjectionInfo late InjectionInfo inheritance",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjectionInfo prepare inherited",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasInjectionInfo InjectionInfo inheritance",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo parse selector",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo allow bounded by required",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo minimum count refusal",
+      "pass": true
+    },
+    {
+      "name": "InjectionInfo maximum count refusal",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasLateInjectionInfo count all selected nodes",
+      "pass": true
+    },
+    {
+      "name": "MixinExtrasLateInjectionInfo late minimum/maximum check",
+      "pass": true
+    },
+    {
+      "name": "LateInjectionApplicatorExtension queue count check",
+      "pass": true
+    },
+    {
+      "name": "LateInjectionApplicatorExtension execute queued postcheck",
+      "pass": true
+    },
+    {
+      "name": "WrapOperationInjector nonexact staticness",
+      "pass": true
+    },
+    {
+      "name": "Injector only instance to static rejected",
+      "pass": true
+    },
+    {
+      "name": "Local args-only annotation",
+      "pass": true
+    },
+    {
+      "name": "LocalSugarApplicator uses args-only",
+      "pass": true
+    },
+    {
+      "name": "LocalSugarApplicator plain local load",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator args-only from parameters",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator exact type equality",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator only exactly one",
+      "pass": true
+    },
+    {
+      "name": "LocalVariableDiscriminator zero/multiple refuse",
+      "pass": true
+    },
+    {
+      "name": "two source eligibility callsites",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel Consumer lambda source",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel exact lambda Entity eligibility",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel other Boolean BlockPos method",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel declared ProfilerFiller capture",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel declared TickRateManager capture",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel exact TickRateManager import",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel exact ProfilerFiller import",
+      "pass": true
+    },
+    {
+      "name": "ServerLevel two Entity argument exclusion",
+      "pass": true
+    },
+    {
+      "name": "three isRemoved source sites inside Consumer",
+      "pass": true
+    },
+    {
+      "name": "one range source site inside Consumer",
+      "pass": true
+    },
+    {
+      "name": "one freeze source site inside Consumer",
+      "pass": true
+    },
+    {
+      "name": "one discard source site inside Consumer",
+      "pass": true
+    }
+  ],
+  "check_count": 216,
+  "input_identities": {
+    "primary": {
+      "size_bytes": 222124,
+      "sha256": "3ac6c5f9c7f788dc2d67901163ae387a9cd5db245d5dfee793cea2d61edb0ca2",
+      "git_blob": "ed009c50d3e9fbbe15db74d20eba498d7eea330d"
+    },
+    "literal": {
+      "size_bytes": 68835,
+      "sha256": "4bbf0996b955dc6d25543f323ad74fa1a321a217227a711423271ce8c156e700",
+      "git_blob": "a978c2239c5b439a87da86af673b19810dd9e6c9"
+    },
+    "journey_log": {
+      "size_bytes": 650253,
+      "sha256": "b703952ff9ad0fba0a7cc0a5e0dc568bbc0905e27b0ede9935d28de1e3d51270",
+      "git_blob": "865326ece447969faee1ac0250bf1d2be59363a2"
+    },
+    "ServerLevel": {
+      "size_bytes": 77451,
+      "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+      "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+    }
+  },
+  "not_executed": [
+    "Java compiler/JVM",
+    "Mixin or MixinExtras factory/selector application",
+    "Minecraft/native",
+    "original Actions log or artifact requests"
+  ]
+}

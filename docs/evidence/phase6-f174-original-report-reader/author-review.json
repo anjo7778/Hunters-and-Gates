@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "f174_fixed_reader_author_review",
+  "outcome": "ready_for_independent_source_and_pairing_review_only",
+  "frozen": {
+    "producer": {
+      "size_bytes": 28388,
+      "sha256": "2d371dea39215414f019eb61f5f031629bcabac82645bd94ea43e5453753b9f8",
+      "git_blob": "b559dd772624301269aa3ca93fa6b7ba63a80620"
+    },
+    "workflow": {
+      "size_bytes": 36629,
+      "sha256": "04d3e69026308896b1182bc7abf5800a0783bfcb45f90e62e03fe65f590f5551",
+      "git_blob": "c62fbbdb7123db75e424b6a53d1512f50003634a"
+    },
+    "spec": {
+      "size_bytes": 1586,
+      "sha256": "9aed1d0067f8844f720e373a6ace853aec67bac0ca11b5c6db59692a3dcb9113",
+      "git_blob": "813a952af29d08803c6ce5a6ff522a6994b8fb70"
+    },
+    "decoder": {
+      "size_bytes": 29373,
+      "sha256": "21c26011aa0cbb06236c268bc8cb9f4209e6125d4b2ef0f72c448602a42d5379",
+      "git_blob": "ab24c7792ca185731af94d8cbd5c90a5dbc3cc70"
+    },
+    "derivation": {
+      "size_bytes": 97057,
+      "sha256": "5027a64da8280f8c34ef7bcbf25f4fe7d4dd211bab8c3ee670c6b2920ec320ed",
+      "git_blob": "de15ed10a5dd3dc4bb4d7cbaa915c6c196c8369c"
+    },
+    "patch": {
+      "size_bytes": 30542,
+      "sha256": "d702b4068ada35754e215b91f879a46f8c9cd754f6f3d648790be8c255bf4ed7",
+      "git_blob": "26a8e93a7ab5b78eabb6a8ede4fc09646d80dc68"
+    },
+    "checker": {
+      "size_bytes": 16028,
+      "sha256": "a0e31cf877fef2d211f5cffd2b41d1912f3ea1ed9b575a05498a461c9fc3b1ac",
+      "git_blob": "fcf09912281ce3b3842a36dc92c09bb2be8e19c1"
+    },
+    "proof": {
+      "size_bytes": 90894,
+      "sha256": "0facfeef20b6760e36f76569188c21a244d17bae2601fdceaf48dc561854144e",
+      "git_blob": "0d7f80c6d49a9b1abf69b3c1c441715f00c8adeb"
+    },
+    "source_binding": {
+      "size_bytes": 14070,
+      "sha256": "b26a73a42868ecd94213e5a052c2ae0837f819cc08df91b11ff1075c57d4640c",
+      "git_blob": "17909e0b3d0ae5fd7af0d862f18f43f99f9a24d1"
+    }
+  },
+  "contract": {
+    "size_bytes": 6798,
+    "sha256": "5286de49be45b656e0634d3aaf816f29a181ccb0dddec2c57400b15c72b98d2c",
+    "git_blob": "7ebd1067a9e81da0b088c065749a2339c3a48400"
+  },
+  "base_episode": "dbee10",
+  "current_episode": "f17427",
+  "changes": {
+    "producer_spans": 6,
+    "workflow_spans": 8,
+    "spec_spans": 1,
+    "decoder_spans": 3,
+    "unified_hunks": 15,
+    "complete_inherited_python_definitions": 17,
+    "NoRedirect_unchanged": true,
+    "decoder_functions": 19,
+    "complete_decoder_suffix_bytes": 24184,
+    "actual_canonical_files": 13,
+    "changed_canonical_tuples": 2
+  },
+  "semantic_review": [
+    "Exact source push head, sole original parent, tree, original workflow/run/job/attempt and artifact metadata are fixed, distinct from the future helper sole-parent and own run/job.",
+    "Each original artifact download is one redirect acquisition plus one credential-separated storage transfer with no retry, and predownload source/API binding and postread original/source hashes remain byte-identical.",
+    "All ZIP member safety/CRC/hash checks, original ZIP retention and archive caps remain inherited unchanged.",
+    "All complete report/optional-watchdog selection, whole derived protocol value, strict JSON, gzip/raw original and payload identities, canonical base64768 chunks, end/accounting, omissions and source binding remain unchanged.",
+    "The workflow embeds the exact whole reviewed producer and pending specification, including always-upload90days and persist-credentials false.",
+    "The new scope accurately describes actual standing release followed by first-leg passenger death and failed strict acceptance; it does not claim native server admission, floor match, rejection or Exit cause.",
+    "Complete raw report is necessary because LAST8/current totals, native_waits and report-only actual-call trace are absent from the saved console selection.",
+    "Static checker executes only reversible text/hash checks; no candidate producer, decoder factory, accepted/synthetic log, Python/JVM/native task, verifier/collector, ref or original endpoint ran."
+  ],
+  "evidence_scope": {
+    "saved_actual_analysis": "88aceefce08723fed179870597381aa1af7bcc69",
+    "literal": "a2bb2aac17ae99043c897e3dda195fbdc93c9f05",
+    "actual_proof": "04ea3ba6522bab5e84782f91e0324144b6086105"
+  },
+  "runtime_observation": null,
+  "independent_peer": null,
+  "launch": null
+}

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "independent_f174_ferry_reader_decoder_pairing_peer",
+  "reviewer": "merge_client_acceptance",
+  "verdict": "CLEAR",
+  "artifacts": {
+    "producer": {
+      "size_bytes": 28388,
+      "sha256": "2d371dea39215414f019eb61f5f031629bcabac82645bd94ea43e5453753b9f8",
+      "git_blob": "b559dd772624301269aa3ca93fa6b7ba63a80620"
+    },
+    "workflow": {
+      "size_bytes": 36629,
+      "sha256": "04d3e69026308896b1182bc7abf5800a0783bfcb45f90e62e03fe65f590f5551",
+      "git_blob": "c62fbbdb7123db75e424b6a53d1512f50003634a"
+    },
+    "spec": {
+      "size_bytes": 1586,
+      "sha256": "9aed1d0067f8844f720e373a6ace853aec67bac0ca11b5c6db59692a3dcb9113",
+      "git_blob": "813a952af29d08803c6ce5a6ff522a6994b8fb70"
+    },
+    "decoder": {
+      "size_bytes": 29373,
+      "sha256": "21c26011aa0cbb06236c268bc8cb9f4209e6125d4b2ef0f72c448602a42d5379",
+      "git_blob": "ab24c7792ca185731af94d8cbd5c90a5dbc3cc70"
+    },
+    "derivation": {
+      "size_bytes": 97057,
+      "sha256": "5027a64da8280f8c34ef7bcbf25f4fe7d4dd211bab8c3ee670c6b2920ec320ed",
+      "git_blob": "de15ed10a5dd3dc4bb4d7cbaa915c6c196c8369c"
+    },
+    "patch": {
+      "size_bytes": 30542,
+      "sha256": "d702b4068ada35754e215b91f879a46f8c9cd754f6f3d648790be8c255bf4ed7",
+      "git_blob": "26a8e93a7ab5b78eabb6a8ede4fc09646d80dc68"
+    },
+    "metadataBinding": {
+      "size_bytes": 14070,
+      "sha256": "b26a73a42868ecd94213e5a052c2ae0837f819cc08df91b11ff1075c57d4640c",
+      "git_blob": "17909e0b3d0ae5fd7af0d862f18f43f99f9a24d1"
+    },
+    "checker": {
+      "size_bytes": 8260,
+      "sha256": "9c48ce1c80faec9446b768e97b415c6092bce648926c3defbbd5bead40639f38",
+      "git_blob": "b4c75fef3acaf471dcdb516d36dfc2efe9fb03f1"
+    },
+    "proof": {
+      "size_bytes": 3572,
+      "sha256": "aa79ea324be4b15c78c7dc10adab3826f9f2dd3a0f4f43b24bf1f19530a38a27",
+      "git_blob": "b4f55199f0f90ffb9e710788df19e92dc83b41c7"
+    }
+  },
+  "scope": "Narrow static peer of the frozen exact F174 retarget, inherited decoder preservation, full pair embeddings and original-source/receipt interpretation. No source change is requested.",
+  "reconstruction": {
+    "checks": 559,
+    "indexed_spans": 18,
+    "unified_hunks": 15,
+    "complete_forward_and_reverse_all_four_artifacts": true,
+    "decoder_spans": 3,
+    "decoder_hunks": 2,
+    "complete_unchanged_decoder_suffix_bytes": 24184,
+    "unchanged_functions": 19,
+    "source_pins": 13,
+    "unchanged_source_pins": 11,
+    "computed_suffix_identity_is_not_a_separately_uploaded_source_claim": true
+  },
+  "findings": [
+    "The decoder changes only the first descriptive comment, the complete fixed pending episode specification, and the two updated canonical source tuples. Every executable decoder function, strict framing/UTF8/JSON/gzip/hash utility call and bound after SELECTED is byte-identical to reviewed 623451dac831271e9cfae4d13780ba4b804beae2. The prefix constants outside those fixed identity records are also exact.",
+    "The source is the actual F174 push head f17427ed6250b529999c92a4d1f3759df0da42cc with sole source parent dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c, not a PR merge. Run 47481780036, attempt 1, job 145554154029 and original artifact 15916983479 / 169782 bytes / SHA256 cdf4ee84f10acf8118427b2d96aae34128a54f90579195a91649a654689dfa41 agree across the rehashed spec, author saved metadata binding, producer fixed values, workflow and decoder.",
+    "The full producer is embedded exactly in the workflow. Pending ready=false remains executable fail-closed; the decoder requires its caller-supplied originalSpec to be exactly the fixed spec with ready=true, and separately binds future helper commit/run/job and the saved complete helper-log identity. Actual helper fields are not invented here.",
+    "The complete original result.json is transported losslessly as bounded gzip. The whole native_rail_protocol_observation value is a separately labeled derived document, semantically replayed only when the complete raw report and derived document both parse strictly. Complete raw report bytes retain LAST8 current-visit preparation, native_waits, omission counters, snapshot ages and all other existing fields without truncation.",
+    "The sole additional selected original is the exact optional diagnostic-watchdog-modern-smoke.txt, under its original 1 MiB selector. Missing members, parsing unavailable, individual bounds, compressed bounds and aggregate omissions remain explicit. No PNG, verifier, collector, JVM/native task or original job-log request is introduced.",
+    "The existing limits remain 128 MiB ZIP, 16 MiB per member/report, 512 MiB expanded, 512 members, and 4 MiB portable aggregate; retained complete ZIP custody remains 90 days. The unchanged decoder accounts for all complete or omitted frames, matching header/member/post-read hashes and explicit conditional output order.",
+    "Actual original native command step 7 succeeded while strict step 8 failed; the source records these steps without adding a new numbered-step assertion. Command completion is not native acceptance. The episode description distinguishes the saved drowning after actual standing release from the older deadline/reset episode and leaves floor/admission/rejection/Exit cause unproved."
+  ],
+  "limitations": [
+    "This peer did not invoke the decoder factory, parse any accepted/synthetic/actual helper log, or execute Python/native/JVM code.",
+    "The author's saved metadata/source binding was independently rehashed and compared, but this narrow peer is not a new whole-tree/API audit or a new download of the original archive. Root owns concrete source composition, final ready-only fill, fresh terminal binding, the one artifact acquisition and its one helper log.",
+    "CRC/member/post-read assertions in a future result remain hosted custody evidence, not a second archive acquisition by the decoder. Missing/stale/capped data cannot establish absent native work; neither report preservation nor transport grants acceptance, later-leg completion, combined qualification or release."
+  ]
+}

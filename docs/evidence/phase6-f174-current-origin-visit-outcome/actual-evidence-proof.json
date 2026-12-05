@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "kind": "actual_f174_saved_log_literal_and_source_proof",
+  "checks_passed": 39,
+  "checks": [
+    {
+      "name": "whole saved original identity",
+      "pass": true
+    },
+    {
+      "name": "bundle original identity",
+      "pass": true
+    },
+    {
+      "name": "frozen every matching line retained",
+      "pass": true
+    },
+    {
+      "name": "boarding every matching line retained",
+      "pass": true
+    },
+    {
+      "name": "timetable every matching line retained",
+      "pass": true
+    },
+    {
+      "name": "preparation every matching line retained",
+      "pass": true
+    },
+    {
+      "name": "all exact source-log selections verified",
+      "pass": true
+    },
+    {
+      "name": "whole source hash 9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+      "pass": true
+    },
+    {
+      "name": "source literal 9c03297a85015a7ebb4d254cb79bd24179e1bca1:533",
+      "pass": true
+    },
+    {
+      "name": "whole source hash 9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+      "pass": true
+    },
+    {
+      "name": "source literal 9c03297a85015a7ebb4d254cb79bd24179e1bca1:735",
+      "pass": true
+    },
+    {
+      "name": "whole source hash 5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "pass": true
+    },
+    {
+      "name": "source literal 5f88e379828f77953f1d3787cb11d54bd2a48624:530",
+      "pass": true
+    },
+    {
+      "name": "whole source hash fcf7087caa02dc143dee0aefa073ee182eb6638c",
+      "pass": true
+    },
+    {
+      "name": "source literal fcf7087caa02dc143dee0aefa073ee182eb6638c:517",
+      "pass": true
+    },
+    {
+      "name": "whole source hash a75ed2c14028cc387798c2728211822ee15dbff2",
+      "pass": true
+    },
+    {
+      "name": "source literal a75ed2c14028cc387798c2728211822ee15dbff2:37",
+      "pass": true
+    },
+    {
+      "name": "139 complete boarding rows",
+      "pass": true
+    },
+    {
+      "name": "139 complete timetable rows",
+      "pass": true
+    },
+    {
+      "name": "one frozen timetable",
+      "pass": true
+    },
+    {
+      "name": "exact first-eight preparation cap",
+      "pass": true
+    },
+    {
+      "name": "all eight observed phases",
+      "pass": true
+    },
+    {
+      "name": "same exact observed paid visit",
+      "pass": true
+    },
+    {
+      "name": "actual negative closure precedes support",
+      "pass": true
+    },
+    {
+      "name": "actual current opening and standing release",
+      "pass": true
+    },
+    {
+      "name": "monotonic captured nanos",
+      "pass": true
+    },
+    {
+      "name": "only selected sample125",
+      "pass": true
+    },
+    {
+      "name": "sample125 actual eligible near door",
+      "pass": true
+    },
+    {
+      "name": "first logged water at126",
+      "pass": true
+    },
+    {
+      "name": "sample126 stationary negative target and water",
+      "pass": true
+    },
+    {
+      "name": "sample127 actual descent",
+      "pass": true
+    },
+    {
+      "name": "sample128 original gravel floor",
+      "pass": true
+    },
+    {
+      "name": "native frozen original budget",
+      "pass": true
+    },
+    {
+      "name": "remaining bound is last-sample value",
+      "pass": true
+    },
+    {
+      "name": "exact failed run/source",
+      "pass": true
+    },
+    {
+      "name": "native command success versus strict failure",
+      "pass": true
+    },
+    {
+      "name": "collector and upload success",
+      "pass": true
+    },
+    {
+      "name": "literal actual drowning and failed step",
+      "pass": true
+    },
+    {
+      "name": "source first8 log last8 report distinction",
+      "pass": true
+    }
+  ],
+  "exact_log_selections_verified": 295,
+  "counts": {
+    "boarding": 139,
+    "timetable": 139,
+    "preparation_log_first_cap": 8,
+    "frozen_timetable": 1
+  },
+  "calculated_actual_nanos_seconds": {
+    "closure_to_open": 1.409674517,
+    "opening_to_standing": 0.618886538,
+    "closure_to_standing": 2.028561055
+  },
+  "not_claimed": [
+    "No full report or protocol recovered here.",
+    "No native floor/admission/packet/Exit sequence inferred from positions.",
+    "No complete later preparation history inferred from exactly8 log outputs.",
+    "No prior episode cause transferred; no successful acceptance."
+  ],
+  "checker": {
+    "size_bytes": 7386,
+    "sha256": "427bd26c2f23741d4de256cb3baf6bfa6a767977cc6399d686fac73a6aa71a7c",
+    "git_blob": "c74882e4bf4ba763e4dbb1312c2f7c0548863887"
+  },
+  "literal_bundle": {
+    "size_bytes": 561611,
+    "sha256": "81235988ad88f8db963526b117828f672f381364bad9093c3c1b0118f0854130",
+    "git_blob": "a2bb2aac17ae99043c897e3dda195fbdc93c9f05"
+  }
+}

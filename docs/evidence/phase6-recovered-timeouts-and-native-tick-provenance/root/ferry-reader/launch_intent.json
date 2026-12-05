@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "at_utc": "2026-12-05 05:59:39 UTC",
+  "operation": "create absent branch at exact reviewed immutable commit",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-current-visit-originals-20261205",
+  "expected_absent": true,
+  "new_commit": "589ee4773cc0fb73c6662cfa555ac35bdc089157",
+  "tree": "0088e7f3c5df053b650c2a1f63980a21e5976d38",
+  "ordered_parents": [
+    "f17427ed6250b529999c92a4d1f3759df0da42cc"
+  ],
+  "filled_contract": "58823527b38f7549a4fa8a7dac4cecc4cb8a5ee3",
+  "root_source_review": "cdb0a649987dae2fcc31b7d4a569f65dd1c69d05",
+  "concrete_peer": "9841b24057a86f7b784043aadd2f8789cd51d1d3",
+  "original_zip": {
+    "owner": "/root",
+    "id": 15916983479,
+    "maximum": 1,
+    "attempt_before_launch": 0,
+    "size": 169782,
+    "digest": "sha256:cdf4ee84f10acf8118427b2d96aae34128a54f90579195a91649a654689dfa41"
+  },
+  "helper_original_log": {
+    "owner": "/root",
+    "maximum": 1,
+    "run_id": null,
+    "job_id": null
+  },
+  "native_acceptance": false
+}

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "independent_f174_original_reader_concrete_tree_peer",
+  "reviewer": "/root/phase6_ci_audit",
+  "verdict": "CLEAR",
+  "candidate_commit": "589ee4773cc0fb73c6662cfa555ac35bdc089157",
+  "candidate_tree": "0088e7f3c5df053b650c2a1f63980a21e5976d38",
+  "ordered_parents": [
+    "f17427ed6250b529999c92a4d1f3759df0da42cc"
+  ],
+  "plan": {
+    "size_bytes": 3280686,
+    "sha256": "b54357f39984a7f236d8dacde6a3a07ff7854d529524dca0cb39238032db9abf",
+    "git_blob": "1bfe61f70849773cd009ff3a90ebaf060e2f6abf"
+  },
+  "checker": {
+    "size_bytes": 7302,
+    "sha256": "f180798c7f125be4713c71ac38020b4c5b00257667cc8904437f760df25c3e80",
+    "git_blob": "61946ef1db9c48d16b5dc82b2154c2badd7be3e6"
+  },
+  "proof": {
+    "size_bytes": 13065,
+    "sha256": "d80c791d0b143e2b589ce60fe77c6ad91eac192d2a3fe2274e0c4efb7d332c60",
+    "git_blob": "cab311c2f5d0c362741d10effb5df795a2bac5cf"
+  },
+  "actual_full_inputs": {
+    "parent_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+    "parent_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+    "parent_ordered_parents": [
+      "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+    ],
+    "candidate_commit": "589ee4773cc0fb73c6662cfa555ac35bdc089157",
+    "candidate_tree": "0088e7f3c5df053b650c2a1f63980a21e5976d38",
+    "candidate_ordered_parents": [
+      "f17427ed6250b529999c92a4d1f3759df0da42cc"
+    ],
+    "observed_at": "2026-12-05T05:57:52.713Z",
+    "recursive_responses_complete": true,
+    "full_plan_text_bytes_verified": true
+  },
+  "comparison": {
+    "parent_leaves": 7509,
+    "candidate_leaves": 7510,
+    "directories_each_including_root": 941,
+    "preserved": 7509,
+    "replacements": 0,
+    "deletions": 0,
+    "additions": [
+      {
+        "path": ".github/workflows/phase6-ferry-current-visit-originals.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e516bf70a2efde1b18fdfbc92a7826e7b88833e"
+      }
+    ],
+    "all_leaf_mode_type_sha_tuples_match_full_plan": true,
+    "all_actual_directories_match_full_plan": true,
+    "all_directories_and_roots_independently_reencoded": true,
+    "independent_one_add_reconstruction_matches": true,
+    "checks_passed": 64,
+    "all_canonical_source_pins": 13
+  },
+  "ready_fill": {
+    "pending_workflow": {
+      "size_bytes": 36629,
+      "sha256": "04d3e69026308896b1182bc7abf5800a0783bfcb45f90e62e03fe65f590f5551",
+      "git_blob": "c62fbbdb7123db75e424b6a53d1512f50003634a"
+    },
+    "ready_workflow": {
+      "size_bytes": 36628,
+      "sha256": "36918da07e72ae3eb9a5c12feca7d99e360da48f27a4ac9dae33f34a1db332f9",
+      "git_blob": "7e516bf70a2efde1b18fdfbc92a7826e7b88833e"
+    },
+    "pending_spec": {
+      "size_bytes": 1586,
+      "sha256": "9aed1d0067f8844f720e373a6ace853aec67bac0ca11b5c6db59692a3dcb9113",
+      "git_blob": "813a952af29d08803c6ce5a6ff522a6994b8fb70"
+    },
+    "ready_spec": {
+      "size_bytes": 1585,
+      "sha256": "45445c48e72d8335b563aafc24728ea3a59928f33bc85e9d43269eb2e0c0ad0e",
+      "git_blob": "39fcff5cc8cb5b884544509d0fb69bc92f7dac77"
+    },
+    "whole_producer": {
+      "size_bytes": 28388,
+      "sha256": "2d371dea39215414f019eb61f5f031629bcabac82645bd94ea43e5453753b9f8",
+      "git_blob": "b559dd772624301269aa3ca93fa6b7ba63a80620"
+    },
+    "changes": "Only the single embedded/top-level ready boolean in each artifact; all other bytes exact."
+  },
+  "qualifications": [
+    "This is an independent review of root's concrete composition and ready-only fill; the source producer was authored by this reviewer and independently source-reviewed by root, with decoder pairing independently cleared by clientf7ee5d2ef907d13f812359530922427ee802089b.",
+    "The complete3,280,686-byte plan was obtained and authenticated; no fallback reconstruction or unavailable-plan qualification is required.",
+    "Every actual leaf and all941directories including root were compared for both parent and candidate, then reencoded from leaves. Sole ordered parents were freshly read; no unrelated changes exist.",
+    "The standalone pretty spec and compact embedded workflow scalar are JSON-identical but differently formatted. Only one ready boolean changed in each artifact; both whole byte reversals and complete b559 embedded producer pass.",
+    "All13 source pins match both fresh actual trees. The earlier complete source bytes are authenticated by unchanged Git leaf identities and the frozen author/root source proofs; this tree peer did not need another whole-content fetch.",
+    "The original failure and step7command-success/strict8failure remain unchanged. This peer does not grant native acceptance or claim original report recovery."
+  ],
+  "source_review": "cdb0a649987dae2fcc31b7d4a569f65dd1c69d05",
+  "root_static_proof": "21f2069331ff7934f591d075f9938ebfbcdd7bf3",
+  "independent_decoder_peer": "f7ee5d2ef907d13f812359530922427ee802089b",
+  "actions": {
+    "ref_writes": 0,
+    "original_endpoint_requests": 0,
+    "artifact_zip_acquisitions": 0,
+    "native_or_decoder_runtime_executions": 0
+  },
+  "large_caches": "Complete temporary plan and both recursive vectors cleared after proof; exclusive large-tree slot released.",
+  "root_remaining": "Fresh original metadata, absent branch, root launch, consume-before-one-ZIP and terminal helper-log custody/transport recovery remain root-owned."
+}

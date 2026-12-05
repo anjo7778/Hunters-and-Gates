@@ -1,0 +1,738 @@
+{
+  "schema": 1,
+  "kind": "bounded_read_only_Windows4857_Eyefffa_carry_forward_inventory",
+  "status": "planning_only",
+  "source_baselines": [
+    {
+      "role": "head",
+      "sha": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+      "ordered_parents": [
+        "7bffa218beb0731a061711d7f33fb78bca28f635"
+      ],
+      "api_response_identity": {
+        "size_bytes": 1242,
+        "sha256": "8e77a3ed08bdaee897e3a2b383782da14402f4cc4dcc0af2015060ea80af388b",
+        "git_blob": "d0df0b4f34a8474d3bfc7acfd53ff9675bb1f352"
+      }
+    },
+    {
+      "role": "actual_test_merge",
+      "sha": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+      "ordered_parents": [
+        "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ],
+      "api_response_identity": {
+        "size_bytes": 2703,
+        "sha256": "2d7fa5fe71b6f4520577153f81cd0c1dc361ee899cd9ec0e3d526cb3350bcd48",
+        "git_blob": "3f4f184e7a48388f69dc724d9ff208c42cfe9a7c"
+      }
+    },
+    {
+      "role": "windows",
+      "sha": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "tree": "4217e72e6bb8912ac2f15b48946360a34394d77a",
+      "ordered_parents": [
+        "379136595719dfe7a8f5618135f852f9fe4f321e"
+      ],
+      "api_response_identity": {
+        "size_bytes": 1214,
+        "sha256": "93d992ca3f789e66426780fe3aa4c9bdc04d26ad68b5e8ec535baa0419cd1658",
+        "git_blob": "d2a433a8a0deecc46807db5ba6232c7102736f29"
+      }
+    },
+    {
+      "role": "eye",
+      "sha": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+      "tree": "6ceb9ff40da3d9c7be73c216e61c0bb0251738e2",
+      "ordered_parents": [
+        "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ],
+      "api_response_identity": {
+        "size_bytes": 1227,
+        "sha256": "92ec197109a98d7b4272d2cdedd0f7b80a3cf7f92ceee686e8645b2a29db8c7a",
+        "git_blob": "60d1385c53e824cb68b304435ee3561d7f9786ac"
+      }
+    }
+  ],
+  "current_main": {
+    "kind": "commit",
+    "commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "ordered_parents": [
+      "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+      "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+    ],
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "response_identity": {
+      "size_bytes": 3109,
+      "sha256": "d760b9ed3de51fe48ba5c952c6be3365564717ad2842463a07e6fe1503722ae8",
+      "git_blob": "76c9d296f7fcfd59a5302f065ce46061a839a53b"
+    }
+  },
+  "counts": {
+    "paths": 16,
+    "windows": 15,
+    "eye": 1,
+    "production": 2,
+    "gameTest": 13,
+    "clientTest": 1,
+    "replacements": 10,
+    "additions": 6,
+    "deletions": 0
+  },
+  "paths": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "replacement",
+      "baseline_0dba": {
+        "size_bytes": 8330,
+        "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003",
+        "git_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+      },
+      "baseline_D285": {
+        "size_bytes": 8330,
+        "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003",
+        "git_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+      },
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": null,
+      "current_main_matches_0dba": false,
+      "final": {
+        "size_bytes": 8295,
+        "sha256": "2454797103f5f53a580bda5347ebb983a76ad051802216cbd1c4df84ec747415",
+        "git_blob": "6a4ac376ddc2f78cd6c999688727f267dbdba56c"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Passive wrappers match final production sites: tick-only target getters/alive predicate, unchanged actual collection/authority/distance/LOS/delay capture."
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "replacement",
+      "baseline_0dba": {
+        "size_bytes": 937,
+        "sha256": "d0348662c9a36c81cf865ab2cb3d9e0d61b5eb8443683a4ea9a2e170486ceb61",
+        "git_blob": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4"
+      },
+      "baseline_D285": {
+        "size_bytes": 937,
+        "sha256": "d0348662c9a36c81cf865ab2cb3d9e0d61b5eb8443683a4ea9a2e170486ceb61",
+        "git_blob": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4"
+      },
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": null,
+      "current_main_matches_0dba": false,
+      "final": {
+        "size_bytes": 1435,
+        "sha256": "9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f",
+        "git_blob": "6c01e10fb00c79e44a663bc809554217785e98b8"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Genuine-NPC gate plus unchanged opt-in gates for setter and damage/final-pickup-verdict observation."
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "addition",
+      "baseline_0dba": null,
+      "baseline_D285": null,
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": null,
+      "current_main_matches_0dba": true,
+      "final": {
+        "size_bytes": 1248,
+        "sha256": "a89ee8fe86a24264b35e892b28fcb6a19c215f2f7c27306b3e0244ac2a6aa52c",
+        "git_blob": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Noncancellable RETURN observer for the actual public EventHooks.fireItemPickupPre result."
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "addition",
+      "baseline_0dba": null,
+      "baseline_D285": null,
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": null,
+      "current_main_matches_0dba": true,
+      "final": {
+        "size_bytes": 2850,
+        "sha256": "c5ff13a7eee49cf91e38b0ca9f6d57e8aa90a5116fd901def6801871899274fb",
+        "git_blob": "ad6544cb9e897e73835369a9e3b25016a76a444c"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Passive exact native combat-context/decision/getTarget call-site observation."
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "addition",
+      "baseline_0dba": null,
+      "baseline_D285": null,
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": null,
+      "current_main_matches_0dba": true,
+      "final": {
+        "size_bytes": 2662,
+        "sha256": "d4c3941e65ea52c090dcb1101db5ed6a0f0f93f20da3863b135bec62e0359dfd",
+        "git_blob": "5a8edbf6afb883758439fd82180f24b4938ef502"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Passive DungeonMobEntity.hurt/refusal/base-hurt wrappers with corrected DungeonMobEntity receiver."
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "addition",
+      "baseline_0dba": null,
+      "baseline_D285": null,
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": null,
+      "current_main_matches_0dba": true,
+      "final": {
+        "size_bytes": 1017,
+        "sha256": "71a2ef793cff905e4170400875c60a24c9d602ef9abc10d95a7c44a3e5ba9103",
+        "git_blob": "11f89db4f9526aaaffe936e50b771527a3ee7b2c"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Optional bounded original-body Mob.setTarget attempt observation."
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "replacement",
+      "baseline_0dba": {
+        "size_bytes": 11691,
+        "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+        "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+      },
+      "baseline_D285": {
+        "size_bytes": 11691,
+        "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+        "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+      },
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": null,
+      "current_main_matches_0dba": false,
+      "final": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Cumulative bounded collection, actual target/setter, original-drop Pre/Post/Leave, final Pre return and cleanup witness; no authority replay."
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "addition",
+      "baseline_0dba": null,
+      "baseline_D285": null,
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": null,
+      "current_main_matches_0dba": true,
+      "final": {
+        "size_bytes": 17252,
+        "sha256": "6a59da2c6ba2cb984e7cab2fd53ceab0f0fcd3569646a30830f524f1345cfab7",
+        "git_blob": "b0844d2888d8368dca805f6834d5566b3deb6648"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Bounded actual combat/hurt/refusal/event observations; original call/exception flow and ThreadLocal cleanup preserved."
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "replacement",
+      "baseline_0dba": {
+        "size_bytes": 75821,
+        "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+        "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      },
+      "baseline_D285": {
+        "size_bytes": 75821,
+        "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+        "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      },
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "sha": "3dca49491454d409bcc5b5dd5992ac4e38af3210",
+        "size": 56639,
+        "type": "file"
+      },
+      "current_main_matches_0dba": false,
+      "final": {
+        "size_bytes": 75945,
+        "sha256": "8459e74661ace7b2f49b87e9b5bc25b9b81f47fb7246e6e0fbbdee9a166bebbb",
+        "git_blob": "5f9da3bad81599cdb22eedc02c4ca8f818082c45"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Exact 0dba original-lair retention fixture plus only the two passive actual damage-event callbacks."
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "replacement",
+      "baseline_0dba": {
+        "size_bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+      },
+      "baseline_D285": {
+        "size_bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+      },
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "sha": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b",
+        "size": 78812,
+        "type": "file"
+      },
+      "current_main_matches_0dba": false,
+      "final": {
+        "size_bytes": 85947,
+        "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+        "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Cumulative fixture: original arm holds boss/player/helper references, original clear+drop placement occurs only during initial originalDrop assignment, and existing authored melee pairs add the outboard scalar filter."
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "addition",
+      "baseline_0dba": null,
+      "baseline_D285": null,
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": null,
+      "current_main_matches_0dba": true,
+      "final": {
+        "size_bytes": 415,
+        "sha256": "f209c45298b9f7e2164f141582a108181416c721bd43f991c515f4978f3b15cd",
+        "git_blob": "4542abe7e51b282355c8a795f489791f5776d9e8"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Registers damage/combat/final-verdict hooks behind the existing plugin and required-mod TOML boundary."
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "replacement",
+      "baseline_0dba": {
+        "size_bytes": 329,
+        "sha256": "66147c540dfe40dc6c3f12177f4fd21b88218a03addf453dc9d87d4044a01239",
+        "git_blob": "673b690ee1bdb02d38841e0441d2018bff1a0c00"
+      },
+      "baseline_D285": {
+        "size_bytes": 329,
+        "sha256": "66147c540dfe40dc6c3f12177f4fd21b88218a03addf453dc9d87d4044a01239",
+        "git_blob": "673b690ee1bdb02d38841e0441d2018bff1a0c00"
+      },
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": null,
+      "current_main_matches_0dba": false,
+      "final": {
+        "size_bytes": 376,
+        "sha256": "b3daa536d747a14c86e405cd5c77dd14d131a34fbbbfa9718c7282c329088dfb",
+        "git_blob": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Registers original collection/authority observers and optional actual target-setter observer."
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "replacement",
+      "baseline_0dba": {
+        "size_bytes": 1035,
+        "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+        "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+      },
+      "baseline_D285": {
+        "size_bytes": 1035,
+        "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+        "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+      },
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "sha": "7534084bb8522e4c62baae45ae4e4ddaac99ca25",
+        "size": 799,
+        "type": "file"
+      },
+      "current_main_matches_0dba": false,
+      "final": {
+        "size_bytes": 1166,
+        "sha256": "c6a571d04f6ec5e3c17bbdb9bd9f91f64a7400bb8ba097d95a9f6912f340fc92",
+        "git_blob": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Preserves all inherited GameTest registrations and adds requiredMods=[hunter_society,slrdungeons] damage-observation configuration."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "replacement",
+      "baseline_0dba": {
+        "size_bytes": 22626,
+        "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+        "git_blob": "5417125541833abf18c2217062576a75a232580b"
+      },
+      "baseline_D285": {
+        "size_bytes": 22626,
+        "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+        "git_blob": "5417125541833abf18c2217062576a75a232580b"
+      },
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": {
+        "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+        "sha": "5417125541833abf18c2217062576a75a232580b",
+        "size": 22626,
+        "type": "file"
+      },
+      "current_main_matches_0dba": true,
+      "final": {
+        "size_bytes": 24520,
+        "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+        "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Production live-session original-NPC-core player pickup refusal using the complete existing npcCoreOwner predicate; normal native item delay and 20-tick NPC cadence retained."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "windows",
+      "operation": "replacement",
+      "baseline_0dba": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      },
+      "baseline_D285": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      },
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": {
+        "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+        "sha": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+        "size": 19653,
+        "type": "file"
+      },
+      "current_main_matches_0dba": true,
+      "final": {
+        "size_bytes": 19606,
+        "sha256": "48643044eda3c75a03685032a61a9224529edc8ebeb94a65f269d3f99fc0b431",
+        "git_blob": "88ff676aa52f446477830241311d58f84be0fd82"
+      },
+      "verified_executed_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "purpose": "Production local original-core collection may proceed during combat; live-target refusal remains only before the existing distance>4 navigation branch. All local authority/transaction predicates remain."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "lane": "eye",
+      "operation": "replacement",
+      "baseline_0dba": {
+        "size_bytes": 37136,
+        "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+        "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+      },
+      "baseline_D285": {
+        "size_bytes": 37136,
+        "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+        "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+      },
+      "baseline_D285_equals_0dba": true,
+      "current_main_86bfb": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+        "sha": "27ee88c359c17b696304139044d57633a568b1cd",
+        "size": 37136,
+        "type": "file"
+      },
+      "current_main_matches_0dba": true,
+      "final": {
+        "size_bytes": 38192,
+        "sha256": "2e6d41201c117e4c95ba5d25324d399c8204400e266dd94f0f202d536b9d2a1e",
+        "git_blob": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88"
+      },
+      "verified_executed_commit": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+      "purpose": "Only the existing COMBAT_ONLY-on decoded-settings wait requires a current real steady draw before its existing one-time measurement window."
+    }
+  ],
+  "protected_inherited_paths": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "size": 2391,
+      "type": "file",
+      "final_sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "unchanged": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+      "sha": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd",
+      "size": 1038,
+      "type": "file",
+      "final_sha": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd",
+      "unchanged": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+      "sha": "a344e73f26b99f8367581d9a7eb521d31655a6ab",
+      "size": 2015,
+      "type": "file",
+      "final_sha": "a344e73f26b99f8367581d9a7eb521d31655a6ab",
+      "unchanged": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+      "sha": "f296cc31dd381707500a6f7abd2eaefb2ab124ca",
+      "size": 323,
+      "type": "file",
+      "final_sha": "f296cc31dd381707500a6f7abd2eaefb2ab124ca",
+      "unchanged": true
+    }
+  ],
+  "god_retention_preservation": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+    "base": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+    "final": "5f9da3bad81599cdb22eedc02c4ca8f818082c45",
+    "added_lines": [
+      "                NativeCoreDamageObservation.incoming(event);",
+      "                NativeCoreDamageObservation.damagePost(event);"
+    ],
+    "removing_only_observer_callback_lines_restores_baseline": true
+  },
+  "bounds": {
+    "windows": [
+      "NPC phase0 post-discovery limit remains4000 native ticks; full GameTest maximum16000 and original240-second wall bound remain unchanged.",
+      "The real original boss/player/body/helper references, authored room bounds, existing melee reach/LOS/collision/nearest ranking and original native attacks remain. Outboard relation is an authored candidate filter, not a pickup-envelope guarantee.",
+      "Existing raid-body target clear and teleport to the witnessed drop occur once inside originalDrop initialization; later phase0 polling does not repeat those writes.",
+      "Original item pickup delay and20-tick native NPC escrow cadence remain. Local collection retains native squared distance<=4, LOS, full npcCoreOwner witness, unique ledger/stack/lot checks and the original transaction.",
+      "Production player refusal is scoped to the healthy unissued, authenticated original NPC-owned drop in the live session and reuses the entire existing predicate. It is not a transferable UUID reservation.",
+      "The final live-target predicate only suppresses distance>4 navigation; it does not interrupt the already-local original collection transaction. Later idle procurement remains distinct.",
+      "All observer records remain bounded, use original calls/events or held identities, and preserve unknown/omitted semantics. The Post event scalar is not a measured health delta."
+    ],
+    "eye": [
+      "Only COMBAT_ONLY with nativeCombat=true gains the current steady-draw barrier within the existing decoded-settings wait.",
+      "The original120-second step limit, started-window samples/minimum opacity, one-time beginWindow, continuous overlap, save/restore, real actor/input and all strict gates remain unchanged."
+    ]
+  },
+  "overlaps": {
+    "between_windows_and_eye": [],
+    "with_pending_modern": [
+      {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "base_sha": "d77935f0d686ff0f1598fc3884906e591ee06212",
+        "windows_sha": "7e4609bbd2c69f2168d57a42613038d75c277a75",
+        "modern_sha": "a3eb0f69db23be0e835abec913ba980749c06288",
+        "windows_exact_append": true,
+        "windows_suffix": "\n[[mixins]]\nconfig=\"huntersgates.game_test.npc_core_damage_observation.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrdungeons\"]\n",
+        "modern_exact_append": true,
+        "modern_suffix": "\n[[mixins]]\nconfig=\"huntersgates.game_test.async_readiness.mixins.json\"\n",
+        "combined_blob": null,
+        "composition_authorized_by_this_inventory": false
+      }
+    ],
+    "with_journey": "Eye's single Sans probe path and all Windows gameTest/production paths are disjoint from Journey's clientTest movement helper/config/lifecycle map06ab306ea450fb8f1fb99881c2faf672962f9fbb. This inventory does not compose Journey with Ferry; CI owns those clientTest overlaps.",
+    "current_main_preexisting_divergences": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "actual_main": null,
+        "baseline_0dba": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+          "sha": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+          "size": 8330,
+          "type": "file"
+        },
+        "equal_to_head_baseline": false
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "actual_main": null,
+        "baseline_0dba": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+          "sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+          "size": 937,
+          "type": "file"
+        },
+        "equal_to_head_baseline": false
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "actual_main": null,
+        "baseline_0dba": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+          "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+          "size": 11691,
+          "type": "file"
+        },
+        "equal_to_head_baseline": false
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "actual_main": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+          "sha": "3dca49491454d409bcc5b5dd5992ac4e38af3210",
+          "size": 56639,
+          "type": "file"
+        },
+        "baseline_0dba": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+          "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+          "size": 75821,
+          "type": "file"
+        },
+        "equal_to_head_baseline": false
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "actual_main": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "sha": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b",
+          "size": 78812,
+          "type": "file"
+        },
+        "baseline_0dba": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "sha": "72762d42e0120b09d013023c5249879dd668b4c2",
+          "size": 85575,
+          "type": "file"
+        },
+        "equal_to_head_baseline": false
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "actual_main": null,
+        "baseline_0dba": {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+          "sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+          "size": 329,
+          "type": "file"
+        },
+        "equal_to_head_baseline": false
+      },
+      {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "actual_main": {
+          "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+          "sha": "7534084bb8522e4c62baae45ae4e4ddaac99ca25",
+          "size": 799,
+          "type": "file"
+        },
+        "baseline_0dba": {
+          "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+          "sha": "d77935f0d686ff0f1598fc3884906e591ee06212",
+          "size": 1035,
+          "type": "file"
+        },
+        "equal_to_head_baseline": false
+      }
+    ],
+    "interpretation": "All16 D285 baselines exactly match0dba. Seven current-main differences are already present in the tested PR source, not new D285 merge divergence. Preserve the tested baseline and main's reviewed merge relationship; do not silently treat this16-path inventory as an independent main overwrite/rebase.",
+    "behavior_or_resource_composition_authored": false
+  },
+  "observability_gates": {
+    "genuine_npc": "huntersgates.npcAegisAcquisition",
+    "target_setter": "huntersgates.npcCoreTargetAssignments",
+    "damage_and_pickup_verdict": "huntersgates.npcCoreDamageObservation",
+    "workflow_policy": "Passive source/resource wiring is carried. This source-only inventory does not add or enable diagnostic runtime properties in canonical workflows."
+  },
+  "isolated_outcomes": {
+    "windows": {
+      "size_bytes": 5963,
+      "sha256": "65340c439e6582589bd23e8554429b388b3e668229013551000376c3dbcecf36",
+      "git_blob": "b28777367926aaeca7b617b2734a926161755b9f"
+    },
+    "eye": {
+      "size_bytes": 14205,
+      "sha256": "6913d1722324d725604a09a1127ee70f3a7e2a9496fdbbcab25ec1d40d1cfa63",
+      "git_blob": "2603ed340db3361af8e9ae7f2451fc1bcdd1b33f"
+    },
+    "scope": "Already-saved isolated outcomes bind tested final sources. Windows4857 succeeded, but its pickup guard was not exercised; Eyefffa passed its complete original native/strict job. No combined integration qualification is claimed."
+  },
+  "component_provenance": {
+    "windows_final_map": {
+      "size_bytes": 4186,
+      "sha256": "17c287eac80449f2a16da821b842d5afb5a568fb8e9194288ac16cedb1285dc7",
+      "git_blob": "e883e8ad16187aacd989ef4121c90d001a6423e1"
+    },
+    "windows_guard_map": {
+      "size_bytes": 5224,
+      "sha256": "f23eb9af24b52d680c968c71ea2f3ce9dd7eb2099290b74f0c4a8cb1e169f1f0",
+      "git_blob": "e7cba090bb7ebd2fa4c9742a1304744c65de132f"
+    },
+    "target_source_map": {
+      "size_bytes": 1572,
+      "sha256": "901dc34e2ea7c21627881dbb9b62c8bbf4b632d1c2785c8e9ed5f6f8cf96d299",
+      "git_blob": "ace1c2b0858d9dfbc6c590f257fa268f321b48d8"
+    },
+    "damage_source_map": {
+      "size_bytes": 1667,
+      "sha256": "d26ad89276218f2d3c6d3105303cd569041a608db757102b1285a57da64c8eca",
+      "git_blob": "a01a092679a4c79b6ef84b89479caf266dc3f02f"
+    },
+    "guard_source_map": {
+      "size_bytes": 1235,
+      "sha256": "5eada555303adda0415c57f00c87e7072b962bdda8df07292b9e11f6405f2a33",
+      "git_blob": "176c72f97aee8d2c61e850916ae3fe0a46a850af"
+    },
+    "outboard_manifest": {
+      "size_bytes": 2386,
+      "sha256": "51f41d32f5463c7a8f4cf49d7cbea3b27f004a030e80363e03369a075169259b",
+      "git_blob": "9b29e0b085ab4944d0b01a57949d888238643d95"
+    },
+    "eye_manifest": {
+      "size_bytes": 2853,
+      "sha256": "24bb46e51c7c80827ca471ac10a9436a2a097f65d6cc1715ced2293aeff41ea9",
+      "git_blob": "c172aec6c42d612ed9d71a92111761ce2ad0083d"
+    },
+    "eye_outcome_map": {
+      "size_bytes": 2106,
+      "sha256": "813b6bade0114ec650577d9dc78847e9c8a9601b44015b784ba56fe8b66e067e",
+      "git_blob": "32bb4ab800b8735dafa065cce4fd834819429276"
+    }
+  },
+  "verification_scope": "All intended paths from the frozen component maps were reconciled to actual final source directories; all changed regular files within those seven compared source directories were accounted for. This was not a new complete-repository tree audit.",
+  "no_edits_refs_originals_or_runtime": true
+}

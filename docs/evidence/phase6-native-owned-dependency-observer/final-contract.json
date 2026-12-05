@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "native_owned_dependency_observer_pending_contract",
+  "ready": false,
+  "source_manifest": {
+    "size_bytes": 5605,
+    "sha256": "698d957cd0d458e96320259b3c8259556ce063c8e8544f59c718ab5da2e76503",
+    "git_blob": "779a6c2881cb5110a44aa370a4b1a23f381d1515"
+  },
+  "source_map": {
+    "size_bytes": 2533,
+    "sha256": "167da4f4edda91504e519051e8f5cc6d97fdfe20c80e3bce351ec6fb6030a95e",
+    "git_blob": "f390297dd423b7f314c8742b3185c4b17dd2081d"
+  },
+  "base_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "base_tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+  "ordered_candidate_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "branch": "diagnostic/phase6-native-owned-dependency-observation-20261205",
+  "workflow_path": ".github/workflows/phase6-native-owned-dependency-observation.yml",
+  "workflow": {
+    "size_bytes": 7549,
+    "sha256": "086c755ff5767eefc2d5b310c15e8b9a9055b34ef4cd6fbf64a2f6311eabb0d4",
+    "git_blob": "d606262bfb9b1c91e249c0d800a72b11dd1ae3f7"
+  },
+  "whole_jobs": {
+    "size_bytes": 7257,
+    "sha256": "2f504c6ea2c2ded35781c0afce311f9cb61d96d2c58bce45d5181402a68043ee",
+    "git_blob": "6b800ac282df75c0c1107a619b84a821da42ec89"
+  },
+  "source_peer": "eda4a3966fc5e470eb775be8001c967b813dde96",
+  "wrapper_peer": "baea4a67b1dbd30ea91f3fcfebb84a2df4a8dd92",
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "run_id": null,
+  "job_id": null,
+  "original_log_owner": "root",
+  "original_log_budget": null,
+  "artifact_acquisition_owner": "root",
+  "authorization_scope": "Prepare source/wrapper/evidence only. Root owns concrete tree, independent tree peer, refs/launch, fresh metadata and every original acquisition.",
+  "ready_semantics": "Metadata only. The workflow contains no ready bypass or acceptance waiver; ready may be filled only after actual reviews and concrete source binding.",
+  "protected": [
+    "Original full native job and both opt-ins unchanged.",
+    "Original2300 observation and2400 fixture timeout bounds, cold-region readiness predicates, ordinary ticket/admission/cleanup, native calls and exceptions unchanged.",
+    "No new future action, request or status-read callsite; existing observer return-time/terminal status reads apply only to admitted original returned futures under unchanged bounded retention.",
+    "Current task/ref context does not establish asynchronous scan membership, lost work, deadlock, historical failure cause or repair."
+  ],
+  "runtime_outcomes_pending": true,
+  "source_peer_proof": "2fd41cd8b084092d2078b83e5bbba03b22b2a448",
+  "author_snapshot_contract": {
+    "size_bytes": 2475,
+    "sha256": "9e26c12fecd6902e3afef3c94ff946d6af3690fa75f95bd63af734ce615f9e87",
+    "git_blob": "b9f92e0034614b601715c54769d66de3aa6d2816"
+  },
+  "composition_peer": "84cde56ae70cb7e01798bd408597f8b81a2c8b7d",
+  "source_manifest_scope": "Frozen source identity manifest779a6 records author-time pending peer; this contract and final handoff bind the later independent peer without altering any source byte."
+}

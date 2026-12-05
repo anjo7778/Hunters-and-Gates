@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_F174_original_reader_composition",
+  "candidate_commit": "589ee4773cc0fb73c6662cfa555ac35bdc089157",
+  "candidate_tree": "0088e7f3c5df053b650c2a1f63980a21e5976d38",
+  "ordered_parents": [
+    "f17427ed6250b529999c92a4d1f3759df0da42cc"
+  ],
+  "base_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "base_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "base_ordered_parents": [
+    "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+  ],
+  "full_plan": {
+    "size_bytes": 3280686,
+    "sha256": "b54357f39984a7f236d8dacde6a3a07ff7854d529524dca0cb39238032db9abf",
+    "git_blob": "1bfe61f70849773cd009ff3a90ebaf060e2f6abf"
+  },
+  "all_actual_recursive_inputs_complete": true,
+  "base_leaves": 7509,
+  "candidate_leaves": 7510,
+  "base_directories_including_root": 941,
+  "candidate_directories_including_root": 941,
+  "all_actual_leaf_tuples_match": true,
+  "every_actual_and_planned_directory_reencoded": true,
+  "all_prior_leaves_preserved": true,
+  "canonical_source_pins_exact": 13,
+  "additions": 1,
+  "replacements": 0,
+  "deletions": 0,
+  "sole_addition": {
+    "path": ".github/workflows/phase6-ferry-current-visit-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7e516bf70a2efde1b18fdfbc92a7826e7b88833e"
+  },
+  "ready_fill": "27b3d9103706cb9c13713709853a77e2923ec998",
+  "root_source_review": "cdb0a649987dae2fcc31b7d4a569f65dd1c69d05",
+  "decoder_pair_peer": "f7ee5d2ef907d13f812359530922427ee802089b",
+  "native_acceptance": false,
+  "ref_actions": 0,
+  "original_requests": 0
+}

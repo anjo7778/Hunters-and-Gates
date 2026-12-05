@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "modern_owned_dependency_atomic_new_branch_readback",
+  "launch_intent": "279a452bc6e6e04833c1514e90750e4e473e0149",
+  "contract": "915a0b213452d77a23ef8cef2056197af085657d",
+  "fresh_absence_receipt": "0fadf3c0257eea5cdc35a85270683cbd2acc8fa9",
+  "create_response": {
+    "branch": "diagnostic/phase6-native-owned-dependency-observation-20261205"
+  },
+  "readback": {
+    "ref": "refs/heads/diagnostic/phase6-native-owned-dependency-observation-20261205",
+    "node_id": "REF_kwDOWB8r6NoASXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtbmF0aXZlLW93bmVkLWRlcGVuZGVuY3ktb2JzZXJ2YXRpb24tMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-native-owned-dependency-observation-20261205",
+    "object": {
+      "sha": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc"
+    }
+  },
+  "candidate_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "candidate_tree": "4056a1cca7e8ade5fcc6bb9b302c625c4da26484",
+  "ordered_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "root_complete_tree_proof": "d04a9227a8ea049397aab52d4fc958cbbb40596f",
+  "independent_source_peer": "eda4a3966fc5e470eb775be8001c967b813dde96",
+  "independent_complete_tree_peer": "84cde56ae70cb7e01798bd408597f8b81a2c8b7d",
+  "main_and_release_untouched": true,
+  "native_acceptance": false
+}

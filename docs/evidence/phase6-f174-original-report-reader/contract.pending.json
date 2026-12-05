@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "kind": "f174_fixed_original_report_reader_pending_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "source_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "source_ordered_parents": [
+    "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+  ],
+  "proposed_helper": {
+    "branch": "diagnostic/phase6-ferry-current-visit-originals-20261205",
+    "workflow_path": ".github/workflows/phase6-ferry-current-visit-originals.yml",
+    "sole_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+    "tree_delta": "Exactly one new reviewed workflow; preserve every original source leaf.",
+    "candidate_commit": null,
+    "candidate_tree": null,
+    "full_tree_peer": null,
+    "run_id": null,
+    "job_id": null,
+    "run_attempt": null
+  },
+  "artifacts": {
+    "producer": {
+      "size_bytes": 28388,
+      "sha256": "2d371dea39215414f019eb61f5f031629bcabac82645bd94ea43e5453753b9f8",
+      "git_blob": "b559dd772624301269aa3ca93fa6b7ba63a80620"
+    },
+    "workflow": {
+      "size_bytes": 36629,
+      "sha256": "04d3e69026308896b1182bc7abf5800a0783bfcb45f90e62e03fe65f590f5551",
+      "git_blob": "c62fbbdb7123db75e424b6a53d1512f50003634a"
+    },
+    "spec": {
+      "size_bytes": 1586,
+      "sha256": "9aed1d0067f8844f720e373a6ace853aec67bac0ca11b5c6db59692a3dcb9113",
+      "git_blob": "813a952af29d08803c6ce5a6ff522a6994b8fb70"
+    },
+    "decoder": {
+      "size_bytes": 29373,
+      "sha256": "21c26011aa0cbb06236c268bc8cb9f4209e6125d4b2ef0f72c448602a42d5379",
+      "git_blob": "ab24c7792ca185731af94d8cbd5c90a5dbc3cc70"
+    },
+    "derivation": {
+      "size_bytes": 97057,
+      "sha256": "5027a64da8280f8c34ef7bcbf25f4fe7d4dd211bab8c3ee670c6b2920ec320ed",
+      "git_blob": "de15ed10a5dd3dc4bb4d7cbaa915c6c196c8369c"
+    },
+    "patch": {
+      "size_bytes": 30542,
+      "sha256": "d702b4068ada35754e215b91f879a46f8c9cd754f6f3d648790be8c255bf4ed7",
+      "git_blob": "26a8e93a7ab5b78eabb6a8ede4fc09646d80dc68"
+    },
+    "checker": {
+      "size_bytes": 16028,
+      "sha256": "a0e31cf877fef2d211f5cffd2b41d1912f3ea1ed9b575a05498a461c9fc3b1ac",
+      "git_blob": "fcf09912281ce3b3842a36dc92c09bb2be8e19c1"
+    },
+    "proof": {
+      "size_bytes": 90894,
+      "sha256": "0facfeef20b6760e36f76569188c21a244d17bae2601fdceaf48dc561854144e",
+      "git_blob": "0d7f80c6d49a9b1abf69b3c1c441715f00c8adeb"
+    },
+    "source_binding": {
+      "size_bytes": 14070,
+      "sha256": "b26a73a42868ecd94213e5a052c2ae0837f819cc08df91b11ff1075c57d4640c",
+      "git_blob": "17909e0b3d0ae5fd7af0d862f18f43f99f9a24d1"
+    }
+  },
+  "original_binding": {
+    "run_id": 47481780036,
+    "job_id": 145554154029,
+    "attempt": 1,
+    "event": "push",
+    "job_conclusion": "failure",
+    "native_command_step7": "success",
+    "strict_step8": "failure",
+    "artifact_id": 15916983479,
+    "artifact_name": "huntersgates-modern-coastal-ferry-f17427ed6250b529999c92a4d1f3759df0da42cc",
+    "bytes": 169782,
+    "sha256": "cdf4ee84f10acf8118427b2d96aae34128a54f90579195a91649a654689dfa41",
+    "metadata_blob": "ec6e81f7ab4499dd438a87514c7cd71fa3920771",
+    "whole_log": {
+      "git_blob": "cfccceaa47ad0fe06899d497d98eba7e0d9c7003",
+      "bytes": 824431,
+      "sha256": "17edff9c04a24697717ffc0b151e428fabdb8e5869d3558251e2b08623b1f625",
+      "scope": "Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.",
+      "retrieval_receipt_blob": "496f3a285788cbfbeb43f61216b08d607272b890"
+    }
+  },
+  "reviewed_dependencies": {
+    "strict_utilities": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "git_hash": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "gzip32_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "scope": "The exact gzip wrapper retains its already-pinned full pako dependency. No dependency implementation or bound is changed; use that full embedded dependency pin."
+  },
+  "pending": {
+    "root_source_review": null,
+    "independent_decoder_peer": null,
+    "root_ready_only_fill": null,
+    "actual_whole_tree_and_parent_review": null,
+    "fresh_original_metadata": null,
+    "branch_absence_and_launch": null,
+    "original_zip_acquisition": null,
+    "original_helper_log_custody": null,
+    "actual_transport_recovery": null,
+    "actual_report_analysis": null
+  },
+  "request_ownership": {
+    "owner": "/root",
+    "author_original_endpoint_requests": 0,
+    "author_runtime_executions": 0,
+    "author_ref_actions": 0,
+    "original_job_log_already_consumed_once": true,
+    "original_job_log_retry_allowed": false,
+    "original_artifact_zip": "Unallocated/unspent at preparation according to root metadata; only root may allocate and launch the sole fixed acquisition.",
+    "once_zip_consumed": "No second reader, full21 reader, retry or alternate download for this original artifact."
+  },
+  "root_fill_contract": [
+    "Review these exact frozen bytes and independent pairing receipt.",
+    "Fill only the single ready false boolean in the specification and its exact embedded workflow copy; no producer, decoder, canonical pin, selector or bound change.",
+    "Compose the helper as the sole child of exact F174, adding only the proposed one-workflow path, and independently verify all parent/candidate tuples, directory/root hashes and ordered parent.",
+    "Root alone performs fresh source/run/job/artifact metadata, branch absence, launch, once-only original acquisition and terminal helper-log preservation before decoding.",
+    "Decode only the root-preserved complete helper log with the frozen strict utilities and gzip wrapper, binding the actual helper commit/run/job and filled spec. Authenticate all complete frames and explicit omissions.",
+    "Save complete raw original report, optional watchdog and separately derived whole protocol value with byte/SHA/Git identities before interpretation. Original fixture failure and strict failure remain unchanged."
+  ],
+  "acceptance_scope": "Custody and missing actual-call evidence only; never native qualification, a behavior fix, verifier replay, fake pass or source acceptance.",
+  "limitations": [
+    "The producer records actual numbered steps but does not introduce a new step7/8 gate; the exact saved terminal metadata independently establishes those conclusions.",
+    "The generic inherited receipt/factory labels remain intentionally unchanged to preserve the reviewed transport contract.",
+    "Missing/oversized/aggregate-omitted exports stay explicit. Complete original ZIP is retained for90days even if portable inspection fails or omits outputs.",
+    "No new behavior change is authorized by this reader. No cause is inferred from sampled positions, native command exit0, an absent marker or a missing watchdog."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "kind": "native_owned_dependency_observer_source_manifest",
+  "ready": false,
+  "base_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "base_tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+  "ordered_candidate_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "sources": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "baseline": {
+        "size_bytes": 35661,
+        "sha256": "040f0b8e3c6fd6000aa31a1ead24738e682c2569189554e31c92efd86b15d8ae",
+        "git_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+      },
+      "candidate": {
+        "size_bytes": 42643,
+        "sha256": "3202d1ab2e1539ce1687fd07888cbe48867b904b0b4b440c7ada05bec909304d",
+        "git_blob": "419f10b24c478b08056392b79614a76c10df41c4"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "baseline": {
+        "size_bytes": 1224,
+        "sha256": "e7695eb268dce6fbd0006cf9d676c88dfb08ca8b9608058cf3e689f746ac8b99",
+        "git_blob": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071"
+      },
+      "candidate": {
+        "size_bytes": 2053,
+        "sha256": "1d2dbd36e943a083584a9ffbdf1fedca13b3c20fc29ad8c2e725e609c9413c7e",
+        "git_blob": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "baseline": null,
+      "candidate": {
+        "size_bytes": 1353,
+        "sha256": "d5a6784e15b55a382bceb3c3f1e45017bba2d43a91be2bceed1706d7dbcb81fb",
+        "git_blob": "394a8e826c907358a592bf35f45dbc555b2d4857"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "baseline": {
+        "size_bytes": 515,
+        "sha256": "c24c6fcb70e863603b1edfd42106d195a54754a0dc3b0a8dc936406e59b117d9",
+        "git_blob": "7a85d43f11c7764df1ce7928853642e9e7525246"
+      },
+      "candidate": {
+        "size_bytes": 565,
+        "sha256": "df364f025acb5e10806f20b16a4194b4be95ba3cb1c880076cdda5b07ebf350a",
+        "git_blob": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56"
+      }
+    }
+  ],
+  "source_map": {
+    "size_bytes": 2533,
+    "sha256": "167da4f4edda91504e519051e8f5cc6d97fdfe20c80e3bce351ec6fb6030a95e",
+    "git_blob": "f390297dd423b7f314c8742b3185c4b17dd2081d"
+  },
+  "source_patch": {
+    "size_bytes": 22036,
+    "sha256": "ac9911fcd42a378199015e7bd8c9102d76c66a01f01e390848e489c2133a8f66",
+    "git_blob": "f2abbe7eefd29def854cde08760419d8571ed509"
+  },
+  "full_indexed_derivation": {
+    "size_bytes": 23356,
+    "sha256": "f5185a8cbbfb8bfa9ceb314829026c99bf89c7b78ce40803a4c65984cbe2cc70",
+    "git_blob": "aeba357390f324f0ebebf5d125de0648d0b69103"
+  },
+  "primary_source_binding": {
+    "size_bytes": 112334,
+    "sha256": "f9364dbefb635c2b1449ce0279b74ea9316e67672e88fd7be32996605efd1f24",
+    "git_blob": "e7444952b932422488579e193d68e9f4ab4dd385"
+  },
+  "checker": {
+    "size_bytes": 16451,
+    "sha256": "9eb4e56603daf18e799d3317d55551056361069d8e7164fdad5ba8f56127cf8f",
+    "git_blob": "f1da0767745fa1e326ee6c58567972700c11576f"
+  },
+  "proof": {
+    "size_bytes": 17264,
+    "sha256": "db2a075ddbf64e76b9ef851d8f8993afbdf10eb22e371bb275549f04fd5c6e3e",
+    "git_blob": "d720f30f19f4d6974fa4522318a54d92fe75b61c"
+  },
+  "empty_mask_refinement": {
+    "size_bytes": 905,
+    "sha256": "e5fcd513fc7806a84126ce326e83856f9fe6cb790d1cd46b0ee58e45fe582076",
+    "git_blob": "3d20768c3b5dbb36c59836808f8967013d87d0ff"
+  },
+  "static_prose_compaction": {
+    "size_bytes": 1485,
+    "sha256": "c82715f93b5a2368d7bd9b9dd8f9de666a2621091477fb6d1f302cefab27ba87",
+    "git_blob": "da47578c74853bcda895361403ba4d29dea6e0cb"
+  },
+  "serialization_projection": {
+    "size_bytes": 36788,
+    "sha256": "6cb2aa085ca0fd08cbda6bc3f2b35d4f3e57c5fb4c823af760ebd038a445ebe5",
+    "git_blob": "57d13182eedbd569c14cefb32bac3e998d3cfa7e"
+  },
+  "workflow": {
+    "path": ".github/workflows/phase6-native-owned-dependency-observation.yml",
+    "identity": {
+      "size_bytes": 7549,
+      "sha256": "086c755ff5767eefc2d5b310c15e8b9a9055b34ef4cd6fbf64a2f6311eabb0d4",
+      "git_blob": "d606262bfb9b1c91e249c0d800a72b11dd1ae3f7"
+    },
+    "baseline_path": ".github/workflows/phase6-native-async-readiness-observation.yml",
+    "baseline": {
+      "size_bytes": 7546,
+      "sha256": "c866951bcffb10d319ddf3964e6f053f44678186f04d54922358d224548aa836",
+      "git_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+    },
+    "changes": "Only name, push branch and concurrency-group header spans. Entire original jobs block remains exact.",
+    "whole_jobs": {
+      "size_bytes": 7257,
+      "sha256": "2f504c6ea2c2ded35781c0afce311f9cb61d96d2c58bce45d5181402a68043ee",
+      "git_blob": "6b800ac282df75c0c1107a619b84a821da42ec89"
+    },
+    "wrapper_peer": "baea4a67b1dbd30ea91f3fcfebb84a2df4a8dd92",
+    "wrapper_proof": "41fe558839db9e6a3a07bca40f787b9bede81c60"
+  },
+  "source_peer": null,
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "run_id": null,
+  "job_id": null,
+  "compile_or_runtime_verified": false,
+  "actual_scope": "Observability only. Three gameTest replacements, one gameTest addition, and one additive isolated diagnostic workflow. No production/fixture/geometry/counter/deadline/ticket/acceptance changes."
+}

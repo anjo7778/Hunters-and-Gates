@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-05 06:46:49 UTC",
+  "commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "tree": "4056a1cca7e8ade5fcc6bb9b302c625c4da26484",
+  "ordered_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "full_plan": {
+    "size_bytes": 3284411,
+    "sha256": "098780de3a11d80e749bcde0dd906ad03ccb93b7ca1ac517b4600a4309d27f74",
+    "git_blob": "991c08f68bc77b02bdcede19d6b096427646d851"
+  },
+  "actual_recursive_complete": true,
+  "leaves": 7516,
+  "directories_including_root": 941,
+  "every_actual_leaf_tuple_matches_plan": true,
+  "every_actual_directory_reencoded": true,
+  "concrete_peer": "84cde56ae70cb7e01798bd408597f8b81a2c8b7d",
+  "native_acceptance": false
+}

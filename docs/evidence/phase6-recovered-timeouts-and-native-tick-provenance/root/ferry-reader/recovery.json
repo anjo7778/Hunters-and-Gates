@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "kind": "complete_original_Ferry_F174_report_recovery",
+  "original_spec": {
+    "size_bytes": 1585,
+    "sha256": "45445c48e72d8335b563aafc24728ea3a59928f33bc85e9d43269eb2e0c0ad0e",
+    "git_blob": "39fcff5cc8cb5b884544509d0fb69bc92f7dac77"
+  },
+  "original_artifact_id": 15916983479,
+  "original_zip_attempts": 1,
+  "helper_commit": "589ee4773cc0fb73c6662cfa555ac35bdc089157",
+  "helper_run_id": 47486871349,
+  "helper_job_id": 145570428349,
+  "helper_log": {
+    "size_bytes": 127049,
+    "sha256": "027c5cc3c3a4426c7acfe98a4da0fd478f29c96a6e8d4aa01cff8541785a37a1",
+    "git_blob": "4d66b663155b2af88f90f602d13baf02190473c2"
+  },
+  "helper_log_custody": "699f1c6c90c3dbd757d4970b16395e87f5b0d7c0",
+  "decoder": {
+    "size_bytes": 29373,
+    "sha256": "21c26011aa0cbb06236c268bc8cb9f4209e6125d4b2ef0f72c448602a42d5379",
+    "git_blob": "ab24c7792ca185731af94d8cbd5c90a5dbc3cc70"
+  },
+  "decoder_binding": "c1c576db205bc7f74bde31af29313f25b0a4131b",
+  "frames": 3,
+  "aggregate_omissions": [],
+  "all_declared_exports_accounted_for": true,
+  "payload_bytes": 34842,
+  "raw_report_parse": {
+    "state": "strict_utf8_json_parsed",
+    "gzip_original_bytes_verified": true,
+    "unrelated_numbers_rewritten": false
+  },
+  "whole_derived_observer_replay": {
+    "derived_document_bytes_verified": true,
+    "raw_original_report_available": true,
+    "section_key": "native_rail_protocol_observation",
+    "section_present": true,
+    "whole_value_replayed_from_original": true,
+    "native_acceptance_granted": false,
+    "scope": "Derived JSON is separate from the authoritative complete original report. Missing, stale, capped or unavailable original observer evidence is not absence of native calls.",
+    "parse": {
+      "state": "strict_utf8_json_parsed",
+      "gzip_uncompressed_bytes_verified": true,
+      "raw_report_values_not_rewritten": true
+    }
+  },
+  "files": [
+    {
+      "name": "inspection.json",
+      "output": "inspection.json",
+      "role": "hosted custody receipt",
+      "identity": {
+        "size_bytes": 16167,
+        "sha256": "aca101b20956f770cb115ab1bc329a044c36b064f4d0d46d75b4f4371a5df3ff",
+        "git_blob": "060c50bb7daf82455f280b19f11f9a1c32a8ad3c"
+      },
+      "complete_utf8_git_readback": true
+    },
+    {
+      "name": "result.json",
+      "output": "original-result.json.gz",
+      "role": "complete exact original report",
+      "compressed_payload": {
+        "bytes": 14637,
+        "sha256": "88ae19f6bcd533bfd0794a15e4966ac073396c2109b02693c8ef5f8b99f68278",
+        "git_blob": "858e684abf90aaac58dbdd52f19895c2438bddee"
+      },
+      "compressed_binary_created_sha": "858e684abf90aaac58dbdd52f19895c2438bddee",
+      "compressed_binary_direct_readback_performed": false,
+      "complete_base64_copy": {
+        "size_bytes": 19516,
+        "sha256": "12093849145e0e8d16a6d6b55689620eeb783d09437a760f7c62797a1fc315fe",
+        "git_blob": "ae6e582855dd43b64a2143c428f889e4d843a2c9"
+      },
+      "complete_base64_readback_and_strict_redecode_rehash": true,
+      "identity": {
+        "size_bytes": 149933,
+        "sha256": "cd7ff65bc6c7549e3e86d2764eb1c22dd5e42cc8bda4047dfb07cebeffe4d64c",
+        "git_blob": "59e4085e331b98b06654fafa7490084fcaccd381"
+      },
+      "complete_utf8_git_readback": true
+    },
+    {
+      "name": "derived-protocol-sections.json",
+      "output": "derived-protocol-sections.json.gz",
+      "role": "separate derived wrapper carrying the complete original observation value",
+      "compressed_payload": {
+        "bytes": 4038,
+        "sha256": "aedc71df4a205d0bac2776db492f17662658d302c632979a6280522854102168",
+        "git_blob": "8d4f9cbc0da81b78286ba2a556693095b09c759d"
+      },
+      "compressed_binary_created_sha": "8d4f9cbc0da81b78286ba2a556693095b09c759d",
+      "compressed_binary_direct_readback_performed": false,
+      "complete_base64_copy": {
+        "size_bytes": 5384,
+        "sha256": "ca70b41d4f29b5e566966736822e4bd8a10662f5e49480356cda5c437a457ecd",
+        "git_blob": "f7a79d077740f96bc61aff375e7ca9aa4ef86514"
+      },
+      "complete_base64_readback_and_strict_redecode_rehash": true,
+      "identity": {
+        "size_bytes": 32368,
+        "sha256": "5533501ad3506be5a2590c0e14eb58b620c52585fc2816deb411d80b32cfa402",
+        "git_blob": "772b17dc8e33ab5cc1a5e872b07ae4b6b142ea21"
+      },
+      "complete_utf8_git_readback": true
+    }
+  ],
+  "retained_artifact_metadata": "05e7c100da94e972e6b4496692806b9a3cc84219",
+  "independent_second_zip_download": false,
+  "direct_binary_blob_readback": false,
+  "native_acceptance": false,
+  "scope": "Complete original result bytes preserved before interpretation. Optional watchdog availability is the exact inspection receipt's state; absence is not fabricated evidence. Whole protocol observation value is separately derived and replayed against original report; explicit original snapshot and omission limits remain authoritative."
+}

@@ -1,0 +1,2178 @@
+{
+  "schema": 1,
+  "kind": "native_owned_dependency_primary_source_and_synchronous_scope",
+  "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "source_tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+  "historical_member_map": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+  "contemporary_member_map": "73639ab3ecc2c337bfc7eb56a8cd8be19422b40d",
+  "whole_historical_archive_recovered": false,
+  "installed_native_class_identity_claim": false,
+  "sources": [
+    {
+      "key": "landmark_fixture",
+      "origin": "exact_D216_repository_source",
+      "identity": {
+        "size_bytes": 10880,
+        "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+        "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+      }
+    },
+    {
+      "key": "signal_fixture",
+      "origin": "exact_D216_repository_source",
+      "identity": {
+        "size_bytes": 16120,
+        "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+        "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+      }
+    },
+    {
+      "key": "landmark_production",
+      "origin": "exact_D216_repository_source",
+      "identity": {
+        "size_bytes": 903,
+        "sha256": "d20e569b82435e50d460695013501f5564f8bbc0f6b514c19da52160a0bc5825",
+        "git_blob": "4c60973e20236762a46971b275fe17c2f550739c"
+      }
+    },
+    {
+      "key": "chunk_map",
+      "origin": "complete_member_individually_matched_to_historical_size_and_SHA256_not_whole_cc2300_archive",
+      "identity": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      }
+    },
+    {
+      "key": "generation_task",
+      "origin": "complete_member_individually_matched_to_historical_size_and_SHA256_not_whole_cc2300_archive",
+      "identity": {
+        "size_bytes": 7136,
+        "sha256": "4eac7a513787444ae16acadb5f4bc1c07682356edb2a1cc3a1ef5e0ccc98794d",
+        "git_blob": "d275cda3a58671dbce77bc5bf8383e06924a1f75"
+      }
+    },
+    {
+      "key": "generation_holder",
+      "origin": "complete_member_individually_matched_to_historical_size_and_SHA256_not_whole_cc2300_archive",
+      "identity": {
+        "size_bytes": 13192,
+        "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+        "git_blob": "fa22a330ac97eeeba5335a648c43008f6b50cbfd"
+      }
+    },
+    {
+      "key": "chunk_step",
+      "origin": "complete_member_individually_matched_to_historical_size_and_SHA256_not_whole_cc2300_archive",
+      "identity": {
+        "size_bytes": 6161,
+        "sha256": "d567d5fe44a80323fdde0b83b930343d70ffb8d0272bc5b069ea0538bc2981d2",
+        "git_blob": "1d8093005b5b557aa8bd3b4389f7122c09295be3"
+      }
+    },
+    {
+      "key": "chunk_pyramid",
+      "origin": "complete_member_individually_matched_to_historical_size_and_SHA256_not_whole_cc2300_archive",
+      "identity": {
+        "size_bytes": 4378,
+        "sha256": "5e0f31fc8ff435f2d82667712958a5bbd2f732a6ffe9300a8c88c0f2b89d910c",
+        "git_blob": "4cbeb1c21d86970215f6646e85cae37d334b910a"
+      }
+    },
+    {
+      "key": "chunk_status_tasks",
+      "origin": "complete_member_individually_matched_to_historical_size_and_SHA256_not_whole_cc2300_archive",
+      "identity": {
+        "size_bytes": 11504,
+        "sha256": "60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc",
+        "git_blob": "300db52caabe5cb65a157800f8b4f669f4c10064"
+      }
+    },
+    {
+      "key": "blender",
+      "origin": "complete_contemporary_regenerated_member_of_exact_7cb486_archive_not_independently_historical",
+      "identity": {
+        "size_bytes": 20167,
+        "sha256": "a186b8abd93c36e51636e4e26867768abeca84d16664f5c34e3ef217e1fed79a",
+        "git_blob": "0fec70ebb61e8fe92ec241f884f531fb3980807d"
+      }
+    },
+    {
+      "key": "worldgen_region",
+      "origin": "complete_contemporary_regenerated_member_of_exact_7cb486_archive_not_independently_historical",
+      "identity": {
+        "size_bytes": 18071,
+        "sha256": "0af58ba75cf50fb5fd24a1f1feaa8547d3b681d5169418977b19496234c9e61c",
+        "git_blob": "c696b0508540719384627edda37193054153c72a"
+      }
+    },
+    {
+      "key": "chunk_storage",
+      "origin": "complete_contemporary_regenerated_member_of_exact_7cb486_archive_not_independently_historical",
+      "identity": {
+        "size_bytes": 5574,
+        "sha256": "c1445891fe243ecaf1e0e41fc9f0205e64d16c021fe89340f3e60420f4e2bead",
+        "git_blob": "377670f9c5ac99164397e5dc8c07c38c6afb2f1e"
+      }
+    },
+    {
+      "key": "io_worker",
+      "origin": "complete_member_individually_matched_to_historical_size_and_SHA256_not_whole_cc2300_archive",
+      "identity": {
+        "size_bytes": 11438,
+        "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc",
+        "git_blob": "58ebd6e97c3369e0bf611c59df95e737ae6ea6ca"
+      }
+    }
+  ],
+  "selections": [
+    {
+      "source": "landmark_fixture",
+      "label": "original arm, original raise, deadline and failure order",
+      "start_line": 71,
+      "end_line": 108,
+      "utf8_start": 4160,
+      "utf8_end": 6925,
+      "identity": {
+        "size_bytes": 2765,
+        "sha256": "81ce0b924eaf0978ade63418aa667d3d13fd5aacd3db5a072f1f41b57256006a",
+        "git_blob": "d3a572394598fe35d2041fcc8b06f28d3fea21ac"
+      },
+      "text": "        void beginWhenIdle() {\n            h.assertTrue(get(raising) == null && call(first, data) == null,\n                    \"Wait for any earlier native landmark job without changing it\");\n            h.assertTrue(!NativeLandmarkChunks.ready(level, at), \"The fixture starts with an unloaded, unrequested native region\");\n            // The test activates the same production boundary as a modern world;\n            // newly generated fixture chunks must retain its real failure protection.\n            com.huntersandgates.city.infrastructure.ModernGenerationQuarantine.initialize(level);\n            previous = data.where(kind); priorChecked = (Boolean)get(checked); priorActive = active.put(level, true);\n            NativeLandmarkBuildObservation.watch(this); started = true;\n            data.record(kind, at); call(markPending, data, kind);\n            asyncObservation = NativeAsyncReadinessObservation.arm(h, \"landmark\", at);\n            call(raise, null, level, data);\n            admissionNanos = System.nanoTime(); // Passive elapsed observation only; never a completion or timeout condition.\n            NativeAsyncReadinessObservation.admitted(asyncObservation);\n            h.assertTrue(get(raising) == kind && at.equals(get(raisingAt)) && builds == 0,\n                    \"Original native admission retains its pending job without synchronous construction\");\n            h.assertTrue(ticketText().contains(\"slrdungeons_landmark\"), \"The native owner actually holds its original chunk ticket\");\n        }\n        @Override public void building(ServerLevel observed, BlockPos pos, Landmarks.Kind observedKind) {\n            if (observed != level || !at.equals(pos) || observedKind != kind) return;\n            builds++; allReadyAtBuild = NativeLandmarkChunks.ready(level, at);\n            ticketAtBuild = ticketText().contains(\"slrdungeons_landmark\");\n        }\n        void observe() {\n            if (completed || closed) return;\n            ticks++;\n            NativeAsyncReadinessObservation.progress(asyncObservation, ticks, builds, 0, 0);\n            // Normal LevelTickEvent advances the original pending job; no manual world clock or repeated native driver.\n            if (builds == 0) {\n                boolean withinOriginalBound = ticks < 2300;\n                try {\n                    if (!withinOriginalBound) {\n                        NativeAsyncReadinessObservation.finish(asyncObservation, \"original_landmark_bound\");\n                        NativeLandmarkFailureObservation.failed(h, data, at, kind, ticks, builds, admissionNanos);\n                    }\n                } finally {\n                    h.assertTrue(withinOriginalBound, \"Native landmark must eventually finish, rather than being deferred forever\");\n                }\n"
+    },
+    {
+      "source": "landmark_fixture",
+      "label": "native ticket cleanup",
+      "start_line": 116,
+      "end_line": 148,
+      "utf8_start": 7502,
+      "utf8_end": 10200,
+      "identity": {
+        "size_bytes": 2698,
+        "sha256": "ddf00ace2a28cf082bf4e1f86ffa8351444bbd476791d53835e0317c542a29b5",
+        "git_blob": "1c137545d6f30a40a574e4332f6112287ff02fc1"
+      },
+      "text": "            int blocks = 0;\n            for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = -2; y <= 32; y++)\n                if (!level.getBlockState(at.offset(x, y, z)).isAir()) blocks++;\n            h.assertTrue(blocks > 32, \"Actual native Farwatch geometry exists; a postponed or synthetic success cannot pass\");\n            var loaded = (LandmarkHandler.Data)call(load, null, data.save(new CompoundTag(), level.registryAccess()), level.registryAccess());\n            h.assertTrue(at.equals(loaded.where(kind)) && call(first, loaded) == null, \"The original native save codec retains the completed site\");\n            System.out.println(\"HG_LANDMARK_TICKET_PROOF builds=\" + builds + \" ready=\" + allReadyAtBuild\n                    + \" nativeTicketDuringBuild=\" + ticketAtBuild + \" nativeBlocks=\" + blocks + \" realTicks=\" + ticks);\n            completed = true; h.succeed();\n        }\n        String ticketText() { return NativeAsyncReadinessObservation.ticket(asyncObservation, (String)call(ticket, get(manager, level.getChunkSource()), new ChunkPos(at).toLong())); }\n        void close() {\n            if (closed) return; closed = true;\n            NativeAsyncReadinessObservation.progress(asyncObservation, ticks, builds, 0, 0);\n            NativeAsyncReadinessObservation.finish(asyncObservation, completed ? \"original_landmark_success\" : \"original_landmark_cleanup\");\n            if (!started) return;\n            NativeLandmarkBuildObservation.clear(this);\n            if (get(raising) == kind && at.equals(get(raisingAt))) { set(raising, null); set(raisingAt, null); }\n            call(release, null, level, at);\n            data.forget(kind); if (previous != null) data.record(kind, previous);\n            if (get(raising) == null) set(checked, priorChecked);\n            if (priorActive == null) active.remove(level); else active.put(level, priorActive);\n            // Only the unique fixture's initially-air Farwatch volume is removed; no loaded world region is swept.\n            if (NativeLandmarkChunks.ready(level, at))\n                for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = -2; y <= 32; y++)\n                    level.setBlock(at.offset(x, y, z), Blocks.AIR.defaultBlockState(), 2);\n        }\n        static Field field(Class<?> type, String name) {\n            try { Field f = type.getDeclaredField(name); f.setAccessible(true); return f; }\n            catch (ReflectiveOperationException failure) { throw new AssertionError(failure); }\n        }\n        static Method method(Class<?> type, String name, Class<?>... args) {\n            try { Method m = type.getDeclaredMethod(name, args); m.setAccessible(true); return m; }\n"
+    },
+    {
+      "source": "signal_fixture",
+      "label": "original arm, forced ticket and short-circuit observations",
+      "start_line": 133,
+      "end_line": 168,
+      "utf8_start": 10924,
+      "utf8_end": 14398,
+      "identity": {
+        "size_bytes": 3474,
+        "sha256": "d0372993f26ebb3a063b229ea1329dae8bc70df2097dfc94405fdc76505d01cf",
+        "git_blob": "8f91d10f3bc0bba4315a755fe249db78c97a3679"
+      },
+      "text": "            try{\n                ticks[0]++;\n                NativeAsyncReadinessObservation.progress(asyncObservation[0],ticks[0],0,phase[0],readyWait[0]);\n                helper.assertTrue(level.getChunkSource().getChunkNow(position.x,position.z)!=null,\"The actual cold FULL chunk remains loaded for the complete comparison\");\n                if(phase[0]==0){\n                    helper.assertTrue(!level.isPositionEntityTicking(vehicle),\"Read-only FULL access remains outside native entity simulation\");\n                    RoadFurnitureServer.tick(level);\n                    helper.assertTrue(level.getBlockState(vehicle).is(Blocks.RED_STAINED_GLASS)&&level.getBlockState(pedestrian).is(Blocks.BLACK_STAINED_GLASS),\n                            \"A generation-only FULL chunk retains its exact constructed red/black heads through a complete real signal cycle\");\n                    if(ticks[0]>RoadFurnitureServer.CYCLE_TICKS){\n                        com.mojang.logging.LogUtils.getLogger().info(\"HG_NATIVE_SIGNAL_COLD_PASSED game_tick={} fixture_ticks={} chunk={} entity_ticking=false\",level.getGameTime(),ticks[0],position);\n                        asyncObservation[0]=NativeAsyncReadinessObservation.arm(helper,\"cold_signal\",vehicle);\n                        level.setChunkForced(position.x,position.z,true);phase[0]=1;\n                        NativeAsyncReadinessObservation.progress(asyncObservation[0],ticks[0],0,phase[0],readyWait[0]);\n                        NativeAsyncReadinessObservation.admitted(asyncObservation[0]);\n                    }\n                    return;\n                }\n                if(!NativeAsyncReadinessObservation.signalOperand(asyncObservation[0],true,level.isPositionEntityTicking(vehicle))\n                        ||!NativeAsyncReadinessObservation.signalOperand(asyncObservation[0],false,level.areEntitiesLoaded(position.toLong()))){\n                    if(++readyWait[0]>=4000)helper.fail(\"Native signal entity-chunk readiness did not complete after the ordinary forced ticket\");\n                    return;\n                }\n                phase[0]=2;liveTicks[0]++;RoadFurnitureServer.tick(level);\n                boolean allowVehicle=RoadFurnitureServer.signalAllows(level.getGameTime(),head.eastWest()),allowWalk=RoadFurnitureServer.walkAllows(level.getGameTime());\n                helper.assertTrue(level.getBlockState(vehicle).is(allowVehicle?Blocks.LIME_STAINED_GLASS:Blocks.RED_STAINED_GLASS)\n                                &&level.getBlockState(pedestrian).is(allowWalk?Blocks.WHITE_STAINED_GLASS:Blocks.BLACK_STAINED_GLASS),\n                        \"The same actual heads follow their native game-time phase after genuine entity ticking becomes available\");\n                green[0]|=allowVehicle;walk[0]|=allowWalk;\n                if(liveTicks[0]>RoadFurnitureServer.CYCLE_TICKS){\n                    helper.assertTrue(green[0]&&walk[0],\"The actually ticking head completes both vehicle green and pedestrian WALK phases\");\n                    com.mojang.logging.LogUtils.getLogger().info(\"HG_NATIVE_SIGNAL_LIVE_PASSED game_tick={} live_ticks={} chunk={} entity_ticking={} entities_loaded={}\",level.getGameTime(),liveTicks[0],position,level.isPositionEntityTicking(vehicle),level.areEntitiesLoaded(position.toLong()));\n                    finished[0]=true;cleanup.run();helper.succeed();\n                }\n            }catch(RuntimeException|Error failure){finished[0]=true;cleanup.run();throw failure;}\n        });\n"
+    },
+    {
+      "source": "landmark_production",
+      "label": "unchanged completed native readiness",
+      "start_line": 1,
+      "end_line": 21,
+      "utf8_start": 0,
+      "utf8_end": 903,
+      "identity": {
+        "size_bytes": 903,
+        "sha256": "d20e569b82435e50d460695013501f5564f8bbc0f6b514c19da52160a0bc5825",
+        "git_blob": "4c60973e20236762a46971b275fe17c2f550739c"
+      },
+      "text": "package com.huntersandgates.city.infrastructure;\n\nimport net.minecraft.core.BlockPos;\nimport net.minecraft.server.level.ServerLevel;\nimport net.minecraft.world.level.ChunkPos;\n\n/** Non-loading readiness for the exact radius-two region held by pinned SLR Dungeons.\n * The native handler retains its pending job and its own ticket until construction.\n */\npublic final class NativeLandmarkChunks {\n    public static final int NATIVE_HELD_RADIUS = 2;\n    private NativeLandmarkChunks() {}\n    public static boolean ready(ServerLevel level, BlockPos center) {\n        ChunkPos chunk = new ChunkPos(center);\n        for (int x = -NATIVE_HELD_RADIUS; x <= NATIVE_HELD_RADIUS; x++)\n            for (int z = -NATIVE_HELD_RADIUS; z <= NATIVE_HELD_RADIUS; z++)\n                if (level.getChunkSource().getChunkNow(chunk.x + x, chunk.z + z) == null)\n                    return false;\n        return true;\n    }\n}\n"
+    },
+    {
+      "source": "chunk_map",
+      "label": "actual dependency holder forwarded to native step",
+      "start_line": 617,
+      "end_line": 647,
+      "utf8_start": 28226,
+      "utf8_end": 30213,
+      "identity": {
+        "size_bytes": 1987,
+        "sha256": "28071f745b74de26f4ac00773c9248494fb2d77665894aeab364d24fc3095ce9",
+        "git_blob": "285df100982ac00939749338ba81845f56d1d498"
+      },
+      "text": "    @Override\n    public CompletableFuture<ChunkAccess> applyStep(GenerationChunkHolder p_347627_, ChunkStep p_347638_, StaticCache2D<GenerationChunkHolder> p_347552_) {\n        ChunkPos chunkpos = p_347627_.getPos();\n        if (p_347638_.targetStatus() == ChunkStatus.EMPTY) {\n            return this.scheduleChunkLoad(chunkpos);\n        } else {\n            try {\n                GenerationChunkHolder generationchunkholder = p_347552_.get(chunkpos.x, chunkpos.z);\n                ChunkAccess chunkaccess = generationchunkholder.getChunkIfPresentUnchecked(p_347638_.targetStatus().getParent());\n                if (chunkaccess == null) {\n                    throw new IllegalStateException(\"Parent chunk missing\");\n                } else {\n                    CompletableFuture<ChunkAccess> completablefuture = p_347638_.apply(this.worldGenContext, p_347552_, chunkaccess);\n                    this.progressListener.onStatusChange(chunkpos, p_347638_.targetStatus());\n                    return completablefuture;\n                }\n            } catch (Exception exception) {\n                exception.getStackTrace();\n                CrashReport crashreport = CrashReport.forThrowable(exception, \"Exception generating new chunk\");\n                CrashReportCategory crashreportcategory = crashreport.addCategory(\"Chunk to be generated\");\n                crashreportcategory.setDetail(\"Status being generated\", () -> p_347638_.targetStatus().getName());\n                crashreportcategory.setDetail(\"Location\", String.format(Locale.ROOT, \"%d,%d\", chunkpos.x, chunkpos.z));\n                crashreportcategory.setDetail(\"Position hash\", ChunkPos.asLong(chunkpos.x, chunkpos.z));\n                crashreportcategory.setDetail(\"Generator\", this.generator());\n                this.mainThreadExecutor.execute(() -> {\n                    throw new ReportedException(crashreport);\n                });\n                throw new ReportedException(crashreport);\n            }\n        }\n    }\n"
+    },
+    {
+      "source": "chunk_map",
+      "label": "normal task return precedes this method's later queued dispatch",
+      "start_line": 649,
+      "end_line": 669,
+      "utf8_start": 30214,
+      "utf8_end": 31124,
+      "identity": {
+        "size_bytes": 910,
+        "sha256": "02415807da5dab621dad29ff39c8651e5e3b5985a076b5a906639d2c0f306d74",
+        "git_blob": "dc044361049e18aeba12419a44b9471e002971c5"
+      },
+      "text": "    @Override\n    public ChunkGenerationTask scheduleGenerationTask(ChunkStatus p_347605_, ChunkPos p_347675_) {\n        ChunkGenerationTask chunkgenerationtask = ChunkGenerationTask.create(this, p_347605_, p_347675_);\n        this.pendingGenerationTasks.add(chunkgenerationtask);\n        return chunkgenerationtask;\n    }\n\n    private void runGenerationTask(ChunkGenerationTask p_347721_) {\n        this.worldgenMailbox.tell(ChunkTaskPriorityQueueSorter.message(p_347721_.getCenter(), () -> {\n            CompletableFuture<?> completablefuture = p_347721_.runUntilWait();\n            if (completablefuture != null) {\n                completablefuture.thenRun(() -> this.runGenerationTask(p_347721_));\n            }\n        }));\n    }\n\n    @Override\n    public void runGenerationTasks() {\n        this.pendingGenerationTasks.forEach(this::runGenerationTask);\n        this.pendingGenerationTasks.clear();\n    }\n"
+    },
+    {
+      "source": "generation_task",
+      "label": "existing task construction and run lifecycle",
+      "start_line": 14,
+      "end_line": 55,
+      "utf8_start": 490,
+      "utf8_end": 2315,
+      "identity": {
+        "size_bytes": 1825,
+        "sha256": "271473d57d27d356b71fd041e6cc0aba1a22d264886047303837cd56a52423d9",
+        "git_blob": "7ca5b8edd35a784ecc56626a4815065a7652e391"
+      },
+      "text": "public class ChunkGenerationTask {\n    private final GeneratingChunkMap chunkMap;\n    private final ChunkPos pos;\n    @Nullable\n    private ChunkStatus scheduledStatus = null;\n    public final ChunkStatus targetStatus;\n    private volatile boolean markedForCancellation;\n    private final List<CompletableFuture<ChunkResult<ChunkAccess>>> scheduledLayer = new ArrayList<>();\n    private final StaticCache2D<GenerationChunkHolder> cache;\n    private boolean needsGeneration;\n\n    private ChunkGenerationTask(GeneratingChunkMap p_347493_, ChunkStatus p_347718_, ChunkPos p_347615_, StaticCache2D<GenerationChunkHolder> p_347529_) {\n        this.chunkMap = p_347493_;\n        this.targetStatus = p_347718_;\n        this.pos = p_347615_;\n        this.cache = p_347529_;\n    }\n\n    public static ChunkGenerationTask create(GeneratingChunkMap p_347575_, ChunkStatus p_347556_, ChunkPos p_347630_) {\n        int i = ChunkPyramid.GENERATION_PYRAMID.getStepTo(p_347556_).getAccumulatedRadiusOf(ChunkStatus.EMPTY);\n        StaticCache2D<GenerationChunkHolder> staticcache2d = StaticCache2D.create(\n            p_347630_.x, p_347630_.z, i, (p_347569_, p_347704_) -> p_347575_.acquireGeneration(ChunkPos.asLong(p_347569_, p_347704_))\n        );\n        return new ChunkGenerationTask(p_347575_, p_347556_, p_347630_, staticcache2d);\n    }\n\n    @Nullable\n    public CompletableFuture<?> runUntilWait() {\n        while (true) {\n            CompletableFuture<?> completablefuture = this.waitForScheduledLayer();\n            if (completablefuture != null) {\n                return completablefuture;\n            }\n\n            if (this.markedForCancellation || this.scheduledStatus == this.targetStatus) {\n                this.releaseClaim();\n                return null;\n            }\n\n            this.scheduleNextLayer();\n        }\n    }\n"
+    },
+    {
+      "source": "generation_task",
+      "label": "actual per-layer holder and once-only applyStep call",
+      "start_line": 112,
+      "end_line": 151,
+      "utf8_start": 4593,
+      "utf8_end": 6540,
+      "identity": {
+        "size_bytes": 1947,
+        "sha256": "d53b7331bfee0cae92a2340eac514f326005d962c9494ad58a645dcf2011ac7e",
+        "git_blob": "6d1783ac750c42413207116aed7f86c82b09ba7f"
+      },
+      "text": "\n    private void scheduleLayer(ChunkStatus p_347611_, boolean p_347592_) {\n        int i = this.getRadiusForLayer(p_347611_, p_347592_);\n\n        for (int j = this.pos.x - i; j <= this.pos.x + i; j++) {\n            for (int k = this.pos.z - i; k <= this.pos.z + i; k++) {\n                GenerationChunkHolder generationchunkholder = this.cache.get(j, k);\n                if (this.markedForCancellation || !this.scheduleChunkInLayer(p_347611_, p_347592_, generationchunkholder)) {\n                    return;\n                }\n            }\n        }\n    }\n\n    private int getRadiusForLayer(ChunkStatus p_347511_, boolean p_347717_) {\n        ChunkPyramid chunkpyramid = p_347717_ ? ChunkPyramid.GENERATION_PYRAMID : ChunkPyramid.LOADING_PYRAMID;\n        return chunkpyramid.getStepTo(this.targetStatus).getAccumulatedRadiusOf(p_347511_);\n    }\n\n    private boolean scheduleChunkInLayer(ChunkStatus p_347483_, boolean p_347471_, GenerationChunkHolder p_347684_) {\n        ChunkStatus chunkstatus = p_347684_.getPersistedStatus();\n        boolean flag = chunkstatus != null && p_347483_.isAfter(chunkstatus);\n        ChunkPyramid chunkpyramid = flag ? ChunkPyramid.GENERATION_PYRAMID : ChunkPyramid.LOADING_PYRAMID;\n        if (flag && !p_347471_) {\n            throw new IllegalStateException(\"Can't load chunk, but didn't expect to need to generate\");\n        } else {\n            CompletableFuture<ChunkResult<ChunkAccess>> completablefuture = p_347684_.applyStep(chunkpyramid.getStepTo(p_347483_), this.chunkMap, this.cache);\n            ChunkResult<ChunkAccess> chunkresult = completablefuture.getNow(null);\n            if (chunkresult == null) {\n                this.scheduledLayer.add(completablefuture);\n                return true;\n            } else if (chunkresult.isSuccess()) {\n                return true;\n            } else {\n                this.markForCancellation();\n                return false;\n            }\n        }\n    }\n\n"
+    },
+    {
+      "source": "generation_holder",
+      "label": "status ownership and synchronous applyStep entry",
+      "start_line": 60,
+      "end_line": 75,
+      "utf8_start": 2917,
+      "utf8_end": 3861,
+      "identity": {
+        "size_bytes": 944,
+        "sha256": "9e805bac3894e1fa0e067a9d6519d0052ab1f1bf094016edca6f4a33c2cb631c",
+        "git_blob": "804336d72e02adb49e9b5f57580e0485c7f4db87"
+      },
+      "text": "    CompletableFuture<ChunkResult<ChunkAccess>> applyStep(ChunkStep p_347491_, GeneratingChunkMap p_347490_, StaticCache2D<GenerationChunkHolder> p_347657_) {\n        if (this.isStatusDisallowed(p_347491_.targetStatus())) {\n            return UNLOADED_CHUNK_FUTURE;\n        } else {\n            return this.acquireStatusBump(p_347491_.targetStatus()) ? p_347490_.applyStep(this, p_347491_, p_347657_).handle((p_347506_, p_347622_) -> {\n                if (p_347622_ != null) {\n                    CrashReport crashreport = CrashReport.forThrowable(p_347622_, \"Exception chunk generation/loading\");\n                    MinecraftServer.setFatalException(new ReportedException(crashreport));\n                } else {\n                    this.completeFuture(p_347491_.targetStatus(), p_347506_);\n                }\n\n                return ChunkResult.of(p_347506_);\n            }) : this.getOrCreateFuture(p_347491_.targetStatus());\n        }\n    }\n"
+    },
+    {
+      "source": "generation_holder",
+      "label": "original atomic status acquisition",
+      "start_line": 215,
+      "end_line": 225,
+      "utf8_start": 9592,
+      "utf8_end": 10195,
+      "identity": {
+        "size_bytes": 603,
+        "sha256": "e056d1d327bae460ff5a1bbec461952051b4df6fc52eeaa1734cc89ff6bc35f1",
+        "git_blob": "3b89b67e6608d115423aa4743f6a5a00a6f55884"
+      },
+      "text": "    private boolean acquireStatusBump(ChunkStatus p_347706_) {\n        ChunkStatus chunkstatus = p_347706_ == ChunkStatus.EMPTY ? null : p_347706_.getParent();\n        ChunkStatus chunkstatus1 = this.startedWork.compareAndExchange(chunkstatus, p_347706_);\n        if (chunkstatus1 == chunkstatus) {\n            return true;\n        } else if (chunkstatus1 != null && !p_347706_.isAfter(chunkstatus1)) {\n            return false;\n        } else {\n            throw new IllegalStateException(\"Unexpected last startedWork status: \" + chunkstatus1 + \" while trying to start: \" + p_347706_);\n        }\n    }\n"
+    },
+    {
+      "source": "chunk_step",
+      "label": "direct doWork before returned future continuation",
+      "start_line": 21,
+      "end_line": 29,
+      "utf8_start": 888,
+      "utf8_end": 1560,
+      "identity": {
+        "size_bytes": 672,
+        "sha256": "b3de5668c3ab7a850886c5b06546e3ae6437074fbd56ba5b4e802975d355feb2",
+        "git_blob": "99fee4f4b15ec2fd2ff3b3c161b8936a4cc12c0d"
+      },
+      "text": "    public CompletableFuture<ChunkAccess> apply(WorldGenContext p_347561_, StaticCache2D<GenerationChunkHolder> p_347614_, ChunkAccess p_347449_) {\n        if (p_347449_.getPersistedStatus().isBefore(this.targetStatus)) {\n            ProfiledDuration profiledduration = JvmProfiler.INSTANCE\n                .onChunkGenerate(p_347449_.getPos(), p_347561_.level().dimension(), this.targetStatus.getName());\n            return this.task.doWork(p_347561_, this, p_347614_, p_347449_).thenApply(p_347625_ -> this.completeChunkGeneration(p_347625_, profiledduration));\n        } else {\n            return this.task.doWork(p_347561_, this, p_347614_, p_347449_);\n        }\n    }\n"
+    },
+    {
+      "source": "chunk_pyramid",
+      "label": "actual biome and noise task bindings",
+      "start_line": 8,
+      "end_line": 23,
+      "utf8_start": 190,
+      "utf8_end": 1175,
+      "identity": {
+        "size_bytes": 985,
+        "sha256": "0a97d8a51c2faf88e997f434ad8208e98d446798b1a86384605c35cab50107c5",
+        "git_blob": "556923a65ad939d5cf39a858e1bb8ad9955b35d4"
+      },
+      "text": "public record ChunkPyramid(ImmutableList<ChunkStep> steps) {\n    public static final ChunkPyramid GENERATION_PYRAMID = new ChunkPyramid.Builder()\n        .step(ChunkStatus.EMPTY, p_347683_ -> p_347683_)\n        .step(ChunkStatus.STRUCTURE_STARTS, p_347517_ -> p_347517_.setTask(ChunkStatusTasks::generateStructureStarts))\n        .step(\n            ChunkStatus.STRUCTURE_REFERENCES,\n            p_347504_ -> p_347504_.addRequirement(ChunkStatus.STRUCTURE_STARTS, 8).setTask(ChunkStatusTasks::generateStructureReferences)\n        )\n        .step(ChunkStatus.BIOMES, p_347660_ -> p_347660_.addRequirement(ChunkStatus.STRUCTURE_STARTS, 8).setTask(ChunkStatusTasks::generateBiomes))\n        .step(\n            ChunkStatus.NOISE,\n            p_347641_ -> p_347641_.addRequirement(ChunkStatus.STRUCTURE_STARTS, 8)\n                    .addRequirement(ChunkStatus.BIOMES, 1)\n                    .blockStateWriteRadius(0)\n                    .setTask(ChunkStatusTasks::generateNoise)\n        )\n"
+    },
+    {
+      "source": "chunk_status_tasks",
+      "label": "biome and noise evaluate Blender.of synchronously",
+      "start_line": 70,
+      "end_line": 106,
+      "utf8_start": 3229,
+      "utf8_end": 5052,
+      "identity": {
+        "size_bytes": 1823,
+        "sha256": "499b14c2402a7d0faa2e42733931fb2efad4bd25fedc82db04d349b0b71d45a5",
+        "git_blob": "6edb91c963743b554e60f24894129f014376ed0a"
+      },
+      "text": "    static CompletableFuture<ChunkAccess> generateBiomes(\n        WorldGenContext p_331619_, ChunkStep p_347659_, StaticCache2D<GenerationChunkHolder> p_347729_, ChunkAccess p_332054_\n    ) {\n        ServerLevel serverlevel = p_331619_.level();\n        WorldGenRegion worldgenregion = new WorldGenRegion(serverlevel, p_347729_, p_347659_, p_332054_);\n        return p_331619_.generator()\n            .createBiomes(\n                serverlevel.getChunkSource().randomState(),\n                Blender.of(worldgenregion),\n                serverlevel.structureManager().forWorldGenRegion(worldgenregion),\n                p_332054_\n            );\n    }\n\n    static CompletableFuture<ChunkAccess> generateNoise(\n        WorldGenContext p_331452_, ChunkStep p_347576_, StaticCache2D<GenerationChunkHolder> p_347613_, ChunkAccess p_330927_\n    ) {\n        ServerLevel serverlevel = p_331452_.level();\n        WorldGenRegion worldgenregion = new WorldGenRegion(serverlevel, p_347613_, p_347576_, p_330927_);\n        return p_331452_.generator()\n            .fillFromNoise(\n                Blender.of(worldgenregion),\n                serverlevel.getChunkSource().randomState(),\n                serverlevel.structureManager().forWorldGenRegion(worldgenregion),\n                p_330927_\n            )\n            .thenApply(p_330442_ -> {\n                if (p_330442_ instanceof ProtoChunk protochunk) {\n                    BelowZeroRetrogen belowzeroretrogen = protochunk.getBelowZeroRetrogen();\n                    if (belowzeroretrogen != null) {\n                        BelowZeroRetrogen.replaceOldBedrock(protochunk);\n                        if (belowzeroretrogen.hasBedrockHoles()) {\n                            belowzeroretrogen.applyBedrockMask(protochunk);\n                        }\n                    }\n                }\n\n"
+    },
+    {
+      "source": "blender",
+      "label": "original old-data predicate before blender return",
+      "start_line": 68,
+      "end_line": 98,
+      "utf8_start": 2993,
+      "utf8_end": 4782,
+      "identity": {
+        "size_bytes": 1789,
+        "sha256": "eb4446bf49a1fd0bdc3fedc6fb2bcc515437813c7b930a62156e50dec8ff5186",
+        "git_blob": "8f2037e2ef0602d21355c7c27b7ef31b28280ac2"
+      },
+      "text": "    public static Blender of(@Nullable WorldGenRegion p_190203_) {\n        if (p_190203_ == null) {\n            return EMPTY;\n        } else {\n            ChunkPos chunkpos = p_190203_.getCenter();\n            if (!p_190203_.isOldChunkAround(chunkpos, HEIGHT_BLENDING_RANGE_CHUNKS)) {\n                return EMPTY;\n            } else {\n                Long2ObjectOpenHashMap<BlendingData> long2objectopenhashmap = new Long2ObjectOpenHashMap<>();\n                Long2ObjectOpenHashMap<BlendingData> long2objectopenhashmap1 = new Long2ObjectOpenHashMap<>();\n                int i = Mth.square(HEIGHT_BLENDING_RANGE_CHUNKS + 1);\n\n                for (int j = -HEIGHT_BLENDING_RANGE_CHUNKS; j <= HEIGHT_BLENDING_RANGE_CHUNKS; j++) {\n                    for (int k = -HEIGHT_BLENDING_RANGE_CHUNKS; k <= HEIGHT_BLENDING_RANGE_CHUNKS; k++) {\n                        if (j * j + k * k <= i) {\n                            int l = chunkpos.x + j;\n                            int i1 = chunkpos.z + k;\n                            BlendingData blendingdata = BlendingData.getOrUpdateBlendingData(p_190203_, l, i1);\n                            if (blendingdata != null) {\n                                long2objectopenhashmap.put(ChunkPos.asLong(l, i1), blendingdata);\n                                if (j >= -DENSITY_BLENDING_RANGE_CHUNKS\n                                    && j <= DENSITY_BLENDING_RANGE_CHUNKS\n                                    && k >= -DENSITY_BLENDING_RANGE_CHUNKS\n                                    && k <= DENSITY_BLENDING_RANGE_CHUNKS) {\n                                    long2objectopenhashmap1.put(ChunkPos.asLong(l, i1), blendingdata);\n                                }\n                            }\n                        }\n                    }\n                }\n\n"
+    },
+    {
+      "source": "worldgen_region",
+      "label": "original chunk storage delegation",
+      "start_line": 93,
+      "end_line": 95,
+      "utf8_start": 4404,
+      "utf8_end": 4575,
+      "identity": {
+        "size_bytes": 171,
+        "sha256": "2d31672ca70ccfb65854ef0db64b26c8368476a86020fe8cf42eb6ae3ad53a4f",
+        "git_blob": "1a97263ed5368ef5b07b275a41436f72c34cc3c0"
+      },
+      "text": "    public boolean isOldChunkAround(ChunkPos p_215160_, int p_215161_) {\n        return this.level.getChunkSource().chunkMap.isOldChunkAround(p_215160_, p_215161_);\n    }\n"
+    },
+    {
+      "source": "chunk_storage",
+      "label": "same owned IOWorker delegation",
+      "start_line": 25,
+      "end_line": 39,
+      "utf8_start": 932,
+      "utf8_end": 1592,
+      "identity": {
+        "size_bytes": 660,
+        "sha256": "e91a08949584c271687e2e1e84f946a69f2157341ddd7c39ba647e38c8953841",
+        "git_blob": "1623dcff584b45a0bc5a3fb114346b935ac8d7bc"
+      },
+      "text": "public class ChunkStorage implements AutoCloseable {\n    public static final int LAST_MONOLYTH_STRUCTURE_DATA_VERSION = 1493;\n    private final IOWorker worker;\n    protected final DataFixer fixerUpper;\n    @Nullable\n    private volatile LegacyStructureDataHandler legacyStructureHandler;\n\n    public ChunkStorage(RegionStorageInfo p_326130_, Path p_196912_, DataFixer p_196913_, boolean p_196914_) {\n        this.fixerUpper = p_196913_;\n        this.worker = new IOWorker(p_326130_, p_196912_, p_196914_);\n    }\n\n    public boolean isOldChunkAround(ChunkPos p_223452_, int p_223453_) {\n        return this.worker.isOldChunkAround(p_223452_, p_223453_);\n    }\n"
+    },
+    {
+      "source": "io_worker",
+      "label": "original old check, exact region return and original join",
+      "start_line": 48,
+      "end_line": 91,
+      "utf8_start": 2072,
+      "utf8_end": 4112,
+      "identity": {
+        "size_bytes": 2040,
+        "sha256": "7a90bc49017e54351c4f09ce87632cc1bf25f2c1ef5e6fa5df822c2b453a13d5",
+        "git_blob": "d6267ac12ae6ae77b7824bfc75935043174e35cf"
+      },
+      "text": "    public boolean isOldChunkAround(ChunkPos p_223472_, int p_223473_) {\n        ChunkPos chunkpos = new ChunkPos(p_223472_.x - p_223473_, p_223472_.z - p_223473_);\n        ChunkPos chunkpos1 = new ChunkPos(p_223472_.x + p_223473_, p_223472_.z + p_223473_);\n\n        for (int i = chunkpos.getRegionX(); i <= chunkpos1.getRegionX(); i++) {\n            for (int j = chunkpos.getRegionZ(); j <= chunkpos1.getRegionZ(); j++) {\n                BitSet bitset = this.getOrCreateOldDataForRegion(i, j).join();\n                if (!bitset.isEmpty()) {\n                    ChunkPos chunkpos2 = ChunkPos.minFromRegion(i, j);\n                    int k = Math.max(chunkpos.x - chunkpos2.x, 0);\n                    int l = Math.max(chunkpos.z - chunkpos2.z, 0);\n                    int i1 = Math.min(chunkpos1.x - chunkpos2.x, 31);\n                    int j1 = Math.min(chunkpos1.z - chunkpos2.z, 31);\n\n                    for (int k1 = k; k1 <= i1; k1++) {\n                        for (int l1 = l; l1 <= j1; l1++) {\n                            int i2 = l1 * 32 + k1;\n                            if (bitset.get(i2)) {\n                                return true;\n                            }\n                        }\n                    }\n                }\n            }\n        }\n\n        return false;\n    }\n\n    private CompletableFuture<BitSet> getOrCreateOldDataForRegion(int p_223464_, int p_223465_) {\n        long i = ChunkPos.asLong(p_223464_, p_223465_);\n        synchronized (this.regionCacheForBlender) {\n            CompletableFuture<BitSet> completablefuture = this.regionCacheForBlender.getAndMoveToFirst(i);\n            if (completablefuture == null) {\n                completablefuture = this.createOldDataForRegion(p_223464_, p_223465_);\n                this.regionCacheForBlender.putAndMoveToFirst(i, completablefuture);\n                if (this.regionCacheForBlender.size() > 1024) {\n                    this.regionCacheForBlender.removeLast();\n                }\n            }\n\n            return completablefuture;\n        }\n    }\n"
+    },
+    {
+      "source": "io_worker",
+      "label": "native async region producer and separate scan join",
+      "start_line": 93,
+      "end_line": 123,
+      "utf8_start": 4113,
+      "utf8_end": 5650,
+      "identity": {
+        "size_bytes": 1537,
+        "sha256": "43763b0d9a505ff5bc0a2396819ec80bf3f8a6097859827af1a1a7379c674ec1",
+        "git_blob": "b0011884cd3ab8c5d21f78f60e766edfa70c9cdc"
+      },
+      "text": "    private CompletableFuture<BitSet> createOldDataForRegion(int p_223490_, int p_223491_) {\n        return CompletableFuture.supplyAsync(\n            () -> {\n                ChunkPos chunkpos = ChunkPos.minFromRegion(p_223490_, p_223491_);\n                ChunkPos chunkpos1 = ChunkPos.maxFromRegion(p_223490_, p_223491_);\n                BitSet bitset = new BitSet();\n                ChunkPos.rangeClosed(chunkpos, chunkpos1)\n                    .forEach(\n                        p_223480_ -> {\n                            CollectFields collectfields = new CollectFields(\n                                new FieldSelector(IntTag.TYPE, \"DataVersion\"), new FieldSelector(CompoundTag.TYPE, \"blending_data\")\n                            );\n\n                            try {\n                                this.scanChunk(p_223480_, collectfields).join();\n                            } catch (Exception exception) {\n                                LOGGER.warn(\"Failed to scan chunk {}\", p_223480_, exception);\n                                return;\n                            }\n\n                            if (collectfields.getResult() instanceof CompoundTag compoundtag && this.isOldChunk(compoundtag)) {\n                                int i = p_223480_.getRegionLocalZ() * 32 + p_223480_.getRegionLocalX();\n                                bitset.set(i);\n                            }\n                        }\n                    );\n                return bitset;\n            },\n            Util.backgroundExecutor()\n        );\n    }\n"
+    }
+  ],
+  "actual_source_directories": {
+    "addon/src/gameTest/java/com/huntersandgates/test": {
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/java/com/huntersandgates/test?ref=d21626fbcd48edea0596330955e480b6d56af0f5",
+      "entries": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/AbsoluteJudgmentGameTests.java",
+          "sha": "fddcbadf0d04de7adc8b224ddc792320b97b05aa",
+          "type": "file",
+          "size": 11905
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/AdvancedMetalGameTests.java",
+          "sha": "812ef4e74c31587d35ffe1e956e743d263a1e255",
+          "type": "file",
+          "size": 2238
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/AppearanceGameTests.java",
+          "sha": "f6a6a33a65eca77de05bc59bf5fcc56c826526f1",
+          "type": "file",
+          "size": 16504
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ArmorContentGameTests.java",
+          "sha": "b600e5437fb2ad3d36b5764e7077a28f2e4a8fa2",
+          "type": "file",
+          "size": 5650
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ArtifactActivationGameTests.java",
+          "sha": "255dd1182262294c218b5be3782e2858f1c42835",
+          "type": "file",
+          "size": 11648
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/BoneFieldGameTests.java",
+          "sha": "52e891013dfe29dbe4703256451fecff33895bcf",
+          "type": "file",
+          "size": 9243
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/CatalogArtifactGameTests.java",
+          "sha": "9b654deae3f74a396e65a5fe1c092a782f561d05",
+          "type": "file",
+          "size": 20858
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ChunkSafetyGameTests.java",
+          "sha": "daf8d5453ee82c7505d373066a9863858df68827",
+          "type": "file",
+          "size": 4750
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/CityGenerationOrderControl.java",
+          "sha": "17df6e495b7e30e3d6391e6fbce6bb3655abc4d0",
+          "type": "file",
+          "size": 27999
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/CityGenerationPolicyGameTests.java",
+          "sha": "ca2b3708b0fb8fba59f4d9a3cbe9b22593437b75",
+          "type": "file",
+          "size": 6864
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/CityGenerationQuarantineGameTests.java",
+          "sha": "46305b38a360eac4288ed86639b2d7608df4c890",
+          "type": "file",
+          "size": 18644
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/CityGenerationTestControl.java",
+          "sha": "0570c34f9640e0cfaa4cc9fb54d401ae80b760eb",
+          "type": "file",
+          "size": 1491
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/CityTerrainPersistenceGameTests.java",
+          "sha": "63c5674bd61e4fd3944942e52ae036a0a9b9682e",
+          "type": "file",
+          "size": 24444
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ColossusDualMasteryNativeGameTests.java",
+          "sha": "dd73e12e93063abbefdff72641bb2daba671af84",
+          "type": "file",
+          "size": 20161
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ColossusMasteryNativeGameTests.java",
+          "sha": "6d4f9f6d8d24f661b752cfd86d83d50dbe728450",
+          "type": "file",
+          "size": 10498
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ColossusMenuPacketGameTests.java",
+          "sha": "6c6a8a6b774414080654be1241a4eade754c9077",
+          "type": "file",
+          "size": 17281
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ColossusNativeGameTests.java",
+          "sha": "a56255c73dc6bbf1a54320468369c623f50070b5",
+          "type": "file",
+          "size": 19877
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ControllerRevocationGameTests.java",
+          "sha": "483fad0b54798708a7872c83d187ea9262b4caf5",
+          "type": "file",
+          "size": 5672
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/CountryPersistenceGameTests.java",
+          "sha": "26349ad5457f5292087e3efed29ae0137b47797f",
+          "type": "file",
+          "size": 6770
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/CountryWireGameTests.java",
+          "sha": "2ac343dcea711f50de1a344a0f1438d7402c0565",
+          "type": "file",
+          "size": 6243
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/DashCompositionGameTests.java",
+          "sha": "638b88e9b91bec78b724780e6606512316eab4c5",
+          "type": "file",
+          "size": 2728
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/DelayedTeleportGameTests.java",
+          "sha": "e1f5acc19e2230a40ae9a41381b08202c9a507a9",
+          "type": "file",
+          "size": 6055
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/EndgameWeaponGameTests.java",
+          "sha": "cfd9ef3ea202d7f35a1ba256c14db8712222afb0",
+          "type": "file",
+          "size": 2478
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+          "sha": "4be061794c037345f35c520408aed7abbe61ceac",
+          "type": "file",
+          "size": 18450
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/EquipmentContentGameTests.java",
+          "sha": "9e1dc03764b85402e407cc1c84dfe6c20d19e638",
+          "type": "file",
+          "size": 9958
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/EquipmentReinforcementGameTests.java",
+          "sha": "d1c2f5abd1ce8f5bcb7817c1bfd02e951299a676",
+          "type": "file",
+          "size": 45905
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ExceptionalGearGameTests.java",
+          "sha": "3ca651ab1418dfae23acad52e3f0ffe20a1303f6",
+          "type": "file",
+          "size": 3618
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ExternalMotionQueryGameTests.java",
+          "sha": "224337220e27cd227da6d93f58d382180c4d5d91",
+          "type": "file",
+          "size": 8918
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/FamilyKitGameTests.java",
+          "sha": "f15d0baf2c1ece4ab4f1b32dd430d4a9d55f5629",
+          "type": "file",
+          "size": 37410
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/FamilyModuleRegistryGameTests.java",
+          "sha": "80252740b80c0c28d6446af768e935f918afe114",
+          "type": "file",
+          "size": 4086
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/FamilyPrerequisiteGameTests.java",
+          "sha": "3371c69c4067f13ce1039dfe764d91a5aa79ef1e",
+          "type": "file",
+          "size": 5762
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/FamilySafetyGameTests.java",
+          "sha": "0a7b791d9a34d6be0feb35cb13d60a523fc893e1",
+          "type": "file",
+          "size": 25966
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/FamilyTestFixture.java",
+          "sha": "06a5b4a9773fc951f9728ee04911bb6c7dc28c1a",
+          "type": "file",
+          "size": 2024
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ForgeworksArmorGameTests.java",
+          "sha": "7370168dc7050b3a95f237231a8dcff49ada2e5c",
+          "type": "file",
+          "size": 656
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ForgeworksRecipeGameTests.java",
+          "sha": "b83bb0b06e22c46f33e5500cff46fdf8905b5c61",
+          "type": "file",
+          "size": 641
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/FormationGameTests.java",
+          "sha": "6809fb05ce96a81bfd60a1447e8fea18f91f1e68",
+          "type": "file",
+          "size": 16443
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/GateDepositGameTests.java",
+          "sha": "790d6e254dd7590cf6164e051850d9d7e9387e27",
+          "type": "file",
+          "size": 12125
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/GuardIntegrationGameTests.java",
+          "sha": "ec7c37a9e1477ec7d95e2ff5af49b20b22c63f81",
+          "type": "file",
+          "size": 7235
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/HuntersGatesTestMod.java",
+          "sha": "dfb780e85dab1487fa76e3613e6c5976aa529807",
+          "type": "file",
+          "size": 2790
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ImmersionUniformGameTests.java",
+          "sha": "360cbe0e5ac8e9b4ca6b984c63a1cc06b48075e6",
+          "type": "file",
+          "size": 1901
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/IndividualMasteryGameTests.java",
+          "sha": "2ff3b55b95b484f5ac98b3d55d1c00e352fdd68c",
+          "type": "file",
+          "size": 5688
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/InfrastructureConstructionGameTests.java",
+          "sha": "53b36557cb759556f3df8cc43618e892188e1707",
+          "type": "file",
+          "size": 22661
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/InfrastructurePlanGameTests.java",
+          "sha": "cf75fe9d4e62fb0798814f3fac951cd46ac06fa3",
+          "type": "file",
+          "size": 10882
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/IslandSurveyGameTests.java",
+          "sha": "3e2fcf41e2502f5a49f82cfb0f1e5a0ba56a2a18",
+          "type": "file",
+          "size": 3516
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/JudgmentVesselSelectionGameTests.java",
+          "sha": "c9942f44a07b26d3f60ff212b446c612c951845b",
+          "type": "file",
+          "size": 8575
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesConstructionProtectionGameTests.java",
+          "sha": "1fda804e5a3fb2b7354dcf3c11ccf9cc5436061c",
+          "type": "file",
+          "size": 22498
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesFoundationGameTests.java",
+          "sha": "7db48f56e3401b2a5fd5876abfa5fad3494c8003",
+          "type": "file",
+          "size": 21272
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesGenerationCoordinatorGameTests.java",
+          "sha": "df20b923152b94d37f648e31c2000f3d236a72b5",
+          "type": "file",
+          "size": 28364
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesGenerationShutdownGameTests.java",
+          "sha": "c8f9f74e4785e9fc2264292d7a364401fee91634",
+          "type": "file",
+          "size": 14944
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesIsolationGameTests.java",
+          "sha": "4e8fe81ee0e175171ea8f8bec21e1b8b1397b161",
+          "type": "file",
+          "size": 10327
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesRoadCandidatesGameTests.java",
+          "sha": "28af8d42e6527ffbb60f337b2171f07a116d9607",
+          "type": "file",
+          "size": 13431
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesRoadConstructionGameTests.java",
+          "sha": "6220037b230db5caa1251a22296587498efdb3c4",
+          "type": "file",
+          "size": 31042
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesStructureAvoidanceGameTests.java",
+          "sha": "52f444955f1383e2d8ccc10992dd0367a088d7ee",
+          "type": "file",
+          "size": 13775
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesStructureOracleGameTests.java",
+          "sha": "3797919b721cf4f70f0ef63d03d5a333443b3dc2",
+          "type": "file",
+          "size": 28233
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesTerrainSamplingGameTests.java",
+          "sha": "2f014cef0aa5080dbe3a65a271a13ebf8a2ee13b",
+          "type": "file",
+          "size": 21067
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesUnloadDrainGameTests.java",
+          "sha": "2a4f9f84b5cac29914bbbd871317352a59c391bc",
+          "type": "file",
+          "size": 17985
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ManaPerceptionGameTests.java",
+          "sha": "956665a600004baf9a961ecd70b4f0a8a1ce51ee",
+          "type": "file",
+          "size": 2385
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ManagedFamilyFixture.java",
+          "sha": "465f4c063799875fd1fed841fbfe9e1905b27ad6",
+          "type": "file",
+          "size": 9143
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ManhwaImmersionGameTests.java",
+          "sha": "59243db63d5e4310dbe88b27cabea2620fd3e66d",
+          "type": "file",
+          "size": 6039
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/MasteryOutcomeGameTests.java",
+          "sha": "191c4203739cfa4852654e318b36795a599ac3f9",
+          "type": "file",
+          "size": 4353
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ModernFeatureLightGameTests.java",
+          "sha": "d2bd708439126d729e7a1aa84996b40f30b4db43",
+          "type": "file",
+          "size": 22481
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ModernFeatureReadBoundsGameTests.java",
+          "sha": "86af161983714ec29308dec143d6acec0d6c161d",
+          "type": "file",
+          "size": 28494
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/ModernTerrainCalibration.java",
+          "sha": "844fc21e7d76441e632106a0396b98e313cdd973",
+          "type": "file",
+          "size": 10294
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/MonsterPilotGameTests.java",
+          "sha": "0e08ff25765ea2ae4ec104ae7cbcb74c3bc31617",
+          "type": "file",
+          "size": 3979
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/MonsterSocietyGameTests.java",
+          "sha": "ad0d2cb3bbaf85f9431b87e55ba224229f85ba8e",
+          "type": "file",
+          "size": 18253
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeActionCastGameTests.java",
+          "sha": "e30849e866ddfa7bcc755d6fd520c5ee2562c47f",
+          "type": "file",
+          "size": 13179
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+          "sha": "59d7a30842d3322d06ce0ea763815a80081d99d2",
+          "type": "file",
+          "size": 35661
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCastCommitGameTests.java",
+          "sha": "284e678ca8ad4334ddff036189b75403cf6058f3",
+          "type": "file",
+          "size": 18202
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+          "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+          "type": "file",
+          "size": 11691
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCounterOutcomeGameTests.java",
+          "sha": "4acead45e0023219f01be8ac16436eaaec659259",
+          "type": "file",
+          "size": 6834
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCrystalArtifactGameTests.java",
+          "sha": "a9720ab8ee434a48fac191cba6612078d60d8390",
+          "type": "file",
+          "size": 3971
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeDecoySafetyGameTests.java",
+          "sha": "0c3cb569e6f64a11c6c2b3a039e375bffdfe30a1",
+          "type": "file",
+          "size": 9336
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeDefenseGameTests.java",
+          "sha": "027b309cb5e2fb12322db9e24c990fd9e458ad26",
+          "type": "file",
+          "size": 12855
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+          "sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+          "type": "file",
+          "size": 16009
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEquipmentRepairGameTests.java",
+          "sha": "dce6abc3d619ebd528afac680af1b85cf87a24ef",
+          "type": "file",
+          "size": 15479
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeExpansionGateBindingGameTests.java",
+          "sha": "18dedeffac10bd7d43595d626f795a7b59990e0d",
+          "type": "file",
+          "size": 12358
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeExpansionRankGameTests.java",
+          "sha": "894c7c3b454de679a5d822aea1bec57d2c9c175f",
+          "type": "file",
+          "size": 4797
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeForgePowerGameTests.java",
+          "sha": "a7bcbecfb11d4622da28ff16916a44a144f499c4",
+          "type": "file",
+          "size": 12267
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeGateDepositContextGameTests.java",
+          "sha": "95fd8abbe1b734390e389ee0524e9e74bec2bea1",
+          "type": "file",
+          "size": 6304
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeHunterGameTests.java",
+          "sha": "34c0ff4dbf22c24cda71b7cc5d6d00ffa091fcae",
+          "type": "file",
+          "size": 19186
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkBuildObservation.java",
+          "sha": "619b4f5eb624444f05ccc05116934e68d543e30a",
+          "type": "file",
+          "size": 942
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+          "sha": "76945f869378d096109fae6f1a0b21c89fe42b10",
+          "type": "file",
+          "size": 30661
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLevelCapGameTests.java",
+          "sha": "7f3acd7a523120803f3f5a0013336ad83df485e6",
+          "type": "file",
+          "size": 5156
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeManaAnvilGameTests.java",
+          "sha": "9a52736c4dacc94ca317cf6ea0892f3e51304931",
+          "type": "file",
+          "size": 27896
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeMetalRefiningGameTests.java",
+          "sha": "2e503174e092d50dbb78894dc499af3ae34b0884",
+          "type": "file",
+          "size": 6095
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeMonsterMaterialGameTests.java",
+          "sha": "8126f28aa3fdb107441fd09e5e37f9fff94fe9aa",
+          "type": "file",
+          "size": 8839
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeMonsterPhysicalGameTests.java",
+          "sha": "af69f9d30710aa02dc4d88cda34dfe45ff24eaa7",
+          "type": "file",
+          "size": 18644
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeOreTrialGameTests.java",
+          "sha": "930c161df9d44a06817c1038de5822d8e9ae7b64",
+          "type": "file",
+          "size": 4836
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCampPropertyGameTests.java",
+          "sha": "f2f152c6f6e3a8a12b7d7a696858d80d527f9f86",
+          "type": "file",
+          "size": 16426
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCastCommitGameTests.java",
+          "sha": "2949b70847ffd01b28df55476889553e36e0499c",
+          "type": "file",
+          "size": 4912
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyChronicleGameTests.java",
+          "sha": "8f32fd73df1295ca863e534cb907fc01e89886b6",
+          "type": "file",
+          "size": 23583
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+          "sha": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+          "type": "file",
+          "size": 122134
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCivicGameTests.java",
+          "sha": "2e1da02aa0e52bcde57a3dcfe6bd119326c912a9",
+          "type": "file",
+          "size": 54935
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java",
+          "sha": "d53296554e1f8716850b3c1a8ca50ca635fd925f",
+          "type": "file",
+          "size": 28674
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+          "sha": "5c09bf57d660875c0d702573c232d19e635ede5b",
+          "type": "file",
+          "size": 237675
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCountryGameTests.java",
+          "sha": "7707c6c531c4ac8117049865f0c36294fa1b2b1e",
+          "type": "file",
+          "size": 27575
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCountryMetadataGameTests.java",
+          "sha": "7f45ac566a5066c7ba94539e32fee2b88c22c4d5",
+          "type": "file",
+          "size": 2327
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyEliteFactoryGameTests.java",
+          "sha": "a0080d6f0b92033167f5f897ac51e7765396d5c8",
+          "type": "file",
+          "size": 4542
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyEncounterGameTests.java",
+          "sha": "ba65565e3cc497ccf4248fec92a31cfcccfdc0a8",
+          "type": "file",
+          "size": 33580
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java",
+          "sha": "2fd46a0e0987bccd8ecdf3a6bf80d53fdd4bc263",
+          "type": "file",
+          "size": 16026
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedMeleeGameTests.java",
+          "sha": "658a091371d7eadc1222fadc5422b056d8f87e2b",
+          "type": "file",
+          "size": 3898
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java",
+          "sha": "66ebfe6e1cf997f74af0f61d9f50ab59cd2f6173",
+          "type": "file",
+          "size": 23649
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyFamilyGameTests.java",
+          "sha": "2f140d76d839fbe6a1681bdb038dc6fc457f3e70",
+          "type": "file",
+          "size": 8817
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyFamilyTargetGameTests.java",
+          "sha": "605389a5c161005797bc787be0d834ec6a408416",
+          "type": "file",
+          "size": 8115
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+          "sha": "131a4371e1e8aaadadfbf1ea72649747f9880335",
+          "type": "file",
+          "size": 57778
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGatePreparationGameTests.java",
+          "sha": "34faf891138d1a9f88209863124f8557547c0f4a",
+          "type": "file",
+          "size": 13754
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateRightsGameTests.java",
+          "sha": "a65b3a0eaf50c992e5c9fbb3a8ffa15d7ef7dcf3",
+          "type": "file",
+          "size": 102057
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGenerationGameTests.java",
+          "sha": "f795e65b53f477a7dab67886c91400df1d4cce05",
+          "type": "file",
+          "size": 6816
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+          "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+          "type": "file",
+          "size": 75821
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGrowthGameTests.java",
+          "sha": "95dbbce3a9f22afb438eabca9b44b537216dfa73",
+          "type": "file",
+          "size": 23211
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGuildGameTests.java",
+          "sha": "82b2ce5ca28611fa854141ab873ff6198525233c",
+          "type": "file",
+          "size": 37104
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyIndustrialHistoryGameTests.java",
+          "sha": "952a3fad5aad3c4386f65400591c8ce08ea36444",
+          "type": "file",
+          "size": 19391
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyInstitutionGameTests.java",
+          "sha": "43e29b8409bc0c0be326b4a0cbdffd092f051741",
+          "type": "file",
+          "size": 9806
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyKineticAcquisitionGameTests.java",
+          "sha": "9e210f02f9cf949385a5cdf2d482d42733c97ea1",
+          "type": "file",
+          "size": 13897
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyKineticGameTests.java",
+          "sha": "1898da25a145150e6539e074eeeeb6e455a1fef5",
+          "type": "file",
+          "size": 34643
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyLifeGameTests.java",
+          "sha": "f62273d4f8ab91c0bca95ab203e1425a8d157c4b",
+          "type": "file",
+          "size": 23285
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyLineageGameTests.java",
+          "sha": "9dac042e72c707959e02b81e156c50023865f194",
+          "type": "file",
+          "size": 12709
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMasteryGameTests.java",
+          "sha": "0a9707ec09b0fd60103994e669300671f9693936",
+          "type": "file",
+          "size": 19650
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMaterialResearchGameTests.java",
+          "sha": "b57530cb1f810ed432606cca89f7e962241cee23",
+          "type": "file",
+          "size": 22854
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonsterGateGameTests.java",
+          "sha": "fde578ef70b11297ddb22bfb81fa9d36d3f13264",
+          "type": "file",
+          "size": 63425
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNavigationGameTests.java",
+          "sha": "f763a2c399249b61c01b5ba20ba1bfda1532b249",
+          "type": "file",
+          "size": 17107
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "sha": "72762d42e0120b09d013023c5249879dd668b4c2",
+          "type": "file",
+          "size": 85575
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyOriginalEliteGameTests.java",
+          "sha": "4e6a70df0f1e0a2211ec34146666440aaaebc9f3",
+          "type": "file",
+          "size": 3108
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyOriginalFoundingCoordinatorGameTests.java",
+          "sha": "fe06434abbd23441f970b921e04bb731cd9736b3",
+          "type": "file",
+          "size": 8161
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyOriginalGuildGameTests.java",
+          "sha": "a94b3ac86c4a3ffeff1af74d0924bf17f9336be6",
+          "type": "file",
+          "size": 7926
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyOriginalGuildMemberGameTests.java",
+          "sha": "e7bf70ec3657c0e1c3a599266e07aee9d4b6ca1a",
+          "type": "file",
+          "size": 11358
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyOriginalIndependentGameTests.java",
+          "sha": "d4ea301d54fe8af3bc8055c83f61db98ef492541",
+          "type": "file",
+          "size": 5040
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyOriginalPopulationGuardGameTests.java",
+          "sha": "13b666ee519c3c405b07fbb5a4b372e5851451a9",
+          "type": "file",
+          "size": 6138
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPhoneGameTests.java",
+          "sha": "70729e519a551af7dca2afe9a3b2263d08754357",
+          "type": "file",
+          "size": 37112
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPopulationGameTests.java",
+          "sha": "59a851a054ca060537b56f11c2e2614aa16faead",
+          "type": "file",
+          "size": 33634
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPortalGameTests.java",
+          "sha": "6ff63c7a58fb6312307f2d33b718ca375f6de5df",
+          "type": "file",
+          "size": 29891
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPowerRuntimeGameTests.java",
+          "sha": "77f204462915e3a1c8713b6080926b1910db3744",
+          "type": "file",
+          "size": 18284
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPowerStorageGameTests.java",
+          "sha": "a2000c01c7dad64d1a265d70248f18a38e1eda8b",
+          "type": "file",
+          "size": 27172
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPrerequisiteGameTests.java",
+          "sha": "f7c6271d1bf87d10327b521921700bfa2fffe538",
+          "type": "file",
+          "size": 1935
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPresentationGameTests.java",
+          "sha": "c4737f3a34efec0da1e4ba712566f010df67b777",
+          "type": "file",
+          "size": 16186
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyQuotaGameTests.java",
+          "sha": "38f04939f86bb8c4f29a3636f0ca65c71997c4a3",
+          "type": "file",
+          "size": 3441
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietySansCastGameTests.java",
+          "sha": "fe189d256c20db7072f828f0cbb8034b0fc93603",
+          "type": "file",
+          "size": 1577
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyServicesGameTests.java",
+          "sha": "97f0c7454416a1b3e74027c586f1f862768b8050",
+          "type": "file",
+          "size": 11579
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietySquadGameTests.java",
+          "sha": "999bbd45d0256331552d9395d35ed35c1487d395",
+          "type": "file",
+          "size": 32961
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTournamentGameTests.java",
+          "sha": "822df0c9ce3246ee92775759e54f1e0e0c8209ea",
+          "type": "file",
+          "size": 75359
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTournamentSponsorshipGameTests.java",
+          "sha": "c0531db5914bc3a77d5aecf19001d708ae691db7",
+          "type": "file",
+          "size": 8449
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopCityGameTests.java",
+          "sha": "aa18535b8385f21794527f995e9ddcc28d6342b3",
+          "type": "file",
+          "size": 22506
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopRestartGameTests.java",
+          "sha": "09b6c6a72bf91bbacc6526cfdcd8793076b7c559",
+          "type": "file",
+          "size": 44390
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.java",
+          "sha": "2cd55715b578025001812cf6becd6f935ffe7ba1",
+          "type": "file",
+          "size": 32583
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorldEventGameTests.java",
+          "sha": "4af58b0c70d31ce36be8010073b01a4844ab62f7",
+          "type": "file",
+          "size": 23967
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTrafficReadinessFailureObservation.java",
+          "sha": "32e1a09370bae147ffa9b7c0d70869c988586c80",
+          "type": "file",
+          "size": 6094
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportAirDispatchGameTests.java",
+          "sha": "fda5500d5a4b4ddcaf7076f1ff46034f5ed7af37",
+          "type": "file",
+          "size": 30673
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportAircraftGameTests.java",
+          "sha": "969f4114981886cfabac40209c6372989378e5d6",
+          "type": "file",
+          "size": 35168
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterGameTests.java",
+          "sha": "8886db04455e7d084a103947236c68801858f3de",
+          "type": "file",
+          "size": 5934
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCityLifeGameTests.java",
+          "sha": "674aa397e34f6407005b1532261f45eb2efd4187",
+          "type": "file",
+          "size": 7032
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCornerTrafficGameTests.java",
+          "sha": "d1e5adf69e6c6e4b5af702ba6bad04dd8210e1c9",
+          "type": "file",
+          "size": 15495
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportDispatchGameTests.java",
+          "sha": "8f74fabe5dcf7d3d1e5a4b54285b79c182662708",
+          "type": "file",
+          "size": 35960
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportHunterCityTravelGameTests.java",
+          "sha": "ae6e18364cf9ce523c79da08d8b42d5abd674c04",
+          "type": "file",
+          "size": 15197
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+          "sha": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+          "type": "file",
+          "size": 10880
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+          "sha": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8",
+          "type": "file",
+          "size": 16161
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportNpcMtrGameTests.java",
+          "sha": "1502ea1d14efe5ae8fd5a0191c008ef883e38c18",
+          "type": "file",
+          "size": 27836
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportOwnershipGameTests.java",
+          "sha": "a6d31b54cd708f3cc9ca3acbae0287fb28e2e3f5",
+          "type": "file",
+          "size": 21655
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRailInfrastructureGameTests.java",
+          "sha": "82527aa2d7635efdc6d8a2f0e75b501c69dcce68",
+          "type": "file",
+          "size": 34504
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+          "sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+          "type": "file",
+          "size": 22079
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRoadClearanceGameTests.java",
+          "sha": "b4c3f87e382a7630e6e3367267962e174f120f2b",
+          "type": "file",
+          "size": 17155
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRoadDiagnosticsGameTests.java",
+          "sha": "80a2c176f186210a15e95bc97a7aaa4ff6d231e5",
+          "type": "file",
+          "size": 4314
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRoadPlanGameTests.java",
+          "sha": "0ed629a88cdb99abfb30d7b02e2118cc427e7e8e",
+          "type": "file",
+          "size": 5784
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportShrineGameTests.java",
+          "sha": "2daafab0b9caa00a6a42a5783986f6cf55437c4a",
+          "type": "file",
+          "size": 10938
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportSignalGameTests.java",
+          "sha": "c7f63149d00233baf62a31a4dfb0e71b60dd592f",
+          "type": "file",
+          "size": 13291
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTerminalArrivalGameTests.java",
+          "sha": "4ec11e2007399dfc3a8ec349958d5bc7922612de",
+          "type": "file",
+          "size": 14639
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java",
+          "sha": "6f134d752407cf59d7b82eead1095ccea99503a8",
+          "type": "file",
+          "size": 11911
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportVehicleGameTests.java",
+          "sha": "8e5b1796d2fef8511139516dcc0178d59ebd0697",
+          "type": "file",
+          "size": 15015
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportWaterwayGameTests.java",
+          "sha": "c57bc237d856f1c8741d1cfd53b0be6615c03595",
+          "type": "file",
+          "size": 6535
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportWorldEventGameTests.java",
+          "sha": "43eea4d22e1c38c1d09eec4aea498b1c21af8d75",
+          "type": "file",
+          "size": 53248
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTwoSlotRecipeChecks.java",
+          "sha": "18fd074b4eb5ee92e5696ffd6f75d3a8d8ad34cd",
+          "type": "file",
+          "size": 88713
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeWeaponFundsObservation.java",
+          "sha": "95e206e8d03842da0044cbbc106c5ca6dc94e40f",
+          "type": "file",
+          "size": 10119
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeWeaponMappingGameTests.java",
+          "sha": "1060603e7a7f5c2c22dce955dbc634fee132bc8b",
+          "type": "file",
+          "size": 2243
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeWeaponRollObservation.java",
+          "sha": "6896186f259bc6e7158bbb7277409ea9002fd1e4",
+          "type": "file",
+          "size": 1793
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/OpposingPlayerGameTests.java",
+          "sha": "ae9af2d77d61b9959701a4c385e98f159b35ba00",
+          "type": "file",
+          "size": 7724
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/OptionalTaczGameTests.java",
+          "sha": "2ae3ef24cca1f73c12460a64ac1463dd475f2d0d",
+          "type": "file",
+          "size": 6938
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/OsteoforgeCombatGameTests.java",
+          "sha": "9955d72720fa577b24a79530336152726985d9af",
+          "type": "file",
+          "size": 26123
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/OsteoforgeEquipmentEscrowGameTests.java",
+          "sha": "deeca9112cddd6d00fb075728830039bec2dde73",
+          "type": "file",
+          "size": 8678
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/OsteoforgeManifestationGameTests.java",
+          "sha": "5c8e0581088b0f898c555ba1de0ebd9086363360",
+          "type": "file",
+          "size": 9795
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/OsteoforgeMoonlessDormancyGameTests.java",
+          "sha": "d9dc49a5fced04d97ef717f01bd3fd999fb06686",
+          "type": "file",
+          "size": 6283
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/OsteoforgeNativeRollbackGameTests.java",
+          "sha": "6cd9057b1a59c58c917138d2a9f41067da0c975f",
+          "type": "file",
+          "size": 6678
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/OsteoforgeNativeSnapshotGameTests.java",
+          "sha": "dbedfc1aaf8cbb50061f7fdce2adaebd02f6ff61",
+          "type": "file",
+          "size": 4566
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/OsteoforgeWukongCustodyGameTests.java",
+          "sha": "328b6d21abaca6695225609c1fc6650fbe031444",
+          "type": "file",
+          "size": 24793
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/OwnedStatusReentrancyGameTests.java",
+          "sha": "a8c8f7fb23bdfb95613218ea35b5106748351951",
+          "type": "file",
+          "size": 12844
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/PhoneWireGameTests.java",
+          "sha": "e743bea22fdb6c05590b497d6a17f1b59ffe1d99",
+          "type": "file",
+          "size": 8428
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/PlatformGameTests.java",
+          "sha": "4f3d26d77d725c798ed64e6f5c1bfa14bb2f2c8b",
+          "type": "file",
+          "size": 9278
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/PowerAcquisitionGameTests.java",
+          "sha": "afd43c2c827624388c24319aa427c5982dab70ab",
+          "type": "file",
+          "size": 9332
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/PowerCommandGameTests.java",
+          "sha": "5e7bf32c3b63367b89aca7a579ecb63f348d6d95",
+          "type": "file",
+          "size": 13359
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/PowerEffectOwnershipGameTests.java",
+          "sha": "486b0b6de5d9d5a9904691438bb23374ebc38f87",
+          "type": "file",
+          "size": 4669
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/PowerMechanicsGameTests.java",
+          "sha": "f54137a23758dc2031f4579cf8a942815cb72198",
+          "type": "file",
+          "size": 20713
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/PowerPolicyPersistenceGameTests.java",
+          "sha": "bd8fe6ca55d8cd724ea3597b75634daca9e09ddc",
+          "type": "file",
+          "size": 11762
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/PowerPolicyWireGameTests.java",
+          "sha": "45b5e212ea79776fa0fb954150ea55553d74598c",
+          "type": "file",
+          "size": 4823
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/PvpBatchFixture.java",
+          "sha": "90b851e577361e85b869d0d54b7ea4c8d1cd5bc7",
+          "type": "file",
+          "size": 7432
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/RangedWeaponGameTests.java",
+          "sha": "bed5d0ece557777736f9345c3adf4954c8a1ee7a",
+          "type": "file",
+          "size": 8943
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/RankedArmorGameTests.java",
+          "sha": "c364d06d1b1a6e3cd1933962ce472d9ab2ff625d",
+          "type": "file",
+          "size": 3171
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/RegenerationRingGameTests.java",
+          "sha": "d491f30acad021f97867deab41db4e772ed0fc86",
+          "type": "file",
+          "size": 5258
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadConstructionGameTests.java",
+          "sha": "c59608a673f4aff4a1b6d813d6fd0c77241a76e9",
+          "type": "file",
+          "size": 12526
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+          "sha": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+          "type": "file",
+          "size": 16120
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadNetworkPersistenceGameTests.java",
+          "sha": "d24222d87f39bf5cabec6106f87325ec67163d58",
+          "type": "file",
+          "size": 16017
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SanctuaryRecoveryControls.java",
+          "sha": "82f55c046efe90178f8c51a99231f22fbae899ca",
+          "type": "file",
+          "size": 12666
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SanctuarySignatureControls.java",
+          "sha": "a7c9ac72af3fba3ee7cdd38194fbaee8a1162331",
+          "type": "file",
+          "size": 23797
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansAdvancedTechniqueGameTests.java",
+          "sha": "9ce63f03f7956d6db240f240e5b61d972a932eac",
+          "type": "file",
+          "size": 9731
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansBlasterPlacementGameTests.java",
+          "sha": "eb54be24ad54b498ff27e98eccf22dd5f8bae8ca",
+          "type": "file",
+          "size": 11945
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansBlasterProfileGameTests.java",
+          "sha": "1b77ff4d535d7060eedc4cf8607dbee2442e59f7",
+          "type": "file",
+          "size": 17468
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansBranchMasteryGameTests.java",
+          "sha": "9036ec5b99d57edc59246449667610514e86de95",
+          "type": "file",
+          "size": 3828
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCastMotionGameTests.java",
+          "sha": "16970b1069edab8f98f427d166712e098fc106cc",
+          "type": "file",
+          "size": 5005
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCertificateWitnessGameTests.java",
+          "sha": "0935a1efbaf23912f64b0c88c733cea356020ff1",
+          "type": "file",
+          "size": 10783
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansColorAndCausalityGameTests.java",
+          "sha": "1769c56a95da0420ac39eadf49cda5a6fc3062bf",
+          "type": "file",
+          "size": 6723
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCorridorGameTests.java",
+          "sha": "1f00e9facf564d081e81e0568250ed0fe61d0010",
+          "type": "file",
+          "size": 9107
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+          "sha": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e",
+          "type": "file",
+          "size": 12170
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansGasterSequenceGameTests.java",
+          "sha": "9f9b6f08aa11d91ecac57e4ab403deeac1a8238c",
+          "type": "file",
+          "size": 6954
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansMenuGameTests.java",
+          "sha": "44b8ab24caf8b6f8dc6484b22bf3f3b76da8faa4",
+          "type": "file",
+          "size": 12608
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansNativeCombatGameTests.java",
+          "sha": "86edece118edf6a680b27bb39bad1fd7907790ed",
+          "type": "file",
+          "size": 25420
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansNativeDependencyGameTests.java",
+          "sha": "7d9f84936fd445951acb160c7e7b3cf9036e97a1",
+          "type": "file",
+          "size": 1815
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansNativePassiveGameTests.java",
+          "sha": "f2908628725347dde518d8abefb5d14c120ac69b",
+          "type": "file",
+          "size": 6121
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansPlayableTechniqueGameTests.java",
+          "sha": "b884130fe5d0b7208df9c7a24b6b702dae9303ab",
+          "type": "file",
+          "size": 14458
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansProgressionConfigurationGameTests.java",
+          "sha": "be9b845fd04f3ce70f095e4e121657d68a7bcc6c",
+          "type": "file",
+          "size": 6357
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRefinementGameTests.java",
+          "sha": "75d0639c2b3ac460c1b38536350115226e1de112",
+          "type": "file",
+          "size": 25066
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+          "sha": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b",
+          "type": "file",
+          "size": 9889
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansSoulRefinementGameTests.java",
+          "sha": "107c229f0c34b43e9ce4eddb599f84023a4dfd82",
+          "type": "file",
+          "size": 6509
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansSpatialFieldGameTests.java",
+          "sha": "c759538b66ece579e4138f830e2e23a18e232dc9",
+          "type": "file",
+          "size": 9329
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SansTechniqueNativeGameTests.java",
+          "sha": "56470c04dcfbe2d05724cf00111841a904fc90b0",
+          "type": "file",
+          "size": 6016
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SkillRunestoneGameTests.java",
+          "sha": "38de6683ec7dfb20ac4fe65134d2a90c383b0694",
+          "type": "file",
+          "size": 9468
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SocietyWireGameTests.java",
+          "sha": "2ca6d33961e2bcf853e29e2e50e936796711209e",
+          "type": "file",
+          "size": 21902
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SoulMechanicsGameTests.java",
+          "sha": "d048279964390a9cbafbab3b72282b0fbcd59b96",
+          "type": "file",
+          "size": 5804
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SpecialtyGearGameTests.java",
+          "sha": "f20a992fa9c93255f420ddb16a3d03d2cf38f56d",
+          "type": "file",
+          "size": 7329
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SpeciesMaterialLedgerGameTests.java",
+          "sha": "d4c6481e37284468e8e91a8a5f0119b7bbd3dc59",
+          "type": "file",
+          "size": 2359
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SystemArchiveGameTests.java",
+          "sha": "45deddd27bf48e970f666fbfb1b7713a30702dba",
+          "type": "file",
+          "size": 3461
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SystemObjectiveGameTests.java",
+          "sha": "4b5cba0040a9410be89b1df6caae0ad602375d91",
+          "type": "file",
+          "size": 3737
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SystemSanctuaryGameTests.java",
+          "sha": "7ebe6771964f394f99c3b887456eb4dea8a810fc",
+          "type": "file",
+          "size": 33563
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/SystemVaultGameTests.java",
+          "sha": "877b5bc9541b4f8943a0e5e76df94eaf9d968b73",
+          "type": "file",
+          "size": 4343
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+          "sha": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+          "type": "file",
+          "size": 8786
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/TournamentExpandedWeaponGameTests.java",
+          "sha": "f13b8d3777744cb619ff05633cbc9e308af3a117",
+          "type": "file",
+          "size": 25037
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/TournamentSuppressionGameTests.java",
+          "sha": "802c80dff6c03113e0b1bdd409ecd722de3e955f",
+          "type": "file",
+          "size": 42907
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/UniqueAegisGameTests.java",
+          "sha": "5b9ee552b3c172286b60c064f788e1eca2ceae4a",
+          "type": "file",
+          "size": 19026
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/WorkshopRestartProbe.java",
+          "sha": "e41732a0a845317373aa13bcd0505217e1213ccd",
+          "type": "file",
+          "size": 1027
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/WorkshopRestartServer.java",
+          "sha": "688aa6927878cd32052a7dff8fa31a2c552d4fcf",
+          "type": "file",
+          "size": 2002
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/WorldCityPersistenceGameTests.java",
+          "sha": "71b7d7d0ae526013cd9c48d74a4e5256b3b8988c",
+          "type": "file",
+          "size": 8464
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/YoungDragonGameTests.java",
+          "sha": "79bc73811ea9edd31413cfc8435f4df6032c0a30",
+          "type": "file",
+          "size": 2799
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/equipment",
+          "sha": "8bde0e01e1e43f8c7a024e1cf063578412e2a889",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/extensions",
+          "sha": "c265e8a68e42d910408b6290c015112637956f6c",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin",
+          "sha": "00434beb6eb6154d1178d1bd0a1b9df2bafffa72",
+          "type": "dir",
+          "size": 0
+        }
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin": {
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/java/com/huntersandgates/test/mixin?ref=d21626fbcd48edea0596330955e480b6d56af0f5",
+      "entries": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/CityGenerationStepTestMixin.java",
+          "sha": "c441c44aadde66ec3c902be4e5767eab62084cfa",
+          "type": "file",
+          "size": 1333
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java",
+          "sha": "a8974a26625868a59a1acbfc9d7cc59531b9b8dd",
+          "type": "file",
+          "size": 2885
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+          "sha": "a47148f4ed632f888073a31084cc15a34b665c95",
+          "type": "file",
+          "size": 1208
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+          "sha": "a44a90c6169682fe1cfcb3d2e52e393c18072497",
+          "type": "file",
+          "size": 1256
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+          "sha": "83fedfaf89216647143e41d13b3dd7f277d553a1",
+          "type": "file",
+          "size": 3740
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+          "sha": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+          "type": "file",
+          "size": 944
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+          "sha": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+          "type": "file",
+          "size": 828
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+          "sha": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+          "type": "file",
+          "size": 961
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+          "sha": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071",
+          "type": "file",
+          "size": 1224
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+          "sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+          "type": "file",
+          "size": 2391
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+          "sha": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+          "type": "file",
+          "size": 8330
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+          "sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+          "type": "file",
+          "size": 937
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeLandmarkBuildObservationMixin.java",
+          "sha": "7db387a7684c9c89d76f8466634946cde3c0ef7a",
+          "type": "file",
+          "size": 926
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+          "sha": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd",
+          "type": "file",
+          "size": 1038
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+          "sha": "a344e73f26b99f8367581d9a7eb521d31655a6ab",
+          "type": "file",
+          "size": 2015
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeWeaponRollObservationMixin.java",
+          "sha": "ea15558e46c2df0b352e1bea119061dace39699c",
+          "type": "file",
+          "size": 1550
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/RetreatLanePreparationMixin.java",
+          "sha": "f90bb601acedc23d3ff0a29fa219452c335d0f7a",
+          "type": "file",
+          "size": 4382
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/WorkshopRestartCheckpointMixin.java",
+          "sha": "fbc28883b8a70572590158d70cb25ee048815c45",
+          "type": "file",
+          "size": 2068
+        }
+      ]
+    },
+    "addon/src/gameTest/resources": {
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/resources?ref=d21626fbcd48edea0596330955e480b6d56af0f5",
+      "entries": [
+        {
+          "path": "addon/src/gameTest/resources/META-INF",
+          "sha": "4b7b136942c1780cc1b953e1f4daa1c4edf2d7ca",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "path": "addon/src/gameTest/resources/data",
+          "sha": "07184524f9f014dceb49834849b8a5018afa3670",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "path": "addon/src/gameTest/resources/fixtures",
+          "sha": "b74b7e2aec4e8216e7fba253dc5fe2a93110d092",
+          "type": "dir",
+          "size": 0
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+          "sha": "7a85d43f11c7764df1ce7928853642e9e7525246",
+          "type": "file",
+          "size": 515
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.city.mixins.json",
+          "sha": "d26677a6133af7d75335272eb37609693bf15a29",
+          "type": "file",
+          "size": 211
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+          "sha": "82577de0bbfa7480f787d084f232264f96124a75",
+          "type": "file",
+          "size": 280
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.landmark.mixins.json",
+          "sha": "d991ab2a219b07648ad2803466a8535db2f9292a",
+          "type": "file",
+          "size": 235
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+          "sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+          "type": "file",
+          "size": 329
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+          "sha": "f296cc31dd381707500a6f7abd2eaefb2ab124ca",
+          "type": "file",
+          "size": 323
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.workshop_restart.mixins.json",
+          "sha": "acb3afc4f15b01ec39ecac2f5be839cade93fc26",
+          "type": "file",
+          "size": 214
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.judgment-tests.mixins.json",
+          "sha": "001b9a9f844ae1e9d1952f519c588200e1a601a5",
+          "type": "file",
+          "size": 314
+        }
+      ]
+    },
+    ".github/workflows": {
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/.github/workflows?ref=d21626fbcd48edea0596330955e480b6d56af0f5",
+      "entries": [
+        {
+          "path": ".github/workflows/city-client.yml",
+          "sha": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+          "type": "file",
+          "size": 7185
+        },
+        {
+          "path": ".github/workflows/client.yml",
+          "sha": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+          "type": "file",
+          "size": 4561
+        },
+        {
+          "path": ".github/workflows/compatibility.yml",
+          "sha": "d60ee61124a1914326b87b836acc55a21f88d374",
+          "type": "file",
+          "size": 2311
+        },
+        {
+          "path": ".github/workflows/curios-dependency-audit.yml",
+          "sha": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+          "type": "file",
+          "size": 2769
+        },
+        {
+          "path": ".github/workflows/currency-candidate.yml",
+          "sha": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+          "type": "file",
+          "size": 1592
+        },
+        {
+          "path": ".github/workflows/delivery-smoke.yml",
+          "sha": "124576414498e24cf13942f2387e35ca65e62f61",
+          "type": "file",
+          "size": 6967
+        },
+        {
+          "path": ".github/workflows/history-rules.yml",
+          "sha": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+          "type": "file",
+          "size": 3293
+        },
+        {
+          "path": ".github/workflows/manhwa-native-trial.yml",
+          "sha": "e8839442935bb27c4f5cfeed859b8ea0d1a7102c",
+          "type": "file",
+          "size": 4964
+        },
+        {
+          "path": ".github/workflows/modern-world.yml",
+          "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+          "type": "file",
+          "size": 14277
+        },
+        {
+          "path": ".github/workflows/phase6-native-async-readiness-observation.yml",
+          "sha": "b4ebbb4fcbd658996ecc7475de16a2426f205538",
+          "type": "file",
+          "size": 7546
+        },
+        {
+          "path": ".github/workflows/phase6-workshop-preflight.yml",
+          "sha": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+          "type": "file",
+          "size": 17435
+        },
+        {
+          "path": ".github/workflows/phase6-workshop-restart.yml",
+          "sha": "25074473744e00f55d64fafc54136238db8408f6",
+          "type": "file",
+          "size": 3442
+        },
+        {
+          "path": ".github/workflows/powers.yml",
+          "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+          "type": "file",
+          "size": 12714
+        },
+        {
+          "path": ".github/workflows/shader-audit.yml",
+          "sha": "0b643f43b6f25e940d708de1c1e4e1803928c431",
+          "type": "file",
+          "size": 1585
+        },
+        {
+          "path": ".github/workflows/shader-client.yml",
+          "sha": "f5963808c0cf08c84e90f715d5e028906b321b2c",
+          "type": "file",
+          "size": 3276
+        },
+        {
+          "path": ".github/workflows/shader-toggle-preflight.yml",
+          "sha": "ea52ff7fd0f0073475257049162716aa0bbb1286",
+          "type": "file",
+          "size": 734
+        },
+        {
+          "path": ".github/workflows/society-bootstrap-audit.yml",
+          "sha": "109fe2fe762297703c65ba68ae934353f3213581",
+          "type": "file",
+          "size": 1408
+        },
+        {
+          "path": ".github/workflows/standalone-environment-visuals.yml",
+          "sha": "3201e755be858279aa3dc1e9c5f984b0007660d9",
+          "type": "file",
+          "size": 1826
+        },
+        {
+          "path": ".github/workflows/visuals.yml",
+          "sha": "1c6c4e77a2780c613d56716a4fec2e22631a40b4",
+          "type": "file",
+          "size": 3546
+        },
+        {
+          "path": ".github/workflows/wukong-staff-port.yml",
+          "sha": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+          "type": "file",
+          "size": 7715
+        }
+      ]
+    }
+  },
+  "method_bindings": [
+    {
+      "owner": "net.minecraft.server.level.ChunkMap",
+      "method": "scheduleGenerationTask",
+      "descriptor": "(Lnet/minecraft/world/level/chunk/status/ChunkStatus;Lnet/minecraft/world/level/ChunkPos;)Lnet/minecraft/server/level/ChunkGenerationTask;",
+      "instance": true,
+      "hook": "noncancellable RETURN",
+      "require": 1,
+      "allow": 1,
+      "selection": "Already held chunkMap identity, original ChunkPos fields equal fixture center, supplied status is FULL, original normal result nonnull."
+    },
+    {
+      "owner": "net.minecraft.server.level.ChunkGenerationTask",
+      "method": "scheduleChunkInLayer",
+      "descriptor": "(Lnet/minecraft/world/level/chunk/status/ChunkStatus;ZLnet/minecraft/server/level/GenerationChunkHolder;)Z",
+      "instance": true,
+      "visibility": "private",
+      "hook": "WrapMethod, one original.call(status,generation,holder), normal result and exception forwarded unchanged",
+      "require": 1,
+      "allow": 1,
+      "selection": "Actual this task reference equals current captured returned task; original dependency holder argument nonnull; original supplied status BIOMES or NOISE."
+    }
+  ],
+  "scope_limits": [
+    "The fixture arms immediately before its original raise call. This does not establish that no task was already pending before arming.",
+    "scheduleGenerationTask creates and queues its returned task; that method does not runGenerationTasks. A normal RETURN can observe only the actual result after native construction and queue addition.",
+    "The owned scheduleChunkInLayer call invokes holder.applyStep synchronously. Only the status winner enters native map/step/doWork; when that path reaches generateBiomes or generateNoise, Blender.of and its old-data call occur before that native call returns a future.",
+    "The task/holder references are not inferred from chunk coordinates. Coordinates select an already existing center schedule invocation; later ownership is exact task reference and original holder argument.",
+    "A matching synchronous old call is retained only for the original held chunk IOWorker. The region future is linked through that actual old-call context and actual getOrCreate return.",
+    "createOldDataForRegion schedules a native asynchronous producer. Its later scan futures remain shared-worker observations with no asserted parent-region membership; no context is propagated by callbacks.",
+    "A pre-arm or replaced task, other statuses, failed normal-return capture, or an original generation path that does not enter the synchronous observed chain remains unobserved.",
+    "Source-level descriptors and original Java call ordering are bound; hosted compile, remapping, installed bytecode and Mixin application remain pending."
+  ]
+}

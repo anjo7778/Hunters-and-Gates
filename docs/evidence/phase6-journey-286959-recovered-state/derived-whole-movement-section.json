@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "derived_whole_journey_movement_report_section",
+  "source_commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "original_report": {
+    "bytes": 79473,
+    "sha256": "cb2574628e9d586a4336a709a6dd8f5fbd54960dac17133407353116f96c0976",
+    "git_blob": "30cc84550b10a05736d381687eb9887302c5c84a"
+  },
+  "report_parse_available": true,
+  "section_key": "journey_movement_chunk_observation",
+  "section_present": true,
+  "scope": "Whole value from the original report, with no event/field selection or truncation. This is derived JSON, not an original archive member. Missing or unavailable observer data does not prove absent native calls; original snapshot age, caps and fallback fields remain authoritative.",
+  "section": {
+    "schema": 1,
+    "enabled": true,
+    "snapshot_state": "current_retained_nonterminal_state",
+    "snapshot_nanos": 1262661608878,
+    "observation_cutoff_nanos": 1262661608878,
+    "armed_nanos": 693632584703,
+    "closed_nanos": 0,
+    "close_reason": "",
+    "player_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "player_identity_hash_diagnostic": 1630587749,
+    "dimension": "minecraft:overworld",
+    "armed_thread": {
+      "id": 2700,
+      "name": "Server thread"
+    },
+    "limits": {
+      "payload_lines": 2048,
+      "holder_returns_per_request": 3,
+      "active_requests": 2,
+      "first_completed": 1,
+      "active_movements": 2,
+      "payload_bytes": 65536,
+      "longest_completed": 2,
+      "latest_completed": 2
+    },
+    "scope": "Exact held actor/world/thread, original handleMovePlayer move invocation, setPosRaw target request, Level and ServerChunkCache calls. Pumped managedBlock work is masked; no unrelated worker linkage.",
+    "identity_semantics": "Reference tokens/equality are measured within one original request; identity hashes are diagnostic and not unique IDs.",
+    "future_semantics": "Only original returned references/local values and original wait/join outcomes. No future state, holder readiness, result content, or world requery.",
+    "coverage": "Cache and native early returns without a factory call are not classified further. Original method/call exceptions remain abrupt unwind; no exception cause is inferred.",
+    "counters": {
+      "movements": 200,
+      "movement_returns": 200,
+      "movement_abrupt": 0,
+      "position_calls": 0,
+      "requests": 0,
+      "request_returns": 0,
+      "request_abrupt": 0,
+      "factories": 0,
+      "schedules": 0,
+      "holder_calls": 0,
+      "waits": 0,
+      "joins": 0,
+      "masked_nested_scopes": 1797,
+      "active_scope_refusals": 0,
+      "observer_errors": 0,
+      "completed_requests": 0,
+      "total_completed_request_nanos": 0,
+      "max_completed_request_nanos": 0
+    },
+    "active_movements": [],
+    "active_requests": [],
+    "retained_completed_requests": [],
+    "completed_requests_not_retained": 0
+  }
+}

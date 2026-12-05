@@ -1,0 +1,566 @@
+{
+  "kind": "phase6-journey-selector-pinned-literal-evidence-v1",
+  "line_numbering": "one-based inclusive; each selection excludes any LF after final selected line",
+  "selections": [
+    {
+      "name": "journey_log",
+      "purpose": "actual announced Mixin artifact/version",
+      "source_identity": {
+        "size_bytes": 650253,
+        "sha256": "b703952ff9ad0fba0a7cc0a5e0dc568bbc0905e27b0ede9935d28de1e3d51270",
+        "git_blob": "865326ece447969faee1ac0250bf1d2be59363a2"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/865326ece447969faee1ac0250bf1d2be59363a2",
+      "line_start": 1128,
+      "line_end": 1128,
+      "utf8_byte_start": 130516,
+      "utf8_byte_end_exclusive": 130843,
+      "selection_identity": {
+        "size_bytes": 327,
+        "sha256": "57eddd3265f009904bebb95b523cd829c42fc75dacc4b0793e7b164cd499d0b6",
+        "git_blob": "43e9387f516c984fb2f1d1ad2525a1a88fa121b0"
+      },
+      "text": "2026-12-05T04:26:13.6896946Z [04:26:13] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%23126!/ Service=ModLauncher Env=CLIENT"
+    },
+    {
+      "name": "journey_log",
+      "purpose": "actual announced MixinExtras version",
+      "source_identity": {
+        "size_bytes": 650253,
+        "sha256": "b703952ff9ad0fba0a7cc0a5e0dc568bbc0905e27b0ede9935d28de1e3d51270",
+        "git_blob": "865326ece447969faee1ac0250bf1d2be59363a2"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/865326ece447969faee1ac0250bf1d2be59363a2",
+      "line_start": 1166,
+      "line_end": 1166,
+      "utf8_byte_start": 135061,
+      "utf8_byte_end_exclusive": 135238,
+      "selection_identity": {
+        "size_bytes": 177,
+        "sha256": "e45a885c5c143b1d94b1e66a5b5596c78c7efc2d68e5c9445cc077253b923888",
+        "git_blob": "1a2f6be0dd9e1370120d97c1bc22d8864125fe95"
+      },
+      "text": "2026-12-05T04:26:17.3848155Z [04:26:17] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5)."
+    },
+    {
+      "name": "ServerLevel",
+      "purpose": "actual Consumer lambda and its native eligibility call",
+      "source_identity": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/8ea26a88f5885242ee58dd0bfa5c877827b977b0",
+      "line_start": 390,
+      "line_end": 430,
+      "utf8_byte_start": 18086,
+      "utf8_byte_end_exclusive": 19858,
+      "selection_identity": {
+        "size_bytes": 1772,
+        "sha256": "287f16432f63ea4a6e7dd5cdadd70413c871694e07a454d2ef6dcc381cbb2597",
+        "git_blob": "5fa92ff6183c4aaaf5a995d138bf98c335d30955"
+      },
+      "text": "        }\n\n        if (flag1 || this.emptyTime++ < 300) {\n            profilerfiller.push(\"entities\");\n            if (this.dragonFight != null && flag) {\n                profilerfiller.push(\"dragonFight\");\n                this.dragonFight.tick();\n                profilerfiller.pop();\n            }\n\n            this.entityTickList.forEach(p_308566_ -> {\n                if (!p_308566_.isRemoved()) {\n                    if (this.shouldDiscardEntity(p_308566_)) {\n                        p_308566_.discard();\n                    } else if (!tickratemanager.isEntityFrozen(p_308566_)) {\n                        profilerfiller.push(\"checkDespawn\");\n                        p_308566_.checkDespawn();\n                        profilerfiller.pop();\n                        if (this.chunkSource.chunkMap.getDistanceManager().inEntityTickingRange(p_308566_.chunkPosition().toLong())) {\n                            Entity entity = p_308566_.getVehicle();\n                            if (entity != null) {\n                                if (!entity.isRemoved() && entity.hasPassenger(p_308566_)) {\n                                    return;\n                                }\n\n                                p_308566_.stopRiding();\n                            }\n\n                            profilerfiller.push(\"tick\");\n                            if (!p_308566_.isRemoved() && !(p_308566_ instanceof net.neoforged.neoforge.entity.PartEntity)) {\n                                this.guardEntityTick(this::tickNonPassenger, p_308566_);\n                            }\n                            profilerfiller.pop();\n                        }\n                    }\n                }\n            });\n            profilerfiller.pop();\n            this.tickBlockEntities();\n        }\n"
+    },
+    {
+      "name": "ServerLevel",
+      "purpose": "distinct Boolean-return BlockPos method",
+      "source_identity": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/8ea26a88f5885242ee58dd0bfa5c877827b977b0",
+      "line_start": 1686,
+      "line_end": 1693,
+      "utf8_byte_start": 69566,
+      "utf8_byte_end_exclusive": 69970,
+      "selection_identity": {
+        "size_bytes": 404,
+        "sha256": "f4ef4ca9ca3a27ae7b7d3162a301b5c7d9ff8315930cdb920a5cc77a7b7fd043",
+        "git_blob": "80fc6f0f031c14fc86b28227532ec5874178220d"
+      },
+      "text": "        return this.areEntitiesLoaded(p_184111_) && this.chunkSource.isPositionTicking(p_184111_);\n    }\n\n    public boolean isPositionEntityTicking(BlockPos p_143341_) {\n        return this.entityManager.canPositionTick(p_143341_) && this.chunkSource.chunkMap.getDistanceManager().inEntityTickingRange(ChunkPos.asLong(p_143341_));\n    }\n\n    public boolean isNaturalSpawningAllowed(BlockPos p_201919_) {"
+    },
+    {
+      "name": "TargetSelector",
+      "purpose": "trailing-slash pattern selection",
+      "source_identity": {
+        "size_bytes": 22347,
+        "sha256": "bf9a2c1e0dedf2ac71025946155d60553d361b893543abf44a2d127b480f25b1",
+        "git_blob": "2d7e61ce2fef3ac673da476fd0a6df28a9b8e570"
+      },
+      "source_url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/selectors/TargetSelector.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97",
+      "line_start": 385,
+      "line_end": 410,
+      "utf8_byte_start": 16929,
+      "utf8_byte_end_exclusive": 17883,
+      "selection_identity": {
+        "size_bytes": 954,
+        "sha256": "bd8dac2a89a0f1f28e302c242776adb2b5efa5f11e61134230e46c027fd2df3d",
+        "git_blob": "8b077d87c2263a15065339421da9b0f4765d626d"
+      },
+      "text": "    \n    /**\n     * Parse a target selector from a string\n     * \n     * @param string String to parse target selector from\n     * @param context Context to use for reference mapping\n     * @return parsed target selector\n     */\n    public static ITargetSelector parse(String string, ISelectorContext context) {\n        string = string.trim();\n        \n        // Ending with slash indicates a regex target, no other type of target\n        // selector can end (legally) with a forward slash\n        if (string.endsWith(\"/\")) {\n            MemberMatcher regexMatcher = MemberMatcher.parse(string, context);\n            if (regexMatcher != null) {\n                return regexMatcher;\n            }\n        }\n        \n        // Starting with @ indicates a dynamic target. Parse as a regular\n        // MemberInfo if the selector does not start with @ \n        if (!string.startsWith(\"@\")) {\n            return MemberInfo.parse(string, context);\n        }\n"
+    },
+    {
+      "name": "MemberMatcher",
+      "purpose": "descriptor-pattern grammar and remapping limit",
+      "source_identity": {
+        "size_bytes": 9514,
+        "sha256": "f75d674741b9a646966712c08c7c7e3990a8ffafcac3324b40bb8fbfa3c93312",
+        "git_blob": "2ab8dd4fa2f0c3c5735fa3b1dc0fd75e0f3107fc"
+      },
+      "source_url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/selectors/MemberMatcher.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97",
+      "line_start": 30,
+      "line_end": 99,
+      "utf8_byte_start": 1416,
+      "utf8_byte_end_exclusive": 4150,
+      "selection_identity": {
+        "size_bytes": 2734,
+        "sha256": "f40933e0c869a74951e189ea0cd2ef7971c165ebb8affbee4e4872467a4adf5d",
+        "git_blob": "defb31b9ccecca810c761a78d785803dbc4f74e8"
+      },
+      "text": "\n/**\n * A {@link ITargetSelector Target Selector} which matches an element of\n * candidate members using a regular expression. This selector is not remappable\n * and is not suitable for use in obfuscated environments.\n * \n * <p>Regular expressions for this selector should be enclosed in <tt>/</tt> as\n * a delimiter character, and <tt>\\</tt> characters must be escaped per normal\n * Java conventions (eg. use <tt>\\\\s</tt> instead of <tt>\\s</tt> since the\n * backslash must be escaped). Forward slash (<tt>/</tt>) characters in the\n * regex must be escaped as well to avoid being consumed as ending delimiters.\n * </p>\n * \n * <p>By default the regex match is performed against the <tt>name</tt> of the\n * candidate, to specify matching against <tt>owner</tt> or <tt>desc</tt>, each\n * pattern should be prefixed with <tt>owner=</tt> or <tt>desc=</tt> <b>outside\n * the delimiting <tt>/</tt></b>.\n * \n * <p>Some examples:</p>\n * <blockquote><pre>\n *   <del>// Matches candidates starting with \"foo\"</del>\n *   /^foo/\n *   \n *   <del>// Matches candidates ending with \"Bar\" and which take a single int\n *</del>   /bar$/ desc=/^\\\\(I\\\\)/\n *   \n *   <del>// The same example but with \"name\" explicitly specified (optional)\n *</del>   name=/bar$/ desc=/^\\\\(I\\\\)/\n *   \n *   <del>// Matches candidates whose name contains \"Entity\"</del>\n *   /Entity/\n *   \n *   <del>// Matches candidates whose owner contains \"/google/\", note the\n *   // escaping of the forward slash symbols</del>\n *   owner=/\\\\/google\\\\//</pre>\n * </blockquote>\n * \n * <p>The <tt>owner</tt>, <tt>name</tt> and <tt>desc</tt> expressions can be\n * provided in any order.</p>\n */\npublic final class MemberMatcher implements ITargetSelector {\n\n    /**\n     * Regex selector, searches for targets using supplied regular expression\n     */\n    private static final Pattern PATTERN = Pattern.compile(\"((owner|name|desc)\\\\s*=\\\\s*)?/(.*?)(?<!\\\\\\\\)/\");\n    \n    /**\n     * Names of the positional source elements, just used for error messages\n     */\n    private static final String[] PATTERN_SOURCE_NAMES = { \"owner\", \"name\", \"desc\" };\n    \n    // Positional source elements\n    private static final int SOURCE_OWNER = 0;\n    private static final int SOURCE_NAME = 1;\n    private static final int SOURCE_DESC = 2;\n    \n    /**\n     * Positional patterns. The match sources are packed into 3-element arrays\n     * just to make the iteration for matching simpler\n     */\n    private final Pattern[] patterns;\n    \n    /**\n     * Stored exception during parse. The contract of parse prohibits us from\n     * emitting (intentional) exceptions. Any exceptions are stored here so they\n     * can be emitted in {@link #validate}. \n     */\n    private final Exception parseException;\n    "
+    },
+    {
+      "name": "MemberMatcher",
+      "purpose": "pattern parse and validation",
+      "source_identity": {
+        "size_bytes": 9514,
+        "sha256": "f75d674741b9a646966712c08c7c7e3990a8ffafcac3324b40bb8fbfa3c93312",
+        "git_blob": "2ab8dd4fa2f0c3c5735fa3b1dc0fd75e0f3107fc"
+      },
+      "source_url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/selectors/MemberMatcher.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97",
+      "line_start": 112,
+      "line_end": 168,
+      "utf8_byte_start": 4556,
+      "utf8_byte_end_exclusive": 6878,
+      "selection_identity": {
+        "size_bytes": 2322,
+        "sha256": "0431c140cbadc374763a63e4d1064fdf54124acc19e34ad6854b48f3bad1efcf",
+        "git_blob": "d1429f941096331665c78d059fb0bee8150a4844"
+      },
+      "text": "    /**\n     * Parse a MemberMatcher from the supplied input string.\n     * \n     * @param input Raw input string\n     * @param context selector context\n     * @return parsed MemberMatcher\n     */\n    public static MemberMatcher parse(final String input, ISelectorContext context) {\n        Matcher matcher = MemberMatcher.PATTERN.matcher(input);\n        Pattern[] patterns = new Pattern[3];\n        Exception parseException = null;\n        \n        while (matcher.find()) {\n            Pattern pattern;\n            try {\n                pattern = Pattern.compile(matcher.group(3));\n            } catch (PatternSyntaxException ex) {\n                parseException = ex;\n                pattern = Pattern.compile(\".*\");\n                ex.printStackTrace();\n            }\n            \n            int patternId = \"owner\".equals(matcher.group(2)) ? MemberMatcher.SOURCE_OWNER : \"desc\".equals(matcher.group(2))\n                    ? MemberMatcher.SOURCE_DESC : MemberMatcher.SOURCE_NAME;\n            if (patterns[patternId] != null) {\n                parseException = new InvalidSelectorException(\"Pattern for '\" + MemberMatcher.PATTERN_SOURCE_NAMES[patternId]\n                        + \"' specified multiple times: Old=/\" + patterns[patternId].pattern() + \"/ New=/\" + pattern.pattern() + \"/\");\n            }\n            patterns[patternId] = pattern;\n        }\n\n        return new MemberMatcher(patterns, parseException, input);\n    }\n\n    /* (non-Javadoc)\n     * @see org.spongepowered.asm.mixin.injection.selectors.ITargetSelector\n     *      #validate()\n     */\n    @Override\n    public ITargetSelector validate() throws InvalidSelectorException {\n        if (this.parseException != null) {\n            if (this.parseException instanceof InvalidSelectorException) {\n                throw (InvalidSelectorException)this.parseException;\n            }\n            throw new InvalidSelectorException(\"Error parsing regex selector\", this.parseException);\n        }\n        \n        boolean validPattern = false;\n        for (Pattern pattern : this.patterns) {\n            validPattern |= pattern != null;\n        }\n        \n        if (!validPattern) {\n            throw new InvalidSelectorException(\"Error parsing regex selector, the input was in an unexpected format: \" + this.input);\n        }\n        \n        return this;"
+    },
+    {
+      "name": "MemberMatcher",
+      "purpose": "all-match limits and regex find semantics",
+      "source_identity": {
+        "size_bytes": 9514,
+        "sha256": "f75d674741b9a646966712c08c7c7e3990a8ffafcac3324b40bb8fbfa3c93312",
+        "git_blob": "2ab8dd4fa2f0c3c5735fa3b1dc0fd75e0f3107fc"
+      },
+      "source_url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/selectors/MemberMatcher.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97",
+      "line_start": 176,
+      "line_end": 258,
+      "utf8_byte_start": 6973,
+      "utf8_byte_end_exclusive": 9514,
+      "selection_identity": {
+        "size_bytes": 2541,
+        "sha256": "b9b8d389d7a359c05e3623e12b6bf3fa0a53fa0288363440f9fa32754e677937",
+        "git_blob": "f55ab2d0c931bcf06d52a80e5e2b1c7181ea2809"
+      },
+      "text": "    /* (non-Javadoc)\n     * @see org.spongepowered.asm.mixin.injection.selectors.ITargetSelector\n     *      #next()\n     */\n    @Override\n    public ITargetSelector next() {\n        return this; // Regex matcher flows into targets\n    }\n\n    /* (non-Javadoc)\n     * @see org.spongepowered.asm.mixin.injection.selectors.ITargetSelector\n     *      #configure(java.lang.String[])\n     */\n    @Override\n    public ITargetSelector configure(Configure request, String... args) {\n        request.checkArgs(args);\n        return this;\n    }\n\n    /* (non-Javadoc)\n     * @see org.spongepowered.asm.mixin.injection.selectors.ITargetSelector\n     *      #attach(org.spongepowered.asm.mixin.injection.selectors\n     *      .ISelectorContext)\n     */\n    @Override\n    public ITargetSelector attach(ISelectorContext context) throws InvalidSelectorException {\n        return this;\n    }\n    \n    /* (non-Javadoc)\n     * @see org.spongepowered.asm.mixin.injection.selectors.ITargetSelector\n     *      #getMinMatchCount()\n     */\n    @Override\n    public int getMinMatchCount() {\n        return 0;\n    }\n\n    /* (non-Javadoc)\n     * @see org.spongepowered.asm.mixin.injection.selectors.ITargetSelector\n     *      #getMaxMatchCount()\n     */\n    @Override\n    public int getMaxMatchCount() {\n        return Integer.MAX_VALUE;\n    }\n\n    /* (non-Javadoc)\n     * @see org.spongepowered.asm.mixin.injection.selectors.ITargetSelector\n     *      #match(org.spongepowered.asm.util.asm.ElementNode)\n     */\n    @Override\n    public <TNode> MatchResult match(ElementNode<TNode> node) {\n        return node == null ? MatchResult.NONE : this.matches(node.getOwner(), node.getName(), node.getDesc());\n    }\n    \n    private MatchResult matches(String... args) {\n        MatchResult result = MatchResult.NONE;\n//        boolean exactOnly = true;\n        \n        for (int i = 0; i < this.patterns.length; i++) {\n            if (this.patterns[i] == null || args[i] == null) {\n                continue;\n            }\n            \n            if (this.patterns[i].matcher(args[i]).find()) {\n//                String pattern = this.patterns[i].pattern();\n//                if (pattern.startsWith(\"^\") && pattern.endsWith(\"$\") && exactOnly) {\n                    result = MatchResult.EXACT_MATCH;\n//                } else {\n//                    result = MatchResult.EXACT_MATCH;\n//                    exactOnly = false;\n//                }\n            } else {\n                result = MatchResult.NONE;\n            }\n        }\n        \n        return result;\n    }\n\n}\n"
+    },
+    {
+      "name": "TargetSelectors",
+      "purpose": "whole target-method scan; nested traversal disabled",
+      "source_identity": {
+        "size_bytes": 15117,
+        "sha256": "3f036c974bb2a1c5c4ea0596fdb0be1e60c77afbb27632ff41cbdbc0720b1cee",
+        "git_blob": "b46ee143ecd4ea6efbb24b6277fdda2465652b96"
+      },
+      "source_url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/selectors/TargetSelectors.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97",
+      "line_start": 205,
+      "line_end": 254,
+      "utf8_byte_start": 7296,
+      "utf8_byte_end_exclusive": 9707,
+      "selection_identity": {
+        "size_bytes": 2411,
+        "sha256": "fb06dfd4d11fb574a7070c59f26339f48cbd774c47c3a15f6550d41094519e33",
+        "git_blob": "636119797097158b799700beb4321979d2197d3a"
+      },
+      "text": "     */\n    public void find() {\n        this.findRootTargets();\n        // this.findNestedTargets();\n    }\n\n    /**\n     * Evaluate the root selectors parsed from this injector, find the root\n     * targets and store them in the {@link #targets} collection.\n     */\n    private void findRootTargets() {\n        int passes = this.doPermissivePass ? 2 : 1;\n        \n        for (ITargetSelector selector : this.selectors) {\n            selector = selector.configure(Configure.SELECT_MEMBER);\n            \n            int matchCount = 0;\n            int maxCount = selector.getMaxMatchCount();\n            \n            // Second pass ignores descriptor\n            ITargetSelector permissiveSelector = selector.configure(Configure.PERMISSIVE);\n            int selectorPasses = (permissiveSelector == selector) ? 1 : passes;\n\n            scan: for (int pass = 0; pass < selectorPasses && matchCount < 1; pass++) {\n                ITargetSelector passSelector = pass == 0 ? selector : permissiveSelector;\n                for (MethodNode target : this.targetClassNode.methods) {\n                    if (passSelector.match(ElementNode.of(this.targetClassNode, target)).isExactMatch()) {\n                        matchCount++;\n\n                        boolean isMixinMethod = Annotations.getVisible(target, MixinMerged.class) != null;\n                        if (maxCount <= 1 || ((this.isStatic || !Bytecode.isStatic(target)) && target != this.method && !isMixinMethod)) {\n                            this.checkTarget(target);\n                            this.targets.add(new SelectedMethod(passSelector, target));\n                        }\n\n                        if (matchCount >= maxCount) {\n                            break scan;\n                        }\n                    }\n                }\n            }\n            \n            if (matchCount < selector.getMinMatchCount()) {\n                throw new InvalidInjectionException(this.context, new SelectorConstraintException(selector, String.format(\n                        \"Injection validation failed: %s for %s did not match the required number of targets (required=%d, matched=%d). %s%s\",\n                        selector, this.context.getElementDescription(), selector.getMinMatchCount(), matchCount,\n                        this.mixin.getReferenceMapper().getStatus(), AnnotatedMethodInfo.getDynamicInfo(this.method))));\n            }\n        }\n    }"
+    },
+    {
+      "name": "MemberInfo",
+      "purpose": "default MemberInfo selects SINGLE",
+      "source_identity": {
+        "size_bytes": 36021,
+        "sha256": "c0ffd0c0dcf11e608a6700e33b516c9ef9e9d88699a370b83ecc545094b35b34",
+        "git_blob": "70545d4c0d6dacbab3f68b9662afbb5ecc6f04b7"
+      },
+      "source_url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/struct/MemberInfo.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97",
+      "line_start": 781,
+      "line_end": 806,
+      "utf8_byte_start": 29302,
+      "utf8_byte_end_exclusive": 30478,
+      "selection_identity": {
+        "size_bytes": 1176,
+        "sha256": "424025c8696d5763eb0c3e75930f58f77b05a6026529db9c52e082b211edd831",
+        "git_blob": "0da69577ad328f9dd7387547c9cf47271df5da8c"
+      },
+      "text": "    @Override\n    public ITargetSelector configure(Configure request, String... args) {\n        request.checkArgs(args);\n        switch (request) {\n            case SELECT_MEMBER:\n                if (this.matches.isDefault()) {\n                    return new MemberInfo(this.name, this.owner, this.desc, Quantifier.SINGLE, this.tail);\n                }\n                break;\n            case SELECT_INSTRUCTION:\n                if (this.matches.isDefault()) {\n                    return new MemberInfo(this.name, this.owner, this.desc, Quantifier.ANY, this.tail);\n                }\n                break;\n            case MOVE:\n                return this.move(Strings.emptyToNull(args[0]));\n            case ORPHAN:\n                return this.move(null);\n            case TRANSFORM:\n                return this.transform(Strings.emptyToNull(args[0]));\n            case PERMISSIVE:\n                return this.transform(null);\n            case CLEAR_LIMITS:\n                if (this.matches.getMin() != 0 || this.matches.getMax() < Integer.MAX_VALUE) {\n                    return new MemberInfo(this.name, this.owner, this.desc, Quantifier.ANY, this.tail);\n                }"
+    },
+    {
+      "name": "WrapOperation",
+      "purpose": "annotation selector/counter members",
+      "source_identity": {
+        "size_bytes": 5529,
+        "sha256": "5320e195d9774277243ece0db8c548dd88dbf7228f5eff917740a2975ea99c63",
+        "git_blob": "41d2facade3de27cfda7ab314370cdd4f0805084"
+      },
+      "source_url": "https://api.github.com/repos/LlamaLad7/MixinExtras/contents/src/main/java/com/llamalad7/mixinextras/injector/wrapoperation/WrapOperation.java?ref=b78912113b5b037dfd27d4b651231fd6895243bb",
+      "line_start": 121,
+      "line_end": 140,
+      "utf8_byte_start": 5170,
+      "utf8_byte_end_exclusive": 5529,
+      "selection_identity": {
+        "size_bytes": 359,
+        "sha256": "e34d22702d24bd01bd10fab977e05d23015b830d617ccd096cd15a820da033ec",
+        "git_blob": "d153916b6c14c7d6fa66db4ba2fb773f67def9ea"
+      },
+      "text": "     */\n    Constant[] constant() default {};\n\n    Slice[] slice() default {};\n\n    boolean remap() default true;\n\n    int require() default -1;\n\n    int expect() default 1;\n\n    int allow() default -1;\n\n    /**\n     * Application order relative to other @WrapOperation injectors.\n     * Only respected on Mixin 0.8.7+\n     */\n    int order() default 1000;\n}\n"
+    },
+    {
+      "name": "WrapOperationInjectionInfo",
+      "purpose": "inherited InjectionInfo and prepare path",
+      "source_identity": {
+        "size_bytes": 3988,
+        "sha256": "72b1d11f2360b02036705ed802a35d3ef373bc64c0f617d914dff2b0498fbc9c",
+        "git_blob": "a7bf721bf27e051d91c28ecdc50c8d8fcb072867"
+      },
+      "source_url": "https://api.github.com/repos/LlamaLad7/MixinExtras/contents/src/main/java/com/llamalad7/mixinextras/injector/wrapoperation/WrapOperationInjectionInfo.java?ref=b78912113b5b037dfd27d4b651231fd6895243bb",
+      "line_start": 1,
+      "line_end": 90,
+      "utf8_byte_start": 0,
+      "utf8_byte_end_exclusive": 3979,
+      "selection_identity": {
+        "size_bytes": 3979,
+        "sha256": "60f275397daa6c9be53efb478af8ac148a55f4a34587ad7cb28a90063c4bfabd",
+        "git_blob": "d2f2c5bcf89005bc88e9382009a81eea175793c2"
+      },
+      "text": "package com.llamalad7.mixinextras.injector.wrapoperation;\n\nimport com.llamalad7.mixinextras.injector.MixinExtrasLateInjectionInfo;\nimport com.llamalad7.mixinextras.utils.*;\nimport org.objectweb.asm.Opcodes;\nimport org.objectweb.asm.Type;\nimport org.objectweb.asm.tree.*;\nimport org.spongepowered.asm.mixin.injection.code.Injector;\nimport org.spongepowered.asm.mixin.injection.points.BeforeConstant;\nimport org.spongepowered.asm.mixin.injection.struct.InjectionInfo;\nimport org.spongepowered.asm.mixin.injection.struct.InjectionInfo.HandlerPrefix;\nimport org.spongepowered.asm.mixin.injection.struct.InjectionNodes;\nimport org.spongepowered.asm.mixin.injection.struct.Target;\nimport org.spongepowered.asm.mixin.transformer.MixinTargetContext;\nimport org.spongepowered.asm.util.Annotations;\nimport org.spongepowered.asm.util.Bytecode;\n\nimport java.util.List;\nimport java.util.ListIterator;\nimport java.util.Map;\n\n@InjectionInfo.AnnotationType(WrapOperation.class)\n@HandlerPrefix(\"wrapOperation\")\npublic class WrapOperationInjectionInfo extends MixinExtrasLateInjectionInfo {\n    private static final MixinExtrasLogger LOGGER = MixinExtrasLogger.get(\"WrapOperation\");\n\n    public WrapOperationInjectionInfo(MixinTargetContext mixin, MethodNode method, AnnotationNode annotation) {\n        super(mixin, method, annotation, determineAtKey(mixin, method, annotation));\n    }\n\n    @Override\n    protected Injector parseInjector(AnnotationNode injectAnnotation) {\n        return new WrapOperationInjector(this);\n    }\n\n    @Override\n    public void prepare() {\n        super.prepare();\n        InjectorUtils.checkForDupedNews(this.targetNodes);\n        for (Map.Entry<Target, List<InjectionNodes.InjectionNode>> entry : this.targetNodes.entrySet()) {\n            Target target = entry.getKey();\n            for (ListIterator<InjectionNodes.InjectionNode> it = entry.getValue().listIterator(); it.hasNext(); ) {\n                InjectionNodes.InjectionNode node = it.next();\n                AbstractInsnNode currentTarget = node.getCurrentTarget();\n                if (currentTarget.getOpcode() == Opcodes.NEW) {\n                    MethodInsnNode initCall = ASMUtils.findInitNodeFor(target, (TypeInsnNode) currentTarget);\n                    if (initCall == null) {\n                        LOGGER.warn(\"NEW node {} in {} has no init call?\", Bytecode.describeNode(currentTarget), target);\n                        it.remove();\n                        continue;\n                    }\n                    node.decorate(Decorations.NEW_ARG_TYPES, Type.getArgumentTypes(initCall.desc));\n                }\n            }\n        }\n    }\n\n    @Override\n    protected void parseInjectionPoints(List<AnnotationNode> ats) {\n        if (this.atKey.equals(\"at\")) {\n            super.parseInjectionPoints(ats);\n            return;\n        }\n        // If we're wrapping a `constant`, we need to parse the injection points ourselves.\n        Type returnType = Type.getReturnType(this.method.desc);\n\n        for (AnnotationNode at : ats) {\n            this.injectionPoints.add(new BeforeConstant(CompatibilityHelper.getMixin(this), at, returnType.getDescriptor()));\n        }\n    }\n\n    @Override\n    public String getLateInjectionType() {\n        return \"WrapOperation\";\n    }\n\n    private static String determineAtKey(MixinTargetContext mixin, MethodNode method, AnnotationNode annotation) {\n        boolean at = Annotations.getValue(annotation, \"at\") != null;\n        boolean constant = Annotations.getValue(annotation, \"constant\") != null;\n        if (at == constant) {\n            throw new IllegalStateException(\n                    String.format(\"@WrapOperation injector %s::%s must specify exactly one of `at` and `constant`, got %s.\",\n                            mixin.getMixin().getClassName(),\n                            method.name,\n                            at ? \"both\" : \"neither\"\n                    )\n            );\n        } else {\n            return at ? \"at\" : \"constant\";\n        }"
+    },
+    {
+      "name": "InjectionInfo",
+      "purpose": "require/allow parsing and TargetSelector routing",
+      "source_identity": {
+        "size_bytes": 29167,
+        "sha256": "c951ae70f38685444f873028986eebbf603401c36eb80e4263650c95c6d559d0",
+        "git_blob": "743ca0dff43641567d0f189f84c6cd9db753cfc1"
+      },
+      "source_url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/struct/InjectionInfo.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97",
+      "line_start": 380,
+      "line_end": 440,
+      "utf8_byte_start": 14326,
+      "utf8_byte_end_exclusive": 17012,
+      "selection_identity": {
+        "size_bytes": 2686,
+        "sha256": "8fab9d439ce91ba8f3fff1c332f00a036a14ad6cfc57d99c2135a9c6a62c14f2",
+        "git_blob": "c6711f6c196cf9f2d0e7b33cf0370c195b4b4521"
+      },
+      "text": "                    + this.getElementDescription(), ex, this.activities);\n        }\n    }\n\n    protected void readInjectionPoints() {\n        List<AnnotationNode> ats = Annotations.<AnnotationNode>getValue(this.annotation, this.atKey, false);\n        if (ats == null) {\n            throw new InvalidInjectionException(this, String.format(\"%s is missing '%s' value(s)\", this.getElementDescription(), this.atKey));\n        }\n        this.injectionPointAnnotations.addAll(ats);\n    }\n\n    protected void parseRequirements() {\n        this.group = this.mixin.getInjectorGroups().parseGroup(this.method, this.mixin.getDefaultInjectorGroup()).add(this);\n        \n        Integer expect = Annotations.<Integer>getValue(this.annotation, \"expect\");\n        if (expect != null) {\n            this.expectedCallbackCount = expect.intValue();\n        }\n\n        Integer require = Annotations.<Integer>getValue(this.annotation, \"require\");\n        if (require != null && require.intValue() > -1) {\n            this.requiredCallbackCount = require.intValue();\n        } else if (this.group.isDefault()) {\n            this.requiredCallbackCount = this.mixin.getDefaultRequiredInjections();\n        }\n        \n        Integer allow = Annotations.<Integer>getValue(this.annotation, \"allow\");\n        if (allow != null) {\n            this.maxCallbackCount = Math.max(Math.max(this.requiredCallbackCount, 1), allow);\n        }\n    }\n    \n    protected void parseOrder() {\n        Integer userOrder = Annotations.<Integer>getValue(this.annotation, \"order\");\n        if (userOrder != null) {\n            this.order = userOrder.intValue();\n            return;\n        }\n\n        InjectorOrder injectorDefault = this.getClass().<InjectorOrder>getAnnotation(InjectorOrder.class);\n        this.order = injectorDefault != null ? injectorDefault.value() : InjectorOrder.DEFAULT;\n    }\n\n    protected void parseSelectors() {\n        Set<ITargetSelector> selectors = new LinkedHashSet<ITargetSelector>();\n        TargetSelector.parse(Annotations.<String>getValue(this.annotation, \"method\", false), this, selectors);\n        TargetSelector.parse(Annotations.<AnnotationNode>getValue(this.annotation, \"target\", false), this, selectors);\n        \n        // Raise an error if we have no selectors\n        if (selectors.size() == 0) {\n            throw new InvalidInjectionException(this, String.format(\"%s is missing 'method' or 'target' to specify targets\",\n                    this.getElementDescription()));\n        }\n        \n        this.targets.parse(selectors);\n    }\n\n    protected void parseInjectionPoints(List<AnnotationNode> ats) {\n        this.injectionPoints.addAll(InjectionPoint.parse(this, ats));\n    }"
+    },
+    {
+      "name": "InjectionInfo",
+      "purpose": "injection and aggregate count checks",
+      "source_identity": {
+        "size_bytes": 29167,
+        "sha256": "c951ae70f38685444f873028986eebbf603401c36eb80e4263650c95c6d559d0",
+        "git_blob": "743ca0dff43641567d0f189f84c6cd9db753cfc1"
+      },
+      "source_url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/struct/InjectionInfo.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97",
+      "line_start": 500,
+      "line_end": 541,
+      "utf8_byte_start": 19333,
+      "utf8_byte_end_exclusive": 21544,
+      "selection_identity": {
+        "size_bytes": 2211,
+        "sha256": "85c2acb83397bc83c110d7d15ee8f806ec5a8eb6db321ee08dc454c072ae7b8d",
+        "git_blob": "f556abed38bf4f2603867a126c70186c8ec7c253"
+      },
+      "text": "        }\n    }\n    \n    /**\n     * Perform injections\n     */\n    public void inject() {\n        for (Entry<Target, List<InjectionNode>> entry : this.targetNodes.entrySet()) {\n            this.injector.inject(entry.getKey(), entry.getValue());\n        }\n        this.targets.clear();\n    }\n    \n    /**\n     * Perform cleanup and post-injection tasks \n     */\n    public void postInject() {\n        for (MethodNode method : this.injectedMethods) {\n            this.classNode.methods.add(method);\n        }\n        \n        String description = this.getDescription();\n        String refMapStatus = this.mixin.getReferenceMapper().getStatus();\n        String extraInfo = AnnotatedMethodInfo.getDynamicInfo(this.method) + this.getMessages();\n        if ((this.mixin.getOption(Option.DEBUG_INJECTORS) && this.injectedCallbackCount < this.expectedCallbackCount)) {\n            throw new InvalidInjectionException(this,\n                    String.format(\"Injection validation failed: %s %s%s in %s expected %d invocation(s) but %d succeeded. Scanned %d target(s). %s%s\",\n                            description, this.methodName, this.method.desc, this.mixin, this.expectedCallbackCount, this.injectedCallbackCount,\n                            this.targetCount, refMapStatus, extraInfo));\n        } else if (this.injectedCallbackCount < this.requiredCallbackCount) {\n            throw new InjectionError(\n                    String.format(\"Critical injection failure: %s %s%s in %s failed injection check, (%d/%d) succeeded. Scanned %d target(s). %s%s\",\n                            description, this.methodName, this.method.desc, this.mixin, this.injectedCallbackCount, this.requiredCallbackCount,\n                            this.targetCount, refMapStatus, extraInfo));\n        } else if (this.injectedCallbackCount > this.maxCallbackCount) {\n            throw new InjectionError(\n                    String.format(\"Critical injection failure: %s %s%s in %s failed injection check, %d succeeded of %d allowed.%s\",\n                    description, this.methodName, this.method.desc, this.mixin, this.injectedCallbackCount, this.maxCallbackCount, extraInfo));\n        }\n        \n        this.slices.postInject();\n    }"
+    },
+    {
+      "name": "MixinExtrasLateInjectionInfo",
+      "purpose": "queued callbacks, late injection/count validation",
+      "source_identity": {
+        "size_bytes": 2165,
+        "sha256": "f46bf1b0c2fc666c3b502f88c7f40cca0a774fe2f1f6eeecae072b997880357a",
+        "git_blob": "d8e3d89c1cf41fe01130897f26d994fd5c7eaa72"
+      },
+      "source_url": "https://api.github.com/repos/LlamaLad7/MixinExtras/contents/src/main/java/com/llamalad7/mixinextras/injector/MixinExtrasLateInjectionInfo.java?ref=b78912113b5b037dfd27d4b651231fd6895243bb",
+      "line_start": 1,
+      "line_end": 65,
+      "utf8_byte_start": 0,
+      "utf8_byte_end_exclusive": 2165,
+      "selection_identity": {
+        "size_bytes": 2165,
+        "sha256": "f46bf1b0c2fc666c3b502f88c7f40cca0a774fe2f1f6eeecae072b997880357a",
+        "git_blob": "d8e3d89c1cf41fe01130897f26d994fd5c7eaa72"
+      },
+      "text": "package com.llamalad7.mixinextras.injector;\n\nimport org.objectweb.asm.tree.AnnotationNode;\nimport org.objectweb.asm.tree.MethodNode;\nimport org.spongepowered.asm.mixin.injection.struct.InjectionNodes.InjectionNode;\nimport org.spongepowered.asm.mixin.transformer.MixinTargetContext;\n\nimport java.util.List;\n\npublic abstract class MixinExtrasLateInjectionInfo extends MixinExtrasInjectionInfo implements LateApplyingInjectorInfo {\n    private LateApplyingInjectorInfo injectionInfoToQueue = this;\n    private boolean hasInjectStarted = false;\n\n    public MixinExtrasLateInjectionInfo(MixinTargetContext mixin, MethodNode method, AnnotationNode annotation) {\n        super(mixin, method, annotation);\n    }\n\n    public MixinExtrasLateInjectionInfo(MixinTargetContext mixin, MethodNode method, AnnotationNode annotation, String atKey) {\n        super(mixin, method, annotation, atKey);\n    }\n\n    @Override\n    public void inject() {\n        hasInjectStarted = true;\n        int callbackTotal = 0;\n        for (List<InjectionNode> nodes : targetNodes.values()) {\n            callbackTotal += nodes.size();\n        }\n        for (int i = 0; i < callbackTotal; i++) {\n            // Have to add these early since we inject after group validation.\n            // May as well add them now, the only way they can fail later is by throwing an exception at which point\n            // it's game over anyway.\n            super.addCallbackInvocation(method);\n        }\n        LateInjectionApplicatorExtension.offerInjection(this.mixin.getTarget(), injectionInfoToQueue);\n    }\n\n    @Override\n    public void postInject() {\n    }\n\n    @Override\n    public void addCallbackInvocation(MethodNode handler) {\n        if (!hasInjectStarted) {\n            // We want to allow any additional ones that get added during `prepare` by sugar.\n            super.addCallbackInvocation(handler);\n        }\n    }\n\n    @Override\n    public void lateInject() {\n        super.inject();\n    }\n\n    @Override\n    public void latePostInject() {\n        super.postInject();\n    }\n\n    @Override\n    public void wrap(LateApplyingInjectorInfo outer) {\n        this.injectionInfoToQueue = outer;\n    }\n}\n"
+    },
+    {
+      "name": "MixinExtrasInjectionInfo",
+      "purpose": "unmodified InjectionInfo inheritance",
+      "source_identity": {
+        "size_bytes": 785,
+        "sha256": "bc3cc387c2e3feb697f956a060e7de2d64f7866bf79600ae6b4d329d311e4993",
+        "git_blob": "77bbe53364a95523a34d51023c3467df71e3083e"
+      },
+      "source_url": "https://api.github.com/repos/LlamaLad7/MixinExtras/contents/src/main/java/com/llamalad7/mixinextras/injector/MixinExtrasInjectionInfo.java?ref=b78912113b5b037dfd27d4b651231fd6895243bb",
+      "line_start": 1,
+      "line_end": 22,
+      "utf8_byte_start": 0,
+      "utf8_byte_end_exclusive": 785,
+      "selection_identity": {
+        "size_bytes": 785,
+        "sha256": "bc3cc387c2e3feb697f956a060e7de2d64f7866bf79600ae6b4d329d311e4993",
+        "git_blob": "77bbe53364a95523a34d51023c3467df71e3083e"
+      },
+      "text": "package com.llamalad7.mixinextras.injector;\n\nimport org.objectweb.asm.tree.AnnotationNode;\nimport org.objectweb.asm.tree.MethodNode;\nimport org.spongepowered.asm.mixin.injection.struct.InjectionInfo;\nimport org.spongepowered.asm.mixin.transformer.MixinTargetContext;\n\npublic abstract class MixinExtrasInjectionInfo extends InjectionInfo {\n    protected MixinExtrasInjectionInfo(MixinTargetContext mixin, MethodNode method, AnnotationNode annotation) {\n        super(mixin, method, annotation);\n    }\n\n    protected MixinExtrasInjectionInfo(MixinTargetContext mixin, MethodNode method, AnnotationNode annotation, String atKey) {\n        super(mixin, method, annotation, atKey);\n    }\n\n    @Override\n    public String getSliceId(String id) {\n        return id == null ? \"\" : id;\n    }\n}\n"
+    },
+    {
+      "name": "LateInjectionApplicatorExtension",
+      "purpose": "queued late inject then late post-inject",
+      "source_identity": {
+        "size_bytes": 2345,
+        "sha256": "a3dbef5acddd449c26c6dcba16a047e6e8fb1e50b50a43c86a99dcb754ec1091",
+        "git_blob": "7f1b0faff65388b265a5440c5556789bf72e2e7e"
+      },
+      "source_url": "https://api.github.com/repos/LlamaLad7/MixinExtras/contents/src/main/java/com/llamalad7/mixinextras/injector/LateInjectionApplicatorExtension.java?ref=b78912113b5b037dfd27d4b651231fd6895243bb",
+      "line_start": 1,
+      "line_end": 61,
+      "utf8_byte_start": 0,
+      "utf8_byte_end_exclusive": 2345,
+      "selection_identity": {
+        "size_bytes": 2345,
+        "sha256": "a3dbef5acddd449c26c6dcba16a047e6e8fb1e50b50a43c86a99dcb754ec1091",
+        "git_blob": "7f1b0faff65388b265a5440c5556789bf72e2e7e"
+      },
+      "text": "package com.llamalad7.mixinextras.injector;\n\nimport org.objectweb.asm.tree.ClassNode;\nimport org.spongepowered.asm.mixin.MixinEnvironment;\nimport org.spongepowered.asm.mixin.transformer.ext.IExtension;\nimport org.spongepowered.asm.mixin.transformer.ext.ITargetClassContext;\n\nimport java.util.*;\n\n/**\n * This extension is responsible for actually injecting all late-applying injectors which were queued up during the\n * normal injection phase. Applying them here means we are guaranteed to run after every other injector, which is\n * crucial.\n */\npublic class LateInjectionApplicatorExtension implements IExtension {\n    private static final Map<ITargetClassContext, Map<String, List<Runnable[]>>> QUEUED_INJECTIONS = Collections.synchronizedMap(new HashMap<>());\n\n    static void offerInjection(ITargetClassContext targetClassContext, LateApplyingInjectorInfo injectorInfo) {\n        Map<String, List<Runnable[]>> map = QUEUED_INJECTIONS.computeIfAbsent(targetClassContext, k -> initializeMap());\n        map.get(injectorInfo.getLateInjectionType()).add(new Runnable[]{injectorInfo::lateInject, injectorInfo::latePostInject});\n    }\n\n    @Override\n    public boolean checkActive(MixinEnvironment environment) {\n        return true;\n    }\n\n    @Override\n    public void preApply(ITargetClassContext context) {\n    }\n\n    @Override\n    public void postApply(ITargetClassContext context) {\n        Map<String, List<Runnable[]>> relevant = QUEUED_INJECTIONS.get(context);\n        if (relevant == null) {\n            return;\n        }\n        for (List<Runnable[]> queuedInjections : relevant.values()) {\n            for (Runnable[] injection : queuedInjections) {\n                injection[0].run();\n            }\n            for (Runnable[] injection : queuedInjections) {\n                injection[1].run();\n            }\n        }\n        QUEUED_INJECTIONS.remove(context);\n    }\n\n    @Override\n    public void export(MixinEnvironment env, String name, boolean force, ClassNode classNode) {\n    }\n\n    private static Map<String, List<Runnable[]>> initializeMap() {\n        Map<String, List<Runnable[]>> result = new LinkedHashMap<>();\n        result.put(\"ModifyExpressionValue\", new ArrayList<>());\n        result.put(\"WrapWithCondition\", new ArrayList<>());\n        result.put(\"WrapOperation\", new ArrayList<>());\n        return result;\n    }\n}\n"
+    },
+    {
+      "name": "WrapOperationInjector",
+      "purpose": "staticness check and exact operation handler construction",
+      "source_identity": {
+        "size_bytes": 23201,
+        "sha256": "0d14e7e748e79117d0273044487a8ea19eba8f680845ade172e4c12ce3c89b79",
+        "git_blob": "314c6a9c621aba0367dec7466591e710dd693e40"
+      },
+      "source_url": "https://api.github.com/repos/LlamaLad7/MixinExtras/contents/src/main/java/com/llamalad7/mixinextras/injector/wrapoperation/WrapOperationInjector.java?ref=b78912113b5b037dfd27d4b651231fd6895243bb",
+      "line_start": 37,
+      "line_end": 118,
+      "utf8_byte_start": 1719,
+      "utf8_byte_end_exclusive": 5827,
+      "selection_identity": {
+        "size_bytes": 4108,
+        "sha256": "e933f58c8a2510b4f1688eacdc3f46faf24dd5de6703b87fff48d67027caaa85",
+        "git_blob": "0e3870379b10ab732c476467c4cde6b295addf5c"
+      },
+      "text": "    public WrapOperationInjector(InjectionInfo info) {\n        super(info, \"@WrapOperation\");\n    }\n\n    @Override\n    protected void inject(Target target, InjectionNode initialNode) {\n        InjectionNode node = InsnExpander.doExpansion(initialNode, target, info);\n\n        this.checkTargetModifiers(target, false);\n        StackExtension stack = new StackExtension(target);\n        OperationType operation = operationTypes.stream()\n                .map(it -> it.make(target, node, stack))\n                .filter(Objects::nonNull)\n                .filter(OperationType::validate)\n                .findFirst()\n                .orElseThrow(\n                        () -> CompatibilityHelper.makeInvalidInjectionException(\n                                this.info,\n                                String.format(\n                                        \"%s annotation is targeting an invalid insn in %s in %s\",\n                                        this.annotationType, target, this\n                                )\n                        )\n                );\n        this.wrapOperation(target, operation, stack);\n    }\n\n    private void wrapOperation(Target target, OperationType operation, StackExtension stack) {\n        InsnList insns = new InsnList();\n        InjectionNode node = operation.node;\n        Type[] argTypes = getCurrentArgTypes(node);\n        Type returnType = getReturnType(node);\n\n        AbstractInsnNode champion = this.invokeHandler(target, operation, node, argTypes, returnType, insns, stack);\n        operation.afterHandlerCall(insns, champion);\n\n        AbstractInsnNode finalTarget = node.getCurrentTarget();\n        target.wrapNode(finalTarget, champion, insns, new InsnList());\n        node.decorate(Decorations.WRAPPED, true);\n        target.insns.remove(finalTarget);\n    }\n\n    private AbstractInsnNode invokeHandler(Target target, OperationType operation, InjectionNode node, Type[] argTypes, Type returnType, InsnList insns, StackExtension stack) {\n        InjectorData handler = new InjectorData(target, \"operation wrapper\");\n        boolean hasExtraThis = node.isReplaced() && node.getCurrentTarget().getOpcode() != Opcodes.INVOKESTATIC;\n        if (hasExtraThis) {\n            // We will add the extra `this` in ourselves in the generated bridge method later.\n            argTypes = ArrayUtils.remove(argTypes, 0);\n        }\n        Type[] originalArgs = getOriginalArgTypes(node);\n        this.validateParams(handler, returnType, ArrayUtils.add(originalArgs, operationType));\n\n        // Store *all* the args, including ones added by redirectors and previous operation wrappers.\n        // Excess ones will be bound to the lambda.\n        int[] argMap = this.storeArgs(target, argTypes, insns, 0);\n        if (hasExtraThis) {\n            insns.add(new InsnNode(Opcodes.POP));\n        }\n\n        if (!this.isStatic) {\n            insns.add(new VarInsnNode(Opcodes.ALOAD, 0));\n        }\n        // Push the args which should go to the handler method.\n        this.pushArgs(this.methodArgs, insns, argMap, 0, originalArgs.length);\n        // Push the receiver of the bridge method (if applicable) and any captured parameters it will need.\n        if (hasExtraThis) {\n            insns.add(new VarInsnNode(Opcodes.ALOAD, 0));\n        }\n        this.pushArgs(argTypes, insns, argMap, originalArgs.length, argMap.length);\n        // The trailing params are any arguments which come after the original args, and should therefore be bound to the lambda.\n        this.makeOperation(operation, originalArgs, returnType, insns, hasExtraThis, ArrayUtils.subarray(argTypes, originalArgs.length, argTypes.length));\n        if (handler.captureTargetArgs > 0) {\n            this.pushArgs(target.arguments, insns, target.getArgIndices(), 0, handler.captureTargetArgs);\n        }\n\n        stack.receiver(this.isStatic);\n        stack.extra(1); // Operation\n        stack.capturedArgs(target.arguments, handler.captureTargetArgs);\n\n        AbstractInsnNode result = super.invokeHandler(insns);\n        InjectorUtils.coerceReturnType(handler, insns, returnType);\n        return result;"
+    },
+    {
+      "name": "Injector",
+      "purpose": "static handler permitted in instance/static target",
+      "source_identity": {
+        "size_bytes": 31878,
+        "sha256": "10da667a56560546010cb062d26c8041412b6ed93f4845681ec2da30b0413562",
+        "git_blob": "a9d2236f02f2c707c8ec9d9c39102d5bda31816e"
+      },
+      "source_url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/code/Injector.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97",
+      "line_start": 357,
+      "line_end": 373,
+      "utf8_byte_start": 13233,
+      "utf8_byte_end_exclusive": 14087,
+      "selection_identity": {
+        "size_bytes": 854,
+        "sha256": "0418717070e18346014edc9ade47466d0130b52f45cae33661681e9b251ec273",
+        "git_blob": "1c5a5480ea7d2c8fec1d18abce34c1b2e33d3a0a"
+      },
+      "text": "\n    /**\n     * Check that the <tt>static</tt> modifier of the target method matches the\n     * handler\n     * \n     * @param target Target to check\n     * @param exactMatch True if static must match, false to only check if an\n     *      instance handler is targetting a static method\n     */\n    protected final void checkTargetModifiers(Target target, boolean exactMatch) {\n        if (exactMatch && target.isStatic != this.isStatic) {\n            throw new InvalidInjectionException(this.info, String.format(\"'static' modifier of handler method does not match target in %s\", this));\n        } else if (!exactMatch && !this.isStatic && target.isStatic) {\n            throw new InvalidInjectionException(this.info,\n                    String.format(\"non-static callback method %s targets a static method which is not supported\", this));\n        }\n    }"
+    },
+    {
+      "name": "Local",
+      "purpose": "args-only annotation contract",
+      "source_identity": {
+        "size_bytes": 2429,
+        "sha256": "bb4c0c048a4bb13d9f6de4a8335d11a13c464d27168fbc8da59710f6e5469937",
+        "git_blob": "05259f5b5ac333656a5a51ec1ee0e8da101d238a"
+      },
+      "source_url": "https://api.github.com/repos/LlamaLad7/MixinExtras/contents/src/main/java/com/llamalad7/mixinextras/sugar/Local.java?ref=b78912113b5b037dfd27d4b651231fd6895243bb",
+      "line_start": 1,
+      "line_end": 63,
+      "utf8_byte_start": 0,
+      "utf8_byte_end_exclusive": 2429,
+      "selection_identity": {
+        "size_bytes": 2429,
+        "sha256": "bb4c0c048a4bb13d9f6de4a8335d11a13c464d27168fbc8da59710f6e5469937",
+        "git_blob": "05259f5b5ac333656a5a51ec1ee0e8da101d238a"
+      },
+      "text": "package com.llamalad7.mixinextras.sugar;\n\nimport com.llamalad7.mixinextras.expression.Definition;\n\nimport java.lang.annotation.ElementType;\nimport java.lang.annotation.Retention;\nimport java.lang.annotation.RetentionPolicy;\nimport java.lang.annotation.Target;\n\n/**\n * <b>These docs are for using @Local as a <i>sugar</i>. For its use in expressions, see {@link Definition}.</b>\n * <p>\n * Allows you to capture local variables wherever you need them. The annotated parameter's type must either match the\n * target variable's type, or be the corresponding\n * {@link com.llamalad7.mixinextras.sugar.ref.LocalRef LocalRef}\n * type. In the latter case you can both read from and write to the target variable.\n * <p>\n * Targeting the variables can be done in 2 ways:\n * <ul>\n *     <li><b>Explicit Mode</b>: The variable to target is determined by {@code ordinal}, {@code index} or {@code name}.</li>\n *     <li><b>Implicit Mode</b>: You don't specify any of the above. If there is exactly one variable of the targeted type\n *     available, that will be targeted. If not, an error is thrown.</li>\n * </ul>\n * See <a href=\"https://github.com/LlamaLad7/MixinExtras/wiki/Local\">the wiki article</a> for more info.\n */\n@Target(ElementType.PARAMETER)\n@Retention(RetentionPolicy.CLASS)\npublic @interface Local {\n    /**\n     * Whether to print a table of the available variables so you can determine the right discriminators to use.\n     * <b>This will abort the injection.</b>\n     */\n    boolean print() default false;\n\n    /**\n     * The index of the local variable by type. E.g. if there are 3 {@code String} variables, an ordinal of 2 would\n     * target the 3rd one.\n     */\n    int ordinal() default -1;\n\n    /**\n     * The LVT index of the local variable. Get this from the bytecode or using {@link Local#print}. This is generally\n     * more brittle than {@code ordinal}.\n     */\n    int index() default -1;\n\n    /**\n     * Names of the local variable. <b>This will not work on obfuscated code like Minecraft</b>. For targeting\n     * unobfuscated code this is normally the least brittle option.\n     */\n    String[] name() default {};\n\n    /**\n     * Whether only the method's parameters should be included. This makes the capture more efficient.\n     */\n    boolean argsOnly() default false;\n\n    /**\n     * Specifies the type of this local. Only for use in {@link Definition}s.\n     */\n    Class<?> type() default void.class;\n}\n"
+    },
+    {
+      "name": "LocalSugarApplicator",
+      "purpose": "plain argument capture loads without mutable LocalRef",
+      "source_identity": {
+        "size_bytes": 6540,
+        "sha256": "a7647a531b5226356ce33c82ef14e08646c9d8939cd5eacd49ceb1c5ca90bc28",
+        "git_blob": "5483fd34c1fb30b08cd66bfe900f4e3a0515cc2f"
+      },
+      "source_url": "https://api.github.com/repos/LlamaLad7/MixinExtras/contents/src/main/java/com/llamalad7/mixinextras/sugar/impl/LocalSugarApplicator.java?ref=b78912113b5b037dfd27d4b651231fd6895243bb",
+      "line_start": 23,
+      "line_end": 70,
+      "utf8_byte_start": 1059,
+      "utf8_byte_end_exclusive": 3467,
+      "selection_identity": {
+        "size_bytes": 2408,
+        "sha256": "f21d457cd36405063dbf777ff472e892f081c1db6bd78311941ebc94c47a1e22",
+        "git_blob": "4656b7b7d1a039b942eafe3658166445b33b335b"
+      },
+      "text": "class LocalSugarApplicator extends SugarApplicator {\n    private final boolean isArgsOnly;\n    private final Type targetLocalType = LocalRefUtils.getTargetType(this.paramType, this.paramGeneric);\n    private final boolean isMutable = targetLocalType != paramType;\n\n    LocalSugarApplicator(InjectionInfo info, SugarParameter parameter) {\n        super(info, parameter);\n        this.isArgsOnly = Annotations.getValue(sugar, \"argsOnly\", (Boolean) false);\n    }\n\n    @Override\n    void validate(Target target, InjectionNode node) {\n        LocalVariableDiscriminator discriminator = LocalVariableDiscriminator.parse(sugar);\n        Context context = InjectorUtils.getOrCreateLocalContext(target, node, info, targetLocalType, isArgsOnly);\n        if (discriminator.printLVT()) {\n            InjectorUtils.printLocals(target, node.getCurrentTarget(), context, discriminator, targetLocalType, isArgsOnly);\n            info.addCallbackInvocation(info.getMethod());\n            throw new SugarApplicationException(\"Application aborted because locals are being printed instead.\");\n        }\n        try {\n            if (discriminator.findLocal(context) < 0) {\n                throw new SugarApplicationException(\"Unable to find matching local!\");\n            }\n        } catch (InvalidImplicitDiscriminatorException e) {\n            throw new SugarApplicationException(\"Invalid implicit variable discriminator: \", e);\n        }\n    }\n\n    @Override\n    void prepare(Target target, InjectionNode node) {\n        InjectorUtils.getOrCreateLocalContext(target, node, info, targetLocalType, isArgsOnly);\n    }\n\n    @Override\n    void inject(Target target, InjectionNode node, StackExtension stack) {\n        LocalVariableDiscriminator discriminator = LocalVariableDiscriminator.parse(sugar);\n        Context context = InjectorUtils.getOrCreateLocalContext(target, node, info, targetLocalType, isArgsOnly);\n        int index = discriminator.findLocal(context);\n        if (index < 0) {\n            throw new SugarApplicationException(\"Failed to match a local, this should have been caught during validation.\");\n        }\n        if (isMutable) {\n            initAndLoadLocalRef(target, node, index, stack);\n        } else {\n            stack.extra(targetLocalType.getSize());\n            target.insns.insertBefore(node.getCurrentTarget(), new VarInsnNode(targetLocalType.getOpcode(Opcodes.ILOAD), index));\n        }\n    }"
+    },
+    {
+      "name": "LocalVariableDiscriminator",
+      "purpose": "args-only context excludes body locals",
+      "source_identity": {
+        "size_bytes": 15040,
+        "sha256": "929abcfe05e9af583c95a08ae3d545ac243868ea2ab20f27b9e579ca26564bdc",
+        "git_blob": "676665b311a000d888b312f7aac543dbf75da3f8"
+      },
+      "source_url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/modify/LocalVariableDiscriminator.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97",
+      "line_start": 141,
+      "line_end": 178,
+      "utf8_byte_start": 4761,
+      "utf8_byte_end_exclusive": 6552,
+      "selection_identity": {
+        "size_bytes": 1791,
+        "sha256": "a6c405fae77e8ed1356ac7fb37663c334dc47558c25a2d0468f1b46e6a1cc4e8",
+        "git_blob": "1462f6e31cf47e4d1d5420ede3e7e965520c91dd"
+      },
+      "text": "        public Context(InjectionInfo info, Type returnType, boolean argsOnly, Target target, AbstractInsnNode node) {\n            this.info = info;\n            this.isStatic = Bytecode.isStatic(target.method);\n            this.returnType = returnType;\n            this.target = target;\n            this.node = node;\n            this.baseArgIndex = this.isStatic ? 0 : 1;\n            this.locals = this.initLocals(target, argsOnly, node);\n            this.initOrdinals();\n        }\n\n        private Local[] initLocals(Target target, boolean argsOnly, AbstractInsnNode node) {\n            if (!argsOnly) {\n                LocalVariableNode[] locals = Locals.getLocalsAt(target.classNode, target.method, node, org.spongepowered.asm.mixin.FabricUtil.getCompatibility(info));\n                if (locals != null) {\n                    Local[] lvt = new Local[locals.length];\n                    for (int l = 0; l < locals.length; l++) {\n                        if (locals[l] != null) {\n                            lvt[l] = new Local(locals[l].name, Type.getType(locals[l].desc));\n                        }\n                    }\n                    return lvt;\n                }\n            }\n            \n            Local[] lvt = new Local[this.baseArgIndex + Bytecode.getArgsSize(target.arguments)];\n            if (!this.isStatic) {\n                lvt[0] = new Local(\"this\", Type.getObjectType(target.classNode.name));\n            }\n            for (int local = this.baseArgIndex, arg = 0; local < lvt.length; local++) {\n                Type argType = target.arguments[arg++];\n                lvt[local] = new Local(\"arg\" + local, argType);\n                if (argType.getSize() == 2) {\n                    lvt[++local] = null;\n                }\n            }\n            return lvt;\n        }"
+    },
+    {
+      "name": "LocalVariableDiscriminator",
+      "purpose": "implicit exact-type uniqueness failure",
+      "source_identity": {
+        "size_bytes": 15040,
+        "sha256": "929abcfe05e9af583c95a08ae3d545ac243868ea2ab20f27b9e579ca26564bdc",
+        "git_blob": "676665b311a000d888b312f7aac543dbf75da3f8"
+      },
+      "source_url": "https://api.github.com/repos/FabricMC/Mixin/contents/src/main/java/org/spongepowered/asm/mixin/injection/modify/LocalVariableDiscriminator.java?ref=5c563d94c8612b8cdaa876dc6c7b47d51cd59b97",
+      "line_start": 320,
+      "line_end": 371,
+      "utf8_byte_start": 11129,
+      "utf8_byte_end_exclusive": 12948,
+      "selection_identity": {
+        "size_bytes": 1819,
+        "sha256": "6dd29aa517ed5abc37dcd059e7a8d62443d6bdcb2c8e82174cdc983b36b7a828",
+        "git_blob": "6fe5b096d95a621e0c342ad2e8bab2dc96f2913a"
+      },
+      "text": "    /**\n     * If the user specifies no values for <tt>ordinal</tt>, <tt>index</tt> or \n     * <tt>names</tt> then we are considered to be operating in \"implicit mode\"\n     * where only a single local variable of the specified type is expected to\n     * exist.\n     * \n     * @param context Target context\n     * @return true if operating in implicit mode\n     */\n    protected boolean isImplicit(final Context context) {\n        return this.ordinal < 0 && this.index < context.baseArgIndex && this.names.isEmpty();\n    }\n\n    /**\n     * Find a local variable for the specified context\n     * \n     * @param context search context\n     * @return index of local or -1 if not found\n     */\n    public int findLocal(Context context) {\n        if (this.isImplicit(context)) {\n            return this.findImplicitLocal(context);\n        }\n        return this.findExplicitLocal(context);\n    }\n\n    /**\n     * Find an implicit local, this means that we expect exactly 1 variable with\n     * the specified type in scope, if more than one is found then we throw an\n     * {@link InvalidImplicitDiscriminatorException}\n     * \n     * @param context search context\n     * @return local variable index\n     */\n    private int findImplicitLocal(final Context context) {\n        int found = 0;\n        int count = 0;\n        for (int index = context.baseArgIndex; index < context.locals.length; index++) {\n            Local local = context.locals[index];\n            if (local == null || !local.type.equals(context.returnType)) {\n                continue;\n            }\n            count++;\n            found = index;\n        }\n        \n        if (count == 1) {\n            return found;\n        }\n\n        throw new InvalidImplicitDiscriminatorException(\"Found \" + count + \" candidate variables but exactly 1 is required.\");\n    }"
+    },
+    {
+      "name": "ServerLevel",
+      "purpose": "declared captured ProfilerFiller and TickRateManager types",
+      "source_identity": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/8ea26a88f5885242ee58dd0bfa5c877827b977b0",
+      "line_start": 333,
+      "line_end": 337,
+      "utf8_byte_start": 15762,
+      "utf8_byte_end_exclusive": 16024,
+      "selection_identity": {
+        "size_bytes": 262,
+        "sha256": "88e89d8d4cc45a0ad14c50f2576d960ec86a3cef56457a7d2bfd5c5480f8150d",
+        "git_blob": "91aa1d1881d1f1915431a8a48150229692db63df"
+      },
+      "text": "    public void tick(BooleanSupplier p_8794_) {\n        ProfilerFiller profilerfiller = this.getProfiler();\n        this.handlingTick = true;\n        TickRateManager tickratemanager = this.tickRateManager();\n        boolean flag = tickratemanager.runsNormally();"
+    },
+    {
+      "name": "ServerLevel",
+      "purpose": "excluded two-Entity tickPassenger method and fourth isRemoved call",
+      "source_identity": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/8ea26a88f5885242ee58dd0bfa5c877827b977b0",
+      "line_start": 784,
+      "line_end": 790,
+      "utf8_byte_start": 35219,
+      "utf8_byte_end_exclusive": 35612,
+      "selection_identity": {
+        "size_bytes": 393,
+        "sha256": "57a1af7f4a09d27a9a9adfd49594a63d9a42b146acdc0132af257c60fce4eb32",
+        "git_blob": "16592702cc24bd0351fd402c8d40e6bb4b7bb37d"
+      },
+      "text": "    private void tickPassenger(Entity p_8663_, Entity p_8664_) {\n        if (p_8664_.isRemoved() || p_8664_.getVehicle() != p_8663_) {\n            p_8664_.stopRiding();\n        } else if (p_8664_ instanceof Player || this.entityTickList.contains(p_8664_)) {\n            p_8664_.setOldPosAndRot();\n            p_8664_.tickCount++;\n            ProfilerFiller profilerfiller = this.getProfiler();"
+    },
+    {
+      "name": "ServerLevel",
+      "purpose": "exact imported argument/capture type",
+      "source_identity": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/8ea26a88f5885242ee58dd0bfa5c877827b977b0",
+      "line_start": 79,
+      "line_end": 79,
+      "utf8_byte_start": 3465,
+      "utf8_byte_end_exclusive": 3516,
+      "selection_identity": {
+        "size_bytes": 51,
+        "sha256": "2d124a7ee7c0242bdb10905124c7b1ca523e81d5486915f5b9abacde1d8191bb",
+        "git_blob": "529211690f4627013c1a5b9f997aafb1b5114e90"
+      },
+      "text": "import net.minecraft.util.profiling.ProfilerFiller;"
+    },
+    {
+      "name": "ServerLevel",
+      "purpose": "exact imported argument/capture type",
+      "source_identity": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/8ea26a88f5885242ee58dd0bfa5c877827b977b0",
+      "line_start": 84,
+      "line_end": 84,
+      "utf8_byte_start": 3715,
+      "utf8_byte_end_exclusive": 3758,
+      "selection_identity": {
+        "size_bytes": 43,
+        "sha256": "61c8f705e9fe1f2cb55b9979a2ddfa8ef88eb174079cd4b7b74229454808cc44",
+        "git_blob": "284b78e783a4d13a2d2ae0bc38e405f5c61575f9"
+      },
+      "text": "import net.minecraft.world.TickRateManager;"
+    },
+    {
+      "name": "ServerLevel",
+      "purpose": "exact imported argument/capture type",
+      "source_identity": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "source_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/8ea26a88f5885242ee58dd0bfa5c877827b977b0",
+      "line_start": 86,
+      "line_end": 86,
+      "utf8_byte_start": 3813,
+      "utf8_byte_end_exclusive": 3854,
+      "selection_identity": {
+        "size_bytes": 41,
+        "sha256": "dcbb520930c60ff82c9990968409197dfafd7d69748b61b6ab2f13835fab2ac1",
+        "git_blob": "e765db80bb7358396fa73a0e91f7177be624c7ec"
+      },
+      "text": "import net.minecraft.world.entity.Entity;"
+    }
+  ]
+}

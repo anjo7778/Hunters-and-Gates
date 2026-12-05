@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "kind": "final_journey_vehicle_evidence_package_composition_verification",
+  "complete_texts_rehashed": 35,
+  "unique_paths": 35,
+  "all_paths_under": "docs/evidence/phase6-journey-vehicle-ticking-observation/",
+  "final_candidate_copies": 7,
+  "parent_source_inputs": 3,
+  "superseded_full_inputs": 2,
+  "total_payload_bytes": 753487,
+  "role_counts": {
+    "exact_final_candidate_source_copy": 7,
+    "exact_parent_source_for_whole_reverse": 3,
+    "final_frozen_manifest_preparation_fields_preserved": 1,
+    "only_runtime_candidate_source_map": 1,
+    "complete_final_indexed_derivation": 1,
+    "complete_final_unified_patch": 1,
+    "pure_static_reproducible_author_checker": 1,
+    "2501_static_checks": 1,
+    "historical_author_freeze_review": 1,
+    "source_scope_and_limits": 1,
+    "complete_source_bound_literal_spans": 1,
+    "pinned_public_annotation_source": 1,
+    "complete_parent_static_width_checker": 1,
+    "complete_parent_fit_and_explicit_refusal_widths": 1,
+    "exact_two_span_review_correction": 1,
+    "exact_one_span_review_refinement": 1,
+    "superseded_full_reconstruction_input_not_runtime": 2,
+    "independent_final_source_API_call_review": 1,
+    "independent_full_source_proof": 1,
+    "independent_reproducible_source_checker": 1,
+    "independent_complete_primary_binding": 1,
+    "independent_root_composition_peer": 1,
+    "complete_actual_tree_directory_root_parent_proof": 1,
+    "independent_complete_tree_reencoder": 1,
+    "complete_checker_input_identity_catalog": 1,
+    "final_peer_bound_package_handoff": 1
+  },
+  "source_map": {
+    "size_bytes": 1511,
+    "sha256": "754966b280506569421dc40d7ad212e0372d40d9c1ce7e1a1e099a7899842bf1",
+    "git_blob": "dd244150fe18bf926e30547ee2653c00a54c9e76"
+  },
+  "native_peer_fresh_complete_readback": true,
+  "superseded_inputs_fresh_complete_readback": [
+    {
+      "key": "lifecycleOldFrozen",
+      "size_bytes": 2213,
+      "sha256": "ca020a07df1f79e488cc821786082f7eb19b5c17a88e41e3e274a7cfeb806af3",
+      "git_blob": "89b798b2886604d2b188480b1847e2feb89da759",
+      "superseded_reconstruction_input_only": true,
+      "full_git_readback": true
+    },
+    {
+      "key": "helperPreGuard",
+      "size_bytes": 24381,
+      "sha256": "194e3dd9f6bbc7bf92e49f343425450a123699d0c965a77ef88422154da750d7",
+      "git_blob": "de8e6024faf44c913e57c874b39436b388c6c8cf",
+      "superseded_reconstruction_input_only": true,
+      "full_git_readback": true
+    }
+  ],
+  "rows": [
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source-copies/addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78508af7bbdd063e65d55f117c8c87765bef8a77",
+      "size_bytes": 33933,
+      "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+      "role": "exact_final_candidate_source_copy"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/parent-inputs/addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e4ffb586fa52cd987bf8ef0c918957eeec6984",
+      "size_bytes": 33706,
+      "sha256": "49c8e7494c365ee7bbaa870ae72967c4bec265ebc8bfeb3541b9fe1eaac575c6",
+      "role": "exact_parent_source_for_whole_reverse"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source-copies/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4",
+      "size_bytes": 57359,
+      "sha256": "58d00508c534c35c696bac965376e526b5770cbfc8f165f36ae80f58708cc566",
+      "role": "exact_final_candidate_source_copy"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/parent-inputs/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+      "size_bytes": 57072,
+      "sha256": "75cd3ba68803653d2360ada91650f043aa6065bd55563ef50d9cca551f3b65ff",
+      "role": "exact_parent_source_for_whole_reverse"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source-copies/addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c8f220af1f898e49f019323e84520fa8dc1c65e",
+      "size_bytes": 522,
+      "sha256": "5d82e13af9c62434734c78783720e21e05af722e46c0a8e5a2839cf2efd335b8",
+      "role": "exact_final_candidate_source_copy"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/parent-inputs/addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82e0a5fe82d6b9d38091b5b1d04aefb65fe6548e",
+      "size_bytes": 418,
+      "sha256": "ad538f33ff860037268bb2eade80709fdc797980f6893979b2627cb2268c56f2",
+      "role": "exact_parent_source_for_whole_reverse"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source-copies/addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "949faf4d027e983e7953ed5072405f9d0c8f87d4",
+      "size_bytes": 24402,
+      "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+      "role": "exact_final_candidate_source_copy"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source-copies/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0467fbbc1320e8741163a9eba3f68f0bad69aa84",
+      "size_bytes": 6094,
+      "sha256": "1628e1ee19a3066658d6db95cb121512b9a7c2c117b4723af3294992cbdf1d44",
+      "role": "exact_final_candidate_source_copy"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source-copies/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db62b4a2760f7733440885617efed90b10d65ea3",
+      "size_bytes": 1725,
+      "sha256": "c7cca8ab441ccfa775deb08d95e087a7e345ed7cbe3ee19ae8c4c997dd91237a",
+      "role": "exact_final_candidate_source_copy"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source-copies/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad",
+      "size_bytes": 1577,
+      "sha256": "6626fff402292d144254d1d65ccf53b41180bf784a021d3e06096c2fd99e72f2",
+      "role": "exact_final_candidate_source_copy"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb3768b591d12cc3e8609998e4cc87d7f7ef6d03",
+      "size_bytes": 9234,
+      "sha256": "61e83f90399e993f7ba741a8e43d9ff375ee697863bb680c8e8aa57db90eeebf",
+      "role": "final_frozen_manifest_preparation_fields_preserved"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/runtime-source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd244150fe18bf926e30547ee2653c00a54c9e76",
+      "size_bytes": 1511,
+      "sha256": "754966b280506569421dc40d7ad212e0372d40d9c1ce7e1a1e099a7899842bf1",
+      "role": "only_runtime_candidate_source_map"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca6c877dc4f3d0e6ecf74db06c18099a0426912a",
+      "size_bytes": 41769,
+      "sha256": "3d698eea5d5e8a85b5b6b1e3dccd7cd9d09635f4117dc24ae7c87cda472574d5",
+      "role": "complete_final_indexed_derivation"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1d86f33d4e739987c427454634070c1b53a13b8",
+      "size_bytes": 42153,
+      "sha256": "a53060470a683f133991fa836db51d16c7f2b9df95ee775e376ddd378455cd9c",
+      "role": "complete_final_unified_patch"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fdb2ef8fb6505c3dd64cf3420fe84194707ce2f",
+      "size_bytes": 18105,
+      "sha256": "37dfd72ca58b83fce0f28e3802ed0b11d47d9de0d2d61b3fbfa6840b261c3ac8",
+      "role": "pure_static_reproducible_author_checker"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05d92fe92b07fd0e4c16e7d4a48c67833f192025",
+      "size_bytes": 139049,
+      "sha256": "ab7c927f88ef23448fd68f4cd0013be62afba37c2887fd2d62a2610f49f145d6",
+      "role": "2501_static_checks"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/source-author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6b283310641e361e9e6af4732abb1ed5e531598",
+      "size_bytes": 6979,
+      "sha256": "c27e697f484e5d5cd8ac5afa41f64c82694d3dfd10b119b35de19997d99ec1fb",
+      "role": "historical_author_freeze_review"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a71e1cfe232451f1d4f43a562f700a350498d62e",
+      "size_bytes": 8729,
+      "sha256": "5efdd65f4a0f64527858b926e01906b7cd7d23b2282b1d64a209dd0d960cd863",
+      "role": "source_scope_and_limits"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/primary-source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbce7c58b295b763f2965e1c613f623d097532ed",
+      "size_bytes": 33116,
+      "sha256": "2581628d750f3f13b8c5580167d842ba254627d5efad821283c88ba7a48ebf6a",
+      "role": "complete_source_bound_literal_spans"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/primary/WrapMethod.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5231961315150a6ddd6068cb99dea9263328dad",
+      "size_bytes": 2056,
+      "sha256": "8007a3fba4d1a017b5ceb0ee64c483c4ad73e64e63292b55b997f73bb6b5c439",
+      "role": "pinned_public_annotation_source"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/serialization-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08415a0ad5cbf625ee0671029a32a80a4e171100",
+      "size_bytes": 9555,
+      "sha256": "071383ef56ba240a211f73e65e0591a6d5cb8adbc9ba582daa0744e583cdfcdc",
+      "role": "complete_parent_static_width_checker"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/serialization-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1be535f53d410c13b02d1885b8af2413afe376c",
+      "size_bytes": 6908,
+      "sha256": "893087ed9193feac9d23ad393fa6db873622556366f7169ce10c9320d1ee74da",
+      "role": "complete_parent_fit_and_explicit_refusal_widths"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/review-corrections/lifecycle-method-correction.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84adceb43fc188fcbcf9daf8fdcc310965ebbe08",
+      "size_bytes": 5128,
+      "sha256": "fc1cf5f1f8d3728c3d89340051ddffc62da6c61b829019820148ebc1c5edd90c",
+      "role": "exact_two_span_review_correction"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/review-corrections/owner-allocation-guard.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b4ebf0f3a54c51f6bf3e6ddec5ce6243173d96d",
+      "size_bytes": 1117,
+      "sha256": "7ffad6a334a82458fe135712222c8f75a8da7b9a538393c93f720708fcea1730",
+      "role": "exact_one_span_review_refinement"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/superseded-inputs/JourneyVehicleLifecycleMixin-before-method-correction.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89b798b2886604d2b188480b1847e2feb89da759",
+      "size_bytes": 2213,
+      "sha256": "ca020a07df1f79e488cc821786082f7eb19b5c17a88e41e3e274a7cfeb806af3",
+      "role": "superseded_full_reconstruction_input_not_runtime"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/superseded-inputs/JourneyVehicleTickingObservation-before-owner-guard.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de8e6024faf44c913e57c874b39436b388c6c8cf",
+      "size_bytes": 24381,
+      "sha256": "194e3dd9f6bbc7bf92e49f343425450a123699d0c965a77ef88422154da750d7",
+      "role": "superseded_full_reconstruction_input_not_runtime"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/native-peer/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b353d16917aa04917727e0d87097f4776ba103f",
+      "size_bytes": 10257,
+      "sha256": "89d46d672724a0b96bef1270e24689dba3b6222445155e0acdfe5ef395027c5d",
+      "role": "independent_final_source_API_call_review"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/native-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd5911cd055552f63abc6bf603fcf9d959e445de",
+      "size_bytes": 47960,
+      "sha256": "26025d6bcde1a8f9af1ac883c46866c6d2cca43d54d80cc7c2013bf4a06e638e",
+      "role": "independent_full_source_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/native-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04d16266e3914cc68b93ccce68f280ef0a7ab799",
+      "size_bytes": 18962,
+      "sha256": "4d9555e078ecb760b62efeb8bbb09945c58bf61f848fcb3c4414e0b983a122ee",
+      "role": "independent_reproducible_source_checker"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/native-peer/primary-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9cbb78a35bd2c97ebd925d0f81ed14a09a68173",
+      "size_bytes": 68092,
+      "sha256": "c99eebb4c3485845b4c1687ca99c0e2f0c2d6573a5e67c3fd00f580c3bd82f39",
+      "role": "independent_complete_primary_binding"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/concrete-tree/peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c68c349b7af8c90e469b0c6400e28f0e0ef98a26",
+      "size_bytes": 7858,
+      "sha256": "c06416e9d5696b02fbb74d45e44e2585d057c3d5a345e9ba738a0a67753da499",
+      "role": "independent_root_composition_peer"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/concrete-tree/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90eb32d80631bef71bb500e63629993ebdf83cea",
+      "size_bytes": 10084,
+      "sha256": "b1c4c83844b55052799b4448dc5a3f34f6508fa7a1eef94cd4f77b5016485360",
+      "role": "complete_actual_tree_directory_root_parent_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/concrete-tree/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7b9f64eebda0c0e15e9db81fca50ef3d1e677c3",
+      "size_bytes": 8046,
+      "sha256": "83069f47b1cca34d6ee808df325752b58ab0635ed07dcd2311f6c4e024260e3b",
+      "role": "independent_complete_tree_reencoder"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/reproduction-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78db8f818ddc2cac183e975c871b004f8f35189f",
+      "size_bytes": 7168,
+      "sha256": "8d23cb3bdbe1425c6ce97d2e04152beafe0b14f079687b6bdfb0650e52594a17",
+      "role": "complete_checker_input_identity_catalog"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-observation/final-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9745b80dfa42bd3fb99b670ce8bfe7d35d6c0d11",
+      "size_bytes": 6249,
+      "sha256": "0b5ca32f4ef6d33ca907f7c9b6433e6d9be2d11ae8ce95fb0da8de3576bd6660",
+      "role": "final_peer_bound_package_handoff"
+    }
+  ],
+  "scope": "Every listed complete retained text was independently UTF8-size/SHA256/Git rehashed during final composition. Source/proof artifacts retain earlier exact upload/readback; the four independent peer artifacts and both superseded inputs were freshly read from saved Git in this final pass. This verification excludes itself and the final map to avoid circularity. It performs no new original acquisition or runtime execution.",
+  "dependency_maps": {
+    "wrapper": "d0afb2f677123eb2410ce3060832d44abdb07c84",
+    "selector": "887689e18248a875505e10f98d146b8abd63bf56"
+  }
+}

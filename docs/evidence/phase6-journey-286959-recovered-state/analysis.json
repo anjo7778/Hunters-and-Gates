@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "kind": "actual_journey286_recovered_report_watchdog_and_coverage_analysis",
+  "source_commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "run_id": 47478348972,
+  "job_id": 145543057965,
+  "outcome": "Original ordinary STEP deadline failure at border_taxi travelled checkpoint 256m; strict verifier skipped. No native acceptance or gameplay correction follows from custody recovery.",
+  "evidence": {
+    "original_report": {
+      "size_bytes": 79473,
+      "sha256": "cb2574628e9d586a4336a709a6dd8f5fbd54960dac17133407353116f96c0976",
+      "git_blob": "30cc84550b10a05736d381687eb9887302c5c84a"
+    },
+    "original_watchdog": {
+      "size_bytes": 26354,
+      "sha256": "fafc93ccc8037148475d1cf5906eb2bd5e80602c17935fb220754dd3737c1ec5",
+      "git_blob": "48a7f6965162090c5ec62d016fb7b2852ff8ac2a"
+    },
+    "derived_whole_movement": {
+      "size_bytes": 2899,
+      "sha256": "52d9c604a05909a218140a6eacbb5ee2d27c6eb094e6187b6b89c54e6f2b4bfd",
+      "git_blob": "cd9784ef908a1be0b6fdb419dd2400afe485c394"
+    },
+    "original_log": {
+      "git_blob": "865326ece447969faee1ac0250bf1d2be59363a2",
+      "size_bytes": 650253,
+      "sha256": "b703952ff9ad0fba0a7cc0a5e0dc568bbc0905e27b0ede9935d28de1e3d51270"
+    },
+    "original_log_custody": "756f35ea2874ead996d5bf79954f7a0461b4b842",
+    "original_terminal": "fe8ab3ac7edcb92e3a794b262d6a1010a1196a0c",
+    "recovery": {
+      "size_bytes": 5228,
+      "sha256": "dd3b245fa7ff7a0c5bf985f8f4b06e6d2685b10792f598cc132893c448e54ab9",
+      "git_blob": "8978fb8cda5192f2366ad727e4d53df50d0fdf7c"
+    },
+    "decoder_binding": {
+      "size_bytes": 3170,
+      "sha256": "2142912345e9d6901459ed3b742c518b2115c9889fed505f90b1243f4c0020ef",
+      "git_blob": "6598bacb152b7245c6062916d54b0c0347ebf4c0"
+    },
+    "inspection": {
+      "size_bytes": 23087,
+      "sha256": "f3f2b42249b26e779ad71bab353b2142d37d409b09bd1fa26339ada204397358",
+      "git_blob": "27202930c07cdb8dfab1da3310f6c1a70f7a3a56"
+    },
+    "prior_full_log_episode_map": "151e992073805acf7a9629a36484d09b666a2975",
+    "prior_full_81_road_rows_and_296_step_announcements": "7c5f23982141e13d450885d40c31f0bb42477677",
+    "literal_selections": {
+      "size_bytes": 80813,
+      "sha256": "db1c5b0e959a2d42491d54c9ac22de70105f1b407fc66a6d1aa468e4483f9629",
+      "git_blob": "bec076abd8ef1d62d5972bcafaa193ff91b7df96"
+    },
+    "source_selections": {
+      "size_bytes": 73780,
+      "sha256": "5854cbd12be87e784c054e68b63996ea5d3f7bbdfc3e238c464fa7b27e6d8727",
+      "git_blob": "4a1f4ade4e560df87f3c6f7c84de0f76f4637c90"
+    },
+    "complementary_native_visibility_binding": {
+      "size_bytes": 20782,
+      "sha256": "456423c7dd5b2d3f31cb0dfcd362ef4b010e6c9b5776198738a5b22507c87e14",
+      "git_blob": "d14c7b077362d3d46bf02377fad2b887e2c87be9"
+    },
+    "checker": {
+      "size_bytes": 9345,
+      "sha256": "1e19e27bb0196c86d3aaac322482572e213c1db558a9c59df1f566557d309ab4",
+      "git_blob": "155f4db3cc11cd535f63de00c323f719acb4b272"
+    },
+    "proof": {
+      "size_bytes": 2960,
+      "sha256": "9a3b92bb134d3ba85db3a16109eddaed3d4380f4a5a0e9a57f71159320464c62",
+      "git_blob": "04e910500ab32d228101133f9f2c3395a9da5a0d"
+    }
+  },
+  "deadline": {
+    "original_step": "border_taxi travelled checkpoint 256m",
+    "watchdog": {
+      "reason": "step",
+      "step_sequence": 295,
+      "step_elapsed_ms": 240089,
+      "total_elapsed_ms": 1039199,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 4500000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    },
+    "original_step_start_emitted_utc": "2026-12-05T04:39:49.3855727Z",
+    "original_failure_emitted_utc": "2026-12-05T04:43:50.2847153Z",
+    "failure_report_header_utc": "2026-12-05T04:43:49.375110374Z",
+    "watchdog_dump_header_utc": "2026-12-05T04:43:49.384545580Z",
+    "remaining_original_total_millis": 3460801,
+    "total_before_current_step_millis": 799110,
+    "assessment": "The 240000 ms ordinary road checkpoint expired at 240089 ms. The 4500000 ms total budget had 3460801 ms left. The console emission interval is 240.8991426 seconds and is not substituted for the watchdog monotonic clock. The earlier AIR total-deadline and movement/getChunk stack are different original episodes."
+  },
+  "progress_and_actors": {
+    "active_ticket": "6defa9c0-4601-42e4-82a7-7eca96121902",
+    "native_vehicle": "10dabf3a-21af-33ec-a55d-f54d2a7994c4",
+    "native_entity": "55e7f9d7-9f72-3917-b99c-785050a02161",
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "mode": "TAXI",
+    "origin": "f/0/1/bus_terminal/0",
+    "destination": "f/1/0/rail_station/0",
+    "road_distance": 1743,
+    "fare": 14,
+    "gold_after_purchase": 929921,
+    "last_report_current_gold": 929921,
+    "ticket_status": "TRAVELLING",
+    "last_report_road_tick": 11336,
+    "last_console_road_tick": 11437,
+    "last_console_native_tick": 1534,
+    "projected_route_progress": 230.353937433753,
+    "separately_accumulated_sampled_distance": 222.1973194076048,
+    "actual_checkpoint_predicate": "ride.progress >= min(256, ride.path.distance())",
+    "checkpoint_projected_shortfall_metres": 25.646062566246997,
+    "last_report_native_position": [
+      -689.146062566247,
+      71,
+      -286.4997151464179
+    ],
+    "last_report_passenger_position": [
+      -688.8335738098838,
+      71.2125,
+      -286.06220711546695
+    ],
+    "completed_scope": "295 retained checks and 21 screenshot records precede failure. The full bus_journey receipt includes native arrival/alighting, the original bus UUIDs, one fare debit, 2977 elapsed game ticks, seven explicit endpoint requests and zero corridor preload requests. Taxi ticket, boarding and initial movement were reached; taxi arrival, later journeys/reopen and full strict qualification were not reached.",
+    "interpretation": "The checkpoint uses projected path progress, not the separately logged travelled sum. No sampled gold change or vehicle UUID change is inferred beyond the retained values."
+  },
+  "sampled_plateaus": {
+    "groups": [
+      {
+        "first_line": 3239,
+        "last_line": 3246,
+        "samples": 8,
+        "world_tick_start": 6680,
+        "world_tick_end": 7386,
+        "world_tick_delta": 706,
+        "native_tick_count": 467,
+        "position": "-783.9012016435383, 72.0, -341.49067121685385",
+        "observed_distance": 78.71968840089285,
+        "emitted_timestamp_elapsed_nanos": "35300939500",
+        "emitted_timestamp_elapsed_seconds": 35.3009395,
+        "all_sampled_signal_clear": true,
+        "next_sample_line": 3247,
+        "next_sample_world_tick": 7487,
+        "next_sample_native_tick_count": 506,
+        "next_sample_distance": 89.28941822574768
+      },
+      {
+        "first_line": 3248,
+        "last_line": 3259,
+        "samples": 9,
+        "world_tick_start": 7587,
+        "world_tick_end": 8396,
+        "world_tick_delta": 809,
+        "native_tick_count": 574,
+        "position": "-777.5135184813196, 72.0, -303.88617232157213",
+        "observed_distance": 120.96999756512702,
+        "emitted_timestamp_elapsed_nanos": "40500217300",
+        "emitted_timestamp_elapsed_seconds": 40.5002173,
+        "all_sampled_signal_clear": true,
+        "next_sample_line": 3260,
+        "next_sample_world_tick": 8496,
+        "next_sample_native_tick_count": 660,
+        "next_sample_distance": 153.12137835570792
+      },
+      {
+        "first_line": 3261,
+        "last_line": 3275,
+        "samples": 15,
+        "world_tick_start": 8596,
+        "world_tick_end": 10023,
+        "world_tick_delta": 1427,
+        "native_tick_count": 703,
+        "position": "-735.8359799410216, 72.0, -286.4800895235283",
+        "observed_distance": 175.37709787117097,
+        "emitted_timestamp_elapsed_nanos": "71301450100",
+        "emitted_timestamp_elapsed_seconds": 71.3014501,
+        "all_sampled_signal_clear": true,
+        "next_sample_line": 3276,
+        "next_sample_world_tick": 10123,
+        "next_sample_native_tick_count": 748,
+        "next_sample_distance": 199.59582330040053
+      },
+      {
+        "first_line": 3277,
+        "last_line": 3281,
+        "samples": 5,
+        "world_tick_start": 10224,
+        "world_tick_end": 10629,
+        "world_tick_delta": 405,
+        "native_tick_count": 763,
+        "position": "-703.5104021207823, 72.0, -286.5009148045419",
+        "observed_distance": 207.70272673339926,
+        "emitted_timestamp_elapsed_nanos": "20197913200",
+        "emitted_timestamp_elapsed_seconds": 20.1979132,
+        "all_sampled_signal_clear": true,
+        "next_sample_line": 3282,
+        "next_sample_world_tick": 10730,
+        "next_sample_native_tick_count": 827,
+        "next_sample_distance": 222.1973194076048
+      }
+    ],
+    "summed_emitted_interval_seconds": 167.3005201,
+    "facts": "Four groups of 8/9/15/5 samples retain the same native tickCount and position while world ticks advance by 706/809/1427/405. At those samples signalReason is clear and the original log contains forward-input diagnostics. Movement resumes in the next recorded samples.",
+    "limits": "These intervals are between emitted samples, not continuous traces. Flat tickCount does not identify an entity-tick gate, prove the same Java object across the interval, or exclude a reset/reload between samples. The complete 81 road rows are preserved in the earlier literal bundle; no unrecorded middle cause is supplied."
+  },
+  "final_signal": {
+    "last_report_and_last_console_reason": "red_phase",
+    "actual_green_phase_sample": {
+      "original_log_line": 3284,
+      "world_tick": 10931,
+      "phase": 131,
+      "approach": "west",
+      "reason": "physical_head_not_green",
+      "physical_head": "red stained glass",
+      "registered": true,
+      "entities_loaded": true,
+      "entity_ticking": false
+    },
+    "source_boundary": "RoadFurnitureServer.decision first rejects a red mathematical phase. Only a green phase reads the physical head and diagnostics. RoadFurnitureServer.tick preserves generated heads until an already-present chunk, entities-loaded status and the original isPositionEntityTicking predicate permit the normal update. The actual green sample found a red physical head and false head-position entity-ticking predicate.",
+    "causal_limit": "This establishes one immediate signal-stop condition at that sample. It neither identifies which native conjunction failed nor explains the earlier clear-signal plateaus. The signal head's position predicate is not the taxi's own ticking or removal state. Red-phase rows short-circuit before physical-head readiness queries and cannot fill those missing fields."
+  },
+  "reference_and_lookup_assessment": {
+    "fixture": "Ride retains UUIDs, previous position, route and scalar progress, not an AutomobileEntity field. Each serverAwait resolves the player from the server player list, and each observe/sample reads that player's current getVehicle reference anew. It checks the AutomobileEntity type and original entity/ticket-vehicle UUIDs, but not direct reference equality with a separately resolved entity.",
+    "production_diagnostic": "Each RoadTrafficServer.diagnostics call fetches the registration and resolves level.getEntity(registration.entityId()) anew. Position, nativeTicks, input, passengers and attachment facts come from that returned AutomobileEntity. ACTIVE maps entity UUIDs to Drive(tripId,vehicleId,path), not to cached entity objects; its ordinary tick likewise performs a fresh level.getEntity for each entry.",
+    "missing_facts": "No existing sample records identity equality between p.getVehicle and the UUID lookup result, subject self isRemoved/isAddedToLevel, subject entity-tick-list membership, or the original native per-entity tick eligibility decisions. UUID equality alone does not prove uninterrupted Java-object identity across a natural unload/reload.",
+    "native_primary_scope": "Saved ServerLevel and PersistentEntitySectionManager source separates visible-entity lookup/tracking from ticking. isPositionEntityTicking requires both manager visibility.isTicking and distance-manager entity-ticking range. The original ServerLevel entity loop also checks removal/discard/frozen/range/riding conditions. FULL/read availability, fresh UUID lookup and entity-load status do not establish actual ticking. Exact selected native bodies and provenance limitations are in d14c7b."
+  },
+  "freshness": {
+    "outer_failure_header": "CityFixtureWatchdog.timedOut parses latestReport and replaces status, recorded_at, current_step, error and watchdog fields; it does not query the world or call nested observers.",
+    "retained_report": "Normal fixture reports follow step changes and the existing roughly 15-second memory cadence. native_journey_observations replaces the last value for each journey and samples a road diagnostic only after at least 100 world ticks. The recovered taxi record is tick11336; the original console later records11437, 101 ticks later. Runtime totals end at completed tick11430, seven ticks before that final console row.",
+    "movement": "Movement snapshot is explicitly current_retained_nonterminal_state with closed_nanos=0. Its snapshot_nanos1262661608878 and armed_nanos693632584703 span569029024175 ns. This is time from arm to the retained snapshot, not to watchdog expiry. A normal terminal report would close the observer, but the watchdog reuses the previous report.",
+    "memory": "The last sampled memory elapsed_seconds is1036, with integer-second truncation. It precedes the1039.199-second total timeout; the exact previous report publication wall time and each nested sample's absolute age were not retained. The rewritten outer recorded_at is not assigned to them.",
+    "native_waits": "native_waits is absent from the complete report. The writer omits that map when empty; this road checkpoint uses ordinary serverAwait/Step and does not call nativeWaitProgress. Absence does not assert no native vehicle work."
+  },
+  "movement_observation": {
+    "original_section": {
+      "schema": 1,
+      "enabled": true,
+      "snapshot_state": "current_retained_nonterminal_state",
+      "snapshot_nanos": 1262661608878,
+      "observation_cutoff_nanos": 1262661608878,
+      "armed_nanos": 693632584703,
+      "closed_nanos": 0,
+      "close_reason": "",
+      "player_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "player_identity_hash_diagnostic": 1630587749,
+      "dimension": "minecraft:overworld",
+      "armed_thread": {
+        "id": 2700,
+        "name": "Server thread"
+      },
+      "limits": {
+        "payload_lines": 2048,
+        "holder_returns_per_request": 3,
+        "active_requests": 2,
+        "first_completed": 1,
+        "active_movements": 2,
+        "payload_bytes": 65536,
+        "longest_completed": 2,
+        "latest_completed": 2
+      },
+      "scope": "Exact held actor/world/thread, original handleMovePlayer move invocation, setPosRaw target request, Level and ServerChunkCache calls. Pumped managedBlock work is masked; no unrelated worker linkage.",
+      "identity_semantics": "Reference tokens/equality are measured within one original request; identity hashes are diagnostic and not unique IDs.",
+      "future_semantics": "Only original returned references/local values and original wait/join outcomes. No future state, holder readiness, result content, or world requery.",
+      "coverage": "Cache and native early returns without a factory call are not classified further. Original method/call exceptions remain abrupt unwind; no exception cause is inferred.",
+      "counters": {
+        "movements": 200,
+        "movement_returns": 200,
+        "movement_abrupt": 0,
+        "position_calls": 0,
+        "requests": 0,
+        "request_returns": 0,
+        "request_abrupt": 0,
+        "factories": 0,
+        "schedules": 0,
+        "holder_calls": 0,
+        "waits": 0,
+        "joins": 0,
+        "masked_nested_scopes": 1797,
+        "active_scope_refusals": 0,
+        "observer_errors": 0,
+        "completed_requests": 0,
+        "total_completed_request_nanos": 0,
+        "max_completed_request_nanos": 0
+      },
+      "active_movements": [],
+      "active_requests": [],
+      "retained_completed_requests": [],
+      "completed_requests_not_retained": 0
+    },
+    "coverage": "The packet mixin wraps the one original ServerPlayer.move invocation in handleMovePlayer after validation. The recovered native packet source's passenger branch uses absMoveTo and chunkSource.move and bypasses that wrapped invocation. The Entity mixin observes only the existing short-circuit-guarded setPosRaw -> Level.getChunk call while the exact held player/world/thread MOVE scope is active.",
+    "interpretation": "200 normal scoped movement returns, zero scoped downstream position/request/factory/holder/wait/join captures,1797 masked nested scopes,zero errors/refusals and no active/retained requests provide no actual chunk request/future/holder linkage for this failure. They do not characterize passenger/native vehicle simulation, global chunk work, or every possible player movement path. No reason for the zero downstream captures is invented."
+  },
+  "runtime_memory": {
+    "full_original_values_preserved_in": "bec076abd8ef1d62d5972bcafaa193ff91b7df96",
+    "completed_server_ticks": 11431,
+    "active_ticks_at_snapshot": 1,
+    "active_transport_passes": 0,
+    "observer_errors": 0,
+    "unbalanced_contexts": 0,
+    "dropped_sessions": 0,
+    "completed_tick_seconds": 525.536142425,
+    "mean_completed_tick_millis": 45.97464285058175,
+    "max_completed_tick_seconds": 2.939397704,
+    "journey_window_completed_ticks": 9426,
+    "journey_window_tick_seconds": 446.489613966,
+    "transport_pass_count": 11334,
+    "transport_pass_seconds": 0.362035132,
+    "returned_work_ids": 4329,
+    "max_requested_work_budget": 8,
+    "max_returned_work_items": 8,
+    "budget_violations": 0,
+    "sampled_visible_chunk_holder_high_water": 6010,
+    "sampled_visible_entity_high_water": 70,
+    "sampled_loaded_levels_high_water": 19,
+    "memory_samples": 60,
+    "memory_sampled_heap_high_water_bytes": 6175125056,
+    "maximum_heap_bytes": 8589934592,
+    "last_heap_bytes": 6041396896,
+    "last_committed_bytes": 6543114240,
+    "gc": {
+      "first_elapsed_seconds": 24,
+      "last_elapsed_seconds": 1036,
+      "collection_count_delta": 463,
+      "collection_millis_delta": 20091,
+      "current_step_first_sample_seconds": 811,
+      "current_step_last_sample_seconds": 1036,
+      "current_step_collection_millis_delta": 5673
+    },
+    "limits": "Runtime tick timings cover completed MinecraftServer.tickServer calls; scheduler sleep, paused integrated-server loops and the active incomplete tick are not included. Work-list IDs are not completed trips, and visible holder/entity samples are not FULL/entity-ticking counts. GC values are sampled cumulative MXBean totals, not a synchronized stop-the-world trace. These values do not identify the road plateaus' cause or justify a heap/pacing/deadline change."
+  },
+  "watchdog_stack": {
+    "observed_threads": 34,
+    "selected_threads": 34,
+    "max_captured_frames_per_thread": 40,
+    "server_state": "RUNNABLE",
+    "server_top": "CompletableFuture.uniWhenComplete -> postComplete/postFire -> completion.run -> ChunkMap.processUnloads -> ChunkMap.tick -> ServerChunkCache.tick -> ServerLevel.tick -> MinecraftServer.tickServer",
+    "io_named_workers_timed_waiting": 8,
+    "limits": "One bounded Java stack snapshot has no request operands, future identities or object locals. It is not the earlier AIR managedBlock/getChunk stack. A processUnloads frame does not establish a long stall, a taxi unload, or linkage to a particular I/O task. Idle named workers at this instant do not establish the state of every queued producer."
+  },
+  "next_step": {
+    "behavior_correction_supported": false,
+    "concrete_missing_link": "The taxi's actual object relation and native ticking/lifecycle decisions during flat-counter intervals and final signal readiness, distinguished from snapshot age and global server work.",
+    "root_authorized_preparation": "Prepare a narrow passive witness on exact286959 after this analysis freeze. Observe already-held passenger vehicle and the original RoadTrafficServer UUID lookup result; capture direct-reference relation and original native ticking-start/end/per-entity eligibility calls for the exact trip vehicle with owner/world/thread scope. Keep non-invocation distinct from false and retain no unbounded entity references.",
+    "preservation": "No added entity/chunk request, future polling/callback, ticket, preload, pacing, clock/deadline extension, forced pose, actor replacement or guard change. Keep existing movement counters separate; preserve source/report caps and cleanup. Full source/reversal/API/independent review precedes root launch. This is a diagnostic preparation, not a claimed remedy or runtime pass."
+  }
+}

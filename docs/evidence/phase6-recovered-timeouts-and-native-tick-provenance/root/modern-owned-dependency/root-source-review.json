@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "verdict": "STATIC_SOURCE_CLEAR_FOR_CONCRETE_COMPOSITION; independent source/tree peer and hosted compile/application remain pending",
+  "source_manifest": {
+    "size_bytes": 5605,
+    "sha256": "698d957cd0d458e96320259b3c8259556ce063c8e8544f59c718ab5da2e76503",
+    "git_blob": "779a6c2881cb5110a44aa370a4b1a23f381d1515"
+  },
+  "source_map": {
+    "size_bytes": 2533,
+    "sha256": "167da4f4edda91504e519051e8f5cc6d97fdfe20c80e3bce351ec6fb6030a95e",
+    "git_blob": "f390297dd423b7f314c8742b3185c4b17dd2081d"
+  },
+  "root_static_proof": {
+    "size_bytes": 16944,
+    "sha256": "f2e6c9a99f499daaa953266d57315e8ac2325ee103bc463a4d2d6267d6e700d7",
+    "git_blob": "d9893eec1363f436e632d3e327e74ec2c300529c"
+  },
+  "wrapper_peer": {
+    "size_bytes": 2469,
+    "sha256": "7b4de7b06b3846e3c5c874f557627462c59c2257d79c64e04813b136dbab4261",
+    "git_blob": "baea4a67b1dbd30ea91f3fcfebb84a2df4a8dd92"
+  },
+  "base_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "base_tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+  "ordered_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "source_files": 4,
+  "source_replacements": 3,
+  "source_additions": 1,
+  "workflow_additions": 1,
+  "findings": [
+    "Exact native normal-return task reference is captured after original scheduling on the already-held ChunkMap and original center position; task reference, actual holder argument and matching held chunk worker admit nested synchronous old-data observations.",
+    "Original calls/results/exceptions are forwarded once; nested dependency and old-check contexts mask and restore in finally. Empty nested mask retains restoration state only. No extra query/request, future wait/callback, polling, ticket, preload, pacing or fixture bound is introduced.",
+    "Original fixtures,33 protected methods/constructors,all original workflow jobs bytes,existing future-reference caps and32KiB/512char output guards remain exact. Static projection is a bounded ASCII example with explicit overflow fallback, not runtime or universal-fit evidence.",
+    "Actual admitted task is post-arm normal return only; preexisting/replaced tasks and asynchronous scan-parent lineage remain unknown. Current findings do not prove deadlock, lost work, production cause or repair."
+  ],
+  "installed_abi_proven": false,
+  "native_acceptance": false,
+  "original_requests": 0,
+  "ref_actions": 0
+}

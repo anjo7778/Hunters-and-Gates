@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "kind": "independent_checkpoint8_actual_complete_git_tree_proof",
+  "checks_passed": 192040,
+  "inputs": {
+    "map": {
+      "size_bytes": 447257,
+      "sha256": "dc8a9a3727dfad08cddecc15d31d63630f5cb36681db6aab4b9ff45c4ceb0418",
+      "git_blob": "70c613e39f9f5efdb3ea80e5e5fa57d1074408e9"
+    },
+    "index": {
+      "size_bytes": 344650,
+      "sha256": "33cd65e974e89c9f4d96ede4e99dfda2cc1bd60b05fc2d6ff805668df866899a",
+      "git_blob": "c33768e94b7280ec254a50b136505a7d0d1c67c9"
+    },
+    "readme": {
+      "size_bytes": 8716,
+      "sha256": "a74d8b46165f3cac446b93797307787699b5904ff56d9b114d4dc156cd3f97d8",
+      "git_blob": "3882fae9f3dafe20c1b653462bc0824179dc2527"
+    },
+    "state": {
+      "size_bytes": 9502,
+      "sha256": "3b44ed4e76610d43d656f7bf285302a0f64f4d973b3b8189c8c38f412e03bae9",
+      "git_blob": "65e8408210ccb24d921678b975b2c39d38595dc2"
+    }
+  },
+  "expected": {
+    "parent": "82e82c48fc3a4d2327e47e342f221b470e407f54",
+    "parent_tree": "161d87a103e767e7b987af3475eaac133dc1ecd5",
+    "grandparent": "0d05aebf4c9de9a8aa79e3958e019ff763a9b8ec",
+    "candidate": "4716ba728a5fce0fd4668962c9a415020f6e5856",
+    "candidate_tree": "c4ca1e5d4643731b688a44aa26ae943f89a4a1a4"
+  },
+  "actual_commit_bindings": {
+    "parent": {
+      "sha": "82e82c48fc3a4d2327e47e342f221b470e407f54",
+      "tree": "161d87a103e767e7b987af3475eaac133dc1ecd5",
+      "ordered_parents": [
+        "0d05aebf4c9de9a8aa79e3958e019ff763a9b8ec"
+      ]
+    },
+    "candidate": {
+      "sha": "4716ba728a5fce0fd4668962c9a415020f6e5856",
+      "tree": "c4ca1e5d4643731b688a44aa26ae943f89a4a1a4",
+      "ordered_parents": [
+        "82e82c48fc3a4d2327e47e342f221b470e407f54"
+      ]
+    }
+  },
+  "reconstructed": {
+    "parent": {
+      "root": "161d87a103e767e7b987af3475eaac133dc1ecd5",
+      "leaf_count": 9423,
+      "directories_including_root": 1201,
+      "all_directory_hashes_match": true,
+      "canonical_leaf_tuple_digest": {
+        "size_bytes": 1561403,
+        "sha256": "8f7b6dbb8607874a3d03b11c41d4b8a45b2ac150b3dbf1a26cda452260b4f0af",
+        "git_blob": "75d5b233ba9776d3e4a58037f7347e7a4a8d3230"
+      },
+      "canonical_directory_pair_digest": {
+        "size_bytes": 123701,
+        "sha256": "8eefe4a5c182d83254b74ca7a5eac1336c84e905027b52424ad67335006b6694",
+        "git_blob": "6d15404457444bbb2ba81944eb6ce0ac1b848f7b"
+      },
+      "digest_scope": "Computed full projected API vector identities, not separately uploaded blob claims.",
+      "api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/161d87a103e767e7b987af3475eaac133dc1ecd5?recursive=1",
+      "truncated": false
+    },
+    "candidate": {
+      "root": "c4ca1e5d4643731b688a44aa26ae943f89a4a1a4",
+      "leaf_count": 9894,
+      "directories_including_root": 1322,
+      "all_directory_hashes_match": true,
+      "canonical_leaf_tuple_digest": {
+        "size_bytes": 1647074,
+        "sha256": "e7252e4649031aeace3e189bf0f9ad676d0aa3cbf4bf5a142acd137177104c1c",
+        "git_blob": "2ebd379a99525958e7c53f394ed7750084b3d5b7"
+      },
+      "canonical_directory_pair_digest": {
+        "size_bytes": 139761,
+        "sha256": "d0e2714e90eb28837b8fd321c8b0a0bc408ab4cbcec8a062b36f461fa26ea3fb",
+        "git_blob": "bc07e45d94862cfe1236689c37395f5e2a73b3c4"
+      },
+      "digest_scope": "Computed full projected API vector identities, not separately uploaded blob claims.",
+      "api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/c4ca1e5d4643731b688a44aa26ae943f89a4a1a4?recursive=1",
+      "truncated": false
+    }
+  },
+  "composition": {
+    "preserved": 9423,
+    "added": 471,
+    "replaced": 0,
+    "deleted": 0,
+    "all_additions_exact_docs_evidence": true,
+    "prior_non_evidence_leaves_unchanged": 4572,
+    "prior_workflows_unchanged": 19,
+    "prior_production_leaves_unchanged": 2653,
+    "expected_map_root": "c4ca1e5d4643731b688a44aa26ae943f89a4a1a4"
+  },
+  "frozen_documents": {
+    "README": "3882fae9f3dafe20c1b653462bc0824179dc2527",
+    "INDEX": "c33768e94b7280ec254a50b136505a7d0d1c67c9",
+    "state": "65e8408210ccb24d921678b975b2c39d38595dc2",
+    "frozen_at_utc": "2026-12-05 05:21:26 UTC",
+    "later_Ferry_outcome_not_inserted": true
+  },
+  "plan_boundary": {
+    "git_blob": "700334c43340a66672fc7d330ba03f4adb9fbddc",
+    "size_bytes": 4401199,
+    "sha256": "acb3eddc536289d7c3da46c406d45f56f54570870413df8ba5c4fbbf38cb3173",
+    "identity_basis": "Root supplied complete save/readback; independent full-plan fetch returned no decoded content and was not repeated.",
+    "independent_plan_body_rehashed": false,
+    "independent_basis": "Fresh complete recursive parent and candidate APIs plus authenticated471 additions; every intended tuple and directory reconstructed directly."
+  },
+  "actions": {
+    "original_endpoints": 0,
+    "native_or_jvm": 0,
+    "tree_writes": 0,
+    "ref_writes": 0
+  },
+  "scope": "Complete actual Git composition and frozen-document binding; no native qualification or root CAS performed."
+}

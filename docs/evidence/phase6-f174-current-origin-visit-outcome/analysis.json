@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "kind": "actual_f174_ferry_current_visit_saved_log_analysis",
+  "status": "FAILED_SCENARIO_AFTER_ACTUAL_CURRENT_VISIT_STANDING_RELEASE_CAUSE_NOT_YET_RESOLVED",
+  "source": {
+    "commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+    "tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+    "sole_parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+    "controller": "9c03297a85015a7ebb4d254cb79bd24179e1bca1",
+    "protocol_helper": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+    "world_smoke": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+    "workflow": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a",
+    "strict_verifier": {
+      "size_bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    "actual_verifier_path_entry": {
+      "path": "tools/verify_modern_ferry.py",
+      "sha": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "size": 11589,
+      "ref": "f17427ed6250b529999c92a4d1f3759df0da42cc"
+    },
+    "tree_binding": {
+      "size_bytes": 753,
+      "sha256": "b2493b777b4e2aed1524d494f253d6c4b56e5ade23c16521425e1dfee9b4ef79",
+      "git_blob": "6c517bc00f629873f2170f17f42109b58f3b752e"
+    }
+  },
+  "original": {
+    "run_id": 47481780036,
+    "job_id": 145554154029,
+    "attempt": 1,
+    "event": "push",
+    "log": {
+      "size_bytes": 824431,
+      "sha256": "17edff9c04a24697717ffc0b151e428fabdb8e5869d3558251e2b08623b1f625",
+      "git_blob": "cfccceaa47ad0fe06899d497d98eba7e0d9c7003"
+    },
+    "custody": {
+      "size_bytes": 638,
+      "sha256": "291d8e817f1eabd474556fd6567b62f47a3ed41a77b1a05d7e170c35f420feb8",
+      "git_blob": "496f3a285788cbfbeb43f61216b08d607272b890"
+    },
+    "terminal": {
+      "size_bytes": 19358,
+      "sha256": "0283345c270d90b8e373ff2c10805e16a55020db5c612b22e04f38d63971e818",
+      "git_blob": "ab9998dee34b6be11fc973a48dfea6a4353d3095"
+    }
+  },
+  "evidence": {
+    "literal_bundle": {
+      "size_bytes": 561611,
+      "sha256": "81235988ad88f8db963526b117828f672f381364bad9093c3c1b0118f0854130",
+      "git_blob": "a2bb2aac17ae99043c897e3dda195fbdc93c9f05"
+    },
+    "proof": {
+      "size_bytes": 4592,
+      "sha256": "a157513544fd818c2def2b581495d4dfd36fa7611ef4abc851c1ce6ff403707b",
+      "git_blob": "04ea3ba6522bab5e84782f91e0324144b6086105"
+    },
+    "checker": {
+      "size_bytes": 7386,
+      "sha256": "427bd26c2f23741d4de256cb3baf6bfa6a767977cc6399d686fac73a6aa71a7c",
+      "git_blob": "c74882e4bf4ba763e4dbb1312c2f7c0548863887"
+    }
+  },
+  "outcome": {
+    "native_step7": "success means the original Gradle command exited0; original log contains BUILD SUCCESSFUL, but the fixture itself failed.",
+    "strict_step8": "failure; verifier validate lines39–41 requires exact schema/fixture/source plus status passed and error null. The original exception is 'The exact coastal-ferry run did not pass.'",
+    "actual_fixture_failure": "Server log reports HG_Modern_Test drowned at05:24:46.9458496Z; client reports failure at walk through actual native open doors for coastal_ferry leg1, and walkIntoVehicle line543 throws 'The disposable native passenger died during boarding'.",
+    "subsequent_stages": "No completed boarding checkpoint, later motion/arrival/alighting/return/pause/reopen acceptance is established. Collector and upload succeeded.",
+    "checkout": "Original log142–143 records exact f174 hash. The later third-party dependency checkout at8fabccd is not the tested checkout."
+  },
+  "observed_preparation": [
+    {
+      "line": 3158,
+      "timestamp_utc": "2026-12-05T05:24:13.5451812Z",
+      "phase": "positive_same_vehicle_closure",
+      "observation_nanos": "1119268978902",
+      "client_world_game_time": 5160,
+      "position": [
+        2944.5,
+        64,
+        -1674.5
+      ],
+      "closure": true,
+      "opening": false,
+      "held": false,
+      "support": false,
+      "released": false,
+      "standing": false
+    },
+    {
+      "line": 3161,
+      "timestamp_utc": "2026-12-05T05:24:14.9451701Z",
+      "phase": "actual_current_visit_opening_observed",
+      "observation_nanos": "1120678653419",
+      "client_world_game_time": 5190,
+      "position": [
+        2940.87256625981,
+        64,
+        -1674.5
+      ],
+      "closure": true,
+      "opening": true,
+      "held": false,
+      "support": false,
+      "released": false,
+      "standing": false
+    },
+    {
+      "line": 3162,
+      "timestamp_utc": "2026-12-05T05:24:15.2469583Z",
+      "phase": "supported_goal_prepared",
+      "observation_nanos": "1120963637961",
+      "client_world_game_time": 5199,
+      "position": [
+        2939.430415904297,
+        64,
+        -1674.5
+      ],
+      "closure": true,
+      "opening": true,
+      "held": false,
+      "support": true,
+      "released": false,
+      "standing": false
+    },
+    {
+      "line": 3163,
+      "timestamp_utc": "2026-12-05T05:24:15.4456018Z",
+      "phase": "same_goal_entry_pad_recentering",
+      "observation_nanos": "1121131823353",
+      "client_world_game_time": 5201,
+      "position": [
+        2939.5039912539432,
+        64,
+        -1674.5
+      ],
+      "closure": true,
+      "opening": true,
+      "held": false,
+      "support": true,
+      "released": false,
+      "standing": false
+    },
+    {
+      "line": 3164,
+      "timestamp_utc": "2026-12-05T05:24:15.4487141Z",
+      "phase": "actual_entry_pad_restored",
+      "observation_nanos": "1121162406212",
+      "client_world_game_time": 5202,
+      "position": [
+        2939.4887788269593,
+        64,
+        -1674.5
+      ],
+      "closure": true,
+      "opening": true,
+      "held": true,
+      "support": true,
+      "released": false,
+      "standing": false
+    },
+    {
+      "line": 3165,
+      "timestamp_utc": "2026-12-05T05:24:15.4586742Z",
+      "phase": "actual_crouched_hold",
+      "observation_nanos": "1121163231740",
+      "client_world_game_time": 5202,
+      "position": [
+        2939.4887788269593,
+        64,
+        -1674.5
+      ],
+      "closure": true,
+      "opening": true,
+      "held": true,
+      "support": true,
+      "released": false,
+      "standing": false
+    },
+    {
+      "line": 3166,
+      "timestamp_utc": "2026-12-05T05:24:15.4599337Z",
+      "phase": "fresh_same_door_revalidated",
+      "observation_nanos": "1121163801731",
+      "client_world_game_time": 5202,
+      "position": [
+        2939.4887788269593,
+        64,
+        -1674.5
+      ],
+      "closure": true,
+      "opening": true,
+      "held": true,
+      "support": true,
+      "released": true,
+      "standing": false
+    },
+    {
+      "line": 3167,
+      "timestamp_utc": "2026-12-05T05:24:15.6487445Z",
+      "phase": "actual_standing_release",
+      "observation_nanos": "1121297539957",
+      "client_world_game_time": 5200,
+      "position": [
+        2939.475937771925,
+        64,
+        -1674.5
+      ],
+      "closure": true,
+      "opening": true,
+      "held": true,
+      "support": true,
+      "released": true,
+      "standing": true
+    }
+  ],
+  "preparation_interpretation": "All eight printed events bind one exact actual actor/world/ticket/leg/car/model/native-box/world-target and preparation1. Actual negative closure was observed before support completed; the current eligible opening was subsequently seen, the actual pad was recentered, crouched support was held, and actual standing release was reached. This confirms these recorded preparation transitions in this episode, not native admission. The source logs only first8 transitions and retains LAST8 plus total/omitted counts in the report, so exactly8 console rows do not establish that no later invalidation/reset/attachment event occurred.",
+  "actual_timing_seconds": {
+    "closure_to_open": 1.409674517,
+    "opening_to_standing": 0.618886538,
+    "closure_to_standing": 2.028561055
+  },
+  "clock_qualification": "Preparation and boarding client_tick fields are mc.level.getGameTime; the observed preparation value goes5202→5200 while monotonic observation_nanos and log order advance. Chronology above uses actual recorded nanos/log timestamps, not an assumed monotonic client game-time counter.",
+  "movement_chronology": [
+    {
+      "line": 3156,
+      "timestamp_utc": "2026-12-05T05:24:12.1481153Z",
+      "sample": 123,
+      "position": [
+        2944.5,
+        64,
+        -1674.5
+      ],
+      "on_ground": true,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "selected": "none",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "fleet": [
+        {
+          "destination": "-828801884811704727",
+          "origin": "5612728541553446898",
+          "moving": true,
+          "head": [
+            2940.773722552607,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "770785701698063435",
+          "door_multiplier": -1
+        }
+      ],
+      "doors": [],
+      "last_server_tick": 5124,
+      "last_native_millis": 1796448030244
+    },
+    {
+      "line": 3159,
+      "timestamp_utc": "2026-12-05T05:24:14.2480223Z",
+      "sample": 124,
+      "position": [
+        2942.815750340739,
+        64,
+        -1674.5
+      ],
+      "on_ground": true,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "selected": "none",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "fleet": [
+        {
+          "destination": "-828801884811704727",
+          "origin": "5612728541553446898",
+          "moving": false,
+          "head": [
+            2936.5,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "770785701698063435",
+          "door_multiplier": -1
+        }
+      ],
+      "doors": [],
+      "last_server_tick": 5165,
+      "last_native_millis": 1796448032294
+    },
+    {
+      "line": 3168,
+      "timestamp_utc": "2026-12-05T05:24:16.5482735Z",
+      "sample": 125,
+      "position": [
+        2938.861390810257,
+        64,
+        -1672.7742848862943
+      ],
+      "on_ground": true,
+      "below_player": "Block{minecraft:air}",
+      "selected": "770785701698063435",
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "fleet": [
+        {
+          "destination": "-828801884811704727",
+          "origin": "5612728541553446898",
+          "moving": false,
+          "head": [
+            2936.5,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": true,
+          "route": "6456240991227426451",
+          "vehicle": "770785701698063435",
+          "door_multiplier": 1
+        }
+      ],
+      "doors": [
+        {
+          "target": [
+            2938.875,
+            64.05,
+            -1670.1875
+          ],
+          "platform_valid": false,
+          "below_target": "Block{minecraft:air}",
+          "distance_squared": 6.694141258005835,
+          "native_bounds": [
+            -1.5,
+            1,
+            -1,
+            -1.125,
+            1,
+            0.75
+          ],
+          "vehicle": "770785701698063435",
+          "model": "oak_boat_medium_two_level",
+          "vertical_difference": 0.04999999999999716
+        },
+        {
+          "target": [
+            2938.875,
+            64.05,
+            -1672.8125
+          ],
+          "platform_valid": true,
+          "below_target": "Block{minecraft:air}",
+          "distance_squared": 0.004145604961002858,
+          "native_bounds": [
+            1.125,
+            1,
+            -1,
+            1.5,
+            1,
+            0.75
+          ],
+          "vehicle": "770785701698063435",
+          "model": "oak_boat_medium_two_level",
+          "vertical_difference": 0.04999999999999716
+        }
+      ],
+      "last_server_tick": 5207,
+      "last_native_millis": 1796448034394
+    },
+    {
+      "line": 3171,
+      "timestamp_utc": "2026-12-05T05:24:18.5472522Z",
+      "sample": 126,
+      "position": [
+        2938.056758676649,
+        63.5,
+        -1670.800000011921
+      ],
+      "on_ground": false,
+      "below_player": "Block{minecraft:water}[level=0]",
+      "selected": "none",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "fleet": [
+        {
+          "destination": "-828801884811704727",
+          "origin": "5612728541553446898",
+          "moving": false,
+          "head": [
+            2936.5,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": true,
+          "route": "6456240991227426451",
+          "vehicle": "770785701698063435",
+          "door_multiplier": -1
+        }
+      ],
+      "doors": [],
+      "last_server_tick": 5255,
+      "last_native_millis": 1796448036794
+    },
+    {
+      "line": 3173,
+      "timestamp_utc": "2026-12-05T05:24:20.5459935Z",
+      "sample": 127,
+      "position": [
+        2938.056758676649,
+        52.54847282020098,
+        -1670.800000011921
+      ],
+      "on_ground": false,
+      "below_player": "Block{minecraft:water}[level=0]",
+      "selected": "none",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "fleet": [
+        {
+          "destination": "-828801884811704727",
+          "origin": "5612728541553446898",
+          "moving": false,
+          "head": [
+            2936.5,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": true,
+          "route": "6456240991227426451",
+          "vehicle": "770785701698063435",
+          "door_multiplier": -1
+        }
+      ],
+      "doors": [],
+      "last_server_tick": 5295,
+      "last_native_millis": 1796448038794
+    },
+    {
+      "line": 3175,
+      "timestamp_utc": "2026-12-05T05:24:22.6454162Z",
+      "sample": 128,
+      "position": [
+        2938.056758676649,
+        50,
+        -1670.800000011921
+      ],
+      "on_ground": true,
+      "below_player": "Block{minecraft:gravel}",
+      "selected": "none",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "fleet": [
+        {
+          "destination": "-828801884811704727",
+          "origin": "5612728541553446898",
+          "moving": true,
+          "head": [
+            2941.510204,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "770785701698063435",
+          "door_multiplier": -1
+        }
+      ],
+      "doors": [],
+      "last_server_tick": 5335,
+      "last_native_millis": 1796448040794
+    }
+  ],
+  "movement_interpretation": "Sample125 is the sole selected-door diagnostic among all139 rows, with stopped/open/+1 eligible native vehicle770785701698063435 and valid-door distance_squared0.004145604961002858. Its on_ground=true over air is a sampled physics fact, not an actual native floor-match record. Sample126 is the first logged water-below observation atY63.5; the sampled vehicle is still stationary and native_doors_open=true while multiplier=-1. Sample127 falls toY52.54847282020098, and sample128 reaches gravelY50; departure motion is sampled at128. This does not identify whether a floor was acquired and cleared, a packet was rejected, an Exit arrived, or no native floor match occurred. Those calls cannot be reconstructed from the two-second sampled positions.",
+  "timetable": {
+    "entry_native_millis": 1796447807844,
+    "entry_server_tick": 676,
+    "rotation_millis": 438449,
+    "residual_millis": 83029,
+    "budget_millis": 521500,
+    "deadline_native_millis": 1796448329344,
+    "entry_active_schedule": "Vehicle -5677801806138649424 was active at the frozen entry; vehicle770785701698063435 was not. The83029ms residual belongs to entry and is not a terminal remainder.",
+    "last_logged_native_millis": 1796448063244,
+    "last_logged_server_tick": 5784,
+    "last_logged_remaining_millis": 266100,
+    "remaining_scope": "266100ms is calculated only at the final logged timetable sample, not queried at death. Actual failure predicate is passenger death, not native-schedule timeout."
+  },
+  "limits": [
+    "All139 boarding and139 timetable JSON log lines are preserved with exact line/UTF8 byte bounds; sampled rows do not record every native call.",
+    "The log's frozen timetable includes initial riding state only. Full native_waits progress and final authority state remain report-only; no claim that every server progress entry was unmounted is made here.",
+    "The existing protocol observation is written into the result report. Absence of protocol JSON in this console is not evidence of inactive observation or absent calls.",
+    "Original report/schema/status/checks, LAST8 preparation totals and native admission/floor/clear traces have not yet been acquired. No new visual claim follows from the successful ticket-frame color count.",
+    "No D172/dbee/fresh-opening predecessor cause is transferred; no forced pose, immunity, guard/timer/radius change or gameplay repair is proposed."
+  ],
+  "missing_facts_and_approved_next_step": {
+    "original_report": "Recover the complete original result.json, especially native_journey_observations coastal_ferry_leg1_fresh_ferry_window LAST8/totals, native_waits and whole native_rail_protocol_observation.",
+    "actual_call_question": "Did original startRiding match a floor; did the actual ordinary position packet reach admission and what result/operands did it return; did a real Exit or native clear follow? The current saved console cannot distinguish these.",
+    "watchdog": "Recover the exact optional watchdog if present, with its last-completed-report and missing-member limits; no fabricated snapshot.",
+    "root_authorized_reader": "Prepare only a fixed read-only adaptation retaining whole original report, whole derived protocol value and optional raw watchdog under unchanged bounds. No behavior change until that evidence is assessed.",
+    "artifact_metadata": {
+      "size_bytes": 1278,
+      "sha256": "f1f97c7948525223d6efcf39c57c9521d9d052b52fb5ad885460a4b88ca0644b",
+      "git_blob": "ec6e81f7ab4499dd438a87514c7cd71fa3920771"
+    },
+    "artifact_id": 15916983479,
+    "artifact_bytes": 169782,
+    "artifact_sha256": "cdf4ee84f10acf8118427b2d96aae34128a54f90579195a91649a654689dfa41",
+    "original_zip_requests_by_author": 0
+  },
+  "scope": "Read-only diagnosis of saved originals; no Actions log retry, artifact acquisition, source mutation, ref or runtime."
+}

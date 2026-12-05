@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "D216_actual_saved_original_text_and_source_proof",
+  "checks": 1278,
+  "exact_inputs": {
+    "recovery": {
+      "size_bytes": 16407,
+      "sha256": "cea69e6c855e27e532a61c081daea490336ae936596c132117167adc3679e72b",
+      "git_blob": "350530560994f73d1ce144252ec93ccc2f497860"
+    },
+    "inspection": {
+      "size_bytes": 28697,
+      "sha256": "99eee6fd650df47f42851bb3e068cec71b0b31a37d88c1db3c21793514becd12",
+      "git_blob": "b15364c14808ccbdc87b0d2c0c64a070c8edebe1"
+    },
+    "xml": {
+      "size_bytes": 133292,
+      "sha256": "02ec0c66e57aeed783c45995bf66daeec9c256a04be61e09fd302a1fb5cadb0c",
+      "git_blob": "d7635d338a031e3946c024521fb127149e05f2ed"
+    },
+    "source": {
+      "size_bytes": 167,
+      "sha256": "ac4ffbfbb39a119f4990e4d24c3589b7af375e5a09d8ee74a305359a8bcf42ca",
+      "git_blob": "14ae112bff8c97aa43cdf1b723b96276fd4889b7"
+    },
+    "landmark_async": {
+      "size_bytes": 11525,
+      "sha256": "f5419d593146fd0a8723858ec5e4f013df060ac7d0a0e68e08f15b8b59b7690f",
+      "git_blob": "b99dd603917bf08eb2d2abeacbd0ecdc2d4a34f8"
+    },
+    "signal_async": {
+      "size_bytes": 7794,
+      "sha256": "b3d7ad4fc82583f5cbb2b7cf2f084171ddc656f450677297001a996ece374d3f",
+      "git_blob": "3b71fe518ee949512c9166839ba9d5e5fed6a79c"
+    },
+    "landmark_failure": {
+      "size_bytes": 86658,
+      "sha256": "abbc374bc7732bc1c9570c8d4f3694f83cd9e4e2795cd3c3b44bb552921b7761",
+      "git_blob": "a4d4f6c663ad3be5a6e5919c6fef20b76a7be70c"
+    }
+  },
+  "xml": {
+    "records": 1111,
+    "unique_pairs": 1102,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "duplicate_counts": [
+      3,
+      8
+    ]
+  },
+  "landmark": {
+    "elapsed_nanos": "868803313",
+    "game_time_delta": 2299,
+    "observation_bound": 2300,
+    "retained_future_keys": 4,
+    "cap": 8,
+    "old_context_excluded": true
+  },
+  "cold_signal": {
+    "elapsed_nanos": "354303050",
+    "readiness_polls": 765,
+    "failed_waits": 164,
+    "latest_both_true": true,
+    "xml_normal_record": true
+  },
+  "source_selections": 38,
+  "source_files": 18,
+  "scope": "Pure V8 analysis over exact saved original text and primary source bytes. No decoder factory, synthetic hosted log, native runtime, artifact or original endpoint was invoked. Source semantics do not establish missing task/holder/old-region membership or eventual completion."
+}

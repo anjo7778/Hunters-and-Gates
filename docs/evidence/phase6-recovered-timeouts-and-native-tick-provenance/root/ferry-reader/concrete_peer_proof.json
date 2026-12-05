@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "kind": "independent_f174_original_reader_complete_tree_and_ready_fill_proof",
+  "checks_passed": 64,
+  "checks": [
+    {
+      "name": "full plan bytes authenticated",
+      "pass": true
+    },
+    {
+      "name": "candidate actual commit",
+      "pass": true
+    },
+    {
+      "name": "candidate actual tree",
+      "pass": true
+    },
+    {
+      "name": "candidate sole ordered parent",
+      "pass": true
+    },
+    {
+      "name": "parent actual commit",
+      "pass": true
+    },
+    {
+      "name": "parent actual tree",
+      "pass": true
+    },
+    {
+      "name": "parent sole ordered parent",
+      "pass": true
+    },
+    {
+      "name": "plan parent/tree",
+      "pass": true
+    },
+    {
+      "name": "plan candidate/tree",
+      "pass": true
+    },
+    {
+      "name": "plan ordered parent",
+      "pass": true
+    },
+    {
+      "name": "plan base ordered parent",
+      "pass": true
+    },
+    {
+      "name": "parent recursive tree complete",
+      "pass": true
+    },
+    {
+      "name": "parent exact leaf count",
+      "pass": true
+    },
+    {
+      "name": "parent exact directory count",
+      "pass": true
+    },
+    {
+      "name": "parent every actual leaf tuple equals plan",
+      "pass": true
+    },
+    {
+      "name": "parent every actual directory equals plan",
+      "pass": true
+    },
+    {
+      "name": "parent independently reencoded root",
+      "pass": true
+    },
+    {
+      "name": "parent all independently reencoded directories",
+      "pass": true,
+      "detail": {
+        "directories_checked": 941
+      }
+    },
+    {
+      "name": "candidate recursive tree complete",
+      "pass": true
+    },
+    {
+      "name": "candidate exact leaf count",
+      "pass": true
+    },
+    {
+      "name": "candidate exact directory count",
+      "pass": true
+    },
+    {
+      "name": "candidate every actual leaf tuple equals plan",
+      "pass": true
+    },
+    {
+      "name": "candidate every actual directory equals plan",
+      "pass": true
+    },
+    {
+      "name": "candidate independently reencoded root",
+      "pass": true
+    },
+    {
+      "name": "candidate all independently reencoded directories",
+      "pass": true,
+      "detail": {
+        "directories_checked": 941
+      }
+    },
+    {
+      "name": "all 7509 parent leaves preserved",
+      "pass": true
+    },
+    {
+      "name": "no replacement",
+      "pass": true
+    },
+    {
+      "name": "no deletion",
+      "pass": true
+    },
+    {
+      "name": "exact sole new ready wrapper",
+      "pass": true
+    },
+    {
+      "name": "plan sole change",
+      "pass": true
+    },
+    {
+      "name": "independent one-add composition every tuple",
+      "pass": true
+    },
+    {
+      "name": "independent one-add root",
+      "pass": true
+    },
+    {
+      "name": "independent one-add every directory",
+      "pass": true
+    },
+    {
+      "name": "whole pending_workflow identity",
+      "pass": true
+    },
+    {
+      "name": "whole pending_spec identity",
+      "pass": true
+    },
+    {
+      "name": "whole ready_workflow identity",
+      "pass": true
+    },
+    {
+      "name": "whole ready_spec identity",
+      "pass": true
+    },
+    {
+      "name": "whole producer identity",
+      "pass": true
+    },
+    {
+      "name": "single fill literal \"ready\":false",
+      "pass": true
+    },
+    {
+      "name": "workflow exactly one ready false to true",
+      "pass": true
+    },
+    {
+      "name": "single fill literal \"ready\":true",
+      "pass": true
+    },
+    {
+      "name": "workflow full reverse",
+      "pass": true
+    },
+    {
+      "name": "single fill literal \"ready\": false",
+      "pass": true
+    },
+    {
+      "name": "spec exactly one ready false to true",
+      "pass": true
+    },
+    {
+      "name": "single fill literal \"ready\": true",
+      "pass": true
+    },
+    {
+      "name": "spec full reverse",
+      "pass": true
+    },
+    {
+      "name": "ready true only structural change",
+      "pass": true
+    },
+    {
+      "name": "ready embedded spec",
+      "pass": true
+    },
+    {
+      "name": "producer embed boundaries",
+      "pass": true
+    },
+    {
+      "name": "whole producer embedded unchanged",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved .github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved .github/workflows/modern-world.yml",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved tools/verify_modern_ferry.py",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved tools/verify_modern_smoke.py",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved tools/verify_client_smoke.py",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved .github/workflows/phase6-ferry-current-origin-visit.yml",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "pass": true
+    },
+    {
+      "name": "all thirteen original pins",
+      "pass": true
+    }
+  ],
+  "full_plan": {
+    "size_bytes": 3280686,
+    "sha256": "b54357f39984a7f236d8dacde6a3a07ff7854d529524dca0cb39238032db9abf",
+    "git_blob": "1bfe61f70849773cd009ff3a90ebaf060e2f6abf"
+  },
+  "candidate_commit": "589ee4773cc0fb73c6662cfa555ac35bdc089157",
+  "candidate_tree": "0088e7f3c5df053b650c2a1f63980a21e5976d38",
+  "ordered_parents": [
+    "f17427ed6250b529999c92a4d1f3759df0da42cc"
+  ],
+  "actual": {
+    "parent": {
+      "leaves": 7509,
+      "directories": 941,
+      "root": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+      "leaf_tuple_identity": {
+        "size_bytes": 1226159,
+        "sha256": "97469ee047bc3daf681704a2bc51896a8e1904f4c79974f7b7047ce5cc21054b",
+        "git_blob": "e24c89f62dda8f7ef728b98d69bba58412f358eb"
+      },
+      "directory_tuple_identity": {
+        "size_bytes": 93850,
+        "sha256": "546cccc1deac8c17d7fb4aae15375698f32289a27e293a205036e3440402d6c0",
+        "git_blob": "40c1be3470b2cf25703da8f5388460d67fb0ff63"
+      },
+      "all_actual_plan_and_reencoded_mismatches": 0
+    },
+    "candidate": {
+      "leaves": 7510,
+      "directories": 941,
+      "root": "0088e7f3c5df053b650c2a1f63980a21e5976d38",
+      "leaf_tuple_identity": {
+        "size_bytes": 1226308,
+        "sha256": "711a80ce1e3a71b052d9b91074555dccba889ecda7f41a7ea7801df36b3c302e",
+        "git_blob": "b0dc76b3e9e907a0303e25edc3563740841f0db2"
+      },
+      "directory_tuple_identity": {
+        "size_bytes": 93850,
+        "sha256": "38c1421765dbee237b7bc3fbe4304f2c471d725d5e832065ee261a202e3c242f",
+        "git_blob": "9627a260db457c9e9fe48e334f252aba46ed10e0"
+      },
+      "all_actual_plan_and_reencoded_mismatches": 0
+    }
+  },
+  "delta": {
+    "preserved": 7509,
+    "replacements": [],
+    "additions": [
+      {
+        "path": ".github/workflows/phase6-ferry-current-visit-originals.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e516bf70a2efde1b18fdfbc92a7826e7b88833e"
+      }
+    ],
+    "deletions": []
+  },
+  "canonical_source_pins": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "sha": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "sha": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "sha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+      "sha": "146cb14e51966dfe467262ddb5ec0d3722a20c76"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "sha": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "sha": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "sha": "69947259eb21e97670531d2ce70f5a6081900d31"
+    },
+    {
+      "path": ".github/workflows/phase6-ferry-current-origin-visit.yml",
+      "sha": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "sha": "9f45488951617244f11d0ed01b9bdb815af89581"
+    }
+  ],
+  "ready_fill": {
+    "pending_workflow": {
+      "size_bytes": 36629,
+      "sha256": "04d3e69026308896b1182bc7abf5800a0783bfcb45f90e62e03fe65f590f5551",
+      "git_blob": "c62fbbdb7123db75e424b6a53d1512f50003634a"
+    },
+    "ready_workflow": {
+      "size_bytes": 36628,
+      "sha256": "36918da07e72ae3eb9a5c12feca7d99e360da48f27a4ac9dae33f34a1db332f9",
+      "git_blob": "7e516bf70a2efde1b18fdfbc92a7826e7b88833e"
+    },
+    "pending_spec": {
+      "size_bytes": 1586,
+      "sha256": "9aed1d0067f8844f720e373a6ace853aec67bac0ca11b5c6db59692a3dcb9113",
+      "git_blob": "813a952af29d08803c6ce5a6ff522a6994b8fb70"
+    },
+    "ready_spec": {
+      "size_bytes": 1585,
+      "sha256": "45445c48e72d8335b563aafc24728ea3a59928f33bc85e9d43269eb2e0c0ad0e",
+      "git_blob": "39fcff5cc8cb5b884544509d0fb69bc92f7dac77"
+    },
+    "whole_producer": {
+      "size_bytes": 28388,
+      "sha256": "2d371dea39215414f019eb61f5f031629bcabac82645bd94ea43e5453753b9f8",
+      "git_blob": "b559dd772624301269aa3ca93fa6b7ba63a80620"
+    },
+    "changes": "Only the single embedded/top-level ready boolean in each artifact; all other bytes exact."
+  },
+  "computed_identities_scope": "Canonicalized leaf/directory tuple selections are computed identities, not separately uploaded files. All compared complete inputs came from the authenticated full plan and fresh complete APIs.",
+  "scope": "No ref or original endpoint request, archive acquisition, Python/decoder factory/native execution or acceptance claim.",
+  "checker": {
+    "size_bytes": 7302,
+    "sha256": "f180798c7f125be4713c71ac38020b4c5b00257667cc8904437f760df25c3e80",
+    "git_blob": "61946ef1db9c48d16b5dc82b2154c2badd7be3e6"
+  },
+  "fresh_api_observed_at": "2026-12-05T05:57:52.713Z",
+  "fresh_input_response_identities": {
+    "candidate_commit": {
+      "size_bytes": 1218,
+      "sha256": "af0635f0b2bf20ecea7281bd8a82fbb55d4d6cbe4100dc69d2d41ecf78df363b",
+      "git_blob": "39a234115c25a9c20db1cd0772889833918ab96d"
+    },
+    "parent_commit": {
+      "size_bytes": 1220,
+      "sha256": "6cdb2dd38286353faa87751a431b2d2f53eb1554f77b00004f36efc8bd361ac6",
+      "git_blob": "e0bc90405e4e5cad5820500f64b1477c181567d0"
+    },
+    "candidate_tree": {
+      "size_bytes": 2422501,
+      "sha256": "c59984b892eec1fd4a9bac3cc420d2c3bc4797f393ccd6069811085a4615b84d",
+      "git_blob": "ffd41f92256e6e32562d307d844d70421c065b68"
+    },
+    "parent_tree": {
+      "size_bytes": 2422224,
+      "sha256": "fba0d869401f4c2a39ff6c8baadac013ed49e5cec020908bf2348c8b66c118b6",
+      "git_blob": "b473282b6005329a3e218542a03c5b53d671e635"
+    }
+  },
+  "formatting_scope": "The pretty standalone spec and compact workflow environment scalar are JSON-identical, not byte-identical formatting. Each artifact has exactly one own ready boolean change and whole reverse equality. Whole embedded producer is byte-identical."
+}

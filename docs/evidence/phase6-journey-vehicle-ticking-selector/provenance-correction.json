@@ -1,0 +1,60 @@
+{
+  "kind": "phase6-journey-selector-provenance-correction",
+  "supersedes_analysis": {
+    "size_bytes": 9175,
+    "sha256": "8a148b3ebaf0a3ba311db4dd51129eb4c2c2c875e63593fb185277edc5a2c250",
+    "git_blob": "7ae8c43362c50af2c8ceab9289b621b637cfe0a7"
+  },
+  "corrected_analysis": {
+    "size_bytes": 9463,
+    "sha256": "573fbbd62a6841e8ea942451c674cbcebf14d9a1b74385190fe39307a92ce552",
+    "git_blob": "ed327440d9bffe8eea296b07ea73931f766416ae"
+  },
+  "sole_change": {
+    "old": "Exact contemporary regenerated ServerLevel source 8ea26a88f5885242ee58dd0bfa5c877827b977b0 is 77,451 bytes. Its provenance remains the separately recovered current source archive, not a historical source match.",
+    "new": "Exact regenerated ServerLevel source 8ea26a88f5885242ee58dd0bfa5c877827b977b0 is 77,451 bytes. Map49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513 independently binds this complete member to its historical size and SHA256 (8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925). This is an individual historical member match from the regenerated archive, not recovery of the required whole historical archive; it is not a member of the later12-source map73639ab3ecc2c337bfc7eb56a8cd8be19422b40d.",
+    "index_utf16": 1139
+  },
+  "full_forward_reverse": true,
+  "historical_map": {
+    "size_bytes": 26543,
+    "sha256": "582cbc58f7efc72edba0a61158db4c011bdcef29ec5fbfa99edfee0ed0f4ba4f",
+    "git_blob": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513"
+  },
+  "matched_member": {
+    "member": "net/minecraft/server/level/ServerLevel.java",
+    "output": "matched-members/net/minecraft/server/level/ServerLevel.java",
+    "identity": {
+      "bytes": 77451,
+      "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+      "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+    },
+    "historical_provenance": [
+      {
+        "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+        "index": 20
+      },
+      {
+        "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+        "index": 3
+      }
+    ],
+    "individual_historical_size_sha256_matched": true,
+    "historical_archive_recovered": false,
+    "stored_git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0",
+    "strict_utf8_verified": true,
+    "full_git_readback_exact": true
+  },
+  "current12_map": {
+    "size_bytes": 9302,
+    "sha256": "0680b1da7cdd50addb654615615f8b436fd0b0d54f53a2080451826eb7d398cf",
+    "git_blob": "73639ab3ecc2c337bfc7eb56a8cd8be19422b40d"
+  },
+  "current12_member_count": 12,
+  "source_proof_unchanged": {
+    "size_bytes": 19331,
+    "sha256": "9eaca41824dda615aeaf414fa23ad949b02c5b6eaf025b5231d084e5e62800b0",
+    "git_blob": "6531aee478a78af1403c320a344a193eac09e513"
+  },
+  "scope": "Only one provenance sentence corrected; selector/source/API/call-count proof unchanged. Individual historical member match is true; complete historical archive and installed-bytecode equivalence remain unproved."
+}

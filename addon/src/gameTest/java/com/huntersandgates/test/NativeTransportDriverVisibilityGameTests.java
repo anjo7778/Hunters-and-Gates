@@ -38,7 +38,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Native saved-owner lifecycle controls. The distant road is intentionally
+/** Four pending-road saved-owner lifecycle controls. Their distant road is intentionally
  * unavailable: these cases prove identity, escrow and driver retention, not
  * paid booking, commissioned roads or a completed physical journey. */
 @GameTestHolder("huntersgates")
@@ -267,6 +267,164 @@ public final class NativeTransportDriverVisibilityGameTests {
             blocks.forEach((at,state)->level.setBlock(at,state,2));
             if(!previouslyForced)level.setChunkForced(chunk.x,chunk.z,false);
             society.close();
+        }
+    }
+    /** Actual publication control on a constructed route, still without a paid
+     * booking or completed-journey claim. The four pending controls above stay
+     * independent of road readiness and of this publisher regression. */
+    @GameTest(template="empty",batch="huntersgates_native_driver_hidden_begin",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+160)
+    public static void nativeRoadBeginRejectsARegisteredHiddenBusBeforeLedgerMutation(GameTestHelper helper)throws Exception {
+        var fixture=new BeginFixture(helper);
+        NativeFixtureReadiness.run(helper,"native_driver_hidden_begin",fixture.road::entityChunksReady,160,
+                fixture::step,fixture::close,fixture::diagnostic);
+    }
+
+    private static final class BeginFixture implements AutoCloseable {
+        private final GameTestHelper helper;
+        private final NativeTransportRecoveryGameTests.Fixture road;
+        private final ServerLevel level;
+        private final TransportState.Route route;
+        private final RoadVehicleRoute.Path path;
+        private final Set<Long> hiddenChunks=new java.util.TreeSet<>();
+        private AutomobileEntity body;
+        private TransportState.Trip first,second;
+        private long publishedAt;
+        private boolean closed;
+
+        private BeginFixture(GameTestHelper helper)throws Exception {
+            this.helper=helper;road=new NativeTransportRecoveryGameTests.Fixture(helper);level=road.level;
+            var infrastructure=com.huntersandgates.city.infrastructure.InfrastructureServer.planFor(level).orElseThrow();
+            var roads=com.huntersandgates.transport.roads.RoadConstructionServer.planFor(level).orElseThrow();
+            var destination=infrastructure.facilities().stream().filter(f->!f.id().equals(road.garage.id())
+                            &&f.countryId()==road.garage.countryId()&&f.cityId()==road.garage.cityId())
+                    .min(java.util.Comparator.comparingDouble(f->f.entrance().distSqr(road.garage.entrance()))).orElseThrow();
+            path=new RoadVehicleRoute(roads).route(new com.huntersandgates.transport.RoadNetworkPlan.Point(road.garage.entrance().getX(),road.garage.entrance().getZ()),
+                    new com.huntersandgates.transport.RoadNetworkPlan.Point(destination.entrance().getX(),destination.entrance().getZ())).orElseThrow();
+            helper.assertTrue(!path.nativeObserved()&&path.distance()>=8&&path.distance()<=1024,
+                    "The publication control uses a bounded actual constructed-road route between existing fixture facilities");
+            completeRoute(roads,infrastructure,destination);
+            route=new TransportState.Route("road/native_hidden_begin",road.garage.id(),destination.id(),TransportState.Mode.BUS,
+                    road.garage.countryId(),path.distance(),7,Math.max(20,path.distance()),1,TransportState.ServiceStatus.READY,
+                    path.fingerprint(),path.references());
+            var state=TransportService.state(level.getServer());state.configure(new TransportState.Options(0,true,false,false,false,false,false));
+            state.register(route);
+        }
+
+        /** Reuse the native road/facility kernels and receipt owner already
+         * established by the recovery fixture. No geometry cache is inserted. */
+        private void completeRoute(com.huntersandgates.transport.roads.RoadConstructionPlan roads,
+                                   com.huntersandgates.city.infrastructure.InfrastructurePlan infrastructure,
+                                   com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility destination)throws Exception {
+            var chunks=new java.util.TreeSet<Long>(com.huntersandgates.transport.roads.RoadConstructionServer.requiredChunks(path.points()));
+            for(int x=destination.footprint().minX()>>4;x<=destination.footprint().maxX()>>4;x++)
+                for(int z=destination.footprint().minZ()>>4;z<=destination.footprint().maxZ()>>4;z++)chunks.add(ChunkPos.asLong(x,z));
+            var all=new java.util.TreeSet<Long>(road.chunks);all.addAll(chunks);
+            helper.assertTrue(all.size()<=64,"The explicit publication scene owns at most64 constructed native chunks");
+            var constructor=com.huntersandgates.city.infrastructure.InfrastructurePlan.class.getDeclaredConstructor(
+                    long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
+            var only=(com.huntersandgates.city.infrastructure.InfrastructurePlan)constructor.newInstance(infrastructure.seed(),
+                    infrastructure.geometryFingerprint(),infrastructure.roadFingerprint(),List.of(destination),List.of(),List.of());
+            var active=road.roads.get(level);var accessor=active.getClass().getDeclaredMethod("data");accessor.setAccessible(true);
+            var receipt=(com.huntersandgates.transport.roads.RoadConstructionSavedData)accessor.invoke(active);
+            for(long key:chunks){
+                var position=new ChunkPos(key);road.chunks.add(key);level.setChunkForced(position.x,position.z,true);level.getChunk(position.x,position.z);
+                var chunk=RoadFurnitureGameTests.chunk(level,position);
+                for(int x=position.getMinBlockX();x<=position.getMaxBlockX();x++)for(int z=position.getMinBlockZ();z<=position.getMaxBlockZ();z++)
+                    for(int y=64;y<70;y++)chunk.setBlockState(new BlockPos(x,y,z),Blocks.STONE.defaultBlockState(),false);
+                com.huntersandgates.transport.roads.RoadConstruction.build(chunk,roads);
+                com.huntersandgates.city.infrastructure.InfrastructureGeneration.build(chunk,only);
+                for(int x=position.getMinBlockX();x<=position.getMaxBlockX();x++)for(int z=position.getMinBlockZ();z<=position.getMaxBlockZ();z++)
+                    if(roads.surface(x,z).isPresent()||destination.footprint().contains(x,z))for(int y=64;y<=Math.max(road.garage.maximumY(),destination.maximumY());y++){
+                        var at=new BlockPos(x,y,z);level.setBlock(at,chunk.getBlockState(at),2);
+                        var source=chunk.getBlockEntity(at);var live=level.getBlockEntity(at);
+                        if(source!=null&&live!=null)live.loadWithComponents(source.saveWithFullMetadata(level.registryAccess()),level.registryAccess());
+                    }
+                if(roads.reservesChunk(position.x,position.z)){
+                    receipt.markComplete(position.x,position.z,roads);
+                    level.getChunk(position.x,position.z).setData(com.huntersandgates.transport.roads.RoadConstructionServer.CHUNK_PROOF,roads.fingerprint());
+                }
+                if(only.reservesChunk(position.x,position.z))road.society.active.get(level).markComplete(position.x,position.z);
+            }
+        }
+
+        private AutomobileEntity begin(TransportState.Trip trip){
+            try{
+                var method=RoadTrafficServer.class.getDeclaredMethod("begin",ServerLevel.class,TransportState.class,TransportState.Trip.class);
+                method.setAccessible(true);return (AutomobileEntity)method.invoke(null,level,TransportService.state(level.getServer()),trip);
+            }catch(java.lang.reflect.InvocationTargetException failure){
+                if(failure.getCause() instanceof RuntimeException runtime)throw runtime;
+                if(failure.getCause() instanceof Error error)throw error;
+                throw new AssertionError("Original native publication failed",failure.getCause());
+            }catch(ReflectiveOperationException unavailable){throw new AssertionError("Pinned native publication is unavailable",unavailable);}
+        }
+
+        private void step(){
+            var state=TransportService.state(level.getServer());
+            var restored=TransportService.roadPath(level,route);
+            helper.assertTrue(restored!=null&&restored.fingerprint().equals(path.fingerprint())&&restored.references().equals(path.references())
+                            &&com.huntersandgates.transport.roads.RoadConstructionServer.isReady(level,path.points()),
+                    "Production restores the same genuinely constructed route before either native publication attempt");
+            if(body==null){
+                long cycle=TransportService.clock(level.getServer());
+                first=state.book(UUID.randomUUID(),new TransportState.Actor(TransportState.ActorKind.PLAYER,road.owner.player.getUUID()),
+                        TransportState.Purpose.PERSONAL,List.of(route),cycle,"first_saved_begin_ticket");
+                second=state.book(UUID.randomUUID(),new TransportState.Actor(TransportState.ActorKind.PLAYER,road.intruder.player.getUUID()),
+                        TransportState.Purpose.PERSONAL,List.of(route),cycle,"second_saved_begin_ticket");
+                helper.assertTrue(first.departureCycle()==second.departureCycle(),"Both original saved tickets belong to the same actual bus departure");
+                body=begin(first);
+                helper.assertTrue(body!=null&&NativeEntityRegistration.contains(level,body)&&level.getEntity(body.getUUID())==body
+                                &&state.trip(first.id()).materialized(),
+                        "The first actual production begin successfully publishes its genuine native bus and materializes only its original ticket");
+                publishedAt=level.getGameTime();return;
+            }
+            if(body.tickCount==0)return;
+            helper.assertTrue(level.getGameTime()-publishedAt<80&&level.getGameTime()<body.getPersistentData().getLong("huntersgates_board_until")
+                            &&state.trip(first.id()).elapsed()==0&&!body.isRemoved(),
+                    "The same original bus has actually ticked but remains inside its unchanged native80-tick boarding halt");
+            var hitboxes=body.hitboxes.stream().filter(h->!h.isRemoved()).toList();
+            helper.assertTrue(!hitboxes.isEmpty()&&hitboxes.size()<=8
+                            &&hitboxes.stream().allMatch(h->h.automobile()==body&&NativeEntityRegistration.contains(level,h)),
+                    "Every current native hitbox is an actual registered child of the original bus");
+            hiddenChunks.add(body.chunkPosition().toLong());for(var hitbox:hitboxes)hiddenChunks.add(hitbox.chunkPosition().toLong());
+            helper.assertTrue(hiddenChunks.size()<=9&&road.chunks.containsAll(hiddenChunks)
+                            &&hiddenChunks.stream().allMatch(level::areEntitiesLoaded),
+                    "Only the exact bus and owned hitbox chunks already loaded by this bounded fixture are demoted");
+            for(long key:hiddenChunks)EntityDepartureGameTests.manager(level).updateChunkStatus(new ChunkPos(key),Visibility.HIDDEN);
+            helper.assertTrue(level.getEntity(body.getUUID())==null&&NativeEntityRegistration.contains(level,body)&&!body.isRemoved()
+                            &&hitboxes.stream().allMatch(h->level.getEntity(h.getUUID())==null&&NativeEntityRegistration.contains(level,h)),
+                    "The original bus and all its real hitboxes are HIDDEN without removal or replacement");
+            var start=path.sample(0,2);var departure=new Vec3(start.x(),start.y(),start.z());
+            helper.assertTrue(level.hasChunkAt(BlockPos.containing(departure))&&AutomobilityAdapter.clear(level,departure,3,3)
+                            &&level.getEntitiesOfClass(AutomobileEntity.class,new AABB(departure,departure).inflate(5)).isEmpty(),
+                    "Native public departure clearance and five-block vehicle exclusion are truly open; no surviving hitbox can mask the duplicate-publication defect");
+            var firstBefore=state.trip(first.id());var secondBefore=state.trip(second.id());
+            UUID registration=body.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG);var vehicleBefore=state.vehicle(registration);
+            helper.assertTrue(state.available(route)&&TransportService.clock(level.getServer())>=secondBefore.departureCycle()
+                            &&firstBefore.materialized()&&!secondBefore.materialized()&&!secondBefore.terminal()
+                            &&firstBefore.departureCycle()==secondBefore.departureCycle()&&firstBefore.elapsed()==secondBefore.elapsed()
+                            &&TransportState.sharedRoad(vehicleBefore)&&vehicleBefore.trip()==null,
+                    "The second same-departure ticket satisfies the unchanged native shared-bus preconditions immediately before begin");
+            long generation=body.getPersistentData().getLong("huntersgates_generation");CompoundTag ledger=TransportCodec.encode(state);
+            AutomobileEntity attempted=begin(secondBefore);
+            helper.assertTrue(attempted==null,"The original registered HIDDEN bus excludes a second native body with its UUID");
+            helper.assertTrue(ledger.equals(TransportCodec.encode(state))&&vehicleBefore.equals(state.vehicle(registration))
+                            &&firstBefore.equals(state.trip(first.id()))&&secondBefore.equals(state.trip(second.id()))
+                            &&body.getPersistentData().getLong("huntersgates_generation")==generation
+                            &&NativeEntityRegistration.contains(level,body)&&!body.isRemoved(),
+                    "A second real begin cannot mutate either original ticket, saved generation or ledger before rejecting the registered HIDDEN bus");
+            System.out.println("HG_NATIVE_DRIVER_VISIBILITY_PASSED scenario=HIDDEN_BEGIN original_body="+body.getUUID()+" registration="+registration
+                    +" original_generation="+generation+" hidden_chunks="+hiddenChunks.size()+" hitboxes="+hitboxes.size()+" public_clearance=true");
+            close();helper.succeed();
+        }
+
+        private String diagnostic(){return "scenario=HIDDEN_BEGIN body="+(body==null?"unpublished":body.getUUID())+" owned_chunks="+road.chunks.size();}
+        @Override public void close(){
+            if(closed)return;closed=true;
+            for(long key:hiddenChunks)EntityDepartureGameTests.manager(level).updateChunkStatus(new ChunkPos(key),Visibility.TICKING);
+            // This body was created by begin, not by Recovery.Fixture.publish.
+            // Its original/entity fields deliberately remain unused.
+            if(body!=null){body.hitboxes.forEach(Entity::discard);body.discard();}
+            road.close();
         }
     }
 }

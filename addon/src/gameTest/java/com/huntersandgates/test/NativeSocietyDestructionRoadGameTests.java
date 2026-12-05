@@ -119,7 +119,14 @@ public final class NativeSocietyDestructionRoadGameTests {
         var entry=saved.ledger().activeEntry(DestructionService.key(level,pavement)).orElseThrow();
         h.assertTrue(entry.status()==DestructionLedger.Status.DAMAGED&&level.getBlockState(pavement).isAir(),
                 "The original attack owner actually removed the recorded road block; no journal entry was synthesized");
-        h.assertTrue(!state.available(route)&&!AutomobilityAdapter.clearRoad(level,plan,point,2.5,3),
+        boolean routeDenied=!state.available(route),physicalDenied=!AutomobilityAdapter.clearRoad(level,plan,point,2.5,3);
+        if(!routeDenied||!physicalDenied) {
+            var observedState=state;var observedJournal=saved;
+            new NativeFailureObservation(h.testInfo.getTestName(),line->
+                    org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line)).capture(()->
+                    roadFailure(f,observedState,observedJournal,entry,plan,pavement,column,point,original,route,routeDenied,physicalDenied));
+        }
+        h.assertTrue(routeDenied&&physicalDenied,
                 "Both the native physical clearance and existing route ledger deny the actual hole");
         UUID other=UUID.randomUUID();
         WorldIntegrationEvents.publish(server,new WorldIntegrationEvent.IncidentRoadClosure(entry.incident(),pavement.getX(),pavement.getZ(),0));
@@ -167,6 +174,54 @@ public final class NativeSocietyDestructionRoadGameTests {
         state.advanceOffscreen(trip.id(),cycle+1002);
         h.assertTrue(state.trip(trip.id()).elapsed()==1&&state.trip(trip.id()).refundable()==4,
                 "Reopening does not credit the time the actual damaged road was unavailable");
+    }
+
+    /** Reads only the fixture's existing owners and loaded column before cleanup.
+     * It neither reconciles the journal nor opens a missing native save owner. */
+    private static Map<String,?> roadFailure(NativeTransportRecoveryGameTests.Fixture f,TransportState state,
+            DestructionSavedData journal,DestructionLedger.Entry entry,
+            com.huntersandgates.transport.roads.RoadConstructionPlan plan,BlockPos pavement,
+            com.huntersandgates.transport.roads.RoadConstructionPlan.Column column,Vec3 point,
+            net.minecraft.world.level.block.state.BlockState original,TransportState.Route route,
+            boolean routeDenied,boolean physicalDenied) {
+        var facts=new java.util.LinkedHashMap<String,Object>();
+        facts.put("route_denied",routeDenied);facts.put("physical_denied",physicalDenied);
+        facts.put("game_time",f.level.getGameTime());facts.put("dimension",f.level.dimension().location().toString());
+        facts.put("pavement",List.of(pavement.getX(),pavement.getY(),pavement.getZ()));
+        facts.put("sample",List.of(point.x,point.y,point.z));
+        facts.put("column_floor_y",column.floorY());facts.put("column_surface_y",column.surfaceY());
+        facts.put("column_shoulder",column.shoulder());facts.put("plan_fingerprint",plan.fingerprint());
+        facts.put("published_plan_same",RoadConstructionServer.planFor(f.level).orElse(null)==plan);
+        facts.put("route",route.id());facts.put("route_cell",route.roadEdges().getFirst());
+        facts.put("entry_id",entry.id());facts.put("entry_incident",entry.incident().toString());
+        facts.put("entry_dimension",entry.key().dimension());facts.put("entry_position",entry.key().position());
+        facts.put("entry_status",entry.status().name());facts.put("entry_original",entry.original());
+        facts.put("journal_revision",journal.ledger().changes());
+        facts.put("journal_current_entry_equal",journal.ledger().entry(entry.id()).filter(entry::equals).isPresent());
+        facts.put("original_matches_entry",com.huntersandgates.destruction.DestructionBlockStates.encode(original).equals(entry.original()));
+        String cell=DestructionRoadProjection.cell(entry);
+        facts.put("entry_cell",cell);facts.put("effective_cell_closed",state.closedRoadEdges().contains(cell));
+        facts.put("transport_revision",state.changes());facts.put("projection_ready",state.destructionProjectionReady());
+        var chunk=f.level.getChunkSource().getChunkNow(pavement.getX()>>4,pavement.getZ()>>4);
+        facts.put("column_chunk_loaded",chunk!=null);
+        if(chunk!=null) {
+            facts.put("current_block",com.huntersandgates.destruction.DestructionBlockStates.encode(chunk.getBlockState(pavement)));
+            facts.put("current_column_traversable",RoadConstructionServer.traversableLoaded(f.level,pavement.getX(),pavement.getZ()));
+        }
+        var cache=((com.huntersandgates.society.mixin.WorkshopDataStorageAccessor)(Object)f.level.getDataStorage()).huntersgates$cachedData();
+        var nativeOwner=cache.get("hunter_society");
+        facts.put("cached_society_owner_same",nativeOwner==f.society.data);
+        facts.put("cached_journal_same",cache.get(DestructionSavedData.NAME)==journal);
+        var services=nativeOwner instanceof SocietyServicesCarrier carrier?carrier.hg$getServices():null;
+        facts.put("cached_transport_same",services!=null&&services.transport()==state);
+        facts.put("cached_services_quarantined",nativeOwner instanceof SocietyServicesCarrier carrier&&carrier.hg$getQuarantinedServices()!=null);
+        facts.put("native_society_cycle",f.society.data.getSimulationCycle());
+        try {
+            var closed=TransportState.class.getDeclaredField("closedRoadEdges");closed.setAccessible(true);
+            var sources=(java.util.Set<?>)closed.get(state);
+            facts.put("exact_destruction_source_closed",sources.contains("destruction/"+DestructionRoadProjection.source(entry)+"/"+cell));
+        } catch(ReflectiveOperationException failure) {facts.put("source_observation_failure",failure.getClass().getName());}
+        return facts;
     }
 
     @SuppressWarnings("unchecked")

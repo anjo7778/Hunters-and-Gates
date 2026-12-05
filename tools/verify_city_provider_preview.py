@@ -75,7 +75,8 @@ def verify_native_city_frame(frame):
     distance = frame.get("native_view_distance")
     required = frame.get("required_view_chunk_count")
     loaded = frame.get("loaded_view_chunk_count")
-    if (frame.get("native_render_complete") is not True
+    if (frame.get("readiness_sample") != "after_level_before_framebuffer_readback"
+            or frame.get("native_render_complete") is not True
             or type(frame.get("rendered_sections")) is not int or frame["rendered_sections"] < 1
             or type(distance) is not int or not 8 <= distance <= 32
             or type(required) is not int or not (2 * (distance // 2) + 1) ** 2 <= required <= (2 * distance + 3) ** 2 + 9

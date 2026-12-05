@@ -95,12 +95,12 @@ class TerrainPreviewContractTest(unittest.TestCase):
                 verifier.required_frame_names({"civilization_mode": mode, "terrain_mode": terrain})
 
     def test_construction_frame_requires_full_loaded_native_view_and_completed_renderer(self):
-        complete = dict(name="downtown", native_render_complete=True, rendered_sections=100,
+        complete = dict(name="downtown", readiness_sample="after_level_before_framebuffer_readback", native_render_complete=True, rendered_sections=100,
                         native_view_distance=8, required_view_chunk_count=289, loaded_view_chunk_count=289)
         verifier.verify_native_city_frame(complete)
         for key, value in (("loaded_view_chunk_count", 288), ("native_render_complete", False),
                            ("required_view_chunk_count", 49), ("native_view_distance", 3),
-                           ("rendered_sections", 0), ("loaded_view_chunk_count", True)):
+                           ("rendered_sections", 0), ("loaded_view_chunk_count", True), ("readiness_sample", "after_readback")):
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, "full visible"):
                 verifier.verify_native_city_frame(dict(complete, **{key: value}))
         old_view = dict(complete)

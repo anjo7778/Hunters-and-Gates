@@ -512,8 +512,11 @@ public final class CityProviderPreview {
             var level=player().serverLevel();
             double x=ground.x-64,z=ground.z-64;
             int roof=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,net.minecraft.util.Mth.floor(x),net.minecraft.util.Mth.floor(z));
-            double y=Math.min(level.getMaxBuildHeight()-8,Math.max(ground.y+96,roof+24));
-            checks.add(Map.of("step","observed native skyline camera clearance","pavement_y",ground.y,"camera_column_roof_y",roof,"camera_y",y));
+            int skylineRoof=roof;
+            for(int dz=-32;dz<=32;dz+=16)for(int dx=-32;dx<=32;dx+=16)
+                skylineRoof=Math.max(skylineRoof,level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,city.getX()+dx,city.getZ()+dz));
+            double y=Math.min(level.getMaxBuildHeight()-8,Math.max(ground.y+96,skylineRoof+32));
+            checks.add(Map.of("step","observed native skyline camera clearance","pavement_y",ground.y,"camera_column_roof_y",roof,"max_observed_city_roof_y",skylineRoof,"roof_columns",25,"camera_y",y));
             setView(new Vec3(x,y,z),new Vec3(city.getX()+.5,ground.y+24,city.getZ()+.5));
             return;
         }
@@ -595,13 +598,22 @@ public final class CityProviderPreview {
         if(finished||capture==null||mc.screen!=null||mc.level==null)return;
         if(!atViewTarget()||!viewChunksReady()){captureAfter=worldFrames+60;return;}
         if(worldFrames<captureAfter)return;
-        if(civilization&&!mc.levelRenderer.hasRenderedAllSections())return;
+        final boolean renderCompleteAtCapture=mc.levelRenderer.hasRenderedAllSections();
+        if(civilization&&!renderCompleteAtCapture)return;
+        final int sectionsAtCapture=mc.levelRenderer.countRenderedSections();
+        final Map<String,Object> coverageAtCapture=viewCoverage();
         try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
             Files.createDirectories(output);var name=capture;var path=output.resolve(name+".png");image.writeToFile(path);
             var colors=new java.util.HashSet<Integer>();for(int y=0;y<image.getHeight();y+=13)for(int x=0;x<image.getWidth();x+=13)colors.add(image.getPixelRGBA(x,y));
             if(colors.size()<40)throw new IllegalStateException("Framebuffer lacks scene detail: "+name);
             var observation=new LinkedHashMap<String,Object>(Map.of("name",name,"file",path.getFileName().toString(),"sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))),"colors",colors.size(),"frame",worldFrames,"player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()),"camera_position",List.of(mc.gameRenderer.getMainCamera().getPosition().x,mc.gameRenderer.getMainCamera().getPosition().y,mc.gameRenderer.getMainCamera().getPosition().z),"yaw",mc.player.getYRot(),"pitch",mc.player.getXRot()));
-            observation.put("native_render_complete",mc.levelRenderer.hasRenderedAllSections());observation.put("rendered_sections",mc.levelRenderer.countRenderedSections());observation.putAll(viewCoverage());frames.add(observation);
+            // The screenshot is the just-rendered AFTER_LEVEL frame. Background
+            // workers can queue the NEXT rebuild during GPU readback; retain the
+            // exact readiness sample that admitted this frame, and expose both.
+            observation.put("readiness_sample","after_level_before_framebuffer_readback");
+            observation.put("native_render_complete",renderCompleteAtCapture);
+            observation.put("native_render_complete_after_readback",mc.levelRenderer.hasRenderedAllSections());
+            observation.put("rendered_sections",sectionsAtCapture);observation.putAll(coverageAtCapture);frames.add(observation);
             capture=null;report("RUNNING",null);
         }catch(Throwable error){asynchronousFailure=error;}
     }

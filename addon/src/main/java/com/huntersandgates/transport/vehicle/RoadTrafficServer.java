@@ -673,6 +673,9 @@ public final class RoadTrafficServer {
         if (!ROAD_BACKEND.ready(auto)||!RoadVehicleBackends.matchesModel(auto,v.model()) || garage == null || !CityLifeService.canUseGarage(player,garage.id()) || player.distanceToSqr(auto) > 12 * 12
                 || auto.position().distanceToSqr(Vec3.atCenterOf(garage.entrance())) > 32 * 32 || !ROAD_BACKEND.occupants(auto).isEmpty())
             return fail("Park at your garage and leave the vehicle before storing it.");
+        if(RegionalRoadVehicles.nativeModel(v)&&(!ROAD_BACKEND.grounded(auto)||Math.abs(ROAD_BACKEND.speed(auto))>.02
+                ||auto.getDeltaMovement().horizontalDistanceSqr()>.0004))
+            return fail("Stop the native vehicle on the ground at your garage before storing it.");
         state.captureVehicle(id, ROAD_BACKEND.capture(auto).toString(), v.odometer(), v.condition(), VehicleStatus.STORED);
         destroyManaged(auto); SocietyServices.changed(player.server); return ok("Vehicle, installed parts and native inventory stored together.", id);
     }

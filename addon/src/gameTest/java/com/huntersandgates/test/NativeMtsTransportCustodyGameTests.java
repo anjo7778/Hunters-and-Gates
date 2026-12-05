@@ -29,65 +29,91 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeMtsTransportCustodyGameTests {
-    @GameTest(template="empty",batch="huntersgates_native_mts_transport",timeoutTicks=340)
+    @GameTest(template="empty",batch="huntersgates_native_mts_transport",timeoutTicks=1000)
     public static void originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback(GameTestHelper helper) throws Exception {
-        var fixture=new Fixture(helper);boolean[] done={false};int[] waiting={0};
+        var fixture=new Fixture(helper);var trial=new Trial(fixture);boolean[] done={false};int[] waiting={0};
         helper.onEachTick(()->{
             if(done[0])return;
             try {
                 if(!fixture.ready()){helper.assertTrue(++waiting[0]<300,"Real garage chunks become entity-ticking");return;}
-                exercise(helper,fixture);done[0]=true;fixture.close();helper.succeed();
-            } catch(Exception|Error failure){done[0]=true;fixture.close();if(failure instanceof Error error)throw error;throw new RuntimeException(failure);}
+                if(trial.step(helper)){done[0]=true;fixture.close();helper.succeed();}
+            } catch(Exception|Error failure){done[0]=true;fixture.close();if(failure instanceof AssertionError)throw new net.minecraft.gametest.framework.GameTestAssertException(failure.toString());if(failure instanceof Error error)throw error;if(failure instanceof RuntimeException runtime)throw runtime;throw new RuntimeException(failure);}
         });
     }
 
-    private static void exercise(GameTestHelper h,Fixture f) throws Exception {
-        var level=f.city.level;var state=TransportService.state(level.getServer());
-        String key="[\"mtsofficialpack\",\"quad\",\"_white\"]";
-        String model=RoadModelBinding.mtsModelId(key);
-        h.assertTrue(MtsRoadBackend.modelKeys().get(model).equals(key),"Fixture identity comes from the actual pinned native registry");
-        UUID id=UUID.randomUUID(),entityId=UUID.randomUUID();
-        var allocated=MtsRoadBackend.INSTANCE.create(level,entityId,key,Vec3.atBottomCenterOf(f.parking.entrance()),0,false);
-        String allocatedOriginal=MtsRoadBackend.INSTANCE.capture(allocated).toString();MtsRoadBackend.INSTANCE.discard(allocated);
-        var original=new Vehicle(id,new Actor(ActorKind.PLAYER,f.owner.player.getUUID()),model,f.parking.id(),
-                VehicleStatus.STORED,entityId,null,null,-1,1200,true,Set.of(),37,91,allocatedOriginal);
-        state.registerVehicle(original);
-        h.assertTrue(!RoadTrafficServer.collect(f.stranger.player,id).ok()&&state.vehicle(id).equals(original),
-                "An unrelated player cannot collect a registered native MTS vehicle");
-        var first=RoadTrafficServer.collect(f.owner.player,id);
-        h.assertTrue(first.ok(),"Production garage publishes the exact native provider: "+first.message());
-        var body=level.getEntity(entityId);
-        h.assertTrue(body instanceof BuilderEntityExisting&&RoadVehicleBackends.INSTANCE.ready(body)
-                &&RoadVehicleBackends.matchesModel(body,model),"The registered body is native MTS with the same logical identity");
-        h.assertTrue(!RoadTrafficServer.collect(f.owner.player,id).ok(),"Repeated collection cannot publish a second native body");
-        UUID nativeId=MtsRoadBackend.nativeVehicle((BuilderEntityExisting)body).uniqueUUID;
-        UUID serial=UUID.randomUUID();body.getPersistentData().putUUID("fixture_native_serial",serial);
-        h.assertTrue(RoadTrafficServer.store(f.owner.player,id).ok()&&body.isRemoved(),"Production store captures and removes the actual native body");
-        var stored=state.vehicle(id);
-        h.assertTrue(stored.model().equals(model)&&stored.entityId().equals(entityId)&&stored.odometer()==37&&stored.condition()==91,
-                "Native storage preserves authoritative model, UUID, mileage and condition");
-        h.assertTrue(WrapperWorld.getWrapperFor(level).getEntity(nativeId)==null,"Stored native physics object leaves the native world registry");
-        var restore=RoadTrafficServer.collect(f.owner.player,id);
-        h.assertTrue(restore.ok(),"Production garage restores native escrow: "+restore.message());
-        body=level.getEntity(entityId);
-        h.assertTrue(body instanceof BuilderEntityExisting&&body.getPersistentData().getUUID("fixture_native_serial").equals(serial)
-                &&MtsRoadBackend.nativeVehicle((BuilderEntityExisting)body).uniqueUUID.equals(nativeId),
-                "The same native UUID, registration and serial survive real capture/restore");
-        h.assertTrue(RoadTrafficServer.store(f.owner.player,id).ok(),"Restored vehicle returns to the same garage escrow");
-        stored=state.vehicle(id);var bad=TagParser.parseTag(stored.nativeData());
-        var erased=bad.copy();erased.getCompound("NeoForgeData").remove(RoadVehicleBackends.PROVIDER_TAG);
-        boolean refused=false;
-        try {
-            RoadVehicleBackends.INSTANCE.restoreForModel(level,UUID.randomUUID(),"huntersgates:city_car",
-                    erased,Vec3.atBottomCenterOf(f.parking.entrance()),false);
-        } catch(IllegalArgumentException expected){refused=true;}
-        h.assertTrue(refused,"Erasing a provider tag cannot decode native MTS custody as a legacy automobile");
-        bad.getCompound("NeoForgeData").putString(RoadVehicleBackends.PROVIDER_TAG,"automobility");
-        state.captureVehicle(id,bad.toString(),stored.odometer(),stored.condition(),VehicleStatus.STORED);
-        var quarantined=state.vehicle(id);int nativeEntities=WrapperWorld.getWrapperFor(level).allEntities.size();
-        h.assertTrue(!RoadTrafficServer.collect(f.owner.player,id).ok()&&state.vehicle(id).equals(quarantined)
-                &&level.getEntity(entityId)==null&&WrapperWorld.getWrapperFor(level).allEntities.size()==nativeEntities,
-                "A changed provider envelope is refused before publication, preserving escrow and avoiding fallback or native leaks");
+    private static final class Trial {
+        final Fixture f;
+        final UUID id=UUID.randomUUID(),entityId=UUID.randomUUID(),serial=UUID.randomUUID();
+        final String key="[\"mtsofficialpack\",\"quad\",\"_white\"]";
+        final String model=RoadModelBinding.mtsModelId(key);
+        UUID nativeId;
+        int phase,waiting;
+        Trial(Fixture fixture){f=fixture;}
+        boolean step(GameTestHelper h)throws Exception{
+            var level=f.city.level;var state=TransportService.state(level.getServer());
+            if(phase==0){
+                h.assertTrue(MtsRoadBackend.modelKeys().get(model).equals(key),"Fixture identity comes from the actual pinned native registry");
+                var allocated=MtsRoadBackend.INSTANCE.create(level,entityId,key,Vec3.atBottomCenterOf(f.parking.entrance()),0,false);
+                String allocatedOriginal=MtsRoadBackend.INSTANCE.capture(allocated).toString();MtsRoadBackend.INSTANCE.discard(allocated);
+                var original=new Vehicle(id,new Actor(ActorKind.PLAYER,f.owner.player.getUUID()),model,f.parking.id(),
+                        VehicleStatus.STORED,entityId,null,null,-1,1200,true,Set.of(),37,91,allocatedOriginal);
+                state.registerVehicle(original);
+                h.assertTrue(!RoadTrafficServer.collect(f.stranger.player,id).ok()&&state.vehicle(id).equals(original),
+                        "An unrelated player cannot collect a registered native MTS vehicle");
+                var first=RoadTrafficServer.collect(f.owner.player,id);
+                h.assertTrue(first.ok(),"Production garage publishes the exact native provider: "+first.message());
+                var body=level.getEntity(entityId);
+                h.assertTrue(body instanceof BuilderEntityExisting&&RoadVehicleBackends.INSTANCE.ready(body)
+                        &&RoadVehicleBackends.matchesModel(body,model),"The registered body is native MTS with the same logical identity");
+                h.assertTrue(!RoadTrafficServer.collect(f.owner.player,id).ok(),"Repeated collection cannot publish a second native body");
+                nativeId=MtsRoadBackend.nativeVehicle((BuilderEntityExisting)body).uniqueUUID;
+                body.getPersistentData().putUUID("fixture_native_serial",serial);
+                var published=state.vehicle(id);
+                h.assertTrue(!RoadTrafficServer.store(f.owner.player,id).ok()&&!body.isRemoved()&&state.vehicle(id).equals(published),
+                        "A newly published body cannot be stored before genuine native ground contact");
+                phase=1;return false;
+            }
+            var body=level.getEntity(entityId);
+            h.assertTrue(body instanceof BuilderEntityExisting&&!body.isRemoved(),"The same body remains loaded while it physically settles");
+            if(!RoadVehicleBackends.INSTANCE.grounded(body)||Math.abs(RoadVehicleBackends.INSTANCE.speed(body))>.02
+                    ||body.getDeltaMovement().horizontalDistanceSqr()>.0004){
+                h.assertTrue(++waiting<300,"The actual quad wheels settle through normal server ticks before garage storage");
+                return false;
+            }
+            var storedResult=RoadTrafficServer.store(f.owner.player,id);
+            h.assertTrue(storedResult.ok()&&body.isRemoved(),"Production store captures the physically grounded native body: "+storedResult.message());
+            var stored=state.vehicle(id);
+            h.assertTrue(stored.model().equals(model)&&stored.entityId().equals(entityId)&&stored.odometer()==37&&stored.condition()==91,
+                    "Native storage preserves authoritative model, UUID, mileage and condition");
+            h.assertTrue(WrapperWorld.getWrapperFor(level).getEntity(nativeId)==null,"Stored native physics object leaves the native world registry");
+            if(phase==1){
+                var restore=RoadTrafficServer.collect(f.owner.player,id);
+                h.assertTrue(restore.ok(),"Production garage restores native escrow: "+restore.message());
+                body=level.getEntity(entityId);
+                h.assertTrue(body instanceof BuilderEntityExisting&&body.getPersistentData().getUUID("fixture_native_serial").equals(serial)
+                        &&MtsRoadBackend.nativeVehicle((BuilderEntityExisting)body).uniqueUUID.equals(nativeId),
+                        "The same native UUID, registration and serial survive real capture/restore");
+                var published=state.vehicle(id);
+                h.assertTrue(!RoadTrafficServer.store(f.owner.player,id).ok()&&state.vehicle(id).equals(published),
+                        "Restoration also waits for real wheel contact instead of trusting an uninitialized ground flag");
+                phase=2;waiting=0;return false;
+            }
+            var bad=TagParser.parseTag(stored.nativeData());
+            var erased=bad.copy();erased.getCompound("NeoForgeData").remove(RoadVehicleBackends.PROVIDER_TAG);
+            boolean refused=false;
+            try{
+                RoadVehicleBackends.INSTANCE.restoreForModel(level,UUID.randomUUID(),"huntersgates:city_car",
+                        erased,Vec3.atBottomCenterOf(f.parking.entrance()),false);
+            }catch(IllegalArgumentException expected){refused=true;}
+            h.assertTrue(refused,"Erasing a provider tag cannot decode native MTS custody as a legacy automobile");
+            bad.getCompound("NeoForgeData").putString(RoadVehicleBackends.PROVIDER_TAG,"automobility");
+            state.captureVehicle(id,bad.toString(),stored.odometer(),stored.condition(),VehicleStatus.STORED);
+            var quarantined=state.vehicle(id);int nativeEntities=WrapperWorld.getWrapperFor(level).allEntities.size();
+            h.assertTrue(!RoadTrafficServer.collect(f.owner.player,id).ok()&&state.vehicle(id).equals(quarantined)
+                    &&level.getEntity(entityId)==null&&WrapperWorld.getWrapperFor(level).allEntities.size()==nativeEntities,
+                    "A changed provider envelope is refused before publication, preserving escrow and avoiding fallback or native leaks");
+            return true;
+        }
     }
 
     private static final class Fixture implements AutoCloseable {

@@ -21,6 +21,7 @@ import minecrafttransportsimulator.entities.components.AEntityA_Base;
 import minecrafttransportsimulator.entities.instances.APart;
 import minecrafttransportsimulator.entities.instances.EntityVehicleF_Physics;
 import minecrafttransportsimulator.entities.instances.PartEngine;
+import minecrafttransportsimulator.entities.instances.PartGroundDevice;
 import minecrafttransportsimulator.entities.instances.PartInteractable;
 import minecrafttransportsimulator.entities.instances.PartSeat;
 import minecrafttransportsimulator.items.components.AItemPack;
@@ -519,8 +520,13 @@ public final class MtsRoadBackend implements RoadVehicleBackend<BuilderEntityExi
 
     @Override public boolean grounded(BuilderEntityExisting body) {
         var vehicle = nativeVehicle(body);
+        // In the pinned 24.0.0 bytecode isAnythingOnGround() returns true when
+        // none of the four boxes is grounded. Read actual member contact;
+        // the method's name cannot establish the physics contract.
         return vehicle != null && vehicle.groundDeviceCollective != null
-                && vehicle.groundDeviceCollective.isAnythingOnGround();
+                && vehicle.allParts.stream().filter(PartGroundDevice.class::isInstance)
+                    .map(PartGroundDevice.class::cast).filter(part -> !part.isFake() && !part.isSpare)
+                    .anyMatch(vehicle.groundDeviceCollective::isActuallyOnGround);
     }
 
     @Override public Vec3 forward(BuilderEntityExisting body) {

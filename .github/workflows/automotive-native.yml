@@ -46,7 +46,7 @@ jobs:
         run: >-
           ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
           -PautomotiveRuntime=${{ matrix.cohort }}
-          '-PgameTestFilter=actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery|stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant|nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory|nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites|actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys|originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback|nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats|nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill|nativeModernFleetAcceleratesTurnsBothWaysAndBrakes|nativeSedanFitsProductionCornersForBothTrafficSides|nativeBusFitsProductionCornersForBothTrafficSides|nativeVanFitsProductionCornersForBothTrafficSides|nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle|nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds|publicBusProcurementConsumesOneOriginalAndFiniteCityFunds|nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle|missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses|actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload|fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints|countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput'
+          '-PgameTestFilter=actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery|stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant|nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory|nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites|actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys|originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback|nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats|nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill|nativeModernFleetAcceleratesTurnsBothWaysAndBrakes|nativeSedanFitsProductionCornersForBothTrafficSides|nativeBusFitsProductionCornersForBothTrafficSides|nativeVanFitsProductionCornersForBothTrafficSides|nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle|nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds|publicBusProcurementConsumesOneOriginalAndFiniteCityFunds|nativePublicBusCompletesPaidRoundTripWithItsOriginalPassengerAndCustody|nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle|missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses|actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload|fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints|countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput'
           :runGameTestServer
       - name: Require actual passing cases and cohort discovery
         shell: python
@@ -82,6 +82,7 @@ jobs:
               'nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle',
               'nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds',
               'publicBusProcurementConsumesOneOriginalAndFiniteCityFunds',
+              'nativePublicBusCompletesPaidRoundTripWithItsOriginalPassengerAndCustody',
               'originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback']
           expected = {name.lower() for name in required}
           if names != expected or len(cases) != len(expected):
@@ -93,7 +94,7 @@ jobs:
                   raise RuntimeError('Native registry receipt does not describe this exact source/cohort.')
               for filename in ('mts-native-handling.json', 'mts-native-fleet-handling.json',
                       'mts-native-corners-hyundai_grandeur_gn7.json', 'mts-native-corners-hyundai_new_county.json',
-                      'mts-native-corners-hyundai_grand_starex_cargo.json'):
+                      'mts-native-corners-hyundai_grand_starex_cargo.json', 'mts-native-road-roundtrip.json'):
                   json.loads((folder / filename).read_text())
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
@@ -106,6 +107,7 @@ jobs:
             addon/build/gametest-world*/mts-native-registry.json
             addon/build/gametest-world*/mts-native-handling.json
             addon/build/gametest-world*/mts-native-fleet-handling.json
+            addon/build/gametest-world*/mts-native-road-roundtrip.json
             addon/build/gametest-world*/mts-native-corners-*.json
             addon/build/gametest-world*/mts-native-*.snbt
             addon/build/gametest-world*/logs/latest.log

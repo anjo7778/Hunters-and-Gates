@@ -114,16 +114,10 @@ public final class RegionalRoadVehicles {
         }
         return offset;
     }
-    /** Bounded actual surface envelope. Half-block risers count as real
-     * collision steps; a flat-only qualification cannot claim a sloped road. */
+    /** Bounded actual surface envelope in grade basis points, with a separate
+     * half-block collision-step limit. Flat qualification still rejects ramps. */
     public static int grade(RoadVehicleRoute.Path path) {
-        if (path == null || path.distance() > 16_384) return Integer.MAX_VALUE;
-        double previous = path.sample(0, 0).y(); int maximum = 0;
-        for (long at = 1; at <= path.distance(); at++) {
-            double y = path.sample(at, 0).y();
-            maximum = Math.max(maximum, (int)Math.ceil(Math.abs(y - previous) * 10_000)); previous = y;
-        }
-        return maximum;
+        return RoadGradeEnvelope.measure(path);
     }
     private static Set<String> preferred(CountryModel.RoadPolicy policy) {
         return switch (policy.supplyRegion()) {

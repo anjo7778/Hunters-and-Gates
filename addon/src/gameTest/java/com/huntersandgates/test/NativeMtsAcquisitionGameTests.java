@@ -67,12 +67,12 @@ public final class NativeMtsAcquisitionGameTests {
     private static final MtsRoadBackend BACKEND = MtsRoadBackend.INSTANCE;
     private NativeMtsAcquisitionGameTests() {}
 
-    @GameTest(template="empty", batch="huntersgates_native_mts_acquisition", timeoutTicks=360)
+    @GameTest(template="empty", batch="huntersgates_native_mts_acquisition", timeoutTicks=900)
     public static void nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle(GameTestHelper helper) throws Exception {
         run(helper, NativeMtsAcquisitionGameTests::originalAndResale);
     }
 
-    @GameTest(template="empty", batch="huntersgates_native_mts_acquisition_cargo", timeoutTicks=360)
+    @GameTest(template="empty", batch="huntersgates_native_mts_acquisition_cargo", timeoutTicks=900)
     public static void nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds(GameTestHelper helper) throws Exception {
         run(helper, NativeMtsAcquisitionGameTests::cargoCustody);
     }
@@ -86,15 +86,21 @@ public final class NativeMtsAcquisitionGameTests {
 
     private static void run(GameTestHelper helper, Trial trial) throws Exception {
         var fixture = new Fixture(helper);
-        boolean[] done = {false}; int[] ticks = {0};
+        boolean[] done = {false}, started = {false}; int[] ticks = {0};
         helper.onEachTick(() -> {
             if (done[0]) return;
             try {
-                if (!fixture.ready()) {
-                    helper.assertTrue(++ticks[0] < 320, "The actual dealership garage becomes entity-ticking");
-                    return;
+                if (!started[0]) {
+                    if (!fixture.ready()) {
+                        helper.assertTrue(++ticks[0] < 320, "The actual dealership garage becomes entity-ticking");
+                        return;
+                    }
+                    started[0] = true;
+                    exerciseModern(helper, fixture, trial);
+                } else {
+                    exerciseModern(helper, fixture, (h, f) -> f.advanceParking(h));
                 }
-                exerciseModern(helper, fixture, trial);
+                if (fixture.pendingParking != null) return;
                 done[0] = true; fixture.close(); helper.succeed();
             } catch (Exception | Error failure) {
                 done[0] = true; fixture.close();
@@ -192,6 +198,13 @@ public final class NativeMtsAcquisitionGameTests {
         h.assertTrue(collected.ok(), "The registered native original is collectible: " + collected.message());
         var body = (BuilderEntityExisting) f.city.level.getEntity(stored.entityId());
         h.assertTrue(body != null && BACKEND.ready(body), "Collection publishes the actual original provider");
+        f.awaitParking(h, f.owner.player, id, body,
+                (helper, fixture) -> resaleParkedOriginal(helper, fixture, id, stored.entityId(), body));
+    }
+
+    private static void resaleParkedOriginal(GameTestHelper h, Fixture f, UUID id, UUID bodyId,
+                                             BuilderEntityExisting body) throws Exception {
+        var state = TransportService.state(f.city.level.getServer());
         var nativeBody = MtsRoadBackend.nativeVehicle(body);
         UUID nativeId = nativeBody.uniqueUUID, serial = UUID.randomUUID();
         Set<UUID> partIds = nativeBody.allParts.stream().filter(part -> !part.isFake())
@@ -207,7 +220,7 @@ public final class NativeMtsAcquisitionGameTests {
         f.atDealer(f.owner.player);
         long buyback = VehicleOwnershipService.buybackQuote(f.owner.player, f.dealer.id(), id);
         h.assertTrue(buyback == 597, "Native original buyback uses its authoritative model, wear and finite price");
-        before = Snapshot.capture(f);
+        var before = Snapshot.capture(f);
         h.assertFalse(VehicleOwnershipService.sellUsed(f.owner.player, f.dealer.id(), id, buyback + 1).ok(), "A stale native buyback price is refused");
         before.assertUnchanged(h, f, "Stale buyback quote");
         var sell = offer(f.owner.player, PhoneTravel.Action.SELL_VEHICLE, id);
@@ -216,7 +229,7 @@ public final class NativeMtsAcquisitionGameTests {
                         && f.city.state.publicBalance(0) == before.publicGold() - buyback,
                 "Selling the original transfers exactly the native buyback price out of finite public funds");
         var listed = state.vehicle(id);
-        h.assertTrue(listed.owner().kind() == ActorKind.PUBLIC && listed.entityId().equals(stored.entityId())
+        h.assertTrue(listed.owner().kind() == ActorKind.PUBLIC && listed.entityId().equals(bodyId)
                         && listed.odometer() == 777 && listed.condition() == 83 && listed.keys().isEmpty()
                         && !VehicleOwnershipService.mayUse(f.buyer.player, listed),
                 "The same original becomes used stock with its wear and identity intact and all old keys revoked");
@@ -239,7 +252,7 @@ public final class NativeMtsAcquisitionGameTests {
                 "The real buyer pays once into the existing public wallet for the same used native vehicle");
         var acquired = state.vehicle(id);
         h.assertTrue(state.vehicles().size() == 1 && acquired.owner().equals(new Actor(ActorKind.PLAYER, f.buyer.player.getUUID()))
-                        && acquired.entityId().equals(stored.entityId()) && acquired.keys().isEmpty()
+                        && acquired.entityId().equals(bodyId) && acquired.keys().isEmpty()
                         && !VehicleOwnershipService.mayUse(f.owner.player, acquired)
                         && !VehicleOwnershipService.keys(f.owner.player, id, false, null, false).ok(),
                 "Ownership transfers once without minting a vehicle and the former owner's authority is revoked");
@@ -251,22 +264,29 @@ public final class NativeMtsAcquisitionGameTests {
         f.atGarage(f.buyer.player);
         var afterSale = RoadTrafficServer.collect(f.buyer.player, id);
         h.assertTrue(afterSale.ok(), "The new owner collects the same native original: " + afterSale.message());
-        body = (BuilderEntityExisting) f.city.level.getEntity(stored.entityId());
-        nativeBody = MtsRoadBackend.nativeVehicle(body);
-        h.assertTrue(nativeBody.uniqueUUID.equals(nativeId) && body.getPersistentData().getUUID("fixture_original_native_serial").equals(serial)
-                        && nativeBody.allParts.stream().filter(part -> !part.isFake())
+        var transferredBody = (BuilderEntityExisting) f.city.level.getEntity(bodyId);
+        var transferredNative = MtsRoadBackend.nativeVehicle(transferredBody);
+        h.assertTrue(transferredNative.uniqueUUID.equals(nativeId) && transferredBody.getPersistentData().getUUID("fixture_original_native_serial").equals(serial)
+                        && transferredNative.allParts.stream().filter(part -> !part.isFake())
                                 .map(part -> part.uniqueUUID).collect(Collectors.toSet()).equals(partIds)
                         && state.vehicle(id).odometer() == 777 && state.vehicle(id).condition() == 83,
                 "The original MC UUID, native UUID, installed part identities, serial and wear survive resale and real collection");
+        f.awaitParking(h, f.buyer.player, id, transferredBody,
+                (helper, fixture) -> destroyTransferredOriginal(helper, fixture, id, bodyId, nativeId));
+    }
+
+    private static void destroyTransferredOriginal(GameTestHelper h, Fixture f, UUID id, UUID bodyId,
+                                                    UUID nativeId) {
+        var state = TransportService.state(f.city.level.getServer());
         h.assertTrue(RoadTrafficServer.store(f.buyer.player, id).ok(), "The new owner can store the same original again");
         h.assertTrue(RoadTrafficServer.collect(f.buyer.player, id).ok(), "The original remains collectible before an actual destructive removal");
-        body = (BuilderEntityExisting) f.city.level.getEntity(stored.entityId());
+        var body = (BuilderEntityExisting) f.city.level.getEntity(bodyId);
         BACKEND.discard(body);
         h.assertTrue(state.vehicle(id).status() == VehicleStatus.WRECKED && state.vehicle(id).nativeData().isEmpty()
-                        && f.city.level.getEntity(stored.entityId()) == null
+                        && f.city.level.getEntity(bodyId) == null
                         && WrapperWorld.getWrapperFor(f.city.level).getEntity(nativeId) == null,
                 "Actual native destruction retires the original body and leaves an empty wreck record");
-        before = Snapshot.capture(f);
+        var before = Snapshot.capture(f);
         h.assertTrue(!VehicleOwnershipService.repair(f.buyer.player, id).ok() && !RoadTrafficServer.collect(f.buyer.player, id).ok(),
                 "Paying a legacy repair fee cannot manufacture a replacement native original from an empty wreck");
         before.assertUnchanged(h, f, "Destroyed-native repair and collection");
@@ -416,6 +436,12 @@ public final class NativeMtsAcquisitionGameTests {
         h.assertTrue(MtsRoadBackend.nativeVehicle(body).fuelTank.getFluidLevel() == fuel,
                 "Importing a packed original preserves its native fuel quantity without a default refill");
         UUID nativeId = MtsRoadBackend.nativeVehicle(body).uniqueUUID;
+        f.awaitParking(h, f.owner.player, id, body,
+                (helper, fixture) -> cargoParkedOriginal(helper, fixture, id, bodyId, nativeId));
+    }
+
+    private static void cargoParkedOriginal(GameTestHelper h, Fixture f, UUID id, UUID bodyId,
+                                            UUID nativeId) throws Exception {
         h.assertTrue(RoadTrafficServer.store(f.owner.player, id).ok(), "Native cargo and installed crate enter the existing custody envelope");
         f.atDealer(f.owner.player);
         var before = Snapshot.capture(f);
@@ -428,7 +454,7 @@ public final class NativeMtsAcquisitionGameTests {
                 "Native storage and rejected resale never drop a duplicate cargo stack");
         f.atGarage(f.owner.player);
         h.assertTrue(RoadTrafficServer.collect(f.owner.player, id).ok(), "The refused original remains collectible with its exact cargo");
-        body = (BuilderEntityExisting) f.city.level.getEntity(bodyId);
+        var body = (BuilderEntityExisting) f.city.level.getEntity(bodyId);
         h.assertTrue(MtsRoadBackend.nativeVehicle(body).uniqueUUID.equals(nativeId), "Rejected resale keeps the same native original identity");
         assertDiamonds(h, body, 7);
         var storage = storage(body);
@@ -437,6 +463,12 @@ public final class NativeMtsAcquisitionGameTests {
         h.assertTrue(f.owner.player.getInventory().add(MtsVehicleItems.copyNativeStack(removed))
                         && f.owner.player.getInventory().countItem(Items.DIAMOND) == 7 && storage.inventory.getStack(0).isEmpty(),
                 "The fixture removes the same seven cargo items into the owner's real inventory");
+        f.awaitParking(h, f.owner.player, id, body,
+                (helper, fixture) -> emptyCargoParkedOriginal(helper, fixture, id));
+    }
+
+    private static void emptyCargoParkedOriginal(GameTestHelper h, Fixture f, UUID id) throws Exception {
+        var state = TransportService.state(f.city.level.getServer());
         h.assertTrue(RoadTrafficServer.store(f.owner.player, id).ok(), "The empty original cargo box remains installed in stored custody");
         f.atDealer(f.owner.player);
         h.assertTrue(MtsVehicleItems.snapshotCargoSlots(TagParser.parseTag(state.vehicle(id).nativeData())) == 9
@@ -485,6 +517,9 @@ public final class NativeMtsAcquisitionGameTests {
         final AABB parkingBox;
         final List<ChunkPos> forced = new ArrayList<>();
         boolean closed;
+        BuilderEntityExisting parkingBody;
+        Trial pendingParking;
+        int parkingTicks;
         Fixture(GameTestHelper helper) throws Exception {
             city = new NativeSocietyCityLifeGameTests.Fixture(helper, true,
                     FacilityKind.DEALERSHIP, FacilityKind.PARKING, FacilityKind.BUS_TERMINAL);
@@ -520,6 +555,33 @@ public final class NativeMtsAcquisitionGameTests {
                 }
             atDealer(owner.player); atDealer(buyer.player);
             city.level.addNewPlayer(owner.player); city.level.addNewPlayer(buyer.player);
+        }
+        void awaitParking(GameTestHelper h, ServerPlayer actor, UUID registration,
+                          BuilderEntityExisting body, Trial continuation) {
+            h.assertTrue(pendingParking == null && body != null && !body.isRemoved(),
+                    "A parking wait holds exactly one real published original");
+            h.assertFalse(BACKEND.grounded(body), "A freshly published native body has not yet established real wheel contact");
+            var before = Snapshot.capture(this);
+            h.assertFalse(RoadTrafficServer.store(actor, registration).ok(),
+                    "The native garage refuses an original before its actual wheels settle");
+            before.assertUnchanged(h, this, "Early native storage");
+            parkingBody = body; pendingParking = continuation; parkingTicks = 0;
+        }
+        void advanceParking(GameTestHelper h) throws Exception {
+            if (pendingParking == null) return;
+            h.assertTrue(parkingBody != null && !parkingBody.isRemoved() && BACKEND.ready(parkingBody),
+                    "The original remains live while its native physics establishes a parked state");
+            boolean parked = BACKEND.grounded(parkingBody) && Math.abs(BACKEND.speed(parkingBody)) <= .02
+                    && parkingBody.getDeltaMovement().horizontalDistanceSqr() <= .0004;
+            if (!parked) {
+                h.assertTrue(++parkingTicks < 240, "Native wheels must settle before real garage storage: "
+                        + parkingBody.position() + ", grounded=" + BACKEND.grounded(parkingBody)
+                        + ", speed=" + BACKEND.speed(parkingBody));
+                return;
+            }
+            var continuation = pendingParking;
+            pendingParking = null; parkingBody = null;
+            continuation.exercise(h, this);
         }
         Vec3 exit() { return Vec3.atBottomCenterOf(parking.entrance().relative(parking.facing(), 5)); }
         void atDealer(ServerPlayer player) { player.setPos(Vec3.atBottomCenterOf(dealer.entrance())); }

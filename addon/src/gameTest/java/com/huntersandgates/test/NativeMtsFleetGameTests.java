@@ -184,6 +184,18 @@ public final class NativeMtsFleetGameTests {
             catch (IllegalArgumentException expected) { rejected = true; }
             helper.assertTrue(rejected && malformed.getCount() == 1 && entitiesBefore.equals(new HashSet<>(world.allEntities)),
                     "A missing source part fails before any original consumption or native world construction");
+            for (int corruption = 0; corruption < 3; corruption++) {
+                var invalidScalar = packed.copy(); var invalidData = invalidScalar.get(DataComponents.CUSTOM_DATA).copyTag();
+                var engineData = invalidData.getCompound("part_0");
+                if (corruption == 0) engineData.putString("part_active", "true");
+                else if (corruption == 1) engineData.putDouble("part_active", 2);
+                else engineData.putDouble("part_unrecognized", 1);
+                invalidScalar.set(DataComponents.CUSTOM_DATA, CustomData.of(invalidData)); rejected = false;
+                try { MtsVehicleItems.stageOriginal(level, UUID.randomUUID(), invalidScalar, position, 0, false); }
+                catch (IllegalArgumentException expected) { rejected = true; }
+                helper.assertTrue(rejected && invalidScalar.getCount() == 1 && entitiesBefore.equals(new HashSet<>(world.allEntities)),
+                        "Admitting the exact native part_active scalar never admits malformed activation or invented part keys");
+            }
             BACKEND.discard(first);
             var stage = MtsVehicleItems.stageOriginal(level, UUID.randomUUID(), packed, position, 0, false);
             var savedStage = BACKEND.capture(stage); UUID id = stage.getUUID(); BACKEND.discard(stage);
@@ -255,7 +267,7 @@ public final class NativeMtsFleetGameTests {
                     }
                     for (int n = 0; n < RoadVehicleCatalog.NATIVE.size(); n++) {
                         var entry = RoadVehicleCatalog.NATIVE.get(n); int z = z0 + n * 160;
-                        var body = MtsVehicleItems.stageOriginal(level, UUID.randomUUID(), original(entry), new Vec3(x0 + .5, y + 2, z + .5), -90, true);
+                        var body = MtsVehicleItems.stageOriginal(level, UUID.randomUUID(), original(entry), new Vec3(x0 + .5, y + 4, z + .5), -90, true);
                         helper.assertTrue(BACKEND.publish(body), "The exact modern original publishes for its real physics trial");
                         trials.add(new Trial(entry, body, x0, z));
                     }
@@ -286,7 +298,7 @@ public final class NativeMtsFleetGameTests {
         final double fuelStart;
         final List<List<Double>> trace = new ArrayList<>();
         int phase, brakingTicks, groundedTicks;
-        boolean settled;
+        boolean settled, observedAirborne;
         double maxSpeed, minRudder, maxRudder, highestZ, lowestAfterTurn, maxY, baseY;
         Map<String, Double> dimensions = Map.of();
         Trial(RoadVehicleCatalog.Entry entry, BuilderEntityExisting body, int x, int z) {
@@ -298,10 +310,12 @@ public final class NativeMtsFleetGameTests {
             helper.assertTrue(!body.isRemoved() && BACKEND.ready(body), "The native fleet body remains valid throughout physical motion");
             if (!settled) {
                 BACKEND.halt(body);
+                if (vehicle.ticksExisted > 0 && !BACKEND.grounded(body) && body.getY() > y + 2) observedAirborne = true;
                 groundedTicks = BACKEND.grounded(body) ? groundedTicks + 1 : 0;
                 helper.assertTrue(vehicle.ticksExisted < 250 && tick < 650,
                         "Real native wheels must settle onto the test road: " + status());
                 if (vehicle.ticksExisted >= 20 && groundedTicks >= 5) {
+                    helper.assertTrue(observedAirborne, "Native contact distinguishes the actual unsupported fall from settled wheels: " + entry.name());
                     settled = true;
                     baseY = body.getY(); dimensions = footprint(body, vehicle);
                     helper.assertTrue(dimensions.get("width") * 1000 <= entry.widthMilliblocks(),
@@ -358,6 +372,7 @@ public final class NativeMtsFleetGameTests {
         Map<String, Object> report() {
             Map<String, Object> report = new LinkedHashMap<>();
             report.put("native_key", entry.nativeKey()); report.put("dimensions", dimensions);
+            report.put("observed_airborne_before_ground_contact", observedAirborne);
             report.put("max_speed", maxSpeed); report.put("fuel_start", fuelStart); report.put("fuel_end", vehicle.fuelTank.getFluidLevel());
             report.put("max_ascent", maxY - baseY); report.put("grade_basis_points", 1250); report.put("trace", trace);
             return report;

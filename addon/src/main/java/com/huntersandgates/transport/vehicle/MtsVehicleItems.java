@@ -358,6 +358,13 @@ public final class MtsVehicleItems {
     private static void validateParts(AJSONPartProvider provider, JSONSubDefinition variant, CompoundTag data, int[] total, int depth) {
         if (depth > 12) throw new IllegalArgumentException("Native part nesting exceeds the supported bound");
         for (String key : data.getAllKeys()) if (key.startsWith("part_")) {
+            // APart's actual ComputedVariable is saved beside installed child
+            // slots after the native entity has ticked. It is not a part slot.
+            if (key.equals("part_active") && provider instanceof JSONPart) {
+                if (!data.contains(key, Tag.TAG_ANY_NUMERIC) || data.getDouble(key) != 0 && data.getDouble(key) != 1)
+                    throw new IllegalArgumentException("Malformed native part activation state");
+                continue;
+            }
             if (!key.matches("part_[0-9]+") || !data.contains(key, Tag.TAG_COMPOUND))
                 throw new IllegalArgumentException("Malformed native installed part");
             int slot = Integer.parseInt(key.substring(5));

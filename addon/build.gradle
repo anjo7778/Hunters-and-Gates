@@ -253,6 +253,7 @@ sourceSets {
         if (!cityProviderPreviewEnabled) {
             java.exclude '**/NativeTransportLayeredRoadsGameTests.java'
             java.exclude '**/CityProviderNativeProbe.java'
+            java.exclude '**/CityFurnitureNativeProbe.java'
             resources.exclude 'data/huntersgates/dimension/city_provider_native_test.json'
         }
         compileClasspath += sourceSets.main.output

@@ -46,6 +46,7 @@ import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -299,7 +300,7 @@ public final class NativeMtsFleetGameTests {
 
     private static void writeFleetReport(GameTestHelper helper, int ticks, List<Trial> trials, String result, String failure) {
         Map<String, Object> report = new LinkedHashMap<>();
-        report.put("schema", 2); report.put("result", result); report.put("failure", failure);
+        report.put("schema", 3); report.put("result", result); report.put("failure", failure);
         report.put("scope", "exact original-item fleet; native flat turns, braking and 1:8 ascent/descent");
         report.put("engine_sha256", RoadVehicleCatalog.ENGINE_SHA);
         report.put("source_packs", RoadVehicleCatalog.NATIVE.stream().flatMap(entry -> entry.sourcePacks().stream()).distinct().toList());
@@ -323,6 +324,7 @@ public final class NativeMtsFleetGameTests {
         boolean settled, observedAirborne;
         double maxSpeed, minRudder, maxRudder, highestZ, lowestAfterTurn, maxY, baseY;
         Map<String, Double> dimensions = Map.of();
+        Map<String, Double> allCollisionAndInteractionDimensions = Map.of();
         Trial(RoadVehicleCatalog.Entry entry, BuilderEntityExisting body, int x, int z) {
             this.entry = entry; this.body = body; this.vehicle = MtsRoadBackend.nativeVehicle(body);
             x0 = x; z0 = z; fuelStart = vehicle.fuelTank.getFluidLevel(); highestZ = z; lowestAfterTurn = z + 30;
@@ -339,7 +341,10 @@ public final class NativeMtsFleetGameTests {
                 if (vehicle.ticksExisted >= 20 && groundedTicks >= 5) {
                     helper.assertTrue(observedAirborne, "Native contact distinguishes the actual unsupported fall from settled wheels: " + entry.name());
                     settled = true;
-                    baseY = body.getY(); dimensions = footprint(body, vehicle);
+                    baseY = maxY = body.getY();
+                    helper.assertTrue(!vehicle.allBlockCollisionBoxes.isEmpty(), "The settled native body exposes real terrain collision boxes");
+                    dimensions = footprint(body, BACKEND.collisionBoxes(body));
+                    allCollisionAndInteractionDimensions = footprint(body, vehicle.allCollisionBoxes.stream().map(WrapperWorld::convert).toList());
                     helper.assertTrue(dimensions.get("width") * 1000 <= entry.widthMilliblocks(),
                             "The measured native width fits the declared road reservation: " + entry.name() + " " + dimensions);
                 }
@@ -397,6 +402,10 @@ public final class NativeMtsFleetGameTests {
         Map<String, Object> report() {
             Map<String, Object> report = new LinkedHashMap<>();
             report.put("native_key", entry.nativeKey()); report.put("source_packs", entry.sourcePacks()); report.put("dimensions", dimensions);
+            report.put("dimensions_basis", "Normalized horizontal native axes; actual BLOCK collision boxes used by production road clearance");
+            report.put("all_collision_and_interaction_dimensions", allCollisionAndInteractionDimensions);
+            report.put("physical_collision_box_count", vehicle.allBlockCollisionBoxes.size());
+            report.put("all_collision_box_count", vehicle.allCollisionBoxes.size());
             report.put("phase", phase); report.put("is_creative", vehicle.isCreative);
             report.put("engines", vehicle.engines.stream().map(e -> Map.of("system_name", e.definition.systemName,
                     "running", e.running, "rpm", e.rpm, "total_fuel_consumption", e.getTotalFuelConsumption())).toList());
@@ -541,13 +550,16 @@ public final class NativeMtsFleetGameTests {
         return body;
     }
 
-    private static Map<String, Double> footprint(BuilderEntityExisting body, EntityVehicleF_Physics vehicle) {
-        Vec3 forward = BACKEND.forward(body); Vec3 right = new Vec3(forward.z, 0, -forward.x);
+    private static Map<String, Double> footprint(BuilderEntityExisting body, List<AABB> boxes) {
+        if (boxes.isEmpty()) throw new IllegalStateException("No native boxes to measure");
+        Vec3 heading = BACKEND.forward(body);
+        Vec3 forward = new Vec3(heading.x, 0, heading.z).normalize();
+        if (forward.lengthSqr() < .99) throw new IllegalStateException("No horizontal native heading to measure");
+        Vec3 right = new Vec3(forward.z, 0, -forward.x);
         double minAcross = Double.POSITIVE_INFINITY, maxAcross = Double.NEGATIVE_INFINITY;
         double minAlong = Double.POSITIVE_INFINITY, maxAlong = Double.NEGATIVE_INFINITY;
         double minY = Double.POSITIVE_INFINITY, maxY = Double.NEGATIVE_INFINITY;
-        for (var nativeBox : vehicle.allCollisionBoxes) {
-            var box = WrapperWorld.convert(nativeBox);
+        for (var box : boxes) {
             minY = Math.min(minY, box.minY); maxY = Math.max(maxY, box.maxY);
             for (double x : new double[] {box.minX, box.maxX}) for (double z : new double[] {box.minZ, box.maxZ}) {
                 Vec3 point = new Vec3(x - body.getX(), 0, z - body.getZ());

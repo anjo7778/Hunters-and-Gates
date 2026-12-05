@@ -182,7 +182,7 @@ jobs:
           path: |
             docs/modern-city-overhaul/vendor/cityworld/
             work/vendor-build/cityworld-ci/hg-terrain-build.json
-            work/vendor-build/cityworld-ci/hg-terrain-build.log
+            work/vendor-build/cityworld-ci/hg-terrain-build*.log
             addon/build/city-terrain-native/city-terrain-native-result.json
             addon/build/city-terrain-native/logs/
             addon/build/city-terrain-native/crash-reports/
@@ -245,7 +245,7 @@ jobs:
           path: |
             docs/modern-city-overhaul/vendor/cityworld/
             work/vendor-build/cityworld-ci/hg-terrain-build.json
-            work/vendor-build/cityworld-ci/hg-terrain-build.log
+            work/vendor-build/cityworld-ci/hg-terrain-build*.log
             addon/build/city-provider-preview/provider-evidence/
             addon/build/city-provider-preview/logs/
             addon/build/city-provider-preview/crash-reports/
@@ -310,7 +310,7 @@ jobs:
           path: |
             docs/modern-city-overhaul/vendor/cityworld-civilization/
             work/vendor-build/native-country-sites/hg-terrain-build.json
-            work/vendor-build/native-country-sites/hg-terrain-build.log
+            work/vendor-build/native-country-sites/hg-terrain-build*.log
             addon/build/test-results/
             addon/build/city-provider-native-country-sites/*result.json
             addon/build/city-provider-native-country-sites/logs/
@@ -393,7 +393,7 @@ jobs:
           path: |
             docs/modern-city-overhaul/vendor/cityworld-construction/
             work/vendor-build/native-construction/hg-terrain-build.json
-            work/vendor-build/native-construction/hg-terrain-build.log
+            work/vendor-build/native-construction/hg-terrain-build*.log
             work/evidence/native-construction-fresh/
             addon/build/test-results/
             addon/build/city-provider-native-construction/*result.json

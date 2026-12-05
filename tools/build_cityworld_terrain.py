@@ -5,9 +5,13 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
+import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
+import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +105,48 @@ def prepare(checkout: Path, output: Path, tellus: Path, source: Path = SOURCE) -
     return {**metadata, 'upstream_epoch': epoch, 'output': str(output), 'tellus_sha256': pin['sha256'], 'status': 'SOURCE_PREPARED_ONLY'}
 
 
+def build_with_dependency_retry(command: list[str], output: Path, result: dict) -> None:
+    """Retry only explicit dependency-fetch throttling/unavailability, within the original 900 seconds.
+
+    This never invokes Minecraft, changes source, skips artifact verification or retries a compiler failure.
+    Every attempt remains immutable; the historical build-log path contains the latest attempt.
+    """
+    deadline = time.monotonic() + 900
+    attempts = result.setdefault('build_attempts', [])
+    for number in range(1, 4):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise subprocess.TimeoutExpired(command, 900)
+        path = output / f'hg-terrain-build-attempt-{number}.log'
+        started = time.monotonic()
+        completed = None
+        created = False
+        try:
+            with path.open('xb') as log:
+                created = True
+                completed = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=False, timeout=remaining)
+        finally:
+            if created:
+                shutil.copyfile(path, output / 'hg-terrain-build.log')
+                attempts.append({'number': number, 'log': path.name, 'sha256': digest(path),
+                                 'returncode': None if completed is None else completed.returncode,
+                                 'elapsed_seconds': round(time.monotonic() - started, 3)})
+        if completed.returncode == 0:
+            return
+        tail = path.read_text(encoding='utf-8', errors='replace')[-64_000:]
+        transient = (('Could not resolve' in tail or 'Could not get resource' in tail)
+                     and re.search(r'Received status code (429|503)\b', tail) is not None
+                     and 'Compilation failed' not in tail and not re.search(r'\berror:', tail))
+        if not transient or number == 3:
+            print(tail[-16_000:], file=sys.stderr)
+            raise subprocess.CalledProcessError(completed.returncode, command)
+        delay = 10 * number
+        if deadline - time.monotonic() <= delay:
+            raise subprocess.TimeoutExpired(command, 900)
+        print(f'Original dependency fetch returned HTTP 429/503; preserved attempt {number}; retry in {delay}s', flush=True)
+        time.sleep(delay)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--checkout', type=Path, required=True)
@@ -120,8 +166,7 @@ def main() -> None:
                    '-PhgTerrainPatchSha=' + result['patch_sha256'],
                    '-PhgTerrainBuildEpoch=' + result['upstream_epoch'], 'jar']
         try:
-            with (args.output / 'hg-terrain-build.log').open('wb') as log:
-                subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=900)
+            build_with_dependency_retry(command, args.output, result)
             jars = list((args.output / 'build/libs').glob('cityworld-*.jar'))
             if len(jars) != 1:
                 raise ValueError('Expected one source-built CityWorld artifact')

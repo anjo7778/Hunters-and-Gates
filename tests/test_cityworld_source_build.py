@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import tarfile
 import tempfile
+import subprocess
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -83,6 +85,66 @@ class CityWorldSourceBuildTests(unittest.TestCase):
         (self.root / 'source.json').write_text(json.dumps({'revision': '96353dc12247ed15cefcc4385f59e9b03e29149c', 'patch_sha256': '0' * 64}), encoding='utf-8')
         with patch.object(BUILDER, 'SOURCE', self.root), self.assertRaisesRegex(ValueError, 'differs'):
             BUILDER.verified_inputs()
+
+
+class CityWorldBuildDependencyRetryTests(unittest.TestCase):
+    THROTTLED = b"Could not resolve com.google.code.gson:gson:2.10.1. Received status code 429 from server: Too Many Requests\n"
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.output = Path(temporary.name)
+        self.elapsed = 0
+
+    def run_attempts(self, outcomes):
+        self.result = {}
+        def run(command, **kwargs):
+            text, code, duration = outcomes.pop(0)
+            self.elapsed += duration
+            kwargs['stdout'].write(text)
+            if isinstance(code, Exception):
+                raise code
+            return SimpleNamespace(returncode=code)
+        def sleep(seconds):
+            self.elapsed += seconds
+        with patch.object(BUILDER.subprocess, 'run', side_effect=run) as calls, patch.object(BUILDER.time, 'monotonic', side_effect=lambda: self.elapsed), patch.object(BUILDER.time, 'sleep', side_effect=sleep) as waits:
+            self.calls, self.waits = calls, waits
+            BUILDER.build_with_dependency_retry(['native-source-build'], self.output, self.result)
+
+    def test_throttled_fetch_retries_and_preserves_each_attempt_within_original_budget(self):
+        self.run_attempts([(self.THROTTLED, 1, 12), (b'BUILD SUCCESSFUL\n', 0, 20)])
+        self.assertEqual(2, self.calls.call_count)
+        self.assertEqual([10], [c.args[0] for c in self.waits.call_args_list])
+        self.assertEqual([900, 878], [c.kwargs['timeout'] for c in self.calls.call_args_list])
+        self.assertEqual(self.THROTTLED, (self.output/'hg-terrain-build-attempt-1.log').read_bytes())
+        self.assertEqual(b'BUILD SUCCESSFUL\n', (self.output/'hg-terrain-build.log').read_bytes())
+        self.assertEqual([1, 0], [a['returncode'] for a in self.result['build_attempts']])
+
+    def test_compiler_failure_never_retries_even_with_an_earlier_fetch_warning(self):
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.run_attempts([(self.THROTTLED+b'Main.java:1: error: unresolved symbol\n', 1, 12)])
+        self.assertEqual(1, self.calls.call_count)
+        self.waits.assert_not_called()
+
+    def test_repeated_throttling_stops_after_three_logged_attempts(self):
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.run_attempts([(self.THROTTLED, 1, 12)]*3)
+        self.assertEqual(3, self.calls.call_count)
+        self.assertEqual([10, 20], [c.args[0] for c in self.waits.call_args_list])
+        self.assertEqual(3, len(list(self.output.glob('hg-terrain-build-attempt-*.log'))))
+
+    def test_original_wall_budget_prevents_an_extra_attempt(self):
+        with self.assertRaises(subprocess.TimeoutExpired):
+            self.run_attempts([(self.THROTTLED, 1, 899)])
+        self.assertEqual(1, self.calls.call_count)
+        self.waits.assert_not_called()
+
+    def test_process_timeout_is_preserved_and_never_retried(self):
+        with self.assertRaises(subprocess.TimeoutExpired):
+            self.run_attempts([(b'partial original build', subprocess.TimeoutExpired('build', 900), 900)])
+        self.assertEqual(1, self.calls.call_count)
+        self.assertIsNone(self.result['build_attempts'][0]['returncode'])
+        self.assertEqual(b'partial original build', (self.output/'hg-terrain-build.log').read_bytes())
 
 
 if __name__ == '__main__':

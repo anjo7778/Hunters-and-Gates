@@ -21,6 +21,7 @@ import com.huntersandgates.transport.roads.RoadConstructionSavedData;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.roads.RoadFurnitureServer;
 import com.huntersandgates.transport.service.NativeVehicleAcquisition;
+import com.huntersandgates.transport.service.RegionalRoadVehicles;
 import com.huntersandgates.transport.service.RoadVehicleRoute;
 import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
@@ -53,6 +54,7 @@ import net.minecraft.gametest.framework.GameTestInfo;
 import net.minecraft.gametest.framework.GameTestListener;
 import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -106,6 +108,8 @@ public final class NativeMtsRoadTrafficGameTests {
         BuilderEntityExisting current;
         Vec3 previous;
         double travelled, maximumLegProgress, startingFuel, previousFuel;
+        double startingSurfaceY, legStartY, maximumLegY;
+        int legGrade;
         double wallet;
         long publicFunds, publicBalanceStart, revenueStart;
         int ticks, leg, legStarted, samples;
@@ -139,6 +143,7 @@ public final class NativeMtsRoadTrafficGameTests {
                 double movement = current.position().distanceTo(previous);
                 helper.assertTrue(movement < 2, "Every observed body movement is continuous native physics: " + movement);
                 travelled += movement; previous = current.position();
+                maximumLegY = Math.max(maximumLegY, MtsRoadBackend.nativeVehicle(current).position.y);
                 maximumLegProgress = Math.max(maximumLegProgress, path.project(current.getX(), current.getZ(), maximumLegProgress));
                 helper.assertTrue(fixture.rider.state().golds == wallet - (leg + 1) * fixture.routes.getFirst().fare(),
                         "The real traffic loop cannot charge the booked fare a second time");
@@ -159,6 +164,12 @@ public final class NativeMtsRoadTrafficGameTests {
                     "The same original passenger leaves the native seat at the actual destination entrance");
             var saved = TagParser.parseTag(stored.nativeData());
             double fuel = saved.getCompound("fuelTank").getDouble("fluidLevel");
+            double savedY = saved.getDouble("positiony");
+            helper.assertTrue(maximumLegY > legStartY + 3.5
+                            && saved.contains("positiony", Tag.TAG_ANY_NUMERIC)
+                            && Math.abs(savedY - startingSurfaceY) <= 1,
+                    "The native bus physically climbs the raised corner and returns to the terminal surface: start="
+                            + legStartY + ", maximum=" + maximumLegY + ", saved=" + savedY + ", surface=" + startingSurfaceY);
             helper.assertTrue(nativeId.toString().equals(saved.getString("uniqueUUID")) && nativeIdentities.equals(identities(saved))
                             && MtsVehicleItems.autonomousReady(stored.model(), saved),
                     "The arrival snapshot retains the original native UUID, parts, tank and qualified loadout: "
@@ -176,7 +187,8 @@ public final class NativeMtsRoadTrafficGameTests {
                     "Completed-ticket replay preserves original custody");
             arrivals.add(Map.of("leg", leg, "ticks", ticks - legStarted, "distance", travelled,
                     "progress", maximumLegProgress, "fuel", fuel, "stored_at", stored.garage(), "odometer", stored.odometer(),
-                    "accounting", accounting()));
+                    "accounting", accounting(), "grade", Map.of("basis_points", legGrade, "start_native_y", legStartY,
+                            "max_native_y", maximumLegY, "saved_native_y", savedY, "ascent", maximumLegY - legStartY)));
             previousFuel = fuel;
             helper.assertTrue(fixture.level.getEntitiesOfClass(ItemEntity.class, fixture.scene).isEmpty(),
                     "No original, component or cargo item drops during departure or arrival custody");
@@ -230,6 +242,11 @@ public final class NativeMtsRoadTrafficGameTests {
                             && nativeBody.fuelTank.getFluidLevel() == previousFuel,
                     "Reverse dispatch restores the same original UUIDs and remaining fuel");
             var path = fixture.paths.get(leg); var a = path.sample(0, 2); var b = path.sample(4, 2);
+            legGrade = RegionalRoadVehicles.grade(path);
+            helper.assertTrue(legGrade > 0 && legGrade <= 1250,
+                    "The actual completed road has a positive grade within the physically qualified native envelope: " + legGrade);
+            if (leg == 0) startingSurfaceY = a.y();
+            legStartY = maximumLegY = nativeBody.position.y;
             Vec3 expected = new Vec3(b.x() - a.x(), 0, b.z() - a.z()).normalize();
             helper.assertTrue(BACKEND.forward(current).dot(expected) > .999,
                     "Publication applies this leg's actual native heading, including the reverse departure");
@@ -244,7 +261,8 @@ public final class NativeMtsRoadTrafficGameTests {
         void record() {
             if (++samples > 400) return;
             observations.add(Map.of("tick", ticks, "leg", leg, "travelled", travelled,
-                    "native", RoadTrafficServer.diagnostics(fixture.level, registration), "accounting", accounting()));
+                    "native", RoadTrafficServer.diagnostics(fixture.level, registration), "accounting", accounting(),
+                    "grade_basis_points", legGrade, "maximum_native_y", maximumLegY));
         }
         Map<String, Object> accounting() {
             var state = TransportService.state(fixture.level.getServer());
@@ -268,12 +286,14 @@ public final class NativeMtsRoadTrafficGameTests {
             try {
                 if (registration != null) record();
                 var report = new LinkedHashMap<String, Object>();
-                report.put("schema", 1); report.put("result", result); report.put("failure", failure);
-                report.put("scope", "Actual original-item procurement, paid player booking, RoadTrafficServer.begin/tick/arrival and return; constructed completed one-corner road");
+                report.put("schema", 2); report.put("result", result); report.put("failure", failure);
+                report.put("scope", "Actual original-item procurement, paid player booking, RoadTrafficServer.begin/tick/arrival and return; constructed completed graded one-corner road");
                 report.put("engine_sha256", RoadVehicleCatalog.ENGINE_SHA); report.put("pack_sha256", RoadVehicleCatalog.PACK_SHA);
                 report.put("native_key", RoadVehicleCatalog.BUS.nativeKey()); report.put("registration", registration);
                 report.put("body_uuid", entityId); report.put("native_uuid", nativeId); report.put("native_identities", nativeIdentities);
                 report.put("fuel_start", startingFuel); report.put("fuel_end", previousFuel); report.put("arrivals", arrivals);
+                report.put("route_grade_basis_points", fixture.paths.stream().map(RegionalRoadVehicles::grade).toList());
+                report.put("starting_surface_y", startingSurfaceY); report.put("corner_rise_blocks", 4);
                 report.put("accounting_start", Map.of("public_balance", publicBalanceStart,
                         "transport_revenue_buffer", revenueStart, "combined_public_funds", publicFunds, "rider_gold", wallet));
                 report.put("accounting_end", accounting());
@@ -325,7 +345,7 @@ public final class NativeMtsRoadTrafficGameTests {
                     "a".repeat(64), "b".repeat(64), "c".repeat(64),
                     new RoadConstructionPlan.SurveyPolicy(RoadConstructionPlan.SURVEY_POLICY, RoadConstructionPlan.MIN_SURVEY_CELL),
                     List.of(), List.of(), List.of(), List.of(),
-                    List.of(new RoadConstructionPlan.Vertex(a, 2 * (y + 1)), new RoadConstructionPlan.Vertex(corner, 2 * (y + 1)),
+                    List.of(new RoadConstructionPlan.Vertex(a, 2 * (y + 1)), new RoadConstructionPlan.Vertex(corner, 2 * (y + 5)),
                             new RoadConstructionPlan.Vertex(b, 2 * (y + 1))),
                     List.of(new RoadConstructionPlan.Span(0, 1), new RoadConstructionPlan.Span(1, 2)), "e".repeat(64));
             var roadConstructor = RoadConstructionPlan.class.getDeclaredConstructor(RoadConstructionPlan.Snapshot.class); roadConstructor.setAccessible(true);

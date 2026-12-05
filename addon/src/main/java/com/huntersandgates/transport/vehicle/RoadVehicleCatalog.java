@@ -19,9 +19,11 @@ public final class RoadVehicleCatalog {
             "3b846c25f691c41ebd47dbfbf961f0b5fbe0d0680b26e9ef44272f48ca1b2898");
     public static final PackPin TRIN_PARTS = new PackPin("iv_tpp", 9_989_131,
             "adfd5f9a822b1068bd8114aef8f9fc34cfd712fa4559e465f9d7f344fd8c0565");
-    public static final String PROFILE = digest("huntersgates:native-road:2\n" + ENGINE_SHA + "\n" + PACK_SHA
+    private static final int QUALIFIED_GRADE_BASIS_POINTS = 1250;
+    public static final String PROFILE = digest("huntersgates:native-road:3\n" + ENGINE_SHA + "\n" + PACK_SHA
             + "\n" + TRIN_CIVIL.sha256() + "\n" + TRIN_PARTS.sha256()
-            + "\nkia_ray:_white\nhyundai_new_county:\ntrin_econobox_van_paneled_root:_purewhite_g");
+            + "\nkia_ray:_white\nhyundai_new_county:\ntrin_econobox_van_paneled_root:_purewhite_g"
+            + "\nmaximum_grade_basis_points=" + QUALIFIED_GRADE_BASIS_POINTS);
     public record Entry(String model, String nativeKey, String packId, List<PackPin> sourcePacks, String name, long price,
                         int passengerSeats, Set<RegionalVehicleSelector.Role> roles,
                         int widthMilliblocks, int maximumGradeBasisPoints) {
@@ -42,9 +44,10 @@ public final class RoadVehicleCatalog {
     private static Entry entry(PackPin primary, List<PackPin> sources, String system, String variant, String name, long price, int seats,
                                Set<RegionalVehicleSelector.Role> roles, int width) {
         String key = "[\"" + primary.packId() + "\",\"" + system + "\",\"" + variant + "\"]";
-        // Native grade acceptance starts at flat roads. A route with a rise
-        // must wait for its own actual handling qualification.
-        return new Entry(RoadModelBinding.mtsModelId(key), key, primary.packId(), sources, name, price, seats, roles, width, 0);
+        // These exact originals passed native 1:8 ascent/descent with finite
+        // fuel. Route measurement separately rejects steps above half a block.
+        return new Entry(RoadModelBinding.mtsModelId(key), key, primary.packId(), sources, name, price, seats, roles,
+                width, QUALIFIED_GRADE_BASIS_POINTS);
     }
     public static Entry nativeEntry(String model) {
         return NATIVE.stream().filter(entry -> entry.model().equals(model)).findFirst().orElse(null);

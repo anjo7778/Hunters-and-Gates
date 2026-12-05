@@ -525,15 +525,33 @@ public final class CityProviderPreview {
     private void positionAtResidence(LotInfo lot){
         var level=player().serverLevel();int x=lot.chunk().getMinBlockX(),z=lot.chunk().getMinBlockZ(),y=streetLevel(lot);
         int minX=architecture?x-16:x,maxX=architecture?x+32:x+16,minZ=architecture?z-16:z,maxZ=architecture?z+32:z+16;
+        var footprint=new java.util.HashSet<Long>();
+        int minimumSurface=level.getMaxBuildHeight(),maximumSurface=level.getMinBuildHeight();
+        for(int cz=minZ>>4;cz<=(maxZ-1)>>4;cz++)for(int cx=minX>>4;cx<=(maxX-1)>>4;cx++){
+            if(architecture&&!CityWorldAPI.lotAtIfPlanned(level,new BlockPos(cx*16+8,y,cz*16+8)).map(value->lot.schematicName().equals(value.schematicName())).orElse(false))continue;
+            var chunk=level.getChunk(cx,cz,net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
+            if(chunk.getPersistedStatus()!=net.minecraft.world.level.chunk.status.ChunkStatus.FULL)throw new IllegalStateException("Native residence footprint is not FULL");
+            footprint.add(net.minecraft.world.level.ChunkPos.asLong(cx,cz));
+            for(int dz=0;dz<16;dz++)for(int dx=0;dx<16;dx++){
+                int surface=chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,dx,dz)+1;
+                minimumSurface=Math.min(minimumSurface,surface);maximumSurface=Math.max(maximumSurface,surface);
+            }
+        }
+        if(footprint.isEmpty())throw new IllegalStateException("No actual original residence footprint");
+        int scanMin=Math.max(level.getMinBuildHeight(),Math.min(y+1,minimumSurface));
+        int scanMax=Math.min(level.getMaxBuildHeight()-2,Math.max(y+17,maximumSurface));
+        if(furniture.isEmpty())checks.add(Map.of("step","observed native residence bounds","schematic",lot.schematicName()==null?"":lot.schematicName(),"nominal_street_y",y,"minimum_surface_y",minimumSurface,"maximum_surface_y",maximumSurface,"scan_min_y",scanMin,"scan_max_y",scanMax,"full_footprint_chunks",footprint.size(),"footprint_columns",footprint.size()*256));
         var counts=new LinkedHashMap<String,Integer>();var furnishings=new ArrayList<BlockPos>();var eyes=new ArrayList<BlockPos>();BlockPos eye=null;
-        // Read the original generated room. No furnishing, carving, or block injection by this fixture.
-        for(int yy=y+1;yy<=Math.min(y+14,level.getMaxBuildHeight()-3);yy++)for(int zz=minZ;zz<maxZ;zz++)for(int xx=minX;xx<maxX;xx++){
-            if(architecture&&!CityWorldAPI.lotAtIfPlanned(level,new BlockPos(xx,y,zz)).map(value->lot.schematicName().equals(value.schematicName())).orElse(false))continue;
+        // Observe the original FULL footprint through its actual native heights.
+        // Native terrain may lift its rooms above the nominal road street level.
+        // No furnishing, carving, or block injection by this fixture.
+        for(int yy=scanMin;yy<=scanMax;yy++)for(int zz=minZ;zz<maxZ;zz++)for(int xx=minX;xx<maxX;xx++){
+            if(!footprint.contains(net.minecraft.world.level.ChunkPos.asLong(xx>>4,zz>>4)))continue;
             var pos=new BlockPos(xx,yy,zz);var state=level.getBlockState(pos);
             String id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
             if(id.contains("bed")||id.contains("chest")||id.contains("barrel")||id.contains("furnace")||id.contains("crafting_table")||id.contains("bookshelf"))
                 {counts.merge(id,1,Integer::sum);furnishings.add(pos.immutable());}
-            if(yy<=y+14&&xx>=minX+3&&xx<=maxX-4&&zz>=minZ+3&&zz<=maxZ-4&&state.isAir()&&level.getBlockState(pos.above()).isAir()
+            if(xx>=minX+3&&xx<=maxX-4&&zz>=minZ+3&&zz<=maxZ-4&&state.isAir()&&level.getBlockState(pos.above()).isAir()
                     &&level.getBlockState(pos.below()).isSolidRender(level,pos.below()))eyes.add(pos.immutable());
         }
         eyes.sort(java.util.Comparator.<BlockPos>comparingInt(at->roomClearance(level,at)).reversed());
@@ -544,7 +562,7 @@ public final class CityProviderPreview {
         else if(!furniture.equals(counts))throw new IllegalStateException("Actual residence furniture changed across save/rejoin");
         Vec3 chosen=Vec3.atBottomCenterOf(eye),look=null;double best=-1;
         var choices=new ArrayList<BlockPos>();
-        for(int floor=y+1;floor<=y+14;floor++){
+        for(int floor=scanMin;floor<=scanMax;floor++){
             final int floorY=floor;
             choices.addAll(eyes.stream().filter(at->at.getY()==floorY).limit(4).toList());
         }

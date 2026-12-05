@@ -175,6 +175,7 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
         if len(observations)!=1:
             raise ValueError("Missing/duplicate original native architecture observation")
         observed=observations[0]
+        verify_residence_bounds(result,observed.get("schematic"))
         requested=result.get("requested_architecture_building","")
         if requested:
             origins=[x for x in result.get("checks",[]) if x.get("step")=="focused original native architecture origin"]
@@ -197,6 +198,23 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
     if sum(x.get("step")=="same-provider real disk-save and fresh native server rejoin" for x in result.get("checks",[]))!=1:
         raise ValueError("Missing actual provider disk-save and fresh-server rejoin proof")
     return result
+
+def verify_residence_bounds(result, schematic):
+    records=[x for x in result.get("checks",[]) if x.get("step")=="observed native residence bounds"]
+    if len(records)!=1 or records[0].get("schematic")!=schematic:
+        raise ValueError("Missing exact actual residence height observation")
+    row=records[0]
+    fields=("nominal_street_y","minimum_surface_y","maximum_surface_y","scan_min_y","scan_max_y")
+    if any(type(row.get(key)) is not int or not -64<=row[key]<=320 for key in fields):
+        raise ValueError("Invalid actual native residence height bounds")
+    if (row["minimum_surface_y"]>row["maximum_surface_y"] or row["scan_min_y"]>min(row["nominal_street_y"]+1,row["minimum_surface_y"])
+            or row["scan_max_y"]<max(row["maximum_surface_y"],row["nominal_street_y"]+14)
+            or row["scan_max_y"]<row["scan_min_y"]):
+        raise ValueError("Native residence census omits its actual full height")
+    chunks=row.get("full_footprint_chunks")
+    if type(chunks) is not int or not 1<=chunks<=9 or type(row.get("footprint_columns")) is not int or row["footprint_columns"]!=chunks*256:
+        raise ValueError("Missing bounded actual FULL residence footprint")
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);p.add_argument("--terrain",choices=["vanilla","tellus"]);p.add_argument("--architecture",action="store_true");p.add_argument("--civilization",action="store_true");a=p.parse_args()

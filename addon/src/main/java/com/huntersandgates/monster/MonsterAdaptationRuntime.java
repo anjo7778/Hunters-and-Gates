@@ -35,7 +35,7 @@ final class MonsterAdaptationRuntime {
                 || !visibleEnemy(guard, enemy)
                 || guard.getPersistentData().getBoolean("huntersgates_mastery_farm")
                 || enemy.getPersistentData().getBoolean("huntersgates_mastery_farm")) return;
-        boolean enabled = EvolutionPolicyServer.monsterGrowthEnabled(guard.level().getServer());
+        boolean enabled = saved.state().difficulty().individualGrowth(EvolutionPolicyServer.monsterGrowthEnabled(guard.level().getServer()));
         if (!enabled) return;
         MonsterEvolutionRuntime.observe(guard);
         if (saved.state().adaptation().observe(saved.state(), guard.lease(), guard.individualId(),

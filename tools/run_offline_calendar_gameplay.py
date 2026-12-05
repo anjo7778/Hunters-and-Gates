@@ -120,7 +120,7 @@ def main() -> None:
                     and (not players.exists() or players.is_dir() and not players.is_symlink() and not any(players.iterdir())),
                     "Actual original protected-owner inventory differs from the retained process evidence")
         host["status"] = "passed"; host["finished"] = datetime.now(timezone.utc).isoformat(); atomic_json(report_path, host)
-        verdict = verify_run(report_path, args.source, "Windows" if os.name == "nt" else "Linux")
+        verdict = verify_run(report_path, args.source, "Windows" if os.name == "nt" else "Linux", "NATURAL_DYNAMIC")
         atomic_json(run_root / "qualification.json", verdict)
     except BaseException as error:
         failure = error; host["status"] = "failed"; host["failure"] = str(error)

@@ -66,6 +66,13 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "originalFundsFatigueCompatibilityAndUnknownRawGrowthStillControlTalentAdmission",
     "changingOnlyAnAbsentPlayersNativeLevelCannotChangeTheSameActualPaidLesson",
     "actualUsefulNativeTreatmentsImproveHealingProspectivelyWithoutDuplicateXpOrPresenceRerolls",
+    "actualOwnerAdoptsIndependentComponentsAndReopensTheExactNativePolicy",
+    "concealmentRequiresEarnedMasteryIndependentPolicyAndOneRealNativePayment",
+    "realDamageAndPaidExpressionsEndConcealmentWhileCanceledHitsCannot",
+    "actualSprintingAndNativeOwnerTicksRetireTheOriginalConcealmentLease",
+    "originalPaidSensingUsesMasteryAndCloseContactCountersThenVeilExpiresOnNativeTicks",
+    "paidConcealmentChangesOnlyConsentedPhysicalReadingsAndPreservesPublicRegistration",
+    "originalManagedAiPaysFatigueForAnObservedThreatAndCannotBorrowItsOldConcealment",
 ))
 REQUIRED_UNIT = frozenset((
     "EvolutionPolicyTest", "EvolutionProgressTest", "NativeEvolutionStateTest",
@@ -93,6 +100,7 @@ REQUIRED_UNIT = frozenset((
     "NpcSystemInventoryRulesTest",
     "NpcTalentsPolicyTest", "NativeDisciplineTalentsTest", "NativeDisciplineCodecTest",
     "CombatFeedbackTimelineTest", "CombatFeedbackSettingsTest",
+    "MonsterDifficultyPolicyTest", "ManaConcealmentRulesTest",
 ))
 
 

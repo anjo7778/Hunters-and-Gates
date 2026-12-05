@@ -65,11 +65,12 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
                 "The original elite must approach and land a native lethal attack; "+f.diagnostic()))
             .thenExecute(()->{
                 var plan=f.plan();
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_OBJECTIVE_CANCELLED {}",f.diagnostic());
                 h.assertTrue(f.guard.position().distanceToSqr(f.start)>4&&plan.closestDistanceSquared()<plan.initialDistanceSquared()-4,
                         "The actual native navigation moved the conserved individual toward its personally selected target");
                 h.assertTrue(f.target.isAlive()&&f.target.getLastHurtByMob()==f.guard&&plan.acceptedHits()>0
                                 &&plan.status()==EliteObjectives.Status.ACTIVE,
-                        "Accepted native attacks are recorded, while the cancelled lethal event grants no objective completion");
+                        "Accepted native attacks are recorded, while the cancelled lethal event grants no objective completion: "+f.diagnostic());
                 h.assertTrue(f.state.disasters().incident(f.incident).orElseThrow().confirmedLosses()==0,
                         "The existing disaster owner also rejects the cancelled death");
                 if (f.evolving) h.assertTrue(f.state.evolution().individual(f.individual).orElseThrow().progress().xp().signum()==0,
@@ -151,8 +152,12 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
         final List<Runnable> restores=new ArrayList<>();final Map<BlockPos,BlockState> blocks=new LinkedHashMap<>();
         TestHunters observer;MonsterGuardEntity guard;Mob target;Vec3 start;EliteObjectives.Plan completed;
         int cancelledDeaths;boolean listening,closed;
+        LivingDeathEvent cancelledEvent;float healthAtCancellation;long cancellationTick=-1;
         final Consumer<LivingDeathEvent> cancel=event->{
-            if(event.getEntity()==target&&cancelledDeaths==0){cancelledDeaths++;event.setCanceled(true);target.setHealth(6);}
+            if(event.getEntity()==target&&cancelledDeaths==0){
+                cancelledEvent=event;healthAtCancellation=target.getHealth();cancellationTick=event.getEntity().level().getGameTime();
+                cancelledDeaths++;event.setCanceled(true);target.setHealth(6);
+            }
         };
         Fixture(GameTestHelper h,BlockPos center,boolean evolving){
             this.h=h;this.center=center;this.evolving=evolving;level=h.getLevel();server=level.getServer();
@@ -216,7 +221,15 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
         String diagnostic(){
             return "plan="+state.objectives().current(individual)+" guard="+(guard==null?"missing":guard.position()+" target="+guard.getTarget()
                     +" ai="+!guard.isNoAi()+" path="+guard.getNavigation().getPath()+" ticks="+guard.tickCount)
-                    +" victim="+(target==null?"missing":target.getHealth()+" alive="+target.isAlive()+" attacker="+target.getLastHurtByMob());
+                    +" victim="+(target==null?"missing":target.getHealth()+" alive="+target.isAlive()+" attacker="+target.getLastHurtByMob()
+                    +" attackerIsGuard="+(target.getLastHurtByMob()==guard)+" absorption="+target.getAbsorptionAmount()
+                    +" hurtTime="+target.hurtTime+" lastHurtTimestamp="+target.getLastHurtByMobTimestamp())
+                    +" currentTick="+level.getGameTime()+" cancelledDeaths="+cancelledDeaths+" cancellationTick="+cancellationTick
+                    +" healthAtCancellation="+healthAtCancellation+" finalCancelled="+(cancelledEvent!=null&&cancelledEvent.isCanceled())
+                    +" cancellationSource="+(cancelledEvent==null?"none":cancelledEvent.getSource().getMsgId())
+                    +" cancellationActorIsGuard="+(cancelledEvent!=null&&cancelledEvent.getSource().getEntity()==guard)
+                    +" losses="+state.disasters().incident(incident).orElseThrow().confirmedLosses()
+                    +" evolution="+state.evolution().individual(individual);
         }
         @Override public void close(){
             if(closed)return;closed=true;

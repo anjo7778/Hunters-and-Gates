@@ -274,6 +274,7 @@ public final class MonsterSocietyServer {
         if (saved == null) { source.sendSuccess(() -> Component.literal("No monster colonies or tracked native breaches yet. Native gate escapes establish ecology through verified survivors; /hgmobs found <species> creates an owner test colony."), false); return 1; }
         if (!saved.healthy(seed(server))) { source.sendFailure(Component.literal("Monster society checkpoint is read-only or belongs to another seed.")); return 0; }
         var state = saved.state(); var summary = state.summary();
+        source.sendSuccess(() -> Component.literal(difficultyDescription(state.difficulty())), false);
         source.sendSuccess(() -> Component.literal("Monster ecology: " + summary.colonies() + " regions, " + summary.extinct() + " extinct, " + summary.population() + " monsters (" + state.travelingGuards() + " traveling guards, " + state.physicalGuards() + " physical guards), " + state.livingElites() + " living exceptional individuals, " + state.factionRelations() + " faction relations; day " + summary.completedDay() + (summary.pending() ? " (work pending)" : "")), false);
         source.sendSuccess(() -> Component.literal("Gate-backed crises=" + state.disasters().incidents().size()
                 + " · displaced survivors=" + state.dispersedSurvivors()), false);
@@ -306,6 +307,43 @@ public final class MonsterSocietyServer {
         }
         return 1;
     }
+    private static String difficultyDescription(MonsterDifficultyPolicy policy) {
+        return "Monster development: " + policy.mode().label()
+                + (policy.adopted() ? " · revision " + policy.revision() + " · selected after ecology day " + policy.selectedAfterDay()
+                    : " · existing behavior retained until an explicit choice")
+                + ". Natural governs new growth; Dynamic governs new expeditions and expansion. Existing encounters and earned abilities remain.";
+    }
+    private static int difficultyStatus(CommandSourceStack source) {
+        var saved = data(source.getServer(), false);
+        if (saved != null && !saved.healthy(seed(source.getServer()))) {
+            source.sendFailure(Component.literal("Monster society checkpoint is read-only or belongs to another seed.")); return 0;
+        }
+        var policy = saved == null ? MonsterDifficultyPolicy.legacy() : saved.state().difficulty();
+        source.sendSuccess(() -> Component.literal(difficultyDescription(policy)), false); return 1;
+    }
+    /** Same original integrated-owner permission as colony settings; inspection never creates an ecology. */
+    public static int selectDifficulty(CommandSourceStack source, long expectedRevision, MonsterDifficultyPolicy.Mode selected) {
+        if (!owner(source) || !(source.getEntity() instanceof ServerPlayer player) || player.level().dimension() != Level.OVERWORLD) {
+            source.sendFailure(Component.literal("Only the integrated world owner in the overworld can change monster development.")); return 0;
+        }
+        var server = source.getServer(); long today = day(server);
+        var existing = data(server, false);
+        if (today < 0 || existing != null && !existing.healthy(seed(server))) {
+            source.sendFailure(Component.literal("The original calendar and ecology must be healthy before changing monster development.")); return 0;
+        }
+        if (selected == null || selected == MonsterDifficultyPolicy.Mode.LEGACY
+                || expectedRevision != (existing == null ? 0 : existing.state().difficulty().revision())) {
+            source.sendFailure(Component.literal("Monster development settings changed; inspect the current revision before choosing an explicit mode.")); return 0;
+        }
+        try {
+            var saved = existing == null ? data(server, true) : existing;
+            if (saved == null) throw new IllegalArgumentException("Native ecology is unavailable");
+            if (saved.state().selectDifficulty(expectedRevision, selected, today)) saved.setDirty();
+            source.sendSuccess(() -> Component.literal(difficultyDescription(saved.state().difficulty())
+                    + " Individual XP still requires the separate monster-growth option; no past progress is awarded."), false);
+            return 1;
+        } catch (IllegalArgumentException invalid) { source.sendFailure(Component.literal(invalid.getMessage())); return 0; }
+    }
     private static int found(CommandSourceStack source, MonsterSocietyState.Species species) {
         if (!owner(source) || !(source.getEntity() instanceof ServerPlayer player) || !player.level().dimension().equals(Level.OVERWORLD)) {
             source.sendFailure(Component.literal("Only the integrated world owner in the overworld can found a test colony.")); return 0;
@@ -334,10 +372,15 @@ public final class MonsterSocietyServer {
         event.getDispatcher().register(Commands.literal("hunterthreats").executes(ctx->worldThreats(ctx.getSource())));
         LiteralArgumentBuilder<CommandSourceStack> found = Commands.literal("found");
         for (var species : MonsterSocietyState.Species.values()) found.then(Commands.literal(species.name().toLowerCase(Locale.ROOT)).executes(ctx -> found(ctx.getSource(), species)));
+        LiteralArgumentBuilder<CommandSourceStack> difficulty = Commands.literal("difficulty").executes(ctx -> difficultyStatus(ctx.getSource()));
+        for (var mode : MonsterDifficultyPolicy.Mode.values()) if (mode != MonsterDifficultyPolicy.Mode.LEGACY)
+            difficulty.then(Commands.literal(mode.name().toLowerCase(Locale.ROOT))
+                    .then(Commands.argument("revision", com.mojang.brigadier.arguments.LongArgumentType.longArg(0))
+                            .executes(ctx -> selectDifficulty(ctx.getSource(), com.mojang.brigadier.arguments.LongArgumentType.getLong(ctx, "revision"), mode))));
         event.getDispatcher().register(Commands.literal("hgmobs").requires(MonsterSocietyServer::owner)
                 .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
                 .then(Commands.literal("project").executes(ctx -> project(ctx.getSource())))
-                .then(Commands.literal("core").executes(ctx -> projectCore(ctx.getSource()))).then(found));
+                .then(Commands.literal("core").executes(ctx -> projectCore(ctx.getSource()))).then(found).then(difficulty));
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
         var server = event.getServer(); if (server.overworld() == null) return;

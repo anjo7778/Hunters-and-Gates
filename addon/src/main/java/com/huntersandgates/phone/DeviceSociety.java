@@ -74,7 +74,9 @@ public final class DeviceSociety {
             try{
                 double calibration=TournamentSuppression.limits(Rank.valueOf(record.rank())).mana();
                 double maximum=TournamentSuppression.limitManaMaximum(player,NativeHunterAccess.maxMana(player));
-                intensity=DeviceReadings.manaIntensity(true,NativeHunterAccess.mana(player),maximum,calibration)
+                double signal=com.huntersandgates.evolution.combat.ManaConcealmentRuntime.measuredSignal(
+                        player,NativeHunterAccess.mana(player),maximum,calibration);
+                intensity=DeviceReadings.manaIntensity(true,signal,maximum,calibration)
                         .map(band->"Mana signal "+band.name().toLowerCase(java.util.Locale.ROOT)+" (registered-rank calibration)")
                         .orElse(intensity);
             }catch(IllegalArgumentException unrecognized){/* Fail closed for unknown calibration. */}

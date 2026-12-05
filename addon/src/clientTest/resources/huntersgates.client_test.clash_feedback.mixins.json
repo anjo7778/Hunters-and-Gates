@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.test.client.mixin",
+  "plugin": "com.huntersandgates.test.client.mixin.ClashFeedbackMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["CombatFeedbackObservationMixin", "ProjectileFlightObservationMixin"],
+  "injectors": {"defaultRequire": 1}
+}

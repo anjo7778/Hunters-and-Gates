@@ -28,6 +28,7 @@ STATUSES.update({"install-crash": "interrupted_after_native_install", "resume": 
 OWNERS = ("level", "gameplay", "batch", "clock", "monster", "growth", "society")
 DOMAINS = ["calendar", "monster_ecology"]
 SETTINGS = {"enabled": 1, "daylight": 60, "night": 35, "sunrise": 5, "sunset": 5}
+DIFFICULTY_MODES = ("STATIC", "NATURAL", "DYNAMIC", "NATURAL_DYNAMIC")
 PARTICIPANT_FILES = {"huntersgates_living_time.dat", "huntersgates_monster_society.dat",
                      "huntersgates_offline_calendar_gameplay.nbt", "huntersgates_offline_calendar_batch.nbt",
                      "huntersgates_offline_calendar_audit.nbt"}
@@ -227,8 +228,24 @@ def prepared_owner_images(images: list, before: dict, after: dict) -> None:
                 "Prepared owner image does not match the original durable owner at the interruption seam")
 
 
+def monster_difficulty(value: dict, completed_day: int) -> dict:
+    require(type(value) is dict and set(value) == {"revision", "mode", "selected_after_day"}
+            and type(value["revision"]) is int and 1 <= value["revision"] <= 2**63 - 1
+            and type(value["mode"]) is str and value["mode"] in DIFFICULTY_MODES
+            and type(value["selected_after_day"]) is int and 0 <= value["selected_after_day"] <= completed_day,
+            "Invalid or future adopted monster difficulty")
+    return dict(value)
+
+
+def require_monster_mode(ecology: dict, selected: str) -> None:
+    require(selected in DIFFICULTY_MODES and "difficulty" in ecology,
+            "Native acceptance requires an actually adopted monster policy")
+    require(monster_difficulty(ecology["difficulty"], ecology["completed_day"])["mode"] == selected,
+            "The original native ecology did not retain the required selected mode")
+
+
 class NativeEcologyReader:
-    """Bounded independent reader for the disclosed original schema-11 fixture.
+    """Bounded independent reader for the disclosed original schema-11/13 fixture.
 
     This is intentionally not a general-world decoder. It accepts the one native
     mature colony and its bounded original expedition/campaign records, rejects
@@ -258,14 +275,19 @@ class NativeEcologyReader:
     def count(self, maximum: int = 4) -> int:
         size = self.integer(); require(0 <= size <= maximum, "Unexpected native fixture archive capacity"); return size
 
-    def parse(self) -> dict:
-        require(self.integer() == 11 and self.long() == 606, "Original native schema/seed differs")
-        day = self.long(); require(day in (63, 64) and self.flag() == 0 and self.count() == 1, "One complete original colony day is required")
+    def parse(self, *, allow_pending: bool = False) -> dict:
+        schema = self.integer()
+        require(schema in (11, 13) and self.long() == 606, "Original native schema/seed differs")
+        day, pending = self.long(), self.flag()
+        require(day in (63, 64) and (not pending or allow_pending and day == 63),
+                "One complete original colony day is required")
+        if pending: require(self.region() == (400, 400), "Foreign native planning cursor")
+        require(self.count() == 1, "One original fixture colony is required")
         home = self.region(); require(home == (400, 400) and self.text() == "UNDEAD", "Wrong historical native colony")
         colony = self.identity(); founded, latest = self.long(), self.long()
         leaders, workers, guards, young = (self.integer() for _ in range(4))
         stock, habitat, development = self.integer(), self.integer(), self.integer()
-        require(founded == 0 and latest == day and leaders == 1 and min(workers, guards, young, stock, habitat, development) >= 0,
+        require(founded == 0 and latest == day + pending and leaders == 1 and min(workers, guards, young, stock, habitat, development) >= 0,
                 "Invalid original native population/resource chronology")
         require(self.identity() == colony, "Native colony faction identity changed")
         self.integer(); self.long(); self.long(); self.long()
@@ -295,20 +317,73 @@ class NativeEcologyReader:
         for _ in range(self.count()):
             self.region(); self.integer(); self.long(); self.long()
         require(self.count() == 0, "Fixture settlement cannot invent physical fractional damage")
-        require(-1 <= self.long() <= day and self.count() == 0 and self.count() == 0 and self.count() == 0,
+        require(-1 <= self.long() <= latest and self.count() == 0 and self.count() == 0 and self.count() == 0,
                 "No native gate crisis, link, or witnessed territory is created by this fixture")
         require(self.count() == 0, "Offline practice cannot fabricate a native objective or kill receipt")
         require(self.count() == 1 and self.identity() == individual and self.region() == home and self.flag() == 1,
                 "Canonical growth belongs to the original champion")
         level, xp = self.text(), self.text(); fraction = self.integer()
         observed, objective, practices, victories = self.long(), self.long(), self.long(), self.long()
+        difficulty = None
+        if schema == 13:
+            require(self.count() == 0, "This original undead fixture cannot invent route adaptation")
+            difficulty = monster_difficulty({"revision": self.long(), "mode": self.text(),
+                                            "selected_after_day": self.long()}, day)
         require(self.at == len(self.data) and level == "1" and xp in ("0", "30") and fraction == 0
-                and observed == day and objective == 0 and practices in (0, 1) and victories == 0,
+                and observed == latest and objective == 0 and practices in (0, 1) and victories == 0,
                 "Native progression fields are inconsistent or trailing bytes were injected")
-        require((day, xp, practices) in ((63, "0", 0), (64, "30", 1)), "Actual native XP/practice does not match its one committed ecological day")
-        return {"completed_day": day, "population": leaders + workers + guards + young, "stock": stock,
+        paid_practice = latest == 64 and (difficulty is None or difficulty["selected_after_day"] == 64
+                                         or difficulty["mode"] in ("NATURAL", "NATURAL_DYNAMIC"))
+        require((xp, practices) == (("30", 1) if paid_practice else ("0", 0)),
+                "Actual native XP/practice does not match its one committed ecological day and adopted policy")
+        result = {"completed_day": day, "population": leaders + workers + guards + young, "stock": stock,
                 "individual": individual, "level": level, "xp": xp, "practices": practices,
-                "victories": victories, "objective_sequence": objective, "physical_leases": 0, "pending": False}
+                "victories": victories, "objective_sequence": objective, "physical_leases": 0, "pending": bool(pending)}
+        if difficulty is not None: result["difficulty"] = difficulty
+        return result
+
+
+def ecology_planning_wrapper(root: dict, types: dict | None = None) -> dict:
+    """Decode the one-colony fixture's actual bounded v1/v2 intermediate plan.
+
+    Ready after-images remain the original native owner. An unfinished plan
+    instead carries this exact request, its paid work prefix and native cursor.
+    """
+    common = {"version", "mode", "ecologySelected", "baseEcologyDay", "targetEcologyDay",
+              "growthEnabled", "totalWorkUnits", "nativeOwner"}
+    policy = {"difficultyRevision", "difficultyMode", "difficultyAfterDay"}
+    require(type(root) is dict and type(root.get("version")) is int and root["version"] in (1, 2)
+            and set(root) == (common if root["version"] == 1 else common | policy),
+            "Unknown or widened native ecology planning wrapper")
+    require(root["mode"] == "LIMITED" and type(root["ecologySelected"]) is int and root["ecologySelected"] == 1
+            and type(root["growthEnabled"]) is int and root["growthEnabled"] == 1,
+            "Unselected or invalid native ecology planning policy")
+    for field in ("baseEcologyDay", "targetEcologyDay", "totalWorkUnits"):
+        require(type(root[field]) is int and 0 <= root[field] <= 2**63 - 1, "Invalid native ecology work counter")
+    base, target, work = root["baseEcologyDay"], root["targetEcologyDay"], root["totalWorkUnits"]
+    require(63 <= base <= target <= 64 and work <= 2, "Planning request exceeds the disclosed native fixture")
+    owner = root["nativeOwner"]
+    require(type(owner) is dict and set(owner) == {"schema", "state"} and type(owner["schema"]) is int
+            and owner["schema"] == 1 and type(owner["state"]) is tuple and 0 < len(owner["state"]) < 64 * 1024
+            and all(type(value) is int and -128 <= value <= 127 for value in owner["state"]),
+            "Planning wrapper lost the bounded original native owner")
+    ecology = NativeEcologyReader(bytes(value & 255 for value in owner["state"])).parse(allow_pending=True)
+    require(base <= ecology["completed_day"] <= target
+            and (not ecology["pending"] or ecology["completed_day"] < target)
+            and work == 2 * (ecology["completed_day"] - base) + int(ecology["pending"]),
+            "Native planning cursor differs from its exact paid work prefix")
+    difficulty = None
+    if root["version"] == 2:
+        difficulty = monster_difficulty({"revision": root["difficultyRevision"], "mode": root["difficultyMode"],
+                                        "selected_after_day": root["difficultyAfterDay"]}, base)
+    require(ecology.get("difficulty") == difficulty, "Planning wrapper changed the native adopted policy")
+    if types is not None:
+        expected = {(): 10, ("version",): 3, ("mode",): 8, ("ecologySelected",): 1, ("growthEnabled",): 1,
+                    ("baseEcologyDay",): 4, ("targetEcologyDay",): 4, ("totalWorkUnits",): 4,
+                    ("nativeOwner",): 10, ("nativeOwner", "schema"): 3, ("nativeOwner", "state"): 7}
+        if difficulty is not None: expected.update({("difficultyRevision",): 4, ("difficultyMode",): 8, ("difficultyAfterDay",): 4})
+        require(types == expected, "Native ecology wrapper changed an original NBT field type")
+    return ecology
 
 
 def native_ecology(root: dict) -> tuple[dict, str]:
@@ -399,7 +474,7 @@ def terminal_batch(root: dict, journal: dict) -> None:
             "Original terminal batch does not exactly prove its consumed journal")
 
 
-def operation_owner_names(journal: dict, frozen: dict) -> list[str]:
+def operation_owner_names(journal: dict, frozen: dict, difficulty: dict | None = None) -> list[str]:
     """Recompute the pinned original ecology adapter's operation/policy binding.
 
     The original native ecology file is shared across operations, but its batch
@@ -422,15 +497,19 @@ def operation_owner_names(journal: dict, frozen: dict) -> list[str]:
     admitted_text = (f"OfflineCalendarJournal[worldSeed={journal['seed']}, journalId={journal['journal']}, "
                      f"sequence={journal['sequence']}, priorSealedThrough={journal.get('prior_through', 'null')}, "
                      f"departure={departure_text}, firstReturn={journal['first_return']}, status=PENDING]")
-    binding = (f"ecology-owner-v1\n1\n{admitted_text}\n{frozen['ecology_day']}\ntrue\n"
+    if difficulty is not None: difficulty = monster_difficulty(difficulty, frozen["ecology_day"])
+    version = 1 if difficulty is None else 2
+    binding = (f"ecology-owner-v{version}\n1\n{admitted_text}\n{frozen['ecology_day']}\ntrue\n"
                f"{'true' if frozen['monster_growth'] else 'false'}")
+    if difficulty is not None:
+        binding += f"\n{difficulty['revision']}\n{difficulty['mode']}\n{difficulty['selected_after_day']}"
     ecology = "monster_ecology_" + hashlib.sha256(binding.encode("utf-8")).hexdigest()[:32]
     return ["calendar_native", "calendar_saved", ecology]
 
 
-def require_operation_owners(owners: list[str], journal: dict, frozen: dict) -> None:
-    require(owners == operation_owner_names(journal, frozen),
-            "Native owner roster does not bind this exact admitted operation, ecology day and growth policy")
+def require_operation_owners(owners: list[str], journal: dict, frozen: dict, difficulty: dict | None = None) -> None:
+    require(owners == operation_owner_names(journal, frozen, difficulty),
+            "Native owner roster does not bind this exact admitted operation, ecology day, growth and adopted difficulty")
 
 
 def bound_departure(current: dict, original: dict, society: dict, departed_society: dict) -> None:
@@ -454,7 +533,8 @@ def verify_gameplay_manifest(path: Path, repository: Path | None = None) -> dict
     return result
 
 
-def verify_run(path: Path, expected_source: str | None = None, required_os: str | None = None) -> dict:
+def verify_run(path: Path, expected_source: str | None = None, required_os: str | None = None,
+               required_monster_mode: str | None = None) -> dict:
     root = path.resolve().parent; case = root / "case"; host = json.loads(bounded(path))
     require(host.get("schema") == 1 and host.get("status") == "passed"
             and re.fullmatch(r"[0-9a-f]{40}", str(host.get("source", ""))) is not None
@@ -556,6 +636,8 @@ def verify_run(path: Path, expected_source: str | None = None, required_os: str 
     initial_clock = native_clock(snap("capture", "final_save", "clock"), snap("capture", "final_save", "level"))
     before_ecology, before_digest = native_ecology(snap("capture", "final_save", "monster"))
     require(capture["fixture_ecology"] == before_ecology and before_ecology["xp"] == "0", "Initial controlled native ecology was misrepresented")
+    if required_monster_mode is not None: require_monster_mode(before_ecology, required_monster_mode)
+    difficulty = before_ecology.get("difficulty")
     original_society = snap("capture", "final_save", "society")
     require(original_society is not None, "Original native Society protection checkpoint is absent")
 
@@ -571,7 +653,7 @@ def verify_run(path: Path, expected_source: str | None = None, required_os: str 
         prior_moment = "cut" if stage == "install-crash" else "ready" if stage == "resume" else "final_save"
 
     cut = journal("install-crash", "cut"); cut_batch = snap("install-crash", "cut", "batch")
-    require_operation_owners(cut_batch["required_owners"], cut, snap("install-crash", "cut", "gameplay")["departure"])
+    require_operation_owners(cut_batch["required_owners"], cut, snap("install-crash", "cut", "gameplay")["departure"], difficulty)
     require(cut["status"] == "PENDING" and cut["sequence"] == 1 and cut["departure"] == first["departure"]
             and cut_batch["admission"] == cut and cut_batch["committed_ticks"] == 0
             and cut_batch["disposition"] == "RUNNING" and cut_batch["intent"]["applying"] == 1
@@ -590,6 +672,7 @@ def verify_run(path: Path, expected_source: str | None = None, required_os: str 
         {owner: snap("install-crash", "cut", owner) for owner in ("level", "clock", "monster")})
     cut_ecology, cut_digest = native_ecology(snap("install-crash", "cut", "monster"))
     require(cut_ecology["xp"] == "30" and cut_ecology["practices"] == 1, "Original owner effects were not durably installed before the crash")
+    require(cut_ecology.get("difficulty") == difficulty, "Offline installation changed the originally selected monster policy")
     bound_departure(snap("install-crash", "cut", "gameplay"), snap("capture", "final_save", "gameplay"),
                     snap("install-crash", "cut", "society"), original_society)
     require(protections["install-crash", "before"] == protections["install-crash", "cut"] == protections["capture", "final_save"]
@@ -601,7 +684,7 @@ def verify_run(path: Path, expected_source: str | None = None, required_os: str 
     for stage in ("resume", "reopen", "disable"):
         report = reports[stage]; current = journal(stage, "ready"); applied[stage] = current
         require_operation_owners(current["resolution"]["required_owners"], current,
-                                 snap(stage, "ready", "gameplay")["departure"])
+                                 snap(stage, "ready", "gameplay")["departure"], difficulty)
         require(current["status"] == "APPLIED" and current["sequence"] == (2 if stage == "disable" else 1)
                 and report["sequence"] == current["sequence"]
                 and report["operation"] == current["departure"]["operation"]
@@ -651,19 +734,22 @@ def verify_run(path: Path, expected_source: str | None = None, required_os: str 
     require(disabled["configuration"] == {"mode": "DISABLED", "domains": []}
             and gameplay(disabled) == applied["disable"] and disabled == snap("disable", "final_save", "gameplay"),
             "Disabling changed the completed receipt or captured another stopped interval")
-    return {"schema": 1, "status": "passed", "source": host["source"], "source_mode": host["source_mode"], "run": run,
+    result = {"schema": 1, "status": "passed", "source": host["source"], "source_mode": host["source_mode"], "run": run,
             "processes": 5, "native_interruption_barriers": 2, "distinct_operations": 2,
             "explicit_cap_days": "0.001", "admitted_ticks_each": 100, "ecology_days_applied": 1,
             "original_practice_xp": 30, "original_supplies_paid": 1,
             "os": reports["capture"]["os"], "file_store": reports["capture"]["file_store"],
             "scope": "Ordinary dedicated finite ecology/calendar startup recovery, native save/reopen and process interruption; no power-loss claim",
             "manifest": manifest}
+    if difficulty is not None: result["monster_difficulty"] = difficulty
+    return result
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument("report", type=Path)
     parser.add_argument("--source"); parser.add_argument("--os", choices=("Linux", "Windows"))
-    args = parser.parse_args(); print(json.dumps(verify_run(args.report, args.source, args.os), indent=2))
+    parser.add_argument("--required-monster-mode", choices=DIFFICULTY_MODES)
+    args = parser.parse_args(); print(json.dumps(verify_run(args.report, args.source, args.os, args.required_monster_mode), indent=2))
 
 
 if __name__ == "__main__": main()

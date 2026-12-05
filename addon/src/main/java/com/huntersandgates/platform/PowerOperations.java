@@ -122,7 +122,8 @@ public final class PowerOperations {
         String mode=spec.text("mode","root");
         if(mode.equals("blink_strike")&&!mayAdvance(actor))return false;
         if(mode.equals("sense")){
-            var targets=PowerTargets.hostiles(actor,spec.number("radius",16),8);
+            var targets=PowerTargets.hostiles(actor,spec.number("radius",16),8).stream()
+                    .filter(target->com.huntersandgates.evolution.combat.ManaConcealmentRuntime.maySense(actor,target,lease)).toList();
             targets.forEach(t->{boolean changed=PowerRuntime.applyStatus(actor,t,new MobEffectInstance(MobEffects.GLOWING,spec.integer("duration_ticks",100)),lease);com.huntersandgates.progression.PowerMasteryEvents.control(actor,t,lease,changed);});
             show(actor,PowerEffectEntity.SIGIL,actor.position(),actor.getEyePosition(),(float)spec.number("radius",3),30);
             return !targets.isEmpty();

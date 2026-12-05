@@ -6,7 +6,7 @@
       "id": "nen_1",
       "family": "nen",
       "name": "Hunter Ren",
-      "summary": "Ren \u2014 Nen",
+      "summary": "Ren — Nen",
       "detail": "Uses native hunter mana and cooldowns. barrier, buff.",
       "color": "AQUA",
       "cost": "MEDIUM",
@@ -30,7 +30,7 @@
       "id": "nen_2",
       "family": "nen",
       "name": "Hunter En",
-      "summary": "En \u2014 Nen",
+      "summary": "En — Nen",
       "detail": "Uses native hunter mana and cooldowns. control, buff.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -82,6 +82,25 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "nen_zetsu",
+      "family": "nen",
+      "name": "Hunter Zetsu",
+      "summary": "Zetsu — Nen",
+      "detail": "Optional supernatural combat: an Intermediate Nen user pays original native mana or managed fatigue to suppress their detectable signal for eight seconds. Existing defenses and constructs must settle first. Stronger sensing mastery or observation within two blocks defeats it. Sprinting, item use, actual damage, or another paid family expression ends the concealment. Your body, original rank, witnessed actions and actual strength remain unchanged.",
+      "color": "GRAY",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 240,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "buff",
+          "mode": "mana_concealment",
+          "duration_ticks": 160
+        }
+      ]
     }
   ]
 }

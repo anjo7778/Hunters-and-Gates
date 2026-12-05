@@ -28,7 +28,7 @@ public final class MonsterEvolutionRuntime {
     }
     static void observe(MonsterGuardEntity guard) {
         var saved = MonsterGuardRuntime.evolutionOwner(guard); if (saved == null) return;
-        boolean enabled = EvolutionPolicyServer.monsterGrowthEnabled(guard.level().getServer());
+        boolean enabled = saved.state().difficulty().individualGrowth(EvolutionPolicyServer.monsterGrowthEnabled(guard.level().getServer()));
         if (saved.state().evolution().observe(saved.state(), guard.lease(), guard.individualId(), enabled)) saved.setDirty();
     }
     /** Called at the original actuallyHurt health write; standalone event-bus reports cannot supply this source. */
@@ -40,7 +40,7 @@ public final class MonsterEvolutionRuntime {
     static void completed(MonsterGuardEntity guard, LivingEntity victim) {
         var saved = MonsterGuardRuntime.exceptionalOwner(guard);
         if (saved == null || victim == null || victim.level() != guard.level() || !victim.isDeadOrDying()) return;
-        boolean enabled = EvolutionPolicyServer.monsterGrowthEnabled(guard.level().getServer());
+        boolean enabled = saved.state().difficulty().individualGrowth(EvolutionPolicyServer.monsterGrowthEnabled(guard.level().getServer()));
         // The actual native objective/death is necessary. Very weak physical
         // opponents pay no combat XP; the rising exact XP curve also reduces
         // returns from repeatedly defeating the same class of opponent.

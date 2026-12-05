@@ -104,6 +104,9 @@ public final class EliteObjectives {
                 return replace(t,change(p,status,p.lastSeen,p.observed,now,p.closestDistanceSquared,health,p.acceptedHits,p.lastHit));
             }
         }
+        // Observe and settle already accepted objectives above under their original identity.
+        // New intentions are prospective Dynamic admissions, including a replacement recovery goal.
+        if(!state.difficulty().dynamic())return changed;
         if(recovery)return begin(individual,lease.home(),Goal.RECOVER,null,health,now)||changed;
         if(target!=null){
             // A completed victim cannot be reaccepted from a stale native body

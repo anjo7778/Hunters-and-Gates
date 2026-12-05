@@ -131,16 +131,16 @@ public final class MonsterCampaigns {
         Colony c = state.colony(home).orElseThrow();
         Settlement settlement = settlements.get(home);
         if (!c.extinct() && c.stage() >= 1) {
-            if (settlement == null) {
+            if (settlement == null && state.difficulty().natural()) {
                 int strength = settlementStrength(c.species());
                 settlements.put(home,new Settlement(settlementId(c,1,day),home,1,day,strength,strength,-1));
-            } else if (settlement.destroyed() && day - settlement.destroyedDay() >= 7 && settlement.generation() < 1_000_000
+            } else if (settlement != null && state.difficulty().natural() && settlement.destroyed() && day - settlement.destroyedDay() >= 7 && settlement.generation() < 1_000_000
                     && c.stock() >= c.population() * 2 + 24 && !state.occupied(home)) {
                 state.adjustExpeditionRoster(home,0,-24);
                 int generation = settlement.generation() + 1;
                 settlements.put(home,new Settlement(settlementId(c,generation,day),home,generation,day,
                         settlement.maxIntegrity(),settlement.maxIntegrity(),-1));
-            } else if (!settlement.destroyed() && integrity(home) < settlement.maxIntegrity() && !state.occupied(home)
+            } else if (settlement != null && !settlement.destroyed() && integrity(home) < settlement.maxIntegrity() && !state.occupied(home)
                     && c.stock() >= c.population() * 2 + 2) {
                 state.adjustExpeditionRoster(home,0,-2);
                 if (settlement.integrity()+4 > settlement.maxIntegrity()) damageFractions.remove(home);
@@ -152,7 +152,7 @@ public final class MonsterCampaigns {
         Recruitment available = recruitment(home);
         int remainsCost = c.species() == Species.DEMON ? 2 : 1, supplyCost = c.species() == Species.DEMON ? 12 : 8;
         int cadence = c.species() == Species.DEMON ? 14 : 7;
-        if (!c.extinct() && c.stage() >= 1 && !ruined(home) && !state.occupied(home) && available.remains() >= remainsCost
+        if (state.difficulty().natural() && !c.extinct() && c.stage() >= 1 && !ruined(home) && !state.occupied(home) && available.remains() >= remainsCost
                 && day % cadence == 0 && (c.species() == Species.UNDEAD || c.species() == Species.DEMON)
                 && c.population() + state.reservedGuardSlots(home) < c.species().capacity
                 && c.stock() >= c.population() * 2 + supplyCost) {
@@ -168,8 +168,8 @@ public final class MonsterCampaigns {
         else if (state.occupied(home) || state.strategy(home).orElseThrow().alert() >= 50) objective = Objective.DEFEND;
         else if (ruined(home) || scarcity >= 3) objective = Objective.RECOVER;
         else if (mission != null && mission.kind() == MonsterExpeditions.Kind.RAID && mission.active()) { objective = Objective.CONQUER; target = mission.target(); }
-        else if (c.stage() >= 2 && c.species().colonizes && c.workers() >= 24) objective = Objective.EXPAND;
-        else if (c.stage() >= 2 && state.castes(home).scouts() > 0) objective = Objective.EXPLORE;
+        else if (state.difficulty().dynamic() && c.stage() >= 2 && c.species().colonizes && c.workers() >= 24) objective = Objective.EXPAND;
+        else if (state.difficulty().dynamic() && c.stage() >= 2 && state.castes(home).scouts() > 0) objective = Objective.EXPLORE;
         else objective = Objective.SUSTAIN;
         boolean same = old != null && old.objective() == objective && Objects.equals(old.target(),target);
         plans.put(home,new Plan(objective,target,same ? old.since() : day,day,scarcity,old == null ? 0 : old.victories()));

@@ -466,6 +466,10 @@ public final class NativeCastCommits {
             proofs.removeIf(r->r.level()!=frame.level||frame.level.getGameTime()-r.tick()>1200);
             while(proofs.size()>=32)proofs.removeFirst();proofs.addLast(receipt);
         }
+        // A later real paid family expression ends only the old concealment.
+        // Rejected input, direct helpers and unpaid/creative executions cannot do so.
+        if(frame.paid>0&&!com.huntersandgates.evolution.combat.ManaConcealmentRuntime.technique(frame.ability.id()))
+            PowerRuntime.interruptManaVeil(frame.actor);
         // Fix qualifications at the commit boundary, before any observer or deferred
         // callback can move a character or recursively enter another native cast.
         var qualified=frame.audience.stream().filter(w->w.live()&&w.qualifies()).toList();

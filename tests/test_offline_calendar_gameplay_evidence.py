@@ -52,7 +52,7 @@ def terminal(journal: dict) -> dict:
             "disposition": "COMPLETED", "reason": "", "committed_owner_sha256": resolution["committed_owner_sha256"]}
 
 
-def ecology(*, day=64, xp="30", practices=1, trailing=b"", cursor=0, active=0) -> bytes:
+def ecology(*, day=64, xp="30", practices=1, trailing=b"", cursor=0, active=0, difficulty=None) -> bytes:
     """Invented format sample, explicitly not evidence of a real world or kernel run."""
     data = bytearray()
     def number(code, value): data.extend(struct.pack(">" + code, value))
@@ -62,8 +62,10 @@ def ecology(*, day=64, xp="30", practices=1, trailing=b"", cursor=0, active=0) -
         encoded = value.encode("ascii"); number("H", len(encoded)); data.extend(encoded)
     def identity(value): data.extend(uuid.UUID(int=value).bytes)
     def region(): integer(400); integer(400)
-    integer(11); long(606); long(day); number("B", cursor); integer(1)
-    region(); text("UNDEAD"); identity(10); long(0); long(day)
+    integer(11 if difficulty is None else 13); long(606); long(day); number("B", cursor)
+    if cursor: region()
+    integer(1)
+    region(); text("UNDEAD"); identity(10); long(0); long(day + cursor)
     for value in (1, 16, 1, 0, 499, 1000, 120): integer(value)
     identity(10); integer(0); long(0); long(0); long(-1); number("B", 0); number("B", 1)
     identity(11); text("DEATH_WARDEN"); long(56); long(-1)
@@ -73,8 +75,27 @@ def ecology(*, day=64, xp="30", practices=1, trailing=b"", cursor=0, active=0) -
     for _ in range(6): integer(0)  # native campaign bounded archives
     long(day); integer(0); integer(0); integer(0); integer(0)  # disasters and native objective tracks
     integer(1); identity(11); region(); number("B", 1); text("1"); text(xp); integer(0)
-    long(day); long(0); long(practices); long(0)
+    long(day + cursor); long(0); long(practices); long(0)
+    if difficulty is not None:
+        integer(0)  # Original undead has no route adaptation population.
+        long(difficulty["revision"]); text(difficulty["mode"]); long(difficulty["selected_after_day"])
     return bytes(data) + trailing
+
+
+def selected_difficulty():
+    return {"revision": 1, "mode": "NATURAL_DYNAMIC", "selected_after_day": 63}
+
+
+def planning_wrapper(*, difficulty=None, pending=True):
+    raw = ecology(day=63 if pending else 64, cursor=int(pending), difficulty=difficulty)
+    root = {"version": 1 if difficulty is None else 2, "mode": "LIMITED", "ecologySelected": 1,
+            "baseEcologyDay": 63, "targetEcologyDay": 64, "growthEnabled": 1,
+            "totalWorkUnits": 1 if pending else 2,
+            "nativeOwner": {"schema": 1, "state": tuple(value if value < 128 else value - 256 for value in raw)}}
+    if difficulty is not None:
+        root.update(difficultyRevision=difficulty["revision"], difficultyMode=difficulty["mode"],
+                    difficultyAfterDay=difficulty["selected_after_day"])
+    return root
 
 
 def protected_fixture():
@@ -230,6 +251,98 @@ class OfflineCalendarGameplayEvidenceTest(unittest.TestCase):
     def test_native_ecology_reader_reaches_original_progression_fields(self):
         self.assertEqual(verify.NativeEcologyReader(ecology()).parse()["xp"], "30")
         self.assertEqual(verify.NativeEcologyReader(ecology(day=63, xp="0", practices=0)).parse()["practices"], 0)
+
+    def test_adopted_native_policy_is_decoded_after_the_original_growth_and_empty_adaptation_fields(self):
+        selected = selected_difficulty()
+        raw = ecology(difficulty=selected)
+        result = verify.NativeEcologyReader(raw).parse()
+        self.assertEqual(result["difficulty"], selected)
+        self.assertEqual((result["xp"], result["practices"]), ("30", 1))
+        self.assertNotIn("difficulty", verify.NativeEcologyReader(ecology()).parse())
+        with self.assertRaises(ValueError): verify.NativeEcologyReader(raw + b"extra").parse()
+        with self.assertRaises(ValueError): verify.NativeEcologyReader(raw[:-1]).parse()
+
+    def test_static_and_dynamic_native_policy_cannot_claim_new_individual_practice(self):
+        for mode in ("STATIC", "DYNAMIC"):
+            selected = dict(selected_difficulty(), mode=mode)
+            parsed = verify.NativeEcologyReader(ecology(xp="0", practices=0, difficulty=selected)).parse()
+            self.assertEqual(parsed["practices"], 0)
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                verify.NativeEcologyReader(ecology(difficulty=selected)).parse()
+
+    def test_adopted_native_policy_rejects_unknown_mode_legacy_revision_and_future_selection(self):
+        for field, value in (("mode", "LEGACY"), ("mode", "CATCHUP"), ("revision", 0),
+                             ("revision", -1), ("selected_after_day", 65), ("selected_after_day", -1)):
+            selected = selected_difficulty(); selected[field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                verify.NativeEcologyReader(ecology(difficulty=selected)).parse()
+        for schema in (10, 12, 14):
+            with self.subTest(schema=schema), self.assertRaises(ValueError):
+                verify.NativeEcologyReader(struct.pack(">i", schema) + ecology(difficulty=selected_difficulty())[4:]).parse()
+
+    def test_adopted_acceptance_cannot_be_satisfied_by_legacy_bytes_or_another_mode(self):
+        selected = verify.NativeEcologyReader(ecology(difficulty=selected_difficulty())).parse()
+        verify.require_monster_mode(selected, "NATURAL_DYNAMIC")
+        legacy = verify.NativeEcologyReader(ecology()).parse()
+        with self.assertRaises(ValueError): verify.require_monster_mode(legacy, "NATURAL_DYNAMIC")
+        with self.assertRaises(ValueError): verify.require_monster_mode(selected, "STATIC")
+
+    def test_version_two_owner_binding_freezes_each_policy_component_and_preserves_version_one(self):
+        journal, frozen, legacy = native_binding_reference(1)
+        selected = selected_difficulty(); adopted = verify.operation_owner_names(journal, frozen, selected)
+        # Independently reproduced from the compiled native Java v2 adapter.
+        self.assertEqual(adopted[-1], "monster_ecology_1c3d3a7b53d2522e1a4b7be686fffd08")
+        self.assertEqual(verify.operation_owner_names(journal, frozen), legacy)
+        self.assertNotEqual(adopted, legacy); verify.require_operation_owners(adopted, journal, frozen, selected)
+        with self.assertRaises(ValueError): verify.require_operation_owners(legacy, journal, frozen, selected)
+        for field, value in (("revision", 2), ("mode", "STATIC"), ("selected_after_day", 62)):
+            changed = dict(selected); changed[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify.require_operation_owners(adopted, journal, frozen, changed)
+        next_journal, next_frozen, _ = native_binding_reference(2)
+        self.assertNotEqual(adopted, verify.operation_owner_names(next_journal, next_frozen, selected))
+        with self.assertRaises(ValueError): verify.require_operation_owners(adopted, next_journal, next_frozen, selected)
+
+    def test_both_original_and_adopted_planning_wrappers_bind_the_actual_partial_native_cursor(self):
+        for policy in (None, selected_difficulty()):
+            for pending in (False, True):
+                wrapper = planning_wrapper(difficulty=policy, pending=pending)
+                with self.subTest(policy=policy, pending=pending):
+                    result = verify.ecology_planning_wrapper(wrapper)
+                    self.assertEqual(result["pending"], pending); self.assertEqual(result.get("difficulty"), policy)
+                if pending:
+                    raw = bytes(value & 255 for value in wrapper["nativeOwner"]["state"])
+                    with self.assertRaises(ValueError): verify.NativeEcologyReader(raw).parse()
+
+    def test_adopted_planning_wrapper_rejects_downgrade_missing_fields_and_native_policy_replacement(self):
+        original = planning_wrapper(difficulty=selected_difficulty())
+        for field, value in (("version", 1), ("version", 3), ("difficultyRevision", 2),
+                             ("difficultyMode", "STATIC"), ("difficultyMode", "LEGACY"),
+                             ("difficultyAfterDay", 62), ("difficultyAfterDay", 64), ("totalWorkUnits", 0),
+                             ("totalWorkUnits", 2), ("targetEcologyDay", 63), ("growthEnabled", 0), ("growthEnabled", 2)):
+            changed = deepcopy(original); changed[field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError): verify.ecology_planning_wrapper(changed)
+        for field in ("difficultyRevision", "difficultyMode", "difficultyAfterDay"):
+            changed = deepcopy(original); del changed[field]
+            with self.subTest(missing=field), self.assertRaises(ValueError): verify.ecology_planning_wrapper(changed)
+        changed = planning_wrapper(); changed["difficultyMode"] = "STATIC"
+        with self.assertRaises(ValueError): verify.ecology_planning_wrapper(changed)
+        changed = deepcopy(original); changed["nativeOwner"] = planning_wrapper()["nativeOwner"]
+        with self.assertRaises(ValueError): verify.ecology_planning_wrapper(changed)
+
+    def test_adopted_wrapper_preserves_actual_long_byte_and_byte_array_nbt_types(self):
+        original = planning_wrapper(difficulty=selected_difficulty())
+        types = {(): 10, ("version",): 3, ("mode",): 8, ("ecologySelected",): 1, ("growthEnabled",): 1,
+                 ("baseEcologyDay",): 4, ("targetEcologyDay",): 4, ("totalWorkUnits",): 4,
+                 ("nativeOwner",): 10, ("nativeOwner", "schema"): 3, ("nativeOwner", "state"): 7,
+                 ("difficultyRevision",): 4, ("difficultyMode",): 8, ("difficultyAfterDay",): 4}
+        verify.ecology_planning_wrapper(original, types)
+        for field, kind in ((("difficultyRevision",), 3), (("difficultyAfterDay",), 3),
+                            (("ecologySelected",), 3), (("nativeOwner", "state"), 9)):
+            changed = dict(types); changed[field] = kind
+            with self.subTest(field=field), self.assertRaises(ValueError): verify.ecology_planning_wrapper(original, changed)
+        changed = deepcopy(original); changed["nativeOwner"]["state"] = list(changed["nativeOwner"]["state"])
+        with self.assertRaises(ValueError): verify.ecology_planning_wrapper(changed)
 
     def test_native_duplicate_xp_or_practice_is_rejected(self):
         for data in (ecology(xp="60"), ecology(practices=2), ecology(day=63, xp="30", practices=1)):

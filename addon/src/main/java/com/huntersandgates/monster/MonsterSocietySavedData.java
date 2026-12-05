@@ -85,6 +85,7 @@ public final class MonsterSocietySavedData extends SavedData {
         var afterState = validateOfflinePayload(next, seed);
         if (beforeState.summary().pending() || afterState.summary().pending()
                 || afterState.completedDay() < beforeState.completedDay()
+                || !beforeState.difficulty().equals(afterState.difficulty())
                 || beforeState.physicalGuards() != 0 || afterState.physicalGuards() != 0)
             throw new IOException("Native ecology installation requires complete, forward, unleased snapshots");
         var original = readOfflineEnvelope(nativeFile, seed);

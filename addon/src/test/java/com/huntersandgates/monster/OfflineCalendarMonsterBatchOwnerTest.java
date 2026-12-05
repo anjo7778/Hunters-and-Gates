@@ -161,6 +161,57 @@ final class OfflineCalendarMonsterBatchOwnerTest {
         assertNull(store.read().intent()); assertEquals(0, backend.installs);
     }
 
+    @Test void adoptedNativePolicyRecoversTheRealPreparedAfterImageAndRejectsChangedModeRevisionOrBoundary() throws IOException {
+        var state = ExceptionalObjectiveFixture.mature(SEED, HOME); var lease = state.reservePresence(HOME).orElseThrow();
+        var individual = state.presenceVitals(HOME).orElseThrow().individualId();
+        assertTrue(state.evolution().observe(state, lease, individual, true));
+        assertTrue(state.settlePresence(HOME, lease.id(), true));
+        assertTrue(state.selectDifficulty(0, MonsterDifficultyPolicy.Mode.NATURAL_DYNAMIC, 63));
+        var selected = state.difficulty(); var original = owner(state);
+        var backend = new NativeFile(folder.resolve("adopted.nbt")); backend.put(original);
+        var journal = admitted(18_000, 240);
+        var bridge = new OfflineCalendarMonsterBatchOwner(backend, SEED, journal, 63, true, true, selected);
+        assertNotEquals(bridge(backend, journal, 63, true).id(), bridge.id());
+        for (var wrong : List.of(new MonsterDifficultyPolicy(2, selected.mode(), 63),
+                new MonsterDifficultyPolicy(1, MonsterDifficultyPolicy.Mode.STATIC, 63),
+                new MonsterDifficultyPolicy(1, selected.mode(), 62))) {
+            var changed = new OfflineCalendarMonsterBatchOwner(backend, SEED, journal, 63, true, true, wrong);
+            assertNotEquals(bridge.id(), changed.id()); assertThrows(IOException.class, changed::readDurable);
+        }
+        var store = new OfflineCalendarBatchStore(folder.resolve("adopted-batch.nbt"), SEED);
+        store.commit(null, OfflineCalendarBatch.start(journal, List.of(bridge.id())));
+        var coordinator = coordinator(store, bridge); coordinator.step(1, 4_800); coordinator.step(1, 4_800);
+        var partial = store.read().intent().owners().getFirst().after();
+        assertEquals(2, partial.getInt("version")); assertEquals(selected, OfflineCalendarMonsterPlanner.Snapshot.fromTag(partial).request().difficulty());
+        coordinator.step(1, 4_800); backend.interruptAfterWrite = true;
+        assertThrows(IOException.class, () -> coordinator.step(1, 4_800));
+        assertEquals(0, store.read().committedNativeTicks()); assertEquals(1, backend.installs);
+        var reopened = new OfflineCalendarMonsterBatchOwner(backend, SEED, store.read().journal(), 63, true, true, selected);
+        var recovered = coordinator(store, reopened);
+        for (int n = 0; n < 8 && store.read().disposition() != OfflineCalendarBatch.Disposition.COMPLETED; n++) recovered.step(1, 4_800);
+        assertEquals(OfflineCalendarBatch.Disposition.COMPLETED, store.read().disposition());
+        assertEquals(4_800, store.read().committedNativeTicks()); assertEquals(1, backend.installs);
+        assertEquals(selected, decode(backend.readDurable()).difficulty());
+        assertEquals(BigInteger.valueOf(30), decode(backend.readDurable()).evolution().individual(individual).orElseThrow().progress().xp());
+        recovered.verifyTerminal(); assertEquals(0, recovered.step(1, 4_800).workUsed());
+        assertEquals(1, backend.installs);
+    }
+
+    @Test void legacyAndAdoptedBindingsMatchIndependentPythonReferenceWithoutReinterpretingTheJournal() {
+        var stop = Instant.parse("2026-12-04T23:21:06.580208800Z");
+        var journal = OfflineCalendarJournal.empty(606, UUID.fromString("e474ef91-e947-4edf-9cab-1af7062a0878"))
+                .begin(stop, UUID.fromString("1fedcad9-d86d-4071-bfab-323dab1d6ff9"), 1,
+                        CalendarPosition.fromNativeDayTime(17_999), LivingTimeSettings.defaults().withEnabled(true),
+                        new OfflineProgressionPolicy(OfflineProgressionPolicy.Mode.LIMITED, new BigDecimal("0.001")));
+        journal = journal.observe(journal.departure().operationId(), Instant.parse("2026-12-04T23:21:25.246908100Z"));
+        var backend = new NativeFile(folder.resolve("not-read-by-binding.nbt"));
+        assertEquals("monster_ecology_2e76cda6d5c47101197b95b8f0c37604",
+                new OfflineCalendarMonsterBatchOwner(backend, 606, journal, 63, true, true).id());
+        var selected = new MonsterDifficultyPolicy(1, MonsterDifficultyPolicy.Mode.NATURAL_DYNAMIC, 63);
+        assertEquals("monster_ecology_1c3d3a7b53d2522e1a4b7be686fffd08",
+                new OfflineCalendarMonsterBatchOwner(backend, 606, journal, 63, true, true, selected).id());
+    }
+
     @Test void foreignSeedsSlicesAndTamperedPlanningRequestsCannotReachNativeInstallation() throws IOException {
         var state = ExceptionalObjectiveFixture.mature(SEED, HOME); var backend = new NativeFile(folder.resolve("native.nbt"));
         backend.put(owner(state)); var journal = admitted(18_000, 240); var bridge = bridge(backend, journal, 63, true);

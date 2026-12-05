@@ -197,6 +197,8 @@ public final class MonsterExpeditions {
             return;
         }
         // One small group at a time; leave the champion and a home defense reserve behind.
+        // Already reserved native missions above keep their exact costs, identities and settlements.
+        if (!state.difficulty().dynamic()) return;
         if (state.occupied(home) || state.campaigns().ruined(home) || day % 14 != 3 || day > Long.MAX_VALUE - 4 || c.extinct() || c.stage() < 2 || day - c.founded() < 28
                 || c.guards() - state.castes(home).exceptional() < 6 || state.strategy(home).orElseThrow().alert() >= 50) return;
         Region target = null; Kind kind = Kind.REINFORCE;

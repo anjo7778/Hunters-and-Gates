@@ -298,6 +298,14 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.workshopRestart', 'true'
         }
+        clashFeedbackClient {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('clash-feedback-client-world').get().asFile
+            systemProperty 'huntersgates.clashFeedbackClient', 'true'
+            programArguments.addAll('--username', 'HG_Clash_Test', '--width', '960', '--height', '540')
+        }
         calendarClient {
             client()
             sourceSet = sourceSets.clientTest

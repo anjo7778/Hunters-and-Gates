@@ -33,6 +33,7 @@ public final class TestHunters implements AutoCloseable {
     private final CommonListenerCookie loginCookie;
     private final boolean opposingLogin;
     private boolean observing;
+    private boolean nativeTicking;
 
     private TestHunters(GameTestHelper helper) {
         this(helper, helper.getLevel(), false);
@@ -106,6 +107,18 @@ public final class TestHunters implements AutoCloseable {
         if(opposingLogin)player.setGameMode(GameType.SURVIVAL);
         observing=true;
     }
+    /** Opt-in real network-loop ownership for elapsed player/status behavior.
+     * Joining PlayerList alone ticks ServerPlayer.tick, but its original
+     * connection also owns doTick and the native PlayerTickEvent callbacks. */
+    void observeNativePlayerTicks(){
+        if(nativeTicking)return;
+        if(!observing||!player.server.isSameThread()
+                ||player.server.getPlayerList().getPlayer(player.getUUID())!=player
+                ||transport.getPacketListener()!=player.connection
+                ||player.server.getConnection().getConnections().contains(transport))
+            throw new IllegalStateException("Native player ticks require this exact logged-in fixture connection");
+        player.server.getConnection().getConnections().add(transport);nativeTicking=true;
+    }
     /** Observe packets actually sent by the native listener through its mock transport. */
     List<Packet<?>> drainOutboundPackets(){
         channel.runPendingTasks();
@@ -143,6 +156,7 @@ public final class TestHunters implements AutoCloseable {
 
     @Override
     public void close() {
+        if(nativeTicking){player.server.getConnection().getConnections().remove(transport);nativeTicking=false;}
         if(observing){player.server.getPlayerList().remove(player);observing=false;}
         player.discard();
         channel.finishAndReleaseAll();

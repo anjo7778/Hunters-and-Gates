@@ -80,6 +80,57 @@ final class OfflineCalendarMonsterPlannerTest {
         assertEquals(paidSnapshot.totalWorkUnits(), duplicate.snapshot().totalWorkUnits());
     }
 
+    @Test void adoptedComponentsUseTheSamePaidKernelAndRetainTheirFrozenPolicyAcrossEveryPartialDay() {
+        for (var mode : MonsterDifficultyPolicy.Mode.values()) {
+            if (mode == MonsterDifficultyPolicy.Mode.LEGACY) continue;
+            var nativeState = mature(); var lease = nativeState.reservePresence(HOME).orElseThrow();
+            var id = nativeState.presenceVitals(HOME).orElseThrow().individualId();
+            assertTrue(nativeState.evolution().observe(nativeState, lease, id, true));
+            assertTrue(nativeState.settlePresence(HOME, lease.id(), true));
+            assertTrue(nativeState.selectDifficulty(0, mode, 63));
+            var departure = owner(nativeState);
+            var eligible = OfflineCalendarMonsterPlanner.stage(departure,
+                    new Request(Mode.LIMITED, true, 63, 63, true, nativeState.difficulty()), 0);
+            assertEquals(Code.CLEAR, eligible.check().code()); assertTrue(eligible.ready());
+            assertEquals(0, eligible.workUnits()); assertEquals(departure, eligible.snapshot().nativeOwner());
+            var selected = new Request(Mode.LIMITED, true, 63, 64, true, nativeState.difficulty());
+            var first = OfflineCalendarMonsterPlanner.stage(owner(nativeState), selected, 1);
+            assertFalse(first.ready()); assertEquals(2, first.snapshot().toTag().getInt("version"));
+            assertEquals(nativeState.difficulty(), Snapshot.fromTag(first.snapshot().toTag()).request().difficulty());
+            var finished = finish(owner(nativeState), selected, 1);
+            while (nativeState.completedDay() < 64) nativeState.advance(64, 32, true);
+            assertArrayEquals(nativeState.encode(), finished.nativeOwner().getByteArray("state"));
+            var actual = state(finished).evolution().individual(id).orElseThrow();
+            assertEquals(mode.natural() ? 1 : 0, actual.practices(), mode.name());
+            assertEquals(BigInteger.valueOf(mode.natural() ? 30 : 0), actual.progress().xp(), mode.name());
+            assertEquals(nativeState.difficulty(), state(finished).difficulty());
+            assertEquals(0, OfflineCalendarMonsterPlanner.stage(finished, 32).workUnits());
+        }
+    }
+
+    @Test void adoptedWrapperCannotDowngradeWidenOrReplaceTheNativePolicy() {
+        var state = mature(); assertTrue(state.selectDifficulty(0, MonsterDifficultyPolicy.Mode.NATURAL_DYNAMIC, 63));
+        var request = new Request(Mode.LIMITED, true, 63, 64, true, state.difficulty());
+        var snapshot = OfflineCalendarMonsterPlanner.stage(owner(state), request, 1).snapshot();
+        var wrapper = snapshot.toTag(); assertEquals(2, wrapper.getInt("version"));
+        assertEquals(Code.DIFFICULTY_CHANGED, OfflineCalendarMonsterPlanner.stage(owner(state), request(state, 64, true), 1).check().code());
+        var changed = wrapper.copy(); changed.putString("difficultyMode", "STATIC");
+        var resumed = OfflineCalendarMonsterPlanner.stage(Snapshot.fromTag(changed), 1);
+        assertEquals(Code.DIFFICULTY_CHANGED, resumed.check().code()); assertEquals(snapshot.nativeOwner(), resumed.snapshot().nativeOwner());
+        for (String field : new String[]{"difficultyRevision", "difficultyMode", "difficultyAfterDay"}) {
+            var missing = wrapper.copy(); missing.remove(field);
+            assertThrows(IllegalArgumentException.class, () -> Snapshot.fromTag(missing));
+        }
+        var downgraded = wrapper.copy(); downgraded.putInt("version", 1);
+        assertThrows(IllegalArgumentException.class, () -> Snapshot.fromTag(downgraded));
+        var future = wrapper.copy(); future.putLong("difficultyAfterDay", 64);
+        assertThrows(IllegalArgumentException.class, () -> Snapshot.fromTag(future));
+        var legacy = wrapper.copy(); legacy.putString("difficultyMode", "LEGACY"); legacy.putLong("difficultyRevision", 0); legacy.putLong("difficultyAfterDay", -1);
+        assertThrows(IllegalArgumentException.class, () -> Snapshot.fromTag(legacy));
+        var wrongType = wrapper.copy(); wrongType.putInt("difficultyRevision", 1);
+        assertThrows(IllegalArgumentException.class, () -> Snapshot.fromTag(wrongType));
+    }
+
     @Test void firstObservationAndWoundsCannotReceiveSyntheticCatchupExperience() {
         var unseen = mature(); var firstLease = unseen.reservePresence(HOME).orElseThrow();
         UUID id = unseen.presenceVitals(HOME).orElseThrow().individualId();

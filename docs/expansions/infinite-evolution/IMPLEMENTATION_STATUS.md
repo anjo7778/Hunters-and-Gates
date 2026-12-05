@@ -46,8 +46,16 @@ next integrated source adds prospective discipline talents and local optional
 clash feedback, corrects the two fixture prerequisites, and passes **519 unit
 cases in 76 suites, all 56 native cases and 82 independent Python rejection
 controls** locally. [The exact observations and limits](RUNTIME_VERIFICATION_D23BFF5.md)
-keep the failed hosted source distinct from this later local result. Connected
-sleep/rest rendering and the new actual feedback capture remain separate gates.
+keep the failed hosted source distinct from this later local result. Published `b23009a` then passed 519 units and 55/56 native cases in
+[run 47459934580](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47459934580).
+All four other jobs completed successfully, including the actual eight-case
+connected sleep/rest client and both offline operating systems. The one canceled
+lethal-event fixture failure remains retained with observation-only diagnosis.
+The next source integrates explicit monster difficulty, paid mana concealment
+and an actual rendered-feedback harness. [Its exact evidence and limits](RUNTIME_VERIFICATION_B23009A.md)
+separate published results, local process recovery and the pending new rendered job. The frozen
+combined local source passes **538 units in 78 suites, all 63 native cases and
+110 Python evidence controls**, with client sources compiled.
 
 ## Current integration
 
@@ -62,11 +70,13 @@ sleep/rest rendering and the new actual feedback capture remain separate gates.
 | [Annual tournaments](ANNUAL_TOURNAMENTS.md) | Optional original-venue local annual date, prospective admission, whole-date native eligibility retry, original events and finite sponsor escrow, bounded occurrence receipts | 32 unit cases and both native midnight/admission and disk save/refund/epoch cases passed locally; fresh exact-commit hosted qualification follows |
 | [Medical support XP](MEDICAL_SUPPORT_XP.md) | Original medic appointments award useful attributed hostile-wound recovery into the same native continued progression; exact health/work receipts prevent replay and preserve disabled periods | All three native producer-path cases and 68 affected unit cases passed locally; conditional optional-provider hooks and strict receipt persistence are included in the combined source |
 | [Rising Hunters](RISING_HUNTERS.md) | Public achievement momentum across equal completed Society-cycle windows, original archive provenance, current identity/disclosure checks and truthful availability in portal/phone | 19 units, two original raid/archive/disk/portal cases and two real phone wire cases passed locally; no hidden talent estimate or XP award |
-| [Native sleep and recovery](NATIVE_SLEEP_AND_RECOVERY.md) | Actual beds and original FoodData recovery use bounded native ticks, exact activity receipts, genuine wake/heal/damage observations and ownership-scoped quiet bursts | Both native server cases pass in the combined source; eight connected rendered activity cases and their independent original-player-file checks await fresh CI |
+| [Native sleep and recovery](NATIVE_SLEEP_AND_RECOVERY.md) | Actual beds and original FoodData recovery use bounded native ticks, exact activity receipts, genuine wake/heal/damage observations and ownership-scoped quiet bursts | Both native server cases pass; published `b23009a` also passed all eight connected rendered activity cases and their independent original-player-file checks |
 | [Monster adaptation](MONSTER_ADAPTATION.md) | Meaningful real projectile wounds teach one bounded original navigation response; the same ecological individual retains memory through original disk/reprojection | All three native damage, navigation, obstacle/home restriction and save/reopen cases pass in the combined source; wider adaptation and balance remain |
 | [Clinical NPC System](NPC_SYSTEM_CLINICAL_TEMPLATE.md) | Explicit independent rare acquisition from useful original care, one prospective later-patient quest, canonical one-time XP and private custody of nine original commerce lots | All three native quest/policy/inventory cases and the coupled original medical cases pass in the combined source; the larger System catalogue remains |
 | [Discipline talents](NPC_DISCIPLINE_TALENTS.md) | Stable private UUID-bound physical, weapon, arcane and healing efficiencies improve prospectively after authenticated paid lessons or useful medical work | Four native transaction, counterfactual, original disk/replacement and denial cases pass with mentorship, medical and System regressions; wider discipline sources and UI remain |
-| [Clash presentation](CLASH_PRESENTATION.md) | Independent local camera and perimeter-frame controls default off; only a committed paid clash emits the bounded, visibility-checked optional event | Twelve units and both actual native outbound transports pass; real rendered observation and frame cost remain pending |
+| [Clash presentation](CLASH_PRESENTATION.md) | Independent local camera and perimeter-frame controls default off; only a committed paid clash emits the bounded, visibility-checked optional event | Twelve units and both actual native outbound transports pass; the actual seven-case rendered harness and 20 reader controls are added, with fresh rendered execution and frame cost still pending |
+| [Monster difficulty](MONSTER_WORLD_DIFFICULTY.md) | Explicit Static, Natural, Dynamic and combined components govern prospective admissions in the original ecology; policy is frozen across offline work | Native command/save case and local five-process adopted-policy recovery pass; fresh exact-source hosted qualification follows |
+| [Mana concealment](MANA_CONCEALMENT.md) | Original paid Nen lease suppresses consented readings and weak distant sensing; native damage, paid expressions and lost concentration retire it | All six native cases pass within the full 63-case combined run, including actual connected player ticks; fresh hosted execution follows |
 
 The local runtime without optional Hunter Society also passed its three selected
 portal, phone and policy checks. Two existing Society-dependent test cases were
@@ -171,13 +181,13 @@ that depends on it.
 | SU-01 | Independent rare clinical acquisition, one prospective earned quest and private original-item custody are implemented; larger template catalogue and authored stat/reward services remain |
 | ME-01 | Conserved growth and one real learned navigation response are implemented; species forms, mana absorption and divine qualification remain |
 | ME-02 | Original ecology, factions, expeditions and crises are preserved; higher realms, civilizations and causal dimensional routes remain |
-| ME-03 | Existing original ecological behavior and separate growth opt-in remain; explicit Static/Natural/Dynamic control, advertised Adaptive trials and calibrated Cataclysmic behavior remain outside this source |
+| ME-03 | Explicit Static/Natural/Dynamic components and original-policy-bound offline work are implemented; advertised Adaptive trials and calibrated Cataclysmic behavior remain |
 | RS-01 | Motive-aware crime and current public traits are implemented; broader evolving motives and decision producers remain |
 | RS-02 | Original cells, guilds, treasuries and succession are retained; the full proposed syndicate/cult/research/political structures remain |
 | RS-03 | Actual native criminal rival combat and consequences are implemented; wars, contracts, prison breaks, coups and divine conflicts remain |
 | RS-04 | Original evidence, investigations, funded response, relationships and reconstruction are retained; additional threat classes, revenge/sparing and reconciliation remain |
 | SE-01 | Paid clash, pressure, contested Fire/Ice domains and Last Reserve are implemented; two-client rendered cost/interruption acceptance and broader domains remain |
-| SE-02 | Original mana sensing, family techniques, resources and limited flight are retained; active concealment, variants, coordinated attacks and broader counter-learning remain |
+| SE-02 | Paid finite Nen concealment, stronger-mastery/close-contact sensing counters and consent-preserving scanner readings are implemented; variants, coordinated attacks and broader counter-learning remain |
 | LE-01 | Original exceptional local objectives and response classifications are retained; persistent regional journeys, clue-driven unique bosses and higher-being agreements remain |
 | PD-01 | Original System sanctuary, return route, plots, vault and practice are retained; family territories, visitors, summon storage and invasion ownership remain |
 | EQ-01 | Original funded custody, finite artifacts, unique Aegis/fragments and paid upgrades are retained; sentience, curses/removal, earned item evolution, sealed trials, soul binding and complete transfer histories remain |

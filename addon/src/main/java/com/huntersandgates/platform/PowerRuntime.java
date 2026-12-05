@@ -2,6 +2,7 @@ package com.huntersandgates.platform;
 
 import com.huntersandgates.entity.PowerEffectEntity;
 import com.huntersandgates.evolution.combat.SupernaturalCombatRuntime;
+import com.huntersandgates.evolution.combat.ManaConcealmentRuntime;
 import com.huntersandgates.families.sans.SansAdvancedTechniqueRules;
 import com.huntersandgates.power.NativeCastCommits;
 import net.solocraft.api.HunterMana;
@@ -84,6 +85,27 @@ public final class PowerRuntime {
     }
     public static int activeCount(){return ACTIVE.values().stream().mapToInt(List::size).sum();}
     public static int activeCount(LivingEntity actor){return ACTIVE.getOrDefault(actor,List.of()).size();}
+    /** A physical signal projection, valid only while its exact original paid timed lease remains active. */
+    public static boolean manaVeiled(LivingEntity actor){
+        if(actor==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
+        var states=ACTIVE.get(actor);if(states==null)return false;boolean live=false;
+        for(var state:List.copyOf(states))if(ManaConcealmentRuntime.technique(state.id)){
+            if(valid(actor,state,level.getGameTime())&&NativeCastCommits.paidLease(actor,state.lease))live=true;
+            else {states.remove(state);cleanup(actor,state);}
+        }
+        // Observed loss of concentration is terminal even if the actor reverses
+        // the condition before the next owner tick. The payment cannot revive.
+        if(states.isEmpty())ACTIVE.remove(actor,states);return live;
+    }
+    /** Retirement only; this method cannot issue or restore a concealment lease. */
+    public static void interruptManaVeil(LivingEntity actor){
+        if(actor==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+        var states=ACTIVE.get(actor);if(states==null)return;
+        for(var state:List.copyOf(states))if(ManaConcealmentRuntime.technique(state.id)){
+            states.remove(state);cleanup(actor,state);
+        }
+        if(states.isEmpty())ACTIVE.remove(actor,states);
+    }
     /** Observation of the original timed owner, not a second duration or domain registry. */
     public static boolean ownsTimedLease(LivingEntity actor,PowerEngine.StepLease lease){
         if(actor==null||lease==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
@@ -266,13 +288,23 @@ public final class PowerRuntime {
         List<Active> states=ACTIVE.computeIfAbsent(actor,key->new ArrayList<>());
         int style=switch(spec.type()){case BARRIER->PowerEffectEntity.DOME;case TRANSFORMATION->PowerEffectEntity.FORM;case DOMAIN->spec.text("mode","").equals("shrine")?PowerEffectEntity.SHRINE:PowerEffectEntity.VORTEX;default->PowerEffectEntity.SIGIL;};
         int duration=Math.max(1,Math.min(1200,spec.integer("duration_ticks",100)));
-        var effect=spec.type()==PowerCatalog.Operator.DEBUFF?null:PowerEffectEntity.spawn(actor,lease.abilityId(),style,actor.position(),actor.position().add(0,2,0),(float)spec.number("radius",2),duration);
+        var effect=spec.type()==PowerCatalog.Operator.DEBUFF||ManaConcealmentRuntime.technique(id)?null:PowerEffectEntity.spawn(actor,lease.abilityId(),style,actor.position(),actor.position().add(0,2,0),(float)spec.number("radius",2),duration);
         if(effect!=null)effect.follow().mode(spec.text("mode",""));
         states.add(new Active(id,spec,actor.level().getGameTime()+duration,(ServerLevel)actor.level(),summons,effect,lease,debuffs));
         return true;
     }
     public static boolean buff(LivingEntity actor,String id,PowerCatalog.Step spec){
         if(spec==null||(spec.type()!=PowerCatalog.Operator.BUFF&&spec.type()!=PowerCatalog.Operator.TRANSFORMATION))return false;
+        if(ManaConcealmentRuntime.technique(id)){
+            if(!admitted(actor,id,spec))return false;
+            var lease=PowerEngine.lease(actor,id,spec);
+            if(!ManaConcealmentRuntime.mayBegin(actor,lease)||!canStartTimed(actor,id))return false;
+            return NativeCastCommits.afterCommit(actor,lease,receipt->{
+                if(receipt.paidAmount()>0&&!receipt.borrowed()&&NativeCastCommits.paidLease(actor,lease)
+                        &&ManaConcealmentRuntime.mayBegin(actor,lease)
+                        &&timedWithLease(actor,id,spec,new ArrayList<>(),List.of(),lease))committedTechnique(actor,lease);
+            });
+        }
         if(SupernaturalCombatRuntime.limitBreak(id)){
             if(!admitted(actor,id,spec))return false;
             var opportunity=SupernaturalCombatRuntime.breakOpportunity(actor);var lease=PowerEngine.lease(actor,id,spec);
@@ -549,7 +581,8 @@ public final class PowerRuntime {
         refreshStatuses(server);
     }
     private static boolean valid(LivingEntity actor,Active state,long now){
-        return actor.level()==state.level&&now<state.until&&state.lease.valid(actor);
+        return actor.level()==state.level&&now<state.until&&state.lease.valid(actor)
+                &&(!ManaConcealmentRuntime.technique(state.id)||ManaConcealmentRuntime.continues(actor));
     }
     private static void cleanup(LivingEntity actor,Active state){
         PowerOperations.releaseControls(actor,state.lease);

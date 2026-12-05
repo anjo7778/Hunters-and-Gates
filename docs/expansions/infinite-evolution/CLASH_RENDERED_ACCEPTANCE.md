@@ -1,0 +1,131 @@
+# Rendered acceptance for local clash feedback
+
+This isolated client profile exercises the original paid combat and rendering
+path. It is test-only source and is excluded from the production addon JAR.
+Its implementation and independent reader controls are ready for a native run;
+the rendered run is **not yet qualified** by this source handoff.
+
+## Actual producer and observation path
+
+The profile creates a fresh integrated survival world, waits for the original
+Society bootstrap, and uses one connected player and a separate original
+managed Hunter for each case. A normal client attack reaches the server and
+must cause uncancelled native damage and original hostility before preparation
+continues. Both combatants then enter their original paid cast admissions:
+`HunterAbilityRegistry.cast` for the player's Fire projectile and
+`PowerEngine.castNpc` for the managed Hunter's Ice projectile. Observations
+require one original committed receipt per actor, the exact mana/fatigue debit,
+the native skill counter increment, and the original paid lease on each
+projectile. Ordinary native ticks must produce the clash and conserve both
+remaining impact budgets.
+
+The test never constructs a feedback payload or invokes a Timeline. Test-only
+mixins observe the existing production receive, camera and perimeter callbacks.
+The received event must identify the exact original projectile pair. Camera
+observations also retain the actual NeoForge render event object, measure only
+the production method's angle changes, and assert that player look and position
+remain unchanged during that method.
+
+For four frames per case, the observer flushes preceding GUI work, captures the
+actual framebuffer, lets the production perimeter method run, flushes that
+draw, and captures the framebuffer again. Nothing in the test draws the
+perimeter. The resulting paired PNGs distinguish this method's pixels from
+other HUD, camera and combat presentation. At most four before/after images are
+held at a time; file encoding occurs after the finite effect has settled.
+
+The final death control requires the real stronger Ice residual to hit and
+kill the vulnerable player. A separate read-only scope around the original
+projectile-flight method links the uncancelled damage event to that exact
+residual, so an unrelated NPC attack cannot satisfy the case.
+
+## Cases and disclosed prerequisites
+
+| Case | Camera / perimeter setting | Required observation |
+| --- | --- | --- |
+| Fresh defaults | 0 / 0 | Preference file remains absent; real event produces no camera or perimeter delta |
+| Camera only | 100 / 0 | Actual bounded camera offsets; unchanged paired pixels |
+| Perimeter only | 0 / 100 | Unchanged camera; one or two narrow perimeter frames |
+| Both enabled | 100 / 100 | Both actual effects, bounded amplitudes and finite expiry |
+| Native menu | 100 / 100 | A real ChatScreen cancels an effect already observed on the camera |
+| Native pause | 100 / 100 | A real PauseScreen and paused client cancel pending camera motion |
+| Native death | 100 / 100 | The real paid residual causes native death; the dead-player camera has no remaining offset |
+
+Afterward, the original registered client commands select independent 25/40
+preferences. The test saves and disconnects normally, reopens the same saved
+world, checks the same player UUID and settings file, and requires the original
+world clock to advance through native play. The original `feedback off` command
+must then persist both zeroes before the final normal save and shutdown.
+
+The controlled world has a disclosed flat seed, a supported platform, quiet
+native gamerules, and disabled emergency quests. The native player has a
+controlled Fighter awakening, E rank, Fire family, and sufficient real mana.
+Each original managed Ice Mage has level one and explicit native profile
+prerequisites. Its AI is held only during preparation and enabled before the
+actual cast. Teleport acknowledgements finish before capture; neither actor is
+repositioned during the original flight. The death case explicitly starts with
+player health one, reduced player Intelligence, and a stronger original Ice
+profile before either paid cast. The source receipts, original identities and
+fixture values are retained in the result. This does not claim survival
+acquisition of those prerequisites or a measured balance outcome.
+
+## Independent artifact checks
+
+`tools/verify_native_clash_feedback_client.py` requires a successful original
+result and the expected exact source commit. It independently checks:
+
+- Exact actor, profile, cast, session and projectile identities, native resource
+  debits, impact conservation, and the original finite flight window.
+- The derived packet UUID using Java's signed UUID ordering, the original
+  dimension, bounded range and intensity, and rejection of reused receipts,
+  projectiles or frame files across cases.
+- Actual camera bounds, player-state preservation, default-off behavior,
+  normal expiry, and the observed menu, pause and residual-death contexts.
+- Each local PNG's SHA-256 and bounded dimensions, every changed pixel, the
+  narrow perimeter, the original dark tint and bounded alpha blend, at most two
+  positive frames, and the finite presentation window.
+- Original player identity and preference persistence across native world
+  reopening, with genuine native clock advancement afterward.
+
+The reader has twenty synthetic positive/rejection controls. Their handcrafted
+receipts and images qualify only the reader. They are not gameplay evidence.
+The real client result, original log and paired framebuffer images must be
+retained together and pass the independent reader before qualification is
+reported.
+
+## Running the isolated profile
+
+Use the existing hash-pinned full-pack runtime and Java 21. From `addon`, run
+the new `runClashFeedbackClient` task in a fresh dedicated game directory with
+the source commit supplied by the normal CI `GITHUB_SHA` environment variable.
+For a source-bound local run, supply that same exact commit value explicitly.
+The default task directory is `addon/build/clash-feedback-client-world`.
+
+```sh
+./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false \
+  -PfullPackRuntime=true :runClashFeedbackClient
+```
+
+The evidence directory is
+`addon/build/clash-feedback-client-world/clash-feedback-client-evidence`.
+From the repository root, verify it with:
+
+```sh
+python tools/verify_native_clash_feedback_client.py \
+  addon/build/clash-feedback-client-world/clash-feedback-client-evidence \
+  --expected-source "$GITHUB_SHA"
+```
+
+The existing independent watchdog bounds both total runtime and stalled steps.
+A rerun needs a new isolated game directory because the default-file case
+intentionally rejects an existing preference file. Never erase a user's
+ordinary configuration to satisfy this prerequisite.
+
+## Limits of the claim
+
+This profile measures the actual native camera method and paired framebuffer
+changes. It does not establish human visual approval, whole-client frame-time
+cost, server crowd performance, process-restart persistence, every visibility
+negative, or immediate queue cancellation during an active disconnect. The
+rejoin occurs after each observed effect has expired. Those limits remain
+explicit even after this profile passes; numeric timeline and native transport
+tests provide separate evidence for their own assertions.

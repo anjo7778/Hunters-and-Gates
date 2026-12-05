@@ -45,6 +45,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -305,10 +306,30 @@ public final class NativeSocietyFactionEvolutionGameTests {
             // native movement, attacks, hit rolls and damage remain authoritative.
             target.setHealth(1);
             f.damageObserver = event -> {
-                if (event.getEntity() == target && event.getSource().getEntity() == actor && event.getNewDamage() > 0)
-                    f.observedNativeDamage = true;
+                if (event.getEntity() == target) {
+                    if (event.getSource().getEntity() == actor && event.getNewDamage() > 0) f.observedNativeDamage = true;
+                    String observation = "tick=" + f.level.getGameTime() + ",newDamage=" + event.getNewDamage()
+                            + ",exactActor=" + (event.getSource().getEntity() == actor)
+                            + ",exactDirectActor=" + (event.getSource().getDirectEntity() == actor)
+                            + ",source=" + event.getSource().getMsgId() + ",causing=" + describe(event.getSource().getEntity())
+                            + ",direct=" + describe(event.getSource().getDirectEntity()) + ",health=" + target.getHealth()
+                            + ",alive=" + target.isAlive() + ",profile=" + victim.status + ",morality=" + leader.morality;
+                    if (f.damageObservations.size() < 16) f.damageObservations.add(observation);
+                    com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FACTION_POST_DAMAGE {}", observation);
+                }
             };
             NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, f.damageObserver);
+            f.deathObserver = event -> {
+                if (event.getEntity() == target) {
+                    f.observedDeath = event;
+                    com.mojang.logging.LogUtils.getLogger().info(
+                            "HG_NATIVE_FACTION_DEATH_EVENT tick={} canceled={} exactActor={} source={} causing={} direct={} health={} profile={} morality={}",
+                            f.level.getGameTime(), event.isCanceled(), event.getSource().getEntity() == actor,
+                            event.getSource().getMsgId(), describe(event.getSource().getEntity()),
+                            describe(event.getSource().getDirectEntity()), target.getHealth(), victim.status, leader.morality);
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, LivingDeathEvent.class, f.deathObserver);
             actor.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
             actor.getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION, f.level.getGameTime() - 20);
             HunterCombatAIManager.tickEntity(actor);
@@ -331,14 +352,18 @@ public final class NativeSocietyFactionEvolutionGameTests {
                     observeNativeDeath(helper, f, killer, victim, actor, target, criminalGuild, victimGuild, elapsed + 1);
                     return;
                 }
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FACTION_FIRST_DEAD {}",
+                        terminalObservation(f, killer, victim, actor, target, criminalGuild, victimGuild));
                 // Let the post-tick observer verify the original native permanent death.
                 helper.runAfterDelay(1, () -> {
                     try {
+                        String terminal = terminalObservation(f, killer, victim, actor, target, criminalGuild, victimGuild);
+                        com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FACTION_TERMINAL {}", terminal);
                         helper.assertTrue(f.observedNativeDamage && victim.status == HunterLifeStatus.DEAD && !target.isAlive()
                                         && killer.status == HunterLifeStatus.ACTIVE && killer.morality == 9
                                         && criminalGuild.hunters.size() == 2 && victimGuild.hunters.size() == 2
                                         && victimGuild.hunters.stream().noneMatch(member -> member.id.equals(victim.hunterId)),
-                                "The actual native AI dealt health damage, and the original death owner permanently removed the real victim from its actual guild");
+                                "The actual native AI dealt health damage, and the original death owner permanently removed the real victim from its actual guild; " + terminal);
                         var killings = f.civic.investigations().stream().filter(c -> c.offense() == CivicState.Offense.KILLING).toList();
                         helper.assertTrue(killings.size() == 1 && killings.getFirst().subject().equals(killer.hunterId)
                                         && killings.getFirst().evidence().size() >= 2 && killings.getFirst().evidence().stream()
@@ -385,6 +410,37 @@ public final class NativeSocietyFactionEvolutionGameTests {
                 });
             } catch (Throwable failure) { f.close(); throw failure; }
         });
+    }
+
+    private static String describe(net.minecraft.world.entity.Entity entity) {
+        return entity == null ? "none" : entity.getClass().getName() + "/" + entity.getUUID();
+    }
+
+    /** Read-only receipt before disposal; preserves every conjunct rather than guessing which failed. */
+    private static String terminalObservation(Fixture f, SocietyHunterProfile killer, SocietyHunterProfile victim,
+                                              HunterEntity actor, HunterEntity target, GuildData criminalGuild, GuildData victimGuild) {
+        var nativeGuilds = GuildSavedData.get(f.server.overworld());
+        var death = f.observedDeath;
+        return "tick=" + f.level.getGameTime() + ",actualDamage=" + f.observedNativeDamage
+                + ",damagePosts=" + f.damageObservations + ",victimStatus=" + victim.status + ",victimAlive=" + target.isAlive()
+                + ",victimHealth=" + target.getHealth() + ",victimRemoved=" + target.isRemoved()
+                + ",killerStatus=" + killer.status + ",killerMorality=" + killer.morality + ",killerAlive=" + actor.isAlive()
+                + ",killerHealth=" + actor.getHealth() + ",criminalGuildSize=" + criminalGuild.hunters.size()
+                + ",victimGuildSize=" + victimGuild.hunters.size()
+                + ",victimAbsentFromGuild=" + victimGuild.hunters.stream().noneMatch(member -> member.id.equals(victim.hunterId))
+                + ",criminalMembers=" + criminalGuild.hunters.stream().limit(16).map(member -> member.id).toList()
+                + ",victimMembers=" + victimGuild.hunters.stream().limit(16).map(member -> member.id).toList()
+                + ",currentKillerProfile=" + (f.data.getHunterProfile(killer.hunterId) == killer)
+                + ",currentVictimProfile=" + (f.data.getHunterProfile(victim.hunterId) == victim)
+                + ",currentCriminalGuild=" + (nativeGuilds.getGuild(criminalGuild.id) == criminalGuild)
+                + ",currentVictimGuild=" + (nativeGuilds.getGuild(victimGuild.id) == victimGuild)
+                + ",killerGuild=" + killer.slrGuildId + ",expectedCriminalGuild=" + criminalGuild.id
+                + ",victimGuild=" + victim.slrGuildId + ",expectedVictimGuild=" + victimGuild.id
+                + ",nativeDeathEvent=" + (death != null) + ",deathEventCanceled=" + (death != null && death.isCanceled())
+                + ",exactDeathActor=" + (death != null && death.getSource().getEntity() == actor)
+                + ",deathCause=" + victim.deathCause + ",deathKiller=" + victim.deathKiller
+                + ",ownerCycle=" + f.data.getSimulationCycle() + ",fixtureCycle=" + f.cycle
+                + ",civicCompleted=" + f.civic.completedCycle() + ",victimLicense=" + f.civic.registration(victim.hunterId);
     }
 
     private static void logNativeEncounter(Fixture f, SocietyHunterProfile actorProfile,
@@ -447,6 +503,9 @@ public final class NativeSocietyFactionEvolutionGameTests {
         final Map<BlockPos, BlockState> originalBlocks = new LinkedHashMap<>();
         TestHunters observer;
         Consumer<LivingDamageEvent.Post> damageObserver;
+        Consumer<LivingDeathEvent> deathObserver;
+        LivingDeathEvent observedDeath;
+        final List<String> damageObservations = new ArrayList<>();
         boolean observedNativeDamage, closed;
 
         Fixture(GameTestHelper helper) { this(helper, false); }
@@ -622,6 +681,7 @@ public final class NativeSocietyFactionEvolutionGameTests {
             if (closed) return; closed = true;
             NativeFactionConflicts.clear(server);
             if (damageObserver != null) NeoForge.EVENT_BUS.unregister(damageObserver);
+            if (deathObserver != null) NeoForge.EVENT_BUS.unregister(deathObserver);
             for (var body : bodies) {
                 com.huntersandgates.power.PowerCombat.clear(body);
                 com.huntersandgates.platform.PowerRuntime.clear(body); body.discard();

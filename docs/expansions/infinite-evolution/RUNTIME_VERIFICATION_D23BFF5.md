@@ -10,11 +10,12 @@ The original checkpoint ZIP is retained with SHA-256
 Its original XML and native log remain retained separately. Earlier failures and
 their corrections remain documented in [the prior report](RUNTIME_VERIFICATION_70471A9.md).
 
-At the time of this source update, the d23bff5 Windows offline job had completed
-both actual native process sequences successfully. The Linux offline,
-independent Authority source and integrated calendar/sleep/rest jobs were still
-queued. This report does not count queued jobs or compiled client code as
-executed acceptance; consult that exact workflow for later outcomes.
+At the original publication of this report, Windows offline had completed and
+the other three jobs were queued. The exact d23bff5 run subsequently completed:
+Linux offline, the independent Authority source and the integrated
+calendar/sleep/rest client all passed. Those terminal results do not change the
+two failed native checkpoint cases. [The following source report](RUNTIME_VERIFICATION_B23009A.md)
+records the newer published outcome and ongoing diagnosis.
 
 ## Two observed fixture failures
 

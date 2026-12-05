@@ -43,6 +43,7 @@ public final class MonsterEvolution {
     }
     /** Migration captures existing evidence; it cannot award an old completed objective. */
     boolean observe(MonsterSocietyState state, MonsterPresences.Lease lease, UUID id, boolean enabled) {
+        enabled = state.difficulty().individualGrowth(enabled);
         if (!owns(state, lease, id)) return false;
         var prior = individuals.get(id);
         if (prior == null) {
@@ -58,6 +59,7 @@ public final class MonsterEvolution {
     }
     /** Called only after the exact native objective owner accepts a confirmed death. */
     boolean consume(MonsterSocietyState state, MonsterPresences.Lease lease, UUID id, boolean enabled, long earnedXp) {
+        enabled = state.difficulty().individualGrowth(enabled);
         if (earnedXp < 0 || earnedXp > 1_000 || !owns(state, lease, id)) return false;
         var prior = individuals.get(id); var plan = state.objectives().current(id).orElse(null);
         if (prior == null || plan == null || !plan.terminal() || plan.sequence() <= prior.objectiveSequence()) return false;
@@ -77,6 +79,7 @@ public final class MonsterEvolution {
      * budget and replay boundary. No absent wall-clock time enters this method.
      */
     void visit(MonsterSocietyState state, Region home, long day, boolean enabled) {
+        enabled = state.difficulty().individualGrowth(enabled);
         var colony = state.colony(home).orElseThrow();
         if (day != colony.lastDay()) throw new IllegalArgumentException("Training must use the committed ecological day");
         var survivors = state.knownIndividuals(home);

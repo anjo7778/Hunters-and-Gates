@@ -110,8 +110,12 @@ public final class OfflineCalendarServer {
         var nativeTime = new OfflineCalendarNativeTimeOwner(root, seed, journal, frozen.nativeGameTime(), lease);
         nativeTime.verifyLoadedMetadata(server.getWorldData().overworldData());
         var clock = new OfflineCalendarLivingTimeOwner(root, seed, journal, frozen.nativeGameTime(), frozen.departureEcologyDay(), lease);
-        var ecology = new OfflineCalendarMonsterBatchOwner(OfflineCalendarNativeMonsterOwner.beforeLevelLoad(root, seed, lease),
-                seed, journal, frozen.departureEcologyDay(), true, frozen.monsterGrowthEnabled());
+        var nativeEcology = OfflineCalendarNativeMonsterOwner.beforeLevelLoad(root, seed, lease);
+        // The exact clean-departure snapshot digest below authenticates this embedded policy.
+        // A resumed batch also binds its explicit revision/mode in the durable owner roster.
+        var difficulty = com.huntersandgates.monster.MonsterSocietyState.decode(nativeEcology.readDurable().getByteArray("state")).difficulty();
+        var ecology = new OfflineCalendarMonsterBatchOwner(nativeEcology,
+                seed, journal, frozen.departureEcologyDay(), true, frozen.monsterGrowthEnabled(), difficulty);
         List<OfflineCalendarBatchCoordinator.Owner> owners = List.of(nativeTime, clock, ecology);
         var policy = readGrowth(root);
         if (!policy.healthy() || policy.policy().revision() != frozen.growthSettingsRevision()
@@ -292,10 +296,11 @@ public final class OfflineCalendarServer {
             if (!growth.healthy() || !durableGrowth.healthy() || !growth.policy().equals(durableGrowth.policy()))
                 throw new IOException("Final native growth settings were not verified");
             var ecology = MonsterSocietyServer.offlineDepartureSnapshot(server);
+            var difficulty = com.huntersandgates.monster.MonsterSocietyState.decode(ecology.getByteArray("state")).difficulty();
             long day = state.ecology().day(state.lastGameTime(), state.position().civilDay());
             var check = OfflineCalendarMonsterPlanner.stage(ecology,
                     new OfflineCalendarMonsterPlanner.Request(OfflineProgressionPolicy.Mode.LIMITED, true, day, day,
-                            growth.policy().monsterGrowth()), 0);
+                            growth.policy().monsterGrowth(), difficulty), 0);
             if (!check.check().clear() || !check.ready()) throw new IOException(check.check().reason());
             var protection = OfflineCalendarWorldProtection.inspect(root, seed, ModList.get().isLoaded("hunter_society"));
             if (!protection.check().safe()) throw new IOException(protection.check().reason());

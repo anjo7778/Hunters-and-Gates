@@ -317,6 +317,9 @@ public final class OfflineCalendarGameplayRestartServer {
                             && store.read() == null, "Inspecting/disabling untouched gameplay creates no departure");
             var level = server.overworld();
             var fixture = OfflineCalendarGameplayFixture.create(seed, HOME);
+            check(fixture.state().selectDifficulty(0,
+                            com.huntersandgates.monster.MonsterDifficultyPolicy.Mode.NATURAL_DYNAMIC, 63),
+                    "The disclosed historical native owner explicitly adopts Natural + Dynamic before departure");
             var saved = new MonsterSocietySavedData(fixture.state());
             level.getDataStorage().set(MonsterSocietySavedData.NAME, saved);
             // Explicit historical fixture installs the original native owner in
@@ -336,7 +339,7 @@ public final class OfflineCalendarGameplayRestartServer {
             check(clock.position().nativeDayTime() == 17_999 && clock.settings().equals(LivingTimeSettings.defaults().withEnabled(true))
                             && LivingTimeServer.ecologyDay(server).orElseThrow() == 63,
                     "Declared historical ecology and genuine native solar midnight have matching anchors");
-            report.put("fixture", "Existing schema-four historical champion, native settled identity, 63 completed ecology days, 500 original stock before native prehistory");
+            report.put("fixture", "Existing schema-four historical champion, native settled identity, 63 completed ecology days, 500 original stock before native prehistory; original ecology adopts Natural + Dynamic revision one after day 63");
             report.put("individual", fixture.individual().toString()); report.put("fixture_ecology", metrics(fixture.state(), fixture.individual()));
             report.put("capture_clock", clockSnapshot()); report.put("explicit_cap_days", CAP.toPlainString());
         }
@@ -534,7 +537,11 @@ public final class OfflineCalendarGameplayRestartServer {
         result.put("individual", individual.toString()); result.put("level", person.progress().level().toString());
         result.put("xp", person.progress().xp().toString()); result.put("practices", person.practices());
         result.put("victories", person.victories()); result.put("objective_sequence", person.objectiveSequence());
-        result.put("physical_leases", state.physicalGuards()); result.put("pending", state.summary().pending()); return result;
+        result.put("physical_leases", state.physicalGuards()); result.put("pending", state.summary().pending());
+        var difficulty = state.difficulty();
+        if (difficulty.adopted()) result.put("difficulty", Map.of("revision", difficulty.revision(),
+                "mode", difficulty.mode().name(), "selected_after_day", difficulty.selectedAfterDay()));
+        return result;
     }
     private static CompoundTag read(Path path) throws Exception {
         check(Files.isRegularFile(path) && !Files.isSymbolicLink(path), "Original native file required: " + path.getFileName());

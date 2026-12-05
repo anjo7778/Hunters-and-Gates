@@ -173,6 +173,7 @@ public final class PowerEngine {
             boolean funded=com.huntersandgates.platform.extensions.FamilyModules.requiresFunding(ability);
             boolean committedLater=funded
                     ||com.huntersandgates.evolution.combat.SupernaturalCombatRuntime.pressure(ability.id())
+                    ||com.huntersandgates.evolution.combat.ManaConcealmentRuntime.technique(ability.id())
                     ||com.huntersandgates.evolution.combat.SupernaturalCombatRuntime.limitBreak(ability.id());
             if(changed&&!committedLater&&!LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());
             if(changed&&!committedLater)com.huntersandgates.platform.extensions.FamilyModules.afterExecution(caster,ability);

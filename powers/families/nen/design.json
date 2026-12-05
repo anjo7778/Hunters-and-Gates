@@ -18,7 +18,8 @@
         "name": "Zetsu",
         "mastery": "intermediate",
         "role": "utility",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_qualification",
+        "mechanics": "Paid finite signal suppression in the original timed ability owner. Visible bodies, actual damage, public rank, existing evidence and other owners remain intact; stronger earned perception and close observation counter it."
       },
       {
         "name": "Gyo Strike",
@@ -84,7 +85,8 @@
     "registered_ids": [
       "nen_1",
       "nen_2",
-      "nen_authority"
+      "nen_authority",
+      "nen_zetsu"
     ],
     "authority_eligible": false,
     "fusion_paths": [],

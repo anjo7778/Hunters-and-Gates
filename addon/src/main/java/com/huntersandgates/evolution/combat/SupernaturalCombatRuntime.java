@@ -71,6 +71,7 @@ public final class SupernaturalCombatRuntime {
     /** Acquisition and casting both use PowerEvolution. Existing skills retain their original gates. */
     public static boolean techniqueAllowed(LivingEntity actor, PowerCatalog.Ability ability) {
         if (ability == null) return false;
+        if (ManaConcealmentRuntime.technique(ability.id())) return ability.family().equals("nen") && enabled(actor);
         if (limitBreak(ability.id())) return ability.family().equals("reinforcement") && enabled(actor);
         if (pressure(ability.id())) return ability.id().equals(ability.family() + "_presence") && enabled(actor);
         return true;

@@ -7,7 +7,7 @@ import java.util.*;
 /** Persistent first-party monster ecology. Native adapters retain entity, gate, reward and chunk ownership. */
 public final class MonsterSocietyState {
     public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 4_000_000;
-    private static final int SCHEMA = 12, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    private static final int SCHEMA = 13, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -111,6 +111,7 @@ public final class MonsterSocietyState {
     private final EliteObjectives objectives = new EliteObjectives();
     private final MonsterEvolution evolution = new MonsterEvolution();
     private final MonsterAdaptation adaptation = new MonsterAdaptation();
+    private MonsterDifficultyPolicy difficulty = MonsterDifficultyPolicy.legacy();
     private MonsterDisasters disasters = new MonsterDisasters();
 
     public MonsterSocietyState(long seed, long completedDay) {
@@ -123,6 +124,16 @@ public final class MonsterSocietyState {
     public EliteObjectives objectives() { return objectives; }
     public MonsterEvolution evolution() { return evolution; }
     public MonsterAdaptation adaptation() { return adaptation; }
+    public MonsterDifficultyPolicy difficulty() { return difficulty; }
+    /** An explicit owner choice starts after the complete current day; old queued days retain their original policy. */
+    public boolean selectDifficulty(long expectedRevision, MonsterDifficultyPolicy.Mode mode, long currentDay) {
+        if (expectedRevision != difficulty.revision()) throw new IllegalArgumentException("Monster difficulty settings changed; inspect them again");
+        if (cursor != null || currentDay != completedDay || colonies.values().stream().anyMatch(c -> c.lastDay != currentDay))
+            throw new IllegalArgumentException("Finish the existing native ecology day and catch-up work before changing difficulty");
+        var next = difficulty.select(mode, currentDay);
+        if (next.equals(difficulty)) return false;
+        difficulty = next; return true;
+    }
     public Optional<MonsterCampaigns.Plan> campaign(Region home) { return campaigns.plan(home); }
     public Optional<MonsterCampaigns.Settlement> settlement(Region home) { return campaigns.settlement(home); }
     public int dispersedSurvivors() { return campaigns.diaspora().stream().mapToInt(MonsterCampaigns.Diaspora::survivors).sum(); }
@@ -273,6 +284,7 @@ public final class MonsterSocietyState {
         return UUID.nameUUIDFromBytes(("hg-elite-1:" + c.id + ":" + day).getBytes(StandardCharsets.UTF_8));
     }
     private void considerElite(Region region, long day) {
+        if (!difficulty.natural()) return;
         Colony c = colonies.get(region);
         Elite prior = elites.get(region);
         if (prior != null && (prior.alive() || day - prior.fallen < ELITE_SUCCESSION_DELAY
@@ -377,12 +389,13 @@ public final class MonsterSocietyState {
             if (c.lastDay >= day) continue; // includes new founders and migrants created during this day
             Strategy memory = strategies.get(cursor).quiet();
             strategies.put(cursor, memory);
-            Colony updated = step(c, day, suitability(c.region, c.species), memory.alert, reservedGuardSlots(cursor), campaigns.ruined(cursor) || occupied(cursor));
+            Colony updated = step(c, day, suitability(c.region, c.species), memory.alert, reservedGuardSlots(cursor), campaigns.ruined(cursor) || occupied(cursor), difficulty.natural());
             colonies.put(cursor, updated);
             if (updated.guards == 0) loseElite(cursor, day);
             presences.tick(this,cursor,day);
-            if (growthEnabled || evolution.size() > 0) evolution.visit(this,cursor,day,growthEnabled);
-            if (day % 7 == 0) borderContacts(cursor, day);
+            boolean individualGrowth = difficulty.individualGrowth(growthEnabled);
+            if (individualGrowth || evolution.size() > 0) evolution.visit(this,cursor,day,individualGrowth);
+            if ((difficulty.natural() || difficulty.dynamic()) && day % 7 == 0) borderContacts(cursor, day);
             expeditions.resolveIncoming(this, cursor, day);
             considerElite(cursor, day);
             expeditions.tick(this, cursor, day);
@@ -392,7 +405,7 @@ public final class MonsterSocietyState {
         }
         return used;
     }
-    private static Colony step(Colony c, long day, int suitability, int alert, int away, boolean disrupted) {
+    private static Colony step(Colony c, long day, int suitability, int alert, int away, boolean disrupted, boolean natural) {
         if (c.lastDay != day - 1) throw new IllegalStateException("Noncontiguous colony day");
         Species s = c.species;
         int renewable = Math.max(1, s.regeneration * suitability / 100);
@@ -426,10 +439,10 @@ public final class MonsterSocietyState {
                 case ORC -> 6; case DRAGON -> 12; case UNDEAD, DEMON -> 0; };
             int cadence = switch (s) { case DRAGON -> 7; case ORC, BEAST -> 2; default -> 1; };
             boolean breedingGroup = s == Species.FUNGAL || leaders + workers + guards >= 2;
-            int births = disrupted || !breedingGroup || birthCost == 0 || day % cadence != 0 ? 0 : Math.min(s.births,
+            int births = !natural || disrupted || !breedingGroup || birthCost == 0 || day % cadence != 0 ? 0 : Math.min(s.births,
                     Math.min(Math.max(0, carryingCapacity - population), Math.max(0, stock - population) / birthCost));
             young += births; stock -= births * birthCost;
-            if (stock >= population + 2 && dev < MAX_DEVELOPMENT) {
+            if (natural && stock >= population + 2 && dev < MAX_DEVELOPMENT) {
                 stock -= 2; dev = Math.min(MAX_DEVELOPMENT, dev + 1 + workers / 8);
             }
         }
@@ -505,7 +518,7 @@ public final class MonsterSocietyState {
     }
     /** Transfers existing adults and supplies, rather than generating a free army. No physical structures are created. */
     private void expand(Colony c, long day) {
-        if (occupied(c.region) || campaigns.ruined(c.region) || !c.species.colonizes || c.stage() < 2 || day % 7 != 0 || c.workers < 24 || c.guards < 4
+        if (!difficulty.dynamic() || occupied(c.region) || campaigns.ruined(c.region) || !c.species.colonizes || c.stage() < 2 || day % 7 != 0 || c.workers < 24 || c.guards < 4
                 || strategies.get(c.region).alert >= 50
                 || c.stock < c.population() * 2 + 18 || colonies.size() >= MAX_COLONIES) return;
         int[][] offsets = {{1,0},{0,1},{-1,0},{0,-1}};
@@ -538,7 +551,7 @@ public final class MonsterSocietyState {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream out = new DataOutputStream(bytes)) {
                 // Untouched worlds keep their original schema-ten byte layout.
-                out.writeInt(adaptation.size() > 0 ? SCHEMA : evolution.size() == 0 ? 10 : 11);
+                out.writeInt(difficulty.adopted() ? SCHEMA : adaptation.size() > 0 ? 12 : evolution.size() == 0 ? 10 : 11);
                 out.writeLong(seed); out.writeLong(completedDay); out.writeBoolean(cursor != null);
                 if (cursor != null) writeRegion(out, cursor);
                 out.writeInt(colonies.size());
@@ -566,8 +579,9 @@ public final class MonsterSocietyState {
                 campaigns.write(out);
                 disasters.write(out);
                 objectives.write(out);
-                if (evolution.size() > 0 || adaptation.size() > 0) evolution.write(out);
-                if (adaptation.size() > 0) adaptation.write(out);
+                if (evolution.size() > 0 || adaptation.size() > 0 || difficulty.adopted()) evolution.write(out);
+                if (adaptation.size() > 0 || difficulty.adopted()) adaptation.write(out);
+                if (difficulty.adopted()) difficulty.write(out);
             }
             byte[] result = bytes.toByteArray();
             if (result.length > MAX_BYTES) throw new IllegalStateException("Ecology checkpoint too large");
@@ -650,7 +664,8 @@ public final class MonsterSocietyState {
             }
             if(schema>=10)state.objectives.read(in,state);
             if(schema>=11)state.evolution.read(in,state);
-            if(schema>=12)state.adaptation.read(in,state);
+            if(schema>=12)state.adaptation.read(in,state,schema>=13);
+            if(schema>=13)state.difficulty = MonsterDifficultyPolicy.read(in,state.completedDay);
             for (Colony c : state.colonies.values()) {
                 Elite elite = state.elites.get(c.region);
                 if (elite != null && elite.alive() && c.guards == 0 && !state.campaigns.departedElite(c.region) && !state.projectedElite(c.region))

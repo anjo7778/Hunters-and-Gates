@@ -317,6 +317,7 @@ public final class NativeSocietyPowerBridge {
         if(ability.steps().stream().anyMatch(step->step.type()==PowerCatalog.Operator.KINETIC_RELEASE)
                 &&PowerCombat.kineticEnergy(hunter)>=1)return 100;
         if(hunter.getHealth()<hunter.getMaxHealth()*.5&&recoveryAbility(ability))return 200;
+        if(com.huntersandgates.evolution.combat.ManaConcealmentRuntime.technique(ability.id())&&concealmentUseful(hunter))return 75;
         return 0;
     }
 
@@ -454,6 +455,7 @@ public final class NativeSocietyPowerBridge {
     }
 
     private static boolean useful(HunterEntity hunter, PowerCatalog.Ability ability) {
+        if(com.huntersandgates.evolution.combat.ManaConcealmentRuntime.technique(ability.id())&&!concealmentUseful(hunter))return false;
         if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.EXTENSION
                 &&!com.huntersandgates.platform.extensions.FamilyModules.npcUseful(hunter,ability.family(),s)))return false;
         if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("mode","").equals("healer"))
@@ -494,6 +496,19 @@ public final class NativeSocietyPowerBridge {
             if(step.type()==PowerCatalog.Operator.DASH)dashReach+=Math.min(step.number("range",7),step.number("duration_ticks",6)*Math.min(1.5,step.number("speed",1.2)));
         }
         return true;
+    }
+
+    /** React only to an actually visible mark or the original current withdrawal intent, never private enemy powers. */
+    private static boolean concealmentUseful(HunterEntity hunter) {
+        var target=hunter.getTarget();
+        if(target==null||hunter.distanceToSqr(target)<=com.huntersandgates.evolution.combat.ManaConcealmentRules.CLOSE_RANGE_SQUARED
+                ||!com.huntersandgates.evolution.combat.ManaConcealmentRuntime.continues(hunter))return false;
+        if(hunter.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING))return true;
+        var tag=hunter.getPersistentData();
+        return tag.getString(HunterCombatMovementManager.TAG_TARGET_ID).equals(target.getUUID().toString())
+                &&tag.contains(HunterCombatMovementManager.TAG_INTENT_UNTIL,Tag.TAG_LONG)
+                &&tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL)>hunter.level().getGameTime()
+                &&tag.getString(HunterCombatMovementManager.TAG_INTENT).equals(HunterCombatMovementManager.Intent.RETREAT.name());
     }
 
     /**

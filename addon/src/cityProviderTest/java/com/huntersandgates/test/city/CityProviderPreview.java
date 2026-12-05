@@ -142,7 +142,7 @@ public final class CityProviderPreview {
                 // packet only after native collision reports it airborne.
                 prepareClientFlight();flightAcknowledgedVersion=viewVersion;
                 checks.add(Map.of("step","acknowledged native airborne Creative view","view",viewVersion));
-                if(civilization){
+                {
                     final int version=viewVersion;final Vec3 target=viewTarget;
                     final float yaw=viewYaw,pitch=viewPitch;
                     // One canonical reposition after flight acknowledgement; no
@@ -674,7 +674,14 @@ public final class CityProviderPreview {
         for(int z=chunk.getMinBlockZ()+1;z<chunk.getMaxBlockZ();z++)for(int x=chunk.getMinBlockX()+1;x<chunk.getMaxBlockX();x++){
             int y=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);var foot=new BlockPos(x,y,z);
             if(BuiltInRegistries.BLOCK.getKey(level.getBlockState(foot.below()).getBlock()).toString().equals("roads:asphalt")
-                    &&level.getBlockState(foot).isAir()&&level.getBlockState(foot.above()).isAir())result.add(new Vec3(x+.5,y,z+.5));
+                    &&level.getBlockState(foot).isAir()&&level.getBlockState(foot.above()).isAir()){
+                var candidate=new Vec3(x+.5,y,z+.5);
+                var body=player().getBoundingBox().move(candidate.subtract(player().position()));
+                // Keep native collision and moving bodies. Select a genuinely clear
+                // camera instead of relying on two air-block centers or pinning it.
+                if(level.noCollision(player(),body)
+                        &&level.getEntities(player(),body.inflate(.75)).isEmpty())result.add(candidate);
+            }
         }
         return result;
     }
@@ -882,7 +889,15 @@ public final class CityProviderPreview {
             if(civilization&&mc.getSingleplayerServer()!=null)data.put("native_generation",com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.diagnostics(mc.getSingleplayerServer().overworld()));
 
             if(mc.player!=null){data.put("actual_yaw",mc.player.getYRot());data.put("actual_pitch",mc.player.getXRot());data.put("creative_flight",mc.player.getAbilities().flying);data.put("native_on_ground",mc.player.onGround());}
-            if(viewTarget!=null){data.put("requested_yaw",viewYaw);data.put("requested_pitch",viewPitch);data.put("client_at_requested_view",atViewTarget());}
+            if(viewTarget!=null){
+                data.put("requested_yaw",viewYaw);data.put("requested_pitch",viewPitch);data.put("client_at_requested_view",atViewTarget());
+                if(mc.player!=null&&mc.level!=null){
+                    var requestedBody=mc.player.getBoundingBox().move(viewTarget.subtract(mc.player.position()));
+                    data.put("requested_view_native_collision_free",mc.level.noCollision(mc.player,requestedBody));
+                    data.put("nearby_view_bodies",mc.level.getEntities(mc.player,requestedBody.inflate(1.5)).stream().limit(16)
+                            .map(entity->Map.of("type",BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString(),"position",List.of(entity.getX(),entity.getY(),entity.getZ()))).toList());
+                }
+            }
             data.put("screen_class",mc.screen==null?"none":mc.screen.getClass().getName());data.put("screen_title",mc.screen==null?"":mc.screen.getTitle().getString());if(mc.player!=null)data.put("actual_player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()));if(viewTarget!=null)data.put("requested_player_position",List.of(viewTarget.x,viewTarget.y,viewTarget.z));data.put("updated_utc",Instant.now().toString());data.put("checks",List.copyOf(checks));data.put("frames",List.copyOf(frames));if(error!=null)data.put("error",error.toString());
             Files.writeString(output.resolve("result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
         }catch(Exception failed){LogUtils.getLogger().error("Cannot record city preview evidence",failed);}

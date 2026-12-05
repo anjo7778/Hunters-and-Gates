@@ -353,7 +353,8 @@ neoForge {
             loadedMods = [mods.huntersgates, mods.huntersgates_city_preview]
             gameDirectory = layout.buildDirectory.dir(cityPreviewDirectory).get().asFile
             jvmArgument '-Xms512m'
-            jvmArgument '-Xmx4096m'
+            // Native furnished districts plus the full physical runtime exceed the metadata preview heap.
+            jvmArgument cityConstructionEnabled ? '-Xmx6144m' : '-Xmx4096m'
             systemProperty 'huntersgates.cityProviderPreview', 'true'
             systemProperty 'huntersgates.cityPreviewSeed', providers.gradleProperty('cityPreviewSeed').getOrElse('9')
             if (providers.gradleProperty('cityPreviewTerrain').getOrElse('false').toBoolean() && cityTerrainCandidate == null)

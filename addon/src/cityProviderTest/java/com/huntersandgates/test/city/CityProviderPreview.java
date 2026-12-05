@@ -543,6 +543,16 @@ public final class CityProviderPreview {
         for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)if(!mc.level.getChunkSource().hasChunk(x+dx,z+dz))return false;
         return true;
     }
+    /** Observational only; readiness and its original bounds are unchanged. */
+    private List<List<Integer>> missingViewChunks(){
+        if(mc.level==null||viewTarget==null||viewLookTarget==null)return List.of();
+        var required=new java.util.LinkedHashSet<net.minecraft.world.level.ChunkPos>();
+        int x=net.minecraft.util.Mth.floor(viewTarget.x)>>4,z=net.minecraft.util.Mth.floor(viewTarget.z)>>4;
+        for(int dz=-3;dz<=3;dz++)for(int dx=-3;dx<=3;dx++)required.add(new net.minecraft.world.level.ChunkPos(x+dx,z+dz));
+        x=net.minecraft.util.Mth.floor(viewLookTarget.x)>>4;z=net.minecraft.util.Mth.floor(viewLookTarget.z)>>4;
+        for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)required.add(new net.minecraft.world.level.ChunkPos(x+dx,z+dz));
+        return required.stream().filter(at->!mc.level.getChunkSource().hasChunk(at.x,at.z)).map(at->List.of(at.x,at.z)).toList();
+    }
     private void arm(String name){capture=name;captureAfter=worldFrames+60;}
     private void render(RenderLevelStageEvent event){
         if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_LEVEL)return;
@@ -575,6 +585,10 @@ public final class CityProviderPreview {
             data.put("civilization_mode",civilization?"native_construction_2":"none");
             data.put("diagnostic_reopen",!diagnosticWorld.isEmpty());
             data.put("native_view_chunks_ready",viewChunksReady());data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);
+            var runtime=Runtime.getRuntime();data.put("java_heap",Map.of("used_bytes",runtime.totalMemory()-runtime.freeMemory(),"committed_bytes",runtime.totalMemory(),"maximum_bytes",runtime.maxMemory()));
+            if(mc.level!=null){data.put("missing_view_chunks",missingViewChunks());data.put("native_render_complete",mc.levelRenderer.hasRenderedAllSections());data.put("native_section_statistics",mc.levelRenderer.getSectionStatistics());}
+            if(civilization&&mc.getSingleplayerServer()!=null)data.put("native_generation",com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.diagnostics(mc.getSingleplayerServer().overworld()));
+
             if(mc.player!=null){data.put("actual_yaw",mc.player.getYRot());data.put("actual_pitch",mc.player.getXRot());data.put("creative_flight",mc.player.getAbilities().flying);data.put("native_on_ground",mc.player.onGround());}
             if(viewTarget!=null){data.put("requested_yaw",viewYaw);data.put("requested_pitch",viewPitch);data.put("client_at_requested_view",atViewTarget());}
             data.put("screen_class",mc.screen==null?"none":mc.screen.getClass().getName());data.put("screen_title",mc.screen==null?"":mc.screen.getTitle().getString());if(mc.player!=null)data.put("actual_player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()));if(viewTarget!=null)data.put("requested_player_position",List.of(viewTarget.x,viewTarget.y,viewTarget.z));data.put("updated_utc",Instant.now().toString());data.put("checks",List.copyOf(checks));data.put("frames",List.copyOf(frames));if(error!=null)data.put("error",error.toString());

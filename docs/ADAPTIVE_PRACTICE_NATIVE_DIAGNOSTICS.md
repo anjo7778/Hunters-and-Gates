@@ -1,0 +1,25 @@
+# Adaptive Practice v1: first transformed native diagnostics
+
+## Registration change
+
+The common mixin list appends the 17 reviewed Adaptive entry/carrier/reward hooks, including the separate PvP increment. The existing Society-conditional list appends its six reviewed admission, economic selection and settlement hooks. Both edits start from the current main files, retain every pre-existing entry in order, and keep `defaultRequire: 1`. There are no silent optional injection matches. The existing `neoforge.mods.toml` provider condition remains responsible for excluding the entire Society configuration when its provider is absent.
+
+The Stage 2 and Stage 3 event subscribers use the existing NeoForge discovery mechanism. No independent runtime toggle or new time owner is added. Resources, entry hooks, reward hooks, and event subscribers must be integrated together; publishing only the catalog resources is unsafe.
+
+The first test holder is named `NativeSocietyAdaptivePracticeGameTests` so the existing absent-Society source/output profile excludes it. These three cases depend on the real optional Society owner. They do not substitute for an absent-Society manual journey, which remains a separate required qualification step.
+
+## Actual first cases
+
+| Case | Native mechanism and expected proof |
+| --- | --- |
+| `manualNativePracticeReopensCompletesAndReturnsWithoutPayingProgress` | Real survival login and network-owned player ticks; manual `SPAWN_EGG` initialization; public `bindSelection`; actual self consent; original Society action and native five-tick queue; original canonical Instance saved to its actual file and reloaded by its actual loader; both original Vindicator waves defeated through `Player.attack`; unchanged progression and normal native return/settlement/pruning; actual saved-body joins rejected for completed and pruned Instances, including unknown receipt bytes; a subsequent ordinary authored dungeon by the same player must still grant native XP, career, reputation and Civic clears. |
+| `individualConsentAndObservedQueueChangesRequireFreshNativeAdmission` | Original PartyService create/request/accept actions make the two-person roster. One consent refuses entry without reservation/payment. Observed changed native level restored to its old value cannot revive the two old consents. The same change while the native queue is pending refuses generation and partial arrival, even when restored before execution. Fresh real consents then admit both players; later input changes cannot change the frozen native scale. Original combat, return and cleanup finish the real Instance. |
+| `realPartyExitAndPlayerDeathDoNotMintPracticeXpSkillsOrUrgentRewards` | Two admitted real players leave their original party using its actual action. Native weapon damage supplies the three-hit PvP offer prerequisite. The separate offer remains absent. Actual player attack/death retains the victim's real inventory drop while XP and the kill skill remain excluded. An actual client respawn request replaces the dead canonical session. The surviving player returns normally; a later real ordinary player death must grant the original fallback XP and kill skill to that same survivor. |
+
+Native parameters for an already qualified, healthy entrant are controlled before consent, payment and measured combat. Original monster HP, AI, scaling, tracking, wave delays and completion are never set to make the test pass. Player combat is performed with the original attack method and native readiness. The test does not manufacture a damage/death event, increment player ticks, directly call the generator, or mark an Instance complete. Original entry cost is measured as the owner applies it; a legal free admission is not described as proof of a nonzero fee.
+
+Each case owns a separate native batch and restores its capital-region tickets and native fixture state. The PvP case appends one dedicated batch to the existing strict `PvpBatchFixture`, using its unchanged `begin`/`end` ownership checks, tracked cleanup and exact policy restoration. It does not set the server's PvP policy independently. Native body saves, the original compressed Instance file and final observations are retained under `adaptive-native-proof/<case-and-player-UUID>` in the test world's working directory. A SavedData loader/cache replacement proves native file reopen in one JVM, not a fresh-process restart.
+
+## Qualification boundary
+
+At source handoff these cases are diagnostics awaiting actual transformed execution. The earlier 50 JVM controls do not establish injection matching or a successful native journey. In addition to these first cases, full acceptance still requires genuine optional-provider absence, prospective mining/helper refusals with eligible native prerequisites, and direct paid shadow/mastery producer controls where those paths can run. Any runtime failure must retain the original log and native proof files before a focused correction; no test may loosen its real damage, death, consent or ordinary-reward assertion to turn a false result into a pass.

@@ -92,6 +92,10 @@ public final class HuntersGates {
         if (ModList.get().isLoaded("hunter_society")) {
             NeoForge.EVENT_BUS.register(com.huntersandgates.command.GateCommands.class);
             NeoForge.EVENT_BUS.register(com.huntersandgates.immersion.MedicalSupportEvidence.class);
+            if (ModList.get().isLoaded("slrdungeons")) {
+                NeoForge.EVENT_BUS.register(com.huntersandgates.society.NativeDivineEvolutionRuntime.class);
+                NeoForge.EVENT_BUS.register(com.huntersandgates.society.NativeDivineAllyWard.class);
+            }
         }
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerRuntime.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.NpcPowerProfiles.class);

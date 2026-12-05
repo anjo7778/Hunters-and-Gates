@@ -1,5 +1,7 @@
 package com.huntersandgates.society.mixin;
 
+import com.huntersandgates.society.compat.NativeNpcMiningBytecode;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -34,6 +36,11 @@ public final class FactionNativeCompatibilityPlugin implements IMixinConfigPlugi
     @Override public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {}
 
     @Override public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
+        if ("com.huntersandgates.society.mixin.NativeNpcMiningCompatibilityMixin".equals(mixinClassName)) {
+            if (!"com.nexshey.huntersociety.gate.GateOperationsManager".equals(targetClassName))
+                throw new IllegalStateException("Unexpected NPC mining compatibility target " + targetClassName);
+            NativeNpcMiningBytecode.install(targetClass); return;
+        }
         if (!MARKER.equals(mixinClassName)) return;
         if (!"net.solocraft.entity.HunterEntity".equals(targetClassName)
                 || !"net/solocraft/entity/HunterEntity".equals(targetClass.name))

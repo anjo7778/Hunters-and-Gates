@@ -203,6 +203,11 @@ public final class SocietyPortal {
                         : NativeStoryRuntime.abandon(viewer, incident, episode);
                 return new Outcome(result.ok(), result.message());
             }
+            case "story_journal_abandon": {
+                if (request.page() != Page.NEWS) return new Outcome(false, "Open your own defense journal in News.");
+                var result = NativeStoryRuntime.abandonJournal(viewer, uuid(target));
+                return new Outcome(result.ok(), result.message());
+            }
             case "academy_enroll", "academy_exam", "academy_withdraw": {
                 if(request.page()!=Page.ACADEMY)return new Outcome(false,"Use your personal academy course record.");
                 var result=PlayerAcademyService.act(viewer,state,verb,target,value);
@@ -325,6 +330,15 @@ public final class SocietyPortal {
         }
         if (!CountryServer.canEdit(viewer)) return new Outcome(false, "Only this world's owner may change society policies.");
         if (revision(viewer, state) == Long.MAX_VALUE) return new Outcome(false, "Society policy revision is exhausted; existing records are retained.");
+        if (verb.equals("npc_mining_toggle")) {
+            if (request.page()!=Page.SETTINGS || !value.isEmpty() || !target.equals("npc-mining:"+state.policyRevision()))
+                return new Outcome(false,"Review the current native NPC mining policy before changing it.");
+            state.autonomousMining(!state.autonomousMining()); data.setDirty();
+            com.huntersandgates.immersion.NativeNpcMiningAdmission.policyChanged(viewer.getServer());
+            return new Outcome(true,state.autonomousMining()
+                    ? "Future paid native NPC claims may admit an existing available mining team. Existing claims are not backfilled."
+                    : "NPC mining admission paused. Admitted teams stop through original settlement; claims and extracted cargo remain.");
+        }
         if (verb.equals("tactics_toggle")) {
             state.autonomousTactics(!state.autonomousTactics()); data.setDirty();
             return new Outcome(true,"Autonomous tactical preparation and combat priorities updated. Existing deployments remain native.");
@@ -564,11 +578,13 @@ public final class SocietyPortal {
                             entry.status() == StoryObjectives.Status.DISPATCHED
                             ? List.of(action("context_abandon","Abandon story","Stop tracking your own objective without changing native activity or escrow."))
                             : List.of()));
-        int index = 0;
         for (var entry : NativeStoryRuntime.journal(viewer))
-            result.add(row("own-story-" + index++, "Your story journal · " + entry.name(),
-                    List.of("Accepted cycle " + entry.cycle(), display(entry.status()),
-                            "Private to this authenticated Hunter."), List.of()));
+            result.add(row(entry.root().toString(), "Your defense journal · " + entry.name(),
+                    List.of("Accepted cycle " + entry.cycle(), display(entry.status()), entry.detail(),
+                            "Private to this authenticated Hunter."),
+                    entry.status() == StoryDefense.Status.ACCEPTED
+                            ? List.of(action("story_journal_abandon", "Abandon defense", "End your own retained tracking, including an earlier episode. Native crises and rewards are unchanged."))
+                            : List.of()));
     }
 
     private static void monsterCrisisRows(ServerPlayer viewer, SocietyDirectory.Projection result) {
@@ -1069,6 +1085,13 @@ public final class SocietyPortal {
                 "Existing squads assess readiness, may defer unsafe raids and choose safer threats.",
                 "Native admission, combat resources, active deployment and settlement rules are unchanged."),
                 edit?List.of(action("tactics_toggle","Toggle tactics","Enable or pause the new autonomous tactical choices.")):List.of()));
+        result.add(row("npc-mining:"+state.policyRevision(),"Native NPC mining · optional",List.of(
+                "Fresh paid NPC claims may start original mining: "+on(state.autonomousMining()),
+                "Existing teams, treasury payments, extraction cadence and finite reserves remain required.",
+                "Pausing stops admitted teams; claim custody and actual extracted stock are retained.",
+                com.huntersandgates.immersion.NativeNpcMiningAdmission.status(viewer.getServer())),edit?List.of(
+                action("npc_mining_toggle",state.autonomousMining()?"Pause NPC mining":"Enable NPC mining",
+                        "Apply to future paid original claims only. Existing claims and disabled time cannot create a new admission.")):List.of()));
         result.add(row("summits", "Association recognition summits", List.of(
                 "Autonomous agreements: " + on(state.autonomousSummits()),
                 "Available councils may approve reciprocal recognition after verified mutual aid.",

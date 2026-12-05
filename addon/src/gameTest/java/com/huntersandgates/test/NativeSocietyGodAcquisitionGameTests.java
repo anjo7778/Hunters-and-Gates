@@ -230,7 +230,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             helper.assertTrue(unique.healthy() && !unique.discovered() && !unique.issued()
                             && ExceptionalCrystalLedger.get(server).healthy() && ExceptionalCrystalLedger.get(server).size() == 0
                             && ExceptionalTreasureLedger.get(server).healthy() && ExceptionalTreasureLedger.get(server).size() == 0
-                            && GateDepositLedger.get(server).healthy() && GateDepositLedger.get(server).size() == 0,
+                            && GateDepositLedger.get(server).healthy() && GateDepositLedger.get(server).size() == expectedPriorDepositReceipts(),
                     "A fresh world has no Aegis discovery, exceptional roll or native ore receipt; never reset a consumed ledger");
             NativeSocietyEncounterGameTests.prepareNativeBridge(helper);
             civic = new NativeSocietyGateRightsGameTests.Fixture(helper);
@@ -292,6 +292,13 @@ public final class NativeSocietyGodAcquisitionGameTests {
         ResourceLocation dungeonId(){return DUNGEON;}
         ResourceLocation lairId(){return LAIR;}
         ResourceLocation bossType(){return BOSS;}
+        int expectedInstanceCount(){return 1;}
+        void verifyBeforeBossDamage(){
+            helper.assertTrue(initialBossHealth > 20 && !UniqueAegisLedger.get(server).discovered()
+                            && ExceptionalCrystalLedger.get(server).available(instance.id())
+                            && ExceptionalTreasureLedger.get(server).available(instance.id()),
+                    "No reward or exceptional receipt exists before any real boss damage");
+        }
         void verifyGateBinding(){
             helper.assertTrue(NativeExpansionDepositContext.resolve(gate)
                             .filter(value -> value.pilot().threat() == 9 && value.pilot().dungeon().equals(DUNGEON)).isPresent(),
@@ -299,12 +306,14 @@ public final class NativeSocietyGodAcquisitionGameTests {
         }
         void verifyInstanceDeposits(UUID id){
             var deposits = GateDepositLedger.get(server);
-            helper.assertTrue(deposits.healthy() && deposits.size() == 1 && deposits.receipt(id)
+            helper.assertTrue(deposits.healthy() && deposits.size() == expectedPriorDepositReceipts() + 1 && deposits.receipt(id)
                             .filter(value -> value.nativeThreat() == 9 && value.plannedBlocks() == GateDepositPlan.count(9)
                                     && value.dimension().equals(DESTINATION.location().toString())).isPresent()
                             && deposits.confirmedPlacements(id).filter(values -> values.size() == GateDepositPlan.count(9)).isPresent(),
                     "Native generation itself produces one complete genuine God ore-allocation witness");
         }
+        /** Existing acquisition cases require a fresh ledger; sequential denial controls retain prior exact receipts. */
+        int expectedPriorDepositReceipts(){return 0;}
         void beforeEntry() throws Exception {}
         void confirmEntry(){GateEntryManager.handleAction(hunter.player,gate.getStringUUID(),"solo");}
         boolean readyForBoss(){return true;}
@@ -410,7 +419,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 helper.assertTrue(instance.dungeonId().equals(dungeonId()) && instance.dimension().equals(DESTINATION)
                                 && !instance.completed() && instance.participants().equals(Set.of(hunter.player.getUUID()))
                                 && id.toString().equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
-                                && DungeonInstanceSavedData.get(server).listInstances().size() == 1,
+                                && DungeonInstanceSavedData.get(server).listInstances().size() == expectedInstanceCount(),
                         "The real God gate generates one fresh native instance and admits exactly its authorized participant");
                 verifyInstanceDeposits(id);
                 if(!readyForBoss())return false;
@@ -462,10 +471,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
                                 + ", inBounds=" + lair.bounds().contains(boss.blockPosition()) + ", alive=" + boss.isAlive()
                                 + ", health=" + boss.getHealth() + "/" + boss.getMaxHealth());
                 initialBossHealth = boss.getHealth(); initialBossMaxHealth = boss.getMaxHealth();
-                helper.assertTrue(initialBossHealth > 20 && !UniqueAegisLedger.get(server).discovered()
-                                && ExceptionalCrystalLedger.get(server).available(instance.id())
-                                && ExceptionalTreasureLedger.get(server).available(instance.id()),
-                        "No reward or exceptional receipt exists before any real boss damage");
+                verifyBeforeBossDamage();
                 stage = 4; stageTick = now; return false;
             }
             if (stage == 4) {

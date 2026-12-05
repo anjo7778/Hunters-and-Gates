@@ -129,7 +129,7 @@ public final class NativeSocietyDivineReachabilityGameTests {
         });
     }
 
-    static final class Fixture extends NativeSocietyNpcAegisAcquisitionGameTests.Fixture {
+    static class Fixture extends NativeSocietyNpcAegisAcquisitionGameTests.Fixture {
         final String template;
         final boolean priorPartial, priorComplete;
         final Map<UUID, NativeCastCommits.Receipt> paid = new LinkedHashMap<>();
@@ -164,7 +164,7 @@ public final class NativeSocietyDivineReachabilityGameTests {
                 var expected = owner.getDeclaredField("keepAliveChallenge"); expected.setAccessible(true);
                 helper.assertTrue(listener.getConnection() == connection && connection.getPacketListener() == listener
                                 && pending.getBoolean(listener) && expected.getLong(listener) == challenge.getId()
-                                && nativeKeepAliveReplies.size() < 32 && !nativeKeepAliveReplies.contains(challenge.getId()),
+                                && nativeKeepAliveReplies.size() < maximumKeepaliveReplies() && !nativeKeepAliveReplies.contains(challenge.getId()),
                         "Only this original listener's actual pending keepalive challenge receives one bounded client reply");
                 listener.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(challenge.getId()));
                 helper.assertTrue(!pending.getBoolean(listener) && connection.isConnected(),
@@ -176,6 +176,7 @@ public final class NativeSocietyDivineReachabilityGameTests {
             return super.tick();
         }
         boolean vigil() { return template.equals("vigil"); }
+        int maximumKeepaliveReplies() { return 32; }
         @Override String runProperty() { return PROPERTY; }
         @Override String runDirectory() { return "gametest-divine-reachability-" + template; }
         @Override Path evidenceFile() { return Path.of("divine-reachability-evidence.json"); }
@@ -262,7 +263,29 @@ public final class NativeSocietyDivineReachabilityGameTests {
             realNativeDecisionReady = raidBody.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY);
             isolateDecisions(); return true;
         }
-        @Override boolean moveToEncounter(Vec3 position) throws Exception { return moveWithinOriginalParty(position); }
+        NativeDivineTransitNavigation nativeTransit;
+        @Override Set<Long> additionalNavigationTickets() {
+            return nativeTransit == null ? Set.of() : nativeTransit.retainedTickets();
+        }
+        @Override boolean moveToEncounter(Vec3 position) throws Exception {
+            if (nativeTransit == null) nativeTransit = new NativeDivineTransitNavigation(this);
+            if (nativeTransit.observeCorridorTick()) return false;
+            if (nativeTransit.reached(position)) { nativeTransit.complete(); return true; }
+            var step = nativeTransit.next(position); if (step == null) return false;
+            var before = hunter.player.position();
+            super.moveWithinOriginalParty(step);
+            nativeTransit.moved(before, hunter.player.position());
+            return false;
+        }
+        @Override boolean moveWithinOriginalParty(Vec3 position) throws Exception {
+            if (nativeTransit != null) helper.assertTrue(nativeTransit.segment(hunter.player.position(), position),
+                    "Controlled combat travel cannot cut through space outside original rooms/connections");
+            return super.moveWithinOriginalParty(position);
+        }
+        Map<String, Object> nativeTransitEvidence() {
+            helper.assertTrue(nativeTransit != null, "Actual generated entry navigation must have been observed");
+            return nativeTransit.evidence();
+        }
         void isolateDecisions() { raidBody.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, Long.MAX_VALUE); }
         @Override void observe() {
             super.observe();
@@ -473,10 +496,15 @@ public final class NativeSocietyDivineReachabilityGameTests {
             return super.status() + " divineTemplate=" + template + " paidBeams=" + paid.size() + " usefulBeams=" + positiveBeams.size()
                     + " closedDenied=" + closedBeamDenied + " keepaliveReplies=" + nativeKeepAliveReplies.size()
                     + " extendedAltarApproaches=" + extendedAltarApproaches
+                    + " nativeTransit=" + (nativeTransit == null ? "not_started" : nativeTransit.status())
                     + " fatigue=" + (raidBody == null ? -1 : raidBody.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE));
         }
         @Override public void close() {
             if (closed) return;
+            if (nativeTransit != null) {
+                nativeTransit.writeObservations(evidenceFile());
+                nativeTransit.retireTickets();
+            }
             if (beamSpawn != null) NeoForge.EVENT_BUS.unregister(beamSpawn);
             if (beamDamage != null) NeoForge.EVENT_BUS.unregister(beamDamage);
             if (raidBody != null) PowerCombat.clear(raidBody);

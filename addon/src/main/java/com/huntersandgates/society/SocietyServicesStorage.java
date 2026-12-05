@@ -18,7 +18,7 @@ import net.minecraft.nbt.Tag;
 /** No truncated UTF strings, partial domain loads, or replacement of future data. */
 public final class SocietyServicesStorage {
     public static final String TAG_KEY = "huntersgates_society_services";
-    public static final int SCHEMA = 3;
+    public static final int SCHEMA = 4;
     public static final int MAX_DOMAIN_BYTES = 512 * 1024 * 1024;
     private SocietyServicesStorage() {}
 
@@ -43,8 +43,24 @@ public final class SocietyServicesStorage {
             // Schema 2 is the original city envelope; schema 3 unifies both domains.
             var allowed=new java.util.HashSet<>(expected);
             if(tag.getInt("schema")!=2)allowed.addAll(java.util.Set.of("autonomous_summits","autonomous_tactics","raid_debriefs"));
+            if(tag.getInt("schema")==4)allowed.add("npc_mining");
             if(!tag.getAllKeys().containsAll(expected)||!allowed.containsAll(tag.getAllKeys()))
                 throw new IllegalArgumentException("Missing or unknown society service fields");
+            long miningRevision = -1;
+            boolean autonomousMining = false;
+            if (tag.getInt("schema") == 4) {
+                if (!tag.contains("npc_mining", Tag.TAG_COMPOUND))
+                    throw new IllegalArgumentException("Missing adopted NPC mining policy");
+                var mining = tag.getCompound("npc_mining");
+                if (!mining.getAllKeys().equals(java.util.Set.of("schema", "revision", "enabled"))
+                        || !mining.contains("schema", Tag.TAG_INT) || mining.getInt("schema") != 1
+                        || !mining.contains("revision", Tag.TAG_LONG) || mining.getLong("revision") < 1
+                        || mining.getLong("revision") > tag.getLong("policy_revision")
+                        || !mining.contains("enabled", Tag.TAG_BYTE)
+                        || mining.getByte("enabled") != 0 && mining.getByte("enabled") != 1)
+                    throw new IllegalArgumentException("Invalid adopted NPC mining policy");
+                miningRevision = mining.getLong("revision"); autonomousMining = mining.getBoolean("enabled");
+            }
             // Decode every module before exposing any mutable state.
             LifeState life = LifeState.fromJson(readJson(tag, "life"));
             life.validateCivilNativeCycle(nativeCycle);
@@ -70,7 +86,8 @@ public final class SocietyServicesStorage {
                 throw new IllegalArgumentException("Invalid native raid debrief record");
             var debriefs=tag.contains("raid_debriefs")?RaidDebriefLedger.decode(tag.getByteArray("raid_debriefs")):new RaidDebriefLedger();
             owner.hg$setServices(new SocietyServicesState(life,commerce,civic,tag.getLong("policy_revision"),
-                    tag.getBoolean("autonomous_summits"),tag.getBoolean("autonomous_tactics"),debriefs,cityLife,transport));
+                    tag.getBoolean("autonomous_summits"),tag.getBoolean("autonomous_tactics"),debriefs,cityLife,transport,
+                    miningRevision,autonomousMining));
         } catch (RuntimeException invalid) {
             owner.hg$setQuarantinedServices(original.copy());
             LogUtils.getLogger().error("Hunters & Gates preserved unreadable society services: {}", invalid.getMessage());
@@ -85,8 +102,13 @@ public final class SocietyServicesStorage {
         SocietyServicesState state = owner.hg$getServices();
         if (state == null) return;
         CompoundTag tag = new CompoundTag();
-        tag.putInt("schema", SCHEMA);
+        tag.putInt("schema", state.miningPolicyAdopted() ? SCHEMA : 3);
         tag.putLong("policy_revision", state.policyRevision());
+        if (state.miningPolicyAdopted()) {
+            var mining = new CompoundTag(); mining.putInt("schema", 1);
+            mining.putLong("revision", state.miningPolicyRevision()); mining.putBoolean("enabled", state.autonomousMining());
+            tag.put("npc_mining", mining);
+        }
         if(state.autonomousSummits())tag.putBoolean("autonomous_summits",true);
         if(state.autonomousTactics())tag.putBoolean("autonomous_tactics",true);
         if(state.raidDebriefs().size()>0)tag.putByteArray("raid_debriefs",state.raidDebriefs().encode());

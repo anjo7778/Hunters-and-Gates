@@ -183,6 +183,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             return frame.getClassName().equals(Mob.class.getName())&&frame.getMethodName().equals("doHurtTarget");
         }
         @Override void beforeEntry(){
+            initializeOrdinaryParty();
+        }
+        void initializeOrdinaryParty(){
             commerce=SocietyServices.state(server).commerce();openingCycle=civic.data.getSimulationCycle();
             for(int i=0;i<8;i++){
                 var p=new SocietyHunterProfile(UUID.randomUUID(),null,"Native Aegis party "+i,"S","Fighter");
@@ -385,9 +388,12 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         @Override void force(int x,int z){
             super.force(x,z);peakFixtureTickets=Math.max(peakFixtureTickets,tickets.size());
         }
+        /** Optional bounded route preparation; ordinary acquisition fixtures retain their original empty behavior. */
+        java.util.Set<Long> additionalNavigationTickets(){return java.util.Set.of();}
         void releaseOldNavigationTickets(long destination){
             var retained=new java.util.HashSet<Long>(originalEntryChunks);
             retained.add(destination);retained.add(hunter.player.chunkPosition().toLong());retained.add(raidBody.chunkPosition().toLong());
+            retained.addAll(additionalNavigationTickets());
             if(lair!=null)for(int x=lair.bounds().min().getX()>>4;x<=lair.bounds().max().getX()>>4;x++)
                 for(int z=lair.bounds().min().getZ()>>4;z<=lair.bounds().max().getZ()>>4;z++)retained.add(ChunkPos.asLong(x,z));
             helper.assertTrue(retained.size()<=16,"The complete original entry, boss and next-move footprints fit the unchanged sixteen-ticket bound");

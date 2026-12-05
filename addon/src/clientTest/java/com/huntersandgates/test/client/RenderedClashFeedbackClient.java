@@ -158,10 +158,11 @@ final class RenderedClashFeedbackClient {
         connectedAggression(label);
         serverAwait(label + " native uncancelled aggression observed", probe::aggression);
         serverAction(label + " prepare original opposing launch positions", probe::lineup);
-        waitFor(label + " actual native teleport acknowledgement", () -> at(.5, .5));
+        waitFor(label + " actual native teleport acknowledgement", () -> at(.5, lethal ? 3.5 : .5));
         waitTicks(label + " settle ordinary hurt animation and camera", 20);
         action(label + " arm observation without a packet or Timeline call", () -> probe.arm(label, expected, interruption));
-        serverAction(label + " execute both original paid cast admissions", probe::cast);
+        if (lethal) serverAwait(label + " actual native retreat then both original paid cast admissions", probe::castDuringNativeRetreat);
+        else serverAction(label + " execute both original paid cast admissions", probe::cast);
         if (interruption.equals("menu") || interruption.equals("pause")) {
             waitFor(label + " actual native effect reaches the rendered camera", probe::firstEffect);
             action(label + " open actual native screen during pending effect", () -> {

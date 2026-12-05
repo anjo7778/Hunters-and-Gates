@@ -31,11 +31,15 @@ public final class SocietyBridgeEvents {
             NativeSocietyGrowthBridge.tick(event.getServer());
             com.huntersandgates.society.life.CivilAgingServer.tick(event.getServer());
             SocietyServices.tick(event.getServer());
+            com.huntersandgates.immersion.NativeNpcMiningAdmission.tick(event.getServer());
         }
     }
 
     @SubscribeEvent
     public static void stopped(ServerStoppedEvent event) {
-        if (ModList.get().isLoaded("hunter_society")) NativeSocietyGrowthBridge.reset();
+        if (ModList.get().isLoaded("hunter_society")) {
+            NativeSocietyGrowthBridge.reset();
+            com.huntersandgates.immersion.NativeNpcMiningAdmission.stopped(event.getServer());
+        }
     }
 }

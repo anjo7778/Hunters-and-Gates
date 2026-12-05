@@ -1,0 +1,714 @@
+#!/usr/bin/env python3
+"""Verify actual same-Hunter Divine evidence and independently decode its original native saves.
+
+The short entry gate proves a paid invalidation/abandon path only. The full gate additionally
+requires original consumed fragments, earned trial facts, terminal receipts and conserved wards.
+Neither JSON success flags nor a rehashed archive can replace those cross-owner relationships.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import shutil
+import struct
+import sys
+import uuid
+import xml.etree.ElementTree as ET
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import verify_god_acquisition as shared
+from verify_offline_calendar_restart import NbtReader
+
+ROOT = Path(__file__).resolve().parents[1]
+FAMILY = "divine_energy"
+KEY = "huntersgates_divine_evolution"
+EXTRA_SOURCES = ("addon/gradle.properties", "tools/verify_npc_divine_journey.py",
+                 "tests/test_npc_divine_journey_evidence.py", ".github/workflows/npc-divine-journey.yml")
+ENTRY_CONTROLS = ("unrelated", "settings", "holder", "gate")
+TEMPLATES = {
+    "ABSOLUTE_BEING": ("slrdungeons:the_absolute_being", "slrdungeons:the_absolute_being_lair", "slrdungeons:that_which_made_them"),
+    "RULERS_VIGIL": ("slrdungeons:the_rulers_vigil", "slrdungeons:the_rulers_vigil_lair", "slrdungeons:ashkariel_last_of_the_rulers"),
+}
+CAST = dict(identity="uuid", body="uuid", session="uuid", ability="str", catalogue_fingerprint="sha", policy_revision=4, paid_at=4, paid_fatigue=3)
+ADMISSION = {**{k: "uuid" for k in ("hunter", "body", "cast_session", "player", "party", "gate", "instance", "boss")},
+             **{k: "str" for k in ("dimension", "template", "dungeon", "room", "boss_type", "encounter", "marker")},
+             "admitted_at": 4, "catalogue_fingerprint": "sha", "power_policy_revision": 4, "evolution_revision": 4}
+DAMAGE = dict(cast=CAST, target="uuid", tick=4, health_before=6, health_after=6, altar_window_ticks=4)
+SUPPORT = dict(cast=CAST, kind="str", recipient="uuid", aggressor="uuid", native_event="uuid", tick=4, available=6, contributed=6)
+RECEIPT = dict(admission=ADMISSION, damage=[DAMAGE], support=SUPPORT, death_tick=4, drops_tick=4)
+AUTHORITY = {**{k: "uuid" for k in ("partial_fragment", "complete_fragment")},
+             **{k: 4 for k in ("partial_attuned_at", "partial_certified_at", "complete_attuned_at", "complete_certified_at")}}
+TERMINAL = dict(schema=3, route_version=3, family="str", hunter="uuid", world_seed=4, authority=AUTHORITY,
+                qualification=RECEIPT, ascension=RECEIPT)
+require = shared.require
+
+
+def identity(value) -> str:
+    result = shared.exact_uuid(value, "native identity")
+    require(uuid.UUID(result).int != 0, "Zero native identity")
+    return result
+
+
+def integer(value, minimum=0, maximum=2**63 - 1) -> int:
+    require(type(value) is int and minimum <= value <= maximum, "Invalid native integer")
+    return value
+
+
+def finite(value, minimum=0.0) -> float:
+    require(type(value) in (int, float) and math.isfinite(value) and value >= minimum, "Invalid native finite quantity")
+    return float(value)
+
+
+def bounded_list(value, low, high):
+    require(type(value) is list and low <= len(value) <= high, "Missing or oversized native evidence list")
+    return value
+
+
+def exact(value, keys):
+    require(type(value) is dict and set(value) == set(keys), "Unknown or missing native fields")
+
+
+def json_read(path: Path) -> dict:
+    def pairs(rows):
+        result = {}
+        for key, value in rows:
+            require(key not in result, "Duplicate evidence JSON key")
+            result[key] = value
+        return result
+    return json.loads(shared.bounded_bytes(path, 8 * 1024 * 1024), object_pairs_hook=pairs)
+
+
+def typed(value, schema, types: dict, path=()):
+    if type(schema) is dict:
+        exact(value, schema); require(types.get(path) == 10, "Expected original compound tag")
+        for key, child in schema.items(): typed(value[key], child, types, (*path, key))
+    elif type(schema) is list:
+        require(types.get(path) == 9, "Expected original list tag")
+        for i, child in enumerate(bounded_list(value, 3, 3)): typed(child, schema[0], types, (*path, str(i)))
+    elif type(schema) is str:
+        require(types.get(path) == 8 and type(value) is str and 1 <= len(value) <= 160, "Expected bounded original string tag")
+        if schema == "uuid": identity(value)
+        if schema == "sha": require(re.fullmatch("[a-f0-9]{64}", value) is not None, "Invalid catalogue digest")
+    else:
+        require(types.get(path) == schema, "Native numeric tag type changed")
+        if schema in (3, 4): integer(value, -(2**63) if path[-1] == "world_seed" else 0)
+        else: finite(value)
+
+
+def verify_terminal(value: dict, types: dict, path: tuple, hunter: str) -> dict:
+    typed(value, TERMINAL, types, path)
+    require(value["schema"] == value["route_version"] == 1 and value["family"] == FAMILY and value["hunter"] == hunter,
+            "Unknown/foreign original Divine terminal record")
+    prior = value["authority"]
+    require(prior["partial_fragment"] != prior["complete_fragment"] and
+            0 <= prior["partial_attuned_at"] < prior["partial_certified_at"] < prior["complete_attuned_at"] < prior["complete_certified_at"],
+            "Original Complete Authority chronology or source custody is invalid")
+    casts, wounds, instances, bosses = set(), set(), set(), set()
+    earliest = prior["complete_certified_at"]; previous_revision = 0
+    for name, template in (("qualification", "ABSOLUTE_BEING"), ("ascension", "RULERS_VIGIL")):
+        receipt = value[name]; entry = receipt["admission"]; support = receipt["support"]
+        require(entry["hunter"] == hunter and entry["template"] == template
+                and (entry["dungeon"], entry["room"], entry["boss_type"]) == TEMPLATES[template]
+                and entry["dimension"] == "sololeveling:dungeon_dimension_s"
+                and earliest < entry["admitted_at"] < receipt["death_tick"] == receipt["drops_tick"]
+                and receipt["death_tick"] - entry["admitted_at"] <= 24_000,
+                "A terminal receipt is not a distinct later admitted original God encounter")
+        require(entry["power_policy_revision"] >= previous_revision,
+                "Later native admission precedes an earlier original payment revision")
+        require(len({entry[k] for k in ("body", "player", "boss")}) == 3 and entry["instance"] not in instances and entry["boss"] not in bosses,
+                "Terminal encounter reuses an original body/instance")
+        for k in ("encounter", "marker"):
+            require(re.fullmatch(r"[a-zA-Z0-9_.:/-]{1,160}", entry[k]) is not None, "Invalid native encounter/marker")
+        instances.add(entry["instance"]); bosses.add(entry["boss"])
+        previous = entry["admitted_at"]
+        for hit in receipt["damage"]:
+            require(hit["target"] == entry["boss"] and previous <= hit["tick"] <= receipt["death_tick"]
+                    and hit["health_before"] > hit["health_after"] >= 0 and hit["altar_window_ticks"] > 0
+                    and hit["cast"]["ability"] in ("divine_energy_1", "divine_energy_authority"),
+                    "A paid offense is not actual positive current-boss HP loss inside its native altar window")
+            previous = hit["tick"]
+        require(support["kind"] == "HEAL" and support["cast"]["ability"] == "divine_energy_2"
+                and support["recipient"] in (entry["body"], entry["player"]) and support["aggressor"] == entry["boss"]
+                and 0 < support["contributed"] <= min(2, support["available"]) <= 8
+                and support["native_event"] not in wounds,
+                "Support is foreign, replayed or exceeds the original actual wound/heal budget")
+        wounds.add(support["native_event"])
+        for outcome in [*receipt["damage"], support]:
+            cast = outcome["cast"]
+            require(cast["identity"] not in casts and cast["body"] == entry["body"] and cast["session"] == entry["cast_session"]
+                    and cast["catalogue_fingerprint"] == entry["catalogue_fingerprint"] and cast["policy_revision"] >= entry["power_policy_revision"]
+                    and entry["admitted_at"] <= cast["paid_at"] <= outcome["tick"] <= receipt["death_tick"] and cast["paid_fatigue"] > 0,
+                    "Missing distinct original payment, exact admission/session or useful outcome chronology")
+            casts.add(cast["identity"])
+        payments = [outcome["cast"] for outcome in [*receipt["damage"], support]]
+        require(all(earlier_cast["paid_at"] >= later_cast["paid_at"]
+                    or earlier_cast["policy_revision"] <= later_cast["policy_revision"]
+                    for earlier_cast in payments for later_cast in payments),
+                "Original policy revisions go backwards across distinct native payment ticks")
+        previous_revision = max(cast["policy_revision"] for cast in payments)
+        earliest = receipt["drops_tick"]
+    return value
+
+
+def payment(row: dict, hunter: str, seen: set[str], ability=None, body=None) -> dict:
+    exact(row, ("id", "ability", "tick", "body", "holder", "paid", "kind", "policy_revision"))
+    key = identity(row["id"]); identity(row["body"]); integer(row["tick"]); integer(row["paid"], 1, 2**31 - 1); integer(row["policy_revision"])
+    require(key not in seen and row["holder"] == "NATIVE_HUNTER:" + hunter and row["kind"] == "MANAGED_FATIGUE"
+            and row["ability"] in ("divine_energy_1", "divine_energy_2", "divine_energy_authority")
+            and (ability is None or row["ability"] == ability) and (body is None or row["body"] == body),
+            "Payment was replayed, foreign, borrowed or used the wrong original technique")
+    seen.add(key); return row
+
+
+def verify_ward(row: dict, hunter: str, seen: set[str], after: int) -> dict:
+    for key in ("original_absorption_preserved", "exhausted_no_refresh", "friendly_denied", "zero_denied",
+                "wrong_roster_denied", "disabled_no_bank", "observed_invalid_identity_cannot_revive"):
+        require(row.get(key) is True, "Missing real native ward rejection/conservation control: " + key)
+    payments = bounded_list(row.get("actual_paid_casts"), 3, 3)
+    for cast in payments:
+        payment(cast, hunter, seen, "divine_energy_authority")
+        require(cast["tick"] > after, "Ward payment precedes earned native Ascension/reopen")
+        after = cast["tick"]
+    require(len({p["body"] for p in payments}) == 1, "Ward crosses an original current body without a new proof")
+    rows = bounded_list(row.get("native_attacks"), 9, 16); total = 0.; purposes = set(); original = set(); full = partial = False
+    for hit in rows:
+        exact(hit, ("purpose", "tick", "patient", "original_attacker", "post_armor", "absorption_before", "absorption_after",
+                    "actual_hp_loss", "ward_before", "ward_after", "extra_blocked"))
+        identity(hit["patient"]); original.add(identity(hit["original_attacker"])); integer(hit["tick"])
+        damage, absorption, left, hp, before, remaining, blocked = (finite(hit[k]) for k in (
+            "post_armor", "absorption_before", "absorption_after", "actual_hp_loss", "ward_before", "ward_after", "extra_blocked"))
+        require(damage > 0 and before <= 8 and remaining <= before and abs(before - remaining - blocked) < .0001
+                and blocked <= max(0, damage - absorption) + .0001
+                and abs(absorption - left - min(absorption, damage)) < .0001
+                and abs(hp - max(0, damage - absorption - blocked)) < .0001, "Original native HP/absorption and finite ward debit do not conserve damage")
+        purposes.add(hit["purpose"])
+        if hit["purpose"] == "conserved_native_absorption_and_ward":
+            require(payments[0]["tick"] <= hit["tick"] < payments[0]["tick"] + 160, "Ward outlives original payment")
+            total += blocked; full |= absorption >= damage and blocked == 0; partial |= 0 < absorption < damage and blocked > 0
+        else: require(blocked == 0 and hp > 0, "Negative native custody/disable/exhaustion attempt received a ward")
+    require(purposes == {"conserved_native_absorption_and_ward", "exhausted_original_payment", "wrong_native_roster", "observed_disabled",
+                         "restored_option_without_new_payment", "observed_companion_profile_replacement", "restored_same_id_without_new_payment"}
+            and len(original) == 1 and full and partial and abs(total - 8) < .0001
+            and abs(finite(row.get("aggregate_extra_hp_blocked")) - total) < .0001, "Incomplete or duplicated native ward acceptance")
+    return row
+
+
+def verify_transit(row: dict):
+    """Check exact geometry and native collide observations, without claiming full Entity.move effects."""
+    value = row.get("native_transit")
+    exact(value, {"schema", "instance", "player", "body", "rooms", "connections", "steps", "corridor_checks", "native_path_steps", "paths",
+                  "connection_cells", "connection_only_cells", "reachable_connection_only", "native_connection_only_proved"})
+    require(type(value["schema"]) is int and value["schema"] == 5 and value["instance"] == row["instance"]
+            and value["body"] == row["body"], "Transit belongs to another native admission")
+    require(identity(value["player"]) != identity(value["body"]), "The actual player and helper bodies must differ")
+
+    def bounds(raw):
+        bounded_list(raw, 6, 6)
+        result = [integer(n, -30_000_000, 30_000_000) for n in raw]
+        require(all(result[i] <= result[i + 3] for i in range(3)), "Inverted original transit volume")
+        return result
+    rooms = []
+    for room in bounded_list(value["rooms"], 1, 512):
+        exact(room, {"room", "structure", "bounds"})
+        require(all(isinstance(room[k], str) and re.fullmatch(r"[a-z0-9_.:/-]{1,160}", room[k]) for k in ("room", "structure")),
+                "Missing original placed room identity")
+        rooms.append(bounds(room["bounds"]))
+    connections = [bounds(b) for b in bounded_list(value["connections"], 1, 1024)]
+    require(len(rooms) + len(connections) <= 128, "Reviewed native navigation exceeded its volume limit")
+
+    def point(raw):
+        bounded_list(raw, 3, 3)
+        require(all(type(n) in (int, float) and math.isfinite(n) and -30_000_000 <= n <= 30_000_000 for n in raw),
+                "Invalid native navigation coordinate")
+        return raw
+    def inside(p, boxes): return any(all(b[i] <= p[i] < b[i + 3] + 1 for i in range(3)) for b in boxes)
+    cells = set()
+    for box in connections:
+        require(math.prod(box[i + 3] - box[i] + 1 for i in range(3)) <= 65_536, "Native connection coverage exceeded its cell bound")
+        for x in range(box[0], box[3] + 1):
+            for y in range(box[1], box[4] + 1):
+                for z in range(box[2], box[5] + 1):
+                    cells.add((x, y, z))
+                    require(len(cells) <= 65_536, "Native connection union exceeded its cell bound")
+    only_cells = sum(not inside([coordinate + .5 for coordinate in cell], rooms) for cell in cells)
+    require(integer(value["connection_cells"], 1, 65_536) == len(cells)
+            and integer(value["connection_only_cells"], 0, 65_536) == only_cells,
+            "Reported native connection overlap differs from the original bounds")
+    require(type(value["reachable_connection_only"]) is bool and type(value["native_connection_only_proved"]) is bool,
+            "Missing explicit connection-only proof scope")
+
+    def covered(a, b):
+        intervals = []
+        for volume in rooms + connections:
+            low, high = 0.0, 1.0
+            for axis in range(3):
+                delta = b[axis] - a[axis]
+                if delta == 0:
+                    if not volume[axis] <= a[axis] < volume[axis + 3] + 1: break
+                else:
+                    enter, leave = sorted(((volume[axis] - a[axis]) / delta, (volume[axis + 3] + 1 - a[axis]) / delta))
+                    low, high = max(low, enter), min(high, leave)
+                    if low >= high: break
+            else: intervals.append((low, high))
+        through = 0.0
+        for low, high in sorted(intervals):
+            if low > through: return False
+            through = max(through, high)
+            if through >= 1: return True
+        return False
+
+    def equal(a, b): return all(abs(a[i] - b[i]) <= 1.0e-7 for i in range(len(a)))
+    readiness_keys = {"tick", "chunk", "block_loaded", "forced", "entities_loaded", "position_ticking"}
+    def readiness(observed, target, tick, *, movement=False, loaded=True, extra=()):
+        exact(observed, readiness_keys | set(extra))
+        require(integer(observed["tick"]) == tick and type(observed["chunk"]) is list and len(observed["chunk"]) == 2
+                and [integer(n, -1_875_000, 1_875_000) for n in observed["chunk"]]
+                    == [math.floor(target[axis]) // 16 for axis in (0, 2)],
+                "Native chunk readiness belongs to another position or tick")
+        require(all(type(observed[key]) is bool for key in ("block_loaded", "forced", "entities_loaded", "position_ticking")),
+                "Missing actual native chunk readiness predicates")
+        if loaded: require(observed["block_loaded"] and observed["forced"], "The original requested block chunk was not loaded and retained")
+        if movement: require(observed["entities_loaded"] and observed["position_ticking"],
+                             "A future path query was substituted for actual movement-node readiness")
+    def shape_boxes(raw):
+        result = bounded_list(raw, 0, 128)
+        for box in result:
+            bounded_list(box, 6, 6)
+            point(box[:3]); point(box[3:])
+            require(all(box[i] < box[i + 3] for i in range(3)), "Invalid native collision-shape box")
+        return result
+    def motion(step):
+        observed = step["motion"]
+        exact(observed, {"owner", "coarse_node", "player", "body", "same_horizontal_node", "same_resolved_feet",
+                         "within_original_step", "original_sturdy_floor", "refusal"})
+        coarse = point(step["coarse_node"])
+        require(observed["owner"] == "net.minecraft.world.entity.Entity.collide" and observed["coarse_node"] == coarse
+                and observed["refusal"] == "none" and all(observed[key] is True for key in
+                    ("same_horizontal_node", "same_resolved_feet", "within_original_step", "original_sturdy_floor")),
+                "Movement lacks an accepted original collision calculation")
+        for key in ("player", "body"):
+            body = observed[key]
+            exact(body, {"id", "before", "box", "request", "on_ground", "max_up_step", "calculated", "allowed", "resolved",
+                         "raw_block_shapes", "raw_entity_shapes", "resolved_block_shapes", "resolved_entity_shapes",
+                         "sweep_block_shapes", "sweep_entity_shapes", "raw_no_collision", "resolved_no_collision",
+                         "raw_block_clear", "raw_entity_clear", "resolved_block_clear", "resolved_entity_clear", "read_only"})
+            require(identity(body["id"]) == value[key], "Native movement observation substituted another body")
+            before, request, allowed, resolved = (point(body[name]) for name in ("before", "request", "allowed", "resolved"))
+            if key == "player": require(before == step["from"], "Player collision input differs from the actual measured start")
+            require(body["calculated"] is True and body["read_only"] is True and type(body["on_ground"]) is bool,
+                    "Native movement state was changed or its actual grounded state was omitted")
+            height = finite(body["max_up_step"])
+            require(height <= 4 and equal(request, [coarse[i] - before[i] for i in range(3)])
+                    and equal(resolved, [before[i] + allowed[i] for i in range(3)]) and equal(resolved, step["to"])
+                    and sum(n * n for n in request) <= 16.000001 and sum(n * n for n in allowed) <= 16.000001,
+                    "Native requested/resolved displacement is inconsistent or exceeds the original finite fixture bound")
+            require(abs(resolved[0] - coarse[0]) <= 1.0e-7 and abs(resolved[2] - coarse[2]) <= 1.0e-7
+                    and -1.0e-7 <= resolved[1] - coarse[1] <= height + 1.0e-7,
+                    "Resolved feet do not belong to the exact coarse node and actual step limit")
+            box = shape_boxes([body["box"]])[0]
+            require(abs(box[1] - before[1]) <= 1.0e-7 and box[0] <= before[0] <= box[3] and box[2] <= before[2] <= box[5],
+                    "Native collision box is detached from the actual body position")
+            shapes = {name: shape_boxes(body[name]) for name in
+                      ("raw_block_shapes", "raw_entity_shapes", "resolved_block_shapes", "resolved_entity_shapes",
+                       "sweep_block_shapes", "sweep_entity_shapes")}
+            for position in ("raw", "resolved"):
+                for kind in ("block", "entity"):
+                    require(body[position + "_" + kind + "_clear"] is (not shapes[position + "_" + kind + "_shapes"]),
+                            "Native collider predicates disagree with the diagnostic shape queries")
+                require(type(body[position + "_no_collision"]) is bool,
+                        "Missing original block/entity/world-border collision decision")
+                if body[position + "_no_collision"]:
+                    require(not shapes[position + "_block_shapes"] and not shapes[position + "_entity_shapes"],
+                            "Original noCollision contradicts its actual local colliders")
+            require(body["resolved_no_collision"] is True, "Resolved placement still collides under the original native owner")
+            if allowed[1] > max(0.0, request[1]) + 1.0e-7:
+                require(height > 0 and (body["on_ground"] or request[1] < 0 and abs(allowed[1] - request[1]) > 1.0e-7),
+                        "Step-up lacks the original grounded or actual clipped-downward prerequisite")
+                require(any(abs(shape[4] - resolved[1]) <= 1.0e-7 for shape in
+                            shapes["sweep_block_shapes"] + shapes["sweep_entity_shapes"]),
+                        "Raised feet have no corresponding observed native collision-shape surface")
+
+    paths = bounded_list(value["paths"], 1, 128); path_tick = -1
+    for index, path in enumerate(paths):
+        exact(path, {"path", "tick", "player", "body", "target", "native_target", "native_next_node", "can_reach", "nodes", "chunk_readiness"})
+        require(integer(path["path"], 0, 127) == index and integer(path["tick"]) >= path_tick,
+                "Original path observations are out of order")
+        path_tick = path["tick"]
+        for key in ("player", "body", "target", "native_target"): point(path[key])
+        for coordinate in path["native_target"]: integer(coordinate, -30_000_000, 30_000_000)
+        require(inside(path["target"], rooms + connections), "A requested route waypoint is outside the original footprint")
+        requested = path["chunk_readiness"]
+        readiness(requested, path["target"], path_tick, extra=("prefetch", "ticket_count"))
+        ticket_count = integer(requested["ticket_count"], 1, 16)
+        prefetched = requested["prefetch"]
+        require(type(prefetched) is dict, "Missing bounded original prefetch observation")
+        if prefetched.get("status") == "no_later_chunk": exact(prefetched, {"status"})
+        else:
+            require(prefetched.get("status") in ("already_retained", "requested", "ticket_bound"), "Unknown original prefetch result")
+            later = point(prefetched.get("waypoint"))
+            require(inside(later, rooms + connections), "Early chunk request leaves the original route geometry")
+            readiness(prefetched, later, path_tick, loaded=prefetched["status"] != "ticket_bound", extra=("status", "waypoint"))
+            require(prefetched["chunk"] != requested["chunk"] and (prefetched["status"] != "ticket_bound" or ticket_count == 16),
+                    "Prefetch repeats the current chunk or invents a relaxed native ticket bound")
+        require(type(path["can_reach"]) is bool, "Missing native partial-path outcome")
+        nodes = bounded_list(path["nodes"], 1, 512)
+        for node in nodes: point(node)
+        integer(path["native_next_node"], 0, len(nodes))
+
+    steps = bounded_list(value["steps"], 1, 1800); by_tick = {}; last = -1; last_path = -1; last_node = -1
+    selected_connection_only = False
+    require(integer(value["native_path_steps"], 1, 1800) == len(steps), "Travel was not selected from actual native path nodes")
+    for step in steps:
+        exact(step, {"tick", "from", "to", "floor", "feet", "head", "native_path_selected", "native_collision_clear", "native_sturdy_floor",
+                     "coarse_node", "motion", "node_readiness", "retained_route_chunks", "ticket_count", "path", "node"})
+        tick = integer(step["tick"]); require(tick > last, "More than one controlled entry step occurred in one native tick")
+        last = tick; by_tick[tick] = step
+        a, b = point(step["from"]), point(step["to"])
+        path_id = integer(step["path"], 0, len(paths) - 1); path = paths[path_id]
+        node = integer(step["node"], path["native_next_node"], len(path["nodes"]) - 1)
+        require(path_id >= last_path and (path_id > last_path or node > last_node),
+                "A consumed original path node was selected again")
+        require(path["tick"] <= tick and point(step["coarse_node"]) == path["nodes"][node],
+                "Movement did not select the exact observed coarse native path point")
+        last_path, last_node = path_id, node
+        readiness(step["node_readiness"], step["coarse_node"], tick, movement=True)
+        prefetched = path["chunk_readiness"]["prefetch"]
+        has_lookahead = prefetched["status"] in ("requested", "already_retained")
+        retained = step["retained_route_chunks"]
+        exact(retained, {"target", "lookahead"} if has_lookahead else {"target"})
+        integer(step["ticket_count"], len(retained), 16)
+        # These are sampled after the original controlled movement owner has
+        # released stale tickets. Future chunks need not already be ticking.
+        readiness(retained["target"], path["target"], tick)
+        if has_lookahead: readiness(retained["lookahead"], prefetched["waypoint"], tick)
+        motion(step)
+        body_start = step["motion"]["body"]["before"]
+        require(0 < sum((a[i] - b[i]) ** 2 for i in range(3)) <= 16.000001 and inside(a, rooms + connections)
+                and inside(b, rooms + connections) and covered(a, b) and inside(body_start, rooms + connections) and covered(body_start, b),
+                "Native navigation crossed shell or space outside its exact recorded union")
+        selected_connection_only |= inside(b, connections) and not inside(b, rooms)
+        for key in ("floor", "feet", "head"):
+            require(isinstance(step[key], str) and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", step[key]), "Missing original block state identity")
+        require(step["floor"] not in ("minecraft:air", "minecraft:cave_air", "minecraft:void_air")
+                and step["feet"] not in ("minecraft:bedrock", "minecraft:barrier")
+                and step["head"] not in ("minecraft:bedrock", "minecraft:barrier"), "Solid shell was mislabeled as a walkable native path")
+        require(all(step[k] is True for k in ("native_path_selected", "native_collision_clear", "native_sturdy_floor")),
+                "Travel omitted actual native path, collision or floor observations")
+    exclusive_checks = []; last_check = -1
+    for check in bounded_list(value["corridor_checks"], 1, 2):
+        exact(check, {"entered_tick", "checked_tick", "position", "player", "body", "same_attempt", "connection_only"})
+        entered, checked = integer(check["entered_tick"]), integer(check["checked_tick"])
+        require(entered in by_tick and checked > entered and check["same_attempt"] is True
+                and check["position"] == by_tick[entered]["to"] and entered > last_check,
+                "No later actual native tick preserved this corridor admission")
+        last_check = checked
+        for key in ("position", "player", "body"):
+            require(inside(point(check[key]), connections), "A point outside the original carved connections was presented as transit")
+        outside = all(not inside(check[key], rooms) for key in ("position", "player", "body"))
+        require(check["connection_only"] is outside, "Overlapping room geometry was mislabeled as connection-only native proof")
+        exclusive_checks.append(outside)
+        require(checked < row["paid_casts"][0]["tick"], "Corridor lifetime was not observed before the first native paid outcome")
+    require(last < row["paid_casts"][0]["tick"], "Entry travel occurred after its claimed first native payment")
+    proved = any(exclusive_checks)
+    require(value["native_connection_only_proved"] is proved
+            and (not value["reachable_connection_only"] or proved)
+            and (not selected_connection_only or value["reachable_connection_only"])
+            and (only_cells > 0 or not value["reachable_connection_only"] and not proved),
+            "The claimed native connection-only scope exceeds the actual geometry and later-tick witness")
+    return dict(connection_cells=len(cells), connection_only_cells=only_cells, native_connection_only_proved=proved,
+                native_connection_checks=len(exclusive_checks), measured_collide_steps=len(steps))
+
+
+def verify_evidence(row: dict, mode="journey") -> dict:
+    require(type(row) is dict and row.get("schema") == 1 and type(row["schema"]) is int and row.get("status") == "pass"
+            and row.get("test") == ("huntersgates:npc_divine_earned_journey" if mode == "journey" else "huntersgates:npc_divine_native_entry"),
+            "Wrong Divine native evidence identity")
+    identity(row.get("fresh_world_run")); hunter = identity(row.get("hunter")); seen = set()
+    if mode == "entry":
+        require(row.get("scope") == "native_entry_paid_invalidity_and_abandon_only" and row.get("earned_divine_certificate") is False,
+                "Entry denial cannot claim earned Divine qualification")
+        for flag in ("controlled_prior_authority", "native_closed_window_refused", "unrelated_candidate_harmless",
+                     "observed_bound_marker_invalidity_retired", "actual_native_disconnect_abandoned"):
+            require(row.get(flag) is True, "Missing actual native entry lifetime control")
+        for key in ("body", "gate", "instance", "boss"): identity(row.get(key))
+        paid = [payment(value, hunter, seen, "divine_energy_1", row["body"]) for value in bounded_list(row.get("paid_casts"), 2, 2)]
+        require(paid[0]["tick"] < paid[1]["tick"] and paid[0]["policy_revision"] <= paid[1]["policy_revision"],
+                "The original entry control reordered or rewrote its actual native payments")
+        require(re.fullmatch(r"[a-f0-9]{64}", row.get("own_ore_receipt", "")) is not None, "Missing exact original native ore receipt")
+        verify_transit(row)
+        integer(row.get("native_elapsed_ticks"), 1, 12_000); return row
+    require(row.get("family") == FAMILY and row.get("authority_or_divine_state_seeded") is False, "Earned route was replaced with seeded progression")
+    for flag in ("controlled_earlier_transcendent_mastery", "controlled_ordinary_party_endowment", "controlled_survival_and_navigation",
+                 "controlled_initial_entrant_health", "invalid_native_attempt_cannot_revive", "direct_forged_hp_report_denied",
+                 "actual_original_files_reopened", "old_terminal_replay_denied"):
+        require(row.get(flag) is True, "Missing disclosed prerequisite or native rejection: " + flag)
+    require(row.get("native_clock_jumps") == row.get("manual_recovery_cycles") == 0, "Earned route skipped original recovery or native ticks")
+    integer(row.get("world_seed"), -(2**63)); integer(row.get("final_game_time")); integer(row.get("native_elapsed_ticks"), 1, 1_100_000)
+    encounters = bounded_list(row.get("encounters"), 5, 5)
+    for i, enc in enumerate(encounters):
+        require(enc.get("leg") == i and enc.get("hunter") == hunter and enc.get("dungeon") == TEMPLATES["ABSOLUTE_BEING" if i < 3 else "RULERS_VIGIL"][0]
+                and enc.get("closed_paid_beam_denied") is True, "Wrong same-Hunter native encounter order")
+        for key in ("instance", "gate", "body", "boss"): identity(enc.get(key))
+        integer(enc.get("actual_deaths"), 1, 1); integer(enc.get("actual_drops"), 1, 1)
+        integer(enc.get("native_hits"), 1, 1_000); integer(enc.get("altar_strikes"), 1, 10_000); require(finite(enc.get("native_damage")) > 0, "No native boss damage")
+        local = {}
+        for cast in bounded_list(enc.get("paid_casts"), 4, 25):
+            payment(cast, hunter, seen, body=enc["body"]); local[cast["id"]] = cast
+        positive = set()
+        for hit in bounded_list(enc.get("positive_beam_observations"), 3, 64):
+            key = identity(hit.get("cast")); identity(hit.get("beam")); integer(hit.get("tick")); integer(hit.get("window_ticks"), 1)
+            require(key in local and local[key]["ability"] == "divine_energy_1" and hit.get("target") == enc["boss"]
+                    and local[key]["tick"] <= hit["tick"] and finite(hit.get("damage")) > 0, "Positive boss hit lacks its actual paid beam/window")
+            finite(hit.get("health_after")); positive.add(key)
+        require(len(positive) >= 3, "Fewer than three distinct actual paid positive boss beams")
+    for key in ("instance", "gate", "body", "boss"): require(len({enc[key] for enc in encounters}) == 5, "Native route reuses an earlier encounter identity")
+    pairs = bounded_list(row.get("paid_trial_pairs"), 36, 36)
+    for stage, count, offset in (("PARTIAL", 12, 0), ("COMPLETE", 24, 12)):
+        native_encounters, patients = set(), set(); previous = -1
+        for i, pair in enumerate(pairs[offset:offset + count]):
+            require(pair.get("stage") == stage and pair.get("round") == i and pair.get("control_outcomes") == pair.get("balance_outcomes") == i + 1,
+                    "Authority trial facts omit or duplicate an original useful outcome")
+            for k in ("body", "patient", "wounder", "target"): identity(pair.get(k))
+            patients.add(pair["patient"]); native_encounters.add(identity(pair.get("native_mastery_encounter")))
+            attuned, wound, outcome = (integer(pair.get(k)) for k in ("authority_attuned_at", "wound_tick", "native_outcome_tick"))
+            beam = payment(pair["paid_beam"], hunter, seen, "divine_energy_1" if stage == "PARTIAL" else "divine_energy_authority", pair["body"])
+            heal = payment(pair["paid_heal"], hunter, seen, "divine_energy_2", pair["body"])
+            require(previous < wound <= beam["tick"] < heal["tick"] <= outcome and attuned < beam["tick"]
+                    and finite(pair.get("native_wound")) > 0 and finite(pair.get("native_beam_hp_loss")) > 0, "Authority trial is not a real later paid damage/heal combination")
+            previous = outcome
+        require(len(patients) >= (6 if stage == "PARTIAL" else 10) and len(native_encounters) >= (6 if stage == "PARTIAL" else 10),
+                "Authority trials farm one patient/encounter instead of their original variety requirements")
+    recoveries = bounded_list(row.get("actual_native_recovery"), 5, 5)
+    for i, recovery in enumerate(recoveries):
+        require(recovery.get("leg") == i, "Native recovery belongs to another return")
+        integer(recovery.get("native_ticks"), 0, 192_000)
+        before, after = integer(recovery.get("cycle_before")), integer(recovery.get("cycle_after"))
+        require(after >= before, "Native Society cycle rewound")
+        injury = recovery.get("original_injury_days"); require(type(injury) is dict and len(injury) == 8 and hunter in injury, "Original returned party injuries are absent")
+        for key, days in injury.items(): identity(key); integer(days, 0, 7)
+        require(after - before >= max(injury.values()), "Measured original injury recovery has no actual native cycles")
+    verify_ward(row.get("ward"), hunter, seen, max(c["tick"] for c in encounters[-1]["paid_casts"]))
+    fragments = bounded_list(row.get("authority_fragment_ids"), 2, 2)
+    require(identity(fragments[0]) != identity(fragments[1]), "Both actual source fragments must differ")
+    return row
+
+
+def verify_entry_controls(primary: dict, rows: dict) -> dict:
+    verify_evidence(primary, "entry"); exact(rows, ENTRY_CONTROLS)
+    transit_proofs = {"marker": verify_transit(primary)}
+    identities = {key: {primary[key]} for key in ("hunter", "body", "gate", "instance", "boss")}
+    seen = {row["id"] for row in primary["paid_casts"]}
+    prior = {primary["instance"]: primary["own_ore_receipt"]}
+    for control in ENTRY_CONTROLS:
+        row = rows[control]
+        require(type(row) is dict and type(row.get("schema")) is int and row["schema"] == 1 and row.get("status") == "pass"
+                and row.get("test") == "huntersgates:npc_divine_scope_" + control and row.get("control") == control
+                and row.get("scope") == "native_entry_scoped_owner_and_abandon_only"
+                and row.get("fresh_world_run") == primary["fresh_world_run"] and row.get("earned_divine_certificate") is False,
+                "A distinct scoped-owner control is missing, foreign or claiming earned qualification")
+        for flag in ("controlled_prior_authority", "native_closed_window_refused", "actual_first_paid_hit_observed",
+                     "scope_outcome_observed", "actual_native_disconnect_abandoned", "prior_ore_receipts_unchanged"):
+            require(row.get(flag) is True, "Missing real native scoped-owner observation: " + flag)
+        for key, used in identities.items():
+            value = identity(row.get(key)); require(value not in used, "A negative control borrows an earlier retired attempt's identity")
+            used.add(value)
+        require(row.get("prior_ore_receipts") == prior, "A sequential fixture reset, changed or omitted prior native ore receipts")
+        require(re.fullmatch(r"[a-f0-9]{64}", row.get("own_ore_receipt", "")) is not None, "Missing this exact new original allocation")
+        prior[row["instance"]] = row["own_ore_receipt"]
+        count = 1 if control == "gate" else 2
+        paid = [payment(value, row["hunter"], seen, "divine_energy_1", row["body"])
+                for value in bounded_list(row.get("paid_casts"), count, count)]
+        admitted_revision = integer(row.get("admission_revision"))
+        require(all(value["policy_revision"] >= admitted_revision for value in paid), "A native control payment precedes its original admission revision")
+        integer(row.get("native_elapsed_ticks"), 1, 12_000)
+        transit_proofs[control] = verify_transit(row)
+        if control == "gate":
+            require(row.get("original_gate_removal") == "DISCARDED", "A legitimate native gate unload was mislabeled as replacement")
+            for flag in ("same_id_new_object", "original_party_fields_unchanged", "captured_gate_not_rebound", "actual_gate_leave_retired"):
+                require(row.get(flag) is True, "Missing independent original-gate replacement rejection")
+            continue
+        before, after, change = (integer(row.get(key)) for key in ("revision_before", "revision_after", "change_tick"))
+        require(admitted_revision <= paid[0]["policy_revision"] <= before < after <= paid[1]["policy_revision"]
+                and paid[0]["tick"] <= change <= paid[1]["tick"] and paid[0]["tick"] < paid[1]["tick"]
+                and row.get("scope_survived") is (control == "unrelated"),
+                "Native scope result lacks its actual distinct payment and committed owner transactions")
+        for flag in ("actual_second_paid_hit_observed", "current_actor_eligibility_preserved", "settings_restored", "own_family_restored"):
+            require(row.get(flag) is True, "A scope control changed the real actor or failed to reach its second native paid hit")
+        if control == "unrelated":
+            require(identity(row.get("unrelated_hunter")) not in identities["hunter"]
+                    and identity(row.get("unrelated_body")) not in identities["body"]
+                    and re.fullmatch(r"[a-z][a-z0-9_]{0,79}", row.get("actual_original_acquired_family", "")) is not None
+                    and row.get("original_enrollment_producer") == "NativePowerStorage.ensure", "The enrollment control did not use another actual native holder")
+        else: require(after == before + 2, "A -> B -> A must preserve both actual original owner transactions")
+    return {"sequential_native_components": 5, "original_ore_receipts_retained": len(prior), "distinct_paid_casts": len(seen),
+            "native_transit_scope": transit_proofs}
+
+
+def nbt(path: Path):
+    reader = NbtReader(shared.bounded_bytes(path, 32 * 1024 * 1024), level=True)
+    return reader.root(), reader.types
+
+
+def nbt_uuid(value) -> str:
+    require(type(value) is tuple and len(value) == 4 and all(type(x) is int and -(2**31) <= x < 2**31 for x in value), "Missing original native UUID int-array")
+    return str(uuid.UUID(bytes=struct.pack(">4i", *value)))
+
+
+def profile(root: dict, hunter: str):
+    rows = root.get("data", {}).get("hunters"); bounded_list(rows, 1, 100_000)
+    matches = [(i, p) for i, p in enumerate(rows) if nbt_uuid(p.get("hunterId")) == hunter]
+    require(len(matches) == 1, "Original Society archive does not contain exactly one canonical Hunter")
+    i, result = matches[0]; return result, ("data", "hunters", str(i))
+
+
+def original_types(types: dict, prefix: tuple, expected: dict):
+    require(all(types.get((*prefix, key)) == kind for key, kind in expected.items()), "Original owner tag types disagree with their native codec")
+
+
+def verify_saved(row: dict, originals: dict) -> dict:
+    hunter = row["hunter"]; native, path = profile(originals["hunter_society.dat"][0], hunter)
+    terminal = verify_terminal(native.get(KEY), originals["hunter_society.dat"][1], (*path, KEY), hunter)
+    seed = originals["level.dat"][0].get("Data", {}).get("WorldGenSettings", {}).get("seed")
+    require(originals["level.dat"][1].get(("Data", "WorldGenSettings", "seed")) == 4, "Original world seed is not its native long tag")
+    require(type(seed) is int and seed == row["world_seed"] == terminal["world_seed"], "Divine certificate belongs to another original native world")
+    after, after_path = profile(originals["final-hunter_society.dat"][0], hunter)
+    verify_terminal(after.get(KEY), originals["final-hunter_society.dat"][1], (*after_path, KEY), hunter)
+    for name, prefix in (("hunter_society.dat", path), ("final-hunter_society.dat", after_path)):
+        original_types(originals[name][1], prefix, {"hunterId": 11, "combatSkillsUsed": 4})
+    require(after.get(KEY) == terminal and after.get("combatSkillsUsed") == integer(native.get("combatSkillsUsed")) + 3,
+            "Reopen/replay/ward sequence replaced terminal evidence or invented/lost original paid skill commits")
+    for key in ("trainingSessions", "raidsCompleted"):
+        require(native.get(key) == after.get(key), "A new ability forged an unrelated original progression counter")
+    power = native.get("huntersgates_powers", {})
+    require(power.get("hunter_id") == hunter and power.get("family") == FAMILY, "Original powers belong to another native Hunter")
+    family = power.get("portfolio", {}).get("families", {}).get(FAMILY, {})
+    completed = family.get("completed", [])
+    required = {"authority_divine_energy_" + stage + "_" + kind for stage in ("partial", "complete") for kind in ("control", "balance")}
+    require(type(completed) is list and required <= set(completed) and not required.intersection(family.get("evidence", {})),
+            "Original family record lacks the four completed unseeded Authority trials")
+    powers = originals["huntersgates_world_powers.dat"][0].get("data", {}).get("authorities", {})
+    last_payment = max(outcome["cast"]["policy_revision"] for name in ("qualification", "ascension")
+                       for outcome in [*terminal[name]["damage"], terminal[name]["support"]])
+    previous_owner_revision = 0
+    for name in ("huntersgates_world_powers.dat", "final-world-powers.dat"):
+        original_types(originals[name][1], ("data",), {"revision": 4})
+        owner_revision = integer(originals[name][0].get("data", {}).get("revision"))
+        require(owner_revision >= max(last_payment, previous_owner_revision), "Terminal receipts are ahead of their original power owner")
+        previous_owner_revision = owner_revision
+    require(powers == originals["final-world-powers.dat"][0].get("data", {}).get("authorities") and powers.get("schema") == 1,
+            "Original Authority owner changed during ward/replay acceptance")
+    owner = "NATIVE_HUNTER:" + hunter
+    grants = [g for g in bounded_list(powers.get("grants"), 1, 10_000) if g.get("holder") == owner and g.get("family") == FAMILY]
+    require(len(grants) == 1, "Original Authority grant was duplicated or rebound")
+    grant_index = powers["grants"].index(grants[0])
+    for i, stage in enumerate(("partial", "complete")):
+        grant = grants[0].get(stage); exact(grant, ("fragment", "attuned_at", "certified_at"))
+        original_types(originals["huntersgates_world_powers.dat"][1], ("data", "authorities", "grants", str(grant_index), stage),
+                       {"fragment": 11, "attuned_at": 4, "certified_at": 4})
+        source = nbt_uuid(grant["fragment"]); prefix = terminal["authority"]
+        require(source == row["authority_fragment_ids"][i] == prefix[stage + "_fragment"]
+                and grant["attuned_at"] == prefix[stage + "_attuned_at"] and grant["certified_at"] == prefix[stage + "_certified_at"],
+                "Divine predecessor differs from the actual original Authority ledger")
+        fragments = [f for f in bounded_list(powers.get("fragments"), 2, 10_000) if nbt_uuid(f.get("identity")) == source]
+        require(len(fragments) == 1, "Original source fragment is absent or duplicated")
+        fragment, encounter = fragments[0], row["encounters"][i]
+        require(fragment.get("holder") == owner and fragment.get("family") == FAMILY and fragment.get("custody") == "CONSUMED"
+                and nbt_uuid(fragment.get("instance")) == encounter["instance"] and fragment.get("encounter") == encounter["encounter"]
+                and fragment.get("marker") == encounter["marker"] and integer(fragment.get("tick")) <= grant["attuned_at"],
+                "Actual source, item custody and same-Hunter attunement do not match")
+        pairs = [p for p in row["paid_trial_pairs"] if p["stage"] == stage.upper()]
+        require(all(p["authority_attuned_at"] == grant["attuned_at"] for p in pairs)
+                and pairs[-1]["native_outcome_tick"] <= grant["certified_at"], "Certification precedes its actual unseeded trials")
+    for name, index in (("qualification", 2), ("ascension", 4)):
+        receipt, encounter = terminal[name], row["encounters"][index]; admission = receipt["admission"]
+        require(all(admission[k] == encounter[k] for k in ("hunter", "body", "gate", "instance", "boss", "encounter", "marker", "dungeon")),
+                "Terminal receipt cites another original native encounter")
+        paid = {c["id"]: c for c in encounter["paid_casts"]}
+        for outcome in [*receipt["damage"], receipt["support"]]:
+            cast = outcome["cast"]; actual = paid.get(cast["identity"])
+            require(actual is not None and (cast["body"], cast["ability"], cast["paid_at"], cast["paid_fatigue"], cast["policy_revision"]) ==
+                    (actual["body"], actual["ability"], actual["tick"], actual["paid"], actual["policy_revision"]),
+                    "Saved paid receipt has no exact native payment or rewrites its original transaction revision")
+        for hit in receipt["damage"]:
+            require(any(h["cast"] == hit["cast"]["identity"] and h["tick"] == hit["tick"] and h["target"] == hit["target"]
+                        and abs(h["health_after"] - hit["health_after"]) < .0001 for h in encounter["positive_beam_observations"]),
+                    "Saved offensive outcome has no actual original beam HP observation")
+        require(0 < receipt["support"]["contributed"] <= encounter["support_hp_loss"]
+                and encounter["support_wound_tick"] <= receipt["support"]["tick"] <= row["final_game_time"],
+                "Saved support lacks its actual current-boss wound and later native heal")
+    return {"hunter": hunter, "qualification_instance": terminal["qualification"]["admission"]["instance"],
+            "ascension_instance": terminal["ascension"]["admission"]["instance"], "native_terminal_schema": 1}
+
+
+def verify_run(directory: Path, source_root: Path | None = None, mode="journey"):
+    require(mode in ("journey", "entry"), "Unknown Divine evidence scope")
+    stem = "npc-divine-" + mode; raw = shared.bounded_bytes(directory / "gametest-results.xml")
+    require(b"<!DOCTYPE" not in raw.upper() and b"<!ENTITY" not in raw.upper(), "Unexpected XML declarations")
+    report = ET.fromstring(raw); cases = list(report.iter("testcase"))
+    row = verify_evidence(json_read(directory / (stem + "-evidence.json")), mode)
+    require(len(cases) == 1 and cases[0].get("name") == row["test"] and cases[0].get("classname") == "huntersgates:empty"
+            and not any(list(report.iter(tag)) for tag in ("failure", "error", "skipped")), "Actual Divine native case is missing, duplicated or failed")
+    for suite in report.iter("testsuite"):
+        require(all(suite.get(k, "0") == "0" for k in ("errors", "failures", "skipped", "disabled")), "Native suite did not fully execute")
+    marker = shared.bounded_bytes(directory / "fresh-world.marker", 128).decode().strip()
+    require(marker == row["fresh_world_run"], "Evidence belongs to a previous native world")
+    manifest_path = directory / (stem + "-source.json")
+    source = shared.verify_source_manifest(manifest_path, marker, source_root, additional_sources=EXTRA_SOURCES)
+    manifest = json_read(manifest_path)
+    require(manifest.get("proof") == mode, "The compiled proof manifest belongs to another Divine gate")
+    required = {"NativeDivineEvolutionRuntime", "NativeDivineEvolutionCodec", "NativeDivineParty", "NativeDivineHealthEvidence", "NativeDivineAllyWard"}
+    require(all("addon/src/main/java/com/huntersandgates/society/" + name + ".java" in manifest["source_files"]
+                and "addon/build/classes/java/main/com/huntersandgates/society/" + name + ".class" in manifest["compiled_files"] for name in required),
+            "Actual Divine owner source/compiled bytes are absent")
+    fixture = "NativeSocietyDivineJourneyGameTests" if mode == "journey" else "NativeDivineEntryGameTests"
+    require("addon/src/gameTest/java/com/huntersandgates/test/" + fixture + ".java" in manifest["source_files"]
+            and "addon/build/classes/java/gameTest-" + source["runtime_profile"] + "/com/huntersandgates/test/" + fixture + ".class" in manifest["compiled_files"],
+            "The actual native case source/class is absent from its compiled proof")
+    for helper in ("NativeDivineTransitNavigation", "NativeDivineTransitMotion"):
+        require("addon/src/gameTest/java/com/huntersandgates/test/" + helper + ".java" in manifest["source_files"]
+                and "addon/build/classes/java/gameTest-" + source["runtime_profile"] + "/com/huntersandgates/test/" + helper + ".class"
+                in manifest["compiled_files"], "The actual native transit/collision observer is absent from its compiled proof")
+    for owner in ("PowerOwnership", "PowerPolicySavedData", "PowerPolicyServer"):
+        require("addon/src/main/java/com/huntersandgates/policy/" + owner + ".java" in manifest["source_files"]
+                and "addon/build/classes/java/main/com/huntersandgates/policy/" + owner + ".class" in manifest["compiled_files"],
+                "Original settings/ownership scope is absent from the compiled proof")
+    files = {"native.xml": directory / "gametest-results.xml", "evidence.json": directory / (stem + "-evidence.json"),
+             "fresh-world.marker": directory / "fresh-world.marker", "source-manifest.json": manifest_path}
+    projection = {}
+    if mode == "entry":
+        require("addon/src/gameTest/java/com/huntersandgates/test/NativeDivineScopeControls.java" in manifest["source_files"]
+                and "addon/build/classes/java/gameTest-" + source["runtime_profile"] + "/com/huntersandgates/test/NativeDivineScopeControls.class"
+                in manifest["compiled_files"], "The sequential native controls were not in the actual compiled source")
+        controls = {name: json_read(directory / ("npc-divine-scope-" + name + "-evidence.json")) for name in ENTRY_CONTROLS}
+        projection = verify_entry_controls(row, controls)
+        files.update({"scope-" + name + ".json": directory / ("npc-divine-scope-" + name + "-evidence.json") for name in ENTRY_CONTROLS})
+    if mode == "journey":
+        names = ("hunter_society.dat", "huntersgates_world_powers.dat", "level.dat", "final-hunter_society.dat", "final-world-powers.dat")
+        originals = {name: nbt(directory / "divine-earned-checkpoint" / name) for name in names}
+        projection = verify_saved(row, originals)
+        files.update({"native-data/" + name: directory / "divine-earned-checkpoint" / name for name in names})
+    hashes = {name: hashlib.sha256(shared.bounded_bytes(path, 32 * 1024 * 1024)).hexdigest() for name, path in files.items()}
+    return {"schema": 1, "status": "pass", "scope": "native_divine_" + mode, "test": row["test"], "expected": 1, "passed": 1,
+            "earned_divine_and_ascension": mode == "journey", "actual_native_file_reopen": mode == "journey", "process_restart_claimed": False,
+            "fresh_world_run": marker, "original_artifact_sha256": hashes, **projection, **source}, files
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=("journey", "entry"), default="journey")
+    parser.add_argument("--run-dir", type=Path)
+    parser.add_argument("--source", required=True); parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(); commit = shared.assert_clean_source(ROOT, args.source)
+    result, files = verify_run(args.run_dir or ROOT / "addon/build" / ("gametest-npc-divine-" + args.mode), ROOT, args.mode)
+    for name, path in files.items():
+        destination = args.output / name; destination.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(path, destination)
+    result.update(source_commit=commit, committed_source_clean=True)
+    (args.output / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__": main()

@@ -84,6 +84,36 @@ from that run. The fixture correction retains health one, one paid source pair,
 actual impact conservation, native residual flight, and native death; the
 independent verifier is unchanged.
 
+The exact `4a5a9e6` and `a1f0c2c` originals then confirmed the native Intelligence
+prerequisite, one paid source pair, Fire impact 6.65, Ice impact 8.184337 and
+player health one. Both failed before any clash or feedback packet, with the
+original log reporting the controlled Hunter killed the player. The source
+audit found a competing original Mage basic attack at the eight-block launch
+distance. That attack has its own cadence and directly applies native mob
+damage; it does not share the paid spell's cooldown. This attribution is a
+source-supported inference because those failed artifacts did not capture the
+actual damage event's type and caller.
+
+The final case now discloses a five-block launch separation. After the original
+teleport acknowledgement and preparation, it enables native AI and waits at
+most twelve genuine game ticks for the original Hunter movement owner to
+select `RETREAT`. The exact original intent, its target and unexpired commitment,
+both current bodies, distance below seven, line of sight, acknowledgement and
+actual body/game tick advancement must all be observed before either payment.
+The observation and the single pair of paid casts share one server invocation.
+The fixture never writes that intent or its movement timers, and never calls
+the native movement handler itself. The prior six cases retain their original
+setup and flow. No body is repositioned during paid flight.
+
+The final case also retains up to twelve read-only incoming/applied/death
+observations, including the actual native damage type, causing/direct bodies,
+positions, original movement state, bounded native caller stack and current
+projectile identities, flight scope, clash counts and remaining impacts. These
+diagnostics run before the existing residual-death assertion. They do not
+cancel damage, change health, suppress another native attack or supply a death
+receipt. This revised geometry remains unqualified until an original rendered
+run and the unchanged independent verifier both pass.
+
 ## Independent artifact checks
 
 `tools/verify_native_clash_feedback_client.py` requires a successful original

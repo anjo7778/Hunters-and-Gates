@@ -5,8 +5,23 @@ import java.util.Objects;
 /** Saved, explicit adoption of independently verified expansion components. */
 public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
                               boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority,
-                              boolean npcSystems, boolean npcTalents) {
-    public enum Feature { NPC_GROWTH, MONSTER_GROWTH, FACTIONS, SUPERNATURAL_COMBAT, NPC_PARTIAL_AUTHORITY, NPC_COMPLETE_AUTHORITY, NPC_SYSTEMS, NPC_TALENTS }
+                              boolean npcSystems, boolean npcTalents, boolean npcDivineEvolution,
+                              boolean playerPhysical) {
+    public enum Feature { NPC_GROWTH, MONSTER_GROWTH, FACTIONS, SUPERNATURAL_COMBAT, NPC_PARTIAL_AUTHORITY, NPC_COMPLETE_AUTHORITY, NPC_SYSTEMS, NPC_TALENTS, NPC_DIVINE_EVOLUTION, PLAYER_PHYSICAL }
+
+    public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
+                           boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority,
+                           boolean npcSystems, boolean npcTalents, boolean npcDivineEvolution) {
+        this(revision, npcGrowth, monsterGrowth, factions, supernaturalCombat, npcPartialAuthority, npcCompleteAuthority,
+                npcSystems, npcTalents, npcDivineEvolution, false);
+    }
+
+    public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
+                           boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority,
+                           boolean npcSystems, boolean npcTalents) {
+        this(revision, npcGrowth, monsterGrowth, factions, supernaturalCombat, npcPartialAuthority, npcCompleteAuthority,
+                npcSystems, npcTalents, false);
+    }
 
     public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
                            boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority, boolean npcSystems) {
@@ -39,6 +54,8 @@ public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterG
             case NPC_COMPLETE_AUTHORITY -> npcCompleteAuthority;
             case NPC_SYSTEMS -> npcSystems;
             case NPC_TALENTS -> npcTalents;
+            case NPC_DIVINE_EVOLUTION -> npcDivineEvolution;
+            case PLAYER_PHYSICAL -> playerPhysical;
         };
     }
 
@@ -55,6 +72,8 @@ public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterG
                 feature == Feature.NPC_PARTIAL_AUTHORITY ? enabled : npcPartialAuthority,
                 feature == Feature.NPC_COMPLETE_AUTHORITY ? enabled : npcCompleteAuthority,
                 feature == Feature.NPC_SYSTEMS ? enabled : npcSystems,
-                feature == Feature.NPC_TALENTS ? enabled : npcTalents);
+                feature == Feature.NPC_TALENTS ? enabled : npcTalents,
+                feature == Feature.NPC_DIVINE_EVOLUTION ? enabled : npcDivineEvolution,
+                feature == Feature.PLAYER_PHYSICAL ? enabled : playerPhysical);
     }
 }

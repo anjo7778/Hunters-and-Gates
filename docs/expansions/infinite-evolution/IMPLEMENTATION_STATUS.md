@@ -88,6 +88,35 @@ native cases**, including original funded work, file reopen and exact refund.
 [The source-specific evidence](RUNTIME_VERIFICATION_0CE470E.md) retains the
 published failure and separates these local results from future hosted gates.
 
+Published `a1f0c2c` passed its **618-unit/74-native checkpoint**, talent and
+calendar clients, and all four offline jobs; the final Clash case and original
+Authority acquisition job failed. The next local source compiles all three
+source sets and passes **778 unit cases in 102 suites and all 88 native
+checkpoint cases together**. An earlier 79/80 run and its original zero-XP
+positive-control failure remain retained. Both corrected player-XP journeys
+also pass independently, including the runtime with Hunter Society absent. The
+[exact source-specific evidence](RUNTIME_VERIFICATION_A1F0C2C.md) records actual
+managed-shadow practice, operation admission, three native NPC mining controls
+and all five native player arithmetic cases in the passing combined source.
+A later geometry integration passes **786 unit cases in 103 suites**. The
+separate native mining restart now passes all four dedicated JVMs, real paid
+extraction, original physical delivery, both cold denials and independent
+original-file/archive verification. The subsequent retained-defense integration
+passes **793 unit cases in 104 suites and both new native defense cases** against
+identical captured source. The subsequent ordinary player-physical integration
+passes **815 unit cases in 106 suites**, including production, native-test and
+client-test compilation. Its second separate native player run passes six of
+seven cases, including real falling critical and sword-sweep damage after the
+headless fixture submits the exact observed native movement to the original
+packet handler. A third run derives its setup from the actual installed health
+range and passes the positive above-range damage/health assertions, then fails
+its separate environmental-hit prerequisite. All failed originals are retained.
+The combined 97-case native
+process terminates with code 137 before producing a final report; it supplies
+no complete verdict. The earlier 88-case and two-defense-case results retain
+their own source bindings. All five scoped Divine entry components, the full
+earned Divine route and fresh combined/rendered gates remain pending.
+
 ## Current integration
 
 | Component | Implemented behavior | Verification boundary |
@@ -98,6 +127,7 @@ published failure and separates these local results from future hosted gates.
 | [Retired instruction](NATIVE_RETIRED_INSTRUCTION.md) | Explicit default-off owner policy permits compatible original paid lessons with current, healthy retired instructors; native retirement and original costs remain | Fifteen model cases and three native transaction/file/admission/phone cases pass within the 607-unit/71-native local gate |
 | [Retired account management](NATIVE_RETIRED_MANAGEMENT.md) | Independent default-off policy permits current retired Association workers, researchers and civilian managers to perform original paid account work; existing retainer, work and refund owners remain | Eleven new model cases and three native payment/reopened-owner/guard/phone cases pass within the 618-unit/74-native local gate |
 | Family history | First observed adulthood crossing is recorded once; later birthdays no longer invent a repeated milestone or independent career choice | Focused unit and original native lineage gates |
+| [Retained defense decisions](RETAINED_DEFENSE_JOURNAL.md) | The private journal exposes an existing accepted decision after its original incident clears or advances; withdrawal preserves that exact root, causal history and other owners | Seven model cases and both actual native expiry, clearance, later-episode, original-file, portal and denial journeys pass locally; rendered interaction and broader campaign dependencies remain separate |
 | [Civil aging](NATIVE_CIVIL_AGING.md) | Explicit owner adoption preserves exact legacy fractions and same-identity family chronology; only admitted native clock progress ages living records | Both actual clock/care/file and original vacancy/reopen cases pass in the 68-case local gate; long historical simulation and physiology remain separate |
 | [Workshop shifts](WORKSHOP_CALENDAR_WINDOWS.md) | Original-country local windows defer new work and refueling while accepted machinery/custody settles | Actual paid stock, real closed/open/closed ticks, native machinery/output and original file/phone checks pass in the combined gate |
 | [Calendar preferences](CALENDAR_PREFERENCES.md) | Existing phone/commands show exact local date/time, explicit presets, original-country offsets, annual notices, optional national holiday closures and prospective service hours | 24 focused cases pass; four native disk/phone/command/stock cases form the native acceptance gate |
@@ -111,6 +141,11 @@ published failure and separates these local results from future hosted gates.
 | [Discipline talents](NPC_DISCIPLINE_TALENTS.md) | Stable private UUID-bound physical, weapon, arcane and healing efficiencies improve prospectively after authenticated paid lessons or useful medical work | Native transaction, counterfactual, file/replacement, denial and owner/wire cases pass; published 8328387 also passes the actual six-page active/paused owner card and independent native-file/framebuffer reader; wider producers remain |
 | [Clash presentation](CLASH_PRESENTATION.md) | Independent local camera and perimeter-frame controls default off; only a committed paid clash emits the bounded, visibility-checked optional event | Twelve units and both actual native outbound transports pass; the actual seven-case rendered harness and 20 reader controls are added, with fresh rendered execution and frame cost still pending |
 | [Monster difficulty](MONSTER_WORLD_DIFFICULTY.md) | Explicit Static, Natural, Dynamic and combined components govern prospective admissions in the original ecology; policy is frozen across offline work | Native command/save case and local five-process adopted-policy recovery pass; fresh exact-source hosted qualification follows |
+| [Adaptive practice](../../ADAPTIVE_PRACTICE_NATIVE_DIAGNOSTICS.md) | Explicit manual selection and individual consent bind the original native Instance; genuine costs, AI, death and return remain while practice progression producers are excluded | All actual full-provider routes pass together in the 88-case native checkpoint; a separate actual absent-Society paid-cast route passes; fresh committed-source qualification follows |
+| [Native player arithmetic](../../PLAYER_LEVEL_ARITHMETIC_PLAN.md) | Exact original-curve affordability, bounded backlog processing and wide positive native rewards preserve the original player owner and finite cap | Twenty JVM cases and all five actual native components pass in the 778-unit/88-native combined source; the original permission-node fixture failure is retained |
+| [Native player physical continuation](../../PLAYER_PHYSICAL_CONTINUATION.md) | Independent default-off policy projects the original ordinary attack attribute component and actual native health representation through shared combat normalization; original native attributes, health and resources remain authoritative | Twenty-two new model cases pass in the 815-unit integration. Six of seven actual native cases pass, including real critical/sweep damage, scoped invalidation, nested/cancelled/reused-hit guards, original modifiers and custom-source exclusion. Above-range Vitality passes its positive assertions; that case's environmental control remains failed. Real Epic Fight continuation is a separate integration |
+| Autonomous NPC mining | Independent default-off admission extends a fresh original paid claim with an existing eligible native team; original treasury, extraction, reserve, storage and crew owners remain | Model and eight pinned-JAR controls, all three short native cases, and the four-JVM loaded-operation restart/paid production/original delivery/cold-denial sequence pass locally; the independent reader verifies exact original files and complete world archives. No delivery XP or natural Society-cycle cadence is claimed; fresh Linux/Windows CI follows |
+| [NPC Divine route](NPC_DIVINE_ROUTE.md) | Independent default-off source binds original eligible helpers, paid casts, actual boss damage/healing, native terminal events and finite paid ally wards | Scoped settings/holder ownership passes model gates and one actual marker component; later native diagnostics expose a fixture prerequisite and continuous transit issue, so all five entry components and the full earned qualification/Ascension journey remain pending |
 | [Mana concealment](MANA_CONCEALMENT.md) | Original paid Nen lease suppresses consented readings and weak distant sensing; native damage, paid expressions and lost concentration retire it | All six native cases pass within the full 63-case combined run, including actual connected player ticks; fresh hosted execution follows |
 
 The local runtime without optional Hunter Society also passed its three selected
@@ -209,14 +244,14 @@ that depends on it.
 
 | Group | Implemented boundary and remaining scope |
 | --- | --- |
-| IE-01 | Native continued level/XP and real strength are implemented; multidimensional physical/mana/weapon/technique development and the shared player/NPC curve contract remain |
+| IE-01 | Native NPC continued level/XP and real strength plus safe original player arithmetic are implemented without mixing their distinct XP curves; multidimensional physical/mana/weapon/technique development and shared physical-carrier compatibility remain |
 | IE-02 | Original training/raid credit and attributed medical-support XP are implemented; shielding/control/scouting/logistics/discovery/breakthrough sources remain |
 | IE-03 | Real paid continued mentorship, four prospective private discipline talents and authorized owner inspection are implemented; active/paused rendered cards pass at 8328387, while research, sparring, additional discipline producers and breakthroughs remain |
 | IE-04 | Original family history, injury recovery, retirement and public achievement trends plus explicitly adopted exact civil-year chronology are implemented; physiology, earned longevity and immortality remain |
 | SU-01 | Independent rare clinical acquisition, one prospective earned quest and private original-item custody are implemented; larger template catalogue and authored stat/reward services remain |
 | ME-01 | Conserved growth and one real learned navigation response are implemented; species forms, mana absorption and divine qualification remain |
 | ME-02 | Original ecology, factions, expeditions and crises are preserved; higher realms, civilizations and causal dimensional routes remain |
-| ME-03 | Explicit Static/Natural/Dynamic/Cataclysmic components, finite resource calibration and original-policy-bound five-process offline recovery are implemented; advertised Adaptive trials and broader live combat balance remain |
+| ME-03 | Explicit Static/Natural/Dynamic/Cataclysmic components, finite resource calibration and original-policy-bound five-process offline recovery are implemented; explicit manual Adaptive practice and its actual original reward/cost/return controls now pass locally, while fresh combined qualification and broader live combat balance remain |
 | RS-01 | Motive-aware crime and current public traits are implemented; broader evolving motives and decision producers remain |
 | RS-02 | Original cells, guilds, treasuries and succession are retained; the full proposed syndicate/cult/research/political structures remain |
 | RS-03 | Actual native criminal rival combat and consequences are implemented; wars, contracts, prison breaks, coups and divine conflicts remain |

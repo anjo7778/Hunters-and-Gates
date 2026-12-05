@@ -80,4 +80,19 @@ final class PowerOwnershipTest {
         assertThrows(IllegalArgumentException.class, () -> PowerHolder.parse("ADMIN:" + ID));
         assertTrue(ledger.snapshot().isEmpty());
     }
+
+    @Test void failedMutationsAndExternalSnapshotsCannotChangeTheCurrentHoldingIdentity() {
+        var ledger = new PowerOwnership(1); ledger.observe(NATIVE, "divine_energy");
+        var identity = ledger.identity(NATIVE); var families = ledger.families(NATIVE); var snapshot = ledger.snapshot();
+        assertThrows(IllegalStateException.class, () -> ledger.observe(PLAYER, "lightning"));
+        assertThrows(IllegalStateException.class, () -> ledger.replace(PLAYER, "lightning"));
+        assertThrows(IllegalArgumentException.class, () -> ledger.replace(NATIVE, "invalid/id"));
+        assertThrows(UnsupportedOperationException.class, () -> families.add("lightning"));
+        assertThrows(UnsupportedOperationException.class, () -> snapshot.get(NATIVE).clear());
+        assertSame(identity, ledger.identity(NATIVE)); assertEquals(snapshot, ledger.snapshot());
+        ledger.observe(NATIVE, "lightning");
+        assertNotSame(identity, ledger.identity(NATIVE));
+        assertEquals(java.util.Set.of("divine_energy"), families);
+        assertEquals(java.util.Set.of("divine_energy"), snapshot.get(NATIVE));
+    }
 }

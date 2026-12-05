@@ -61,6 +61,15 @@ public final class SocietyPowerAccess {
     public static void finishAuthorityTrials(HunterEntity hunter, String family) {
         if (loaded()) NativeNpcAuthorityBridge.finishTrials(hunter, family);
     }
+    public static void stageDivineAllyWard(LivingEntity actor,com.huntersandgates.platform.PowerEngine.StepLease lease){
+        if(loaded()&&ModList.get().isLoaded("slrdungeons"))NativeDivineAllyWard.stage(actor,lease);
+    }
+    /** Original Aura healing remains available when the optional Divine route or its providers are absent. */
+    public static void healWithDivineEvidence(LivingEntity actor,LivingEntity patient,
+            com.huntersandgates.platform.PowerEngine.StepLease lease,float amount){
+        if(loaded()&&ModList.get().isLoaded("slrdungeons"))NativeDivineHealthEvidence.heal(actor,patient,lease,amount);
+        else patient.heal(amount);
+    }
     public static boolean canUseAbility(HunterEntity hunter, PowerCatalog.Ability ability) {
         return loaded() && NativeSocietyPowerBridge.canUseAbility(hunter, ability);
     }

@@ -56,6 +56,8 @@ public final class EvolutionPolicyServer {
     public static boolean npcPartialAuthorityEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_PARTIAL_AUTHORITY); }
     public static boolean npcSystemsEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_SYSTEMS); }
     public static boolean npcTalentsEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_TALENTS); }
+    public static boolean npcDivineEvolutionEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_DIVINE_EVOLUTION); }
+    public static boolean playerPhysicalEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.PLAYER_PHYSICAL); }
     public static boolean npcCompleteAuthorityEnabled(MinecraftServer server) {
         return npcPartialAuthorityEnabled(server) && enabled(server, EvolutionPolicy.Feature.NPC_COMPLETE_AUTHORITY);
     }
@@ -84,6 +86,8 @@ public final class EvolutionPolicyServer {
     @SubscribeEvent public static void commands(RegisterCommandsEvent event) {
         var root = Commands.literal("hunterevolution").executes(ctx -> status(ctx.getSource()));
         root.then(Commands.literal("status").executes(ctx -> status(ctx.getSource())));
+        root.then(Commands.literal("physicalstatus").executes(ctx ->
+                com.huntersandgates.progression.NativePlayerPhysicalRuntime.reportStatus(ctx.getSource())));
         for (var feature : EvolutionPolicy.Feature.values()) {
             String name = switch (feature) {
                 case NPC_GROWTH -> "npcs"; case MONSTER_GROWTH -> "monsters"; case FACTIONS -> "factions";
@@ -91,6 +95,8 @@ public final class EvolutionPolicyServer {
                 case NPC_COMPLETE_AUTHORITY -> "complete_authority";
                 case NPC_SYSTEMS -> "npc_systems";
                 case NPC_TALENTS -> "npc_talents";
+                case NPC_DIVINE_EVOLUTION -> "npc_divine";
+                case PLAYER_PHYSICAL -> "player_physical";
             };
             root.then(Commands.literal(name).requires(EvolutionPolicyServer::owner)
                     .then(Commands.literal("enable").executes(ctx -> change(ctx.getSource(), feature, true)))
@@ -111,6 +117,8 @@ public final class EvolutionPolicyServer {
                 + ", NPC Complete Authority " + state(policy.npcPartialAuthority() && policy.npcCompleteAuthority())
                 + ", rare NPC Systems " + state(policy.npcSystems())
                 + ", NPC discipline talents " + state(policy.npcTalents())
+                + ", earned Divine NPC qualification " + state(policy.npcDivineEvolution())
+                + ", player physical continuation " + state(policy.playerPhysical())
                 + ". Use /hunterclock offline status for the separate offline policy."), false);
         return 1;
     }

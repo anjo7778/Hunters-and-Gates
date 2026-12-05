@@ -84,13 +84,40 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "retiredManagerEarnsActualProceedsAndReopenedOriginalContractRefundsWithoutReplay",
     "retiredManagementAdmissionKeepsNativeCommitmentsOwnersAndOtherServicesSeparate",
     "retiredManagementOwnerPhoneBindsIndependentChoiceToTheCurrentPolicyRevision",
+    "manualNativePracticeReopensCompletesAndReturnsWithoutPayingProgress",
+    "individualConsentAndObservedQueueChangesRequireFreshNativeAdmission",
+    "realPartyExitAndPlayerDeathDoNotMintPracticeXpSkillsOrUrgentRewards",
+    "originalDungeonPositionReaderRetainsWrittenArraysAndRejectsMalformedCoordinates",
+    "actualNativeMiningDeploymentAndHelperContractsKeepPracticeOutsideTheirAdmissions",
+    "earnedManagedShadowPaysItsNativeSummonAndCannotGainPracticeContributionXp",
+    "ownerPolicyAdmitsOnlyFreshPaidOriginalClaims",
+    "observedOwnerReplacementCannotReviveNativePaymentScope",
+    "originalBillingDefaultsStayNativeOutsideAdmittedNpcClaims",
+    "nativeEarnedXpCrossesTheOverflowFrontierOnce",
+    "nativeUnsupportedBalancesPreserveXpAndReportOnce",
+    "nativeLargeEarnedDeltaKeepsWideRewardsAndFiniteCeiling",
+    "nativeWorldCapKeepsExcessXpAndExistingHigherLevels",
+    "nativeAdminGrammarPermissionsAndDecreaseRemainOriginal",
+    "retainedEpisodeWithdrawalUsesOriginalJournalAndNativeFile",
+    "retainedDefenseOwnerAndUnreadableHistoryStayFailClosed",
+    "nativePhysicalOptionKeepsLegacyDamageAndRestoresObservedModifiers",
+    "nativeCriticalAndSweepKeepTheirOriginalExtrasAndHealthOwner",
+    "nativeNestedCanceledAndReusedHitsCannotBorrowPhysicalContinuation",
+    "nativeVitalityProjectsOnlyRealCombatAndKeepsUnsupportedStats",
+    "originalEpicFightAttackRetainsItsCustomSourceAndDamageCalculator",
+    "nativePrimarySessionInvalidationCannotReviveInTheLaterSweep",
+    "rejectedNativeNestedAttackRetiresItsObservedInvalidSession",
 ))
+REQUIRED_WITHOUT_SOCIETY = frozenset({
+    "actualmanualpracticewithoutsocietykeepspaidcastcostsandreturnswithoutmastery",
+})
 REQUIRED_UNIT = frozenset((
     "EvolutionPolicyTest", "EvolutionProgressTest", "NativeEvolutionStateTest",
     "EvolutionCombatMathTest", "EvolutionPresentationTest", "MonsterEvolutionTest",
     "FactionDecisionRulesTest", "CalendarPositionTest", "LivingTimeStateTest",
     "LivingTimeSavedDataTest", "EcologyDayAnchorTest", "TimeSkipGuardTest",
     "AuthorityLedgerTest", "NpcAuthorityTrialsTest", "SupernaturalCombatRulesTest",
+    "PowerOwnershipTest", "PowerPolicyScopeTest", "PowerPolicyCodecTest", "PowerSelectionTest",
     "ManualWaitSavedDataTest", "ManualWaitStateTest", "NativeSprintLeaseTest",
     "NativeRestSavedDataTest", "NativeRestStateTest",
     "SavedPlayerTimeProtectionTest", "StoryTimeProtectionTest",
@@ -114,6 +141,12 @@ REQUIRED_UNIT = frozenset((
     "MonsterDifficultyPolicyTest", "ManaConcealmentRulesTest",
     "MonsterCataclysmicCalibrationTest", "CivilAgingStateTest", "CivilAgingLifeTest",
     "EvolutionInspectionLinesTest",
+    "AdaptiveTrialAdmissionTest", "AdaptiveTrialConsentsTest", "AdaptiveTrialProfileTest",
+    "AdaptiveTrialSlotTest", "AdaptiveTrialMobExclusionTest", "AdaptiveTrialRaidExclusionTest",
+    "NativeDivineEvolutionStateTest", "NativeDivineEvolutionCodecTest", "NpcDivineEvolutionPolicyTest", "DivineWardBudgetTest", "DivineTransitGeometryTest",
+    "NativeNpcMiningStorageTest", "NativeNpcMiningPolicyTest", "NativeNpcMiningBytecodeTest",
+    "NativePlayerLevelArithmeticTest", "RetainedDefenseJournalTest",
+    "NativePlayerPhysicalMathTest", "PlayerPhysicalPolicyTest",
 ))
 
 
@@ -165,6 +198,7 @@ def verify_unit(directory: Path) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True)
+    parser.add_argument("--scope", choices=("checkpoint", "adaptive-without-society"), default="checkpoint")
     parser.add_argument("--native", type=Path, default=Path("addon/build/gametest-world/gametest-results.xml"))
     parser.add_argument("--unit", type=Path, default=Path("addon/build/test-results/test"))
     parser.add_argument("--output", type=Path, default=Path("test-results/infinite-evolution/receipt.json"))
@@ -178,13 +212,17 @@ def main() -> None:
     subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", *source_paths], check=True)
     if subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard", "--", *source_paths],text=True).strip():
         raise ValueError("Verification checkout contains untracked source or acceptance inputs")
-    native_count = verify_native(args.native)
-    unit_count = verify_unit(args.unit)
+    full_checkpoint = args.scope == "checkpoint"
+    required_native = REQUIRED_NATIVE if full_checkpoint else REQUIRED_WITHOUT_SOCIETY
+    native_count = verify_native(args.native, required_native)
+    unit_count = verify_unit(args.unit) if full_checkpoint else 0
     receipt = {
         "schema": 1, "source_commit": actual, "result": "passed",
-        "scope": "isolated expansion checkpoint; no release, installation, merge, or rendered acceptance",
+        "scope": "isolated expansion checkpoint; no release, installation, merge, or rendered acceptance" if full_checkpoint
+            else "isolated Adaptive practice with Hunter Society absent; no whole-expansion or rendered acceptance",
+        "scope_name": args.scope,
         "native_cases": native_count, "unit_cases": unit_count,
-        "required_native": sorted(REQUIRED_NATIVE), "required_unit_suites": sorted(REQUIRED_UNIT),
+        "required_native": sorted(required_native), "required_unit_suites": sorted(REQUIRED_UNIT) if full_checkpoint else [],
         "native_report_sha256": hashlib.sha256(args.native.read_bytes()).hexdigest(),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -18,6 +18,8 @@ public final class SocietyServicesState {
     private long policyRevision;
     private boolean autonomousSummits;
     private boolean autonomousTactics;
+    private long miningPolicyRevision;
+    private boolean autonomousMining;
 
     public SocietyServicesState() {
         this(new LifeState(), new CommerceState(), new CivicState(), 0);
@@ -50,8 +52,19 @@ public final class SocietyServicesState {
     public SocietyServicesState(LifeState life,CommerceState commerce,CivicState civic,long policyRevision,
                                 boolean autonomousSummits,boolean autonomousTactics,RaidDebriefLedger raidDebriefs,
                                 CityLifeState cityLife,TransportState transport) {
+        this(life,commerce,civic,policyRevision,autonomousSummits,autonomousTactics,raidDebriefs,
+                cityLife,transport,-1,false);
+    }
+
+    public SocietyServicesState(LifeState life,CommerceState commerce,CivicState civic,long policyRevision,
+                                boolean autonomousSummits,boolean autonomousTactics,RaidDebriefLedger raidDebriefs,
+                                CityLifeState cityLife,TransportState transport,long miningPolicyRevision,
+                                boolean autonomousMining) {
         if (cityLife==null||transport==null||raidDebriefs==null || life == null || commerce == null || civic == null || policyRevision < 0 || policyRevision > Long.MAX_VALUE - civic.revision())
             throw new IllegalArgumentException("Invalid society service state");
+        if (miningPolicyRevision < -1 || miningPolicyRevision == 0 || miningPolicyRevision > policyRevision
+                || miningPolicyRevision == -1 && autonomousMining)
+            throw new IllegalArgumentException("Invalid prospective NPC mining policy");
         this.life = life;
         this.commerce = commerce;
         this.civic = civic;
@@ -61,6 +74,8 @@ public final class SocietyServicesState {
         this.policyRevision = policyRevision;
         this.autonomousSummits = autonomousSummits;
         this.autonomousTactics = autonomousTactics;
+        this.miningPolicyRevision = miningPolicyRevision;
+        this.autonomousMining = autonomousMining;
     }
 
     public LifeState life() { return life; }
@@ -81,6 +96,15 @@ public final class SocietyServicesState {
         if (enabled == autonomousTactics) return;
         advancePolicyRevision();
         autonomousTactics = enabled;
+    }
+    public boolean miningPolicyAdopted() { return miningPolicyRevision >= 1; }
+    public long miningPolicyRevision() { return miningPolicyRevision; }
+    public boolean autonomousMining() { return autonomousMining; }
+    public void autonomousMining(boolean enabled) {
+        if (enabled == autonomousMining) return;
+        advancePolicyRevision();
+        miningPolicyRevision = policyRevision;
+        autonomousMining = enabled;
     }
     public void advancePolicyRevision() {
         if (policyRevision >= Long.MAX_VALUE - civic.revision()) throw new IllegalStateException("Society policy revision exhausted");

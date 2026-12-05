@@ -142,6 +142,9 @@ sourceSets {
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
+            // Entry observations and trial helpers share the actual Society
+            // fixture owner, including the conditional observation mixins.
+            java.exclude '**/NativeDivine*.java'
             java.exclude '**/NativeNpcAuthorityAcquisitionGameTests.java'
             java.exclude '**/NativeWeaponFundsObservation.java'
             java.exclude '**/NativeTransportCityLifeGameTests.java'
@@ -153,6 +156,9 @@ sourceSets {
             java.exclude '**/NativeTransportAircraftGameTests.java'
             java.exclude '**/NativeTransportOwnershipGameTests.java'
         }
+        // This holder requires a genuinely absent optional provider; do not
+        // turn its no-Society assertion into a vacuous full-profile success.
+        if (!withoutSociety) java.exclude '**/NativeAdaptivePracticeWithoutSocietyGameTests.java'
         if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'
         // The mandatory combined workshop-city fixture directly imports the
         // genuine Phase 4 city types. Gear-only drafts do not own those
@@ -295,6 +301,24 @@ neoForge {
             systemProperty 'huntersgates.divineReachabilityTemplate', 'vigil'
             systemProperty 'huntersgates.gameTestFilter', '^huntersgates:divine_native_reachability_vigil$'
             gameDirectory = layout.buildDirectory.dir('gametest-divine-reachability-vigil').get().asFile
+        }
+        npcDivineEntryGameTest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.npcDivineEntry', 'true'
+            systemProperty 'huntersgates.gameTestFilter', '^huntersgates:npc_divine_native_entry$'
+            gameDirectory = layout.buildDirectory.dir('gametest-npc-divine-entry').get().asFile
+        }
+        npcDivineJourneyGameTest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.npcDivineJourney', 'true'
+            systemProperty 'huntersgates.gameTestFilter', '^huntersgates:npc_divine_earned_journey$'
+            gameDirectory = layout.buildDirectory.dir('gametest-npc-divine-journey').get().asFile
         }
         offlineCalendarRestart {
             // Normal dedicated startup/shutdown events own the audit journal.
@@ -829,6 +853,69 @@ tasks.named('runNpcAuthorityAcquisitionGameTest').configure {
     tasks.named("runDivine${namedTemplate}ReachabilityGameTest").configure { dependsOn prepareReachability }
 }
 
+['Entry', 'Journey'].each { namedTemplate ->
+    def template = namedTemplate.toLowerCase(Locale.ROOT)
+    def prepareReachability = tasks.register("prepareNpcDivine${namedTemplate}Environment") {
+        group = 'verification'
+        description = "Creates a fresh original native Divine ${template} proof with an exact source and compiled-class manifest."
+        dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')
+        doLast {
+            if (!fullPackRuntime || withoutSociety || currencyCandidate || taczCandidate != null)
+                throw new GradleException('Native Divine proof requires the pinned full pack with Hunter Society and no optional candidate runtime.')
+            def directory = layout.buildDirectory.dir('gametest-npc-divine-' + template).get().asFile
+            // Only this task-owned disposable directory is recreated.
+            delete directory
+            directory.mkdirs()
+            def freshWorldRun = UUID.randomUUID().toString()
+            new File(directory, 'fresh-world.marker').text = freshWorldRun + '\n'
+            new File(directory, 'server.properties').text =
+                    'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
+            lockedPack.overrides.each { name, expectedHash ->
+                if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+                def source = file('../' + name)
+                def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+                if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+                def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+                if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes fresh Native Divine proof directory.')
+                target.parent.toFile().mkdirs()
+                target.toFile().bytes = source.bytes
+            }
+            def repository = file('..').toPath().toAbsolutePath().normalize()
+            def hashes = { Collection<File> files ->
+                def result = new TreeMap<String, String>()
+                files.findAll { it.isFile() }.each { source ->
+                    def absolute = source.toPath().toAbsolutePath().normalize()
+                    if (!absolute.startsWith(repository)) throw new GradleException('Native Divine proof source escapes the repository.')
+                    def name = repository.relativize(absolute).toString().replace(File.separatorChar, '/' as char)
+                    def digest = MessageDigest.getInstance('SHA-256')
+                    source.withInputStream { stream ->
+                        byte[] buffer = new byte[65536]
+                        int count
+                        while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+                    }
+                    result.put(name, digest.digest().encodeHex().toString())
+                }
+                result
+            }
+            def sources = new ArrayList<File>(sourceSets.main.allSource.files)
+            sources.addAll(sourceSets.gameTest.allSource.files)
+            sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
+                    file('../tools/verify_npc_divine_journey.py'), file('../tests/test_npc_divine_journey_evidence.py'),
+                    file('../.github/workflows/npc-divine-journey.yml')])
+            def compiled = new ArrayList<File>(fileTree(sourceSets.main.java.destinationDirectory.get().asFile)
+                    .matching { include '**/*.class' }.files)
+            compiled.addAll(fileTree(sourceSets.gameTest.java.destinationDirectory.get().asFile)
+                    .matching { include '**/*.class' }.files)
+            if (compiled.isEmpty()) throw new GradleException('Native Divine proof has no actual compiled classes.')
+            def manifest = [schema: 1, fresh_world_run: freshWorldRun, runtime_profile: gameTestProfile,
+                            proof: template, source_files: hashes(sources), compiled_files: hashes(compiled)]
+            new File(directory, 'npc-divine-' + template + '-source.json').text =
+                    groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+        }
+    }
+    tasks.named("runNpcDivine${namedTemplate}GameTest").configure { dependsOn prepareReachability }
+}
+
 tasks.register('prepareOfflineCalendarRestartEnvironment') {
     group = 'verification'
     description = 'Prepares exact-source inputs for five native audit lifecycle JVMs; retains all prior disposable worlds.'
@@ -877,7 +964,10 @@ tasks.register('prepareOfflineCalendarRestartEnvironment') {
                        file('../tools/run_offline_calendar_restart.py'), file('../tools/verify_offline_calendar_restart.py'),
                        file('../tests/test_offline_calendar_restart_evidence.py'),
                        file('../tools/run_offline_calendar_gameplay.py'), file('../tools/verify_offline_calendar_gameplay.py'),
-                       file('../tests/test_offline_calendar_gameplay_evidence.py')])
+                       file('../tests/test_offline_calendar_gameplay_evidence.py'),
+                       file('../tools/run_npc_mining_restart.py'), file('../tools/verify_npc_mining_restart.py'),
+                       file('../tests/test_npc_mining_restart_evidence.py'),
+                       file('../docs/expansions/infinite-evolution/NPC_MINING.md')])
         def compiled = new LinkedHashSet<File>()
         [sourceSets.main.output, sourceSets.gameTest.output].each { output ->
             output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }

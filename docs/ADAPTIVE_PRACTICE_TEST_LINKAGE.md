@@ -1,0 +1,7 @@
+# Adaptive native profile linkage correction
+
+The first integrated Gradle unit run passed 662 of 668 tests. All six failures were the existing pure `AdaptiveTrialProfileTest` resource and layout cases: initializing `AdaptiveTrialProfile` eagerly constructed native `DungeonDefinition` and `MobPoolDefinition` records, although the ordinary JUnit runtime intentionally omits provider jars. The isolated thin compilation and 50-model test classpath included those jars, so they did not expose this boundary. The original integrated failure report remains the evidence for this correction.
+
+The correction moves only the two expected native parsed records into a private lazy `NativeExpected` holder. The original `definitionMatches` comparison initializes that holder when it actually compares a live native definition and pool. Public identifiers, fingerprint bytes and SHA-256, bounded resource checks, cached-template validation, and all six existing tests are unchanged. Runtime admission still requires exact equality with both original native records; the expected definition, encounters, scaling, and zero-XP pool are unchanged.
+
+No provider jar is added to plain JUnit and no assertion is removed. The root integrated Gradle rerun is the required validation for this increment. It is separate from the frozen Stage 2 handoff and does not retroactively change its thin-classpath result. Native entry/reward/lifecycle acceptance remains pending its actual transformed diagnostic.

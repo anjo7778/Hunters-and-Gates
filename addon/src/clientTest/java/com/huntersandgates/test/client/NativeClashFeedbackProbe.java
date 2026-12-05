@@ -50,6 +50,7 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -95,6 +96,10 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
         volatile boolean aggression, playerDamaged, playerDied;
         volatile Map<String, Object> aggressionObservation = Map.of();
         volatile Map<String, Object> castObservation = Map.of();
+        volatile Map<String, Object> retreatObservation = Map.of(), lifecycleObservation = Map.of();
+        volatile List<Map<String, Object>> playerDamage = List.of();
+        long retreatEnabledTick = -1;
+        int retreatEnabledBodyTick = -1;
         int attackEvents, canceledAttackEvents, incomingEvents, canceledIncomingEvents, damageEvents;
         long lastNativeAttackTick = -1;
         float lastIncomingDamage, lastAppliedDamage;
@@ -136,11 +141,17 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
     Map<String, Object> evidence() { return Map.copyOf(completed); }
     Map<String, Object> observation() {
         var r = clientRound; var s = serverRound;
-        return Map.of("round", r == null ? "none" : r.name, "packets", r == null ? 0 : r.packets,
-                "camera_samples", r == null ? 0 : r.cameras.size(), "captured_frame_pairs", r == null ? 0 : r.pixels.size(),
-                "source_committed", s != null && s.source != null, "native_clash_observed", s != null && s.result != null,
-                "native_aggression", s == null ? Map.of() : s.aggressionObservation,
-                "native_cast", s == null ? Map.of() : s.castObservation);
+        var facts = new LinkedHashMap<String, Object>();
+        facts.put("round", r == null ? "none" : r.name); facts.put("packets", r == null ? 0 : r.packets);
+        facts.put("camera_samples", r == null ? 0 : r.cameras.size()); facts.put("captured_frame_pairs", r == null ? 0 : r.pixels.size());
+        facts.put("source_committed", s != null && s.source != null); facts.put("native_clash_observed", s != null && s.result != null);
+        facts.put("native_aggression", s == null ? Map.of() : s.aggressionObservation);
+        facts.put("native_cast", s == null ? Map.of() : s.castObservation);
+        if (s != null && s.lethal) {
+            facts.put("native_retreat_prerequisite", s.retreatObservation);
+            facts.put("native_player_damage", s.playerDamage); facts.put("native_death_observation", s.lifecycleObservation);
+        }
+        return Map.copyOf(facts);
     }
 
     void prepareWorld(ServerPlayer player) {
@@ -251,15 +262,46 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public void nativeIncomingAttempt(LivingIncomingDamageEvent event) {
         var r = serverRound;
+        if (r != null && r.lethal && event.getEntity() == r.player)
+            observePlayerDamage(r, "incoming", event.getSource(), event.getAmount(), event.isCanceled());
         if (r == null || event.getEntity() != r.hunter || event.getSource().getEntity() != r.player || r.source != null) return;
         r.incomingEvents++; r.lastIncomingDamage = event.getAmount();
         if (event.isCanceled()) r.canceledIncomingEvents++;
     }
     void lineup(ServerPlayer player) {
         var r = round(player); check(aggression(player), "Original uncancelled native player attack must establish actual hostility");
-        player.connection.teleport(.5, 81, .5, 0, 0); player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
+        player.connection.teleport(.5, 81, r.lethal ? 3.5 : .5, 0, 0); player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
         if (r.lethal) player.setHealth(1); // Disclosed vulnerable-health prerequisite, before either paid cast.
         r.hunter.setYRot(180); r.hunter.setYHeadRot(180); r.hunter.setXRot(0); r.hunter.setTarget(player);
+    }
+    boolean castDuringNativeRetreat(ServerPlayer player) {
+        var r = round(player);
+        check(r.lethal && r.source == null && clientRound != null, "Only the armed final source pair uses the native retreat prerequisite");
+        long now = player.serverLevel().getGameTime();
+        r.retreatObservation = nativePosture(r);
+        check(player.isAlive() && player.getHealth() == 1 && r.hunter.isAlive(), "The disclosed living actors and HP1 must survive preparation");
+        if (r.retreatEnabledTick < 0) {
+            check(r.hunter.isNoAi() && !awaitingTeleport(player), "Original launch acknowledgement must precede native AI preparation");
+            r.retreatEnabledTick = now; r.retreatEnabledBodyTick = r.hunter.tickCount;
+            r.hunter.setNoAi(false); // Normal native AI must itself select the observed intent.
+            return false;
+        }
+        check(now - r.retreatEnabledTick <= 12, "Actual native movement did not establish the bounded retreat prerequisite");
+        if (!nativeRetreatReady(r)) return false;
+        r.retreatObservation = nativePosture(r);
+        // The observation and the single paid pair share this server invocation; no
+        // client scheduling gap can turn a stale retreat observation into admission.
+        cast(player);
+        return true;
+    }
+    private static boolean nativeRetreatReady(ServerRound r) {
+        long now = r.player.serverLevel().getGameTime(); var tag = r.hunter.getPersistentData();
+        return r.retreatEnabledTick >= 0 && r.retreatEnabledBodyTick >= 0
+                && now > r.retreatEnabledTick && r.hunter.tickCount > r.retreatEnabledBodyTick && !r.hunter.isNoAi()
+                && r.hunter.getTarget() == r.player && tag.getString("hs_move_target").equals(r.player.getUUID().toString())
+                && tag.getString("hs_move_intent").equals("RETREAT") && tag.getLong("hs_move_intent_until") > now
+                && r.hunter.distanceTo(r.player) >= 3 && r.hunter.distanceTo(r.player) < 7
+                && r.hunter.hasLineOfSight(r.player) && !awaitingTeleport(r.player);
     }
     void arm(String name, CombatFeedbackSettings expected, String interruption) {
         check(clientRound == null && ClientCombatFeedback.settings().equals(expected), "Actual local preference must match the selected case");
@@ -268,6 +310,7 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
     }
     void cast(ServerPlayer player) {
         var r = round(player); check(r.source == null && clientRound != null && clientRound.name.equals(r.name), "One original paid source pair per armed capture");
+        if (r.lethal) check(nativeRetreatReady(r), "Actual original RETREAT after native ticks must precede the final paid pair");
         r.hunter.setNoAi(false);
         long now = player.serverLevel().getGameTime();
         r.hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
@@ -326,6 +369,8 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
     }
     @SubscribeEvent public void damaged(LivingDamageEvent.Post event) {
         var r = serverRound; if (r == null) return;
+        if (r.lethal && event.getEntity() == r.player)
+            observePlayerDamage(r, "applied", event.getSource(), event.getNewDamage(), false);
         if (event.getEntity() == r.hunter && event.getSource().getEntity() == r.player && r.source == null) {
             r.damageEvents++; r.lastAppliedDamage = event.getNewDamage();
             if (event.getNewDamage() > 0) r.aggression = true;
@@ -335,6 +380,71 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
                 && observedProjectile == r.second && r.second.clashCount() == 1 && r.second.remainingImpact() > 0) {
             r.playerDamaged = true; r.residualDamageTick = r.player.serverLevel().getGameTime();
         }
+    }
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    public void nativePlayerDeath(LivingDeathEvent event) {
+        var r = serverRound;
+        if (r != null && r.lethal && event.getEntity() == r.player)
+            observePlayerDamage(r, "death", event.getSource(), 0, event.isCanceled());
+    }
+    private void observePlayerDamage(ServerRound r, String phase, net.minecraft.world.damagesource.DamageSource source,
+                                     float amount, boolean canceled) {
+        var facts = new LinkedHashMap<String, Object>();
+        facts.put("phase", phase); facts.put("game_tick", r.player.serverLevel().getGameTime());
+        facts.put("damage_type", source.typeHolder().unwrapKey().map(key -> key.location().toString()).orElse("unregistered"));
+        facts.put("message_id", source.getMsgId()); facts.put("amount", amount); facts.put("canceled", canceled);
+        facts.put("causing", bodyFacts(source.getEntity())); facts.put("direct", bodyFacts(source.getDirectEntity()));
+        facts.put("posture", nativePosture(r)); facts.put("projectiles", projectileFacts(r));
+        facts.put("native_callers", StackWalker.getInstance().walk(frames -> frames.limit(64)
+                .filter(frame -> frame.getClassName().startsWith("com.nexshey.huntersociety.")
+                        || frame.getClassName().startsWith("net.solocraft.")
+                        || frame.getClassName().startsWith("com.huntersandgates.entity.")
+                        || frame.getClassName().equals("com.huntersandgates.integration.NativeHunterAccess")
+                        || frame.getClassName().startsWith("net.minecraft.world.entity."))
+                .limit(12).map(frame -> frame.getClassName() + "#" + frame.getMethodName()).toList()));
+        Map<String, Object> observation = Map.copyOf(facts);
+        boolean retained = r.playerDamage.size() < 12;
+        if (retained) {
+            var history = new ArrayList<>(r.playerDamage); history.add(observation); r.playerDamage = List.copyOf(history);
+        }
+        if (phase.equals("death")) r.lifecycleObservation = observation;
+        if (retained || phase.equals("death")) System.out.println("HG_CLASH_NATIVE_PLAYER_DAMAGE round=" + r.name + " " + observation);
+    }
+    private static Map<String, Object> nativePosture(ServerRound r) {
+        var tag = r.hunter.getPersistentData(); var facts = new LinkedHashMap<String, Object>();
+        facts.put("game_tick", r.player.serverLevel().getGameTime()); facts.put("ai_enabled_tick", r.retreatEnabledTick);
+        facts.put("hunter_tick_count", r.hunter.tickCount); facts.put("ai_enabled_body_tick", r.retreatEnabledBodyTick);
+        facts.put("player", bodyFacts(r.player)); facts.put("hunter", bodyFacts(r.hunter));
+        facts.put("distance", r.hunter.distanceTo(r.player)); facts.put("hunter_no_ai", r.hunter.isNoAi());
+        facts.put("native_target", r.hunter.getTarget() == null ? "none" : r.hunter.getTarget().getUUID().toString());
+        facts.put("movement_target", tag.getString("hs_move_target")); facts.put("intent", tag.getString("hs_move_intent"));
+        facts.put("intent_until", tag.getLong("hs_move_intent_until"));
+        facts.put("next_backline_attack", tag.getLong("hs_move_next_backline_attack"));
+        facts.put("last_backline_attack", tag.getLong("hs_move_last_backline_attack"));
+        facts.put("global_ready", tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY));
+        facts.put("last_decision", tag.getLong(HunterCombatAIManager.TAG_LAST_DECISION));
+        facts.put("awaiting_native_teleport_ack", awaitingTeleport(r.player));
+        facts.put("native_line_of_sight", r.hunter.hasLineOfSight(r.player));
+        facts.put("native_hostility", HunterThreatRules.isHostile(r.hunter, r.player));
+        facts.put("source_committed", r.source != null);
+        return Map.copyOf(facts);
+    }
+    private static Map<String, Object> bodyFacts(net.minecraft.world.entity.Entity body) {
+        if (body == null) return Map.of("uuid", "none");
+        var facts = new LinkedHashMap<String, Object>(); facts.put("uuid", body.getUUID().toString());
+        facts.put("class", body.getClass().getName()); facts.put("position", List.of(body.getX(), body.getY(), body.getZ()));
+        facts.put("removed", body.isRemoved()); facts.put("alive", body.isAlive());
+        if (body instanceof LivingEntity living) facts.put("health", living.getHealth());
+        return Map.copyOf(facts);
+    }
+    private Map<String, Object> projectileFacts(ServerRound r) {
+        return Map.of("first", projectileFacts(r.first), "second", projectileFacts(r.second),
+                "observed_flight", projectileFacts(observedProjectile));
+    }
+    private static Map<String, Object> projectileFacts(PowerConstructEntity source) {
+        if (source == null) return Map.of("uuid", "none");
+        return Map.of("body", bodyFacts(source), "clashes", source.clashCount(), "remaining_impact", source.remainingImpact(),
+                "tick_count", source.tickCount, "velocity", List.of(source.getDeltaMovement().x, source.getDeltaMovement().y, source.getDeltaMovement().z));
     }
     public static void flightBefore(PowerConstructEntity source, net.minecraft.server.level.ServerLevel level, LivingEntity actor) {
         guarded(p -> {
@@ -360,6 +470,8 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
             }
             check(r.result != null || r.player.serverLevel().getGameTime() - r.castTick <= 40, "Original paid projectiles did not actually clash within their normal flight");
             if (r.lethal && r.player.isDeadOrDying()) {
+                if (!r.playerDamaged) System.out.println("HG_CLASH_NATIVE_DEATH_REJECTED posture=" + nativePosture(r)
+                        + " projectiles=" + projectileFacts(r) + " observedDamage=" + r.playerDamage);
                 check(r.playerDamaged, "Lifecycle death control must come from the actual hostile native residual projectile"); r.playerDied = true;
             }
         });
@@ -481,6 +593,10 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
             result.put("real_residual_damage_observed", r.playerDamaged); result.put("real_native_player_death", r.playerDied);
             result.put("residual_projectile_uuid", r.playerDamaged ? r.second.getUUID().toString() : "none");
             result.put("residual_damage_game_tick", r.residualDamageTick);
+            if (r.lethal) {
+                result.put("native_retreat_prerequisite", r.retreatObservation); result.put("native_player_damage", r.playerDamage);
+                result.put("native_death_observation", r.lifecycleObservation);
+            }
             completed.put(c.name, Map.copyOf(result));
         } catch (Exception error) { throw new IllegalStateException("Cannot retain native framebuffer proof", error); }
         finally { closePixels(c); clientRound = null; }

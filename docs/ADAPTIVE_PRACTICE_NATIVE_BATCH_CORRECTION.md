@@ -1,0 +1,7 @@
+# Adaptive native batch registration correction
+
+The first integrated transformed server did not execute the three Adaptive GameTests. Vanilla rejected duplicate `BeforeBatch` registration for `huntersgates_adaptive_native_pvp`: both `PvpBatchFixture` and the Society Adaptive holder annotated a setup hook for the same batch. The process returned exit code zero despite the startup failure. No native XML or successful case result was produced, and the retained startup log remains a failed diagnostic. The preceding integrated JVM run passed all 668 tests in 90 suites with no failures or skips.
+
+Only the Society Adaptive holder now registers the one setup/teardown pair. Its setup first enters the existing strict PvP scope, then loads the original capital region. If capital setup throws, it attempts both restorations and retains cleanup failures as suppressed errors. Teardown uses the existing `cleanupAll` helper so native test/player cleanup and PvP restoration run before capital ticket restoration, with both attempted even after a failure.
+
+The Adaptive-specific public PvP wrappers keep their original `begin`/`end` calls and all policy ownership checks; only their duplicate annotations are removed. Core `PvpBatchFixture` gains no reference to Society. Other batch hooks and every native case/assertion are unchanged. This is a separate increment over the frozen registration handoff, pending the root's actual transformed native rerun.

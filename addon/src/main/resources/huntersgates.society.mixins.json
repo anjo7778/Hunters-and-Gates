@@ -6,6 +6,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "SocietyHunterProfileMixin",
+    "NativeDivineProfileMixin",
+    "NativeDivineRegistryMixin",
     "HunterSocietySavedDataMixin",
     "SocietyServicesSavedDataMixin",
     "MedicalSupportHealthMixin",
@@ -79,7 +81,17 @@
     "FactionNativeMovementMixin",
     "FactionSocietyEventsMixin",
     "MonsterGateIncidentAccessor",
-    "MonsterGateBreakMixin"
+    "MonsterGateBreakMixin",
+    "AdaptiveTrialSocietyGateMixin",
+    "AdaptiveTrialIndependentSelectionMixin",
+    "AdaptiveTrialNpcSelectionMixin",
+    "AdaptiveTrialSocietyOperationsMixin",
+    "AdaptiveTrialSocietySelectionMixin",
+    "AdaptiveTrialSocietySettlementMixin",
+    "NativeNpcMiningOperationMixin",
+    "NativeNpcMiningInvokers",
+    "NativeNpcMiningLifecycleMixin",
+    "NativeNpcMiningCompatibilityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -14,6 +14,8 @@ public final class EvolutionPolicyData extends SavedData {
     private final boolean unreadable;
     private boolean systemConfigured;
     private boolean talentsConfigured;
+    private boolean divineConfigured;
+    private boolean playerPhysicalConfigured;
 
     public EvolutionPolicyData() { this(EvolutionPolicy.disabled(), null, false); }
     private EvolutionPolicyData(EvolutionPolicy policy, CompoundTag quarantined, boolean unreadable) {
@@ -30,18 +32,24 @@ public final class EvolutionPolicyData extends SavedData {
         policy = next;
         if (feature == EvolutionPolicy.Feature.NPC_SYSTEMS && enabled) systemConfigured = true;
         if (feature == EvolutionPolicy.Feature.NPC_TALENTS && enabled) talentsConfigured = true;
+        if (feature == EvolutionPolicy.Feature.NPC_DIVINE_EVOLUTION && enabled) divineConfigured = true;
+        if (feature == EvolutionPolicy.Feature.PLAYER_PHYSICAL && enabled) playerPhysicalConfigured = true;
         setDirty(); return true;
     }
     public static EvolutionPolicyData unreadable() { return new EvolutionPolicyData(null, null, true); }
     public static EvolutionPolicyData load(CompoundTag root, HolderLookup.Provider registries) {
         try {
-            if (!root.contains("schema", Tag.TAG_INT) || root.getInt("schema") < 1 || root.getInt("schema") > 4
+            if (!root.contains("schema", Tag.TAG_INT) || root.getInt("schema") < 1 || root.getInt("schema") > 6
                     || !root.contains("revision", Tag.TAG_LONG))
                 throw new IllegalArgumentException("Unsupported evolution policy schema");
             if (root.getInt("schema") < 3 && root.contains("npc_systems"))
                 throw new IllegalArgumentException("NPC Systems require their explicit policy schema");
             if (root.getInt("schema") < 4 && root.contains("npc_talents"))
                 throw new IllegalArgumentException("NPC talents require their explicit policy schema");
+            if (root.getInt("schema") < 5 && root.contains("npc_divine_evolution"))
+                throw new IllegalArgumentException("NPC Divine evolution requires its explicit policy schema");
+            if (root.getInt("schema") < 6 && root.contains("player_physical"))
+                throw new IllegalArgumentException("Player physical continuation requires its explicit policy schema");
             if (root.getInt("schema") == 3 && !root.getAllKeys().equals(java.util.Set.of("schema", "revision", "npc_growth",
                     "monster_growth", "factions", "supernatural_combat", "npc_partial_authority", "npc_complete_authority", "npc_systems")))
                 throw new IllegalArgumentException("Unknown or missing adopted NPC System policy fields");
@@ -51,16 +59,35 @@ public final class EvolutionPolicyData extends SavedData {
                 if (root.contains("npc_systems")) fields.add("npc_systems");
                 if (!root.getAllKeys().equals(fields)) throw new IllegalArgumentException("Unknown or missing adopted talent policy fields");
             }
+            if (root.getInt("schema") == 5) {
+                var fields = new java.util.HashSet<>(java.util.Set.of("schema", "revision", "npc_growth", "monster_growth",
+                        "factions", "supernatural_combat", "npc_partial_authority", "npc_complete_authority", "npc_divine_evolution"));
+                if (root.contains("npc_systems")) fields.add("npc_systems");
+                if (root.contains("npc_talents")) fields.add("npc_talents");
+                if (!root.getAllKeys().equals(fields)) throw new IllegalArgumentException("Unknown or missing adopted Divine policy fields");
+            }
+            if (root.getInt("schema") == 6) {
+                var fields = new java.util.HashSet<>(java.util.Set.of("schema", "revision", "npc_growth", "monster_growth",
+                        "factions", "supernatural_combat", "npc_partial_authority", "npc_complete_authority", "player_physical"));
+                if (root.contains("npc_systems")) fields.add("npc_systems");
+                if (root.contains("npc_talents")) fields.add("npc_talents");
+                if (root.contains("npc_divine_evolution")) fields.add("npc_divine_evolution");
+                if (!root.getAllKeys().equals(fields)) throw new IllegalArgumentException("Unknown or missing adopted player physical policy fields");
+            }
             EvolutionPolicy policy = new EvolutionPolicy(root.getLong("revision"), flag(root, "npc_growth"),
                     flag(root, "monster_growth"), flag(root, "factions"),
                     root.getInt("schema") >= 2 && flag(root,"supernatural_combat"),
                     root.getInt("schema") >= 2 && flag(root,"npc_partial_authority"),
                     root.getInt("schema") >= 2 && flag(root,"npc_complete_authority"),
-                    (root.getInt("schema") == 3 || root.getInt("schema") == 4 && root.contains("npc_systems")) && flag(root,"npc_systems"),
-                    root.getInt("schema") >= 4 && flag(root,"npc_talents"));
+                    root.getInt("schema") >= 3 && root.contains("npc_systems") && flag(root,"npc_systems"),
+                    root.getInt("schema") >= 4 && root.contains("npc_talents") && flag(root,"npc_talents"),
+                    root.getInt("schema") >= 5 && root.contains("npc_divine_evolution") && flag(root,"npc_divine_evolution"),
+                    root.getInt("schema") == 6 && flag(root,"player_physical"));
             var loaded = new EvolutionPolicyData(policy, null, false);
-            loaded.systemConfigured = root.getInt("schema") == 3 || root.getInt("schema") == 4 && root.contains("npc_systems");
-            loaded.talentsConfigured = root.getInt("schema") == 4;
+            loaded.systemConfigured = root.getInt("schema") >= 3 && root.contains("npc_systems");
+            loaded.talentsConfigured = root.getInt("schema") >= 4 && root.contains("npc_talents");
+            loaded.divineConfigured = root.getInt("schema") >= 5 && root.contains("npc_divine_evolution");
+            loaded.playerPhysicalConfigured = root.getInt("schema") == 6;
             return loaded;
         } catch (RuntimeException invalid) {
             LogUtils.getLogger().error("Hunters & Gates preserved invalid evolution policy: {}", invalid.getMessage());
@@ -75,7 +102,7 @@ public final class EvolutionPolicyData extends SavedData {
     @Override public CompoundTag save(CompoundTag root, HolderLookup.Provider registries) {
         if (quarantined != null) return quarantined.copy();
         EvolutionPolicy value = policy();
-        root.putInt("schema", talentsConfigured ? 4 : systemConfigured ? 3 : 2); root.putLong("revision", value.revision());
+        root.putInt("schema", playerPhysicalConfigured ? 6 : divineConfigured ? 5 : talentsConfigured ? 4 : systemConfigured ? 3 : 2); root.putLong("revision", value.revision());
         root.putBoolean("npc_growth", value.npcGrowth()); root.putBoolean("monster_growth", value.monsterGrowth());
         root.putBoolean("factions", value.factions());
         root.putBoolean("supernatural_combat",value.supernaturalCombat());
@@ -83,6 +110,8 @@ public final class EvolutionPolicyData extends SavedData {
         root.putBoolean("npc_complete_authority",value.npcCompleteAuthority());
         if (systemConfigured) root.putBoolean("npc_systems", value.npcSystems()); else root.remove("npc_systems");
         if (talentsConfigured) root.putBoolean("npc_talents", value.npcTalents()); else root.remove("npc_talents");
+        if (divineConfigured) root.putBoolean("npc_divine_evolution", value.npcDivineEvolution()); else root.remove("npc_divine_evolution");
+        if (playerPhysicalConfigured) root.putBoolean("player_physical", value.playerPhysical()); else root.remove("player_physical");
         return root;
     }
 }

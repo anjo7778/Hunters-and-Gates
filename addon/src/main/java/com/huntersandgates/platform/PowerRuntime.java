@@ -277,6 +277,14 @@ public final class PowerRuntime {
                 SansAdvancedTechniqueRules.DOMINION.equals(state.id)&&state.lease==lease
                         &&state.spec==lease.step()&&valid(actor,state,level.getGameTime()));
     }
+    /** Read-only exact original accompanying barrier; a saved certificate cannot create an active source. */
+    public static boolean ownsDivineWardSource(LivingEntity actor,PowerEngine.StepLease lease){
+        if(actor==null||lease==null||!"divine_energy_authority".equals(lease.abilityId())
+                ||lease.step().type()!=PowerCatalog.Operator.BARRIER||!(actor.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread())return false;
+        return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.lease==lease
+                &&state.spec==lease.step()&&valid(actor,state,level.getGameTime()));
+    }
     private static boolean canStartTimed(LivingEntity actor,String id){
         var states=ACTIVE.getOrDefault(actor,List.of());
         return states.size()+PowerOperations.activeCount(actor)<4&&activeCount()<512
@@ -291,6 +299,7 @@ public final class PowerRuntime {
         var effect=spec.type()==PowerCatalog.Operator.DEBUFF||ManaConcealmentRuntime.technique(id)?null:PowerEffectEntity.spawn(actor,lease.abilityId(),style,actor.position(),actor.position().add(0,2,0),(float)spec.number("radius",2),duration);
         if(effect!=null)effect.follow().mode(spec.text("mode",""));
         states.add(new Active(id,spec,actor.level().getGameTime()+duration,(ServerLevel)actor.level(),summons,effect,lease,debuffs));
+        com.huntersandgates.society.SocietyPowerAccess.stageDivineAllyWard(actor,lease);
         return true;
     }
     public static boolean buff(LivingEntity actor,String id,PowerCatalog.Step spec){
@@ -524,7 +533,7 @@ public final class PowerRuntime {
                         double heal=state.spec.number("heal",0);
                         for(var ally:PowerTargets.allies(actor,state.spec.number("radius",5))){
                             if(!state.lease.valid(actor))break;
-                            if(heal>0){float before=ally.getHealth();ally.heal((float)Math.min(8,heal));com.huntersandgates.progression.PowerMasteryEvents.healed(actor,ally,state.lease,ally.getHealth()-before);}if(state.spec.integer("cleanse",0)>0)PowerTargets.cleanse(ally);
+                            if(heal>0){float before=ally.getHealth();com.huntersandgates.society.SocietyPowerAccess.healWithDivineEvidence(actor,ally,state.lease,(float)Math.min(8,heal));com.huntersandgates.progression.PowerMasteryEvents.healed(actor,ally,state.lease,ally.getHealth()-before);}if(state.spec.integer("cleanse",0)>0)PowerTargets.cleanse(ally);
                         }
                     }
                     if(state.spec.type()==PowerCatalog.Operator.TRANSFORMATION&&state.spec.number("heal",0)>0){float before=actor.getHealth();actor.heal((float)Math.min(8,state.spec.number("heal",0)));com.huntersandgates.progression.PowerMasteryEvents.healed(actor,actor,state.lease,actor.getHealth()-before);}

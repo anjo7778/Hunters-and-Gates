@@ -19,7 +19,12 @@ public abstract class NativeMiningWorkMixin {
     private static boolean huntersgates$nativeMiningClaim(MinecraftServer server,GuildData guild,SocietyGuildProfile profile,
                                                          Entity gate,Operation<Boolean> original){
         var previous=NativeMiningWork.enter(server,guild);
-        try{return original.call(server,guild,profile,gate);}
+        try{
+            var admission=com.huntersandgates.immersion.NativeNpcMiningAdmission.beforeClaim(server,guild,profile,gate);
+            boolean claimed=original.call(server,guild,profile,gate);
+            if(claimed)com.huntersandgates.immersion.NativeNpcMiningAdmission.claimed(admission);
+            return claimed;
+        }
         finally{NativeMiningWork.exit(previous);}
     }
     @WrapMethod(method="toggleMining(Lnet/minecraft/server/level/ServerPlayer;Lnet/solocraft/guild/GuildData;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;")

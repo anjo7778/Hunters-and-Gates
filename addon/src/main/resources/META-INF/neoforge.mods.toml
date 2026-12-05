@@ -120,3 +120,7 @@ requiredMods=["hunter_society","slrforge"]
 [[mixins]]
 config="huntersgates.dungeons.mixins.json"
 requiredMods=["slrdungeons"]
+
+[[mixins]]
+config="huntersgates.divine.mixins.json"
+requiredMods=["hunter_society","slrdungeons"]

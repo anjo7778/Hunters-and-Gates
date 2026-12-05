@@ -24,11 +24,12 @@ public final class NativeStoryRuntime {
     public record Result(boolean ok, String message) {}
     public record Offer(UUID incident, int episode, String name, String country, int x, int z,
                         StoryDefense.Status status, boolean liveTarget, boolean available) {}
-    public record JournalLine(long cycle, String name, String status) {}
+    public record JournalLine(UUID root, long cycle, String name, StoryDefense.Status status, String detail) {}
     /** Transient only: captured before final death resolution, never accepted from a client. */
     public record PendingDeath(UUID incident, int episode, StoryDefense.Claim claim) {}
     record Context(HunterSocietySavedData data, WorldChronicle history, CountryState countries,
                            CivicState civic, MonsterSocietyState monsters, long cycle) {}
+    private record JournalContext(HunterSocietySavedData data, WorldChronicle history, long cycle) {}
     private NativeStoryRuntime() {}
 
     static Context context(MinecraftServer server) {
@@ -121,23 +122,54 @@ public final class NativeStoryRuntime {
         return new Result(true, "Defense objective abandoned. The native crisis continues unchanged.");
     }
 
-    public static List<JournalLine> journal(ServerPlayer player) {
+    /** An authenticated player's retained decision needs no recreated live incident. */
+    public static Result abandonJournal(ServerPlayer player, UUID root) {
+        var ctx = journalContext(player);
+        if (ctx == null || root == null) return fail("Your configured history and healthy native records are required.");
+        var result = StoryDefense.abandon(ctx.history(), player.getUUID(), root, ctx.cycle());
+        if (result != StoryDefense.Action.RECORDED) return fail(message(result));
+        ctx.data().setDirty();
+        return new Result(true, "Defense tracking abandoned. Your acceptance and withdrawal remain in your private journal. The native crisis and its rewards are unchanged.");
+    }
+
+    /** This reads the current original owners without creating history or repairing links. */
+    private static JournalContext journalContext(ServerPlayer player) {
+        if (player == null) return null;
         var server = player.getServer();
-        if (server == null || !server.isSameThread() || !ModList.get().isLoaded("hunter_society")) return List.of();
-        var found = NativeChronicleRuntime.configured(server);
-        if (found.isEmpty()) return List.of();
-        var saved = MonsterSocietyServer.existingData(server);
+        if (server == null || !server.isSameThread() || server.overworld() == null || player.isRemoved()
+                || server.getPlayerList().getPlayer(player.getUUID()) != player
+                || !ModList.get().isLoaded("hunter_society")) return null;
+        var data = SocietyServices.nativeData(server);
+        var archive = ((ChronicleCarrier) (Object) data).hg$getChronicleSnapshot();
+        var services = (SocietyServicesCarrier) (Object) data;
+        if (archive.status() != ChronicleStorage.Status.CONFIGURED || !data.isWorldAgeInitialized()
+                || services.hg$getServices() == null || services.hg$getQuarantinedServices() != null) return null;
+        var countries = CountryServer.data(server);
+        if (!countries.healthy() || archive.chronicle().seed() != countries.state().seed()
+                || data.getSimulationCycle() < archive.chronicle().startCycle()) return null;
+        return new JournalContext(data, archive.chronicle(), data.getSimulationCycle());
+    }
+
+    public static List<JournalLine> journal(ServerPlayer player) {
+        var ctx = journalContext(player);
+        if (ctx == null) return List.of();
+        var saved = MonsterSocietyServer.existingData(player.getServer());
         var lines = new ArrayList<JournalLine>();
-        for (var entry : StoryDefense.journal(found.get(), player.getUUID(), 8)) {
+        for (var entry : StoryDefense.journal(ctx.history(), player.getUUID(), 8)) {
             var incident = saved == null ? null : saved.state().disasters().incidents().stream()
                     .filter(i -> i.detected() && MonsterChronicleSource.rootId(i).equals(entry.root()))
                     .findFirst().orElse(null);
-            String status = entry.status().name();
+            String detail = switch (entry.status()) {
+                case COMPLETED -> "Verified defense contribution retained.";
+                case ABANDONED -> "Personal tracking ended. The native crisis continues under its original rules.";
+                case INCONSISTENT -> "Saved story links are inconsistent. This record is read-only.";
+                default -> "This accepted episode still has tracked escaped monsters.";
+            };
             if (entry.status() == StoryDefense.Status.ACCEPTED) {
-                if (saved == null) status = "ACCEPTED - CURRENT STATUS UNAVAILABLE";
-                else if (incident == null || !hasTarget(incident)) status = "NO CURRENT ELIGIBLE TARGET - NO VERIFIED CONTRIBUTION";
+                if (saved == null) detail = "Current crisis status is unavailable. Your accepted record is retained.";
+                else if (incident == null || !hasTarget(incident)) detail = "No current eligible target. No defense contribution was verified.";
             }
-            lines.add(new JournalLine(entry.acceptedCycle(), incident == null ? "Recorded crisis episode" : incident.name(), status));
+            lines.add(new JournalLine(entry.root(), entry.acceptedCycle(), incident == null ? "Recorded crisis episode" : incident.name(), entry.status(), detail));
         }
         return List.copyOf(lines);
     }

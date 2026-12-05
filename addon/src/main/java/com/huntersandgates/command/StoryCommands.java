@@ -88,12 +88,14 @@ public final class StoryCommands {
 
     private static int journal(CommandSourceStack source) {
         if (!(source.getEntity() instanceof ServerPlayer player)) return 0;
-        say(source, "Your private story journal | latest eight accepted objectives");
+        say(source, "Your private story journal | up to eight defense records, active decisions first");
         var rows = NativeStoryRuntime.journal(player);
         var contextual = NativeStoryObjectives.journal(player);
         if (rows.isEmpty() && contextual.isEmpty()) say(source, "No readable personal participation records yet.");
         for (var row : rows)
-            say(source, row.name() + " | accepted cycle " + row.cycle() + " | " + row.status());
+            say(source, row.name() + " | accepted cycle " + row.cycle() + " | " + row.status() + " | " + row.detail());
+        if (rows.stream().anyMatch(row -> row.status() == com.huntersandgates.history.StoryDefense.Status.ACCEPTED))
+            say(source, "Open Your defense journal in Society News to abandon your own retained tracking, including an earlier episode.");
         for (var row : contextual)
             say(source, row.type() + " | " + row.name() + " | accepted cycle " + row.cycle() + " | " + row.status());
         return 1;

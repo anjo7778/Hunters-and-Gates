@@ -111,9 +111,17 @@ public final class StoryDefense {
                 .filter(e -> e.kind() == Kind.STORY_DEFENSE_ACCEPTED && e.origin() == Origin.COMMITTED &&
                         e.visibility() == Visibility.PRIVATE && e.subjects().equals(List.of(player)) &&
                         e.causes().size() == 1 && e.id().equals(identity(player, e.causes().getFirst(), e.kind())))
-                .sorted(Comparator.comparingLong(Event::cycle).reversed().thenComparing(Event::id))
-                .limit(limit).map(e -> new JournalEntry(e.causes().getFirst(), e.cycle(),
-                        status(history, player, e.causes().getFirst()))).toList();
+                .map(e -> new JournalEntry(e.causes().getFirst(), e.cycle(),
+                        status(history, player, e.causes().getFirst())))
+                // An older accepted objective still protects time. Terminal
+                // history must not bury the owner's explicit withdrawal action.
+                // After each withdrawal the next retained active entry becomes
+                // reachable, without evicting or rewriting any archived event.
+                .sorted(Comparator.comparingInt((JournalEntry e) -> switch (e.status()) {
+                            case ACCEPTED -> 0; case INCONSISTENT -> 1; default -> 2;
+                        }).thenComparing(Comparator.comparingLong(JournalEntry::acceptedCycle).reversed())
+                        .thenComparing(JournalEntry::root))
+                .limit(limit).toList();
     }
 
     private static Action direct(Result result) {

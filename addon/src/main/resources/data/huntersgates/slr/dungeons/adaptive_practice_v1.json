@@ -1,0 +1,121 @@
+{
+  "format_version": 3,
+  "generation": "preset",
+  "ranks": [
+    "D"
+  ],
+  "structure": "huntersgates:gates/adaptive_practice_v1",
+  "size": [
+    15,
+    6,
+    13
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "level": {
+    "source": "party_highest",
+    "min": 1,
+    "max": 1000,
+    "variance": 0
+  },
+  "default_mob_pool": "huntersgates:adaptive_practice_v1/vindicator",
+  "boss_mob_pool": "huntersgates:adaptive_practice_v1/vindicator",
+  "shell": {
+    "enabled": true,
+    "block": "minecraft:bedrock",
+    "thickness": 1,
+    "cover_floor": true,
+    "cover_ceiling": true
+  },
+  "regions": [
+    {
+      "id": "arena",
+      "type": "combat",
+      "min": [
+        1,
+        1,
+        1
+      ],
+      "max": [
+        13,
+        4,
+        11
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "id": "entry",
+      "type": "player_start",
+      "position": [
+        7,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "return",
+      "type": "return_portal",
+      "position": [
+        7,
+        1,
+        11
+      ]
+    },
+    {
+      "id": "guard_left",
+      "type": "mob_spawn",
+      "group": "guards",
+      "position": [
+        4,
+        1,
+        6
+      ]
+    },
+    {
+      "id": "guard_right",
+      "type": "mob_spawn",
+      "group": "guards",
+      "position": [
+        10,
+        1,
+        6
+      ]
+    },
+    {
+      "id": "champion",
+      "type": "boss_spawn",
+      "group": "champion",
+      "position": [
+        7,
+        1,
+        10
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "practice",
+      "trigger_region": "arena",
+      "waves": [
+        {
+          "id": "guards",
+          "marker_group": "guards",
+          "pool": "huntersgates:adaptive_practice_v1/vindicator",
+          "count": 2
+        },
+        {
+          "id": "champion",
+          "marker_group": "champion",
+          "pool": "huntersgates:adaptive_practice_v1/vindicator",
+          "count": 1,
+          "boss": true,
+          "delay_ticks": 20
+        }
+      ]
+    }
+  ]
+}

@@ -29,6 +29,25 @@ public final class PowerPolicyServer {
     public record Snapshot(long revision, PowerPolicy policy, boolean canEdit,
                            boolean legacyUniqueBlocked, Map<String, Integer> holders, String notice) {}
     public record Result(String status, String message, Snapshot snapshot) {}
+    /**
+     * Read-only, session-only observation of settings and one current holder. Global transaction
+     * revisions still belong to their actual receipts; unrelated holders do not invalidate this scope.
+     */
+    public static final class Scope {
+        private final PowerPolicySavedData owner;
+        private final PowerHolder holder;
+        private final Object settings, holding;
+        Scope(PowerPolicySavedData owner, PowerHolder holder) {
+            this.owner = java.util.Objects.requireNonNull(owner);
+            this.holder = java.util.Objects.requireNonNull(holder);
+            settings = owner.settingsIdentity(); holding = owner.ownership().identity(holder);
+            if (!owner.healthy() || holding == null) throw new IllegalArgumentException("Missing healthy original power holder");
+        }
+        boolean current(PowerPolicySavedData value) {
+            return value == owner && value.healthy() && value.settingsIdentity() == settings
+                    && value.ownership().identity(holder) == holding;
+        }
+    }
     private static final Map<MinecraftServer, PowerPolicySavedData> ACTIVE = new WeakHashMap<>();
     private static final PowerPolicy.PlayerStart RANDOM = new PowerPolicy.PlayerStart(
             PowerPolicy.StartMode.RANDOM, PowerPolicy.Rarity.COMMON, "");
@@ -43,6 +62,14 @@ public final class PowerPolicyServer {
 
     public static PowerPolicy policy(MinecraftServer server) { return data(server).policy(); }
     public static long revision(MinecraftServer server) { return data(server).revision(); }
+    public static Scope captureScope(MinecraftServer server, PowerHolder holder) {
+        requireThread(server); var saved = data(server);
+        return holder == null || !saved.healthy() || saved.ownership().identity(holder) == null
+                ? null : new Scope(saved, holder);
+    }
+    public static boolean currentScope(MinecraftServer server, Scope expected) {
+        requireThread(server); return expected != null && expected.current(data(server));
+    }
     public static boolean healthy(MinecraftServer server) {
         return server != null && server.isSameThread() && server.overworld() != null && data(server).healthy();
     }

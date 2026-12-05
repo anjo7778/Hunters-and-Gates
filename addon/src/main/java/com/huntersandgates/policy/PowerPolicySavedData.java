@@ -15,6 +15,8 @@ public final class PowerPolicySavedData extends SavedData {
     public static final String NAME = "huntersgates_world_powers";
     static final int SCHEMA = 1;
     private PowerPolicy policy;
+    // Active capabilities never resume after load, so settings need no persisted second epoch.
+    private Object settingsIdentity = new Object();
     private final PowerOwnership ownership = new PowerOwnership();
     private AuthorityLedger authorities = new AuthorityLedger();
     private long revision;
@@ -29,6 +31,7 @@ public final class PowerPolicySavedData extends SavedData {
     }
 
     public PowerPolicy policy() { return policy; }
+    Object settingsIdentity() { return settingsIdentity; }
     public long revision() { return revision; }
     public boolean healthy() { return quarantined == null && !unreadableFile; }
     public boolean legacyUniqueBlocked() { return legacyUniqueBlocked; }
@@ -40,7 +43,10 @@ public final class PowerPolicySavedData extends SavedData {
 
     void changePolicy(PowerPolicy next) {
         writable();
+        java.util.Objects.requireNonNull(next, "policy");
+        if (policy.equals(next)) return;
         policy = next;
+        settingsIdentity = new Object();
         changed();
     }
     void reconcileCatalog() {

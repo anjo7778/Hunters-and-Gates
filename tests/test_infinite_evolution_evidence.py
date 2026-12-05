@@ -38,6 +38,18 @@ class EvolutionEvidenceTest(unittest.TestCase):
         path = self.report('<testsuite><testcase name="huntersgates:Holder.One"/><testcase name="other.two"/></testsuite>')
         self.assertEqual(2, evidence.verify_native(path, frozenset({"one", "two"})))
 
+    def test_full_provider_journeys_cannot_certify_the_absent_provider_runtime(self):
+        path = self.report('<testsuite><testcase name="manualNativePracticeReopensCompletesAndReturnsWithoutPayingProgress"/>'
+                           '<testcase name="actualNativeMiningDeploymentAndHelperContractsKeepPracticeOutsideTheirAdmissions"/></testsuite>')
+        with self.assertRaises(ValueError):
+            evidence.verify_native(path, evidence.REQUIRED_WITHOUT_SOCIETY)
+
+    def test_absent_provider_journey_cannot_certify_the_full_checkpoint(self):
+        path = self.report('<testsuite><testcase name="actualManualPracticeWithoutSocietyKeepsPaidCastCostsAndReturnsWithoutMastery"/></testsuite>')
+        with self.assertRaises(ValueError):
+            evidence.verify_native(path)
+        self.assertEqual(1, evidence.verify_native(path, evidence.REQUIRED_WITHOUT_SOCIETY))
+
     def test_missing_process_recovery_suite_cannot_pass_the_checkpoint(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)

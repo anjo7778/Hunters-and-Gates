@@ -1,0 +1,180 @@
+name: Native NPC Divine earned route
+
+on:
+  push:
+    branches: ['planning/infinite-evolution-living-time']
+    paths:
+      - 'addon/src/main/java/com/huntersandgates/society/NativeDivine*.java'
+      - 'addon/src/main/java/com/huntersandgates/society/DivineWardBudget.java'
+      - 'addon/src/main/java/com/huntersandgates/society/DivineTransitGeometry.java'
+      - 'addon/src/main/java/com/huntersandgates/society/mixin/NativeDivine*.java'
+      - 'addon/src/main/resources/huntersgates.divine.mixins.json'
+      - 'addon/src/main/java/com/huntersandgates/society/NativeNpcAuthorityBridge.java'
+      - 'addon/src/main/java/com/huntersandgates/society/NativeSocietyPowerBridge.java'
+      - 'addon/src/main/java/com/huntersandgates/society/NativePower*.java'
+      - 'addon/src/main/java/com/huntersandgates/society/SocietyPowerAccess.java'
+      - 'addon/src/main/java/com/huntersandgates/society/commerce/NpcAuthorityEscrow.java'
+      - 'addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java'
+      - 'addon/src/main/java/com/huntersandgates/society/mixin/AegisNativePartyWitnessMixin.java'
+      - 'addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java'
+      - 'addon/src/main/java/com/huntersandgates/equipment/NativeAuthorityDiscovery.java'
+      - 'addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java'
+      - 'addon/src/main/java/com/huntersandgates/platform/PowerTargets.java'
+      - 'addon/src/main/java/com/huntersandgates/platform/PowerEngine.java'
+      - 'addon/src/main/java/com/huntersandgates/platform/PowerOperations.java'
+      - 'addon/src/main/java/com/huntersandgates/platform/PowerEvolution.java'
+      - 'addon/src/main/java/com/huntersandgates/platform/PowerCatalog.java'
+      - 'addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java'
+      - 'addon/src/main/java/com/huntersandgates/power/PowerCombat.java'
+      - 'addon/src/main/java/com/huntersandgates/policy/AuthorityLedger*.java'
+      - 'addon/src/main/java/com/huntersandgates/policy/PowerPolicy*.java'
+      - 'addon/src/main/java/com/huntersandgates/policy/PowerOwnership.java'
+      - 'addon/src/main/java/com/huntersandgates/evolution/EvolutionPolicy*.java'
+      - 'addon/src/main/java/com/huntersandgates/HuntersGates.java'
+      - 'addon/src/main/java/com/huntersandgates/progression/NpcAuthorityTrials.java'
+      - 'addon/src/main/java/com/huntersandgates/progression/PowerMastery*.java'
+      - 'addon/src/main/resources/data/huntersgates/powers/**'
+      - 'addon/src/main/resources/huntersgates*.mixins.json'
+      - 'addon/src/main/resources/META-INF/neoforge.mods.toml'
+      - 'powers/families/divine_energy/**'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/Native*Divine*.java'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateRightsGameTests.java'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/SanctuaryRecoveryControls.java'
+      - 'addon/src/gameTest/resources/META-INF/neoforge.mods.toml'
+      - 'addon/build.gradle'
+      - 'addon/dependencies.lock.json'
+      - 'pack.lock.json'
+      - 'tools/fetch_addon_dependencies.py'
+      - 'tools/verify_npc_divine_journey.py'
+      - 'tests/test_npc_divine_journey_evidence.py'
+      - '.github/workflows/npc-divine-journey.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-npc-divine-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  native-entry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+      JAVA_TOOL_OPTIONS: '-Xmx3g -XX:ActiveProcessorCount=2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Reject forged original receipts and ward summaries independently
+        run: python -m unittest discover -s tests -p test_npc_divine_journey_evidence.py -v
+      - name: Obtain the existing hash-pinned native runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Require native entry, actual paid invalidation and original interrupted-session cleanup
+        working-directory: addon
+        run: >-
+          timeout --signal=TERM --kill-after=30s 12m
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
+          '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
+          -PfullPackRuntime=true :runNpcDivineEntryGameTest
+      - name: Verify source-bound denial evidence without an earned-route claim
+        run: >-
+          python tools/verify_npc_divine_journey.py --mode entry --source "$EXACT_SOURCE"
+          --output test-results/npc-divine-entry
+      - name: Preserve original entry geometry and native owners
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p test-results/npc-divine-entry-originals
+          if [ -d addon/build/gametest-npc-divine-entry ]; then
+            tar -czf test-results/npc-divine-entry-originals/native-world.tar.gz -C addon/build gametest-npc-divine-entry
+            sha256sum test-results/npc-divine-entry-originals/native-world.tar.gz > test-results/npc-divine-entry-originals/native-world.sha256
+          fi
+      - name: Retain original native entry diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: npc-divine-entry-${{ github.sha }}
+          if-no-files-found: warn
+          path: |
+            test-results/npc-divine-entry/
+            test-results/npc-divine-entry-originals/
+            addon/build/gametest-npc-divine-entry/gametest-results.xml
+            addon/build/gametest-npc-divine-entry/npc-divine-entry-evidence.json
+            addon/build/gametest-npc-divine-entry/npc-divine-scope-*-evidence.json
+            addon/build/gametest-npc-divine-entry/npc-divine-entry-source.json
+            addon/build/gametest-npc-divine-entry/*-transit-*.json
+            addon/build/gametest-npc-divine-entry/fresh-world.marker
+            addon/build/gametest-npc-divine-entry/logs/latest.log
+
+  earned-route:
+    needs: native-entry
+    runs-on: ubuntu-latest
+    timeout-minutes: 220
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+      JAVA_TOOL_OPTIONS: '-Xmx3g -XX:ActiveProcessorCount=2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Obtain the existing hash-pinned native runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Earn actual original fragments, Authority trials, Divine qualification, later Ascension and paid wards
+        working-directory: addon
+        run: >-
+          timeout --signal=TERM --kill-after=45s 200m
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
+          '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
+          -PfullPackRuntime=true :runNpcDivineJourneyGameTest
+      - name: Independently decode original native owners and verify every earned source and payment
+        run: >-
+          python tools/verify_npc_divine_journey.py --mode journey --source "$EXACT_SOURCE"
+          --output test-results/npc-divine-journey
+      - name: Preserve the complete original disposable world without modifying it
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p test-results/npc-divine-originals
+          if [ -d addon/build/gametest-npc-divine-journey ]; then
+            tar -czf test-results/npc-divine-originals/native-world.tar.gz -C addon/build gametest-npc-divine-journey
+            sha256sum test-results/npc-divine-originals/native-world.tar.gz > test-results/npc-divine-originals/native-world.sha256
+          fi
+      - name: Retain exact earned-route originals and independent results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: npc-divine-earned-route-${{ github.sha }}
+          if-no-files-found: warn
+          path: |
+            test-results/npc-divine-journey/
+            test-results/npc-divine-originals/
+            addon/build/gametest-npc-divine-journey/gametest-results.xml
+            addon/build/gametest-npc-divine-journey/npc-divine-journey-evidence.json
+            addon/build/gametest-npc-divine-journey/npc-divine-journey-source.json
+            addon/build/gametest-npc-divine-journey/*-transit-*.json
+            addon/build/gametest-npc-divine-journey/fresh-world.marker
+            addon/build/gametest-npc-divine-journey/divine-earned-checkpoint/
+            addon/build/gametest-npc-divine-journey/logs/latest.log

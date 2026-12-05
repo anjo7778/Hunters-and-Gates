@@ -21,6 +21,12 @@ public abstract class NativeBoardingMovementObservationMixin {
         original.call(boxes,depot,siding,vehicle,car,x,y,z,yaw);
         NativeBoardingRejectionObservation.nativeMountAfter(vehicle,before);
     }
+    @WrapMethod(method="stopRiding()V")
+    private static void huntersgates$observeNativeStop(Operation<Void> original){
+        boolean matching=NativeBoardingRejectionObservation.nativeStopBefore();
+        original.call();
+        NativeBoardingRejectionObservation.nativeStopAfter(matching);
+    }
     @Inject(method="sendUpdate(Z)V",at=@At("HEAD"),require=1,allow=1)
     private static void huntersgates$observeUpdate(boolean dismount,CallbackInfo callback){
         NativeBoardingRejectionObservation.nativeUpdate(dismount);

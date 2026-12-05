@@ -88,6 +88,7 @@ public final class NativeBoardingRejectionObservation {
         Connection connection;
         String clockSession;
         long sequence, dropped, errors;
+        final List<Map<String,Object>> nativeStopDiagnostics=new ArrayList<>();
         boolean walking, serverVerified, complete;
 
         Scope(Arrival arrival, ServerPlayer p, Trip trip, org.mtr.core.data.Vehicle body, long platform, Set<UUID> tickets) {
@@ -379,6 +380,7 @@ public final class NativeBoardingRejectionObservation {
             out.put("retained_limit",MAX_ROWS);out.put("events_total",s.sequence);out.put("events_dropped",s.dropped);out.put("errors",s.errors);
             out.put("counts",Map.copyOf(s.counts));out.put("first",Map.copyOf(s.first));out.put("last",Map.copyOf(s.last));
             out.put("events",List.copyOf(s.rows));
+            if(!s.nativeStopDiagnostics.isEmpty())out.put("native_stop_diagnostics",List.copyOf(s.nativeStopDiagnostics));
             while(JSON.toJson(out).getBytes(StandardCharsets.UTF_8).length>MAX_BYTES&&!s.rows.isEmpty()){
                 s.rows.removeFirst();s.dropped++;out.put("events_dropped",s.dropped);out.put("events",List.copyOf(s.rows));
             }
@@ -393,6 +395,33 @@ public final class NativeBoardingRejectionObservation {
     public static void nativeMountAfter(long vehicle, boolean previouslyUnmounted) {
         safe(()->{Scope s=active;if(s!=null&&vehicle==s.vehicle&&previouslyUnmounted&&VehicleRidingMovement.isRiding(vehicle))
             record("native_mount",Map.of("vehicle",Long.toString(vehicle),"original_unmounted",true,"original_mounted",true));});
+    }
+    /** Diagnostic only: retain the first four actual engine stop calls that began
+     * while riding the observed body, including stops outside rejection dispatch.
+     * Does not change the required native wire inventory or invoke any movement. */
+    public static boolean nativeStopBefore() {
+        return safeBoolean(()->{Scope s=active;return s!=null&&s.walking
+                &&VehicleRidingMovement.isRiding(s.vehicle);});
+    }
+    public static void nativeStopAfter(boolean matchedBefore) {
+        if(!matchedBefore)return;
+        safe(()->{
+            Scope s=active;if(s==null)return;
+            synchronized(s){
+                if(s.nativeStopDiagnostics.size()>=4)return;
+                var row=new LinkedHashMap<String,Object>();
+                row.put("arrival_elapsed_nanos",elapsed(s.arrival));
+                row.put("wire_sequence",s.sequence);
+                row.put("rejection_dispatch",DISPATCH.get());
+                row.put("original_body_riding_after",VehicleRidingMovement.isRiding(s.vehicle));
+                row.put("unmounted_after",VehicleRidingMovement.isRiding(0));
+                row.put("thread",Thread.currentThread().getName());
+                row.put("native_callers",Arrays.stream(Thread.currentThread().getStackTrace())
+                        .skip(2).limit(12).map(frame->frame.getClassName()+"#"+frame.getMethodName()+":"+frame.getLineNumber())
+                        .map(frame->frame.substring(0,Math.min(200,frame.length()))).toList());
+                s.nativeStopDiagnostics.add(Map.copyOf(row));
+            }
+        });
     }
     public static void nativeUpdate(boolean dismount) {
         safe(()->{Scope s=active;if(s!=null&&s.walking&&!dismount&&VehicleRidingMovement.isRiding(s.vehicle))

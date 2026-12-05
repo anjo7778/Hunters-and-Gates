@@ -28,6 +28,8 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
     static final boolean CORNERS=Boolean.getBoolean("huntersgates.cityConstructionTrafficCorners");
     private final ServerLevel level;
     private final RoadConstructionPlan plan;
+    private final com.huntersandgates.transport.roads.RoadFurniturePlan furniture;
+    private final com.huntersandgates.transport.roads.RoadSurfacePalette surfacePalette;
     private final RoadVehicleRoute.Path path;
     private final double end;
     private final List<ChunkPos> chunks=new ArrayList<>(),owned=new ArrayList<>();
@@ -43,12 +45,16 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
     private int preparationTicks,ticks,parked,firstActorTick;
     private long firstGameTick,lastGameTick;
     private double progress=2,travel,maximumStep;
-    private boolean closed;
+    private boolean closed,foreignSurfaceDenied,foreignSurfaceRestored;
+    private int nativeMarkingColumns,nativeControlChecks,nativeControlStops;
     private final List<Map<String,Object>> actualCornerMotion=new ArrayList<>();
     private static void require(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
 
     private NativeConstructionTrafficTrial(ServerLevel level,com.google.gson.JsonObject previous)throws Exception {
         this.level=level;plan=RoadConstructionServer.planFor(level).orElseThrow();
+        furniture=CORNERS?com.huntersandgates.transport.roads.RoadFurnitureServer.planFor(level).orElseThrow():null;
+        surfacePalette=CORNERS?com.huntersandgates.transport.roads.RoadSurfacePalette.roadsLayered():null;
+        require(!CORNERS||furniture.snapshot().road().equals(plan.fingerprint()),"Native markings must belong to the same original road plan");
         if(previous!=null){
             var old=java.util.stream.StreamSupport.stream(previous.getAsJsonArray("checks").spliterator(),false)
                     .map(com.google.gson.JsonElement::getAsJsonObject).filter(v->v.get("name").getAsString().equals("actual_native_bus_and_same_npc_traverse_generated_road")).findFirst().orElseThrow();
@@ -116,6 +122,7 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
                         "The actual generated course must have native supporting pavement and body clearance at "+d);
             }
             pavementBefore=pavementHash();
+            if(CORNERS)verifyForeignSurfaceDenial();
             // Match the existing handling fixture: synchronous native generation
             // precedes its separate entity-settlement timer. The original outer
             // construction limit still includes all of this actual elapsed time.
@@ -156,7 +163,14 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
             AutomobilityAdapter.halt(bus);if(Math.abs(bus.getHSpeed())<.02&&bus.onGround())parked++;
         }else{
             var target=path.sample(Math.min(end,progress+10),2);var point=new Vec3(target.x(),target.y(),target.z());
-            AutomobilityAdapter.steer(bus,point,!AutomobilityAdapter.clearRoad(level,plan,point,Math.max(3,bus.getBbWidth()),Math.max(3,bus.getBbHeight())));
+            boolean nativeStop=false;
+            if(CORNERS){
+                nativeControlChecks++;
+                nativeStop=com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStop(level,bus.position(),point,bus.getLookAngle(),
+                        bus.hitboxes.stream().filter(body->!body.isRemoved()).map(Entity::getBoundingBox).toList());
+            }
+            if(nativeStop){nativeControlStops++;AutomobilityAdapter.halt(bus);}
+            else AutomobilityAdapter.steer(bus,point,!AutomobilityAdapter.clearRoad(level,plan,point,Math.max(3,bus.getBbWidth()),Math.max(3,bus.getBbHeight())));
         }
         if(parked<20)return null;
         require(progress>=64&&travel>=60&&bus.position().distanceTo(startPosition)>=60&&bus.tickCount-firstActorTick>=ticks,
@@ -167,6 +181,9 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
         result.put("course_end",end);
         if(CORNERS){
             result.put("corner_points",path.points().stream().map(point->List.of(point.x(),point.z())).toList());
+            result.put("native_marking_plan",furniture.fingerprint());result.put("native_marking_columns",nativeMarkingColumns);
+            result.put("foreign_surface_denied",foreignSurfaceDenied);result.put("foreign_surface_restored",foreignSurfaceRestored);
+            result.put("native_control_checks",nativeControlChecks);result.put("native_control_stop_ticks",nativeControlStops);
             result.put("actual_corner_motion",List.copyOf(actualCornerMotion));
         }result.put("native_chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());result.put("pavement_sha256",pavementBefore);
         result.put("vehicle_uuid",bus.getUUID().toString());result.put("passenger_uuid",passenger.getUUID().toString());
@@ -192,14 +209,48 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
                 "position",List.of(at.x,at.y,at.z),"yaw",bus.getYRot(),"progress",progress));
     }
     private String pavementHash()throws Exception{
-        var hash=MessageDigest.getInstance("SHA-256");
+        var hash=MessageDigest.getInstance("SHA-256");var marked=new HashSet<BlockPos>();
         for(int d=2;d<=end;d++)for(int lane=-1;lane<=1;lane++){
             var point=path.sample(d,2+lane);int x=(int)Math.floor(point.x()),z=(int)Math.floor(point.z());
             var column=plan.surface(x,z).orElseThrow();var at=new BlockPos(x,column.floorY(),z);
-            require(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(at).getBlock()).toString().equals("roads:asphalt"),"Every actual sampled course column must be native Roads asphalt: "+at);
+            var state=level.getBlockState(at);
+            if(CORNERS){
+                require(acceptedCornerSurface(at,state),"The actual course surface differs from its native asphalt/marking owner: "+at+" "+state);
+                if(state.is(net.minecraft.world.level.block.Blocks.WHITE_CONCRETE))marked.add(at);
+            }else require(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString().equals("roads:asphalt"),"Every actual sampled course column must be native Roads asphalt: "+at);
             hash.update((at+":"+level.getBlockState(at)+"\n").getBytes(StandardCharsets.UTF_8));
         }
+        if(CORNERS){nativeMarkingColumns=marked.size();require(nativeMarkingColumns>0,"The explicit crossing course must contain actual original marked columns");}
         return HexFormat.of().formatHex(hash.digest());
+    }
+    private boolean acceptedCornerSurface(BlockPos at,net.minecraft.world.level.block.state.BlockState state){
+        var column=plan.surface(at.getX(),at.getZ()).orElseThrow();
+        if(column.shoulder()||at.getY()!=column.floorY())return false;
+        if(state.getBlock()==net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("roads","asphalt")))
+            return state.equals(surfacePalette.surface(column,at.getX(),at.getZ()));
+        if(!state.is(net.minecraft.world.level.block.Blocks.WHITE_CONCRETE)||column.slab())return false;
+        // Read-only observer of the original RoadFurnitureGeneration footprint.
+        // No paint, crossing, control or persistence owner is introduced here.
+        for(var signal:furniture.near(at.getX()>>4,at.getZ()>>4))if(signal.groundY()==at.getY())for(var head:signal.heads())
+            for(int along=9;along<=11;along++)for(int across=-6;across<=6;across+=2){
+                var expected=com.huntersandgates.transport.roads.RoadFurniturePlan.offset(signal.junction(),head.approach(),along,across);
+                if(expected.x()==at.getX()&&expected.z()==at.getZ())return true;
+            }
+        return false;
+    }
+    private void verifyForeignSurfaceDenial()throws Exception{
+        for(int d=2;d<=end;d++){
+            var sample=path.sample(d,2);int x=(int)Math.floor(sample.x()),z=(int)Math.floor(sample.z());var column=plan.surface(x,z).orElseThrow();var at=new BlockPos(x,column.floorY(),z);var original=level.getBlockState(at);
+            if(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(original.getBlock()).toString().equals("roads:asphalt")
+                    ||acceptedCornerSurface(at,net.minecraft.world.level.block.Blocks.WHITE_CONCRETE.defaultBlockState()))continue;
+            try{
+                require(level.setBlock(at,net.minecraft.world.level.block.Blocks.WHITE_CONCRETE.defaultBlockState(),3)&&level.getBlockState(at).is(net.minecraft.world.level.block.Blocks.WHITE_CONCRETE),"Foreign-surface negative must actually change its exclusive fixture column");
+                foreignSurfaceDenied=!acceptedCornerSurface(at,level.getBlockState(at));
+            }finally{level.setBlock(at,original,3);}
+            foreignSurfaceRestored=level.getBlockState(at).equals(original)&&pavementBefore.equals(pavementHash());
+            require(foreignSurfaceDenied&&foreignSurfaceRestored,"Unknown paint must be refused and the original complete course restored before bus admission");return;
+        }
+        throw new IllegalStateException("No actual unmarked native column available for the foreign-surface denial");
     }
     @Override public void close(){
         if(closed)return;closed=true;

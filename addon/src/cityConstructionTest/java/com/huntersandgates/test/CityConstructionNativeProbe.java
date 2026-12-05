@@ -63,7 +63,10 @@ public final class CityConstructionNativeProbe {
                 var nativeSite=nativeGenerator.getContext(level).citySites.siteAt(site.centerX(),site.centerZ());
                 require(nativeSite!=null&&nativeSite.level()==roads.cityGrade(site.countryId(),site.cityId()).orElseThrow(),"Final native city ground must use the original road owner's reconciled tier");
             }
-            CHECKS.add(Map.of("name","existing_owners_and_final_native_grades_active","city_sites",geometry.siteCount(),"admitted",terrain.admittedSiteCount(),"facilities",facilities.facilities().size(),"roads",roads.fingerprint(),"rail",rail.fingerprint(),"infrastructure",facilities.fingerprint()));
+        var activeOwners=new LinkedHashMap<String,Object>();
+            activeOwners.putAll(Map.of("name","existing_owners_and_final_native_grades_active","city_sites",geometry.siteCount(),"admitted",terrain.admittedSiteCount(),"facilities",facilities.facilities().size(),"roads",roads.fingerprint(),"rail",rail.fingerprint(),"infrastructure",facilities.fingerprint()));
+        if(NativeConstructionTrafficTrial.CORNERS)activeOwners.put("road_furniture",com.huntersandgates.transport.roads.RoadFurnitureServer.planFor(level).orElseThrow().fingerprint());
+        CHECKS.add(activeOwners);
             verifyActualRoadsSurface();
             if(REOPEN){
                 byte[] previousBytes=Files.readAllBytes(FMLPaths.GAMEDIR.get().resolve("city-construction-native-result.json"));

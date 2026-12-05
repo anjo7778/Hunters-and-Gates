@@ -55,7 +55,7 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
             retired=[first.get('vehicle_uuid'),first.get('passenger_uuid'),*first.get('hitbox_uuids',[])]
             if current.get('previous_source_body_uuids')!=retired:raise ValueError('Reopen did not check the actual previously retired source bodies')
             if set(retired)&{current.get('vehicle_uuid'),current.get('passenger_uuid'),*current.get('hitbox_uuids',[])}:raise ValueError('Reopen cannot reuse a retired source body')
-            for field in ['road_plan','route','references','course_end','native_chunks','pavement_sha256']+(['corner_points'] if corners else []):
+            for field in ['road_plan','route','references','course_end','native_chunks','pavement_sha256']+(['corner_points','native_marking_plan','native_marking_columns'] if corners else []):
                 if first.get(field)!=current.get(field):raise ValueError('Generated native course changed across actual reopen: '+field)
         if old.get('existing_owners_and_final_native_grades_active')!=active or old.get('actual_original_hospital_constructed_and_ready')!=built or old.get('actual_native_roads_surface_constructed')!=road:raise ValueError('Actual construction or physical blocks changed across reopen')
         if data['schema']!=earlier.get('schema'):raise ValueError('Native proof profile changed across reopen')
@@ -128,9 +128,13 @@ def _traffic(record,active,corners=False):
     refs=record.get('references',[])
     if not isinstance(refs,list) or not 2<=len(refs)<=256 or any(not isinstance(x,str) or not x or len(x)>128 for x in refs) or len(set(refs))!=len(refs):raise ValueError('Missing original bounded route references')
 
-    if corners:_traffic_corners(record)
+    if corners:_traffic_corners(record,active)
 
-def _traffic_corners(record):
+def _traffic_corners(record,active):
+    if not re.fullmatch('[0-9a-f]{64}',active.get('road_furniture','')) or record.get('native_marking_plan')!=active['road_furniture']:raise ValueError('Native crossing paint must belong to the original active road-furniture plan')
+    if type(record.get('native_marking_columns')) is not int or not 1<=record['native_marking_columns']<=768:raise ValueError('The corner course lacks actual original marked pavement')
+    if record.get('foreign_surface_denied') is not True or record.get('foreign_surface_restored') is not True:raise ValueError('Foreign paint must be denied and the original native course restored')
+    if type(record.get('native_control_checks')) is not int or not 1<=record['native_control_checks']<=record['ticks'] or type(record.get('native_control_stop_ticks')) is not int or not 0<=record['native_control_stop_ticks']<=record['native_control_checks']:raise ValueError('Native crossing controls were not consulted within the real handling ticks')
     points=record.get('corner_points')
     if not isinstance(points,list) or len(points)!=3 or any(not isinstance(p,list) or len(p)!=2 or any(type(x) is not int or abs(x)>2_000_000 for x in p) for p in points):raise ValueError('A native corner needs three exact original road points')
     a,b,c=points;u=[b[i]-a[i] for i in range(2)];v=[c[i]-b[i] for i in range(2)]

@@ -43,6 +43,7 @@ public final class CityProviderNativeProbe {
     private static long started;
     private static boolean finished;
     private static final List<ChunkPos> architectureTickets=new ArrayList<>();
+    private static final List<ChunkPos> observedAccessChunks=new ArrayList<>();
     private static net.minecraft.world.entity.npc.Villager walker;
     private static TestHunters architectureObserver;
     private static net.minecraft.world.phys.Vec3 walkStart;
@@ -171,11 +172,11 @@ public final class CityProviderNativeProbe {
         return CompletableFuture.supplyAsync(()->CityWorldAPI.findLots(city,BlockPos.ZERO,entry->name.equals(entry.schematicName()),1024,1,30_000L));
     }
     private static void prepareArchitectureWalk(LotInfo lot){
-        walkTicks=0;observedSteps.clear();walkTrace.clear();
+        walkTicks=0;observedSteps.clear();walkTrace.clear();observedAccessChunks.clear();
         var chunk=lot.chunk();
         for(int z=chunk.z-1;z<=chunk.z+1;z++)for(int x=chunk.x-1;x<=chunk.x+1;x++){
             if(!city.getForcedChunks().contains(ChunkPos.asLong(x,z))){city.setChunkForced(x,z,true);architectureTickets.add(new ChunkPos(x,z));}
-            city.getChunk(x,z,ChunkStatus.FULL,true);
+            city.getChunk(x,z,ChunkStatus.FULL,true);observedAccessChunks.add(new ChunkPos(x,z));
         }
         int minX=(chunk.x-1)*16,minZ=(chunk.z-1)*16,y=lot.streetLevel();
         var footprint=new java.util.HashSet<Long>();
@@ -206,11 +207,20 @@ public final class CityProviderNativeProbe {
             architectureObservation.put("observed_schematic_chunks",footprint.stream().map(ChunkPos::new).map(at->List.of(at.x,at.z)).sorted(java.util.Comparator.comparing(Object::toString)).toList());
             architectureObservation.put("observed_ground_doors",doors.stream().map(at->Map.of("position",List.of(at.getX(),at.getY(),at.getZ()),"facing",city.getBlockState(at).getValue(net.minecraft.world.level.block.DoorBlock.FACING).toString())).toList());
             architectureObservation.put("native_access_perimeter",observeNativeAccessPerimeter(footprint));
+            var preparedRoads=new ArrayList<List<Integer>>();
+            for(var at:nativeAccessPerimeter(footprint)){
+                if(!provider.peekLot(city,at).map(CityGenerationProvider.Lot::road).orElse(false))continue;
+                if(!city.getForcedChunks().contains(at.toLong())){city.setChunkForced(at.x,at.z,true);architectureTickets.add(at);}
+                city.getChunk(at.x,at.z,ChunkStatus.FULL,true);
+                if(!observedAccessChunks.contains(at))observedAccessChunks.add(at);
+                preparedRoads.add(List.of(at.x,at.z));
+            }
+            architectureObservation.put("actual_native_perimeter_roads_prepared",List.copyOf(preparedRoads));
         }
         walker=net.minecraft.world.entity.EntityType.VILLAGER.create(city);require(walker!=null,"Actual native villager factory is unavailable");
         for(var door:doors){
             var facing=city.getBlockState(door).getValue(net.minecraft.world.level.block.DoorBlock.FACING);
-            var start=STREET_ACCESS?nativeRoadStart(door,lot.chunk()):door.relative(facing,2);
+            var start=STREET_ACCESS?nativeRoadStart(door):door.relative(facing,2);
             if(start==null||!clearStanding(start))continue;
             if(STREET_ACCESS){
                 require(city.getBlockState(start.below()).is(net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("roads","asphalt"))),"The actual start is no longer native Roads asphalt");
@@ -263,25 +273,30 @@ public final class CityProviderNativeProbe {
             lastWalkInputTick=walkTicks;
         }
     }
-    /** Source-scoped metadata observation only: do not load or generate any perimeter chunk. */
-    private static List<Map<String,Object>> observeNativeAccessPerimeter(java.util.Set<Long> footprint){
+    private static List<ChunkPos> nativeAccessPerimeter(java.util.Set<Long> footprint){
         var chunks=footprint.stream().map(ChunkPos::new).toList();require(!chunks.isEmpty(),"Observed original schematic cells are required");
         int minX=chunks.stream().mapToInt(at->at.x).min().orElseThrow(),maxX=chunks.stream().mapToInt(at->at.x).max().orElseThrow();
         int minZ=chunks.stream().mapToInt(at->at.z).min().orElseThrow(),maxZ=chunks.stream().mapToInt(at->at.z).max().orElseThrow();
         require(maxX-minX<=2&&maxZ-minZ<=2,"Access observation must retain its original bounded footprint");
+        var positions=new ArrayList<ChunkPos>();
+        for(int z=minZ-1;z<=maxZ+1;z++)for(int x=minX-1;x<=maxX+1;x++)positions.add(new ChunkPos(x,z));
+        return List.copyOf(positions);
+    }
+    /** Source-scoped metadata observation only: do not load or generate any perimeter chunk. */
+    private static List<Map<String,Object>> observeNativeAccessPerimeter(java.util.Set<Long> footprint){
         var rows=new ArrayList<Map<String,Object>>();
-        for(int z=minZ-1;z<=maxZ+1;z++)for(int x=minX-1;x<=maxX+1;x++){
-            var at=new ChunkPos(x,z);var metadata=provider.peekLot(city,at);var row=new java.util.LinkedHashMap<String,Object>();
-            row.put("chunk",List.of(x,z));row.put("already_loaded",city.hasChunk(x,z));row.put("observed_schematic",footprint.contains(at.toLong()));
+        for(var at:nativeAccessPerimeter(footprint)){
+            var metadata=provider.peekLot(city,at);var row=new java.util.LinkedHashMap<String,Object>();
+            row.put("chunk",List.of(at.x,at.z));row.put("already_loaded",city.hasChunk(at.x,at.z));row.put("observed_schematic",footprint.contains(at.toLong()));
             row.put("planned",metadata.isPresent());metadata.ifPresent(value->{row.put("native_type",value.nativeType());row.put("native_road",value.road());row.put("native_id",value.id());});rows.add(row);
         }
         return List.copyOf(rows);
     }
-    /** Read only the fixture's already FULL native chunks; metadata alone cannot supply pavement. */
-    private static BlockPos nativeRoadStart(BlockPos door,ChunkPos center){
+    /** Read only the scene's actually generated native chunks; metadata alone cannot supply pavement. */
+    private static BlockPos nativeRoadStart(BlockPos door){
         var positions=new ArrayList<BlockPos>();
-        for(int cz=center.z-1;cz<=center.z+1;cz++)for(int cx=center.x-1;cx<=center.x+1;cx++){
-            var chunk=new ChunkPos(cx,cz);require(city.hasChunk(cx,cz),"The bounded access footprint must already be loaded");
+        for(var chunk:observedAccessChunks){
+            require(city.hasChunk(chunk.x,chunk.z),"The bounded access footprint must already be loaded");
             if(!provider.peekLot(city,chunk).map(CityGenerationProvider.Lot::road).orElse(false))continue;
             for(int z=chunk.getMinBlockZ();z<=chunk.getMaxBlockZ();z++)for(int x=chunk.getMinBlockX();x<=chunk.getMaxBlockX();x++){
                 var stand=new BlockPos(x,city.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z),z);
@@ -334,7 +349,7 @@ public final class CityProviderNativeProbe {
         if(walker!=null){walker.discard();walker=null;}
         if(architectureObserver!=null){architectureObserver.close();architectureObserver=null;}
         if(city!=null)for(var chunk:architectureTickets)city.setChunkForced(chunk.x,chunk.z,false);
-        architectureTickets.clear();streetDoor=null;streetPath=List.of();
+        architectureTickets.clear();observedAccessChunks.clear();streetDoor=null;streetPath=List.of();
     }
     private static void finish(Throwable failure){
         finished=true;clearArchitectureWalk();

@@ -45,7 +45,7 @@ public final class CityTerminalPortal {
             case PROPERTY -> property(player,facility,property);
             case TRAINING -> training(player,facility,property);
             case GARAGE -> garage(player,facility,plan);
-            case SERVICES -> services(player,facility,state);
+            case SERVICES -> services(player,facility,state,request.offset());
             case DIRECTORY -> directory(player,facility,plan);
         };
         if(rows.size()>16384)rows=rows.subList(0,16384);
@@ -91,7 +91,7 @@ public final class CityTerminalPortal {
             case "medical_care" -> CityLifeService.medicalCare(player,f.id()).message();
             case "navigate" -> CityNavigationService.start(player,f.id(),r.target());
             case "stop_navigation" -> CityNavigationService.stop(player);
-            case "freight_send" -> CityFreightService.send(player,f.id(),r.target(),r.value().isBlank()?player.getUUID():UUID.fromString(r.value()),PlayerGuildFunds.balance(player)).message();
+            case "freight_send" -> sendFreight(player,f,r);
             case "freight_claim" -> CityFreightService.claim(player,UUID.fromString(r.target())).message();
             case "freight_cancel" -> CityFreightService.cancel(player,UUID.fromString(r.target())).message();
             case "traffic_density" -> TransportService.configure(player,Integer.parseInt(r.value()),TransportService.state(player.server).options().internationalTravel()).message();
@@ -112,6 +112,14 @@ public final class CityTerminalPortal {
         long aircraft=Long.parseLong(quote[0]),fare=Long.parseLong(quote[1]);
         if(aircraft==0||fare<0||fare>TransportState.MAX_MONEY)return "The aircraft charter quote is no longer valid.";
         return PrivateAirService.reserve(player,facility.id(),request.target(),aircraft,Math.min(fare,PlayerGuildFunds.balance(player))).message();
+    }
+    private static String sendFreight(ServerPlayer player,InfrastructurePlan.Facility facility,Request request){
+        var destination=InfrastructureServer.facility(player.serverLevel(),request.target()).orElse(null);
+        if(facility.kind()!=FacilityKind.FREIGHT_TERMINAL||destination==null||destination.kind()!=FacilityKind.FREIGHT_TERMINAL)
+            return "Use a freight terminal and its registered delivery destinations.";
+        var accepted=CityFreightTerminalRows.acceptedFare(request.value());
+        return CityFreightService.send(player,facility.id(),destination.id(),accepted.recipient(),
+                Math.min(accepted.maximum(),PlayerGuildFunds.balance(player))).message();
     }
     private static String vehicleGuest(ServerPlayer player,Request request){
         var state=TransportService.state(player.server);var vehicle=state==null?null:state.vehicle(UUID.fromString(request.target()));
@@ -145,7 +153,7 @@ public final class CityTerminalPortal {
         List<Row> rows=new ArrayList<>();List<Action> actions=new ArrayList<>();
         if(p.listed())actions.add(new Action("Buy · "+p.price()+" gold","buy_property","",""));
         if(p.mayManage(player.getUUID()))actions.add(new Action("Sell property","sell_property","",""));
-        if(p.owner().kind()==OwnerKind.PUBLIC&&p.nightlyRent()>0&&p.renter()==null)actions.add(new Action("Rent one day · "+p.nightlyRent(),"rent_property","","1"));
+        if(p.owner().kind()==OwnerKind.PUBLIC&&p.nightlyRent()>0&&(p.renter()==null||p.rentalUntil()<=CityLifeService.cycle(player.server)))actions.add(new Action("Rent one day · "+p.nightlyRent(),"rent_property","","1"));
         rows.add(new Row(f.kind().label(),List.of(p.address(),"Price "+p.price()+" gold · daily rent "+p.nightlyRent(),"Owner "+p.owner().kind().name().toLowerCase(Locale.ROOT)+" · "+(p.locked()?"controlled access":"public entrance")),actions));
         if(p.mayManage(player.getUUID()))for(var other:player.server.getPlayerList().getPlayers())if(!other.getUUID().equals(player.getUUID())){
             boolean allowed=p.guests().contains(other.getUUID());rows.add(new Row(other.getGameProfile().getName(),List.of(allowed?"Guest access enabled":"Guest access disabled"),List.of(new Action(allowed?"Revoke access":"Grant access","grant_guest",other.getUUID().toString(),Boolean.toString(!allowed)))));
@@ -327,7 +335,7 @@ public final class CityTerminalPortal {
         }
         return rows.isEmpty()?List.of(row("Vehicle services",List.of("Visit a dealership to buy a road vehicle, or an authorized airfield for a private aircraft."))):rows;
     }
-    private static List<Row> services(ServerPlayer player,InfrastructurePlan.Facility f,CityLifeState state){
+    private static List<Row> services(ServerPlayer player,InfrastructurePlan.Facility f,CityLifeState state,int offset){
         List<Row> rows=new ArrayList<>(institutions(f));var business=state.businesses().stream().filter(b->b.facility().equals(f.id())).findFirst();
         if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of("40 gold · professional recovery of up to 8 health points","One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
         if(f.kind()==FacilityKind.WORKSHOP)rows.addAll(CityEquipmentTerminalRows.rows(CityEquipmentCounter.open(player,f.id())));
@@ -339,18 +347,26 @@ public final class CityTerminalPortal {
         business.ifPresent(b->rows.add(row("Business services",List.of("Staff "+b.employees().size()+" · "+label(b.job().name()),"Recorded sales "+b.totalSales()+" gold · wages paid "+b.totalWages()))));
         for(var report:state.reports())if(report.actor().equals(player.getUUID())&&report.facility().equals(f.id()))rows.add(row("Practice report · "+label(report.scenario().name()),List.of("Hits "+report.hits()+" · measured damage "+String.format(Locale.ROOT,"%.1f",report.damage()),report.reason())));
         for(var incident:state.incidents())if(incident.country()==f.countryId()&&incident.city()==f.cityId())rows.add(row(label(incident.kind().name()),List.of("Response "+label(incident.status().name()),"Affected residents "+incident.affected().size())));
-        for(var parcel:state.parcels())if(parcel.sender().equals(player.getUUID())||parcel.recipient().equals(player.getUUID())){
-            List<Action> actions=new ArrayList<>();actions.add(new Action("Collect parcel","freight_claim",parcel.id().toString(),""));
-            if(parcel.sender().equals(player.getUUID()))actions.add(new Action("Cancel dispatch","freight_cancel",parcel.id().toString(),""));
-            var details=new ArrayList<String>();details.add("From "+parcel.origin());details.add("To "+parcel.destination());
-            if(parcel.recovering())details.add("Awaiting roadside recovery");
-            else if(parcel.status()==ParcelStatus.READY||parcel.status()==ParcelStatus.RETURNED)details.add("Collect at "+parcel.collectionFacility());
-            rows.add(new Row("Parcel · "+label(parcel.status().name()),details,actions));
+        var plan=InfrastructureServer.planFor(player.serverLevel()).orElseThrow();
+        for(var parcel:CityFreightTerminalRows.visible(state.parcels(),player.getUUID())){
+            var collection=plan.facility(parcel.collectionFacility()).orElse(null);
+            boolean atCollection=collection!=null&&InfrastructureServer.isReady(player.serverLevel(),collection.id())
+                    &&player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(collection.entrance()))<=24*24;
+            boolean directions=collection!=null&&!collection.id().equals(f.id())&&collection.kind()!=FacilityKind.ISLAND_ESTATE&&f.kind()!=FacilityKind.ISLAND_ESTATE;
+            rows.add(CityFreightTerminalRows.parcel(parcel,TransportService.trip(player.server,parcel.trip()),player.getUUID(),
+                    plan.facility(parcel.origin()).map(InfrastructurePlan.Facility::address).orElse(parcel.origin()),
+                    plan.facility(parcel.destination()).map(InfrastructurePlan.Facility::address).orElse(parcel.destination()),
+                    collection==null?parcel.collectionFacility():collection.address(),atCollection,directions));
         }
         if(f.kind()==FacilityKind.FREIGHT_TERMINAL){
-            var plan=InfrastructureServer.planFor(player.serverLevel()).orElseThrow();
-            for(var destination:plan.facilities())if(!destination.id().equals(f.id())&&destination.kind()==FacilityKind.FREIGHT_TERMINAL&&state.property(destination.id())!=null)
-                rows.add(new Row("Delivery to "+destination.address(),List.of("Send the exact stack held in your main hand.","Collect at the destination after its paid freight journey."),List.of(new Action("Send held item","freight_send",destination.id(),""))));
+            var destinations=plan.facilities().stream().filter(d->!d.id().equals(f.id())&&d.kind()==FacilityKind.FREIGHT_TERMINAL&&state.property(d.id())!=null).toList();
+            int pageStart=CityPassengerTicketRows.pageStart(offset,rows.size()+destinations.size());
+            for(var destination:destinations){
+                if(rows.size()<pageStart||rows.size()>=pageStart+CityTerminalNetwork.PAGE_SIZE){rows.add(row(destination.kind().label(),List.of()));continue;}
+                var quote=TransportService.quote(player.server,f.id(),destination.id(),PlayerGuildFunds.balance(player),
+                        EnumSet.of(Mode.FREIGHT_ROAD,Mode.FREIGHT_RAIL,Mode.FREIGHT_WATER,Mode.FREIGHT_AIR));
+                rows.add(CityFreightTerminalRows.offer(destination.id(),destination.address(),player.getUUID(),quote,!player.getMainHandItem().isEmpty()));
+            }
         }
         if(f.kind()==FacilityKind.GOVERNMENT&&(player.hasPermissions(2)||player.server.isSingleplayerOwner(player.getGameProfile()))){
             var transport=TransportService.state(player.server);if(transport!=null){

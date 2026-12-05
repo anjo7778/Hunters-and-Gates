@@ -25,6 +25,8 @@ final class NativeWeaponFundsObservation implements AutoCloseable {
     private final boolean enabled;
     private final NativeWeaponFundsFields fields;
     private final AutoCloseable marketListener;
+    private final NativeWeaponSalaryAudit salaryAudit = new NativeWeaponSalaryAudit();
+    private Map<String, Object> originalSalePayments;
     private HunterEntity body;
     private UUID lot;
     private CommerceState selected;
@@ -51,7 +53,10 @@ final class NativeWeaponFundsObservation implements AutoCloseable {
         this.selected = fixture.state;
         var listener = NativeWeaponFundsEvents.listen(fixture.server, profile, this::nativeMarketDaily);
         this.marketListener = listener;
-        if (!listener.active()) fields.emit("market_listener_unavailable", Map.of("availability", listener.availability));
+        if (!listener.active()) {
+            salaryAudit.invalidate();
+            fields.emit("market_listener_unavailable", Map.of("availability", listener.availability));
+        }
     }
 
     void lot(UUID identity) { lot = identity; }
@@ -59,6 +64,12 @@ final class NativeWeaponFundsObservation implements AutoCloseable {
 
     void beginNativeTicks(long started) {
         nativeStarted = started;
+        originalSalePayments = payments(fixture.state);
+        if (!Boolean.TRUE.equals(originalSalePayments.get("state_present"))
+                || !Integer.valueOf(1).equals(originalSalePayments.get("matching_count"))
+                || !"20".equals(originalSalePayments.get("total_amount"))
+                || !Boolean.FALSE.equals(originalSalePayments.get("truncated"))
+                || !salaryAudit.readyForClaim(seller.state().golds, profile.marketGold)) salaryAudit.invalidate();
         previousMoney = null;
         observe("native_ticks_begin", fixture.state);
     }
@@ -244,9 +255,44 @@ final class NativeWeaponFundsObservation implements AutoCloseable {
     }
 
     private void nativeMarketDaily(boolean entering, long cycle) {
-        if (!closed) compact(entering ? "actual_native_market_daily_enter" : "actual_native_market_daily_return",
+        if (closed) return;
+        if (nativeStarted >= 0) {
+            try {
+                var services = fixture.carrier.hg$getServices();
+                var live = services == null ? null : services.commerce();
+                var observedPayments = payments(live);
+                if (!java.util.Objects.equals(originalSalePayments, observedPayments)) salaryAudit.invalidate();
+                salaryAudit.observe(entering, new NativeWeaponSalaryAudit.Snapshot(
+                        fixture.helper.getLevel().getGameTime(), fixture.data.getSimulationCycle(), cycle,
+                        fixture.data.getHunterProfile(profile.hunterId) == profile, profile.marketGold,
+                        profile.dailySalary, seller.state().golds, live, economics(), observedPayments));
+            } catch (RuntimeException failure) {
+                salaryAudit.invalidate();
+            }
+        }
+        compact(entering ? "actual_native_market_daily_enter" : "actual_native_market_daily_return",
                 Map.of("native_method_cycle_argument", cycle));
     }
+
+    boolean readyForOriginalClaim(CommerceState state) {
+        var services = fixture.carrier.hg$getServices();
+        return services != null && services.commerce() == state
+                && fixture.data.getHunterProfile(profile.hunterId) == profile
+                && originalSalePayments != null && originalSalePayments.equals(payments(state))
+                && salaryAudit.readyForClaim(seller.state().golds, profile.marketGold);
+    }
+
+    boolean conservesOriginalSale(CommerceState state) {
+        var services = fixture.carrier.hg$getServices();
+        var remaining = payments(state);
+        return services != null && services.commerce() == state
+                && fixture.data.getHunterProfile(profile.hunterId) == profile
+                && Integer.valueOf(0).equals(remaining.get("matching_count"))
+                && "0".equals(remaining.get("total_amount"))
+                && salaryAudit.conserves(seller.state().golds, profile.marketGold);
+    }
+
+    long observedSalaryCredits() { return salaryAudit.credits(); }
 
     private void compact(String stage, Map<String, Object> detail) {
         if (closed) return;

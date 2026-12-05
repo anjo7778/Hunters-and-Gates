@@ -309,11 +309,14 @@ public final class NativeSocietyExpandedWeaponGameTests {
                                     && hunter.getMainHandItem().isEmpty() && profile.mainWeaponId.isBlank(),
                             "Later native redraw cannot recreate the consumed original from a remembered item ID");
                     funds.observe("before_native_claim", restored);
+                    helper.assertTrue(funds.readyForOriginalClaim(restored),
+                            "The original exact sale escrow and buyer principal survive independently observed native salaries before claim");
                     var claim = CommerceService.claimProceeds(seller.player, f.data, restored);
                     funds.observe("after_native_claim", restored, java.util.Map.of("claim_ok", claim.ok(), "claim_message", claim.message()));
                     helper.assertTrue(claim.ok(), "The original funded sale has payable proceeds in the restored native escrow");
-                    helper.assertTrue(seller.state().golds + profile.marketGold == 1000,
-                            "The original funded transaction conserves actual native gold: seller="+seller.state().golds+" buyer="+profile.marketGold);
+                    helper.assertTrue(funds.conservesOriginalSale(restored),
+                            "The original funded transaction conserves actual native gold: seller="+seller.state().golds
+                                    +" buyer="+profile.marketGold+" independently observed native salary="+funds.observedSalaryCredits());
                     com.mojang.logging.LogUtils.getLogger().info(
                             "HG_NATIVE_MELEE_COMPAT item={} role={} automaticSelection=true nativeHits={} healthDamage={} nativeAttackAttribute={} nativeSkill={} originalWear={} redrawExact=true brokenRegrowth=false",
                             itemId, role, nativeHits[0], damage[0], attackAttribute[0], skill, original.getDamageValue());

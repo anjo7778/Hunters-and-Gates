@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.test.client.mixin",
+  "plugin": "com.huntersandgates.test.client.mixin.RailProtocolObservationPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["RailPacketContentAccess", "RailTicketAdmissionObservationMixin", "RailExitObservationMixin", "RailAdmissionBoundaryObservationMixin", "RailSimulatorRideObservationMixin"],
+  "client": ["RailNativeProtocolObservationMixin", "RailPacketDispatchObservationMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

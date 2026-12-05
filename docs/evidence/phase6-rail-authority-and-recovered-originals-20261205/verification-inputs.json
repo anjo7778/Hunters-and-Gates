@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "kind": "checkpoint-metadata-verification-inputs",
+  "checker_function": "assembleCheckpointMetadata",
+  "inputs": [
+    {
+      "key": "hash_utility",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/inputs/hash_utility.txt",
+      "size_bytes": 4917,
+      "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+      "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    },
+    {
+      "key": "native",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/input-maps/native.json",
+      "size_bytes": 14824,
+      "sha256": "0c5c2c103ceaeb7edb6dad1ec689adc65fa714a8edc5b03577801c62f99fbc0b",
+      "git_blob": "9fbe0de0e3ed813321ce65e8de16ba004f113573"
+    },
+    {
+      "key": "composition",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/native/root-composition/map.json",
+      "size_bytes": 4341,
+      "sha256": "732d466c34f4cb6f02162ad7c18a590f66b26cdd7b55808e42913e37149c182e",
+      "git_blob": "e22c450fbc2878e556b997e44a0034e097012c18"
+    },
+    {
+      "key": "jr205",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/input-maps/jr205.json",
+      "size_bytes": 5922,
+      "sha256": "a1d4285f1598203139200030a864e74ad82b0b1e1e71275d1ad2cb8a87d4b183",
+      "git_blob": "a043018118b57e429756cfbb8ca366ad71e2f14a"
+    },
+    {
+      "key": "core",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/input-maps/core.json",
+      "size_bytes": 26168,
+      "sha256": "fe0694c80d8b321fa9270281b46838f20cad55d25e612e7776541e0cbc8bcc67",
+      "git_blob": "6775e417abc1137b861316a1f4f45093d40817e9"
+    },
+    {
+      "key": "modern",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/input-maps/modern.json",
+      "size_bytes": 16197,
+      "sha256": "913e8e377fcacde1c9f344828d5288fde8e6070d63a337b27b3615d803f04e96",
+      "git_blob": "0322f65792c753eb476eee0490edc7ca05f52dde"
+    },
+    {
+      "key": "registration",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/registration.json",
+      "size_bytes": 20863,
+      "sha256": "e107f2b34170d183276465e82051145450ece9bccab89cf464f9d1d6582c3fbd",
+      "git_blob": "3b6173879eb1dca7383c8f13bb2404cb9c69bf14"
+    },
+    {
+      "key": "launch_readback",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/launch_readback.json",
+      "size_bytes": 1317,
+      "sha256": "4e7978ed218e41e69a3a270dd90471ddd0517983c501d834804c60af189c0ccb",
+      "git_blob": "023a9a3135eb8ec276d771f32cdfe248bd02d719"
+    },
+    {
+      "key": "ready_contract",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/ready_contract.json",
+      "size_bytes": 4220,
+      "sha256": "e17b4818d50d9e2838c0fa151170110f59255ce9b4f360a69ab4db790ecc71a6",
+      "git_blob": "c6a46d264627c10645fd68af02feeb0c70038ccc"
+    },
+    {
+      "key": "custody",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/custody.json",
+      "size_bytes": 134375,
+      "sha256": "dc0794921d105f44ee7ad5bd7b5ae21d39aefe9711efd029f358c7a927540f0f",
+      "git_blob": "501935c3b7bb85346abc13ed5f8e6c45056305e0"
+    },
+    {
+      "key": "core_chunks",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/log-chunk-manifest.json",
+      "size_bytes": 15905,
+      "sha256": "dae50a93119cb6633002ed2a7a4b905057d5e8ea4fb5d05b39dff93f81e2dc9f",
+      "git_blob": "a25432f61f620770acb14109bf370caef578fa71"
+    },
+    {
+      "key": "core_preservation",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/preservation-proof.json",
+      "size_bytes": 4693,
+      "sha256": "095bb2e74afbc3fbbb41a7690c525279ddb2f34a690aca51b3f694284893fc25",
+      "git_blob": "e872cdf82288481356384bceb851df26ebc1bebb"
+    },
+    {
+      "key": "core_recovery",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/core/recovery.json",
+      "size_bytes": 5504,
+      "sha256": "2b1c64d48ebedc9acf77efff420eed66f1784a375e71cb2023f0579ef601776d",
+      "git_blob": "45cef46f2b1931bfc6c9a801af18927d4d3a590d"
+    },
+    {
+      "key": "modern_recovery",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/recovery.json",
+      "size_bytes": 20421,
+      "sha256": "96a41dd0e48fb6b92284fcd0d968184cdffe0c11877474cb4e597ced98f22909",
+      "git_blob": "3fb2fb2ffaa4a9073bcb8ffaf8c6d4ebf78751fc"
+    },
+    {
+      "key": "modern_binary_limit",
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/modern/saved-git-binary-text-limitation.json",
+      "size_bytes": 1306,
+      "sha256": "b0789434fb2ce6a7d95fb6097c04ecc3c5747feea2dd6aa5e193234e9fa6681c",
+      "git_blob": "4a62fb406e97f7a49adfb230e24f659cfa622672"
+    }
+  ],
+  "execution": "Pass the complete UTF-8 bodies keyed by inputs[].key to the pure checker. It returns the original 190-row payload plan. It performs no fetch, decode, native execution, or mutation.",
+  "limits": "The checker verifies the complete metadata inputs and their claims. It does not reread large original payloads or independently repeat historic content verification."
+}

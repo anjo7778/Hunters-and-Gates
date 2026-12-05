@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "root-bounded-native-authority-mutation-observation-scope",
+  "status": "AUTHORIZED_SOURCE_IMPLEMENTATION_NOT_RUNTIME",
+  "prior_proposal": "dd6aea27ce1d8e82bdb0e8fff5d60db50bb245eb",
+  "finding": "Native's retained Vehicle.updateRidingEntities callback reports an original true branch invoking Simulator.ride(UUID, Vehicle.id) and false branch invoking Simulator.stopRiding(UUID). The supplied long is stored by ride; stopRiding removes the mapping. Exact retained body/descriptor binding remains required in the final source review.",
+  "change": "Observe both exact original method invocations for the currently armed UUID and already-observed actual Simulator receiver, while the selected context remains current. Retain ride's actual supplied vehicle even when different from the context's selected vehicle. Retain stopRiding's actual UUID and explicit remove operation.",
+  "retention": "The same two former ride roles become first/latest authority-mutation roles shared by put/remove. Total24 roles,2 contexts,2 active captures per kind,32768-byte component and131072-byte parent bounds remain unchanged. Explicit operation and actual arguments distinguish the calls. Intermediate operations may be omitted.",
+  "limits": "No new query, map lookup, world access, actor lookup, native call, task, timer, input or behavior change. Call each original once outside observer locks; preserve its result/exception and finally cleanup. This observes invocation/return, not unique packet causation or continuing authority. No different-vehicle or removal call is asserted to have occurred in the previous episode.",
+  "additional_hooks_allowed": [
+    "exact existing Simulator.stopRiding(UUID) only"
+  ],
+  "pending": [
+    "Retained descriptor/body binding",
+    "Complete source and no-throw lifecycle review",
+    "Whole field-union/escaping/cap projection",
+    "Independent peer",
+    "Exact composition and launch gates"
+  ],
+  "ref_actions": 0,
+  "native_execution": 0
+}

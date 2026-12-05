@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "kind": "jr205_actual_saved_log_decoder_binding",
+  "source": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "helper": {
+    "commit": "5190e7e72c52e7670796c4664e4054b5d1eae267",
+    "tree": "9851643ee62c6bee3e6c29531f44d14cc1969177",
+    "run": 47529295442,
+    "job": 145702674370,
+    "attempt": 1,
+    "conclusion": "success"
+  },
+  "inputs": {
+    "saved_helper_log": {
+      "size_bytes": 216439,
+      "sha256": "5dbb4c82ae88a26d68aa575449e2dc6270a2b801e8afd3c739b22f9cf4af9982",
+      "git_blob": "c22d363bca5a529a76514887721b9539a8993ceb"
+    },
+    "custody": {
+      "size_bytes": 1434,
+      "sha256": "1e07a425c21bbdbc9ff5303425bbc8fc0cbed10ff7d55378ecd9c749a238bbb3",
+      "git_blob": "62069e141e2198909e3f95845e70e6a3d190af0e"
+    },
+    "registration": {
+      "size_bytes": 19431,
+      "sha256": "7265938c632c448d34725dc952890188199ba442f36ca14bac26a37735c49757",
+      "git_blob": "e1eb4ae4508ea635a52f43c0d350691c5f63435d"
+    },
+    "terminal": {
+      "size_bytes": 19781,
+      "sha256": "3e8e27debda34a011699d10bf375193f0938512e32b04736486e1daf49a78920",
+      "git_blob": "729d1f6f958f6ee83ef1388f4e1d218808ab395f"
+    },
+    "source_binding": {
+      "size_bytes": 3174,
+      "sha256": "e0e7e3b64128e9a1512bbb70f745402de4f5c540e11af4829606cfa2208506aa",
+      "git_blob": "b0b5e08720e19c6a8f841b83036e1bc33ae0927b"
+    },
+    "filled_contract": {
+      "size_bytes": 4685,
+      "sha256": "e4a9df99df0fee98449b940128c91b56f938aa769384a52acbc1f123f98cf0b6",
+      "git_blob": "69ed2fb0ab166619b3b29eba047b69cac13c00b6"
+    },
+    "ready_spec": {
+      "size_bytes": 1882,
+      "sha256": "0a849cb8d30821cb5b71299144c6d0250c0e60dab32b0e2d30ea79194b81c66f",
+      "git_blob": "1647d867b992cf32000045b2ecd4a381c306eeb9"
+    },
+    "decoder": {
+      "size_bytes": 32509,
+      "sha256": "7d629ab302d3f66bf500cc9ed66715b8d9ed0ffdac6275e2555012fa6ee9408a",
+      "git_blob": "7013b36a325dc1e63de7c9b6d638a13e5c60abce"
+    },
+    "strict_utility": {
+      "size_bytes": 27400,
+      "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+      "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+    },
+    "gzip_wrapper": {
+      "size_bytes": 4394,
+      "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+      "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+    },
+    "pako": {
+      "size_bytes": 111926,
+      "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+      "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+    },
+    "git_utility": {
+      "size_bytes": 4917,
+      "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+      "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    }
+  },
+  "expected_decoder_arguments": {
+    "originalSpec": {
+      "schema": 1,
+      "ready": true,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "f205fd1c8b3f6332983616c77af81b6957345a85",
+      "source_tree": "8c53787058e3c79c72a8d1511447913462190a61",
+      "event_head": "f205fd1c8b3f6332983616c77af81b6957345a85",
+      "source_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+      "source_role": "push_head",
+      "source_event": "push",
+      "source_branch": "diagnostic/phase6-combined157af-journey-charter-observation-20261205",
+      "source_workflow": ".github/workflows/phase6-combined157af-journey-charter-observation.yml",
+      "run_id": 47521769408,
+      "run_attempt": 1,
+      "run_terminal_required": true,
+      "run_conclusion": "failure",
+      "job_id": 145679491520,
+      "job_name": "rendered-journeys",
+      "job_conclusion": "failure",
+      "artifact_id": 15934103124,
+      "artifact_name": "huntersgates-modern-journeys-f205fd1c8b3f6332983616c77af81b6957345a85",
+      "artifact_bytes": 11788855,
+      "artifact_sha256": "b05352f3573f47367c6fbb6f41e35b1cc39bdea0331a24a9828bd9b63ace7999",
+      "expected_seed": 24,
+      "expected_country_size": 1024,
+      "helper_branch": "diagnostic/phase6-journeyf205-rail-originals-20261205",
+      "helper_parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+      "original_full_job_log": {
+        "git_blob": "6032501a1103b2c59a918c5e4057265daf7f9340",
+        "bytes": 2401702,
+        "sha256": "08383d32e00d872c082c9553b8c7b8f6e717461e16baba5b119fdb5641ede6b9",
+        "scope": "Root retrieved this original exactly once, preserved the complete untouched body and verified full saved-Git readback before analysis. The original log endpoint remains spent. This inspector never requests it or an alternate original endpoint.",
+        "retrieval_receipt_blob": "a983d1810e794ab396a2c72d9231f7e108abff4d"
+      },
+      "terminal_metadata_blob": "b7bbbe6f332d001d161f5a075555da39d5c5d080",
+      "artifact_metadata_blob": "b7bbbe6f332d001d161f5a075555da39d5c5d080"
+    },
+    "inspectionCommit": "5190e7e72c52e7670796c4664e4054b5d1eae267",
+    "inspectionRun": 47529295442,
+    "inspectionJob": 145702674370,
+    "readerLog": {
+      "bytes": 216439,
+      "sha256": "5dbb4c82ae88a26d68aa575449e2dc6270a2b801e8afd3c739b22f9cf4af9982",
+      "git_blob": "c22d363bca5a529a76514887721b9539a8993ceb"
+    }
+  },
+  "checks": {
+    "all_saved_input_git_hashes_exact": true,
+    "whole_saved_helper_log_size_sha256_exact": true,
+    "terminal_run_job_source_and_registration_exact": true,
+    "root_custody_complete_original_save_readback_bound": true,
+    "unchanged_reviewed_decoder_evaluated": true,
+    "unchanged_reviewed_dependencies_evaluated": true,
+    "strict_saved_log_identity_and_frame_order_end_hash_checks": true,
+    "all_declared_exports_accounted_for": true,
+    "gzip_original_bytes_verified": true,
+    "original_report_raw_parse": {
+      "state": "strict_utf8_json_parsed",
+      "gzip_original_bytes_verified": true,
+      "unrelated_numbers_rewritten": false
+    },
+    "derived_whole_section_replay": {
+      "derived_document_bytes_verified": true,
+      "raw_original_report_available": true,
+      "section_key": "journey_movement_chunk_observation",
+      "section_present": false,
+      "whole_value_replayed_from_original": true,
+      "native_acceptance_granted": false,
+      "scope": "Derived JSON is separate from the authoritative complete original report. Missing, stale, capped or unavailable original observer evidence is not absence of native calls.",
+      "parse": {
+        "state": "strict_utf8_json_parsed",
+        "gzip_uncompressed_bytes_verified": true,
+        "raw_report_values_not_rewritten": true
+      }
+    }
+  },
+  "original_endpoint_requests_by_this_decoder": 0,
+  "retained_copy_requests": 0,
+  "native_or_ref_actions": false
+}

@@ -1,0 +1,14 @@
+{
+  "native_rail_protocol_observation": {
+    "rail_admission_boundaries": {
+      "schema": 1,
+      "kind": "rail_admission_boundaries_v1",
+      "closed": true,
+      "output_cap_exceeded": true,
+      "attempted_bytes": 148560,
+      "output_bytes_limit": 32768,
+      "calls_created": 999999999999999,
+      "observer_errors": 999999999999999
+    }
+  }
+}

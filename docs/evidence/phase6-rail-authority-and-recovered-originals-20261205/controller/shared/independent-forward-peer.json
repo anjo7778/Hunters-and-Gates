@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "independent-root-rail-default-off-build-composition-peer",
+  "reviewer": "merge_client_acceptance",
+  "conclusion": "CLEAR",
+  "scope": "Source-only independent review of root-authored diagnostic and eventual build composition; no source modification or execution.",
+  "inputs": {
+    "derivation": {
+      "size_bytes": 3133,
+      "sha256": "05ac4dac389cefb8cf9d7aed66bcd1940253257a2d59bb09233473888d50f2ba",
+      "git_blob": "27eab58e68a249b5aeb2782685e5b0a598ca9db7"
+    },
+    "baseline_diagnostic": {
+      "size_bytes": 71426,
+      "sha256": "b5e43fd4338cef4314f2966684b63463e6d56e0b168b4e72d1632a2eb27a59be",
+      "git_blob": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240"
+    },
+    "baseline_eventual": {
+      "size_bytes": 71740,
+      "sha256": "13c690ced374c6374f6f33204c9f69a88455b8108677325375eb0c54abdba47c",
+      "git_blob": "7aa4d1d9f353ed64fba9ed900df2bd08ed1d4d6e"
+    },
+    "candidate_diagnostic": {
+      "size_bytes": 71878,
+      "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+      "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+    },
+    "candidate_eventual": {
+      "size_bytes": 72192,
+      "sha256": "966ffab4b1082f0905ab52afdeda0591d37e5d37e0dbaf21ff32861c74f72f45",
+      "git_blob": "4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7"
+    }
+  },
+  "exact_inserted_text": "            systemProperty 'huntersgates.railProtocolObservation', providers.gradleProperty('railProtocolObservation').getOrElse('false')\n            systemProperty 'huntersgates.railAdmissionBoundaryObservation', providers.gradleProperty('railAdmissionBoundaryObservation').getOrElse('false')\n            systemProperty 'huntersgates.railBoardingControllerObservation', providers.gradleProperty('railBoardingControllerObservation').getOrElse('false')\n",
+  "derivations": [
+    {
+      "base": {
+        "size_bytes": 71426,
+        "sha256": "b5e43fd4338cef4314f2966684b63463e6d56e0b168b4e72d1632a2eb27a59be",
+        "git_blob": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240"
+      },
+      "result": {
+        "size_bytes": 71878,
+        "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+        "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+      },
+      "utf16_offset": 18987,
+      "removed": "",
+      "inserted": "            systemProperty 'huntersgates.railProtocolObservation', providers.gradleProperty('railProtocolObservation').getOrElse('false')\n            systemProperty 'huntersgates.railAdmissionBoundaryObservation', providers.gradleProperty('railAdmissionBoundaryObservation').getOrElse('false')\n            systemProperty 'huntersgates.railBoardingControllerObservation', providers.gradleProperty('railBoardingControllerObservation').getOrElse('false')\n"
+    },
+    {
+      "base": {
+        "size_bytes": 71740,
+        "sha256": "13c690ced374c6374f6f33204c9f69a88455b8108677325375eb0c54abdba47c",
+        "git_blob": "7aa4d1d9f353ed64fba9ed900df2bd08ed1d4d6e"
+      },
+      "result": {
+        "size_bytes": 72192,
+        "sha256": "966ffab4b1082f0905ab52afdeda0591d37e5d37e0dbaf21ff32861c74f72f45",
+        "git_blob": "4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7"
+      },
+      "utf16_offset": 19301,
+      "removed": "",
+      "inserted": "            systemProperty 'huntersgates.railProtocolObservation', providers.gradleProperty('railProtocolObservation').getOrElse('false')\n            systemProperty 'huntersgates.railAdmissionBoundaryObservation', providers.gradleProperty('railAdmissionBoundaryObservation').getOrElse('false')\n            systemProperty 'huntersgates.railBoardingControllerObservation', providers.gradleProperty('railBoardingControllerObservation').getOrElse('false')\n"
+    }
+  ],
+  "preserved_prior_forwards": [
+    {
+      "property": "arsenalPlayerLifecycleObservation",
+      "line": "systemProperty 'huntersgates.arsenalPlayerLifecycleObservation', providers.gradleProperty('arsenalPlayerLifecycleObservation').getOrElse('false')",
+      "block": "gameTestServer"
+    },
+    {
+      "property": "nativeEntityPromotionObservation",
+      "line": "systemProperty 'huntersgates.nativeEntityPromotionObservation', providers.gradleProperty('nativeEntityPromotionObservation').getOrElse('false')",
+      "block": "gameTestServer"
+    },
+    {
+      "property": "journeyCharterAvailabilityObservation",
+      "line": "systemProperty 'huntersgates.journeyCharterAvailabilityObservation', providers.gradleProperty('journeyCharterAvailabilityObservation').getOrElse('false')",
+      "block": "modernClientSmoke"
+    }
+  ],
+  "checks_passed": 32,
+  "checks": [
+    "exact three named default-off properties",
+    "pair1 complete baseline identity",
+    "pair1 complete result identity",
+    "pair1 pure addition, exactly452UTF8bytes/3lines",
+    "pair1 whole forward exact",
+    "pair1 whole inverse exact",
+    "pair1 unique original modernClientSmoke block",
+    "pair1 insertion wholly in original modernClientSmoke block",
+    "pair1 immediately follows unchanged charter forward",
+    "pair1 railProtocolObservation exactsingledefaultfalse",
+    "pair1 railAdmissionBoundaryObservation exactsingledefaultfalse",
+    "pair1 railBoardingControllerObservation exactsingledefaultfalse",
+    "pair1 unchanged pre-insertion bytes",
+    "pair1 unchanged post-insertion bytes",
+    "pair2 complete baseline identity",
+    "pair2 complete result identity",
+    "pair2 pure addition, exactly452UTF8bytes/3lines",
+    "pair2 whole forward exact",
+    "pair2 whole inverse exact",
+    "pair2 unique original modernClientSmoke block",
+    "pair2 insertion wholly in original modernClientSmoke block",
+    "pair2 immediately follows unchanged charter forward",
+    "pair2 railProtocolObservation exactsingledefaultfalse",
+    "pair2 railAdmissionBoundaryObservation exactsingledefaultfalse",
+    "pair2 railBoardingControllerObservation exactsingledefaultfalse",
+    "pair2 unchanged pre-insertion bytes",
+    "pair2 unchanged post-insertion bytes",
+    "same exact452byte insertion in both outputs",
+    "eventual preserves original arsenalPlayerLifecycleObservation",
+    "eventual preserves original nativeEntityPromotionObservation",
+    "eventual preserves original journeyCharterAvailabilityObservation",
+    "diagnostic preserves only existing charter of three prior observation forwards"
+  ],
+  "findings": [
+    "Each complete output reconstructs by the same 452-byte/three-line insertion, and deleting that insertion exactly restores its whole baseline.",
+    "The insertion is immediately after the existing charter forward inside modernClientSmoke, before its original programArguments line. Each property uses its exact Gradle -P name and getOrElse('false').",
+    "The diagnostic preserves the existing charter forward. The eventual composition additionally preserves the earlier Arsenal and promotion forwards in gameTestServer; their bytes and all unrelated content are unchanged."
+  ],
+  "limits": [
+    "No Gradle/JVM/Mixin/native execution or effective-property runtime claim.",
+    "This clears only the two build compositions. Final native/controller source packages, actual candidate composition and hosted validation remain separate gates.",
+    "No ref, workflow launch, archive, original-log or retained-copy endpoint action."
+  ]
+}

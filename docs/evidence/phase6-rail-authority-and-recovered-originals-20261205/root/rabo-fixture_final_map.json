@@ -1,0 +1,111 @@
+{
+  "schema": "phase6.f205.rail-controller-source-map.v1",
+  "source_parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "scope": "Four frozen fixture files only; root owns build/workflow/native composition.",
+  "changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "base": null,
+      "candidate": {
+        "size_bytes": 22325,
+        "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+        "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+      },
+      "complete_saved_readback": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "base": {
+        "size_bytes": 155994,
+        "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+        "git_blob": "3e85d43bf1396765eb5caf9db348184867248830"
+      },
+      "candidate": {
+        "size_bytes": 163071,
+        "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+        "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+      },
+      "complete_saved_readback": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "base": {
+        "size_bytes": 57516,
+        "sha256": "cf705198fa416d5f9457d0015b2eab37cc9180fc83934963d3ef76d9dd72e9f3",
+        "git_blob": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"
+      },
+      "candidate": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "complete_saved_readback": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "base": {
+        "size_bytes": 23249,
+        "sha256": "6e7bcec5009299a9d556135e3f34af8bb849492e77ff05f721805ac51cdf182d",
+        "git_blob": "09def248a2eb5d7f361f6bad4f92a55024d8cf60"
+      },
+      "candidate": {
+        "size_bytes": 28146,
+        "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+        "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+      },
+      "complete_saved_readback": true
+    }
+  ],
+  "source_counts": {
+    "replace": 3,
+    "add": 1,
+    "delete": 0
+  },
+  "default_off_property": "huntersgates.railBoardingControllerObservation",
+  "root_shared_forwarding": {
+    "size_bytes": 3133,
+    "sha256": "05ac4dac389cefb8cf9d7aed66bcd1940253257a2d59bb09233473888d50f2ba",
+    "git_blob": "27eab58e68a249b5aeb2782685e5b0a598ca9db7"
+  },
+  "root_diagnostic_build": {
+    "size_bytes": 71878,
+    "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+    "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+  },
+  "root_forwarding_peer": {
+    "size_bytes": 7304,
+    "sha256": "cd20eef85b0d70fd1af4f6eecdae56e676e746c1159ee4ab0bac9574dba553ec",
+    "git_blob": "ba7e11619b5e0461da175e72e6fb7aca52678062"
+  },
+  "indexed": {
+    "size_bytes": 46649,
+    "sha256": "185da497b3925d7c843e1e43d00412bcc43167ad2fc17e3811d5876cb5fa3691",
+    "git_blob": "533a87f1d9c82f81f2a92c39487fc013665b6542"
+  },
+  "unified": {
+    "size_bytes": 52245,
+    "sha256": "b84cec1db830f58ae22f54b8b4f41966989547b52ea8c3797947bf131c72951b",
+    "git_blob": "2f4657de8670e48a9550d585a599234fd638a906"
+  },
+  "projection": {
+    "size_bytes": 141238,
+    "sha256": "a46fbdf97b2f6833d463e82ee8242d6ce7628989581a4693f702b2d80ea24304",
+    "git_blob": "82e7dfd07a65ba33d8023e74e77881fd35d0f715"
+  },
+  "projection_script": {
+    "size_bytes": 9467,
+    "sha256": "9c154923aa8dada787957691621745574bdb3edfb80d6e8401e085df207788ef",
+    "git_blob": "0539f522716aec766043ed0e4a7aae016a08a965"
+  },
+  "native_execution": false,
+  "refs_changed": false,
+  "original_requests": false
+}

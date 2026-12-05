@@ -1,0 +1,248 @@
+{
+  "schema": "phase6.modern42.arsenal-lifecycle-interpretation.v1",
+  "reviewer": "phase6_ci_audit",
+  "scope": "Bounded complementary interpretation of the complete preserved Arsenal lifecycle JSON against exact current writer and fixture. No original acquisition, decoder replay, native execution or source modification.",
+  "inputs": [
+    {
+      "role": "record",
+      "path": null,
+      "size_bytes": 4707,
+      "sha256": "59c88b57195deb89db03128d3b6a32264e54def7d29241268b5f09abf565278f",
+      "git_blob": "c0bb31ebdcee2c2946eca269be0eeca2c6345c36",
+      "complete_saved_body_rehashed": true
+    },
+    {
+      "role": "writer",
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "size_bytes": 29195,
+      "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+      "git_blob": "8a811b3a2f177fa701878133aeb32063139b599b",
+      "complete_saved_body_rehashed": true
+    },
+    {
+      "role": "fixture",
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "size_bytes": 8648,
+      "sha256": "6994269993d669969dd033e4ea7e0f7af591b60d50344bb0ac1149f851d481c0",
+      "git_blob": "9f83841722d02ace5e6eff2f61b0b6f55d64fef3",
+      "complete_saved_body_rehashed": true
+    },
+    {
+      "role": "death_mixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerDeathObservationMixin.java",
+      "size_bytes": 2143,
+      "sha256": "3568ffe7cc38fb39b49a9d347a771b7e57c94d53d39f85c6c3940eee5d63e804",
+      "git_blob": "9070aaf11e51d753cb792fbafc0034da1c578477",
+      "complete_saved_body_rehashed": true
+    },
+    {
+      "role": "removal_mixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerRemovalObservationMixin.java",
+      "size_bytes": 1234,
+      "sha256": "97cc41d602481275db1918a35967aad10feb5a1ca1c6ff2a893935b4beff3f26",
+      "git_blob": "154df4da275d26715847bea7499edda0a6b76301",
+      "complete_saved_body_rehashed": true
+    },
+    {
+      "role": "finish_mixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerTestFinishObservationMixin.java",
+      "size_bytes": 861,
+      "sha256": "b6fa78f6f24c806bbd0f5c6642af169db02530f44135bfb377d1f158d0f8f1d5",
+      "git_blob": "cf3762b43a9d1386c79b8eda0f67ad32d455667e",
+      "complete_saved_body_rehashed": true
+    },
+    {
+      "role": "recovery",
+      "path": null,
+      "size_bytes": 20421,
+      "sha256": "96a41dd0e48fb6b92284fcd0d968184cdffe0c11877474cb4e597ced98f22909",
+      "git_blob": "3fb2fb2ffaa4a9073bcb8ffaf8c6d4ebf78751fc",
+      "complete_saved_body_rehashed": true
+    }
+  ],
+  "original_record": "{\n  \"schema\": 1,\n  \"kind\": \"arsenal_player_lifecycle_observation_v1\",\n  \"source_commit\": \"42f07e78c0ed0fde926e70c55bb56d03585631a9\",\n  \"enabled\": true,\n  \"close_reason\": \"original_trial_close\",\n  \"original_body\": {\n    \"uuid\": \"e6a9c913-f3b3-4dfd-8362-92e5854959ab\",\n    \"entity_id\": 178,\n    \"class\": \"net.minecraft.server.level.ServerPlayer\",\n    \"dimension\": \"minecraft:overworld\"\n  },\n  \"original_test_timeout_ticks\": 25000,\n  \"original_outcome_delay_ticks\": 110,\n  \"original_quiet_delay_ticks\": 590,\n  \"setup_ticks_before_arm\": 61,\n  \"pre_arm_history\": \"unobserved; an initially dead or removed body has no earlier cause recorded\",\n  \"state_scope\": \"Separate direct body reads at an observation point; not an atomic snapshot or a native death verdict\",\n  \"event_scope\": \"Actual original CommonHooks return: true means event canceled, false permits continuation; neither alone proves death\",\n  \"removal_scope\": \"Original supplied/prior/actual field reasons; a lifecycle reason is not a damage mechanism\",\n  \"cleanup_scope\": \"Capture closes before original Trial cleanup or at original test finish; observer never invokes fixture cleanup\",\n  \"initial\": {\n    \"phase\": \"armed\",\n    \"last_cast_context\": \"none\",\n    \"completed_outcomes\": 0,\n    \"game_test_tick\": 0,\n    \"game_time\": 16707,\n    \"server_tick\": 16707,\n    \"nano\": \"289318765323\",\n    \"body_tick\": 0,\n    \"health\": 20.0,\n    \"alive\": true,\n    \"removed\": false,\n    \"removal_reason\": null,\n    \"same_level_reference\": true,\n    \"position\": [\n      -4915860.5,\n      -58.0,\n      -7310911.5\n    ]\n  },\n  \"first_callback_observed_unwell\": null,\n  \"latest_captured_cast_entry\": {\n    \"phase\": \"cast_entry\",\n    \"last_cast_context\": \"arsenal_infinite_blade_dominion\",\n    \"completed_outcomes\": 33,\n    \"game_test_tick\": 22540,\n    \"game_time\": 39247,\n    \"server_tick\": 39247,\n    \"nano\": \"312788833506\",\n    \"body_tick\": 22540,\n    \"health\": 20.0,\n    \"alive\": true,\n    \"removed\": false,\n    \"removal_reason\": null,\n    \"same_level_reference\": true,\n    \"position\": [\n      -4915860.5,\n      -58.0,\n      -7310911.5\n    ]\n  },\n  \"terminal_before_cleanup\": {\n    \"phase\": \"scheduled_callback\",\n    \"last_cast_context\": \"arsenal_infinite_blade_dominion\",\n    \"completed_outcomes\": 33,\n    \"game_test_tick\": 22665,\n    \"game_time\": 39372,\n    \"server_tick\": 39372,\n    \"nano\": \"312877116796\",\n    \"body_tick\": 22665,\n    \"health\": 20.0,\n    \"alive\": true,\n    \"removed\": false,\n    \"removal_reason\": null,\n    \"same_level_reference\": true,\n    \"position\": [\n      -4915860.5,\n      -58.0,\n      -7310911.5\n    ]\n  },\n  \"counts\": {\n    \"boundaries\": 68191,\n    \"boundary_omitted\": 0,\n    \"cast_entries\": 42,\n    \"cast_entries_omitted\": 0,\n    \"fixture_tick_entry_boundaries\": 22665,\n    \"fixture_tick_return_boundaries\": 22665,\n    \"fixture_doTick_entry_boundaries\": 22665,\n    \"fixture_doTick_return_boundaries\": 22665,\n    \"death_entries\": 0,\n    \"death_capture_attempts\": 0,\n    \"death_capture_omitted\": 0,\n    \"death_normal_captured\": 0,\n    \"death_abrupt_captured\": 0,\n    \"nested_death_masked\": 0,\n    \"removal_entries\": 0,\n    \"removal_capture_attempts\": 0,\n    \"removal_capture_omitted\": 0,\n    \"removal_normal_captured\": 0,\n    \"removal_abrupt_captured\": 0,\n    \"nested_removal_masked\": 0,\n    \"death_completion_unobserved\": 0,\n    \"removal_completion_unobserved\": 0,\n    \"wrong_thread\": 0,\n    \"wrong_world\": 0,\n    \"observer_errors\": 0,\n    \"counter_overflow\": false,\n    \"process_arm_errors\": 0,\n    \"process_overlapping_arms\": 0\n  },\n  \"death_records\": [],\n  \"removal_records\": [],\n  \"death_retained\": 0,\n  \"death_details_not_retained\": 0,\n  \"removal_retained\": 0,\n  \"removal_details_not_retained\": 0,\n  \"first_death_sequence\": null,\n  \"first_uncanceled_event_sequence\": null,\n  \"first_unwell_normal_return_sequence\": null,\n  \"first_abrupt_death_sequence\": null,\n  \"first_actual_removal_sequence\": null,\n  \"first_death_stack\": [],\n  \"death_stack_attempted\": false,\n  \"death_stack_available\": false,\n  \"death_stack_more\": false,\n  \"death_stack_truncated_frames\": 0,\n  \"first_actual_removal_stack\": [],\n  \"removal_stack_attempted\": false,\n  \"removal_stack_available\": false,\n  \"removal_stack_more\": false,\n  \"removal_stack_truncated_frames\": 0,\n  \"limits\": {\n    \"line_chars\": 512,\n    \"cast_entries\": 128,\n    \"call_capture_per_kind\": 64,\n    \"context_chars\": 48,\n    \"stack_frames\": 16,\n    \"utf8_bytes\": 32768,\n    \"text_chars\": 128,\n    \"boundary_reads\": 80000\n  },\n  \"capture_scope\": \"Latest means latest captured within each fixed call/read cap; normal/abrupt counts cover completed observations only\",\n  \"not_observed_scope\": \"Null/empty records are not proof of absence when pre-arm, masked, incomplete, omitted or unavailable\"\n}\n",
+  "findings": [
+    {
+      "topic": "Actual held body and observed interval",
+      "finding": "The record identifies ServerPlayer e6a9c913-f3b3-4dfd-8362-92e5854959ab, entity178, Overworld. It starts at GameTest/body tick0 and closes at22665. Initial, last retained cast entry22540 and terminal22665 show health20, alive=true, removed=false, null stored removal reason, and the original level reference. These are separate direct reads, not atomic or continuous health observations."
+    },
+    {
+      "topic": "Boundary coverage",
+      "finding": "All68,191 boundary observations are within the80,000 read cap, with zero boundary omissions;42 cast entries are below128. Each original fixture tick/doTick entry and normal-return boundary count is22,665. first_callback_observed_unwell is null; source tests alive/removed at these accepted boundaries, not loss of health. No observer, wrong-thread, wrong-world, overflow, arm or overlap error is recorded."
+    },
+    {
+      "topic": "First damage",
+      "finding": "No first damage mechanism or time is measured. The observer is bound to ServerPlayer.die, its actual CommonHooks.onLivingDeath call, and Entity.setRemoved, not every hurt operation. The fixture retains original hurt/arrow actions. Health20 at the three retained snapshots cannot exclude transient damage or recovery."
+    },
+    {
+      "topic": "Death and cancellation",
+      "finding": "No matching instrumented death entry, normal/abrupt completion, masked call, incomplete completion or cap omission was recorded. All first-death/event/unwell-return sequence fields are null and no death stack was attempted. There is no actual cancellation result to interpret; null does not mean an uncanceled event. A canceled event would still be distinct from actual sampled dead/removed state."
+    },
+    {
+      "topic": "Removal and cleanup",
+      "finding": "No matching instrumented setRemoved entry or actual stored-reason transition was recorded before close. Terminal removed=false and stored reason=null agree. close_reason=original_trial_close means this record was emitted before the fixture's original cleanup/discard path; it does not assert absence of later cleanup removal."
+    },
+    {
+      "topic": "Finish and outcome",
+      "finding": "The selected close path is Trial.close, not the GameTestInfo.finish fallback. On the success path the fixture emits before calling h.succeed; failure cleanup can also invoke Trial.close. Therefore this lifecycle record is not itself the pass verdict. Its terminal context is scheduled_callback, last cast arsenal_infinite_blade_dominion and33 completed outcomes; the separate XML owns final acceptance."
+    },
+    {
+      "topic": "Cross-episode limit",
+      "finding": "This actual isolated42f07 evidence does not reproduce the prior canonical Arsenal failure and cannot establish a repair. The declared61 setup-tick pre-arm gap and after-close cleanup are outside capture. No behavioral correction follows from this record."
+    }
+  ],
+  "proof": {
+    "checks": {
+      "source42": true,
+      "full_record_not_fallback": true,
+      "actual_trial_close": true,
+      "healthy_retained_samples": true,
+      "first_unwell_null": true,
+      "within_boundary_cap": true,
+      "within_cast_cap": true,
+      "original_tick_pairs": true,
+      "all_zero_exclusion_and_call_counters": true,
+      "empty_retained_histories": true,
+      "no_first_sequence": true,
+      "no_stack_attempts": true,
+      "terminal_tick_and_outcomes": true,
+      "context_ended_with_dominion": true,
+      "single_body_identity": true,
+      "unwell_is_not_health_loss": true,
+      "fixture_has_original_hurt": true,
+      "close_before_cleanup": true,
+      "close_before_succeed": true
+    },
+    "passed": 19,
+    "failed": 0,
+    "processing": "JSON.parse only of already preserved ordinary JSON plus source text/hash comparisons; no executable decoder or hosted-log parser."
+  },
+  "excerpts": [
+    {
+      "label": "Complete boundary observation",
+      "source": {
+        "size_bytes": 29195,
+        "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+        "git_blob": "8a811b3a2f177fa701878133aeb32063139b599b"
+      },
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "first_line": 99,
+      "last_line": 123,
+      "start_utf8": 4495,
+      "end_utf8": 5855,
+      "identity": {
+        "size_bytes": 1360,
+        "sha256": "2f951d7fdd6825dc85d95733cebc0997bc5ce85aaf4c812d781ac914e59fd68b",
+        "git_blob": "d6674d1905493f87baf75b86e4fbdc7a9697ec3e"
+      },
+      "text": "    public static void boundary(Object token,String phase,String ability,int outcomes){\n        if(!ENABLED||!(token instanceof Scope s))return;\n        try{\n            synchronized(LOCK){\n                if(!valid(s))return;\n                s.phase=context(phase);if(ability!=null)s.ability=context(ability);s.outcomes=outcomes;\n                s.boundaries=increment(s,s.boundaries);\n                if(\"tick_entry\".equals(phase))s.tickEntry=increment(s,s.tickEntry);\n                if(\"tick_return_doTick_entry\".equals(phase)){\n                    s.tickReturn=increment(s,s.tickReturn);s.doTickEntry=increment(s,s.doTickEntry);\n                }\n                if(\"doTick_return\".equals(phase))s.doTickReturn=increment(s,s.doTickReturn);\n                if(s.boundaries>MAX_BOUNDARIES){s.boundaryOmitted=increment(s,s.boundaryOmitted);return;}\n                if(s.firstUnwell==null&&(!s.actor.isAlive()||s.actor.isRemoved())){\n                    s.firstUnwell=snapshot(s);\n                }\n                if(\"cast_entry\".equals(phase)){\n                    s.castEntries=increment(s,s.castEntries);\n                    if(s.castEntries<=MAX_CAST_ENTRIES)s.latestCast=snapshot(s);\n                    else s.castEntriesOmitted=increment(s,s.castEntriesOmitted);\n                }\n            }\n        }catch(Throwable unavailable){error(s);}\n    }\n\n"
+    },
+    {
+      "label": "Complete close/emit/release path",
+      "source": {
+        "size_bytes": 29195,
+        "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+        "git_blob": "8a811b3a2f177fa701878133aeb32063139b599b"
+      },
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "first_line": 283,
+      "last_line": 308,
+      "start_utf8": 13884,
+      "end_utf8": 15061,
+      "identity": {
+        "size_bytes": 1177,
+        "sha256": "b1a0c148ea6b7b101ed1420a2f878bbf33da0ff1ffca4f37cdf63a4d053bea27",
+        "git_blob": "fdb4717d5425dec8941a5a85b7237ee35d7e2fc6"
+      },
+      "text": "    private static void finish(Scope s,String why){\n        Map<String,Object> output=null;\n        try{\n            synchronized(LOCK){\n                if(active!=s||s.closed)return;\n                if(s.owner!=Thread.currentThread()){s.wrongThread=increment(s,s.wrongThread);return;}\n                s.closed=true;active=null;\n                try{s.terminal=snapshot(s);}catch(Throwable unavailable){s.errors=increment(s,s.errors);}\n                markActive(DEATH.get(),s);markActive(REMOVAL.get(),s);\n                output=report(s,context(why));\n            }\n            if(output!=null)emit(output);\n        }catch(Throwable unavailable){\n            try{LogUtils.getLogger().warn(\"HG_ARSENAL_PLAYER_LIFECYCLE_UNAVAILABLE {}\",text(unavailable.getClass().getName()));}\n            catch(Throwable ignored){}\n        }finally{\n            synchronized(LOCK){\n                if(s.closed){\n                    Call death=DEATH.get();if(death!=null&&death.scope==s)clear(death,DEATH);\n                    Call removal=REMOVAL.get();if(removal!=null&&removal.scope==s)clear(removal,REMOVAL);\n                    release(s);\n                }\n            }\n        }\n    }\n\n"
+    },
+    {
+      "label": "Complete direct-state snapshot",
+      "source": {
+        "size_bytes": 29195,
+        "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+        "git_blob": "8a811b3a2f177fa701878133aeb32063139b599b"
+      },
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "first_line": 376,
+      "last_line": 387,
+      "start_utf8": 21130,
+      "end_utf8": 21993,
+      "identity": {
+        "size_bytes": 863,
+        "sha256": "469f3b744099f28b3c7c731a98cdf1b7a76220c14ea5c5004652bf501b31ec42",
+        "git_blob": "4e69511dd60e038e2e5f35f64ece5baa0d2af71d"
+      },
+      "text": "    private static Map<String,Object> snapshot(Scope s){\n        var row=new LinkedHashMap<String,Object>();\n        row.put(\"phase\",s.phase);row.put(\"last_cast_context\",s.ability);row.put(\"completed_outcomes\",s.outcomes);\n        row.put(\"game_test_tick\",s.helper.getTick());row.put(\"game_time\",s.level.getGameTime());\n        row.put(\"server_tick\",s.level.getServer().getTickCount());row.put(\"nano\",Long.toString(System.nanoTime()));\n        ServerPlayer p=s.actor;row.put(\"body_tick\",p.tickCount);row.put(\"health\",number(p.getHealth()));\n        row.put(\"alive\",p.isAlive());row.put(\"removed\",p.isRemoved());row.put(\"removal_reason\",reason(p.getRemovalReason()));\n        row.put(\"same_level_reference\",p.level()==s.level);\n        var point=p.position();row.put(\"position\",List.of(number(point.x),number(point.y),number(point.z)));\n        return row;\n    }\n\n"
+    },
+    {
+      "label": "Complete unwell classifier",
+      "source": {
+        "size_bytes": 29195,
+        "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+        "git_blob": "8a811b3a2f177fa701878133aeb32063139b599b"
+      },
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "first_line": 402,
+      "last_line": 404,
+      "start_utf8": 22798,
+      "end_utf8": 22972,
+      "identity": {
+        "size_bytes": 174,
+        "sha256": "9307cf8a60fa7f20bdbf646ab6e4ec08c00ec84d4b995371bcb0a0b0f55c4e45",
+        "git_blob": "125f61ab8bc37f184f1ab2a890bbe195b306d8f4"
+      },
+      "text": "    private static boolean unwell(Map<String,Object> row){\n        return row!=null&&(Boolean.FALSE.equals(row.get(\"alive\"))||Boolean.TRUE.equals(row.get(\"removed\")));\n    }\n"
+    },
+    {
+      "label": "Complete owner/world/reference match",
+      "source": {
+        "size_bytes": 29195,
+        "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+        "git_blob": "8a811b3a2f177fa701878133aeb32063139b599b"
+      },
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "first_line": 409,
+      "last_line": 415,
+      "start_utf8": 23259,
+      "end_utf8": 23691,
+      "identity": {
+        "size_bytes": 432,
+        "sha256": "edc868ee743e23911a6414cb44d30018c0724d2c1a9807a4d1de8c3c800be854",
+        "git_blob": "33cbc5a81d38c3c35a2869f7ec74e2133c4c15fe"
+      },
+      "text": "    private static boolean valid(Scope s){\n        if(s==null||s.closed||active!=s)return false;\n        if(s.owner!=Thread.currentThread()){s.wrongThread=increment(s,s.wrongThread);return false;}\n        if(s.actor==null||s.actor.level()!=s.level){s.wrongWorld=increment(s,s.wrongWorld);return false;}\n        return true;\n    }\n    private static boolean matches(Scope s,Entity entity){return s!=null&&s.actor==entity&&valid(s);}\n"
+    },
+    {
+      "label": "Complete fixture close body",
+      "source": {
+        "size_bytes": 8648,
+        "sha256": "6994269993d669969dd033e4ea7e0f7af591b60d50344bb0ac1149f851d481c0",
+        "git_blob": "9f83841722d02ace5e6eff2f61b0b6f55d64fef3"
+      },
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "first_line": 93,
+      "last_line": 93,
+      "start_utf8": 8465,
+      "end_utf8": 8640,
+      "identity": {
+        "size_bytes": 175,
+        "sha256": "eea65a77cbb9e90537bc398c2ccc29f260c6dbb4914452d8107bdc3c253c0102",
+        "git_blob": "272ea5d7ea1e4b3c049215dda5a3b1a541f89d94"
+      },
+      "text": "        void close(){if(closed)return;closed=true;closeObservation();if(witness!=null)witness.discard();if(fixture!=null){PowerCombat.clear(fixture.player);fixture.close();}}\n"
+    }
+  ],
+  "recovery_boundary": {
+    "receipt": {
+      "size_bytes": 20421,
+      "sha256": "96a41dd0e48fb6b92284fcd0d968184cdffe0c11877474cb4e597ced98f22909",
+      "git_blob": "3fb2fb2ffaa4a9073bcb8ffaf8c6d4ebf78751fc"
+    },
+    "reported_frames": 10,
+    "reported_transport_omissions": 0,
+    "original_actions_log_still_unavailable": true,
+    "not_replayed_here": true
+  },
+  "new_source_or_runtime_action": false
+}

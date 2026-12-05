@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kind": "CP13_composer_and_partition_reuse_source_review",
+  "verdict": "REVISED_SOURCE_READY_FOR_ROOT_INSPECTION_NO_EXECUTION",
+  "finding": "Composer 911ccd6 is unsafe to invoke unchanged for CP13 because both its initial and final metadata blocks request a complete recursive root; its initial CP13 parent would be the already oversized bde54a root. The revised source removes both calls without changing the incremental create-tree block.",
+  "revised_composer": {
+    "size_bytes": 15026,
+    "sha256": "9d57f795469f93290b7b12ba2eed662057f1098ebe90a8ecce9ab641eacf8e2c",
+    "git_blob": "bb8417e47b27c395db6371324baafae0c81ad207"
+  },
+  "indexed_derivation": {
+    "size_bytes": 13389,
+    "sha256": "35ec98d453a7c2836962d0b249f041c54d39fd758309aabfea4a8faf8216f3b9",
+    "git_blob": "5df8fc9a63f52912a66a1d1f9caf033a6048e26a"
+  },
+  "checker": {
+    "size_bytes": 7387,
+    "sha256": "f920a01f0eef5297dbed686701fcfc9b137d6be50b2330de2d0dee007fee4289",
+    "git_blob": "5c521475effe41b654493bd2a0a8ac1e1fe0c722"
+  },
+  "proof": {
+    "size_bytes": 3989,
+    "sha256": "3b6f002ab6ab3db505e34e924ab804b50896da80d68bfded04bfd03a62a5aa59",
+    "git_blob": "29a77f78d9290ae58d83c3f77f59b7867f372416"
+  },
+  "preparation_inputs": {
+    "size_bytes": 2023,
+    "sha256": "1a8fcf71c83a577315045c1c65d6776e11edf67bf0a737dac4bea1850ae03acd",
+    "git_blob": "de77c5dbbbc465da076a5bf0479085f1df37e249"
+  },
+  "unchanged_reader": {
+    "size_bytes": 6732,
+    "sha256": "08de188f79865c42417e53a529cfd806fc8cce15aacdc9cff4fcab87b4f313f2",
+    "git_blob": "cc1ec3ec41977d7e23a5f573e48f1d7bf431bf84"
+  },
+  "retired_CP12_config": {
+    "size_bytes": 377,
+    "sha256": "996eb652b6684da60caf4fd318007d8dcf2a246fa698f9df7f40c1ef10081e7b",
+    "git_blob": "1fd1b37b10781a4b16663bed3cb734b7939ba3ac"
+  },
+  "parent_projection": {
+    "size_bytes": 2272403,
+    "sha256": "bcdbbfadf4091d3e1bc552b1226c3fea4f13258993e8d2abde2553d5702ec48d",
+    "git_blob": "124b568f6f84e7c46afc36545c3472b26d2f1812"
+  },
+  "checks": {
+    "static_checks": 60,
+    "complete_indexed_spans": 8,
+    "complete_forward_and_reverse": true,
+    "unchanged_batch_receipt_and_commit_block": {
+      "size_bytes": 2059,
+      "sha256": "b43bddeec418b3b5b1a5a761fb0fdfcc7230cfafdf64ee1d24e85a34527a3ad5",
+      "git_blob": "f2af6508ea057d412a8855e8c31e56a64291f511"
+    },
+    "actual_parent_projection_reencoded": {
+      "root": "bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5",
+      "leaves": 11809,
+      "directories": 1770
+    },
+    "compact_tuple_roundtrip": {
+      "scope": "Two copies of the exact retained CP12 vector and directory map only, before any unknown CP13 additions or metadata; not an actual candidate plan.",
+      "object_bytes": 4544213,
+      "compact_array_bytes": 3906628,
+      "bytes_saved": 637585,
+      "tuple_roundtrip_exact": true
+    },
+    "composer_syntax_only_parsed": true,
+    "composer_invoked": false,
+    "reader_invoked": false
+  },
+  "minimal_reuse": {
+    "parent": "One fresh direct commit GET binds CP12 682c65f / bde54a / ordered parent [1e3567f3a65934cd07c76aa8c74f1759e95d120e]. Exact retained projection 124b568 is rehashed before parsing and every directory/root is recomputed.",
+    "mutations": "Root alone supplies the reviewed final add-only evidence map. The exact original <=200 incremental batch/receipt/sole-parent commit block is preserved. Each intermediate root is computed from the entire parent-plus-applied subset before the create_tree response is accepted.",
+    "final_metadata": "Fresh candidate commit metadata plus the unchanged bounded two-root partition reader. Actual parent tuples/directories are compared again with the retained projection; all candidate tuples/directories/root and exact ordered parent are checked before producing a proof.",
+    "sorting": "Both actual and expected object vectors normalize with the same raw lexical comparator. Git tree encoding retains its original byte order. Storage order is not mistaken for a content difference.",
+    "config": "The old CP12 config is not reused. The actual two-root config is generated from the fixed CP12 parent and computed CP13 candidate tree, with a separate CP13 invocation/cache namespace.",
+    "cache": "An execution-start guard and per-request/per-phase collision guard prevent the prior accidental same-namespace repeated invocation and overwritten response history. Each original tool response is cached before parsing; complete records are durably grouped after success or failure instead of one durable save per metadata phase.",
+    "limits": "The unchanged reader keeps 512 requests, four parallel metadata calls, 2,000,000 response bytes and 8,000 entries per partition. It forbids recursive requests for both whole roots and contains no retry loop. A failed or oversized partition halts; no full-root fallback is added.",
+    "plan": "Full typed object tuples remain in every equality/Merkle gate. Only the final plan's duplicated vectors use schema 2, complete_git_tuple_arrays_v1 and columns [path,mode,type,sha]. Root and Native explicitly agreed to expand this format before generic tuple comparisons.",
+    "large_documents": "At most 4,500,000 UTF-8 bytes use the existing whole-save/full-readback path. Larger complete response bundles or plans are created once as whole blobs, never directly fetched; contiguous <=262,144-byte UTF-8-safe parts receive full readbacks, whole text/hash reconstruction is verified and the direct-readback distinction is explicit."
+  },
+  "remaining_root_inputs_and_gates": [
+    "Bind the final Native/root combined evidence map and exact intended addition count; this preparation does not invent its rows or claim a candidate.",
+    "Stage the two exact raw string inputs at the configured keys and retain the existing reviewed root unpack/hash/save dependencies.",
+    "Inspect the proposed source and compact tuple representation; the preparation config is intentionally not a runnable options object.",
+    "Execute only in a fresh persistent CP13 namespace; do not restart a partially completed composition to repeat creation. Retain partial receipts and inspect the exact failed boundary.",
+    "After actual metadata succeeds, independently review the complete compact plan and full metadata receipts before the separate fresh expected-SHA ref update."
+  ],
+  "scope_limits": {
+    "actual_metadata_calls_in_this_review": "Saved Git blob reads only, including one full readback of the already retained parent projection; no Git tree endpoint.",
+    "future_plan_size": "The 3,906,628-byte compact projection includes two exact retained parent vectors and directory maps before any unknown new additions or other plan metadata. It is a storage estimate, not an actual CP13 plan or guarantee.",
+    "prior_history": "The disclosed CP12 repeated metadata execution/overwritten first-response history remains historical; no old body is fabricated or old original budget reopened.",
+    "native_or_original_actions": false,
+    "tree_creation": false,
+    "commit_creation": false,
+    "refs": false,
+    "launch": false
+  }
+}

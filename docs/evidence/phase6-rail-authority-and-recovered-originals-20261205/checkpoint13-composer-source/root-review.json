@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "root_CP13_composer_source_review_before_execution",
+  "result": "CLEAR_FOR_UNREFERENCED_ADDITIVE_COMPOSITION",
+  "source": {
+    "size_bytes": 15026,
+    "sha256": "9d57f795469f93290b7b12ba2eed662057f1098ebe90a8ecce9ab641eacf8e2c",
+    "git_blob": "bb8417e47b27c395db6371324baafae0c81ad207"
+  },
+  "baseline": {
+    "size_bytes": 6830,
+    "sha256": "14642998cedde1b8bfde2abfd2445408a144f52ad7bb830972fc4c6166db7eb9",
+    "git_blob": "911ccd6c353b8ab01256f3a9f0edc47574a0efd7"
+  },
+  "derivation": {
+    "size_bytes": 13389,
+    "sha256": "35ec98d453a7c2836962d0b249f041c54d39fd758309aabfea4a8faf8216f3b9",
+    "git_blob": "5df8fc9a63f52912a66a1d1f9caf033a6048e26a"
+  },
+  "checker": {
+    "size_bytes": 7387,
+    "sha256": "f920a01f0eef5297dbed686701fcfc9b137d6be50b2330de2d0dee007fee4289",
+    "git_blob": "5c521475effe41b654493bd2a0a8ac1e1fe0c722"
+  },
+  "author_proof": {
+    "size_bytes": 3989,
+    "sha256": "3b6f002ab6ab3db505e34e924ab804b50896da80d68bfded04bfd03a62a5aa59",
+    "git_blob": "29a77f78d9290ae58d83c3f77f59b7867f372416"
+  },
+  "independent_reproduction_exact": true,
+  "checks": 60,
+  "reviewed_transport": {
+    "initial": "fresh commit plus exact retained complete parent projection",
+    "actual": "fresh candidate commit and bounded unchanged two-root partition reader",
+    "tree_creation": "unchanged <=200 additive batches with every stage root exact",
+    "plan_format": "schema2 explicit path/mode/type/sha arrays; complete object tuples compared before serialization",
+    "large_text": "single whole create plus contiguous bounded chunk readbacks if over 4500000 bytes; no experimental whole GET",
+    "ref_actions_in_source": 0,
+    "original_endpoints_in_source": 0
+  },
+  "remaining": "Actual composition metadata proof and independent review, then fresh expected-SHA branch update.",
+  "native_acceptance": false
+}

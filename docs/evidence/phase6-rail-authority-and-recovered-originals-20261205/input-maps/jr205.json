@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "jr205_complete_recovery_and_actual_interpretation_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/original-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 767794,
+      "sha256": "af0ef67e9492e00757154e08e877066fc9b9e4812d25f3e5cbc0009b0c526314",
+      "git_blob": "63f237eb219c2a8ddf7fd28394be14197a270c58"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 29797,
+      "sha256": "4a04243b46124a0d68a071907460a1d06190be403a0ec11ff6d5338e3cd064bc",
+      "git_blob": "8025965c9bc92d99f370c3ad3b2a6c3e96a21a25"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/derived-movement-sections.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 741,
+      "sha256": "e8f1c7e8e05c60b69312da34986be0cfb77dbc5c65ddf171712cb6f80de3f4e9",
+      "git_blob": "3a4d564f4aca6a33ce590aea2c5376cb5519f1d5"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/verified-transport.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 166199,
+      "sha256": "6b191b8ee385cbda85ffbb0eee4f4735dcd744add0fb175c588501d6f430a545",
+      "git_blob": "c1ea5fd4612280c637f4b6395036e1c1fb039574"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/decoder-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6653,
+      "sha256": "7a9a540243cbb9daff1ea39edb0911bbf24a62a41ee4ba4cf3bb4ccba015ac17",
+      "git_blob": "b4bf2bd09aa25bf3276d956e225475509f2ae72b"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6550,
+      "sha256": "6c89952264729fc1f0285e7225e8cc3f5a61ade253e4a315e215287b8f485fc6",
+      "git_blob": "1fbb9251d61e7b908c37e228245e23c2d7098437"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/report-source-analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10073,
+      "sha256": "f7d230aa8edbcba44fc5ff08b21c860895122210dcf55e24fff08a16a13654e7",
+      "git_blob": "108bb6a5e70b1990c417ea086c975b4dc03a7114",
+      "role": "primary source-bound report analysis"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/report-source-literal-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 66927,
+      "sha256": "ff94b13f285e7656e49d0b90cb59d128167b6528764967815b425a0a9bcc5dde",
+      "git_blob": "92b25fca55810cf7464f93d5d93eeefbf0bdf601",
+      "role": "whole source/literal/reproducible46check binding"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/recovery-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2151,
+      "sha256": "82c384ba9db6ff2ecc864964a5a2b8e2287ea3d02cccc8ecbf2410013ec30969",
+      "git_blob": "51bca8c95c984ce5f56d9878b9987458e7d5d511",
+      "role": "raw preservation map"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/ci-controller-report-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 37594,
+      "sha256": "53dda3811f9744e41d0c90cfaeae4dd53da402f6c074c91b1915a968325b234e",
+      "git_blob": "9196aa461777aad693f04e61a060217d4ef16a70",
+      "role": "independent CI controller retention interpretation"
+    },
+    {
+      "path": "ANALYSIS.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9586,
+      "sha256": "e75d4224e2ec9a8e54d54a341c406c5bb468b1e0abcdfa97156e56bb1a5de2ca",
+      "git_blob": "43aea55a353ffd9e5a36f1ba3c7d79b0c1101044",
+      "role": "independent Native authority interpretation"
+    },
+    {
+      "path": "authorityBinding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 105087,
+      "sha256": "5c0ed06e62b18de9912297f0706cec9ea972778a8edad6c4f40ade0ade8a750e",
+      "git_blob": "03c558079413b6d3eafa45bb14b11bf2b30b955f",
+      "role": "independent Native authority interpretation"
+    },
+    {
+      "path": "authorityInputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2337,
+      "sha256": "3868a1adecb0221a514dd5ad3d19d8a358cdbf4ac039cdaf9e7940a380d11e14",
+      "git_blob": "d7369fb9cb679d5610c44c9e6dfca8bad4429346",
+      "role": "independent Native authority interpretation"
+    },
+    {
+      "path": "check.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9631,
+      "sha256": "22ff7025540a8f0ac24c986c12703ac68b8a9d5ba6844039266e09e78980e739",
+      "git_blob": "c9fce126f5a0debe3df9612e1b39bb1cc42423d3",
+      "role": "independent Native authority interpretation"
+    },
+    {
+      "path": "authorityProof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 19606,
+      "sha256": "41f33f5fd02cdb60b7e680017cb8a3fa099984d84db84ad7d8a6fed2411eddc2",
+      "git_blob": "23b8cd9afb4359a0aa7775fa26b8a76ce3f8f1b8",
+      "role": "independent Native authority interpretation"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/native-authority/map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1549,
+      "sha256": "3a3b116f8d9efeef3a5f05054321402fb4f852ee6d8912244fb3d2122a87e5d5",
+      "git_blob": "1503b5dbe7d90f9c2b6031d3884db31e62a23141",
+      "role": "independent Native authority map"
+    }
+  ],
+  "count": 16,
+  "total_mapped_bytes": 1242275,
+  "all_complete_text_bodies_fetched_or_saved_and_fully_read_back": true,
+  "source_unchanged": true,
+  "behavior_correction_supported": false,
+  "root_review_required_before_any_next_diagnostic": true,
+  "self_and_final_handoff_excluded": true
+}

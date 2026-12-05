@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "ready": false,
+  "kind": "default_off_native_rail_boundary_source_map",
+  "parent": {
+    "commit": "f205fd1c8b3f6332983616c77af81b6957345a85",
+    "tree": "8c53787058e3c79c72a8d1511447913462190a61"
+  },
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_git_blob": null,
+      "size_bytes": 1839,
+      "sha256": "762eb7c5f1a3d39b6e9b34093a96232ec9ea022f6da3df30ed482cec6b9ed09d",
+      "git_blob": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_git_blob": null,
+      "size_bytes": 2042,
+      "sha256": "96ac119755fed5ffd138b13ca10f9d23f1108df943dd575693f26c97d29bf5af",
+      "git_blob": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_git_blob": "69947259eb21e97670531d2ce70f5a6081900d31",
+      "size_bytes": 3181,
+      "sha256": "c2d950dc0aac802336a626358c9add17ef82d6551376f049db8fdc7b720bf61b",
+      "git_blob": "10e680bf7d391fe6d6a1fdae3db587097cd0f519"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_git_blob": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90",
+      "size_bytes": 534,
+      "sha256": "ab989a2eb989ef74845582e72fd6f9ba829feb6985d9adbc0320742618b937c0",
+      "git_blob": "d17e7e20f3c598a6bac1658c4ba4827b7f7007ab"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_git_blob": null,
+      "size_bytes": 31802,
+      "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+      "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1",
+      "size_bytes": 64627,
+      "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+      "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+    }
+  ],
+  "excluded": "No Transit, WorldSmoke, production, build.gradle, TOML or workflow edit. Root owns shared build composition and diagnostic wrapper.",
+  "limits": {
+    "contexts": 2,
+    "roles_per_context": 24,
+    "pending_per_call_kind": 2,
+    "pending_call_kinds": 9,
+    "subsection_nested_utf8_bytes": 32768,
+    "parent_original_utf8_bytes": 131072
+  }
+}

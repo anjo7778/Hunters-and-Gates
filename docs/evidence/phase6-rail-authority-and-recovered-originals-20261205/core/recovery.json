@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kind": "ct157_core_absence_original_recovery",
+  "status": "complete_original_texts_saved_and_read_back",
+  "original_source": {
+    "commit": "0cc1c41f7aa546daf2376edcbe628e600a788ae8",
+    "run": 47511856391,
+    "job": 145648717549,
+    "artifact": 15929339095,
+    "original_actions_log": "permanently_spent_unavailable"
+  },
+  "helper": {
+    "commit": "f5dba36e4cfb244fc1e7cc533725f57ff6c2e678",
+    "run": 47524724301,
+    "job": 145688565569,
+    "log": {
+      "size_bytes": 420479,
+      "sha256": "0526050b119b970d1553cb65f98412506b80b7677f7f220d04f9897f44d6d46e",
+      "git_blob": "cf14989f5aa576f0ab98077fb645f91dbe39c184"
+    },
+    "terminal": {
+      "size_bytes": 19807,
+      "sha256": "b26d35d89a368e48ae79e02940af532eb3990749a920f6da094f6927500d260b",
+      "git_blob": "da3f9a345383e18b62bdbe6da4e93005079c7017"
+    },
+    "source_binding": {
+      "size_bytes": 3225,
+      "sha256": "215efad48624543dba3e2e5c5bb53c98e07d844d8c9347ae3f0304172c2d5c3c",
+      "git_blob": "ab1b1a423ad0bb749c0bdfd9bfdfab4106737cbc"
+    }
+  },
+  "decoder": {
+    "size_bytes": 21097,
+    "sha256": "f654a3b5104ecd3b9b367fc6be690bbee90227b5306e8d72ce04a51c6a08f974",
+    "git_blob": "12eb83f6a386bbf507373fc2ccc60f6ef024471d"
+  },
+  "ready_spec": {
+    "size_bytes": 2582,
+    "sha256": "cb8d6464634986247cd58514bbe47ac5d9b3c24a5b2ba9bd28374258912d8587",
+    "git_blob": "91d92246687ab0991186c52b5b23b997ddbca0b9"
+  },
+  "preserved_originals": [
+    {
+      "role": "absence_xml",
+      "name": "gametest-without-society/gametest-results.xml",
+      "size_bytes": 71830,
+      "sha256": "1de3ba918fbd43a52a4207e29bc6af4b1f303c0a74049cec29bfac896ef7ac1c",
+      "git_blob": "4ffe22cc9f66dc50714e39a620b498cc74f1d0be",
+      "full_direct_readback": true
+    },
+    {
+      "role": "collector_result",
+      "name": "result.json",
+      "size_bytes": 27298,
+      "sha256": "e581540cb4104c64181f486085921ccbacf3259bb9bea7fae7be8f71cba90762",
+      "git_blob": "de154247af8de0d280c2cd174457a0e0e59bbe41",
+      "full_direct_readback": true
+    },
+    {
+      "role": "retained_absence_file_log",
+      "name": "gametest-without-society/logs/latest.log",
+      "size_bytes": 9696930,
+      "sha256": "839f5ff4fb982b5a8dd4d78e61ec53ab6e1544f5bb78c559e6277604a7fa3533",
+      "git_blob": "90ce799bf0634fde5f79c30027f93b96d12545b4",
+      "whole_blob_created": true,
+      "full_content_readback": true,
+      "direct_whole_readback": false,
+      "chunks": 37,
+      "chunk_manifest": {
+        "size_bytes": 15905,
+        "sha256": "dae50a93119cb6633002ed2a7a4b905057d5e8ea4fb5d05b39dff93f81e2dc9f",
+        "git_blob": "a25432f61f620770acb14109bf370caef578fa71"
+      }
+    }
+  ],
+  "original_bytes": 9796058,
+  "inspection": {
+    "size_bytes": 115699,
+    "sha256": "7113b66f5153b9b63d0d71d6f467a7fd7f072cd05af1bdc1c49742b5644ff74e",
+    "git_blob": "26cdb6a3998f66da31060aa6ff7204efa4e391b9"
+  },
+  "frames": 4,
+  "portable_omissions": 0,
+  "compressed_payload_bytes": 247149,
+  "selected_missing": [
+    {
+      "name": "modern-native-evidence/without-society-tournament-return-failure-observation.json",
+      "output": "original-ct157-tournament-return-failure-observation.json.gz",
+      "content_kind": "utf8_json",
+      "state": "missing"
+    }
+  ],
+  "retained_transports": {
+    "size_bytes": 339696,
+    "sha256": "d9f2f781f1820c31902d63b549186649931e05a31608f2c2641178558502cd3a",
+    "git_blob": "b6b89ed2e87a84b0f21508fcd3bf1e2855de5ee5"
+  },
+  "preservation_proof": {
+    "size_bytes": 4693,
+    "sha256": "095bb2e74afbc3fbbb41a7690c525279ddb2f34a690aca51b3f694284893fc25",
+    "git_blob": "e872cdf82288481356384bceb851df26ebc1bebb"
+  },
+  "analysis": {
+    "size_bytes": 4657,
+    "sha256": "c7707819fb7f48478e1192bb42ce2498877e06d26f15e870116ac5851e2b9e74",
+    "git_blob": "54b2c0bde1596a84ede40588052fae3f7d06fc9b"
+  },
+  "literal": {
+    "size_bytes": 27479,
+    "sha256": "88aa7b07825b79c76c0f07c89647803f9a020cbc6acf75568823812658835666",
+    "git_blob": "ec0bc96e1c1c656c8f4ca7e132c7319a3a451cfc"
+  },
+  "proof": {
+    "size_bytes": 9320,
+    "sha256": "f121f271ca227dd7f553322d7826271df8fb850cf035d71aa95b0ff6aea0d36c",
+    "git_blob": "64e0d4786ee1c70baf33a047d465e68047ca1d8d"
+  },
+  "checker": {
+    "size_bytes": 10759,
+    "sha256": "6b35551274f3936062f9de4a16331246c0cac25bc9dbd94e0fee21b172fe782d",
+    "git_blob": "5c52c1afa7f7d34bd929ecc1fc8d172c2345ee1d"
+  },
+  "inputs": {
+    "size_bytes": 3074,
+    "sha256": "3b0a80c480b2583f04593873a12f5bb123542890bef28ffa2b3256c8908e4b0f",
+    "git_blob": "d614286a460c83826d821787a293b544d22ba7f2"
+  },
+  "outcome_scope": {
+    "isolated_absence_records": 595,
+    "unique_class_name_pairs": 586,
+    "failed": 0,
+    "skipped": 0,
+    "target_case_passed": true,
+    "target_case_seconds": 0.011,
+    "earlier_failing_conjunct": "unknown",
+    "behavior_repair_demonstrated": false,
+    "canonical21_acceptance": false
+  },
+  "original_zip_or_copy_requests_by_this_agent": 0,
+  "ref_actions": 0,
+  "native_runs": 0,
+  "retained_copy_artifact": {
+    "id": 15933978432,
+    "allocation": "root_owned_unallocated_at_task_handoff",
+    "requested_by_this_agent": false
+  },
+  "limitations": [
+    "Hosted ZIP identity/CRC claims are exact verified receipts, not an independent second ZIP acquisition.",
+    "Uploaded logs were already collector-scrubbed; no lost original Actions log was recreated.",
+    "No failed-operand snapshot exists for this passing case; original canonical failure is preserved."
+  ]
+}

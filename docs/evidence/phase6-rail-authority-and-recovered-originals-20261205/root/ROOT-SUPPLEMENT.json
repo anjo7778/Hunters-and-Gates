@@ -1,0 +1,620 @@
+{
+  "schema": 1,
+  "kind": "phase6_cp13_root_supplement_rows_before_actual_composition",
+  "parent_commit": "682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+  "parent_tree": "bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5",
+  "path_count": 47,
+  "rows": [
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-source_workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21634ce81d55353d93235d8c456428bbf178dfe0",
+      "size_bytes": 2301,
+      "sha256": "47b03458286b134d9971e4e80f8b19892681746656380d453d13bbca126333bc",
+      "origin": {
+        "cache_key": "rabo.source_workflow",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-pending_workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c98d08af8c4aa9dca644272957901d8fdc1e25c8",
+      "size_bytes": 2406,
+      "sha256": "9b1ca9af852004da4fea591de49f75191b813c47dde26ec404134f96361174f7",
+      "origin": {
+        "cache_key": "rabo.pending_workflow",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-preparation_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26c334836bb255102c80288a17b787b40f371ce1",
+      "size_bytes": 2504,
+      "sha256": "efe9e5db01911bddf72e27f34d51c5e694be04f5ed0fd0d7f0e82e7d9da3ed54",
+      "origin": {
+        "cache_key": "rabo.preparation_contract",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-wrapper_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bca3761af3e16ece088202ac60cbd730ebc7fb73",
+      "size_bytes": 6087,
+      "sha256": "abf4e0579e0df0d1b23ad5cc720195e4046140871fc9dfb598766a02467c1925",
+      "origin": {
+        "cache_key": "rabo.wrapper_peer",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-native_final_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f814ae2a7a624b330a32f03c44bd8dca43d81c5",
+      "size_bytes": 2981,
+      "sha256": "7ca5f8bfac3c19bf8652fd129dcc7f8024bbe11226eb91e2f9d0bcfc607ea559",
+      "origin": {
+        "cache_key": "rabo.native_final_map",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-fixture_final_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d06f9da6cb8da896b57dfe83150b286f524b2ee5",
+      "size_bytes": 4102,
+      "sha256": "189e04dc3d4c7c4e51e0c54128af712403d8c40123cb6f27b1a6f65cf137a845",
+      "origin": {
+        "cache_key": "rabo.fixture_final_map",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-native_source_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8c8e3664edba72ddcce647d9fb7a693b886f988",
+      "size_bytes": 12894,
+      "sha256": "451cf02e9f37e6b14626f90cfd283b6069f215a3509a427742ab88bd8b60c7c3",
+      "origin": {
+        "cache_key": "rabo.native_source_peer",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-fixture_source_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "669ca55c47832471c26bd27a7c2555924ec6eb37",
+      "size_bytes": 11067,
+      "sha256": "9104f6d21c12d16d42e10b04e5aef498dd4eb3ba31052cf1dd54467738c1c95e",
+      "origin": {
+        "cache_key": "rabo.fixture_source_peer",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-native_author_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cd4f21c7831ef61ca713f8b26236fa4c6834d4c",
+      "size_bytes": 2024,
+      "sha256": "1a0323ab2f18b5a9c8e46004b65bec53979f444c408bb2907d1bd100b844fe5d",
+      "origin": {
+        "cache_key": "rabo.native_author_proof",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-fixture_author_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16fb0617101322ecc28245cfd596c5b8cb30dd60",
+      "size_bytes": 4824,
+      "sha256": "0bc18f3fa7f17370d718caa7a1a1e6d97859ba50ef3d71fba1d5cdaee2c4b852",
+      "origin": {
+        "cache_key": "rabo.fixture_author_proof",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-native_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fdd72600409871728e11e958f3cc714ce587d52",
+      "size_bytes": 75156,
+      "sha256": "f45c14f30745a0a45eb9e0cf9f86c4a50d7d094d633ab21ac7e9c013ff463b85",
+      "origin": {
+        "cache_key": "rabo.native_binding",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-native_derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc2224234828b0e2c39bd107cdf74928b4de7f32",
+      "size_bytes": 51876,
+      "sha256": "4443d947c2fc099b612a51e02077abb18c7ebc6759d300f49bdc4cf9942b59f3",
+      "origin": {
+        "cache_key": "rabo.native_derivation",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-fixture_derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "533a87f1d9c82f81f2a92c39487fc013665b6542",
+      "size_bytes": 46649,
+      "sha256": "185da497b3925d7c843e1e43d00412bcc43167ad2fc17e3811d5876cb5fa3691",
+      "origin": {
+        "cache_key": "rabo.fixture_derivation",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-native_projection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dd16b0a6f8cf9ec5cab39211102fc8e54589131",
+      "size_bytes": 2297,
+      "sha256": "d27711fd0d912bb9a376725dc5d20e02396739f303309232bdf167b5381e8327",
+      "origin": {
+        "cache_key": "rabo.native_projection",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-fixture_projection_final.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82e7dfd07a65ba33d8023e74e77881fd35d0f715",
+      "size_bytes": 141238,
+      "sha256": "a46fbdf97b2f6833d463e82ee8242d6ce7628989581a4693f702b2d80ea24304",
+      "origin": {
+        "cache_key": "rabo.fixture_projection_final",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-authority_scope_decision.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62f44cce0604538a286f8e4479b465caf25712c1",
+      "size_bytes": 2004,
+      "sha256": "bbbc25b413280d7c59c7d2b99018e566a74fb359b07e17de5879cbf061776f0c",
+      "origin": {
+        "cache_key": "rabo.authority_scope_decision",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-shared_preparation_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "637c79a3b836378aec24145252b7b04e37ecd4d0",
+      "size_bytes": 2796,
+      "sha256": "741c34ed5471c0a94224d309d153182505e39a16086814f325ff44aafc896c7e",
+      "origin": {
+        "cache_key": "rabo.shared_preparation_review",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-build_diagnostic.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c99e214c7f5239e92788a16d50f51444d50dccf",
+      "size_bytes": 71878,
+      "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+      "origin": {
+        "cache_key": "rabo.build_diagnostic",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-build_forward_derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27eab58e68a249b5aeb2782685e5b0a598ca9db7",
+      "size_bytes": 3133,
+      "sha256": "05ac4dac389cefb8cf9d7aed66bcd1940253257a2d59bb09233473888d50f2ba",
+      "origin": {
+        "cache_key": "rabo.build_forward_derivation",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-build_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba7e11619b5e0461da175e72e6fb7aca52678062",
+      "size_bytes": 7304,
+      "sha256": "cd20eef85b0d70fd1af4f6eecdae56e676e746c1159ee4ab0bac9574dba553ec",
+      "origin": {
+        "cache_key": "rabo.build_peer",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-combined_source_declaration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c82a762dbfbb1f8e6bdbd9a3c2219702bb878d43",
+      "size_bytes": 4629,
+      "sha256": "aae3e60fbd11448a63a1a719d6b9fcb4197bb05d98d9a7f75725178259f58ea7",
+      "origin": {
+        "cache_key": "rabo.combined_source_declaration",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d1962ade16589ae9809f76b9f4ef884eae49fdc",
+      "size_bytes": 3296258,
+      "sha256": "436cf08c41c32a35e57704e719ec469fe1f8215a61055e7c1bd4c5524287aa61",
+      "origin": {
+        "cache_key": "rabo.full_plan",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47d65d0925e01b9e294ea2ddc72e9cdd4921232a",
+      "size_bytes": 4665,
+      "sha256": "15dcbfe618b92921fd357c56d9ba26bac5dff2579027f23e5cbe5657887abbe7",
+      "origin": {
+        "cache_key": "rabo.root_tree_proof",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-concrete_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40a2df75878932fe09525fec08dd5e55c857c971",
+      "size_bytes": 2617,
+      "sha256": "0f36a0a5f73cf63adf8f4b769938ec12a75bee24cd0c54440e3f6aab90c53c2d",
+      "origin": {
+        "cache_key": "rabo.concrete_peer",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-final_source_map_reconciliation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1b981d0a74a270114769a2e8fd66e079a5d5fc6",
+      "size_bytes": 1849,
+      "sha256": "5702b804468dbe2004d1db7ff7d4d353a715ebb111225fca9f482b9616785aa2",
+      "origin": {
+        "cache_key": "rabo.final_source_map_reconciliation",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-launch_fresh_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51c2bb0771f7d8e8fe4308a730efcbe9eb155bc5",
+      "size_bytes": 2832,
+      "sha256": "5e3e0732c7df33ad0d0fe8d80f8ddda2f11208edfbcac092d503f36404e0c437",
+      "origin": {
+        "cache_key": "rabo.launch_fresh_binding",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-launch_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6a46d264627c10645fd68af02feeb0c70038ccc",
+      "size_bytes": 4220,
+      "sha256": "e17b4818d50d9e2838c0fa151170110f59255ce9b4f360a69ab4db790ecc71a6",
+      "origin": {
+        "cache_key": "rabo.launch_contract",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7001a6d2e1d370a80ed7114af62cc3dbc1c38df1",
+      "size_bytes": 917,
+      "sha256": "4a87b8a75e400cbb665f86fb69d00f579f5ad9526ada22f13105f6702d76c1b8",
+      "origin": {
+        "cache_key": "rabo.launch_intent",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-prelaunch_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a5895744e1e48e76ce6236ec2a60c2a2d8448d5",
+      "size_bytes": 134124,
+      "sha256": "b41321131497b6084984140b82e0d1b67851571efc429e3a7152196274ad7be1",
+      "origin": {
+        "cache_key": "rabo.prelaunch_custody",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "023a9a3135eb8ec276d771f32cdfe248bd02d719",
+      "size_bytes": 1317,
+      "sha256": "4e7978ed218e41e69a3a270dd90471ddd0517983c501d834804c60af189c0ccb",
+      "origin": {
+        "cache_key": "rabo.launch_readback",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-launched_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4c1279ef373eda6987a381b73200090999c8c69",
+      "size_bytes": 134186,
+      "sha256": "4c63c9beed8cc7b97a1a4b2befecaf732717ff091b7d89b7bd974d1f2b533653",
+      "origin": {
+        "cache_key": "rabo.launched_custody",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b6173879eb1dca7383c8f13bb2404cb9c69bf14",
+      "size_bytes": 20863,
+      "sha256": "e107f2b34170d183276465e82051145450ece9bccab89cf464f9d1d6582c3fbd",
+      "origin": {
+        "cache_key": "rabo.registration",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/rabo-registered_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "501935c3b7bb85346abc13ed5f8e6c45056305e0",
+      "size_bytes": 134375,
+      "sha256": "dc0794921d105f44ee7ad5bd7b5ae21d39aefe9711efd029f358c7a927540f0f",
+      "origin": {
+        "cache_key": "rabo.registered_custody",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/p6-pr_progress23_body.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "800781346bea88ca52d282b11686810fe552fe84",
+      "size_bytes": 23498,
+      "sha256": "584c62b02f2de682b13d7953992dbacf3898769a37c65904203ddb51e03a4971",
+      "origin": {
+        "cache_key": "p6.pr_progress23_body",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/p6-pr_progress23_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af583af931b38c24caeaa068f20b9bf9a567ae52",
+      "size_bytes": 911,
+      "sha256": "1a5c33aa33a0daa1446c133acaf755d1f3cf8eacaa316b94cd74fb6df5aad072",
+      "origin": {
+        "cache_key": "p6.pr_progress23_intent",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/p6-pr_progress23_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "870df130b30770169014c8dc7a4aff83a33cdd0f",
+      "size_bytes": 691,
+      "sha256": "bcb9f252150cf30b044a9a654073e19c555f7d811ad1e95a6459873ef0349b72",
+      "origin": {
+        "cache_key": "p6.pr_progress23_readback",
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/restore-operating_manifest_v4.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+      "size_bytes": 33848,
+      "sha256": "814995ec8da6620d1e8cebc1ab0d490cd928d5276735f8a00c86689cd45e010a",
+      "origin": {
+        "cache_key": "restore.operating_manifest_v4",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/release-ancestry_readiness.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2088b714466f1b424cb330f4aeee8e22fdb4e86d",
+      "size_bytes": 2645,
+      "sha256": "6e26283bc36e4409b93e5ddb3af8b9db7779d7bb69f7234d21d6a9f5732d12be",
+      "origin": {
+        "cache_key": "release.ancestry_readiness",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/cp13-parent_tuple_projection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "124b568f6f84e7c46afc36545c3472b26d2f1812",
+      "size_bytes": 2272403,
+      "sha256": "bcdbbfadf4091d3e1bc552b1226c3fea4f13258993e8d2abde2553d5702ec48d",
+      "origin": {
+        "cache_key": "cp13.parent_tuple_projection",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/cp13-prior_batch_composer.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "911ccd6c353b8ab01256f3a9f0edc47574a0efd7",
+      "size_bytes": 6830,
+      "sha256": "14642998cedde1b8bfde2abfd2445408a144f52ad7bb830972fc4c6166db7eb9",
+      "origin": {
+        "cache_key": "cp13.prior_batch_composer",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/cp13-prior_partition_reader.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc1ec3ec41977d7e23a5f573e48f1d7bf431bf84",
+      "size_bytes": 6732,
+      "sha256": "08de188f79865c42417e53a529cfd806fc8cce15aacdc9cff4fcab87b4f313f2",
+      "origin": {
+        "cache_key": "cp13.prior_partition_reader",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/cp13-prior_partition_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fd1b37b10781a4b16663bed3cb734b7939ba3ac",
+      "size_bytes": 377,
+      "sha256": "996eb652b6684da60caf4fd318007d8dcf2a246fa698f9df7f40c1ef10081e7b",
+      "origin": {
+        "cache_key": "cp13.prior_partition_config",
+        "complete_readback_verified": true
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/runtime-unpack.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6740d431cd98d5187ab68e523440f381c5f63a93",
+      "size_bytes": 229,
+      "sha256": "37af29816023de43eeecaa6c8dbfdc1d93a0e234ea327860925e6794d00e7725",
+      "origin": {
+        "runtime_helper": true,
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_saved_body_reconstructed_and_rehashed": true,
+        "previous_durable_identity": "6740d431cd98d5187ab68e523440f381c5f63a93"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/runtime-git.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28038afa3843be48e4a18ebed257a9790242d5a4",
+      "size_bytes": 4917,
+      "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+      "origin": {
+        "runtime_helper": true,
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_saved_body_reconstructed_and_rehashed": true,
+        "previous_durable_identity": "28038afa3843be48e4a18ebed257a9790242d5a4"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/runtime-save.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3d023e0b28c3fa0fa515f419341f47bf74b8b7f",
+      "size_bytes": 1037,
+      "sha256": "76fbd1ca153d9c89faf982eafaacbc65b0fd7357b02a8a050033c9e41fdc6105",
+      "origin": {
+        "runtime_helper": true,
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_saved_body_reconstructed_and_rehashed": true,
+        "previous_durable_identity": "c3d023e0b28c3fa0fa515f419341f47bf74b8b7f"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/runtime-compose.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d900337f51f58d98ef58673f5d746bc8024fb043",
+      "size_bytes": 5331,
+      "sha256": "84ecf010028142ef79d8ba14fc7ec50e14746a4ad230dd25071f2aea34b6a6c9",
+      "origin": {
+        "runtime_helper": true,
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_saved_body_reconstructed_and_rehashed": true,
+        "previous_durable_identity": "d900337f51f58d98ef58673f5d746bc8024fb043"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/root/runtime-preserve-root-original-v2.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15ae077b36214c22dcdc6cf1787cf46015af27c0",
+      "size_bytes": 5061,
+      "sha256": "b5cc963b3bf0eded0539fab4ed07395fce859fcc9429e0e25ddfed31edf4db3c",
+      "origin": {
+        "runtime_helper": true,
+        "operating_index": "e5416a9b8e7565b5c029690fa6f3d3a66a99d9f7",
+        "complete_saved_body_reconstructed_and_rehashed": true,
+        "previous_durable_identity": "15ae077b36214c22dcdc6cf1787cf46015af27c0"
+      }
+    }
+  ],
+  "scope": "Exact existing root receipts, preparation bodies and prior utility sources. No new terminal outcome, qualification, ref action, release or activation."
+}

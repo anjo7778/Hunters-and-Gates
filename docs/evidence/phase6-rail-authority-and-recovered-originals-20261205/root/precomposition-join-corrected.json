@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "cp13_root_precomposition_manifest_join_check",
+  "parent_commit": "682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+  "parent_vector": {
+    "size_bytes": 2272403,
+    "sha256": "bcdbbfadf4091d3e1bc552b1226c3fea4f13258993e8d2abde2553d5702ec48d",
+    "git_blob": "124b568f6f84e7c46afc36545c3472b26d2f1812"
+  },
+  "parent_root": "bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5",
+  "complete_parent_reencoded": true,
+  "parent_leaf_count": 11809,
+  "parent_directory_count": 1770,
+  "component_manifest": {
+    "size_bytes": 108255,
+    "sha256": "66bc33796d23cc8380883372c733b7fb758c87c24fef5138255475bb51fb940f",
+    "git_blob": "5062c4522c6371e84f25f2e70fa188588f429250"
+  },
+  "root_supplement": {
+    "size_bytes": 25506,
+    "sha256": "52d7b1b48c39aea278e0f2df1a9ffcac9463ec9a3fe3835bed22897a5d1e9892",
+    "git_blob": "af20cdcc5f2bd201d9c0643ab7e93b9beb8c576f"
+  },
+  "joined_path_count": 314,
+  "all_declared_additions_absent_in_complete_parent": true,
+  "all_paths_unique": true,
+  "allowed_prefix": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/",
+  "preliminary_tree_excluding_final_manifest_and_composer_receipts": "2581350629f36e30b3aa1614edbec63f1ec56c31",
+  "ready_for_actual_tree": false,
+  "pending": "Add final amended composer source/review, freeze complete manifest, create additive candidate, independently verify all actual metadata, then fresh expected-SHA ref update.",
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_execution": false,
+  "no_existing_leaf_tuple_replaced_or_deleted": true,
+  "directory_scope": "Ancestor directory identities will change when the declared new subtree is added; complete actual directory/root verification remains pending.",
+  "supersedes": {
+    "identity": {
+      "size_bytes": 1572,
+      "sha256": "793d934a38d481d18e1c694a0cdff938c5968dda2596cd6a913527d8bd5e8064",
+      "git_blob": "2294a899bc3207e973d79c49deecc5453986403e"
+    },
+    "correction": "The prior precomposition receipt overstated directory preservation. Leaf tuples are preserved; ancestor tree hashes necessarily change."
+  }
+}

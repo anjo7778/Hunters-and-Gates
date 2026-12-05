@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "mode": "native",
+  "checker": {
+    "size_bytes": 22874,
+    "sha256": "cf4198603d0fddb43d46d878c3439e20b9e116b01c83559b17fbd2aafc63ea49",
+    "git_blob": "f3c28b5f5d3e9483bb9421328629fd32dd789e50"
+  },
+  "inputs": {
+    "derivation": {
+      "size_bytes": 51876,
+      "sha256": "4443d947c2fc099b612a51e02077abb18c7ebc6759d300f49bdc4cf9942b59f3",
+      "git_blob": "fc2224234828b0e2c39bd107cdf74928b4de7f32"
+    },
+    "patch": {
+      "size_bytes": 56064,
+      "sha256": "7b776f195a63cfad4716c7ce27664d017e8b20bc1c7218e6e8dde97d4fd55906",
+      "git_blob": "6246c0684d83437bf0472f59ed0b27e9896e1f64"
+    },
+    "helper": {
+      "size_bytes": 31802,
+      "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+      "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+    },
+    "parent": {
+      "size_bytes": 64627,
+      "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+      "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+    },
+    "oldParent": {
+      "size_bytes": 59216,
+      "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+      "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+    },
+    "admission": {
+      "size_bytes": 1839,
+      "sha256": "762eb7c5f1a3d39b6e9b34093a96232ec9ea022f6da3df30ed482cec6b9ed09d",
+      "git_blob": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+    },
+    "mutation": {
+      "size_bytes": 2042,
+      "sha256": "96ac119755fed5ffd138b13ca10f9d23f1108df943dd575693f26c97d29bf5af",
+      "git_blob": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+    },
+    "plugin": {
+      "size_bytes": 3181,
+      "sha256": "c2d950dc0aac802336a626358c9add17ef82d6551376f049db8fdc7b720bf61b",
+      "git_blob": "10e680bf7d391fe6d6a1fdae3db587097cd0f519"
+    },
+    "disassembly": {
+      "size_bytes": 159786,
+      "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+      "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+    },
+    "projectionScript": {
+      "size_bytes": 10932,
+      "sha256": "6e4392778febb12c13dec7f86cd651ef86a8319faa980af029d35c2eedc9ef07",
+      "git_blob": "eef8898f7e507c152e42f7aa9e9a523405666538"
+    },
+    "priorProjection": {
+      "size_bytes": 89939,
+      "sha256": "5a51a5408f50959a9dc70ccbeab4ab560d0f731d02a17538a51506c5bbdb223a",
+      "git_blob": "1d376ad779dc844b5ee76be966f99c6a0ab6d900"
+    },
+    "projectionProof": {
+      "size_bytes": 2297,
+      "sha256": "d27711fd0d912bb9a376725dc5d20e02396739f303309232bdf167b5381e8327",
+      "git_blob": "3dd16b0a6f8cf9ec5cab39211102fc8e54589131"
+    },
+    "projectionOrdinary": {
+      "size_bytes": 32238,
+      "sha256": "8fdd78329010fc8808b72f9420f4444b6607cf9d2b5f00cb2f5be59a893820d1",
+      "git_blob": "3acd1a3473ea5440ca3f77aff439a07cf7f7914e"
+    },
+    "projectionUnion": {
+      "size_bytes": 121126,
+      "sha256": "53284341ec29ece9c8e5a63803e4b4e0cd8c20aed45e49a56feada2a51326961",
+      "git_blob": "c3812f545fc7c0cf9af1cb974ec192078c08ce1a"
+    }
+  },
+  "sources": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+      "before": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "after": {
+        "size_bytes": 1839,
+        "sha256": "762eb7c5f1a3d39b6e9b34093a96232ec9ea022f6da3df30ed482cec6b9ed09d",
+        "git_blob": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+      "before": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "after": {
+        "size_bytes": 2042,
+        "sha256": "96ac119755fed5ffd138b13ca10f9d23f1108df943dd575693f26c97d29bf5af",
+        "git_blob": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "before": {
+        "size_bytes": 2703,
+        "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+        "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+      },
+      "after": {
+        "size_bytes": 3181,
+        "sha256": "c2d950dc0aac802336a626358c9add17ef82d6551376f049db8fdc7b720bf61b",
+        "git_blob": "10e680bf7d391fe6d6a1fdae3db587097cd0f519"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "before": {
+        "size_bytes": 456,
+        "sha256": "f50c858d3b15f3f16e7bba7bc4dcce2d2cd8318f8e64a942b820fb25c38b3792",
+        "git_blob": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90"
+      },
+      "after": {
+        "size_bytes": 534,
+        "sha256": "ab989a2eb989ef74845582e72fd6f9ba829feb6985d9adbc0320742618b937c0",
+        "git_blob": "d17e7e20f3c598a6bac1658c4ba4827b7f7007ab"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+      "before": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "after": {
+        "size_bytes": 31802,
+        "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+        "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "before": {
+        "size_bytes": 59216,
+        "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+        "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      },
+      "after": {
+        "size_bytes": 64627,
+        "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+        "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+      }
+    }
+  ],
+  "scope": "Complete immutable saved Git text only. No original endpoint, Java/native, decoder/factory or tree execution. Empty new-file preimages are explicit."
+}

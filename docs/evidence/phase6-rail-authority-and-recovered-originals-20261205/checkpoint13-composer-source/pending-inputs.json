@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "CP13_composer_preparation_inputs_not_runnable",
+  "ready": false,
+  "composer": {
+    "size_bytes": 15026,
+    "sha256": "9d57f795469f93290b7b12ba2eed662057f1098ebe90a8ecce9ab641eacf8e2c",
+    "git_blob": "bb8417e47b27c395db6371324baafae0c81ad207"
+  },
+  "baseCommit": "682c65f1b5ffbb3500d5eb33261ba314f9a913fc",
+  "baseTree": "bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5",
+  "expectedBaseParents": [
+    "1e3567f3a65934cd07c76aa8c74f1759e95d120e"
+  ],
+  "prefix": "p6.cp13.composition.v1",
+  "parentProjectionKey": "p6.cp13.inputs.parent_projection_raw",
+  "partitionReaderKey": "p6.cp13.inputs.partition_reader_source",
+  "stage_exact_string_inputs": {
+    "parentProjection": {
+      "size_bytes": 2272403,
+      "sha256": "bcdbbfadf4091d3e1bc552b1226c3fea4f13258993e8d2abde2553d5702ec48d",
+      "git_blob": "124b568f6f84e7c46afc36545c3472b26d2f1812"
+    },
+    "partitionReader": {
+      "size_bytes": 6732,
+      "sha256": "08de188f79865c42417e53a529cfd806fc8cce15aacdc9cff4fcab87b4f313f2",
+      "git_blob": "cc1ec3ec41977d7e23a5f573e48f1d7bf431bf84"
+    }
+  },
+  "changes": null,
+  "message": null,
+  "kind_for_plan": null,
+  "branch": null,
+  "workflow": null,
+  "bindings": null,
+  "scope": null,
+  "fixed_addition_prefix": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/",
+  "partition_config": "Constructed inside the reviewed composer only after its full expected tree is computed: exactly parent bde54a and that candidate root, using the unchanged two-root reader.",
+  "runtime_dependencies": "The existing reviewed root p6.unpack_src, p6.git_helpers.raw and p6.save_src must already be present; save must preserve full text and reject mismatched full readback. This review did not replace those root helpers.",
+  "pending": "Root binds the exact final evidence map, all additions with beforeSha=null, message and evidence-scope metadata, inspects this source and executes at most once in the new namespace. No candidate tree/commit or ref is assigned here."
+}

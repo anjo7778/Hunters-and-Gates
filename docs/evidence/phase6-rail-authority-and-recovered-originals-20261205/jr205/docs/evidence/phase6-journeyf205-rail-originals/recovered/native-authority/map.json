@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "jr205-native-authority-interpretation-map",
+  "files": [
+    {
+      "path": "ANALYSIS.md",
+      "size_bytes": 9586,
+      "sha256": "e75d4224e2ec9a8e54d54a341c406c5bb468b1e0abcdfa97156e56bb1a5de2ca",
+      "git_blob": "43aea55a353ffd9e5a36f1ba3c7d79b0c1101044"
+    },
+    {
+      "path": "authorityBinding.json",
+      "size_bytes": 105087,
+      "sha256": "5c0ed06e62b18de9912297f0706cec9ea972778a8edad6c4f40ade0ade8a750e",
+      "git_blob": "03c558079413b6d3eafa45bb14b11bf2b30b955f"
+    },
+    {
+      "path": "authorityInputs.json",
+      "size_bytes": 2337,
+      "sha256": "3868a1adecb0221a514dd5ad3d19d8a358cdbf4ac039cdaf9e7940a380d11e14",
+      "git_blob": "d7369fb9cb679d5610c44c9e6dfca8bad4429346"
+    },
+    {
+      "path": "check.mjs",
+      "size_bytes": 9631,
+      "sha256": "22ff7025540a8f0ac24c986c12703ac68b8a9d5ba6844039266e09e78980e739",
+      "git_blob": "c9fce126f5a0debe3df9612e1b39bb1cc42423d3"
+    },
+    {
+      "path": "authorityProof.json",
+      "size_bytes": 19606,
+      "sha256": "41f33f5fd02cdb60b7e680017cb8a3fa099984d84db84ad7d8a6fed2411eddc2",
+      "git_blob": "23b8cd9afb4359a0aa7775fa26b8a76ce3f8f1b8"
+    }
+  ],
+  "original_report": {
+    "size_bytes": 767794,
+    "sha256": "af0ef67e9492e00757154e08e877066fc9b9e4812d25f3e5cbc0009b0c526314",
+    "git_blob": "63f237eb219c2a8ddf7fd28394be14197a270c58"
+  },
+  "scope": "No supported behavioral correction; exact existing-return publication gap identified. Source changes, originals and native execution remain root-controlled."
+}

@@ -1,0 +1,803 @@
+{
+  "schema": 1,
+  "kind": "jr205_actual_report_failure_and_verifier_source_proof",
+  "inputs": [
+    {
+      "role": "original_report",
+      "size_bytes": 767794,
+      "sha256": "af0ef67e9492e00757154e08e877066fc9b9e4812d25f3e5cbc0009b0c526314",
+      "git_blob": "63f237eb219c2a8ddf7fd28394be14197a270c58"
+    },
+    {
+      "role": "inspection",
+      "size_bytes": 29797,
+      "sha256": "4a04243b46124a0d68a071907460a1d06190be403a0ec11ff6d5338e3cd064bc",
+      "git_blob": "8025965c9bc92d99f370c3ad3b2a6c3e96a21a25"
+    },
+    {
+      "role": "root_original_log_literals",
+      "size_bytes": 169401,
+      "sha256": "c59f658cf988c47062ff9e522c87416a96e512a521569d5643ed3b8299113de3",
+      "git_blob": "603e4c0d9005e47cb6c742582785ebbe8d28b958"
+    },
+    {
+      "role": "source:tools/verify_modern_journeys.py",
+      "size_bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "role": "source:tools/verify_modern_smoke.py",
+      "size_bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "role": "source:tools/verify_client_smoke.py",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "role": "source:.github/workflows/phase6-combined157af-journey-charter-observation.yml",
+      "size_bytes": 2301,
+      "sha256": "47b03458286b134d9971e4e80f8b19892681746656380d453d13bbca126333bc",
+      "git_blob": "21634ce81d55353d93235d8c456428bbf178dfe0"
+    },
+    {
+      "role": "source:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 57516,
+      "sha256": "cf705198fa416d5f9457d0015b2eab37cc9180fc83934963d3ef76d9dd72e9f3",
+      "git_blob": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"
+    },
+    {
+      "role": "source:addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "size_bytes": 23249,
+      "sha256": "6e7bcec5009299a9d556135e3f34af8bb849492e77ff05f721805ac51cdf182d",
+      "git_blob": "09def248a2eb5d7f361f6bad4f92a55024d8cf60"
+    },
+    {
+      "role": "source:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 155994,
+      "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+      "git_blob": "3e85d43bf1396765eb5caf9db348184867248830"
+    }
+  ],
+  "strict_parser": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "git_utility": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "recovery": {
+    "size_bytes": 6550,
+    "sha256": "6c89952264729fc1f0285e7225e8cc3f5a61ade253e4a315e215287b8f485fc6",
+    "git_blob": "1fbb9251d61e7b908c37e228245e23c2d7098437"
+  },
+  "literal_report_prefix": "{\n  \"schema\": 1,\n  \"status\": \"failed\",\n  \"source_commit\": \"f205fd1c8b3f6332983616c77af81b6957345a85\",\n  \"recorded_at\": \"2026-12-05T13:29:01.480910513Z\",\n  \"current_step\": \"walk through the actual native open doors for metro_transfer leg 1\",\n  \"error\": \"java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded\",\n",
+  "original_failure_log_lines": [
+    {
+      "line": 7181,
+      "text": "2026-12-05T13:29:01.5271988Z [13:29:01] [Render thread/ERROR] [co.hu.te.cl.RenderedModernWorldSmoke/]: HUNTERS_GATES_MODERN_SMOKE_FAILED at walk through the actual native open doors for metro_transfer leg 1"
+    },
+    {
+      "line": 7182,
+      "text": "2026-12-05T13:29:01.5273132Z java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded"
+    },
+    {
+      "line": 7183,
+      "text": "2026-12-05T13:29:01.5274461Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernTransitJourneys.require(RenderedModernTransitJourneys.java:1996) ~[%23180!/:?] {re:classloading}"
+    },
+    {
+      "line": 7184,
+      "text": "2026-12-05T13:29:01.5275767Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernTransitJourneys.observeRailBoarding(RenderedModernTransitJourneys.java:1527) ~[%23180!/:?] {re:classloading}"
+    },
+    {
+      "line": 7185,
+      "text": "2026-12-05T13:29:01.5276850Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernTransitJourneys.walkIntoVehicle(RenderedModernTransitJourneys.java:557) ~[%23180!/:?] {re:classloading}"
+    },
+    {
+      "line": 7186,
+      "text": "2026-12-05T13:29:01.5277857Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernTransitJourneys.lambda$appendLeg$31(RenderedModernTransitJourneys.java:378) ~[%23180!/:?] {re:classloading}"
+    },
+    {
+      "line": 7187,
+      "text": "2026-12-05T13:29:01.5278801Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernWorldSmoke.tick(RenderedModernWorldSmoke.java:554) ~[%23180!/:?] {re:classloading}"
+    },
+    {
+      "line": 7188,
+      "text": "2026-12-05T13:29:01.5279491Z \tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27) ~[bus-8.0.5.jar%23138!/:?] {}"
+    },
+    {
+      "line": 7189,
+      "text": "2026-12-05T13:29:01.5280130Z \tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23138!/:?] {}"
+    },
+    {
+      "line": 7190,
+      "text": "2026-12-05T13:29:01.5280585Z \tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328) ~[bus-8.0.5.jar%23138!/:?] {}"
+    },
+    {
+      "line": 7191,
+      "text": "2026-12-05T13:29:01.5281162Z \tat TRANSFORMER/neoforge@21.1.259/net.neoforged.neoforge.client.ClientHooks.fireClientTickPost(ClientHooks.java:1077) ~[neoforge-21.1.259.jar%23179!/:?] {re:classloading}"
+    }
+  ],
+  "original_verifier_trace_lines": [
+    {
+      "line": 7361,
+      "text": "2026-12-05T13:29:05.1251437Z Traceback (most recent call last):"
+    },
+    {
+      "line": 7362,
+      "text": "2026-12-05T13:29:05.1252337Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py\", line 546, in <module>"
+    },
+    {
+      "line": 7363,
+      "text": "2026-12-05T13:29:05.1252898Z     main()"
+    },
+    {
+      "line": 7364,
+      "text": "2026-12-05T13:29:05.1256843Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py\", line 542, in main"
+    },
+    {
+      "line": 7365,
+      "text": "2026-12-05T13:29:05.1257812Z     print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.expected_country_size), indent=2))"
+    },
+    {
+      "line": 7366,
+      "text": "2026-12-05T13:29:05.1258258Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+      "line": 7367,
+      "text": "2026-12-05T13:29:05.1258705Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py\", line 522, in verify"
+    },
+    {
+      "line": 7368,
+      "text": "2026-12-05T13:29:05.1259303Z     facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)"
+    },
+    {
+      "line": 7369,
+      "text": "2026-12-05T13:29:05.1259661Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+      "line": 7370,
+      "text": "2026-12-05T13:29:05.1260136Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_smoke.py\", line 210, in verify"
+    },
+    {
+      "line": 7371,
+      "text": "2026-12-05T13:29:05.1260802Z     facts = validate(mapping(result, \"Modern-world report\"), expected_source or os.environ.get(\"GITHUB_SHA\"), expected_seed, expected_country_size)"
+    },
+    {
+      "line": 7372,
+      "text": "2026-12-05T13:29:05.1261413Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+      "line": 7373,
+      "text": "2026-12-05T13:29:05.1262075Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_smoke.py\", line 71, in validate"
+    },
+    {
+      "line": 7374,
+      "text": "2026-12-05T13:29:05.1262484Z     require(result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int"
+    },
+    {
+      "line": 7375,
+      "text": "2026-12-05T13:29:05.1262860Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_city_smoke.py\", line 89, in require"
+    },
+    {
+      "line": 7376,
+      "text": "2026-12-05T13:29:05.1263190Z     raise ValueError(message)"
+    },
+    {
+      "line": 7377,
+      "text": "2026-12-05T13:29:05.1263405Z ValueError: The modern-world run did not finish successfully."
+    },
+    {
+      "line": 7378,
+      "text": "2026-12-05T13:29:05.1439607Z ##[error]Process completed with exit code 1."
+    }
+  ],
+  "source_literal_spans": [
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "complete_source": {
+        "size_bytes": 42972,
+        "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+        "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d"
+      },
+      "start_line": 17,
+      "end_line": 22,
+      "byte_start": 558,
+      "byte_end_exclusive": 817,
+      "selected_identity": {
+        "size_bytes": 259,
+        "sha256": "6bf0061d46c61bb1f5a66a0095daffc53e168b645ac733d7984a4d34a37f3bba",
+        "git_blob": "05b0547c6a86ad3d5a68c6de2ecf6c39f0b9f2a8"
+      },
+      "text": "from uuid import UUID\n\nimport verify_modern_smoke as foundation\nimport verify_native_timetable\nimport verify_air_timetable\nfrom verify_city_smoke import _capture, _invalid_constant, _read_file, _unique_object, digest, finite_vector, integer, mapping, require\n"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "complete_source": {
+        "size_bytes": 42972,
+        "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+        "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d"
+      },
+      "start_line": 520,
+      "end_line": 546,
+      "byte_start": 41367,
+      "byte_end_exclusive": 42972,
+      "selected_identity": {
+        "size_bytes": 1605,
+        "sha256": "4289ee6b21104b7e6778b35057801a1ff26da114783ec0be32a6086797bdee6d",
+        "git_blob": "3a0c621d12e8e3cf5de09bcae64d1eb9a88c8055"
+      },
+      "text": "def verify(evidence=foundation.EVIDENCE, expected_source=None, expected_seed=24, expected_country_size=1024):\n    evidence = Path(evidence)\n    facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)\n    result = json.loads(_read_file(evidence / \"result.json\", 64, 2_000_000), object_pairs_hook=_unique_object, parse_constant=_invalid_constant)\n    journey_facts = validate_journeys(result)\n    screenshots = mapping(result.get(\"screenshots\"), \"Actual passenger captures\")\n    for name, view in journey_facts.pop(\"expected_images\").items():\n        capture = _capture(evidence, screenshots.get(name), name)\n        require(capture.get(\"view\") == view and capture[\"width\"] >= 960 and capture[\"height\"] >= 540,\n                \"A required native journey capture is absent or shows the wrong surface: \" + name)\n        require(result[\"checks\"].count(name + \" screenshot captured\") == 1, \"Required native capture is missing from completed steps: \" + name)\n    facts.update(journey_facts)\n    return facts\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--evidence\", type=Path, default=foundation.EVIDENCE)\n    parser.add_argument(\"--expected-source\", default=os.environ.get(\"GITHUB_SHA\"))\n    parser.add_argument(\"--expected-seed\", type=int, default=24)\n    parser.add_argument(\"--expected-country-size\", type=int, default=1024)\n    args = parser.parse_args()\n    print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.expected_country_size), indent=2))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "complete_source": {
+        "size_bytes": 15951,
+        "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+        "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+      },
+      "start_line": 17,
+      "end_line": 26,
+      "byte_start": 521,
+      "byte_end_exclusive": 906,
+      "selected_identity": {
+        "size_bytes": 385,
+        "sha256": "b68f7f62a92fbb95d656654c7857bddea5f7596249fdcb426897901699199932",
+        "git_blob": "3bb66e567fa05b158d5689f60cf5fb7eed996ee7"
+      },
+      "text": "from verify_city_smoke import (\n    _capture, _invalid_constant, _read_file, _unique_object,\n    digest, finite_vector, integer, mapping, require,\n)\nfrom verify_client_smoke import collect\nfrom verify_modern_costs import validate as validate_runtime_cost\n\nROOT = Path(__file__).resolve().parents[1]\nCLIENT = ROOT / \"addon/build/modern-test-world\"\nEVIDENCE = CLIENT / \"modern-evidence\"\n"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "complete_source": {
+        "size_bytes": 15951,
+        "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+        "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+      },
+      "start_line": 68,
+      "end_line": 76,
+      "byte_start": 3132,
+      "byte_end_exclusive": 3888,
+      "selected_identity": {
+        "size_bytes": 756,
+        "sha256": "64eac904729adb540b7135c923a5e29a4f103802beefb3a3703cfba0fe912fdc",
+        "git_blob": "b73413847f71953397b4360f93846b08e48f65c5"
+      },
+      "text": "def validate(result, expected_source, expected_seed, expected_country_size=1024):\n    require(type(expected_source) is str and re.fullmatch(r\"[0-9a-f]{40}\", expected_source),\n            \"A full expected source commit is required.\")\n    require(result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int\n            and result.get(\"status\") == \"passed\" and result.get(\"error\") is None,\n            \"The modern-world run did not finish successfully.\")\n    require(result.get(\"source_commit\") == expected_source, \"Modern-world evidence belongs to another source.\")\n    require(result.get(\"current_step\") == \"startup\" and result.get(\"screen\") == \"net.minecraft.client.gui.screens.TitleScreen\",\n            \"The run did not reach normal final shutdown.\")\n"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "complete_source": {
+        "size_bytes": 15951,
+        "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+        "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+      },
+      "start_line": 206,
+      "end_line": 224,
+      "byte_start": 13750,
+      "byte_end_exclusive": 15237,
+      "selected_identity": {
+        "size_bytes": 1487,
+        "sha256": "4c8df10e318991ca5c7c8c49ce960d5f3d2a4d74e34af53c9bb777d48fa9ba54",
+        "git_blob": "5d14c17f87513e27a9252c9ea0b914dcf9156865"
+      },
+      "text": "def verify(evidence=EVIDENCE, expected_source=None, expected_seed=24, expected_country_size=1024):\n    evidence = Path(evidence)\n    result = json.loads(_read_file(evidence / \"result.json\", 64, 2_000_000),\n                        object_pairs_hook=_unique_object, parse_constant=_invalid_constant)\n    facts = validate(mapping(result, \"Modern-world report\"), expected_source or os.environ.get(\"GITHUB_SHA\"), expected_seed, expected_country_size)\n    screenshots = mapping(result.get(\"screenshots\"), \"Rendered captures\")\n    require(set(IMAGES) <= set(screenshots) and len(screenshots) <= 128, \"Required framebuffer captures are missing.\")\n    for name in IMAGES:\n        capture = _capture(evidence, screenshots.get(name), name)\n        require(capture[\"width\"] >= 960 and capture[\"height\"] >= 540, \"Modern capture is below the fixture resolution.\")\n        if name in {kind.lower() for kind in KINDS}:\n            require(capture.get(\"view\") == \"unmodified generated facility\"\n                    and capture.get(\"facility\") in result[\"facilities\"], \"Facility image is not bound to its actual scan.\")\n            require(result[\"facilities\"][capture[\"facility\"]][\"kind\"] == name.upper(),\n                    \"Facility image label does not match its actual scanned kind.\")\n        elif name != \"creation\":\n            require(capture.get(\"view\") == \"CityTerminalScreen\", \"Service capture does not show the real terminal UI.\")\n    facts[\"screenshots\"] = len(screenshots)\n    return facts\n"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "complete_source": {
+        "size_bytes": 15951,
+        "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+        "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+      },
+      "start_line": 227,
+      "end_line": 242,
+      "byte_start": 15239,
+      "byte_end_exclusive": 15951,
+      "selected_identity": {
+        "size_bytes": 712,
+        "sha256": "eff68775950c0fd0a23309a23fcb0c6dd025533057c7f85881481563beb15eb4",
+        "git_blob": "d29a12a5541e1cfe4204533bced2220f936ebe26"
+      },
+      "text": "def main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--evidence\", type=Path, default=EVIDENCE)\n    parser.add_argument(\"--expected-source\", default=os.environ.get(\"GITHUB_SHA\"))\n    parser.add_argument(\"--expected-seed\", type=int, default=24)\n    parser.add_argument(\"--expected-country-size\", type=int, default=1024)\n    parser.add_argument(\"--collect-only\", action=\"store_true\")\n    args = parser.parse_args()\n    if args.collect_only:\n        collect(args.evidence.parent, args.evidence)\n    else:\n        print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.expected_country_size), indent=2))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "complete_source": {
+        "size_bytes": 154563,
+        "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+        "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+      },
+      "start_line": 213,
+      "end_line": 227,
+      "byte_start": 15914,
+      "byte_end_exclusive": 16797,
+      "selected_identity": {
+        "size_bytes": 883,
+        "sha256": "3c02cb36638a2af5947af41c5bbe52ac20a0561ecf691d4f992a2f42c2e7421e",
+        "git_blob": "fa23d235c702a9dfe0cb76202b18815f5f510595"
+      },
+      "text": "def collect(client=CLIENT, evidence=EVIDENCE):\n    \"\"\"Copy just recent log tails and crash text, never worlds/accounts/options.\"\"\"\n    evidence.mkdir(parents=True, exist_ok=True)\n    sources = [client / \"logs/latest.log\"]\n    sources += sorted((client / \"crash-reports\").glob(\"crash-*.txt\"))[-3:]\n    for source in sources:\n        if not source.is_file():\n            continue\n        with source.open(\"rb\") as stream:\n            stream.seek(max(0, source.stat().st_size - 256 * 1024))\n            text = stream.read(256 * 1024).decode(\"utf-8\", errors=\"replace\")\n        text = scrub(text)\n        text = re.sub(r\"(?i)((?:--)?(?:access[_-]?token|refresh[_-]?token)(?:[\\s,=:]+))[^\\s,]+\", r\"\\1[REDACTED]\", text)\n        text = text.replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\n        (evidence / (\"diagnostic-\" + source.name + \".txt\")).write_text(text, encoding=\"utf-8\", newline=\"\\n\")\n"
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-journey-charter-observation.yml",
+      "complete_source": {
+        "size_bytes": 2301,
+        "sha256": "47b03458286b134d9971e4e80f8b19892681746656380d453d13bbca126333bc",
+        "git_blob": "21634ce81d55353d93235d8c456428bbf178dfe0"
+      },
+      "start_line": 38,
+      "end_line": 52,
+      "byte_start": 1163,
+      "byte_end_exclusive": 2300,
+      "selected_identity": {
+        "size_bytes": 1137,
+        "sha256": "95ee7bae12adf7f706eabd1994c1baf77cfe9ecac9792cc34afeee2261c6941e",
+        "git_blob": "affa15e4b2da3609e540319480a65f7454042616"
+      },
+      "text": "      - name: Exercise actual modern creation, paid journeys and same-world save/reopen\n        working-directory: addon\n        run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 -PjourneyCharterAvailabilityObservation=true :runModernClientSmoke\n      - name: Independently verify original frames, every paid leg and native reload evidence\n        run: python tools/verify_modern_journeys.py --expected-source \"$GITHUB_SHA\" --expected-seed 24\n      - name: Collect bounded scrubbed client diagnostics\n        if: always()\n        run: python tools/verify_modern_smoke.py --collect-only\n      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-journeys-${{ github.sha }}\n          path: addon/build/modern-test-world/modern-evidence/\n          if-no-files-found: warn\n          retention-days: 14\n"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "complete_source": {
+        "size_bytes": 57516,
+        "sha256": "cf705198fa416d5f9457d0015b2eab37cc9180fc83934963d3ef76d9dd72e9f3",
+        "git_blob": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"
+      },
+      "start_line": 156,
+      "end_line": 174,
+      "byte_start": 9211,
+      "byte_end_exclusive": 10951,
+      "selected_identity": {
+        "size_bytes": 1740,
+        "sha256": "aa4b32a7aa563d160f7ed4e77f2ee4329b01c4440548b46fce3a508591135550",
+        "git_blob": "0220cac6c7f2ddf5734ce04447c948c3a5511d5b"
+      },
+      "text": "    private void plan(){\n        var journeyHarness=new RenderedModernRoadJourneys.Harness(){\n            public Minecraft mc(){return mc;}\n            public void action(String name,Runnable action){RenderedModernWorldSmoke.this.action(name,action);}\n            public void waitFor(String name,BooleanSupplier condition){RenderedModernWorldSmoke.this.waitFor(name,condition);}\n            public void nativeWaitFor(String name,BooleanSupplier condition){steps.add(new Step(name,()->{},condition,true));}\n            public boolean nativeWaitProgress(String name,long entry,long limit,long current,long observedAt){\n                check(step!=null&&step.nativeClock&&step.name.equals(name),\"Native progress belongs to a different fixture step\");\n                return watchdog.nativeProgress(stepToken,entry,limit,current,observedAt);\n            }\n            public void nativeWaitEvidence(String name,Map<String,Object> values){if(values.isEmpty())nativeWaitEvidence.remove(name);else nativeWaitEvidence.put(name,Map.copyOf(values));}\n            public void nativeJourneyEvidence(String name,Map<String,Object> values){\n                Map<String,Object> safe;\n                try{new GsonBuilder().serializeNulls().create().toJson(values);safe=Map.copyOf(values);}\n                catch(RuntimeException invalid){safe=Map.of(\"observation_error\",\"Native diagnostic is not finite JSON data\",\"error_class\",invalid.getClass().getName());}\n                synchronized(nativeJourneyObservations){\n                    check(nativeJourneyObservations.containsKey(name)||nativeJourneyObservations.size()<32,\"Native journey diagnostic receipt bound exceeded\");\n                    nativeJourneyObservations.put(name,safe);\n                }\n"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "complete_source": {
+        "size_bytes": 57516,
+        "sha256": "cf705198fa416d5f9457d0015b2eab37cc9180fc83934963d3ef76d9dd72e9f3",
+        "git_blob": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"
+      },
+      "start_line": 575,
+      "end_line": 610,
+      "byte_start": 52571,
+      "byte_end_exclusive": 57201,
+      "selected_identity": {
+        "size_bytes": 4630,
+        "sha256": "7c19dc699ce4d010c911b30e9118d4370f15947cb8fb3838a8c085986bdc6de1",
+        "git_blob": "c4a0098bec2eed47f810bdf7a74f61dad8254eac"
+      },
+      "text": "    private void fail(Throwable error){JourneyCharterAvailabilityObservation.close(charterObservation);observerProtection.abandon();if(transitJourneys!=null)transitJourneys.abandonEndpointExploration();if(finished||!watchdog.finish())return;finished=true;LOG.error(\"HUNTERS_GATES_MODERN_SMOKE_FAILED at {}\",step==null?\"startup\":step.name,error);report(\"failed\",error.toString());mc.stop();}\n    private void sampleMemory(){\n        memorySampleAt=System.nanoTime();var heap=java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();\n        long collections=0,collectionMillis=0;\n        for(var gc:java.lang.management.ManagementFactory.getGarbageCollectorMXBeans()){\n            collections+=Math.max(0,gc.getCollectionCount());collectionMillis+=Math.max(0,gc.getCollectionTime());\n        }\n        if(memorySamples.size()==180)memorySamples.removeFirst();\n        memorySamples.add(Map.of(\"elapsed_seconds\",(memorySampleAt-started)/1_000_000_000L,\n                \"heap_used_bytes\",heap.getUsed(),\"heap_committed_bytes\",heap.getCommitted(),\"heap_max_bytes\",heap.getMax(),\n                \"gc_collections\",collections,\"gc_millis\",collectionMillis,\"step\",step==null?\"startup\":step.name));\n    }\n    private void report(String status,String error){try{\n        Map<String,Object> railProtocol=RailPassengerProtocolObservation.enabled()&&(\"passed\".equals(status)||\"failed\".equals(status))\n                ?RailPassengerProtocolObservation.finishAndSnapshot():railProtocolEvidence;\n        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put(\"schema\",1);evidence.put(\"status\",status);evidence.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));evidence.put(\"recorded_at\",Instant.now().toString());evidence.put(\"current_step\",step==null?\"startup\":step.name);evidence.put(\"error\",error);\n        evidence.put(\"screen\",mc.screen==null?\"none\":mc.screen.getClass().getName());\n        if(mc.screen instanceof CityTerminalScreen terminal)evidence.put(\"terminal_snapshot\",terminal.snapshot());\n        if(!ticketTransactions.isEmpty())evidence.put(\"ticket_transactions\",Map.copyOf(ticketTransactions));\n        evidence.put(\"fixture\",FERRY_ONLY?\"coastal_ferry\":orderProbe==null?\"modern_complete\":\"modern_generation_order\");\n        evidence.put(\"fixture_total_limit_millis\",TOTAL_LIMIT/1_000_000);evidence.put(\"memory\",List.copyOf(memorySamples));\n        if(!captureDiagnostic.isEmpty())evidence.put(\"capture_diagnostic\",captureDiagnostic);\n        if(\"passed\".equals(status)||\"failed\".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();\n        evidence.put(\"runtime_cost\",ModernRuntimeCostProbe.snapshot());\n        Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?\"startup\":step.name,\"passed\".equals(status)||\"failed\".equals(status));\n        if(!movementChunks.isEmpty())evidence.put(\"journey_movement_chunk_observation\",movementChunks);\n        JourneyCharterAvailabilityObservation.appendFrozen(evidence,watchdog);\n        if(!nativeWaitEvidence.isEmpty())evidence.put(\"native_waits\",Map.copyOf(nativeWaitEvidence));\n        if(!nativeJourneyObservations.isEmpty())evidence.put(\"native_journey_observations\",Map.copyOf(nativeJourneyObservations));\n        if(!railProtocol.isEmpty())evidence.put(\"native_rail_protocol_observation\",railProtocol);\n        if(!observerProtection.snapshot().isEmpty())evidence.put(\"observer_protection\",observerProtection.snapshot());\n        evidence.put(\"scope\",orderProbe==null?\"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.\":\"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.\");\n        if(orderProbe!=null)evidence.put(\"generation_order\",orderEvidence);\n        evidence.put(\"world\",worldEvidence);evidence.put(\"facilities\",facilityEvidence);evidence.put(\"services\",serviceEvidence);evidence.put(\"reload\",reloadEvidence);evidence.put(\"journeys\",Map.copyOf(journeyEvidence));evidence.put(\"explicit_chunk_requests\",chunkRequests);evidence.put(\"checks\",List.copyOf(passed));evidence.put(\"screenshots\",Map.copyOf(screenshots));\n        Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));\n    }catch(Exception failure){LOG.error(\"Could not publish modern acceptance evidence\",failure);}}\n"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "complete_source": {
+        "size_bytes": 23249,
+        "sha256": "6e7bcec5009299a9d556135e3f34af8bb849492e77ff05f721805ac51cdf182d",
+        "git_blob": "09def248a2eb5d7f361f6bad4f92a55024d8cf60"
+      },
+      "start_line": 75,
+      "end_line": 93,
+      "byte_start": 3472,
+      "byte_end_exclusive": 4226,
+      "selected_identity": {
+        "size_bytes": 754,
+        "sha256": "5c3dc2c7c25b4fa132c13647146332173f5140e2d27edaf89573715885b112d6",
+        "git_blob": "6de40c9f4a5e519d618659189aacabcefdfdafb9"
+      },
+      "text": "    boolean active() { return deadlines.snapshot().phase() == Phase.ACTIVE; }\n\n    /** Close wins atomically against a pending timeout, before reporting success. */\n    boolean finish() {\n        boolean completed = deadlines.finish(System.nanoTime());\n        monitor.interrupt();\n        closeCharterObservation();\n        return completed;\n    }\n\n    @Override public void close() { finish(); }\n\n    /** A late render/server callback must never replace a watchdog failure. */\n    void publishReport(String json) throws IOException {\n        synchronized (reportLock) {\n            if (deadlines.snapshot().phase() == Phase.TIMED_OUT) return;\n            writeAtomically(output.resolve(\"result.json\"), json);\n            latestReport = json;\n        }\n"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "complete_source": {
+        "size_bytes": 155994,
+        "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+        "git_blob": "3e85d43bf1396765eb5caf9db348184867248830"
+      },
+      "start_line": 1495,
+      "end_line": 1540,
+      "byte_start": 111289,
+      "byte_end_exclusive": 115661,
+      "selected_identity": {
+        "size_bytes": 4372,
+        "sha256": "ec8a9098b2b257cf1970bf9cfb1a143496e2a004442679a7a7afd25636006fc1",
+        "git_blob": "f650e655ec99bb1de6a34a11fdb74e2cf179a689"
+      },
+      "text": "    private void observeRailBoarding(Ride ride,Leg leg){\n        if(leg.railPending!=null&&leg.railPending.isDone()){\n            var sample=new LinkedHashMap<String,Object>();\n            sample.put(\"sample\",++leg.railSamples);\n            sample.put(\"observation_reason\",leg.railPendingReason);\n            try{\n                var observed=leg.railPending.join();var reading=observed.reading();\n                if(leg.railEntry.isEmpty())leg.railEntry=reading.entry();\n                sample.put(\"server_tick\",reading.serverTick());sample.put(\"native_millis\",reading.nativeMillis());\n                sample.put(\"fleet\",reading.fleet());sample.put(\"native_client\",reading.clientVisibility());\n                sample.put(\"server_player\",observed.serverPlayer());sample.put(\"observation_reason\",observed.reason());\n                if(!observed.triggerClient().isEmpty())sample.put(\"trigger_client\",observed.triggerClient());\n            }catch(java.util.concurrent.CompletionException failure){\n                var cause=failure.getCause();sample.put(\"observation_error\",String.valueOf(cause).substring(0,Math.min(1024,String.valueOf(cause).length())));\n            }finally{leg.railPending=null;}\n            sample.put(\"client_tick\",mc.level==null?-1:mc.level.getGameTime());\n            sample.put(\"client_player\",mc.player==null?List.of():point(mc.player.position()));\n            sample.put(\"client_posture\",mc.player==null?Map.of():railClientPosture());\n            sample.put(\"client_visible_vehicles\",MinecraftClientData.getInstance().vehicles.size());\n            sample.put(\"client_vehicle_ids\",MinecraftClientData.getInstance().vehicles.stream().limit(64).map(v->Long.toString(v.getId())).toList());\n            Map<String,Object> safe=Map.copyOf(sample);String serialized;\n            try{serialized=new com.google.gson.Gson().toJson(safe);}\n            catch(RuntimeException invalid){safe=Map.of(\"sample\",leg.railSamples,\"observation_error\",\"Native rail diagnostic contains non-finite data\",\"error_class\",invalid.getClass().getName());serialized=new com.google.gson.Gson().toJson(safe);}\n            if(leg.railHistory.size()==8)leg.railHistory.removeFirst();leg.railHistory.addLast(safe);\n            if(!\"periodic_wait_posture\".equals(leg.railPendingReason))leg.railWaitingEvidence.putIfAbsent(leg.railPendingReason,safe);\n            var receipt=Map.<String,Object>of(\"policy\",\"read_only_native_rail_boarding_v2\",\"watchdog_unchanged\",false,\n                    \"native_transport_mode\",\"TRAIN\",\"computed_timetable_deadline_is_diagnostic_only\",true,\n                    \"boarding_wait_policy\",NativeTimetableBound.TRAIN_POLICY,\n                    \"interval_millis\",10_000,\"history_limit\",8,\"entry\",leg.railEntry,\"history\",List.copyOf(leg.railHistory),\n                    \"waiting_posture_events\",Map.copyOf(leg.railWaitingEvidence));\n            h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_boarding\",receipt);\n            LOG.info(\"Native rail boarding diagnostic {} {}\",ride.name,serialized);\n            require(!\"platform_height_lost\".equals(sample.get(\"observation_reason\")),\n                    \"Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded\");\n        }\n        long now=System.nanoTime();\n        if(leg.railPending!=null||mc.player==null||mc.getSingleplayerServer()==null\n                ||leg.railForcedReason==null&&leg.railRequestedAt!=0&&now-leg.railRequestedAt<10_000_000_000L)return;\n        var server=mc.getSingleplayerServer();var playerId=mc.player.getUUID();leg.railRequestedAt=now;\n        String reason=leg.railForcedReason==null?\"periodic_wait_posture\":leg.railForcedReason;\n        leg.railPendingReason=reason;\n        var trigger=leg.railForcedClient;leg.railForcedReason=null;leg.railForcedClient=Map.of();\n        leg.railPending=server.submit(()->{\n            var player=server.getPlayerList().getPlayer(playerId);require(player!=null,\"Native rail observer left the server\");\n            if(leg.railObserver==null)leg.railObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,org.mtr.core.data.TransportMode.TRAIN);\n            return new RailBoardingObservation(leg.railObserver.read(player,leg.vehicle),railServerPosture(player,!trigger.isEmpty()),reason,trigger);\n"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "complete_source": {
+        "size_bytes": 155994,
+        "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+        "git_blob": "3e85d43bf1396765eb5caf9db348184867248830"
+      },
+      "start_line": 1623,
+      "end_line": 1708,
+      "byte_start": 121903,
+      "byte_end_exclusive": 129741,
+      "selected_identity": {
+        "size_bytes": 7838,
+        "sha256": "a89648b7fe9c5a242daaaf075738fda3e988b90fd3694905674fae5f52ab555d",
+        "git_blob": "0792be48bf0df8cdce324f0a95d2aacb43f60d66"
+      },
+      "text": "    private boolean nativeWait(Ride ride,Leg leg){\n        if(!Objects.equals(leg.nativeObservationStep,leg.boardingStep)) {\n            // An old read may finish after the intervening ordinary menu steps.\n            // Drop only its future handle; the read has no mutations. Preserve\n            // the original observer, entry, deadline, wall start and history,\n            // then obtain a fresh timestamp for this new exact watchdog step.\n            leg.nativeObservationStep=leg.boardingStep;leg.nativePending=null;leg.nativeRequestedAt=0;\n            JourneyCharterAvailabilityObservation.detached(charterObservation,leg.nativeCallObservation);leg.nativeCallObservation=null;\n        }\n        if(airMode(ride)){\n            long now=System.nanoTime();if(leg.nativeAirWaitStartedAt==0)leg.nativeAirWaitStartedAt=now;\n            require(now-leg.nativeAirWaitStartedAt<2_700_000_000_000L,\"Approved AIR boarding 45-minute wall limit exceeded\");\n        }\n        if(leg.nativePending!=null&&leg.nativePending.isDone()){\n            NativeTimetableObservation.Reading reading;\n            try{reading=leg.nativePending.join();}\n            catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.consumeAbrupt(charterObservation,leg.nativeCallObservation,error);throw error;}\n            leg.nativePending=null;\n            JourneyCharterAvailabilityObservation.consumed(charterObservation,leg.nativeCallObservation);leg.nativeCallObservation=null;\n            long entryTick=((Number)reading.entry().get(\"entry_server_tick\")).longValue();\n            long elapsed=reading.nativeMillis()-reading.bound().entryMillis();\n            require(elapsed>=0&&elapsed%50==0&&Math.abs(elapsed-Math.multiplyExact(reading.serverTick()-entryTick,50))<=50,\n                    \"Native surface clock is not the actual 50ms server-tick simulation\");\n            if(leg.nativeReading!=null)require(reading.serverTick()>=leg.nativeReading.serverTick()&&reading.nativeMillis()>=leg.nativeReading.nativeMillis(),\"Native surface observation moved backwards\");\n            require(leg.nativeProgress.size()<4096,\"Native surface wait observation bound exceeded\");\n            if(leg.nativeFirstObservedAt==0)leg.nativeFirstObservedAt=reading.observedAtNanos();\n            var progress=new LinkedHashMap<String,Object>();progress.put(\"server_tick\",reading.serverTick());progress.put(\"native_millis\",reading.nativeMillis());\n            progress.put(\"wall_elapsed_millis\",(reading.observedAtNanos()-leg.nativeFirstObservedAt)/1_000_000L);progress.put(\"riding_native_vehicle\",reading.ridingVehicle());\n            if(airMode(ride))progress.put(\"native_fleet\",reading.fleet().stream().map(body->{\n                var compact=new LinkedHashMap<String,Object>();for(String key:List.of(\"vehicle\",\"siding\",\"on_route\",\"path_sections\",\"models\"))compact.put(key,body.get(key));return Map.copyOf(compact);\n            }).toList());\n            leg.nativeProgress.add(Map.copyOf(progress));\n            leg.nativeReading=reading;var facts=new LinkedHashMap<>(reading.entry());facts.put(\"progress\",List.copyOf(leg.nativeProgress));\n            if(airMode(ride)){\n                if(leg.nativeProgress.size()==1)leg.nativeAirEntryDelayMillis=(reading.observedAtNanos()-leg.nativeAirWaitStartedAt)/1_000_000L;\n                facts.put(\"boarding_wall_limit_millis\",2_700_000L);facts.put(\"entry_wall_delay_millis\",leg.nativeAirEntryDelayMillis);\n                facts.put(\"boarding_wall_elapsed_millis\",(reading.observedAtNanos()-leg.nativeAirWaitStartedAt)/1_000_000L);\n            }\n            facts.put(\"schedule_revalidations\",leg.nativeProgress.size());facts.put(\"final_schedules\",reading.schedules());\n            facts.put(\"final_fleet\",reading.fleet());facts.put(\"final_client_visibility\",reading.clientVisibility());\n            if(!reading.ridingVehicle().isEmpty()){\n                facts.put(\"boarded_native_vehicle\",reading.ridingVehicle());facts.put(\"boarded_server_tick\",reading.serverTick());facts.put(\"boarded_native_millis\",reading.nativeMillis());\n            }\n            leg.nativeWait=Map.copyOf(facts);h.nativeWaitEvidence(ride.name,leg.nativeWait);\n            if(leg.nativeProgress.size()==1)LOG.info(\"Native passenger frozen timetable {}\",new com.google.gson.Gson().toJson(leg.nativeWait));\n            if(!h.nativeWaitProgress(leg.boardingStep,reading.bound().entryMillis(),reading.bound().deadlineMillis(),reading.nativeMillis(),reading.observedAtNanos())){stopWalking();return false;}\n        }\n        // The first authoritative riding read closes the native wait. Keep the\n        // existing client acknowledgement check, without leaving another\n        // server read queued after this fixture step completes.\n        if(leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))return true;\n        long now=System.nanoTime();\n        if(leg.nativePending==null&&(leg.nativeReading==null||now-leg.nativeRequestedAt>=(airMode(ride)?5_000_000_000L:2_000_000_000L))){\n            var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,\"Native surface wait lost its actual server/player\");\n            var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;\n            var availabilityObserver=ride==charter?charterObservation:null;\n            var observation=JourneyCharterAvailabilityObservation.submit(availabilityObserver,\"reading\",playerId,requested,\n                    leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);\n            leg.nativeCallObservation=observation;\n            try{\n                leg.nativePending=server.submit(()->{\n                    JourneyCharterAvailabilityObservation.serverBegin(availabilityObserver,observation);\n                    try{\n                        var player=server.getPlayerList().getPlayer(playerId);\n                        JourneyCharterAvailabilityObservation.lookup(availabilityObserver,observation,player!=null,player!=null&&player.server==server);\n                        require(player!=null,\"Native surface passenger left during wait\");\n                        if(airMode(ride)){\n                            if(leg.airWaitObserver==null)leg.airWaitObserver=new NativeAirTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);\n                            JourneyCharterAvailabilityObservation.operationBegin(availabilityObserver,observation);\n                            var reading=leg.airWaitObserver.read(player,requested);\n                            JourneyCharterAvailabilityObservation.returnedReading(availabilityObserver,observation,reading);\n                            return reading;\n                        }\n                        if(leg.nativeObserver==null)leg.nativeObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,\n                                ride.filter.equals(\"FERRY\")?org.mtr.core.data.TransportMode.BOAT:org.mtr.core.data.TransportMode.TRAIN);\n                        return leg.nativeObserver.read(player,requested);\n                    }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.serverAbrupt(availabilityObserver,observation,error);throw error;}\n                });\n                JourneyCharterAvailabilityObservation.submitted(availabilityObserver,observation);\n            }catch(RuntimeException|Error error){JourneyCharterAvailabilityObservation.submitAbrupt(availabilityObserver,observation,error);throw error;}\n        }\n        return leg.nativeReading!=null;\n    }\n    /** Test-only observation: scheduled TRAIN/BOAT waits use the frozen native\n     * deadline and the existing 240s guard without native-clock advance.\n     * This permits a progressing scheduled wait to exceed 240s wall time. */\n"
+    }
+  ],
+  "selected_values": {
+    "report_schema": 1,
+    "report_status": "failed",
+    "source_commit": "f205fd1c8b3f6332983616c77af81b6957345a85",
+    "recorded_at": "2026-12-05T13:29:01.480910513Z",
+    "current_step": "walk through the actual native open doors for metro_transfer leg 1",
+    "error": "java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded",
+    "native_wait": {
+      "first": {
+        "riding_native_vehicle": "",
+        "server_tick": 29090,
+        "native_millis": 1796476902896,
+        "wall_elapsed_millis": 0
+      },
+      "latest": {
+        "riding_native_vehicle": "",
+        "server_tick": 34121,
+        "native_millis": 1796477154446,
+        "wall_elapsed_millis": 251532
+      },
+      "progress_rows": 125,
+      "schedule_revalidations": 125,
+      "all_published_riding_strings_empty": true,
+      "per_row_requested_argument_retained": false,
+      "budget_millis": 2207100,
+      "deadline_native_millis": 1796479109996,
+      "last_read_native_remainder_millis": 1955550,
+      "entry_residual_millis": 603634,
+      "scope": "Full source report is authoritative. Only existing published progress is counted; no isRiding invocation or false-result claim is made from an empty string."
+    },
+    "last_posture": {
+      "sample": 29,
+      "observation_reason": "platform_height_lost",
+      "trigger_client": {
+        "on_ground": false,
+        "crouching": true,
+        "validated_platform": [
+          290.5,
+          85,
+          -190.5
+        ],
+        "position": [
+          287.2088655981349,
+          84.23152379758702,
+          -192.70094243142384
+        ],
+        "crouch_key": true,
+        "shift_down": true,
+        "client_tick": 34141,
+        "jump_key": false,
+        "velocity": [
+          0,
+          -0.37663049823865513,
+          0
+        ],
+        "forward_key": false
+      },
+      "server_tick": 34143,
+      "client_tick": 34143,
+      "server_player": {
+        "on_ground": true,
+        "crouching": true,
+        "no_physics": false,
+        "entity_invulnerable": false,
+        "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "position": [
+          287.2088655981349,
+          84,
+          -192.70094243142384
+        ],
+        "flying": false,
+        "no_gravity": false,
+        "shift_down": true,
+        "velocity": [
+          0,
+          -0.230527368912964,
+          0
+        ],
+        "pose": "CROUCHING",
+        "nearby_original_bodies": [],
+        "game_mode": "survival",
+        "server_tick": 34143
+      },
+      "scope": "The later diagnostic Reading exists in source but its riding value is not published. Its capture is later than the trigger and latest native_wait progress."
+    },
+    "retained_caps": {
+      "boarding_history_limit": 8,
+      "boarding_history_samples": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "decision_history_limit": 16,
+      "decision_samples": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123
+      ],
+      "supported_phase_names": [
+        "firm_support_before_path_release",
+        "selected_door_observed",
+        "ordinary_path_input_requested",
+        "airborne_path_input_requested"
+      ],
+      "rider_phase_names": [
+        "native_relative_motion_observed",
+        "ordinary_native_rider_input_requested",
+        "client_riding_unacknowledged"
+      ]
+    },
+    "report_absences": [
+      "watchdog",
+      "journey_movement_chunk_observation",
+      "native_rail_protocol_observation",
+      "native_journey_observations.metro_transfer_leg1_fresh_rail_window"
+    ],
+    "summary_counts": {
+      "completed_check_strings": 786,
+      "screenshots": 36,
+      "memory_samples": 128,
+      "last_memory_elapsed_seconds": 2009,
+      "fixture_total_limit_millis": 4500000
+    }
+  },
+  "verifier_boundary": {
+    "compound_source_lines": "verify_modern_smoke.py:71–73",
+    "retained_schema_lexically_integer_one": true,
+    "retained_status": "failed",
+    "retained_error_non_null": true,
+    "retained_projection": "Schema conjuncts pass. Status==passed is false; the error getter in this compound guard is short-circuited for these retained values.",
+    "traceback_scope": "Original traceback displays the first line of the compound statement. It does not isolate a schema failure.",
+    "same_default_result_path": "addon/build/modern-test-world/modern-evidence/result.json",
+    "collector_behavior": "Existing collect-only path writes bounded diagnostic log/crash text only and does not parse, stage, copy or rewrite result.json.",
+    "prior_read_identity_limit": "The precise earlier verifier input bytes were not separately captured. These source facts and later retained bytes do not manufacture an earlier byte-identity measurement or prove any unobserved process behavior."
+  },
+  "reproducible_static_checker": "function verifyJr205ReportBoundary(I,H,U,expected){\n const checks=[];function need(pass,name){if(!pass)throw Error(name);checks.push({name,pass:true});}\n for(const e of expected){const id=H.identity(I[e.role]);need(id.git_blob===e.git_blob&&id.sha256===e.sha256&&id.size_bytes===e.size_bytes,\"complete authenticated input \"+e.role);}\n const r=U.strictJson(I.original_report,16*1024*1024),inspection=U.strictJson(I.inspection,1024*1024),log=JSON.parse(I.root_original_log_literals);\n const wf=I[\"source:.github/workflows/phase6-combined157af-journey-charter-observation.yml\"],foundation=I[\"source:tools/verify_modern_smoke.py\"],journeys=I[\"source:tools/verify_modern_journeys.py\"],client=I[\"source:tools/verify_client_smoke.py\"];\n const world=I[\"source:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java\"],watchdog=I[\"source:addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java\"],transit=I[\"source:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\"];\n need(I.original_report.startsWith('{\\n  \"schema\": 1,\\n  \"status\": \"failed\",\\n'),\"exact original lexical integer schema1 prefix\");\n need(r.schema===1&&Number.isInteger(r.schema)&&r.status===\"failed\"&&typeof r.error===\"string\"&&r.error.length>0,\"retained report schema status error distinct\");\n need(r.source_commit===\"f205fd1c8b3f6332983616c77af81b6957345a85\"&&r.current_step===\"walk through the actual native open doors for metro_transfer leg 1\",\"exact current episode identity and step\");\n need(r.recorded_at===\"2026-12-05T13:29:01.480910513Z\",\"exact outer report timestamp\");\n need(r.error===\"java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded\",\"exact height failure\");\n need(foundation.includes('require(result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int\\n            and result.get(\"status\") == \"passed\" and result.get(\"error\") is None,\\n            \"The modern-world run did not finish successfully.\")'),\"complete compound foundation success guard\");\n const trace=log.verifier_failure.map(x=>x.text).join(\"\\n\");\n need(trace.includes('line 71, in validate')&&trace.includes('require(result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int')&&trace.includes(\"ValueError: The modern-world run did not finish successfully.\"),\"original traceback refers to compound guard first line\");\n need(!trace.includes('and result.get(\"status\") == \"passed\"'),\"traceback does not display continuation predicate\");\n need(journeys.includes(\"def verify(evidence=foundation.EVIDENCE\")&&journeys.includes('parser.add_argument(\"--evidence\", type=Path, default=foundation.EVIDENCE)')&&journeys.includes(\"facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)\"),\"journey verifier uses original foundation evidence\");\n need(foundation.includes('CLIENT = ROOT / \"addon/build/modern-test-world\"\\nEVIDENCE = CLIENT / \"modern-evidence\"'),\"exact default evidence path\");\n need(foundation.includes('_read_file(evidence / \"result.json\", 64, 2_000_000)')&&foundation.includes('parser.add_argument(\"--evidence\", type=Path, default=EVIDENCE)')&&foundation.includes(\"if args.collect_only:\\n        collect(args.evidence.parent, args.evidence)\"),\"verify and collect-only share evidence path\");\n const collect=client.slice(client.indexOf(\"def collect(\"),client.indexOf(\"\\ndef verify_ranked_spawn_fit\"));\n need(collect.includes('sources = [client / \"logs/latest.log\"]')&&collect.includes('sources += sorted((client / \"crash-reports\").glob(\"crash-*.txt\"))[-3:]')&&collect.includes('(evidence / (\"diagnostic-\" + source.name + \".txt\")).write_text')&&!collect.includes(\"result.json\"),\"complete collector only writes bounded log or crash diagnostics\");\n need(wf.includes('run: python tools/verify_modern_journeys.py --expected-source \"$GITHUB_SHA\" --expected-seed 24')&&wf.includes(\"run: python tools/verify_modern_smoke.py --collect-only\")&&wf.includes(\"path: addon/build/modern-test-world/modern-evidence/\"),\"actual workflow exact verifier collector upload path\");\n need(world.includes('report(\"failed\",error.toString());mc.stop();')&&world.includes('evidence.put(\"recorded_at\",Instant.now().toString())')&&world.includes('watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence))'),\"normal failure report construction and publication source\");\n need(watchdog.includes('if (deadlines.snapshot().phase() == Phase.TIMED_OUT) return;\\n            writeAtomically(output.resolve(\"result.json\"), json);'),\"normal report writer guards against replacing timed-out report\");\n const wd=inspection.selected_original_exports.find(x=>x.name===\"diagnostic-watchdog-modern-smoke.txt\");\n need(wd?.status===\"missing\"&&wd.reason===\"No exact regular member at the fixed original path\",\"optional watchdog actually missing\");\n need(!Object.hasOwn(r,\"watchdog\")&&!Object.hasOwn(r,\"journey_movement_chunk_observation\")&&!Object.hasOwn(r,\"native_rail_protocol_observation\"),\"top-level diagnostic sections absent\");\n const obs=r.native_journey_observations,w=r.native_waits.metro_transfer;\n need(Object.keys(r.native_waits).length===1,\"one top-level current native wait\");\n need(w.progress.length===125&&w.schedule_revalidations===125&&w.progress.every(x=>x.riding_native_vehicle===\"\"),\"125 published progress riding strings empty\");\n need(w.progress.every((x,n,a)=>!n||(x.server_tick>=a[n-1].server_tick&&x.native_millis>=a[n-1].native_millis&&x.wall_elapsed_millis>=a[n-1].wall_elapsed_millis)),\"retained progress clocks monotonic\");\n need(w.progress.every(x=>Math.abs(x.native_millis-w.entry_native_millis-(x.server_tick-w.entry_server_tick)*50)<=50),\"retained native 50ms tick relation\");\n need(w.progress[0].server_tick===29090&&w.progress.at(-1).server_tick===34121&&w.progress.at(-1).native_millis===1796477154446&&w.progress.at(-1).wall_elapsed_millis===251532,\"exact latest published native wait\");\n need(w.budget_millis===2207100&&w.deadline_native_millis===1796479109996&&w.deadline_native_millis-w.progress.at(-1).native_millis===1955550,\"last published native wait has positive retained deadline remainder\");\n need(w.progress.every(x=>!Object.hasOwn(x,\"requested_vehicle\"))&&!Object.hasOwn(w,\"boarded_native_vehicle\"),\"published progress lacks per-row request argument and boarded receipt\");\n const b=obs.metro_transfer_leg1_boarding,ds=obs.metro_transfer_leg1_boarding_decisions,sp=obs.metro_transfer_leg1_supported_rail_approach,ri=obs.metro_transfer_leg1_rail_rider_input;\n need(b.history_limit===8&&b.history.length===8&&b.history[0].sample===22&&b.history.at(-1).sample===29,\"boarding last-eight history boundary\");\n need(ds.history_limit===16&&ds.observations_total===123&&ds.history.length===16&&ds.history[0].sample===108&&ds.history.at(-1).sample===123,\"decision last-sixteen history boundary\");\n need(Object.keys(sp.events).length===4&&Object.keys(ri.events).length===3,\"retained supported and rider first-phase values\");\n need(!Object.hasOwn(obs,\"metro_transfer_leg1_fresh_rail_window\"),\"metro fresh-window value absent\");\n const last=b.history.at(-1);\n need(last.observation_reason===\"platform_height_lost\"&&last.trigger_client.client_tick===34141&&last.trigger_client.position[1]===84.23152379758702&&last.server_tick===34143&&last.client_tick===34143&&last.server_player.position[1]===84,\"exact trigger and later sample distinction\");\n need(last.server_tick-w.progress.at(-1).server_tick===22,\"latest published progress precedes later posture sample by22 server ticks\");\n need(transit.includes('long requested=leg.vehicle;leg.nativeRequestedAt=now;')&&transit.includes('progress.put(\"riding_native_vehicle\",reading.ridingVehicle())'),\"native wait retains returned riding value but serializes no request argument\");\n need(transit.includes('return new RailBoardingObservation(leg.railObserver.read(player,leg.vehicle),railServerPosture(player,!trigger.isEmpty()),reason,trigger);'),\"later posture uses original reading without new query in this analysis\");\n const observer=transit.slice(transit.indexOf(\"private void observeRailBoarding(\"),transit.indexOf(\"private void observeRailBoarding(\")+transit.slice(transit.indexOf(\"private void observeRailBoarding(\")).indexOf(\"\\n    private \",10));\n need(!observer.includes('sample.put(\"riding_native_vehicle\"')&&!observer.includes(\"reading.ridingVehicle()\"),\"posture publication omits Reading ridingVehicle\");\n need(r.runtime_cost.observer_errors===0&&r.runtime_cost.dropped_sessions===0&&r.runtime_cost.totals.last_game_tick===34143,\"runtime summary scope retained\");\n need(r.memory.length===128&&r.memory.at(-1).elapsed_seconds===2009&&r.fixture_total_limit_millis===4500000,\"memory sample age and fixed total limit distinct\");\n need(r.checks.length===786&&Object.keys(r.screenshots).length===36,\"partial report counts are not acceptance\");\n return{schema:1,kind:\"jr205_recovered_report_and_verifier_provenance_static_proof\",status:\"PASS\",checks:checks.length,results:checks,input_count:expected.length,retained_compound_guard_projection:{schema_equals1:true,schema_python_json_int_from_literal1:true,status_equals_passed:false,error_operand_in_retained_short_circuit:\"not reached after false status; original report separately contains a non-null error\",compound_result:false,scope:\"Projection of the preserved report through the exact source condition, not replay or byte-identity proof of the earlier verifier read\"},no_original_endpoints:true,no_native_verifier_execution:true,known_discriminator_gap:\"The report lacks per-row requested-ID bindings, later posture reading riding results, exact current controller path/prepared/release state and protocol/admission call history. No movement or admission correction is justified by these static observations.\"};\n}",
+  "proof": {
+    "schema": 1,
+    "kind": "jr205_recovered_report_and_verifier_provenance_static_proof",
+    "status": "PASS",
+    "checks": 46,
+    "results": [
+      {
+        "name": "complete authenticated input original_report",
+        "pass": true
+      },
+      {
+        "name": "complete authenticated input inspection",
+        "pass": true
+      },
+      {
+        "name": "complete authenticated input root_original_log_literals",
+        "pass": true
+      },
+      {
+        "name": "complete authenticated input source:tools/verify_modern_journeys.py",
+        "pass": true
+      },
+      {
+        "name": "complete authenticated input source:tools/verify_modern_smoke.py",
+        "pass": true
+      },
+      {
+        "name": "complete authenticated input source:tools/verify_client_smoke.py",
+        "pass": true
+      },
+      {
+        "name": "complete authenticated input source:.github/workflows/phase6-combined157af-journey-charter-observation.yml",
+        "pass": true
+      },
+      {
+        "name": "complete authenticated input source:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "pass": true
+      },
+      {
+        "name": "complete authenticated input source:addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+        "pass": true
+      },
+      {
+        "name": "complete authenticated input source:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "pass": true
+      },
+      {
+        "name": "exact original lexical integer schema1 prefix",
+        "pass": true
+      },
+      {
+        "name": "retained report schema status error distinct",
+        "pass": true
+      },
+      {
+        "name": "exact current episode identity and step",
+        "pass": true
+      },
+      {
+        "name": "exact outer report timestamp",
+        "pass": true
+      },
+      {
+        "name": "exact height failure",
+        "pass": true
+      },
+      {
+        "name": "complete compound foundation success guard",
+        "pass": true
+      },
+      {
+        "name": "original traceback refers to compound guard first line",
+        "pass": true
+      },
+      {
+        "name": "traceback does not display continuation predicate",
+        "pass": true
+      },
+      {
+        "name": "journey verifier uses original foundation evidence",
+        "pass": true
+      },
+      {
+        "name": "exact default evidence path",
+        "pass": true
+      },
+      {
+        "name": "verify and collect-only share evidence path",
+        "pass": true
+      },
+      {
+        "name": "complete collector only writes bounded log or crash diagnostics",
+        "pass": true
+      },
+      {
+        "name": "actual workflow exact verifier collector upload path",
+        "pass": true
+      },
+      {
+        "name": "normal failure report construction and publication source",
+        "pass": true
+      },
+      {
+        "name": "normal report writer guards against replacing timed-out report",
+        "pass": true
+      },
+      {
+        "name": "optional watchdog actually missing",
+        "pass": true
+      },
+      {
+        "name": "top-level diagnostic sections absent",
+        "pass": true
+      },
+      {
+        "name": "one top-level current native wait",
+        "pass": true
+      },
+      {
+        "name": "125 published progress riding strings empty",
+        "pass": true
+      },
+      {
+        "name": "retained progress clocks monotonic",
+        "pass": true
+      },
+      {
+        "name": "retained native 50ms tick relation",
+        "pass": true
+      },
+      {
+        "name": "exact latest published native wait",
+        "pass": true
+      },
+      {
+        "name": "last published native wait has positive retained deadline remainder",
+        "pass": true
+      },
+      {
+        "name": "published progress lacks per-row request argument and boarded receipt",
+        "pass": true
+      },
+      {
+        "name": "boarding last-eight history boundary",
+        "pass": true
+      },
+      {
+        "name": "decision last-sixteen history boundary",
+        "pass": true
+      },
+      {
+        "name": "retained supported and rider first-phase values",
+        "pass": true
+      },
+      {
+        "name": "metro fresh-window value absent",
+        "pass": true
+      },
+      {
+        "name": "exact trigger and later sample distinction",
+        "pass": true
+      },
+      {
+        "name": "latest published progress precedes later posture sample by22 server ticks",
+        "pass": true
+      },
+      {
+        "name": "native wait retains returned riding value but serializes no request argument",
+        "pass": true
+      },
+      {
+        "name": "later posture uses original reading without new query in this analysis",
+        "pass": true
+      },
+      {
+        "name": "posture publication omits Reading ridingVehicle",
+        "pass": true
+      },
+      {
+        "name": "runtime summary scope retained",
+        "pass": true
+      },
+      {
+        "name": "memory sample age and fixed total limit distinct",
+        "pass": true
+      },
+      {
+        "name": "partial report counts are not acceptance",
+        "pass": true
+      }
+    ],
+    "input_count": 10,
+    "retained_compound_guard_projection": {
+      "schema_equals1": true,
+      "schema_python_json_int_from_literal1": true,
+      "status_equals_passed": false,
+      "error_operand_in_retained_short_circuit": "not reached after false status; original report separately contains a non-null error",
+      "compound_result": false,
+      "scope": "Projection of the preserved report through the exact source condition, not replay or byte-identity proof of the earlier verifier read"
+    },
+    "no_original_endpoints": true,
+    "no_native_verifier_execution": true,
+    "known_discriminator_gap": "The report lacks per-row requested-ID bindings, later posture reading riding results, exact current controller path/prepared/release state and protocol/admission call history. No movement or admission correction is justified by these static observations."
+  },
+  "actions": {
+    "saved_copies_only": true,
+    "original_or_copy_endpoints": 0,
+    "native_or_verifier_execution": false,
+    "source_changes": false,
+    "ref_changes": false
+  }
+}

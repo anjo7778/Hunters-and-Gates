@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "phase6-isolated-diagnostic-atomic-branch-create-intent",
+  "at_utc": "2026-12-05 15:14:24 UTC",
+  "branch": "diagnostic/phase6-journey-rail-admission-controller-20261205",
+  "sha": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "expected_state": "absent404",
+  "fresh_binding": {
+    "size_bytes": 2832,
+    "sha256": "5e3e0732c7df33ad0d0fe8d80f8ddda2f11208edfbcac092d503f36404e0c437",
+    "git_blob": "51c2bb0771f7d8e8fe4308a730efcbe9eb155bc5"
+  },
+  "contract": {
+    "size_bytes": 4220,
+    "sha256": "e17b4818d50d9e2838c0fa151170110f59255ce9b4f360a69ab4db790ecc71a6",
+    "git_blob": "c6a46d264627c10645fd68af02feeb0c70038ccc"
+  },
+  "mutation_budget": 1,
+  "rerun_allowed": false,
+  "original_requests_already_issued": 0,
+  "canonical_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "canonical_or_release_ref_action": false
+}

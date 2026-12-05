@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "kind": "conditional_c5526_pending_decoder_and_transport_rebase_peer",
+  "verdict": "CLEAR_FOR_PENDING_PREPARATION_ONLY",
+  "final_source_clearance": false,
+  "launch_clearance": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "known_scope": {
+    "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "source_tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+    "source_parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+    "event_head": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "event": "push",
+    "run_id": 47535042505,
+    "run_attempt": 1,
+    "job_id": 145720480230,
+    "job_name": "rendered-journeys",
+    "helper_parent": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "helper_branch": "diagnostic/phase6-c5526-rail-originals-20261205"
+  },
+  "readiness": {
+    "ready": false,
+    "all_terminal_artifact_and_log_custody_fields_null": true,
+    "unresolved_fields": [
+      "run_conclusion",
+      "job_conclusion",
+      "artifact_id",
+      "artifact_name",
+      "artifact_bytes",
+      "artifact_sha256",
+      "terminal_metadata_blob",
+      "artifact_metadata_blob",
+      "original_full_job_log.git_blob",
+      "original_full_job_log.bytes",
+      "original_full_job_log.sha256",
+      "original_full_job_log.retrieval_receipt_blob"
+    ],
+    "candidate_commit": null,
+    "candidate_tree": null,
+    "helper_run_id": null,
+    "helper_job_id": null,
+    "root_original_allocation": null,
+    "ready_only_flip_is_insufficient": true
+  },
+  "static_comparison": {
+    "passed": true,
+    "checks": 328,
+    "full_indexed_forward_reverse": [
+      {
+        "role": "producer",
+        "spans": 8,
+        "base": "240bf04ea2449efb407de58ba1c8448b5d8aa7bc",
+        "candidate": "6c8f2f330911e8b5618e5bfaedd1937e0985947b",
+        "whole_forward": true,
+        "whole_reverse": true
+      },
+      {
+        "role": "workflow",
+        "spans": 14,
+        "base": "07917e044216b166cb1691a6c8e1e665e606e362",
+        "candidate": "6f6b720ea86331be07588491eb2bf8c78115ac6b",
+        "whole_forward": true,
+        "whole_reverse": true
+      },
+      {
+        "role": "spec",
+        "spans": 1,
+        "base": "947d2fe3c3ea647c4181da44b6639f5bc1263f88",
+        "candidate": "3b8fcbd0874308369b92ae9518b55ce170912fbd",
+        "whole_forward": true,
+        "whole_reverse": true
+      },
+      {
+        "role": "decoder",
+        "spans": 3,
+        "base": "7013b36a325dc1e63de7c9b6d638a13e5c60abce",
+        "candidate": "952709f592dbb90c3686225120c4c1e6937168db",
+        "whole_forward": true,
+        "whole_reverse": true
+      }
+    ],
+    "decoder_changes_only": [
+      "Opening provenance comment",
+      "FIXED_SPEC constant",
+      "CANONICAL constant"
+    ],
+    "unchanged_complete_spans": [
+      {
+        "label": "whole selected and processing suffix",
+        "start": "const SELECTED=",
+        "end": "EOF",
+        "identity": {
+          "size_bytes": 24192,
+          "sha256": "7d1662a02c29394f1dab3b6633e742136705ca88ce5fbe033f727827159afe78",
+          "git_blob": "a4ef7d8e0ba29acf7de4cf6fa95a34168b4cfdd0"
+        },
+        "unchanged": true
+      },
+      {
+        "label": "complete parser through footer",
+        "start": "function parseHostedLog(",
+        "end": "EOF",
+        "identity": {
+          "size_bytes": 6421,
+          "sha256": "d77d4754ec508df5476ee18add2f12af39306ea60779420b1f7eafd35adfe937",
+          "git_blob": "b76e5adac395ad16c9f712d1fd355e28aaf9c9ee"
+        },
+        "unchanged": true
+      },
+      {
+        "label": "framing and receipt-validation prefix",
+        "start": "function parseHostedLog(",
+        "end": "immediately before returned result object",
+        "identity": {
+          "size_bytes": 3781,
+          "sha256": "15b321f03d4e0704d4d3ad055f2daab3f8b4c49c01d16b5d1718a2e2daba73ef",
+          "git_blob": "457e111bc84d6a3edfa9c39625a23988229ba6b4"
+        },
+        "unchanged": true
+      }
+    ],
+    "unchanged_inherited_python_definitions": 19,
+    "exact_workflow_embedded_producer": true,
+    "standalone_workflow_decoder_contract_spec_json_equal": true,
+    "producer_fixed_fields_match_spec": true
+  },
+  "source_rebinding": {
+    "canonical_count": 38,
+    "unchanged_prior_pins": 21,
+    "updated_prior_pins": 4,
+    "new_pins": 13,
+    "removed_prior_pins": 0,
+    "updated": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "baseline": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6",
+        "current": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+        "baseline": "09def248a2eb5d7f361f6bad4f92a55024d8cf60",
+        "current": "2463c834d44120840a6cbc40218e873d90739f9b"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "baseline": "3e85d43bf1396765eb5caf9db348184867248830",
+        "current": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+      },
+      {
+        "path": "addon/build.gradle",
+        "baseline": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240",
+        "current": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+      }
+    ],
+    "additions": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+        "git_blob": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+        "git_blob": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+        "git_blob": "10e680bf7d391fe6d6a1fdae3db587097cd0f519"
+      },
+      {
+        "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+        "git_blob": "d17e7e20f3c598a6bac1658c4ba4827b7f7007ab"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+        "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+        "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+      },
+      {
+        "path": ".github/workflows/phase6-journey-rail-admission-controller.yml",
+        "git_blob": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+        "git_blob": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+        "git_blob": "72436487192a08f1359043fcc698c80a9c5258bf"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+        "git_blob": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+        "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+        "git_blob": "a5075be89d476b4875df0377739dc549cd2b0d1b"
+      }
+    ],
+    "decoder_and_producer_tables_equal_supplied_binding": true,
+    "all_38_supplied_actual_directory_rows_match_path_type_size_blob": true,
+    "precision": "This peer independently reads and hashes the twelve listed preparation/baseline inputs and verifies every supplied source tuple. It does not repeat the already accepted c5526 source review, fetch all 38 implementation bodies, or claim a new full-tree or runtime verification."
+  },
+  "whole_report_compatibility": {
+    "conclusion": "The unchanged whole result.json selector preserves all original sections, including new encoded controller rows and rail admission fields, without a new extractor, row decoder, normalization or synthetic evidence.",
+    "raw_original_and_derived_are_separate": true,
+    "existing_derived_section": "journey_movement_chunk_observation",
+    "derived_section_presence_not_required_or_inferred": true,
+    "parse_or_size_or_omission_limits_remain_authoritative": true,
+    "no_schema_1_or_passed_status_gate_added": true,
+    "watchdog_optional_and_exact_path_unchanged": true,
+    "no_new_current_outcome_assumed": true
+  },
+  "fixed_limits": {
+    "original_zip_bytes": 134217728,
+    "member_bytes": 16777216,
+    "expanded_bytes": 536870912,
+    "members": 512,
+    "original_report_bytes": 16777216,
+    "watchdog_bytes": 1048576,
+    "inspection_receipt_bytes": 1048576,
+    "aggregate_portable_bytes": 4194304,
+    "reader_log_bytes": 16777216,
+    "reviewed_gzip_wrapper_ceiling_bytes": 33554432,
+    "retention_days": 90,
+    "automatic_retry": false,
+    "root_owned_original_attempts_after_separate_allocation": 1,
+    "conclusion": "All executable selection, strict parsing, original CRC/hash custody, framing, decompression, size and explicit omission logic is inherited byte-exact."
+  },
+  "terminal_dependency": {
+    "status": "REQUIRED_BEFORE_FINAL_CLEARANCE",
+    "failure_only_comparisons": [
+      {
+        "source": "952709f592dbb90c3686225120c4c1e6937168db",
+        "first_line": 105,
+        "last_line": 105,
+        "bytes": 152,
+        "sha256": "68ceb35b7a306107e7e43604fef97be7ad4161176f92f488cf45422e772c3b10",
+        "literal": " need(r.original_job_conclusion===\"failure\"&&r.strict_replay?.status===\"not_requested\"&&r.strict_replay.executed===false,\"ORIGINAL_FAILURE_NO_REPLAY\");\n"
+      },
+      {
+        "source": "952709f592dbb90c3686225120c4c1e6937168db",
+        "first_line": 112,
+        "last_line": 112,
+        "bytes": 171,
+        "sha256": "9e814c2dfef3860e6e1eee901a9ccea55a722cadfeb43f35e47e025f0aaaf0ca",
+        "literal": " need(scope.native_acceptance_granted===false&&scope.original_job===\"failure\"&&scope.strict_replay===\"not_requested\"&&same(scope.archive,r.original_zip),\"SCOPE_BINDING\");\n"
+      }
+    ],
+    "legacy_tags": [
+      {
+        "file": "producer.py",
+        "line": 419,
+        "kind": "original_failed_journey_movement_chunk_report_custody_only"
+      },
+      {
+        "file": "decoder.js",
+        "line": 103,
+        "kind": "original_failed_journey_movement_chunk_report_custody_only"
+      },
+      {
+        "file": "decoder.js",
+        "line": 218,
+        "kind": "verified_original_failed_journey_movement_report_transport"
+      },
+      {
+        "file": "decoder.js",
+        "line": 228,
+        "kind": "verified_original_failed_journey_movement_report_transport"
+      },
+      {
+        "file": "decoder.js",
+        "line": 233,
+        "kind": "verified_original_failed_journey_movement_report_transport"
+      }
+    ],
+    "if_actual_success": "Freeze a separately indexed exact terminal delta that binds both original-job comparisons to the fixed actual conclusion and neutralizes the paired legacy original-failure receipt/result/accessor tags in producer, decoder and embedded producer. Preserve all raw-original, strict, custody and size logic.",
+    "truthful_report_observation_to_preserve": {
+      "source": "952709f592dbb90c3686225120c4c1e6937168db",
+      "first_line": 175,
+      "last_line": 177,
+      "bytes": 405,
+      "sha256": "f555d00f510886ebec5e3a67bd48f53d347bd79215a6570a1a3707926c6442d5",
+      "literal": " if(report!==null){\n  for(const k of [\"schema\",\"status\",\"source_commit\",\"recorded_at\",\"current_step\",\"error\",\"fixture\"])need(same(summary[k],report[k]??null),\"RESULT_SUMMARY_\"+k);\n  need(summary.source_matches===(report.source_commit===s.source_commit)&&summary.fixture_matches===(report.fixture===\"modern_complete\")&&summary.failure_status_matches===(report.status===\"failed\"),\"RESULT_SUMMARY_MATCHES\");\n"
+    },
+    "even_if_actual_failure": "Root must still provide actual terminal metadata, exact original artifact identity, original-log custody availability and the separately allocated one-shot request; final metadata, paired sources and concrete candidate must be reviewed.",
+    "no_interpretation_of_reader_error_labels_as_original_outcome": true
+  },
+  "inputs": [
+    {
+      "key": "map",
+      "size_bytes": 3943,
+      "sha256": "2f38bb786297e0b590f805f384ca4ab6ef4786d9c622f2e1694e3c4dac53fc51",
+      "git_blob": "38e370fdd5a698cdee3f2bfcebc698661ff51114"
+    },
+    {
+      "key": "contract",
+      "size_bytes": 6633,
+      "sha256": "527f5ecc9f4a11b37fdd22f2ea7788cf4b78ca85fe2e76b2e9762c3a647478c5",
+      "git_blob": "f7aaba546a75a48525a2e503b1e9f4bf19da9181"
+    },
+    {
+      "key": "binding",
+      "size_bytes": 39052,
+      "sha256": "29b0c2878b484cdf018952af160eaa3e0d89a21ecc5e3774b69a43d1a1bf0a32",
+      "git_blob": "56f34d9109a88531ef52199d5c17d3dad55c35a3"
+    },
+    {
+      "key": "derivation",
+      "size_bytes": 60525,
+      "sha256": "35f5679d71edf3f299a41359fb6fe7d228467fb5f52c7f98252887dcf80bf722",
+      "git_blob": "e11e36a9d02f27b3115f95d2b28ce4a109466f62"
+    },
+    {
+      "key": "producer",
+      "size_bytes": 32498,
+      "sha256": "b7dd8ab2e68b0e52086acebf4ea14667d7445e01f1a2c1bc03455b01254dd965",
+      "git_blob": "6c8f2f330911e8b5618e5bfaedd1937e0985947b"
+    },
+    {
+      "key": "workflow",
+      "size_bytes": 40781,
+      "sha256": "eb41dbb521173626fb2e2855dd0c39d4737fe0aabf4104bfe526c9bb0502b29f",
+      "git_blob": "6f6b720ea86331be07588491eb2bf8c78115ac6b"
+    },
+    {
+      "key": "spec",
+      "size_bytes": 1400,
+      "sha256": "430b3e4742a270674022e4d554765996995657145e267e5caa1404507f3707fe",
+      "git_blob": "3b8fcbd0874308369b92ae9518b55ce170912fbd"
+    },
+    {
+      "key": "decoder",
+      "size_bytes": 35198,
+      "sha256": "3c49c3b183743f17b31c7e07a49e3822e73babc179a4853477bdc8ae18e2ef2c",
+      "git_blob": "952709f592dbb90c3686225120c4c1e6937168db"
+    },
+    {
+      "key": "baseline_producer",
+      "size_bytes": 30701,
+      "sha256": "c1495a3cbdac5fd245e88d12b3345eb3e6d3e15b807ec75cf02980b68d9ce874",
+      "git_blob": "240bf04ea2449efb407de58ba1c8448b5d8aa7bc"
+    },
+    {
+      "key": "baseline_workflow",
+      "size_bytes": 39355,
+      "sha256": "43a64ec1de406672a280447b531464ee563772614abdd01ae360a72ef28830d9",
+      "git_blob": "07917e044216b166cb1691a6c8e1e665e606e362"
+    },
+    {
+      "key": "baseline_spec",
+      "size_bytes": 1883,
+      "sha256": "49b7c232a50aff52c3e63ccde425cb75923034696220c80fc6bafdf548a6cb98",
+      "git_blob": "947d2fe3c3ea647c4181da44b6639f5bc1263f88"
+    },
+    {
+      "key": "baseline_decoder",
+      "size_bytes": 32509,
+      "sha256": "7d629ab302d3f66bf500cc9ed66715b8d9ed0ffdac6275e2555012fa6ee9408a",
+      "git_blob": "7013b36a325dc1e63de7c9b6d638a13e5c60abce"
+    }
+  ],
+  "reproducibility": "Using the full saved text inputs above, apply each indexed edit at its UTF-16 offset in order, requiring its exact before slice; compare with the candidate; reverse in reverse order requiring the exact after slice. Compare decoder suffixes from the named literal starts through EOF. Parse only the static JSON constants and literal Python dictionaries; compare specs, 38 source tuples and the dedented embedded producer. No decoder factory, hosted-log parser, producer, Python code or native task was invoked.",
+  "actions": {
+    "original_log_requests": 0,
+    "original_zip_requests": 0,
+    "retained_copy_requests": 0,
+    "decoder_factory": false,
+    "hosted_log_decode": false,
+    "producer_execution": false,
+    "native_execution": false,
+    "refs": false,
+    "launch": false,
+    "recursive_tree_requests": 0,
+    "source_changes": false
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "kind": "modern42_complete_recovery_and_source_bound_analysis_map",
+  "source_commit": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 30790,
+      "sha256": "e5f40661ef0a1178ae52ec8079fb5adf5551af2ab1b709a64601d7da22dc4ba3",
+      "git_blob": "8c4ed1c23e49858064dd45ffb4b3b75068236942",
+      "logical_selector": "inspection.json",
+      "actual_member": "inspection.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 133151,
+      "sha256": "f7cad9dce03f6d0da5a38dc39b86fa5fc1bc03e15c0ac8e41d0dd285eb77010f",
+      "git_blob": "49695bfd1f20d1fee47e46fb1db4a3a5e2e09b99",
+      "logical_selector": "full-native.xml",
+      "actual_member": "full-native.xml",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 160,
+      "sha256": "647958382cb235158d94825be59104c113707cd4d439b56f1cad93110982e05a",
+      "git_blob": "9dd14f645335d189434eff5d82c6016886aed41e",
+      "logical_selector": "source.json",
+      "actual_member": "source.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-arsenal-player-lifecycle-observation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4707,
+      "sha256": "59c88b57195deb89db03128d3b6a32264e54def7d29241268b5f09abf565278f",
+      "git_blob": "c0bb31ebdcee2c2946eca269be0eeca2c6345c36",
+      "logical_selector": "full-arsenal-player-lifecycle-observation.json",
+      "actual_member": "full-arsenal-player-lifecycle-observation.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-roadside-recovery-entity-promotion.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2575,
+      "sha256": "491df159a67e1047c9bdcddd65a62895095227d6e792e96c93444a32e18b28d6",
+      "git_blob": "56dd426aa09b97ef62857d221575affbd410d492",
+      "logical_selector": "full-roadside-recovery-entity-promotion.json",
+      "actual_member": "full-roadside-recovery--4915858_-60_-7307612-entity-promotion.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-residence-entity-promotion.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2459,
+      "sha256": "57d1aa6452ad5e92d0d450943a56be45726be2d999cc5381d557a5bac2595ac7",
+      "git_blob": "2dca5010a71a6a9f1b5a6cdffc1a78ffea8b5a26",
+      "logical_selector": "full-residence-entity-promotion.json",
+      "actual_member": "full-residence--4915871_-60_-7307574-entity-promotion.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 301,
+      "sha256": "86ff03dae77da8063f1c62d69cf6270b1c2b99f97f5b6e2a5115da2d2ddc1fe6",
+      "git_blob": "b18b9b737a15aa030c3b76927d7773193ad8db18",
+      "logical_selector": "full-terrain-cost.json",
+      "actual_member": "full-terrain-cost.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1069,
+      "sha256": "f2b86f524d71f5ba5eaad006fb3b905ad1b113256bd3f0065941b6d20c450f50",
+      "git_blob": "3c7c7de2c1e75d070dba53ea30843de2175be068",
+      "logical_selector": "full-coarse-survey-cost.json",
+      "actual_member": "full-coarse-survey-cost.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-weapon-funds-observations.log",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 65217,
+      "sha256": "de4d535c7c1f97f7c699470609c908656788a4ef42b1be25bc28eca253adb824",
+      "git_blob": "8b896c769207c992a41526e3934a532289967839",
+      "logical_selector": "full-weapon-funds-observations.log",
+      "actual_member": "full-weapon-funds-observations.log",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1305,
+      "sha256": "444f6c0e24eb9bebe8c497ecf338d62dd077ac363d39c94b7ecd3b1681218e4b",
+      "git_blob": "02615509cea1383faeb39e9076473cf99a3118a3",
+      "logical_selector": "weapon-funds-retention.json",
+      "actual_member": "weapon-funds-retention.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 20421,
+      "sha256": "96a41dd0e48fb6b92284fcd0d968184cdffe0c11877474cb4e597ced98f22909",
+      "git_blob": "3fb2fb2ffaa4a9073bcb8ffaf8c6d4ebf78751fc"
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/binary-transport-base64.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 109679,
+      "sha256": "39f43574e4b26f8029e8547ddd1da78d1d82432e38317c7acf58608f18665cc9",
+      "git_blob": "468b283b8ee457649dd20831b44b87a9e38dd965"
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/preparation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7444,
+      "sha256": "3ac6ad6530088c01c5870dee184bbe95dae45dd7b58329d0b9cf7ce5861a14a8",
+      "git_blob": "e7b5c4193e962c8a501d8578350ed676a1f749d4"
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/saved-git-binary-text-limitation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1306,
+      "sha256": "b0789434fb2ce6a7d95fb6097c04ecc3c5747feea2dd6aa5e193234e9fa6681c",
+      "git_blob": "4a62fb406e97f7a49adfb230e24f659cfa622672"
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10885,
+      "sha256": "0e2722bd2c45afeaf51ec9c72f497e9b951acdc4f5e63e097d945040d2151b47",
+      "git_blob": "9d1e43537e2f502f09de6ac1f063ad1f3fcdd5d7",
+      "role": "actual saved-original interpretation",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/analysis-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 55419,
+      "sha256": "c3ab2edc8b33a69860f7df1e7758126360f9c42eeebacd7d5974131a3d49c8bf",
+      "git_blob": "45a9ebb4586bb2759ae430638a69e41105b447c4",
+      "role": "whole small originals and exact XML/source spans",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/verify-actual-content.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 17993,
+      "sha256": "823b6473dac53081cf8dbc10a2ac0f4fc24cd80a40e9ee1892109f56413c7b3e",
+      "git_blob": "8b8f4b884c90cf7cd75d7b1bc9c89d7f09a385c8",
+      "role": "reproducible saved-content/static-source checker",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/actual-content-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 17752,
+      "sha256": "6fc536582ed4e7ab5a25984c8416880a0613d6da6e1a41bfcbe74f3ef36d75d8",
+      "git_blob": "74dcc1654c2e451115cb61bd88800530542b8bc3",
+      "role": "241-check proof",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/actual-content-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4708,
+      "sha256": "fd54948f6cffaadcfcf5988ed2456393d38fe31fdacef0d8f85ad7ca78aaaf23",
+      "git_blob": "f58dc55c679a2f9869640c1c1e0a9214ac0c112e",
+      "role": "complete checker input identities",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/raw-originals-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6598,
+      "sha256": "7eb376b2435fe3bcfe802894302c74733400d97284f739894e4676cfd6571899",
+      "git_blob": "caf08d2be23eb347c2e2cf5ce7ec9a01cba41dee",
+      "role": "14-file whole-original and framing map",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/reader/whole-original-helper.log",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 187097,
+      "sha256": "144d79f35d88f29c8ea555d281eb4a9954486adff2ea9de74d8190641caf8fda",
+      "git_blob": "c53d587c824b6122128ed05145d90f033f10e378",
+      "role": "root-owned complete original helper output",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/reader/custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1441,
+      "sha256": "60dbcb588e1fc1b80c93a18770fa6144a67229862b14027b193e475538573d1d",
+      "git_blob": "3b8ddc83e4e21af41790a435ab7a7bb975081267",
+      "role": "root original helper custody",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/reader/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 19820,
+      "sha256": "319b50384e21d2b02197c99ac964649f5b71f6606c94a4834b99f9cc85e397b2",
+      "git_blob": "5d17c56facca4b7a9f2bf9891eacf8965472337d",
+      "role": "actual reader terminal metadata",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/reader/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 19334,
+      "sha256": "da354a9d633886256fe9316c3469cc1f32bc49cf6c7f1ae7ad66e1874b01ba5d",
+      "git_blob": "eaf569ab41f5305dcc329b4ba4178790a0c520b6",
+      "role": "actual reader registration",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/reader/filled-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6915,
+      "sha256": "aa01775db83727c08f0644a1260b9f047f14c84852e02a1bd8ee29ac8c589de3",
+      "git_blob": "481f4328e9595713274b8f23e5af2e39f8cfc4c1",
+      "role": "root-filled launch contract",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/reader/ready-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2794,
+      "sha256": "890fb67a99ebaceed543cb061bdb20059f6cb9ec3a2a1b02609d81c3c9252f46",
+      "git_blob": "b66193772ac7a606981243ef1273e74fa201a803",
+      "role": "actual ready spec",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/reader/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3229,
+      "sha256": "dfd49dce9e3014988f561cc4dc50bde2d696a69a5ffb3ac0b532e5b777f1e3ff",
+      "git_blob": "102909f4220879d394013554ce08433545d28258",
+      "role": "actual helper source/tree binding",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/reader/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 31039,
+      "sha256": "03f3df16bbd181fef8eb3c6aeca27d41ba21b39543a498076770e6dde63f4ad6",
+      "git_blob": "0d9aeaebc4d2e5b18a7cfeb46fad1995ed3848a9",
+      "role": "unchanged reviewed decoder executed",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/reader/strict-utility.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 27400,
+      "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+      "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+      "role": "unchanged strict framing and byte functions",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/reader/gzip-wrapper.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4394,
+      "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+      "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+      "role": "unchanged bounded gzip wrapper",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/reader/pako.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 111926,
+      "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+      "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+      "role": "pinned gzip implementation",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/reader/git-hash.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4917,
+      "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+      "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+      "role": "pinned byte/hash identity utility",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/source/NativeEntityPromotionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 38003,
+      "sha256": "584278b35a96b516dc13e4db969d98dbb6506463211f12403ca140d11cfbd655",
+      "git_blob": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292",
+      "role": "complete exact current helper",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/source/NativeTransportRecoveryGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 24153,
+      "sha256": "54313aca035bbb4207a9e4cacfb2b75ac838af3860e9b11ecb4b66f98d9e01d6",
+      "git_blob": "b50f040b57b192378a0ccea568cc4aa75fe09a7d",
+      "role": "complete exact current roadside fixture",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/source/NativeSocietyCityLifeGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 123642,
+      "sha256": "c76482bf97ac1551f8b2350e639c71229e5f4999fd375c2804ecc630108f0d8a",
+      "git_blob": "5d354e84ad0e0703b2e5c5b77c967971bdbb27ee",
+      "role": "complete exact current residence fixture",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/source/executed-diagnostic-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6783,
+      "sha256": "cc10bdfe5b93bdbc9590eef0a87981f462879f2e264327710bf8793dab9546ff",
+      "git_blob": "edcfa7d2e0828ec3225ba6139e415a102f10d0b5",
+      "role": "complete exact executed original wrapper",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/peer/arsenal-lifecycle-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 20947,
+      "sha256": "527d34758b69189aae748dcb4e0b2770298e086c5c697fcb9a20c3dc5d63752f",
+      "git_blob": "e60f362efb750469f14b243aaf6c59198d67f961",
+      "role": "Independent CI actual Arsenal original/source interpretation",
+      "full_readback_exact": true
+    }
+  ],
+  "payload_paths": 37,
+  "total_utf8_bytes": 1127773,
+  "map_excludes_itself": true,
+  "source_copies_are_documentary": true,
+  "raw_originals_unmodified": true,
+  "no_ref_or_original_endpoint_actions": true,
+  "interpretation_scope": "Isolated full-profile diagnostic observations; no canonical repair or prior-failure cause inferred."
+}

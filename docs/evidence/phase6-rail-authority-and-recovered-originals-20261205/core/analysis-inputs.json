@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "ct157_observed_result_static_inputs",
+  "utility": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "entry_point": "verifyCt157ObservedResult(inputs,H)",
+  "inputs": [
+    {
+      "role": "xml",
+      "size_bytes": 71830,
+      "sha256": "1de3ba918fbd43a52a4207e29bc6af4b1f303c0a74049cec29bfac896ef7ac1c",
+      "git_blob": "4ffe22cc9f66dc50714e39a620b498cc74f1d0be"
+    },
+    {
+      "role": "result",
+      "size_bytes": 27298,
+      "sha256": "e581540cb4104c64181f486085921ccbacf3259bb9bea7fae7be8f71cba90762",
+      "git_blob": "de154247af8de0d280c2cd174457a0e0e59bbe41"
+    },
+    {
+      "role": "inspection",
+      "size_bytes": 115699,
+      "sha256": "7113b66f5153b9b63d0d71d6f467a7fd7f072cd05af1bdc1c49742b5644ff74e",
+      "git_blob": "26cdb6a3998f66da31060aa6ff7204efa4e391b9"
+    },
+    {
+      "role": "fixture",
+      "size_bytes": 19016,
+      "sha256": "2d2bde6d395d3b1866a35d25c0ccbaf5d26076b78523ef04618f0fb81422c1d2",
+      "git_blob": "5b979c308d2ee20da8e22df126222bcaa487c6ea"
+    },
+    {
+      "role": "collector",
+      "size_bytes": 12165,
+      "sha256": "4d6dda322ca9c45c29855f4a37317a4e74ce13bcbe1f3510a90541c9e1b64fcc",
+      "git_blob": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a"
+    },
+    {
+      "role": "workflow",
+      "size_bytes": 2422,
+      "sha256": "eeedb4d32fc1eb4f9a89cb1b7d42d2cf8a2c041006ebd1c4eb4e04197803ada2",
+      "git_blob": "ceb8f5ebde42030cb98693bb5fe52aba5aeb7bf3"
+    },
+    {
+      "role": "literal",
+      "size_bytes": 27479,
+      "sha256": "88aa7b07825b79c76c0f07c89647803f9a020cbc6acf75568823812658835666",
+      "git_blob": "ec0bc96e1c1c656c8f4ca7e132c7319a3a451cfc"
+    },
+    {
+      "role": "last_log_chunk",
+      "size_bytes": 259746,
+      "sha256": "bbfc084da0d16af1a762850af498ea6ca24e4e2e3870ffe0b55d8ddf7816d562",
+      "git_blob": "62cbd4dd97bd08f4fa41283d75101e76389e9f12"
+    },
+    {
+      "role": "chunk_manifest",
+      "size_bytes": 15905,
+      "sha256": "dae50a93119cb6633002ed2a7a4b905057d5e8ea4fb5d05b39dff93f81e2dc9f",
+      "git_blob": "a25432f61f620770acb14109bf370caef578fa71"
+    },
+    {
+      "role": "preservation",
+      "size_bytes": 4693,
+      "sha256": "095bb2e74afbc3fbbb41a7690c525279ddb2f34a690aca51b3f694284893fc25",
+      "git_blob": "e872cdf82288481356384bceb851df26ebc1bebb"
+    },
+    {
+      "role": "terminal",
+      "size_bytes": 19807,
+      "sha256": "b26d35d89a368e48ae79e02940af532eb3990749a920f6da094f6927500d260b",
+      "git_blob": "da3f9a345383e18b62bdbe6da4e93005079c7017"
+    },
+    {
+      "role": "source_binding",
+      "size_bytes": 3225,
+      "sha256": "215efad48624543dba3e2e5c5bb53c98e07d844d8c9347ae3f0304172c2d5c3c",
+      "git_blob": "ab1b1a423ad0bb749c0bdfd9bfdfab4106737cbc"
+    }
+  ],
+  "scope": "Complete saved inputs for bounded case/source analysis. Full37chunk custody remains in preservation proof; this checker rehashes the actual last chunk used for positive summary literals."
+}

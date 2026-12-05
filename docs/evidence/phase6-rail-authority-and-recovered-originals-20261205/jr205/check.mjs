@@ -1,0 +1,48 @@
+(function verify(files,bindingText){
+"use strict";
+const ids={"hashUtility":{"size_bytes":4917,"sha256":"c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256","git_blob":"28038afa3843be48e4a18ebed257a9790242d5a4"},"report":{"size_bytes":767794,"sha256":"af0ef67e9492e00757154e08e877066fc9b9e4812d25f3e5cbc0009b0c526314","git_blob":"63f237eb219c2a8ddf7fd28394be14197a270c58"},"transit":{"size_bytes":155994,"sha256":"a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6","git_blob":"3e85d43bf1396765eb5caf9db348184867248830"},"timetable":{"size_bytes":14302,"sha256":"db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04","git_blob":"146847ae46ff09d739fa357ed28f76659174cc56"},"world":{"size_bytes":57516,"sha256":"cf705198fa416d5f9457d0015b2eab37cc9180fc83934963d3ef76d9dd72e9f3","git_blob":"6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"},"nativeDisassembly":{"size_bytes":159786,"sha256":"254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460","git_blob":"30b175b7ec5d26aaae7479177706d2f1bbaee8d5"},"clientDirectory":{"size_bytes":112042,"sha256":"3115dda159ae65403860152f1631544ec098c8201fd6b2fe4d18436cb64fa6d9","git_blob":"1fccc8b2d1562e30ca167d94ea719107dad90b47"},"wrapper":{"size_bytes":2301,"sha256":"47b03458286b134d9971e4e80f8b19892681746656380d453d13bbca126333bc","git_blob":"21634ce81d55353d93235d8c456428bbf178dfe0"},"guard":{"size_bytes":8402,"sha256":"8913b8e48823c95978c62e8a433d9d6d3aea935417a71cb24cfd82db9a732542","git_blob":"2d7f455a567f906eb7713935c4848356e1dd1ef5"},"nativeBinding":{"size_bytes":24752,"sha256":"17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270","git_blob":"a997bff08227a2f61d37b54ad8710eca0ba5a935"}};const H=new Function("return (\n"+files.hashUtility+"\n)")();
+const checks=[];function ck(n,c){if(!c)throw new Error(n);checks.push(n);}function eq(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+for(const[k,v]of Object.entries(ids)){ck("complete_input:"+k,typeof files[k]==="string");ck("identity:"+k,eq(H.identity(files[k]),v));}
+const r=JSON.parse(files.report),b=JSON.parse(bindingText),m=r.native_waits.metro_transfer,progress=m.progress;
+ck("report_source_f205",r.source_commit==="f205fd1c8b3f6332983616c77af81b6957345a85");
+ck("report_schema_int1",r.schema===1&&Number.isInteger(r.schema));
+ck("actual_failed_report",r.status==="failed"&&r.error==="java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded");
+ck("actual_metro_step",r.current_step==="walk through the actual native open doors for metro_transfer leg 1");
+ck("original_report_id",eq(H.identity(files.report),b.original_report));
+for(const [i,v]of b.selections.entries()){let actual=r;for(const token of v.pointer.slice(1).split("/"))actual=actual[token.replace(/~1/g,"/").replace(/~0/g,"~")];ck("whole_selected_value:"+i,eq(actual,v.value));}
+for(const [i,s]of b.source_spans.entries()){ck("source_literal:"+i,files[s.key].slice(s.char_start,s.char_end)===s.text);ck("source_literal_hash:"+i,eq(H.identity(s.text),s.identity));ck("source_literal_byte_offsets:"+i,H.utf8(files[s.key].slice(0,s.char_start)).length===s.byte_start&&H.utf8(files[s.key].slice(0,s.char_end)).length===s.byte_end);}
+ck("all125_retained_progress",progress.length===125&&m.schedule_revalidations===125);
+ck("progress_under_original4096_bound",progress.length<4096&&files.transit.includes("require(leg.nativeProgress.size()<4096"));
+ck("native_train_bound",m.policy==="finite_native_train_rotation_v1"&&m.native_transport_mode==="TRAIN");
+ck("entry_tick_native",m.entry_server_tick===29090&&m.entry_native_millis===1796476902896);
+ck("bound_unchanged_actual",m.budget_millis===2207100&&m.budget_ticks===44142&&m.deadline_native_millis===1796479109996&&m.quantum_millis===50);
+for(let i=0;i<progress.length;i++){const x=progress[i];ck("row_empty_authority:"+i,x.riding_native_vehicle==="");ck("row_exact_four_fields:"+i,eq(Object.keys(x).sort(),["native_millis","riding_native_vehicle","server_tick","wall_elapsed_millis"]));ck("row_exact_native_quantum:"+i,x.native_millis-m.entry_native_millis===(x.server_tick-m.entry_server_tick)*50);if(i)ck("row_monotonic:"+i,x.server_tick>progress[i-1].server_tick&&x.native_millis>progress[i-1].native_millis&&x.wall_elapsed_millis>progress[i-1].wall_elapsed_millis);}
+const last=progress.at(-1);
+ck("latest_actual_read",last.server_tick===34121&&last.native_millis===1796477154446&&last.wall_elapsed_millis===251532);
+ck("observed_native_elapsed",last.native_millis-m.entry_native_millis===251550);
+ck("remaining_native_budget",m.deadline_native_millis-last.native_millis===1955550);
+ck("no_boarded_receipt",!Object.hasOwn(m,"boarded_native_vehicle")&&!Object.hasOwn(m,"boarded_server_tick"));
+ck("no_native_protocol_section",!Object.hasOwn(r,"native_rail_protocol_observation"));
+const a=r.native_journey_observations.metro_transfer_leg1_supported_rail_approach.events,ride=r.native_journey_observations.metro_transfer_leg1_rail_rider_input.events,post=r.native_journey_observations.metro_transfer_leg1_boarding.waiting_posture_events;
+ck("selected_vehicle",a.selected_door_observed.native_vehicle==="512077303303659798"&&a.selected_door_observed.car===0&&a.selected_door_observed.client_posture.client_tick===33980);
+for(const[k,t]of [["client_riding_unacknowledged",34114],["ordinary_native_rider_input_requested",34115],["native_relative_motion_observed",34118]]){ck("rider_phase:"+k,ride[k].native_vehicle==="512077303303659798"&&ride[k].last_authoritative_riding_vehicle===""&&ride[k].client_posture.client_tick===t);}
+ck("later_drift_posture",post.first_wait_drift.server_tick===34139&&post.first_wait_drift.native_millis===1796477155346);
+ck("later_height_loss_posture",post.platform_height_lost.server_tick===34143&&post.platform_height_lost.native_millis===1796477155546);
+ck("authority_posture_gap22ticks",post.platform_height_lost.server_tick-last.server_tick===22&&post.platform_height_lost.native_millis-last.native_millis===1100);
+ck("posture_riding_result_not_serialized",!Object.hasOwn(post.platform_height_lost,"riding_native_vehicle")&&!Object.hasOwn(post.platform_height_lost,"ridingVehicle")&&!Object.hasOwn(post.platform_height_lost,"requestedVehicle"));
+ck("current_original_short_circuit",files.timetable.includes('String riding=requestedVehicle!=0&&simulator.isRiding(player.getUUID(),requestedVehicle)?Long.toString(requestedVehicle):"";'));
+ck("Reading_omits_requested",files.timetable.includes("List<Map<String,Object>> fleet,Map<String,Object> clientVisibility,String ridingVehicle){}"));
+ck("nativeWait_captures_before_submit",files.transit.indexOf("long requested=leg.vehicle;leg.nativeRequestedAt=now;")<files.transit.indexOf("return leg.nativeObserver.read(player,requested);"));
+ck("posture_existing_read_uses_live_argument",files.transit.includes("return new RailBoardingObservation(leg.railObserver.read(player,leg.vehicle),railServerPosture(player,!trigger.isEmpty()),reason,trigger);"));
+const ps=files.transit.slice(files.transit.indexOf("private void observeRailBoarding"),files.transit.indexOf("private void setRailWaitingCrouch"));
+ck("posture_retains_reading_other_fields",ps.includes("var observed=leg.railPending.join();var reading=observed.reading();")&&ps.includes('sample.put("fleet",reading.fleet());sample.put("native_client",reading.clientVisibility());'));
+ck("posture_discards_existing_riding_result",!ps.includes("reading.ridingVehicle()"));
+ck("posture_precedes_native_wait",files.transit.indexOf("if(rail){observeRailBoarding(ride,leg)")<files.transit.indexOf("if(bounded&&!nativeWait(ride,leg))"));
+ck("native_clock_before_authority",files.timetable.indexOf("long now=simulator.getCurrentMillis()")<files.timetable.indexOf("String riding=requestedVehicle!=0"));
+ck("observed_time_after_authority",files.timetable.indexOf("String riding=requestedVehicle!=0")<files.timetable.indexOf("return new Reading(level.getGameTime(),now,System.nanoTime()"));
+ck("non_exit_map_predicate_semantics",files.nativeDisassembly.includes("Simulator.isRiding(Ljava/util/UUID;J)Z code_sha256=b4eb0dcb99bafe564a2eb16f2d3ea3550aabd28bd39c9350cfe17f4f40bc0342")&&files.nativeDisassembly.includes("Object2LongOpenHashMap.getLong:(Ljava/lang/Object;)J"));
+const dir=JSON.parse(files.clientDirectory);
+for(const[path,key]of [["NativeTimetableObservation.java","timetable"],["RenderedModernTransitJourneys.java","transit"],["RenderedModernWorldSmoke.java","world"]]){const matches=dir.filter(x=>x.name===path);ck("actual_f205_source_path:"+path,matches.length===1&&matches[0].sha===ids[key].git_blob&&matches[0].size===ids[key].size_bytes&&matches[0].url.endsWith("?ref="+r.source_commit));}
+ck("wrapper_has_no_rail_optin",!files.wrapper.includes("railProtocolObservation")&&!files.wrapper.includes("JAVA_TOOL_OPTIONS"));
+return {schema:1,kind:"jr205-native-authority-report-interpretation-static-proof",status:"PASS",checks:checks.length,check_names:checks,inputs:Object.keys(ids).length,source_spans:b.source_spans.length,complete_selected_report_values:b.selections.length,all_retained_progress:125,nonempty_riding_values:0,last_completed_native_wait:last,remaining_native_millis:1955550,later_posture_server_tick:34143,later_posture_riding_value:"not serialized despite original Reading carrying it",original_report:ids.report,source_changed:false,native_execution:false,original_or_copy_endpoint_requests:0,cause_or_repair_claim:false,scope:"Exact full report and saved source; empty result is not proof that every native predicate was evaluated, and sampled absence is not continuous nonadmission."};
+})

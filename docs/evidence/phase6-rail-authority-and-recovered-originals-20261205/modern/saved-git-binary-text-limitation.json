@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "saved_git_binary_readback_text_decoder_limitation",
+  "operation": "github_fetch_blob on newly created saved Git gzip blob; not an original endpoint",
+  "frame": {
+    "name": "original-full-terrain-cost.json.gz",
+    "identity": {
+      "bytes": 231,
+      "git_blob": "c21b6ead6b30caa2263316b8ee945f73be583dc4",
+      "sha256": "323c2beb1aadfa0573b0cdb18580b3254dc8685d8c3c0486b8a6495105b135e5"
+    }
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "HTTPError: 400: Could not decode this GitHub file as UTF-8 text. If you know its path, use fetch_file with encoding=\"base64\" at the same revision to retrieve the bytes. (Response: None)"
+      }
+    ],
+    "structuredContent": {
+      "error": "HTTPError: 400: Could not decode this GitHub file as UTF-8 text. If you know its path, use fetch_file with encoding=\"base64\" at the same revision to retrieve the bytes. (Response: None)",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "original_requests": 0,
+  "retry_attempted": false,
+  "resolution": "Preserve all binary frames in a lossless base64 envelope, fully re-read that saved UTF-8 envelope and independently decode/hash the embedded bytes. Do not claim a native binary Git blob full text readback."
+}

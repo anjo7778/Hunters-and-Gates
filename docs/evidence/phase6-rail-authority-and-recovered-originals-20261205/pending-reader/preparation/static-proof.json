@@ -1,0 +1,509 @@
+{
+  "schema": 1,
+  "kind": "pending_c5526_original_reader_static_preservation_proof",
+  "checks": 271,
+  "files": [
+    {
+      "role": "producer",
+      "before": {
+        "size_bytes": 30701,
+        "sha256": "c1495a3cbdac5fd245e88d12b3345eb3e6d3e15b807ec75cf02980b68d9ce874",
+        "git_blob": "240bf04ea2449efb407de58ba1c8448b5d8aa7bc"
+      },
+      "after": {
+        "size_bytes": 32498,
+        "sha256": "b7dd8ab2e68b0e52086acebf4ea14667d7445e01f1a2c1bc03455b01254dd965",
+        "git_blob": "6c8f2f330911e8b5618e5bfaedd1937e0985947b"
+      },
+      "edits": 8
+    },
+    {
+      "role": "workflow",
+      "before": {
+        "size_bytes": 39355,
+        "sha256": "43a64ec1de406672a280447b531464ee563772614abdd01ae360a72ef28830d9",
+        "git_blob": "07917e044216b166cb1691a6c8e1e665e606e362"
+      },
+      "after": {
+        "size_bytes": 40781,
+        "sha256": "eb41dbb521173626fb2e2855dd0c39d4737fe0aabf4104bfe526c9bb0502b29f",
+        "git_blob": "6f6b720ea86331be07588491eb2bf8c78115ac6b"
+      },
+      "edits": 14
+    },
+    {
+      "role": "spec",
+      "before": {
+        "size_bytes": 1883,
+        "sha256": "49b7c232a50aff52c3e63ccde425cb75923034696220c80fc6bafdf548a6cb98",
+        "git_blob": "947d2fe3c3ea647c4181da44b6639f5bc1263f88"
+      },
+      "after": {
+        "size_bytes": 1400,
+        "sha256": "430b3e4742a270674022e4d554765996995657145e267e5caa1404507f3707fe",
+        "git_blob": "3b8fcbd0874308369b92ae9518b55ce170912fbd"
+      },
+      "edits": 1
+    },
+    {
+      "role": "decoder",
+      "before": {
+        "size_bytes": 32509,
+        "sha256": "7d629ab302d3f66bf500cc9ed66715b8d9ed0ffdac6275e2555012fa6ee9408a",
+        "git_blob": "7013b36a325dc1e63de7c9b6d638a13e5c60abce"
+      },
+      "after": {
+        "size_bytes": 35198,
+        "sha256": "3c49c3b183743f17b31c7e07a49e3822e73babc179a4853477bdc8ae18e2ef2c",
+        "git_blob": "952709f592dbb90c3686225120c4c1e6937168db"
+      },
+      "edits": 3
+    }
+  ],
+  "protected_python_declarations": [
+    {
+      "name": "InspectionError",
+      "identity": {
+        "size_bytes": 45,
+        "sha256": "1374e83f9859c01037912dfd2419552606f4def7fe5afc6fcba8c92be9c4c8e3",
+        "git_blob": "f357ed4831613d645df2400d552f3c51c1175083"
+      }
+    },
+    {
+      "name": "require",
+      "identity": {
+        "size_bytes": 95,
+        "sha256": "7d2f0d20b575db3e8d166918186abe23645bc48f818655e61771683f1d74455e",
+        "git_blob": "450d3602f84fe6c6b30b15e66f8c23d185a6dcd8"
+      }
+    },
+    {
+      "name": "unique",
+      "identity": {
+        "size_bytes": 168,
+        "sha256": "d3b6cfbfbdf708df9aa7fa9fa120062e3c13858465401912ddd60965b0db86b6",
+        "git_blob": "faa105092cb7fca2b5713a8807bec0b4834b9380"
+      }
+    },
+    {
+      "name": "invalid_constant",
+      "identity": {
+        "size_bytes": 79,
+        "sha256": "711a933299912f6ecc5499ccbc8d644bccbd2d7e656505d350e7de1c70635d24",
+        "git_blob": "7a8637187d168fd26da048b01688ab57cda1be01"
+      }
+    },
+    {
+      "name": "decode",
+      "identity": {
+        "size_bytes": 104,
+        "sha256": "16967f82114ccd1ed729b4cdcb699b8296fb0f55afc41f87c60a9c3339a6dde6",
+        "git_blob": "4ee78932e8e0b53324b53acb2c26d759a08344f0"
+      }
+    },
+    {
+      "name": "identity",
+      "identity": {
+        "size_bytes": 193,
+        "sha256": "07557cb7fb4ea3d7cba269ce7c40bd427bcba7eccc5be6bff7a34372f435b6bf",
+        "git_blob": "daeb099d3214f2f24cac7bd4932b5cddb2549b8f"
+      }
+    },
+    {
+      "name": "write_json",
+      "identity": {
+        "size_bytes": 152,
+        "sha256": "4ab05ad97aef5e20fa65d42ec76b2fbdeebc31d29ce13ee8c8f5190a62c66e8a",
+        "git_blob": "54f040f75f16bd6972dee251c216df0c745f75a8"
+      }
+    },
+    {
+      "name": "read_bounded",
+      "identity": {
+        "size_bytes": 291,
+        "sha256": "6b19f6d849118c9c9bc68b7fa0cc57cc0c1fb178eeae9f8738c1eb58202430aa",
+        "git_blob": "261c32430c05904493dd9cdfe159e3321eca41ea"
+      }
+    },
+    {
+      "name": "NoRedirect",
+      "identity": {
+        "size_bytes": 152,
+        "sha256": "071f26f8db5514d7f95b2e3a897a315577b1597fa0cb65069a1e852550d44a47",
+        "git_blob": "944de86b91bd61c699a980ba73a190dc2ae1e2f5"
+      }
+    },
+    {
+      "name": "api",
+      "identity": {
+        "size_bytes": 517,
+        "sha256": "0e1b625c06b36744bd71d56c70436e70b60a9a484c7fb5c6a98f97ebe87c5e59",
+        "git_blob": "d0f28cf2de35429d716fe6ea5bf2c8df893d945a"
+      }
+    },
+    {
+      "name": "validate_spec",
+      "identity": {
+        "size_bytes": 569,
+        "sha256": "c60edcbc8ce57b670550a69b831ce3ca69d15b7374e894370b4a202a07d07650",
+        "git_blob": "718effbea232bf7b9b052a4440f79066d5bab4c8"
+      }
+    },
+    {
+      "name": "git",
+      "identity": {
+        "size_bytes": 161,
+        "sha256": "d883599438991d8b08059253938f3c8c317e16b5d3668de701567fda3a37dfdd",
+        "git_blob": "d68dcf5ffb01f3a5e110da6a5836436f37460884"
+      }
+    },
+    {
+      "name": "source_proof",
+      "identity": {
+        "size_bytes": 637,
+        "sha256": "8a51547604016227374e7d0ed3d71e03aa77ac849c1c03415b70a7fb2c905f81",
+        "git_blob": "32559cab207dfc28a6dd5e823bb0f5ab7bd99e55"
+      }
+    },
+    {
+      "name": "download_original",
+      "identity": {
+        "size_bytes": 2132,
+        "sha256": "45fbcbb9d75b286ea76182b1b1cfa12541fc96b602be9bfbc9f567b12b5082ae",
+        "git_blob": "dd73c60d5101e84d35767cdc82dd1f36480eb9f1"
+      }
+    },
+    {
+      "name": "inspect_zip",
+      "identity": {
+        "size_bytes": 1979,
+        "sha256": "9243d181eab81b011abdde269dd9d9b2ad25e93b650b52ef1179ac9057f2cd3f",
+        "git_blob": "dbcf6fecc0cf417ee3512087ae09b05062af5989"
+      }
+    },
+    {
+      "name": "check_originals",
+      "identity": {
+        "size_bytes": 305,
+        "sha256": "b82e132d2ceecdc9120c2815c35884df677520cf7355764accb7034d341692e0",
+        "git_blob": "4e60fbb4bcffd600d5c873ab3f410154c315f707"
+      }
+    },
+    {
+      "name": "capture_binding",
+      "identity": {
+        "size_bytes": 2010,
+        "sha256": "4dfd79f343ed08535ef15fe9e252eec8774544249f1e847b22ce529350e1ad69",
+        "git_blob": "0a9e718e0fbadc41c4e5f58140d7cff0107255e2"
+      }
+    },
+    {
+      "name": "derive_protocol_export",
+      "identity": {
+        "size_bytes": 2142,
+        "sha256": "66cb1b8955c50ad028755b8013a6d2898517197c5798350c0640ce4367ca8f3d",
+        "git_blob": "b788150c1f0ef902066bea9b7360bc10822eea9f"
+      }
+    },
+    {
+      "name": "export_frames",
+      "identity": {
+        "size_bytes": 1156,
+        "sha256": "6b3d74ecda103f8406b9e7d9598c5df59130889e28b4498b799cd9b9df0adcc8",
+        "git_blob": "23eb6d022b9116e631d33c97a7318e74ba8f687b"
+      }
+    }
+  ],
+  "decoder_preserved_suffix": {
+    "size_bytes": 24192,
+    "sha256": "7d1662a02c29394f1dab3b6633e742136705ca88ce5fbe033f727827159afe78",
+    "git_blob": "a4ef7d8e0ba29acf7de4cf6fa95a34168b4cfdd0"
+  },
+  "parser_footer": {
+    "size_bytes": 6421,
+    "sha256": "d77d4754ec508df5476ee18add2f12af39306ea60779420b1f7eafd35adfe937",
+    "git_blob": "b76e5adac395ad16c9f712d1fd355e28aaf9c9ee"
+  },
+  "source_count": 38,
+  "complete_source_bytes": 951323,
+  "pending_conclusion_compatibility": "The unchanged two failure-only receipt comparisons require explicit terminal rebinding if the actual source job succeeds; legacy failure-named tags are protocol identifiers, not an asserted current outcome. No runnable or terminal-complete claim.",
+  "actions": {
+    "decoder_factory": false,
+    "original_endpoints": false,
+    "native_runtime": false,
+    "refs": false
+  },
+  "check_labels": [
+    "base identity producer",
+    "candidate identity producer",
+    "forward preimage producer",
+    "forward preimage producer",
+    "forward preimage producer",
+    "forward preimage producer",
+    "forward preimage producer",
+    "forward preimage producer",
+    "forward preimage producer",
+    "forward preimage producer",
+    "full forward producer",
+    "inverse preimage producer",
+    "inverse preimage producer",
+    "inverse preimage producer",
+    "inverse preimage producer",
+    "inverse preimage producer",
+    "inverse preimage producer",
+    "inverse preimage producer",
+    "inverse preimage producer",
+    "full reverse producer",
+    "base identity workflow",
+    "candidate identity workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "forward preimage workflow",
+    "full forward workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "inverse preimage workflow",
+    "full reverse workflow",
+    "base identity spec",
+    "candidate identity spec",
+    "forward preimage spec",
+    "full forward spec",
+    "inverse preimage spec",
+    "full reverse spec",
+    "base identity decoder",
+    "candidate identity decoder",
+    "forward preimage decoder",
+    "forward preimage decoder",
+    "forward preimage decoder",
+    "full forward decoder",
+    "inverse preimage decoder",
+    "inverse preimage decoder",
+    "inverse preimage decoder",
+    "full reverse decoder",
+    "exact26 sequential edits",
+    "pending readiness false",
+    "explicit unresolved run_conclusion",
+    "explicit unresolved job_conclusion",
+    "explicit unresolved artifact_id",
+    "explicit unresolved artifact_name",
+    "explicit unresolved artifact_bytes",
+    "explicit unresolved artifact_sha256",
+    "explicit unresolved terminal_metadata_blob",
+    "explicit unresolved artifact_metadata_blob",
+    "explicit unresolved original log git_blob",
+    "explicit unresolved original log bytes",
+    "explicit unresolved original log sha256",
+    "explicit unresolved original log retrieval_receipt_blob",
+    "same fixed push/helper source",
+    "exact parent/tree",
+    "root supplied active run/job/attempt",
+    "push source roles",
+    "terminal still mandatory",
+    "exact proposed helper branch",
+    "decoder exact pending spec",
+    "workflow exact pending spec",
+    "producer fixed value schema",
+    "producer fixed value repository",
+    "producer fixed value source_commit",
+    "producer fixed value source_tree",
+    "producer fixed value event_head",
+    "producer fixed value source_parent",
+    "producer fixed value source_role",
+    "producer fixed value source_event",
+    "producer fixed value source_branch",
+    "producer fixed value source_workflow",
+    "producer fixed value run_id",
+    "producer fixed value run_attempt",
+    "producer fixed value run_terminal_required",
+    "producer fixed value run_conclusion",
+    "producer fixed value job_id",
+    "producer fixed value job_name",
+    "producer fixed value job_conclusion",
+    "producer fixed value artifact_id",
+    "producer fixed value artifact_name",
+    "producer fixed value artifact_bytes",
+    "producer fixed value artifact_sha256",
+    "producer fixed value expected_seed",
+    "producer fixed value expected_country_size",
+    "producer fixed value helper_branch",
+    "producer fixed value helper_parent",
+    "embedded producer bounds",
+    "all embedded lines have exact ten-space prefix",
+    "whole embedded producer exact",
+    "complete decoder executable suffix exact",
+    "complete parser/footer exact",
+    "all decoder limits exact",
+    "all Python declaration names retained",
+    "whole original Python declaration InspectionError",
+    "whole original Python declaration require",
+    "whole original Python declaration unique",
+    "whole original Python declaration invalid_constant",
+    "whole original Python declaration decode",
+    "whole original Python declaration identity",
+    "whole original Python declaration write_json",
+    "whole original Python declaration read_bounded",
+    "whole original Python declaration NoRedirect",
+    "whole original Python declaration api",
+    "whole original Python declaration validate_spec",
+    "whole original Python declaration git",
+    "whole original Python declaration source_proof",
+    "whole original Python declaration download_original",
+    "whole original Python declaration inspect_zip",
+    "whole original Python declaration check_originals",
+    "whole original Python declaration capture_binding",
+    "whole original Python declaration derive_protocol_export",
+    "whole original Python declaration export_frames",
+    "main prose included terminal scope prose",
+    "main prose included neutral original outcome prose",
+    "main prose included remove prior episode claim",
+    "main prose included push ancestry scope",
+    "main prose included current observation provenance",
+    "whole main exact after only outcome-neutral prose inverses",
+    "38 source closure paired",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+    "complete source hash addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+    "producer source pin addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+    "fresh exact source directory binding addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+    "complete source hash addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+    "producer source pin addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+    "fresh exact source directory binding addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+    "complete source hash .github/workflows/modern-world.yml",
+    "producer source pin .github/workflows/modern-world.yml",
+    "fresh exact source directory binding .github/workflows/modern-world.yml",
+    "complete source hash tools/verify_modern_journeys.py",
+    "producer source pin tools/verify_modern_journeys.py",
+    "fresh exact source directory binding tools/verify_modern_journeys.py",
+    "complete source hash tools/verify_modern_smoke.py",
+    "producer source pin tools/verify_modern_smoke.py",
+    "fresh exact source directory binding tools/verify_modern_smoke.py",
+    "complete source hash tools/verify_client_smoke.py",
+    "producer source pin tools/verify_client_smoke.py",
+    "fresh exact source directory binding tools/verify_client_smoke.py",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+    "complete source hash addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+    "producer source pin addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+    "fresh exact source directory binding addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+    "complete source hash .github/workflows/powers.yml",
+    "producer source pin .github/workflows/powers.yml",
+    "fresh exact source directory binding .github/workflows/powers.yml",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+    "complete source hash addon/build.gradle",
+    "producer source pin addon/build.gradle",
+    "fresh exact source directory binding addon/build.gradle",
+    "complete source hash .github/workflows/phase6-combined157af-journey-charter-observation.yml",
+    "producer source pin .github/workflows/phase6-combined157af-journey-charter-observation.yml",
+    "fresh exact source directory binding .github/workflows/phase6-combined157af-journey-charter-observation.yml",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+    "complete source hash addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+    "producer source pin addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+    "fresh exact source directory binding addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+    "complete source hash .github/workflows/phase6-journey-rail-admission-controller.yml",
+    "producer source pin .github/workflows/phase6-journey-rail-admission-controller.yml",
+    "fresh exact source directory binding .github/workflows/phase6-journey-rail-admission-controller.yml",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+    "complete source hash addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+    "producer source pin addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+    "fresh exact source directory binding addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+    "complete source byte sum",
+    "fresh actual commit/tree/ordered parent",
+    "workflow first readiness gate retained",
+    "pending artifact integers rejected before producer",
+    "producer readiness gate unchanged",
+    "main readiness precedes source/API/archive operations",
+    "legacy exact failure-only gates preserved and explicitly pending terminal compatibility",
+    "helper time/retention limits preserved",
+    "no bespoke controller extraction/parser"
+  ]
+}

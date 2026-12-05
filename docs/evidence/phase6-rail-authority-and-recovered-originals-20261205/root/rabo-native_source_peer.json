@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "kind": "independent_native_rail_boundary_source_semantics_peer",
+  "verdict": "CLEAR",
+  "reviewer": "merge_client_acceptance",
+  "source_parent": {
+    "commit": "f205fd1c8b3f6332983616c77af81b6957345a85",
+    "tree": "8c53787058e3c79c72a8d1511447913462190a61"
+  },
+  "authority": "Source-only independent peer of the Native-authored six-file implementation. No ref, original input, archive, Java/native execution or tree operation; root owns launch and Native separately reviews root composition.",
+  "source_map": {
+    "size_bytes": 2981,
+    "sha256": "7ca5f8bfac3c19bf8652fd129dcc7f8024bbe11226eb91e2f9d0bcfc607ea559",
+    "git_blob": "5f814ae2a7a624b330a32f03c44bd8dca43d81c5"
+  },
+  "final_source_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+      "base": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 1839,
+        "sha256": "762eb7c5f1a3d39b6e9b34093a96232ec9ea022f6da3df30ed482cec6b9ed09d",
+        "git_blob": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+      "base": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 2042,
+        "sha256": "96ac119755fed5ffd138b13ca10f9d23f1108df943dd575693f26c97d29bf5af",
+        "git_blob": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "base": {
+        "size_bytes": 2703,
+        "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+        "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+      },
+      "candidate": {
+        "size_bytes": 3181,
+        "sha256": "c2d950dc0aac802336a626358c9add17ef82d6551376f049db8fdc7b720bf61b",
+        "git_blob": "10e680bf7d391fe6d6a1fdae3db587097cd0f519"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "base": {
+        "size_bytes": 456,
+        "sha256": "f50c858d3b15f3f16e7bba7bc4dcce2d2cd8318f8e64a942b820fb25c38b3792",
+        "git_blob": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90"
+      },
+      "candidate": {
+        "size_bytes": 534,
+        "sha256": "ab989a2eb989ef74845582e72fd6f9ba829feb6985d9adbc0320742618b937c0",
+        "git_blob": "d17e7e20f3c598a6bac1658c4ba4827b7f7007ab"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+      "base": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 31802,
+        "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+        "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "base": {
+        "size_bytes": 59216,
+        "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+        "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      },
+      "candidate": {
+        "size_bytes": 64627,
+        "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+        "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+      }
+    }
+  ],
+  "reproducibility": {
+    "checker": {
+      "size_bytes": 22874,
+      "sha256": "cf4198603d0fddb43d46d878c3439e20b9e116b01c83559b17fbd2aafc63ea49",
+      "git_blob": "f3c28b5f5d3e9483bb9421328629fd32dd789e50"
+    },
+    "inputs": {
+      "size_bytes": 6420,
+      "sha256": "6708fb053cf7ac2866a56bf6a9ed14d6a0048769aaa2cde6ff071e0faebe9ffe",
+      "git_blob": "7c11c2bc4b7ada3d79433c6691105bd1ad55dd3c"
+    },
+    "proof": {
+      "size_bytes": 39418,
+      "sha256": "c4520a226d8ed6c1919edce7a9c3ba6858970a1c2ac351d4c3200c0fe753d328",
+      "git_blob": "729c3c32edff3033bf1863a49966f3c90e1921ee"
+    },
+    "checks": 561,
+    "whole_indexed_spans": 28,
+    "whole_unified_hunks": 25,
+    "protected_complete_definitions": 30,
+    "final_map_rows_exact": 6,
+    "projection_checks_replayed": 1743
+  },
+  "reviewed_primary_inputs": [
+    {
+      "role": "retained complete compiled native disassembly",
+      "identity": {
+        "size_bytes": 159786,
+        "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+        "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+      }
+    },
+    {
+      "role": "retained native source/ABI binding",
+      "identity": {
+        "size_bytes": 24752,
+        "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270",
+        "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+      }
+    },
+    {
+      "role": "complete current guard source",
+      "identity": {
+        "size_bytes": 8402,
+        "sha256": "8913b8e48823c95978c62e8a433d9d6d3aea935417a71cb24cfd82db9a732542",
+        "git_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5"
+      }
+    },
+    {
+      "role": "existing native protocol mixin",
+      "identity": {
+        "size_bytes": 10289,
+        "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976",
+        "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+      }
+    },
+    {
+      "role": "existing admission mixin",
+      "identity": {
+        "size_bytes": 11429,
+        "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861",
+        "git_blob": "72436487192a08f1359043fcc698c80a9c5258bf"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "topic": "Original calls and descriptor binding",
+      "result": "CLEAR",
+      "detail": "The new guard wrappers inspect only the returned value of the original ordinal-1 Optional.orElse and the unique VehicleRidingEntity.isOnVehicle invocation. Each original is forwarded exactly once, with returned value and thrown exception preserved. Complete retained guard bytecode has eight Optional.orElse sites; ordinal 1 is the Simulator operand at offset 76, and the unique isOnVehicle call is at offset 286. The corrected dotted Mixin target matches the plugin. Exact require/allow counts remain fail-closed."
+    },
+    {
+      "topic": "Authority mutation scope",
+      "result": "CLEAR",
+      "detail": "ride(UUID,long) and stopRiding(UUID) each forward their original once outside observer locks, with finally cleanup. The retained Simulator bodies respectively put and remove the UUID map entry; the retained Vehicle callsite invokes ride with Vehicle.id in its true branch and stopRiding in its false branch. Observation requires current selected context/session, the already observed actual Simulator receiver and armed UUID. ride retains its actual vehicle argument even when it differs from selected; stopRiding retains UUID only, without inventing a vehicle sentinel. This source scope does not establish that zero/different-ID/removal occurred in the failed episode, correlate packets, or establish continuing authority."
+    },
+    {
+      "topic": "Default-off and profile isolation",
+      "result": "CLEAR",
+      "detail": "The new component requires both rail protocol and boundary flags in the intended modern-smoke profile. The plugin gates both new mixins on the rail boundary flag and excludes Ferry. Parent protocol/Ferry histories and call behavior remain preserved outside the explicit new observation bridges. No production, Transit, WorldSmoke, build or workflow file belongs to this six-file change."
+    },
+    {
+      "topic": "Nested scope, lifetime and locks",
+      "result": "CLEAR",
+      "detail": "Parent START/ADMISSION frame objects provide an empty scope mask during unrelated, refused or capped nested calls; no null ArrayDeque element is introduced. Current context/session checks reject historical parent contexts. The child never calls back into its parent; lock acquisition is parent-to-child only. Original native operations occur outside these observer locks. Context changes and finish release the opaque receiver and pending captures. The observed receiver cannot silently rebind after a different actual receiver; ambiguity is explicit. cancelIfPending and unavailable contain their own observer failures."
+    },
+    {
+      "topic": "Bounded retention and snapshot semantics",
+      "result": "CLEAR",
+      "detail": "Two rolling contexts retain 24 role references each. The existing two first/latest authority-mutation roles are shared between put/remove, with intermediate omissions disclosed. At most two pending captures per each of nine call kinds remain between callbacks; clear observations finish synchronously. Published maps/lists copy scalar state and never publish the mutable token facts. Child receives original held journey/model text so its own omission marker reflects truncation. Clear rows say observed_write, not native-method normal completion. finishAndSnapshot freezes pending/omission facts before abandonment cleanup; counters incremented after that snapshot are not retroactively terminal output."
+    },
+    {
+      "topic": "Serialization and old-history preservation",
+      "result": "CLEAR",
+      "detail": "Fixed-column compact JSON-array strings have explicit common/kind columns, null missing fields and role references; each record is decoded once. The new 32 KiB check includes actual native_rail_protocol_observation/rail_admission_boundaries nesting. The unchanged 128 KiB parent guard remains authoritative. Complete indexed and unified inverse reconstructions preserve every outside byte; the protected definition checks additionally cover prior native/Ferry/guide behavior."
+    }
+  ],
+  "projection": {
+    "script": {
+      "size_bytes": 10932,
+      "sha256": "6e4392778febb12c13dec7f86cd651ef86a8319faa980af029d35c2eedc9ef07",
+      "git_blob": "eef8898f7e507c152e42f7aa9e9a523405666538"
+    },
+    "proof": {
+      "size_bytes": 2297,
+      "sha256": "d27711fd0d912bb9a376725dc5d20e02396739f303309232bdf167b5381e8327",
+      "git_blob": "3dd16b0a6f8cf9ec5cab39211102fc8e54589131"
+    },
+    "ordinary_complete_48_roles": {
+      "identity": {
+        "size_bytes": 32238,
+        "sha256": "8fdd78329010fc8808b72f9420f4444b6607cf9d2b5f00cb2f5be59a893820d1",
+        "git_blob": "3acd1a3473ea5440ca3f77aff439a07cf7f7914e"
+      },
+      "bytes": 32238,
+      "limit": 32768
+    },
+    "wide_counter_bytes": 34212,
+    "escaped_bytes": 148560,
+    "both_explicitly_refused": true,
+    "fallback_bytes": 359,
+    "prior_complete_section": {
+      "size_bytes": 89939,
+      "sha256": "5a51a5408f50959a9dc70ccbeab4ab560d0f731d02a17538a51506c5bbdb223a",
+      "git_blob": "1d376ad779dc844b5ee76be966f99c6a0ab6d900"
+    },
+    "complete_preserved_prior_union": {
+      "identity": {
+        "size_bytes": 121126,
+        "sha256": "53284341ec29ece9c8e5a63803e4b4e0cd8c20aed45e49a56feada2a51326961",
+        "git_blob": "c3812f545fc7c0cf9af1cb974ec192078c08ce1a"
+      },
+      "bytes": 121126,
+      "parent_limit": 131072
+    },
+    "qualification": "Exact independent replay of the complete source-derived JavaScript serialization model, not Java/Gson or native execution. The complete prior Ferry section is a conservative static union, not simultaneous profile activation. Ordinary fitting examples are not universal fit guarantees; escaping/wide counters invoke explicit complete-value refusal."
+  },
+  "shared_preparations": {
+    "wrapper_peer": "bca3761af3e16ece088202ac60cbd730ebc7fb73",
+    "build_peer": "ba7e11619b5e0461da175e72e6fb7aca52678062"
+  },
+  "superseded_inputs": "Earlier malformed-target, truncated-text, under-nested-size and provisional-label drafts are excluded. Only the final six source-map bodies are reviewed candidates.",
+  "limits": [
+    "Retained primary source/bytecode binds the intended callsites and descriptors; current installed Mixin application and Java/native compilation remain unproved.",
+    "Omission, cap refusal, unarmed/pre-context and exceptional/non-returning boundaries retain explicit limits. No absence-of-native-work inference follows from missing observation.",
+    "This is passive diagnostic source clearance only. It neither repairs nor explains the prior rail height-loss episode and supplies no runtime or qualification pass."
+  ],
+  "source_changes_requested": false
+}

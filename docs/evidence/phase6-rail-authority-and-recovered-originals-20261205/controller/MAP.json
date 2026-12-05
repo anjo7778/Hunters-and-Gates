@@ -1,0 +1,307 @@
+{
+  "schema": "phase6.rail-controller-author-evidence-map.v1",
+  "status": "Frozen source complete and independently CLEAR; runtime/operational gates remain root-owned",
+  "prefix": "journey-rail-controller-observation/",
+  "files": [
+    {
+      "path": "journey-rail-controller-observation/baseline/RenderedModernTransitJourneys.java",
+      "role": "base_transit",
+      "size_bytes": 155994,
+      "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+      "git_blob": "3e85d43bf1396765eb5caf9db348184867248830",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/baseline/RenderedModernWorldSmoke.java",
+      "role": "base_world",
+      "size_bytes": 57516,
+      "sha256": "cf705198fa416d5f9457d0015b2eab37cc9180fc83934963d3ef76d9dd72e9f3",
+      "git_blob": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/baseline/CityFixtureWatchdog.java",
+      "role": "base_watchdog",
+      "size_bytes": 23249,
+      "sha256": "6e7bcec5009299a9d556135e3f34af8bb849492e77ff05f721805ac51cdf182d",
+      "git_blob": "09def248a2eb5d7f361f6bad4f92a55024d8cf60",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/source/RailBoardingControllerObservation.java",
+      "role": "helper",
+      "size_bytes": 22325,
+      "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+      "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/source/RenderedModernTransitJourneys.java",
+      "role": "transit",
+      "size_bytes": 163071,
+      "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+      "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/source/RenderedModernWorldSmoke.java",
+      "role": "world",
+      "size_bytes": 58083,
+      "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+      "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/source/CityFixtureWatchdog.java",
+      "role": "watchdog",
+      "size_bytes": 28146,
+      "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+      "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/indexed-derivation.json",
+      "role": "derivation",
+      "size_bytes": 46649,
+      "sha256": "185da497b3925d7c843e1e43d00412bcc43167ad2fc17e3811d5876cb5fa3691",
+      "git_blob": "533a87f1d9c82f81f2a92c39487fc013665b6542",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/source.patch",
+      "role": "patch",
+      "size_bytes": 52245,
+      "sha256": "b84cec1db830f58ae22f54b8b4f41966989547b52ea8c3797947bf131c72951b",
+      "git_blob": "2f4657de8670e48a9550d585a599234fd638a906",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/whole-parent-projection.json",
+      "role": "projection",
+      "size_bytes": 141238,
+      "sha256": "a46fbdf97b2f6833d463e82ee8242d6ce7628989581a4693f702b2d80ea24304",
+      "git_blob": "82e7dfd07a65ba33d8023e74e77881fd35d0f715",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/projection.js",
+      "role": "projection_script",
+      "size_bytes": 9467,
+      "sha256": "9c154923aa8dada787957691621745574bdb3edfb80d6e8401e085df207788ef",
+      "git_blob": "0539f522716aec766043ed0e4a7aae016a08a965",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/source-map.json",
+      "role": "source_map",
+      "size_bytes": 4102,
+      "sha256": "189e04dc3d4c7c4e51e0c54128af712403d8c40123cb6f27b1a6f65cf137a845",
+      "git_blob": "d06f9da6cb8da896b57dfe83150b286f524b2ee5",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/inputs/NativeTimetableObservation.java",
+      "role": "native_timetable",
+      "size_bytes": 14302,
+      "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+      "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/shared/base-diagnostic-build.gradle",
+      "role": "base_build",
+      "size_bytes": 71426,
+      "sha256": "b5e43fd4338cef4314f2966684b63463e6d56e0b168b4e72d1632a2eb27a59be",
+      "git_blob": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/shared/root-diagnostic-build.gradle",
+      "role": "root_build",
+      "size_bytes": 71878,
+      "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+      "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/shared/root-three-forwards.json",
+      "role": "root_forward_derivation",
+      "size_bytes": 3133,
+      "sha256": "05ac4dac389cefb8cf9d7aed66bcd1940253257a2d59bb09233473888d50f2ba",
+      "git_blob": "27eab58e68a249b5aeb2782685e5b0a598ca9db7",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/shared/independent-forward-peer.json",
+      "role": "root_forward_peer",
+      "size_bytes": 7304,
+      "sha256": "cd20eef85b0d70fd1af4f6eecdae56e676e746c1159ee4ab0bac9574dba553ec",
+      "git_blob": "ba7e11619b5e0461da175e72e6fb7aca52678062",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/shared/root-pending-wrapper.yml",
+      "role": "root_wrapper",
+      "size_bytes": 2406,
+      "sha256": "9b1ca9af852004da4fea591de49f75191b813c47dde26ec404134f96361174f7",
+      "git_blob": "c98d08af8c4aa9dca644272957901d8fdc1e25c8",
+      "source": "complete authenticated saved text; no new original acquisition"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/checker.js",
+      "role": "author_checker",
+      "size_bytes": 15596,
+      "sha256": "6b2014d40ee5feb4b8ea5a13dbfa285db5d6a52b5612b56556b5bb1449052938",
+      "git_blob": "61b5837ec7a24423a47204cd0fd254ee10b0500e",
+      "source": "author create plus complete exact readback"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/proof.json",
+      "role": "author_proof",
+      "size_bytes": 4824,
+      "sha256": "0bc18f3fa7f17370d718caa7a1a1e6d97859ba50ef3d71fba1d5cdaee2c4b852",
+      "git_blob": "16fb0617101322ecc28245cfd596c5b8cb30dd60",
+      "source": "author create plus complete exact readback"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/inputs.json",
+      "role": "author_inputs",
+      "size_bytes": 4652,
+      "sha256": "5f9d325f168bdf66b4dfe20d1a6147a801bf50be488a3cac90a4701ebde7f9a5",
+      "git_blob": "ba7d915fc88c9002e53891e530f9d66ebe31783c",
+      "source": "author create plus complete exact readback"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/source-api-binding.json",
+      "role": "source_binding",
+      "size_bytes": 37363,
+      "sha256": "d6ba1a7fa49d87703010aa5b4f8655c29b222f20ccef108a635fea8ea7f7d33b",
+      "git_blob": "f8ad52baff5d7c6a4af733424902d8c9c983932f",
+      "source": "author create plus complete exact readback"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/review.json",
+      "role": "author_review",
+      "size_bytes": 8442,
+      "sha256": "cc0fd5b6c30056be3fd778c67efcf2f2491063e86ce9b8de7c3886c0a35cdae5",
+      "git_blob": "701b9edb5340b8b031a7a440478e01b9b55f2e9d",
+      "source": "author create plus complete exact readback"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/pending-contract.json",
+      "role": "pending_contract",
+      "size_bytes": 4620,
+      "sha256": "ea6873fee4f0342299103d4d1db324f305c076db17f054255ea1c0304b275a91",
+      "git_blob": "6980d725ebfdfd4c032d78f6c2bb90ec927d6a2f",
+      "source": "author create plus complete exact readback"
+    },
+    {
+      "path": "journey-rail-controller-observation/support/hash-helper.js",
+      "role": "pure_hash_helper",
+      "size_bytes": 4917,
+      "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+      "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+      "source": "previously saved complete hash helper, exact text rehashed"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "path": "docs/evidence/phase6-journey-rail-admission-controller/client-peer/independent-source-checker.js",
+      "role": "Shared independent static source and projection checker",
+      "size_bytes": 22874,
+      "sha256": "cf4198603d0fddb43d46d878c3439e20b9e116b01c83559b17fbd2aafc63ea49",
+      "git_blob": "f3c28b5f5d3e9483bb9421328629fd32dd789e50",
+      "complete_saved_readback": true
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "path": "docs/evidence/phase6-journey-rail-admission-controller/client-peer/controller/review.json",
+      "role": "Final independent source semantics and bounds review",
+      "size_bytes": 11067,
+      "sha256": "9104f6d21c12d16d42e10b04e5aef498dd4eb3ba31052cf1dd54467738c1c95e",
+      "git_blob": "669ca55c47832471c26bd27a7c2555924ec6eb37",
+      "complete_saved_readback": true
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "path": "docs/evidence/phase6-journey-rail-admission-controller/client-peer/controller/proof.json",
+      "role": "Complete independent forward/reverse, protected-body and projection proof",
+      "size_bytes": 30655,
+      "sha256": "f975df8b3569958364ea81c226dfe1bb1e326961bbde6542a45035d20fdfb1e2",
+      "git_blob": "03343ff2fa1bf1d7184aceeeba665ebfe8d593c0",
+      "complete_saved_readback": true
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "path": "docs/evidence/phase6-journey-rail-admission-controller/client-peer/controller/inputs.json",
+      "role": "Full exact identity manifest for independently rehashed inputs",
+      "size_bytes": 4519,
+      "sha256": "07d15de357f25907d138f360febd87433004965c0ac0a17fe71b3767a06d5440",
+      "git_blob": "c9b235291ad3ef210c0231a93f990a5a7fa847f4",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "journey-rail-controller-observation/independent/source-peer-map.json",
+      "role": "peer_map",
+      "size_bytes": 2128,
+      "sha256": "8f8d5dfddbcd878a9be382519554c2cce30a83b3ca4d7f5de798837f603e98dd",
+      "git_blob": "c72b99e6679e19e62a759f0aa2fbf73b8812326f",
+      "source": "complete saved text freshly read/rehashed; immutable body preserved"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/final-source-contract.json",
+      "role": "final_contract",
+      "size_bytes": 5884,
+      "sha256": "6b0883f3d1de085390641e28ad74c0d8dcf415d08d028f4c7d01df56f58334f7",
+      "git_blob": "8ca9499a8aa3c37eca9710fc2dbfabc50cdc820c",
+      "source": "complete saved text freshly read/rehashed; immutable body preserved"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/final-review-addendum.json",
+      "role": "final_addendum",
+      "size_bytes": 2396,
+      "sha256": "248ac8b6d7e48802c1486c7a0268f7f814e278c296ea0a73e425dc8b8c28a666",
+      "git_blob": "b0bf540be001e4d1895e37a0e91c384e3117b214",
+      "source": "complete saved text freshly read/rehashed; immutable body preserved"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/prior-pending-handoff.json",
+      "role": "handoff_pending",
+      "size_bytes": 2742,
+      "sha256": "94d8e473dc0f6b6d198fad2e9dfa9176a8ebfdafb0f8df3ef37f7318893a4f44",
+      "git_blob": "a57e0314f72be4e2be9d1288a9026513d9b07ea8",
+      "source": "complete saved text freshly read/rehashed; immutable body preserved"
+    },
+    {
+      "path": "journey-rail-controller-observation/author/prior-pending-map.json",
+      "role": "evidence_map_pending",
+      "size_bytes": 9973,
+      "sha256": "b34387045501e729d5973b8d8617de60d01964ad4ccaad2ae6efe4b1b2fc1864",
+      "git_blob": "b2d70c1d9cacf3859f25ecd581ddaa7f7f8adbc8",
+      "source": "complete saved text freshly read/rehashed; immutable body preserved"
+    }
+  ],
+  "count": 34,
+  "mapped_bytes": 1105186,
+  "source_parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "no_source_runtime_or_ref_action": true,
+  "scope": "All source and input texts are complete and identity-bound. Historical provisional drafts and superseded projection attempts are not the current frozen source set; their corrections are disclosed in the final author review.",
+  "independent_peer_map": {
+    "size_bytes": 2128,
+    "sha256": "8f8d5dfddbcd878a9be382519554c2cce30a83b3ca4d7f5de798837f603e98dd",
+    "git_blob": "c72b99e6679e19e62a759f0aa2fbf73b8812326f"
+  },
+  "final_contract": {
+    "size_bytes": 5884,
+    "sha256": "6b0883f3d1de085390641e28ad74c0d8dcf415d08d028f4c7d01df56f58334f7",
+    "git_blob": "8ca9499a8aa3c37eca9710fc2dbfabc50cdc820c"
+  },
+  "prior_map": {
+    "size_bytes": 9973,
+    "sha256": "b34387045501e729d5973b8d8617de60d01964ad4ccaad2ae6efe4b1b2fc1864",
+    "git_blob": "b2d70c1d9cacf3859f25ecd581ddaa7f7f8adbc8"
+  }
+}

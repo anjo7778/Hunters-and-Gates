@@ -1,0 +1,752 @@
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..2df0418a150d7c4fb1a154fd1a015adc22fca466 100644
+--- /dev/null
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java
+@@ -0,0 +1,359 @@
++package com.huntersandgates.test.client;
++
++import com.google.gson.Gson;
++import com.google.gson.GsonBuilder;
++import java.nio.charset.StandardCharsets;
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.Collections;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.UUID;
++
++/**
++ * Optional scalar copies at existing rail-controller boundaries.
++ * No actor, world, future, native Reading, Door, path or Throwable is retained.
++ * Times are helper observation points, not native instruction times.
++ */
++final class RailBoardingControllerObservation {
++    private static final int MAX_CONTEXTS=4,MAX_ROWS=6,MAX_CAPTURE=131072;
++    private static final int MAX_BYTES=65536,MAX_LINE=512,TEXT_LIMIT=48,MODEL_LIMIT=128;
++    private static final int FRAGMENT_UNITS=256,MAX_FRAGMENTS=32;
++    private final Object owner=new Object();
++    private final long clientThread=Thread.currentThread().getId();
++    private final Gson gson=new GsonBuilder().serializeNulls().setPrettyPrinting().create();
++    private final Gson compact=new GsonBuilder().serializeNulls().create();
++    private final CityFixtureWatchdog.RailControllerPublication publication;
++    private final List<Context> contexts=new ArrayList<>();
++    private Object stepContext;
++    private long step=-1,sequence,publicationSequence,lastTransition;
++    private long contextOmissions,staleCompletions,closedPoints,wrongThread,errors,publicationRefusals;
++    private boolean closed,saturated;
++    private List<Object> lastError;
++
++    private static final class Context {
++        final String journey,ticket;
++        final int leg;
++        final Row[] roles=new Row[MAX_ROWS];
++        long points,captured,capOmissions,postureReturned,postureOmitted;
++        boolean localTrue;
++        Context(String journey,String ticket,int leg){this.journey=journey;this.ticket=ticket;this.leg=leg;}
++    }
++    private static final class Row {
++        final long id;
++        final List<String> fragments;
++        Row(long id,List<String> fragments){this.id=id;this.fragments=fragments;}
++    }
++    /** Opaque publication identity and scalar context key only. */
++    static final class Scope {
++        final Object owner,stepContext;
++        final long step;
++        final String journey,ticket;
++        final int leg;
++        Scope(Object owner,Object stepContext,long step,String journey,String ticket,int leg){
++            this.owner=owner;this.stepContext=stepContext;this.step=step;
++            this.journey=journey;this.ticket=ticket;this.leg=leg;
++        }
++    }
++    /** A transient scalar token; never retained after complete(). */
++    static final class Frame {
++        final Scope scope;
++        final long id,at,requested;
++        final String point;
++        final boolean evaluated,result,hasApproach;
++        boolean identityComplete=true,numericComplete=true;
++        Frame(Scope scope,long id,String point,boolean evaluated,long requested,boolean result,boolean hasApproach){
++            this.scope=scope;this.id=id;this.point=point;this.evaluated=evaluated;this.requested=requested;
++            this.result=result;this.hasApproach=hasApproach;at=System.nanoTime();
++        }
++    }
++
++    private RailBoardingControllerObservation(CityFixtureWatchdog watchdog){
++        publication=watchdog.openRailControllerObservation(owner);
++        if(publication==null)throw new IllegalStateException("Rail controller publication unavailable");
++    }
++    static RailBoardingControllerObservation create(CityFixtureWatchdog watchdog,boolean completeFixture){
++        try{
++            if(!completeFixture||!Boolean.getBoolean("huntersgates.modernSmoke")
++                    ||!Boolean.getBoolean("huntersgates.railBoardingControllerObservation"))return null;
++            return new RailBoardingControllerObservation(watchdog);
++        }catch(Throwable error){
++            try{watchdog.railControllerUnavailable(error.getClass().getName());}catch(Throwable ignored){}
++            return null;
++        }
++    }
++    static void step(RailBoardingControllerObservation observation,long sequence){
++        if(observation==null)return;
++        synchronized(observation){try{
++            if(observation.closed)return;
++            observation.stepContext=null;observation.step=sequence;
++            Object next=new Object();
++            if(!observation.publication.bind(observation.owner,next,sequence))return;
++            observation.stepContext=next;
++            observation.changed();
++        }catch(Throwable error){observation.error(error);}}
++    }
++    private boolean current(){
++        if(closed){closedPoints=inc(closedPoints);return false;}
++        if(Thread.currentThread().getId()!=clientThread){wrongThread=inc(wrongThread);return false;}
++        return stepContext!=null&&publication.accepts(owner,stepContext,step);
++    }
++    private static boolean admitted(String journey,int leg){
++        return ("international_train".equals(journey)||"return_train".equals(journey))&&leg==1
++                ||"metro_transfer".equals(journey)&&(leg==1||leg==2);
++    }
++    private Context find(String journey,String ticket,int leg){
++        for(Context context:contexts)if(context.leg==leg&&context.journey.equals(journey)&&context.ticket.equals(ticket))return context;
++        return null;
++    }
++    private Context admit(String journey,UUID ticket,int leg){
++        if(!current()||ticket==null||!admitted(journey,leg))return null;
++        String key=ticket.toString();Context context=find(journey,key,leg);
++        if(context!=null)return context;
++        if(contexts.size()==MAX_CONTEXTS){contextOmissions=inc(contextOmissions);changed();return null;}
++        context=new Context(journey,key,leg);contexts.add(context);return context;
++    }
++    private Scope scope(Context context){
++        return new Scope(owner,stepContext,step,context.journey,context.ticket,context.leg);
++    }
++    private Context accepts(Scope scope){
++        if(scope==null||!current())return null;
++        if(scope.owner!=owner||scope.stepContext!=stepContext||scope.step!=step){
++            staleCompletions=inc(staleCompletions);changed();return null;
++        }
++        return find(scope.journey,scope.ticket,scope.leg);
++    }
++    static Frame begin(RailBoardingControllerObservation observation,String journey,UUID ticket,int leg,
++                       String point,boolean evaluated,long requested,boolean result,boolean hasApproach){
++        if(observation==null)return null;
++        synchronized(observation){try{
++            Context context=observation.admit(journey,ticket,leg);
++            if(context==null)return null;
++            context.points=observation.inc(context.points);
++            if(context.points>MAX_CAPTURE){
++                context.capOmissions=observation.inc(context.capOmissions);observation.changed();return null;
++            }
++            if(!"local_check".equals(point)&&!"selected_null_before_clear".equals(point))
++                throw new IllegalArgumentException("Unknown scalar boundary");
++            if(observation.sequence==Long.MAX_VALUE){observation.saturated=true;return null;}
++            observation.sequence=observation.inc(observation.sequence);
++            return new Frame(observation.scope(context),observation.sequence,point,evaluated,requested,result,hasApproach);
++        }catch(Throwable error){observation.error(error);return null;}}
++    }
++    static void complete(RailBoardingControllerObservation observation,Frame frame,List<Object> state){
++        if(observation==null||frame==null)return;
++        synchronized(observation){try{
++            Context context=observation.accepts(frame.scope);
++            if(context==null)return;
++            @SuppressWarnings("unchecked") List<Object> safe=(List<Object>)freeze(state,0,new int[]{0});
++            List<Object> values=immutable(Arrays.asList(Long.toString(frame.id),Long.toString(frame.scope.step),
++                    Long.toString(frame.at),frame.point,frame.evaluated,frame.evaluated?Long.toString(frame.requested):null,
++                    frame.evaluated?frame.result:null,frame.hasApproach,frame.identityComplete,frame.numericComplete,safe));
++            Row row=new Row(frame.id,fragments(observation.compact.toJson(values)));
++            context.captured=observation.inc(context.captured);
++            if("local_check".equals(frame.point)){
++                if(context.roles[0]==null)context.roles[0]=row;
++                if(frame.evaluated&&frame.result){
++                    context.localTrue=true;if(context.roles[1]==null)context.roles[1]=row;
++                }
++                context.roles[4]=row;
++            }else{
++                if(frame.hasApproach&&context.roles[2]==null)context.roles[2]=row;
++                if(context.localTrue&&context.roles[3]==null)context.roles[3]=row;
++                context.roles[5]=row;
++            }
++            observation.changed();
++        }catch(Throwable error){observation.error(error);}}
++    }
++    static void failed(RailBoardingControllerObservation observation,Throwable error){
++        if(observation==null)return;
++        synchronized(observation){observation.error(error);}
++    }
++    static Object text(Frame frame,String value,boolean model){
++        if(value==null)return null;
++        int limit=model?MODEL_LIMIT:TEXT_LIMIT,kept=Math.min(value.length(),limit);
++        if(kept>0&&kept<value.length()&&Character.isHighSurrogate(value.charAt(kept-1))
++                &&Character.isLowSurrogate(value.charAt(kept)))kept--;
++        int omitted=value.length()-kept;
++        if(omitted!=0)frame.identityComplete=false;
++        return List.of(value.substring(0,kept),Integer.toString(omitted));
++    }
++    static Object number(Frame frame,double value){
++        if(Double.isFinite(value))return Double.toString(value);
++        frame.numericComplete=false;
++        return Double.isNaN(value)?"nonfinite:NaN":value>0?"nonfinite:+Infinity":"nonfinite:-Infinity";
++    }
++    private static Object freeze(Object value,int depth,int[] count){
++        if(depth>10||++count[0]>512)throw new IllegalArgumentException("Scalar state bound");
++        if(value==null||value instanceof Boolean)return value;
++        if(value instanceof String text){
++            if(text.length()>MODEL_LIMIT)throw new IllegalArgumentException("Scalar text bound");
++            return text;
++        }
++        if(value instanceof List<?> values){
++            var safe=new ArrayList<Object>();
++            for(Object item:values)safe.add(freeze(item,depth+1,count));
++            return Collections.unmodifiableList(safe);
++        }
++        throw new IllegalArgumentException("Non-scalar observation value");
++    }
++    private static List<Object> immutable(List<Object> values){
++        return Collections.unmodifiableList(new ArrayList<>(values));
++    }
++
++    /** Fragment order is exact; concatenate all fragments before parsing the row. */
++    private static List<String> fragments(String json){
++        var parts=new ArrayList<String>();
++        for(int at=0;at<json.length();){
++            if(parts.size()==MAX_FRAGMENTS)throw new IllegalArgumentException("Scalar row fragment bound");
++            int end=Math.min(json.length(),at+FRAGMENT_UNITS);
++            if(end<json.length()&&Character.isHighSurrogate(json.charAt(end-1))
++                    &&Character.isLowSurrogate(json.charAt(end)))end--;
++            parts.add(json.substring(at,end));at=end;
++        }
++        return List.copyOf(parts);
++    }
++
++    /** Captured at submission; never creates a context on a late completion. */
++    static Scope postureScope(RailBoardingControllerObservation observation,String journey,UUID ticket,int leg){
++        if(observation==null)return null;
++        synchronized(observation){try{
++            Context context=observation.admit(journey,ticket,leg);
++            return context==null?null:observation.scope(context);
++        }catch(Throwable error){observation.error(error);return null;}}
++    }
++    /**
++     * Only copies an already-returned original Reading after original server
++     * read and posture calls. The requested argument was evaluated on the server.
++     */
++    static Map<String,Object> posture(RailBoardingControllerObservation observation,Scope scope,
++                                     String journey,UUID ticket,int leg,long requested,
++                                     long serverTick,long nativeMillis,long observedAt,String ridingVehicle){
++        if(observation==null||scope==null)return Map.of();
++        synchronized(observation){try{
++            Context context=observation.accepts(scope);
++            if(context==null)return Map.of();
++            if(ticket==null||!scope.journey.equals(journey)||!scope.ticket.equals(ticket.toString())||scope.leg!=leg){
++                observation.staleCompletions=observation.inc(observation.staleCompletions);observation.changed();return Map.of();
++            }
++            context.postureReturned=observation.inc(context.postureReturned);
++            String expected=Long.toString(requested);
++            boolean consistent=ridingVehicle!=null&&(ridingVehicle.isEmpty()||requested!=0&&ridingVehicle.equals(expected));
++            if(!consistent)throw new IllegalArgumentException("Returned Reading identity");
++            var out=new LinkedHashMap<String,Object>();
++            out.put("schema",1);out.put("context",List.of(scope.journey,scope.ticket,Integer.toString(scope.leg)));
++            out.put("step",Long.toString(scope.step));out.put("requested_vehicle",expected);
++            out.put("native_query_evaluated",requested!=0);
++            out.put("native_query_result",requested==0?null:ridingVehicle.equals(expected));
++            out.put("returned_riding_vehicle",ridingVehicle);
++            out.put("server_tick",Long.toString(serverTick));out.put("native_millis",Long.toString(nativeMillis));
++            out.put("observed_at_nanos",Long.toString(observedAt));
++            out.put("client_copy_nanos",Long.toString(System.nanoTime()));
++            out.put("scope","Original server argument and returned Reading; requested0 is not queried; timestamps are non-atomic, not packet/admission instruction times");
++            String json=observation.gson.toJson(out);
++            int lines=1,line=0,maxLine=0;
++            for(int i=0;i<json.length();i++){
++                if(json.charAt(i)=='\n'){lines++;maxLine=Math.max(maxLine,line);line=0;}else line++;
++            }
++            maxLine=Math.max(maxLine,line);
++            // Original history/first-reason nesting adds at most twelve spaces per line.
++            if(json.getBytes(StandardCharsets.UTF_8).length+12L*lines+64>1536||maxLine+80>MAX_LINE){
++                context.postureOmitted=observation.inc(context.postureOmitted);observation.changed();return Map.of();
++            }
++            observation.changed();return Collections.unmodifiableMap(out);
++        }catch(Throwable error){observation.error(error);return Map.of();}}
++    }
++    static void close(RailBoardingControllerObservation observation){
++        if(observation==null)return;
++        synchronized(observation){
++            if(observation.closed)return;
++            try{observation.closed=true;observation.changed();}
++            catch(Throwable error){observation.error(error);}
++            finally{
++                observation.stepContext=null;observation.contexts.clear();
++                try{observation.publication.close(observation.owner);}catch(Throwable ignored){}
++            }
++        }
++    }
++    static void appendFrozen(Map<String,Object> evidence,CityFixtureWatchdog watchdog){
++        try{
++            String json=watchdog.railControllerJson();
++            if(json!=null)evidence.put("rail_boarding_controller_observation",com.google.gson.JsonParser.parseString(json));
++        }catch(Throwable error){try{
++            String name=error.getClass().getName();
++            evidence.put("rail_boarding_controller_publication_error",name.substring(0,Math.min(name.length(),TEXT_LIMIT)));
++        }catch(Throwable ignored){}}
++    }
++    private long inc(long value){
++        if(value==Long.MAX_VALUE){saturated=true;return value;}return value+1;
++    }
++    private void error(Throwable error){
++        try{
++            errors=inc(errors);String type=error.getClass().getName();
++            lastError=List.of(type.substring(0,Math.min(type.length(),TEXT_LIMIT)),Integer.toString(Math.max(0,type.length()-TEXT_LIMIT)));
++            if(!closed&&stepContext!=null)changed();
++        }catch(Throwable ignored){}
++    }
++    private Map<String,Object> snapshot(){
++        var out=new LinkedHashMap<String,Object>();
++        out.put("schema",1);out.put("kind","existing_rail_controller_scalar_boundaries_v1");
++        out.put("limits",List.of(MAX_CONTEXTS,MAX_ROWS,MAX_CAPTURE,MAX_BYTES,MAX_LINE,TEXT_LIMIT,MODEL_LIMIT));
++        out.put("limit_columns",List.of("contexts","role_rows","captures_per_context","frozen_and_parent_component_bytes","parent_line_chars","display_utf16","model_utf16"));
++        out.put("scope","Normal original local-check and selected-null-before-clear points; not terminal native state or accepted boarding");
++        out.put("encoding","rows=[id,fragments]; concatenate fragments in array order then parse one JSON row. Finite doubles/longs are round-trip strings; display=[prefix,omitted UTF16]; null=unobserved/inapplicable");
++        out.put("fragment_limits",List.of(FRAGMENT_UNITS,MAX_FRAGMENTS));
++        out.put("fragment_limit_columns",List.of("UTF16_units_per_fragment","fragments_per_row"));
++        out.put("identity_scope","Incomplete identity or nonfinite numeric fields cannot establish equality; no observed value re-enters native control");
++        out.put("closed",closed);out.put("step",Long.toString(step));out.put("publication",Long.toString(publicationSequence));
++        out.put("transition_ns",Long.toString(lastTransition));
++        out.put("decoded_row_columns",List.of("id","step","point_ns","point","local_query_evaluated","requested_vehicle","local_query_result",
++                "has_approach","identity_complete","numeric_complete","state"));
++        out.put("state_columns",List.of("path","recovery","selected","approach_door","released_door","same_current_player","prepared","rider","wait","last_stored_reading"));
++        out.put("path_columns",List.of("size","index","from","waypoint","goal","planned_ns","height_changing","entering"));
++        out.put("support_columns",List.of("block","top_box","center"));
++        out.put("door_columns",List.of("vehicle","model","car","box","target"));
++        out.put("prepared_columns",List.of("sequence","held","held_recorded","closed","goal","support","door","same_current_player"));
++        out.put("reading_columns",List.of("server_tick","native_millis","observed_ns","riding_vehicle"));
++        out.put("posture_copy_scope","At most 1536 parent bytes per copy in the original eight-history/three-first-reason receipt; those copies are separate from this scalar-history cap");
++        out.put("roles",List.of("first_local","first_local_true","first_null_with_approach","first_null_after_local_true","latest_captured_local","latest_captured_null"));
++        out.put("small_columns",List.of("selected:vehicle/model","same_current_player:approach/released","rider:done/requests","wait:height_lost/drift/posture"));
++        var all=new ArrayList<Object>();
++        for(Context context:contexts){
++            var data=new LinkedHashMap<String,Object>();data.put("key",List.of(context.journey,context.ticket,Integer.toString(context.leg)));
++            data.put("counts",List.of(Long.toString(context.points),Long.toString(context.captured),Long.toString(context.capOmissions),
++                    Long.toString(context.postureReturned),Long.toString(context.postureOmitted)));
++            var roleIds=new ArrayList<Object>();var rows=new ArrayList<Object>();var seen=new java.util.HashSet<Long>();
++            for(Row row:context.roles){roleIds.add(row==null?null:Long.toString(row.id));if(row!=null&&seen.add(row.id))rows.add(List.of(Long.toString(row.id),row.fragments));}
++            data.put("role_ids",roleIds);data.put("rows",rows);all.add(data);
++        }
++        out.put("context_count_columns",List.of("normal_points","captured_points","cap_omissions","posture_return_copies","posture_copy_omissions"));
++        out.put("contexts",all);
++        out.put("counts",List.of(Long.toString(contextOmissions),Long.toString(staleCompletions),Long.toString(closedPoints),
++                Long.toString(wrongThread),Long.toString(errors),Long.toString(publicationRefusals)));
++        out.put("count_columns",List.of("extra_contexts","stale_completions","closed_points","wrong_thread","observer_errors","publication_refusals"));
++        out.put("saturated",saturated);out.put("last_error",lastError);
++        out.put("freshness","Rows are sequential scalar copies; latest means latest captured before any cap. Timeout consumes the last frozen value without querying native state.");
++        return out;
++    }
++    private void changed(){
++        if(publicationSequence==Long.MAX_VALUE){saturated=true;return;}
++        lastTransition=System.nanoTime();publicationSequence=inc(publicationSequence);
++        String json=gson.toJson(snapshot());
++        int lines=1,maxLine=0,line=0;
++        for(int i=0;i<json.length();i++){if(json.charAt(i)=='\n'){lines++;maxLine=Math.max(maxLine,line);line=0;}else line++;}
++        maxLine=Math.max(maxLine,line);
++        int parentBytes=json.getBytes(StandardCharsets.UTF_8).length+2*lines+64;
++        if(parentBytes>MAX_BYTES||maxLine+66>MAX_LINE){
++            var refusal=new LinkedHashMap<String,Object>();refusal.put("schema",1);refusal.put("serialization_refused",true);
++            refusal.put("parent_component_bytes_bound",parentBytes);refusal.put("parent_line_chars_bound",maxLine+66);
++            refusal.put("byte_limit",MAX_BYTES);refusal.put("line_limit",MAX_LINE);
++            refusal.put("step",Long.toString(step));refusal.put("publication",Long.toString(publicationSequence));
++            refusal.put("transition_ns",Long.toString(lastTransition));refusal.put("closed",closed);
++            refusal.put("normal_contexts",contexts.size());refusal.put("observer_errors",Long.toString(errors));
++            json=gson.toJson(refusal);
++        }
++        if(!publication.publish(owner,stepContext,step,publicationSequence,json,closed))
++            publicationRefusals=inc(publicationRefusals);
++    }
++}
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+index 3e85d43bf1396765eb5caf9db348184867248830..48c24b1671b01ea92fdc3a420f92bc0c83766e48 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+@@ -60,7 +60,8 @@
+     private final RenderedModernRoadJourneys.Harness h;
+     private final RenderedModernRoadJourneys ui;
+     private final Minecraft mc;
+     private final JourneyCharterAvailabilityObservation charterObservation;
++    private RailBoardingControllerObservation railControllerObservation;
+     private final Queue<ChunkPos> exploration=new ArrayDeque<>();
+     private EndpointRequest pendingEndpoint;
+     private final List<Ride> completed=new ArrayList<>();
+@@ -241,7 +242,8 @@
+         }
+     }
+     private record RailBoardingObservation(NativeTimetableObservation.Reading reading,
+-            Map<String,Object> serverPlayer,String reason,Map<String,Object> triggerClient){}
++            Map<String,Object> serverPlayer,String reason,Map<String,Object> triggerClient,
++            long requestedVehicle,RailBoardingControllerObservation.Scope controllerScope){}
+     private record EndpointRequest(ServerLevel level,ChunkPos position,UUID owner,
+             CompletableFuture<ChunkResult<ChunkAccess>> future,long tick,long started){}
+ 
+@@ -258,7 +260,9 @@
+         });
+         if(observeAirGeometry)h.action("lighting-free A320 geometry matches the original native renderer",this::verifyAirPoseMath);
+     }
++    void railControllerObservation(RailBoardingControllerObservation observation){railControllerObservation=observation;}
++
+     private void verifyAirPoseMath(){
+         require(mc.level==null,"Air geometry comparison must precede the fresh world");
+         var car=MtrNativeAdapter.car(org.mtr.core.data.TransportMode.AIRPLANE);
+         int cases=0;double maximumError=0;
+@@ -558,7 +562,11 @@
+         require(mc.player==null||mc.player.isAlive(),"The disposable native passenger died during boarding");
+         boolean bounded=boundedNativeWait(ride);
+         if(bounded&&!nativeWait(ride,leg))return false;
+-        if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
++        long controllerRequested=0;
++        boolean controllerEvaluated=leg.vehicle!=0;
++        boolean controllerLocal=controllerEvaluated&&VehicleRidingMovement.isRiding(controllerRequested=leg.vehicle);
++        if(rail)observeRailController(ride,leg,"local_check",controllerEvaluated,controllerRequested,controllerLocal);
++        if(controllerLocal){
+             if(ferry)resetFerryPreparation(ride,leg,"native_local_attachment_observed");
+             if(rail&&bounded&&(leg.nativeReading==null||!leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))){
+                 continueRailRiderInput(ride,leg);return false;
+@@ -670,8 +678,9 @@
+         if(recenteringFerry)return false;
+         if(selected==null){
+             if(rail){
+                 observeRailGuide(ride,leg,null,"invalidate_no_current_eligible_door",null,null,null);
++                observeRailController(ride,leg,"selected_null_before_clear",controllerEvaluated,controllerRequested,controllerLocal);
+                 invalidateRailPath(leg);leg.railApproachDoor=null;leg.railApproachPlayer=null;leg.railRecovery=null;
+                 mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
+                 Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());
+                 boolean heightLost=mc.player.getY()<anchor.y-.65;
+@@ -1489,21 +1498,91 @@
+         }
+         return false;
+     }
+-    /** Diagnostic only: the separate native_wait receipt governs boarding.
+-     * Every original fare/door/boarding assertion remains. No clock, timetable, admission or vehicle
+-     * operation is invoked by this bounded server-thread observation. */
+-    private void observeRailBoarding(Ride ride,Leg leg){
+-        if(leg.railPending!=null&&leg.railPending.isDone()){
+-            var sample=new LinkedHashMap<String,Object>();
+-            sample.put("sample",++leg.railSamples);
+-            sample.put("observation_reason",leg.railPendingReason);
+-            try{
+-                var observed=leg.railPending.join();var reading=observed.reading();
+-                if(leg.railEntry.isEmpty())leg.railEntry=reading.entry();
+-                sample.put("server_tick",reading.serverTick());sample.put("native_millis",reading.nativeMillis());
+-                sample.put("fleet",reading.fleet());sample.put("native_client",reading.clientVisibility());
+-                sample.put("server_player",observed.serverPlayer());sample.put("observation_reason",observed.reason());
+-                if(!observed.triggerClient().isEmpty())sample.put("trigger_client",observed.triggerClient());
++    /** Contained scalar copies only; these values never feed controller decisions. */
++    private void observeRailController(Ride ride,Leg leg,String point,boolean evaluated,long requested,boolean result){
++        if(railControllerObservation==null)return;
++        try{
++            boolean hasApproach=!leg.railApproachPath.isEmpty()||leg.railApproachFrom!=null
++                    ||leg.railApproachDoor!=null||leg.railReleasedDoor!=null||leg.railRecovery!=null||leg.railPreparedWindow!=null;
++            var frame=RailBoardingControllerObservation.begin(railControllerObservation,ride.name,ride.ticket,
++                    ride.legs.indexOf(leg)+1,point,evaluated,requested,result,hasApproach);
++            if(frame==null)return;
++            var path=leg.railApproachPath;int index=leg.railApproachPoint,size=path.size();
++            var player=mc.player;var prepared=leg.railPreparedWindow;var reading=leg.nativeReading;
++            var state=java.util.Arrays.<Object>asList(
++                    java.util.Arrays.asList(Integer.toString(size),Integer.toString(index),
++                            controllerPoint(frame,leg.railApproachFrom),
++                            controllerPoint(frame,index>=0&&index<size?path.get(index):null),
++                            controllerPoint(frame,size==0?null:path.get(size-1)),Long.toString(leg.railApproachPlannedAt),
++                            leg.railHeightChangingApproach,leg.railEnteringDoor),
++                    controllerSupport(frame,leg.railRecovery),
++                    java.util.Arrays.asList(Long.toString(leg.vehicle),RailBoardingControllerObservation.text(frame,leg.nativeModel,true)),
++                    controllerDoor(frame,leg.railApproachDoor),controllerDoor(frame,leg.railReleasedDoor),
++                    List.of(leg.railApproachPlayer!=null&&leg.railApproachPlayer==player,
++                            leg.railReleasedPlayer!=null&&leg.railReleasedPlayer==player),
++                    prepared==null?null:java.util.Arrays.asList(Integer.toString(prepared.sequence),prepared.held,
++                            prepared.heldRecorded,prepared.closed,controllerPoint(frame,prepared.goal),
++                            controllerSupport(frame,prepared.support),controllerDoor(frame,prepared.door),
++                            prepared.player!=null&&prepared.player==player),
++                    List.of(leg.railRiderInputDone,Integer.toString(leg.railRiderInputRequests)),
++                    List.of(leg.railWaitHeightLost,leg.railWaitDriftRecorded,leg.railWaitPostureRecorded),
++                    reading==null?null:java.util.Arrays.asList(Long.toString(reading.serverTick()),Long.toString(reading.nativeMillis()),
++                            Long.toString(reading.observedAtNanos()),RailBoardingControllerObservation.text(frame,reading.ridingVehicle(),false)));
++            RailBoardingControllerObservation.complete(railControllerObservation,frame,state);
++        }catch(Throwable error){try{RailBoardingControllerObservation.failed(railControllerObservation,error);}catch(Throwable ignored){}}
++    }
++    private static Object controllerPoint(RailBoardingControllerObservation.Frame frame,Vec3 point){
++        return point==null?null:List.of(RailBoardingControllerObservation.number(frame,point.x),
++                RailBoardingControllerObservation.number(frame,point.y),RailBoardingControllerObservation.number(frame,point.z));
++    }
++    private static Object controllerBox(RailBoardingControllerObservation.Frame frame,AABB box){
++        return box==null?null:List.of(RailBoardingControllerObservation.number(frame,box.minX),
++                RailBoardingControllerObservation.number(frame,box.minY),RailBoardingControllerObservation.number(frame,box.minZ),
++                RailBoardingControllerObservation.number(frame,box.maxX),RailBoardingControllerObservation.number(frame,box.maxY),
++                RailBoardingControllerObservation.number(frame,box.maxZ));
++    }
++    private static Object controllerSupport(RailBoardingControllerObservation.Frame frame,RailSupport support){
++        return support==null?null:java.util.Arrays.asList(
++                List.of(Integer.toString(support.block.getX()),Integer.toString(support.block.getY()),Integer.toString(support.block.getZ())),
++                controllerBox(frame,support.top),controllerPoint(frame,support.center));
++    }
++    private static Object controllerDoor(RailBoardingControllerObservation.Frame frame,Door door){
++        return door==null?null:java.util.Arrays.asList(Long.toString(door.vehicle),
++                RailBoardingControllerObservation.text(frame,door.model,true),Integer.toString(door.car),
++                controllerBox(frame,door.box),controllerPoint(frame,door.target));
++    }
++    private RailBoardingControllerObservation.Scope controllerPostureScope(Ride ride,Leg leg){
++        if(railControllerObservation==null)return null;
++        try{return RailBoardingControllerObservation.postureScope(railControllerObservation,ride.name,ride.ticket,ride.legs.indexOf(leg)+1);}
++        catch(Throwable error){try{RailBoardingControllerObservation.failed(railControllerObservation,error);}catch(Throwable ignored){}return null;}
++    }
++    private void observeRailControllerReading(Ride ride,Leg leg,Map<String,Object> sample,RailBoardingObservation observed){
++        if(railControllerObservation==null||observed.controllerScope()==null)return;
++        try{
++            var reading=observed.reading();
++            var copied=RailBoardingControllerObservation.posture(railControllerObservation,observed.controllerScope(),
++                    ride.name,ride.ticket,ride.legs.indexOf(leg)+1,observed.requestedVehicle(),reading.serverTick(),reading.nativeMillis(),reading.observedAtNanos(),reading.ridingVehicle());
++            if(!copied.isEmpty())sample.put("rail_boarding_controller_reading",copied);
++        }catch(Throwable error){try{RailBoardingControllerObservation.failed(railControllerObservation,error);}catch(Throwable ignored){}}
++    }
++
++    /** Diagnostic only: the separate native_wait receipt governs boarding.
++     * Every original fare/door/boarding assertion remains. No clock, timetable, admission or vehicle
++     * operation is invoked by this bounded server-thread observation. */
++    private void observeRailBoarding(Ride ride,Leg leg){
++        if(leg.railPending!=null&&leg.railPending.isDone()){
++            var sample=new LinkedHashMap<String,Object>();
++            sample.put("sample",++leg.railSamples);
++            sample.put("observation_reason",leg.railPendingReason);
++            RailBoardingObservation controllerObserved=null;
++            try{
++                var observed=leg.railPending.join();var reading=observed.reading();
++                if(leg.railEntry.isEmpty())leg.railEntry=reading.entry();
++                sample.put("server_tick",reading.serverTick());sample.put("native_millis",reading.nativeMillis());
++                sample.put("fleet",reading.fleet());sample.put("native_client",reading.clientVisibility());
++                sample.put("server_player",observed.serverPlayer());sample.put("observation_reason",observed.reason());
++                if(!observed.triggerClient().isEmpty())sample.put("trigger_client",observed.triggerClient());
++                controllerObserved=observed;
+             }catch(java.util.concurrent.CompletionException failure){
+                 var cause=failure.getCause();sample.put("observation_error",String.valueOf(cause).substring(0,Math.min(1024,String.valueOf(cause).length())));
+             }finally{leg.railPending=null;}
+@@ -1511,8 +1590,9 @@
+             sample.put("client_player",mc.player==null?List.of():point(mc.player.position()));
+             sample.put("client_posture",mc.player==null?Map.of():railClientPosture());
+             sample.put("client_visible_vehicles",MinecraftClientData.getInstance().vehicles.size());
+             sample.put("client_vehicle_ids",MinecraftClientData.getInstance().vehicles.stream().limit(64).map(v->Long.toString(v.getId())).toList());
++            if(controllerObserved!=null)observeRailControllerReading(ride,leg,sample,controllerObserved);
+             Map<String,Object> safe=Map.copyOf(sample);String serialized;
+             try{serialized=new com.google.gson.Gson().toJson(safe);}
+             catch(RuntimeException invalid){safe=Map.of("sample",leg.railSamples,"observation_error","Native rail diagnostic contains non-finite data","error_class",invalid.getClass().getName());serialized=new com.google.gson.Gson().toJson(safe);}
+             if(leg.railHistory.size()==8)leg.railHistory.removeFirst();leg.railHistory.addLast(safe);
+@@ -1533,11 +1613,14 @@
+         var server=mc.getSingleplayerServer();var playerId=mc.player.getUUID();leg.railRequestedAt=now;
+         String reason=leg.railForcedReason==null?"periodic_wait_posture":leg.railForcedReason;
+         leg.railPendingReason=reason;
+         var trigger=leg.railForcedClient;leg.railForcedReason=null;leg.railForcedClient=Map.of();
+-        leg.railPending=server.submit(()->{
+-            var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native rail observer left the server");
+-            if(leg.railObserver==null)leg.railObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,org.mtr.core.data.TransportMode.TRAIN);
+-            return new RailBoardingObservation(leg.railObserver.read(player,leg.vehicle),railServerPosture(player,!trigger.isEmpty()),reason,trigger);
++        var controllerScope=controllerPostureScope(ride,leg);
++        leg.railPending=server.submit(()->{
++            var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native rail observer left the server");
++            if(leg.railObserver==null)leg.railObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,org.mtr.core.data.TransportMode.TRAIN);
++            long controllerRequested;
++            return new RailBoardingObservation(leg.railObserver.read(player,controllerRequested=leg.vehicle),railServerPosture(player,!trigger.isEmpty()),reason,trigger,
++                    controllerRequested,controllerScope);
+         });
+     }
+     /** Native key input only. The observer retains survival, gravity and every
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java
+index 6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6..37dd9dd1db03858a50a639d3e721d33f04b7d922 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java
+@@ -82,7 +82,8 @@
+     private final Path output=mc.gameDirectory.toPath().resolve("modern-evidence");
+     private final long started=System.nanoTime();
+     private final CityFixtureWatchdog watchdog;
+     private final JourneyCharterAvailabilityObservation charterObservation;
++    private final RailBoardingControllerObservation railControllerObservation;
+     private final ModernObserverProtection observerProtection;
+     private final Queue<Step> steps=new ArrayDeque<>();
+     private final List<String> passed=new ArrayList<>();
+@@ -124,7 +125,8 @@
+         if(!Boolean.getBoolean("huntersgates.modernSmoke"))throw new IllegalStateException("Select the isolated modern client profile");
+         ModernRuntimeCostProbe.arm();
+         watchdog=new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.MODERN,output,started,TOTAL_LIMIT,STEP_LIMIT);
+         charterObservation=JourneyCharterAvailabilityObservation.create(watchdog,!FERRY_ONLY&&orderProbe==null);
++        railControllerObservation=RailBoardingControllerObservation.create(watchdog,!FERRY_ONLY&&orderProbe==null);
+         observerProtection=new ModernObserverProtection(watchdog::active);
+         NeoForge.EVENT_BUS.addListener(this::tick);
+         NeoForge.EVENT_BUS.addListener(this::rendered);
+@@ -185,7 +187,8 @@
+             }
+         };
+         roadJourneys=new RenderedModernRoadJourneys(journeyHarness);
+         transitJourneys=new RenderedModernTransitJourneys(journeyHarness,roadJourneys,!FERRY_ONLY&&orderProbe==null,charterObservation);
++        transitJourneys.railControllerObservation(railControllerObservation);
+         privateAircraftJourneys=new RenderedPrivateAircraftJourneys(journeyHarness,roadJourneys);
+         waitFor("title screen ready",()->mc.screen instanceof TitleScreen&&mc.getOverlay()==null);
+         action("open ordinary new-world screen with exact native runtimes",()->{
+@@ -562,9 +565,10 @@
+     }
+     private boolean armNextStep(){
+         step=steps.poll();
+-        if(step==null){JourneyCharterAvailabilityObservation.close(charterObservation);if(!watchdog.finish())return false;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
+-        LOG.info("Modern verification: {}",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;
+-        JourneyCharterAvailabilityObservation.step(charterObservation,stepToken);
++        if(step==null){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);if(!watchdog.finish())return false;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
++        LOG.info("Modern verification: {}",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;
++        JourneyCharterAvailabilityObservation.step(charterObservation,stepToken);
++        RailBoardingControllerObservation.step(railControllerObservation,stepToken);
+         stepNeedsStart=true;report("running",null);return true;
+     }
+     private boolean dismissTutorial(){
+@@ -572,7 +576,7 @@
+         var s=mc.screen;int w=Math.min(society?560:590,s.width-36),h=Math.min(society?300:318,s.height-36),left=(s.width-w)/2,top=(s.height-h)/2,bw=(w-60)/3;
+         check(s.mouseClicked(left+14+bw+8+bw/2.0,top+h-29,0)&&mc.screen!=s,"Native tutorial Later handler failed");return true;
+     }
+-    private void fail(Throwable error){JourneyCharterAvailabilityObservation.close(charterObservation);observerProtection.abandon();if(transitJourneys!=null)transitJourneys.abandonEndpointExploration();if(finished||!watchdog.finish())return;finished=true;LOG.error("HUNTERS_GATES_MODERN_SMOKE_FAILED at {}",step==null?"startup":step.name,error);report("failed",error.toString());mc.stop();}
++    private void fail(Throwable error){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);observerProtection.abandon();if(transitJourneys!=null)transitJourneys.abandonEndpointExploration();if(finished||!watchdog.finish())return;finished=true;LOG.error("HUNTERS_GATES_MODERN_SMOKE_FAILED at {}",step==null?"startup":step.name,error);report("failed",error.toString());mc.stop();}
+     private void sampleMemory(){
+         memorySampleAt=System.nanoTime();var heap=java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();
+         long collections=0,collectionMillis=0;
+@@ -598,7 +602,8 @@
+         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
+         Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?"startup":step.name,"passed".equals(status)||"failed".equals(status));
+         if(!movementChunks.isEmpty())evidence.put("journey_movement_chunk_observation",movementChunks);
+         JourneyCharterAvailabilityObservation.appendFrozen(evidence,watchdog);
++        RailBoardingControllerObservation.appendFrozen(evidence,watchdog);
+         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));
+         if(!nativeJourneyObservations.isEmpty())evidence.put("native_journey_observations",Map.copyOf(nativeJourneyObservations));
+         if(!railProtocol.isEmpty())evidence.put("native_rail_protocol_observation",railProtocol);
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java b/addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java
+index 09def248a2eb5d7f361f6bad4f92a55024d8cf60..2463c834d44120840a6cbc40218e873d90739f9b 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java
+@@ -47,7 +47,8 @@
+     // Only completed report publications are retained. No mutable fixture,
+     // client, country or native planning data is traversed by the watchdog.
+     private String latestReport = "{}";
+     private final AtomicReference<FrozenObservation> charterObservation = new AtomicReference<>();
++    private final AtomicReference<RailControllerPublication> railControllerObservation = new AtomicReference<>();
+ 
+     CityFixtureWatchdog(Fixture fixture, Path output, long startedAt, long totalLimit, long stepLimit) {
+         if (!Boolean.getBoolean(fixture.property))
+@@ -78,8 +79,9 @@
+     boolean finish() {
+         boolean completed = deadlines.finish(System.nanoTime());
+         monitor.interrupt();
+         closeCharterObservation();
++        closeRailControllerObservation();
+         return completed;
+     }
+ 
+     @Override public void close() { finish(); }
+@@ -165,7 +167,82 @@
+         catch(Throwable ignored){}
+     }
+ 
++    /** Separate bounded pure slot; it never retains or invokes the scalar observer. */
++    static final class RailControllerPublication {
++        private final Object owner;
++        private final Deadlines deadlines;
++        private Object context;
++        private long step=-1,version=-1;
++        private boolean closed;
++        private volatile String json;
++        RailControllerPublication(Object owner,Deadlines deadlines){this.owner=owner;this.deadlines=deadlines;}
++        synchronized boolean bind(Object owner,Object context,long step){
++            State state=deadlines.snapshot();
++            if(closed||this.owner!=owner||context==null||state.phase()!=Phase.ACTIVE
++                    ||state.step().isEmpty()||state.sequence()!=step||step<=this.step)return false;
++            this.context=context;this.step=step;version=-1;return true;
++        }
++        synchronized boolean accepts(Object owner,Object context,long step){
++            State state=deadlines.snapshot();
++            return !closed&&this.owner==owner&&this.context==context&&this.step==step
++                    &&state.phase()==Phase.ACTIVE&&!state.step().isEmpty()&&state.sequence()==step;
++        }
++        private static boolean bounded(String json){
++            if(json==null)return false;
++            int lines=1,line=0,maxLine=0;
++            for(int i=0;i<json.length();i++){
++                if(json.charAt(i)=='\n'){lines++;maxLine=Math.max(maxLine,line);line=0;}else line++;
++            }
++            maxLine=Math.max(maxLine,line);
++            return json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length+2L*lines+64<=65536
++                    &&maxLine+66<=512;
++        }
++        boolean publish(Object owner,Object context,long step,long version,String json,boolean closing){
++            if(!bounded(json))return false;
++            synchronized(this){
++                State state=deadlines.snapshot();
++                if(closed||this.owner!=owner||this.context!=context||this.step!=step||version<=this.version
++                        ||state.phase()!=Phase.ACTIVE||state.sequence()!=step||(!closing&&state.step().isEmpty()))return false;
++                this.version=version;this.json=json;
++                if(closing){closed=true;this.context=null;}
++                return true;
++            }
++        }
++        synchronized void close(Object owner){
++            if(this.owner==owner){closed=true;context=null;}
++        }
++        synchronized void unavailable(Object owner,String type){
++            if(this.owner!=owner||closed||json!=null)return;
++            JsonObject failure=new JsonObject();failure.addProperty("schema",1);
++            failure.addProperty("observer_unavailable",type.substring(0,Math.min(type.length(),48)));
++            failure.addProperty("scope","Initialization failed; no native result is inferred");
++            String value=new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failure);
++            if(bounded(value))json=value;
++            closed=true;context=null;
++        }
++    }
++    RailControllerPublication openRailControllerObservation(Object owner){
++        try{
++            if(fixture!=Fixture.MODERN||owner==null||deadlines.snapshot().phase()!=Phase.ACTIVE)return null;
++            RailControllerPublication slot=new RailControllerPublication(owner,deadlines);
++            return railControllerObservation.compareAndSet(null,slot)?slot:null;
++        }catch(Throwable ignored){return null;}
++    }
++    void railControllerUnavailable(String type){
++        try{
++            Object owner=new Object();RailControllerPublication failure=new RailControllerPublication(owner,deadlines);
++            if(railControllerObservation.compareAndSet(null,failure))failure.unavailable(owner,type);
++        }catch(Throwable ignored){}
++    }
++    String railControllerJson(){
++        RailControllerPublication slot=railControllerObservation.get();return slot==null?null:slot.json;
++    }
++    private void closeRailControllerObservation(){
++        try{RailControllerPublication slot=railControllerObservation.get();if(slot!=null)slot.close(slot.owner);}
++        catch(Throwable ignored){}
++    }
++
+     private void monitor() {
+         while (true) {
+             State observed = deadlines.snapshot();
+             if (observed.phase() == Phase.FINISHED) return;
+@@ -190,8 +267,9 @@
+         terminator.setDaemon(true);
+         terminator.start();
+         String diagnostic = "diagnostic-watchdog-" + fixture.label + ".txt";
+         closeCharterObservation();
++        closeRailControllerObservation();
+         try {
+             synchronized (reportLock) {
+                 JsonObject failed = JsonParser.parseString(latestReport).getAsJsonObject();
+                 failed.addProperty("status", "failed");
+@@ -214,8 +292,15 @@
+                         failed.add("journey_charter_availability_observation",JsonParser.parseString(charterJson));
+                         details.addProperty("charter_observation_scope","separately timestamped last frozen transition; publication closed at timeout; no world or future query");
+                     }
+                 }catch(Throwable error){details.addProperty("charter_observation_error",symbol(error.getClass().getName()));}
++                try{
++                    String controllerJson=railControllerJson();
++                    if(controllerJson!=null){
++                        failed.add("rail_boarding_controller_observation",JsonParser.parseString(controllerJson));
++                        details.addProperty("rail_controller_observation_scope","last frozen scalar transition; publication closed at timeout; no world or future query");
++                    }
++                }catch(Throwable error){details.addProperty("rail_controller_observation_error",symbol(error.getClass().getName()));}
+                 writeAtomically(output.resolve("result.json"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));
+             }
+         } catch (Throwable error) {
+             // Class names only: throwable messages can contain unrelated paths.

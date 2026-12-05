@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "modern42-reader-terminal-immutable-source-binding",
+  "candidate": {
+    "sha": "7f3a41474accefd9f214742cf30609dd88320980",
+    "node_id": "C_kwDOWB8r6NoAKDdmM2E0MTQ3NGFjY2VmZDlmMjE0NzQyY2YzMDYwOWRkODgzMjA5ODA",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/7f3a41474accefd9f214742cf30609dd88320980",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/7f3a41474accefd9f214742cf30609dd88320980",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T13:21:35Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T13:21:35Z"
+    },
+    "tree": {
+      "sha": "c66c72d79150862d6bbe2eb4bc81561cab8425d5",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/c66c72d79150862d6bbe2eb4bc81561cab8425d5"
+    },
+    "message": "Inspect original corrected Modern lifecycle and promotion evidence",
+    "parents": [
+      {
+        "sha": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/42f07e78c0ed0fde926e70c55bb56d03585631a9",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/42f07e78c0ed0fde926e70c55bb56d03585631a9"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-modern42f07-lifecycle-promotion-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAT3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtbW9kZXJuNDJmMDctbGlmZWN5Y2xlLXByb21vdGlvbi1vcmlnaW5hbHMtMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-modern42f07-lifecycle-promotion-originals-20261205",
+    "object": {
+      "sha": "7f3a41474accefd9f214742cf30609dd88320980",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/7f3a41474accefd9f214742cf30609dd88320980"
+    }
+  },
+  "expected_source_parent": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "full_plan": {
+    "size_bytes": 3298082,
+    "sha256": "cbb5069a19b3faaad8958092757252c533dade712e0874e45aee1822ac031c80",
+    "git_blob": "2bbdc4ce9d29bb43bc13ec240cee1b25f2ca7105"
+  },
+  "root_proof": {
+    "size_bytes": 1603,
+    "sha256": "d3b2ef2ceb0052ea91aa1d1dc9eec7a3d2f6ab4857051e93fbee13ce9ad65675",
+    "git_blob": "56363d0d6f93edf5749cd8d9a6b3eb059faa2b12"
+  },
+  "peer": {
+    "size_bytes": 4562,
+    "sha256": "0fa7003ac59349521b259b31cfc998d4476d1c02ec19090d68a113866a797ba3",
+    "git_blob": "b010c1d99a51f72fa548157058122d2a1e5d2f40"
+  },
+  "launch": {
+    "size_bytes": 2942,
+    "sha256": "c9bd23b6826f629dc61ffe7a976f8610348e487390a74ba20a230e0638728743",
+    "git_blob": "ec9b5dfb788e4b02b4afafc7412e460845d10773"
+  },
+  "terminal": {
+    "size_bytes": 19820,
+    "sha256": "319b50384e21d2b02197c99ac964649f5b71f6606c94a4834b99f9cc85e397b2",
+    "git_blob": "5d17c56facca4b7a9f2bf9891eacf8965472337d"
+  },
+  "qualifying_native_run": false
+}

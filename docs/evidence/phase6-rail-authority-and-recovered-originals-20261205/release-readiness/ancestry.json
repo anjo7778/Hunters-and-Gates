@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "read-only-release-fast-forward-ancestry-readiness",
+  "release_ref": {
+    "ref": "refs/heads/release/huntersgates-v0.6.0-alpha.2",
+    "node_id": "REF_kwDOWB8r6NoALnJlZnMvaGVhZHMvcmVsZWFzZS9odW50ZXJzZ2F0ZXMtdjAuNi4wLWFscGhhLjI",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/release/huntersgates-v0.6.0-alpha.2",
+    "object": {
+      "sha": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/6dbf81451f1718f97d61b16cbbeba03a386e5f7d"
+    }
+  },
+  "main_ref": {
+    "ref": "refs/heads/main",
+    "node_id": "REF_kwDOWB8r6K9yZWZzL2hlYWRzL21haW4",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/main",
+    "object": {
+      "sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    }
+  },
+  "release_commit": {
+    "sha": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    ],
+    "message": "Trigger immutable 0.6.0-alpha.2 release qualification\n\nRetain the exact qualified source tree from merged PR #190. Issue a fresh release-branch push after the initial branch creation and main merge registered no Actions run. All original release jobs, source binding, publication guards and acceptance limits remain required."
+  },
+  "main_commit": {
+    "sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "parents": [
+      "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+      "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+    ]
+  },
+  "canonical_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "ancestry_comparison": {
+    "base": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "status": "ahead",
+    "ahead_by": 6,
+    "behind_by": 0,
+    "merge_base": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d"
+  },
+  "finding": "The existing release branch is an empty qualification-trigger commit over current main and is already an ancestor of the canonical PR head. A future child of that head and its ordinary main merge can therefore fast-forward this unchanged release branch to the same main SHA without force. Fresh refs and exact merge/source gates remain required at action time.",
+  "not_a_file_diff_audit": true,
+  "ref_actions": 0,
+  "native_or_release_result": false
+}

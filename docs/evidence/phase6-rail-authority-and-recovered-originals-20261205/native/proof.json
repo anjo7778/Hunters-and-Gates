@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "native_rail_boundary_static_source_preservation",
+  "checks": 616,
+  "spans": 28,
+  "hunks": 25,
+  "protected_complete_declarations": 45,
+  "literal_spans": 20,
+  "input_bodies": 33,
+  "source_map": {
+    "size_bytes": 2981,
+    "sha256": "7ca5f8bfac3c19bf8652fd129dcc7f8024bbe11226eb91e2f9d0bcfc607ea559",
+    "git_blob": "5f814ae2a7a624b330a32f03c44bd8dca43d81c5"
+  },
+  "source_inputs": [
+    {
+      "key": "new_guard",
+      "size_bytes": 1839,
+      "sha256": "762eb7c5f1a3d39b6e9b34093a96232ec9ea022f6da3df30ed482cec6b9ed09d",
+      "git_blob": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+    },
+    {
+      "key": "new_mutation",
+      "size_bytes": 2042,
+      "sha256": "96ac119755fed5ffd138b13ca10f9d23f1108df943dd575693f26c97d29bf5af",
+      "git_blob": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+    },
+    {
+      "key": "new_plugin",
+      "size_bytes": 3181,
+      "sha256": "c2d950dc0aac802336a626358c9add17ef82d6551376f049db8fdc7b720bf61b",
+      "git_blob": "10e680bf7d391fe6d6a1fdae3db587097cd0f519"
+    },
+    {
+      "key": "new_config",
+      "size_bytes": 534,
+      "sha256": "ab989a2eb989ef74845582e72fd6f9ba829feb6985d9adbc0320742618b937c0",
+      "git_blob": "d17e7e20f3c598a6bac1658c4ba4827b7f7007ab"
+    },
+    {
+      "key": "new_helper",
+      "size_bytes": 31802,
+      "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+      "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+    },
+    {
+      "key": "new_protocol",
+      "size_bytes": 64627,
+      "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+      "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+    }
+  ],
+  "projection_checks": 1743,
+  "result": "PASS",
+  "limits": "Static complete-source and serialization checks only; no Java compilation, installed Mixin application, native call, packet, replay, original endpoint or accepted runtime result. Root-approved native put/remove observation is separate from any behavior correction."
+}

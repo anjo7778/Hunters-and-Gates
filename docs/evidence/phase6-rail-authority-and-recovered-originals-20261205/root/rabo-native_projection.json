@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "static_complete_scalar_serialization_projection",
+  "checks": 1743,
+  "source": {
+    "size_bytes": 31802,
+    "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+    "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+  },
+  "prior": {
+    "size_bytes": 89939,
+    "sha256": "5a51a5408f50959a9dc70ccbeab4ab560d0f731d02a17538a51506c5bbdb223a",
+    "git_blob": "1d376ad779dc844b5ee76be966f99c6a0ab6d900"
+  },
+  "sizes": {
+    "ordinary": {
+      "size_bytes": 32238,
+      "sha256": "8fdd78329010fc8808b72f9420f4444b6607cf9d2b5f00cb2f5be59a893820d1",
+      "git_blob": "3acd1a3473ea5440ca3f77aff439a07cf7f7914e",
+      "limit": 32768,
+      "refused": false
+    },
+    "wide_counter": {
+      "size_bytes": 34212,
+      "sha256": "b0a59f68439e8beac51451e89916fb90b67fc316c7f6e50781d4b5367ab9f4c3",
+      "git_blob": "1f6b78a222513eafe262c4b0509dece6089b4e17",
+      "limit": 32768,
+      "refused": true
+    },
+    "escaped": {
+      "size_bytes": 148560,
+      "sha256": "6f4f9c65c5238ce32986f264950ae4538d38f798b4d6b72b09cda439ce1144f4",
+      "git_blob": "fdeed5e6f1fbc42d022a689b9bbe2f6be812fb8a",
+      "limit": 32768,
+      "refused": true
+    },
+    "fallback": {
+      "size_bytes": 359,
+      "sha256": "e05b424833f32604906db4774d2c81189f739005d4dce621e1bb7de338ca8a5e",
+      "git_blob": "28882e982f8f381dc23f3b5d871a459746fe3c90",
+      "limit": 32768,
+      "refused": false
+    },
+    "prior_complete_union": {
+      "size_bytes": 121126,
+      "sha256": "53284341ec29ece9c8e5a63803e4b4e0cd8c20aed45e49a56feada2a51326961",
+      "git_blob": "c3812f545fc7c0cf9af1cb974ec192078c08ce1a",
+      "limit": 131072,
+      "refused": false
+    }
+  },
+  "scope": "Static JavaScript field/serialization projection, not Java/Gson execution or native acceptance. Compact inner JSON has HTML escaping disabled; outer projection matches Gson's HTML/control escaping for these chosen scalar cases. Ordinary case populates all 48 distinct role records and every source-known field. Long-counter and escaping cases exercise refusal as indicated. Prior complete Ferry section is a conservative preserved data union, not a claim that Ferry and rail profiles can run together. Runtime nested 32 KiB and whole 128 KiB guards remain authoritative."
+}

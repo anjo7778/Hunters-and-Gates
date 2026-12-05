@@ -1,0 +1,55 @@
+function verifyCP13Composer(input,H){
+ const checks=[];const need=(v,n)=>{if(!v)throw Error(n);checks.push(n);};
+ const id=s=>({size_bytes:H.utf8(s).length,sha256:H.sha256(H.utf8(s)),git_blob:H.blob(s)});
+ const base=input.baseline,next=input.candidate,d=JSON.parse(input.derivation),v=JSON.parse(input.parentProjection);
+ need(id(base).git_blob==="911ccd6c353b8ab01256f3a9f0edc47574a0efd7","complete baseline identity");
+ need(JSON.stringify(id(next))===JSON.stringify(d.candidate),"complete candidate identity");
+ need(d.edits.length===8,"eight complete indexed spans");
+ let t=base;
+ for(const [i,e] of d.edits.entries()){need(t.slice(e.at,e.at+e.before.length)===e.before,"forward slice "+i);t=t.slice(0,e.at)+e.after+t.slice(e.at+e.before.length);}
+ need(t===next,"whole forward");
+ for(const [i,e] of [...d.edits].reverse().entries()){need(t.slice(e.at,e.at+e.after.length)===e.after,"reverse slice "+i);t=t.slice(0,e.at)+e.before+t.slice(e.at+e.after.length);}
+ need(t===base,"whole reverse");
+ const between=(s,a,b)=>{const p=s.indexOf(a),q=s.indexOf(b,p);need(p>=0&&q>p,"unique span endpoints "+a);return s.slice(p,q);};
+ const batchA=between(base,"let createdTree=null","const actual=await Promise.allSettled"),batchB=between(next,"let createdTree=null","const partitionConfig=");
+ need(batchA===batchB,"entire <=200 batch, receipts and sole-parent commit block unchanged");
+ const oldDir=base.split("\n").find(x=>x.startsWith("const verifyDirs=")),newDir=next.split("\n").find(x=>x.startsWith("const verifyDirs="));
+ need(oldDir===newDir,"complete directory verifier unchanged");
+ need(base.split("\n").find(x=>x.startsWith("const counts="))===next.split("\n").find(x=>x.startsWith("const counts=")),"complete counts expression unchanged");
+ need(!next.includes("?recursive=1"),"composer has no whole recursive tree URL");
+ need((next.match(/tools\.mcp__codex_apps__github_fetch\(/g)||[]).length===2,"only fresh commit and approved partition fetch routing");
+ need(next.includes('url:api+"/git/commits/"+sha'),"fresh direct commit metadata only");
+ need(next.includes('const READER_BLOB="cc1ec3ec41977d7e23a5f573e48f1d7bf431bf84"'),"unchanged reader content pinned");
+ need(next.includes('roots:[{label:"parent",tree:bt.sha},{label:"candidate",tree:ed.root}]'),"actual two-root CP13 configuration");
+ need(next.includes('source_prefix')===false,"no alternate source namespace");
+ need(next.includes('!o.prefix.startsWith("p6.cp13.")')&&next.includes('load(o.prefix+".execution_started")!==undefined'),"fresh CP13 invocation namespace guard");
+ need(next.includes('partitionRecords.has(recordKey)||load(key)!==undefined'),"no request-phase overwrite");
+ need(next.includes('partitionRecords.set(recordKey,event);store(key,event);'),"complete raw tool response cached by callback");
+ need(next.includes('finally{\n  const records='),"complete response persistence on success and failure");
+ need(next.includes('c.beforeSha!==null||!c.path.startsWith(CP13_PREFIX)'),"add-only fixed evidence prefix");
+ need(next.includes('CP13_PREFIX="docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/"'),"exact evidence prefix");
+ need(next.includes('PARENT_COMMIT="682c65f1b5ffbb3500d5eb33261ba314f9a913fc"')&&next.includes('PARENT_TREE="bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5"')&&next.includes('PARENT_PARENT="1e3567f3a65934cd07c76aa8c74f1759e95d120e"'),"fixed ordered parent identities");
+ need(next.includes('JSON.stringify(actualBase)!==JSON.stringify(base)')&&next.includes('JSON.stringify(got)!==JSON.stringify(expected)'),"complete actual parent and candidate tuple comparisons");
+ need(!next.includes("localeCompare")&&(next.match(/a\.path<b\.path\?-1:a\.path>b\.path\?1:0/g)||[]).length===2,"normalized lexical order on both sides");
+ need(next.includes('schema:2,leaf_tuple_format:"complete_git_tuple_arrays_v1",leaf_tuple_columns:["path","mode","type","sha"]'),"explicit compact plan format and columns");
+ need(next.includes('base_leaves:base.map(x=>[x.path,x.mode,x.type,x.sha]),expected_leaves:expected.map(x=>[x.path,x.mode,x.type,x.sha])'),"only serialized leaf representation compacted");
+ need(next.includes('identity.size_bytes<=4500000'),"whole text direct readback ceiling");
+ need(next.includes('bytes+n>262144')&&next.includes('H.utf8(part).length>262144'),"exact 256 KiB chunk ceiling");
+ need(next.includes('direct_whole_blob_readback:false')&&next.includes('whole_reconstructed_from_full_chunk_readbacks:true'),"large whole versus complete chunk readback distinction");
+ need(next.includes('reassembled!==raw||JSON.stringify(identify(reassembled))!==JSON.stringify(identity)'),"exact full chunk reconstruction and both hashes");
+ for(const forbidden of ["/actions/","/artifacts/","/logs","github_update_ref","github_create_ref","workflow_dispatch"])need(!next.includes(forbidden),"no forbidden endpoint "+forbidden);
+ const pid=id(input.parentProjection);
+ need(pid.git_blob==="124b568f6f84e7c46afc36545c3472b26d2f1812"&&pid.size_bytes===2272403&&pid.sha256==="bcdbbfadf4091d3e1bc552b1226c3fea4f13258993e8d2abde2553d5702ec48d","full retained parent bytes");
+ const sorted=v.leaves.map(({path,mode,type,sha})=>({path,mode,type,sha})).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
+ const computed=H.treeInfo(sorted);
+ need(v.complete===true&&v.tree===computed.root&&computed.root==="bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5","complete parent root");
+ need(sorted.length===11809&&Object.keys(v.directories).length===1770,"complete parent counts");
+ need(Object.keys(computed.directories).length===1770&&Object.entries(v.directories).every(([p,s])=>computed.directories[p]===s),"every parent directory");
+ const arrays=sorted.map(x=>[x.path,x.mode,x.type,x.sha]),roundtrip=JSON.parse(JSON.stringify(arrays)).map(([path,mode,type,sha])=>({path,mode,type,sha}));
+ need(JSON.stringify(roundtrip)===JSON.stringify(sorted),"every compact tuple roundtrips exactly");
+ need(H.treeInfo(roundtrip).root===computed.root,"compact tuple roundtrip keeps Git root");
+ need(!sorted.some(x=>x.path.startsWith("docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/")),"new prefix absent from retained parent");
+ const objectProjection=JSON.stringify({base_leaves:sorted,expected_leaves:sorted,base_directories:v.directories,expected_directories:v.directories});
+ const arrayProjection=JSON.stringify({leaf_tuple_format:"complete_git_tuple_arrays_v1",leaf_tuple_columns:["path","mode","type","sha"],base_leaves:arrays,expected_leaves:arrays,base_directories:v.directories,expected_directories:v.directories});
+ return {schema:1,kind:"CP13_composer_static_source_and_parent_projection_proof",passed:true,checks:checks.length,labels:checks,baseline:id(base),candidate:id(next),derivation:id(input.derivation),parent_projection:pid,parent:{root:computed.root,leaves:sorted.length,directories:1770},batch_block:id(batchB),storage_projection:{scope:"Two copies of the exact retained CP12 vector and directory map only, before any unknown CP13 additions or metadata; not an actual candidate plan.",object_bytes:H.utf8(objectProjection).length,compact_array_bytes:H.utf8(arrayProjection).length,bytes_saved:H.utf8(objectProjection).length-H.utf8(arrayProjection).length,tuple_roundtrip_exact:true},actual_composer_invoked:false,partition_reader_invoked:false,metadata_tree_requests:0,tree_creation:0,commit_creation:0,ref_actions:0,original_requests:0};
+}

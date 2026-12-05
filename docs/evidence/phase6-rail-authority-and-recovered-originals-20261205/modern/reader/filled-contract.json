@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "kind": "root-filled-modern42-original-reader-launch-contract",
+  "ready": true,
+  "source_template": {
+    "size_bytes": 8448,
+    "sha256": "bea3ff2e24bd3e7dbb6a1845c4dec35f5bba967aca056a97975b0c0a7a38df38",
+    "git_blob": "35449be9ae4e20bbbe3fd26621a87b39bc004e67"
+  },
+  "helper": {
+    "commit": "7f3a41474accefd9f214742cf30609dd88320980",
+    "tree": "c66c72d79150862d6bbe2eb4bc81561cab8425d5",
+    "parent": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+    "branch": "diagnostic/phase6-modern42f07-lifecycle-promotion-originals-20261205",
+    "workflow": ".github/workflows/phase6-modern42f07-lifecycle-promotion-originals.yml",
+    "job_name": "inspect-original-modern42f07-lifecycle",
+    "run": null,
+    "job": null
+  },
+  "source": {
+    "commit": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+    "tree": "6cf7a5ad088d812605ce8eacf3cce9dc3c9e4068",
+    "parents": [
+      "09bf2e88bcfdee7316a74889e3f73fceed1ba675"
+    ],
+    "run": 47519931456,
+    "job": 145673767055,
+    "event": "push"
+  },
+  "original_artifact": {
+    "id": 15933227433,
+    "name": "huntersgates-modern-lifecycle-promotion-diagnostic-42f07e78c0ed0fde926e70c55bb56d03585631a9",
+    "bytes": 35699,
+    "sha256": "fbf991296a981f095c69925b6e9ae6c77c953524245d5bc000724363fe1e4595",
+    "owner": "/root",
+    "maximum_attempts": 1,
+    "allocation": "CONSUME_BEFORE_BRANCH_LAUNCH",
+    "retry_allowed": false
+  },
+  "original_source_job_log": {
+    "state": "retrieval_failed",
+    "git_blob": null,
+    "bytes": null,
+    "sha256": null,
+    "original_request_count": 1,
+    "endpoint_consumed": true,
+    "retry_allowed": false,
+    "retrieval_receipt_blob": "b777b672b8599dbb2803100d144f8d312b395553",
+    "consumed_receipt_blob": "8cb9b1e0b74b3a80a5a4f417a5b15a17f06d708a",
+    "intent_blob": "590f17bc176bb5b373b8f09c436a64e7877954ab",
+    "scope": "Root's sole original full-job-log retrieval returned Transport closed and is permanently consumed. The tool error is not a native job log. This reader never requests that log or an alternate original endpoint."
+  },
+  "source_peers": {
+    "producer": {
+      "review": {
+        "size_bytes": 8816,
+        "sha256": "546e288f8f4b0b0babbd6679456e1327d4ca7bbcedb6395f7456fb285b7cd23f",
+        "git_blob": "21af6e71be0781a059cc437d9ff5764716d7a0e7"
+      },
+      "proof": {
+        "size_bytes": 128335,
+        "sha256": "66f01d3cfdd0b2d13e793810b402d838e483f9e6fe605e35b85408b96e9716d8",
+        "git_blob": "876914941135986d66a7a0fdc5354443a47fb4c9"
+      },
+      "checker": {
+        "size_bytes": 39333,
+        "sha256": "63c5220f7cc3774f50baf69d7daf4c48df3c88d5f038c88327da70b33a8c2aa7",
+        "git_blob": "4f2210287dabd4f0d16bdea86ebb23b441a8e27f"
+      },
+      "inputs": {
+        "size_bytes": 16241,
+        "sha256": "8964c361b1cb83ef86d41ac646d8f774dee0fd09bef1428355b687f9015bf658",
+        "git_blob": "12db4241749c2627279df71651fc1ab963a566ff"
+      },
+      "binding": {
+        "size_bytes": 41895,
+        "sha256": "7de54011878b7645743bda493c27093bea9939029ae1da244fbfb78b7a99360b",
+        "git_blob": "433a252615a6152a4a63dd939f0c65f00e12fdda"
+      },
+      "map": {
+        "size_bytes": 8894,
+        "sha256": "4318c6390756dfa5bfef19890e863c93fb70827f954bb9a8d0fe1348dc25aac6",
+        "git_blob": "cab18cd4e11b44591ec747ec27c5ab262e0d0614"
+      }
+    },
+    "decoder": {
+      "review": {
+        "size_bytes": 8913,
+        "sha256": "343bb74f90b5ee7c5eaaec8156c7eaf5ab697b10dde6d78fb249eea5c0b7fc73",
+        "git_blob": "147d9b7b71bd2adf9edb9f2609fc5a5547a39379"
+      },
+      "proof": {
+        "size_bytes": 74357,
+        "sha256": "284b436271621e1bebdebb3551232760b0fc3c5faa3bb4efc4bdf4daefd42c6d",
+        "git_blob": "d61fe2d3398041d8e54de595356d89159ceb2edd"
+      },
+      "checker": {
+        "size_bytes": 20546,
+        "sha256": "78934bd93d125842a1592cefca3e4e4feab6d5af5d2cdaadc357ab36db36afa9",
+        "git_blob": "a6c3ae56eae9f014f93ea45bfd13990dbe2d129d"
+      },
+      "inputs": {
+        "size_bytes": 19108,
+        "sha256": "42d6e7198392278cdca38cbf4d7438ed0146dc29c3427423be1b62b9bb58c21c",
+        "git_blob": "7e20137c4dc19f5e9a9a534cedcb7b74e15a57df"
+      },
+      "binding": {
+        "size_bytes": 58902,
+        "sha256": "45267e2c70f59f4d2d01688dd3e145a78424b235d18a6433230dfbcd66be3527",
+        "git_blob": "c1e61de7a8cf5b477cfc583cbd8d38506fd64c61"
+      },
+      "map": {
+        "size_bytes": 2505,
+        "sha256": "82cb1ee7b9937fceeb0290d8ba753eed296f9c6e706eb1b5e6aecf756d80f002",
+        "git_blob": "a6f24fe371a0e403ac78b590a553f91c4865b6a2"
+      }
+    }
+  },
+  "root_source_review": {
+    "size_bytes": 3121,
+    "sha256": "459fb9ed8bded4867fdee9348ee6b79d0d7b6d2aaf405872595154fd765268a9",
+    "git_blob": "ad5d35fdea0aaf416bc0fc2bb3f125c094faa2f8"
+  },
+  "ready_fill": {
+    "size_bytes": 1900,
+    "sha256": "24f6412efeb83c853cff22b070f5e6871a1aa5a7e5f5aa2fa6b0f60f6d90f223",
+    "git_blob": "93ce178bc4a8686488af9cb915dea377462de67e"
+  },
+  "ready_spec": {
+    "size_bytes": 2794,
+    "sha256": "890fb67a99ebaceed543cb061bdb20059f6cb9ec3a2a1b02609d81c3c9252f46",
+    "git_blob": "b66193772ac7a606981243ef1273e74fa201a803"
+  },
+  "ready_workflow": {
+    "size_bytes": 43135,
+    "sha256": "ecf0071ec78204cf761344581b615c0e3ef4ac161d300ace9615294658fcf86d",
+    "git_blob": "861a18420314ebe1c3fa9436d0918944c342b740"
+  },
+  "full_plan": {
+    "size_bytes": 3298082,
+    "sha256": "cbb5069a19b3faaad8958092757252c533dade712e0874e45aee1822ac031c80",
+    "git_blob": "2bbdc4ce9d29bb43bc13ec240cee1b25f2ca7105"
+  },
+  "root_tree_proof": {
+    "size_bytes": 1603,
+    "sha256": "d3b2ef2ceb0052ea91aa1d1dc9eec7a3d2f6ab4857051e93fbee13ce9ad65675",
+    "git_blob": "56363d0d6f93edf5749cd8d9a6b3eb059faa2b12"
+  },
+  "concrete_peer": {
+    "size_bytes": 4562,
+    "sha256": "0fa7003ac59349521b259b31cfc998d4476d1c02ec19090d68a113866a797ba3",
+    "git_blob": "b010c1d99a51f72fa548157058122d2a1e5d2f40"
+  },
+  "concrete_proof": {
+    "size_bytes": 21657,
+    "sha256": "a3d1c5ef0407f7b4181c9124268e57a7f87c5fe9b0569a519d2395b6d44e674b",
+    "git_blob": "3e98758b4b8e4774a9edff78abbbf042804665d3"
+  },
+  "fresh_launch_binding": {
+    "size_bytes": 24852,
+    "sha256": "95071347eaa2abe99b7c41d80a1fa305e38fc9c867e69bd2f7940db15963db27",
+    "git_blob": "3fe5caa9de02a564d3f0753ce841fb6e9ca734fd"
+  },
+  "helper_original_log": {
+    "owner": "/root",
+    "budget": 1,
+    "register_actual_terminal_job": true,
+    "consume_before_endpoint": true,
+    "save_hash_full_readback_before_parse": true,
+    "retry_allowed": false
+  },
+  "native_acceptance": false,
+  "scope": "Read one retained original artifact. Nine source-defined logical outputs; variable-coordinate names require exactly one complete-manifest match. No native/JVM/Gradle execution, no source repair or qualifying test claim.",
+  "branch_gate": "Fresh absence, atomic create at reviewed SHA, exact ref and commit readback."
+}

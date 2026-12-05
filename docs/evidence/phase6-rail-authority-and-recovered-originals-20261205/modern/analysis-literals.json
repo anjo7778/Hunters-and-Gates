@@ -1,0 +1,433 @@
+{
+  "schema": 1,
+  "kind": "modern42_complete_saved_original_and_source_literal_analysis_binding",
+  "source_commit": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "recovery": {
+    "size_bytes": 20421,
+    "sha256": "96a41dd0e48fb6b92284fcd0d968184cdffe0c11877474cb4e597ced98f22909",
+    "git_blob": "3fb2fb2ffaa4a9073bcb8ffaf8c6d4ebf78751fc"
+  },
+  "originals_map": {
+    "size_bytes": 6598,
+    "sha256": "7eb376b2435fe3bcfe802894302c74733400d97284f739894e4676cfd6571899",
+    "git_blob": "caf08d2be23eb347c2e2cf5ce7ec9a01cba41dee"
+  },
+  "xml": {
+    "source": {
+      "size_bytes": 133151,
+      "sha256": "f7cad9dce03f6d0da5a38dc39b86fa5fc1bc03e15c0ac8e41d0dd285eb77010f",
+      "git_blob": "49695bfd1f20d1fee47e46fb1db4a3a5e2e09b99"
+    },
+    "complete_grammar_facts": {
+      "case_count": 1111,
+      "unique_class_name_count": 1102,
+      "suite_tags": [
+        {
+          "attributes": {},
+          "start": 54,
+          "end_exclusive": 65
+        },
+        {
+          "attributes": {
+            "time": "835.45",
+            "timestamp": "2026-12-05T12:34:41.085127896Z"
+          },
+          "start": 65,
+          "end_exclusive": 133
+        }
+      ],
+      "failure_elements": 0,
+      "error_elements": 0,
+      "skipped_elements": 0,
+      "xml_tokens": 1116,
+      "complete": true,
+      "report_time": "835.45",
+      "report_timestamp": "2026-12-05T12:34:41.085127896Z"
+    },
+    "selected_cases": [
+      {
+        "attributes": {
+          "classname": "huntersgates:formation_arena",
+          "name": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+          "time": "23.583"
+        },
+        "start": 1846,
+        "end_exclusive": 1989,
+        "literal": "<testcase classname=\"huntersgates:formation_arena\" name=\"earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants\" time=\"23.583\"/>",
+        "source": {
+          "size_bytes": 133151,
+          "sha256": "f7cad9dce03f6d0da5a38dc39b86fa5fc1bc03e15c0ac8e41d0dd285eb77010f",
+          "git_blob": "49695bfd1f20d1fee47e46fb1db4a3a5e2e09b99"
+        },
+        "offset_unit": "UTF-16 code units; exact substring checked",
+        "literal_identity": {
+          "size_bytes": 143,
+          "sha256": "5798bc398be010fb98b46d06c4242aa7db7d81e0db60fc5e840a556d06c8682d",
+          "git_blob": "978f269b43571ac814ae27f1d75cb9ebba98041e"
+        }
+      },
+      {
+        "attributes": {
+          "classname": "huntersgates:empty",
+          "name": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+          "time": "0.62"
+        },
+        "start": 104932,
+        "end_exclusive": 105086,
+        "literal": "<testcase classname=\"huntersgates:empty\" name=\"nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection\" time=\"0.62\"/>",
+        "source": {
+          "size_bytes": 133151,
+          "sha256": "f7cad9dce03f6d0da5a38dc39b86fa5fc1bc03e15c0ac8e41d0dd285eb77010f",
+          "git_blob": "49695bfd1f20d1fee47e46fb1db4a3a5e2e09b99"
+        },
+        "offset_unit": "UTF-16 code units; exact substring checked",
+        "literal_identity": {
+          "size_bytes": 154,
+          "sha256": "185cb05faa4c8dcae181a507522fe098580d4b19198bc272ed66748ee26ec7c6",
+          "git_blob": "7bfa856d47d4bd38dc2387d9081a8a4d62b2741d"
+        }
+      },
+      {
+        "attributes": {
+          "classname": "huntersgates:empty",
+          "name": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+          "time": "0.643"
+        },
+        "start": 105861,
+        "end_exclusive": 105992,
+        "literal": "<testcase classname=\"huntersgates:empty\" name=\"hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy\" time=\"0.643\"/>",
+        "source": {
+          "size_bytes": 133151,
+          "sha256": "f7cad9dce03f6d0da5a38dc39b86fa5fc1bc03e15c0ac8e41d0dd285eb77010f",
+          "git_blob": "49695bfd1f20d1fee47e46fb1db4a3a5e2e09b99"
+        },
+        "offset_unit": "UTF-16 code units; exact substring checked",
+        "literal_identity": {
+          "size_bytes": 131,
+          "sha256": "ceafa4597563dde1df8d3a2f309545ccf7a7aa31d0e636d89b37f0415e27d2d5",
+          "git_blob": "37bb25b8e10761fc6d5e11a00157caf254cf6a02"
+        }
+      }
+    ],
+    "duplicate_class_name_pairs": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "allsixstagesareearnedthroughauthorednativeoutcomes",
+        "entries": [
+          {
+            "time": "9.193",
+            "start": 133,
+            "end_exclusive": 246
+          },
+          {
+            "time": "4.24",
+            "start": 9429,
+            "end_exclusive": 9541
+          },
+          {
+            "time": "6.628",
+            "start": 25524,
+            "end_exclusive": 25637
+          },
+          {
+            "time": "5.327",
+            "start": 26032,
+            "end_exclusive": 26145
+          },
+          {
+            "time": "5.278",
+            "start": 33061,
+            "end_exclusive": 33174
+          },
+          {
+            "time": "12.413",
+            "start": 96151,
+            "end_exclusive": 96265
+          },
+          {
+            "time": "4.847",
+            "start": 100980,
+            "end_exclusive": 101093
+          },
+          {
+            "time": "5.275",
+            "start": 120040,
+            "end_exclusive": 120153
+          }
+        ]
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows",
+        "entries": [
+          {
+            "time": "4.912",
+            "start": 98970,
+            "end_exclusive": 99096
+          },
+          {
+            "time": "4.667",
+            "start": 106759,
+            "end_exclusive": 106885
+          },
+          {
+            "time": "5.007",
+            "start": 107014,
+            "end_exclusive": 107140
+          }
+        ]
+      }
+    ],
+    "scope": "1,111 report testcase entries, not 1,111 unique class/name pairs; the report has no total-count attributes and the count is derived from complete XML bytes."
+  },
+  "whole_small_originals": [
+    {
+      "name": "source.json",
+      "identity": {
+        "size_bytes": 160,
+        "sha256": "647958382cb235158d94825be59104c113707cd4d439b56f1cad93110982e05a",
+        "git_blob": "9dd14f645335d189434eff5d82c6016886aed41e"
+      },
+      "raw": "{\n  \"source_commit\": \"42f07e78c0ed0fde926e70c55bb56d03585631a9\",\n  \"scope\": \"Diagnostic original full-profile observations only; not canonical qualification\"\n}\n"
+    },
+    {
+      "name": "full-roadside-recovery-entity-promotion.json",
+      "identity": {
+        "size_bytes": 2575,
+        "sha256": "491df159a67e1047c9bdcddd65a62895095227d6e792e96c93444a32e18b28d6",
+        "git_blob": "56dd426aa09b97ef62857d221575affbd410d492"
+      },
+      "raw": "{\n  \"kind\": \"original_native_entity_promotion_v1\",\n  \"source_commit\": \"42f07e78c0ed0fde926e70c55bb56d03585631a9\",\n  \"fixture\": \"roadside-recovery\",\n  \"fixture_origin\": [\n    -4915858,\n    -60,\n    -7307612\n  ],\n  \"close_reason\": \"original_readiness_true\",\n  \"armed_nano\": \"959469828351\",\n  \"closed_nano\": \"959705863021\",\n  \"limits\": {\n    \"sequence_inputs\": 25,\n    \"active_scopes\": 2,\n    \"text_chars\": 160,\n    \"unique_terminal_future_states\": 30,\n    \"owned_frames\": 2,\n    \"output_bytes\": 32768,\n    \"authored_keys\": 64\n  },\n  \"predicate_starts\": 89,\n  \"predicate_observed\": true,\n  \"first_false_key\": null,\n  \"first_false_entities_loaded\": null,\n  \"first_false_ticking_operand_invoked\": false,\n  \"first_false_position_entity_ticking\": null,\n  \"terminal_coverage\": \"current_visible_holder_bridge_unobserved\",\n  \"current_chain_snapshot\": {},\n  \"visible_holder_bridges\": 0,\n  \"updating_holder_bridges\": 0,\n  \"snapshot_attempts\": 0,\n  \"snapshot_refusals\": 0,\n  \"omitted_authored_keys\": 0,\n  \"ambiguous_scope_refusals\": 0,\n  \"owned_frame_refusals\": 0,\n  \"nested_unowned_masks\": 0,\n  \"unassigned_candidate_replacements\": 0,\n  \"capture_errors\": 0,\n  \"shared_hook_errors_since_arm\": 0,\n  \"shared_unbound_assignments_since_arm\": 0,\n  \"shared_counters_are_not_per_fixture_causality\": true,\n  \"future_state_scope\": \"Later non-atomic flags only; normal future completion does not prove a successful ChunkResult.\",\n  \"identity_scope\": \"Reference equality gates ownership; numeric identity labels may collide and are not the equality proof.\",\n  \"coverage_scope\": \"Pre-arm, replaced, unmatched, capped or ambiguous chains remain unavailable; no queue or eventual-completion inference.\",\n  \"key_counter_columns\": \"x,z|factories,returns,abrupt,assignments,unmatched,replacements|current_assignment\",\n  \"authored_key_coverage\": [\n    \"50336,49989|1,1,0,1,0,0|true\",\n    \"50337,49989|1,1,0,1,0,0|true\",\n    \"50336,49990|1,1,0,1,0,0|true\",\n    \"50337,49990|1,1,0,1,0,0|true\",\n    \"50335,49991|1,1,0,1,0,0|true\",\n    \"50336,49991|1,1,0,1,0,0|true\",\n    \"50337,49991|1,1,0,1,0,0|true\",\n    \"50335,49992|1,1,0,1,0,0|true\",\n    \"50336,49992|1,1,0,1,0,0|true\",\n    \"50337,49992|1,1,0,1,0,0|true\",\n    \"50335,49993|1,1,0,1,0,0|true\",\n    \"50335,49994|1,1,0,1,0,0|true\",\n    \"50335,49995|1,1,0,1,0,0|true\",\n    \"50335,49996|1,1,0,1,0,0|true\",\n    \"50336,49996|1,1,0,1,0,0|true\",\n    \"50336,49997|1,1,0,1,0,0|true\",\n    \"50336,49998|1,1,0,1,0,0|true\",\n    \"50336,49999|1,1,0,1,0,0|true\",\n    \"50336,50000|1,1,0,1,0,0|true\"\n  ],\n  \"unassigned_candidates_at_close\": 0,\n  \"owned_frames_at_close\": 0\n}\n"
+    },
+    {
+      "name": "full-residence-entity-promotion.json",
+      "identity": {
+        "size_bytes": 2459,
+        "sha256": "57d1aa6452ad5e92d0d450943a56be45726be2d999cc5381d557a5bac2595ac7",
+        "git_blob": "2dca5010a71a6a9f1b5a6cdffc1a78ffea8b5a26"
+      },
+      "raw": "{\n  \"kind\": \"original_native_entity_promotion_v1\",\n  \"source_commit\": \"42f07e78c0ed0fde926e70c55bb56d03585631a9\",\n  \"fixture\": \"residence\",\n  \"fixture_origin\": [\n    -4915871,\n    -60,\n    -7307574\n  ],\n  \"close_reason\": \"original_readiness_true\",\n  \"armed_nano\": \"966679901059\",\n  \"closed_nano\": \"967315602831\",\n  \"limits\": {\n    \"sequence_inputs\": 25,\n    \"active_scopes\": 2,\n    \"text_chars\": 160,\n    \"unique_terminal_future_states\": 30,\n    \"owned_frames\": 2,\n    \"output_bytes\": 32768,\n    \"authored_keys\": 64\n  },\n  \"predicate_starts\": 49,\n  \"predicate_observed\": true,\n  \"first_false_key\": null,\n  \"first_false_entities_loaded\": null,\n  \"first_false_ticking_operand_invoked\": false,\n  \"first_false_position_entity_ticking\": null,\n  \"terminal_coverage\": \"current_visible_holder_bridge_unobserved\",\n  \"current_chain_snapshot\": {},\n  \"visible_holder_bridges\": 0,\n  \"updating_holder_bridges\": 0,\n  \"snapshot_attempts\": 0,\n  \"snapshot_refusals\": 0,\n  \"omitted_authored_keys\": 0,\n  \"ambiguous_scope_refusals\": 0,\n  \"owned_frame_refusals\": 0,\n  \"nested_unowned_masks\": 0,\n  \"unassigned_candidate_replacements\": 0,\n  \"capture_errors\": 0,\n  \"shared_hook_errors_since_arm\": 0,\n  \"shared_unbound_assignments_since_arm\": 4,\n  \"shared_counters_are_not_per_fixture_causality\": true,\n  \"future_state_scope\": \"Later non-atomic flags only; normal future completion does not prove a successful ChunkResult.\",\n  \"identity_scope\": \"Reference equality gates ownership; numeric identity labels may collide and are not the equality proof.\",\n  \"coverage_scope\": \"Pre-arm, replaced, unmatched, capped or ambiguous chains remain unavailable; no queue or eventual-completion inference.\",\n  \"key_counter_columns\": \"x,z|factories,returns,abrupt,assignments,unmatched,replacements|current_assignment\",\n  \"authored_key_coverage\": [\n    \"10400,19881|1,1,0,1,0,0|true\",\n    \"10400,19882|1,1,0,1,0,0|true\",\n    \"10400,19883|1,1,0,1,0,0|true\",\n    \"10400,19884|1,1,0,1,0,0|true\",\n    \"10401,19881|1,1,0,1,0,0|true\",\n    \"10401,19882|1,1,0,1,0,0|true\",\n    \"10401,19883|1,1,0,1,0,0|true\",\n    \"10401,19884|1,1,0,1,0,0|true\",\n    \"10402,19881|1,1,0,1,0,0|true\",\n    \"10402,19882|1,1,0,1,0,0|true\",\n    \"10402,19883|1,1,0,1,0,0|true\",\n    \"10402,19884|1,1,0,1,0,0|true\",\n    \"10403,19881|1,1,0,1,0,0|true\",\n    \"10403,19882|1,1,0,1,0,0|true\",\n    \"10403,19883|1,1,0,1,0,0|true\",\n    \"10403,19884|1,1,0,1,0,0|true\"\n  ],\n  \"unassigned_candidates_at_close\": 0,\n  \"owned_frames_at_close\": 0\n}\n"
+    },
+    {
+      "name": "full-arsenal-player-lifecycle-observation.json",
+      "identity": {
+        "size_bytes": 4707,
+        "sha256": "59c88b57195deb89db03128d3b6a32264e54def7d29241268b5f09abf565278f",
+        "git_blob": "c0bb31ebdcee2c2946eca269be0eeca2c6345c36"
+      },
+      "raw": "{\n  \"schema\": 1,\n  \"kind\": \"arsenal_player_lifecycle_observation_v1\",\n  \"source_commit\": \"42f07e78c0ed0fde926e70c55bb56d03585631a9\",\n  \"enabled\": true,\n  \"close_reason\": \"original_trial_close\",\n  \"original_body\": {\n    \"uuid\": \"e6a9c913-f3b3-4dfd-8362-92e5854959ab\",\n    \"entity_id\": 178,\n    \"class\": \"net.minecraft.server.level.ServerPlayer\",\n    \"dimension\": \"minecraft:overworld\"\n  },\n  \"original_test_timeout_ticks\": 25000,\n  \"original_outcome_delay_ticks\": 110,\n  \"original_quiet_delay_ticks\": 590,\n  \"setup_ticks_before_arm\": 61,\n  \"pre_arm_history\": \"unobserved; an initially dead or removed body has no earlier cause recorded\",\n  \"state_scope\": \"Separate direct body reads at an observation point; not an atomic snapshot or a native death verdict\",\n  \"event_scope\": \"Actual original CommonHooks return: true means event canceled, false permits continuation; neither alone proves death\",\n  \"removal_scope\": \"Original supplied/prior/actual field reasons; a lifecycle reason is not a damage mechanism\",\n  \"cleanup_scope\": \"Capture closes before original Trial cleanup or at original test finish; observer never invokes fixture cleanup\",\n  \"initial\": {\n    \"phase\": \"armed\",\n    \"last_cast_context\": \"none\",\n    \"completed_outcomes\": 0,\n    \"game_test_tick\": 0,\n    \"game_time\": 16707,\n    \"server_tick\": 16707,\n    \"nano\": \"289318765323\",\n    \"body_tick\": 0,\n    \"health\": 20.0,\n    \"alive\": true,\n    \"removed\": false,\n    \"removal_reason\": null,\n    \"same_level_reference\": true,\n    \"position\": [\n      -4915860.5,\n      -58.0,\n      -7310911.5\n    ]\n  },\n  \"first_callback_observed_unwell\": null,\n  \"latest_captured_cast_entry\": {\n    \"phase\": \"cast_entry\",\n    \"last_cast_context\": \"arsenal_infinite_blade_dominion\",\n    \"completed_outcomes\": 33,\n    \"game_test_tick\": 22540,\n    \"game_time\": 39247,\n    \"server_tick\": 39247,\n    \"nano\": \"312788833506\",\n    \"body_tick\": 22540,\n    \"health\": 20.0,\n    \"alive\": true,\n    \"removed\": false,\n    \"removal_reason\": null,\n    \"same_level_reference\": true,\n    \"position\": [\n      -4915860.5,\n      -58.0,\n      -7310911.5\n    ]\n  },\n  \"terminal_before_cleanup\": {\n    \"phase\": \"scheduled_callback\",\n    \"last_cast_context\": \"arsenal_infinite_blade_dominion\",\n    \"completed_outcomes\": 33,\n    \"game_test_tick\": 22665,\n    \"game_time\": 39372,\n    \"server_tick\": 39372,\n    \"nano\": \"312877116796\",\n    \"body_tick\": 22665,\n    \"health\": 20.0,\n    \"alive\": true,\n    \"removed\": false,\n    \"removal_reason\": null,\n    \"same_level_reference\": true,\n    \"position\": [\n      -4915860.5,\n      -58.0,\n      -7310911.5\n    ]\n  },\n  \"counts\": {\n    \"boundaries\": 68191,\n    \"boundary_omitted\": 0,\n    \"cast_entries\": 42,\n    \"cast_entries_omitted\": 0,\n    \"fixture_tick_entry_boundaries\": 22665,\n    \"fixture_tick_return_boundaries\": 22665,\n    \"fixture_doTick_entry_boundaries\": 22665,\n    \"fixture_doTick_return_boundaries\": 22665,\n    \"death_entries\": 0,\n    \"death_capture_attempts\": 0,\n    \"death_capture_omitted\": 0,\n    \"death_normal_captured\": 0,\n    \"death_abrupt_captured\": 0,\n    \"nested_death_masked\": 0,\n    \"removal_entries\": 0,\n    \"removal_capture_attempts\": 0,\n    \"removal_capture_omitted\": 0,\n    \"removal_normal_captured\": 0,\n    \"removal_abrupt_captured\": 0,\n    \"nested_removal_masked\": 0,\n    \"death_completion_unobserved\": 0,\n    \"removal_completion_unobserved\": 0,\n    \"wrong_thread\": 0,\n    \"wrong_world\": 0,\n    \"observer_errors\": 0,\n    \"counter_overflow\": false,\n    \"process_arm_errors\": 0,\n    \"process_overlapping_arms\": 0\n  },\n  \"death_records\": [],\n  \"removal_records\": [],\n  \"death_retained\": 0,\n  \"death_details_not_retained\": 0,\n  \"removal_retained\": 0,\n  \"removal_details_not_retained\": 0,\n  \"first_death_sequence\": null,\n  \"first_uncanceled_event_sequence\": null,\n  \"first_unwell_normal_return_sequence\": null,\n  \"first_abrupt_death_sequence\": null,\n  \"first_actual_removal_sequence\": null,\n  \"first_death_stack\": [],\n  \"death_stack_attempted\": false,\n  \"death_stack_available\": false,\n  \"death_stack_more\": false,\n  \"death_stack_truncated_frames\": 0,\n  \"first_actual_removal_stack\": [],\n  \"removal_stack_attempted\": false,\n  \"removal_stack_available\": false,\n  \"removal_stack_more\": false,\n  \"removal_stack_truncated_frames\": 0,\n  \"limits\": {\n    \"line_chars\": 512,\n    \"cast_entries\": 128,\n    \"call_capture_per_kind\": 64,\n    \"context_chars\": 48,\n    \"stack_frames\": 16,\n    \"utf8_bytes\": 32768,\n    \"text_chars\": 128,\n    \"boundary_reads\": 80000\n  },\n  \"capture_scope\": \"Latest means latest captured within each fixed call/read cap; normal/abrupt counts cover completed observations only\",\n  \"not_observed_scope\": \"Null/empty records are not proof of absence when pre-arm, masked, incomplete, omitted or unavailable\"\n}\n"
+    },
+    {
+      "name": "full-terrain-cost.json",
+      "identity": {
+        "size_bytes": 301,
+        "sha256": "86ff03dae77da8063f1c62d69cf6270b1c2b99f97f5b6e2a5115da2d2ddc1fe6",
+        "git_blob": "b18b9b737a15aa030c3b76927d7773193ad8db18"
+      },
+      "raw": "{\n  \"scope\": \"Actual native NoiseBasedChunkGenerator on detached reviewed Overworld inputs; not a full-world generation timing\",\n  \"elapsedNanos\": 7235775507,\n  \"seed\": 23,\n  \"schema\": 1,\n  \"loadedChunksUnchanged\": true,\n  \"sampleSpacingBlocks\": 128,\n  \"baseHeightCalls\": 2000,\n  \"coordinates\": 1000\n}"
+    },
+    {
+      "name": "full-coarse-survey-cost.json",
+      "identity": {
+        "size_bytes": 1069,
+        "sha256": "f2b86f524d71f5ba5eaad006fb3b905ad1b113256bd3f0065941b6d20c450f50",
+        "git_blob": "3c7c7de2c1e75d070dba53ea30843de2175be068"
+      },
+      "raw": "{\n  \"cases\": [\n    {\n      \"countries\": 8,\n      \"countrySize\": 4096,\n      \"cities\": 32,\n      \"facilities\": 992,\n      \"accesses\": 992,\n      \"vertices\": 5749,\n      \"spans\": 5813,\n      \"sourceCoordinates\": 203,\n      \"nativeLocalStreets\": 515,\n      \"signs\": 1139,\n      \"signals\": 127,\n      \"sourceHeightCalls\": 406,\n      \"nativeNanos\": 1414857013,\n      \"creationNanos\": 5340476350,\n      \"cellSize\": 512\n    },\n    {\n      \"countries\": 32,\n      \"countrySize\": 65536,\n      \"cities\": 288,\n      \"facilities\": 8128,\n      \"accesses\": 8128,\n      \"vertices\": 111580,\n      \"spans\": 112067,\n      \"sourceCoordinates\": 2015,\n      \"nativeLocalStreets\": 4243,\n      \"signs\": 9416,\n      \"signals\": 1184,\n      \"sourceHeightCalls\": 4030,\n      \"nativeNanos\": 14132790821,\n      \"creationNanos\": 147112865471,\n      \"cellSize\": 4096\n    }\n  ],\n  \"policy\": \"stratified_nearest_graph_v1\",\n  \"schema\": 1,\n  \"scope\": \"Actual native road survey and exact registered streets over an admitted synthetic city survey; full-world startup is measured separately\",\n  \"seed\": 23\n}"
+    },
+    {
+      "name": "weapon-funds-retention.json",
+      "identity": {
+        "size_bytes": 1305,
+        "sha256": "444f6c0e24eb9bebe8c497ecf338d62dd077ac363d39c94b7ecd3b1681218e4b",
+        "git_blob": "02615509cea1383faeb39e9076473cf99a3118a3"
+      },
+      "raw": "{\n  \"kind\": \"bounded_native_weapon_funds_log_retention_v1\",\n  \"scope\": \"Observability only; native test, ownership and gold assertions remain authoritative\",\n  \"profiles\": {\n    \"full\": {\n      \"source\": \"addon/build/gametest-world/logs/latest.log\",\n      \"source_present\": true,\n      \"limits\": {\n        \"scan_bytes\": 134217728,\n        \"line_bytes\": 32768,\n        \"retained_bytes\": 262144,\n        \"retained_lines\": 64\n      },\n      \"source_bytes\": 27432651,\n      \"scanned_bytes\": 27432651,\n      \"matched_lines\": 21,\n      \"retained_lines\": 21,\n      \"retained_bytes\": 65217,\n      \"oversized_matches_dropped\": 0,\n      \"capacity_matches_dropped\": 0,\n      \"partial_line_dropped\": false,\n      \"scan_limit_reached\": false\n    },\n    \"without-society\": {\n      \"source\": \"addon/build/gametest-without-society/logs/latest.log\",\n      \"source_present\": false,\n      \"limits\": {\n        \"scan_bytes\": 134217728,\n        \"line_bytes\": 32768,\n        \"retained_bytes\": 262144,\n        \"retained_lines\": 64\n      },\n      \"source_bytes\": 0,\n      \"scanned_bytes\": 0,\n      \"matched_lines\": 0,\n      \"retained_lines\": 0,\n      \"retained_bytes\": 0,\n      \"oversized_matches_dropped\": 0,\n      \"capacity_matches_dropped\": 0,\n      \"partial_line_dropped\": false,\n      \"scan_limit_reached\": false\n    }\n  }\n}\n"
+    }
+  ],
+  "source_spans": [
+    {
+      "role": "promotion_helper",
+      "source": {
+        "size_bytes": 38003,
+        "sha256": "584278b35a96b516dc13e4db969d98dbb6506463211f12403ca140d11cfbd655",
+        "git_blob": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292"
+      },
+      "first_line": 24,
+      "last_line": 68,
+      "text": "public final class NativeEntityPromotionObservation {\n    public static final String PROPERTY = \"huntersgates.nativeEntityPromotionObservation\";\n    private static final int MAX_SCOPES = 2, MAX_KEYS = 64, MAX_FRAMES = 2, MAX_INPUTS = 25;\n    private static final int MAX_STATES = 30, MAX_BYTES = 32768, MAX_TEXT = 160;\n    private static final Object REGISTRY = new Object();\n    private static final AtomicLong HOOK_ERRORS = new AtomicLong(), UNBOUND_ASSIGNMENTS = new AtomicLong();\n    private static volatile Scope[] active = new Scope[0];\n    private static final ThreadLocal<Construction> CONSTRUCTION = new ThreadLocal<>();\n    private static final ThreadLocal<Frame> CALL = new ThreadLocal<>();\n    private NativeEntityPromotionObservation() {}\n\n    public static final class Scope {\n        final Object lock = new Object();\n        final String fixture;\n        final List<Integer> origin;\n        final long armedNano = System.nanoTime(), errorBase = HOOK_ERRORS.get(), unboundBase = UNBOUND_ASSIGNMENTS.get();\n        final LinkedHashMap<Long, Key> keys = new LinkedHashMap<>();\n        final Chain[] candidates = new Chain[MAX_FRAMES];\n        GameTestHelper helper;\n        GameTestInfo info;\n        ServerLevel level;\n        Thread thread;\n        Object map;\n        volatile boolean open = true;\n        int ownedFrames;\n        long errors, omittedKeys, ambiguousScopes, frameRefusals, maskedCalls, predicateCalls, sequence;\n        long unassignedReplacements, snapshotAttempts, snapshotRefusals, updatingBridges, visibleBridges;\n        Long firstFalse;\n        Boolean failedLoaded, failedTicking;\n        boolean tickingInvoked, predicateObserved;\n        Map<String, Object> terminal = Map.of();\n        String terminalCoverage = \"current_visible_holder_bridge_unobserved\";\n        Scope(GameTestHelper helper, String fixture, ServerLevel level, BlockPos origin) {\n            this.helper = helper; this.info = helper.testInfo; this.fixture = fixture; this.level = level;\n            this.origin = List.of(origin.getX(), origin.getY(), origin.getZ()); this.thread = Thread.currentThread();\n        }\n    }\n    private static final class Key {\n        final long key;\n        long factories, factoryReturns, factoryAbrupt, assignments, unmatchedAssignments, replacements;\n        Chain current;\n        Key(long key) { this.key = key; }\n    }\n    private static final class Child {\n        final long key;\n",
+      "literal_identity": {
+        "size_bytes": 2429,
+        "sha256": "2757d18bfb0cbc8442d4a743003c47a2f420ca04179f94816076d421a094eeec",
+        "git_blob": "60122b556df5cac87b56e173800c8f20f812056a"
+      }
+    },
+    {
+      "role": "promotion_helper",
+      "source": {
+        "size_bytes": 38003,
+        "sha256": "584278b35a96b516dc13e4db969d98dbb6506463211f12403ca140d11cfbd655",
+        "git_blob": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292"
+      },
+      "first_line": 170,
+      "last_line": 211,
+      "text": "    public static void watch(Scope scope, ServerLevel level, long key) {\n        if (scope == null) return;\n        try {\n            synchronized (scope.lock) {\n                if (!live(scope) || scope.level != level || scope.keys.containsKey(key)) return;\n                if (scope.keys.size() >= MAX_KEYS) { scope.omittedKeys++; return; }\n                scope.keys.put(key, new Key(key));\n            }\n        } catch (Throwable failure) { error(scope); }\n    }\n    public static void beginPredicate(Scope scope) {\n        if (scope == null) return;\n        try {\n            synchronized (scope.lock) {\n                if (!live(scope)) return;\n                scope.predicateCalls++; scope.predicateObserved = true; scope.firstFalse = null;\n                scope.failedLoaded = null; scope.failedTicking = null; scope.tickingInvoked = false;\n            }\n        } catch (Throwable failure) { error(scope); }\n    }\n    public static void loaded(Scope scope, long key, boolean value) {\n        if (scope == null) return;\n        try {\n            synchronized (scope.lock) {\n                if (live(scope) && !value && scope.firstFalse == null) {\n                    scope.firstFalse = key; scope.failedLoaded = false;\n                    scope.failedTicking = null; scope.tickingInvoked = false;\n                }\n            }\n        } catch (Throwable failure) { error(scope); }\n    }\n    public static void ticking(Scope scope, long key, boolean value) {\n        if (scope == null) return;\n        try {\n            synchronized (scope.lock) {\n                if (live(scope) && !value && scope.firstFalse == null) {\n                    scope.firstFalse = key; scope.failedLoaded = true;\n                    scope.failedTicking = false; scope.tickingInvoked = true;\n                }\n            }\n        } catch (Throwable failure) { error(scope); }\n    }\n",
+      "literal_identity": {
+        "size_bytes": 1872,
+        "sha256": "b38f089bb60ea3d3a3d46cc0e40ac5f720cbfb26de5813e2bdc4c11c595cb5b4",
+        "git_blob": "f3ab658df1b41f8ab106f99a853d02e206798c7d"
+      }
+    },
+    {
+      "role": "promotion_helper",
+      "source": {
+        "size_bytes": 38003,
+        "sha256": "584278b35a96b516dc13e4db969d98dbb6506463211f12403ca140d11cfbd655",
+        "git_blob": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292"
+      },
+      "first_line": 338,
+      "last_line": 405,
+      "text": "            Chain chain = frame.chain;\n            if (chain == null) return;\n            synchronized (chain.scope.lock) {\n                if (!live(chain.scope) || chain.cleared) return;\n                if (returned) { chain.sequenceReturns++; chain.sequenceFuture = value; }\n                else chain.sequenceAbrupt++;\n            }\n        } catch (Throwable failure) { error(null); }\n    }\n    public static void endPrepare(Frame frame, CompletableFuture<?> value, boolean returned) {\n        if (frame == null) return;\n        try {\n            Chain chain = frame.chain;\n            if (chain != null) synchronized (chain.scope.lock) {\n                if (live(chain.scope) && !chain.cleared) {\n                    if (returned) {\n                        chain.key.factoryReturns++; chain.factoryReturned = true;\n                        chain.entity = value; chain.returnedNano = System.nanoTime();\n                    } else {\n                        chain.key.factoryAbrupt++;\n                        if (chain.slot >= 0 && chain.scope.candidates[chain.slot] == chain) chain.scope.candidates[chain.slot] = null;\n                        chain.clear();\n                    }\n                }\n            }\n        } catch (Throwable failure) { error(null); }\n        finally { restore(frame); }\n    }\n    public static void endRange(Frame frame, CompletableFuture<?> value, boolean returned) {\n        if (frame == null) return;\n        try {\n            Chain chain = frame.chain;\n            if (chain != null) synchronized (chain.scope.lock) {\n                if (live(chain.scope) && !chain.cleared) {\n                    if (returned) { chain.rangeReturns++; chain.range = value; } else chain.rangeAbrupt++;\n                }\n                for (Child child : chain.children) child.holder = null;\n            }\n        } catch (Throwable failure) { error(null); }\n        finally { restore(frame); }\n    }\n    public static void assigned(Object map, ChunkHolder holder, CompletableFuture<?> value) {\n        try {\n            if (active.length == 0) return;\n            long key = positionKey(holder); Scope found = null;\n            for (Scope scope : active) {\n                if (!live(scope) || scope.map != map || !scope.keys.containsKey(key)) continue;\n                if (found != null) { found.ambiguousScopes++; scope.ambiguousScopes++; return; }\n                found = scope;\n            }\n            if (found == null) { UNBOUND_ASSIGNMENTS.incrementAndGet(); return; }\n            synchronized (found.lock) {\n                if (!live(found)) return;\n                Key row = found.keys.get(key); row.assignments++;\n                Chain candidate = null;\n                for (Chain test : found.candidates)\n                    if (test != null && test.factoryReturned && test.map == map && test.holder == holder && test.entity == value && value != null) {\n                        if (candidate != null) { found.ambiguousScopes++; candidate = null; break; }\n                        candidate = test;\n                    }\n                if (row.current != null && row.current != candidate) { row.current.clear(); row.current = null; row.replacements++; }\n                if (candidate == null) { row.unmatchedAssignments++; return; }\n                candidate.assigned = true; candidate.assignedNano = System.nanoTime(); row.current = candidate;\n                found.candidates[candidate.slot] = null; candidate.slot = -1;\n            }\n        } catch (Throwable failure) { error(null); }\n    }\n    public static Frame beginPromotion(Object map, ChunkHolder holder, CompletableFuture<?> future, FullChunkStatus status) {\n",
+      "literal_identity": {
+        "size_bytes": 3654,
+        "sha256": "9adee99ea29113fc04ca73db6b6e15d8ed8ff6814574d87b577728287000c2e8",
+        "git_blob": "ffe848fd3b58ff41974a735ac2dfb57a7eda1b5d"
+      }
+    },
+    {
+      "role": "promotion_helper",
+      "source": {
+        "size_bytes": 38003,
+        "sha256": "584278b35a96b516dc13e4db969d98dbb6506463211f12403ca140d11cfbd655",
+        "git_blob": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292"
+      },
+      "first_line": 470,
+      "last_line": 507,
+      "text": "    public static void visibleHolder(GameTestHelper helper, long key, boolean visible, ChunkHolder holder,\n            CompletableFuture<?> future, String originalLabel) {\n        try {\n            Scope found = null;\n            for (Scope scope : active) {\n                if (!live(scope) || scope.helper != helper || scope.info != helper.testInfo) continue;\n                if (found != null) { found.ambiguousScopes++; scope.ambiguousScopes++; return; }\n                found = scope;\n            }\n            if (found == null) return;\n            synchronized (found.lock) {\n                if (!live(found)) return;\n                if (!visible) { found.updatingBridges++; return; }\n                found.visibleBridges++;\n                if (found.firstFalse == null || found.firstFalse.longValue() != key) return;\n                found.snapshotAttempts++;\n                if (found.snapshotAttempts != 1) { found.snapshotRefusals++; return; }\n                Key row = found.keys.get(key); Chain chain = row == null ? null : row.current;\n                String unavailable = holder == null ? \"actual_visible_holder_absent\"\n                        : row == null ? \"original_first_false_key_not_watched_or_omitted\"\n                        : chain == null ? \"assigned_chain_unobserved_or_replaced\"\n                        : chain.holder != holder ? \"current_visible_holder_reference_mismatch\"\n                        : chain.entity != future ? \"current_entity_future_reference_mismatch\"\n                        : chain.map != found.map || !chain.assigned ? \"assignment_provenance_unavailable\" : null;\n                Map<String, Object> snapshot = new LinkedHashMap<>();\n                snapshot.put(\"key\", keyText(key)); snapshot.put(\"existing_future_label\", bounded(originalLabel));\n                snapshot.put(\"actual_visible_holder_identity_label\", identity(holder));\n                snapshot.put(\"actual_entity_future_identity_label\", identity(future));\n                snapshot.put(\"same_observed_assigned_holder_and_future\", unavailable == null);\n                if (unavailable != null) {\n                    found.terminalCoverage = unavailable; snapshot.put(\"coverage\", unavailable); found.terminal = snapshot; return;\n                }\n                snapshot.put(\"chain\", snapshot(chain));\n                found.terminalCoverage = \"exact_current_visible_holder_and_assigned_entity_future\";\n                snapshot.put(\"coverage\", found.terminalCoverage); found.terminal = snapshot;\n            }\n        } catch (Throwable failure) { error(null); }\n    }\n",
+      "literal_identity": {
+        "size_bytes": 2578,
+        "sha256": "6e5c59a09fd97712a0fed6dfa05af387a0d01dcddc20e533f728b77eee6ce953",
+        "git_blob": "71605f5948a81897eaa3fcaf207da54619b3a8fc"
+      }
+    },
+    {
+      "role": "promotion_helper",
+      "source": {
+        "size_bytes": 38003,
+        "sha256": "584278b35a96b516dc13e4db969d98dbb6506463211f12403ca140d11cfbd655",
+        "git_blob": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292"
+      },
+      "first_line": 563,
+      "last_line": 619,
+      "text": "    public static void finish(Scope scope, String reason) {\n        if (scope == null) return;\n        Map<String, Object> report = null; String fixture = scope.fixture; List<Integer> origin = scope.origin;\n        try {\n            synchronized (scope.lock) {\n                if (!scope.open) return;\n                scope.open = false;\n                try {\n                    report = new LinkedHashMap<>();\n                    report.put(\"kind\", \"original_native_entity_promotion_v1\");\n                    report.put(\"source_commit\", bounded(System.getenv(\"GITHUB_SHA\")));\n                    report.put(\"fixture\", scope.fixture); report.put(\"fixture_origin\", scope.origin); report.put(\"close_reason\", bounded(reason));\n                    report.put(\"armed_nano\", Long.toString(scope.armedNano)); report.put(\"closed_nano\", Long.toString(System.nanoTime()));\n                    report.put(\"limits\", Map.of(\"active_scopes\", MAX_SCOPES, \"authored_keys\", MAX_KEYS, \"owned_frames\", MAX_FRAMES,\n                            \"sequence_inputs\", MAX_INPUTS, \"unique_terminal_future_states\", MAX_STATES, \"output_bytes\", MAX_BYTES, \"text_chars\", MAX_TEXT));\n                    report.put(\"predicate_starts\", scope.predicateCalls); report.put(\"predicate_observed\", scope.predicateObserved);\n                    report.put(\"first_false_key\", scope.firstFalse == null ? null : keyText(scope.firstFalse));\n                    report.put(\"first_false_entities_loaded\", scope.failedLoaded); report.put(\"first_false_ticking_operand_invoked\", scope.tickingInvoked);\n                    report.put(\"first_false_position_entity_ticking\", scope.failedTicking);\n                    report.put(\"terminal_coverage\", scope.terminalCoverage); report.put(\"current_chain_snapshot\", scope.terminal);\n                    report.put(\"visible_holder_bridges\", scope.visibleBridges); report.put(\"updating_holder_bridges\", scope.updatingBridges);\n                    report.put(\"snapshot_attempts\", scope.snapshotAttempts); report.put(\"snapshot_refusals\", scope.snapshotRefusals);\n                    report.put(\"omitted_authored_keys\", scope.omittedKeys); report.put(\"ambiguous_scope_refusals\", scope.ambiguousScopes);\n                    report.put(\"owned_frame_refusals\", scope.frameRefusals); report.put(\"nested_unowned_masks\", scope.maskedCalls);\n                    report.put(\"unassigned_candidate_replacements\", scope.unassignedReplacements); report.put(\"capture_errors\", scope.errors);\n                    report.put(\"shared_hook_errors_since_arm\", HOOK_ERRORS.get() - scope.errorBase);\n                    report.put(\"shared_unbound_assignments_since_arm\", UNBOUND_ASSIGNMENTS.get() - scope.unboundBase);\n                    report.put(\"shared_counters_are_not_per_fixture_causality\", true);\n                    report.put(\"future_state_scope\", \"Later non-atomic flags only; normal future completion does not prove a successful ChunkResult.\");\n                    report.put(\"identity_scope\", \"Reference equality gates ownership; numeric identity labels may collide and are not the equality proof.\");\n                    report.put(\"coverage_scope\", \"Pre-arm, replaced, unmatched, capped or ambiguous chains remain unavailable; no queue or eventual-completion inference.\");\n                    report.put(\"key_counter_columns\", \"x,z|factories,returns,abrupt,assignments,unmatched,replacements|current_assignment\");\n                    List<String> coverage = new ArrayList<>();\n                    for (Key key : scope.keys.values()) coverage.add(keyText(key.key) + \"|\" + key.factories + \",\" + key.factoryReturns + \",\"\n                            + key.factoryAbrupt + \",\" + key.assignments + \",\" + key.unmatchedAssignments + \",\" + key.replacements + \"|\" + (key.current != null));\n                    report.put(\"authored_key_coverage\", coverage);\n                    int pending = 0; for (Chain chain : scope.candidates) if (chain != null) pending++;\n                    report.put(\"unassigned_candidates_at_close\", pending); report.put(\"owned_frames_at_close\", scope.ownedFrames);\n                } finally {\n                    for (Key key : scope.keys.values()) { if (key.current != null) key.current.clear(); key.current = null; }\n                    for (int i = 0; i < scope.candidates.length; i++) { if (scope.candidates[i] != null) scope.candidates[i].clear(); scope.candidates[i] = null; }\n                    scope.keys.clear(); scope.terminal = Map.of(); scope.helper = null; scope.info = null;\n                    scope.level = null; scope.map = null; scope.thread = null;\n                }\n            }\n        } catch (Throwable failure) { error(scope); }\n        finally {\n            try {\n                synchronized (REGISTRY) {\n                    List<Scope> next = new ArrayList<>(MAX_SCOPES);\n                    for (Scope held : active) if (held != scope) next.add(held);\n                    active = next.toArray(Scope[]::new);\n                }\n            } catch (Throwable failure) { error(null); }\n        }\n        if (report != null) write(report, fixture, origin);\n    }\n",
+      "literal_identity": {
+        "size_bytes": 5090,
+        "sha256": "06c717ecc61db2b3c6edf78b43fafd087105aa16ff5c455360d6b42a5b45d528",
+        "git_blob": "9d00915f7ab2883501f044fbeebbb0cf91dcfffa"
+      }
+    },
+    {
+      "role": "roadside_fixture",
+      "source": {
+        "size_bytes": 24153,
+        "sha256": "54313aca035bbb4207a9e4cacfb2b75ac838af3860e9b11ecb4b66f98d9e01d6",
+        "git_blob": "b50f040b57b192378a0ccea568cc4aa75fe09a7d"
+      },
+      "first_line": 44,
+      "last_line": 76,
+      "text": "    @GameTest(template = \"empty\", timeoutTicks = 2200, batch = \"huntersgates_native_transport_recovery\")\n    public static void nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection(GameTestHelper helper) throws Exception {\n        NativeEntityPromotionObservation.Scope observedPromotion = null;\n        try { observedPromotion = NativeEntityPromotionObservation.arm(helper, \"roadside-recovery\"); } catch (Throwable ignored) {}\n        final NativeEntityPromotionObservation.Scope promotion = observedPromotion;\n        NativeEntityPromotionObservation.Construction construction = null;\n        try { construction = NativeEntityPromotionObservation.beginConstruction(promotion); } catch (Throwable ignored) {}\n        final Fixture fixture;\n        try { fixture = new Fixture(helper); }\n        catch (Exception | Error failure) {\n            try { NativeEntityPromotionObservation.finish(promotion, \"fixture_construction_abrupt\"); } catch (Throwable ignored) {}\n            throw failure;\n        } finally { try { NativeEntityPromotionObservation.endConstruction(construction); } catch (Throwable ignored) {} }\n        boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};\n        helper.onEachTick(() -> {\n            if (finished[0]) return;\n            try {\n                if (!published[0]) {\n                    if (!fixture.entityChunksReady()) {\n                        if (++readyTicks[0] >= 180) {\n                            try {\n                                NativeEntityReadinessFailureObservation.failed(helper, \"roadside-recovery\", fixture.chunks,\n                                        fixture.garage.groundY() + 1, readyTicks[0], 180, List.of(fixture.owner.player, fixture.intruder.player));\n                            } finally {\n                                try { NativeEntityPromotionObservation.finish(promotion, \"original_readiness_bound_failed\"); } catch (Throwable ignored) {}\n                                helper.fail(\"Native recovery fixture entity chunks did not become ready\");\n                            }\n                        }\n                        return;\n                    }\n                    try { NativeEntityPromotionObservation.finish(promotion, \"original_readiness_true\"); } catch (Throwable ignored) {}\n                    fixture.publish(helper); published[0] = true;\n                }\n",
+      "literal_identity": {
+        "size_bytes": 2462,
+        "sha256": "bed262c1c37d48c770ba5b2159d3c4a38d2d8046db59c39f3560322cfd23ed9a",
+        "git_blob": "e825e894f1d0da443db99785e64692bc6230d602"
+      }
+    },
+    {
+      "role": "roadside_fixture",
+      "source": {
+        "size_bytes": 24153,
+        "sha256": "54313aca035bbb4207a9e4cacfb2b75ac838af3860e9b11ecb4b66f98d9e01d6",
+        "git_blob": "b50f040b57b192378a0ccea568cc4aa75fe09a7d"
+      },
+      "first_line": 216,
+      "last_line": 235,
+      "text": "        boolean entityChunksReady() {\n            try { NativeEntityPromotionObservation.beginPredicate(promotion); } catch (Throwable ignored) {}\n            return chunks.stream().allMatch(key -> {\n                boolean loaded = level.areEntitiesLoaded(key);\n                try { NativeEntityPromotionObservation.loaded(promotion, key, loaded); } catch (Throwable ignored) {}\n                if (!loaded) return false;\n                boolean ticking = level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key) * 16 + 8, garage.groundY() + 1, ChunkPos.getZ(key) * 16 + 8));\n                try { NativeEntityPromotionObservation.ticking(promotion, key, ticking); } catch (Throwable ignored) {}\n                return ticking;\n            });\n        }\n        void publish(GameTestHelper helper) {\n            publish(helper, \"huntersgates:delivery_van\", new Actor(ActorKind.PLAYER, owner.player.getUUID()));\n        }\n        void publish(GameTestHelper helper, String model, Actor account) {\n            helper.assertTrue(original == null && entityChunksReady(), \"Publish only after actual native entity-chunk readiness\");\n            original = AutomobilityAdapter.create(level, entity, model, pickup, 0, false);\n            original.setRearAttachment(RearAttachmentType.CHEST);\n            ((Container) original.getRearAttachment()).setItem(0, cargo.copy());\n            original.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG, vehicle); original.getPersistentData().putLong(\"huntersgates_generation\", 1);\n",
+      "literal_identity": {
+        "size_bytes": 1532,
+        "sha256": "b26eaf22d6dc48b528ee5b185f1e4f6509a28961617f59dbaec5dc0a9a22a6f1",
+        "git_blob": "e7129c7cf1d6a04df51ea5eddfa4241c2dcc8d1d"
+      }
+    },
+    {
+      "role": "residence_fixture",
+      "source": {
+        "size_bytes": 123642,
+        "sha256": "c76482bf97ac1551f8b2350e639c71229e5f4999fd375c2804ecc630108f0d8a",
+        "git_blob": "5d354e84ad0e0703b2e5c5b77c967971bdbb27ee"
+      },
+      "first_line": 577,
+      "last_line": 581,
+      "text": "    @GameTest(template=\"empty\",batch=\"huntersgates_citylife_hidden_views\",timeoutTicks=260)\n    public static void hiddenNativeSectionsKeepCivilianIdentityWithoutAllocationOrChunkCopy(GameTestHelper helper)throws Exception{\n        NativeEntityPromotionObservation.Scope promotion=null;\n        try{promotion=NativeEntityPromotionObservation.arm(helper,\"residence\");}catch(Throwable ignored){}\n        whenResidenceReady(helper,promotion,(fixture,observer)->{\n",
+      "literal_identity": {
+        "size_bytes": 460,
+        "sha256": "29cbde169a73a126fdcc0cf2cd7c026d30d1d80a1860c09f7a1169a48396e25c",
+        "git_blob": "2f92e57fb4067422be17b71fbfb95377e251d14a"
+      }
+    },
+    {
+      "role": "residence_fixture",
+      "source": {
+        "size_bytes": 123642,
+        "sha256": "c76482bf97ac1551f8b2350e639c71229e5f4999fd375c2804ecc630108f0d8a",
+        "git_blob": "5d354e84ad0e0703b2e5c5b77c967971bdbb27ee"
+      },
+      "first_line": 624,
+      "last_line": 674,
+      "text": "    static void whenResidenceReady(GameTestHelper helper,NativeEntityPromotionObservation.Scope promotion,ResidenceAssertion assertion)throws Exception{\n        var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);\n        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};\n        Runnable cleanup=()->{if(done[0])return;\n            try{NativeEntityPromotionObservation.finish(promotion,\"fixture_cleanup\");}catch(Throwable ignored){}\n            done[0]=true;observer.close();fixture.close();\n            for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};\n        try{\n            fixture.buildResidence();fixture.state.density(0);\n            // Entity IO is asynchronous, so keep this disposable cohort out of ordinary commute\n            // selection while it prepares. Otherwise a real failed booking advances its retry\n            // throttle before the test issues the explicit trip below.\n            var routine=CityLifeState.Civilian.class.getDeclaredField(\"routine\");routine.setAccessible(true);\n            for(var person:fixture.state.civilians())routine.set(person,CityLifeState.Routine.SHELTERED);\n            var bounds=fixture.apartment.footprint();\n            for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)\n                for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){\n                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);long key=chunk.toLong();if(!fixture.level.getForcedChunks().contains(key)){\n                        try{NativeEntityPromotionObservation.watch(promotion,fixture.level,key);}catch(Throwable ignored){}\n                        fixture.level.setChunkForced(x,z,true);forced.add(chunk);}\n                }\n            observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);\n            helper.onEachTick(()->{\n                if(done[0])return;\n                try{\n                    try{NativeEntityPromotionObservation.beginPredicate(promotion);}catch(Throwable ignored){}\n                    boolean ready=forced.stream().allMatch(chunk->{\n                        long key=chunk.toLong();boolean loaded=fixture.level.areEntitiesLoaded(key);\n                        try{NativeEntityPromotionObservation.loaded(promotion,key,loaded);}catch(Throwable ignored){}\n                        if(!loaded)return false;\n                        boolean ticking=fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()));\n                        try{NativeEntityPromotionObservation.ticking(promotion,key,ticking);}catch(Throwable ignored){}\n                        return ticking;\n                    });\n                    if(!ready){\n                        boolean withinOriginalBound=++ticks[0]<240;\n                        try{\n                            if(!withinOriginalBound)NativeEntityReadinessFailureObservation.failed(helper,\"residence\",forced.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),\n                                    81,ticks[0],240,List.of(observer.player));\n                        }finally{\n                            if(!withinOriginalBound)try{NativeEntityPromotionObservation.finish(promotion,\"original_readiness_bound_failed\");}catch(Throwable ignored){}\n                            helper.assertTrue(withinOriginalBound,\"The explicit residence fixture must finish native entity IO and enter ticking status\");\n                        }\n                        return;\n                    }\n                    try{NativeEntityPromotionObservation.finish(promotion,\"original_readiness_true\");}catch(Throwable ignored){}\n                    assertion.check(fixture,observer);cleanup.run();helper.succeed();\n                }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}\n            });\n        }catch(Exception|Error error){cleanup.run();throw error;}\n    }\n",
+      "literal_identity": {
+        "size_bytes": 4131,
+        "sha256": "a62c5d27302ca5c34f1a8870d09a4fced2566623dbba6708f8f08a82e9255f16",
+        "git_blob": "595ff09818d988c3aef80c7d3ac1d62dcf7eaa71"
+      }
+    },
+    {
+      "role": "executed_wrapper",
+      "source": {
+        "size_bytes": 6783,
+        "sha256": "cc10bdfe5b93bdbc9590eef0a87981f462879f2e264327710bf8793dab9546ff",
+        "git_blob": "edcfa7d2e0828ec3225ba6139e415a102f10d0b5"
+      },
+      "first_line": 15,
+      "last_line": 44,
+      "text": "jobs:\n  observe-original-modern-full-profile:\n    if: ${{ true }}\n    runs-on: ubuntu-latest\n    timeout-minutes: 35\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5\n        with:\n          distribution: temurin\n          java-version: '21'\n      - name: Verify pinned complete native city and transport dependencies\n        run: python tools/fetch_addon_dependencies.py --full-pack\n      - name: Test physical roads, native engines, aircraft, ownership and civilian integration\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -ParsenalPlayerLifecycleObservation=true -PnativeEntityPromotionObservation=true :test :runGameTestServer\n      - name: Preserve exact-source native acceptance records\n        if: always()\n        run: |\n          mkdir -p addon/build/modern-native-evidence\n          python -c 'import json,os,pathlib; pathlib.Path(\"addon/build/modern-native-evidence/source.json\").write_text(json.dumps({\"source_commit\":os.environ[\"GITHUB_SHA\"],\"scope\":\"Diagnostic original full-profile observations only; not canonical qualification\"},indent=2)+\"\\n\")'\n          if test -f addon/build/gametest-world/gametest-results.xml; then\n            cp addon/build/gametest-world/gametest-results.xml addon/build/modern-native-evidence/full-native.xml\n          fi\n          if test -f addon/build/gametest-without-society/gametest-results.xml; then\n",
+      "literal_identity": {
+        "size_bytes": 1735,
+        "sha256": "95801f5aa105aff224fbc4c9d36937a535680ae4435c4967d32552779b56ff4d",
+        "git_blob": "235c9012d816115a11edd0cde862382bc65c65df"
+      }
+    },
+    {
+      "role": "executed_wrapper",
+      "source": {
+        "size_bytes": 6783,
+        "sha256": "cc10bdfe5b93bdbc9590eef0a87981f462879f2e264327710bf8793dab9546ff",
+        "git_blob": "edcfa7d2e0828ec3225ba6139e415a102f10d0b5"
+      },
+      "first_line": 117,
+      "last_line": 123,
+      "text": "      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-lifecycle-promotion-diagnostic-${{ github.sha }}\n          path: addon/build/modern-native-evidence/\n          if-no-files-found: warn\n          retention-days: 14\n",
+      "literal_identity": {
+        "size_bytes": 319,
+        "sha256": "367a8b274a74a8fe2b3988522e8af232ef51a9b8716358d3fb6e8a0938eb0274",
+        "git_blob": "ea6fe62f0b2c72aaf8b1c4b6c66def84b7fa1436"
+      }
+    }
+  ],
+  "interpretation_constraints": [
+    "first_false and ticking-invoked fields are reset at every beginPredicate and only populated on false operands; terminal null/false does not describe all earlier probes or non-invocation on the successful probe.",
+    "Zero holder bridges and empty snapshot leave 25-child/dependency/continuation state unavailable; per-key factory-return/assignment counters are not a measured successful ChunkResult.",
+    "Shared unbound assignments are global differences since arm, not per-fixture causality.",
+    "Arsenal state fields are separate observation-point reads and hook counts are scoped; empty records do not describe pre-arm/post-close history.",
+    "Successful isolated full-profile report does not repair or qualify a different canonical run."
+  ]
+}

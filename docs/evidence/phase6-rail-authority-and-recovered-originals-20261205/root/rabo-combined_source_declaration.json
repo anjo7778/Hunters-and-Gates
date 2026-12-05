@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "kind": "root-diagnostic-combined-source-declaration",
+  "ready": false,
+  "base": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe6c4225c6a822ad851e24bd97267ede279a3c1b",
+      "beforeSha": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b",
+      "beforeSha": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10e680bf7d391fe6d6a1fdae3db587097cd0f519",
+      "beforeSha": "69947259eb21e97670531d2ce70f5a6081900d31"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d17e7e20f3c598a6bac1658c4ba4827b7f7007ab",
+      "beforeSha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69953c987e45ccec72e859372326875db6fd88bd",
+      "beforeSha": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8b763fb13f8b6d934776aee0b91d63b4056c632",
+      "beforeSha": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2df0418a150d7c4fb1a154fd1a015adc22fca466",
+      "beforeSha": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48c24b1671b01ea92fdc3a420f92bc0c83766e48",
+      "beforeSha": "3e85d43bf1396765eb5caf9db348184867248830"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37dd9dd1db03858a50a639d3e721d33f04b7d922",
+      "beforeSha": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2463c834d44120840a6cbc40218e873d90739f9b",
+      "beforeSha": "09def248a2eb5d7f361f6bad4f92a55024d8cf60"
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c99e214c7f5239e92788a16d50f51444d50dccf",
+      "beforeSha": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240"
+    },
+    {
+      "path": ".github/workflows/phase6-journey-rail-admission-controller.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c98d08af8c4aa9dca644272957901d8fdc1e25c8",
+      "beforeSha": null
+    }
+  ],
+  "native_source_map": {
+    "size_bytes": 2981,
+    "sha256": "7ca5f8bfac3c19bf8652fd129dcc7f8024bbe11226eb91e2f9d0bcfc607ea559",
+    "git_blob": "5f814ae2a7a624b330a32f03c44bd8dca43d81c5"
+  },
+  "fixture_derivation": {
+    "size_bytes": 46649,
+    "sha256": "185da497b3925d7c843e1e43d00412bcc43167ad2fc17e3811d5876cb5fa3691",
+    "git_blob": "533a87f1d9c82f81f2a92c39487fc013665b6542"
+  },
+  "build_derivation": {
+    "size_bytes": 3133,
+    "sha256": "05ac4dac389cefb8cf9d7aed66bcd1940253257a2d59bb09233473888d50f2ba",
+    "git_blob": "27eab58e68a249b5aeb2782685e5b0a598ca9db7"
+  },
+  "wrapper_preparation": {
+    "size_bytes": 2504,
+    "sha256": "efe9e5db01911bddf72e27f34d51c5e694be04f5ed0fd0d7f0e82e7d9da3ed54",
+    "git_blob": "26c334836bb255102c80288a17b787b40f371ce1"
+  },
+  "authority_scope": {
+    "size_bytes": 2004,
+    "sha256": "bbbc25b413280d7c59c7d2b99018e566a74fb359b07e17de5879cbf061776f0c",
+    "git_blob": "62f44cce0604538a286f8e4479b465caf25712c1"
+  },
+  "scope": "Ten default-off source files, shared three-forward build edit and isolated native wrapper. All pre-existing unrelated bytes, including19 canonical workflow files and the prior diagnostic wrapper, must be preserved. Source peers and exact composition peer remain pending before launch."
+}

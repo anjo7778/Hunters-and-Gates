@@ -1,0 +1,825 @@
+{
+  "schema": 1,
+  "kind": "independent_rail_controller_source_peer_static_proof",
+  "checks": 348,
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "before": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "after": {
+        "size_bytes": 22325,
+        "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+        "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+      },
+      "spans": 1,
+      "hunks": 1
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "before": {
+        "size_bytes": 155994,
+        "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+        "git_blob": "3e85d43bf1396765eb5caf9db348184867248830"
+      },
+      "after": {
+        "size_bytes": 163071,
+        "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+        "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+      },
+      "spans": 11,
+      "hunks": 8
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "before": {
+        "size_bytes": 57516,
+        "sha256": "cf705198fa416d5f9457d0015b2eab37cc9180fc83934963d3ef76d9dd72e9f3",
+        "git_blob": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"
+      },
+      "after": {
+        "size_bytes": 58083,
+        "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+        "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+      },
+      "spans": 7,
+      "hunks": 6
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "before": {
+        "size_bytes": 23249,
+        "sha256": "6e7bcec5009299a9d556135e3f34af8bb849492e77ff05f721805ac51cdf182d",
+        "git_blob": "09def248a2eb5d7f361f6bad4f92a55024d8cf60"
+      },
+      "after": {
+        "size_bytes": 28146,
+        "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+        "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+      },
+      "spans": 5,
+      "hunks": 5
+    }
+  ],
+  "spans": 24,
+  "hunks": 20,
+  "protected_blocks": [
+    {
+      "marker": "private boolean nativeWait(",
+      "identity": {
+        "size_bytes": 7601,
+        "sha256": "f5214889b68a7a1335b63a826dfa0877a5e01a096fe924ee6febc36db2d7a2cf",
+        "git_blob": "2b122120f718f4141809d7c92025e2f3353f5be3"
+      }
+    },
+    {
+      "marker": "private void continueRailRiderInput(",
+      "identity": {
+        "size_bytes": 4926,
+        "sha256": "4759456a37ff6aa5af0de6aa64b0f4723580ce7ccfe98eb8be3cb2da87ec38d4",
+        "git_blob": "b8eb79f8fb54bcaf65b94cdeaf1989671fc052eb"
+      }
+    },
+    {
+      "marker": "private void recordRailRiderInput(",
+      "identity": {
+        "size_bytes": 1547,
+        "sha256": "aaee45389a11a2a5abe13e3f62d056c67f073c6106bc9f3e49e7598ccc805bc9",
+        "git_blob": "78b0d13286899487bed2c76552cc19cb83b63d82"
+      }
+    },
+    {
+      "marker": "private boolean guideRailApproach(",
+      "identity": {
+        "size_bytes": 8938,
+        "sha256": "51ed9c26bea85a8f86b1286e8c5af325a5433250d3abab81794d741317617dcd",
+        "git_blob": "4a3a85da2689421bf829e96557a79702b3455744"
+      }
+    },
+    {
+      "marker": "private void holdRailPreparedWindow(",
+      "identity": {
+        "size_bytes": 1291,
+        "sha256": "d7f6c1c0abac920c72f547a233b7311ef544027e69afa935fd7b62eff0c91d0c",
+        "git_blob": "f11363b9cf92d1ed81748230a50efe38480e17f0"
+      }
+    },
+    {
+      "marker": "private void observePreparedRailClosure(",
+      "identity": {
+        "size_bytes": 482,
+        "sha256": "1ce06ef83462345241f9496b53c85b47de00b3746b89ef724c336cf743fc3ea1",
+        "git_blob": "20f163fe0efd5d230152802a359d95850557f1fb"
+      }
+    },
+    {
+      "marker": "private void recordRailPreparation(",
+      "identity": {
+        "size_bytes": 2572,
+        "sha256": "8b29a4f427f6f171c3540339f53da848cead54d8cc814443afa3e28c94a7e016",
+        "git_blob": "8f82241fd1aaea1fdb2d413697e3261a2d9c1e32"
+      }
+    },
+    {
+      "marker": "private void observeRailGuide(",
+      "identity": {
+        "size_bytes": 632,
+        "sha256": "4a1ac03825c636c2f7d78513f4c51b25186c5233bccad5c35191b3019fc9bf40",
+        "git_blob": "e236de7bed227a748895a58430d01775b0ee444b"
+      }
+    },
+    {
+      "marker": "private static boolean sameRailDoor(",
+      "identity": {
+        "size_bytes": 216,
+        "sha256": "ae4cd6f57dcfae6f115ef242275ff8ef6fb9a9833cde3a73b907897df434df12",
+        "git_blob": "c2a86e6eeab09dd2d450ffbab2ec588f445602cc"
+      }
+    },
+    {
+      "marker": "private static void invalidateRailPath(",
+      "identity": {
+        "size_bytes": 262,
+        "sha256": "823f5fe6e1b0111d2a29afcf62812b4db1751364dcab102659625bf5d0615cd0",
+        "git_blob": "1c2f483bb1a8a83377789bae99ee8e15b501bc19"
+      }
+    },
+    {
+      "marker": "private static boolean onRailApproachSegment(",
+      "identity": {
+        "size_bytes": 512,
+        "sha256": "53d667cbee6029493467687de5529485292a392ab549c684502fd19263b21521",
+        "git_blob": "e4d0f0117fea60175ccddada3c91911dd5b834c6"
+      }
+    },
+    {
+      "marker": "private List<RailSupport> railSupports(",
+      "identity": {
+        "size_bytes": 1821,
+        "sha256": "1df4081eb9366ad753d69675da9e156b73f17c222c65abcfc84bcf3953c4b6e9",
+        "git_blob": "c5ae21fe4acee46d9b9f22fda84003ffe43a989b"
+      }
+    },
+    {
+      "marker": "private void recordRailApproach(",
+      "identity": {
+        "size_bytes": 1981,
+        "sha256": "b7910b6fa41a06c3cd7c318b61b374da5cee8aed7672f8e68db8dba417f7028c",
+        "git_blob": "e954a4fe9c30998cf8321c5b0b167795adef9343"
+      }
+    },
+    {
+      "marker": "private boolean atAirDoorPad(",
+      "identity": {
+        "size_bytes": 430,
+        "sha256": "283ece4e98f78f5fad3fbf029ed33039dfe394a6d9939b97584357b4af2551c5",
+        "git_blob": "cbb18d905b1a5e350067a5897e1aca7324a00c82"
+      }
+    },
+    {
+      "marker": "private boolean guideAirApproach(",
+      "identity": {
+        "size_bytes": 5734,
+        "sha256": "5c22854ffe1965c4d7a206c6e26ce7c464eac35854161fdfeb214aaf46e7e7f9",
+        "git_blob": "c3a6c7749f1d7bed32af67f4ae04261b7b571d5d"
+      }
+    },
+    {
+      "marker": "private boolean ferryContextMatches(",
+      "identity": {
+        "size_bytes": 325,
+        "sha256": "9d6b3c705b730de6f9ee1ee340431dba0df0714e5dc88c817b4217412730dc7f",
+        "git_blob": "042bcf3d9330f7677ddab548dcddc9b0178bf821"
+      }
+    },
+    {
+      "marker": "private void resetFerryPreparation(",
+      "identity": {
+        "size_bytes": 327,
+        "sha256": "d112ca82b2d5aac5e314e8bc53e2652b6741922170a5264c3a99c0ed0a7ff96f",
+        "git_blob": "804e91dd9fa7c04e31cee568a20b70a652227efa"
+      }
+    },
+    {
+      "marker": "private boolean ferrySupportMatches(",
+      "identity": {
+        "size_bytes": 722,
+        "sha256": "0137cbeca99667e2b223f683629574115ed07dc7071ea3702ac705fb2d5677fa",
+        "git_blob": "ea95d5dc5c06fc277087ff92b77e364245e7dc84"
+      }
+    },
+    {
+      "marker": "private boolean holdFerryPreparation(",
+      "identity": {
+        "size_bytes": 1751,
+        "sha256": "f88577759d19c66877877cb2b8e12f2344489caadc777287a97c04e634aa5a63",
+        "git_blob": "bf11dd08d2f138cec2fd837827f13156796d62b8"
+      }
+    },
+    {
+      "marker": "private boolean releaseFerryEntry(",
+      "identity": {
+        "size_bytes": 1001,
+        "sha256": "360fec4d813e00cac5df9e68c9f8211786116382719c6e3510fceafc8ff6c34e",
+        "git_blob": "2aee76e8712346e9eceaf682f03e6e263a12265d"
+      }
+    },
+    {
+      "marker": "static final class FrozenObservation {",
+      "identity": {
+        "size_bytes": 2443,
+        "sha256": "bde69425e9085398ef83ac2e9868fc7acd0345ad299e409ebc588a5a1e351f8a",
+        "git_blob": "8499005ec759fc041244f35471e81c63eaca9feb"
+      }
+    },
+    {
+      "marker": "FrozenObservation openCharterObservation(",
+      "identity": {
+        "size_bytes": 380,
+        "sha256": "2460cf76feb9f9e08fcb6c739b874856b2bbe87bcbc986a9c490b2f29f0ad0d3",
+        "git_blob": "d4c11eb7f61f77cd03361c542d977be5f950f2ee"
+      }
+    },
+    {
+      "marker": "void charterObservationUnavailable(",
+      "identity": {
+        "size_bytes": 458,
+        "sha256": "c403a586f19b42df2719a0515356ab8993246aa60e8071436b7119edb3c5e507",
+        "git_blob": "e16b6a779ab7d076bdca3103376c1c3a75849b9e"
+      }
+    },
+    {
+      "marker": "String charterObservationJson(",
+      "identity": {
+        "size_bytes": 128,
+        "sha256": "f6159d4c5c23fb0782935be354fc0e538c5ac61609d2486b7b83ab014d3cab4d",
+        "git_blob": "c4e88d73465f0f321eb9379bfeb1f99d1ed6344c"
+      }
+    },
+    {
+      "marker": "private void closeCharterObservation(",
+      "identity": {
+        "size_bytes": 179,
+        "sha256": "a4d618be573c43821d5963a88cd9a1309a59c236f6af0b040850b787de432e0d",
+        "git_blob": "b3918b255c4a16a965808df7de020109b66ec825"
+      }
+    },
+    {
+      "marker": "private void monitor()",
+      "identity": {
+        "size_bytes": 574,
+        "sha256": "4bcc04e8039e3f55300e5b1337a2314ba805d75f7a7bcf8daf9107f59e89121b",
+        "git_blob": "440b08fab76bdb102e42223b69545b52119d83e5"
+      }
+    },
+    {
+      "marker": "whole deadline state suffix",
+      "identity": {
+        "size_bytes": 5579,
+        "sha256": "911a027ad637fd5fde2e5eaf657060a7088772ec1ab2e873392b61769f0bd06b",
+        "git_blob": "ad50835ff3429bfbc8784ce4dff2ad5fa2086466"
+      }
+    },
+    {
+      "marker": "whole original posture/native-wait/later tail",
+      "identity": {
+        "size_bytes": 40155,
+        "sha256": "abffd99fc52d54356aa14fe95f10c53667c288992780fcf1d748eb3ae93866fb",
+        "git_blob": "c17a9a4055f167436930b28acc2b62006202fcd0"
+      }
+    }
+  ],
+  "projection": {
+    "source": {
+      "size_bytes": 22325,
+      "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+      "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    "scope": "Pure text/source-derived Gson-compatible JSON model, not JVM or hosted execution. Runtime full serialized size/line refusal is authoritative.",
+    "cases": [
+      {
+        "name": "full_24_role_ascii",
+        "rows": 24,
+        "allowed": true,
+        "raw": {
+          "bytes": 61139,
+          "lines": 554,
+          "max_line_utf16": 298
+        },
+        "bound": {
+          "bytes": 62311,
+          "line": 364
+        },
+        "emitted": {
+          "bytes": 61139,
+          "lines": 554,
+          "max_line_utf16": 298
+        },
+        "actual_parent_added_bytes": 62289,
+        "max_line": 300,
+        "round_trip": true,
+        "refusal": false
+      },
+      {
+        "name": "full_24_role_widest_finite_ascii",
+        "rows": 24,
+        "allowed": false,
+        "raw": {
+          "bytes": 79787,
+          "lines": 626,
+          "max_line_utf16": 293
+        },
+        "bound": {
+          "bytes": 81103,
+          "line": 359
+        },
+        "emitted": {
+          "bytes": 374,
+          "lines": 14,
+          "max_line_utf16": 43
+        },
+        "actual_parent_added_bytes": 444,
+        "max_line": 45,
+        "round_trip": null,
+        "refusal": true
+      },
+      {
+        "name": "full_24_role_escaped",
+        "rows": 24,
+        "allowed": false,
+        "raw": {
+          "bytes": 128771,
+          "lines": 746,
+          "max_line_utf16": 343
+        },
+        "bound": {
+          "bytes": 130327,
+          "line": 409
+        },
+        "emitted": {
+          "bytes": 375,
+          "lines": 14,
+          "max_line_utf16": 43
+        },
+        "actual_parent_added_bytes": 445,
+        "max_line": 45,
+        "round_trip": null,
+        "refusal": true
+      },
+      {
+        "name": "full_24_role_line_escape",
+        "rows": 24,
+        "allowed": false,
+        "raw": {
+          "bytes": 88139,
+          "lines": 554,
+          "max_line_utf16": 514
+        },
+        "bound": {
+          "bytes": 89311,
+          "line": 580
+        },
+        "emitted": {
+          "bytes": 374,
+          "lines": 14,
+          "max_line_utf16": 43
+        },
+        "actual_parent_added_bytes": 444,
+        "max_line": 45,
+        "round_trip": null,
+        "refusal": true
+      },
+      {
+        "name": "surrogate_prefix_and_nonfinite",
+        "rows": 24,
+        "allowed": false,
+        "raw": {
+          "bytes": 73883,
+          "lines": 602,
+          "max_line_utf16": 295
+        },
+        "bound": {
+          "bytes": 75151,
+          "line": 361
+        },
+        "emitted": {
+          "bytes": 374,
+          "lines": 14,
+          "max_line_utf16": 43
+        },
+        "actual_parent_added_bytes": 444,
+        "max_line": 45,
+        "round_trip": null,
+        "refusal": true
+      },
+      {
+        "name": "single_row_line_refusal",
+        "rows": 1,
+        "allowed": false,
+        "raw": {
+          "bytes": 8679,
+          "lines": 252,
+          "max_line_utf16": 514
+        },
+        "bound": {
+          "bytes": 9247,
+          "line": 580
+        },
+        "emitted": {
+          "bytes": 373,
+          "lines": 14,
+          "max_line_utf16": 43
+        },
+        "actual_parent_added_bytes": 443,
+        "max_line": 45,
+        "round_trip": null,
+        "refusal": true
+      },
+      {
+        "name": "single_row_surrogate_and_nonfinite",
+        "rows": 1,
+        "allowed": true,
+        "raw": {
+          "bytes": 8085,
+          "lines": 254,
+          "max_line_utf16": 295
+        },
+        "bound": {
+          "bytes": 8657,
+          "line": 361
+        },
+        "emitted": {
+          "bytes": 8085,
+          "lines": 254,
+          "max_line_utf16": 295
+        },
+        "actual_parent_added_bytes": 8635,
+        "max_line": 297,
+        "round_trip": true,
+        "refusal": false
+      }
+    ],
+    "posture": {
+      "copies": 44,
+      "actual_added_bytes": 37224,
+      "byte_bound": 67584,
+      "line_bound": 232
+    },
+    "combined_component_and_posture_bound": 133120
+  },
+  "semantics": "Original local/read/posture evaluations, nativeWait and acceptance guards are preserved; passive returned-result accessors are separate. Context/step/owner-bound pure publication, scalar retention and actual-parent byte/line bounds reviewed. No installed/native runtime claim.",
+  "limits": "Static text/hash/reconstruction and JavaScript serialization projection only; no Java/native/factory execution, original endpoint, ref or tree action.",
+  "check_labels": [
+    "unified path equality",
+    "only known patch metadata",
+    "only known patch metadata",
+    "only known patch metadata",
+    "only known patch metadata",
+    "hunk has section",
+    "unified path equality",
+    "only known patch metadata",
+    "only known patch metadata",
+    "only known patch metadata",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "unified path equality",
+    "only known patch metadata",
+    "only known patch metadata",
+    "only known patch metadata",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "unified path equality",
+    "only known patch metadata",
+    "only known patch metadata",
+    "only known patch metadata",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "hunk has section",
+    "exact patch file set",
+    "complete source bodies addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+    "whole baseline identity addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+    "whole candidate identity addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+    "sequential original span",
+    "sequential inverse span",
+    "whole indexed round trip addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+    "exact unified path",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "whole unified round trip addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+    "complete source bodies addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "whole baseline identity addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "whole candidate identity addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "whole indexed round trip addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "exact unified path",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "whole unified round trip addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "complete source bodies addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+    "whole baseline identity addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+    "whole candidate identity addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "whole indexed round trip addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+    "exact unified path",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "whole unified round trip addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+    "complete source bodies addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+    "whole baseline identity addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+    "whole candidate identity addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential original span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "sequential inverse span",
+    "whole indexed round trip addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+    "exact unified path",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "hunk ordered position",
+    "hunk line counts",
+    "hunk whole source/context equality",
+    "whole unified round trip addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+    "controller expected24 spans/20 hunks",
+    "unique block private boolean nativeWait(",
+    "unique block private boolean nativeWait(",
+    "protected complete definition private boolean nativeWait(",
+    "unique block private void continueRailRiderInput(",
+    "unique block private void continueRailRiderInput(",
+    "protected complete definition private void continueRailRiderInput(",
+    "unique block private void recordRailRiderInput(",
+    "unique block private void recordRailRiderInput(",
+    "protected complete definition private void recordRailRiderInput(",
+    "unique block private boolean guideRailApproach(",
+    "unique block private boolean guideRailApproach(",
+    "protected complete definition private boolean guideRailApproach(",
+    "unique block private void holdRailPreparedWindow(",
+    "unique block private void holdRailPreparedWindow(",
+    "protected complete definition private void holdRailPreparedWindow(",
+    "unique block private void observePreparedRailClosure(",
+    "unique block private void observePreparedRailClosure(",
+    "protected complete definition private void observePreparedRailClosure(",
+    "unique block private void recordRailPreparation(",
+    "unique block private void recordRailPreparation(",
+    "protected complete definition private void recordRailPreparation(",
+    "unique block private void observeRailGuide(",
+    "unique block private void observeRailGuide(",
+    "protected complete definition private void observeRailGuide(",
+    "unique block private static boolean sameRailDoor(",
+    "unique block private static boolean sameRailDoor(",
+    "protected complete definition private static boolean sameRailDoor(",
+    "unique block private static void invalidateRailPath(",
+    "unique block private static void invalidateRailPath(",
+    "protected complete definition private static void invalidateRailPath(",
+    "unique block private static boolean onRailApproachSegment(",
+    "unique block private static boolean onRailApproachSegment(",
+    "protected complete definition private static boolean onRailApproachSegment(",
+    "unique block private List<RailSupport> railSupports(",
+    "unique block private List<RailSupport> railSupports(",
+    "protected complete definition private List<RailSupport> railSupports(",
+    "unique block private void recordRailApproach(",
+    "unique block private void recordRailApproach(",
+    "protected complete definition private void recordRailApproach(",
+    "unique block private boolean atAirDoorPad(",
+    "unique block private boolean atAirDoorPad(",
+    "protected complete definition private boolean atAirDoorPad(",
+    "unique block private boolean guideAirApproach(",
+    "unique block private boolean guideAirApproach(",
+    "protected complete definition private boolean guideAirApproach(",
+    "unique block private boolean ferryContextMatches(",
+    "unique block private boolean ferryContextMatches(",
+    "protected complete definition private boolean ferryContextMatches(",
+    "unique block private void resetFerryPreparation(",
+    "unique block private void resetFerryPreparation(",
+    "protected complete definition private void resetFerryPreparation(",
+    "unique block private boolean ferrySupportMatches(",
+    "unique block private boolean ferrySupportMatches(",
+    "protected complete definition private boolean ferrySupportMatches(",
+    "unique block private boolean holdFerryPreparation(",
+    "unique block private boolean holdFerryPreparation(",
+    "protected complete definition private boolean holdFerryPreparation(",
+    "unique block private boolean releaseFerryEntry(",
+    "unique block private boolean releaseFerryEntry(",
+    "protected complete definition private boolean releaseFerryEntry(",
+    "unique block static final class FrozenObservation {",
+    "unique block static final class FrozenObservation {",
+    "protected complete definition static final class FrozenObservation {",
+    "unique block FrozenObservation openCharterObservation(",
+    "unique block FrozenObservation openCharterObservation(",
+    "protected complete definition FrozenObservation openCharterObservation(",
+    "unique block void charterObservationUnavailable(",
+    "unique block void charterObservationUnavailable(",
+    "protected complete definition void charterObservationUnavailable(",
+    "unique block String charterObservationJson(",
+    "unique block String charterObservationJson(",
+    "protected complete definition String charterObservationJson(",
+    "unique block private void closeCharterObservation(",
+    "unique block private void closeCharterObservation(",
+    "protected complete definition private void closeCharterObservation(",
+    "unique block private void monitor()",
+    "unique block private void monitor()",
+    "protected complete definition private void monitor()",
+    "whole original deadline state suffix exact",
+    "entire original posture/native-wait/later acceptance tail exact",
+    "original call count VehicleRidingMovement.isRiding(",
+    "original call count server.submit(",
+    "original call count leg.railPending.isDone(",
+    "original call count leg.railPending.join(",
+    "original lazy two field evaluations and one local query",
+    "unique block private boolean walkIntoVehicle(",
+    "original nativeWait before local query",
+    "exact scalar-before-clear point",
+    "unique block private void observeRailBoarding(",
+    "server read assignment remains original argument position before original posture",
+    "opaque scope captured at original submission",
+    "returned Reading bridge after all original sample fields",
+    "unique block private void observeRailControllerReading(",
+    "passive returned getter/publication failures contained",
+    "corrected actual-consumption signature and scope guard",
+    "no helper native/future/control operation",
+    "unchanged approved scalar caps",
+    "default-off complete-fixture-only ownership",
+    "unique block static final class RailControllerPublication {",
+    "pure slot has no observer/native/report-lock callback",
+    "version/context/owner/phase reject late publication",
+    "unique block private Context accepts(",
+    "unique block private Context accepts(",
+    "late completion cannot create context",
+    "unique block static void close(",
+    "unique block static void close(",
+    "helper close clears retained contexts and closes slot",
+    "requested zero distinguished from false return",
+    "separate posture parent bound",
+    "producer and pure slot agree actual parent size reserve",
+    "producer and slot agree parent line reserve",
+    "complete final seven-case projection replay",
+    "full four-context24-row lossless parent projection",
+    "line-only refusal below byte cap",
+    "surrogate/nonfinite accepted round trip",
+    "accepted incomplete identity/nonfinite flags preserved",
+    "all original44 duplicated posture appearances projected separately"
+  ]
+}

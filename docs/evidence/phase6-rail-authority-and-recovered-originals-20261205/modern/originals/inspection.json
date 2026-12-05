@@ -1,0 +1,730 @@
+{
+  "schema": 1,
+  "kind": "original_modern42f07_lifecycle_promotion_custody_only",
+  "inspection_complete": true,
+  "native_acceptance_granted": false,
+  "source": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "source_tree": "6cf7a5ad088d812605ce8eacf3cce9dc3c9e4068",
+  "source_parents": [
+    "09bf2e88bcfdee7316a74889e3f73fceed1ba675"
+  ],
+  "source_checkout_role": "push_head",
+  "event_head": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "base_commit": null,
+  "inspection_commit": "7f3a41474accefd9f214742cf30609dd88320980",
+  "fixed_original_spec": {
+    "schema": 1,
+    "ready": true,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+    "source_tree": "6cf7a5ad088d812605ce8eacf3cce9dc3c9e4068",
+    "event_head": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+    "base_commit": null,
+    "pull_request": null,
+    "source_event": "push",
+    "source_branch": "diagnostic/phase6-combined157af-modern-observer-compatibility-20261205",
+    "source_workflow": ".github/workflows/phase6-combined157af-modern-lifecycle-promotion.yml",
+    "run_id": 47519931456,
+    "run_attempt": 1,
+    "run_terminal_required": true,
+    "run_conclusion": "success",
+    "job_id": 145673767055,
+    "job_name": "observe-original-modern-full-profile",
+    "job_conclusion": "success",
+    "artifact_id": 15933227433,
+    "artifact_name": "huntersgates-modern-lifecycle-promotion-diagnostic-42f07e78c0ed0fde926e70c55bb56d03585631a9",
+    "artifact_bytes": 35699,
+    "artifact_sha256": "fbf991296a981f095c69925b6e9ae6c77c953524245d5bc000724363fe1e4595",
+    "helper_branch": "diagnostic/phase6-modern42f07-lifecycle-promotion-originals-20261205",
+    "helper_parent": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+    "original_full_job_log": {
+      "state": "retrieval_failed",
+      "git_blob": null,
+      "bytes": null,
+      "sha256": null,
+      "original_request_count": 1,
+      "endpoint_consumed": true,
+      "retry_allowed": false,
+      "retrieval_receipt_blob": "b777b672b8599dbb2803100d144f8d312b395553",
+      "consumed_receipt_blob": "8cb9b1e0b74b3a80a5a4f417a5b15a17f06d708a",
+      "intent_blob": "590f17bc176bb5b373b8f09c436a64e7877954ab",
+      "scope": "Root's sole original full-job-log retrieval returned Transport closed and is permanently consumed. The tool error is not a native job log. This reader never requests that log or an alternate original endpoint."
+    },
+    "source_parents": [
+      "09bf2e88bcfdee7316a74889e3f73fceed1ba675"
+    ],
+    "source_checkout_role": "push_head",
+    "required_job_steps": [
+      {
+        "number": 5,
+        "name": "Verify pinned complete native city and transport dependencies",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Preserve exact-source native acceptance records",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "terminal_metadata_blob": "1011b857d0e37be8528f05f84e04797df072d9a0",
+    "artifact_metadata_blob": "f0863d108a7b1bd8db2bebc37c885fe480366d14"
+  },
+  "original_run_snapshot": {
+    "status": "completed",
+    "conclusion": "success",
+    "terminal_required": true,
+    "scope": "Exact corrected push run and native diagnostic job are terminal and bound to the fixed specification."
+  },
+  "original_job_conclusion": "success",
+  "original_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-05T12:30:54Z",
+      "completed_at": "2026-12-05T12:30:55Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-05T12:30:55Z",
+      "completed_at": "2026-12-05T12:31:00Z"
+    },
+    {
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-05T12:31:00Z",
+      "completed_at": "2026-12-05T12:31:00Z"
+    },
+    {
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-05T12:31:00Z",
+      "completed_at": "2026-12-05T12:31:01Z"
+    },
+    {
+      "name": "Verify pinned complete native city and transport dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-05T12:31:01Z",
+      "completed_at": "2026-12-05T12:31:04Z"
+    },
+    {
+      "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-05T12:31:04Z",
+      "completed_at": "2026-12-05T12:48:38Z"
+    },
+    {
+      "name": "Preserve exact-source native acceptance records",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-05T12:48:38Z",
+      "completed_at": "2026-12-05T12:48:38Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-05T12:48:38Z",
+      "completed_at": "2026-12-05T12:48:39Z"
+    },
+    {
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14,
+      "started_at": "2026-12-05T12:48:39Z",
+      "completed_at": "2026-12-05T12:48:39Z"
+    },
+    {
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15,
+      "started_at": "2026-12-05T12:48:39Z",
+      "completed_at": "2026-12-05T12:48:39Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16,
+      "started_at": "2026-12-05T12:48:39Z",
+      "completed_at": "2026-12-05T12:48:40Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-05T12:48:40Z",
+      "completed_at": "2026-12-05T12:48:40Z"
+    }
+  ],
+  "original_zip": {
+    "bytes": 35699,
+    "sha256": "fbf991296a981f095c69925b6e9ae6c77c953524245d5bc000724363fe1e4595",
+    "git_blob": "5aadd56b81794a97699bca2270d7bcf40fec0508"
+  },
+  "original_zip_retained_in_inspection_artifact": "original.zip",
+  "members": [
+    {
+      "name": "full-arsenal-player-lifecycle-observation.json",
+      "directory": false,
+      "crc32": "d42546f7",
+      "bytes": 4707,
+      "sha256": "59c88b57195deb89db03128d3b6a32264e54def7d29241268b5f09abf565278f",
+      "git_blob": "c0bb31ebdcee2c2946eca269be0eeca2c6345c36"
+    },
+    {
+      "name": "full-coarse-survey-cost.json",
+      "directory": false,
+      "crc32": "3cf1542c",
+      "bytes": 1069,
+      "sha256": "f2b86f524d71f5ba5eaad006fb3b905ad1b113256bd3f0065941b6d20c450f50",
+      "git_blob": "3c7c7de2c1e75d070dba53ea30843de2175be068"
+    },
+    {
+      "name": "full-native.xml",
+      "directory": false,
+      "crc32": "55ab27ab",
+      "bytes": 133151,
+      "sha256": "f7cad9dce03f6d0da5a38dc39b86fa5fc1bc03e15c0ac8e41d0dd285eb77010f",
+      "git_blob": "49695bfd1f20d1fee47e46fb1db4a3a5e2e09b99"
+    },
+    {
+      "name": "full-residence--4915871_-60_-7307574-entity-promotion.json",
+      "directory": false,
+      "crc32": "f0629dcd",
+      "bytes": 2459,
+      "sha256": "57d1aa6452ad5e92d0d450943a56be45726be2d999cc5381d557a5bac2595ac7",
+      "git_blob": "2dca5010a71a6a9f1b5a6cdffc1a78ffea8b5a26"
+    },
+    {
+      "name": "full-roadside-recovery--4915858_-60_-7307612-entity-promotion.json",
+      "directory": false,
+      "crc32": "854eb638",
+      "bytes": 2575,
+      "sha256": "491df159a67e1047c9bdcddd65a62895095227d6e792e96c93444a32e18b28d6",
+      "git_blob": "56dd426aa09b97ef62857d221575affbd410d492"
+    },
+    {
+      "name": "full-terrain-cost.json",
+      "directory": false,
+      "crc32": "a8cee20d",
+      "bytes": 301,
+      "sha256": "86ff03dae77da8063f1c62d69cf6270b1c2b99f97f5b6e2a5115da2d2ddc1fe6",
+      "git_blob": "b18b9b737a15aa030c3b76927d7773193ad8db18"
+    },
+    {
+      "name": "full-weapon-funds-observations.log",
+      "directory": false,
+      "crc32": "7e007917",
+      "bytes": 65217,
+      "sha256": "de4d535c7c1f97f7c699470609c908656788a4ef42b1be25bc28eca253adb824",
+      "git_blob": "8b896c769207c992a41526e3934a532289967839"
+    },
+    {
+      "name": "source.json",
+      "directory": false,
+      "crc32": "3e7fd0f2",
+      "bytes": 160,
+      "sha256": "647958382cb235158d94825be59104c113707cd4d439b56f1cad93110982e05a",
+      "git_blob": "9dd14f645335d189434eff5d82c6016886aed41e"
+    },
+    {
+      "name": "weapon-funds-retention.json",
+      "directory": false,
+      "crc32": "02c2aa04",
+      "bytes": 1305,
+      "sha256": "444f6c0e24eb9bebe8c497ecf338d62dd077ac363d39c94b7ecd3b1681218e4b",
+      "git_blob": "02615509cea1383faeb39e9076473cf99a3118a3"
+    }
+  ],
+  "all_member_crcs_checked": true,
+  "canonical_collector_report_sources": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 71574,
+      "sha256": "ced61f1eb60bb0184ad6cfc00b5039f3226e5e569fb4a14e59a5b79655f8c26c",
+      "git_blob": "b5652d3d1030f4bb172713dfebfbd7a58a428e1f"
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "bytes": 10880,
+      "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+      "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "bytes": 16120,
+      "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+      "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "bytes": 1416,
+      "sha256": "31f527f9c55605ecb281526d4d5c8a60864c0057f79a2a1df96888b96c725442",
+      "git_blob": "facef59822613d4d08cf13a72a7c09bf4346b382"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "bytes": 42643,
+      "sha256": "3202d1ab2e1539ce1687fd07888cbe48867b904b0b4b440c7ada05bec909304d",
+      "git_blob": "419f10b24c478b08056392b79614a76c10df41c4"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "bytes": 961,
+      "sha256": "35c1c4c2b4da347a648227d73cebf127f14c7932ef7a77d4d6e619c26c0544bb",
+      "git_blob": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "bytes": 3740,
+      "sha256": "de1fe73c59d2374c101dfa0c89ecb85ac362e894d4e8f21072259e4922afb024",
+      "git_blob": "83fedfaf89216647143e41d13b3dd7f277d553a1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "bytes": 828,
+      "sha256": "413aae43b270d17a71a311f42c75d1aad496a5c11538dec336e4e5f4b89a962a",
+      "git_blob": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "bytes": 1256,
+      "sha256": "2e3a1ccf69ea7ed0ed8f29c62a539b66ddffd2d3d81aa00400d12824c2191df1",
+      "git_blob": "a44a90c6169682fe1cfcb3d2e52e393c18072497"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "bytes": 1208,
+      "sha256": "4f67fd562994cb23db85ce6a0068283d8d3725648aed268653e092102372ef42",
+      "git_blob": "a47148f4ed632f888073a31084cc15a34b665c95"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "bytes": 2053,
+      "sha256": "1d2dbd36e943a083584a9ffbdf1fedca13b3c20fc29ad8c2e725e609c9413c7e",
+      "git_blob": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "bytes": 944,
+      "sha256": "24afbe5a6d0d595eebff3de56b2c534b938177ffba89d0a9234ed838e9a8f39c",
+      "git_blob": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "bytes": 565,
+      "sha256": "df364f025acb5e10806f20b16a4194b4be95ba3cb1c880076cdda5b07ebf350a",
+      "git_blob": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "bytes": 30661,
+      "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+      "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "bytes": 1353,
+      "sha256": "d5a6784e15b55a382bceb3c3f1e45017bba2d43a91be2bceed1706d7dbcb81fb",
+      "git_blob": "394a8e826c907358a592bf35f45dbc555b2d4857"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityPromotionObservation.java",
+      "bytes": 38003,
+      "sha256": "584278b35a96b516dc13e4db969d98dbb6506463211f12403ca140d11cfbd655",
+      "git_blob": "2fcd47e14ade14cdf367dd7df40b3d6515a3b292"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkMapMixin.java",
+      "bytes": 5477,
+      "sha256": "d68b6ba0e2a1e5f792ec1846b5271cba44f0c3fb45b05b86e41354d7e7f43c81",
+      "git_blob": "2a6c4aa6e78ddc24f37491aafa9efee9732adcb3"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionChunkHolderMixin.java",
+      "bytes": 3621,
+      "sha256": "f039872cc1dc1de598e2c4d008db2c858ce4a745f7453e37e833c827e25b2eae",
+      "git_blob": "c3d726341199622f83c718324a8e929ee473a8e4"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionFinishMixin.java",
+      "bytes": 834,
+      "sha256": "7acdfd9ff15a264b4c8ddf479b812d540a50336b3b4c506f59ca46fde9c93e16",
+      "git_blob": "716b9b99561d6b4d019669072f37db75797f9833"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeEntityPromotionPlugin.java",
+      "bytes": 963,
+      "sha256": "2c1a47031a4c700bb4b5c839e5a14ef32d81f3c714c158361eec1cc5a3336ae3",
+      "git_blob": "d449125dd4f20fc7f7b37874c5ff315baa6f4d99"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.entity_promotion_observation.mixins.json",
+      "bytes": 393,
+      "sha256": "61eb55df405936f8603cf4c860016f8b721225205754a016618ca0cd92fc28e0",
+      "git_blob": "1c380b4a5583ee511489e636d101c4e1d14c6bdb"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "bytes": 24153,
+      "sha256": "54313aca035bbb4207a9e4cacfb2b75ac838af3860e9b11ecb4b66f98d9e01d6",
+      "git_blob": "b50f040b57b192378a0ccea568cc4aa75fe09a7d"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "bytes": 123642,
+      "sha256": "c76482bf97ac1551f8b2350e639c71229e5f4999fd375c2804ecc630108f0d8a",
+      "git_blob": "5d354e84ad0e0703b2e5c5b77c967971bdbb27ee"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "bytes": 16503,
+      "sha256": "a82092e2e61428945f563253bd7be8b14495bf8cb9d32854369edb1d91682673",
+      "git_blob": "0851ffd7b57baad114b7b1b2d737fa742922a559"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "bytes": 8648,
+      "sha256": "6994269993d669969dd033e4ea7e0f7af591b60d50344bb0ac1149f851d481c0",
+      "git_blob": "9f83841722d02ace5e6eff2f61b0b6f55d64fef3"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalPlayerLifecycleObservation.java",
+      "bytes": 29195,
+      "sha256": "88408da26a5c675a5302c6e9d7a8fd31d28908b23ff05d01472c1e69a2fd8099",
+      "git_blob": "8a811b3a2f177fa701878133aeb32063139b599b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerDeathObservationMixin.java",
+      "bytes": 2143,
+      "sha256": "3568ffe7cc38fb39b49a9d347a771b7e57c94d53d39f85c6c3940eee5d63e804",
+      "git_blob": "9070aaf11e51d753cb792fbafc0034da1c578477"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerRemovalObservationMixin.java",
+      "bytes": 1234,
+      "sha256": "97cc41d602481275db1918a35967aad10feb5a1ca1c6ff2a893935b4beff3f26",
+      "git_blob": "154df4da275d26715847bea7499edda0a6b76301"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerTestFinishObservationMixin.java",
+      "bytes": 861,
+      "sha256": "b6fa78f6f24c806bbd0f5c6642af169db02530f44135bfb377d1f158d0f8f1d5",
+      "git_blob": "cf3762b43a9d1386c79b8eda0f67ad32d455667e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalPlayerLifecycleObservationPlugin.java",
+      "bytes": 977,
+      "sha256": "ea24b2b139e0f31839f8ee60c25abff7ec07346c8efcd432dcda2bbea00fd6f4",
+      "git_blob": "f9b2337617c4b4e28a1575b95bc1cc1331fbb6b1"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json",
+      "bytes": 411,
+      "sha256": "ce0496101a1c5fc36e54d0381784f4dd8b0d005cee3a2a6ca724818ae0c8376c",
+      "git_blob": "8385c143e875fbee3b187bf94caed346e097e525"
+    },
+    {
+      "path": ".github/workflows/phase6-combined157af-modern-lifecycle-promotion.yml",
+      "bytes": 6783,
+      "sha256": "cc10bdfe5b93bdbc9590eef0a87981f462879f2e264327710bf8793dab9546ff",
+      "git_blob": "edcfa7d2e0828ec3225ba6139e415a102f10d0b5"
+    }
+  ],
+  "all_original_member_hashes_unchanged_after_inspection": true,
+  "original_zip_hash_unchanged_after_inspection": true,
+  "source_checkout_clean_before_and_after": true,
+  "selected_original_exports": [
+    {
+      "name": "full-native.xml",
+      "output": "original-full-native.xml.gz",
+      "role": "original_full_profile_native_report",
+      "content_kind": "utf8_xml",
+      "limit": 8388608,
+      "original": {
+        "bytes": 133151,
+        "sha256": "f7cad9dce03f6d0da5a38dc39b86fa5fc1bc03e15c0ac8e41d0dd285eb77010f",
+        "git_blob": "49695bfd1f20d1fee47e46fb1db4a3a5e2e09b99"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 27457,
+        "sha256": "70bd4b0dd62a3a33aa73362f4727d14dbf56c82521f006ace20d9472373f2a97",
+        "git_blob": "4db3008ed00d99cf54420468ea7ba8d9fdceda8b"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "source.json",
+      "output": "original-source.json.gz",
+      "role": "original_collector_source_record",
+      "content_kind": "utf8_json",
+      "limit": 8388608,
+      "original": {
+        "bytes": 160,
+        "sha256": "647958382cb235158d94825be59104c113707cd4d439b56f1cad93110982e05a",
+        "git_blob": "9dd14f645335d189434eff5d82c6016886aed41e"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 153,
+        "sha256": "faf1c242d6dcaf5717285c56499ec92774fd0e3a799a7491833ed606fe0bcb9f",
+        "git_blob": "ca4f6ef16dc7262e017968d421bb517c742f0e71"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "full-arsenal-player-lifecycle-observation.json",
+      "output": "original-full-arsenal-player-lifecycle-observation.json.gz",
+      "role": "original_full_profile_arsenal_player_lifecycle",
+      "content_kind": "utf8_json",
+      "limit": 32768,
+      "original": {
+        "bytes": 4707,
+        "sha256": "59c88b57195deb89db03128d3b6a32264e54def7d29241268b5f09abf565278f",
+        "git_blob": "c0bb31ebdcee2c2946eca269be0eeca2c6345c36"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 1529,
+        "sha256": "6fbccd9798ef8c17ebc12df65ef0df64bdb67d62060cb9702d593294d9a0c397",
+        "git_blob": "076971dea45f644acbe1f810394a4788ccd089fd"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "full-roadside-recovery-entity-promotion.json",
+      "output": "original-full-roadside-recovery-entity-promotion.json.gz",
+      "role": "original_full_profile_roadside_entity_promotion",
+      "content_kind": "utf8_json",
+      "limit": 32768,
+      "selection_resolution": {
+        "kind": "source_writer_origin_pattern",
+        "fixture": "roadside-recovery",
+        "matched_original_names": [
+          "full-roadside-recovery--4915858_-60_-7307612-entity-promotion.json"
+        ],
+        "resolved_original_name": "full-roadside-recovery--4915858_-60_-7307612-entity-promotion.json",
+        "unique_required": true
+      },
+      "original": {
+        "bytes": 2575,
+        "sha256": "491df159a67e1047c9bdcddd65a62895095227d6e792e96c93444a32e18b28d6",
+        "git_blob": "56dd426aa09b97ef62857d221575affbd410d492"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 968,
+        "sha256": "e1ac951a042599e685897291db41b2e973d7ae162b9210365a1309a70b7d7ace",
+        "git_blob": "3212dfc5d87c644598f065b45786b8dd54f854d8"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "full-residence-entity-promotion.json",
+      "output": "original-full-residence-entity-promotion.json.gz",
+      "role": "original_full_profile_residence_entity_promotion",
+      "content_kind": "utf8_json",
+      "limit": 32768,
+      "selection_resolution": {
+        "kind": "source_writer_origin_pattern",
+        "fixture": "residence",
+        "matched_original_names": [
+          "full-residence--4915871_-60_-7307574-entity-promotion.json"
+        ],
+        "resolved_original_name": "full-residence--4915871_-60_-7307574-entity-promotion.json",
+        "unique_required": true
+      },
+      "original": {
+        "bytes": 2459,
+        "sha256": "57d1aa6452ad5e92d0d450943a56be45726be2d999cc5381d557a5bac2595ac7",
+        "git_blob": "2dca5010a71a6a9f1b5a6cdffc1a78ffea8b5a26"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 953,
+        "sha256": "6fc8d8e6189c35d107cc014f7dce8a75a433216ef8127848e99521e5458a13a5",
+        "git_blob": "fb3e80718876f68e96faacb0174c3369bc687654"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "full-terrain-cost.json",
+      "output": "original-full-terrain-cost.json.gz",
+      "role": "original_full_profile_terrain_cost",
+      "content_kind": "utf8_json",
+      "limit": 8388608,
+      "original": {
+        "bytes": 301,
+        "sha256": "86ff03dae77da8063f1c62d69cf6270b1c2b99f97f5b6e2a5115da2d2ddc1fe6",
+        "git_blob": "b18b9b737a15aa030c3b76927d7773193ad8db18"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 231,
+        "sha256": "323c2beb1aadfa0573b0cdb18580b3254dc8685d8c3c0486b8a6495105b135e5",
+        "git_blob": "c21b6ead6b30caa2263316b8ee945f73be583dc4"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "full-coarse-survey-cost.json",
+      "output": "original-full-coarse-survey-cost.json.gz",
+      "role": "original_full_profile_coarse_survey_cost",
+      "content_kind": "utf8_json",
+      "limit": 8388608,
+      "original": {
+        "bytes": 1069,
+        "sha256": "f2b86f524d71f5ba5eaad006fb3b905ad1b113256bd3f0065941b6d20c450f50",
+        "git_blob": "3c7c7de2c1e75d070dba53ea30843de2175be068"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 448,
+        "sha256": "fa147ef13d2f7dc17b4fc60fbb7c3344849c8e2b1be8ccd2b55f4a9b84a83c98",
+        "git_blob": "f8f645c6ffadd273605f343f43fa193c82833180"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "full-weapon-funds-observations.log",
+      "output": "original-full-weapon-funds-observations.log.gz",
+      "role": "original_full_profile_bounded_funds_observations",
+      "content_kind": "utf8_text",
+      "limit": 262144,
+      "original": {
+        "bytes": 65217,
+        "sha256": "de4d535c7c1f97f7c699470609c908656788a4ef42b1be25bc28eca253adb824",
+        "git_blob": "8b896c769207c992a41526e3934a532289967839"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 1970,
+        "sha256": "08d1d4465a4afd0a0c8846b16aa941af4c0786b260ef60440e5d37b310592678",
+        "git_blob": "edaf3826611b32e76d2b234d2d717c33cd8e1927"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "weapon-funds-retention.json",
+      "output": "original-weapon-funds-retention.json.gz",
+      "role": "original_collector_retention_record",
+      "content_kind": "utf8_json",
+      "limit": 1048576,
+      "original": {
+        "bytes": 1305,
+        "sha256": "444f6c0e24eb9bebe8c497ecf338d62dd077ac363d39c94b7ecd3b1681218e4b",
+        "git_blob": "02615509cea1383faeb39e9076473cf99a3118a3"
+      },
+      "retained_in_original_zip": true,
+      "payload": {
+        "bytes": 408,
+        "sha256": "317abaf80bd39a28fe823bdf8584d0d161f28d20e2044fc62b14f0255f61b350",
+        "git_blob": "a444a9218a46c11f2631487d26645b9ea586f744"
+      },
+      "payload_format": "gzip",
+      "retained_in_inspection_artifact": true,
+      "status": "retained_in_inspection_artifact",
+      "portable_completion_requires_end_marker": true
+    }
+  ],
+  "portable_aggregate_payload_limit": 4194304,
+  "unselected_regular_members": [],
+  "archive_limits": {
+    "zip": 134217728,
+    "member": 33554432,
+    "expanded": 536870912,
+    "members": 1024
+  },
+  "archive_limit_provenance": "Exact reviewed final21 specification3bdfbdcd399e3b264ca42b366390713df4040270 native-modern evidence profile.",
+  "strict_replay": {
+    "status": "not_requested",
+    "executed": false,
+    "scope": "No verifier, collector, native task or original job-log request is executed by this custody reader."
+  },
+  "scope": [
+    "The corrected Modern42f07 push diagnostic completed successfully at the command level. Run, job, steps and artifact identities are fixed from saved terminal metadata; native cases and optional sidecar contents remain unknown until original preservation.",
+    "The helper is a sole child of the exact corrected source. No earlier PR or diagnostic outcome is transferred. Root's original job-log request failed Transport closed and remains permanently unavailable; no retry or alternate endpoint is used.",
+    "No JVM, Gradle, native rerun, fixture collection, verifier replay, job-log request, release or ref write is executed by this reader.",
+    "All archive members retain complete original bytes and CRC/hash custody. Selected originals are losslessly gzip-compressed without JSON, XML or text normalization.",
+    "Seven fixed full-profile paths and two source-writer promotion selectors are manifest-conditional. The two logical promotion selectors resolve only one regular exact full-profile fixture/origin name; missing or ambiguous matches remain explicit. Coordinates are canonical signed 32-bit decimal integers from the original writer.",
+    "Promotion and Arsenal sidecars retain the complete original value, including the writer's own unavailable/refusal/omission states. Neither presence nor a filename proves correct native application or causality.",
+    "Content-kind labels identify intended roles, not semantic replay or acceptance. Full XML is retained without testcase truncation. Existing collector-bounded weapon funds observations remain bounded by their original retention record.",
+    "The original ZIP is retained through the unchanged always-upload 90-day path even when portable outputs are omitted or a later inspection error occurs.",
+    "The actual job outcome remains authoritative; artifact custody alone grants no qualification, repair, release or native success."
+  ]
+}

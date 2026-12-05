@@ -1,0 +1,14 @@
+{
+  "repository": "anjo7778/Hunters-and-Gates",
+  "roots": [
+    {
+      "label": "parent",
+      "tree": "932ed9e5e0fdd6393e124f7bcad61fc33a026802"
+    },
+    {
+      "label": "candidate",
+      "tree": "bde54aec38113ba5c35ef8b5ba4e6b66d6fbeaf5"
+    }
+  ],
+  "purpose": "Independent CP12 complete metadata only; never repeat either oversized whole recursive root endpoint."
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "phase6.rail-controller-author-static-inputs.v1",
+  "invocation": "Evaluate checker function with role-keyed full UTF-8 texts and the existing pure hash helper G. No Java/native/runtime or log parser runs.",
+  "checker": {
+    "size_bytes": 15596,
+    "sha256": "6b2014d40ee5feb4b8ea5a13dbfa285db5d6a52b5612b56556b5bb1449052938",
+    "git_blob": "61b5837ec7a24423a47204cd0fd254ee10b0500e"
+  },
+  "hash_helper": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "inputs": [
+    {
+      "role": "base_transit",
+      "size_bytes": 155994,
+      "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+      "git_blob": "3e85d43bf1396765eb5caf9db348184867248830"
+    },
+    {
+      "role": "base_world",
+      "size_bytes": 57516,
+      "sha256": "cf705198fa416d5f9457d0015b2eab37cc9180fc83934963d3ef76d9dd72e9f3",
+      "git_blob": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"
+    },
+    {
+      "role": "base_watchdog",
+      "size_bytes": 23249,
+      "sha256": "6e7bcec5009299a9d556135e3f34af8bb849492e77ff05f721805ac51cdf182d",
+      "git_blob": "09def248a2eb5d7f361f6bad4f92a55024d8cf60"
+    },
+    {
+      "role": "helper",
+      "size_bytes": 22325,
+      "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+      "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    {
+      "role": "transit",
+      "size_bytes": 163071,
+      "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+      "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+    },
+    {
+      "role": "world",
+      "size_bytes": 58083,
+      "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+      "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+    },
+    {
+      "role": "watchdog",
+      "size_bytes": 28146,
+      "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+      "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+    },
+    {
+      "role": "derivation",
+      "size_bytes": 46649,
+      "sha256": "185da497b3925d7c843e1e43d00412bcc43167ad2fc17e3811d5876cb5fa3691",
+      "git_blob": "533a87f1d9c82f81f2a92c39487fc013665b6542"
+    },
+    {
+      "role": "patch",
+      "size_bytes": 52245,
+      "sha256": "b84cec1db830f58ae22f54b8b4f41966989547b52ea8c3797947bf131c72951b",
+      "git_blob": "2f4657de8670e48a9550d585a599234fd638a906"
+    },
+    {
+      "role": "projection",
+      "size_bytes": 141238,
+      "sha256": "a46fbdf97b2f6833d463e82ee8242d6ce7628989581a4693f702b2d80ea24304",
+      "git_blob": "82e7dfd07a65ba33d8023e74e77881fd35d0f715"
+    },
+    {
+      "role": "projection_script",
+      "size_bytes": 9467,
+      "sha256": "9c154923aa8dada787957691621745574bdb3edfb80d6e8401e085df207788ef",
+      "git_blob": "0539f522716aec766043ed0e4a7aae016a08a965"
+    },
+    {
+      "role": "source_map",
+      "size_bytes": 4102,
+      "sha256": "189e04dc3d4c7c4e51e0c54128af712403d8c40123cb6f27b1a6f65cf137a845",
+      "git_blob": "d06f9da6cb8da896b57dfe83150b286f524b2ee5"
+    },
+    {
+      "role": "native_timetable",
+      "size_bytes": 14302,
+      "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+      "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56"
+    },
+    {
+      "role": "base_build",
+      "size_bytes": 71426,
+      "sha256": "b5e43fd4338cef4314f2966684b63463e6d56e0b168b4e72d1632a2eb27a59be",
+      "git_blob": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240"
+    },
+    {
+      "role": "root_build",
+      "size_bytes": 71878,
+      "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+      "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+    },
+    {
+      "role": "root_forward_derivation",
+      "size_bytes": 3133,
+      "sha256": "05ac4dac389cefb8cf9d7aed66bcd1940253257a2d59bb09233473888d50f2ba",
+      "git_blob": "27eab58e68a249b5aeb2782685e5b0a598ca9db7"
+    },
+    {
+      "role": "root_forward_peer",
+      "size_bytes": 7304,
+      "sha256": "cd20eef85b0d70fd1af4f6eecdae56e676e746c1159ee4ab0bac9574dba553ec",
+      "git_blob": "ba7e11619b5e0461da175e72e6fb7aca52678062"
+    },
+    {
+      "role": "root_wrapper",
+      "size_bytes": 2406,
+      "sha256": "9b1ca9af852004da4fea591de49f75191b813c47dde26ec404134f96361174f7",
+      "git_blob": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+    }
+  ],
+  "proof": {
+    "size_bytes": 4824,
+    "sha256": "0bc18f3fa7f17370d718caa7a1a1e6d97859ba50ef3d71fba1d5cdaee2c4b852",
+    "git_blob": "16fb0617101322ecc28245cfd596c5b8cb30dd60"
+  }
+}

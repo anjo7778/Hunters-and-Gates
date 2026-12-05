@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "kind": "independent_root_composition_peer",
+  "result": "CLEAR",
+  "checks": 162960,
+  "plan": {
+    "size_bytes": 3296258,
+    "sha256": "436cf08c41c32a35e57704e719ec469fe1f8215a61055e7c1bd4c5524287aa61",
+    "git_blob": "6d1962ade16589ae9809f76b9f4ef884eae49fdc"
+  },
+  "declaration": {
+    "size_bytes": 4629,
+    "sha256": "aae3e60fbd11448a63a1a719d6b9fcb4197bb05d98d9a7f75725178259f58ea7",
+    "git_blob": "c82a762dbfbb1f8e6bdbd9a3c2219702bb878d43"
+  },
+  "base_commit": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "base_tree": "8c53787058e3c79c72a8d1511447913462190a61",
+  "base_ordered_parents": [
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "candidate_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "candidate_tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+  "ordered_parents": [
+    "f205fd1c8b3f6332983616c77af81b6957345a85"
+  ],
+  "counts": {
+    "base_leaves": 7534,
+    "candidate_leaves": 7539,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7527,
+    "replacements": 7,
+    "additions": 5,
+    "deletions": 0
+  },
+  "canonical_workflows": [
+    {
+      "path": ".github/workflows/city-client.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    {
+      "path": ".github/workflows/compatibility.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d60ee61124a1914326b87b836acc55a21f88d374"
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77"
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "124576414498e24cf13942f2387e35ca65e62f61"
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+    },
+    {
+      "path": ".github/workflows/manhwa-native-trial.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8839442935bb27c4f5cfeed859b8ea0d1a7102c"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25074473744e00f55d64fafc54136238db8408f6"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/shader-audit.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b643f43b6f25e940d708de1c1e4e1803928c431"
+    },
+    {
+      "path": ".github/workflows/shader-client.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5963808c0cf08c84e90f715d5e028906b321b2c"
+    },
+    {
+      "path": ".github/workflows/shader-toggle-preflight.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea52ff7fd0f0073475257049162716aa0bbb1286"
+    },
+    {
+      "path": ".github/workflows/society-bootstrap-audit.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "109fe2fe762297703c65ba68ae934353f3213581"
+    },
+    {
+      "path": ".github/workflows/standalone-environment-visuals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3201e755be858279aa3dc1e9c5f984b0007660d9"
+    },
+    {
+      "path": ".github/workflows/visuals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c6c4e77a2780c613d56716a4fec2e22631a40b4"
+    },
+    {
+      "path": ".github/workflows/wukong-staff-port.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606"
+    }
+  ],
+  "all_preexisting_workflows_preserved": true,
+  "all_actual_leaf_and_directory_roots_recomputed": true,
+  "changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "69947259eb21e97670531d2ce70f5a6081900d31",
+      "sha": "10e680bf7d391fe6d6a1fdae3db587097cd0f519"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90",
+      "sha": "d17e7e20f3c598a6bac1658c4ba4827b7f7007ab"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "69953c987e45ccec72e859372326875db6fd88bd"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "82befc2dcc658bed7f300a4f5a72642295687cb1",
+      "sha": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "3e85d43bf1396765eb5caf9db348184867248830",
+      "sha": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6",
+      "sha": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "09def248a2eb5d7f361f6bad4f92a55024d8cf60",
+      "sha": "2463c834d44120840a6cbc40218e873d90739f9b"
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240",
+      "sha": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+    },
+    {
+      "path": ".github/workflows/phase6-journey-rail-admission-controller.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+    }
+  ],
+  "input_identities": [
+    {
+      "key": "hash_utility",
+      "size_bytes": 4917,
+      "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+      "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    },
+    {
+      "key": "plan",
+      "size_bytes": 3296258,
+      "sha256": "436cf08c41c32a35e57704e719ec469fe1f8215a61055e7c1bd4c5524287aa61",
+      "git_blob": "6d1962ade16589ae9809f76b9f4ef884eae49fdc"
+    },
+    {
+      "key": "declaration",
+      "size_bytes": 4629,
+      "sha256": "aae3e60fbd11448a63a1a719d6b9fcb4197bb05d98d9a7f75725178259f58ea7",
+      "git_blob": "c82a762dbfbb1f8e6bdbd9a3c2219702bb878d43"
+    },
+    {
+      "key": "base_commit",
+      "size_bytes": 1263,
+      "sha256": "192b7953ea22da30db3d96a4bce9eb81406172179c386d3fb8c3418bc9fd1947",
+      "git_blob": "c3a34cf1f2e96fd0c9c9a58802ea4d46e04e59dc"
+    },
+    {
+      "key": "candidate_commit",
+      "size_bytes": 1239,
+      "sha256": "3c84401c341d488382f44810e6132912c2eeec78801cfdb6703a10bc8585392e",
+      "git_blob": "362bdbf55a4bbbd9076469a6c8f38add7a3db976"
+    },
+    {
+      "key": "base_tree",
+      "size_bytes": 1365603,
+      "sha256": "5451cb9f4891c2f584a40d5e01095d1c8687fcb2548ccee43bac94b589160ea9",
+      "git_blob": "198956b5e2d45c35d05a53fa5e0a1bbea508e7c7"
+    },
+    {
+      "key": "candidate_tree",
+      "size_bytes": 1366519,
+      "sha256": "29c874169c371237a7035f46a5a3bd9b43518e5a755727b45b5bc27f4ad2e22e",
+      "git_blob": "57f12d312ea083c691e4776396d7172233553cbf"
+    },
+    {
+      "key": "native_map",
+      "size_bytes": 2981,
+      "sha256": "7ca5f8bfac3c19bf8652fd129dcc7f8024bbe11226eb91e2f9d0bcfc607ea559",
+      "git_blob": "5f814ae2a7a624b330a32f03c44bd8dca43d81c5"
+    },
+    {
+      "key": "fixture_derivation",
+      "size_bytes": 46649,
+      "sha256": "185da497b3925d7c843e1e43d00412bcc43167ad2fc17e3811d5876cb5fa3691",
+      "git_blob": "533a87f1d9c82f81f2a92c39487fc013665b6542"
+    },
+    {
+      "key": "build_derivation",
+      "size_bytes": 3133,
+      "sha256": "05ac4dac389cefb8cf9d7aed66bcd1940253257a2d59bb09233473888d50f2ba",
+      "git_blob": "27eab58e68a249b5aeb2782685e5b0a598ca9db7"
+    },
+    {
+      "key": "wrapper_peer",
+      "size_bytes": 6087,
+      "sha256": "abf4e0579e0df0d1b23ad5cc720195e4046140871fc9dfb598766a02467c1925",
+      "git_blob": "bca3761af3e16ece088202ac60cbd730ebc7fb73"
+    },
+    {
+      "key": "build_peer",
+      "size_bytes": 7304,
+      "sha256": "cd20eef85b0d70fd1af4f6eecdae56e676e746c1159ee4ab0bac9574dba553ec",
+      "git_blob": "ba7e11619b5e0461da175e72e6fb7aca52678062"
+    },
+    {
+      "key": "authority_scope",
+      "size_bytes": 2004,
+      "sha256": "bbbc25b413280d7c59c7d2b99018e566a74fb359b07e17de5879cbf061776f0c",
+      "git_blob": "62f44cce0604538a286f8e4479b465caf25712c1"
+    }
+  ],
+  "limitations": "Independent review of root's concrete Git composition, separate from this agent's source authorship. Source semantics remain independently peer-reviewed by Client; hosted compile/injection/native behavior and acceptance remain unproved. No ref, branch, launch, original log/ZIP/copy or native action."
+}

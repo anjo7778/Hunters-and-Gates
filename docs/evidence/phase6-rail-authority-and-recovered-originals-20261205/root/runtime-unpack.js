@@ -1,0 +1,1 @@
+function(r){if(r?.structuredContent)return r.structuredContent;const t=r?.content?.find(c=>c.type==="text")?.text;if(t){try{return JSON.parse(t)}catch{}}throw Error("Unrecognized tool envelope: "+JSON.stringify(r).slice(0,300))}

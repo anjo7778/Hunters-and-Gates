@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "jr205_recovered_complete_originals_and_transport_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/original-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 767794,
+      "sha256": "af0ef67e9492e00757154e08e877066fc9b9e4812d25f3e5cbc0009b0c526314",
+      "git_blob": "63f237eb219c2a8ddf7fd28394be14197a270c58"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 29797,
+      "sha256": "4a04243b46124a0d68a071907460a1d06190be403a0ec11ff6d5338e3cd064bc",
+      "git_blob": "8025965c9bc92d99f370c3ad3b2a6c3e96a21a25"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/derived-movement-sections.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 741,
+      "sha256": "e8f1c7e8e05c60b69312da34986be0cfb77dbc5c65ddf171712cb6f80de3f4e9",
+      "git_blob": "3a4d564f4aca6a33ce590aea2c5376cb5519f1d5"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/verified-transport.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 166199,
+      "sha256": "6b191b8ee385cbda85ffbb0eee4f4735dcd744add0fb175c588501d6f430a545",
+      "git_blob": "c1ea5fd4612280c637f4b6395036e1c1fb039574"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/decoder-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6653,
+      "sha256": "7a9a540243cbb9daff1ea39edb0911bbf24a62a41ee4ba4cf3bb4ccba015ac17",
+      "git_blob": "b4bf2bd09aa25bf3276d956e225475509f2ae72b"
+    },
+    {
+      "path": "docs/evidence/phase6-journeyf205-rail-originals/recovered/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6550,
+      "sha256": "6c89952264729fc1f0285e7225e8cc3f5a61ade253e4a315e215287b8f485fc6",
+      "git_blob": "1fbb9251d61e7b908c37e228245e23c2d7098437"
+    }
+  ],
+  "count": 6,
+  "all_bodies_full_readback": true,
+  "no_original_or_copy_request": true
+}

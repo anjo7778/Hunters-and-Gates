@@ -1,0 +1,103 @@
+{
+  "schema": "phase6.rail-controller-author-review.v1",
+  "decision": "Frozen passive source package ready for independent content review; execution remains root-owned and unclaimed.",
+  "source_parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "source_map": {
+    "size_bytes": 4102,
+    "sha256": "189e04dc3d4c7c4e51e0c54128af712403d8c40123cb6f27b1a6f65cf137a845",
+    "git_blob": "d06f9da6cb8da896b57dfe83150b286f524b2ee5"
+  },
+  "change_summary": "One new scalar observer and explicit bridges in the original Transit, WorldSmoke and watchdog files. Root-owned build forwarding and workflow are referenced unchanged.",
+  "preservation": [
+    "The original lazy local-riding check still reads leg.vehicle twice when its first test is true and calls the original native isRiding exactly once. The same Boolean controls the original branch; a skipped native operand is explicitly unobserved.",
+    "The selected-null copy is after the original guide call, before the original clearing. Path, input, crouch, height comparison, reason assignment, assertion and all native admission controls remain unchanged.",
+    "The exact posture request is assigned inside its original server read argument; it is not captured at client submission. Original read-before-posture ordering is preserved. The added private result contains only that primitive argument and opaque scalar scope.",
+    "After all original server and client posture fields are evaluated, a contained observer copies returned record fields. No native query, future poll or callback is added. Current context validation uses the existing consumption journey/ticket/leg and current opaque step.",
+    "The original public constructor APIs and every unrelated source byte are restored by both complete indexed and unified inverses. Existing charter observation, deadline, timeout and publication behavior is preserved outside explicit additions.",
+    "No build, workflow, native mixin or production file is authored by this component."
+  ],
+  "lifecycle_and_bounds": {
+    "scope": "Only international_train leg1, return_train leg1 and metro_transfer legs1–2. Four scalar contexts, six shared-role rows per context, no eviction.",
+    "attempt_cap": 131072,
+    "attempt_semantics": "Both normal local-check and selected-null point copies count toward the per-context cap. Beyond the cap, observations are omitted and counted; the original controller still executes.",
+    "retention": "Rows contain only immutable strings/booleans/nulls in compact JSON fragments. No body/world/future/native Reading/Door/vector/box/path/Throwable is retained by the helper.",
+    "encoding": "Each row is [id, ordered compact-JSON fragments]. Concatenate all fragments before parsing the complete original tuple. Fragment boundaries may split a JSON escape, never a valid UTF-16 surrogate pair; independent fragments are not JSON values.",
+    "fragment_utf16_limit": 256,
+    "max_fragments_per_row": 32,
+    "scalar_component_byte_cap": 65536,
+    "parent_line_utf16_cap": 512,
+    "posture_parent_bytes_per_copy": 1536,
+    "posture_appearances_max": 44,
+    "posture_separate_total_byte_bound": 67584,
+    "combined_scalar_and_posture_addition_bound": 133120,
+    "posture_retention": "No new posture history. Original eight latest samples and three first-reason samples per each of four admitted contexts may serialize the same original copied map more than once; every appearance is counted.",
+    "publication": "A separate pure slot stores opaque identities/deadline-state snapshots and frozen JSON. Close and timeout reject later publications. Timeout is the last successful frozen transition, never an atomic native sample.",
+    "closing": "Existing success/failure bridges freeze and clear helper contexts. The watchdog separately closes its slot on finish/timeout; no new timer/task/listener is added."
+  },
+  "serialization": {
+    "projection": {
+      "size_bytes": 141238,
+      "sha256": "a46fbdf97b2f6833d463e82ee8242d6ce7628989581a4693f702b2d80ea24304",
+      "git_blob": "82e7dfd07a65ba33d8023e74e77881fd35d0f715"
+    },
+    "script": {
+      "size_bytes": 9467,
+      "sha256": "9c154923aa8dada787957691621745574bdb3edfb80d6e8401e085df207788ef",
+      "git_blob": "0539f522716aec766043ed0e4a7aae016a08a965"
+    },
+    "full_24_role_ascii_actual_parent_added_bytes": 62289,
+    "full_24_role_ascii_parent_max_line_utf16": 300,
+    "wide_and_escaped_refusal": "The widest finite all-field case and escaped extremes exceed the fixed component bound and emit explicit small refusal summaries. The one-row escaped case demonstrates line-only refusal while below the byte cap.",
+    "surrogate_nonfinite": "A passing one-row case round-trips complete fragments, including safe surrogate-prefix truncation and distinct nonfinite markers, with comparison-unavailable flags. No incomplete identity is used as equality evidence.",
+    "all_44_posture_actual_parent_added_bytes": 37224,
+    "limits": "This is a complete source-derived static JSON model with exact inputs and runtime guard replay. It is not installed Gson/JVM execution; actual serialized byte/line guards remain authoritative. Existing unrelated report size is outside these component bounds."
+  },
+  "source_api": {
+    "helper_signature": "posture(RailBoardingControllerObservation, Scope, String journey, UUID ticket, int leg, long requested, long serverTick, long nativeMillis, long observedAt, String ridingVehicle)",
+    "native_reading_source": {
+      "size_bytes": 14302,
+      "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+      "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56"
+    },
+    "requested_zero": "The pinned read method short-circuits its original native query when requestedVehicle == 0. The returned copy records evaluated=false/result=null in that case.",
+    "timing": "Existing Reading nativeMillis, serverTick and observedAtNanos are non-atomic source timestamps. Observer copy/transition nanoseconds are helper observation points, not native call duration or packet causation.",
+    "default_off": "Root build9c99 forwards the exact huntersgates.railBoardingControllerObservation property inside modernClientSmoke with getOrElse('false'); the complete fixture helper also checks modernSmoke and rejects ferry-only/order modes."
+  },
+  "verification": {
+    "checker": {
+      "size_bytes": 15596,
+      "sha256": "6b2014d40ee5feb4b8ea5a13dbfa285db5d6a52b5612b56556b5bb1449052938",
+      "git_blob": "61b5837ec7a24423a47204cd0fd254ee10b0500e"
+    },
+    "proof": {
+      "size_bytes": 4824,
+      "sha256": "0bc18f3fa7f17370d718caa7a1a1e6d97859ba50ef3d71fba1d5cdaee2c4b852",
+      "git_blob": "16fb0617101322ecc28245cfd596c5b8cb30dd60"
+    },
+    "inputs": {
+      "size_bytes": 4652,
+      "sha256": "5f9d325f168bdf66b4dfe20d1a6147a801bf50be488a3cac90a4701ebde7f9a5",
+      "git_blob": "ba7d915fc88c9002e53891e530f9d66ebe31783c"
+    },
+    "checks_passed": 1345,
+    "indexed_spans": 24,
+    "unified_hunks": 20,
+    "unchanged_complete_extracted_definitions": 115,
+    "source_binding": {
+      "size_bytes": 37363,
+      "sha256": "d6ba1a7fa49d87703010aa5b4f8655c29b222f20ccef108a635fea8ea7f7d33b",
+      "git_blob": "f8ad52baff5d7c6a4af733424902d8c9c983932f"
+    }
+  },
+  "development_corrections": [
+    "Root and Client found undeclared journey/ticket/leg in provisional helper46c437. The intended consumption inputs were already supplied by Transit; the helper signature was corrected before this freeze. That provisional blob is superseded, not an executable success.",
+    "Client qualified the first bridge placement as after server fields only. The final source moves the passive publication after all original client fields using a transient private-result local; original evaluations remain ordered.",
+    "The initial author checker inventory omitted the existing World.plan method that contains the explicit new setter bridge. Its whitelist was corrected to the actual indexed edit; source was unchanged and the full final checker passed."
+  ],
+  "runtime_and_authority_limits": [
+    "No Java compile or native execution occurred for this author package.",
+    "No fixture repair, boarding success, authenticated admission, clock change or acceptance claim.",
+    "No ref, tree, original endpoint, retained-copy acquisition, workflow launch or external message action by this component."
+  ],
+  "independent_content_peer": null
+}

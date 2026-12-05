@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "independent_concrete_root_composition_review",
+  "status": "CLEAR",
+  "reviewer": "merge_native_systems",
+  "source_semantic_peer_separate": true,
+  "candidate": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+  "ordered_parents": [
+    "f205fd1c8b3f6332983616c77af81b6957345a85"
+  ],
+  "base": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "base_tree": "8c53787058e3c79c72a8d1511447913462190a61",
+  "base_ordered_parents": [
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "complete_plan": {
+    "size_bytes": 3296258,
+    "sha256": "436cf08c41c32a35e57704e719ec469fe1f8215a61055e7c1bd4c5524287aa61",
+    "git_blob": "6d1962ade16589ae9809f76b9f4ef884eae49fdc"
+  },
+  "counts": {
+    "base_leaves": 7534,
+    "candidate_leaves": 7539,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7527,
+    "replacements": 7,
+    "additions": 5,
+    "deletions": 0
+  },
+  "scope": "Fresh actual immutable commit metadata and complete untruncated recursive tuple responses were compared independently with the entire saved plan, twelve reviewed source bindings and every directory hash/root. This is root-composition review, not the source author's own semantic peer.",
+  "findings": [
+    "All 7,534 base leaves and 7,539 candidate leaves were checked by exact path, mode, type and SHA.",
+    "All 941 directories in each tree, including roots, were independently rebuilt from complete leaves and matched both actual API tuples and the complete plan.",
+    "The candidate has exactly one ordered parent f205fd1c8b3f6332983616c77af81b6957345a85. Its parent retains sole157af49f3f8073843c6bb5a89d70df3dc34ec2a5.",
+    "Exactly seven replacements and five additions match the declared six native files, four controller files, shared build and reviewed original-job diagnostic workflow. All 7,527 other leaves and all production source tuples are unchanged.",
+    "All nineteen canonical workflows and the preexisting f205 diagnostic workflow are unchanged.",
+    "The declaration/source package readiness remains a preparation; this review makes no native or acceptance claim."
+  ],
+  "native_actions": 0,
+  "original_requests": 0,
+  "ref_actions": 0,
+  "large_temporary_arrays_cleared": true,
+  "limits": "The independent Client source peers, root launch authorization, hosted compilation/Mixin application and eventual original evidence are separate gates. API projections retain every requested path/mode/type/SHA tuple and omit irrelevant URL/size metadata; commit API records are complete JSON serializations."
+}

@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "kind": "unbound_pending_c5526_whole_report_reader_preparation",
+  "ready": false,
+  "baseline_contract": "b3de6685d4e0e536fa0b7a6296bde82372ac5264",
+  "baseline_code": {
+    "producer": {
+      "size_bytes": 30701,
+      "sha256": "c1495a3cbdac5fd245e88d12b3345eb3e6d3e15b807ec75cf02980b68d9ce874",
+      "git_blob": "240bf04ea2449efb407de58ba1c8448b5d8aa7bc"
+    },
+    "workflow": {
+      "size_bytes": 39355,
+      "sha256": "43a64ec1de406672a280447b531464ee563772614abdd01ae360a72ef28830d9",
+      "git_blob": "07917e044216b166cb1691a6c8e1e665e606e362"
+    },
+    "spec": {
+      "size_bytes": 1883,
+      "sha256": "49b7c232a50aff52c3e63ccde425cb75923034696220c80fc6bafdf548a6cb98",
+      "git_blob": "947d2fe3c3ea647c4181da44b6639f5bc1263f88"
+    },
+    "decoder": {
+      "size_bytes": 32509,
+      "sha256": "7d629ab302d3f66bf500cc9ed66715b8d9ed0ffdac6275e2555012fa6ee9408a",
+      "git_blob": "7013b36a325dc1e63de7c9b6d638a13e5c60abce"
+    }
+  },
+  "code": {
+    "producer": {
+      "size_bytes": 32498,
+      "sha256": "b7dd8ab2e68b0e52086acebf4ea14667d7445e01f1a2c1bc03455b01254dd965",
+      "git_blob": "6c8f2f330911e8b5618e5bfaedd1937e0985947b"
+    },
+    "workflow": {
+      "size_bytes": 40781,
+      "sha256": "eb41dbb521173626fb2e2855dd0c39d4737fe0aabf4104bfe526c9bb0502b29f",
+      "git_blob": "6f6b720ea86331be07588491eb2bf8c78115ac6b"
+    },
+    "spec": {
+      "size_bytes": 1400,
+      "sha256": "430b3e4742a270674022e4d554765996995657145e267e5caa1404507f3707fe",
+      "git_blob": "3b8fcbd0874308369b92ae9518b55ce170912fbd"
+    },
+    "decoder": {
+      "size_bytes": 35198,
+      "sha256": "3c49c3b183743f17b31c7e07a49e3822e73babc179a4853477bdc8ae18e2ef2c",
+      "git_blob": "952709f592dbb90c3686225120c4c1e6937168db"
+    }
+  },
+  "spec": {
+    "schema": 1,
+    "ready": false,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "source_tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+    "event_head": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "source_parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+    "source_role": "push_head",
+    "source_event": "push",
+    "source_branch": "diagnostic/phase6-journey-rail-admission-controller-20261205",
+    "source_workflow": ".github/workflows/phase6-journey-rail-admission-controller.yml",
+    "run_id": 47535042505,
+    "run_attempt": 1,
+    "run_terminal_required": true,
+    "run_conclusion": null,
+    "job_id": 145720480230,
+    "job_name": "rendered-journeys",
+    "job_conclusion": null,
+    "artifact_id": null,
+    "artifact_name": null,
+    "artifact_bytes": null,
+    "artifact_sha256": null,
+    "expected_seed": 24,
+    "expected_country_size": 1024,
+    "helper_branch": "diagnostic/phase6-c5526-rail-originals-20261205",
+    "helper_parent": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "original_full_job_log": {
+      "git_blob": null,
+      "bytes": null,
+      "sha256": null,
+      "scope": "Pending terminal root-owned custody. This preparation makes no original job-log request and claims no saved original log, outcome or available bytes.",
+      "retrieval_receipt_blob": null
+    },
+    "terminal_metadata_blob": null,
+    "artifact_metadata_blob": null
+  },
+  "intended_workflow_path": ".github/workflows/phase6-c5526-rail-originals.yml",
+  "helper_branch": "diagnostic/phase6-c5526-rail-originals-20261205",
+  "helper_parent": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "helper_job": "inspect-original-c5526-rail",
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "helper_run_id": null,
+  "helper_job_id": null,
+  "status": "Preparation complete; terminal binding, final independent paired review, concrete composition and root allocation remain pending.",
+  "source_binding": {
+    "size_bytes": 39052,
+    "sha256": "29b0c2878b484cdf018952af160eaa3e0d89a21ecc5e3774b69a43d1a1bf0a32",
+    "git_blob": "56f34d9109a88531ef52199d5c17d3dad55c35a3"
+  },
+  "derivation": {
+    "size_bytes": 60525,
+    "sha256": "35f5679d71edf3f299a41359fb6fe7d228467fb5f52c7f98252887dcf80bf722",
+    "git_blob": "e11e36a9d02f27b3115f95d2b28ce4a109466f62"
+  },
+  "static_checker": {
+    "size_bytes": 7583,
+    "sha256": "4df9e2e2445692be5f730b87255ce51388630e61adb2e30e08f7d3301e52839c",
+    "git_blob": "1cd43574529a3e30cd473fa51b7c17683b33e0b9"
+  },
+  "static_proof": {
+    "size_bytes": 27040,
+    "sha256": "51547db1747de1809aa6c9ba1d6a3484c10d01f713e296bd87fa609bedf730b1",
+    "git_blob": "ada948aed4419b5cf83ea9d7873a0c2b50a67711"
+  },
+  "unresolved_fields": [
+    "run_conclusion",
+    "job_conclusion",
+    "artifact_id",
+    "artifact_name",
+    "artifact_bytes",
+    "artifact_sha256",
+    "terminal_metadata_blob",
+    "artifact_metadata_blob",
+    "original_full_job_log.git_blob",
+    "original_full_job_log.bytes",
+    "original_full_job_log.sha256",
+    "original_full_job_log.retrieval_receipt_blob"
+  ],
+  "pending_compatibility_action": "The unchanged baseline failure-only receipt guards cannot accept a successful original job. If actual terminal success occurs, bind both guards to the exact fixed conclusion and neutralize paired protocol labels in one separately derived review. No outcome is assumed here.",
+  "gates": "Do not flip ready or compose/launch from these pending bytes alone. Root supplies terminal metadata and exact original artifact identity/custody; author then freezes exact filled metadata and any necessary conclusion-only compatibility delta for independent source/decoder review. Root exclusively owns original allocation, candidate/ref/launch and future helper log custody.",
+  "original_budget": {
+    "owner": "/root",
+    "artifact_id": null,
+    "allocated": false,
+    "requests_by_preparer": 0,
+    "allowed_attempts_after_root_allocation": 1,
+    "automatic_retry": false
+  },
+  "preservation": "Whole original result.json, optional exact watchdog and existing separately identified whole optional movement section; no bespoke row extraction. All prior limits, original byte/CRC/hash custody and explicit omission states remain unchanged.",
+  "saved_source_proof": "All four bodies have full indexed forward/reverse reconstruction; complete decoder executable suffix/parser/footer and 19 inherited Python declarations are unchanged. main differs only in neutral source/episode prose after those inverses.",
+  "actions": {
+    "original_log_requests": 0,
+    "original_zip_requests": 0,
+    "retained_copy_requests": 0,
+    "decoder_factory": false,
+    "log_parse": false,
+    "native_runtime": false,
+    "refs": false,
+    "launch": false,
+    "recursive_tree_or_plan_fetch": false
+  }
+}

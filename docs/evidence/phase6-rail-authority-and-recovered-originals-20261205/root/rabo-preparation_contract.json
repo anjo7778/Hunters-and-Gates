@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "phase6-rail-admission-controller-diagnostic-preparation",
+  "ready": false,
+  "base_commit": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "base_tree": "8c53787058e3c79c72a8d1511447913462190a61",
+  "ordered_base_parents": [
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "branch": "diagnostic/phase6-journey-rail-admission-controller-20261205",
+  "workflow": ".github/workflows/phase6-journey-rail-admission-controller.yml",
+  "job": "rendered-journeys",
+  "source_wrapper": {
+    "size_bytes": 2301,
+    "sha256": "47b03458286b134d9971e4e80f8b19892681746656380d453d13bbca126333bc",
+    "git_blob": "21634ce81d55353d93235d8c456428bbf178dfe0"
+  },
+  "new_wrapper": {
+    "size_bytes": 2406,
+    "sha256": "9b1ca9af852004da4fea591de49f75191b813c47dde26ec404134f96361174f7",
+    "git_blob": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+  },
+  "indexed_changes": [
+    {
+      "before": "name: Phase 6 charter availability observation",
+      "after": "name: Phase 6 rail admission and controller observation"
+    },
+    {
+      "before": "diagnostic/phase6-combined157af-journey-charter-observation-20261205",
+      "after": "diagnostic/phase6-journey-rail-admission-controller-20261205"
+    },
+    {
+      "before": "group: phase6-combined157af-journey-charter-observation-${{ github.ref }}",
+      "after": "group: phase6-journey-rail-admission-controller-${{ github.ref }}"
+    },
+    {
+      "before": "-PjourneyCharterAvailabilityObservation=true :runModernClientSmoke",
+      "after": "-PjourneyCharterAvailabilityObservation=true -PrailProtocolObservation=true -PrailAdmissionBoundaryObservation=true -PrailBoardingControllerObservation=true :runModernClientSmoke"
+    }
+  ],
+  "scope": "Only name, push branch, concurrency namespace, and three explicit default-off observation opt-ins. Original command/native/verifier/collector/upload and all limits otherwise exact.",
+  "required_gates": [
+    "Native observation source implementation and independent peer",
+    "Fixture observation plus exact existing-return publication implementation and independent peer",
+    "Root three-forward build union preserving original forwards",
+    "Complete leaf/directory/root/ordered-parent composition and independent concrete review",
+    "Fresh branch absence and prelaunch root log ownership contract"
+  ],
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "artifact_budget_allocated": false,
+  "no_behavior_change": true,
+  "no_local_native_execution": true
+}

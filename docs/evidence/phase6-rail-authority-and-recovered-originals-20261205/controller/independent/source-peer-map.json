@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "independent_rail_controller_source_peer_evidence_map",
+  "source_parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "verdict": "CLEAR",
+  "files": [
+    {
+      "mode": "100644",
+      "type": "blob",
+      "path": "docs/evidence/phase6-journey-rail-admission-controller/client-peer/independent-source-checker.js",
+      "role": "Shared independent static source and projection checker",
+      "size_bytes": 22874,
+      "sha256": "cf4198603d0fddb43d46d878c3439e20b9e116b01c83559b17fbd2aafc63ea49",
+      "git_blob": "f3c28b5f5d3e9483bb9421328629fd32dd789e50",
+      "complete_saved_readback": true
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "path": "docs/evidence/phase6-journey-rail-admission-controller/client-peer/controller/review.json",
+      "role": "Final independent source semantics and bounds review",
+      "size_bytes": 11067,
+      "sha256": "9104f6d21c12d16d42e10b04e5aef498dd4eb3ba31052cf1dd54467738c1c95e",
+      "git_blob": "669ca55c47832471c26bd27a7c2555924ec6eb37",
+      "complete_saved_readback": true
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "path": "docs/evidence/phase6-journey-rail-admission-controller/client-peer/controller/proof.json",
+      "role": "Complete independent forward/reverse, protected-body and projection proof",
+      "size_bytes": 30655,
+      "sha256": "f975df8b3569958364ea81c226dfe1bb1e326961bbde6542a45035d20fdfb1e2",
+      "git_blob": "03343ff2fa1bf1d7184aceeeba665ebfe8d593c0",
+      "complete_saved_readback": true
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "path": "docs/evidence/phase6-journey-rail-admission-controller/client-peer/controller/inputs.json",
+      "role": "Full exact identity manifest for independently rehashed inputs",
+      "size_bytes": 4519,
+      "sha256": "07d15de357f25907d138f360febd87433004965c0ac0a17fe71b3767a06d5440",
+      "git_blob": "c9b235291ad3ef210c0231a93f990a5a7fa847f4",
+      "complete_saved_readback": true
+    }
+  ],
+  "source_edits_requested": false,
+  "original_requests": 0,
+  "native_execution": false,
+  "refs_changed": false
+}

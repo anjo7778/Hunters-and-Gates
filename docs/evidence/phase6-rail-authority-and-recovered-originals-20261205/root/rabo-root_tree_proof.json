@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "candidate_tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+  "ordered_parents": [
+    "f205fd1c8b3f6332983616c77af81b6957345a85"
+  ],
+  "base_commit": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "base_tree": "8c53787058e3c79c72a8d1511447913462190a61",
+  "base_ordered_parents": [
+    "157af49f3f8073843c6bb5a89d70df3dc34ec2a5"
+  ],
+  "full_plan": {
+    "size_bytes": 3296258,
+    "sha256": "436cf08c41c32a35e57704e719ec469fe1f8215a61055e7c1bd4c5524287aa61",
+    "git_blob": "6d1962ade16589ae9809f76b9f4ef884eae49fdc"
+  },
+  "counts": {
+    "base_leaves": 7534,
+    "candidate_leaves": 7539,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7527,
+    "replacements": 7,
+    "additions": 5,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "69947259eb21e97670531d2ce70f5a6081900d31",
+      "sha": "10e680bf7d391fe6d6a1fdae3db587097cd0f519"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90",
+      "sha": "d17e7e20f3c598a6bac1658c4ba4827b7f7007ab"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "69953c987e45ccec72e859372326875db6fd88bd"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "82befc2dcc658bed7f300a4f5a72642295687cb1",
+      "sha": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "3e85d43bf1396765eb5caf9db348184867248830",
+      "sha": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6",
+      "sha": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "09def248a2eb5d7f361f6bad4f92a55024d8cf60",
+      "sha": "2463c834d44120840a6cbc40218e873d90739f9b"
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240",
+      "sha": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+    },
+    {
+      "path": ".github/workflows/phase6-journey-rail-admission-controller.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "Unreferenced diagnostic preparation only. All original native behavior and limits remain; default-off witnesses are explicitly enabled by the isolated copied job. Both source peers and concrete composition peer must pass before one push. This is not qualification, merge, release or activation."
+}

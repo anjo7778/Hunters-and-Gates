@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "kind": "phase6-one-shot-rail-authority-controller-diagnostic",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+  "ordered_parents": [
+    "f205fd1c8b3f6332983616c77af81b6957345a85"
+  ],
+  "branch": "diagnostic/phase6-journey-rail-admission-controller-20261205",
+  "workflow": ".github/workflows/phase6-journey-rail-admission-controller.yml",
+  "job_name": "rendered-journeys",
+  "event": "push",
+  "run_attempt": 1,
+  "source_maps": {
+    "native": {
+      "size_bytes": 2981,
+      "sha256": "7ca5f8bfac3c19bf8652fd129dcc7f8024bbe11226eb91e2f9d0bcfc607ea559",
+      "git_blob": "5f814ae2a7a624b330a32f03c44bd8dca43d81c5"
+    },
+    "fixture": {
+      "size_bytes": 4102,
+      "sha256": "189e04dc3d4c7c4e51e0c54128af712403d8c40123cb6f27b1a6f65cf137a845",
+      "git_blob": "d06f9da6cb8da896b57dfe83150b286f524b2ee5"
+    }
+  },
+  "gates": {
+    "native_source_peer": {
+      "size_bytes": 12894,
+      "sha256": "451cf02e9f37e6b14626f90cfd283b6069f215a3509a427742ab88bd8b60c7c3",
+      "git_blob": "d8c8e3664edba72ddcce647d9fb7a693b886f988"
+    },
+    "fixture_source_peer": {
+      "size_bytes": 11067,
+      "sha256": "9104f6d21c12d16d42e10b04e5aef498dd4eb3ba31052cf1dd54467738c1c95e",
+      "git_blob": "669ca55c47832471c26bd27a7c2555924ec6eb37"
+    },
+    "wrapper_peer": {
+      "size_bytes": 6087,
+      "sha256": "abf4e0579e0df0d1b23ad5cc720195e4046140871fc9dfb598766a02467c1925",
+      "git_blob": "bca3761af3e16ece088202ac60cbd730ebc7fb73"
+    },
+    "build_peer": {
+      "size_bytes": 7304,
+      "sha256": "cd20eef85b0d70fd1af4f6eecdae56e676e746c1159ee4ab0bac9574dba553ec",
+      "git_blob": "ba7e11619b5e0461da175e72e6fb7aca52678062"
+    },
+    "concrete_peer": {
+      "size_bytes": 2617,
+      "sha256": "0f36a0a5f73cf63adf8f4b769938ec12a75bee24cd0c54440e3f6aab90c53c2d",
+      "git_blob": "40a2df75878932fe09525fec08dd5e55c857c971"
+    },
+    "root_tree": {
+      "size_bytes": 4665,
+      "sha256": "15dcbfe618b92921fd357c56d9ba26bac5dff2579027f23e5cbe5657887abbe7",
+      "git_blob": "47d65d0925e01b9e294ea2ddc72e9cdd4921232a"
+    },
+    "full_plan": {
+      "size_bytes": 3296258,
+      "sha256": "436cf08c41c32a35e57704e719ec469fe1f8215a61055e7c1bd4c5524287aa61",
+      "git_blob": "6d1962ade16589ae9809f76b9f4ef884eae49fdc"
+    },
+    "fresh_source_and_absence": {
+      "size_bytes": 2832,
+      "sha256": "5e3e0732c7df33ad0d0fe8d80f8ddda2f11208edfbcac092d503f36404e0c437",
+      "git_blob": "51c2bb0771f7d8e8fe4308a730efcbe9eb155bc5"
+    }
+  },
+  "native_author_proof": {
+    "size_bytes": 2024,
+    "sha256": "1a0323ab2f18b5a9c8e46004b65bec53979f444c408bb2907d1bd100b844fe5d",
+    "git_blob": "2cd4f21c7831ef61ca713f8b26236fa4c6834d4c"
+  },
+  "fixture_author_proof": {
+    "size_bytes": 4824,
+    "sha256": "0bc18f3fa7f17370d718caa7a1a1e6d97859ba50ef3d71fba1d5cdaee2c4b852",
+    "git_blob": "16fb0617101322ecc28245cfd596c5b8cb30dd60"
+  },
+  "authority_scope": {
+    "size_bytes": 2004,
+    "sha256": "bbbc25b413280d7c59c7d2b99018e566a74fb359b07e17de5879cbf061776f0c",
+    "git_blob": "62f44cce0604538a286f8e4479b465caf25712c1"
+  },
+  "maximum_native_launches": 1,
+  "rerun_allowed": false,
+  "cancel_allowed": false,
+  "native_bounds_changed": false,
+  "behavior_change": false,
+  "only_explicit_observation_opt_ins": [
+    "railProtocolObservation",
+    "railAdmissionBoundaryObservation",
+    "railBoardingControllerObservation"
+  ],
+  "existing_charter_opt_in_preserved": true,
+  "native_timeout": "78m",
+  "job_timeout_minutes": 90,
+  "seed": 24,
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "terminal_metadata_and_source_binding_before_original": true,
+  "complete_untouched_original_saved_read_back_before_analysis": true,
+  "original_artifact_budget_allocated": false,
+  "qualifying_run": false,
+  "native_acceptance": false,
+  "scope": "Source and composition gates are complete. This one isolated experiment observes existing original calls/results at the supported missing boundaries. It does not change native control, repair an earlier episode, qualify the canonical PR or authorize publication from its result alone."
+}

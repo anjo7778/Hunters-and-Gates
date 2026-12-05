@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "phase6-progress23-metadata-only",
+  "pr": 206,
+  "prior_body": {
+    "size_bytes": 22031,
+    "sha256": "e60e434cbaaedf8149232659a8c56161274bae195f03af777fcb746a53d4500b",
+    "git_blob": "1c8d3bc8a8dbee3c55bb358cfebcdf80fc0f847d"
+  },
+  "new_body": {
+    "size_bytes": 23498,
+    "sha256": "584c62b02f2de682b13d7953992dbacf3898769a37c65904203ddb51e03a4971",
+    "git_blob": "800781346bea88ca52d282b11686810fe552fe84"
+  },
+  "protected_suffix_chars": 13217,
+  "protected_suffix_sha256": "caa77bad671f4cbdff86fa33b9e04d0c94eaaef36eec0efe531ae35d8109f225",
+  "canonical_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "diagnostic": {
+    "size_bytes": 20863,
+    "sha256": "e107f2b34170d183276465e82051145450ece9bccab89cf464f9d1d6582c3fbd",
+    "git_blob": "3b6173879eb1dca7383c8f13bb2404cb9c69bf14"
+  },
+  "ref_actions": 0
+}

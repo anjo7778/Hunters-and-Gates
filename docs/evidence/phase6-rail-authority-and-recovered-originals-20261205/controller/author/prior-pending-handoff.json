@@ -1,0 +1,61 @@
+{
+  "schema": "phase6.rail-controller-author-handoff.v1",
+  "status": "Source implementation complete and frozen; independent content review pending",
+  "source_map": {
+    "size_bytes": 4102,
+    "sha256": "189e04dc3d4c7c4e51e0c54128af712403d8c40123cb6f27b1a6f65cf137a845",
+    "git_blob": "d06f9da6cb8da896b57dfe83150b286f524b2ee5"
+  },
+  "author_review": {
+    "size_bytes": 8442,
+    "sha256": "cc0fd5b6c30056be3fd778c67efcf2f2491063e86ce9b8de7c3886c0a35cdae5",
+    "git_blob": "701b9edb5340b8b031a7a440478e01b9b55f2e9d"
+  },
+  "contract": {
+    "size_bytes": 4620,
+    "sha256": "ea6873fee4f0342299103d4d1db324f305c076db17f054255ea1c0304b275a91",
+    "git_blob": "6980d725ebfdfd4c032d78f6c2bb90ec927d6a2f"
+  },
+  "evidence_map": {
+    "size_bytes": 9973,
+    "sha256": "b34387045501e729d5973b8d8617de60d01964ad4ccaad2ae6efe4b1b2fc1864",
+    "git_blob": "b2d70c1d9cacf3859f25ecd581ddaa7f7f8adbc8"
+  },
+  "checker": {
+    "size_bytes": 15596,
+    "sha256": "6b2014d40ee5feb4b8ea5a13dbfa285db5d6a52b5612b56556b5bb1449052938",
+    "git_blob": "61b5837ec7a24423a47204cd0fd254ee10b0500e"
+  },
+  "proof": {
+    "size_bytes": 4824,
+    "sha256": "0bc18f3fa7f17370d718caa7a1a1e6d97859ba50ef3d71fba1d5cdaee2c4b852",
+    "git_blob": "16fb0617101322ecc28245cfd596c5b8cb30dd60"
+  },
+  "inputs": {
+    "size_bytes": 4652,
+    "sha256": "5f9d325f168bdf66b4dfe20d1a6147a801bf50be488a3cac90a4701ebde7f9a5",
+    "git_blob": "ba7d915fc88c9002e53891e530f9d66ebe31783c"
+  },
+  "binding": {
+    "size_bytes": 37363,
+    "sha256": "d6ba1a7fa49d87703010aa5b4f8655c29b222f20ccef108a635fea8ea7f7d33b",
+    "git_blob": "f8ad52baff5d7c6a4af733424902d8c9c983932f"
+  },
+  "projection": {
+    "size_bytes": 141238,
+    "sha256": "a46fbdf97b2f6833d463e82ee8242d6ce7628989581a4693f702b2d80ea24304",
+    "git_blob": "82e7dfd07a65ba33d8023e74e77881fd35d0f715"
+  },
+  "indexed": {
+    "size_bytes": 46649,
+    "sha256": "185da497b3925d7c843e1e43d00412bcc43167ad2fc17e3811d5876cb5fa3691",
+    "git_blob": "533a87f1d9c82f81f2a92c39487fc013665b6542"
+  },
+  "patch": {
+    "size_bytes": 52245,
+    "sha256": "b84cec1db830f58ae22f54b8b4f41966989547b52ea8c3797947bf131c72951b",
+    "git_blob": "2f4657de8670e48a9550d585a599234fd638a906"
+  },
+  "summary": "Original controller and native evaluations are preserved. The new observer copies finite private state at the original lazy-check and pre-clear boundaries, then publishes the exact already-returned posture request/result only after all original sample fields. It is default-off, bounded, scalar-only and separately closes at existing fixture/deadline boundaries.",
+  "remaining": "Client content peer; root independently binds complete concrete tree, launch and later actual runtime evidence. No acceptance is asserted."
+}

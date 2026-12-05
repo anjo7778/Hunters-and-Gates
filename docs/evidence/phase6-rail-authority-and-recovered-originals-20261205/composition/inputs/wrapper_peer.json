@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "kind": "independent_rail_admission_controller_wrapper_copy_review",
+  "status": "CLEAR",
+  "reviewer": "/root/merge_client_acceptance",
+  "scope": "Whole wrapper copy review only; source, explicit JVM forwards, complete composition and launch remain separate root gates.",
+  "inputs": {
+    "base": {
+      "size_bytes": 2301,
+      "sha256": "47b03458286b134d9971e4e80f8b19892681746656380d453d13bbca126333bc",
+      "git_blob": "21634ce81d55353d93235d8c456428bbf178dfe0"
+    },
+    "candidate": {
+      "size_bytes": 2406,
+      "sha256": "9b1ca9af852004da4fea591de49f75191b813c47dde26ec404134f96361174f7",
+      "git_blob": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+    },
+    "contract": {
+      "size_bytes": 2504,
+      "sha256": "efe9e5db01911bddf72e27f34d51c5e694be04f5ed0fd0d7f0e82e7d9da3ed54",
+      "git_blob": "26c334836bb255102c80288a17b787b40f371ce1"
+    }
+  },
+  "exact_changes": [
+    {
+      "index": 0,
+      "char_start": 0,
+      "before": "name: Phase 6 charter availability observation",
+      "after": "name: Phase 6 rail admission and controller observation"
+    },
+    {
+      "index": 1,
+      "char_start": 91,
+      "before": "diagnostic/phase6-combined157af-journey-charter-observation-20261205",
+      "after": "diagnostic/phase6-journey-rail-admission-controller-20261205"
+    },
+    {
+      "index": 2,
+      "char_start": 199,
+      "before": "group: phase6-combined157af-journey-charter-observation-${{ github.ref }}",
+      "after": "group: phase6-journey-rail-admission-controller-${{ github.ref }}"
+    },
+    {
+      "index": 3,
+      "char_start": 1578,
+      "before": "-PjourneyCharterAvailabilityObservation=true :runModernClientSmoke",
+      "after": "-PjourneyCharterAvailabilityObservation=true -PrailProtocolObservation=true -PrailAdmissionBoundaryObservation=true -PrailBoardingControllerObservation=true :runModernClientSmoke"
+    }
+  ],
+  "whole_jobs": {
+    "base": {
+      "size_bytes": 2000,
+      "sha256": "7b680cf0fc6da003508259b5ac0b61489a2d5bc11e435bcb8e8d2413358ff072",
+      "git_blob": "9bb2db071b1cca9844cb0604e9997abd2e7d9720"
+    },
+    "candidate": {
+      "size_bytes": 2112,
+      "sha256": "cceb53149a8db3eeb7afabfe335f9416bd1bbb04e9cfc038f14b0b11c4f25d12",
+      "git_blob": "e75af0cbb012284e33d3a5a021dcd89a41fe071e"
+    },
+    "inverse_flags": " -PrailProtocolObservation=true -PrailAdmissionBoundaryObservation=true -PrailBoardingControllerObservation=true",
+    "complete_inverse_exact": true,
+    "declared_steps": 9
+  },
+  "checks": 28,
+  "results": [
+    {
+      "name": "complete baseline and candidate identities",
+      "pass": true
+    },
+    {
+      "name": "unique forward replacement 0",
+      "pass": true
+    },
+    {
+      "name": "unique forward replacement 1",
+      "pass": true
+    },
+    {
+      "name": "unique forward replacement 2",
+      "pass": true
+    },
+    {
+      "name": "unique forward replacement 3",
+      "pass": true
+    },
+    {
+      "name": "whole four-change forward reconstruction",
+      "pass": true
+    },
+    {
+      "name": "unique inverse replacement 0",
+      "pass": true
+    },
+    {
+      "name": "unique inverse replacement 1",
+      "pass": true
+    },
+    {
+      "name": "unique inverse replacement 2",
+      "pass": true
+    },
+    {
+      "name": "unique inverse replacement 3",
+      "pass": true
+    },
+    {
+      "name": "whole reverse reconstruction",
+      "pass": true
+    },
+    {
+      "name": "exact three added explicit observation flags once",
+      "pass": true
+    },
+    {
+      "name": "complete jobs inverse preserves every other byte",
+      "pass": true
+    },
+    {
+      "name": "all nine original steps",
+      "pass": true
+    },
+    {
+      "name": "original exact timeout-minutes: 90",
+      "pass": true
+    },
+    {
+      "name": "original exact --kill-after=30s 78m",
+      "pass": true
+    },
+    {
+      "name": "original exact -Dorg.gradle.jvmargs=-Xmx1536m",
+      "pass": true
+    },
+    {
+      "name": "original exact -PmodernClientHeapMiB=8192",
+      "pass": true
+    },
+    {
+      "name": "original exact -PmodernSeed=24",
+      "pass": true
+    },
+    {
+      "name": "original exact -PjourneyCharterAvailabilityObservation=true",
+      "pass": true
+    },
+    {
+      "name": "original exact :runModernClientSmoke",
+      "pass": true
+    },
+    {
+      "name": "original exact python tools/verify_modern_journeys.py --expected-source \"$GITHUB_SHA\" --expected-seed 24",
+      "pass": true
+    },
+    {
+      "name": "original exact python tools/verify_modern_smoke.py --collect-only",
+      "pass": true
+    },
+    {
+      "name": "original exact retention-days: 14",
+      "pass": true
+    },
+    {
+      "name": "original exact name: huntersgates-modern-journeys-${{ github.sha }}",
+      "pass": true
+    },
+    {
+      "name": "original exact if: true",
+      "pass": true
+    },
+    {
+      "name": "both original always collector and upload",
+      "pass": true
+    },
+    {
+      "name": "external pending source contract and root custody",
+      "pass": true
+    }
+  ],
+  "findings": [
+    "Exactly the title, push branch, concurrency namespace and three explicit observation properties change.",
+    "Removing only the three added CLI flags reproduces the entire original jobs suffix, including the existing charter observation flag, all setup/native/verifier/collector/upload bytes and limits.",
+    "The existing workflow job if:true is unchanged. The external preparation contract remains ready=false; this review does not grant launch or assume Gradle property forwarding.",
+    "No original, copy, runtime, source/ref or tree action was performed."
+  ],
+  "pending_gates": [
+    "Native observation source implementation and independent peer",
+    "Fixture observation plus exact existing-return publication implementation and independent peer",
+    "Root three-forward build union preserving original forwards",
+    "Complete leaf/directory/root/ordered-parent composition and independent concrete review",
+    "Fresh branch absence and prelaunch root log ownership contract"
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "schema": 1,
+  "kind": "complete_corrected_modern42_original_artifact_recovery",
+  "decoder": {
+    "size_bytes": 31039,
+    "sha256": "03f3df16bbd181fef8eb3c6aeca27d41ba21b39543a498076770e6dde63f4ad6",
+    "git_blob": "0d9aeaebc4d2e5b18a7cfeb46fad1995ed3848a9"
+  },
+  "strict_utility": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "gzip_wrapper": {
+    "size_bytes": 4394,
+    "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+    "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+  },
+  "pako": {
+    "size_bytes": 111926,
+    "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+    "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "hash_utility": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "preparation": {
+    "size_bytes": 7444,
+    "sha256": "3ac6ad6530088c01c5870dee184bbe95dae45dd7b58329d0b9cf7ce5861a14a8",
+    "git_blob": "e7b5c4193e962c8a501d8578350ed676a1f749d4"
+  },
+  "helper_source_binding": {
+    "size_bytes": 3229,
+    "sha256": "dfd49dce9e3014988f561cc4dc50bde2d696a69a5ffb3ac0b532e5b777f1e3ff",
+    "git_blob": "102909f4220879d394013554ce08433545d28258"
+  },
+  "helper": {
+    "commit": "7f3a41474accefd9f214742cf30609dd88320980",
+    "run": 47525130206,
+    "job": 145689890571
+  },
+  "ready_spec": {
+    "size_bytes": 2794,
+    "sha256": "890fb67a99ebaceed543cb061bdb20059f6cb9ec3a2a1b02609d81c3c9252f46",
+    "git_blob": "b66193772ac7a606981243ef1273e74fa201a803"
+  },
+  "original_helper_log": {
+    "size_bytes": 187097,
+    "sha256": "144d79f35d88f29c8ea555d281eb4a9954486adff2ea9de74d8190641caf8fda",
+    "git_blob": "c53d587c824b6122128ed05145d90f033f10e378"
+  },
+  "original_helper_log_custody": {
+    "size_bytes": 1441,
+    "sha256": "60dbcb588e1fc1b80c93a18770fa6144a67229862b14027b193e475538573d1d",
+    "git_blob": "3b8ddc83e4e21af41790a435ab7a7bb975081267"
+  },
+  "terminal": {
+    "size_bytes": 19820,
+    "sha256": "319b50384e21d2b02197c99ac964649f5b71f6606c94a4834b99f9cc85e397b2",
+    "git_blob": "5d17c56facca4b7a9f2bf9891eacf8965472337d"
+  },
+  "registration": {
+    "size_bytes": 19334,
+    "sha256": "da354a9d633886256fe9316c3469cc1f32bc49cf6c7f1ae7ad66e1874b01ba5d",
+    "git_blob": "eaf569ab41f5305dcc329b4ba4178790a0c520b6"
+  },
+  "filled_contract": {
+    "size_bytes": 6915,
+    "sha256": "aa01775db83727c08f0644a1260b9f047f14c84852e02a1bd8ee29ac8c589de3",
+    "git_blob": "481f4328e9595713274b8f23e5af2e39f8cfc4c1"
+  },
+  "exact_expected_binding": {
+    "originalSpec": {
+      "schema": 1,
+      "ready": true,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+      "source_tree": "6cf7a5ad088d812605ce8eacf3cce9dc3c9e4068",
+      "event_head": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+      "base_commit": null,
+      "pull_request": null,
+      "source_event": "push",
+      "source_branch": "diagnostic/phase6-combined157af-modern-observer-compatibility-20261205",
+      "source_workflow": ".github/workflows/phase6-combined157af-modern-lifecycle-promotion.yml",
+      "run_id": 47519931456,
+      "run_attempt": 1,
+      "run_terminal_required": true,
+      "run_conclusion": "success",
+      "job_id": 145673767055,
+      "job_name": "observe-original-modern-full-profile",
+      "job_conclusion": "success",
+      "artifact_id": 15933227433,
+      "artifact_name": "huntersgates-modern-lifecycle-promotion-diagnostic-42f07e78c0ed0fde926e70c55bb56d03585631a9",
+      "artifact_bytes": 35699,
+      "artifact_sha256": "fbf991296a981f095c69925b6e9ae6c77c953524245d5bc000724363fe1e4595",
+      "helper_branch": "diagnostic/phase6-modern42f07-lifecycle-promotion-originals-20261205",
+      "helper_parent": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+      "original_full_job_log": {
+        "state": "retrieval_failed",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "original_request_count": 1,
+        "endpoint_consumed": true,
+        "retry_allowed": false,
+        "retrieval_receipt_blob": "b777b672b8599dbb2803100d144f8d312b395553",
+        "consumed_receipt_blob": "8cb9b1e0b74b3a80a5a4f417a5b15a17f06d708a",
+        "intent_blob": "590f17bc176bb5b373b8f09c436a64e7877954ab",
+        "scope": "Root's sole original full-job-log retrieval returned Transport closed and is permanently consumed. The tool error is not a native job log. This reader never requests that log or an alternate original endpoint."
+      },
+      "source_parents": [
+        "09bf2e88bcfdee7316a74889e3f73fceed1ba675"
+      ],
+      "source_checkout_role": "push_head",
+      "required_job_steps": [
+        {
+          "number": 5,
+          "name": "Verify pinned complete native city and transport dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Preserve exact-source native acceptance records",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "terminal_metadata_blob": "1011b857d0e37be8528f05f84e04797df072d9a0",
+      "artifact_metadata_blob": "f0863d108a7b1bd8db2bebc37c885fe480366d14"
+    },
+    "inspectionCommit": "7f3a41474accefd9f214742cf30609dd88320980",
+    "inspectionRun": 47525130206,
+    "inspectionJob": 145689890571,
+    "readerLog": {
+      "bytes": 187097,
+      "sha256": "144d79f35d88f29c8ea555d281eb4a9954486adff2ea9de74d8190641caf8fda",
+      "git_blob": "c53d587c824b6122128ed05145d90f033f10e378"
+    }
+  },
+  "frames": 10,
+  "omissions": 0,
+  "payload_bytes": 64907,
+  "all_transported_original_gzip_bytes_verified": true,
+  "all_declared_exports_accounted_for": true,
+  "hosted_claims": {
+    "original_zip": {
+      "bytes": 35699,
+      "sha256": "fbf991296a981f095c69925b6e9ae6c77c953524245d5bc000724363fe1e4595",
+      "git_blob": "5aadd56b81794a97699bca2270d7bcf40fec0508"
+    },
+    "all_member_crcs_checked": true,
+    "all_member_hashes_unchanged": true,
+    "source_clean": true
+  },
+  "original_zip_independently_downloaded_by_this_agent": false,
+  "complete_transport_envelope": {
+    "size_bytes": 109679,
+    "sha256": "39f43574e4b26f8029e8547ddd1da78d1d82432e38317c7acf58608f18665cc9",
+    "git_blob": "468b283b8ee457649dd20831b44b87a9e38dd965"
+  },
+  "binary_transport_encoding": "Lossless exact base64 payloads inside full-readback UTF-8 JSON; all ten embedded payload byte identities reverified after saved envelope readback.",
+  "binary_git_text_readback_limitation": {
+    "size_bytes": 1306,
+    "sha256": "b0789434fb2ce6a7d95fb6097c04ecc3c5747feea2dd6aa5e193234e9fa6681c",
+    "git_blob": "4a62fb406e97f7a49adfb230e24f659cfa622672"
+  },
+  "originals": [
+    {
+      "output": "inspection.json",
+      "logical_name": "inspection.json",
+      "key": "original_inspection_json",
+      "size_bytes": 30790,
+      "sha256": "e5f40661ef0a1178ae52ec8079fb5adf5551af2ab1b709a64601d7da22dc4ba3",
+      "git_blob": "8c4ed1c23e49858064dd45ffb4b3b75068236942",
+      "whole_original_bytes": true,
+      "full_saved_git_readback_exact": true,
+      "strict_utf8_roundtrip_exact": true,
+      "payload": {
+        "bytes": 30790,
+        "git_blob": "8c4ed1c23e49858064dd45ffb4b3b75068236942",
+        "sha256": "e5f40661ef0a1178ae52ec8079fb5adf5551af2ab1b709a64601d7da22dc4ba3"
+      },
+      "source_lines": [
+        723,
+        765
+      ]
+    },
+    {
+      "output": "original-full-native.xml.gz",
+      "logical_name": "full-native.xml",
+      "key": "original_original_full_native_xml_gz",
+      "size_bytes": 133151,
+      "sha256": "f7cad9dce03f6d0da5a38dc39b86fa5fc1bc03e15c0ac8e41d0dd285eb77010f",
+      "git_blob": "49695bfd1f20d1fee47e46fb1db4a3a5e2e09b99",
+      "whole_original_bytes": true,
+      "full_saved_git_readback_exact": true,
+      "strict_utf8_roundtrip_exact": true,
+      "payload": {
+        "bytes": 27457,
+        "git_blob": "4db3008ed00d99cf54420468ea7ba8d9fdceda8b",
+        "sha256": "70bd4b0dd62a3a33aa73362f4727d14dbf56c82521f006ace20d9472373f2a97"
+      },
+      "source_lines": [
+        766,
+        803
+      ]
+    },
+    {
+      "output": "original-source.json.gz",
+      "logical_name": "source.json",
+      "key": "original_original_source_json_gz",
+      "size_bytes": 160,
+      "sha256": "647958382cb235158d94825be59104c113707cd4d439b56f1cad93110982e05a",
+      "git_blob": "9dd14f645335d189434eff5d82c6016886aed41e",
+      "whole_original_bytes": true,
+      "full_saved_git_readback_exact": true,
+      "strict_utf8_roundtrip_exact": true,
+      "payload": {
+        "bytes": 153,
+        "git_blob": "ca4f6ef16dc7262e017968d421bb517c742f0e71",
+        "sha256": "faf1c242d6dcaf5717285c56499ec92774fd0e3a799a7491833ed606fe0bcb9f"
+      },
+      "source_lines": [
+        804,
+        806
+      ]
+    },
+    {
+      "output": "original-full-arsenal-player-lifecycle-observation.json.gz",
+      "logical_name": "full-arsenal-player-lifecycle-observation.json",
+      "key": "original_original_full_arsenal_player_lifecycle_observation_json_gz",
+      "size_bytes": 4707,
+      "sha256": "59c88b57195deb89db03128d3b6a32264e54def7d29241268b5f09abf565278f",
+      "git_blob": "c0bb31ebdcee2c2946eca269be0eeca2c6345c36",
+      "whole_original_bytes": true,
+      "full_saved_git_readback_exact": true,
+      "strict_utf8_roundtrip_exact": true,
+      "payload": {
+        "bytes": 1529,
+        "git_blob": "076971dea45f644acbe1f810394a4788ccd089fd",
+        "sha256": "6fbccd9798ef8c17ebc12df65ef0df64bdb67d62060cb9702d593294d9a0c397"
+      },
+      "source_lines": [
+        807,
+        810
+      ]
+    },
+    {
+      "output": "original-full-roadside-recovery-entity-promotion.json.gz",
+      "logical_name": "full-roadside-recovery-entity-promotion.json",
+      "key": "original_original_full_roadside_recovery_entity_promotion_json_gz",
+      "size_bytes": 2575,
+      "sha256": "491df159a67e1047c9bdcddd65a62895095227d6e792e96c93444a32e18b28d6",
+      "git_blob": "56dd426aa09b97ef62857d221575affbd410d492",
+      "whole_original_bytes": true,
+      "full_saved_git_readback_exact": true,
+      "strict_utf8_roundtrip_exact": true,
+      "payload": {
+        "bytes": 968,
+        "git_blob": "3212dfc5d87c644598f065b45786b8dd54f854d8",
+        "sha256": "e1ac951a042599e685897291db41b2e973d7ae162b9210365a1309a70b7d7ace"
+      },
+      "source_lines": [
+        811,
+        814
+      ]
+    },
+    {
+      "output": "original-full-residence-entity-promotion.json.gz",
+      "logical_name": "full-residence-entity-promotion.json",
+      "key": "original_original_full_residence_entity_promotion_json_gz",
+      "size_bytes": 2459,
+      "sha256": "57d1aa6452ad5e92d0d450943a56be45726be2d999cc5381d557a5bac2595ac7",
+      "git_blob": "2dca5010a71a6a9f1b5a6cdffc1a78ffea8b5a26",
+      "whole_original_bytes": true,
+      "full_saved_git_readback_exact": true,
+      "strict_utf8_roundtrip_exact": true,
+      "payload": {
+        "bytes": 953,
+        "git_blob": "fb3e80718876f68e96faacb0174c3369bc687654",
+        "sha256": "6fc8d8e6189c35d107cc014f7dce8a75a433216ef8127848e99521e5458a13a5"
+      },
+      "source_lines": [
+        815,
+        818
+      ]
+    },
+    {
+      "output": "original-full-terrain-cost.json.gz",
+      "logical_name": "full-terrain-cost.json",
+      "key": "original_original_full_terrain_cost_json_gz",
+      "size_bytes": 301,
+      "sha256": "86ff03dae77da8063f1c62d69cf6270b1c2b99f97f5b6e2a5115da2d2ddc1fe6",
+      "git_blob": "b18b9b737a15aa030c3b76927d7773193ad8db18",
+      "whole_original_bytes": true,
+      "full_saved_git_readback_exact": true,
+      "strict_utf8_roundtrip_exact": true,
+      "payload": {
+        "bytes": 231,
+        "git_blob": "c21b6ead6b30caa2263316b8ee945f73be583dc4",
+        "sha256": "323c2beb1aadfa0573b0cdb18580b3254dc8685d8c3c0486b8a6495105b135e5"
+      },
+      "source_lines": [
+        819,
+        821
+      ]
+    },
+    {
+      "output": "original-full-coarse-survey-cost.json.gz",
+      "logical_name": "full-coarse-survey-cost.json",
+      "key": "original_original_full_coarse_survey_cost_json_gz",
+      "size_bytes": 1069,
+      "sha256": "f2b86f524d71f5ba5eaad006fb3b905ad1b113256bd3f0065941b6d20c450f50",
+      "git_blob": "3c7c7de2c1e75d070dba53ea30843de2175be068",
+      "whole_original_bytes": true,
+      "full_saved_git_readback_exact": true,
+      "strict_utf8_roundtrip_exact": true,
+      "payload": {
+        "bytes": 448,
+        "git_blob": "f8f645c6ffadd273605f343f43fa193c82833180",
+        "sha256": "fa147ef13d2f7dc17b4fc60fbb7c3344849c8e2b1be8ccd2b55f4a9b84a83c98"
+      },
+      "source_lines": [
+        822,
+        824
+      ]
+    },
+    {
+      "output": "original-full-weapon-funds-observations.log.gz",
+      "logical_name": "full-weapon-funds-observations.log",
+      "key": "original_original_full_weapon_funds_observations_log_gz",
+      "size_bytes": 65217,
+      "sha256": "de4d535c7c1f97f7c699470609c908656788a4ef42b1be25bc28eca253adb824",
+      "git_blob": "8b896c769207c992a41526e3934a532289967839",
+      "whole_original_bytes": true,
+      "full_saved_git_readback_exact": true,
+      "strict_utf8_roundtrip_exact": true,
+      "payload": {
+        "bytes": 1970,
+        "git_blob": "edaf3826611b32e76d2b234d2d717c33cd8e1927",
+        "sha256": "08d1d4465a4afd0a0c8846b16aa941af4c0786b260ef60440e5d37b310592678"
+      },
+      "source_lines": [
+        825,
+        829
+      ]
+    },
+    {
+      "output": "original-weapon-funds-retention.json.gz",
+      "logical_name": "weapon-funds-retention.json",
+      "key": "original_original_weapon_funds_retention_json_gz",
+      "size_bytes": 1305,
+      "sha256": "444f6c0e24eb9bebe8c497ecf338d62dd077ac363d39c94b7ecd3b1681218e4b",
+      "git_blob": "02615509cea1383faeb39e9076473cf99a3118a3",
+      "whole_original_bytes": true,
+      "full_saved_git_readback_exact": true,
+      "strict_utf8_roundtrip_exact": true,
+      "payload": {
+        "bytes": 408,
+        "git_blob": "a444a9218a46c11f2631487d26645b9ea586f744",
+        "sha256": "317abaf80bd39a28fe823bdf8584d0d161f28d20e2044fc62b14f0255f61b350"
+      },
+      "source_lines": [
+        830,
+        832
+      ]
+    }
+  ],
+  "verified_selection": [
+    {
+      "logical_name": "full-native.xml",
+      "output": "original-full-native.xml.gz",
+      "status": "retained_in_inspection_artifact",
+      "original": {
+        "bytes": 133151,
+        "sha256": "f7cad9dce03f6d0da5a38dc39b86fa5fc1bc03e15c0ac8e41d0dd285eb77010f",
+        "git_blob": "49695bfd1f20d1fee47e46fb1db4a3a5e2e09b99"
+      }
+    },
+    {
+      "logical_name": "source.json",
+      "output": "original-source.json.gz",
+      "status": "retained_in_inspection_artifact",
+      "original": {
+        "bytes": 160,
+        "sha256": "647958382cb235158d94825be59104c113707cd4d439b56f1cad93110982e05a",
+        "git_blob": "9dd14f645335d189434eff5d82c6016886aed41e"
+      }
+    },
+    {
+      "logical_name": "full-arsenal-player-lifecycle-observation.json",
+      "output": "original-full-arsenal-player-lifecycle-observation.json.gz",
+      "status": "retained_in_inspection_artifact",
+      "original": {
+        "bytes": 4707,
+        "sha256": "59c88b57195deb89db03128d3b6a32264e54def7d29241268b5f09abf565278f",
+        "git_blob": "c0bb31ebdcee2c2946eca269be0eeca2c6345c36"
+      }
+    },
+    {
+      "logical_name": "full-roadside-recovery-entity-promotion.json",
+      "output": "original-full-roadside-recovery-entity-promotion.json.gz",
+      "status": "retained_in_inspection_artifact",
+      "selection_resolution": {
+        "kind": "source_writer_origin_pattern",
+        "fixture": "roadside-recovery",
+        "matched_original_names": [
+          "full-roadside-recovery--4915858_-60_-7307612-entity-promotion.json"
+        ],
+        "resolved_original_name": "full-roadside-recovery--4915858_-60_-7307612-entity-promotion.json",
+        "unique_required": true
+      },
+      "original": {
+        "bytes": 2575,
+        "sha256": "491df159a67e1047c9bdcddd65a62895095227d6e792e96c93444a32e18b28d6",
+        "git_blob": "56dd426aa09b97ef62857d221575affbd410d492"
+      }
+    },
+    {
+      "logical_name": "full-residence-entity-promotion.json",
+      "output": "original-full-residence-entity-promotion.json.gz",
+      "status": "retained_in_inspection_artifact",
+      "selection_resolution": {
+        "kind": "source_writer_origin_pattern",
+        "fixture": "residence",
+        "matched_original_names": [
+          "full-residence--4915871_-60_-7307574-entity-promotion.json"
+        ],
+        "resolved_original_name": "full-residence--4915871_-60_-7307574-entity-promotion.json",
+        "unique_required": true
+      },
+      "original": {
+        "bytes": 2459,
+        "sha256": "57d1aa6452ad5e92d0d450943a56be45726be2d999cc5381d557a5bac2595ac7",
+        "git_blob": "2dca5010a71a6a9f1b5a6cdffc1a78ffea8b5a26"
+      }
+    },
+    {
+      "logical_name": "full-terrain-cost.json",
+      "output": "original-full-terrain-cost.json.gz",
+      "status": "retained_in_inspection_artifact",
+      "original": {
+        "bytes": 301,
+        "sha256": "86ff03dae77da8063f1c62d69cf6270b1c2b99f97f5b6e2a5115da2d2ddc1fe6",
+        "git_blob": "b18b9b737a15aa030c3b76927d7773193ad8db18"
+      }
+    },
+    {
+      "logical_name": "full-coarse-survey-cost.json",
+      "output": "original-full-coarse-survey-cost.json.gz",
+      "status": "retained_in_inspection_artifact",
+      "original": {
+        "bytes": 1069,
+        "sha256": "f2b86f524d71f5ba5eaad006fb3b905ad1b113256bd3f0065941b6d20c450f50",
+        "git_blob": "3c7c7de2c1e75d070dba53ea30843de2175be068"
+      }
+    },
+    {
+      "logical_name": "full-weapon-funds-observations.log",
+      "output": "original-full-weapon-funds-observations.log.gz",
+      "status": "retained_in_inspection_artifact",
+      "original": {
+        "bytes": 65217,
+        "sha256": "de4d535c7c1f97f7c699470609c908656788a4ef42b1be25bc28eca253adb824",
+        "git_blob": "8b896c769207c992a41526e3934a532289967839"
+      }
+    },
+    {
+      "logical_name": "weapon-funds-retention.json",
+      "output": "original-weapon-funds-retention.json.gz",
+      "status": "retained_in_inspection_artifact",
+      "original": {
+        "bytes": 1305,
+        "sha256": "444f6c0e24eb9bebe8c497ecf338d62dd077ac363d39c94b7ecd3b1681218e4b",
+        "git_blob": "02615509cea1383faeb39e9076473cf99a3118a3"
+      }
+    }
+  ],
+  "all_originals_saved_and_full_readback_before_content_analysis": true,
+  "content_analysis_yet": false,
+  "source_original_log": "Unavailable and permanently spent. This recovered helper log is separate.",
+  "retained_copy": {
+    "id": 15934658232,
+    "allocation_by_this_agent": false,
+    "requests_by_this_agent": 0
+  },
+  "original_endpoint_requests_by_this_agent": 0,
+  "no_ref_or_native_actions": true,
+  "limitations": [
+    "ZIP CRC/member/source claims are exact hosted receipts, not a second ZIP download by this decoder.",
+    "Raw original bytes/hash identities are authoritative; binary NBT is never decoded as text.",
+    "Gzip transport does not restore log lines already omitted or scrubbed by the original collector.",
+    "Missing, ambiguous source-pattern matches, individually oversized and aggregate-omitted outputs remain explicit. Logical promotion selector names are resolved to actual original paths only in the verified receipt.",
+    "No target identity, relationship, assignment cause, native gameplay, verifier replay or qualification is inferred."
+  ],
+  "execution": "Only the exact reviewed parser and gzip wrapper/pako were invoked against the already fully saved root helper log after explicit release of the exclusive decode slot. Every decoded original was strict-UTF8 roundtripped, Git-created and fully read back unchanged. No case/sidecar content was analyzed before this preservation checkpoint."
+}

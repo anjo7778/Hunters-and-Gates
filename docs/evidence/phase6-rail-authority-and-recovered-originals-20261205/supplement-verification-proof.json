@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "cp13_supplement_metadata_proof",
+  "result": "PASS",
+  "checks": 2385,
+  "base_manifest": {
+    "size_bytes": 72440,
+    "sha256": "1b8f8593af719c9378b2dbb962d7f4bbd5857a12d1120b82d5250e4955e60c07",
+    "git_blob": "f94694ba3508141ccf314ac00f20ad6b3ac218ec"
+  },
+  "base_rows": 194,
+  "base_row_serialization": {
+    "size_bytes": 64297,
+    "sha256": "9642da2e8dd57ec5eb46b148d1a7f3d9bdb9a4855ac34bbad4dcabc2b84287fb",
+    "git_blob": "e7a9455b478f8ab99b190d1bb19e99e17ff57239"
+  },
+  "all_original_rows_verbatim": true,
+  "frozen_readme_unchanged": true,
+  "payload_additions": 69,
+  "payload_rows": 263,
+  "payload_plan_identity": {
+    "size_bytes": 105300,
+    "sha256": "b9cc73c055e86998b8356b167bc1d6181bbeea6a16fc471453f289fd52d675fb",
+    "git_blob": "51f6da78e1f549314353041dd5ecfd16b640a36d"
+  },
+  "input_count": 10,
+  "canonical_state_unchanged": true,
+  "fresh_terminal_observation": false,
+  "actions": {
+    "original_requests": 0,
+    "copy_requests": 0,
+    "decodes": 0,
+    "trees": 0,
+    "refs": 0,
+    "native_execution": false
+  },
+  "scope": "Complete metadata/input identity and tuple checks; no repeated original-content or large-payload verification."
+}

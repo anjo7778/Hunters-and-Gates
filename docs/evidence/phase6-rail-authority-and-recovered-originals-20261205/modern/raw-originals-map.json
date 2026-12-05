@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "kind": "modern42_complete_original_recovery_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 30790,
+      "sha256": "e5f40661ef0a1178ae52ec8079fb5adf5551af2ab1b709a64601d7da22dc4ba3",
+      "git_blob": "8c4ed1c23e49858064dd45ffb4b3b75068236942",
+      "logical_selector": "inspection.json",
+      "actual_member": "inspection.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 133151,
+      "sha256": "f7cad9dce03f6d0da5a38dc39b86fa5fc1bc03e15c0ac8e41d0dd285eb77010f",
+      "git_blob": "49695bfd1f20d1fee47e46fb1db4a3a5e2e09b99",
+      "logical_selector": "full-native.xml",
+      "actual_member": "full-native.xml",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 160,
+      "sha256": "647958382cb235158d94825be59104c113707cd4d439b56f1cad93110982e05a",
+      "git_blob": "9dd14f645335d189434eff5d82c6016886aed41e",
+      "logical_selector": "source.json",
+      "actual_member": "source.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-arsenal-player-lifecycle-observation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4707,
+      "sha256": "59c88b57195deb89db03128d3b6a32264e54def7d29241268b5f09abf565278f",
+      "git_blob": "c0bb31ebdcee2c2946eca269be0eeca2c6345c36",
+      "logical_selector": "full-arsenal-player-lifecycle-observation.json",
+      "actual_member": "full-arsenal-player-lifecycle-observation.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-roadside-recovery-entity-promotion.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2575,
+      "sha256": "491df159a67e1047c9bdcddd65a62895095227d6e792e96c93444a32e18b28d6",
+      "git_blob": "56dd426aa09b97ef62857d221575affbd410d492",
+      "logical_selector": "full-roadside-recovery-entity-promotion.json",
+      "actual_member": "full-roadside-recovery--4915858_-60_-7307612-entity-promotion.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-residence-entity-promotion.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2459,
+      "sha256": "57d1aa6452ad5e92d0d450943a56be45726be2d999cc5381d557a5bac2595ac7",
+      "git_blob": "2dca5010a71a6a9f1b5a6cdffc1a78ffea8b5a26",
+      "logical_selector": "full-residence-entity-promotion.json",
+      "actual_member": "full-residence--4915871_-60_-7307574-entity-promotion.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 301,
+      "sha256": "86ff03dae77da8063f1c62d69cf6270b1c2b99f97f5b6e2a5115da2d2ddc1fe6",
+      "git_blob": "b18b9b737a15aa030c3b76927d7773193ad8db18",
+      "logical_selector": "full-terrain-cost.json",
+      "actual_member": "full-terrain-cost.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1069,
+      "sha256": "f2b86f524d71f5ba5eaad006fb3b905ad1b113256bd3f0065941b6d20c450f50",
+      "git_blob": "3c7c7de2c1e75d070dba53ea30843de2175be068",
+      "logical_selector": "full-coarse-survey-cost.json",
+      "actual_member": "full-coarse-survey-cost.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/full-weapon-funds-observations.log",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 65217,
+      "sha256": "de4d535c7c1f97f7c699470609c908656788a4ef42b1be25bc28eca253adb824",
+      "git_blob": "8b896c769207c992a41526e3934a532289967839",
+      "logical_selector": "full-weapon-funds-observations.log",
+      "actual_member": "full-weapon-funds-observations.log",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/originals/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1305,
+      "sha256": "444f6c0e24eb9bebe8c497ecf338d62dd077ac363d39c94b7ecd3b1681218e4b",
+      "git_blob": "02615509cea1383faeb39e9076473cf99a3118a3",
+      "logical_selector": "weapon-funds-retention.json",
+      "actual_member": "weapon-funds-retention.json",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 20421,
+      "sha256": "96a41dd0e48fb6b92284fcd0d968184cdffe0c11877474cb4e597ced98f22909",
+      "git_blob": "3fb2fb2ffaa4a9073bcb8ffaf8c6d4ebf78751fc"
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/binary-transport-base64.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 109679,
+      "sha256": "39f43574e4b26f8029e8547ddd1da78d1d82432e38317c7acf58608f18665cc9",
+      "git_blob": "468b283b8ee457649dd20831b44b87a9e38dd965"
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/preparation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7444,
+      "sha256": "3ac6ad6530088c01c5870dee184bbe95dae45dd7b58329d0b9cf7ce5861a14a8",
+      "git_blob": "e7b5c4193e962c8a501d8578350ed676a1f749d4"
+    },
+    {
+      "path": "docs/evidence/phase6-modern42f07-original-recovery/saved-git-binary-text-limitation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1306,
+      "sha256": "b0789434fb2ce6a7d95fb6097c04ecc3c5747feea2dd6aa5e193234e9fa6681c",
+      "git_blob": "4a62fb406e97f7a49adfb230e24f659cfa622672"
+    }
+  ],
+  "payload_paths": 14,
+  "no_original_endpoints": true,
+  "raw_originals_unmodified": true,
+  "content_analysis_after_preservation": true,
+  "naming_policy": "Documentation filenames use stable logical slots. Each actual_member is the exact manifest-resolved archive name; promotion coordinates are not replaced or inferred."
+}

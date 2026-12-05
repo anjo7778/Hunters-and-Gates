@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "phase6-progress23-exact-pr-readback",
+  "pr": 206,
+  "intent": {
+    "size_bytes": 911,
+    "sha256": "1a5c33aa33a0daa1446c133acaf755d1f3cf8eacaa316b94cd74fb6df5aad072",
+    "git_blob": "af583af931b38c24caeaa068f20b9bf9a567ae52"
+  },
+  "body": {
+    "size_bytes": 23498,
+    "sha256": "584c62b02f2de682b13d7953992dbacf3898769a37c65904203ddb51e03a4971",
+    "git_blob": "800781346bea88ca52d282b11686810fe552fe84"
+  },
+  "updated_at": "2026-12-05T15:18:28Z",
+  "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "whole_body_exact": true,
+  "protected_suffix_exact": true,
+  "protected_suffix_chars": 13217
+}

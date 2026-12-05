@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "kind": "independent_pending_c5526_producer_pre_review_inputs",
+  "checker_function": "verifyPendingC5526Producer(H,I)",
+  "hash_utility": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "inputs": [
+    {
+      "key": "hash_utility",
+      "size_bytes": 4917,
+      "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+      "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    },
+    {
+      "key": "base_producer",
+      "size_bytes": 30701,
+      "sha256": "c1495a3cbdac5fd245e88d12b3345eb3e6d3e15b807ec75cf02980b68d9ce874",
+      "git_blob": "240bf04ea2449efb407de58ba1c8448b5d8aa7bc"
+    },
+    {
+      "key": "base_workflow",
+      "size_bytes": 39355,
+      "sha256": "43a64ec1de406672a280447b531464ee563772614abdd01ae360a72ef28830d9",
+      "git_blob": "07917e044216b166cb1691a6c8e1e665e606e362"
+    },
+    {
+      "key": "base_spec",
+      "size_bytes": 1883,
+      "sha256": "49b7c232a50aff52c3e63ccde425cb75923034696220c80fc6bafdf548a6cb98",
+      "git_blob": "947d2fe3c3ea647c4181da44b6639f5bc1263f88"
+    },
+    {
+      "key": "producer",
+      "size_bytes": 32498,
+      "sha256": "b7dd8ab2e68b0e52086acebf4ea14667d7445e01f1a2c1bc03455b01254dd965",
+      "git_blob": "6c8f2f330911e8b5618e5bfaedd1937e0985947b"
+    },
+    {
+      "key": "workflow",
+      "size_bytes": 40781,
+      "sha256": "eb41dbb521173626fb2e2855dd0c39d4737fe0aabf4104bfe526c9bb0502b29f",
+      "git_blob": "6f6b720ea86331be07588491eb2bf8c78115ac6b"
+    },
+    {
+      "key": "spec",
+      "size_bytes": 1400,
+      "sha256": "430b3e4742a270674022e4d554765996995657145e267e5caa1404507f3707fe",
+      "git_blob": "3b8fcbd0874308369b92ae9518b55ce170912fbd"
+    },
+    {
+      "key": "derivation",
+      "size_bytes": 60525,
+      "sha256": "35f5679d71edf3f299a41359fb6fe7d228467fb5f52c7f98252887dcf80bf722",
+      "git_blob": "e11e36a9d02f27b3115f95d2b28ce4a109466f62"
+    },
+    {
+      "key": "binding",
+      "size_bytes": 39052,
+      "sha256": "29b0c2878b484cdf018952af160eaa3e0d89a21ecc5e3774b69a43d1a1bf0a32",
+      "git_blob": "56f34d9109a88531ef52199d5c17d3dad55c35a3"
+    },
+    {
+      "key": "contract",
+      "size_bytes": 6633,
+      "sha256": "527f5ecc9f4a11b37fdd22f2ea7788cf4b78ca85fe2e76b2e9762c3a647478c5",
+      "git_blob": "f7aaba546a75a48525a2e503b1e9f4bf19da9181"
+    },
+    {
+      "key": "map",
+      "size_bytes": 3943,
+      "sha256": "2f38bb786297e0b590f805f384ca4ab6ef4786d9c622f2e1694e3c4dac53fc51",
+      "git_blob": "38e370fdd5a698cdee3f2bfcebc698661ff51114"
+    },
+    {
+      "key": "registration",
+      "size_bytes": 20863,
+      "sha256": "e107f2b34170d183276465e82051145450ece9bccab89cf464f9d1d6582c3fbd",
+      "git_blob": "3b6173879eb1dca7383c8f13bb2404cb9c69bf14"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "size_bytes": 33933,
+      "sha256": "f2d3e12710799e27dec7443690b588652f9765c0064fa78db19b9c7de333e6ef",
+      "git_blob": "78508af7bbdd063e65d55f117c8c87765bef8a77"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "size_bytes": 1397,
+      "sha256": "20bd24953e0ac3745025b9b22c79ba4e43434debb2f9ad93c710c95fb5cd565c",
+      "git_blob": "8921f0c7e015d27d747836f179f98815dfe116da"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "size_bytes": 1336,
+      "sha256": "0bdd8d52621845fe80384fdc5ef711038c2f7c42d16540d7f598d0fd0d5f53ca",
+      "git_blob": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "size_bytes": 1504,
+      "sha256": "fe40921ceb01395500749ba884a6ccde44f7d1473b62e29168be1d7e9feef399",
+      "git_blob": "65f30a16bcf6f5fcc80e9c9680e3777954dee294"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "size_bytes": 6532,
+      "sha256": "294c84dba2ecc8320fcc1bb803f70dc6274b8e349eb0415abab8fadc4ef0bea6",
+      "git_blob": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "size_bytes": 1379,
+      "sha256": "889740246c4a439229769434dfbb5b235c492f27f959ad4396c5cafd05bbadae",
+      "git_blob": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659"
+    },
+    {
+      "key": "source:addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "size_bytes": 522,
+      "sha256": "5d82e13af9c62434734c78783720e21e05af722e46c0a8e5a2839cf2efd335b8",
+      "git_blob": "8c8f220af1f898e49f019323e84520fa8dc1c65e"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 58083,
+      "sha256": "64748f4e6910173cd236982718ac4dd297acc3a55869cbba4f4868ae3f2cea98",
+      "git_blob": "37dd9dd1db03858a50a639d3e721d33f04b7d922"
+    },
+    {
+      "key": "source:addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "size_bytes": 976,
+      "sha256": "8d9a6a2f5253dfdde32862953b494b1c95ff8732e2a70cd4b3039b40c7d218b4",
+      "git_blob": "f314147760e6c2dace66646de329a5962b8b41d1"
+    },
+    {
+      "key": "source:.github/workflows/modern-world.yml",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "key": "source:tools/verify_modern_journeys.py",
+      "size_bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "key": "source:tools/verify_modern_smoke.py",
+      "size_bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "key": "source:tools/verify_client_smoke.py",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "size_bytes": 28146,
+      "sha256": "556f46fa04052920aa099025b168feb1c5c4ecf31814cb2926e2e5c1b811d0f1",
+      "git_blob": "2463c834d44120840a6cbc40218e873d90739f9b"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "size_bytes": 57359,
+      "sha256": "58d00508c534c35c696bac965376e526b5770cbfc8f165f36ae80f58708cc566",
+      "git_blob": "9522db4133bb700a66edba92a4c1aa8e70c7b3f4"
+    },
+    {
+      "key": "source:addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+      "size_bytes": 70719,
+      "sha256": "fafd4d13fe8647de2ff883b789376f67e52cb91fe0c0f0e4c0065d1d3c89ec41",
+      "git_blob": "33be2c873a69e71acb3f0742ea6096b9e16545f8"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/JourneyVehicleTickingObservation.java",
+      "size_bytes": 24402,
+      "sha256": "5c366d046e6a6ca2fdf87a95ed1fd4748dd52f969601574191397f9a64cead6c",
+      "git_blob": "949faf4d027e983e7953ed5072405f9d0c8f87d4"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleTickMixin.java",
+      "size_bytes": 6094,
+      "sha256": "1628e1ee19a3066658d6db95cb121512b9a7c2c117b4723af3294992cbdf1d44",
+      "git_blob": "0467fbbc1320e8741163a9eba3f68f0bad69aa84"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleLifecycleMixin.java",
+      "size_bytes": 1725,
+      "sha256": "c7cca8ab441ccfa775deb08d95e087a7e345ed7cbe3ee19ae8c4c997dd91237a",
+      "git_blob": "db62b4a2760f7733440885617efed90b10d65ea3"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyVehicleRoadLookupMixin.java",
+      "size_bytes": 1577,
+      "sha256": "6626fff402292d144254d1d65ccf53b41180bf784a021d3e06096c2fd99e72f2",
+      "git_blob": "7ab644243ccd4fd865a0d1a2942b9e4553cb34ad"
+    },
+    {
+      "key": "source:.github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 163071,
+      "sha256": "3919c5861bfc8205a6bc6c3210eaece908e7470eb140f88a11c49d4e112f9f7e",
+      "git_blob": "48c24b1671b01ea92fdc3a420f92bc0c83766e48"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/JourneyCharterAvailabilityObservation.java",
+      "size_bytes": 23420,
+      "sha256": "242ca2e943abee37c23dcbf0f1b0b8f514e25df57d9a597d67c2443a87b1abac",
+      "git_blob": "2ecb0a5c2baf72a25a3279ff0fe4296e538933f5"
+    },
+    {
+      "key": "source:addon/build.gradle",
+      "size_bytes": 71878,
+      "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+      "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+    },
+    {
+      "key": "source:.github/workflows/phase6-combined157af-journey-charter-observation.yml",
+      "size_bytes": 2301,
+      "sha256": "47b03458286b134d9971e4e80f8b19892681746656380d453d13bbca126333bc",
+      "git_blob": "21634ce81d55353d93235d8c456428bbf178dfe0"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailAdmissionBoundaryObservationMixin.java",
+      "size_bytes": 1839,
+      "sha256": "762eb7c5f1a3d39b6e9b34093a96232ec9ea022f6da3df30ed482cec6b9ed09d",
+      "git_blob": "fe6c4225c6a822ad851e24bd97267ede279a3c1b"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailSimulatorRideObservationMixin.java",
+      "size_bytes": 2042,
+      "sha256": "96ac119755fed5ffd138b13ca10f9d23f1108df943dd575693f26c97d29bf5af",
+      "git_blob": "6d60bb436bb3d74c3ff3c5b1348697c89fa13a1b"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "size_bytes": 3181,
+      "sha256": "c2d950dc0aac802336a626358c9add17ef82d6551376f049db8fdc7b720bf61b",
+      "git_blob": "10e680bf7d391fe6d6a1fdae3db587097cd0f519"
+    },
+    {
+      "key": "source:addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "size_bytes": 534,
+      "sha256": "ab989a2eb989ef74845582e72fd6f9ba829feb6985d9adbc0320742618b937c0",
+      "git_blob": "d17e7e20f3c598a6bac1658c4ba4827b7f7007ab"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/RailAdmissionBoundaryObservation.java",
+      "size_bytes": 31802,
+      "sha256": "620546afb83f459d41a776b7926573eda29cfb3c53131406d6e3fc160a9dc4a4",
+      "git_blob": "69953c987e45ccec72e859372326875db6fd88bd"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "size_bytes": 64627,
+      "sha256": "78a84fa6b18d0ed0fe09d6caf3522c6ca01b6126920678c2b8ba0f81d84a60d4",
+      "git_blob": "e8b763fb13f8b6d934776aee0b91d63b4056c632"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/RailBoardingControllerObservation.java",
+      "size_bytes": 22325,
+      "sha256": "fc0e2287304eb44852cd5c8aee30912881e29e8001cb75bee0227d5ed4687f52",
+      "git_blob": "2df0418a150d7c4fb1a154fd1a015adc22fca466"
+    },
+    {
+      "key": "source:.github/workflows/phase6-journey-rail-admission-controller.yml",
+      "size_bytes": 2406,
+      "sha256": "9b1ca9af852004da4fea591de49f75191b813c47dde26ec404134f96361174f7",
+      "git_blob": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "size_bytes": 425,
+      "sha256": "539db5aa68ae76805be0cce641438c19ba0cfe0b4c49cbb98fc680ec647ab8d3",
+      "git_blob": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "size_bytes": 11429,
+      "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861",
+      "git_blob": "72436487192a08f1359043fcc698c80a9c5258bf"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "size_bytes": 1731,
+      "sha256": "986f85fec221860da75df6b0db50fde6e5b03eddfbaaf46c23e03a720f24ae3a",
+      "git_blob": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "size_bytes": 10289,
+      "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976",
+      "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+    },
+    {
+      "key": "source:addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "size_bytes": 1862,
+      "sha256": "a08e3b558506270b663ef10ac638856e7d1ea78b90b116528dd102483501a161",
+      "git_blob": "a5075be89d476b4875df0377739dc549cd2b0d1b"
+    },
+    {
+      "key": "directory:addon/src/clientTest/java/com/huntersandgates/test/client",
+      "size_bytes": 115083,
+      "sha256": "0b0a0a717662d9d435e8c5faef6176a361f36af10b3afeed8232356c6a588b95",
+      "git_blob": "28422094164cd8b8e41491fa37a283fbf3d35003"
+    },
+    {
+      "key": "directory:addon/src/clientTest/java/com/huntersandgates/test/client/mixin",
+      "size_bytes": 45761,
+      "sha256": "b1f38ce9457252d5b6bb53d76f90a9e1c3c5f00a24df1488d2a06d9809ab6188",
+      "git_blob": "b524106f9c2c68e245731de398f618a1504ef704"
+    },
+    {
+      "key": "directory:addon/src/clientTest/resources",
+      "size_bytes": 11054,
+      "sha256": "7e2ba556fc12e8704118febdce8d728fd19f7d302c7a2d6033f330b7302b0c8e",
+      "git_blob": "9c23a69bbb6a4b5c389de06147ba08b672a35443"
+    },
+    {
+      "key": "directory:addon/src/clientTest/resources/META-INF",
+      "size_bytes": 1275,
+      "sha256": "926c2512dc6619aa57ec5a5341e027d595bfeae02ff0df934e3d86ea5378aabd",
+      "git_blob": "836367772168ce216f4021088c5b7cff12983805"
+    },
+    {
+      "key": "directory:.github/workflows",
+      "size_bytes": 24720,
+      "sha256": "ab8a6f85f06827659c5d24374a1671bc4d73ecf3962a9819c51fe7b3dfb3f410",
+      "git_blob": "eda5425d57df3e5e237e84e7aa000bd18e0737ac"
+    },
+    {
+      "key": "directory:tools",
+      "size_bytes": 103083,
+      "sha256": "699a0288fcd191d4ac8bdf93aa92386963a171e69a546c414ae343f19b424753",
+      "git_blob": "dc25be92be1a4fd7ad6b0f454d34b933a643515a"
+    },
+    {
+      "key": "directory:addon/src/main/java/com/huntersandgates/transport/vehicle",
+      "size_bytes": 5423,
+      "sha256": "426cdb0d7aef2ce393aa945e83c984127f8f3ef8fd0c990f34377642840c1542",
+      "git_blob": "ba1b1368d6c15f246a90a8181fa68f06140aadb1"
+    },
+    {
+      "key": "directory:addon",
+      "size_bytes": 11222,
+      "sha256": "1e6b1e390cc06cce66eccb7dbc2b11bf69d77ea488a318784dc661de7faa99c9",
+      "git_blob": "940aaf554f77d81488137f13b60b8b8c21181206"
+    }
+  ],
+  "execution": "Load these complete UTF-8 blobs into I by key, instantiate the pinned hash utility as H, and call the pure checker. It performs only text reconstruction, identity and metadata comparisons; it does not execute Python or any decoder.",
+  "scope": "The 38 source bodies were completely fetched and rehashed from saved Git; eight fresh narrow actual-directory responses were saved and fully read back. No original or whole-tree endpoint was used."
+}

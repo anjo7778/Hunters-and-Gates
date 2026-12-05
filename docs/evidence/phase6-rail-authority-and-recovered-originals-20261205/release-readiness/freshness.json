@@ -1,0 +1,836 @@
+{
+  "schema": 1,
+  "status": "READ_ONLY_FRESHNESS_REVIEW_NO_NEW_SOURCE_BLOCKER",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "scope": "Targeted freshness comparison of the already reviewed completion path. This is neither a repeated source audit nor qualification, publication, activation, installation or a native test.",
+  "current_ref_snapshot": {
+    "head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "test_merge": "e364ce3f7ebe90ebcf2b4b6fe0626b9a91fc9f4f",
+    "main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "state": "open",
+    "merged": false
+  },
+  "compared_prepared_review_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "prepared_finalization_commit": "800057b123c03a28e0cff820d4c59fc52da4acdc",
+  "prepared_finalization_tree": "566f4a02879e13060ec515b4386d8f937527d673",
+  "conclusion": {
+    "introduced_source_or_path_blockers": [],
+    "prepared_finalizer_or_wrapper_source_revision_required_by_observed_changes": false,
+    "canonical_workflows_at_current_head_all_equal_prepared_review": true,
+    "canonical_workflow_count": 19,
+    "all_16_head_baseline_and_override_paths_equal_prepared_review": true,
+    "main_baseline_differences": "Only the delivery workflow differs among these sixteen paths. Its entire difference is the same single 64-byte PR evidence-path filter line already present at the prepared review head.",
+    "all_four_head_vs_main_workflow_differences": "curios-dependency-audit.yml, currency-candidate.yml, delivery-smoke.yml and history-rules.yml each contain exactly the one 64-byte evidence-path filter addition; removing that complete line reproduces current main byte-for-byte.",
+    "unchanged_topology_basis": "The existing accepted 21-PR-gate and expanded release 12-prerequisite-plus-publisher topology is carried forward by equality of every one of the nineteen canonical workflow blobs, rather than by another audit or simulated run."
+  },
+  "operational_delta": [
+    "No newly introduced executable source change is required for the prepared completion path on the observed identities.",
+    "The 60b780 review base and c5a299 preparation provenance are historical labels. Keep them intact and bind a new receipt to the eventual actually qualified head, generated merge, ordinary merged main and actual release identities. Every actual_* field in the prepared future receipt remains null.",
+    "Preserve the planned release branch at the same exact published main SHA. The unchanged publisher allows equal trees, but the unchanged hosted finalizer requires current main == direct tag commit == release.target_commitish == the workflow's sole parent before and after public-byte acquisition. An intervening main change must not be silently treated as equivalent.",
+    "Use a separate activation PR after actual immutable JAR verification and definition finalization. Compatibility remains unfiltered on PRs; the Windows delivery workflow remains PR-only, and both manifest.json and pack.lock.json are matching trigger paths. A direct main activation push does not supply that Windows gate.",
+    "Keep the five original Windows filesystem checkpoints and its original terminal log/source identities as the evidence. Its source has no artifact-upload step. Definition schema 3 and sixteen delivered archives do not change the unchanged installed-ownership schema 1.",
+    "Final documentation must report actual source qualification, publication, activation and delivery evidence. This review and the running c5526 diagnostic supply no qualifying outcome, public release, activation or reopened original retrieval budget."
+  ],
+  "whole_workflow_identity_comparison": [
+    {
+      "path": ".github/workflows/city-client.yml",
+      "prepared": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      "current": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "prepared": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "current": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    {
+      "path": ".github/workflows/compatibility.yml",
+      "prepared": "d60ee61124a1914326b87b836acc55a21f88d374",
+      "current": "d60ee61124a1914326b87b836acc55a21f88d374"
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "prepared": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "current": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "prepared": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "current": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77"
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "prepared": "124576414498e24cf13942f2387e35ca65e62f61",
+      "current": "124576414498e24cf13942f2387e35ca65e62f61"
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "prepared": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "current": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+    },
+    {
+      "path": ".github/workflows/manhwa-native-trial.yml",
+      "prepared": "e8839442935bb27c4f5cfeed859b8ea0d1a7102c",
+      "current": "e8839442935bb27c4f5cfeed859b8ea0d1a7102c"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "prepared": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "current": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "prepared": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "current": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "prepared": "25074473744e00f55d64fafc54136238db8408f6",
+      "current": "25074473744e00f55d64fafc54136238db8408f6"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "prepared": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "current": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/shader-audit.yml",
+      "prepared": "0b643f43b6f25e940d708de1c1e4e1803928c431",
+      "current": "0b643f43b6f25e940d708de1c1e4e1803928c431"
+    },
+    {
+      "path": ".github/workflows/shader-client.yml",
+      "prepared": "f5963808c0cf08c84e90f715d5e028906b321b2c",
+      "current": "f5963808c0cf08c84e90f715d5e028906b321b2c"
+    },
+    {
+      "path": ".github/workflows/shader-toggle-preflight.yml",
+      "prepared": "ea52ff7fd0f0073475257049162716aa0bbb1286",
+      "current": "ea52ff7fd0f0073475257049162716aa0bbb1286"
+    },
+    {
+      "path": ".github/workflows/society-bootstrap-audit.yml",
+      "prepared": "109fe2fe762297703c65ba68ae934353f3213581",
+      "current": "109fe2fe762297703c65ba68ae934353f3213581"
+    },
+    {
+      "path": ".github/workflows/standalone-environment-visuals.yml",
+      "prepared": "3201e755be858279aa3dc1e9c5f984b0007660d9",
+      "current": "3201e755be858279aa3dc1e9c5f984b0007660d9"
+    },
+    {
+      "path": ".github/workflows/visuals.yml",
+      "prepared": "1c6c4e77a2780c613d56716a4fec2e22631a40b4",
+      "current": "1c6c4e77a2780c613d56716a4fec2e22631a40b4"
+    },
+    {
+      "path": ".github/workflows/wukong-staff-port.yml",
+      "prepared": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+      "current": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606"
+    }
+  ],
+  "baseline_and_override_identity_matrix": [
+    {
+      "path": ".github/workflows/compatibility.yml",
+      "prepared": "d60ee61124a1914326b87b836acc55a21f88d374",
+      "head": {
+        "sha": "d60ee61124a1914326b87b836acc55a21f88d374",
+        "size": 2311,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "d60ee61124a1914326b87b836acc55a21f88d374",
+        "size": 2311,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "prepared": "124576414498e24cf13942f2387e35ca65e62f61",
+      "head": {
+        "sha": "124576414498e24cf13942f2387e35ca65e62f61",
+        "size": 6967,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "8715c220c439d0c15a6533cbf9955f5d7ce89484",
+        "size": 6903,
+        "type": "file",
+        "matches_prepared": false
+      }
+    },
+    {
+      "path": "tools/packlib.py",
+      "prepared": "30975695503c6c91a8e39ff98be6fd88c225478c",
+      "head": {
+        "sha": "30975695503c6c91a8e39ff98be6fd88c225478c",
+        "size": 36561,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "30975695503c6c91a8e39ff98be6fd88c225478c",
+        "size": 36561,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": "tools/compatibility.py",
+      "prepared": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+      "head": {
+        "sha": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+        "size": 7475,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+        "size": 7475,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": "tools/patch_automobility.py",
+      "prepared": "f27c0d6c30d84d1767613b17f83eeb331c5e3f44",
+      "head": {
+        "sha": "f27c0d6c30d84d1767613b17f83eeb331c5e3f44",
+        "size": 2059,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "f27c0d6c30d84d1767613b17f83eeb331c5e3f44",
+        "size": 2059,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": "manifest.json",
+      "prepared": "d94f8a243f0aac7908213597e0fe888dfcebd6e0",
+      "head": {
+        "sha": "d94f8a243f0aac7908213597e0fe888dfcebd6e0",
+        "size": 1236,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "d94f8a243f0aac7908213597e0fe888dfcebd6e0",
+        "size": 1236,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": "pack.lock.json",
+      "prepared": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+      "head": {
+        "sha": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+        "size": 5864,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+        "size": 5864,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": "addon/gradle.properties",
+      "prepared": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+      "head": {
+        "sha": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+        "size": 252,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+        "size": 252,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "prepared": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "head": {
+        "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+        "size": 12714,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+        "size": 12714,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": "tools/publish_power_release.py",
+      "prepared": "593ef578c0d444dbd994600b6351d3a2efffde76",
+      "head": {
+        "sha": "593ef578c0d444dbd994600b6351d3a2efffde76",
+        "size": 36598,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "593ef578c0d444dbd994600b6351d3a2efffde76",
+        "size": 36598,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": "overrides/config/fml.toml",
+      "prepared": "1bd1c3485399841618df5eab07b49790a140ebc6",
+      "head": {
+        "sha": "1bd1c3485399841618df5eab07b49790a140ebc6",
+        "size": 1551,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "1bd1c3485399841618df5eab07b49790a140ebc6",
+        "size": 1551,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": "overrides/config/neoforge-client.toml",
+      "prepared": "95f12b561a6f6013382c18ee07dc9a1bbc095a59",
+      "head": {
+        "sha": "95f12b561a6f6013382c18ee07dc9a1bbc095a59",
+        "size": 578,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "95f12b561a6f6013382c18ee07dc9a1bbc095a59",
+        "size": 578,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": "overrides/config/neoforge-common.toml",
+      "prepared": "78b8f5bd8393904c497cf393289f0a1d2e117733",
+      "head": {
+        "sha": "78b8f5bd8393904c497cf393289f0a1d2e117733",
+        "size": 772,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "78b8f5bd8393904c497cf393289f0a1d2e117733",
+        "size": 772,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": "overrides/config/neoforge-server.toml",
+      "prepared": "a9e1b62d09077f0c7de410f6f9f144f0e3a49ec6",
+      "head": {
+        "sha": "a9e1b62d09077f0c7de410f6f9f144f0e3a49ec6",
+        "size": 1177,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "a9e1b62d09077f0c7de410f6f9f144f0e3a49ec6",
+        "size": 1177,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": "overrides/config/slrdungeons-common.toml",
+      "prepared": "27e4cf8eebd58f19e7860df68be743887478ec50",
+      "head": {
+        "sha": "27e4cf8eebd58f19e7860df68be743887478ec50",
+        "size": 7628,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "27e4cf8eebd58f19e7860df68be743887478ec50",
+        "size": 7628,
+        "type": "file",
+        "matches_prepared": true
+      }
+    },
+    {
+      "path": "overrides/config/hunter_society/skin_library.json",
+      "prepared": "75e7259fb24b142d73da9fc79eadfe9eeaf9c7fd",
+      "head": {
+        "sha": "75e7259fb24b142d73da9fc79eadfe9eeaf9c7fd",
+        "size": 603,
+        "type": "file",
+        "matches_prepared": true
+      },
+      "main": {
+        "sha": "75e7259fb24b142d73da9fc79eadfe9eeaf9c7fd",
+        "size": 603,
+        "type": "file",
+        "matches_prepared": true
+      }
+    }
+  ],
+  "exact_head_vs_main_filter_reversals": [
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "head": {
+        "size_bytes": 2769,
+        "sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239",
+        "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+      },
+      "main": {
+        "size_bytes": 2705,
+        "sha256": "4bfaff6b5cd2f8364fb6ea3d716010005d2a2e66cfc75bdc6bfdd528df2ec0f2",
+        "git_blob": "728bdde891ecb7134dec5a4e8b0e50af63e705b8"
+      },
+      "head_line": 6,
+      "utf16_offset": 62,
+      "added_literal": "      - 'docs/evidence/phase6-native-closeout-source-review/**'\n",
+      "added_bytes": 64,
+      "whole_reverse_exact": true
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "head": {
+        "size_bytes": 1592,
+        "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+        "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77"
+      },
+      "main": {
+        "size_bytes": 1528,
+        "sha256": "79c26a6ee11e442d486d8e56cbd84507a155a4a7dff049190d1c25f02172eacb",
+        "git_blob": "50732b140a4454f4486a760c7544a43dc264f596"
+      },
+      "head_line": 6,
+      "utf16_offset": 86,
+      "added_literal": "      - 'docs/evidence/phase6-native-closeout-source-review/**'\n",
+      "added_bytes": 64,
+      "whole_reverse_exact": true
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "head": {
+        "size_bytes": 6967,
+        "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+        "git_blob": "124576414498e24cf13942f2387e35ca65e62f61"
+      },
+      "main": {
+        "size_bytes": 6903,
+        "sha256": "3e9783ef34168c9fbbcda6150c71b03ebb67489cbf2b357b2ae6269453db2e2b",
+        "git_blob": "8715c220c439d0c15a6533cbf9955f5d7ce89484"
+      },
+      "head_line": 5,
+      "utf16_offset": 67,
+      "added_literal": "      - 'docs/evidence/phase6-native-closeout-source-review/**'\n",
+      "added_bytes": 64,
+      "whole_reverse_exact": true
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "head": {
+        "size_bytes": 3293,
+        "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+        "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+      },
+      "main": {
+        "size_bytes": 3229,
+        "sha256": "eb3954b7c2aae1b2bf1f0ce40a13650100dc2b5e8a62e2d9f8a86ff666980af5",
+        "git_blob": "17cd57260d2b41c787c7b08f3b62055754a46549"
+      },
+      "head_line": 7,
+      "utf16_offset": 125,
+      "added_literal": "      - 'docs/evidence/phase6-native-closeout-source-review/**'\n",
+      "added_bytes": 64,
+      "whole_reverse_exact": true
+    }
+  ],
+  "exact_windows_checkpoint_calls": [
+    {
+      "line": 88,
+      "text": "              checkpoint('Install exact previous published pack')"
+    },
+    {
+      "line": 105,
+      "text": "              checkpoint('Update to exact candidate; preserve world, controls, runtime settings and other instance')"
+    },
+    {
+      "line": 109,
+      "text": "              checkpoint('Rollback restores previous published JARs and ownership')"
+    },
+    {
+      "line": 113,
+      "text": "              checkpoint('Resync candidate after rollback')"
+    },
+    {
+      "line": 127,
+      "text": "              checkpoint('Missing addon blocks launch verification and is repaired')"
+    }
+  ],
+  "relevant_complete_source_spans": [
+    {
+      "input": "finalizer",
+      "source": {
+        "size_bytes": 8251,
+        "sha256": "33197aa1ffb5ece8245f7a2ba5ddd9a67f6fa1981e9ae0368f9e1f8f8a9c0a1c",
+        "git_blob": "7ad915d9e384c59e12f93d8024312af5f74a9272"
+      },
+      "first_line": 64,
+      "last_line": 79,
+      "utf16_offset": 2278,
+      "content": "    provenance = json.loads((HERE / \"provenance.json\").read_text())\n    for name, expected in provenance[\"baseline_files\"].items():\n        original = (HERE / \"base\" / name).read_bytes()\n        require(sha(original) == expected, \"Prepared baseline changed: \" + name)\n        require((base / name).read_bytes() == original,\n                \"Active pack changed since preparation; reconcile current main first: \" + name)\n    for name, expected in provenance[\"delivery_code_sha256\"].items():\n        require(sha((HERE / \"vendor\" / name).read_bytes()) == expected,\n                \"Prepared delivery helper changed: \" + name)\n        require(sha((base / \"tools\" / name).read_bytes()) == expected,\n                \"Reviewed main delivery protocol changed: \" + name)\n    require(\"mod_version=\" + VERSION in (base / \"addon/gradle.properties\").read_text().splitlines(),\n            \"Reviewed main must contain the alpha.2 source before activation preparation.\")\n    base_commit = subprocess.check_output(\n        [\"git\", \"rev-parse\", \"HEAD\"], cwd=base, text=True).strip()\n    require(re.fullmatch(r\"[0-9a-f]{40}\", base_commit) is not None, \"Invalid base commit.\")\n",
+      "identity": {
+        "size_bytes": 1157,
+        "sha256": "f4e91e48a4e1c080665e8650f290aa22f095797931da042534e02271a24280d9",
+        "git_blob": "13dea816fe2c6c150e067107d61aead8a188b4fd"
+      }
+    },
+    {
+      "input": "finalizer_wrapper",
+      "source": {
+        "size_bytes": 26353,
+        "sha256": "84428844746509c5867979ac9d53619b4a1a5836366fd77882574d09785ddf18",
+        "git_blob": "d0d47282c911442bea07245c8424c11d07202688"
+      },
+      "first_line": 76,
+      "last_line": 99,
+      "utf16_offset": 3645,
+      "content": "          parents = git(\"rev-list\", \"--parents\", \"-n\", \"1\", \"HEAD\").split()\n          require(len(parents) == 2 and parents[0] == workflow_sha,\n                  \"The diagnostic must have exactly one parent.\")\n          base_sha = parents[1]\n          require(git(\"diff\", \"--name-status\", base_sha, workflow_sha) == \"A\\t\" + WORKFLOW,\n                  \"The diagnostic commit must add only this workflow.\")\n          commit = api(\"workflow-commit\", \"/git/commits/\" + workflow_sha)\n          require([item[\"sha\"] for item in commit[\"parents\"]] == [base_sha],\n                  \"GitHub does not report the exact single parent.\")\n          require(commit[\"tree\"][\"sha\"] == git(\"rev-parse\", \"HEAD^{tree}\"),\n                  \"Workflow tree differs from the API.\")\n          base_commit = api(\"base-commit\", \"/git/commits/\" + base_sha)\n          main = api(\"main-before\", \"/git/ref/heads/main\")\n          tag = api(\"tag-before\", \"/git/ref/tags/\" + TAG)\n          release = api(\"release-before\", \"/releases/tags/\" + TAG)\n          require(main[\"object\"][\"type\"] == \"commit\" and main[\"object\"][\"sha\"] == base_sha,\n                  \"Current main differs from the diagnostic's reviewed parent.\")\n          require(tag[\"object\"][\"type\"] == \"commit\" and tag[\"object\"][\"sha\"] == base_sha,\n                  \"The direct release tag must name that same exact main commit.\")\n          require(release[\"tag_name\"] == TAG and release[\"target_commitish\"] == base_sha\n                  and release[\"draft\"] is False and release[\"prerelease\"] is True\n                  and isinstance(release[\"published_at\"], str),\n                  \"The real alpha.2 prerelease is not published at the reviewed parent.\")\n          require(type(release[\"id\"]) is int and release[\"id\"] > 0, \"Invalid release identity.\")\n",
+      "identity": {
+        "size_bytes": 1782,
+        "sha256": "2d47412b5647f0cc3cae84fbd1792cf061692ca0fce2aabee385c3ad70fa6b69",
+        "git_blob": "120f58df7587ed9d0eada1602ab1d4b97ba4d88f"
+      }
+    },
+    {
+      "input": "finalizer_wrapper",
+      "source": {
+        "size_bytes": 26353,
+        "sha256": "84428844746509c5867979ac9d53619b4a1a5836366fd77882574d09785ddf18",
+        "git_blob": "d0d47282c911442bea07245c8424c11d07202688"
+      },
+      "first_line": 318,
+      "last_line": 329,
+      "utf16_offset": 19719,
+      "content": "          tag_after = api(\"tag-after\", \"/git/ref/tags/\" + TAG)\n          release_after = api(\"release-after\", \"/releases/tags/\" + TAG)\n          require(main_after[\"object\"][\"type\"] == \"commit\"\n                  and main_after[\"object\"][\"sha\"] == boundary[\"base_commit\"],\n                  \"Live main changed during preparation.\")\n          require(tag_after[\"object\"][\"type\"] == \"commit\" and tag_after[\"object\"][\"sha\"] == boundary[\"base_commit\"],\n                  \"The actual release tag changed during preparation.\")\n          for key in (\"id\", \"tag_name\", \"target_commitish\", \"draft\", \"prerelease\", \"published_at\"):\n              require(release_after[key] == release[key], \"Published release identity changed: \" + key)\n          asset_fields = (\"id\", \"name\", \"state\", \"size\", \"digest\", \"browser_download_url\")\n          before_assets = sorted(tuple(asset[field] for field in asset_fields) for asset in release[\"assets\"])\n          after_assets = sorted(tuple(asset[field] for field in asset_fields) for asset in release_after[\"assets\"])\n",
+      "identity": {
+        "size_bytes": 1042,
+        "sha256": "8ab2a10863a7c89983585b7a4f9e0abdc8e8ab378dbcbdca414bddc647be19a0",
+        "git_blob": "aae464cba59604abab25220b103477dfd4e45da0"
+      }
+    },
+    {
+      "input": "delivery_workflow",
+      "source": {
+        "size_bytes": 6967,
+        "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+        "git_blob": "124576414498e24cf13942f2387e35ca65e62f61"
+      },
+      "first_line": 1,
+      "last_line": 14,
+      "utf16_offset": 0,
+      "content": "name: Published pack delivery smoke\non:\n  pull_request:\n    paths:\n      - 'docs/evidence/phase6-native-closeout-source-review/**'\n      - 'manifest.json'\n      - 'pack.lock.json'\n      - 'overrides/**'\n      - 'tools/packlib.py'\n      - 'tools/patch_automobility.py'\n      - 'tests/test_pack_runtime.py'\n      - '.github/workflows/delivery-smoke.yml'\npermissions:\n  contents: read\n",
+      "identity": {
+        "size_bytes": 382,
+        "sha256": "cf366b67e64e426329f16438dee6009eb7f77dd63bae29ccba7e17c43dbfdd54",
+        "git_blob": "889c10c3d4ec4a404dc01871494fb3bb2129b3b9"
+      }
+    },
+    {
+      "input": "delivery_workflow",
+      "source": {
+        "size_bytes": 6967,
+        "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+        "git_blob": "124576414498e24cf13942f2387e35ca65e62f61"
+      },
+      "first_line": 20,
+      "last_line": 40,
+      "utf16_offset": 503,
+      "content": "    runs-on: windows-latest\n    timeout-minutes: 20\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}\n          path: candidate\n          persist-credentials: false\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          ref: ${{ github.event.pull_request.base.sha }}\n          path: previous\n          persist-credentials: false\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - name: Exercise published JARs using the shared Studio delivery library\n        shell: bash\n        env:\n          OLD_SHA: ${{ github.event.pull_request.base.sha }}\n          NEW_SHA: ${{ github.event.pull_request.head.sha }}\n",
+      "identity": {
+        "size_bytes": 846,
+        "sha256": "a286d79f0e99faccda46c24d5b33b0c59bfc8f57e3ac7ec60415625f01a2d6f8",
+        "git_blob": "503e3cc734e1c0e46eb66ea5f95497993c2dcf21"
+      }
+    },
+    {
+      "input": "compatibility_workflow",
+      "source": {
+        "size_bytes": 2311,
+        "sha256": "50d92c98a441e9418e9567a4221d78320f28918e000fe357965ad8f516a6304e",
+        "git_blob": "d60ee61124a1914326b87b836acc55a21f88d374"
+      },
+      "first_line": 1,
+      "last_line": 6,
+      "utf16_offset": 0,
+      "content": "name: Minecraft 1.21.1 NeoForge compatibility\non:\n  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:\n",
+      "identity": {
+        "size_bytes": 116,
+        "sha256": "787a8f3742bf3f08b06ff5fbdda8803354b5e4aa9e40d54c8b5d9b4553607a66",
+        "git_blob": "33dccd63600ed9e1a028aa4709d60bca53295634"
+      }
+    }
+  ],
+  "saved_git_inputs": [
+    {
+      "key": "activation_readiness",
+      "size_bytes": 2832,
+      "sha256": "812d22b93ec018931169d73305c828e0eb7e48f799608b0e75435325c7e430b6",
+      "git_blob": "a4bd8b0c3d5ca5030a7e8d126db8f3b329905992",
+      "full_saved_git_body_read_and_rehashed": true
+    },
+    {
+      "key": "activation_map",
+      "size_bytes": 809,
+      "sha256": "99672d78ebd8a8b48712aa754b0ae913382787c311f87da765d2288b969df505",
+      "git_blob": "9bf8cd173c2e03f2e401357f6ddb6b6e9455b913",
+      "full_saved_git_body_read_and_rehashed": true
+    },
+    {
+      "key": "prepared_README.md",
+      "size_bytes": 5538,
+      "sha256": "8d72ff6010a4f2b6f594476b43740add1644fa82c741d1b39c8cc4fc3e527853",
+      "git_blob": "7f16aef3ba60a703883f5ee649611ad9e86b9b5d",
+      "full_saved_git_body_read_and_rehashed": true
+    },
+    {
+      "key": "prepared_activation-gate-map.json",
+      "size_bytes": 13835,
+      "sha256": "84d813efb5de2c583c039f298c9871d083c8e51297c803c8580f8e6ea846a74d",
+      "git_blob": "391fe43ace0a16e964752b95665ca05de96c354b",
+      "full_saved_git_body_read_and_rehashed": true
+    },
+    {
+      "key": "prepared_future-release-activation-receipt.json",
+      "size_bytes": 3851,
+      "sha256": "62fdedf14d33773eb961855937ecc809c2978311b4fb269c3594e42c14c46387",
+      "git_blob": "57389f32f54a8140155410e624f9dd5880d5250e",
+      "full_saved_git_body_read_and_rehashed": true
+    },
+    {
+      "key": "prepared_source-binding.json",
+      "size_bytes": 7184,
+      "sha256": "5c41ab5dd11c7f49896773703091cf4bd49d30636d176d3ba08e2e5335aa76af",
+      "git_blob": "8ef1714b8a436f2be2be3262792580d326862c40",
+      "full_saved_git_body_read_and_rehashed": true
+    },
+    {
+      "key": "finalizer",
+      "size_bytes": 8251,
+      "sha256": "33197aa1ffb5ece8245f7a2ba5ddd9a67f6fa1981e9ae0368f9e1f8f8a9c0a1c",
+      "git_blob": "7ad915d9e384c59e12f93d8024312af5f74a9272",
+      "full_saved_git_body_read_and_rehashed": true
+    },
+    {
+      "key": "finalizer_wrapper",
+      "size_bytes": 26353,
+      "sha256": "84428844746509c5867979ac9d53619b4a1a5836366fd77882574d09785ddf18",
+      "git_blob": "d0d47282c911442bea07245c8424c11d07202688",
+      "full_saved_git_body_read_and_rehashed": true
+    },
+    {
+      "key": "provenance",
+      "size_bytes": 2090,
+      "sha256": "7ac62a74c681177734db421d8a61f685908f747bab451e6655b885076ae530ba",
+      "git_blob": "34ccaae7e74e16221b6a5dd14449499419109e36",
+      "full_saved_git_body_read_and_rehashed": true
+    },
+    {
+      "key": "powers",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "full_saved_git_body_read_and_rehashed": true
+    },
+    {
+      "key": "publisher",
+      "size_bytes": 36598,
+      "sha256": "9667efc609f9d7face54287c080cc3458a28b59c4c0b9fd148b2d91a7f57b49c",
+      "git_blob": "593ef578c0d444dbd994600b6351d3a2efffde76",
+      "full_saved_git_body_read_and_rehashed": true
+    },
+    {
+      "key": "compatibility_workflow",
+      "size_bytes": 2311,
+      "sha256": "50d92c98a441e9418e9567a4221d78320f28918e000fe357965ad8f516a6304e",
+      "git_blob": "d60ee61124a1914326b87b836acc55a21f88d374",
+      "full_saved_git_body_read_and_rehashed": true
+    },
+    {
+      "key": "delivery_workflow",
+      "size_bytes": 6967,
+      "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+      "git_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+      "full_saved_git_body_read_and_rehashed": true
+    }
+  ],
+  "narrow_metadata_provenance": {
+    "method": "Read-only current PR/main and immutable contents-directory GETs. Full returned raw bodies were cached before parsing; relevant path/size/type/SHA tuples are reproduced above. Computed raw-response identities below identify the cached responses, not separately uploaded Git blobs.",
+    "responses": [
+      {
+        "key": "current_pr",
+        "url": null,
+        "computed_raw_identity": {
+          "size_bytes": 38535,
+          "sha256": "921c6f6aabc4fa33bf951afc43c6daf084628f182b36a09757e1c3c3ae181d5a",
+          "git_blob": "188d614644e451cb2c82481e9f60574d0e290944"
+        }
+      },
+      {
+        "key": "current_main",
+        "url": null,
+        "computed_raw_identity": {
+          "size_bytes": 350,
+          "sha256": "0edc18000fbc8a983c663e4a62ddd2dd094f5913e06ac56a42c6b0202fc0bf5c",
+          "git_blob": "7cee5b54a063202df84b67fa90122f7fae59d4a6"
+        }
+      },
+      {
+        "key": "prepared_workflows",
+        "url": null,
+        "computed_raw_identity": {
+          "size_bytes": 22014,
+          "sha256": "3528613a3fc48531f462049f4119878df1dfe6bd4822117489d1a7ea5f0e2e03",
+          "git_blob": "d822d27a8905c30e4841599cbd556d2ec387a302"
+        }
+      },
+      {
+        "key": "head_workflows",
+        "url": null,
+        "computed_raw_identity": {
+          "size_bytes": 22014,
+          "sha256": "53f0b3f7c092d549251bf072257f1738bcf7ac98b1bf8299ba548f24a2a084d8",
+          "git_blob": "8ce8399c16cc024e842755035aff5f3377bfe818"
+        }
+      },
+      {
+        "key": "main_workflows",
+        "url": null,
+        "computed_raw_identity": {
+          "size_bytes": 22014,
+          "sha256": "85390370d0dcf4501a2c52e7728888b0fb91592f1774fd28481476b349e729a7",
+          "git_blob": "09ce797c0fae32d2414760f290b2bb6c82180bfd"
+        }
+      },
+      {
+        "key": "head_dir_root",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents?ref=157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "computed_raw_identity": {
+          "size_bytes": 14545,
+          "sha256": "31d5006ad74f5f23e71bcab0afee09c0eddf43fc8ad07b67502769e6beb4a9b3",
+          "git_blob": "bd86a758bc0e9370f32a30a5b6d8f8a6519c5fdc"
+        }
+      },
+      {
+        "key": "main_dir_root",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents?ref=86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "computed_raw_identity": {
+          "size_bytes": 14545,
+          "sha256": "eb6d56e249f11a281de11dcfe185f0345806e758b880ab0fa497bc540765603a",
+          "git_blob": "ae9046239be9eaaf8d22c388534d73fdd29131a7"
+        }
+      },
+      {
+        "key": "head_dir_tools",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/tools?ref=157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "computed_raw_identity": {
+          "size_bytes": 103083,
+          "sha256": "903080f0c0629470a6cf341d358b51d208530e99834823a4b6f38df44c46a12a",
+          "git_blob": "afe5a38b5afd4000b4f8ca09e63c4f81f71d590b"
+        }
+      },
+      {
+        "key": "main_dir_tools",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/tools?ref=86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "computed_raw_identity": {
+          "size_bytes": 103083,
+          "sha256": "af5cd689498c231592a664d31db951c9f2b1f1aa621a0d3614ec9bca44c94768",
+          "git_blob": "fbf1277c7e5d4da4a5c7feab2948046ce55b1193"
+        }
+      },
+      {
+        "key": "head_dir_addon",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon?ref=157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "computed_raw_identity": {
+          "size_bytes": 11222,
+          "sha256": "4cd0ebc0609aa419cbf11dcd7d0ff21ece94b5861c331d5750c69924b735ed66",
+          "git_blob": "e03b896c847317879c3c295e7d4286aa4b63d1b4"
+        }
+      },
+      {
+        "key": "main_dir_addon",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon?ref=86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "computed_raw_identity": {
+          "size_bytes": 11222,
+          "sha256": "0606d2db754222b748162e3adc753b029258a0ff102a13056baaa33ca3e984ea",
+          "git_blob": "e811730a68da7968c869545f99f5c029cc08e131"
+        }
+      },
+      {
+        "key": "head_dir_overrides_config",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/overrides/config?ref=157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "computed_raw_identity": {
+          "size_bytes": 6665,
+          "sha256": "59f18b436d20503662a98eb8a5dbe508d8fd7a17a04604d1240f13825c68f957",
+          "git_blob": "9b41921747da951ff0c6df9326adf7999ccdfebe"
+        }
+      },
+      {
+        "key": "main_dir_overrides_config",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/overrides/config?ref=86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "computed_raw_identity": {
+          "size_bytes": 6665,
+          "sha256": "ff6bbc9c015ff2aba07fdc723e072c8eb64680a28a017cbcc9b3dfeed35cb69f",
+          "git_blob": "878b344794967ba424cc675e24be37b752a887ea"
+        }
+      },
+      {
+        "key": "head_dir_overrides_config_hunter_society",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/overrides/config/hunter_society?ref=157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+        "computed_raw_identity": {
+          "size_bytes": 1220,
+          "sha256": "0b45af258ee64964da8b870e011f97a23e33ab2601df4ccdf1cd5f6dd77abfc4",
+          "git_blob": "fe83c423a41ee3a4d083ca458ee4cdbc56026c70"
+        }
+      },
+      {
+        "key": "main_dir_overrides_config_hunter_society",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/overrides/config/hunter_society?ref=86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "computed_raw_identity": {
+          "size_bytes": 1220,
+          "sha256": "ec1043d8e8fa59bef657eec15a7125ca20c68828b7a8dd744dcbcd8f386a5306",
+          "git_blob": "594151c7822d112a9b6a27101ddf44b1d1ad09e5"
+        }
+      }
+    ]
+  },
+  "limits": {
+    "full_tree_requests": 0,
+    "original_job_log_requests": 0,
+    "archive_requests": 0,
+    "native_or_finalizer_execution": false,
+    "new_tests": false,
+    "refs_or_launches": false,
+    "canonical_source_edits": false,
+    "future_acceptance": false,
+    "source_equality_is_not_runtime_acceptance": true,
+    "fresh_checks_required_again_if_main_definitions_or_canonical_source_change": true,
+    "source_snapshots_are_the_observed_current_head_and_main_not_an_uncreated_future_qualified_head": true
+  }
+}

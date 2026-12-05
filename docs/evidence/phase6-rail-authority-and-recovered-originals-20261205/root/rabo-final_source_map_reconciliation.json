@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "root-final-source-map-and-workflow-reconciliation",
+  "candidate": {
+    "prefix": "rabo",
+    "commit": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+    "counts": {
+      "base_leaves": 7534,
+      "candidate_leaves": 7539,
+      "base_directories": 941,
+      "candidate_directories": 941,
+      "preserved": 7527,
+      "replacements": 7,
+      "additions": 5,
+      "deletions": 0
+    },
+    "plan": {
+      "size_bytes": 3296258,
+      "sha256": "436cf08c41c32a35e57704e719ec469fe1f8215a61055e7c1bd4c5524287aa61",
+      "git_blob": "6d1962ade16589ae9809f76b9f4ef884eae49fdc"
+    },
+    "rootProof": "47d65d0925e01b9e294ea2ddc72e9cdd4921232a"
+  },
+  "native_source_map": {
+    "size_bytes": 2981,
+    "sha256": "7ca5f8bfac3c19bf8652fd129dcc7f8024bbe11226eb91e2f9d0bcfc607ea559",
+    "git_blob": "5f814ae2a7a624b330a32f03c44bd8dca43d81c5"
+  },
+  "fixture_source_map": {
+    "size_bytes": 4102,
+    "sha256": "189e04dc3d4c7c4e51e0c54128af712403d8c40123cb6f27b1a6f65cf137a845",
+    "git_blob": "d06f9da6cb8da896b57dfe83150b286f524b2ee5"
+  },
+  "all_native_six_tuples_exact": true,
+  "all_fixture_four_tuples_exact": true,
+  "build_tuple": {
+    "size_bytes": 71878,
+    "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+    "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+  },
+  "wrapper_tuple": {
+    "size_bytes": 2406,
+    "sha256": "9b1ca9af852004da4fea591de49f75191b813c47dde26ec404134f96361174f7",
+    "git_blob": "c98d08af8c4aa9dca644272957901d8fdc1e25c8"
+  },
+  "all_original_workflow_tuples_preserved": 20,
+  "canonical_workflows_preserved": 19,
+  "prior_diagnostic_wrapper_preserved": true,
+  "new_workflow_count": 1,
+  "source_peers_pending": true,
+  "concrete_peer_pending": true,
+  "launch_or_original_requests": 0
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "phase6.rail-controller-final-source-review-addendum.v1",
+  "status": "Independent source review complete; source unchanged.",
+  "author_review": {
+    "size_bytes": 8442,
+    "sha256": "cc0fd5b6c30056be3fd778c67efcf2f2491063e86ce9b8de7c3886c0a35cdae5",
+    "git_blob": "701b9edb5340b8b031a7a440478e01b9b55f2e9d"
+  },
+  "independent": {
+    "review": {
+      "size_bytes": 11067,
+      "sha256": "9104f6d21c12d16d42e10b04e5aef498dd4eb3ba31052cf1dd54467738c1c95e",
+      "git_blob": "669ca55c47832471c26bd27a7c2555924ec6eb37"
+    },
+    "proof": {
+      "size_bytes": 30655,
+      "sha256": "f975df8b3569958364ea81c226dfe1bb1e326961bbde6542a45035d20fdfb1e2",
+      "git_blob": "03343ff2fa1bf1d7184aceeeba665ebfe8d593c0"
+    },
+    "checker": {
+      "size_bytes": 22874,
+      "sha256": "cf4198603d0fddb43d46d878c3439e20b9e116b01c83559b17fbd2aafc63ea49",
+      "git_blob": "f3c28b5f5d3e9483bb9421328629fd32dd789e50"
+    },
+    "inputs": {
+      "size_bytes": 4519,
+      "sha256": "07d15de357f25907d138f360febd87433004965c0ac0a17fe71b3767a06d5440",
+      "git_blob": "c9b235291ad3ef210c0231a93f990a5a7fa847f4"
+    },
+    "map": {
+      "size_bytes": 2128,
+      "sha256": "8f8d5dfddbcd878a9be382519554c2cce30a83b3ca4d7f5de798837f603e98dd",
+      "git_blob": "c72b99e6679e19e62a759f0aa2fbf73b8812326f"
+    },
+    "verdict": "CLEAR",
+    "source_revision_requested": false
+  },
+  "source_map": {
+    "size_bytes": 4102,
+    "sha256": "189e04dc3d4c7c4e51e0c54128af712403d8c40123cb6f27b1a6f65cf137a845",
+    "git_blob": "d06f9da6cb8da896b57dfe83150b286f524b2ee5"
+  },
+  "final_contract": {
+    "size_bytes": 5884,
+    "sha256": "6b0883f3d1de085390641e28ad74c0d8dcf415d08d028f4c7d01df56f58334f7",
+    "git_blob": "8ca9499a8aa3c37eca9710fc2dbfabc50cdc820c"
+  },
+  "scope": "All four complete final source bodies, 24 indexed spans and 20 unified hunks remain byte-identical. Client completed 348 independent gates, including original call/order, exact owner/step context, cleanup and full parent serialization cases. Peer files and paths are retained unchanged.",
+  "runtime_limit": "Static compilation compatibility review and source proofs are not a Java compile, native application, hosted pass or behavior repair. Root owns later actual evidence.",
+  "author_actions": {
+    "new_originals": 0,
+    "native_execution": false,
+    "refs_changed": false,
+    "trees_created": false
+  }
+}

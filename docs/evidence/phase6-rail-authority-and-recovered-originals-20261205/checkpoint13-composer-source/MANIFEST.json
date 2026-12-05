@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "CP13_composer_source_preparation_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/composer.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 15026,
+      "sha256": "9d57f795469f93290b7b12ba2eed662057f1098ebe90a8ecce9ab641eacf8e2c",
+      "git_blob": "bb8417e47b27c395db6371324baafae0c81ad207",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 13389,
+      "sha256": "35ec98d453a7c2836962d0b249f041c54d39fd758309aabfea4a8faf8216f3b9",
+      "git_blob": "5df8fc9a63f52912a66a1d1f9caf033a6048e26a",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/static-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7387,
+      "sha256": "f920a01f0eef5297dbed686701fcfc9b137d6be50b2330de2d0dee007fee4289",
+      "git_blob": "5c521475effe41b654493bd2a0a8ac1e1fe0c722",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3989,
+      "sha256": "3b6f002ab6ab3db505e34e924ab804b50896da80d68bfded04bfd03a62a5aa59",
+      "git_blob": "29a77f78d9290ae58d83c3f77f59b7867f372416",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/pending-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2023,
+      "sha256": "1a8fcf71c83a577315045c1c65d6776e11edf67bf0a737dac4bea1850ae03acd",
+      "git_blob": "de77c5dbbbc465da076a5bf0479085f1df37e249",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-authority-and-recovered-originals-20261205/checkpoint13-composer-source/source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7097,
+      "sha256": "670e96628a1e08c75c1f3d044ac95bfd144167d526e3ff85b1031f228947ba9c",
+      "git_blob": "d3b90ef14314414c3ce6f97c9aaf376a6ba9e990",
+      "complete_saved_readback": true
+    }
+  ],
+  "source_execution": false,
+  "tree_requests": 0,
+  "refs": false,
+  "original_requests": 0,
+  "root_review": "e9d33ad385c0b79931d470a85189d3790e79a31d"
+}

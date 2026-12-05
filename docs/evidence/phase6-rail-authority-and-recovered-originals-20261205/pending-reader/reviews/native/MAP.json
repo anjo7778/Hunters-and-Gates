@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "independent_pending_c5526_producer_pre_review_map",
+  "ready": false,
+  "result": "CONDITIONAL_CLEAR",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/REVIEW.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4901,
+      "sha256": "16795c57e2f7bf1347b3e993577b2e4188a80ff1e5a0aaa12e52125def98a606",
+      "git_blob": "13f9d625a60c172a21b6569dea87f539c19b8804",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 8902,
+      "sha256": "e905b980a6cff3c7097daf0b681c78a9bc5079b3537e5365722d2187cba17c7b",
+      "git_blob": "868c3812e2ffc1b4fbd9f43080c719a3b88e7663",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 14504,
+      "sha256": "597de4be8955b4e5ba8be1ae272176476f42e9dd2eb89f8c322c7fe5f1d3d329",
+      "git_blob": "8f2c4950108a42b2e37f7c14abd9db09805761d2",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 16215,
+      "sha256": "e767d0c4e3eb3b7bb868c3ab6a115b6a2a15f588021ebac83d3b889c0231dc98",
+      "git_blob": "4fbeaa7f190845120d857d26d6927399d6b5162e",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5773,
+      "sha256": "d6ddf4d106ebd4146645aa1cc38168a027ea025e1f2fadd6932d3adb3e5b5011",
+      "git_blob": "e338d6857bbb5ca11bd8cafb006c17b28a0ac7c5",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/directories/00.json",
+      "source_directory": "addon/src/clientTest/java/com/huntersandgates/test/client",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 115083,
+      "sha256": "0b0a0a717662d9d435e8c5faef6176a361f36af10b3afeed8232356c6a588b95",
+      "git_blob": "28422094164cd8b8e41491fa37a283fbf3d35003",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/directories/01.json",
+      "source_directory": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 45761,
+      "sha256": "b1f38ce9457252d5b6bb53d76f90a9e1c3c5f00a24df1488d2a06d9809ab6188",
+      "git_blob": "b524106f9c2c68e245731de398f618a1504ef704",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/directories/02.json",
+      "source_directory": "addon/src/clientTest/resources",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 11054,
+      "sha256": "7e2ba556fc12e8704118febdce8d728fd19f7d302c7a2d6033f330b7302b0c8e",
+      "git_blob": "9c23a69bbb6a4b5c389de06147ba08b672a35443",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/directories/03.json",
+      "source_directory": "addon/src/clientTest/resources/META-INF",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1275,
+      "sha256": "926c2512dc6619aa57ec5a5341e027d595bfeae02ff0df934e3d86ea5378aabd",
+      "git_blob": "836367772168ce216f4021088c5b7cff12983805",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/directories/04.json",
+      "source_directory": ".github/workflows",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 24720,
+      "sha256": "ab8a6f85f06827659c5d24374a1671bc4d73ecf3962a9819c51fe7b3dfb3f410",
+      "git_blob": "eda5425d57df3e5e237e84e7aa000bd18e0737ac",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/directories/05.json",
+      "source_directory": "tools",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 103083,
+      "sha256": "699a0288fcd191d4ac8bdf93aa92386963a171e69a546c414ae343f19b424753",
+      "git_blob": "dc25be92be1a4fd7ad6b0f454d34b933a643515a",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/directories/06.json",
+      "source_directory": "addon/src/main/java/com/huntersandgates/transport/vehicle",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5423,
+      "sha256": "426cdb0d7aef2ce393aa945e83c984127f8f3ef8fd0c990f34377642840c1542",
+      "git_blob": "ba1b1368d6c15f246a90a8181fa68f06140aadb1",
+      "complete_saved_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-c5526-rail-originals/pre-review/native-producer/directories/07.json",
+      "source_directory": "addon",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 11222,
+      "sha256": "1e6b1e390cc06cce66eccb7dbc2b11bf69d77ea488a318784dc661de7faa99c9",
+      "git_blob": "940aaf554f77d81488137f13b60b8b8c21181206",
+      "complete_saved_readback": true
+    }
+  ],
+  "source_map": "38e370fdd5a698cdee3f2bfcebc698661ff51114",
+  "source": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "checks": 462,
+  "first_three_spans": [
+    8,
+    14,
+    1
+  ],
+  "complete_current_sources": 38,
+  "source_bytes": 951323,
+  "terminal_fill_pending": true,
+  "decoder_pairing_separate": true,
+  "original_requests": 0,
+  "decodes": 0,
+  "trees": 0,
+  "refs": 0,
+  "native_execution": false
+}

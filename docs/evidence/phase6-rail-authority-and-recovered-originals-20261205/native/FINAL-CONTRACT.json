@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "ready": false,
+  "kind": "native_rail_observation_source_only_contract",
+  "parent": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "source_map": {
+    "size_bytes": 2981,
+    "sha256": "7ca5f8bfac3c19bf8652fd129dcc7f8024bbe11226eb91e2f9d0bcfc607ea559",
+    "git_blob": "5f814ae2a7a624b330a32f03c44bd8dca43d81c5"
+  },
+  "derivation": {
+    "size_bytes": 51876,
+    "sha256": "4443d947c2fc099b612a51e02077abb18c7ebc6759d300f49bdc4cf9942b59f3",
+    "git_blob": "fc2224234828b0e2c39bd107cdf74928b4de7f32"
+  },
+  "patch": {
+    "size_bytes": 56064,
+    "sha256": "7b776f195a63cfad4716c7ce27664d017e8b20bc1c7218e6e8dde97d4fd55906",
+    "git_blob": "6246c0684d83437bf0472f59ed0b27e9896e1f64"
+  },
+  "proof": {
+    "size_bytes": 2024,
+    "sha256": "1a0323ab2f18b5a9c8e46004b65bec53979f444c408bb2907d1bd100b844fe5d",
+    "git_blob": "2cd4f21c7831ef61ca713f8b26236fa4c6834d4c"
+  },
+  "checker": {
+    "size_bytes": 18692,
+    "sha256": "e5fc39bfe6145227a301f49c40eb1a328b31e8fdb985d04edb9e040c41192720",
+    "git_blob": "4a1b64c395c4583e805ad4fa280dc0eec3d6a8fe"
+  },
+  "input_manifest": {
+    "size_bytes": 7120,
+    "sha256": "4cb8edd7346f449bfcfa1ba5f9379f5da935a1834b0ce84a6ad168dbeb2a69c5",
+    "git_blob": "85fda45ddf00a19caa7c5196994b0ecf88529c61"
+  },
+  "source_binding": {
+    "size_bytes": 75156,
+    "sha256": "f45c14f30745a0a45eb9e0cf9f86c4a50d7d094d633ab21ac7e9c013ff463b85",
+    "git_blob": "4fdd72600409871728e11e958f3cc714ce587d52"
+  },
+  "projection": {
+    "size_bytes": 2297,
+    "sha256": "d27711fd0d912bb9a376725dc5d20e02396739f303309232bdf167b5381e8327",
+    "git_blob": "3dd16b0a6f8cf9ec5cab39211102fc8e54589131"
+  },
+  "root_build_derivation": "27eab58e68a249b5aeb2782685e5b0a598ca9db7",
+  "flags": [
+    "huntersgates.railProtocolObservation",
+    "huntersgates.railAdmissionBoundaryObservation"
+  ],
+  "default_enabled": false,
+  "independent_source_peer": {
+    "status": "CLEAR",
+    "review": "d8c8e3664edba72ddcce647d9fb7a693b886f988",
+    "proof": "729c3c32edff3033bf1863a49966f3c90e1921ee",
+    "checker": "f3c28b5f5d3e9483bb9421328629fd32dd789e50",
+    "inputs": "7c11c2bc4b7ada3d79433c6691105bd1ad55dd3c"
+  },
+  "native_executed": false,
+  "original_requests": 0,
+  "ref_actions": 0,
+  "claims": "Bounded source observation only; no acceptance, behavioral repair, causal attribution or installed ABI claim.",
+  "root_scope_adjustment": "62f44cce0604538a286f8e4479b465caf25712c1",
+  "root_composition_peer": {
+    "review": "40a2df75878932fe09525fec08dd5e55c857c971",
+    "proof": "ac16be22b027775ae5cc31a23b0bfcebf6cb1f87",
+    "checker": "962224adc521cf5299e05a06e32fc353cfc5d80a",
+    "candidate": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "tree": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+    "scope": "Independent actual root composition only; no hosted result inferred."
+  }
+}

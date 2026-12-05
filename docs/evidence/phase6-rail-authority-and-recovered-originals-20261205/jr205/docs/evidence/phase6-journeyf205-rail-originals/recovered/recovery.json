@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "kind": "jr205_complete_original_report_recovery",
+  "decoder_binding": {
+    "size_bytes": 6653,
+    "sha256": "7a9a540243cbb9daff1ea39edb0911bbf24a62a41ee4ba4cf3bb4ccba015ac17",
+    "git_blob": "b4bf2bd09aa25bf3276d956e225475509f2ae72b"
+  },
+  "inspection": {
+    "size_bytes": 29797,
+    "sha256": "4a04243b46124a0d68a071907460a1d06190be403a0ec11ff6d5338e3cd064bc",
+    "git_blob": "8025965c9bc92d99f370c3ad3b2a6c3e96a21a25"
+  },
+  "transport": {
+    "size_bytes": 166199,
+    "sha256": "6b191b8ee385cbda85ffbb0eee4f4735dcd744add0fb175c588501d6f430a545",
+    "git_blob": "c1ea5fd4612280c637f4b6395036e1c1fb039574"
+  },
+  "original_report": {
+    "size_bytes": 767794,
+    "sha256": "af0ef67e9492e00757154e08e877066fc9b9e4812d25f3e5cbc0009b0c526314",
+    "git_blob": "63f237eb219c2a8ddf7fd28394be14197a270c58"
+  },
+  "watchdog": {
+    "status": "missing",
+    "fixed_path": "diagnostic-watchdog-modern-smoke.txt",
+    "reason": "No exact regular member at the fixed original path",
+    "not_a_portable_omission": true,
+    "missing_is_not_cause_or_nonexecution_proof": true
+  },
+  "derived_movement_wrapper": {
+    "size_bytes": 741,
+    "sha256": "e8f1c7e8e05c60b69312da34986be0cfb77dbc5c65ddf171712cb6f80de3f4e9",
+    "git_blob": "3a4d564f4aca6a33ce590aea2c5376cb5519f1d5"
+  },
+  "movement_section": {
+    "present": false,
+    "whole_raw_report_replay_verified": true,
+    "absence_is_not_absence_of_native_calls": true
+  },
+  "frames": [
+    {
+      "header": {
+        "artifact": 15934103124,
+        "job": 145679491520,
+        "name": "inspection.json",
+        "original": {
+          "bytes": 29797,
+          "git_blob": "8025965c9bc92d99f370c3ad3b2a6c3e96a21a25",
+          "sha256": "4a04243b46124a0d68a071907460a1d06190be403a0ec11ff6d5338e3cd064bc"
+        },
+        "payload": {
+          "bytes": 29797,
+          "git_blob": "8025965c9bc92d99f370c3ad3b2a6c3e96a21a25",
+          "sha256": "4a04243b46124a0d68a071907460a1d06190be403a0ec11ff6d5338e3cd064bc"
+        },
+        "payload_format": "raw",
+        "run": 47521769408,
+        "schema": 1,
+        "source": "f205fd1c8b3f6332983616c77af81b6957345a85",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15934103124,
+        "bytes": 29797,
+        "git_blob": "8025965c9bc92d99f370c3ad3b2a6c3e96a21a25",
+        "name": "inspection.json",
+        "sha256": "4a04243b46124a0d68a071907460a1d06190be403a0ec11ff6d5338e3cd064bc"
+      },
+      "start_line": 688,
+      "end_line": 728,
+      "payload_verified": true
+    },
+    {
+      "header": {
+        "artifact": 15934103124,
+        "job": 145679491520,
+        "name": "original-result.json.gz",
+        "original": {
+          "bytes": 767794,
+          "git_blob": "63f237eb219c2a8ddf7fd28394be14197a270c58",
+          "sha256": "af0ef67e9492e00757154e08e877066fc9b9e4812d25f3e5cbc0009b0c526314"
+        },
+        "payload": {
+          "bytes": 65986,
+          "git_blob": "09fdc7f29da30e9be1804599884b0262df56c5e4",
+          "sha256": "f57ce0824f99363ca1bcdd76357ac0a19e72437e8ae01c872248fcded4dcb651"
+        },
+        "payload_format": "gzip",
+        "run": 47521769408,
+        "schema": 1,
+        "source": "f205fd1c8b3f6332983616c77af81b6957345a85",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15934103124,
+        "bytes": 65986,
+        "git_blob": "09fdc7f29da30e9be1804599884b0262df56c5e4",
+        "name": "original-result.json.gz",
+        "sha256": "f57ce0824f99363ca1bcdd76357ac0a19e72437e8ae01c872248fcded4dcb651"
+      },
+      "start_line": 729,
+      "end_line": 816,
+      "payload_verified": true
+    },
+    {
+      "header": {
+        "artifact": 15934103124,
+        "job": 145679491520,
+        "name": "derived-movement-sections.json.gz",
+        "original": {
+          "bytes": 741,
+          "git_blob": "3a4d564f4aca6a33ce590aea2c5376cb5519f1d5",
+          "sha256": "e8f1c7e8e05c60b69312da34986be0cfb77dbc5c65ddf171712cb6f80de3f4e9"
+        },
+        "payload": {
+          "bytes": 475,
+          "git_blob": "ecc03040c2d89af9b8b89d87fe74b9ccc06d56ca",
+          "sha256": "7a2aad203dd1c6e37cd6cc925ec6eaea990eda8ec626c25a9f9da063386bc8d3"
+        },
+        "payload_format": "gzip",
+        "run": 47521769408,
+        "schema": 1,
+        "source": "f205fd1c8b3f6332983616c77af81b6957345a85",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15934103124,
+        "bytes": 475,
+        "git_blob": "ecc03040c2d89af9b8b89d87fe74b9ccc06d56ca",
+        "name": "derived-movement-sections.json.gz",
+        "sha256": "7a2aad203dd1c6e37cd6cc925ec6eaea990eda8ec626c25a9f9da063386bc8d3"
+      },
+      "start_line": 817,
+      "end_line": 819,
+      "payload_verified": true
+    }
+  ],
+  "omissions": [],
+  "frame_count": 3,
+  "payload_bytes": 96258,
+  "original_zip_hosted_receipt": {
+    "bytes": 11788855,
+    "sha256": "b05352f3573f47367c6fbb6f41e35b1cc39bdea0331a24a9828bd9b63ace7999",
+    "git_blob": "c88fdef3873169ea3b7497ad45d6cc96d4435b1b"
+  },
+  "hosted_zip_claims": {
+    "all_member_crcs_checked": true,
+    "all_original_member_hashes_unchanged_after_inspection": true,
+    "original_zip_hash_unchanged_after_inspection": true,
+    "source_checkout_clean_before_and_after": true
+  },
+  "preservation": {
+    "original_report_complete_utf8_untouched": true,
+    "report_and_inspection_and_derived_created_and_fully_read_back": true,
+    "complete_transport_json_created_and_fully_read_back": true,
+    "binary_frame_payloads": "Exact payload_base64 values are retained in the full-readback transport JSON and verified against complete byte identities. Gzip Git identifiers in headers are computed binary content identities; no binary Git-fetch/readback claim or archive endpoint request is made.",
+    "order": "All original text bytes, exact inspection bytes, derived bytes and complete lossless transport were saved and fully read back before native content analysis."
+  },
+  "limitations": [
+    "The decoder verifies transported original bytes and exact hosted receipts. It does not download the original ZIP a second time or independently repeat CRC checks.",
+    "No watchdog member is present at the fixed original path. The report has no movement observer section; no absent-native-call conclusion follows.",
+    "The retained-copy artifact 15936821354 remains outside this decoder's acquisition authority.",
+    "Isolated reader success grants custody only, not fixture/native/verifier acceptance."
+  ],
+  "decode_slot_released": true
+}

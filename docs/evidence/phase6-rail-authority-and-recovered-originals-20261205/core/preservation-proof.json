@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "kind": "ct157_original_artifact_transport_preservation_proof",
+  "result": "COMPLETE",
+  "decoder": {
+    "size_bytes": 21097,
+    "sha256": "f654a3b5104ecd3b9b367fc6be690bbee90227b5306e8d72ce04a51c6a08f974",
+    "git_blob": "12eb83f6a386bbf507373fc2ccc60f6ef024471d"
+  },
+  "strict_utility": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "gzip": {
+    "size_bytes": 4394,
+    "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+    "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+  },
+  "pako": {
+    "size_bytes": 111926,
+    "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+    "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "git_utility": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "ready_spec": {
+    "size_bytes": 2582,
+    "sha256": "cb8d6464634986247cd58514bbe47ac5d9b3c24a5b2ba9bd28374258912d8587",
+    "git_blob": "91d92246687ab0991186c52b5b23b997ddbca0b9"
+  },
+  "helper_log": {
+    "size_bytes": 420479,
+    "sha256": "0526050b119b970d1553cb65f98412506b80b7677f7f220d04f9897f44d6d46e",
+    "git_blob": "cf14989f5aa576f0ab98077fb645f91dbe39c184"
+  },
+  "terminal": {
+    "size_bytes": 19807,
+    "sha256": "b26d35d89a368e48ae79e02940af532eb3990749a920f6da094f6927500d260b",
+    "git_blob": "da3f9a345383e18b62bdbe6da4e93005079c7017"
+  },
+  "source_binding": {
+    "size_bytes": 3225,
+    "sha256": "215efad48624543dba3e2e5c5bb53c98e07d844d8c9347ae3f0304172c2d5c3c",
+    "git_blob": "ab1b1a423ad0bb749c0bdfd9bfdfab4106737cbc"
+  },
+  "filled_contract": {
+    "size_bytes": 8188,
+    "sha256": "c7edb63c20cd91181e79cbb900add8ba47e228ed21180b5cac3b10ae28ebd711",
+    "git_blob": "fb43cdf0b99721b9e58e6e8ec12cd1ff6b3f59a1"
+  },
+  "helper": {
+    "commit": "f5dba36e4cfb244fc1e7cc533725f57ff6c2e678",
+    "run": 47524724301,
+    "job": 145688565569
+  },
+  "caller_checks": [
+    "helper terminal run",
+    "helper terminal job",
+    "helper source and sole parent",
+    "spec ready",
+    "saved helper log"
+  ],
+  "frames": 4,
+  "portable_omissions": 0,
+  "portable_payload_bytes": 247149,
+  "inspection": {
+    "size_bytes": 115699,
+    "sha256": "7113b66f5153b9b63d0d71d6f467a7fd7f072cd05af1bdc1c49742b5644ff74e",
+    "git_blob": "26cdb6a3998f66da31060aa6ff7204efa4e391b9"
+  },
+  "originals": [
+    {
+      "name": "gametest-without-society/gametest-results.xml",
+      "size_bytes": 71830,
+      "sha256": "1de3ba918fbd43a52a4207e29bc6af4b1f303c0a74049cec29bfac896ef7ac1c",
+      "git_blob": "4ffe22cc9f66dc50714e39a620b498cc74f1d0be",
+      "complete_direct_readback": true
+    },
+    {
+      "name": "result.json",
+      "size_bytes": 27298,
+      "sha256": "e581540cb4104c64181f486085921ccbacf3259bb9bea7fae7be8f71cba90762",
+      "git_blob": "de154247af8de0d280c2cd174457a0e0e59bbe41",
+      "complete_direct_readback": true
+    },
+    {
+      "name": "gametest-without-society/logs/latest.log",
+      "size_bytes": 9696930,
+      "sha256": "839f5ff4fb982b5a8dd4d78e61ec53ab6e1544f5bb78c559e6277604a7fa3533",
+      "git_blob": "90ce799bf0634fde5f79c30027f93b96d12545b4",
+      "whole_blob_created": true,
+      "complete_content_readback": true,
+      "direct_whole_readback": false,
+      "chunk_count": 37,
+      "chunk_manifest": {
+        "size_bytes": 15905,
+        "sha256": "dae50a93119cb6633002ed2a7a4b905057d5e8ea4fb5d05b39dff93f81e2dc9f",
+        "git_blob": "a25432f61f620770acb14109bf370caef578fa71"
+      }
+    }
+  ],
+  "selected_missing": [
+    {
+      "name": "modern-native-evidence/without-society-tournament-return-failure-observation.json",
+      "output": "original-ct157-tournament-return-failure-observation.json.gz",
+      "content_kind": "utf8_json",
+      "state": "missing"
+    }
+  ],
+  "verified_saved_frames": {
+    "size_bytes": 339696,
+    "sha256": "d9f2f781f1820c31902d63b549186649931e05a31608f2c2641178558502cd3a",
+    "git_blob": "b6b89ed2e87a84b0f21508fcd3bf1e2855de5ee5"
+  },
+  "archive_claims": "Exact hosted receipt from the one root-owned original acquisition; this parser did not download the ZIP.",
+  "actions": {
+    "new_original_requests": 0,
+    "new_retained_copy_requests": 0,
+    "native_runs": 0,
+    "ref_actions": 0
+  },
+  "native_acceptance_granted": false,
+  "limits": "Preservation proves complete artifact-original bytes. The original collector may already scrub log text. Sidecar absence is not a guard-operand or causal measurement. No earlier failure is erased."
+}

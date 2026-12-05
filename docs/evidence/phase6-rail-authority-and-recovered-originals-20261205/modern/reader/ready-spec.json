@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "source_tree": "6cf7a5ad088d812605ce8eacf3cce9dc3c9e4068",
+  "event_head": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "base_commit": null,
+  "pull_request": null,
+  "source_event": "push",
+  "source_branch": "diagnostic/phase6-combined157af-modern-observer-compatibility-20261205",
+  "source_workflow": ".github/workflows/phase6-combined157af-modern-lifecycle-promotion.yml",
+  "run_id": 47519931456,
+  "run_attempt": 1,
+  "run_terminal_required": true,
+  "run_conclusion": "success",
+  "job_id": 145673767055,
+  "job_name": "observe-original-modern-full-profile",
+  "job_conclusion": "success",
+  "artifact_id": 15933227433,
+  "artifact_name": "huntersgates-modern-lifecycle-promotion-diagnostic-42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "artifact_bytes": 35699,
+  "artifact_sha256": "fbf991296a981f095c69925b6e9ae6c77c953524245d5bc000724363fe1e4595",
+  "helper_branch": "diagnostic/phase6-modern42f07-lifecycle-promotion-originals-20261205",
+  "helper_parent": "42f07e78c0ed0fde926e70c55bb56d03585631a9",
+  "original_full_job_log": {
+    "state": "retrieval_failed",
+    "git_blob": null,
+    "bytes": null,
+    "sha256": null,
+    "original_request_count": 1,
+    "endpoint_consumed": true,
+    "retry_allowed": false,
+    "retrieval_receipt_blob": "b777b672b8599dbb2803100d144f8d312b395553",
+    "consumed_receipt_blob": "8cb9b1e0b74b3a80a5a4f417a5b15a17f06d708a",
+    "intent_blob": "590f17bc176bb5b373b8f09c436a64e7877954ab",
+    "scope": "Root's sole original full-job-log retrieval returned Transport closed and is permanently consumed. The tool error is not a native job log. This reader never requests that log or an alternate original endpoint."
+  },
+  "source_parents": [
+    "09bf2e88bcfdee7316a74889e3f73fceed1ba675"
+  ],
+  "source_checkout_role": "push_head",
+  "required_job_steps": [
+    {
+      "number": 5,
+      "name": "Verify pinned complete native city and transport dependencies",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "name": "Preserve exact-source native acceptance records",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "terminal_metadata_blob": "1011b857d0e37be8528f05f84e04797df072d9a0",
+  "artifact_metadata_blob": "f0863d108a7b1bd8db2bebc37c885fe480366d14"
+}

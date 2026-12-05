@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "checkpoint-metadata-assembly-proof",
+  "result": "PASS",
+  "checks": 1374,
+  "payload_plan": {
+    "size_bytes": 88319,
+    "sha256": "df4b16aea989d27d66cbb9acbdeec78aae5aade23a04d3e73d9ec9834b12274d",
+    "git_blob": "e0b5ed401e823e4d29f60d9f65af73a468c15e54"
+  },
+  "validation": {
+    "incoming_components": 5,
+    "incoming_payload_rows": 181,
+    "unique_target_paths": 190,
+    "unique_payload_blobs": 174,
+    "retained_same_blob_multiple_paths": 14,
+    "payload_bytes_across_paths": 30552267,
+    "path_policy": "Each incoming map has its own namespace. Exact same-path collisions must have identical mode/type/size/SHA identities; distinct namespaced paths may intentionally reference the same immutable blob. Original map bodies preserve every original path and claim."
+  },
+  "input_count": 15,
+  "scope": "Pure metadata assembly from exact saved maps/receipts; no large original or chunk reread, decoder, tree, ref, native action, or original/copy request.",
+  "native_acceptance": false,
+  "canonical_counts": {
+    "success": 18,
+    "failure": 3
+  },
+  "diagnostic_snapshot_at_utc": "2026-12-05 15:15:36 UTC",
+  "diagnostic_status": "in_progress"
+}

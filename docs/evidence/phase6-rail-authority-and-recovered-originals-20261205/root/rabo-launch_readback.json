@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "phase6-isolated-diagnostic-branch-created-read-back",
+  "at_utc": "2026-12-05 15:14:28 UTC",
+  "intent": {
+    "size_bytes": 917,
+    "sha256": "4a87b8a75e400cbb665f86fb69d00f579f5ad9526ada22f13105f6702d76c1b8",
+    "git_blob": "7001a6d2e1d370a80ed7114af62cc3dbc1c38df1"
+  },
+  "contract": {
+    "size_bytes": 4220,
+    "sha256": "e17b4818d50d9e2838c0fa151170110f59255ce9b4f360a69ab4db790ecc71a6",
+    "git_blob": "c6a46d264627c10645fd68af02feeb0c70038ccc"
+  },
+  "created_response": {
+    "branch": "diagnostic/phase6-journey-rail-admission-controller-20261205"
+  },
+  "ref_readback": {
+    "ref": "refs/heads/diagnostic/phase6-journey-rail-admission-controller-20261205",
+    "node_id": "REF_kwDOWB8r6NoAR3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtam91cm5leS1yYWlsLWFkbWlzc2lvbi1jb250cm9sbGVyLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-journey-rail-admission-controller-20261205",
+    "object": {
+      "sha": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+    }
+  },
+  "expected_sha": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+  "exact": true,
+  "original_requests": 0
+}

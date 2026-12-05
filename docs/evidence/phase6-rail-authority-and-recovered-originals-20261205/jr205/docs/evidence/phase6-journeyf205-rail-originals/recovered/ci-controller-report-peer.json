@@ -1,0 +1,704 @@
+{
+  "schema": 1,
+  "kind": "independent_f205_recovered_report_fixture_state_boundary",
+  "reviewer": "/root/phase6_ci_audit",
+  "verdict": "The complete report corroborates the retained log observations but does not recover the missing controller state or justify a behavior change.",
+  "inputs": {
+    "report": {
+      "size_bytes": 767794,
+      "sha256": "af0ef67e9492e00757154e08e877066fc9b9e4812d25f3e5cbc0009b0c526314",
+      "git_blob": "63f237eb219c2a8ddf7fd28394be14197a270c58"
+    },
+    "inspection": {
+      "size_bytes": 29797,
+      "sha256": "4a04243b46124a0d68a071907460a1d06190be403a0ec11ff6d5338e3cd064bc",
+      "git_blob": "8025965c9bc92d99f370c3ad3b2a6c3e96a21a25"
+    },
+    "controller": {
+      "size_bytes": 155994,
+      "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+      "git_blob": "3e85d43bf1396765eb5caf9db348184867248830"
+    },
+    "world": {
+      "size_bytes": 57516,
+      "sha256": "cf705198fa416d5f9457d0015b2eab37cc9180fc83934963d3ef76d9dd72e9f3",
+      "git_blob": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"
+    },
+    "original_log": {
+      "size_bytes": 2401702,
+      "sha256": "08383d32e00d872c082c9553b8c7b8f6e717461e16baba5b119fdb5641ede6b9",
+      "git_blob": "6032501a1103b2c59a918c5e4057265daf7f9340"
+    },
+    "prior_complete_source_log_binding": "c9dbd3baa2e4646f3f7fb95cfe9543c62b816ff4",
+    "prior_analysis": "757cacd55a46f5f1d7bb8350f31d7ee871171248"
+  },
+  "acquisition_scope": "Exactly one saved-Git fetch of the complete 767,794-byte report, with size/SHA256/Git identity verified before analysis. Inspection fetched from its saved blob. No original log, ZIP, copy, runtime, ref or source action.",
+  "original_report_state": {
+    "schema": 1,
+    "status": "failed",
+    "current_step": "walk through the actual native open doors for metro_transfer leg 1",
+    "error": "java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded",
+    "recorded_at": "2026-12-05T13:29:01.480910513Z",
+    "source_commit": "f205fd1c8b3f6332983616c77af81b6957345a85"
+  },
+  "report_field_index": [
+    {
+      "pointer": "/native_journey_observations/metro_transfer_leg1_supported_rail_approach",
+      "utf16_start": 547457,
+      "utf16_end_exclusive": 555189,
+      "utf8_byte_start": 547457,
+      "utf8_byte_end_exclusive": 555189,
+      "first_line": 17908,
+      "last_line": 18194,
+      "value_identity": {
+        "size_bytes": 7732,
+        "sha256": "771416ee19d73f24e4c2b989e378c4171819cfbf02053370356c72b09b3e0070",
+        "git_blob": "b65a9278f094c0ab1c24edac77845422e27688a5"
+      },
+      "value_keys": [
+        "scope",
+        "kind",
+        "events",
+        "event_limit",
+        "schema"
+      ],
+      "identity_scope": "Computed identity of this complete literal value slice within the saved whole report; not a claim that the fragment was separately uploaded."
+    },
+    {
+      "pointer": "/native_journey_observations/metro_transfer_leg1_rail_rider_input",
+      "utf16_start": 138090,
+      "utf16_end_exclusive": 143122,
+      "utf8_byte_start": 138090,
+      "utf8_byte_end_exclusive": 143122,
+      "first_line": 4756,
+      "last_line": 4929,
+      "value_identity": {
+        "size_bytes": 5032,
+        "sha256": "ba9c09b592ed1e77d3271a1d7308c19fa515b9ae28f2c671e245c9f708fb2451",
+        "git_blob": "e0f340658a2632ff559ff005cb07ad611f7b3139"
+      },
+      "value_keys": [
+        "event_limit",
+        "scope",
+        "events",
+        "input_request_limit",
+        "schema"
+      ],
+      "identity_scope": "Computed identity of this complete literal value slice within the saved whole report; not a claim that the fragment was separately uploaded."
+    },
+    {
+      "pointer": "/native_journey_observations/metro_transfer_leg1_boarding_decisions",
+      "utf16_start": 87447,
+      "utf16_end_exclusive": 138044,
+      "utf8_byte_start": 87447,
+      "utf8_byte_end_exclusive": 138044,
+      "first_line": 3082,
+      "last_line": 4755,
+      "value_identity": {
+        "size_bytes": 50597,
+        "sha256": "f1e56b7c01c7be28587c3f8f9cf95d749204b14fae11902c29b83fc3c70964b2",
+        "git_blob": "632a3caba7357ae6480d30fa2cc363c02d428355"
+      },
+      "value_keys": [
+        "observations_total",
+        "history",
+        "schema",
+        "kind",
+        "history_limit",
+        "interval_millis",
+        "scope"
+      ],
+      "identity_scope": "Computed identity of this complete literal value slice within the saved whole report; not a claim that the fragment was separately uploaded."
+    },
+    {
+      "pointer": "/native_journey_observations/metro_transfer_leg1_boarding",
+      "utf16_start": 260682,
+      "utf16_end_exclusive": 308174,
+      "utf8_byte_start": 260682,
+      "utf8_byte_end_exclusive": 308174,
+      "first_line": 8589,
+      "last_line": 10133,
+      "value_identity": {
+        "size_bytes": 47492,
+        "sha256": "ad342c6925eb1a50e9abdb1d944c1b45da16e7539dd6d57d2d32211d606985ab",
+        "git_blob": "e25049137a1daf193a19ad9c4d5408992c1f2abf"
+      },
+      "value_keys": [
+        "history_limit",
+        "boarding_wait_policy",
+        "entry",
+        "waiting_posture_events",
+        "history",
+        "watchdog_unchanged",
+        "policy",
+        "native_transport_mode",
+        "interval_millis",
+        "computed_timetable_deadline_is_diagnostic_only"
+      ],
+      "identity_scope": "Computed identity of this complete literal value slice within the saved whole report; not a claim that the fragment was separately uploaded."
+    }
+  ],
+  "retention": {
+    "supported_approach": {
+      "declared_event_limit": 6,
+      "retained_phase_count": 4,
+      "phases": [
+        "firm_support_before_path_release",
+        "selected_door_observed",
+        "ordinary_path_input_requested",
+        "airborne_path_input_requested"
+      ],
+      "semantics": "First occurrence of each distinct phase; repeated calls with that phase return without updating it. These are neither latest nor terminal controller values."
+    },
+    "rider_input": {
+      "declared_event_limit": 5,
+      "ordinary_input_request_limit": 32,
+      "retained_phase_count": 3,
+      "phases": [
+        "native_relative_motion_observed",
+        "ordinary_native_rider_input_requested",
+        "client_riding_unacknowledged"
+      ],
+      "semantics": "First occurrence per phase. At the relative-motion record the counter is3; the source sets railRiderInputDone on that branch. This is not a packet/admission result or proof that subsequent native timer work did not run."
+    },
+    "boarding_decisions": {
+      "observations_total": 123,
+      "history_limit": 16,
+      "retained_samples": [
+        108,
+        123
+      ],
+      "earlier_rows_not_in_this_report": 107,
+      "scope": "Periodic existing callback decisions, not every callback. The complete saved job log separately retained all123 decision records."
+    },
+    "boarding_posture": {
+      "history_limit": 8,
+      "retained_samples": [
+        22,
+        29
+      ],
+      "named_first_events": [
+        "first_wait_drift",
+        "platform_height_lost",
+        "client_wait_crouch_observed"
+      ],
+      "scope": "Last eight consumed asynchronous posture samples, plus first occurrence per named non-periodic reason. The complete saved log separately retained29 samples. Trigger-client, server execution and client consumption are different points."
+    },
+    "native_wait": "The complete original retains metro_transfer progress with125 rows. Native agent owns its independent authority/timetable interpretation; this receipt does not replace or truncate it."
+  },
+  "chronology": [
+    {
+      "client_tick": 33980,
+      "fact": "Selected door and first firm support before path release",
+      "scope": "The firm-support receipt is the ordinary path posture-release point at the original waiting top; it is not fresh-window preparation or a successful boarding claim."
+    },
+    {
+      "client_tick": 33982,
+      "fact": "Ordinary path input requested; standing, forward key down, original target retained."
+    },
+    {
+      "client_tick": 33995,
+      "fact": "First airborne path-input receipt atY84.53584062504456 with no overlapping loaded support."
+    },
+    {
+      "client_tick": 33999,
+      "fact": "Retained decision122 still selects the open/stopped vehicle while body stands atY84 on smooth stone.",
+      "scope": "The height-loss check is in selected-null; this selected-door record did not trigger that guard."
+    },
+    {
+      "client_tick": 34114,
+      "fact": "First client_riding_unacknowledged receipt; same selected vehicle/car/body/door checks completed, stored authoritative vehicle empty.",
+      "scope": "Exact prepared/path flags are not included."
+    },
+    {
+      "client_tick": 34118,
+      "fact": "First native_relative_motion_observed receipt shows three ordinary input requests and existing forward input0.98; stored authoritative vehicle is empty.",
+      "scope": "This proves the recorded local-relative movement observation, not native admission."
+    },
+    {
+      "client_tick": 34138,
+      "fact": "Decision123 has selected:none, closed/moving fleet and bodyY85; named first_wait_drift follows the source's selected-null clear and crouch operations."
+    },
+    {
+      "client_tick": 34141,
+      "fact": "Original height triggerY84.23152379758702 is below the unchanged original-anchor threshold84.35."
+    },
+    {
+      "client_tick": 34143,
+      "fact": "The consumed asynchronous platform_height_lost sample records client/serverY84 and the original terminal assertion is raised before later walkIntoVehicle work."
+    }
+  ],
+  "absence_and_current_state_limits": [
+    "There is no metro_transfer_leg1_fresh_rail_window key. This is an absent receipt, not an events_total=0 or events_omitted=0 receipt.",
+    "recordRailPreparation publishes the key for each recorded transition and WorldSmoke retains its key without eviction; the report contains16 observation keys below the32-key bound. Therefore a completed published preparation cycle is not hidden by the last-eight history. The report still does not directly expose the exact prepared object, height-changing flag or guide phase at native attachment.",
+    "No supported_goal_prepared, actual_crouched_hold, positive_same_vehicle_closure or fresh_same_door_revalidated receipt is present. No standing_forward_requested approach phase or server_riding_acknowledged rider phase is present either. These absences are stated at the record-publication boundary.",
+    "The optional detailed guide observer is conditional in exact source; native_rail_protocol_observation and journey_movement_chunk_observation are absent from the complete report. Their absence supplies no path index, current waypoint, goal, release identity, prepared flags or local-clear reason.",
+    "The report's 4 approach and3 rider values,16 retained decision values,8 retained posture-history values and3 named posture values all match their complete saved-log counterparts. They add no new observation at either proposed scalar capture point.",
+    "The exact optional watchdog member is missing according to the preserved inspection. It was not silently dropped by aggregate transport. The separately derived movement document truthfully reports section_present=false.",
+    "The report is schema1/failed with a non-null error. A strict verifier traceback at a compound assertion does not isolate schema as the failing operand or establish a result-file substitution."
+  ],
+  "causal_boundary": "The source's selected-null branch applies the original waiting-anchor height check after clearing approach fields, irrespective of earlier local attachment. That establishes assertion provenance. It does not establish why native local riding was lost, whether the approach was height-changing at first attachment, whether preparation/release conditions had been satisfied, or which native admission/clear path ran. Removing or weakening the height guard is not supported.",
+  "proposal_status": "The previously submitted default-off scalar proposal3b82b98b82168025010f251a5c30790a041c523c still targets missing fixture fields at the original local-riding check and selected-null-before-clear. This receipt authorizes no implementation; root review and Native's separate native authority proposal remain required.",
+  "source_excerpts": [
+    {
+      "source": {
+        "size_bytes": 155994,
+        "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+        "git_blob": "3e85d43bf1396765eb5caf9db348184867248830"
+      },
+      "first_line": 1128,
+      "last_line": 1144,
+      "utf16_start": 83146,
+      "utf16_end_exclusive": 84698,
+      "utf8_byte_start": 83146,
+      "utf8_byte_end_exclusive": 84698,
+      "literal": "    private void recordRailRiderInput(Ride ride,Leg leg,String phase,Vec3 local,Vec3 target){\n        if(leg.railRiderInputEvents.containsKey(phase))return;\n        var row=new LinkedHashMap<String,Object>();row.put(\"phase\",phase);row.put(\"journey\",ride.name);\n        row.put(\"ticket\",ride.ticket.toString());row.put(\"native_vehicle\",Long.toString(leg.vehicle));\n        row.put(\"car\",leg.railRiderInputDoor==null?-1:leg.railRiderInputDoor.car);\n        row.put(\"native_model\",leg.nativeModel);row.put(\"selected_native_door\",leg.door);\n        row.put(\"client_posture\",railClientPosture());row.put(\"ordinary_input_requests\",leg.railRiderInputRequests);\n        row.put(\"actual_forward_input\",mc.player==null?0:mc.player.zza);\n        row.put(\"native_relative_position\",local==null?List.of():point(local));\n        row.put(\"native_floor_target\",target==null?List.of():point(target));\n        row.put(\"last_authoritative_riding_vehicle\",leg.nativeReading==null?\"\":leg.nativeReading.ridingVehicle());\n        leg.railRiderInputEvents.put(phase,Map.copyOf(row));\n        h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_rail_rider_input\",Map.of(\n                \"schema\",1,\"input_request_limit\",32,\"event_limit\",5,\"events\",Map.copyOf(leg.railRiderInputEvents),\n                \"scope\",\"Ordinary keys after actual native client entry; original server admission and frozen timetable remain mandatory\"));\n        LOG.info(\"HG_NATIVE_RAIL_RIDER_INPUT {}\",new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row));\n    }\n",
+      "literal_identity": {
+        "size_bytes": 1552,
+        "sha256": "e7dd46155d6b13dc54f0d48448df4a3467bbc6cf87de3ea879f7cc19953fe4d9",
+        "git_blob": "527a30ab8c32ca10875e6eec63be81ff4152e95c"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 155994,
+        "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+        "git_blob": "3e85d43bf1396765eb5caf9db348184867248830"
+      },
+      "first_line": 1307,
+      "last_line": 1339,
+      "utf16_start": 95828,
+      "utf16_end_exclusive": 99213,
+      "utf8_byte_start": 95828,
+      "utf8_byte_end_exclusive": 99213,
+      "literal": "    /** Bounded controller receipts remain available with passive protocol hooks off. */\n    private void recordRailPreparation(Ride ride,Leg leg,RailPreparedWindow prepared,String phase,Double multiplier){\n        var body=mc.player.getBoundingBox();var facts=new LinkedHashMap<String,Object>();\n        facts.put(\"schema\",1);facts.put(\"phase\",phase);facts.put(\"preparation\",prepared.sequence);\n        facts.put(\"journey\",ride.name);facts.put(\"leg\",ride.legs.indexOf(leg)+1);facts.put(\"ticket\",ride.ticket.toString());\n        facts.put(\"owner\",prepared.player.getUUID().toString());facts.put(\"client_tick\",mc.level.getGameTime());\n        facts.put(\"native_vehicle\",Long.toString(prepared.door.vehicle));facts.put(\"native_model\",prepared.door.model);facts.put(\"car\",prepared.door.car);\n        facts.put(\"native_route\",Long.toString(leg.nativeRoute));facts.put(\"origin_platform\",Long.toString(leg.originPlatform));\n        facts.put(\"native_door_box\",List.of(prepared.door.box.minX,prepared.door.box.minY,prepared.door.box.minZ,prepared.door.box.maxX,prepared.door.box.maxY,prepared.door.box.maxZ));\n        facts.put(\"world_target\",point(prepared.door.target));facts.put(\"supported_goal\",point(prepared.goal));\n        facts.put(\"actual_body_box\",List.of(body.minX,body.minY,body.minZ,body.maxX,body.maxY,body.maxZ));\n        facts.put(\"client_posture\",railClientPosture());facts.put(\"actual_crouched_hold\",prepared.held);\n        facts.put(\"positive_closure_observed\",prepared.closed);if(multiplier!=null)facts.put(\"observed_door_multiplier\",multiplier);\n        facts.put(\"retained_support_block\",List.of(prepared.support.block.getX(),prepared.support.block.getY(),prepared.support.block.getZ()));\n        var top=prepared.support.top;facts.put(\"retained_collision_top\",List.of(top.minX,top.minY,top.minZ,top.maxX,top.maxY,top.maxZ));\n        var safe=Map.copyOf(facts);leg.railPreparationEvents++;\n        if(leg.railPreparationHistory.size()==8)leg.railPreparationHistory.removeFirst();\n        leg.railPreparationHistory.addLast(safe);\n        h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_fresh_rail_window\",Map.of(\n                \"schema\",1,\"history_limit\",8,\"events_total\",leg.railPreparationEvents,\"events_omitted\",Math.max(0,leg.railPreparationEvents-8),\n                \"history\",List.copyOf(leg.railPreparationHistory),\n                \"scope\",\"Last eight controller phase transitions; actual prepared support, crouch and same-body closure. No native clock, boarding guard or deadline is changed.\"));\n        if(leg.railPreparationEvents<=8)LOG.info(\"HG_RAIL_FRESH_OPENING {}\",new com.google.gson.Gson().toJson(safe));\n    }\n    /** The observer consumes only this call's already-held path/body/support facts. */\n    private void observeRailGuide(Ride ride,Leg leg,Door door,String phase,AABB body,Boolean supported,Boolean firm){\n        if(!RailPassengerProtocolObservation.enabled())return;\n        try{\n            var path=leg.railApproachPath;int index=leg.railApproachPoint;\n            Vec3 waypoint=index>=0&&index<path.size()?path.get(index):null;\n            RailPassengerProtocolObservation.guide(mc.player,ride.ticket,leg.vehicle,phase,index,path,\n                    leg.railApproachFrom,waypoint,door==null?null:door.target,body,supported,firm);\n        }catch(Throwable ignored){RailPassengerProtocolObservation.unavailable();}\n",
+      "literal_identity": {
+        "size_bytes": 3385,
+        "sha256": "152e1946b62d691f6243cf52c9a9625f304e935b8d23402b94a4eb1d1bb964a3",
+        "git_blob": "530618106d5321fc6e657e4eab841d2fbac33889"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 155994,
+        "sha256": "a013e3da386667f7309724fe0a2279ebc5dd3f956337a08e86d9df48167247a6",
+        "git_blob": "3e85d43bf1396765eb5caf9db348184867248830"
+      },
+      "first_line": 1389,
+      "last_line": 1406,
+      "utf16_start": 102520,
+      "utf16_end_exclusive": 104506,
+      "utf8_byte_start": 102520,
+      "utf8_byte_end_exclusive": 104506,
+      "literal": "    private void recordRailApproach(Ride ride,Leg leg,Door door,String phase,List<RailSupport> supports){\n        if(leg.railApproachEvidence.containsKey(phase))return;\n        var body=mc.player.getBoundingBox();var facts=new LinkedHashMap<String,Object>();\n        facts.put(\"schema\",1);facts.put(\"phase\",phase);facts.put(\"journey\",ride.name);facts.put(\"leg\",ride.legs.indexOf(leg)+1);\n        facts.put(\"ticket\",ride.ticket.toString());facts.put(\"owner\",mc.player.getUUID().toString());\n        facts.put(\"native_vehicle\",Long.toString(door.vehicle));facts.put(\"native_model\",door.model);facts.put(\"car\",door.car);\n        facts.put(\"native_route\",Long.toString(leg.nativeRoute));facts.put(\"origin_platform\",Long.toString(leg.originPlatform));\n        facts.put(\"native_door_box\",List.of(door.box.minX,door.box.minY,door.box.minZ,door.box.maxX,door.box.maxY,door.box.maxZ));\n        facts.put(\"world_target\",point(door.target));facts.put(\"client_posture\",railClientPosture());\n        facts.put(\"actual_body_box\",List.of(body.minX,body.minY,body.minZ,body.maxX,body.maxY,body.maxZ));\n        facts.put(\"overlapping_loaded_support\",supports.stream().map(s->Map.of(\"block\",List.of(s.block.getX(),s.block.getY(),s.block.getZ()),\n                \"actual_collision_box\",List.of(s.top.minX,s.top.minY,s.top.minZ,s.top.maxX,s.top.maxY,s.top.maxZ),\"center\",point(s.center))).toList());\n        var safe=Map.copyOf(facts);leg.railApproachEvidence.put(phase,safe);\n        h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_supported_rail_approach\",Map.of(\n                \"schema\",1,\"kind\",\"loaded_support_key_guidance_v1\",\"event_limit\",6,\"events\",Map.copyOf(leg.railApproachEvidence),\n                \"scope\",\"Input guidance observations only; original paid-native door, boarding, movement and deadline assertions remain authoritative\"));\n        LOG.info(\"HG_RAIL_SUPPORTED_APPROACH {}\",new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(safe));\n    }\n",
+      "literal_identity": {
+        "size_bytes": 1986,
+        "sha256": "9f1c59e921cdf94474cc8318ab5a95c6b82b6ba16d3838f8c830d450c2a017cb",
+        "git_blob": "b7a365dd7e9b3f1bfb83a6fab18eb1e927c7b821"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 57516,
+        "sha256": "cf705198fa416d5f9457d0015b2eab37cc9180fc83934963d3ef76d9dd72e9f3",
+        "git_blob": "6a5ec0ddbdc4179ba86cc8b8fc0a4601d8e58aa6"
+      },
+      "first_line": 167,
+      "last_line": 175,
+      "utf16_start": 10252,
+      "utf16_end_exclusive": 10965,
+      "utf8_byte_start": 10252,
+      "utf8_byte_end_exclusive": 10965,
+      "literal": "            public void nativeJourneyEvidence(String name,Map<String,Object> values){\n                Map<String,Object> safe;\n                try{new GsonBuilder().serializeNulls().create().toJson(values);safe=Map.copyOf(values);}\n                catch(RuntimeException invalid){safe=Map.of(\"observation_error\",\"Native diagnostic is not finite JSON data\",\"error_class\",invalid.getClass().getName());}\n                synchronized(nativeJourneyObservations){\n                    check(nativeJourneyObservations.containsKey(name)||nativeJourneyObservations.size()<32,\"Native journey diagnostic receipt bound exceeded\");\n                    nativeJourneyObservations.put(name,safe);\n                }\n            }\n",
+      "literal_identity": {
+        "size_bytes": 713,
+        "sha256": "2d210f65c6ea7a2486bf88a3d62a2bdf5010b3a7325fdcf36f3855fbf57e6ca0",
+        "git_blob": "05f27156b2797385fcc9d4422498cbd0f883addb"
+      }
+    }
+  ],
+  "complete_original_trigger_value": {
+    "pointer": "/native_journey_observations/metro_transfer_leg1_boarding/waiting_posture_events/platform_height_lost",
+    "utf16_start": 270228,
+    "utf16_end_exclusive": 274451,
+    "utf8_byte_start": 270228,
+    "utf8_byte_end_exclusive": 274451,
+    "first_line": 8894,
+    "last_line": 9032,
+    "value_identity": {
+      "size_bytes": 4223,
+      "sha256": "a312ce3502268306f0696130fa03d5ee8423fe8dc4da108c2d244c02054093bb",
+      "git_blob": "6ffcda154b4320984f02ec1f5c2efd789f446bd4"
+    },
+    "literal": "{\n          \"observation_reason\": \"platform_height_lost\",\n          \"server_player\": {\n            \"on_ground\": true,\n            \"crouching\": true,\n            \"no_physics\": false,\n            \"entity_invulnerable\": false,\n            \"uuid\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n            \"position\": [\n              287.2088655981349,\n              84.0,\n              -192.70094243142384\n            ],\n            \"flying\": false,\n            \"no_gravity\": false,\n            \"shift_down\": true,\n            \"velocity\": [\n              0.0,\n              -0.230527368912964,\n              0.0\n            ],\n            \"pose\": \"CROUCHING\",\n            \"nearby_original_bodies\": [],\n            \"game_mode\": \"survival\",\n            \"server_tick\": 34143\n          },\n          \"trigger_client\": {\n            \"on_ground\": false,\n            \"crouching\": true,\n            \"validated_platform\": [\n              290.5,\n              85.0,\n              -190.5\n            ],\n            \"position\": [\n              287.2088655981349,\n              84.23152379758702,\n              -192.70094243142384\n            ],\n            \"crouch_key\": true,\n            \"shift_down\": true,\n            \"client_tick\": 34141,\n            \"jump_key\": false,\n            \"velocity\": [\n              0.0,\n              -0.37663049823865513,\n              0.0\n            ],\n            \"forward_key\": false\n          },\n          \"fleet\": [\n            {\n              \"current_platform\": \"-5796682042485189558\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"7164026871393496457\",\n              \"on_route\": false,\n              \"next_route\": \"1752635760023450680\",\n              \"head\": [\n                -653.0,\n                84.0,\n                -191.5\n              ],\n              \"next_platform\": \"-5796682042485189558\",\n              \"current_route\": \"0\",\n              \"siding\": \"5268976358496752509\"\n            },\n            {\n              \"current_platform\": \"-5487248470031591103\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"512077303303659798\",\n              \"on_route\": true,\n              \"next_route\": \"-198766831421999288\",\n              \"head\": [\n                287.5,\n                84.0,\n                -180.94799599999988\n              ],\n              \"next_platform\": \"4616576468591111311\",\n              \"current_route\": \"-198766831421999288\",\n              \"siding\": \"6350189345773477089\"\n            }\n          ],\n          \"client_tick\": 34143,\n          \"sample\": 29,\n          \"client_posture\": {\n            \"velocity\": [\n              0.0,\n              -0.0784000015258789,\n              0.0\n            ],\n            \"forward_key\": false,\n            \"shift_down\": true,\n            \"jump_key\": false,\n            \"position\": [\n              287.2088655981349,\n              84.0,\n              -192.70094243142384\n            ],\n            \"crouching\": true,\n            \"client_tick\": 34143,\n            \"on_ground\": true,\n            \"crouch_key\": true\n          },\n          \"client_visible_vehicles\": 1,\n          \"client_vehicle_ids\": [\n            \"512077303303659798\"\n          ],\n          \"native_millis\": 1796477155546,\n          \"native_client\": {\n            \"registered\": true,\n            \"update_radius\": 80.0,\n            \"component_vehicle_visibility\": [\n              {\n                \"pending_native_update\": false,\n                \"vehicle\": \"7164026871393496457\",\n                \"kept_this_native_frame\": false,\n                \"in_server_existing_view\": false\n              },\n              {\n                \"pending_native_update\": false,\n                \"vehicle\": \"512077303303659798\",\n                \"kept_this_native_frame\": false,\n                \"in_server_existing_view\": true\n              }\n            ],\n            \"scope\": \"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\n            \"position\": [\n              286,\n              86,\n              -193\n            ]\n          },\n          \"server_tick\": 34143,\n          \"client_player\": [\n            287.2088655981349,\n            84.0,\n            -192.70094243142384\n          ]\n        }"
+  },
+  "replay_proof": {
+    "checks": 41,
+    "all_passed": true,
+    "checks_detail": [
+      {
+        "check": "whole phase value equals saved complete log: selected_door_observed",
+        "passed": true
+      },
+      {
+        "check": "whole phase value equals saved complete log: firm_support_before_path_release",
+        "passed": true
+      },
+      {
+        "check": "whole phase value equals saved complete log: ordinary_path_input_requested",
+        "passed": true
+      },
+      {
+        "check": "whole phase value equals saved complete log: airborne_path_input_requested",
+        "passed": true
+      },
+      {
+        "check": "whole phase value equals saved complete log: client_riding_unacknowledged",
+        "passed": true
+      },
+      {
+        "check": "whole phase value equals saved complete log: ordinary_native_rider_input_requested",
+        "passed": true
+      },
+      {
+        "check": "whole phase value equals saved complete log: native_relative_motion_observed",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 108",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 109",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 110",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 111",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 112",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 113",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 114",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 115",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 116",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 117",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 118",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 119",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 120",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 121",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 122",
+        "passed": true
+      },
+      {
+        "check": "whole retained decision equals saved log sample 123",
+        "passed": true
+      },
+      {
+        "check": "whole retained posture equals saved log sample 22",
+        "passed": true
+      },
+      {
+        "check": "whole retained posture equals saved log sample 23",
+        "passed": true
+      },
+      {
+        "check": "whole retained posture equals saved log sample 24",
+        "passed": true
+      },
+      {
+        "check": "whole retained posture equals saved log sample 25",
+        "passed": true
+      },
+      {
+        "check": "whole retained posture equals saved log sample 26",
+        "passed": true
+      },
+      {
+        "check": "whole retained posture equals saved log sample 27",
+        "passed": true
+      },
+      {
+        "check": "whole retained posture equals saved log sample 28",
+        "passed": true
+      },
+      {
+        "check": "whole retained posture equals saved log sample 29",
+        "passed": true
+      },
+      {
+        "check": "whole named posture equals saved log: first_wait_drift",
+        "passed": true
+      },
+      {
+        "check": "whole named posture equals saved log: platform_height_lost",
+        "passed": true
+      },
+      {
+        "check": "whole named posture equals saved log: client_wait_crouch_observed",
+        "passed": true
+      },
+      {
+        "check": "source commit matches frozen f205",
+        "passed": true
+      },
+      {
+        "check": "retained report schema/status/error are 1/failed/non-null",
+        "passed": true
+      },
+      {
+        "check": "16 decision rows are exactly samples108 through123",
+        "passed": true
+      },
+      {
+        "check": "eight posture history rows are exactly samples22 through29",
+        "passed": true
+      },
+      {
+        "check": "fresh rail receipt key absent from full original observations",
+        "passed": true
+      },
+      {
+        "check": "detailed protocol and movement parent absent from complete report",
+        "passed": true
+      },
+      {
+        "check": "actual height trigger strictly below unchanged85minus0.65 threshold",
+        "passed": true
+      }
+    ],
+    "phase_log_bindings": [
+      {
+        "phase": "selected_door_observed",
+        "log_start": 6729,
+        "log_end": 6803,
+        "complete_value_equal": true
+      },
+      {
+        "phase": "firm_support_before_path_release",
+        "log_start": 6804,
+        "log_end": 6878,
+        "complete_value_equal": true
+      },
+      {
+        "phase": "ordinary_path_input_requested",
+        "log_start": 6879,
+        "log_end": 6953,
+        "complete_value_equal": true
+      },
+      {
+        "phase": "airborne_path_input_requested",
+        "log_start": 6954,
+        "log_end": 7007,
+        "complete_value_equal": true
+      },
+      {
+        "phase": "client_riding_unacknowledged",
+        "log_start": 7011,
+        "log_end": 7064,
+        "complete_value_equal": true
+      },
+      {
+        "phase": "ordinary_native_rider_input_requested",
+        "log_start": 7065,
+        "log_end": 7122,
+        "complete_value_equal": true
+      },
+      {
+        "phase": "native_relative_motion_observed",
+        "log_start": 7123,
+        "log_end": 7176,
+        "complete_value_equal": true
+      }
+    ],
+    "retained_value_log_bindings": {
+      "decisions": [
+        {
+          "sample": 108,
+          "line": 6698,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 109,
+          "line": 6700,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 110,
+          "line": 6703,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 111,
+          "line": 6705,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 112,
+          "line": 6707,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 113,
+          "line": 6709,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 114,
+          "line": 6711,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 115,
+          "line": 6714,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 116,
+          "line": 6716,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 117,
+          "line": 6718,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 118,
+          "line": 6720,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 119,
+          "line": 6722,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 120,
+          "line": 6725,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 121,
+          "line": 6727,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 122,
+          "line": 7008,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 123,
+          "line": 7177,
+          "whole_value_equal": true
+        }
+      ],
+      "history": [
+        {
+          "sample": 22,
+          "line": 6680,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 23,
+          "line": 6691,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 24,
+          "line": 6702,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 25,
+          "line": 6713,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 26,
+          "line": 6724,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 27,
+          "line": 7010,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 28,
+          "line": 7179,
+          "whole_value_equal": true
+        },
+        {
+          "sample": 29,
+          "line": 7180,
+          "whole_value_equal": true
+        }
+      ],
+      "posture": [
+        {
+          "reason": "first_wait_drift",
+          "sample": 28,
+          "line": 7179,
+          "whole_value_equal": true
+        },
+        {
+          "reason": "platform_height_lost",
+          "sample": 29,
+          "line": 7180,
+          "whole_value_equal": true
+        },
+        {
+          "reason": "client_wait_crouch_observed",
+          "sample": 2,
+          "line": 6461,
+          "whole_value_equal": true
+        }
+      ]
+    },
+    "comparison": "Deep exact key/value comparison of parsed complete values; no unsafe integer values were found in the preserved report. Complete original text and literal slice identities remain authoritative."
+  },
+  "actions": {
+    "original_endpoints": 0,
+    "saved_report_fetches": 1,
+    "native_execution": false,
+    "reader_factory_execution": false,
+    "source_edits": false,
+    "refs": false
+  }
+}

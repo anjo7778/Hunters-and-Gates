@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "fresh-atomic-create-preflight",
+  "at_utc": "2026-12-05 15:14:24 UTC",
+  "branch": "diagnostic/phase6-journey-rail-admission-controller-20261205",
+  "absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "commit": {
+    "sha": "c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "node_id": "C_kwDOWB8r6NoAKGM1NTI2ZmE3NWEwZjdlMzQ4NDZiMGY1MTJhNDdiZTEzYjkzYjFkYTY",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/c5526fa75a0f7e34846b0f512a47be13b93b1da6",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T15:03:42Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T15:03:42Z"
+    },
+    "tree": {
+      "sha": "6ecc300e4ea175bbc49881cb1e4c173f1090a40a",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/6ecc300e4ea175bbc49881cb1e4c173f1090a40a"
+    },
+    "message": "Observe original rail authority and controller boundaries for Phase 6 diagnosis",
+    "parents": [
+      {
+        "sha": "f205fd1c8b3f6332983616c77af81b6957345a85",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/f205fd1c8b3f6332983616c77af81b6957345a85",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/f205fd1c8b3f6332983616c77af81b6957345a85"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "whole_plan": {
+    "size_bytes": 3296258,
+    "sha256": "436cf08c41c32a35e57704e719ec469fe1f8215a61055e7c1bd4c5524287aa61",
+    "git_blob": "6d1962ade16589ae9809f76b9f4ef884eae49fdc"
+  },
+  "root_proof": {
+    "size_bytes": 4665,
+    "sha256": "15dcbfe618b92921fd357c56d9ba26bac5dff2579027f23e5cbe5657887abbe7",
+    "git_blob": "47d65d0925e01b9e294ea2ddc72e9cdd4921232a"
+  },
+  "independent_concrete_peer": {
+    "size_bytes": 2617,
+    "sha256": "0f36a0a5f73cf63adf8f4b769938ec12a75bee24cd0c54440e3f6aab90c53c2d",
+    "git_blob": "40a2df75878932fe09525fec08dd5e55c857c971"
+  },
+  "full_source_map_reconciliation": {
+    "size_bytes": 1849,
+    "sha256": "5702b804468dbe2004d1db7ff7d4d353a715ebb111225fca9f482b9616785aa2",
+    "git_blob": "a1b981d0a74a270114769a2e8fd66e079a5d5fc6"
+  }
+}

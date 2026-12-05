@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "root-three-default-off-rail-forwarding-composition",
+  "properties": [
+    "railProtocolObservation",
+    "railAdmissionBoundaryObservation",
+    "railBoardingControllerObservation"
+  ],
+  "forwarded_names": [
+    "huntersgates.railProtocolObservation",
+    "huntersgates.railAdmissionBoundaryObservation",
+    "huntersgates.railBoardingControllerObservation"
+  ],
+  "inserted_bytes": 452,
+  "inserted_lines": 3,
+  "scope": "Only three explicit default-false forwards inside the original modernClientSmoke configuration. Diagnostic input retains the original charter forward; eventual input also retains the independent two GameTest forwards. All unrelated bytes are exact.",
+  "derivations": [
+    {
+      "base_key": "combo3.build_journey",
+      "result_key": "rabo.build_diagnostic",
+      "base": {
+        "size_bytes": 71426,
+        "sha256": "b5e43fd4338cef4314f2966684b63463e6d56e0b168b4e72d1632a2eb27a59be",
+        "git_blob": "f3d3563f8cc2d8e3a286c07c6cd86de7cd098240"
+      },
+      "result": {
+        "size_bytes": 71878,
+        "sha256": "8ae35cb1dee6cf81b685f8eb5dc1681e090269ef105b082fed9a5447a189e72f",
+        "git_blob": "9c99e214c7f5239e92788a16d50f51444d50dccf"
+      },
+      "utf16_offset": 18987,
+      "removed": "",
+      "inserted": "            systemProperty 'huntersgates.railProtocolObservation', providers.gradleProperty('railProtocolObservation').getOrElse('false')\n            systemProperty 'huntersgates.railAdmissionBoundaryObservation', providers.gradleProperty('railAdmissionBoundaryObservation').getOrElse('false')\n            systemProperty 'huntersgates.railBoardingControllerObservation', providers.gradleProperty('railBoardingControllerObservation').getOrElse('false')\n",
+      "inverse_exact": true
+    },
+    {
+      "base_key": "combo3.build_union",
+      "result_key": "combo3.build_with_rail",
+      "base": {
+        "size_bytes": 71740,
+        "sha256": "13c690ced374c6374f6f33204c9f69a88455b8108677325375eb0c54abdba47c",
+        "git_blob": "7aa4d1d9f353ed64fba9ed900df2bd08ed1d4d6e"
+      },
+      "result": {
+        "size_bytes": 72192,
+        "sha256": "966ffab4b1082f0905ab52afdeda0591d37e5d37e0dbaf21ff32861c74f72f45",
+        "git_blob": "4dc72f3497cbb73f65a4e5e43509f1ffa223b9b7"
+      },
+      "utf16_offset": 19301,
+      "removed": "",
+      "inserted": "            systemProperty 'huntersgates.railProtocolObservation', providers.gradleProperty('railProtocolObservation').getOrElse('false')\n            systemProperty 'huntersgates.railAdmissionBoundaryObservation', providers.gradleProperty('railAdmissionBoundaryObservation').getOrElse('false')\n            systemProperty 'huntersgates.railBoardingControllerObservation', providers.gradleProperty('railBoardingControllerObservation').getOrElse('false')\n",
+      "inverse_exact": true
+    }
+  ],
+  "diagnostic_source": "f205fd1c8b3f6332983616c77af81b6957345a85",
+  "eventual_pre_rail_map": "b2546da1bd786f6bd905dc4dd6251136c7fc5c1b",
+  "wrapper": "c98d08af8c4aa9dca644272957901d8fdc1e25c8",
+  "independent_peer_pending": true,
+  "native_execution": false,
+  "ref_actions": 0
+}

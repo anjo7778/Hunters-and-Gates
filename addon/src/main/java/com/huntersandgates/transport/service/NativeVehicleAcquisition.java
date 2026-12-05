@@ -147,8 +147,7 @@ public final class NativeVehicleAcquisition {
             var nativeId=MtsVehicleItems.originalNativeId(source);
             if(nativeId!=null&&TransportService.state(player.server).vehicles().stream().anyMatch(v->v.nativeData().contains(nativeId.toString())))
                 throw new IllegalArgumentException("Original native identity already registered");
-            staged=MtsVehicleItems.stageOriginal(player.serverLevel(),bodyId,source.copy(),
-                    Vec3.atBottomCenterOf(storage.entrance()),storage.facing().toYRot(),false);
+            staged=NativeConstruction.stage(player,storage,source,bodyId);
             staged.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG,id);
             var captured=RoadVehicleBackends.INSTANCE.capture(staged);
             if(!model(source).equals(captured.getCompound("NeoForgeData").getString(RoadVehicleBackends.MODEL_TAG)))
@@ -156,6 +155,14 @@ public final class NativeVehicleAcquisition {
             String saved=captured.toString();if(saved.length()>131_072)throw new IllegalArgumentException("Original exceeds existing escrow capacity");
             return saved;
         }finally{if(staged!=null)RoadVehicleBackends.INSTANCE.discard(staged);}
+    }
+    /** Keep optional native subtypes out of the common class's verification.
+     * This constructor is reached only after original-item runtime admission. */
+    private static final class NativeConstruction {
+        private static Entity stage(ServerPlayer player,InfrastructurePlan.Facility storage,ItemStack source,UUID bodyId){
+            return MtsVehicleItems.stageOriginal(player.serverLevel(),bodyId,source.copy(),
+                    Vec3.atBottomCenterOf(storage.entrance()),storage.facing().toYRot(),false);
+        }
     }
     private static TransportService.TripResult fail(String text) { return new TransportService.TripResult(false, text, null); }
 }

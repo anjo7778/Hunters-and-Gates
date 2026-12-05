@@ -60,6 +60,7 @@ public final class NativeTransportOwnershipGameTests {
         // this synchronous transaction test; never change production admission.
         var activeField=ModernWorldServer.class.getDeclaredField("ACTIVE");activeField.setAccessible(true);
         var modern=(Map<net.minecraft.server.level.ServerLevel,Boolean>)activeField.get(null);
+        ModernGenerationQuarantine.initialize(f.city.level);
         Boolean previous=modern.put(f.city.level,true);
         try{transactionsActive(h,f);}
         finally{if(previous==null)modern.remove(f.city.level);else modern.put(f.city.level,previous);}

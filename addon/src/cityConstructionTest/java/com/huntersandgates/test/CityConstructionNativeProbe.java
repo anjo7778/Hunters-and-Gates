@@ -35,6 +35,7 @@ public final class CityConstructionNativeProbe {
     private static final List<Map<String,Object>> CHECKS=new ArrayList<>();
     private static final List<net.minecraft.world.level.ChunkPos> chunks=new ArrayList<>();
     private static ServerLevel level;private static InfrastructurePlan.Facility hospital;
+    private static NativeConstructionTrafficTrial trafficTrial;private static boolean trafficCompleted;
     private static NativeTellusTerrainPair terrainPair;private static BlockPos roadSample;private static String firstHospitalHash;
     private static long began;private static int cursor,waiting;private static boolean started,finished;
     private CityConstructionNativeProbe(){}
@@ -134,6 +135,11 @@ public final class CityConstructionNativeProbe {
                 require(CHECKS.size()==checksBefore,"Road observation cannot replace another evidence check");
                 CHECKS.add(terrainPair.verify(REOPEN?previous:null));terrainPair.close();terrainPair=null;
             }
+            if(NativeConstructionTrafficTrial.ENABLED&&!trafficCompleted){
+                if(trafficTrial==null)trafficTrial=NativeConstructionTrafficTrial.begin(level);
+                var actual=trafficTrial.tick();if(actual==null)return;
+                CHECKS.add(actual);trafficTrial=null;trafficCompleted=true;
+            }
             finish(event.getServer(),null);
         }catch(Throwable failure){finish(event.getServer(),failure);}
     }
@@ -171,7 +177,9 @@ public final class CityConstructionNativeProbe {
     private static void finish(MinecraftServer server,Throwable failure){
         if(finished)return;finished=true;
         if(terrainPair!=null){terrainPair.close();terrainPair=null;}
+        if(trafficTrial!=null){trafficTrial.close();trafficTrial=null;}
         var data=new LinkedHashMap<String,Object>();data.put("schema",NativeTellusTerrainPair.ENABLED?3:2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
+        data.put("traffic_mode",NativeConstructionTrafficTrial.ENABLED);
         data.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));
         if(REOPEN&&previousHash!=null)data.put("previous_result_sha256",previousHash);
         if(failure!=null){data.put("error",failure.toString());failure.printStackTrace();}

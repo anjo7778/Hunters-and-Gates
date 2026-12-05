@@ -404,6 +404,9 @@ neoForge {
             def deferredProof = providers.gradleProperty('cityTellusDeferredProof').getOrElse('false').toBoolean()
             if (deferredProof && !cityConstructionProof) throw new GradleException('Native deferred terrain proof requires explicit isolated full construction proof.')
             systemProperty 'huntersgates.cityTellusDeferredProof', deferredProof.toString()
+            def trafficProof = providers.gradleProperty('cityConstructionTrafficProof').getOrElse('false').toBoolean()
+            if (trafficProof && !cityConstructionProof) throw new GradleException('Generated-road handling requires the explicit full construction native proof.')
+            systemProperty 'huntersgates.cityConstructionTrafficProof', trafficProof.toString()
             if (deferredProof) {
                 // Supported native stress mode only. Never change an ordinary player's terrain defaults.
                 systemProperty 'tellus.chunkgen.memoryOnlyTerrainCriticalPath', 'true'

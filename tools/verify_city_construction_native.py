@@ -1,8 +1,9 @@
 """Verify physical native construction evidence; this is not transport or full-city acceptance."""
 from pathlib import Path
-import argparse,hashlib,json,re
+import argparse,hashlib,json,re,math
+from uuid import UUID
 OWNERS={'huntersgates_countries','huntersgates_physical_cities','huntersgates_city_provider','huntersgates_modern_world','huntersgates_infrastructure','huntersgates_road_network','huntersgates_road_construction','huntersgates_rail_infrastructure','huntersgates_waterway_survey'}
-def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=None):
+def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=None,traffic=False):
     data=json.loads(result.read_text(encoding='utf-8'))
     if data.get('schema') not in (2,3) or data.get('status')!='passed' or data.get('source')!=source:raise ValueError('Missing, failed or stale native construction evidence')
     if data.get('mode','fresh')!=('reopen' if reopen else 'fresh'):raise ValueError('Wrong native persistence mode')
@@ -16,6 +17,9 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
         if hashlib.sha256((world/'data'/name).read_bytes()).hexdigest()!=sha:raise ValueError('Actual owner bytes differ from final native save')
     expected={'existing_owners_and_final_native_grades_active','facility_is_not_ready_from_metadata','actual_original_hospital_constructed_and_ready','original_native_water_columns_retained','native_fleet_assignments_reject_disconnected_country_hubs','actual_native_roads_surface_constructed'}
     if data['schema']==3:expected.add('original_native_deferred_terrain_completed_and_owned_blocks_preserved')
+    if traffic:
+        if data.get('traffic_mode') is not True:raise ValueError('Missing explicit generated-road traffic mode')
+        expected.add('actual_native_bus_and_same_npc_traverse_generated_road')
     before_name='facility_ready_from_actual_previous_construction' if reopen else 'facility_is_not_ready_from_metadata'
     if reopen:
         expected.remove('facility_is_not_ready_from_metadata');expected.add(before_name);expected.add('real_reopen_restores_frozen_city_construction')
@@ -34,6 +38,7 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
         if not re.fullmatch('[0-9a-f]{64}',active.get(key,'')):raise ValueError('Missing original physical plan identity')
     if not before.get('facility') or before['facility']!=built.get('facility') or type(before.get('required_chunks')) is not int or not 1<=before['required_chunks']<=100 or built.get('full_chunks')!=before['required_chunks']:raise ValueError('Actual completion does not match the originally unbuilt facility')
     if any(type(built.get(k)) is not int or built[k]<2 for k in ['beds','doors','rooms']) or not re.fullmatch('[0-9a-f]{64}',built.get('block_sha256','')):raise ValueError('Missing furnished physical hospital observation')
+    if traffic:_traffic(values['actual_native_bus_and_same_npc_traverse_generated_road'],active)
     if data['schema']==3:
         _terrain(values['original_native_deferred_terrain_completed_and_owned_blocks_preserved'],world,reopen,road,before)
     if reopen:
@@ -42,6 +47,11 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
         if data.get('previous_result_sha256')!=hashlib.sha256(original_bytes).hexdigest():raise ValueError('Reopen is not bound to the original result bytes')
         if earlier.get('source')!=source or earlier.get('status')!='passed' or earlier.get('native_stop_completed') is not True or earlier.get('mode')!='fresh':raise ValueError('Missing source-matched original fresh proof')
         old={x['name']:x for x in earlier.get('checks',[])}
+        if traffic:
+            if earlier.get('traffic_mode') is not True:raise ValueError('Original fresh world lacks generated-road traffic evidence')
+            first=old.get('actual_native_bus_and_same_npc_traverse_generated_road',{});current=values['actual_native_bus_and_same_npc_traverse_generated_road']
+            for field in ['road_plan','route','references','course_end','native_chunks','pavement_sha256']:
+                if first.get(field)!=current.get(field):raise ValueError('Generated native course changed across actual reopen: '+field)
         if old.get('existing_owners_and_final_native_grades_active')!=active or old.get('actual_original_hospital_constructed_and_ready')!=built or old.get('actual_native_roads_surface_constructed')!=road:raise ValueError('Actual construction or physical blocks changed across reopen')
         if data['schema']!=earlier.get('schema'):raise ValueError('Native proof profile changed across reopen')
         if data['schema']==3:
@@ -79,7 +89,33 @@ def _terrain(terrain,world,reopen,road,before):
     chunk=terrain['chunk'];name=f'r.{chunk[0]//32}.{chunk[1]//32}.mca'
     if not (world/'region'/name).is_file() or not (world/'dimensions/huntersgates/city_tellus_reference/region'/name).is_file():raise ValueError('No actual saved native terrain/reference region pair')
 
+def _traffic(record,active):
+    if record.get('road_plan')!=active['roads'] or not re.fullmatch('[0-9a-f]{64}',record.get('pavement_sha256','')):raise ValueError('Missing original road owner or actual pavement fingerprint')
+    route=record.get('route','')
+    if not route.startswith(active['roads'][:32]+'-'):raise ValueError('Traffic route belongs to another original road plan')
+    try:
+        vehicle=UUID(record.get('vehicle_uuid',''));passenger=UUID(record.get('passenger_uuid',''));UUID(route[33:])
+    except (ValueError,TypeError,AttributeError):raise ValueError('Missing actual vehicle/passenger/route identities')
+    if vehicle==passenger:raise ValueError('Vehicle and passenger must be different actual native bodies')
+    for key in ['same_passenger_aboard','ordinary_ai_and_gravity','source_bodies_removed','source_hitboxes_removed','owned_chunk_tickets_released']:
+        if record.get(key) is not True:raise ValueError('Incomplete native body/custody/cleanup proof: '+key)
+    hitboxes=record.get('hitbox_uuids',[])
+    try:ids=[UUID(x) for x in hitboxes]
+    except (ValueError,TypeError,AttributeError):raise ValueError('Invalid native collision-body identity')
+    if not 1<=len(ids)<=16 or len(set(ids))!=len(ids) or vehicle in ids or passenger in ids:raise ValueError('Missing distinct actual native collision bodies')
+    for key,low,high in [('preparation_ticks',1,6000),('ticks',20,1750),('actor_ticks',20,1755),('native_game_ticks',20,1755),('parked_ticks',20,1750)]:
+        if type(record.get(key)) is not int or not low<=record[key]<=high:raise ValueError('Invalid bounded native traffic timing: '+key)
+    if record['actor_ticks']<record['ticks'] or record['native_game_ticks']!=record['ticks'] or record['parked_ticks']>record['ticks']:raise ValueError('Traffic must retain actual body and game tick continuity')
+    for key in ['course_end','travelled','displacement','projected_progress','maximum_step','final_speed']:
+        if type(record.get(key)) not in (int,float) or not math.isfinite(record[key]):raise ValueError('Missing finite actual traffic observation: '+key)
+    if not 88<=record['course_end']<=128 or not 64<=record['projected_progress']<=record['course_end']+4:raise ValueError('Native bus did not complete its bounded original course')
+    if not 60<=record['displacement']<=record['travelled']+1e-6 or not record['travelled']<=2*record['ticks'] or not 0<record['maximum_step']<2 or not abs(record['final_speed'])<.02:raise ValueError('Stationary, relocated or unbraked native traffic is not accepted')
+    chunks=record.get('native_chunks',[])
+    if not isinstance(chunks,list) or not 1<=len(chunks)<=64 or any(not isinstance(c,list) or len(c)!=2 or any(type(n) is not int for n in c) for c in chunks) or len({tuple(c) for c in chunks})!=len(chunks):raise ValueError('Missing bounded unique actual native course chunks')
+    refs=record.get('references',[])
+    if not isinstance(refs,list) or not 2<=len(refs)<=256 or any(not isinstance(x,str) or not x or len(x)>128 for x in refs) or len(set(refs))!=len(refs):raise ValueError('Missing original bounded route references')
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('result',type=Path);p.add_argument('--world',type=Path,required=True);p.add_argument('--source',required=True);p.add_argument('--reopen',action='store_true');p.add_argument('--original',type=Path);a=p.parse_args()
-    data=verify(a.result,a.world,a.source,a.reopen,a.original);print('Verified',len(data['checks']),'native construction component checks; full transport/city acceptance remains separate')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('result',type=Path);p.add_argument('--world',type=Path,required=True);p.add_argument('--source',required=True);p.add_argument('--reopen',action='store_true');p.add_argument('--original',type=Path);p.add_argument('--traffic',action='store_true');a=p.parse_args()
+    data=verify(a.result,a.world,a.source,a.reopen,a.original,a.traffic);print('Verified',len(data['checks']),'native construction component checks; full transport/city acceptance remains separate')
 if __name__=='__main__':main()

@@ -94,6 +94,7 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
         volatile Map<String, Object> result;
         volatile boolean aggression, playerDamaged, playerDied;
         volatile Map<String, Object> aggressionObservation = Map.of();
+        volatile Map<String, Object> castObservation = Map.of();
         int attackEvents, canceledAttackEvents, incomingEvents, canceledIncomingEvents, damageEvents;
         long lastNativeAttackTick = -1;
         float lastIncomingDamage, lastAppliedDamage;
@@ -138,7 +139,8 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
         return Map.of("round", r == null ? "none" : r.name, "packets", r == null ? 0 : r.packets,
                 "camera_samples", r == null ? 0 : r.cameras.size(), "captured_frame_pairs", r == null ? 0 : r.pixels.size(),
                 "source_committed", s != null && s.source != null, "native_clash_observed", s != null && s.result != null,
-                "native_aggression", s == null ? Map.of() : s.aggressionObservation);
+                "native_aggression", s == null ? Map.of() : s.aggressionObservation,
+                "native_cast", s == null ? Map.of() : s.castObservation);
     }
 
     void prepareWorld(ServerPlayer player) {
@@ -181,6 +183,9 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
         profile.presenceLastSeenTick = player.serverLevel().getGameTime(); profile.presenceExpiresTick = 0;
         HunterPresenceManager.syncIdentity(profile, hunter, player.serverLevel().getGameTime());
         hunter.getPersistentData().putString("huntersgates_family_v1", "ice");
+        // Disclosed fixture endowment before entry and either paid cast. The native
+        // spell consumer reads this original stat, not the Society awakening power.
+        if (lethal) hunter.getPersistentData().putDouble("int", 24);
         hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, Long.MAX_VALUE);
         check(player.serverLevel().addFreshEntity(hunter), "Original managed body could not join"); NativePowerStorage.ensure(hunter);
         check(NativePowerStorage.state(hunter).orElseThrow().familyId().equals("ice"), "Controlled native actor lacks its original Ice owner");
@@ -273,6 +278,12 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
         double mana = HunterMana.current(player);
         int fatigue = r.hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE);
         long skills = r.profile.combatSkillsUsed;
+        float healthAtCastEntry = player.getHealth();
+        double nativeIntelligence = r.hunter.getPersistentData().getDouble("int");
+        r.castObservation = Map.of("stage", "before_native_paid_casts", "game_tick", now,
+                "npc_native_intelligence_fixture", nativeIntelligence,
+                "player_intelligence_fixture", vars(player).Intelligence,
+                "player_health_at_cast_entry", healthAtCastEntry);
         var playerReceipts = new ArrayList<NativeCastCommits.Receipt>(); var hunterReceipts = new ArrayList<NativeCastCommits.Receipt>();
         try (var first = NativeCastCommits.observe(player, 40, playerReceipts::add).orElseThrow();
              var second = NativeCastCommits.observe(r.hunter, 40, hunterReceipts::add).orElseThrow()) {
@@ -290,7 +301,6 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
         r.first = only(player); r.second = only(r.hunter);
         check(NativeCastCommits.paidLease(player, lease(r.first)) && NativeCastCommits.paidLease(r.hunter, lease(r.second)), "Actual projectile roots lack their own original paid proof");
         r.firstImpact = r.first.remainingImpact(); r.secondImpact = r.second.remainingImpact(); r.castTick = now;
-        if (r.lethal) check(r.secondImpact > r.firstImpact && player.getHealth() == 1, "Actual Ice residue must independently qualify for the controlled native death case");
         var payment = new LinkedHashMap<String, Object>();
         payment.put("player_receipt", receipt(paidA)); payment.put("hunter_receipt", receipt(paidB));
         payment.put("profile_uuid", r.profile.hunterId.toString()); payment.put("player_uuid", player.getUUID().toString());
@@ -300,8 +310,16 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
         payment.put("skills_before", skills); payment.put("skills_after", r.profile.combatSkillsUsed);
         payment.put("first_impact_before", r.firstImpact); payment.put("second_impact_before", r.secondImpact);
         payment.put("player_health_before", player.getHealth()); payment.put("native_aggression_damage_observed", r.aggression);
+        payment.put("player_health_at_cast_entry", healthAtCastEntry);
         payment.put("player_intelligence_fixture", vars(player).Intelligence); payment.put("npc_awakening_power_fixture", r.profile.awakeningPower);
+        payment.put("npc_native_intelligence_fixture", nativeIntelligence);
         payment.put("native_ai_enabled", !r.hunter.isNoAi()); payment.put("game_tick", now);
+        r.castObservation = Map.copyOf(payment);
+        System.out.println("HG_CLASH_NATIVE_CAST_PREREQUISITE round=" + r.name + " tick=" + now
+                + " npcInt=" + nativeIntelligence + " playerInt=" + vars(player).Intelligence
+                + " firstImpact=" + r.firstImpact + " secondImpact=" + r.secondImpact
+                + " healthAtEntry=" + healthAtCastEntry + " healthAfterCasts=" + player.getHealth());
+        if (r.lethal) check(r.secondImpact > r.firstImpact && player.getHealth() == 1, "Actual Ice residue must independently qualify for the controlled native death case");
         UUID a = r.first.getUUID(), b = r.second.getUUID(); String pair = a.compareTo(b) < 0 ? a + ":" + b : b + ":" + a;
         UUID event = UUID.nameUUIDFromBytes(("huntersgates:clash-feedback-v1:" + pair).getBytes(StandardCharsets.UTF_8));
         r.source = new Source(event, a, b, Map.copyOf(payment));

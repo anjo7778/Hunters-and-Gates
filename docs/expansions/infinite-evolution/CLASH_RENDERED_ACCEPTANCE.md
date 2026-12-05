@@ -64,9 +64,25 @@ prerequisites. Its AI is held only during preparation and enabled before the
 actual cast. Teleport acknowledgements finish before capture; neither actor is
 repositioned during the original flight. The death case explicitly starts with
 player health one, reduced player Intelligence, and a stronger original Ice
-profile before either paid cast. The source receipts, original identities and
-fixture values are retained in the result. This does not claim survival
-acquisition of those prerequisites or a measured balance outcome.
+profile before either paid cast. Only that final actor also receives the
+disclosed native Intelligence prerequisite `int = 24` before world entry,
+aggression, or payment. The pinned original spell consumer reads that field;
+Society awakening power does not supply it. This value is a controlled fixture
+endowment, not an earned or randomly initialized stat. The other six actors
+retain their existing prerequisites. The source receipts, original identities,
+native Intelligence, actual projectile impacts, and player health at cast entry
+and after both casts are retained before the death prerequisite is checked.
+This does not claim survival acquisition of those prerequisites or a measured
+balance outcome.
+
+The exact `0ce470e` hosted artifact reached all six preceding rendered cases,
+then failed the final Ice-residue prerequisite. The client caught its assertion
+and shut down normally, so a successful Gradle launch step did not establish
+acceptance: the independent verifier correctly rejected the original failed
+result. No native death or complete seven-case rendered acceptance is claimed
+from that run. The fixture correction retains health one, one paid source pair,
+actual impact conservation, native residual flight, and native death; the
+independent verifier is unchanged.
 
 ## Independent artifact checks
 

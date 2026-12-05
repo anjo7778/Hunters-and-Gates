@@ -175,7 +175,8 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
         if len(observations)!=1:
             raise ValueError("Missing/duplicate original native architecture observation")
         observed=observations[0]
-        verify_residence_bounds(result,observed.get("schematic"))
+        bounds=verify_residence_bounds(result,observed.get("schematic"))
+        verify_residence_facade(result,observed.get("schematic"),bounds)
         requested=result.get("requested_architecture_building","")
         if requested:
             origins=[x for x in result.get("checks",[]) if x.get("step")=="focused original native architecture origin"]
@@ -214,6 +215,31 @@ def verify_residence_bounds(result, schematic):
     chunks=row.get("full_footprint_chunks")
     if type(chunks) is not int or not 1<=chunks<=9 or type(row.get("footprint_columns")) is not int or row["footprint_columns"]!=chunks*256:
         raise ValueError("Missing bounded actual FULL residence footprint")
+    coords=row.get("footprint_chunks")
+    if (not isinstance(coords,list) or len(coords)!=chunks or any(not isinstance(at,list) or len(at)!=2 or any(type(v) is not int for v in at) for at in coords)
+            or len({tuple(at) for at in coords})!=chunks or any(max(at[axis] for at in coords)-min(at[axis] for at in coords)>2 for axis in (0,1))):
+        raise ValueError("Missing exact bounded residence chunk coordinates")
+    return row
+
+
+def verify_residence_facade(result, schematic, bounds):
+    rows=[x for x in result.get("checks",[]) if x.get("step")=="observed native residential facade"]
+    if len(rows)!=1 or rows[0].get("schematic")!=schematic:
+        raise ValueError("Missing actual native facade contact")
+    row=rows[0];hit=row.get("native_hit")
+    if (not isinstance(hit,list) or len(hit)!=3 or any(type(v) is not int for v in hit) or [hit[0]//16,hit[2]//16] not in bounds["footprint_chunks"]
+            or not bounds["minimum_surface_y"]<=hit[1]<=bounds["maximum_surface_y"]):
+        raise ValueError("Native facade contact is outside the observed building")
+    block=row.get("hit_block","")
+    if not isinstance(block,str) or ":" not in block or block.endswith(("_leaves","_log","_wood")):
+        raise ValueError("Unrelated foreground cannot substitute for the native facade")
+    for field in ("camera_foot","look"):
+        values=row.get(field)
+        if not isinstance(values,list) or len(values)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) for v in values):
+            raise ValueError("Invalid actual facade view position")
+    frames=[x for x in result.get("frames",[]) if x.get("name")=="residential-street"]
+    if len(frames)!=1 or not isinstance(frames[0].get("player_position"),list) or len(frames[0]["player_position"])!=3 or sum((a-b)**2 for a,b in zip(frames[0]["player_position"],row["camera_foot"]))>.25:
+        raise ValueError("Facade observation is not the actual street-frame camera")
 
 
 def main():

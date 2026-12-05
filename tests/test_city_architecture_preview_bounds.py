@@ -2,9 +2,9 @@
 from pathlib import Path
 import copy,sys,unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from verify_city_provider_preview import verify_residence_bounds
+from verify_city_provider_preview import verify_residence_bounds,verify_residence_facade
 class ResidenceBoundsTests(unittest.TestCase):
-    def row(self):return {'step':'observed native residence bounds','schematic':'hg_terraced_row_homes_01','nominal_street_y':64,'minimum_surface_y':69,'maximum_surface_y':84,'scan_min_y':65,'scan_max_y':84,'full_footprint_chunks':4,'footprint_columns':1024}
+    def row(self):return {'step':'observed native residence bounds','schematic':'hg_terraced_row_homes_01','nominal_street_y':64,'minimum_surface_y':69,'maximum_surface_y':84,'scan_min_y':65,'scan_max_y':84,'full_footprint_chunks':4,'footprint_columns':1024,'footprint_chunks':[[0,0],[1,0],[0,1],[1,1]]}
     def check(self,row):verify_residence_bounds({'checks':[row]},'hg_terraced_row_homes_01')
     def test_raised_native_building_keeps_all_floors(self):self.check(self.row())
     def test_the_previous_street_plus14_cut_cannot_pass(self):
@@ -25,4 +25,21 @@ class ResidenceBoundsTests(unittest.TestCase):
         for key,value in [('minimum_surface_y',100),('maximum_surface_y',float('nan')),('scan_min_y',-65),('scan_max_y',321),('nominal_street_y',True)]:
             r=self.row();r[key]=value
             with self.assertRaises(ValueError):self.check(r)
+class ResidenceFacadeTests(unittest.TestCase):
+    def evidence(self):return {'checks':[{'step':'observed native residential facade','schematic':'hg_terraced_row_homes_01','native_hit':[17,75,7],'hit_block':'minecraft:bricks','camera_foot':[30.5,66,7.5],'look':[17.5,75,7.5]}],'frames':[{'name':'residential-street','player_position':[30.5,66,7.5]}]}
+    def check(self,data):verify_residence_facade(data,'hg_terraced_row_homes_01',ResidenceBoundsTests().row())
+    def test_real_contact_on_another_observed_piece_of_the_same_building(self):self.check(self.evidence())
+    def test_foreground_or_below_building_contact_is_rejected(self):
+        for point in ([-1,75,7],[17,65,7],[17,100,7]):
+            d=self.evidence();d['checks'][0]['native_hit']=point
+            with self.assertRaises(ValueError):self.check(d)
+    def test_tree_or_other_building_cannot_substitute(self):
+        for key,value in [('hit_block','minecraft:oak_leaves'),('hit_block','minecraft:oak_log'),('schematic','another_building')]:
+            d=self.evidence();d['checks'][0][key]=value
+            with self.assertRaises(ValueError):self.check(d)
+    def test_wrong_camera_or_duplicate_contact_cannot_pass(self):
+        d=self.evidence();d['frames'][0]['player_position'][0]+=10
+        with self.assertRaises(ValueError):self.check(d)
+        d=self.evidence();d['checks'].append(copy.deepcopy(d['checks'][0]))
+        with self.assertRaises(ValueError):self.check(d)
 if __name__=='__main__':unittest.main()

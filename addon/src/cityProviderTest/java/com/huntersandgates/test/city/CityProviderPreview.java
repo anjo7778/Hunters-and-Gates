@@ -99,6 +99,8 @@ public final class CityProviderPreview {
     private Object firstServer;
     private String initialLotId;
     private Map<String,Integer> furniture=Map.of();
+    private java.util.Set<Long> residenceFootprint=java.util.Set.of();
+    private int residenceFloorY;
     private volatile Throwable asynchronousFailure;
 
     public CityProviderPreview() {
@@ -538,9 +540,10 @@ public final class CityProviderPreview {
             }
         }
         if(footprint.isEmpty())throw new IllegalStateException("No actual original residence footprint");
+        residenceFootprint=java.util.Set.copyOf(footprint);residenceFloorY=minimumSurface;
         int scanMin=Math.max(level.getMinBuildHeight(),Math.min(y+1,minimumSurface));
         int scanMax=Math.min(level.getMaxBuildHeight()-2,Math.max(y+17,maximumSurface));
-        if(furniture.isEmpty())checks.add(Map.of("step","observed native residence bounds","schematic",lot.schematicName()==null?"":lot.schematicName(),"nominal_street_y",y,"minimum_surface_y",minimumSurface,"maximum_surface_y",maximumSurface,"scan_min_y",scanMin,"scan_max_y",scanMax,"full_footprint_chunks",footprint.size(),"footprint_columns",footprint.size()*256));
+        if(furniture.isEmpty())checks.add(Map.of("step","observed native residence bounds","schematic",lot.schematicName()==null?"":lot.schematicName(),"nominal_street_y",y,"minimum_surface_y",minimumSurface,"maximum_surface_y",maximumSurface,"scan_min_y",scanMin,"scan_max_y",scanMax,"full_footprint_chunks",footprint.size(),"footprint_columns",footprint.size()*256,"footprint_chunks",footprint.stream().sorted().map(key->{var at=new net.minecraft.world.level.ChunkPos(key);return List.of(at.x,at.z);}).toList()));
         var counts=new LinkedHashMap<String,Integer>();var furnishings=new ArrayList<BlockPos>();var eyes=new ArrayList<BlockPos>();BlockPos eye=null;
         // Observe the original FULL footprint through its actual native heights.
         // Native terrain may lift its rooms above the nominal road street level.
@@ -646,7 +649,7 @@ public final class CityProviderPreview {
     }
     private void positionResidentialStreet(){
         var house=lots.getFirst();var level=player().serverLevel();
-        Vec3 chosen=null,look=null;double best=Double.MAX_VALUE;int candidates=0;
+        Vec3 chosen=null,look=null;BlockPos observedHit=null;double best=Double.MAX_VALUE;int candidates=0;
         for(var road:residentialRoads)for(var foot:clearRoadPositions(road)){
             double centerX=house.chunk().getMinBlockX()+8,centerZ=house.chunk().getMinBlockZ()+8;
             double distance=Math.hypot(foot.x-centerX,foot.z-centerZ);if(distance<(civilization?20:8)||distance>60)continue;
@@ -655,16 +658,22 @@ public final class CityProviderPreview {
             // Read the actual pavement height and aim at the original facade above
             // it, rather than tracing into the road or a foreground lamp.
             for(int rise:new int[]{3,6,10}){
-                var target=new Vec3(centerX,Math.max(streetLevel(house)+4,foot.y+rise),centerZ);
+                var target=new Vec3(centerX,architecture?Math.max(residenceFloorY+rise,foot.y+rise):Math.max(streetLevel(house)+4,foot.y+rise),centerZ);
                 var hit=level.clip(new ClipContext(foot.add(0,player().getEyeHeight(),0),target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
-                if(hit.getType()!=HitResult.Type.BLOCK||hit.getBlockPos().getX()<house.chunk().getMinBlockX()-2
-                        ||hit.getBlockPos().getX()>house.chunk().getMaxBlockX()+2||hit.getBlockPos().getZ()<house.chunk().getMinBlockZ()-2
-                        ||hit.getBlockPos().getZ()>house.chunk().getMaxBlockZ()+2)continue;
+                if(hit.getType()!=HitResult.Type.BLOCK)continue;
+                var contact=hit.getBlockPos();
+                if(architecture){
+                    if(!residenceFootprint.contains(net.minecraft.world.level.ChunkPos.asLong(contact.getX()>>4,contact.getZ()>>4))||contact.getY()<residenceFloorY
+                            ||!CityWorldAPI.lotAtIfPlanned(level,contact).map(value->house.schematicName().equals(value.schematicName())).orElse(false)
+                            ||level.getBlockState(contact).is(net.minecraft.tags.BlockTags.LEAVES)||level.getBlockState(contact).is(net.minecraft.tags.BlockTags.LOGS))continue;
+                }else if(contact.getX()<house.chunk().getMinBlockX()-2||contact.getX()>house.chunk().getMaxBlockX()+2
+                        ||contact.getZ()<house.chunk().getMinBlockZ()-2||contact.getZ()>house.chunk().getMaxBlockZ()+2)continue;
                 double score=(civilization?Math.abs(distance-32):distance)+rise*.15;
-                if(score<best){best=score;chosen=foot;look=target;}
+                if(score<best){best=score;chosen=foot;look=target;observedHit=contact.immutable();}
             }
         }
         if(chosen==null)throw new IllegalStateException("No actual residential road view clear of unrelated foreground blocks; candidates="+candidates+", lot="+house);
+        if(architecture)checks.add(Map.of("step","observed native residential facade","schematic",house.schematicName(),"native_hit",List.of(observedHit.getX(),observedHit.getY(),observedHit.getZ()),"hit_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(observedHit).getBlock()).toString(),"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"look",List.of(look.x,look.y,look.z)));
         setView(chosen,look);
     }
     private void prepareClientFlight(){

@@ -81,7 +81,7 @@ final class CityArchitectureIdentity {
         }
         if(rooms){
             String version=net.neoforged.fml.ModList.get().getModContainerById("huntersgates_city_furniture_rooms").orElseThrow().getModInfo().getVersion().toString();
-            if(!version.equals("0.1.0")||!manifest.get("role_policy").getAsString().equals("native_room_tables_v1"))throw new IllegalStateException("Unsupported native room-role implementation");
+            if(!version.equals("0.1.1")||!manifest.get("role_policy").getAsString().equals("native_room_tables_v2"))throw new IllegalStateException("Unsupported native room-role implementation");
             var roles=manifest.getAsJsonObject("native_roles");
             if(!roles.keySet().equals(java.util.Set.of("living_table","accent_table")))throw new IllegalStateException("Missing or unknown native room roles");
             for(String role:java.util.Set.of("living_table","accent_table")){
@@ -94,7 +94,7 @@ final class CityArchitectureIdentity {
                 if(!actual.equals(planned))throw new IllegalStateException("Actual native room-role pool differs from its declared policy");
                 resources.put("native-furniture/room-role/"+role,String.join(";",actual));
             }
-            resources.put("native-furniture/room-role-adapter",version+"/native_room_tables_v1");
+            resources.put("native-furniture/room-role-adapter",version+"/native_room_tables_v2");
         }
         resources.put("native-furniture/selected-palette",policy+"/"+java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes)));
     }

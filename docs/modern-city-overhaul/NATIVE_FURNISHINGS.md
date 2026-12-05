@@ -98,3 +98,24 @@ adds only `minecraft:lantern` to the original lamp tag, so the original
 `tableLamp` path can place its selected end table and topper. Its exact resolved
 membership is bound into the same existing material identity. All view, native
 interaction and saved-world gates remain unchanged and required.
+
+
+The complete native matrix at `d2911993` passes ten real JVM runs and forty
+original checks, including both dependency configurations and old-profile
+switchbacks. The ordinary full-pack build passes 1,002 JVM tests; 313 city
+Python controls pass with two expected skips. Its actual combined client still
+rejects the original three-type view. The read-only geometry diagnostic at
+`8e62a44d` confirms all 247 safe block-centre candidates were already considered;
+fractional/surface-contact analysis does not establish a valid old-layout view.
+The failed result, original frames and bounded native geometry remain preserved.
+
+The next candidate moves only the living room's native lamp/end-table request
+toward its existing couch/coffee-table row, bounded by the original room. The
+original native `clearFloor` chooses whether that slot is usable; otherwise the
+original corner remains the candidate. The original `tableLamp` is called once
+and owns every block placement, reconnect, lamp support and failure. No test
+places furniture or clears cells. The new module version is 0.1.1 and the native
+role policy is `native_room_tables_v2`, both bound into the saved material
+identity. Older experimental layouts are not silently treated as the new one.
+Offline geometry predicts a possible view; only fresh native generation and
+actual client visibility/frame/save-rejoin proof can accept this candidate.

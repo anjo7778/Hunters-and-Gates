@@ -78,7 +78,7 @@
     "table": 80,
     "wardrobe": 60
   },
-  "role_policy": "native_room_tables_v1",
+  "role_policy": "native_room_tables_v2",
   "native_roles": {
     "living_table": [
       "mcwfurnitures:oak_coffee_table",

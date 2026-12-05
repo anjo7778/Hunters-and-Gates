@@ -10,7 +10,7 @@ class NativeRoomRoleEvidenceTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.base=Path(self.tmp.name)
         self.manifest=json.loads((ROOT/'addon/src/cityFurnishingsRooms/resources/data/huntersgates_city_architecture/furniture-palette.json').read_text())
         self.observation={'name':'actual_pinned_native_furniture_and_resolved_pools','furniture_palette':'neutral_2','binary_sha256':PIN,
-            'pools':{'cityworld:furniture/'+k:len(v) for k,v in self.manifest['pools'].items()},'room_role_adapter':'0.1.0','room_role_pools':{'living_table':2,'accent_table':2}}
+            'pools':{'cityworld:furniture/'+k:len(v) for k,v in self.manifest['pools'].items()},'room_role_adapter':'0.1.1','room_role_pools':{'living_table':2,'accent_table':2}}
         self.generated={'name':'actual_generated_native_house_furniture','materials':{'mcwfurnitures:oak_coffee_table':1,'mcwfurnitures:oak_end_table':1,'mcwfurnitures:gray_couch':4}}
         self.data={'source':SOURCE,'status':'passed','native_stop_completed':True,'checks':[self.observation,self.generated]}
     def check(self):
@@ -41,6 +41,9 @@ class NativeRoomRoleEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.check()
     def test_native_lamp_pool_cannot_select_arbitrary_vanilla_world_blocks(self):
         self.manifest['pools']['lamp']=['minecraft:lava']
+        with self.assertRaises(ValueError):self.check()
+    def test_old_adapter_cannot_claim_revised_room_layout(self):
+        self.observation['room_role_adapter']='0.1.0'
         with self.assertRaises(ValueError):self.check()
     def client(self):
         self.data.update(status='PREVIEW_COMPLETE',architecture_mode='native_furnishings_1');self.observation['step']='observed pinned native furniture preview profile'

@@ -14,7 +14,7 @@ import net.neoforged.fml.common.Mod;
 @Mod(NativeRoomRoles.ID)
 public final class NativeRoomRoles {
     public static final String ID="huntersgates_city_furniture_rooms";
-    public static final String POLICY="native_room_tables_v1";
+    public static final String POLICY="native_room_tables_v2";
     private static final TagKey<Block> LIVING=tag("living_table"),ACCENT=tag("accent_table");
     public NativeRoomRoles(){
         if(!"neutral_2".equals(System.getProperty("huntersgates.cityFurnishingsPalette")))

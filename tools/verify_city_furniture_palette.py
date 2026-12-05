@@ -17,7 +17,7 @@ def verify(result,manifest,source,palette="neutral_1"):
     roles={}
     if expected.get('policy')==POLICIES['neutral_2']:
         roles=expected.get('native_roles')
-        if expected.get('role_policy')!='native_room_tables_v1' or not isinstance(roles,dict) or set(roles)!=ROLES:raise ValueError('Missing or unknown declared native room roles')
+        if expected.get('role_policy')!='native_room_tables_v2' or not isinstance(roles,dict) or set(roles)!=ROLES:raise ValueError('Missing or unknown declared native room roles')
         for entries in roles.values():
             if not isinstance(entries,list) or not 1<=len(entries)<=8 or any(not isinstance(x,str) or not re.fullmatch(r'mcwfurnitures:[a-z0-9_]{1,96}',x) for x in entries) or len(set(entries))!=len(entries):raise ValueError('Invalid declared native room-role references')
     if palette!='original' and expected['policy']!=POLICIES[palette]:raise ValueError('Manifest does not match the selected native profile')
@@ -37,7 +37,7 @@ def verify(result,manifest,source,palette="neutral_1"):
     role_entries=0
     if palette=='neutral_2':
         wanted={key:len(entries) for key,entries in roles.items()};actual=observed.get('room_role_pools')
-        if observed.get('room_role_adapter')!='0.1.0' or actual!=wanted or any(type(x) is not int for x in actual.values()):raise ValueError('Actual native room adapter/pools are missing or differ from the selected profile')
+        if observed.get('room_role_adapter')!='0.1.1' or actual!=wanted or any(type(x) is not int for x in actual.values()):raise ValueError('Actual native room adapter/pools are missing or differ from the selected profile')
         role_entries=sum(wanted.values())
         if kind=='native':
             rows=[x for x in data.get('checks',[]) if x.get('name')=='actual_generated_native_house_furniture']

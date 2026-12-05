@@ -69,6 +69,20 @@ def verify_creation(result):
         raise ValueError("Selected native creation settings disagree with the saved authoritative world")
 
 
+def verify_native_city_frame(frame):
+    if frame["name"] == "creation-settings":
+        return
+    distance = frame.get("native_view_distance")
+    required = frame.get("required_view_chunk_count")
+    loaded = frame.get("loaded_view_chunk_count")
+    if (frame.get("native_render_complete") is not True
+            or type(frame.get("rendered_sections")) is not int or frame["rendered_sections"] < 1
+            or type(distance) is not int or not 8 <= distance <= 32
+            or type(required) is not int or not (2 * (distance // 2) + 1) ** 2 <= required <= (2 * distance + 3) ** 2 + 9
+            or type(loaded) is not int or loaded != required):
+        raise ValueError("Native city frame lacks its completed full visible chunk view")
+
+
 def verify(root, source=None, seed=None, terrain=None, architecture=False, civilization=False):
     root=Path(root).resolve()
     result=json.loads((root/"result.json").read_text(encoding="utf-8"))
@@ -102,9 +116,8 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
         if path.is_symlink() or not 100 <= path.stat().st_size <= 32_000_000:
             raise ValueError("Missing, oversized or nonregular native framebuffer")
         data=path.read_bytes()
-        if (result.get("civilization_mode") == "native_construction_2" and frame["name"] != "creation-settings"
-                and (frame.get("native_render_complete") is not True or type(frame.get("rendered_sections")) is not int or frame["rendered_sections"] < 1)):
-            raise ValueError("Native city frame was captured before visible terrain finished rendering")
+        if result.get("civilization_mode") == "native_construction_2":
+            verify_native_city_frame(frame)
         if not data.startswith(b"\x89PNG\r\n\x1a\n") or hashlib.sha256(data).hexdigest()!=frame["sha256"]:
             raise ValueError("Preview frame changed or is not a PNG")
         width,height,actual_colors=png_measurements(data)

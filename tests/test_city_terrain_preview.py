@@ -94,6 +94,21 @@ class TerrainPreviewContractTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verifier.required_frame_names({"civilization_mode": mode, "terrain_mode": terrain})
 
+    def test_construction_frame_requires_full_loaded_native_view_and_completed_renderer(self):
+        complete = dict(name="downtown", native_render_complete=True, rendered_sections=100,
+                        native_view_distance=8, required_view_chunk_count=289, loaded_view_chunk_count=289)
+        verifier.verify_native_city_frame(complete)
+        for key, value in (("loaded_view_chunk_count", 288), ("native_render_complete", False),
+                           ("required_view_chunk_count", 49), ("native_view_distance", 3),
+                           ("rendered_sections", 0), ("loaded_view_chunk_count", True)):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "full visible"):
+                verifier.verify_native_city_frame(dict(complete, **{key: value}))
+        old_view = dict(complete)
+        old_view.pop("native_view_distance")
+        with self.assertRaisesRegex(ValueError, "full visible"):
+            verifier.verify_native_city_frame(old_view)
+        verifier.verify_native_city_frame(dict(name="creation-settings"))
+
     def test_component_reopen_can_never_count_as_fresh_full_acceptance(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

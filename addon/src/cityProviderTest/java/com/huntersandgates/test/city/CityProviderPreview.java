@@ -100,7 +100,7 @@ public final class CityProviderPreview {
     public CityProviderPreview() {
         if(!Boolean.getBoolean("huntersgates.cityProviderPreview"))
             throw new IllegalStateException("The generator audition requires its isolated launch profile");
-        if(civilization&&(!tellus||architecture))throw new IllegalStateException("Native infrastructure preview requires its exact Tellus construction profile");
+        if(civilization&&!tellus)throw new IllegalStateException("Native infrastructure preview requires its exact Tellus construction profile");
         if(!diagnosticWorld.isEmpty()&&(!civilization||!diagnosticWorld.matches("[A-Za-z0-9_-]{1,80}")))throw new IllegalStateException("Invalid isolated diagnostic world");
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::render);
@@ -493,6 +493,15 @@ public final class CityProviderPreview {
     }
     private void positionDowntown(LotInfo road){
         var ground=clearRoadPositions(road).stream().min(java.util.Comparator.comparingDouble(at->at.distanceToSqr(Vec3.atCenterOf(road.chunk().getMiddleBlockPosition(road.streetLevel()))))).orElseThrow(()->new IllegalStateException("No real clear Roads column for downtown"));
+        if(civilization){
+            var level=player().serverLevel();
+            double x=ground.x-64,z=ground.z-64;
+            int roof=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,net.minecraft.util.Mth.floor(x),net.minecraft.util.Mth.floor(z));
+            double y=Math.min(level.getMaxBuildHeight()-8,Math.max(ground.y+96,roof+24));
+            checks.add(Map.of("step","observed native skyline camera clearance","pavement_y",ground.y,"camera_column_roof_y",roof,"camera_y",y));
+            setView(new Vec3(x,y,z),new Vec3(city.getX()+.5,ground.y+24,city.getZ()+.5));
+            return;
+        }
         double y=Math.min(player().serverLevel().getMaxBuildHeight()-8,ground.y+60);
         var target=new Vec3(city.getX()+.5,ground.y+18,city.getZ()+.5);
         if(Math.abs(target.x-ground.x)+Math.abs(target.z-ground.z)<64)target=ground.add(64,18,64);
@@ -503,7 +512,7 @@ public final class CityProviderPreview {
         Vec3 chosen=null,look=null;double best=Double.MAX_VALUE;int candidates=0;
         for(var road:residentialRoads)for(var foot:clearRoadPositions(road)){
             double centerX=house.chunk().getMinBlockX()+8,centerZ=house.chunk().getMinBlockZ()+8;
-            double distance=Math.hypot(foot.x-centerX,foot.z-centerZ);if(distance<8||distance>60)continue;
+            double distance=Math.hypot(foot.x-centerX,foot.z-centerZ);if(distance<(civilization?20:8)||distance>60)continue;
             candidates++;
             // Native vanilla terrain can put the real road above lot.streetLevel.
             // Read the actual pavement height and aim at the original facade above
@@ -514,7 +523,7 @@ public final class CityProviderPreview {
                 if(hit.getType()!=HitResult.Type.BLOCK||hit.getBlockPos().getX()<house.chunk().getMinBlockX()-2
                         ||hit.getBlockPos().getX()>house.chunk().getMaxBlockX()+2||hit.getBlockPos().getZ()<house.chunk().getMinBlockZ()-2
                         ||hit.getBlockPos().getZ()>house.chunk().getMaxBlockZ()+2)continue;
-                double score=distance+rise*.15;
+                double score=(civilization?Math.abs(distance-32):distance)+rise*.15;
                 if(score<best){best=score;chosen=foot;look=target;}
             }
         }
@@ -535,23 +544,34 @@ public final class CityProviderPreview {
         viewTarget=foot;viewLookTarget=look;viewYaw=yaw;viewPitch=pitch;viewVersion++;
     }
     private boolean atViewTarget(){return !(mc.player==null||viewTarget==null||mc.player.position().distanceToSqr(viewTarget)>.25||Math.abs(net.minecraft.util.Mth.wrapDegrees(mc.player.getYRot()-viewYaw))>2||Math.abs(mc.player.getXRot()-viewPitch)>2);}
-    private boolean viewChunksReady(){
-        if(mc.level==null||viewTarget==null||viewLookTarget==null)return false;
-        int x=net.minecraft.util.Mth.floor(viewTarget.x)>>4,z=net.minecraft.util.Mth.floor(viewTarget.z)>>4;
-        for(int dz=-3;dz<=3;dz++)for(int dx=-3;dx<=3;dx++)if(!mc.level.getChunkSource().hasChunk(x+dx,z+dz))return false;
-        x=net.minecraft.util.Mth.floor(viewLookTarget.x)>>4;z=net.minecraft.util.Mth.floor(viewLookTarget.z)>>4;
-        for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)if(!mc.level.getChunkSource().hasChunk(x+dx,z+dz))return false;
-        return true;
-    }
-    /** Observational only; readiness and its original bounds are unchanged. */
-    private List<List<Integer>> missingViewChunks(){
-        if(mc.level==null||viewTarget==null||viewLookTarget==null)return List.of();
+    private java.util.Set<net.minecraft.world.level.ChunkPos> requiredViewChunks(){
         var required=new java.util.LinkedHashSet<net.minecraft.world.level.ChunkPos>();
+        if(mc.level==null||viewTarget==null||viewLookTarget==null)return required;
         int x=net.minecraft.util.Mth.floor(viewTarget.x)>>4,z=net.minecraft.util.Mth.floor(viewTarget.z)>>4;
-        for(int dz=-3;dz<=3;dz++)for(int dx=-3;dx<=3;dx++)required.add(new net.minecraft.world.level.ChunkPos(x+dx,z+dz));
+        if(civilization){
+            // Match the actual native visible view, rather than accepting the old
+            // seven-by-seven metadata audition while its surrounding city is absent.
+            int distance=mc.options.getEffectiveRenderDistance();
+            var nativeView=net.minecraft.server.level.ChunkTrackingView.of(new net.minecraft.world.level.ChunkPos(x,z),distance);
+            nativeView.forEach(at->{if(nativeView.isInViewDistance(at.x,at.z))required.add(at);});
+        }else{
+            for(int dz=-3;dz<=3;dz++)for(int dx=-3;dx<=3;dx++)required.add(new net.minecraft.world.level.ChunkPos(x+dx,z+dz));
+        }
         x=net.minecraft.util.Mth.floor(viewLookTarget.x)>>4;z=net.minecraft.util.Mth.floor(viewLookTarget.z)>>4;
         for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)required.add(new net.minecraft.world.level.ChunkPos(x+dx,z+dz));
-        return required.stream().filter(at->!mc.level.getChunkSource().hasChunk(at.x,at.z)).map(at->List.of(at.x,at.z)).toList();
+        return required;
+    }
+    private boolean viewChunksReady(){
+        var required=requiredViewChunks();
+        return !required.isEmpty()&&required.stream().allMatch(at->mc.level.getChunkSource().hasChunk(at.x,at.z));
+    }
+    private List<List<Integer>> missingViewChunks(){
+        return requiredViewChunks().stream().filter(at->!mc.level.getChunkSource().hasChunk(at.x,at.z)).map(at->List.of(at.x,at.z)).toList();
+    }
+    private Map<String,Object> viewCoverage(){
+        var required=requiredViewChunks();
+        long loaded=required.stream().filter(at->mc.level.getChunkSource().hasChunk(at.x,at.z)).count();
+        return Map.of("native_view_distance",mc.options.getEffectiveRenderDistance(),"required_view_chunk_count",required.size(),"loaded_view_chunk_count",loaded);
     }
     private void arm(String name){capture=name;captureAfter=worldFrames+60;}
     private void render(RenderLevelStageEvent event){
@@ -566,7 +586,7 @@ public final class CityProviderPreview {
             var colors=new java.util.HashSet<Integer>();for(int y=0;y<image.getHeight();y+=13)for(int x=0;x<image.getWidth();x+=13)colors.add(image.getPixelRGBA(x,y));
             if(colors.size()<40)throw new IllegalStateException("Framebuffer lacks scene detail: "+name);
             var observation=new LinkedHashMap<String,Object>(Map.of("name",name,"file",path.getFileName().toString(),"sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))),"colors",colors.size(),"frame",worldFrames,"player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()),"camera_position",List.of(mc.gameRenderer.getMainCamera().getPosition().x,mc.gameRenderer.getMainCamera().getPosition().y,mc.gameRenderer.getMainCamera().getPosition().z),"yaw",mc.player.getYRot(),"pitch",mc.player.getXRot()));
-            observation.put("native_render_complete",mc.levelRenderer.hasRenderedAllSections());observation.put("rendered_sections",mc.levelRenderer.countRenderedSections());frames.add(observation);
+            observation.put("native_render_complete",mc.levelRenderer.hasRenderedAllSections());observation.put("rendered_sections",mc.levelRenderer.countRenderedSections());observation.putAll(viewCoverage());frames.add(observation);
             capture=null;report("RUNNING",null);
         }catch(Throwable error){asynchronousFailure=error;}
     }
@@ -586,7 +606,7 @@ public final class CityProviderPreview {
             data.put("diagnostic_reopen",!diagnosticWorld.isEmpty());
             data.put("native_view_chunks_ready",viewChunksReady());data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);
             var runtime=Runtime.getRuntime();data.put("java_heap",Map.of("used_bytes",runtime.totalMemory()-runtime.freeMemory(),"committed_bytes",runtime.totalMemory(),"maximum_bytes",runtime.maxMemory()));
-            if(mc.level!=null){data.put("missing_view_chunks",missingViewChunks());data.put("native_render_complete",mc.levelRenderer.hasRenderedAllSections());data.put("native_section_statistics",mc.levelRenderer.getSectionStatistics());}
+            if(mc.level!=null){data.putAll(viewCoverage());data.put("missing_view_chunks",missingViewChunks());data.put("native_render_complete",mc.levelRenderer.hasRenderedAllSections());data.put("native_section_statistics",mc.levelRenderer.getSectionStatistics());}
             if(civilization&&mc.getSingleplayerServer()!=null)data.put("native_generation",com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.diagnostics(mc.getSingleplayerServer().overworld()));
 
             if(mc.player!=null){data.put("actual_yaw",mc.player.getYRot());data.put("actual_pitch",mc.player.getXRot());data.put("creative_flight",mc.player.getAbilities().flying);data.put("native_on_ground",mc.player.onGround());}

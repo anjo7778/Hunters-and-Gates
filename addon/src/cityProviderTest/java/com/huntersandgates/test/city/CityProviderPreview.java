@@ -254,7 +254,7 @@ public final class CityProviderPreview {
                 operation.join();arm("residential-interior");next("capture actual furnished residence");
             }else if(stage==8&&capture==null){
                 prepareClientFlight();
-                operation=onServer(this::positionResidentialStreet);next("residential street view");
+                operation=onServer(()->positionResidentialStreet(true));next("residential street view");
             }else if(stage==9&&operation.isDone()&&joined()){
                 operation.join();arm("residential-street");next("capture street");
             }else if(stage==10&&capture==null){
@@ -292,7 +292,7 @@ public final class CityProviderPreview {
                     checks.add(Map.of("step","same-provider real disk-save and fresh native server rejoin","binding",initialBinding.toString(),"lot",nativeLot.orElseThrow().id(),"checkpoint",file.getFileName().toString()));
                 });next("verify actual reopened provider and furniture");
             }else if(stage==15&&operation.isDone()){
-                operation.join();operation=onServer(this::positionResidentialStreet);next("park saved development preview on an actual clear street");
+                operation.join();operation=onServer(()->positionResidentialStreet(false));next("park saved development preview on an actual clear street");
             }else if(stage==16&&operation.isDone()&&atViewTarget()){
                 operation.join();finished=true;report(diagnosticWorld.isEmpty()?"PREVIEW_COMPLETE":"DIAGNOSTIC_COMPLETE",null);
                 mc.getWindow().setTitle("HG furnished-city PREVIEW complete - visual review, not full acceptance");
@@ -647,7 +647,7 @@ public final class CityProviderPreview {
         if(Math.abs(target.x-ground.x)+Math.abs(target.z-ground.z)<64)target=ground.add(64,18,64);
         setView(new Vec3(ground.x,y,ground.z),target);
     }
-    private void positionResidentialStreet(){
+    private void positionResidentialStreet(boolean captureObservation){
         var house=lots.getFirst();var level=player().serverLevel();
         Vec3 chosen=null,look=null;BlockPos observedHit=null;double best=Double.MAX_VALUE;int candidates=0;
         int[] targetOffsets=architecture?new int[]{0,-4,4}:new int[]{0};
@@ -676,7 +676,7 @@ public final class CityProviderPreview {
             }
         }
         if(chosen==null)throw new IllegalStateException("No actual residential road view clear of unrelated foreground blocks; candidates="+candidates+", first_hits="+firstHits+", lot="+house);
-        if(architecture)checks.add(Map.of("step","observed native residential facade","schematic",house.schematicName(),"native_hit",List.of(observedHit.getX(),observedHit.getY(),observedHit.getZ()),"hit_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(observedHit).getBlock()).toString(),"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"look",List.of(look.x,look.y,look.z)));
+        if(architecture)checks.add(Map.of("step",captureObservation?"observed native residential facade":"observed reopened native residence parking","schematic",house.schematicName(),"native_hit",List.of(observedHit.getX(),observedHit.getY(),observedHit.getZ()),"hit_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(observedHit).getBlock()).toString(),"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"look",List.of(look.x,look.y,look.z)));
         setView(chosen,look);
     }
     private void prepareClientFlight(){

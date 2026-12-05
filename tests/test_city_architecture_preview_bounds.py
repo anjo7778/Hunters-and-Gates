@@ -37,6 +37,11 @@ class ResidenceFacadeTests(unittest.TestCase):
         for key,value in [('hit_block','minecraft:oak_leaves'),('hit_block','minecraft:oak_log'),('schematic','another_building')]:
             d=self.evidence();d['checks'][0][key]=value
             with self.assertRaises(ValueError):self.check(d)
+    def test_final_parking_cannot_substitute_for_a_capture(self):
+        d=self.evidence();d['checks'][0]['step']='observed reopened native residence parking'
+        with self.assertRaises(ValueError):self.check(d)
+    def test_explicit_separate_parking_does_not_duplicate_a_capture(self):
+        d=self.evidence();p=copy.deepcopy(d['checks'][0]);p['step']='observed reopened native residence parking';d['checks'].append(p);self.check(d)
     def test_wrong_camera_or_duplicate_contact_cannot_pass(self):
         d=self.evidence();d['frames'][0]['player_position'][0]+=10
         with self.assertRaises(ValueError):self.check(d)

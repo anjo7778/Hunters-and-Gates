@@ -724,20 +724,62 @@ public final class CityProviderPreview {
         if(Math.abs(target.x-ground.x)+Math.abs(target.z-ground.z)<64)target=ground.add(64,18,64);
         setView(new Vec3(ground.x,y,ground.z),target);
     }
+    private record Storefront(String block,java.util.Set<BlockPos> blocks,BlockPos target,BlockPos door,net.minecraft.core.Direction facing){}
+    private List<Storefront> nativeMarketStorefronts(ServerLevel level){
+        var groups=new java.util.TreeMap<String,java.util.Set<BlockPos>>();
+        for(String id:List.of("minecraft:green_terracotta","minecraft:blue_terracotta","minecraft:red_terracotta"))groups.put(id,new java.util.HashSet<>());
+        var doors=new ArrayList<BlockPos>();
+        for(long cell:residenceFootprint){
+            var chunk=new net.minecraft.world.level.ChunkPos(cell);
+            if(level.getChunk(chunk.x,chunk.z,net.minecraft.world.level.chunk.status.ChunkStatus.FULL,false)==null)throw new IllegalStateException("Storefront observation requires the actual FULL residence footprint");
+            for(int y=residenceFloorY;y<=residenceFloorY+5;y++)for(int z=chunk.getMinBlockZ();z<=chunk.getMaxBlockZ();z++)for(int x=chunk.getMinBlockX();x<=chunk.getMaxBlockX();x++){
+                var at=new BlockPos(x,y,z);var state=level.getBlockState(at);String id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+                if(groups.containsKey(id))groups.get(id).add(at);
+                if(state.is(net.minecraft.world.level.block.Blocks.BIRCH_DOOR)&&state.getValue(net.minecraft.world.level.block.DoorBlock.HALF)==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER)doors.add(at);
+            }
+        }
+        var result=new ArrayList<Storefront>();var chosenDoors=new java.util.HashSet<BlockPos>();var facings=new java.util.HashSet<net.minecraft.core.Direction>();
+        for(var entry:groups.entrySet()){
+            var blocks=entry.getValue();if(blocks.isEmpty()||blocks.size()>128)throw new IllegalStateException("The actual primary market awning is absent or unbounded: "+entry.getKey());
+            var mean=new Vec3(blocks.stream().mapToDouble(BlockPos::getX).average().orElseThrow()+.5,blocks.stream().mapToDouble(BlockPos::getY).average().orElseThrow()+.5,blocks.stream().mapToDouble(BlockPos::getZ).average().orElseThrow()+.5);
+            var target=blocks.stream().min(java.util.Comparator.comparingDouble(at->Vec3.atCenterOf(at).distanceToSqr(mean))).orElseThrow();
+            var door=doors.stream().filter(at->at.distSqr(target)<=25).min(java.util.Comparator.comparingDouble(at->at.distSqr(target))).orElseThrow(()->new IllegalStateException("Native awning has no actual ground-floor shop door: "+entry.getKey()));
+            if(!chosenDoors.add(door))throw new IllegalStateException("Separate actual storefronts require separate native doors");
+            var facing=level.getBlockState(door).getValue(net.minecraft.world.level.block.DoorBlock.FACING);facings.add(facing);
+            result.add(new Storefront(entry.getKey(),java.util.Set.copyOf(blocks),target.immutable(),door.immutable(),facing));
+        }
+        if(facings.size()!=1)throw new IllegalStateException("The actual three primary shop doors do not share a frontage");
+        return List.copyOf(result);
+    }
     private void positionResidentialStreet(boolean captureObservation){
         var house=lots.getFirst();var level=player().serverLevel();
         Vec3 chosen=null,look=null;BlockPos observedHit=null;double best=Double.MAX_VALUE;int candidates=0;
-        int[] targetOffsets=architecture?new int[]{0,-4,4}:new int[]{0};
+        var fronts=architecture&&"hg_market_lane_homes_01".equals(house.schematicName())?nativeMarketStorefronts(level):List.<Storefront>of();
+        var frontLook=fronts.isEmpty()?null:new Vec3(fronts.stream().mapToDouble(f->f.target().getX()+.5).average().orElseThrow(),fronts.stream().mapToDouble(f->f.target().getY()+.5).average().orElseThrow(),fronts.stream().mapToDouble(f->f.target().getZ()+.5).average().orElseThrow());
+        List<BlockPos> chosenFrontHits=List.of();
+        int[] targetOffsets=architecture&&fronts.isEmpty()?new int[]{0,-4,4}:new int[]{0};
         var firstHits=new java.util.TreeMap<String,Integer>();
         for(var road:residentialRoads)for(var foot:clearRoadPositions(road)){
             double centerX=house.chunk().getMinBlockX()+8,centerZ=house.chunk().getMinBlockZ()+8;
             double distance=Math.hypot(foot.x-centerX,foot.z-centerZ);if(distance<(civilization?20:8)||distance>60)continue;
             candidates++;
+            var frontHits=new ArrayList<BlockPos>();
+            if(!fronts.isEmpty()){
+                var eye=foot.add(0,player().getEyeHeight(),0);var forward=frontLook.subtract(eye).normalize();boolean visible=true;
+                for(var front:fronts){
+                    var target=Vec3.atCenterOf(front.target());var out=Vec3.atLowerCornerOf(front.facing().getNormal());
+                    if(foot.subtract(Vec3.atCenterOf(front.door())).dot(out)<=4||target.subtract(eye).normalize().dot(forward)<Math.cos(Math.toRadians(40))){visible=false;break;}
+                    var contact=level.clip(new ClipContext(eye,target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
+                    if(contact.getType()!=HitResult.Type.BLOCK||!front.blocks().contains(contact.getBlockPos())){visible=false;break;}
+                    frontHits.add(contact.getBlockPos().immutable());
+                }
+                if(!visible){firstHits.merge("primary_fronts_not_all_visible",1,Integer::sum);continue;}
+            }
             // Native vanilla terrain can put the real road above lot.streetLevel.
             // Read the actual pavement height and aim at the original facade above
             // it, rather than tracing into the road or a foreground lamp.
-            for(int rise:new int[]{3,6,10})for(int offsetX:targetOffsets)for(int offsetZ:targetOffsets){
-                var target=new Vec3(centerX+offsetX,architecture?Math.max(residenceFloorY+rise,foot.y+rise):Math.max(streetLevel(house)+4,foot.y+rise),centerZ+offsetZ);
+            for(int rise:fronts.isEmpty()?new int[]{3,6,10}:new int[]{3})for(int offsetX:targetOffsets)for(int offsetZ:targetOffsets){
+                var target=fronts.isEmpty()?new Vec3(centerX+offsetX,architecture?Math.max(residenceFloorY+rise,foot.y+rise):Math.max(streetLevel(house)+4,foot.y+rise),centerZ+offsetZ):frontLook;
                 var hit=level.clip(new ClipContext(foot.add(0,player().getEyeHeight(),0),target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
                 if(hit.getType()!=HitResult.Type.BLOCK){firstHits.merge("miss",1,Integer::sum);continue;}
                 var contact=hit.getBlockPos();
@@ -749,11 +791,19 @@ public final class CityProviderPreview {
                 }else if(contact.getX()<house.chunk().getMinBlockX()-2||contact.getX()>house.chunk().getMaxBlockX()+2
                         ||contact.getZ()<house.chunk().getMinBlockZ()-2||contact.getZ()>house.chunk().getMaxBlockZ()+2)continue;
                 double score=(civilization?Math.abs(distance-32):distance)+rise*.15+(Math.abs(offsetX)+Math.abs(offsetZ))*.02;
-                if(score<best){best=score;chosen=foot;look=target;observedHit=contact.immutable();}
+                if(score<best){best=score;chosen=foot;look=target;observedHit=contact.immutable();chosenFrontHits=List.copyOf(frontHits);}
             }
         }
         if(chosen==null)throw new IllegalStateException("No actual residential road view clear of unrelated foreground blocks; candidates="+candidates+", first_hits="+firstHits+", lot="+house);
         if(architecture)checks.add(Map.of("step",captureObservation?"observed native residential facade":"observed reopened native residence parking","schematic",house.schematicName()==null?"":house.schematicName(),"native_hit",List.of(observedHit.getX(),observedHit.getY(),observedHit.getZ()),"hit_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(observedHit).getBlock()).toString(),"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"look",List.of(look.x,look.y,look.z)));
+        if(!fronts.isEmpty()){
+            var observations=new ArrayList<Map<String,Object>>();
+            for(int index=0;index<fronts.size();index++){
+                var front=fronts.get(index);var hit=chosenFrontHits.get(index);var target=Vec3.atCenterOf(front.target());
+                observations.add(Map.of("block",front.block(),"native_hit_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(hit).getBlock()).toString(),"native_hit",List.of(hit.getX(),hit.getY(),hit.getZ()),"target_contact",List.of(target.x,target.y,target.z),"door",List.of(front.door().getX(),front.door().getY(),front.door().getZ()),"facing",front.facing().toString(),"awning_block_count",front.blocks().size()));
+            }
+            checks.add(Map.of("step",captureObservation?"observed native primary storefronts":"observed reopened native primary storefront parking","policy","native_three_awnings_v1","schematic",house.schematicName(),"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"look",List.of(look.x,look.y,look.z),"fronts",observations));
+        }
         setView(chosen,look);
     }
     private void prepareClientFlight(){

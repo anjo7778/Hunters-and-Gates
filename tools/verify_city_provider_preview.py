@@ -181,6 +181,7 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
         observed=observations[0]
         bounds=verify_residence_bounds(result,observed.get("schematic"))
         verify_residence_facade(result,observed.get("schematic"),bounds)
+        if observed.get("schematic")=="hg_market_lane_homes_01":verify_primary_market_storefront(result,bounds)
         requested=result.get("requested_architecture_building","")
         if requested:
             origins=[x for x in result.get("checks",[]) if x.get("step")=="focused original native architecture origin"]
@@ -295,6 +296,55 @@ def verify_residence_facade(result, schematic, bounds):
     frames=[x for x in result.get("frames",[]) if x.get("name")=="residential-street"]
     if len(frames)!=1 or not isinstance(frames[0].get("player_position"),list) or len(frames[0]["player_position"])!=3 or sum((a-b)**2 for a,b in zip(frames[0]["player_position"],row["camera_foot"]))>.25:
         raise ValueError("Facade observation is not the actual street-frame camera")
+
+
+def verify_primary_market_storefront(result,bounds):
+    """Require three native front contacts at the actual captured camera; no image synthesis."""
+    rows=[x for x in result.get("checks",[]) if x.get("step")=="observed native primary storefronts"]
+    frames=[x for x in result.get("frames",[]) if x.get("name")=="residential-street"]
+    if len(rows)!=1 or len(frames)!=1:
+        raise ValueError("Missing/duplicate actual primary storefront observation or frame")
+    row,frame=rows[0],frames[0]
+    if row.get("policy")!="native_three_awnings_v1" or row.get("schematic")!="hg_market_lane_homes_01":
+        raise ValueError("Unrecognized native primary storefront policy or building")
+    def point(value,integer=False):
+        if (not isinstance(value,list) or len(value)!=3
+                or any(type(v) not in ((int,) if integer else (int,float)) or not math.isfinite(v) for v in value)):
+            raise ValueError("Invalid actual storefront coordinate")
+        return tuple(value)
+    foot=point(row.get("camera_foot"));look=point(row.get("look"));actual=point(frame.get("player_position"));eye=point(frame.get("camera_position"))
+    if (sum((a-b)**2 for a,b in zip(foot,actual))>.25
+            or sum((eye[i]-actual[i])**2 for i in (0,2))>.01 or not .5<=eye[1]-actual[1]<=3):
+        raise ValueError("Primary storefront proof is not from the actual captured camera")
+    facades=[x for x in result.get("checks",[]) if x.get("step")=="observed native residential facade"]
+    if len(facades)!=1 or point(facades[0].get("camera_foot"))!=foot or point(facades[0].get("look"))!=look:
+        raise ValueError("Primary storefront and real facade camera disagree")
+    cells={tuple(at) for at in bounds["footprint_chunks"]}
+    def in_building(at):return (math.floor(at[0])//16,math.floor(at[2])//16) in cells and bounds["minimum_surface_y"]<=at[1]<=bounds["maximum_surface_y"]+1
+    fronts=row.get("fronts")
+    wanted={"minecraft:green_terracotta","minecraft:blue_terracotta","minecraft:red_terracotta"}
+    if not isinstance(fronts,list) or len(fronts)!=3 or any(not isinstance(x,dict) for x in fronts) or {x.get("block") for x in fronts}!=wanted:
+        raise ValueError("All three different actual shop fronts are required")
+    forward=[look[i]-eye[i] for i in range(3)];length=math.sqrt(sum(v*v for v in forward))
+    if length<=0:raise ValueError("Invalid native storefront look vector")
+    doors=set();facings=set();directions={"north":(0,-1),"south":(0,1),"east":(1,0),"west":(-1,0)}
+    for front in fronts:
+        hit=point(front.get("native_hit"),True);target=point(front.get("target_contact"));door=point(front.get("door"),True)
+        if front.get("native_hit_block")!=front["block"] or not all(in_building(at) for at in [hit,target,door]):
+            raise ValueError("A foreground or another building cannot supply a native shop front")
+        if type(front.get("awning_block_count")) is not int or not 1<=front["awning_block_count"]<=128:
+            raise ValueError("Unbounded or missing actual native awning")
+        facing=front.get("facing")
+        if facing not in directions or door in doors or not bounds["minimum_surface_y"]<=door[1]<=bounds["minimum_surface_y"]+2:
+            raise ValueError("Separate actual ground-floor shop doors are required")
+        dx,dz=directions[facing]
+        if (foot[0]-door[0]-.5)*dx+(foot[2]-door[2]-.5)*dz<=4:
+            raise ValueError("The rear facade cannot substitute for a primary storefront")
+        vector=[target[i]-eye[i] for i in range(3)];norm=math.sqrt(sum(v*v for v in vector))
+        if norm<=0 or sum(a*b for a,b in zip(vector,forward))/(norm*length)<math.cos(math.radians(40))-1e-8:
+            raise ValueError("A required shop front lies outside the captured native view")
+        doors.add(door);facings.add(facing)
+    if len(facings)!=1:raise ValueError("Native primary shop doors disagree about their frontage")
 
 
 def main():

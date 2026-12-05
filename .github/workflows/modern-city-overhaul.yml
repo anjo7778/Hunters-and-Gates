@@ -489,7 +489,9 @@ jobs:
         run: |
           ABSENT=false
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
-          for PALETTE in original neutral_1; do
+          for PALETTE in original neutral_1 neutral_2; do
+            MANIFEST=src/cityFurnishingsNeutral/resources/data/huntersgates_city_architecture/furniture-palette.json
+            if [ "$PALETTE" = neutral_2 ]; then MANIFEST=src/cityFurnishingsRooms/resources/data/huntersgates_city_architecture/furniture-palette.json; fi
             RUN=furniture-$PALETTE
             BASE=build/city-provider-native-$RUN
             ARGS=(--no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityFurnishings=true -PcityFurnishingsPalette=$PALETTE -PcityFurnishingsProof=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=$RUN)
@@ -498,11 +500,11 @@ jobs:
             ./gradlew "${ARGS[@]}" -PcityFurnishingsReopen=true :runCityProviderNative
             python ../tools/verify_city_furniture_native.py "$BASE/city-furniture-reopen-result.json" --source "$GITHUB_SHA" --reopen --original "$BASE/city-furniture-native-result.json"
             for MODE in native reopen; do
-              python ../tools/verify_city_furniture_palette.py "$BASE/city-furniture-$MODE-result.json" --source "$GITHUB_SHA" --palette "$PALETTE" --manifest src/cityFurnishingsNeutral/resources/data/huntersgates_city_architecture/furniture-palette.json
+              python ../tools/verify_city_furniture_palette.py "$BASE/city-furniture-$MODE-result.json" --source "$GITHUB_SHA" --palette "$PALETTE" --manifest "$MANIFEST"
             done
           done
           # Real reopen of the original world after building/loading the neutral profile.
-          # Resource selection must not leak across the two explicit profiles.
+          # Resource selection must not leak across the three explicit profiles.
           ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityFurnishings=true -PcityFurnishingsPalette=original -PcityFurnishingsProof=true -PcityFurnishingsReopen=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=furniture-original :runCityProviderNative
           python ../tools/verify_city_furniture_native.py build/city-provider-native-furniture-original/city-furniture-reopen-result.json --source "$GITHUB_SHA" --reopen --original build/city-provider-native-furniture-original/city-furniture-native-result.json
           python ../tools/verify_city_furniture_palette.py build/city-provider-native-furniture-original/city-furniture-reopen-result.json --source "$GITHUB_SHA" --palette original --manifest src/cityFurnishingsNeutral/resources/data/huntersgates_city_architecture/furniture-palette.json

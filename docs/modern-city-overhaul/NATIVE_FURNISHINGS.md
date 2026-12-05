@@ -119,3 +119,40 @@ role policy is `native_room_tables_v2`, both bound into the saved material
 identity. Older experimental layouts are not silently treated as the new one.
 Offline geometry predicts a possible view; only fresh native generation and
 actual client visibility/frame/save-rejoin proof can accept this candidate.
+
+
+## Verified versioned room component at 61798353
+
+Exact source `61798353ee4c3865c7a6d8d363c9e6bebf5b35b0` passes four real native
+server runs: fresh and actual new-server reopen with Society present and absent,
+sixteen original native checks in total. The strict supplemental reader observes
+the exact binary/resource identity, 39 existing-pool entries (38 original mod
+references plus one vanilla lamp), four declared role references and actual
+coffee/end-table placement. A read-only comparison of the real saved regions
+confirms the intended native end table moved beside the coffee row. The earlier
+d2911993 ten-run original/new-profile switchback matrix stays attached to its
+actual source; it is not relabeled as this later layout.
+
+The exact source's ordinary full-pack build succeeds with 1,002 passing JVM
+reports (the original log preserves cached/up-to-date tasks). The optional
+module and affected native/client source sets compile. All 42 focused furniture
+evidence controls pass.
+
+The actual combined Tellus/CityWorld client completes 49 checks and five native
+framebuffers, a real save/fresh-server rejoin, and exits zero after 558.375
+seconds. Original and supplemental frozen readers both pass, including actual
+couch/coffee/end-table visibility before and after rejoin. The input desktop
+stays Default; no input is sent and no desktop switch occurs. Complete source,
+runtime model/VM args, original images, logs and checksums are frozen under
+`work/evidence/city-architecture-61798353-native-room-v2-five-frame-save-rejoin-pass`.
+Manual review accepts this room's component readability, while repetitive
+skyscraper grids and farmhouse/farm adjacency remain unfinished city quality.
+Earlier loader, source-byte, missing-launch-flag and actual visibility failures
+remain separately retained.
+
+The CI follow-up adds neutral_2 to both existing dependency configurations and
+uses each style's own manifest. The original world must still reopen after all
+three profiles. The existing 25-minute job limit and no-new-artifact-upload
+policy remain unchanged. New-head hosted acceptance is pending; no main merge,
+pack publication, managed activation, Dev006 readiness or complete-city claim
+follows from this component.

@@ -8,6 +8,7 @@ import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.service.RoadVehicleRoute;
 import com.huntersandgates.transport.service.NpcVehicleTrips;
+import com.huntersandgates.transport.service.RegionalRoadVehicles;
 import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
 import com.huntersandgates.transport.service.TransportState.*;
@@ -77,7 +78,9 @@ public final class RoadTrafficServer {
         if(trip.medicalDispatch()){
             var path=TransportService.roadPath(player.serverLevel(),route);
             if(path==null)return fail("The medical departure route is no longer verified.");
-            var start=path.sample(Math.min(path.distance()-1,trip.elapsed()*(double)path.distance()/Math.max(1,route.duration())),2);
+            double lane=RegionalRoadVehicles.lane(player.serverLevel(),path,route.country());
+            if(!Double.isFinite(lane))return fail("This road needs a commissioned traffic-side transition.");
+            var start=path.sample(Math.min(path.distance()-1,trip.elapsed()*(double)path.distance()/Math.max(1,route.duration())),lane);
             if(player.distanceToSqr(new Vec3(start.x(),start.y(),start.z()))>36)
                 return fail("Stand within six blocks of the ambulance departure lane beside the pickup entrance.");
         }
@@ -157,6 +160,9 @@ public final class RoadTrafficServer {
                 auto.getPersistentData().remove(PATIENT_MISSING);
             }
             boolean boarded=CityMedicalResponse.boardDispatchCrew(level,trip,auto,ROAD_BACKEND);
+            if(RegionalRoadVehicles.nativeModel(registration)&&TransportState.sharedRoad(registration)
+                    &&state.trips().stream().anyMatch(t->!t.terminal()&&!t.materialized()&&registration.id().equals(t.vehicle())))
+                boarded=false; // Retained seats must rejoin this original before it can move again.
             for(Trip passenger:state.passengers(registration.id())){
                 // An expired assignment cannot stall other passengers or return a privately owned car to its origin.
                 if(passenger.actor().kind()==ActorKind.HUNTER&&!com.huntersandgates.citylife.TransportHunterBridge.assignmentActive(level.getServer(),passenger.id()))continue;
@@ -188,7 +194,7 @@ public final class RoadTrafficServer {
             }
             var target = lookAhead(drive.path, progress, auto);
             BlockPos targetBlock = BlockPos.containing(target.x(), target.y(), target.z());
-            if (!loadedAhead(level, auto.blockPosition(), targetBlock) || !pavementAhead(level, drive.path, progress, Math.max(1.25, vehicleWidth(auto)/2.0)) || !ROAD_BACKEND.clearRoad(level,
+            if (!loadedAhead(level, auto.blockPosition(), targetBlock) || !pavementAhead(level, drive.path, progress, Math.max(1.25, vehicleWidth(auto)/2.0),laneOf(auto)) || !ROAD_BACKEND.clearRoad(level,
                     RoadConstructionServer.planFor(level).orElse(null),
                     new Vec3(target.x(), target.y(), target.z()), Math.max(2.5,vehicleWidth(auto)), Math.max(3.0,vehicleHeight(auto)))) {
                 ROAD_BACKEND.halt(auto);
@@ -201,34 +207,39 @@ public final class RoadTrafficServer {
             if (stuck >= 1000 && !player) retire(level, state, auto, trip, cycle);
         }
         if (level.getGameTime() % 20 == 0 && state.options().trafficDensity() > 0) {
-            int budget = Math.min(4, state.options().trafficDensity() - active.size());
+            int budget = Math.min(4, Math.max(0,state.options().trafficDensity() - active.size()));
+            int boardingBudget=32;
             for (Trip trip : state.trips()) {
-                if (budget <= 0) break;
+                if(boardingBudget<=0)break;
                 Route route = state.route(trip.currentRoute());
                 boolean freight=route!=null&&route.mode()==Mode.FREIGHT_ROAD&&com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip);
                 boolean dispatch=trip.dispatching();
                 if (trip.terminal() || trip.materialized() || !dispatch&&!freight&&trip.actor().kind() != ActorKind.CIVILIAN && trip.actor().kind() != ActorKind.HUNTER
                         || cycle < trip.departureCycle() || route == null || !roadMode(route.mode())) continue;
+                var retained=RegionalRoadVehicles.boundOriginal(state,trip);
+                boolean joining=retained!=null&&TransportState.sharedRoad(retained)
+                        &&ROAD_BACKEND.ready(level.getEntity(retained.entityId()));
+                if(budget<=0&&!joining)continue;
                 if(dispatch){
                     var patient=level.getServer().getPlayerList().getPlayer(trip.actor().id());
                     if(!com.huntersandgates.citylife.CityMedicalResponse.awaitingDispatch(patient,trip)){
                         TransportService.cancelTrip(level.getServer(),trip.actor().id(),trip.id());continue;
                     }
                     if(!TransportService.loadedMedicalDispatchPath(level,route))continue;
-                    if(begin(level,state,trip)!=null)budget--;
+                    if(begin(level,state,trip)!=null){budget--;boardingBudget--;}
                     continue;
                 }
                 var current=TransportService.currentRoadPosition(level.getServer(),trip.id());
                 if(current.isEmpty()||!nearPlayer(level,current.get(),96))continue;
                 Entity auto = begin(level, state, trip);
                 if (auto != null) {
-                    if(freight){budget--;continue;}
+                    if(!joining)budget--;boardingBudget--;
+                    if(freight)continue;
                     if(trip.actor().kind()==ActorKind.HUNTER){
                         if(!com.huntersandgates.citylife.TransportHunterBridge.materializePassenger(level,trip.actor().id(),trip.id(),auto,ROAD_BACKEND))ROAD_BACKEND.halt(auto);
-                        budget--;continue;
+                        continue;
                     }
                     if(!materializeCivilian(level,trip,auto))ROAD_BACKEND.halt(auto);
-                    budget--;
                 }
             }
         }
@@ -423,25 +434,33 @@ public final class RoadTrafficServer {
         Route route = state.route(trip.currentRoute());
         RoadVehicleRoute.Path path = route == null ? null : TransportService.roadPath(level, route);
         if (path == null || !state.available(route)) return null;
-        var start = path.sample(Math.min(path.distance() - 1, trip.elapsed() * (double) path.distance() / Math.max(1, route.duration())), 2);
+        double lane=RegionalRoadVehicles.lane(level,path,route.country());
+        if(!Double.isFinite(lane))return null;
+        var start = path.sample(Math.min(path.distance() - 1, trip.elapsed() * (double) path.distance() / Math.max(1, route.duration())), lane);
         Vec3 position = new Vec3(start.x(), start.y(), start.z());
-        String run=trip.medicalDispatch()?trip.id()+":medical":route.mode()==Mode.BUS?route.id()+":"+trip.departureCycle():trip.id()+":"+trip.leg();
+        String run=RegionalRoadVehicles.run(trip,route);
         Vehicle reserved=route.mode()==Mode.CAR?NpcVehicleTrips.reservedVehicle(state,trip):null;
         if(route.mode()==Mode.CAR&&reserved==null)return null;
+        if(reserved==null)reserved=RegionalRoadVehicles.publicOriginal(level,state,trip,route,path);
         UUID vehicleId = reserved==null?UUID.nameUUIDFromBytes(("fleet:"+run).getBytes(StandardCharsets.UTF_8)):reserved.id();
         Vehicle registration = state.vehicle(vehicleId);
         if (registration != null && !ownsRegistration(registration)) return null;
+        if(RegionalRoadVehicles.nativeModel(registration)&&registration.nativeData().isEmpty())return null;
+        if(RegionalRoadVehicles.nativeModel(registration)&&!RegionalRoadVehicles.routeReady(level,registration,route,path))return null;
         if(trip.medicalDispatch()&&!trip.dispatching()&&(registration==null||registration.status()!=VehicleStatus.STORED
                 ||!registration.garage().equals(route.origin())||registration.nativeData().isEmpty()))return null;
         Entity existing=registration==null?null:level.getEntity(registration.entityId());
         if(registration!=null&&TransportState.sharedRoad(registration)&&ROAD_BACKEND.ready(existing)&&RoadVehicleBackends.matchesModel(existing,registration.model())){
-            if(existing.getPersistentData().getDouble(PROGRESS)>2||level.getGameTime()>=existing.getPersistentData().getLong(BOARD_UNTIL))return null;
+            boolean retained=RegionalRoadVehicles.nativeModel(registration)&&registration.id().equals(trip.vehicle());
+            if(!retained&&(existing.getPersistentData().getDouble(PROGRESS)>2||level.getGameTime()>=existing.getPersistentData().getLong(BOARD_UNTIL)))return null;
             long cycle=TransportService.clock(level.getServer());
             if(!state.materialize(trip.id(),vehicleId,cycle))return null;SocietyServices.changed(level.getServer());return existing;
         }
+        if(RegionalRoadVehicles.nativeModel(registration)&&existing==null&&registration.status()!=VehicleStatus.STORED)return null;
         if (!level.hasChunkAt(BlockPos.containing(position)) || !ROAD_BACKEND.clear(level, position, 3, 3)) return null;
         if (!level.getEntities((Entity)null, new net.minecraft.world.phys.AABB(position, position).inflate(5), ROAD_BACKEND::supports).isEmpty()) return null;
         if (registration == null) {
+            if(!net.neoforged.fml.ModList.get().isLoaded("automobility"))return null;
             if (state.vehicles().size() >= TransportState.MAX_VEHICLES) return null;
             UUID entityId = UUID.nameUUIDFromBytes(("native:" + vehicleId).getBytes(StandardCharsets.UTF_8));
             registration = new Vehicle(vehicleId, new Actor(ActorKind.PUBLIC, new UUID(0, route.country() + 1)),
@@ -451,7 +470,7 @@ public final class RoadTrafficServer {
         }
         if (level.getEntity(registration.entityId()) != null || registration.trip() != null && !NpcVehicleTrips.isReserved(state,trip,registration)
                 || registration.status() == VehicleStatus.WRECKED || registration.status()==VehicleStatus.RECOVERING) return null;
-        var next = path.sample(Math.min(path.distance(), start.distance() + 4), 2);
+        var next = path.sample(Math.min(path.distance(), start.distance() + 4), lane);
         float yaw = (float) Math.toDegrees(Math.atan2(-(next.x() - start.x()), next.z() - start.z()));
         Entity auto;
         long generation = 1;
@@ -465,6 +484,11 @@ public final class RoadTrafficServer {
         } catch (Exception unavailable) { return null; }
         auto.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG, vehicleId);
         auto.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG, trip.id());
+        auto.getPersistentData().putDouble(RegionalRoadVehicles.LANE,lane);
+        if(RegionalRoadVehicles.nativeModel(registration)&&registration.owner().kind()==ActorKind.PUBLIC){
+            auto.getPersistentData().putString(RegionalRoadVehicles.FLEET_RUN,run);
+            auto.getPersistentData().remove("huntersgates_used_listing");
+        }
         auto.getPersistentData().putDouble(PROGRESS, start.distance()); auto.getPersistentData().putLong(GENERATION, generation);
         auto.getPersistentData().putLong(BOARD_UNTIL,level.getGameTime()+(route.mode()==Mode.BUS?80:0));
         auto.setCustomName(Component.literal(trip.purpose()==Purpose.EMERGENCY&&route.mode()==Mode.TAXI?"Medical ambulance":route.mode() == Mode.BUS ? "City shuttle" : route.mode() == Mode.FREIGHT_ROAD ? "Delivery vehicle" : "City taxi"));
@@ -531,7 +555,15 @@ public final class RoadTrafficServer {
         }
         List<Trip> tickets=state.passengers(vehicleId);Vehicle arriving=state.vehicle(vehicleId);
         boolean owned=NpcVehicleTrips.isReserved(state,trip,arriving);
-        if(owned)state.captureVehicle(vehicleId,ROAD_BACKEND.captureParked(auto).toString(),arriving.odometer(),arriving.condition(),arriving.status());
+        boolean nativeOriginal=RegionalRoadVehicles.nativeModel(arriving);
+        String originalSaved=null;
+        if(nativeOriginal){
+            if(arriving.odometer()>Long.MAX_VALUE-route.distance())return;
+            var saved=ROAD_BACKEND.captureParked(auto);
+            saved.getCompound("NeoForgeData").remove(RegionalRoadVehicles.FLEET_RUN);
+            originalSaved=saved.toString();if(originalSaved.length()>131_072)return;
+        }
+        if(owned)state.captureVehicle(vehicleId,nativeOriginal?originalSaved:ROAD_BACKEND.captureParked(auto).toString(),arriving.odometer(),arriving.condition(),arriving.status());
         for(Trip ticket:tickets)if(!state.arrivePhysical(ticket.id(),vehicleId,cycle))throw new IllegalStateException("Preflighted shared arrival changed on the server thread");
         if(crew!=null){
             CityMedicalResponse.crewDismounted(level,trip,crew,crewExit,auto,ROAD_BACKEND);
@@ -551,7 +583,12 @@ public final class RoadTrafficServer {
             else if(passenger.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))passenger.discard();
         }
         removeActive(level,auto.getUUID());destroyManaged(auto);Vehicle vehicle=state.vehicle(vehicleId);
-        if(vehicle!=null&&!owned)state.captureVehicle(vehicleId,"",vehicle.odometer()+Math.max(1,state.route(trip.currentRoute()).distance()),vehicle.condition(),VehicleStatus.STORED);
+        if(vehicle!=null&&!owned){
+            if(nativeOriginal)state.registerVehicle(new Vehicle(vehicle.id(),vehicle.owner(),vehicle.model(),route.destination(),VehicleStatus.STORED,
+                    vehicle.entityId(),null,vehicle.renter(),vehicle.rentalUntil(),vehicle.purchasePrice(),vehicle.locked(),vehicle.keys(),
+                    vehicle.odometer()+Math.max(1,route.distance()),vehicle.condition(),originalSaved));
+            else state.captureVehicle(vehicleId,"",vehicle.odometer()+Math.max(1,route.distance()),vehicle.condition(),VehicleStatus.STORED);
+        }
         state.removeIdlePublicVehicle(vehicleId);SocietyServices.changed(level.getServer());
     }
     private static void retire(ServerLevel level, TransportState state, Entity auto, Trip trip, long cycle) {
@@ -574,6 +611,7 @@ public final class RoadTrafficServer {
     public static TransportService.TripResult collect(ServerPlayer player, UUID id) {
         var state = TransportService.state(player.server); Vehicle v = state == null ? null : state.vehicle(id);
         if (!ownsRegistration(v)) return fail("This registration requires its original native vehicle provider.");
+        if(RegionalRoadVehicles.nativeModel(v)&&v.nativeData().isEmpty())return fail("The native original has no recoverable parts record. A registration cannot create replacement stock.");
         if (!com.huntersandgates.transport.service.VehicleOwnershipService.mayUse(player, v)
                 || v.owner().kind() == ActorKind.PUBLIC && !player.getUUID().equals(v.renter())) return fail("You do not have a current key or rental for that vehicle.");
         var garage = InfrastructureServer.facility(player.serverLevel(), v.garage()).orElse(null);
@@ -809,7 +847,11 @@ public final class RoadTrafficServer {
     public static RoadVehicleRoute.Sample lookAhead(RoadVehicleRoute.Path path, double progress, Entity auto) {
         double halfWidth = Math.max(2.5, vehicleWidth(auto)) / 2;
         double finalTarget = Math.max(0, path.distance() - halfWidth);
-        return path.sample(Math.min(finalTarget, progress + 10), 2);
+        return path.sample(Math.min(finalTarget, progress + 10), laneOf(auto));
+    }
+    private static double laneOf(Entity auto){
+        return auto.getPersistentData().contains(RegionalRoadVehicles.LANE)
+                &&auto.getPersistentData().getDouble(RegionalRoadVehicles.LANE)==-2?-2:2;
     }
     private static boolean loadedAhead(ServerLevel level, BlockPos from, BlockPos to) {
         for (int x = Math.floorDiv(Math.min(from.getX(), to.getX()) - 4, 16); x <= Math.floorDiv(Math.max(from.getX(), to.getX()) + 4, 16); x++)
@@ -817,9 +859,9 @@ public final class RoadTrafficServer {
         return true;
     }
     /** Loaded construction receipts and actual supporting collision are both required ahead of a native car. */
-    private static boolean pavementAhead(ServerLevel level, RoadVehicleRoute.Path path, double progress, double halfWidth) {
+    private static boolean pavementAhead(ServerLevel level, RoadVehicleRoute.Path path, double progress, double halfWidth,double center) {
         for (double ahead = progress; ahead <= Math.min(path.distance(), progress + 10); ahead += 1) {
-            for (double lane : new double[]{2-halfWidth, 2, 2+halfWidth}) {
+            for (double lane : new double[]{center-halfWidth, center, center+halfWidth}) {
                 var point = path.sample(ahead, lane);
                 if (!RoadConstructionServer.traversableLoaded(level, (int)Math.floor(point.x()), (int)Math.floor(point.z()))) return false;
             }
@@ -874,7 +916,7 @@ public final class RoadTrafficServer {
         result.put("progress",progress+"/"+drive.path.distance());result.put("target",targetPos.toString());
         result.put("routeAvailable",Boolean.toString(state.available(route)));
         result.put("loadedAhead",Boolean.toString(loadedAhead(level,auto.blockPosition(),BlockPos.containing(targetPos))));
-        result.put("pavementAhead",Boolean.toString(pavementAhead(level,drive.path,progress,Math.max(1.25,vehicleWidth(auto)/2.0))));
+        result.put("pavementAhead",Boolean.toString(pavementAhead(level,drive.path,progress,Math.max(1.25,vehicleWidth(auto)/2.0),laneOf(auto))));
         result.put("clear",Boolean.toString(ROAD_BACKEND.clearRoad(level,RoadConstructionServer.planFor(level).orElse(null),targetPos,Math.max(2.5,vehicleWidth(auto)),Math.max(3,vehicleHeight(auto)))));
         result.put("clearancePolicy","completed_per_column_grade");
         double width=Math.max(2.5,vehicleWidth(auto)),height=Math.max(3,vehicleHeight(auto));

@@ -186,6 +186,7 @@ sourceSets {
             java.exclude '**/NativeTransportOwnershipGameTests.java'
             java.exclude '**/NativeMtsTransportCustodyGameTests.java'
             java.exclude '**/NativeMtsPacketGameTests.java'
+            java.exclude '**/NativeMtsAcquisitionGameTests.java'
         }
         if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'
         // The mandatory combined workshop-city fixture directly imports the
@@ -421,6 +422,15 @@ neoForge {
     }
 }
 
+// MTS also scans every JAR beside its own engine file, independently of the
+// NeoForge classpath. Put only this cohort's pinned bytes in that directory so
+// cached experimental packs cannot leak into a later core run.
+def automotiveRuntimeDirectory = layout.buildDirectory.dir('automotive-runtime-' + automotiveRuntime)
+def prepareAutomotiveRuntime = tasks.register('prepareAutomotiveRuntime', Sync) {
+    from(automotiveMods.collect { file(".automotive-libs/${it.filename}") })
+    into(automotiveRuntimeDirectory)
+}
+
 dependencies {
     compileOnly files(".automotive-libs/${automotiveEngine.filename}")
     compileOnly files(".runtime-libs/${slr.filename}")
@@ -432,7 +442,10 @@ dependencies {
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     transportMods.each { mod -> compileOnly files(".runtime-libs/${mod.filename}") }
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
-    automotiveMods.each { mod -> localRuntime files(".automotive-libs/${mod.filename}") }
+    automotiveMods.each { mod ->
+        localRuntime(files(automotiveRuntimeDirectory.map { directory -> directory.file(mod.filename) })
+                .builtBy(prepareAutomotiveRuntime))
+    }
     if(currencyCandidate) localRuntime files(currencyFile)
     if (taczCandidate != null) gameTestRuntimeOnly files(taczCandidate)
     localRuntime files(wukongRuntimeJar.flatMap { it.archiveFile }).builtBy(wukongRuntimeJar)
@@ -490,6 +503,8 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
     }
 }
 
+prepareAutomotiveRuntime.configure { dependsOn verifyPinnedDependencies }
+
 def verifyTaczCandidate = tasks.register('verifyTaczCandidate') {
     group = 'verification'
     description = 'Checks the explicitly selected optional TaCZ GameTest-only JAR.'
@@ -541,6 +556,9 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()
         new File(directory, 'mts-native-registry.json').delete()
+        new File(directory, 'mts-native-handling.json').delete()
+        new File(directory, 'mts-native-fleet-handling.json').delete()
+        delete fileTree(directory) { include 'mts-native-corners-*.json' }
         new File(directory, 'family-evidence.json').delete()
         delete new File(directory, 'terrain-evidence')
         new File(directory, 'server.properties').text =

@@ -46,7 +46,7 @@ jobs:
         run: >-
           ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
           -PautomotiveRuntime=${{ matrix.cohort }}
-          '-PgameTestFilter=actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery|stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant|nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory|nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites|actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys|originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback|nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle|missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses'
+          '-PgameTestFilter=actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery|stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant|nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory|nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites|actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys|originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback|nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats|nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill|nativeModernFleetAcceleratesTurnsBothWaysAndBrakes|nativeSedanFitsProductionCornersForBothTrafficSides|nativeBusFitsProductionCornersForBothTrafficSides|nativeVanFitsProductionCornersForBothTrafficSides|nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle|nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds|publicBusProcurementConsumesOneOriginalAndFiniteCityFunds|nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle|missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses|fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints|countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput'
           :runGameTestServer
       - name: Require actual passing cases and cohort discovery
         shell: python
@@ -62,21 +62,38 @@ jobs:
           cases = root.findall('.//testcase')
           if not cases or any(case.find(tag) is not None for case in cases for tag in ('failure', 'error', 'skipped')):
               raise RuntimeError('Native automotive cases must execute and pass; skipped or empty suites are not evidence.')
-          names = '\n'.join(case.get('name', '') + ' ' + case.get('classname', '') for case in cases).lower()
-          required = ['nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle']
+          names = {case.get('name', '').lower() for case in cases}
+          required = ['nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle',
+              'fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints',
+              'countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput']
           required += ['missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses'] if cohort == 'none' else [
               'actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery',
               'stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant',
               'nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory',
               'nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites',
               'actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys',
+              'nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats',
+              'nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill',
+              'nativeModernFleetAcceleratesTurnsBothWaysAndBrakes',
+              'nativeSedanFitsProductionCornersForBothTrafficSides',
+              'nativeBusFitsProductionCornersForBothTrafficSides',
+              'nativeVanFitsProductionCornersForBothTrafficSides',
+              'nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle',
+              'nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds',
+              'publicBusProcurementConsumesOneOriginalAndFiniteCityFunds',
               'originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback']
-          if any(name.lower() not in names for name in required):
-              raise RuntimeError('A required automotive cohort fixture did not execute.')
+          expected = {name.lower() for name in required}
+          if names != expected or len(cases) != len(expected):
+              raise RuntimeError('Native fixtures must match this cohort exactly: expected ' + str(sorted(expected)) + ', got ' + str(sorted(names)))
           if cohort != 'none':
               report = json.loads((folder / 'mts-native-registry.json').read_text())
-              if report['cohort'] != cohort or report['source'] != os.environ['GITHUB_SHA'] or report['vehicle_variant_count'] < 1:
+              if (report['cohort'] != cohort or report['source'] != os.environ['GITHUB_SHA']
+                      or report['vehicle_variant_count'] < 1 or report.get('cohort_isolation_verified') is not True):
                   raise RuntimeError('Native registry receipt does not describe this exact source/cohort.')
+              for filename in ('mts-native-handling.json', 'mts-native-fleet-handling.json',
+                      'mts-native-corners-hyundai_grandeur_gn7.json', 'mts-native-corners-hyundai_new_county.json',
+                      'mts-native-corners-hyundai_grand_starex_cargo.json'):
+                  json.loads((folder / filename).read_text())
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -86,5 +103,8 @@ jobs:
           path: |
             addon/build/gametest-world*/gametest-results.xml
             addon/build/gametest-world*/mts-native-registry.json
+            addon/build/gametest-world*/mts-native-handling.json
+            addon/build/gametest-world*/mts-native-fleet-handling.json
+            addon/build/gametest-world*/mts-native-corners-*.json
             addon/build/gametest-world*/logs/latest.log
             addon/build/reports/problems/problems-report.html

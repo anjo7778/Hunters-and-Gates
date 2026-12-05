@@ -1,0 +1,126 @@
+{
+  "runs": [
+    {
+      "cohort": "all",
+      "name": "automotive-native-all-run6",
+      "native_cases_failed_or_skipped": 0,
+      "native_cases_passed": 7,
+      "qualification_status": "passed selected all-cohort native cases",
+      "raw_artifacts": [
+        {
+          "path": "gametest-results.xml",
+          "sha256": "9e7a23cbea4642c3bf29ce46f53237f1afb5991b7705cb9958d16cd2fbad5722",
+          "size": 1060
+        },
+        {
+          "path": "logs/latest.log",
+          "sha256": "b1bdf09ee2503b0597c2a2514a3af424507a6d0aff181ca2915a1ef9faa502d2",
+          "size": 81025
+        },
+        {
+          "path": "mts-native-handling.json",
+          "sha256": "c01c5fee0b33d380ad3da24b9cbd8a1dc47689d0686216a4b52ca44a5b8d77a0",
+          "size": 5481
+        },
+        {
+          "path": "mts-native-registry.json",
+          "sha256": "e1f2670e6cd073d5af16eb565c94dc40e53194aee1b32f1003790980648471ec",
+          "size": 13431106
+        },
+        {
+          "path": "source.json",
+          "sha256": "e46842bcbbbab380e79e98442045bca9a227e98f05b25d67db76b293de889f7f",
+          "size": 1618
+        },
+        {
+          "description": "complete Gradle and native console output",
+          "path": "../../automotive-native-all-run6.log",
+          "sha256": "de8910fcd415d4a4a6401abfb083fb6af41863ddbe63fcc52da01e8d5036daf1",
+          "size": 79680
+        }
+      ],
+      "raw_evidence_directory": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-all-run6",
+      "road_candidates_observed": 2007,
+      "vehicle_variants_observed": 2158
+    },
+    {
+      "cohort": "none",
+      "junit_cases_passed": 962,
+      "junit_xml_files": 234,
+      "name": "automotive-native-absence-regressions",
+      "native_cases_failed_or_skipped": 0,
+      "native_cases_passed": 4,
+      "qualification_status": "passed absent-MTS compatibility and JUnit cases",
+      "raw_artifacts": [
+        {
+          "path": "gametest-results.xml",
+          "sha256": "9c50f8787cf906633211c611ccc56826a914bf1330877f6b3170fd516d99fa7c",
+          "size": 707
+        },
+        {
+          "path": "logs/latest.log",
+          "sha256": "958b24443ced34016327c95599f07f2c9bfa7db6bbe8f1d170cabc080ec56e59",
+          "size": 78125
+        },
+        {
+          "path": "source.json",
+          "sha256": "12461c501c7e62f58c101bcdb5d6f413fd7293b8bebeeebf6bc3269b3d0b938a",
+          "size": 1283
+        },
+        {
+          "description": "complete Gradle and native console output",
+          "path": "../../automotive-native-absence-regressions.log",
+          "sha256": "b7dd08f87070a55573fc44104cde24ba3276579987c21867d2ab2095fe4a8c8b",
+          "size": 73182
+        }
+      ],
+      "raw_evidence_directory": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-absence-regressions"
+    },
+    {
+      "cohort": "core",
+      "name": "automotive-native-core-run1",
+      "native_cases_failed_or_skipped": 0,
+      "native_cases_passed": 7,
+      "qualification_status": "diagnostic only; native cases passed but core cohort isolation failed",
+      "raw_artifacts": [
+        {
+          "path": "gametest-results.xml",
+          "sha256": "38594cf71408a418cc7ff09a288c912e2f3c80b9406c55c132495024bcc987ee",
+          "size": 1059
+        },
+        {
+          "path": "logs/latest.log",
+          "sha256": "9285a48d9de9248608c00a8c691eee6030e8e0087c35324884172e2c5ff8da62",
+          "size": 228431
+        },
+        {
+          "path": "mts-native-handling.json",
+          "sha256": "1fdf9d539c7addae901bd3c5858ad3a88c79ffb52817671ee678516a87ff7c7a",
+          "size": 5481
+        },
+        {
+          "path": "mts-native-registry.json",
+          "sha256": "abd4cda4c9177af6983c4e9c245a59ba2f3c0555a037230243d8520b523cc524",
+          "size": 13431107
+        },
+        {
+          "path": "source.json",
+          "sha256": "3670311cd247f558ebce84c0f05428912af0a4ab470a2ab066cc2d84af6371d0",
+          "size": 1644
+        },
+        {
+          "description": "complete Gradle and native console output",
+          "path": "../../automotive-native-core-run1.log",
+          "sha256": "4ae807eebc751e9191208fa81b647a14530fba99768b95962955e3bd7decadc3",
+          "size": 213902
+        }
+      ],
+      "raw_evidence_directory": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-core-run1",
+      "road_candidates_observed": 2007,
+      "vehicle_variants_observed": 2158
+    }
+  ],
+  "schema": 1,
+  "scope": "bounded native test evidence; not complete fleet or rendered acceptance",
+  "source": "5dbac6a20d360d9d23f4645a54ad5e9bc1f07a21"
+}

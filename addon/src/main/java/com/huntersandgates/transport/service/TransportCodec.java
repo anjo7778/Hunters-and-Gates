@@ -141,11 +141,27 @@ public final class TransportCodec {
                 Vehicle vehicle = state.vehicles.get(trip.vehicle());
                 if (vehicle == null || !TransportState.shared(vehicle) && !trip.id().equals(vehicle.trip()) || vehicle.status() != VehicleStatus.TRAVELLING)
                     throw new IllegalArgumentException("Trip and physical vehicle disagree");
+            }else if(trip.vehicle()!=null){
+                Vehicle vehicle=state.vehicles.get(trip.vehicle());
+                if(trip.terminal()||vehicle==null||state.nativeOriginal(trip)!=vehicle
+                        ||vehicle.owner().kind()!=ActorKind.PUBLIC&&!state.validOwnedReservation(trip,vehicle)
+                        ||vehicle.owner().kind()==ActorKind.PUBLIC&&vehicle.renter()!=null
+                        ||!TransportState.sharedRoad(vehicle)&&state.trips.values().stream()
+                        .anyMatch(other->!other.id().equals(trip.id())&&!other.terminal()&&vehicle.id().equals(other.vehicle())))
+                    throw new IllegalArgumentException("Invalid retained native original custody");
             }
         }
         java.util.Map<UUID,Vehicle> reservations=new java.util.HashMap<>();
         for (Vehicle vehicle : state.vehicles.values()) {
             if (!entities.add(vehicle.entityId())) throw new IllegalArgumentException("Duplicated native vehicle");
+            if(TransportState.sharedRoad(vehicle)&&com.huntersandgates.transport.vehicle.RoadModelBinding.provider(vehicle.model())
+                    ==com.huntersandgates.transport.vehicle.RoadModelBinding.Provider.MTS){
+                var bound=state.trips.values().stream().filter(t->!t.terminal()&&vehicle.id().equals(t.vehicle())).toList();
+                if(bound.size()>com.huntersandgates.transport.vehicle.RoadVehicleCatalog.passengerCapacity(vehicle.model())
+                        ||!bound.isEmpty()&&bound.stream().anyMatch(t->!t.currentRoute().equals(bound.getFirst().currentRoute())
+                        ||t.departureCycle()!=bound.getFirst().departureCycle()||t.elapsed()!=bound.getFirst().elapsed()))
+                    throw new IllegalArgumentException("Native shared original has conflicting seat reservations");
+            }
             if (vehicle.trip() != null) {
                 if(reservations.putIfAbsent(vehicle.trip(),vehicle)!=null)throw new IllegalArgumentException("Duplicated vehicle reservation");
                 Trip trip = state.trips.get(vehicle.trip());

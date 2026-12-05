@@ -1,0 +1,28 @@
+{
+  "source": "5dbac6a20d360d9d23f4645a54ad5e9bc1f07a21",
+  "cohort": "core",
+  "tasks": [
+    ":runGameTestServer"
+  ],
+  "filter": "actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery|stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant|nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory|nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites|actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys|originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback|nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle|missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses",
+  "java_resource_source_sha256_before": "e55467e0390357ba182e4acd095aa3c535f0b78a615edf3a3a0708f3394d343a",
+  "java_resource_source_sha256_after": "e55467e0390357ba182e4acd095aa3c535f0b78a615edf3a3a0708f3394d343a",
+  "source_unchanged": true,
+  "gradle_exit_code": 0,
+  "verified_exit_code": 0,
+  "native_result": {
+    "cases": 7,
+    "failed_or_skipped": [],
+    "names": [
+      "stagingisunpublishedandrealnativeseatsreleaseonlytheiroccupant",
+      "nativecargoandvariantsurviveescrowandmissingpartsfailwithoutdroppinginventory",
+      "nativefactoryquadacceleratessteersandbrakeswithoutpositionwrites",
+      "actualregistryvariantsresolveexactlyandemitnativediscovery",
+      "actualsenderandseatguardnativecontrolscargoandrevokedkeys",
+      "nativeseatsnapshotsurvivesdismountwithoutreleasinganothervehicle",
+      "originalregistrationcollectsstoresandrejectscorruptrestorewithoutproviderfallback"
+    ]
+  },
+  "junit_result": null,
+  "elapsed_seconds": 150.51
+}

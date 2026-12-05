@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "scope": "inspection of exact pinned engine bytecode; not a native gameplay test",
+  "engine_sha256": "1d2f7512604636265703b29fdf13d7f8ef2323694b6435f4392973da6e78d251",
+  "engine_size": 6131756,
+  "inspection_command": "javap -c -p -classpath <exact-engine.jar> mcinterface1211.InterfaceLoader minecrafttransportsimulator.packloading.PackParser",
+  "classes": [
+    {
+      "path": "mcinterface1211/InterfaceLoader.class",
+      "sha256": "13363633c4111c35109d73f07e828100296b5aa6cfb6fa63932a118056872cee",
+      "size": 27528,
+      "method": "init(net.neoforged.fml.event.lifecycle.FMLConstructModEvent)",
+      "observations": [
+        {
+          "bytecode_offsets": "224-255",
+          "behavior": "Adds the game directory's mods folder to the pack search list when it exists."
+        },
+        {
+          "bytecode_offsets": "256-310",
+          "behavior": "Finds the mts mod file through ModList, obtains its parent directory as a canonical File, and adds that entire directory when it exists."
+        },
+        {
+          "bytecode_offsets": "311-324",
+          "behavior": "Adds default items and passes that directory list to PackParser.parsePacks. Selection is broader than NeoForge's runtime classpath when unrelated cached JARs share the engine's directory."
+        }
+      ]
+    },
+    {
+      "path": "minecrafttransportsimulator/packloading/PackParser.class",
+      "sha256": "0644beda060be58e20fb017dd0a1d6f21c9759dc484c712a4348cde167086605",
+      "size": 24402,
+      "method": "private static void parseAllPacks()",
+      "observations": [
+        {
+          "bytecode_offsets": "0-15",
+          "behavior": "Copies packMap.keySet into the list used by dependency-presence checks."
+        },
+        {
+          "bytecode_offsets": "398-479",
+          "behavior": "For JSONPack.dependents, stores faultMap[packID] = the whole declared dependents list when any listed dependency is in the pack list or coreInterface.isModPresent returns true. This is the only faultMap.put site."
+        }
+      ],
+      "consequence": "The observed faultMap values are dependency associations with at least one present dependency. They are not counts or lists of parser failures."
+    }
+  ]
+}

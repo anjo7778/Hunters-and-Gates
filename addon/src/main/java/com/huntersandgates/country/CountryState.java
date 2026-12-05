@@ -153,11 +153,25 @@ public final class CountryState {
     }
     public Integer guildCountry(UUID id) { return id == null ? null : guildCountries.get(id); }
     public boolean edit(int id, String name, String capital, Policy policy) {
-        writablePolicy(); Country next = country(id).edited(name, capital, policy);
+        writablePolicy(); Objects.requireNonNull(policy);
+        // The existing names/borders editor cannot reset separately edited road laws.
+        var old = country(id);
+        Country next = old.edited(name, capital, new Policy(policy.border(), policy.migrationAllowed(),
+                policy.internationalAid(), old.policy().road()));
         for (Country other : countries) if (other.id() != id && other.name().equalsIgnoreCase(next.name()))
             throw new IllegalArgumentException("Country names must be distinct");
         if (next.equals(country(id))) return false;
         countries.set(id, next); revision++; changes++; return true;
+    }
+    /** The authenticated service supplies the current road-trip observation. */
+    public boolean editRoad(int id, RoadPolicy road, boolean activeRoadTrips) {
+        writablePolicy(); Objects.requireNonNull(road);
+        Country old = country(id); Policy policy = old.policy();
+        if (policy.road().equals(road)) return false;
+        if (activeRoadTrips) throw new IllegalStateException("Wait for active road trips in this country to finish before changing its road policy.");
+        countries.set(id, new Country(old.id(), old.name(), old.government(), old.association(), old.bounds(),
+                old.cities(), new Policy(policy.border(), policy.migrationAllowed(), policy.internationalAid(), road)));
+        revision++; changes++; return true;
     }
     public boolean relocateSite(int countryId, City site) {
         writablePolicy(); Country next = country(countryId).withSite(site);

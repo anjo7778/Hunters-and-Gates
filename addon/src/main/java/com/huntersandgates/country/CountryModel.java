@@ -1,5 +1,6 @@
 package com.huntersandgates.country;
 
+import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -10,6 +11,13 @@ import java.util.Random;
 public final class CountryModel {
     public enum BorderPolicy { OPEN, ALLIES, RESIDENTS }
     public enum Relation { NEUTRAL, COOPERATIVE, CLOSED }
+    public enum TrafficSide { UNSPECIFIED, LEFT, RIGHT }
+    public enum SupplyRegion { GLOBAL, NORTH_AMERICA, EUROPE, EAST_ASIA }
+    /** Explicit vehicle policy. An old country name never implies a lane or supplier. */
+    public record RoadPolicy(TrafficSide trafficSide, SupplyRegion supplyRegion, boolean importsAllowed) {
+        public RoadPolicy { Objects.requireNonNull(trafficSide); Objects.requireNonNull(supplyRegion); }
+        public static RoadPolicy defaults() { return new RoadPolicy(TrafficSide.UNSPECIFIED, SupplyRegion.GLOBAL, true); }
+    }
     public record Bounds(int minX, int minZ, int maxX, int maxZ) {
         public Bounds {
             if (minX >= maxX || minZ >= maxZ || Math.abs((long) minX) > 2_000_000
@@ -31,8 +39,12 @@ public final class CountryModel {
                 throw new IllegalArgumentException("Invalid city site");
         }
     }
-    public record Policy(BorderPolicy border, boolean migrationAllowed, boolean internationalAid) {
-        public Policy { Objects.requireNonNull(border); }
+    public record Policy(BorderPolicy border, boolean migrationAllowed, boolean internationalAid,
+                         @SerializedName("roadPolicy") RoadPolicy road) {
+        public Policy { Objects.requireNonNull(border); Objects.requireNonNull(road); }
+        public Policy(BorderPolicy border, boolean migrationAllowed, boolean internationalAid) {
+            this(border, migrationAllowed, internationalAid, RoadPolicy.defaults());
+        }
         public static Policy defaults() { return new Policy(BorderPolicy.OPEN, true, true); }
     }
     public record Country(int id, String name, String government, String association, Bounds bounds,

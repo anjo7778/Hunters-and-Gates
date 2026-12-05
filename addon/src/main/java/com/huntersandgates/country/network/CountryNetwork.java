@@ -4,6 +4,9 @@ import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel.BorderPolicy;
 import com.huntersandgates.country.CountryModel.Relation;
+import com.huntersandgates.country.CountryModel.RoadPolicy;
+import com.huntersandgates.country.CountryModel.SupplyRegion;
+import com.huntersandgates.country.CountryModel.TrafficSide;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryServer.*;
 import io.netty.handler.codec.DecoderException;
@@ -22,6 +25,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** Authenticated country administration and public views; no client supplies a player identity. */
 public final class CountryNetwork {
+    /** Snapshot layout includes explicit road policy; older peers must renegotiate. */
+    public static final String VERSION = "2";
     private static volatile Consumer<Reply> clientReceiver = ignored -> {};
     private static final Map<ServerPlayer, RequestBudget> BUDGETS = new WeakHashMap<>();
 
@@ -32,7 +37,7 @@ public final class CountryNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
+        var registrar = event.registrar(VERSION);
         registrar.playToServer(Read.TYPE, Read.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player && allowed(player)) {
                 context.reply(new Reply(payload.requestId(), "loaded", "Countries loaded.", CountryServer.snapshot(player)));
@@ -41,6 +46,12 @@ public final class CountryNetwork {
         registrar.playToServer(Apply.TYPE, Apply.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player && allowed(player)) {
                 var result = CountryServer.apply(player, payload.expectedRevision(), payload.edit());
+                context.reply(reply(payload.requestId(), result));
+            }
+        });
+        registrar.playToServer(RoadApply.TYPE, RoadApply.CODEC, (payload, context) -> {
+            if (context.player() instanceof ServerPlayer player && allowed(player)) {
+                var result = CountryServer.applyRoad(player, payload.expectedRevision(), payload.edit());
                 context.reply(reply(payload.requestId(), result));
             }
         });
@@ -110,6 +121,21 @@ public final class CountryNetwork {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    public record RoadApply(long requestId, long expectedRevision, RoadEdit edit) implements CustomPacketPayload {
+        public static final Type<RoadApply> TYPE = CountryNetwork.type("country_road_apply");
+        public static final StreamCodec<RegistryFriendlyByteBuf, RoadApply> CODEC = new StreamCodec<>() {
+            public RoadApply decode(RegistryFriendlyByteBuf buffer) {
+                long request = nonnegative(buffer.readVarLong(), "request"), revision = nonnegative(buffer.readVarLong(), "revision");
+                return new RoadApply(request, revision, new RoadEdit(countryId(buffer), readRoadPolicy(buffer)));
+            }
+            public void encode(RegistryFriendlyByteBuf buffer, RoadApply payload) {
+                buffer.writeVarLong(payload.requestId()); buffer.writeVarLong(payload.expectedRevision());
+                buffer.writeVarInt(payload.edit().countryId()); writeRoadPolicy(buffer, payload.edit().road());
+            }
+        };
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public record Diplomacy(long requestId, long expectedRevision, int first, int second, Relation relation) implements CustomPacketPayload {
         public static final Type<Diplomacy> TYPE = CountryNetwork.type("country_relation");
         public static final StreamCodec<RegistryFriendlyByteBuf, Diplomacy> CODEC = new StreamCodec<>() {
@@ -164,6 +190,7 @@ public final class CountryNetwork {
             buffer.writeUtf(country.government(), 128); buffer.writeUtf(country.association(), 128);
             buffer.writeInt(country.minX()); buffer.writeInt(country.minZ()); buffer.writeInt(country.maxX()); buffer.writeInt(country.maxZ());
             buffer.writeByte(country.border().ordinal()); buffer.writeBoolean(country.migrationAllowed()); buffer.writeBoolean(country.internationalAid());
+            writeRoadPolicy(buffer, country.road());
             writeCount(buffer, country.cities().size(), 9);
             for (var city : country.cities()) {
                 buffer.writeVarInt(city.id()); buffer.writeUtf(city.name(), 48);
@@ -206,6 +233,7 @@ public final class CountryNetwork {
             if (minX >= maxX || minZ >= maxZ) throw new DecoderException("Invalid country bounds");
             var border = enumValue(buffer, BorderPolicy.values());
             boolean migration = buffer.readBoolean(), aid = buffer.readBoolean();
+            RoadPolicy road = readRoadPolicy(buffer);
             int cityCount = count(buffer, 9);
             var cityIds = new HashSet<Integer>();
             List<CityView> cities = new ArrayList<>(cityCount);
@@ -223,7 +251,7 @@ public final class CountryNetwork {
             for (int r = 0; r < rankCount; r++) rankings.add(new RankView(buffer.readUtf(256), buffer.readUtf(16),
                     bounded(buffer.readVarInt(), 1, 100, "hunter level"), buffer.readUtf(128)));
             countries.add(new CountryView(id, name, government, association, minX, minZ, maxX, maxZ, border,
-                    migration, aid, List.copyOf(cities), citizens, residents, guilds, emergencies, sent, received, List.copyOf(rankings)));
+                    migration, aid, road, List.copyOf(cities), citizens, residents, guilds, emergencies, sent, received, List.copyOf(rankings)));
         }
         int relationCount = count(buffer, 496);
         List<RelationView> relations = new ArrayList<>(relationCount);
@@ -244,6 +272,13 @@ public final class CountryNetwork {
                 completed, pending, buffer.readUtf(2048));
     }
 
+    private static void writeRoadPolicy(RegistryFriendlyByteBuf buffer, RoadPolicy road) {
+        buffer.writeByte(road.trafficSide().ordinal()); buffer.writeByte(road.supplyRegion().ordinal());
+        buffer.writeBoolean(road.importsAllowed());
+    }
+    private static RoadPolicy readRoadPolicy(RegistryFriendlyByteBuf buffer) {
+        return new RoadPolicy(enumValue(buffer, TrafficSide.values()), enumValue(buffer, SupplyRegion.values()), buffer.readBoolean());
+    }
     private static <T> T enumValue(RegistryFriendlyByteBuf buffer, T[] values) {
         int ordinal = buffer.readUnsignedByte();
         if (ordinal >= values.length) throw new DecoderException("Unknown country enum value");

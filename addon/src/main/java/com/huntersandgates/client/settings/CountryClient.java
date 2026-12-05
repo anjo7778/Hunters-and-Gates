@@ -4,6 +4,7 @@ import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel.Relation;
 import com.huntersandgates.country.CountryServer.Edit;
+import com.huntersandgates.country.CountryServer.RoadEdit;
 import com.huntersandgates.country.NewWorldCountryHandoff;
 import com.huntersandgates.country.network.CountryNetwork;
 import com.huntersandgates.worldgen.NewWorldCityHandoff;
@@ -98,6 +99,11 @@ public final class CountryClient {
         long request = REQUESTS.incrementAndGet();
         screen.waiting(request, "Applying country changes...", "edit", edit.countryId());
         PacketDistributor.sendToServer(new CountryNetwork.Apply(request, revision, edit));
+    }
+    static void applyRoad(CountryScreen screen, long revision, RoadEdit edit) {
+        long request = REQUESTS.incrementAndGet();
+        screen.waiting(request, "Applying road policy...", "road", edit.countryId());
+        PacketDistributor.sendToServer(new CountryNetwork.RoadApply(request, revision, edit));
     }
 
     static void diplomacy(CountryScreen screen, long revision, int first, int second, Relation relation) {

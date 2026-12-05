@@ -149,6 +149,9 @@ public final class CommerceService {
      * Native Hunter market eligibility remains authoritative for all other items. */
     public static boolean listingEligible(ItemStack stack,boolean fixed){
         if(stack==null||stack.isEmpty()||OwnedArmor.hasViewToken(stack)||stack.getCount()>stack.getMaxStackSize())return false;
+        // Native vehicle stock is the seller's one original item. The same
+        // finite lot, native wallet and regional freight rules settle it.
+        if(com.huntersandgates.transport.service.NativeVehicleAcquisition.model(stack)!=null)return true;
         if(PrintedCollectible.read(stack)!=null||DutyArmamentService.accepted(stack))return !fixed;
         var reviewed=EquipmentMarketValue.profile(stack).orElse(null);
         if(reviewed!=null)return !reviewed.unique();

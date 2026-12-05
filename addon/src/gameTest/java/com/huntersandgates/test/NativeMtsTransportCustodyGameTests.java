@@ -47,8 +47,10 @@ public final class NativeMtsTransportCustodyGameTests {
         String model=RoadModelBinding.mtsModelId(key);
         h.assertTrue(MtsRoadBackend.modelKeys().get(model).equals(key),"Fixture identity comes from the actual pinned native registry");
         UUID id=UUID.randomUUID(),entityId=UUID.randomUUID();
+        var allocated=MtsRoadBackend.INSTANCE.create(level,entityId,key,Vec3.atBottomCenterOf(f.parking.entrance()),0,false);
+        String allocatedOriginal=MtsRoadBackend.INSTANCE.capture(allocated).toString();MtsRoadBackend.INSTANCE.discard(allocated);
         var original=new Vehicle(id,new Actor(ActorKind.PLAYER,f.owner.player.getUUID()),model,f.parking.id(),
-                VehicleStatus.STORED,entityId,null,null,-1,1200,true,Set.of(),37,91,"");
+                VehicleStatus.STORED,entityId,null,null,-1,1200,true,Set.of(),37,91,allocatedOriginal);
         state.registerVehicle(original);
         h.assertTrue(!RoadTrafficServer.collect(f.stranger.player,id).ok()&&state.vehicle(id).equals(original),
                 "An unrelated player cannot collect a registered native MTS vehicle");

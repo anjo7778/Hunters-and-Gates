@@ -66,6 +66,7 @@ public final class RoadVehicleBackends implements RoadVehicleBackend<Entity> {
         if (provider.isEmpty() || provider.equals("automobility")) {
             var meta=saved.getCompound("NeoForgeData");
             if (saved.contains("entityid") || saved.contains("huntersgates_mts_factory_stage")
+                    || saved.contains("huntersgates_mts_original_stage") || saved.contains("huntersgates_mts_original_item")
                     || meta.contains("huntersgates_mts_key") || meta.contains("huntersgates_mts_entity"))
                 throw new IllegalArgumentException("Foreign native payload cannot be decoded as a legacy automobile");
             if (ModList.get().isLoaded("automobility")) return erased(AutomobilityRoadBackend.INSTANCE);

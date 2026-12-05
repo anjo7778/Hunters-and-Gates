@@ -9,6 +9,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import minecrafttransportsimulator.items.components.AItemPack;
 import minecrafttransportsimulator.items.instances.ItemVehicle;
 import minecrafttransportsimulator.packloading.PackParser;
@@ -29,6 +30,16 @@ public final class NativeMtsRegistryGameTests {
         String cohort = System.getProperty("huntersgates.automotiveCohort", "none");
         helper.assertTrue(cohort.equals("core") || cohort.equals("all"), "Native MTS discovery needs an explicit pinned runtime cohort");
         helper.assertTrue(ModList.get().isLoaded("mts"), "Actual MTS engine is loaded by NeoForge");
+        var expectedPackIds = new HashSet<>(Set.of("mts", "mtsofficialpack", "oamp", "blue_seoul_vehicles",
+                "gtcraft", "gtcraft_bodykit", "gtcraft_exterior", "gtcraft_interior", "gtcraft_parts", "gtcraft_rims",
+                "iv_tcp_v3_civil", "iv_tcp_v3_parts", "iv_tcp_v3_service", "iv_tcp_v3_txs", "iv_tcp_v3_utility",
+                "iv_tpp", "iv_tpp_v4_tests", "unucivil", "unucustom", "unudecor", "unuparts"));
+        if (cohort.equals("all")) expectedPackIds.addAll(Set.of("hypermotors", "blockyrageaftermarket",
+                "blockyragecivil", "blockyrageother", "blockyragestock"));
+        var actualPackIds = PackParser.getAllPackIDs();
+        helper.assertTrue(actualPackIds.equals(expectedPackIds),
+                "Actual native pack discovery exactly matches the selected pinned cohort even when every JAR is cached: "
+                        + actualPackIds);
         List<ItemVehicle> vehicles = PackParser.getAllPackItems().stream()
                 .filter(ItemVehicle.class::isInstance).map(ItemVehicle.class::cast)
                 .sorted(Comparator.comparing((ItemVehicle item) -> item.definition.packID)
@@ -77,9 +88,10 @@ public final class NativeMtsRegistryGameTests {
         }
         helper.assertTrue(roadCandidates > 0, "The actual cohort includes parsed road candidates");
         var report = new JsonObject();
-        report.addProperty("schema", 1);
+        report.addProperty("schema", 2);
         report.addProperty("scope", "native_registry_discovery_not_driving_qualification");
         report.addProperty("cohort", cohort);
+        report.addProperty("cohort_isolation_verified", true);
         report.addProperty("source", System.getProperty("huntersgates.automotiveSource", "unknown"));
         report.addProperty("engine_sha256", "1d2f7512604636265703b29fdf13d7f8ef2323694b6435f4392973da6e78d251");
         report.addProperty("engine_size", 6131756);
@@ -95,7 +107,11 @@ public final class NativeMtsRegistryGameTests {
             entry.getValue().forEach(details::add);
             faults.add(entry.getKey(), details);
         });
-        report.add("native_parser_faults", faults);
+        // In exact MTS 24.0.0 this map records declared dependency lists when
+        // at least one dependency is present. It does not count parse errors.
+        report.add("native_pack_fault_map_raw", faults);
+        report.addProperty("native_pack_fault_map_semantics",
+                "Declared dependency lists with at least one dependency present; not parser error counts");
         Path destination = Path.of("mts-native-registry.json");
         Path temporary = Path.of("mts-native-registry.json.tmp");
         Files.writeString(temporary, new GsonBuilder().setPrettyPrinting().create().toJson(report) + "\n");

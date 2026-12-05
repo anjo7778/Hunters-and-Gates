@@ -16,13 +16,19 @@ import minecrafttransportsimulator.entities.instances.EntityVehicleF_Physics;
 import minecrafttransportsimulator.entities.instances.PartInteractable;
 import minecrafttransportsimulator.entities.instances.PartEngine;
 import minecrafttransportsimulator.entities.instances.PartSeat;
+import minecrafttransportsimulator.entities.instances.AEntityVehicleE_Powered;
 import minecrafttransportsimulator.baseclasses.ComputedVariable;
 import minecrafttransportsimulator.items.components.IItemEntityInteractable;
+import minecrafttransportsimulator.items.components.AItemPart;
+import minecrafttransportsimulator.items.instances.ItemPartInteractable;
+import minecrafttransportsimulator.jsondefs.JSONPart;
+import minecrafttransportsimulator.mcinterface.InterfaceManager;
 import minecrafttransportsimulator.packets.components.APacketBase;
 import minecrafttransportsimulator.packets.components.APacketEntity;
 import minecrafttransportsimulator.packets.instances.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;
 
 /** Authenticates the actual connection sender before native MTS 24.0.0 dispatch.
  * Native packets otherwise retain only a world and client-supplied UUIDs. The
@@ -38,7 +44,36 @@ public final class MtsPacketGuard {
     /** Called only from the authenticated payload's scheduled server work. */
     public static void handle(ServerPlayer sender,APacketBase packet) {
         if(!sender.server.isSameThread())throw new IllegalStateException("MTS packet authorization requires the server thread");
-        if(allowPacket(sender,packet))packet.handle(WrapperWorld.getWrapperFor(sender.serverLevel()));
+        if(!allowPacket(sender,packet)){
+            if(packet instanceof PacketEntityInteract&&packet instanceof MtsEntityPacketAccess identity
+                    &&WrapperPlayer.getWrapperFor(sender).getHeldStack().getItem() instanceof IItemEntityInteractable
+                    &&bodyFor(sender.serverLevel(),entity(WrapperWorld.getWrapperFor(sender.serverLevel()),identity.hg$target()))!=null)
+                sender.sendSystemMessage(Component.literal("This native tool or fuel transfer is unavailable for this registered vehicle. Use the authorized garage to store its original body."));
+            return;
+        }
+        var world=WrapperWorld.getWrapperFor(sender.serverLevel());
+        // Native packed originals retain their native lock. The existing
+        // registration decides who may interact, but PartSeat and native
+        // collision actions independently refuse every outside actor when
+        // that lock is set, including the current registered owner. Bridge
+        // only this already-authorized synchronous right click and restore
+        // the native value before returning; never broadcast an unlock.
+        // Packing/key tools can snapshot or change custody during handling,
+        // so their native behavior must not run under this temporary state.
+        if(packet instanceof PacketEntityInteract&&packet instanceof MtsEntityPacketAccess identity
+                &&((MtsInteractionPacketAccess)packet).hg$rightClick()
+                &&!((MtsInteractionPacketAccess)packet).hg$leftClick()
+                &&!(WrapperPlayer.getWrapperFor(sender).getHeldStack().getItem() instanceof IItemEntityInteractable)){
+            var body=bodyFor(sender.serverLevel(),entity(world,identity.hg$target()));
+            var nativeBody=body==null?null:MtsRoadBackend.nativeVehicle(body);
+            if(nativeBody!=null){
+                var lock=nativeBody.lockedVar;double original=lock.currentValue;
+                try{lock.setTo(0,false);packet.handle(world);}
+                finally{lock.setTo(original,false);}
+                return;
+            }
+        }
+        packet.handle(world);
     }
 
     public static boolean allowPacket(ServerPlayer sender,APacketBase packet) {
@@ -93,10 +128,15 @@ public final class MtsPacketGuard {
             if(!mayUse&&(!interaction.hg$rightClick()||interaction.hg$leftClick()))return false;
             if(target instanceof PartSeat seat&&!canBoard(sender,registration,body,seat))return false;
             if(!(target instanceof PartSeat)&&!mayUse)return false;
-            // Native tools may remove or customize parts. A named driving key
-            // does not grant that management right or a second ownership ledger.
+            // Native tools include whole-body packing, key replacement and
+            // variant customization. Those paths do not commit through this
+            // registration's escrow, even when used by its owner. Real part
+            // installation follows the native slot validation and consumes
+            // its original held stack; only an owner/renter may perform it.
             var held=WrapperPlayer.getWrapperFor(sender).getHeldStack().getItem();
-            return !(held instanceof IItemEntityInteractable)||VehicleOwnershipService.mayManage(sender,registration);
+            if(held instanceof IItemEntityInteractable)return registration.trip()==null
+                    &&VehicleOwnershipService.mayManage(sender,registration)&&jerrycanFill(sender,target,interaction);
+            return !(held instanceof AItemPart)||VehicleOwnershipService.mayManage(sender,registration);
         }
         if(packet instanceof PacketEntityVariableSet||packet instanceof PacketEntityVariableIncrement||packet instanceof PacketEntityVariableToggle){
             if(!controller)return false;
@@ -133,6 +173,25 @@ public final class MtsPacketGuard {
         // Inventory/part replacement, key changes, fuel deltas, movement and
         // unknown mutating packets are synchronization, never client authority.
         return false;
+    }
+
+    /** The inspected native vehicle branch consumes a filled original can's
+     * fluid tag after transferring exactly 1,000 units. Tank/crafter links,
+     * packing tools, part-slot clicks and creative fuel are outside this path. */
+    private static boolean jerrycanFill(ServerPlayer sender,AEntityA_Base target,MtsInteractionPacketAccess interaction){
+        if(sender.isCreative()||!interaction.hg$rightClick()||interaction.hg$leftClick()
+                ||!(target instanceof EntityVehicleF_Physics vehicle))return false;
+        var stack=WrapperPlayer.getWrapperFor(sender).getHeldStack();var held=stack.getItem();
+        if(stack.getSize()!=1||held==null||held.getClass()!=ItemPartInteractable.class
+                ||((ItemPartInteractable)held).definition.interactable==null
+                ||((ItemPartInteractable)held).definition.interactable.interactionType!=JSONPart.InteractableComponentType.JERRYCAN
+                ||vehicle.partSlotBoxes.keySet().stream().anyMatch(box->box.localCenter.equals(interaction.hg$hitBoxLocalCenter()))
+                ||vehicle.collisionBoxes.stream().noneMatch(box->box.localCenter.equals(interaction.hg$hitBoxLocalCenter())))return false;
+        var data=stack.getData();if(data==null)return false;
+        String fluid=data.getString("jerrycanFluid");double level=vehicle.fuelTank.getFluidLevel();
+        return !fluid.isEmpty()&&InterfaceManager.coreInterface.isFluidValid(fluid)&&Double.isFinite(level)&&level>=0
+                &&level+1000<=vehicle.fuelTank.getMaxLevel()
+                &&vehicle.checkFuelTankCompatibility(fluid)==AEntityVehicleE_Powered.FuelTankResult.VALID;
     }
 
     private record Control(ComputedVariable variable,double low,double high,boolean toggle){

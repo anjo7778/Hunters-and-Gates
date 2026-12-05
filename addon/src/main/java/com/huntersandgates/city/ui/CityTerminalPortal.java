@@ -11,8 +11,11 @@ import com.huntersandgates.transport.service.PrivateAirService;
 import com.huntersandgates.transport.service.PrivateAircraftService;
 import com.huntersandgates.transport.service.VehicleOwnershipService;
 import com.huntersandgates.transport.service.VehicleRecoveryService;
+import com.huntersandgates.transport.service.NativeVehicleAcquisition;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.huntersandgates.transport.vehicle.RoadTrafficServer;
+import com.huntersandgates.transport.vehicle.RoadVehicleBackends;
+import com.huntersandgates.transport.vehicle.RoadVehicleCatalog;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.util.*;
 import net.minecraft.server.level.ServerPlayer;
@@ -70,6 +73,7 @@ public final class CityTerminalPortal {
             case "cancel_ticket" -> TransportService.cancelTrip(player.server,player.getUUID(),UUID.fromString(r.target())).message();
             case "vehicle_owner" -> selectVehicleOwner(player,r.target());
             case "vehicle_buy" -> buyVehicle(player,f,r);
+            case "vehicle_register" -> CityVehicleRegistrationCommands.review(player,f.id(),r.target(),r.value());
             case "vehicle_used_buy" -> buyUsedVehicle(player,f,r);
             case "vehicle_used_sell" -> VehicleOwnershipService.sellUsed(player,f.id(),UUID.fromString(r.target()),Long.parseLong(r.value())).message();
             case "aircraft_buy" -> buyAircraft(player,f,r);
@@ -226,17 +230,18 @@ public final class CityTerminalPortal {
         UUID guild=vehicleOwner(player);return guild==null?PrivateAircraftService.purchase(player,f.id(),r.target(),Long.parseLong(r.value())).message()
                 :PrivateAircraftService.purchaseGuild(player,guild,f.id(),r.target(),Long.parseLong(r.value())).message();
     }
-    private static boolean roadVehicle(String model){return TransportService.OFFERS.stream().anyMatch(o->o.model().equals(model));}
+    private static boolean roadVehicle(String model){return RoadVehicleCatalog.display(model)!=null;}
+    private static String vehicleName(String model){var offer=RoadVehicleCatalog.display(model);return offer==null?model:offer.name();}
     private static String collectVehicle(ServerPlayer player,UUID id){
         var state=TransportService.state(player.server);var vehicle=state==null?null:state.vehicle(id);if(vehicle==null)return "That vehicle registration is unavailable.";
-        if(roadVehicle(vehicle.model()))return net.neoforged.fml.ModList.get().isLoaded("automobility")
+        if(roadVehicle(vehicle.model()))return RoadVehicleBackends.available()
                 ?RoadTrafficServer.collect(player,id).message():"The native road vehicle engine is unavailable.";
         if(net.neoforged.fml.ModList.get().isLoaded("simpleplanes")&&PrivateAircraftService.supported(vehicle.model()))return PrivateAircraftService.collect(player,id).message();
         return "Collect this vehicle through its native service.";
     }
     private static String storeVehicle(ServerPlayer player,UUID id,String facility){
         var state=TransportService.state(player.server);var vehicle=state==null?null:state.vehicle(id);if(vehicle==null)return "That vehicle registration is unavailable.";
-        if(roadVehicle(vehicle.model()))return net.neoforged.fml.ModList.get().isLoaded("automobility")
+        if(roadVehicle(vehicle.model()))return RoadVehicleBackends.available()
                 ?RoadTrafficServer.store(player,id).message():"The native road vehicle engine is unavailable.";
         if(net.neoforged.fml.ModList.get().isLoaded("simpleplanes")&&PrivateAircraftService.supported(vehicle.model()))return PrivateAircraftService.store(player,id,facility).message();
         return "Store this vehicle through its native service.";
@@ -258,14 +263,24 @@ public final class CityTerminalPortal {
         }
         if(f.kind()==FacilityKind.DEALERSHIP){
             var storage=plan.bySite(f.site()).stream().filter(v->(v.kind()==FacilityKind.GARAGE||v.kind()==FacilityKind.PARKING)&&InfrastructureServer.isReady(player.serverLevel(),v.id())&&CityLifeService.canUseGarage(player,v.id())).sorted(Comparator.comparing(v->v.kind()!=FacilityKind.PARKING)).findFirst();
+            if(RoadVehicleBackends.mtsAvailable()){
+                var originalModel=NativeVehicleAcquisition.model(player.getOffhandItem());
+                if(originalModel!=null&&storage.isPresent()&&NativeVehicleAcquisition.mayRegister(player,f.id(),storage.get().id()))
+                    rows.add(new Row("Register original · "+vehicleName(originalModel),
+                            List.of("Personal ownership · one original vehicle from your off hand", "Collection: "+storage.get().address(),
+                                    "Review the original to prepare its explicit registration command."),
+                            List.of(new Action("Review original","vehicle_register",storage.get().id(),originalModel))));
+                else rows.add(row("Original vehicle registration",List.of("Put one supported original vehicle item in your off hand.",
+                        "Registration uses your personal ownership and a completed local garage or public parking.")));
+            }
             for(var offer:TransportService.OFFERS)rows.add(new Row(offer.name(),List.of(offer.price()+" gold · "+offer.seats()+" seat(s)",storage.map(v->"Collection: "+v.address()).orElse("The local garage is still under construction")),storage.map(v->List.of(new Action("Buy vehicle","vehicle_buy",offer.model(),v.id()))).orElse(List.of())));
             for(var used:VehicleOwnershipService.used(player,f.id())){
                 var parking=plan.facility(used.garage()).orElseThrow();
-                rows.add(new Row("Used · "+used.model(),List.of(used.price()+" gold · condition "+used.condition()+"% · "+used.odometer()+" m","Collection: "+parking.address(),"Includes this vehicle's existing installed parts"),List.of(new Action("Buy used · "+used.price(),"vehicle_used_buy",used.registration().toString(),Long.toString(used.price())))));
+                rows.add(new Row("Used · "+vehicleName(used.model()),List.of(used.price()+" gold · condition "+used.condition()+"% · "+used.odometer()+" m","Collection: "+parking.address(),"Includes this vehicle's existing installed parts"),List.of(new Action("Buy used · "+used.price(),"vehicle_used_buy",used.registration().toString(),Long.toString(used.price())))));
             }
             if(state!=null)for(var vehicle:state.vehicles()){
                 long price=VehicleOwnershipService.buybackQuote(player,f.id(),vehicle.id());if(price<1)continue;
-                rows.add(new Row("Sell · "+vehicle.model(),List.of("Buyback: "+price+" gold to the registered owner", "Includes installed parts; all cargo must be removed", "Registration "+vehicle.id()),List.of(new Action("Sell · "+price+" gold","vehicle_used_sell",vehicle.id().toString(),Long.toString(price)))));
+                rows.add(new Row("Sell · "+vehicleName(vehicle.model()),List.of("Buyback: "+price+" gold to the registered owner", "Includes installed parts; all cargo must be removed", "Registration "+vehicle.id()),List.of(new Action("Sell · "+price+" gold","vehicle_used_sell",vehicle.id().toString(),Long.toString(price)))));
             }
         }
         if(aircraft)for(var offer:PrivateAircraftService.offers())if(PrivateAircraftService.supports(offer.model(),f)&&PrivateAircraftService.mayUseFacility(player,f))
@@ -276,7 +291,7 @@ public final class CityTerminalPortal {
             boolean air=!roadVehicle(vehicle.model());List<Action> actions=new ArrayList<>();
             if(vehicle.garage().equals(f.id())&&vehicle.status()==VehicleStatus.STORED)actions.add(new Action("Collect vehicle","vehicle_collect",vehicle.id().toString(),""));
             if(vehicle.status()!=VehicleStatus.STORED&&(air?PrivateAircraftService.supports(vehicle.model(),f):f.kind()==FacilityKind.GARAGE||f.kind()==FacilityKind.PARKING))actions.add(new Action("Store vehicle","vehicle_store",vehicle.id().toString(),""));
-            rows.add(new Row(vehicle.model(),List.of(label(vehicle.status().name())+" · condition "+vehicle.condition()+"%",(vehicle.owner().kind()==ActorKind.GUILD?"Native guild fleet · ":"Registration ")+vehicle.id(),"Storage: "+plan.facility(vehicle.garage()).map(InfrastructurePlan.Facility::address).orElse(vehicle.garage())),actions));
+            rows.add(new Row(vehicleName(vehicle.model()),List.of(label(vehicle.status().name())+" · condition "+vehicle.condition()+"%",(vehicle.owner().kind()==ActorKind.GUILD?"Native guild fleet · ":"Registration ")+vehicle.id(),"Storage: "+plan.facility(vehicle.garage()).map(InfrastructurePlan.Facility::address).orElse(vehicle.garage())),actions));
             if(air){var status=PrivateAircraftService.status(player,vehicle.id());rows.add(row("Aircraft status",List.of(status.message(),"Engine: "+status.engine()+" · fuel items "+status.fuelItems()+" · burn ticks "+status.burnTicks())));}
             if(player.getUUID().equals(vehicle.renter()))rows.add(new Row("Rental return",List.of("Paid through society day "+vehicle.rentalUntil()),List.of(new Action("Return rental","vehicle_return",vehicle.id().toString(),""))));
             else{
@@ -289,7 +304,7 @@ public final class CityTerminalPortal {
         for(var vehicle:VehicleRecoveryService.nearby(player).stream().filter(v->roadVehicle(v.model())).limit(4).toList())
             for(var destination:VehicleRecoveryService.destinations(player,vehicle.id()).stream().limit(4).toList()){
                 var quote=VehicleRecoveryService.quote(player,vehicle.id(),destination.id());if(!quote.available())continue;
-                rows.add(new Row("Roadside recovery · "+vehicle.model(),List.of("To "+destination.address(),quote.fare()+" gold · "+quote.seconds()+" game seconds", "Keeps the original vehicle, installed parts and cargo"),List.of(new Action("Recover · "+quote.fare(),"vehicle_recover",vehicle.id().toString(),destination.id()+"|"+quote.fare()))));
+                rows.add(new Row("Roadside recovery · "+vehicleName(vehicle.model()),List.of("To "+destination.address(),quote.fare()+" gold · "+quote.seconds()+" game seconds", "Keeps the original vehicle, installed parts and cargo"),List.of(new Action("Recover · "+quote.fare(),"vehicle_recover",vehicle.id().toString(),destination.id()+"|"+quote.fare()))));
             }
         for(var vehicle:VehicleRecoveryService.recoveries(player)){
             var status=VehicleRecoveryService.status(player.serverLevel(),vehicle.id());

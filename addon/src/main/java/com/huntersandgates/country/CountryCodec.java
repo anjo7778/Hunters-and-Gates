@@ -24,6 +24,13 @@ public final class CountryCodec {
                 var country = raw.getAsJsonObject(); ints(country, "id"); strings(country, "name", "government", "association");
                 ints(object(country, "bounds"), "minX", "minZ", "maxX", "maxZ");
                 var policy = object(country, "policy"); strings(policy, "border"); flags(policy, "migrationAllowed", "internationalAid");
+                // Only the absent whole extension denotes an old checkpoint.
+                // A present null, partial or malformed policy is never defaulted.
+                if (!policy.has("roadPolicy")) policy.add("roadPolicy", GSON.toJsonTree(CountryModel.RoadPolicy.defaults()));
+                var road = object(policy, "roadPolicy");
+                strings(road, "trafficSide", "supplyRegion"); flags(road, "importsAllowed");
+                CountryModel.TrafficSide.valueOf(road.get("trafficSide").getAsString());
+                CountryModel.SupplyRegion.valueOf(road.get("supplyRegion").getAsString());
                 for (var value : array(country, "cities", 9)) {
                     var city = value.getAsJsonObject(); ints(city, "id", "x", "z", "radius"); strings(city, "name"); flags(city, "capital");
                 }

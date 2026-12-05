@@ -2,6 +2,7 @@ package com.huntersandgates.client.settings;
 
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel.BorderPolicy;
+import com.huntersandgates.country.CountryModel.RoadPolicy;
 import com.huntersandgates.country.CountryServer.*;
 import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.society.network.SocietyView.*;
@@ -12,9 +13,9 @@ import static org.junit.jupiter.api.Assertions.*;
 final class TabletHomeDataTest {
     @Test void identityUsesNationalityAndActualResidenceSeparately(){
         var origin=new CountryView(1,"Origin","Government","Association",0,0,100,100,
-                BorderPolicy.OPEN,true,true,List.of(new CityView(0,"Capital",10,10,24,true)),1,0,0,0,0,0,List.of());
+                BorderPolicy.OPEN,true,true,RoadPolicy.defaults(),List.of(new CityView(0,"Capital",10,10,24,true)),1,0,0,0,0,0,List.of());
         var home=new CountryView(2,"Residence","Government","Association",100,0,200,100,
-                BorderPolicy.OPEN,true,true,List.of(new CityView(0,"Capital",110,10,24,true),
+                BorderPolicy.OPEN,true,true,RoadPolicy.defaults(),List.of(new CityView(0,"Capital",110,10,24,true),
                 new CityView(1,"Port",140,40,20,false)),0,1,0,0,0,0,List.of());
         var snapshot=new com.huntersandgates.country.CountryServer.Snapshot(1,true,false,CountryConfig.defaults(),
                 List.of(origin,home),List.of(),new CitizenView(1,2,1,0),2,0,"");

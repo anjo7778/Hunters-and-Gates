@@ -3,6 +3,9 @@ package com.huntersandgates.client.settings;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel.BorderPolicy;
 import com.huntersandgates.country.CountryModel.Relation;
+import com.huntersandgates.country.CountryModel.RoadPolicy;
+import com.huntersandgates.country.CountryModel.SupplyRegion;
+import com.huntersandgates.country.CountryModel.TrafficSide;
 import com.huntersandgates.country.CountryServer.*;
 import com.huntersandgates.country.network.CountryNetwork;
 import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
@@ -41,6 +44,7 @@ public final class CountryScreen extends Screen {
     private boolean draftPhysicalCities;
     private final Map<String, String> creationInputs = new HashMap<>();
     private final Map<Integer, EditDraft> drafts = new HashMap<>();
+    private final Map<Integer, RoadDraft> roadDrafts = new HashMap<>();
     private Snapshot snapshot;
     private Page page = Page.OVERVIEW;
     private int selected = -1;
@@ -75,6 +79,7 @@ public final class CountryScreen extends Screen {
                              boolean aid, long revision) {
         Edit value(int country) { return new Edit(country, name, capital, border, migration, aid); }
     }
+    private record RoadDraft(RoadPolicy road, long revision) {}
 
     private CountryScreen(Screen parent, CountryConfig config, Consumer<CountryConfig> commit) {
         this(parent, config, commit, false, null);
@@ -289,10 +294,14 @@ public final class CountryScreen extends Screen {
             if (snapshot != null) drafts.entrySet().removeIf(entry -> snapshot.countries().stream()
                     .filter(country -> country.id() == entry.getKey()).findFirst()
                     .map(country -> entry.getValue().value(country.id()).equals(baseline(country))).orElse(false));
+            if (snapshot != null) roadDrafts.entrySet().removeIf(entry -> snapshot.countries().stream()
+                    .filter(country -> country.id() == entry.getKey()).findFirst()
+                    .map(country -> entry.getValue().road().equals(country.road())).orElse(false));
             snapshot = reply.snapshot();
-            if (reply.status().equals("loaded")) { drafts.clear(); conflict = false; }
+            if (reply.status().equals("loaded")) { drafts.clear(); roadDrafts.clear(); conflict = false; }
             else if (reply.status().equals("applied")) {
                 if (pendingAction.equals("edit")) drafts.remove(pendingCountry);
+                if (pendingAction.equals("road")) roadDrafts.remove(pendingCountry);
                 conflict = false;
             }
             if (selectedCountry() == null && snapshot != null && !snapshot.countries().isEmpty()) {
@@ -564,6 +573,10 @@ public final class CountryScreen extends Screen {
                         : "Only the singleplayer world owner can edit these laws. Your own residence requests are available under City sites."));
         list.row(new NamesRow(country));
         list.row(new LawsRow(country));
+        list.row(new RoadSideRow(country));
+        list.row(new RoadRegionRow(country));
+        list.row(new RoadImportsRow(country));
+        list.row(new RoadApplyRow(country));
         list.row(new InfoRow(country.government(), country.association()));
         list.row(new InfoRow("Fixed boundaries", "X " + country.minX() + " to " + country.maxX()
                 + " • Z " + country.minZ() + " to " + country.maxZ() + " • " + country.cities().size() + " planned city sites"));
@@ -610,6 +623,19 @@ public final class CountryScreen extends Screen {
         });
     }
     private void changeDraft(CountryView country, EditDraft value) { drafts.put(country.id(), value); updateButtons(); }
+    private RoadDraft roadDraft(CountryView country) {
+        return roadDrafts.computeIfAbsent(country.id(), ignored -> new RoadDraft(country.road(), snapshot.revision()));
+    }
+    private void changeRoadDraft(CountryView country, RoadPolicy road) {
+        var old = roadDraft(country);
+        roadDrafts.put(country.id(), new RoadDraft(road, old.revision()));
+        rebuildPreservingScroll();
+    }
+    private void applyRoadDraft(CountryView country) {
+        var draft = roadDraft(country);
+        if (!canEdit() || draft.revision() != snapshot.revision() || draft.road().equals(country.road())) return;
+        CountryClient.applyRoad(this, draft.revision(), new RoadEdit(country.id(), draft.road()));
+    }
     private static boolean validNames(EditDraft draft) { return validName(draft.name()) && validName(draft.capital()); }
     private static boolean validName(String value) {
         return value != null && !value.isBlank() && value.length() <= 48 && value.codePoints().noneMatch(Character::isISOControl);
@@ -834,5 +860,53 @@ public final class CountryScreen extends Screen {
             }, canEdit());
         }
         @Override String detail() { return "All law changes are checked by the server when applied."; }
+    }
+
+    private final class RoadSideRow extends Row {
+        RoadSideRow(CountryView country) {
+            super("Traffic side");
+            button(CountryPresentation.trafficSide(roadDraft(country).road().trafficSide()),
+                    "Choose the side explicitly; it is never inferred from the country's name.", () -> {
+                        var road = roadDraft(country).road();
+                        changeRoadDraft(country, new RoadPolicy(next(road.trafficSide(), TrafficSide.values()), road.supplyRegion(), road.importsAllowed()));
+                    }, canEdit());
+        }
+        @Override String detail() { return "Regional vehicle selection requires an explicit Left or Right policy."; }
+    }
+    private final class RoadRegionRow extends Row {
+        RoadRegionRow(CountryView country) {
+            super("Vehicle supply region");
+            button(CountryPresentation.supplyRegion(roadDraft(country).road().supplyRegion()),
+                    "Choose the preferred supplier region for new vehicles.", () -> {
+                        var road = roadDraft(country).road();
+                        changeRoadDraft(country, new RoadPolicy(road.trafficSide(), next(road.supplyRegion(), SupplyRegion.values()), road.importsAllowed()));
+                    }, canEdit());
+        }
+        @Override String detail() { return "A supplier preference for new acquisitions. Existing registered vehicles retain their original models."; }
+    }
+    private final class RoadImportsRow extends Row {
+        RoadImportsRow(CountryView country) {
+            super("Vehicle imports");
+            button(roadDraft(country).road().importsAllowed() ? "Imports allowed" : "Regional supply",
+                    "Allow qualified stock from outside the selected supplier region; border rules still apply.", () -> {
+                        var road = roadDraft(country).road();
+                        changeRoadDraft(country, new RoadPolicy(road.trafficSide(), road.supplyRegion(), !road.importsAllowed()));
+                    }, canEdit());
+        }
+        @Override String detail() { return "Qualified vehicles from other supplier regions may be acquired through available paid stock."; }
+    }
+    private final class RoadApplyRow extends Row {
+        private final CountryView country;
+        RoadApplyRow(CountryView country) {
+            super("Save road policy"); this.country = country;
+            var draft = roadDraft(country);
+            button("Apply road policy", "Apply these road settings for the selected country.", () -> applyRoadDraft(country),
+                    canEdit() && draft.revision() == snapshot.revision() && !draft.road().equals(country.road()));
+        }
+        @Override String detail() {
+            return roadDraft(country).revision() != snapshot.revision()
+                    ? "This road draft is out of date. Reload current records before applying."
+                    : "Active road trips must finish before a change is accepted. Names and other laws are saved separately.";
+        }
     }
 }

@@ -3,6 +3,8 @@ package com.huntersandgates.transport.service;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.service.TransportState.*;
+import com.huntersandgates.transport.vehicle.RoadVehicleBackends;
+import com.huntersandgates.transport.vehicle.RoadVehicleCatalog;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import net.minecraft.server.MinecraftServer;
@@ -16,7 +18,8 @@ public final class NpcVehicleTrips {
         var state=TransportService.state(server);var from=InfrastructureServer.facility(server.overworld(),origin).orElse(null);
         if(state==null||from==null||actor.kind()!=ActorKind.CIVILIAN&&actor.kind()!=ActorKind.HUNTER)return null;
         return state.vehicles().stream().filter(v->v.status()==VehicleStatus.STORED&&v.trip()==null&&v.renter()==null&&v.condition()>0
-                        &&TransportService.OFFERS.stream().anyMatch(offer->offer.model().equals(v.model()))
+                        &&RoadVehicleBackends.forModel(v.model())!=null&&RoadVehicleCatalog.display(v.model())!=null
+                        &&(!RegionalRoadVehicles.nativeModel(v)||RegionalRoadVehicles.ready(v))
                         &&VehicleOwnershipService.ownedByActor(server,actor,v))
                 .filter(v->{var garage=InfrastructureServer.facility(server.overworld(),v.garage()).orElse(null);
                     return garage!=null&&garage.entrance().distSqr(from.entrance())<=1024*1024;})
@@ -25,7 +28,7 @@ public final class NpcVehicleTrips {
     }
     /** Null means no suitable private car; the ordinary funded public itinerary remains available. */
     public static TransportService.TripResult tryRequest(MinecraftServer server,Actor actor,String origin,String destination,Purpose purpose,long budget){
-        if(purpose==Purpose.FREIGHT||purpose==Purpose.EMERGENCY||!ModList.get().isLoaded("automobility"))return null;
+        if(purpose==Purpose.FREIGHT||purpose==Purpose.EMERGENCY||!RoadVehicleBackends.available())return null;
         var state=TransportService.state(server);var vehicle=availableOwnedVehicle(server,actor,origin);
         var from=InfrastructureServer.facility(server.overworld(),origin).orElse(null);var to=InfrastructureServer.facility(server.overworld(),destination).orElse(null);
         if(state==null||vehicle==null||from==null||to==null||from.entrance().distSqr(to.entrance())<64*64)return null;
@@ -34,6 +37,8 @@ public final class NpcVehicleTrips {
         var road=TransportService.quote(server,vehicle.garage(),destination,TransportState.MAX_MONEY,Set.of(Mode.TAXI));
         if(!road.available()||road.legs().size()!=1)return null;
         Route surveyed=road.legs().getFirst();
+        if(RegionalRoadVehicles.nativeModel(vehicle)&&!RegionalRoadVehicles.routeReady(server.overworld(),vehicle,surveyed,
+                TransportService.roadPath(server.overworld(),surveyed)))return null;
         if(!origin.equals(vehicle.garage())){
             var approach=TransportService.quote(server,origin,vehicle.garage(),0,Set.of(Mode.WALK));
             if(approach.available()&&approach.legs().size()<=2)itinerary.addAll(approach.legs());

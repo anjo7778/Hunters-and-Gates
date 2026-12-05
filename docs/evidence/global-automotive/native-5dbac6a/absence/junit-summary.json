@@ -1,0 +1,1884 @@
+{
+  "cases": 962,
+  "failed": 0,
+  "files": [
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.AnimatedEffectTest.xml",
+      "sha256": "aa6fc4b52fbfc07b248747f22e70c68176a274b8b4d192185940cd113fca43e9",
+      "size": 1029,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.AppearanceProjectTest.xml",
+      "sha256": "5604a17a3b43bd257fd19139b29c6001693d1d13d571701b8cd903d8ccf52f34",
+      "size": 1090,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.CreatureMeshTest.xml",
+      "sha256": "13e660e07fc611fbb98855369c68ba49eebeca2489221339f4a0afb830fbb25b",
+      "size": 666,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.EffectMeshTest.xml",
+      "sha256": "12dbb079a71b4f5eabdac2a2531dbad9b97f2655108e138c5371aa882b94e40c",
+      "size": 1037,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.EquipmentAppearanceTest.xml",
+      "sha256": "3673bee9cb553c1808c1b0b34622fe5d12ad18e3b48b19b46eb0e3c4022dd2d5",
+      "size": 772,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.EquipmentLayersTest.xml",
+      "sha256": "bf4225ef52696a82b1a5ffeab3ee45a5ba48b3523ee57c309e5883876946467e",
+      "size": 762,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.FaceAnimationTest.xml",
+      "sha256": "7ada9a5c514ae203d9d66988151f1a4c1c5cbf8b40c7b5798d8f99ba6552dde1",
+      "size": 738,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.GateAppearanceTest.xml",
+      "sha256": "1450307e578fccdc79f31b976d56e2ec2e65f95d97e35ab10abf557974b8c762",
+      "size": 1030,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.GateInspectionTest.xml",
+      "sha256": "48ad2e84308b2723300c7cfbc7dd434549f7f8e07f28c401e06d42719b4282f3",
+      "size": 759,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.MeshPreparationCacheTest.xml",
+      "sha256": "8be2dceb46c4b4b5b2b1188cd4e000eb4bcc05dbd4080407481cff6d2c0d215d",
+      "size": 687,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.PaintedJudgmentMaskTest.xml",
+      "sha256": "82edba488ebc16e13b902513d7834d6e6e6b19497b89306fb6cd68d6fe235f63",
+      "size": 633,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.PowerIconCatalogTest.xml",
+      "sha256": "238da6de1b268456777f244dd17ca712ea7bea07846157cdb3d15f61f587badf",
+      "size": 748,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.SansAppearanceTest.xml",
+      "sha256": "1efe8fa99dad5077a80cf6d087b4fc98b3ca1f92963b2fb2f21ab746f61f686a",
+      "size": 911,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.SansEyePulseTest.xml",
+      "sha256": "c04b18bb3709431b7683b71e829449a4687143872b6ff2250dc02f779945caf7",
+      "size": 590,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.SansEyeSettingsTest.xml",
+      "sha256": "6691a24c523f06ee843df2807ccf1a078d826ea12ed858b2c879323ade4ac406",
+      "size": 1037,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.SkinPngRulesTest.xml",
+      "sha256": "d8123cac71d7638d6f48be28f6a1ddd4f02490d6beeeb008ab653c6f1672c3a4",
+      "size": 860,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.SkinShellEdgesTest.xml",
+      "sha256": "c820ab780aa69bdfd411ed9634ad042ff6da4f0b79786bd9e62016aff175d07c",
+      "size": 1026,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.appearance.SlsIconPinTest.xml",
+      "sha256": "7bc4e4636958a657549a82b93ee6837630c5b61ce37852e5b2f76bbf9b8ce68c",
+      "size": 464,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.bestiary.LargeMonsterRigTest.xml",
+      "sha256": "35146d36efd3ba195ae3e1ca1835d9221296bca77e84a0aee313cace72f4a1f8",
+      "size": 620,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.bestiary.MonsterAttackCycleTest.xml",
+      "sha256": "fe5ea2088fa6b21383cfe3defd510f1ee49f23c67a2b885b7d97c5814d52cf40",
+      "size": 929,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.bestiary.SlimeRigTest.xml",
+      "sha256": "3a4ebb0e48529d19a616a47f730046b60720d36fc7d41e80276f1b89deac1e6f",
+      "size": 608,
+      "skipped": 0
+    },
+    {
+      "cases": 8,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.city.infrastructure.ModernFeatureOrderTest.xml",
+      "sha256": "612f5c8e92c460ce569ca8d8579aed4c3f0cc7935ff91784abfdb60a05a78ed6",
+      "size": 1802,
+      "skipped": 0
+    },
+    {
+      "cases": 20,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.citylife.CityLifeStateTest.xml",
+      "sha256": "33fbf05b15a591c625272802c5c80d6dee4bcada350e82496cead744ef2831b8",
+      "size": 3457,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.PhoneCivicLayoutTest.xml",
+      "sha256": "3e3ae624cdb8cdc0bf380077a0afd4419a8967a88053fb0b038829e997a7aa64",
+      "size": 618,
+      "skipped": 0
+    },
+    {
+      "cases": 13,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.controls.ControlPlanTest.xml",
+      "sha256": "2f9d3d8d0b68f8cbd9a3fc040c02eb7c4009ce68e7dee6c6f601f006439bba8e",
+      "size": 2375,
+      "skipped": 0
+    },
+    {
+      "cases": 7,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.controls.NativeOptionsFileTest.xml",
+      "sha256": "3233fb24674baf2528949735f1da36989da26b1b816dda1ec38cb48f0e4e08db",
+      "size": 1488,
+      "skipped": 0
+    },
+    {
+      "cases": 7,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.AcademyArchiveTest.xml",
+      "sha256": "a93826b0ce5847bf0ed9fef853439d7141e8113efa8bc7e6314f6318d2ecd605",
+      "size": 1436,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.AvailabilityPresentationTest.xml",
+      "sha256": "453b21459b204a846e7907a692c5f0436d1788472ae859bf3089f3be75d8af62",
+      "size": 798,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.AwakeningPresentationTest.xml",
+      "sha256": "9e87fe28a199ac3547d7f1a427086483f9d24b8b5cc9a7370df6c398286344f8",
+      "size": 648,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.ChoiceLayoutTest.xml",
+      "sha256": "6f1de1d627967932433f599eaeb76b9ab2ba545052270b4f2555c0655171d82c",
+      "size": 478,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.CivicInputStyleTest.xml",
+      "sha256": "b8cda2e93b9500dd5707d0f0ac5f0b90ea861589b0c411bfaf370b1bc7fa94a5",
+      "size": 626,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.CivicLayoutTest.xml",
+      "sha256": "618b8670c06c86f8e334e9f125d6458240ac4cf19f8d6a4027c9a5ce60b890bb",
+      "size": 1058,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.CivicStyleTest.xml",
+      "sha256": "35c0b8a43994b74b9b1b2979a76bebf64ad029e5485f282337a85b2f8c97f30c",
+      "size": 751,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.CivicTabsTest.xml",
+      "sha256": "ed8b3f6894f1f5bc1b39fb6e27c98c93b63047d5c863d947a63684b6f296ba3a",
+      "size": 620,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.CountryPresentationTest.xml",
+      "sha256": "2dab47fa36892c6c122e66c35ab00d0642875563e242c3637952e65b07ec73d7",
+      "size": 790,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.IncidentCommandFeedbackTest.xml",
+      "sha256": "011061501a0fe1c5a78fca66b5b007eccbd6fadd77b83b7805e669a161fb4f37",
+      "size": 658,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.IncidentCommandTest.xml",
+      "sha256": "25029e2ef1783b391d0503e4c2568be7d12d40a70f5a67c7b782b0d9974ece08",
+      "size": 770,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.IncidentPickerLayoutTest.xml",
+      "sha256": "75ba83bb317fb0ccf8de12c36bd7b70961c04e0bea8cf99015840d6412a9ba1c",
+      "size": 660,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.ItemMetadataTest.xml",
+      "sha256": "916d7f3c67e7de00f463260e844c3ce1e6325b0f2f1022e3f8fdcd8a56173476",
+      "size": 628,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.MarketInspectionTest.xml",
+      "sha256": "940ebe87476fc16fae5fe3adcd714ffa83cd9abcec0a6a496b357b7d2277e3bf",
+      "size": 817,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.MasteryPresentationTest.xml",
+      "sha256": "8d7fc0ef27ab3cc89e5154cb136a2748184262614559aa01bccab35223dfbe62",
+      "size": 794,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.NativeCombatLayoutTest.xml",
+      "sha256": "d9ecf726dbbf0f5bbce6b75852dfbbb330163b6ba347324bb2c9bc1b23d2ec78",
+      "size": 781,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.NativeHubPaletteTest.xml",
+      "sha256": "24ab38077bdefab1659b51b37ed51dd189f3422a77a41228a6d54b8e849b11ad",
+      "size": 972,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.NativeHubViewportTest.xml",
+      "sha256": "3d03eac291610ee5070206e5115ef834656c7214b255e577481e3898922132f8",
+      "size": 644,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.ServiceRecordDataTest.xml",
+      "sha256": "07cc3d16bf5d1157a29919e5034227d917f43d32cf6641235d3bf717d929d61f",
+      "size": 678,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.SettingsGlyphsTest.xml",
+      "sha256": "47971063f62341abb5b82a74b684a5402ffc644a57c73fccc4047905e85cc347",
+      "size": 614,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.SettingsLayoutTest.xml",
+      "sha256": "5454549b01011a9166bfc2c03d3a1706c007fac2890dfc1265c51ca087b2583c",
+      "size": 640,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.SocietyCardStyleTest.xml",
+      "sha256": "262bf64677ef31b7356824374d279e136566d470a6dfb2695ce0dc95aafacb89",
+      "size": 1090,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.SocietyDashboardTest.xml",
+      "sha256": "db07ac647f9f73f222b612e6ee582898ccb5b981da14962ac0e70ebcc1aea0cb",
+      "size": 794,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.SocietyDetailTest.xml",
+      "sha256": "3b0129f31fae6bd444ad371facc98d4b30f1987e4964835c82e891013a5fe4d7",
+      "size": 780,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.SocietyNetworkUxTest.xml",
+      "sha256": "67185637324d00595d0db7b5faf259bd1e3445299396ad44c529c57c1e4b9179",
+      "size": 907,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.SocietyOverviewTest.xml",
+      "sha256": "ba02f299ad9577cd70c29c06b49c7b9d7a3e6622edc31d71268c964f86e5710e",
+      "size": 797,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.SocietyPageLayoutTest.xml",
+      "sha256": "40f0a49843e86898b5c7afcfe54338a4261550c7f5cbaeebb79a773c317b5aa0",
+      "size": 782,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.SocietyTournamentGuildTest.xml",
+      "sha256": "5e7865c3958eb8e4a966ad37e7c1eabb43ebd86954d32985110c257434f5be16",
+      "size": 992,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.TabletHomeDataTest.xml",
+      "sha256": "5f3a33a8a1a3a7e908bcd02d5e9e7827967b646e68098e8b997847f6e73bb0c2",
+      "size": 641,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.client.settings.TabletResponsiveGridTest.xml",
+      "sha256": "a56269a90a3a42700c68c822c0c51bcfb03c4177984957af039de6809e8683f3",
+      "size": 806,
+      "skipped": 0
+    },
+    {
+      "cases": 9,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.country.CountryInitialCitySitesTest.xml",
+      "sha256": "7820a3ec0efdb4eaf69dbb3d1b569b48e751429bdb2d576c3dc3b81e057e5684",
+      "size": 1910,
+      "skipped": 0
+    },
+    {
+      "cases": 10,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.country.CountryStateTest.xml",
+      "sha256": "c577df96f0fc5cf44903d33d85f7ef153925bac99df1f5c4a7a0519db6b28367",
+      "size": 1893,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.country.NewWorldCountryHandoffTest.xml",
+      "sha256": "994c399a51c60a277835c9dda00c64bfa00bada2e7580f442023bc1eb7bf08a0",
+      "size": 661,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.endgame.SanctuaryPracticeTest.xml",
+      "sha256": "fea62ba33eaf0fd84441a73193b1b751dc16cf4fb05edf64386538436c44b295",
+      "size": 587,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.equipment.EquipmentPriceRulesTest.xml",
+      "sha256": "959e863e131663425059827f6ebf3539e05316ae92ef1d7bc18b9e0580cbd73c",
+      "size": 787,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.equipment.EvolutionRulesTest.xml",
+      "sha256": "08d6d77663bbe4a11b7fa3f7497e9c38007e943e8397493169041520586980bb",
+      "size": 612,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.equipment.ExceptionalCrystalRulesTest.xml",
+      "sha256": "66f28b080d78a919672845c93e09185176c82da6a1f716962312863468feef1a",
+      "size": 627,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.equipment.ExceptionalTreasureRulesTest.xml",
+      "sha256": "cee2a2a0445025074f8dc02734e2abb7dc5bdffd6447c94b723e6d7711e81ec7",
+      "size": 496,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.equipment.GateDepositPlanTest.xml",
+      "sha256": "ff82fe591c3f1e0fd86b219ee02abbd6ce105bf3dcbdbc78695a1e7d77f8e4f7",
+      "size": 773,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.equipment.MaterialAssayTest.xml",
+      "sha256": "32c6c5743001df38b117a51adc0792e908ad156e6c66562910ed64a521bbbe29",
+      "size": 936,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.equipment.ReinforcementRulesTest.xml",
+      "sha256": "12483f458f1a09ab0a4a5948c49b8fa258265f3f1be189ffde42f29345ee2669",
+      "size": 606,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.equipment.UpperOreFaceSurveyTest.xml",
+      "sha256": "d9b65e2d52da47ae667334f223ffb045949a4b70bcf1c2d022b4bfb37c4a0e8e",
+      "size": 948,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.equipment.UpperOreOutcropPlanTest.xml",
+      "sha256": "b2a026f0c4f399aa9c19d7e4902411a7361a76a5e953d4702d4cef920001be11",
+      "size": 1114,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.fire.FireMasteryJourneyTest.xml",
+      "sha256": "4dd72bc158645b3b9f443b3164a7a11c3e650348a00eec7bff344d2184ae84ab",
+      "size": 709,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.gate_of_babylon.TreasuryAllocationTest.xml",
+      "sha256": "5f27466947502343b04571fb572c9c162e28695408c3f18bdc60e31c22bdb9da",
+      "size": 1157,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.BlasterminationTest.xml",
+      "sha256": "b796e0c010850c39f1b66dd46d61c900d7e58a5ced934e40aecc8f7b46c56121",
+      "size": 509,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.ColossusBeamGeometryTest.xml",
+      "sha256": "7e5f5709177e0dd1385b5c6b145449e2eaf7b4b9bd4010c4074f7e9d5cdf94d4",
+      "size": 522,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.ColossusCombatControllerTest.xml",
+      "sha256": "64b808ef6da99e120c7a7bff54a85370a7e51c072cabf33e0fb95cf8e51c33c4",
+      "size": 534,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.ColossusLifecycleChecksTest.xml",
+      "sha256": "fd916b391ed54c1b7e861f8e1f8857ebdf75a03d2c8700f7e25cd052bddb987e",
+      "size": 690,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.ColossusMenuProtocolTest.xml",
+      "sha256": "c0606aac0644a2ba837e578a74a5a60690e615a8292bd7335ce07d526f0b210a",
+      "size": 538,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.ColossusMotionTest.xml",
+      "sha256": "a7d463baa84c581d2d509978a1ab0e35dda33c1e42d18179479f2d00830a3e98",
+      "size": 520,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.ColossusRigTest.xml",
+      "sha256": "e8885ac87a3c8ba7de9a70de2ac4ab020373bd3446f270a98d4c029ad13d68b6",
+      "size": 533,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.ColossusRosterTest.xml",
+      "sha256": "45faf1b80a90f554025c3a45be8fa21934f170c06a90a910a8ce7f14cf96c5fe",
+      "size": 532,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.ColossusSkillRulesTest.xml",
+      "sha256": "6563282104309115f20036d90434fa41f95e49308d05481552ca2e59f4a2754f",
+      "size": 540,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.JudgmentArenaLayoutTest.xml",
+      "sha256": "40df6b69b97b4e9d181e6297cf560065baeffd1d7404f4539b68660f27a5e16a",
+      "size": 806,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.JudgmentTrialProgressTest.xml",
+      "sha256": "e7cb94c027b8214e42d0a6fd5294a5934622aac9d6e67bed2561dde41b067fd9",
+      "size": 552,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.JudgmentTrialRulesTest.xml",
+      "sha256": "c71dffdf13d1e7b570bb45c38948295197589e7d03e992ef99a040fc7581fc82",
+      "size": 667,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.OsteoforgeDormantRulesTest.xml",
+      "sha256": "91c2abd491706be8f393025600ffb2e02ff8e3e27cf05b02d78d99ee0d254b3e",
+      "size": 545,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.OsteoforgeEscrowRulesTest.xml",
+      "sha256": "3c320622b7412904086e13725b801287f7cdd9ee720ae04d3937e13361f215e6",
+      "size": 550,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.OsteoforgeSkillRulesTest.xml",
+      "sha256": "97b6d8e38860ed193bd98028966bd533a5467a447d230b17771b89551e14cced",
+      "size": 541,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.OsteoforgeStateCodecTest.xml",
+      "sha256": "c3ce8b23753b4a5e3eba9d321f9d95c32425fc94fa811ed52760c2409e6e99b8",
+      "size": 526,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.OsteoforgeSwitchLedgerTest.xml",
+      "sha256": "1ac4f5c692520f6ea7df80ba9fcbfdaae9ff7513696ca324e313cfd0ebece1af",
+      "size": 535,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.SansAdvancedTechniqueTest.xml",
+      "sha256": "afd0d5ccb083d2fc224c4da433ed9e72289c8923db5ad9f27fd7ea0e7cc19f37",
+      "size": 542,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.SansAimTest.xml",
+      "sha256": "b3ce4a592907344628bea2044c62fc01b71447abf840225ef0aed4ee8e14bf3c",
+      "size": 637,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.SansBoneStructureLayoutTest.xml",
+      "sha256": "37f76afbf15adca22c12ef61c6a8e81fa7121354d25a8291178661d3d22e59f2",
+      "size": 676,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.SansBranchMasteryTest.xml",
+      "sha256": "7fad88197e079ce25e2d6a9cc0feed36dcac3af35fe6323f9966c2817fe57c4d",
+      "size": 704,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.SansCastGestureTest.xml",
+      "sha256": "a16d2402c05c9c2cc9a33546455228f021a1fe774ebb75ab403ab2ac7407e396",
+      "size": 813,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.SansSlowRulesTest.xml",
+      "sha256": "41d510a98aaf8ed4fc2252d6db7273d8146334a3fa7d90d4c69ad2f2b19ce4c8",
+      "size": 815,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.SansTechniqueRulesTest.xml",
+      "sha256": "ed99787bc6620de2759556f97468700817a00b2637854a0e0f1388853c3ca6ee",
+      "size": 638,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.families.sans.SkeletalCataclysmRulesTest.xml",
+      "sha256": "82bd038e14eabc1be4358f7b13e36d4597d9b957b93198e55ab5262ddfd1ac47",
+      "size": 638,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.formation.BoneLayoutTest.xml",
+      "sha256": "143a57bd0ede3b4010ce9b4b31f37a26ed9d19c6a01687b756f8a18b76998014",
+      "size": 484,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.formation.FieldLayoutTest.xml",
+      "sha256": "008473fac626375e958aa4b1b4fb4492c4c9df0a4545aa41d80ced09f0fe5d06",
+      "size": 660,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.formation.FormationLayoutTest.xml",
+      "sha256": "755b5b2cc9976aa23e32507cf883ba3b844f458b16e815a0b95346bab7814bf5",
+      "size": 1118,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.formation.JudgmentAllocationTest.xml",
+      "sha256": "d080400b663759f22b18a8dd0e508096b9b19aeb8e4e37d84aa8bf2d2cc21cd8",
+      "size": 518,
+      "skipped": 0
+    },
+    {
+      "cases": 10,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.history.ChronicleInboxTest.xml",
+      "sha256": "484137eff53e1505e0bd1bbac61daba065717a1aa5b20e23d5c132b5feb79c9a",
+      "size": 1779,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.history.CivicHistoryFactsTest.xml",
+      "sha256": "9ce4b004129742cbb348535e1db19bcbdac343f7dbd2b75e581093fb492340f3",
+      "size": 638,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.history.DiplomaticChronicleSourceTest.xml",
+      "sha256": "ddc9977156c136918984369cb28e4b6cd5818c2143b69f37e28e002a55d41e1a",
+      "size": 1006,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.history.HistoricalLegacyTest.xml",
+      "sha256": "a47041d9ee78ce88c74b6ef606bde6f31878a4839fed75cccd7060d55593547e",
+      "size": 972,
+      "skipped": 0
+    },
+    {
+      "cases": 6,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.history.HistoricalStoryTest.xml",
+      "sha256": "5008eedbefc50ce37a39ab2e2c222a7cf4c78091bf931635d1a7ecd48f3053fb",
+      "size": 1231,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.history.HistoryArchiveProjectionTest.xml",
+      "sha256": "a448be1439048fd540468f71bfc4b9c376096ed477177b96a611fd03b65dc14a",
+      "size": 697,
+      "skipped": 0
+    },
+    {
+      "cases": 6,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.history.MonsterChronicleSourceTest.xml",
+      "sha256": "6d186dca11c022cf8f9f1ee4d4eff89d52f6384700c8aadc7031b7b0ef3e74f7",
+      "size": 1335,
+      "skipped": 0
+    },
+    {
+      "cases": 8,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.history.WorldChronicleTest.xml",
+      "sha256": "d53cc242f9e229d0ce58e324df4fa2f227ffeb5268184e66c7a931a4375b8a0f",
+      "size": 1515,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.CollectorMarketPolicyTest.xml",
+      "sha256": "8e36225e31c715857720a28dfcbc35f5027c82b0b66ae83ec9789a92046c9dad",
+      "size": 638,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.DungeonMaterialPolicyTest.xml",
+      "sha256": "86c568207693b2b4ba29a056cccd2128e7543f455a5d5940fec5bc2d1117df07",
+      "size": 953,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.DutyKitTest.xml",
+      "sha256": "f9664af5188ee45bbfba859d852b061f91746a7d2c3d38a4716205d3d3e614f0",
+      "size": 582,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.EmergencyStagingPolicyTest.xml",
+      "sha256": "06fcaf3feeac0469a26b2a89e9f9c74dc1bfefa5ecb8ec6c110f54483f15a640",
+      "size": 826,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.FirstAidPolicyTest.xml",
+      "sha256": "5c3997f271fbce244f6339b918799177d3b8baaffe8367744b3e50e02a527f43",
+      "size": 606,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.GateScannerReadingTest.xml",
+      "sha256": "9d3eeedc241088f748d176cc66623056e478c4c4a1c97ea71c927b4f1855d88e",
+      "size": 794,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.GuildCrestTest.xml",
+      "sha256": "9e851616e1072e8db909df50ea9e012624d200728d44e682d5fde987bd5e95ce",
+      "size": 615,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.GuildNoticeArtTest.xml",
+      "sha256": "3ad417e76a5e4fa8c608a2ce3c682c45532370ad489f407f1dc1e737af0f9386",
+      "size": 618,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.HumanAssessmentReadingTest.xml",
+      "sha256": "7bd3091d0a4780fa146a9824bf223da85bd40241751870c3aa8c274e777516c2",
+      "size": 484,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.ImmersionCareersTest.xml",
+      "sha256": "1c89401dff6abe3b166fd4fbeda0f7eb6988e99b3b45a03ea1b871af3d5530d1",
+      "size": 648,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.IndustrialMaterialPolicyTest.xml",
+      "sha256": "a05763a20a79eae0aec4bc36050fa17885fc50da2678b05b871bcc9d99254959",
+      "size": 617,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.LocalPatrolPolicyTest.xml",
+      "sha256": "15c8ad651241d770cb3dcfe14cdb68cf8756905631d560c5112fb6415eed1a53",
+      "size": 636,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.ManaPerceptionPolicyTest.xml",
+      "sha256": "e755cfd0f1377d55c72a88821c3aa55b4dcc3edac199a68caf9f587e543ba67f",
+      "size": 775,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.MiningWorkPolicyTest.xml",
+      "sha256": "654cd9981674a38140cacd150bb68bc78fccdbf34088bf860376055bf90f2c2c",
+      "size": 768,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.PublicityOrderTest.xml",
+      "sha256": "2708010007cc7e3fdf263e3297895290c5e949056ec610aa5f6e865a59c7a1aa",
+      "size": 608,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.PublicityRulesTest.xml",
+      "sha256": "7f32f26ab5f53a50e92d6abd9e82bf584c9ec587fb7de06f3a2746aa87a8b68c",
+      "size": 601,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.SlumberPolicyTest.xml",
+      "sha256": "584b008e5f6fb5c380cfe9c4532491c4f7773af8f116fba668807aa1d40f4866",
+      "size": 641,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.SpotlightPosterArtTest.xml",
+      "sha256": "54e104cc06911dd903d72a2231b680e460f5fc20abcd705ea0f8310ca623c4de",
+      "size": 631,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.immersion.WardrobeLookTest.xml",
+      "sha256": "58f043412b96222548dfa56d675119f57b3ab8b5e3dec32a3444f9c30207d00b",
+      "size": 629,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.integration.TraversalCastPolicyTest.xml",
+      "sha256": "81ee043eb34ca87bd7c79bc831668b1b2454d09f2780fef8ffddefe5b1cb5b6a",
+      "size": 634,
+      "skipped": 0
+    },
+    {
+      "cases": 10,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.mesh.FamilyMeshDataTest.xml",
+      "sha256": "61c9ff0fcd4d2c24a8b024287337be2b6eb336dfe9b973c8bdfc0634c5289188",
+      "size": 1770,
+      "skipped": 0
+    },
+    {
+      "cases": 7,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.monster.EliteObjectivesTest.xml",
+      "sha256": "27b62500597fa4f2ae8e3b6a84c60ef93301086410e88264e516ce9077c81f40",
+      "size": 1473,
+      "skipped": 0
+    },
+    {
+      "cases": 8,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.monster.EmergencyOperationsTest.xml",
+      "sha256": "693ee8b7a439c23d2feb2958ba8d638671bdde08df26dc20132c0147f0e96ace",
+      "size": 1550,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.monster.GateEmergencyAdvisoryTest.xml",
+      "sha256": "a8b940f5792d6dc3547856596ee933a333a2e84afe236610cf8c766b3b46b9e6",
+      "size": 987,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.monster.GateWarningAudioTest.xml",
+      "sha256": "99f9b735716a3b3227786be79e177247dca0eb9beaf7a3a0031f893192d0588f",
+      "size": 635,
+      "skipped": 0
+    },
+    {
+      "cases": 8,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.monster.MonsterCampaignStateTest.xml",
+      "sha256": "e2ba8047cb2ed02e7d9946b5aeaceb381da2c664cc3ec512d34859f0753a48bb",
+      "size": 1334,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.monster.MonsterCapacityStateTest.xml",
+      "sha256": "c83b4cf7ee060a47a07e33be518571d625f00b3760cd2fe59e722cdfbfb24cf7",
+      "size": 657,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.monster.MonsterCivilRelayTest.xml",
+      "sha256": "a799ec0169625c8339d3d5a0adce1cbc06fb1ff3639f47cb5fb0ae72b31ee50e",
+      "size": 830,
+      "skipped": 0
+    },
+    {
+      "cases": 8,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.monster.MonsterDisastersTest.xml",
+      "sha256": "8629859c0561fbc89df8de99e9a4dea08ac464e09668a298db5727392101fef0",
+      "size": 1701,
+      "skipped": 0
+    },
+    {
+      "cases": 11,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.monster.MonsterSocietyStateTest.xml",
+      "sha256": "f6f68603e1da690f45835498be7993e54d1071a746d4babf8d5cff0386d7793b",
+      "size": 1767,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.monster.WorldClassThreatsTest.xml",
+      "sha256": "9a8b424391fa67f8ba6e1215c62c9378a15f6f352ea58876778ee60bf42f3eb1",
+      "size": 667,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.DeviceReadingsTest.xml",
+      "sha256": "dd9fdde881f05a15d7570297f16a6ee3c3dd99d457f4fe0db30d8d9ecba93015",
+      "size": 1018,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneBankTest.xml",
+      "sha256": "b4728cc34a85d2ad630eb81a6397da024ee72e954230d30831a2e24b035c41a4",
+      "size": 778,
+      "skipped": 0
+    },
+    {
+      "cases": 6,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneChatTest.xml",
+      "sha256": "02f5283349158c89051d7d53ffd3300cabf851739356b6bfaa3c6967efe64363",
+      "size": 1172,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneCivicSourcesTest.xml",
+      "sha256": "f5eae03a0ac8455abd9dbef4ff4bb35e51e8c32f38300cbfde6e04e1af6daf49",
+      "size": 773,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneConversationTest.xml",
+      "sha256": "7bbad993da610a5c0f5078ccecdbe1a4140a1455fb9939e5e0396903d90cc787",
+      "size": 496,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneCredentialsTest.xml",
+      "sha256": "ea8d05281058f946d3bb638f6d80c83415be373c87c7eade17d7e9e79a804155",
+      "size": 637,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneEstateTest.xml",
+      "sha256": "7269a041744d55fec81cf9fffc4309d17e4e5084997dce9db1bb00a5049f5c9d",
+      "size": 739,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneFeedTest.xml",
+      "sha256": "6ee33086edcd7602cb83a9f987e81389077a15250ba7cdafd679ea62409af719",
+      "size": 738,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneFinanceTest.xml",
+      "sha256": "987d3d2b7aa38717d540437606537f38740ba8fa443a5bc9ca393c856ecb2612",
+      "size": 893,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneInboxTest.xml",
+      "sha256": "ed9dad9a6d6f595b79d6e96db61565db1de7aef3921d26b52cc5ff16bd29cb24",
+      "size": 718,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneMapTest.xml",
+      "sha256": "e66ab983c7973c803d0cc67cf804f3e01f56775d86f4cdf564c9dae4f3252e3a",
+      "size": 725,
+      "skipped": 0
+    },
+    {
+      "cases": 8,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneMarketTest.xml",
+      "sha256": "b17dd9a36637f55e6dd7a44ce18e60655f779caa33ccba035c1e6ab1a9410672",
+      "size": 1430,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhonePreferencesTest.xml",
+      "sha256": "abb0049ce1625110c2bab9e9dda9775833a23fba647ae2fc2739c8fb9fbe0435",
+      "size": 616,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhonePublicTest.xml",
+      "sha256": "bb03aab90dea95fae2492c4c074ecf9ded1bdb3ba113cc7783db34faf24d6c7b",
+      "size": 752,
+      "skipped": 0
+    },
+    {
+      "cases": 11,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneSafetyTest.xml",
+      "sha256": "a8e6fd2ad118399ef5f5d143d15ef8da28f5b1b4db343116aae75920e81d6468",
+      "size": 1830,
+      "skipped": 0
+    },
+    {
+      "cases": 7,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.phone.PhoneTravelTest.xml",
+      "sha256": "1a8e9492ad2409621614c9b7e85d0300e388fdce5f0597a4a0d176aa90551f5d",
+      "size": 1297,
+      "skipped": 0
+    },
+    {
+      "cases": 14,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.platform.PowerCatalogTest.xml",
+      "sha256": "95b9b45babb0219fa4a2a367a2d47eef9a0437178c6c755b6b9641141450a33e",
+      "size": 2310,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.platform.extensions.ControlWindowTest.xml",
+      "sha256": "417b1ccf39471fb852129a45530156520a577e4a81d966ccaf6ca21a830f2778",
+      "size": 836,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.platform.extensions.FamilyModuleRegistryTest.xml",
+      "sha256": "e472acab485248c8d879ea0713cb9e047ed72560ea5f6616c719e76089674369",
+      "size": 847,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.platform.extensions.NativePercentRulesTest.xml",
+      "sha256": "0c56ae84ed22085949c2b2b63b6976f9b08443946df87a18b6db4e9320961eca",
+      "size": 864,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.platform.extensions.StatusRuleTest.xml",
+      "sha256": "91657a69b94c12621c90807644c8ff2fcee2ad351639c2fe928524d2224d3364",
+      "size": 1113,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.policy.NewWorldPolicyHandoffTest.xml",
+      "sha256": "4a350f4fef6a37e1e56c6af5eb6e3c9e22110d50b9006481e261bdbe87d4aebb",
+      "size": 659,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.policy.PowerOwnershipTest.xml",
+      "sha256": "58adc961756b4aface2590b856e14332ba7bfb66e097517c48bce180a439d3d9",
+      "size": 1096,
+      "skipped": 0
+    },
+    {
+      "cases": 7,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.policy.PowerPolicyCodecTest.xml",
+      "sha256": "ddddba37f40b27c0592a83be6118e271bc8630133559eff79d5cba08f6ff0c78",
+      "size": 1420,
+      "skipped": 0
+    },
+    {
+      "cases": 6,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.policy.PowerSelectionTest.xml",
+      "sha256": "8ca09180a363335c9a416633977930bbbceac81373dd94f409a1c2bff750a514",
+      "size": 1255,
+      "skipped": 0
+    },
+    {
+      "cases": 7,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.power.AwakeningRulesTest.xml",
+      "sha256": "dd1c52b3bf91f9f3c5b1c97ff2784cda57b64f765703295b228f653ee544a0ba",
+      "size": 1341,
+      "skipped": 0
+    },
+    {
+      "cases": 10,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.power.KineticChargeTest.xml",
+      "sha256": "6af2d7a67c2e3b6613c54af7baf893b2556661cdfdcd724931476870e5c558f9",
+      "size": 1771,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.progression.AutomationControlsTest.xml",
+      "sha256": "d7fdec0b1451094d2cc6242c5f601df4a7604c1aca078790b57b8031dc4fded5",
+      "size": 677,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.progression.FamilyProgressTest.xml",
+      "sha256": "d85838a962b86537af0e017546e8015b5df62802f6c66d932b1f7c2edf5a4751",
+      "size": 993,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.progression.PowerMasteryCatalogTest.xml",
+      "sha256": "b29594704e0e655a57fc334886fb2a5aec7372e1d5bdd7f67e3006808e3e4b64",
+      "size": 685,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "sha256": "eaa09313a48a7886763fa672fa19579d6115c649a197d07f94b8f003b6d1d5d8",
+      "size": 1550,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "sha256": "33ee6db11742c3b40c3f4a5cce0c353721d7ef220c3f8e3be73f8677ddfb17f6",
+      "size": 804,
+      "skipped": 0
+    },
+    {
+      "cases": 15,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.NativeGrowthStateTest.xml",
+      "sha256": "fd1904cebf7978eebca25ed3862ec5ef61afd95246bc5eb69ef146bc894ce6c3",
+      "size": 2723,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.NativePowerMigrationTest.xml",
+      "sha256": "3a51b58e801374613f5f368907fafd38ead277f1e9f54ee7e0a18d292b77c859",
+      "size": 965,
+      "skipped": 0
+    },
+    {
+      "cases": 8,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.NativePowerStateTest.xml",
+      "sha256": "06f52c3df5a225539e97f85e396518ecc715a8f54507400c3b9360fb9eacdfa4",
+      "size": 1572,
+      "skipped": 0
+    },
+    {
+      "cases": 6,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.NpcGrowthLedgerTest.xml",
+      "sha256": "6ea0c1bdf6e7f1ca0a9c1fd0fd9065a43eb46a4b065370c4b35259f8b6c5137c",
+      "size": 1196,
+      "skipped": 0
+    },
+    {
+      "cases": 7,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.NpcGrowthProfileTest.xml",
+      "sha256": "77423ea54c08351f2f9bfd1cd242cdf2af1c2428e56ebbfbcfa7547f73784ceb",
+      "size": 1310,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.SocietyDirectoryTest.xml",
+      "sha256": "4760e4897a679145545509d1dedc03f288c748258dfdc5d303b8f56f0e058a46",
+      "size": 888,
+      "skipped": 0
+    },
+    {
+      "cases": 26,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.civic.CivicStateTest.xml",
+      "sha256": "844925ad4b2415ab02ab38d200ca5c84f47f4e962843054de4020b8ae19b990f",
+      "size": 4663,
+      "skipped": 0
+    },
+    {
+      "cases": 14,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.civic.GateRightsStateTest.xml",
+      "sha256": "44e9a12d3df8c338dc6a2f1f99e7cdc009bac693325d2a6505307ca60d2e00a5",
+      "size": 2699,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.civic.NationalRecognitionRulesTest.xml",
+      "sha256": "f1c20cdd5bc50a0feac5843636820a7477b0c4a2755d3fd1b0ed11348d40b6cf",
+      "size": 666,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.civic.RecognitionSummitRulesTest.xml",
+      "sha256": "f7ce03d7125cb8f346b1f7582487be57d655a05df7399a4aff5ad89e0fe2a459",
+      "size": 641,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.AgentRecruitmentTermsTest.xml",
+      "sha256": "6d269a0e5f069aa0bd2a39d40aa06b7256f2b5414ccf530c4e04930886bd39bf",
+      "size": 504,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.CommerceRulesTest.xml",
+      "sha256": "b2b8fd348c7b5cd28e9d73ec0a9c6d60c4ba952bfb014b932a4d3cf664e3aadc",
+      "size": 810,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.DungeonMaterialEscrowTest.xml",
+      "sha256": "b1b4f11ff27f0a2ef48b7e7f4e201037d0a4cf4ff9fd643d5c2e5e78908eede3",
+      "size": 1168,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.DutyArmamentPolicyTest.xml",
+      "sha256": "12ad5da17003acbed2ee9ed6c82eacf44abbe8ae5ddfa9cbf5fdefda53b2f53e",
+      "size": 659,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.GuildFiscalRecoveryTest.xml",
+      "sha256": "82d5ea20a9be09f54ba914146b42851f41a7f7b1fe191c52ec447d3a8dcf184f",
+      "size": 661,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.IndustrialKnowledgeTest.xml",
+      "sha256": "3a3f3bcb8223faa3a2661f0ae46a255da2c391798530c0158cf64287c50036cc",
+      "size": 808,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.MarketListingDetailsTest.xml",
+      "sha256": "1b42c325d7bd365ddfcd6b1becf80acf48768b41192c0b18e1460dfcab99120f",
+      "size": 948,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.RegionalFreightRoutingTest.xml",
+      "sha256": "52cb1389c7b3f9de511dfee5c20130e9a440a0c875efa304de12f39e09598df8",
+      "size": 684,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.RegionalPricePressureTest.xml",
+      "sha256": "2a1a7b67654b2dcc5c81f083164a9474828b70a95088071f277b1c6892700ab1",
+      "size": 508,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.WorkshopAutonomyTest.xml",
+      "sha256": "40d90001ca02311eff53df2120ff36008b90f5c778cc87a6678a71828cd7c3d0",
+      "size": 682,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.WorkshopFuelTest.xml",
+      "sha256": "0dbd3078ca5002cbabc193c747cd1c105e227e74b2e463964e5d69c55790b1d8",
+      "size": 828,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.WorkshopMotionPlanTest.xml",
+      "sha256": "ad572616221570ff45e55ec19e41b6fd9ed20a41a0819a6a022849205c498d16",
+      "size": 816,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.WorkshopProbeCursorTest.xml",
+      "sha256": "a50dde6dc7daf637e42c8ccea1033f9807f48e64be087abb07b7994ca8935caf",
+      "size": 960,
+      "skipped": 0
+    },
+    {
+      "cases": 6,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.WorkshopReservationsTest.xml",
+      "sha256": "c9d08650be6b905826f806d4bd38b9582bbea70d9a2d4290067a512ead84b353",
+      "size": 1334,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "sha256": "fa25f2a9373c0de4619bdee702c94b020a44cc3529b4aa5ed865724ae2f2328f",
+      "size": 697,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.commerce.WorkshopSupplySelectionTest.xml",
+      "sha256": "dc1de2d4900a3a6f534ae89e997eaefd2ea2c7607c5b555f5f52f8c7027183af",
+      "size": 1196,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.FoundingEliteIdentityTest.xml",
+      "sha256": "757bd389d6878aef120f41d7852b1c8e9b6a21151baaed2b90dbd5d895149c60",
+      "size": 711,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.FoundingGuildManifestTest.xml",
+      "sha256": "c1c17015fc7bbbbf8c4de314e9636259c810b442f84b259b2fd3f7f65882869a",
+      "size": 682,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.FoundingGuildMemberIdentityTest.xml",
+      "sha256": "8b28944c38257d26a69fbb8757d598397a14e4551403aa4c09e3f0966109798d",
+      "size": 529,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.FoundingGuildMemberRosterTest.xml",
+      "sha256": "b75a0129a73ac2961effa79bf2e6e6af8ae7a47f111f2585d46d15bcc8e1642e",
+      "size": 707,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.FoundingGuildNamesTest.xml",
+      "sha256": "22b58300c11dd15c22bd4a2d1a565f1f1d61e0c0c9b6ded3331c9effc41f82e7",
+      "size": 853,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.FoundingIndependentRosterTest.xml",
+      "sha256": "41e5ea94f52aa86f264943751ab4a1e8d62e0ba301b8ac9f10dd2da769a50c89",
+      "size": 678,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.FoundingPopulationBudgetTest.xml",
+      "sha256": "de7249ab552449d8ae8c073f79a16c48ba8799f396cd54c2655c985abc378683",
+      "size": 524,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.FoundingQuotaAllocationTest.xml",
+      "sha256": "3ebb907974f8e7520d3dd8faa429948552141434a194904fd1677185334f6359",
+      "size": 705,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.NewWorldSocietyHandoffTest.xml",
+      "sha256": "abf424786c9d0da4adbe71f03b62f1823d4e23493b19c98d13dc20df15d02e44",
+      "size": 843,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.OriginalEliteCandidatesTest.xml",
+      "sha256": "83a6aa793d9d289185d58e14f40d3a67c4a632d9d8dc118b77a28c70c0b4ad0b",
+      "size": 852,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.OriginalSocietyCandidatesTest.xml",
+      "sha256": "d601f9d0bfe71d0dcb98c778517e5994a72c3836345f59718e872d35b3f27725",
+      "size": 837,
+      "skipped": 0
+    },
+    {
+      "cases": 5,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.SocietyGenerationPlanTest.xml",
+      "sha256": "54407d8a9c59e9aebed878c4a37e0601a9da0664b207d13bb85475bb95404841",
+      "size": 1110,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.generation.SocietyGenerationSettingsTest.xml",
+      "sha256": "95583c403c8d537d3a9ebc62a14d9cdeb6f78323a512c50d81f4b2df36ba241a",
+      "size": 822,
+      "skipped": 0
+    },
+    {
+      "cases": 1,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.life.AcademyQualificationsTest.xml",
+      "sha256": "c924bcf4a6c465774d5c60d1b73f7ec98fb891bffb7299348b2548df11be143b",
+      "size": 498,
+      "skipped": 0
+    },
+    {
+      "cases": 7,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.life.FamilyStateTest.xml",
+      "sha256": "68ef78c7ffa4f486a82e784c2eb17bc02ec5c9ad6743e77dbe5e7c30ec118ead",
+      "size": 1444,
+      "skipped": 0
+    },
+    {
+      "cases": 14,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.life.LifeStateTest.xml",
+      "sha256": "3a4907ce14ab82e385cc2cff0c8bcf52911221a265cf0576b97e02250515b1ed",
+      "size": 2537,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.life.PlayerAcademyProgressTest.xml",
+      "sha256": "f60ca3bf1f0ed07db38a3e3af1d5d6f497b94519cbef2f2346b3d4e09bbb652a",
+      "size": 831,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.raid.EmergencyResponderPolicyTest.xml",
+      "sha256": "52527529cbbf6cb7407ab9a09366ee8ffb8bb7c81b39f84a4e1a20513eb317ff",
+      "size": 676,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.raid.RaidDebriefLedgerTest.xml",
+      "sha256": "aeda76fdda85918c0c0e7d789b3a014857555a04e6882a19f5cfcb62d18989b5",
+      "size": 638,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.raid.TacticalDecisionRulesTest.xml",
+      "sha256": "bf371de74a212ec1e1ba0fdbdd4299fe637622983a8cb9d292914875ef8027f5",
+      "size": 662,
+      "skipped": 0
+    },
+    {
+      "cases": 2,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.society.raid.TacticalRaidAssessmentTest.xml",
+      "sha256": "d7ceefbb57cf2823d48efc523a48dc1ad5d50136717dbc74926d1c2fe3d42580",
+      "size": 696,
+      "skipped": 0
+    },
+    {
+      "cases": 7,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.test.NativePassengerObservationTest.xml",
+      "sha256": "53ce9e45d300f60e49c8c9c986c4fe1cc9f2002c404e55d36999badbe2c7ec44",
+      "size": 1447,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.test.NativeTimetableBoundTest.xml",
+      "sha256": "b8723d7c014cf556e1573c72a71f85de5f7f2baf0441abd90d7ca028d3ee99c8",
+      "size": 809,
+      "skipped": 0
+    },
+    {
+      "cases": 20,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.tournament.TournamentStateTest.xml",
+      "sha256": "6ba2accc907b79e1e8d9b1c0549c1eb5fe4c74239f437a65e5de746c411908f7",
+      "size": 3581,
+      "skipped": 0
+    },
+    {
+      "cases": 13,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.transport.RoadNetworkPlanTest.xml",
+      "sha256": "54ab17e450115589edecbc8b31720ccdde8f59b49762b4e3a35700c82919f8a3",
+      "size": 2414,
+      "skipped": 0
+    },
+    {
+      "cases": 7,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.transport.roads.RoadConstructionPlanTest.xml",
+      "sha256": "668f846b46b61f3aa065c00d815e9819f2559bfec11caab9f33e5ade53bd4d92",
+      "size": 1572,
+      "skipped": 0
+    },
+    {
+      "cases": 9,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.transport.service.NativeTransportClockTest.xml",
+      "sha256": "c77f5762d28622354e7aaaf44fe368588c1216f9b251812bdc1a0f89af4744b0",
+      "size": 1924,
+      "skipped": 0
+    },
+    {
+      "cases": 10,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.transport.service.RoadVehicleRouteTest.xml",
+      "sha256": "db54429eedc1ccd8852a603542367de70fa2d5c3d34513c3181beca7de82eff3",
+      "size": 2100,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.transport.service.SingleTrackDispatchTest.xml",
+      "sha256": "e807bad055106fa47630eb5688da7e1179dea683b1e23cabff1a2a494ea2409b",
+      "size": 1061,
+      "skipped": 0
+    },
+    {
+      "cases": 32,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.transport.service.TransportStateTest.xml",
+      "sha256": "f6cc7070ab950d718d4e784a77feb58adef3e4e281bd33649c101baf10aca694",
+      "size": 5659,
+      "skipped": 0
+    },
+    {
+      "cases": 7,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.transport.vehicle.RegionalVehicleSelectorTest.xml",
+      "sha256": "c0d7e877c5e1917931024d9b0a1881931cb498423347a877b6d8858267bf3106",
+      "size": 1480,
+      "skipped": 0
+    },
+    {
+      "cases": 4,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.transport.vehicle.RoadModelBindingTest.xml",
+      "sha256": "57313d8a1048a191c443f0ca0f633ab002ae5b6e7686f6fd9c7caf0a499f859a",
+      "size": 962,
+      "skipped": 0
+    },
+    {
+      "cases": 6,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.worldgen.CityGenerationDomainsTest.xml",
+      "sha256": "b30a43f103cb275c85aeb4e3ce973d0c26b635fef7a5c9758d36f9684b3eabdc",
+      "size": 1367,
+      "skipped": 0
+    },
+    {
+      "cases": 7,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.worldgen.CitySitePlanTest.xml",
+      "sha256": "eadb51dc3ee3cac70df119f55cb7496e41bcfa2ff8503e8d4f6976140ca80d2a",
+      "size": 1374,
+      "skipped": 0
+    },
+    {
+      "cases": 6,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.worldgen.CityStructureReferenceFactsTest.xml",
+      "sha256": "12ce94c6a6bd0b631fa927981d4645bfe81e978a10a97c219955ed5a981e9c64",
+      "size": 1404,
+      "skipped": 0
+    },
+    {
+      "cases": 15,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.worldgen.CityTerrainSurveyTest.xml",
+      "sha256": "3ee7701663e4cd316896fa87067cd2abc357f230f5a7ac17864b322793dc5293",
+      "size": 2751,
+      "skipped": 0
+    },
+    {
+      "cases": 3,
+      "failed": 0,
+      "filename": "TEST-com.huntersandgates.worldgen.NewWorldCityHandoffTest.xml",
+      "sha256": "02581d92cae6ac3690377fbf34f97bdae56208288216c35c605242669519d655",
+      "size": 825,
+      "skipped": 0
+    }
+  ],
+  "schema": 1,
+  "skipped": 0,
+  "source": "5dbac6a20d360d9d23f4645a54ad5e9bc1f07a21",
+  "xml_files": 234,
+  "xml_set_hash_rule": "Sorted filename UTF-8, NUL, raw XML bytes, NUL for each file",
+  "xml_set_sha256": "05634990bdb52becd291aeef9fc685071386b8b4c27fcfac01e04707b5b5ee00"
+}

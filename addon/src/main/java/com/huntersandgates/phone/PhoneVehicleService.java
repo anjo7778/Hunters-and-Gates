@@ -11,9 +11,12 @@ import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.huntersandgates.transport.service.VehicleOwnershipService;
+import com.huntersandgates.transport.service.NativeVehicleAcquisition;
 import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
 import com.huntersandgates.transport.vehicle.RoadTrafficServer;
 import com.huntersandgates.transport.vehicle.RoadVehicleBackends;
+import com.huntersandgates.transport.vehicle.RoadVehicleCatalog;
+import com.huntersandgates.transport.vehicle.RoadModelBinding;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -28,7 +31,7 @@ import net.neoforged.fml.ModList;
 public final class PhoneVehicleService {
     public static final int MAX_OFFERS=20;
     public record Choice(PhoneTravel.Action action,String dealer,String garage,String model,int days,UUID registration){}
-    public record Offer(UUID actor,Choice choice,PhoneTravel.Row row,Vehicle original,long dealerVersion,long garageVersion,long day){}
+    public record Offer(UUID actor,Choice choice,PhoneTravel.Row row,Vehicle original,long dealerVersion,long garageVersion,long day,String sourceItem){}
     private record Context(CityLifeState city,TransportState transit,InfrastructurePlan plan){}
     private PhoneVehicleService(){}
     private static Context context(ServerPlayer p){
@@ -75,7 +78,7 @@ public final class PhoneVehicleService {
                 &&p.distanceToSqr(auto)<=12*12&&auto.distanceToSqr(Vec3.atCenterOf(f.entrance()))<=32*32;
     }
     private static TransportService.Offer model(String id){
-        return TransportService.OFFERS.stream().filter(o->o.model().equals(id)).findFirst().orElse(null);
+        return RoadVehicleCatalog.display(id);
     }
     private static Offer quoted(ServerPlayer p,Context c,Choice choice){
         if(choice==null||!choice.action().vehicleAction())return null;
@@ -83,15 +86,16 @@ public final class PhoneVehicleService {
         var f=c.plan().facility(choice.garage()).orElse(null);
         var d=choice.dealer().isEmpty()?null:c.plan().facility(choice.dealer()).orElse(null);
         var car=model(choice.model());var v=choice.registration()==null?null:c.transit().vehicle(choice.registration());
-        if(car==null||!garage(p,f)||v!=null&&(!v.garage().equals(f.id())||!v.model().equals(car.model())))return null;
+        if(car==null||f==null||action!=PhoneTravel.Action.SUPPLY_PUBLIC_BUS&&!garage(p,f)
+                ||v!=null&&(!v.garage().equals(f.id())||!v.model().equals(car.model())))return null;
         if(choice.registration()!=null&&v==null)return null;
         boolean atDealer=dealer(p,c,d);
         boolean atGarage=near(p,f);
         long day=CityLifeService.cycle(p.server);
-        long price=0;String title,detail;
+        long price=0;String title,detail;String sourceItem="";
         switch(action){
             case BUY_VEHICLE -> {
-                if(v!=null||choice.registration()!=null||choice.days()!=0||!atDealer||!d.site().equals(f.site())
+                if(!RoadModelBinding.automobility(car.model())||v!=null||choice.registration()!=null||choice.days()!=0||!atDealer||!d.site().equals(f.site())
                         ||c.transit().vehicles().size()>=TransportState.MAX_VEHICLES)return null;
                 price=car.price();title="Buy new · "+car.name();
                 detail=price+" gold · "+car.seats()+" seats · personal ownership. Collect at "+f.address()+".";
@@ -110,14 +114,14 @@ public final class PhoneVehicleService {
                 title="Sell used · "+car.name();detail="Receive "+price+" gold · condition "+v.condition()+"%. Transfer this stored empty vehicle and revoke its old keys.";
             }
             case RENT_VEHICLE -> {
-                if(v!=null||choice.registration()!=null||!choice.dealer().isEmpty()||!atGarage||choice.days()<1||choice.days()>7
+                if(!RoadModelBinding.automobility(car.model())||v!=null||choice.registration()!=null||!choice.dealer().isEmpty()||!atGarage||choice.days()<1||choice.days()>7
                         ||day>Long.MAX_VALUE-choice.days()||c.transit().vehicles().size()>=TransportState.MAX_VEHICLES
                         ||c.transit().vehicles().stream().anyMatch(x->p.getUUID().equals(x.renter())))return null;
                 price=Math.max(20,car.price()/20)*choice.days();title="Rent · "+car.name()+" · "+choice.days()+" day(s)";
                 detail=price+" gold · through society day "+(day+choice.days())+". Collect and return at "+f.address()+".";
             }
             case COLLECT_VEHICLE -> {
-                if(v==null||choice.days()!=0||!atGarage||!choice.dealer().isEmpty()||v.trip()!=null||v.status()!=VehicleStatus.STORED
+                if(v==null||RoadVehicleBackends.forModel(v.model())==null||choice.days()!=0||!atGarage||!choice.dealer().isEmpty()||v.trip()!=null||v.status()!=VehicleStatus.STORED
                         ||!personal(p,v)&&!(rental(p,v)&&day<=v.rentalUntil()))return null;
                 title="Collect · "+car.name();detail="Collect the same registered vehicle at "+f.address()+". The actual departure space must be clear.";
             }
@@ -133,17 +137,33 @@ public final class PhoneVehicleService {
                 title="Return rental · "+car.name();detail="Return at "+f.address()+". Empty the native cargo first; paid hire time is not refunded.";
             }
             case REPAIR_VEHICLE -> {
-                if(!personal(p,v)||choice.days()!=0||!atGarage||!choice.dealer().isEmpty()||v.trip()!=null
+                if(!RoadModelBinding.automobility(car.model())||!personal(p,v)||choice.days()!=0||!atGarage||!choice.dealer().isEmpty()||v.trip()!=null
                         ||v.status()!=VehicleStatus.STORED&&v.status()!=VehicleStatus.WRECKED||v.condition()>=100)return null;
                 price=Math.max(1,v.purchasePrice()*(100-v.condition())/500);
                 title="Repair · "+car.name();detail=price+" gold · condition "+v.condition()+"% to 100%. Does not recreate lost cargo or destroyed components.";
+            }
+            case REGISTER_VEHICLE -> {
+                if(v!=null||choice.registration()!=null||choice.days()!=0||!atDealer||!d.site().equals(f.site())
+                        ||!NativeVehicleAcquisition.mayRegister(p,d.id(),f.id())
+                        ||!car.model().equals(NativeVehicleAcquisition.model(p.getOffhandItem())))return null;
+                sourceItem=NativeVehicleAcquisition.snapshot(p,p.getOffhandItem());
+                if(sourceItem.isEmpty())return null;
+                title="Register original · "+car.name();
+                detail="Move the one original vehicle item in your off hand, including its native parts and fuel, into your garage at "+f.address()+". No new vehicle is purchased.";
+            }
+            case SUPPLY_PUBLIC_BUS -> {
+                if(v!=null||choice.registration()!=null||choice.days()!=0||!choice.dealer().isEmpty())return null;
+                var quote=NativeVehicleAcquisition.fleetQuote(p,f.id());
+                if(quote==null||!car.model().equals(quote.model()))return null;
+                sourceItem=quote.original();price=quote.price();title="Supply public bus · "+car.name();
+                detail="Receive "+price+" gold from the city's available funds. Transfer the original bus in your off hand to this terminal's finite public fleet.";
             }
             default -> {return null;}
         }
         if(price<0||price>PhoneTravel.MAX_FARE)return null;
         var row=new PhoneTravel.Row(PhoneInbox.clean(title,PhoneTravel.MAX_TITLE),PhoneInbox.clean(detail,PhoneTravel.MAX_DETAIL),price,-1,-1,action);
         return new Offer(p.getUUID(),choice,row,v,d==null?-1:c.city().property(d.id()).version(),
-                c.city().property(f.id()).version(),day);
+                c.city().property(f.id()).version(),day,sourceItem);
     }
     private static void add(List<Offer> list,ServerPlayer p,Context c,Choice choice){
         if(list.size()>=MAX_OFFERS)return;
@@ -158,6 +178,11 @@ public final class PhoneVehicleService {
     public static List<Offer> offers(ServerPlayer p){
         var c=context(p);if(c==null)return List.of();
         var result=new ArrayList<Offer>();
+        String heldOriginal=NativeVehicleAcquisition.model(p.getOffhandItem());
+        if(heldOriginal!=null)for(var terminal:c.plan().facilities().stream()
+                .filter(f->(f.kind()==FacilityKind.BUS_STOP||f.kind()==FacilityKind.BUS_TERMINAL)&&near(p,f))
+                .sorted(Comparator.comparing(InfrastructurePlan.Facility::id)).limit(2).toList())
+            add(result,p,c,new Choice(PhoneTravel.Action.SUPPLY_PUBLIC_BUS,"",terminal.id(),heldOriginal,0,null));
         var local=c.plan().facilities().stream().filter(f->garage(p,f)&&near(p,f))
                 .sorted(Comparator.comparingDouble((InfrastructurePlan.Facility f)->p.distanceToSqr(Vec3.atCenterOf(f.entrance())))
                         .thenComparing(InfrastructurePlan.Facility::id)).limit(2).toList();
@@ -181,8 +206,12 @@ public final class PhoneVehicleService {
             var storage=c.plan().bySite(d.site()).stream().filter(f->garage(p,f))
                     .min(Comparator.comparingDouble((InfrastructurePlan.Facility f)->Vec3.atCenterOf(d.entrance()).distanceToSqr(Vec3.atCenterOf(f.entrance())))
                             .thenComparing(InfrastructurePlan.Facility::id)).orElse(null);
-            if(storage!=null)for(var model:TransportService.OFFERS)
-                add(result,p,c,new Choice(PhoneTravel.Action.BUY_VEHICLE,d.id(),storage.id(),model.model(),0,null));
+            if(storage!=null){
+                String original=NativeVehicleAcquisition.model(p.getOffhandItem());
+                if(original!=null)add(result,p,c,new Choice(PhoneTravel.Action.REGISTER_VEHICLE,d.id(),storage.id(),original,0,null));
+                for(var model:TransportService.OFFERS)
+                    add(result,p,c,new Choice(PhoneTravel.Action.BUY_VEHICLE,d.id(),storage.id(),model.model(),0,null));
+            }
         }
         if(!local.isEmpty()&&c.transit().vehicles().stream().noneMatch(v->p.getUUID().equals(v.renter()))){
             for(int days:new int[]{1,3,7})for(var model:TransportService.OFFERS)
@@ -207,6 +236,9 @@ public final class PhoneVehicleService {
             case STORE_VEHICLE -> RoadTrafficServer.store(p,q.registration());
             case RETURN_RENTAL -> TransportService.returnRental(p,q.registration());
             case REPAIR_VEHICLE -> TransportService.repairVehicle(p,q.registration());
+            case REGISTER_VEHICLE -> NativeVehicleAcquisition.register(p,q.dealer(),q.garage(),expected.sourceItem());
+            case SUPPLY_PUBLIC_BUS -> NativeVehicleAcquisition.supplyFleet(p,q.garage(),
+                    new NativeVehicleAcquisition.FleetQuote(q.model(),expected.sourceItem(),price));
             default -> new TransportService.TripResult(false,"Invalid vehicle transaction.",null);
         };
     }

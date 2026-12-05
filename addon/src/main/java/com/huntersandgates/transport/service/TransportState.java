@@ -309,8 +309,9 @@ public final class TransportState {
         Trip trip = trips.get(id);
         if (trip == null || !trip.actor.equals(actor) || trip.terminal() || trip.materialized || cycle < trip.lastCycle) return false;
         Vehicle reserved=reservedOwnedVehicle(trip);
+        Vehicle nativeOriginal=nativeOriginal(trip);
         Route current=routes.get(trip.currentRoute());
-        if(reserved!=null&&current.mode==Mode.CAR&&trip.elapsed>0)return false;
+        if((reserved!=null&&current.mode==Mode.CAR||nativeOriginal!=null&&current.mode!=Mode.WALK)&&trip.elapsed>0)return false;
         if (!addRefund(actor, trip.refundable)) return false;
         if(reserved!=null)vehicles.put(reserved.id,vehicleWithTrip(reserved,null,VehicleStatus.STORED));
         trips.put(id, copy(trip, trip.leg, Status.CANCELLED, trip.departureCycle, cycle, trip.elapsed, 0, null, false, cycle));
@@ -412,6 +413,7 @@ public final class TransportState {
         Trip trip = trips.get(id);
         if (trip == null || trip.terminal() || trip.materialized || trip.actor.kind == ActorKind.PLAYER && trip.purpose != Purpose.FREIGHT || cycle <= trip.lastCycle) return;
         Route route = routes.get(trip.currentRoute());
+        if(route!=null&&route.mode!=Mode.WALK&&nativeOriginal(trip)!=null){holdObserved(id,cycle);return;}
         if(route!=null&&route.mode==Mode.CAR&&route.id.startsWith("owned/")&&reservedOwnedVehicle(trip)==null)return;
         if (!available(route)) {
             trips.put(id, copy(trip, trip.leg, Status.DISRUPTED, trip.departureCycle, cycle, trip.elapsed,
@@ -428,8 +430,17 @@ public final class TransportState {
         Trip trip = trips.get(id);
         if (trip == null || trip.terminal() || trip.materialized || cycle <= trip.lastCycle) return;
         trips.put(id, copy(trip, trip.leg, trip.status, trip.departureCycle, cycle, trip.elapsed,
-                trip.refundable, null, false, -1));
+                trip.refundable, trip.vehicle, false, -1));
         changed();
+    }
+
+    /** The existing ticket vehicle field also retains native custody while
+     * its body is unloaded. A native original is never reselected on resume. */
+    public Vehicle nativeOriginal(Trip trip){
+        if(trip==null||trip.terminal())return null;
+        Vehicle original=trip.vehicle==null?reservedOwnedVehicle(trip):vehicles.get(trip.vehicle);
+        return original!=null&&com.huntersandgates.transport.vehicle.RoadModelBinding.provider(original.model)
+                ==com.huntersandgates.transport.vehicle.RoadModelBinding.Provider.MTS?original:null;
     }
 
     /** A private journey reserves the original registration through its real walking approach. */
@@ -465,13 +476,17 @@ public final class TransportState {
         Trip trip = trips.get(tripId); Vehicle vehicle = vehicles.get(vehicleId);
         if (trip == null || trip.terminal() || trip.materialized || vehicle == null || vehicle.trip != null && !validOwnedReservation(trip,vehicle)
                 || !available(routes.get(trip.currentRoute())) || cycle < trip.departureCycle) return false;
+        if(trip.vehicle!=null&&!trip.vehicle.equals(vehicleId))return false;
         Route current=routes.get(trip.currentRoute());
         if(vehicle.trip!=null&&current.mode!=Mode.CAR)return false;
         if(current.mode==Mode.CAR&&current.id.startsWith("owned/")
                 &&(!validOwnedReservation(trip,vehicle)||!current.id.startsWith("owned/"+vehicle.id+"/")))return false;
         if (sharedRoad(vehicle)) {
-            List<Trip> occupants=passengers(vehicleId);
-            if(occupants.size()>=11||occupants.stream().anyMatch(t->!t.currentRoute().equals(trip.currentRoute())
+            List<Trip> occupants=com.huntersandgates.transport.vehicle.RoadModelBinding.provider(vehicle.model)
+                    ==com.huntersandgates.transport.vehicle.RoadModelBinding.Provider.MTS
+                    ?trips.values().stream().filter(t->!t.terminal()&&!t.id.equals(tripId)&&vehicleId.equals(t.vehicle)).toList()
+                    :passengers(vehicleId);
+            if(occupants.size()>=com.huntersandgates.transport.vehicle.RoadVehicleCatalog.passengerCapacity(vehicle.model)||occupants.stream().anyMatch(t->!t.currentRoute().equals(trip.currentRoute())
                     ||t.departureCycle!=trip.departureCycle||t.elapsed!=trip.elapsed))return false;
         }
         trips.put(tripId, copy(trip, trip.leg, Status.TRAVELLING, trip.departureCycle, Math.max(cycle, trip.lastCycle), trip.elapsed,
@@ -484,7 +499,7 @@ public final class TransportState {
         if (trip == null || vehicle == null || !trip.materialized || !vehicleId.equals(trip.vehicle)
                 || !shared(vehicle) && !tripId.equals(vehicle.trip)) return false;
         trips.put(tripId, copy(trip, trip.leg, trip.status, trip.departureCycle, Math.max(trip.lastCycle, cycle), trip.elapsed,
-                trip.refundable, null, false, -1));
+                trip.refundable, nativeOriginal(trip)!=null?vehicleId:null, false, -1));
         boolean owned=ownedCarRoute(trip,vehicle)!=null;
         vehicles.put(vehicleId, vehicleWithTrip(vehicle, owned?tripId:null, shared(vehicle) ? VehicleStatus.TRAVELLING : VehicleStatus.STORED)); changed(); return true;
     }
@@ -613,7 +628,8 @@ public final class TransportState {
         if (!canReserveRefund(actor,amount)) return false;
         if (amount > 0) refunds.put(actor, refund(actor) + amount); return true;
     }
-    public static boolean sharedRoad(Vehicle vehicle){return vehicle.owner.kind==ActorKind.PUBLIC&&vehicle.renter==null&&vehicle.model.equals("huntersgates:city_bus");}
+    public static boolean sharedRoad(Vehicle vehicle){return vehicle.owner.kind==ActorKind.PUBLIC&&vehicle.renter==null
+            &&com.huntersandgates.transport.vehicle.RoadVehicleCatalog.bus(vehicle.model);}
     public static boolean shared(Vehicle vehicle) { return vehicle.model.startsWith("mtr:")||sharedRoad(vehicle); }
     private static Vehicle vehicleWithTrip(Vehicle v, UUID trip, VehicleStatus status) {
         return new Vehicle(v.id, v.owner, v.model, v.garage, status, v.entityId, trip, v.renter, v.rentalUntil,

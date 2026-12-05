@@ -11,6 +11,7 @@ import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.huntersandgates.transport.vehicle.RoadTrafficServer;
+import com.huntersandgates.transport.vehicle.RoadVehicleBackends;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -83,7 +84,7 @@ public final class TransportService {
         if(!TransportState.publicPassengerRoute(r)||!r.equals(state.route(r.id()))||!state.available(r))return false;
         if(nativeMode(r.mode())){
             if(!ModList.get().isLoaded("mtr")||!RailInfrastructureServer.nativeReady(player.server.overworld()))return false;
-        }else if(!ModList.get().isLoaded("automobility"))return false;
+        }else if(!RoadVehicleBackends.available())return false;
         var from=plan.facility(r.origin()).orElse(null);var to=plan.facility(r.destination()).orElse(null);
         return publicPassengerStop(player,from)&&publicPassengerStop(player,to)
                 &&(state.options().internationalTravel()||from.countryId()==to.countryId());
@@ -347,7 +348,7 @@ public final class TransportService {
         if(trip.purpose()==Purpose.EMERGENCY&&!trip.materialized()&&trip.elapsed()==0
                 &&!CityMedicalResponse.canBoardAmbulance(player,trip,route))return fail("Medical boarding is no longer eligible. Cancel the unused ticket to recover its fare.");
         if (route != null && nativeMode(route.mode())) return ModList.get().isLoaded("mtr") ? MtrJourneyServer.board(player,state,trip) : fail("The native public-transport engine is unavailable.");
-        return ModList.get().isLoaded("automobility") ? RoadTrafficServer.board(player, state, trip) : fail("The native road vehicle engine is unavailable.");
+        return RoadVehicleBackends.available() ? RoadTrafficServer.board(player, state, trip) : fail("The native road vehicle engine is unavailable.");
     }
 
     public static void advance(MinecraftServer server, HunterSocietySavedData data, long societyCycle, int budget) {
@@ -366,6 +367,11 @@ public final class TransportService {
             }
             if (trip.status() == Status.DISRUPTED) reroute(server, state, trip, cycle);
             Route route=state.route(trip.currentRoute());
+            if(route!=null&&route.mode()!=Mode.WALK&&RegionalRoadVehicles.boundOriginal(state,trip)!=null){
+                // Native original fuel and location advance only with its
+                // actual physics. Unloaded custody never grants a free trip.
+                state.holdObserved(id,cycle);continue;
+            }
             if(route!=null&&nativeMode(route.mode())&&trip.purpose()!=Purpose.FREIGHT
                     &&(trip.actor().kind()==ActorKind.HUNTER||trip.actor().kind()==ActorKind.CIVILIAN)){
                 // The same actual MTR fleet carries distant and visible NPCs.
@@ -407,7 +413,9 @@ public final class TransportService {
         CountryServer.requireThread(server);var state=state(server);var trip=state==null?null:state.trip(tripId);
         var route=trip==null?null:state.route(trip.currentRoute());if(route==null||nativeMode(route.mode()))return java.util.Optional.empty();
         var path=roadPath(server.overworld(),route);if(path==null)return java.util.Optional.empty();
-        var at=path.sample(Math.min(Math.max(0,path.distance()-1),trip.elapsed()*(double)path.distance()/Math.max(1,route.duration())),2);
+        double lane=RegionalRoadVehicles.lane(server.overworld(),path,route.country());
+        if(!Double.isFinite(lane))return java.util.Optional.empty();
+        var at=path.sample(Math.min(Math.max(0,path.distance()-1),trip.elapsed()*(double)path.distance()/Math.max(1,route.duration())),lane);
         return java.util.Optional.of(new Vec3(at.x(),at.y(),at.z()));
     }
 
@@ -504,7 +512,7 @@ public final class TransportService {
         if ((from.kind() == FacilityKind.BUS_STOP || from.kind() == FacilityKind.BUS_TERMINAL)
                 && (to.kind() == FacilityKind.BUS_STOP || to.kind() == FacilityKind.BUS_TERMINAL)) modes.add(Mode.BUS);
         for (Mode mode : modes) {
-            if (mode != Mode.WALK && !ModList.get().isLoaded("automobility")) continue;
+            if (mode != Mode.WALK && (!RoadVehicleBackends.available()||!Double.isFinite(RegionalRoadVehicles.lane(level,path,from.countryId())))) continue;
             String id = "road/" + UUID.nameUUIDFromBytes((from.id() + ">" + to.id() + ":" + mode + ":" + path.fingerprint()).getBytes(StandardCharsets.UTF_8));
             long fare = mode == Mode.WALK ? 0 : Math.max(1, 1 + path.distance() / (mode == Mode.TAXI ? 128 : 512));
             Route route = new Route(id, from.id(), to.id(), mode, from.countryId(), path.distance(), fare,

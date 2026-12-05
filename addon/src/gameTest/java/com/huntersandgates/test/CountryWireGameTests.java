@@ -3,6 +3,9 @@ package com.huntersandgates.test;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel.BorderPolicy;
 import com.huntersandgates.country.CountryModel.Relation;
+import com.huntersandgates.country.CountryModel.RoadPolicy;
+import com.huntersandgates.country.CountryModel.SupplyRegion;
+import com.huntersandgates.country.CountryModel.TrafficSide;
 import com.huntersandgates.country.CountryServer.*;
 import com.huntersandgates.country.network.CountryNetwork;
 import io.netty.buffer.Unpooled;
@@ -30,7 +33,8 @@ public final class CountryWireGameTests {
             var rankings = new ArrayList<RankView>();
             for (int rank = 0; rank < 10; rank++) rankings.add(new RankView("N".repeat(256), "SSS", 100, "G".repeat(128)));
             countries.add(new CountryView(id, "N".repeat(48), "G".repeat(80), "A".repeat(80), id * 65536, 0,
-                    (id + 1) * 65536, 65536, BorderPolicy.ALLIES, true, false, cities, 1000, 900, 20, 3,
+                    (id + 1) * 65536, 65536, BorderPolicy.ALLIES, true, false,
+                    new RoadPolicy(TrafficSide.values()[id % 3], SupplyRegion.values()[id % 4], id % 2 == 0), cities, 1000, 900, 20, 3,
                     Long.MAX_VALUE, 42, rankings));
             for (int other = id + 1; other < 32; other++) relations.add(new RelationView(id, other, Relation.COOPERATIVE));
         }
@@ -64,6 +68,24 @@ public final class CountryWireGameTests {
             helper.assertTrue(apply.equals(CountryNetwork.Apply.CODEC.decode(edit)) && edit.readableBytes() == 0,
                     "Country edits retain the exact country, expected revision and requested policies");
         } finally { edit.release(); }
+        var road = new CountryNetwork.RoadApply(7, 17, new RoadEdit(31,
+                new RoadPolicy(TrafficSide.LEFT, SupplyRegion.EAST_ASIA, false)));
+        var roadBuffer = buffer(helper);
+        try {
+            CountryNetwork.RoadApply.CODEC.encode(roadBuffer, road);
+            helper.assertTrue(road.equals(CountryNetwork.RoadApply.CODEC.decode(roadBuffer)) && roadBuffer.readableBytes() == 0,
+                    "Road edits retain explicit side, suppliers, import policy and expected revision without a client-supplied actor");
+        } finally { roadBuffer.release(); }
+        for (int field = 0; field < 2; field++) {
+            var invalidRoad = buffer(helper);
+            try {
+                invalidRoad.writeVarLong(7); invalidRoad.writeVarLong(17); invalidRoad.writeVarInt(0);
+                invalidRoad.writeByte(field == 0 ? 255 : TrafficSide.RIGHT.ordinal());
+                invalidRoad.writeByte(field == 1 ? 255 : SupplyRegion.GLOBAL.ordinal()); invalidRoad.writeBoolean(true);
+                expectFailure(helper, () -> CountryNetwork.RoadApply.CODEC.decode(invalidRoad),
+                        "Unknown traffic-side and supplier enums cannot mutate country policy");
+            } finally { invalidRoad.release(); }
+        }
         var migrate = new CountryNetwork.Migrate(4, 17, 31, 8);
         var move = buffer(helper);
         try {

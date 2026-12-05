@@ -5,20 +5,28 @@ import com.huntersandgates.transport.service.TransportState;
 import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
 import com.huntersandgates.transport.vehicle.MtsPacketGuard;
 import com.huntersandgates.transport.vehicle.MtsRoadBackend;
+import com.huntersandgates.transport.vehicle.MtsVehicleItems;
 import java.util.Set;
 import java.util.UUID;
 import mcinterface1211.BuilderEntityExisting;
 import mcinterface1211.WrapperPlayer;
+import mcinterface1211.WrapperWorld;
+import minecrafttransportsimulator.entities.components.AEntityE_Interactable;
 import minecrafttransportsimulator.entities.instances.PartInteractable;
 import minecrafttransportsimulator.entities.instances.PartSeat;
 import minecrafttransportsimulator.items.instances.ItemVehicle;
 import minecrafttransportsimulator.mcinterface.InterfaceManager;
+import minecrafttransportsimulator.mcinterface.AWrapperWorld;
+import minecrafttransportsimulator.mcinterface.IWrapperPlayer;
 import minecrafttransportsimulator.packloading.PackParser;
 import minecrafttransportsimulator.packets.instances.*;
+import minecrafttransportsimulator.systems.ConfigSystem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -48,11 +56,57 @@ public final class NativeMtsPacketGameTests {
                 var vehicle=MtsRoadBackend.nativeVehicle(body);
                 var seat=vehicle.allParts.stream().filter(PartSeat.class::isInstance).map(PartSeat.class::cast)
                         .filter(p->p.placementDefinition.isController).findFirst().orElseThrow();
+                // This fixture publishes and interacts synchronously in one
+                // tick. Run the real native seat update that normally derives
+                // active state and collision boxes before the first click.
+                seat.update();
+                helper.assertTrue(seat.isActiveVar.isActive&&seat.collisionBoxes.contains(seat.boundingBox),
+                        "The actual native seat is active and has its real interaction box");
+                vehicle.lockedVar.setTo(1,false);
+                var ownerMount=new PacketEntityInteract(seat,WrapperPlayer.getWrapperFor(owner.player),seat.boundingBox,false,true);
+                ownerMount.handle(WrapperWorld.getWrapperFor(level));
+                helper.assertTrue(!BACKEND.hasOccupant(body,owner.player)&&vehicle.lockedVar.isActive,
+                        "The native locked original independently refuses even its registered owner before the authenticated bridge");
+                MtsPacketGuard.handle(owner.player,ownerMount);
+                helper.assertTrue(BACKEND.controllingOccupant(body)==owner.player&&vehicle.lockedVar.currentValue==1,
+                        "An authenticated owner boards the original native seat while its persisted native lock is restored");
+                BACKEND.dismount(body,owner.player);owner.player.setPos(position.add(1,0,0));
+                var deniedMount=new PacketEntityInteract(seat,WrapperPlayer.getWrapperFor(stranger.player),seat.boundingBox,false,true);
+                MtsPacketGuard.handle(stranger.player,deniedMount);
+                helper.assertTrue(!BACKEND.hasOccupant(body,stranger.player)&&vehicle.lockedVar.currentValue==1,
+                        "The scoped bridge never unlocks or boards for an unauthorized caller");
+                var failedInteraction=new PacketEntityInteract(seat,WrapperPlayer.getWrapperFor(owner.player),seat.boundingBox,false,true){
+                    @Override public boolean handle(AWrapperWorld world,AEntityE_Interactable<?> target,IWrapperPlayer actor){
+                        helper.assertTrue(vehicle.lockedVar.currentValue==0,"Only the authorized native handler observes the temporary lock state");
+                        throw new IllegalStateException("fixture native interaction failure");
+                    }
+                };
+                for(double nativeLock:new double[]{0,1}){
+                    vehicle.lockedVar.setTo(nativeLock,false);boolean failed=false;
+                    try{MtsPacketGuard.handle(owner.player,failedInteraction);}
+                    catch(IllegalStateException expected){failed="fixture native interaction failure".equals(expected.getMessage());}
+                    helper.assertTrue(failed&&vehicle.lockedVar.currentValue==nativeLock&&!BACKEND.hasOccupant(body,owner.player),
+                            "An exception restores either original native lock state and leaves seat custody unchanged");
+                }
+                var wrench=PackParser.getItem("mts","wrench","");
+                helper.assertTrue(wrench!=null,"The exact native runtime supplies its real packing wrench");
+                owner.player.setItemInHand(InteractionHand.MAIN_HAND,MtsVehicleItems.copyNativeStack(wrench.getNewStack(null)));
+                owner.player.setShiftKeyDown(true);
+                var beforeTool=BACKEND.capture(body);var originalRecord=state.vehicle(registration);
+                var packAttempt=new PacketEntityInteract(seat,WrapperPlayer.getWrapperFor(owner.player),seat.boundingBox,true,false);
+                helper.assertTrue(!MtsPacketGuard.allowPacket(owner.player,packAttempt),
+                        "Even an owner cannot invoke native wrench packing outside the authoritative garage escrow");
+                MtsPacketGuard.handle(owner.player,packAttempt);
+                helper.assertTrue(beforeTool.equals(BACKEND.capture(body))&&originalRecord.equals(state.vehicle(registration))
+                                &&BACKEND.ready(body)&&vehicle.lockedVar.currentValue==1,
+                        "Rejected native packing preserves the original body, installed parts, fuel, lock and ledger record");
+                owner.player.setShiftKeyDown(false);owner.player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
                 var spoofMount=new PacketEntityRiderChange(seat,WrapperPlayer.getWrapperFor(driver.player),true);
                 helper.assertTrue(!MtsPacketGuard.allowPacket(stranger.player,spoofMount),
                         "A packet naming the authorized driver still fails when another real connection submits it");
-                helper.assertTrue(BACKEND.board(body,driver.player)&&BACKEND.controllingOccupant(body)==driver.player,
-                        "The named key holder actually occupies the native controller seat");
+                MtsPacketGuard.handle(driver.player,new PacketEntityInteract(seat,WrapperPlayer.getWrapperFor(driver.player),seat.boundingBox,false,true));
+                helper.assertTrue(BACKEND.controllingOccupant(body)==driver.player&&vehicle.lockedVar.currentValue==1,
+                        "The named ledger key holder actually boards the locked original controller seat without changing its native lock");
                 helper.assertTrue(!MtsPacketGuard.allowPacket(driver.player,new PacketEntityInteract(
                                 seat,WrapperPlayer.getWrapperFor(driver.player),seat.boundingBox,true,false)),
                         "A named driving key cannot use its authorized seat packet to attack a managed vehicle");
@@ -101,6 +155,38 @@ public final class NativeMtsPacketGameTests {
                 MtsPacketGuard.handle(owner.player,transfer);
                 helper.assertTrue(storage.getStack(0).isEmpty()&&owner.player.getInventory().countItem(Items.DIAMOND)==3,
                         "The authorized native transfer moves the three original diamonds exactly once");
+                cargoVehicle.update();
+                var fillBox=cargoVehicle.collisionBoxes.stream().filter(box->cargoVehicle.partSlotBoxes.keySet().stream()
+                        .noneMatch(slot->slot.localCenter.equals(box.localCenter))).findFirst().orElseThrow();
+                String fluid=ConfigSystem.settings.fuel.fuels.get(cargoVehicle.engines.getFirst().definition.engine.fuelType)
+                        .keySet().stream().filter(InterfaceManager.coreInterface::isFluidValid)
+                        .filter(candidate->cargoVehicle.checkFuelTankCompatibility(candidate)
+                                ==minecrafttransportsimulator.entities.instances.AEntityVehicleE_Powered.FuelTankResult.VALID)
+                        .findFirst().orElseThrow();
+                // The fixture supplies one real filled native can as its
+                // finite input. The production handler must consume that
+                // same can's fluid tag; no direct tank-sync packet is used.
+                cargoVehicle.fuelTank.clear();cargoVehicle.lockedVar.setTo(1,false);
+                var canData=InterfaceManager.coreInterface.getNewNBTWrapper();canData.setString("jerrycanFluid",fluid);
+                var can=PackParser.getItem("mts","jerrycan","");
+                helper.assertTrue(can!=null,"The exact native runtime supplies its real jerrycan");
+                owner.player.setItemInHand(InteractionHand.MAIN_HAND,MtsVehicleItems.copyNativeStack(can.getNewStack(canData)));
+                var originalCan=owner.player.getMainHandItem().copy();
+                var refuel=new PacketEntityInteract(cargoVehicle,WrapperPlayer.getWrapperFor(owner.player),fillBox,false,true);
+                helper.assertTrue(MtsPacketGuard.allowPacket(owner.player,refuel)&&!MtsPacketGuard.allowPacket(stranger.player,refuel),
+                        "Only an authenticated owner can admit the exact real native vehicle-fill branch");
+                MtsPacketGuard.handle(stranger.player,refuel);
+                helper.assertTrue(cargoVehicle.fuelTank.getFluidLevel()==0&&ItemStack.matches(originalCan,owner.player.getMainHandItem()),
+                        "A rejected real fuel interaction changes neither tank nor the original filled can");
+                MtsPacketGuard.handle(owner.player,refuel);
+                helper.assertTrue(cargoVehicle.fuelTank.getFluidLevel()==1000&&cargoVehicle.fuelTank.getFluid().equals(fluid)
+                                &&WrapperPlayer.getWrapperFor(owner.player).getHeldStack().getData().getString("jerrycanFluid").isEmpty()
+                                &&owner.player.getMainHandItem().getCount()==1&&cargoVehicle.lockedVar.currentValue==1,
+                        "The native handler moves exactly one can of fuel, consumes its fluid tag and preserves the original native lock");
+                helper.assertTrue(!MtsPacketGuard.allowPacket(owner.player,refuel),"The empty original can cannot replay its previous fuel transfer");
+                MtsPacketGuard.handle(owner.player,refuel);
+                helper.assertTrue(cargoVehicle.fuelTank.getFluidLevel()==1000,"Rejected refueling replay cannot manufacture extra fuel");
+                owner.player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
                 helper.succeed();
             }finally{
                 BACKEND.discard(body);if(cargoBody!=null)BACKEND.discard(cargoBody);

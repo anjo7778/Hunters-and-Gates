@@ -2,7 +2,9 @@ package com.huntersandgates.country;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryModel.*;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
+import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
@@ -36,9 +38,10 @@ public final class CountryServer {
     public record RankView(String name, String rank, int level, String guild) {}
     public record CountryView(int id, String name, String government, String association, int minX, int minZ,
                               int maxX, int maxZ, BorderPolicy border, boolean migrationAllowed, boolean internationalAid,
+                              RoadPolicy road,
                               List<CityView> cities, int citizens, int residents, int guilds, int emergencies,
                               long aidSent, long aidReceived, List<RankView> rankings) {
-        public CountryView { cities = List.copyOf(cities); rankings = List.copyOf(rankings); }
+        public CountryView { Objects.requireNonNull(road); cities = List.copyOf(cities); rankings = List.copyOf(rankings); }
     }
     public record RelationView(int first, int second, Relation relation) {}
     public record CitizenView(int nationality, int residence, int city, long lastMigrationCycle) {}
@@ -49,6 +52,9 @@ public final class CountryServer {
     }
     public record Edit(int countryId, String name, String capitalName, BorderPolicy border,
                        boolean migrationAllowed, boolean internationalAid) {}
+    public record RoadEdit(int countryId, RoadPolicy road) {
+        public RoadEdit { Objects.requireNonNull(road); }
+    }
     public record Result(String status, String message, Snapshot snapshot) {}
     private static final Map<MinecraftServer, CountrySavedData> ACTIVE = new WeakHashMap<>();
     private static final Set<MinecraftServer> NEW_GEOGRAPHY = Collections.newSetFromMap(new WeakHashMap<>());
@@ -59,6 +65,11 @@ public final class CountryServer {
         CountrySavedData existing = ACTIVE.get(server);
         if (existing != null) return existing;
         return load(server, false);
+    }
+    /** Null preserves a quarantined country checkpoint instead of supplying inferred policies. */
+    public static CountryState state(MinecraftServer server) {
+        var saved = data(server);
+        return saved.healthy() ? saved.state() : null;
     }
     private static CountrySavedData load(MinecraftServer server, boolean fresh) {
         CountrySavedData existing = ACTIVE.get(server);
@@ -142,7 +153,7 @@ public final class CountryServer {
             var cities = country.cities().stream().map(city -> new CityView(city.id(), city.name(), city.x(), city.z(), city.radius(), city.capital())).toList();
             Bounds b = country.bounds(); Policy p = country.policy();
             countries.add(new CountryView(country.id(), country.name(), country.government(), country.association(),
-                    b.minX(), b.minZ(), b.maxX(), b.maxZ(), p.border(), p.migrationAllowed(), p.internationalAid(), cities,
+                    b.minX(), b.minZ(), b.maxX(), b.maxZ(), p.border(), p.migrationAllowed(), p.internationalAid(), p.road(), cities,
                     citizens[country.id()], residents[country.id()], guilds[country.id()], emergencies.getOrDefault(country.id(), 0),
                     state.aidSent(country.id()), state.aidReceived(country.id()), rankings.getOrDefault(country.id(), List.of())));
         }
@@ -158,10 +169,51 @@ public final class CountryServer {
         Result failure = check(actor, expectedRevision, true, saved); if (failure != null) return failure;
         try {
             boolean changed = saved.state().edit(edit.countryId(), edit.name(), edit.capitalName(),
-                    new Policy(edit.border(), edit.migrationAllowed(), edit.internationalAid()));
+                    new Policy(edit.border(), edit.migrationAllowed(), edit.internationalAid(),
+                            saved.state().country(edit.countryId()).policy().road()));
             if (changed) saved.setDirty();
             return new Result("applied", changed ? "Country policy updated." : "Country policy is already current.", snapshot(actor));
         } catch (IllegalArgumentException | IllegalStateException invalid) { return new Result("invalid", invalid.getMessage(), snapshot(actor)); }
+    }
+    public static Result applyRoad(ServerPlayer actor, long expectedRevision, RoadEdit edit) {
+        CountrySavedData saved = data(actor.getServer());
+        Result failure = check(actor, expectedRevision, true, saved); if (failure != null) return failure;
+        try {
+            Country country = saved.state().country(edit.countryId());
+            boolean active = !country.policy().road().equals(edit.road()) && activeRoadTrips(actor.server, country);
+            boolean changed = saved.state().editRoad(edit.countryId(), edit.road(), active);
+            if (changed) saved.setDirty();
+            return new Result("applied", changed ? "Country road policy updated." : "Country road policy is already current.", snapshot(actor));
+        } catch (IllegalArgumentException | IllegalStateException invalid) { return new Result("invalid", invalid.getMessage(), snapshot(actor)); }
+    }
+    /** Both native providers use this same trip ledger. Only surveyed route data
+     * is read; an edit never loads a chunk or moves a current vehicle's lane. */
+    private static boolean activeRoadTrips(MinecraftServer server, Country country) {
+        if (!ModList.get().isLoaded("hunter_society")) return false;
+        var transit = TransportService.state(server);
+        if (transit == null) throw new IllegalStateException("Road-trip records are unavailable; the existing road policy is preserved.");
+        var checked = new java.util.HashSet<String>();
+        for (var trip : transit.trips()) {
+            if (trip.terminal() || !checked.add(trip.currentRoute())) continue;
+            var route = transit.route(trip.currentRoute());
+            if (route == null) throw new IllegalStateException("An active trip has no route record; the existing road policy is preserved.");
+            boolean road = switch (route.mode()) { case CAR, TAXI, BUS, FREIGHT_ROAD -> true; default -> false; };
+            if (!road) continue;
+            if (route.country() == country.id()) return true;
+            var from = InfrastructureServer.facility(server.overworld(), route.origin()).orElse(null);
+            var to = InfrastructureServer.facility(server.overworld(), route.destination()).orElse(null);
+            if (from != null && from.countryId() == country.id() || to != null && to.countryId() == country.id()) return true;
+            var path = TransportService.roadPath(server.overworld(), route);
+            if (path == null) throw new IllegalStateException("An active road trip cannot be located safely; wait for it to finish before changing road policy.");
+            var bounds = country.bounds(); var points = path.points();
+            for (int i = 1; i < points.size(); i++) {
+                var a = points.get(i - 1); var b = points.get(i);
+                // RoadVehicleRoute admits axis-aligned segments only.
+                if (Math.max(a.x(), b.x()) >= bounds.minX() && Math.min(a.x(), b.x()) < bounds.maxX()
+                        && Math.max(a.z(), b.z()) >= bounds.minZ() && Math.min(a.z(), b.z()) < bounds.maxZ()) return true;
+            }
+        }
+        return false;
     }
     public static Result diplomacy(ServerPlayer actor, long expectedRevision, int first, int second, Relation relation) {
         CountrySavedData saved = data(actor.getServer());

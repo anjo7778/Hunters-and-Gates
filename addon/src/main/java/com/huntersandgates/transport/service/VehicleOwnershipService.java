@@ -7,6 +7,11 @@ import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.service.TransportState.*;
+import com.huntersandgates.transport.vehicle.RoadVehicleCatalog;
+import com.huntersandgates.transport.vehicle.RoadVehicleBackends;
+import com.huntersandgates.transport.vehicle.RegionalVehicleSelector;
+import com.huntersandgates.transport.vehicle.MtsVehicleItems;
+import com.huntersandgates.transport.vehicle.RoadModelBinding;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -106,6 +111,32 @@ public final class VehicleOwnershipService {
                 ||!InfrastructureServer.isReady(level,dealership)||!InfrastructureServer.isReady(level,garage)||!validBuyer(server,owner))
             return fail("The native owner, dealership and collection site must be available in the same city.");
         if((owner.kind()==ActorKind.CIVILIAN||owner.kind()==ActorKind.HUNTER)&&!publicParking(server,storage))return fail("NPC purchases require completed public parking.");
+        // A new native choice buys an actual original already acquired by
+        // this dealership. No model offer creates native parts or fuel.
+        if(owner.kind()==ActorKind.CIVILIAN||owner.kind()==ActorKind.HUNTER){
+            var role="huntersgates:city_bus".equals(model)?RegionalVehicleSelector.Role.BUS:RegionalVehicleSelector.Role.PRIVATE_CAR;
+            var available=state.vehicles().stream().filter(v->listedAt(server,v,dealer)
+                    &&RegionalRoadVehicles.nativeModel(v)&&!RegionalRoadVehicles.reserved(state,v))
+                    .sorted(Comparator.comparing(Vehicle::id)).limit(64).toList();
+            var original=RegionalRoadVehicles.select(server,dealer.countryId(),owner.id(),role,1,0,0,available);
+            if(original!=null){
+                long price=usedPrice(original,85);
+                long owned=state.vehicles().stream().filter(v->v.owner().equals(owner)).count();
+                if((owner.kind()==ActorKind.CIVILIAN||owner.kind()==ActorKind.HUNTER)&&owned>=1||owner.kind()==ActorKind.GUILD&&owned>=16)
+                    return fail("This owner already has its bounded fleet allocation.");
+                if(price<1||TransportService.balance(server,owner)<price)return fail("The selected native original is outside the owner's available funds.");
+                CompoundTag saved;
+                try{saved=TagParser.parseTag(original.nativeData());saved.getCompound("NeoForgeData").remove(USED);}
+                catch(Exception invalid){return fail("The original vehicle is quarantined; no payment taken.");}
+                if(!transferMoney(server,owner,original.owner(),price))return fail("The native original could not be funded.");
+                if(!state.transferVehicle(original.id(),original.owner(),owner,original.garage()))
+                    throw new IllegalStateException("Preflighted original vehicle stock changed on server thread");
+                state.captureVehicle(original.id(),saved.toString(),original.odometer(),original.condition(),VehicleStatus.STORED);
+                SocietyServices.changed(server);
+                return ok("Purchased this dealership's original native vehicle using the owner's existing funds.",original.id());
+            }
+        }
+        if(!RoadModelBinding.automobility(model))return fail("Native vehicles require one real original item or an available stored registration.");
         if(!ModList.get().isLoaded("automobility")||state.vehicles().size()>=TransportState.MAX_VEHICLES)return fail("Native vehicle registration capacity is unavailable.");
         long owned=state.vehicles().stream().filter(v->v.owner().equals(owner)).count();
         if((owner.kind()==ActorKind.CIVILIAN||owner.kind()==ActorKind.HUNTER)&&owned>=1||owner.kind()==ActorKind.GUILD&&owned>=16)
@@ -145,6 +176,7 @@ public final class VehicleOwnershipService {
     }
     private static boolean saleReady(MinecraftServer server,Vehicle v,InfrastructurePlan.Facility dealer){
         if(v.status()!=VehicleStatus.STORED||v.trip()!=null||v.renter()!=null||v.condition()<1||offer(v.model())==null)return false;
+        if(RegionalRoadVehicles.nativeModel(v)&&RegionalRoadVehicles.reserved(TransportService.state(server),v))return false;
         var parking=InfrastructureServer.facility(server.overworld(),v.garage()).orElse(null);
         if(parking==null||!parking.site().equals(dealer.site())||!publicParking(server,parking))return false;
         try{return !v.nativeData().isEmpty()&&!hasCargo(TagParser.parseTag(v.nativeData()));}catch(Exception invalid){return false;}
@@ -154,10 +186,10 @@ public final class VehicleOwnershipService {
         try{var listing=TagParser.parseTag(v.nativeData()).getCompound("NeoForgeData").getCompound(USED);
             return listing.getInt("version")==1&&listing.getString("dealer").equals(dealer.id());}catch(Exception invalid){return false;}
     }
-    private static TransportService.Offer offer(String model){return TransportService.OFFERS.stream().filter(o->o.model().equals(model)).findFirst().orElse(null);}
+    private static TransportService.Offer offer(String model){return RoadVehicleCatalog.display(model);}
     private static long usedPrice(Vehicle v,int percent){var offer=offer(v.model());return offer==null?-1:Math.max(1,offer.price()*Math.max(20,v.condition())*percent/10_000);}
     private static Actor publicOwner(int country){return new Actor(ActorKind.PUBLIC,new UUID(0,country+1));}
-    private static boolean transferMoney(MinecraftServer server,Actor payer,Actor payee,long amount){
+    static boolean transferMoney(MinecraftServer server,Actor payer,Actor payee,long amount){
         if(amount<1||TransportService.balance(server,payer)<amount||TransportService.balance(server,payee)>TransportState.MAX_MONEY-amount)return false;
         if(payee.kind()==ActorKind.PLAYER&&server.getPlayerList().getPlayer(payee.id())==null)return false;
         if(payee.kind()==ActorKind.GUILD){var data=SocietyServices.nativeData(server);
@@ -196,6 +228,8 @@ public final class VehicleOwnershipService {
         state.vehicles.remove(id);state.changed();SocietyServices.changed(player.server);return ok("Rental returned. The paid hire period is complete.",id);
     }
     private static boolean hasCargo(Tag tag){
+        if(tag instanceof CompoundTag nativeSaved&&"mts".equals(nativeSaved.getCompound("NeoForgeData").getString(RoadVehicleBackends.PROVIDER_TAG)))
+            return !RoadVehicleBackends.mtsAvailable()||MtsVehicleItems.snapshotCargo(nativeSaved);
         if(tag instanceof CompoundTag c){for(String key:c.getAllKeys()){Tag value=c.get(key);if(key.equalsIgnoreCase("items")&&value instanceof ListTag list&&!list.isEmpty())return true;if(hasCargo(value))return true;}}
         else if(tag instanceof ListTag list){for(Tag item:list)if(hasCargo(item))return true;}return false;
     }
@@ -208,6 +242,7 @@ public final class VehicleOwnershipService {
     }
     public static TransportService.TripResult repair(ServerPlayer player,UUID id){
         var state=TransportService.state(player.server);var v=state==null?null:state.vehicle(id);
+        if(RegionalRoadVehicles.nativeModel(v))return fail("Native vehicles require their actual replacement parts and repair process. Their original parts and cargo are preserved.");
         if(v==null||!controlsOwner(player,v.owner())||v.trip()!=null||v.renter()!=null
                 ||v.status()!=VehicleStatus.STORED&&v.status()!=VehicleStatus.WRECKED)return fail("Store an owned vehicle before requesting repairs.");
         var facility=InfrastructureServer.facility(player.serverLevel(),v.garage()).orElse(null);

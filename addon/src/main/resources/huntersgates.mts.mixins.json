@@ -19,7 +19,9 @@
     "MtsTowingPacketAccess",
     "MtsGunPacketAccess",
     "MtsPayloadMixin",
-    "MtsBulletExternalAccess"
+    "MtsBulletExternalAccess",
+    "MtsItemStackAccess",
+    "MtsPackParserAccess"
   ],
   "injectors": {
     "defaultRequire": 1

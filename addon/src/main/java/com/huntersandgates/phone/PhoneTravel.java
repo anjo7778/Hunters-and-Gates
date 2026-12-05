@@ -12,11 +12,12 @@ public final class PhoneTravel {
         NONE, BOOK, BOARD, CANCEL, NAVIGATE, STOP_NAVIGATION,
         BUY_VEHICLE, BUY_USED_VEHICLE, SELL_VEHICLE, RENT_VEHICLE, COLLECT_VEHICLE, STORE_VEHICLE, RETURN_RENTAL, REPAIR_VEHICLE,
         BOOK_TRANSFER, BOOK_CHARTER,
-        BUY_AIRCRAFT, COLLECT_AIRCRAFT, STORE_AIRCRAFT, REPAIR_AIRCRAFT, INVITE_CHARTER_GUEST, REVOKE_CHARTER_GUEST;
+        BUY_AIRCRAFT, COLLECT_AIRCRAFT, STORE_AIRCRAFT, REPAIR_AIRCRAFT, INVITE_CHARTER_GUEST, REVOKE_CHARTER_GUEST,
+        REGISTER_VEHICLE, SUPPLY_PUBLIC_BUS;
         public boolean aircraftAction(){return ordinal()>=BUY_AIRCRAFT.ordinal()&&ordinal()<=REPAIR_AIRCRAFT.ordinal();}
         public boolean guestAction(){return this==INVITE_CHARTER_GUEST||this==REVOKE_CHARTER_GUEST;}
-        public boolean vehicleAction(){return ordinal()>=BUY_VEHICLE.ordinal()&&ordinal()<=REPAIR_VEHICLE.ordinal();}
-        public boolean paidVehicle(){return this==BUY_VEHICLE||this==BUY_USED_VEHICLE||this==SELL_VEHICLE||this==RENT_VEHICLE||this==REPAIR_VEHICLE;}
+        public boolean vehicleAction(){return this==REGISTER_VEHICLE||this==SUPPLY_PUBLIC_BUS||ordinal()>=BUY_VEHICLE.ordinal()&&ordinal()<=REPAIR_VEHICLE.ordinal();}
+        public boolean paidVehicle(){return this==SUPPLY_PUBLIC_BUS||this==BUY_VEHICLE||this==BUY_USED_VEHICLE||this==SELL_VEHICLE||this==RENT_VEHICLE||this==REPAIR_VEHICLE;}
         public boolean scheduledBooking(){return this==BOOK||this==BOOK_TRANSFER;}
         public boolean requiresConfirmation(){return scheduledBooking()||this==BOOK_CHARTER||vehicleAction()||aircraftAction()||guestAction();}
     }

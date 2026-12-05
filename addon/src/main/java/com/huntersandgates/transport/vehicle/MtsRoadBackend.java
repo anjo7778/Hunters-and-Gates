@@ -3,6 +3,7 @@ package com.huntersandgates.transport.vehicle;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonParser;
 import com.huntersandgates.transport.roads.RoadConstructionPlan;
+import com.huntersandgates.transport.vehicle.mixin.MtsItemStackAccess;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -31,6 +32,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -163,13 +165,44 @@ public final class MtsRoadBackend implements RoadVehicleBackend<BuilderEntityExi
         return body;
     }
 
+    /** Stages one real original without consuming it or constructing native parts/tanks. */
+    public BuilderEntityExisting stageOriginal(ServerLevel level, UUID entityId, ItemStack oneOriginal,
+                                               Vec3 position, float yaw, boolean autonomous) {
+        requireStage(level, entityId, position);
+        if (!Float.isFinite(yaw)) throw new IllegalArgumentException("Invalid vehicle orientation");
+        var original = MtsVehicleItems.inspectOriginal(oneOriginal);
+        MtsVehicleItems.requireNoLiveIds(level, original.data());
+        StagedBody body = new StagedBody(level, original.item(), null, original);
+        body.setUUID(entityId); body.setPos(position); body.setYRot(yaw);
+        bind(body, nativeKey(original.item()), autonomous);
+        CompoundTag stage = capture(body); // The persisted item and its native data must fit before consumption.
+        if (autonomous && !MtsVehicleItems.autonomousReady(modelId(body), stage))
+            throw new IllegalArgumentException("This original loadout or fuel is not qualified for autonomous road use");
+        return body;
+    }
+
     @Override public BuilderEntityExisting restore(ServerLevel level, UUID entityId, CompoundTag saved, Vec3 position) {
         requireStage(level, entityId, position);
         if (saved == null || saved.toString().length() > MAX_PAYLOAD)
             throw new IllegalArgumentException("Invalid MTS vehicle payload size");
         CompoundTag copy = saved.copy(), meta = copy.getCompound("NeoForgeData");
-        if (copy.getInt(FACTORY_STAGE) == 1) {
-            if (!"mts".equals(meta.getString(PROVIDER_TAG))
+        if (MtsVehicleItems.hasOriginalMarkers(copy)) {
+            var original = MtsVehicleItems.originalFromStage(level, copy);
+            String key = nativeKey(original.item());
+            if (!"mts".equals(meta.getString(PROVIDER_TAG)) || !key.equals(meta.getString(KEY_TAG))
+                    || !RoadModelBinding.matchesMts(meta.getString(MODEL_TAG), key))
+                throw new IllegalArgumentException("Original-item stage identity is invalid");
+            var body = stageOriginal(level, entityId, original.stack(), position,
+                    copy.getFloat(MtsVehicleItems.ORIGINAL_YAW), meta.getBoolean(AUTO_TAG));
+            body.getPersistentData().merge(meta.copy());
+            return body;
+        }
+        if (copy.contains(FACTORY_STAGE)) {
+            if (!copy.contains(FACTORY_STAGE, Tag.TAG_INT) || copy.getInt(FACTORY_STAGE) != 1
+                    || copy.contains("entityid")
+                    || !copy.contains("huntersgates_mts_factory_yaw", Tag.TAG_FLOAT)
+                    || !Float.isFinite(copy.getFloat("huntersgates_mts_factory_yaw"))
+                    || !"mts".equals(meta.getString(PROVIDER_TAG))
                     || !RoadModelBinding.matchesMts(meta.getString(MODEL_TAG), meta.getString(KEY_TAG)))
                 throw new IllegalArgumentException("MTS factory-stage identity is invalid");
             var body = create(level, entityId, meta.getString(KEY_TAG), position,
@@ -227,7 +260,34 @@ public final class MtsRoadBackend implements RoadVehicleBackend<BuilderEntityExi
         var world = WrapperWorld.getWrapperFor(level);
         Set<AEntityA_Base> created = new HashSet<>();
         try {
-            if (staged.saved == null) {
+            if (staged.original != null) {
+                // Read the actual native item wrapper. A non-null item payload
+                // must never fall back to factory defaults, even if incomplete.
+                MtsVehicleItems.requireNoLiveIds(level, staged.original.data());
+                var nativeData = MtsItemStackAccess.hg$wrap(staged.original.stack().copy()).getData();
+                var vehicle = trackNativeCreation(world, created,
+                        () -> new EntityVehicleF_Physics(world, null, staged.item, nativeData));
+                staged.attach(vehicle);
+                vehicle.position.set(body.getX(), body.getY(), body.getZ());
+                vehicle.prevPosition.set(vehicle.position);
+                vehicle.orientation.setToAngles(new Point3D(0, -body.getYRot(), 0));
+                vehicle.prevOrientation.set(vehicle.orientation);
+                vehicle.motion.set(0, 0, 0); vehicle.prevMotion.set(vehicle.motion);
+                body.getPersistentData().putUUID(NATIVE_ID_TAG, vehicle.uniqueUUID);
+                world.addEntity(vehicle); created.add(vehicle);
+                trackNativeCreation(world, created, () -> { vehicle.addPartsPostAddition(null, nativeData); return null; });
+                CompoundTag actual = capture(body);
+                if (staged.original.data() != null) {
+                    requireImportedParts(staged.original.data(), actual);
+                    if (!sameCustody(staged.original.data().getCompound("fuelTank"), actual.getCompound("fuelTank")))
+                        throw new IllegalStateException("Native original import changed stored fuel");
+                } else if (!MtsVehicleItems.loadoutReady(modelId(body), actual)) {
+                    throw new IllegalStateException("Native original factory loadout did not assemble completely");
+                }
+                if (body.getPersistentData().getBoolean(AUTO_TAG) && !MtsVehicleItems.autonomousReady(modelId(body), actual))
+                    throw new IllegalStateException("Native original did not preserve its qualified road loadout");
+                if (!level.addFreshEntity(body)) throw new IllegalStateException("MTS original publication was rejected");
+            } else if (staged.saved == null) {
                 var vehicle = trackNativeCreation(world, created, () -> new EntityVehicleF_Physics(world, null, staged.item, null));
                 staged.attach(vehicle);
                 vehicle.position.set(body.getX(), body.getY(), body.getZ());
@@ -290,6 +350,36 @@ public final class MtsRoadBackend implements RoadVehicleBackend<BuilderEntityExi
         }
     }
 
+    private static void requireImportedParts(CompoundTag expected, CompoundTag actual) {
+        var expectedParts = expected.getAllKeys().stream().filter(k -> k.matches("part_[0-9]+")).collect(java.util.stream.Collectors.toSet());
+        var actualParts = actual.getAllKeys().stream().filter(k -> k.matches("part_[0-9]+")).collect(java.util.stream.Collectors.toSet());
+        if (!expectedParts.equals(actualParts)) throw new IllegalStateException("Native original import changed installed part slots");
+        for (String key : expectedParts) {
+            var before = expected.getCompound(key); var after = actual.getCompound(key);
+            for (String identity : List.of("packID", "systemName", "subName"))
+                if (!before.getString(identity).equals(after.getString(identity)))
+                    throw new IllegalStateException("Native original import changed an installed part");
+            if (before.contains("uniqueUUID") && !before.getString("uniqueUUID").equals(after.getString("uniqueUUID")))
+                throw new IllegalStateException("Native original import changed an existing part identity");
+            for (String custody : List.of("inventory", "tank", "crafter"))
+                if (before.contains(custody) && !sameCustody(before.getCompound(custody), after.getCompound(custody)))
+                    throw new IllegalStateException("Native original import changed cargo or part fluid");
+            requireImportedParts(before, after);
+        }
+    }
+
+    private static boolean sameCustody(CompoundTag expected, CompoundTag actual) {
+        CompoundTag copy = actual.copy();
+        removeNewIdentities(expected, copy);
+        return expected.equals(copy);
+    }
+
+    private static void removeNewIdentities(CompoundTag expected, CompoundTag actual) {
+        if (!expected.contains("uniqueUUID")) actual.remove("uniqueUUID");
+        for (String key : List.copyOf(actual.getAllKeys()))
+            if (actual.get(key) instanceof CompoundTag child) removeNewIdentities(expected.getCompound(key), child);
+    }
+
     private static void requirePartIdentities(CompoundTag expected, CompoundTag actual) {
         for (String key : expected.getAllKeys()) {
             if (!key.matches("part_[0-9]+")) continue;
@@ -321,6 +411,12 @@ public final class MtsRoadBackend implements RoadVehicleBackend<BuilderEntityExi
 
     @Override public CompoundTag capture(BuilderEntityExisting body) {
         if (body instanceof StagedBody staged && !staged.published && staged.nativeBody() == null) {
+            if (staged.original != null) {
+                var pending = MtsVehicleItems.stageTag((ServerLevel) body.level(), staged.original, body.getYRot());
+                pending.put("NeoForgeData", body.getPersistentData().copy());
+                MtsVehicleItems.requireBounded(pending);
+                return pending;
+            }
             CompoundTag pending = staged.saved == null ? new CompoundTag() : staged.saved.copy();
             if (staged.saved == null) {
                 pending.putInt(FACTORY_STAGE, 1);
@@ -484,9 +580,13 @@ public final class MtsRoadBackend implements RoadVehicleBackend<BuilderEntityExi
     private static final class StagedBody extends BuilderEntityExisting {
         final ItemVehicle item;
         final CompoundTag saved;
+        final MtsVehicleItems.Original original;
         boolean published;
         StagedBody(ServerLevel level, ItemVehicle item, CompoundTag saved) {
-            super(BuilderEntityExisting.E_TYPE2.get(), level); this.item = item; this.saved = saved;
+            this(level, item, saved, null);
+        }
+        StagedBody(ServerLevel level, ItemVehicle item, CompoundTag saved, MtsVehicleItems.Original original) {
+            super(BuilderEntityExisting.E_TYPE2.get(), level); this.item = item; this.saved = saved; this.original = original;
         }
         void attach(EntityVehicleF_Physics nativeBody) { entity = nativeBody; loadedFromSavedNBT = true; }
         EntityVehicleF_Physics nativeBody() { return entity instanceof EntityVehicleF_Physics vehicle ? vehicle : null; }

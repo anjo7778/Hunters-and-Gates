@@ -1476,6 +1476,19 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    /** Bounded diagnostic only: separate inter-tick economic activity from the
+     * actual accessory call, without changing the original wallet assertion. */
+    private static void observeVisionWallet(Fixture f,SocietyHunterProfile buyer,long initial,String stage){
+        boolean foodEnabled=com.huntersandgates.food.FoodRuntime.enabled(f.server);
+        var citizen=foodEnabled?com.huntersandgates.food.FoodRuntime.data(f.server).economy().citizen(buyer.hunterId):null;
+        var canonical=f.data.getHunterProfile(buyer.hunterId);
+        com.mojang.logging.LogUtils.getLogger().info(
+                "HG_NATIVE_VISION_WALLET stage={} tick={} cycle={} actor={} initial={} actual={} canonicalSame={} canonicalGold={} commerceSame={} foodEnabled={} foodCitizen={}",
+                stage,f.server.overworld().getGameTime(),f.data.getSimulationCycle(),buyer.hunterId,initial,buyer.marketGold,
+                canonical==buyer,canonical==null?"missing":Long.toString(canonical.marketGold),
+                SocietyServices.state(f.server).commerce()==f.state,foodEnabled,citizen);
+    }
+
     @GameTest(template="empty",batch="equipment_npc_vision",timeoutTicks=160)
     public static void npcNightVisionPaysOnlyForActualDarkApproachingNativeThreat(GameTestHelper helper){
         var f=new Fixture(helper);var seller=TestHunters.unawakened(helper);
@@ -1517,22 +1530,26 @@ public final class NativeSocietyCommerceGameTests {
             foe.setTarget(hunter);
             helper.assertTrue(foe.getTarget()==hunter,"Native mob genuinely targets the original Hunter");
             var lowBefore=low.stack.copy();var highBefore=high.stack.copy();long wallet=buyer.marketGold;
+            observeVisionWallet(f,buyer,wallet,"after_paid_equipment");
             var lamp=new BlockPos(3,3,3);
             helper.setBlock(lamp,net.minecraft.world.level.block.Blocks.GLOWSTONE);
             var night=net.minecraft.world.effect.MobEffects.NIGHT_VISION;
             helper.startSequence().thenIdle(25).thenExecute(()->{
                 try{
+                    observeVisionWallet(f,buyer,wallet,"after_bright_wait");
                     helper.assertTrue(level.getMaxLocalRawBrightness(BlockPos.containing(hunter.getEyePosition()))>7,
                         "Real native light engine establishes bright negative control");
                     hunter.setNoAi(false);hunter.setTarget(null);
                     helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
                         &&high.stack.equals(highBefore)&&low.stack.equals(lowBefore)&&!hunter.hasEffect(night),
                         "Bright approaching threat never spends night vision");
+                    observeVisionWallet(f,buyer,wallet,"after_bright_control");
                     hunter.setNoAi(true);
                     helper.setBlock(lamp,net.minecraft.world.level.block.Blocks.AIR);
                 }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
             }).thenIdle(25).thenExecute(()->{
                 try{
+                    observeVisionWallet(f,buyer,wallet,"after_dark_wait");
                     helper.assertTrue(hunter.isAlive()&&!hunter.isRemoved()
                         &&level.getEntity(hunter.getUUID())==hunter&&hunter.getUUID().equals(buyer.presenceEntityId),
                         "The same real anchored Hunter survives native reconciliation during the light-engine wait");
@@ -1557,6 +1574,7 @@ public final class NativeSocietyCommerceGameTests {
                     helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
                         &&high.stack.equals(highBefore)&&hunter.getTarget()==null,
                         "Opaque wall still denies native threat awareness");
+                    observeVisionWallet(f,buyer,wallet,"after_negative_controls");
                     helper.setBlock(new BlockPos(3,2,2),net.minecraft.world.level.block.Blocks.AIR);
                     helper.setBlock(new BlockPos(3,3,2),net.minecraft.world.level.block.Blocks.AIR);
                     // Do not assume the donor/vanilla cached perception is
@@ -1580,7 +1598,9 @@ public final class NativeSocietyCommerceGameTests {
                     boolean detects=com.nexshey.huntersociety.combat.HunterVisibilityManager.canDetect(hunter,foe);
                     boolean nativeTarget=net.solocraft.util.MageCombatHelper.isValidTarget(hunter,foe);
                     long now=f.server.overworld().getGameTime();
+                    observeVisionWallet(f,buyer,wallet,"before_actual_activation");
                     boolean activated=com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter);
+                    observeVisionWallet(f,buyer,wallet,"after_actual_activation");
                     int remaining=major.remaining(ItemStack.parseOptional(f.server.registryAccess(),high.stack));
                     String actual="attack="+attack+", hostile="+hostile+", detectable="+detects+", nativeTarget="+nativeTarget
                         +", activated="+activated+", target="+(hunter.getTarget()==foe)+", status="

@@ -87,6 +87,8 @@ public final class RenderedModernTransitJourneys {
         volatile CityTerminalNetwork.Snapshot ticketReply;
         volatile long charterAircraft;
         CompletableFuture<PrivateAirService.Offer> charterOfferPending;
+        long charterOfferObservedAt, charterOfferCount;
+        int charterOfferSamples;
         List<Route> routes=List.of();
         List<Leg> legs=List.of();
         Set<UUID> ticketsBefore=Set.of();
@@ -888,6 +890,15 @@ public final class RenderedModernTransitJourneys {
         if(leg.nativeReading==null)return false;
         if(ride.charterOfferPending!=null&&ride.charterOfferPending.isDone()) {
             var offer=ride.charterOfferPending.join();ride.charterOfferPending=null;
+            // Observe the real completed offer only; never submit an extra offer or alter its cadence.
+            long observedAt=System.nanoTime();ride.charterOfferCount++;
+            if(ride.charterOfferSamples<96&&(ride.charterOfferSamples==0||offer.available()
+                    ||observedAt-ride.charterOfferObservedAt>=30_000_000_000L)){
+                ride.charterOfferObservedAt=observedAt;ride.charterOfferSamples++;
+                LOG.info("HG_NATIVE_CHARTER_OFFER sample={} offers={} wallMillis={} observedServerTick={} nativeMillis={} available={} message={} aircraft={} route={}",
+                        ride.charterOfferSamples,ride.charterOfferCount,(observedAt-leg.nativeAirWaitStartedAt)/1_000_000L,
+                        leg.nativeReading.serverTick(),leg.nativeReading.nativeMillis(),offer.available(),offer.message(),offer.aircraft(),offer.route());
+            }
             if(offer.available()){ride.charterAircraft=offer.aircraft();return true;}
         }
         if(ride.charterOfferPending==null) {

@@ -1,4 +1,4 @@
-# Native furniture component (partial evidence; visual acceptance pending)
+# Native furniture component (bounded native interaction and visual proof)
 
 The opt-in development profile `-PcityProviderPreview=true -PcityArchitecture=true -PcityFurnishings=true` selects the original, unmodified [Macaw’s Furniture 3.4.1 for Minecraft 1.21.1 NeoForge](https://www.curseforge.com/minecraft/mc-mods/macaws-furniture/files/7255584). Credit: Sketch Macaw / Macaw’s Furniture team. The author permits modpacks with credit and a [project reference](https://www.curseforge.com/minecraft/mc-mods/macaws-furniture); artwork remains All Rights Reserved. No model, texture, sound or implementation is extracted or imported into first-party assets.
 
@@ -15,3 +15,12 @@ The first explicit native-house client preview at `1bbc856ca8b6d4d5d158dc64465f5
 The next camera candidate requires a level view of at least three distinct native furniture types, verifies each actual client block and collider sight line against the server-selected position, and records the actual rendered camera direction and FOV. Its actual new-source client result and combined acceptance are pending. Existing HG schematic previews cannot substitute for this native furniture scene. No new free-roam, main merge, publication or managed activation follows from this candidate.
 
 The first strict wide-view candidate `991b60861eefb1dc6a02cb42c38809a9e06a55fc` fails during native camera planning; no interior framebuffer or new save/rejoin pass is claimed. Its raw report, two completed frames, failure capture, runtime inputs and source are retained under `work/evidence/city-architecture-991b6086-native-furniture-camera-failed`. The next source samples the original native furniture collision boxes rather than assuming solid block centers. It retains the three-type actual-client view requirement; native proof remains pending.
+
+
+## Collision-contact view and real reopen
+
+Exact client source `775f0015a16d94223f3dd83461a2ffae9bdacdda` passes all 48 preview checks, five original framebuffers, the complete 385-chunk captured view and a real save/reopen in a fresh server. The native process exits zero after 613.296 seconds. The ordinary input desktop stays Default; the test neither switches desktops nor sends input. Sources, runtime arguments, raw reports, images and original independent readers are frozen under `work/evidence/city-architecture-775f0015-native-furniture-contact-view-pass`.
+
+The camera samples the original furniture collision shapes and the actual client independently confirms at least three distinct native furniture types in its recorded view and sight lines. Manual inspection finds the seating, table and side table clearly visible together, so this small furnished-room observation is accepted. The surrounding city remains visually incomplete: repeated towers and farm/dense-building adjacency still need architectural and planning work. This component does not qualify the entire regional collection, autonomous NPC use, property/service integration or a new managed free-roam.
+
+A separate city-only CI matrix now requires actual production-menu item conservation, native seat/dismount cleanup and actual same-world new-server reopen with Society present and absent. The original provider and city gates remain mandatory. New hosted results must bind to their own exact source; the earlier local 49dbc137 interaction pair is not relabeled as a new-source result. No main merge, publication or activation is authorized by these component receipts.

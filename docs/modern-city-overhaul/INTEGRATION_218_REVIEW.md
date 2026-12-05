@@ -51,3 +51,10 @@ Native street and parking pilot limits remain; this delta supplies no broader ai
 ## Read-only successor delta: provisional `e7096be9`
 
 PR #218 remains open, draft and unmerged at `e7096be9450914a9e47f325f9e781ff5a36e64b6`. The exact ten-file delta from `3f146242` is retained under `work/integration-review/218-e7096be9`. It updates the integration-owned native NPC acquisition fixtures, observation/mixin tests and documentation. No city, road, payment or delivery API changes from the preceding reviewed snapshot were found. Those passing native CityWorld component receipts remain source-scoped; they do not establish final whole-integration acceptance. No integration-owned source or test was changed. Final accepted commit, tree, dependency and artifact reconciliation remains mandatory.
+
+
+## Provisional 203744e6 review
+
+PR #218 remains open, draft and unmerged at `203744e609b914f1c5f1d496b1dcdf5bfd0c4a91`, tree `e463b624cc2be4d9cfb6d44eaaf299353964d209`. Its ten-path delta from the prior e7096be9 snapshot changes NPC lifecycle/acquisition tests and documentation, one existing Hunter presence mixin and Wukong client-test observations. It changes no reviewed city/road/payment/delivery API. The exact read-only contract snapshot and delta are retained under `work/integration-review/218-203744e6`; the integration branch, index and tests were not modified.
+
+This is provisional inspection, not acceptance. Reconcile final accepted source, tree, dependency versions, provider artifacts and all combined gates before finalizing cross-system city connections. The city source's existing original charter-wait and native generation/render failures remain separately recorded; they are not independently repaired through competing city owners. Main merge, publication and activation remain prohibited before combined acceptance.

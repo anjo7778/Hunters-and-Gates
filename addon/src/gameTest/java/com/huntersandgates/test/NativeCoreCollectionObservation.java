@@ -19,10 +19,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.solocraft.entity.HunterEntity;
@@ -144,7 +146,9 @@ public final class NativeCoreCollectionObservation {
     public static void result(String key,Object value){observe(call->{
         fact(call,key,value);
         if(key.equals("returned")&&call.phase.equals("collect")){
-            call.watch.collectionReturns++;if(Boolean.TRUE.equals(value))call.watch.collectionTrue++;
+            call.watch.collectionReturns++;if(Boolean.TRUE.equals(value)){
+                call.watch.collectionTrue++;rememberOriginalCollection(call);
+            }
         }
     });}
     public static void discovery(UniqueAegisLedger.Discovery value){observe(call->{
@@ -323,6 +327,7 @@ public final class NativeCoreCollectionObservation {
             if(watch.reported)return;watch.reported=true;
             reportFirstLiveTarget(watch,trigger);
             NativeCoreDamageObservation.finish(watch,trigger);
+            finishPickupVerdicts(watch,trigger);
             finishDropObservation(watch,trigger);
             var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("status","diagnostic_only");
             row.put("trigger",trigger);row.put("original_body",watch.body.getUUID().toString());
@@ -369,6 +374,9 @@ public final class NativeCoreCollectionObservation {
         final DropRows pre=new DropRows(64),post=new DropRows(16),leave=new DropRows(4);
         Map<String,Object> context=Map.of();
         List<String> firstLeaveStack=List.of();
+        long finalReturns,finalReturnsOmitted,finalVerdictErrors,finalWrongThread,finalWrongWorld,postDelayRefusals;
+        long firstRefusalNano,firstCollectionNano;
+        Map<String,Object> firstFinalRefusal=Map.of(),firstOriginalCollection=Map.of();
     }
     private static void armDropObservation(Watch watch){
         DropObservation state=null;
@@ -484,6 +492,101 @@ public final class NativeCoreCollectionObservation {
         // Do not duplicate a sole event or its callback stack.
         value.put("latest",rows.last==null||rows.last==rows.first?Map.of():rows.last);
         return value;
+    }
+    /** Observes the original public hook's returned event after every event listener. */
+    public static void pickupPreReturned(ItemEntity item,Player player,ItemEntityPickupEvent.Pre event){
+        Watch watch=null;DropObservation state=null;
+        try{
+            watch=armed;if(watch==null||watch.closed||item!=watch.drop||player!=watch.originalPlayer)return;
+            state=watch.dropObservation;if(state==null||!state.active)return;
+            synchronized(state){
+                if(!state.active||watch.closed||armed!=watch||watch.dropObservation!=state)return;
+                if(watch.thread!=Thread.currentThread()){state.finalWrongThread++;return;}
+                if(item.level()!=state.level||player.level()!=state.level){state.finalWrongWorld++;return;}
+                long sequence=++state.finalReturns;
+                if(sequence>state.pre.limit){state.finalReturnsOmitted++;return;}
+                if(event==null||event.getItemEntity()!=item||event.getPlayer()!=player||event.canPickup()==null){
+                    state.finalVerdictErrors++;return;
+                }
+                if(event.canPickup()!=TriState.FALSE||item.hasPickUpDelay())return;
+                state.postDelayRefusals++;
+                if(!state.firstFinalRefusal.isEmpty())return;
+                long nano=System.nanoTime();
+                var row=new LinkedHashMap<String,Object>();
+                row.put("seq",sequence);row.put("nano",Long.toString(nano));
+                row.put("body_tick",watch.body.tickCount);row.put("drop_tick",item.tickCount);
+                row.put("item_ref",item==watch.drop);row.put("player_ref",player==watch.originalPlayer);
+                row.put("player_uuid",player.getUUID().toString());row.put("final_pre","FALSE");row.put("delay",false);
+                row.put("current_count",item.getItem().getCount());row.put("removed",item.isRemoved());row.put("alive",item.isAlive());
+                try{
+                    var frames=StackWalker.getInstance().walk(stream->stream.skip(1).limit(9).toList());
+                    var kept=new ArrayList<String>();int truncated=0;boolean playerTouch=false;
+                    for(int i=0;i<Math.min(8,frames.size());i++){
+                        var frame=frames.get(i);
+                        if(frame.getClassName().equals("net.minecraft.world.entity.item.ItemEntity")
+                                &&frame.getMethodName().equals("playerTouch"))playerTouch=true;
+                        String value=frame.getClassName()+"."+frame.getMethodName()+":"+frame.getLineNumber();
+                        if(value.length()>128)truncated++;
+                        kept.add(bounded(value));
+                    }
+                    row.put("caller_frames",List.copyOf(kept));row.put("caller_more",frames.size()>8);
+                    row.put("caller_truncated_frames",truncated);row.put("item_player_touch_frame",playerTouch);
+                }catch(Throwable unavailable){state.finalVerdictErrors++;row.put("caller_unavailable",true);}
+                state.firstFinalRefusal=Map.copyOf(row);state.firstRefusalNano=nano;
+            }
+        }catch(Throwable unavailable){
+            if(state!=null)try{synchronized(state){state.finalVerdictErrors++;}}catch(Throwable ignored){}
+        }
+    }
+    private static void rememberOriginalCollection(Call call){
+        DropObservation state=null;
+        try{
+            var watch=call.watch;state=watch.dropObservation;
+            if(state==null||!state.active||watch.closed||watch.thread!=Thread.currentThread()
+                    ||!Boolean.TRUE.equals(call.facts.get("collect.drop_same_object")))return;
+            synchronized(state){
+                if(!state.active||watch.closed||armed!=watch||!state.firstOriginalCollection.isEmpty())return;
+                long nano=System.nanoTime();var row=new LinkedHashMap<String,Object>();
+                row.put("nano",Long.toString(nano));row.put("returned",true);row.put("drop_same_object",true);
+                row.put("body_tick_at_call_entry",call.facts.getOrDefault("body_tick","unobserved"));
+                row.put("drop_tick_at_call_entry",call.facts.getOrDefault("drop_tick","unobserved"));
+                state.firstOriginalCollection=Map.copyOf(row);state.firstCollectionNano=nano;
+            }
+        }catch(Throwable unavailable){
+            if(state!=null)try{synchronized(state){state.finalVerdictErrors++;}}catch(Throwable ignored){}
+        }
+    }
+    private static void finishPickupVerdicts(Watch watch,String trigger){
+        var state=watch.dropObservation;if(state==null)return;
+        try{
+            var row=new LinkedHashMap<String,Object>();
+            synchronized(state){
+                row.put("schema",1);row.put("status","diagnostic_only");row.put("trigger",bounded(trigger));
+                row.put("context",state.context);
+                row.put("scope","Actual fireItemPickupPre return after event dispatch, exact original player/item/thread/level. No pickup mutation or authority query.");
+                row.put("final_return_limit",state.pre.limit);row.put("final_return_calls",state.finalReturns);
+                row.put("final_return_omitted",state.finalReturnsOmitted);row.put("errors",state.finalVerdictErrors);
+                row.put("wrong_thread",state.finalWrongThread);row.put("wrong_world",state.finalWrongWorld);
+                row.put("post_delay_false_returns_within_cap",state.postDelayRefusals);
+                row.put("post_delay_refusal_state",state.firstFinalRefusal.isEmpty()?"none_observed":"observed");
+                row.put("first_post_delay_false_return",state.firstFinalRefusal);
+                row.put("first_same_original_collect_true",state.firstOriginalCollection);
+                row.put("observed_collection_returns",watch.collectionReturns);
+                row.put("observed_collection_true_returns",watch.collectionTrue);
+                row.put("sequence_observed",!state.firstFinalRefusal.isEmpty()&&!state.firstOriginalCollection.isEmpty()
+                        &&Boolean.TRUE.equals(state.firstFinalRefusal.get("item_player_touch_frame"))
+                        &&state.firstCollectionNano-state.firstRefusalNano>0&&state.finalVerdictErrors==0
+                        &&state.finalWrongThread==0&&state.finalWrongWorld==0);
+                row.put("limits","First post-delay FALSE within first 64 matching returns; one stack request, 8 frames/128 chars. Existing native collection and fixture assertions remain authoritative.");
+            }
+            String json=new GsonBuilder().disableHtmlEscaping().setPrettyPrinting().create().toJson(row);
+            if(json.getBytes(StandardCharsets.UTF_8).length>4096||json.lines().anyMatch(line->line.length()>512)){
+                LogUtils.getLogger().warn("HG_NPC_CORE_PICKUP_VERDICT_UNAVAILABLE payload_bound");return;
+            }
+            LogUtils.getLogger().info("HG_NPC_CORE_PICKUP_VERDICT {}",json);
+        }catch(Throwable unavailable){
+            try{LogUtils.getLogger().warn("HG_NPC_CORE_PICKUP_VERDICT_UNAVAILABLE observation_failed");}catch(Throwable ignored){}
+        }
     }
     private static void finishDropObservation(Watch watch,String trigger){
         var state=watch.dropObservation;if(state==null)return;

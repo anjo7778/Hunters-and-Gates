@@ -6,7 +6,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "NativeSocietyCoreDamageObservationGameTests",
-    "NativeSocietyCoreCombatObservationGameTests"
+    "NativeSocietyCoreCombatObservationGameTests",
+    "NativeCorePickupVerdictObservationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

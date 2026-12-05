@@ -14,7 +14,8 @@ public final class NativeCoreObservationPlugin implements IMixinConfigPlugin {
             &&(!mixin.endsWith(".NativeSocietyCoreTargetObservationGameTests")
                 ||Boolean.getBoolean("huntersgates.npcCoreTargetAssignments"))
             &&(!(mixin.endsWith(".NativeSocietyCoreDamageObservationGameTests")
-                    ||mixin.endsWith(".NativeSocietyCoreCombatObservationGameTests"))
+                    ||mixin.endsWith(".NativeSocietyCoreCombatObservationGameTests")
+                    ||mixin.endsWith(".NativeCorePickupVerdictObservationMixin"))
                 ||Boolean.getBoolean("huntersgates.npcCoreDamageObservation"));
     }
     public String getRefMapperConfig(){return null;}

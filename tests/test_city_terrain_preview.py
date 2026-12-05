@@ -66,7 +66,7 @@ class TerrainPreviewContractTest(unittest.TestCase):
             {"step": "applied actual native creation controls", "preset": "huntersgates:modern_civilization",
              "countries": 4, "physical_cities": True, "city_toggle_editable": False},
             {"step": "native creation handoff reached saved authoritative owners", "countries": 4,
-             "size": 4096, "regional_cities": 3, "infrastructure": True}])
+             "size": 4096, "regional_cities": 3, "infrastructure": True,"settlement_layout":"CITIES","capital_radius":512,"regional_radius":320}])
         return data
 
     def test_construction_requires_creation_frame_and_matching_native_codec(self):

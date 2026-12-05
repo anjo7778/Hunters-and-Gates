@@ -333,10 +333,11 @@ public final class CityProviderPreview {
         if(civilization){
             constructionRoads=com.huntersandgates.transport.roads.RoadConstructionServer.planFor(level).orElseThrow();
             if(config.countryCount()!=4||config.countrySize()!=4096||config.regionalCities()!=3
+                    ||diagnosticWorld.isEmpty()&&config.settlementLayout()!=com.huntersandgates.country.CountryConfig.SettlementLayout.CITIES
                     ||!encoded.get("external_cities").getAsBoolean()||!encoded.get("external_construction").getAsBoolean()
                     ||com.huntersandgates.city.infrastructure.InfrastructureServer.planFor(level).isEmpty())
                 throw new IllegalStateException("Actual selected country draft and physical infrastructure did not reach the native server");
-            if(record)checks.add(Map.of("step","native creation handoff reached saved authoritative owners","countries",config.countryCount(),"size",config.countrySize(),"regional_cities",config.regionalCities(),"infrastructure",true));
+            if(record)checks.add(Map.of("step","native creation handoff reached saved authoritative owners","countries",config.countryCount(),"size",config.countrySize(),"regional_cities",config.regionalCities(),"infrastructure",true,"settlement_layout",config.settlementLayout().name(),"capital_radius",config.cityRadius(true),"regional_radius",config.cityRadius(false)));
         }
         if(record)checks.add(Map.of("step","validated native geographic city origin","codec",codec,"terrain_delegate","tellus:earth",
                 "origin",List.of(origin.x(),origin.z()),"spawn",List.of(spawn.getX(),spawn.getY(),spawn.getZ()),"provider_version",provider.version()));
@@ -549,11 +550,13 @@ public final class CityProviderPreview {
         if(finished||capture==null||mc.screen!=null||mc.level==null)return;
         if(!atViewTarget()||!viewChunksReady()){captureAfter=worldFrames+60;return;}
         if(worldFrames<captureAfter)return;
+        if(civilization&&!mc.levelRenderer.hasRenderedAllSections())return;
         try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
             Files.createDirectories(output);var name=capture;var path=output.resolve(name+".png");image.writeToFile(path);
             var colors=new java.util.HashSet<Integer>();for(int y=0;y<image.getHeight();y+=13)for(int x=0;x<image.getWidth();x+=13)colors.add(image.getPixelRGBA(x,y));
             if(colors.size()<40)throw new IllegalStateException("Framebuffer lacks scene detail: "+name);
-            frames.add(Map.of("name",name,"file",path.getFileName().toString(),"sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))),"colors",colors.size(),"frame",worldFrames,"player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()),"camera_position",List.of(mc.gameRenderer.getMainCamera().getPosition().x,mc.gameRenderer.getMainCamera().getPosition().y,mc.gameRenderer.getMainCamera().getPosition().z),"yaw",mc.player.getYRot(),"pitch",mc.player.getXRot()));
+            var observation=new LinkedHashMap<String,Object>(Map.of("name",name,"file",path.getFileName().toString(),"sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))),"colors",colors.size(),"frame",worldFrames,"player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()),"camera_position",List.of(mc.gameRenderer.getMainCamera().getPosition().x,mc.gameRenderer.getMainCamera().getPosition().y,mc.gameRenderer.getMainCamera().getPosition().z),"yaw",mc.player.getYRot(),"pitch",mc.player.getXRot()));
+            observation.put("native_render_complete",mc.levelRenderer.hasRenderedAllSections());observation.put("rendered_sections",mc.levelRenderer.countRenderedSections());frames.add(observation);
             capture=null;report("RUNNING",null);
         }catch(Throwable error){asynchronousFailure=error;}
     }

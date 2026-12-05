@@ -563,6 +563,7 @@ public final class CountryScreen extends Screen {
         list.row(new NumberRow("Regional city sites per country", "cities", 0, 8,
                 "Each country also has one capital. Choose 0–8 additional planned sites."));
         list.row(new PhysicalCitiesRow());
+        if(draftConfig.settlementLayout().modern())list.row(new SettlementSizeRow());
         list.row(new InfoRow("City sites and buildings", physicalCitiesAvailable()
                 ? "New cities use nearby suitable land. Sites without a suitable location keep their country records but remain unbuilt."
                 : "Country boundaries and city sites remain available. This setup does not include physical city generation."));
@@ -640,7 +641,7 @@ public final class CountryScreen extends Screen {
         creationInputs.put(key, value);
         try {
             draftConfig = new CountryConfig(Integer.parseInt(creationInputs.get("count")),
-                    Integer.parseInt(creationInputs.get("size")), Integer.parseInt(creationInputs.get("cities")), draftConfig.originX(), draftConfig.originZ());
+                    Integer.parseInt(creationInputs.get("size")), Integer.parseInt(creationInputs.get("cities")), draftConfig.originX(), draftConfig.originZ(),draftConfig.settlementLayout());
             creationValid = true;
         } catch (IllegalArgumentException invalid) { creationValid = false; }
         updateButtons();
@@ -756,6 +757,16 @@ public final class CountryScreen extends Screen {
         @Override String detail() { return information; }
     }
 
+    private final class SettlementSizeRow extends Row {
+        SettlementSizeRow(){
+            super("Settlement size");
+            button("City size: "+draftConfig.settlementLayout().label(),"Choose the physical footprint of new native cities and towns.",()->{
+                draftConfig=draftConfig.withLayout(draftConfig.settlementLayout().nextModern());
+                resultStatus="draft";message="Use for this world applies the chosen settlement sizes.";rebuildPreservingScroll();
+            },true);
+        }
+        @Override String detail(){return "Capital radius: "+draftConfig.cityRadius(true)+" blocks; other cities: "+draftConfig.cityRadius(false)+". Sizes fit country dimensions and site count.";}
+    }
     private final class PhysicalCitiesRow extends Row {
         PhysicalCitiesRow() {
             super("Physical cities");

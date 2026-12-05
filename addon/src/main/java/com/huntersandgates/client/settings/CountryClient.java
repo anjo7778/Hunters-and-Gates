@@ -43,6 +43,8 @@ public final class CountryClient {
     public static void openCreation(Screen parent, CreateWorldScreen world) {
         var config = CREATION.computeIfAbsent(world, ignored -> CountryConfig.defaults());
         var nativeSelection=com.huntersandgates.worldgen.provider.CityGenerationProviders.forCreation(world.getUiState().getSettings().selectedDimensions().overworld());
+        config=config.forNativeConstruction(nativeSelection.map(com.huntersandgates.worldgen.provider.CityGenerationProvider.CreationSelection::infrastructure).orElse(false));
+        CREATION.put(world,config);
         if(nativeSelection.isPresent()){
             Minecraft.getInstance().setScreen(CountryScreen.forSelectedGenerator(parent,config,value->CREATION.put(world,value),nativeSelection.orElseThrow().description()));
             return;
@@ -57,6 +59,8 @@ public final class CountryClient {
         CountryConfig config = CREATION.remove(world);
         boolean requestedCities = Boolean.TRUE.equals(CREATION_CITIES.remove(world));
         var nativeSelection=com.huntersandgates.worldgen.provider.CityGenerationProviders.forCreation(world.getUiState().getSettings().selectedDimensions().overworld());
+        boolean fullNative=nativeSelection.map(com.huntersandgates.worldgen.provider.CityGenerationProvider.CreationSelection::infrastructure).orElse(false);
+        if(config!=null||fullNative)config=(config==null?CountryConfig.defaults():config).forNativeConstruction(fullNative);
         boolean cities = nativeSelection.isPresent()||requestedCities && LostCitiesIntegration.available() && LostCitiesIntegration.selectForNewWorld();
         if (!cities) {
             LostCitiesIntegration.clearNewWorldSelection();

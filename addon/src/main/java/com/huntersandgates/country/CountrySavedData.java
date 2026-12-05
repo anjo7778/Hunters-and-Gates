@@ -23,13 +23,15 @@ public final class CountrySavedData extends SavedData {
     public boolean healthy() { return quarantined == null && !unreadableFile; }
     public static CountrySavedData load(CompoundTag root, HolderLookup.Provider registries) {
         try {
-            if (!root.contains("schema", Tag.TAG_INT) || root.getInt("schema") != 1
+            if (!root.contains("schema", Tag.TAG_INT) || (root.getInt("schema") != 1&&root.getInt("schema") != 2)
                     || !root.contains("state_json", Tag.TAG_BYTE_ARRAY)) throw new IllegalArgumentException("Unknown country schema");
             byte[] bytes = root.getByteArray("state_json");
             if (bytes.length > CountryCodec.MAX_BYTES) throw new IllegalArgumentException("Oversized country checkpoint");
             String json = StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
                     .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes)).toString();
-            CountrySavedData data = new CountrySavedData(CountryCodec.read(json)); data.setDirty(false); return data;
+            CountrySavedData data = new CountrySavedData(CountryCodec.read(json));
+            if((root.getInt("schema")==2)!=data.state.config().settlementLayout().modern())throw new IllegalArgumentException("Country schema and explicit settlement layout disagree");
+            data.setDirty(false); return data;
         } catch (Exception invalid) {
             CountrySavedData data = new CountrySavedData(null); data.quarantined = root.copy(); data.setDirty(false);
             LogUtils.getLogger().error("Hunters & Gates preserved unreadable country data: {}", invalid.getMessage());
@@ -44,6 +46,6 @@ public final class CountrySavedData extends SavedData {
         if (unreadableFile) throw new IllegalStateException("Cannot overwrite unreadable country file");
         byte[] bytes = CountryCodec.write(state).getBytes(StandardCharsets.UTF_8);
         if (bytes.length > CountryCodec.MAX_BYTES) throw new IllegalStateException("Country checkpoint exceeds byte limit");
-        root.putInt("schema", 1); root.putByteArray("state_json", bytes); return root;
+        root.putInt("schema", state.config().settlementLayout().modern()?2:1); root.putByteArray("state_json", bytes); return root;
     }
 }

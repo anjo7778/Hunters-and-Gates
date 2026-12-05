@@ -64,7 +64,8 @@ def verify_creation(result):
     if (a.get("preset") != "huntersgates:modern_civilization" or a.get("countries") != 4
             or a.get("physical_cities") is not True or a.get("city_toggle_editable") is not False
             or s.get("countries") != 4 or s.get("size") != 4096 or s.get("regional_cities") != 3
-            or s.get("infrastructure") is not True):
+            or s.get("infrastructure") is not True or s.get("settlement_layout") != "CITIES"
+            or s.get("capital_radius") != 512 or s.get("regional_radius") != 320):
         raise ValueError("Selected native creation settings disagree with the saved authoritative world")
 
 
@@ -101,6 +102,9 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
         if path.is_symlink() or not 100 <= path.stat().st_size <= 32_000_000:
             raise ValueError("Missing, oversized or nonregular native framebuffer")
         data=path.read_bytes()
+        if (result.get("civilization_mode") == "native_construction_2" and frame["name"] != "creation-settings"
+                and (frame.get("native_render_complete") is not True or type(frame.get("rendered_sections")) is not int or frame["rendered_sections"] < 1)):
+            raise ValueError("Native city frame was captured before visible terrain finished rendering")
         if not data.startswith(b"\x89PNG\r\n\x1a\n") or hashlib.sha256(data).hexdigest()!=frame["sha256"]:
             raise ValueError("Preview frame changed or is not a PNG")
         width,height,actual_colors=png_measurements(data)

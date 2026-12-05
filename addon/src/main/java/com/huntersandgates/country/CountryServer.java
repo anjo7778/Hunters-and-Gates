@@ -71,6 +71,9 @@ public final class CountryServer {
             if (fresh && draft.isPresent()) initial = draft.get();
         }
         if(fresh){
+            boolean nativeConstruction=com.huntersandgates.worldgen.provider.CityGenerationProviders.forCreation(server.overworld().getChunkSource().getGenerator())
+                    .map(com.huntersandgates.worldgen.provider.CityGenerationProvider.CreationSelection::infrastructure).orElse(false);
+            initial=initial.forNativeConstruction(nativeConstruction);
             var origin=com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(server.overworld())
                     .flatMap(provider->provider.countryOrigin(server.overworld()));
             if(origin.isPresent())initial=initial.atOrigin(origin.orElseThrow().x(),origin.orElseThrow().z());

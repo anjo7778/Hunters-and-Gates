@@ -10,6 +10,7 @@
     "NativeAsyncEntityObservationMixin",
     "NativeAsyncEntityLoadObservationMixin",
     "NativeAsyncTickingObservationMixin",
+    "NativeAsyncOwnedDependencyObservationMixin",
     "NativeAsyncLandmarkObservationMixin"
   ],
   "injectors": {

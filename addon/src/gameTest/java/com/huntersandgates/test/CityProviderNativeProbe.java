@@ -140,6 +140,8 @@ public final class CityProviderNativeProbe {
                     diagnostic.put("actor_ticks",walker.tickCount);diagnostic.put("entity_ticking",city.isPositionEntityTicking(walker.blockPosition()));
                     diagnostic.put("health",walker.getHealth());diagnostic.put("hurt_time",walker.hurtTime);diagnostic.put("day_time",city.getDayTime());
                     diagnostic.put("activities",walker.getBrain().getActiveActivities().toString());
+                    diagnostic.put("brain_path",walker.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH).map(value->value.getTarget().toString()).orElse("none"));
+                    diagnostic.put("door_open",streetDoor==null?"not_a_street_walk":city.getBlockState(streetDoor).getOptionalValue(net.minecraft.world.level.block.DoorBlock.OPEN).map(Object::toString).orElse("missing_or_changed"));
                     diagnostic.put("native_home",walker.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME).map(Object::toString).orElse("none"));
                     diagnostic.put("last_attacker",walker.getLastHurtByMob()==null?"none":walker.getLastHurtByMob().getType().toString());walkTrace.add(diagnostic);
                 }
@@ -165,7 +167,7 @@ public final class CityProviderNativeProbe {
                     if(walkLeg==0){landingArrival=walker.position();landingOnGround=walker.onGround();startRoomPath();walkLeg=1;report("running",null);return;}
                     require(walker.tickCount>=10&&walker.position().distanceToSqr(walkStart)>=25,"Actual native body movement/ticks are required");
                     var completed=new java.util.LinkedHashMap<String,Object>(Map.of("name","native_villager_enters_and_reaches_upper_home_"+ARCHITECTURE.get(architectureVariant),"server_ticks",walkTicks,"actor_ticks",walker.tickCount,"start",List.of(walkStart.x,walkStart.y,walkStart.z),"end",List.of(walker.getX(),walker.getY(),walker.getZ()),"goal",List.of(walkGoal.getX(),walkGoal.getY(),walkGoal.getZ()),"no_ai",walker.isNoAi(),"native_visitor",Map.of("profession",BuiltInRegistries.VILLAGER_PROFESSION.getKey(walker.getVillagerData().getProfession()).toString(),"adult",!walker.isBaby()),"landing_on_ground",landingOnGround,"landing_arrival",List.of(landingArrival.x,landingArrival.y,landingArrival.z)));
-                    completed.put("actor_uuid",walker.getUUID().toString());CHECKS.add(completed);
+                    completed.put("actor_uuid",walker.getUUID().toString());completed.put("native_walk_trace",List.copyOf(walkTrace));CHECKS.add(completed);
                     clearArchitectureWalk();
                     if(++architectureVariant<ARCHITECTURE.size()){
                         pending=findOriginalArchitecture();phase=3;report("running",null);

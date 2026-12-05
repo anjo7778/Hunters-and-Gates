@@ -39,6 +39,9 @@ class NativeRoomRoleEvidenceTests(unittest.TestCase):
     def test_resolved_roles_without_actual_native_placement_are_denied(self):
         self.generated['materials'].pop('mcwfurnitures:oak_coffee_table')
         with self.assertRaises(ValueError):self.check()
+    def test_native_lamp_pool_cannot_select_arbitrary_vanilla_world_blocks(self):
+        self.manifest['pools']['lamp']=['minecraft:lava']
+        with self.assertRaises(ValueError):self.check()
     def client(self):
         self.data.update(status='PREVIEW_COMPLETE',architecture_mode='native_furnishings_1');self.observation['step']='observed pinned native furniture preview profile'
         items=[{'block':self.manifest['native_roles']['living_table'][0]},{'block':self.manifest['native_roles']['accent_table'][0]},{'block':'mcwfurnitures:gray_couch'}]

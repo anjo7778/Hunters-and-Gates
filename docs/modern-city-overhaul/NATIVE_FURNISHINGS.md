@@ -68,7 +68,8 @@ original Macaw's binary owns rendering, menus, inventories and seating. No
 artwork is copied into the repository. The original and neutral_1 profiles do not
 load this module.
 
-The new profile declares 38 references in the ten existing pools and four in two
+The new profile declares 38 references in the ten existing furniture pools, one
+native vanilla lantern in the existing lamp pool, and four in two
 explicit room-role pools. These are material references, not new assets or
 services. The existing material identity binds the exact declared membership,
 role-policy version and adapter version before generation. Missing, extra or
@@ -85,3 +86,15 @@ actual save/new-server-rejoin checks remain required. A supplemental role reader
 also requires both coffee-table and accent-table roles in the actual interior
 observations before and after rejoin. This profile remains unaccepted until those
 real runs and manual framebuffer review succeed.
+
+The first real new-profile launch caught a loader-package error, now corrected by
+separating the mod entry point from its mixin-only subpackage. The second actual
+run passed all four original storage/seating checks but was rejected by the
+supplemental reader: a newly written working manifest had CRLF while the Git
+source had LF. Its generated house also legitimately lacked end tables because
+the original lamp pool was empty. Both failed receipts are retained. New owned
+resources now follow the existing repository LF policy. The explicit profile
+adds only `minecraft:lantern` to the original lamp tag, so the original
+`tableLamp` path can place its selected end table and topper. Its exact resolved
+membership is bound into the same existing material identity. All view, native
+interaction and saved-world gates remain unchanged and required.

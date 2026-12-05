@@ -61,7 +61,8 @@ final class CityArchitectureIdentity {
                 ||!manifest.get("binary_sha256").getAsString().equals(binary)||rooms!=roomAdapter)
             throw new IllegalStateException("Native furniture palette differs from its selected original binary/room adapter");
         var expected=manifest.getAsJsonObject("pools");
-        var names=java.util.Set.of("bookshelf","cabinet","chair","counter","desk","drawer","sink","sofa","table","wardrobe");
+        var names=new java.util.HashSet<>(java.util.Set.of("bookshelf","cabinet","chair","counter","desk","drawer","sink","sofa","table","wardrobe"));
+        if(rooms)names.add("lamp");
         if(!expected.keySet().equals(names))throw new IllegalStateException("Native furniture palette has missing or unknown categories");
         for(String name:names){
             var entries=expected.getAsJsonArray(name);
@@ -69,7 +70,7 @@ final class CityArchitectureIdentity {
             var planned=new java.util.TreeSet<String>();
             for(var item:entries){
                 String value=item.getAsString();
-                if(!value.matches("mcwfurnitures:[a-z0-9_]{1,96}")||!planned.add(value))throw new IllegalStateException("Invalid or duplicate native furniture reference");
+                if(!(name.equals("lamp")?value.equals("minecraft:lantern"):value.matches("mcwfurnitures:[a-z0-9_]{1,96}"))||!planned.add(value))throw new IllegalStateException("Invalid or duplicate native furniture reference");
             }
             var tag=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
                     net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cityworld","furniture/"+name));

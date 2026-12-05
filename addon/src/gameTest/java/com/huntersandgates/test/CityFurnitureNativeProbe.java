@@ -78,7 +78,7 @@ public final class CityFurnitureNativeProbe {
             var file=info.getOwningFile().getFile().getFilePath();String binary=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
             var pools=new TreeMap<String,Integer>();BuiltInRegistries.BLOCK.getTags().forEach(pair->{
                 var key=pair.getFirst().location();if(key.getNamespace().equals("cityworld")&&key.getPath().startsWith("furniture/")){
-                    int count=0;for(var block:pair.getSecond())if(BuiltInRegistries.BLOCK.getKey(block.value()).getNamespace().equals("mcwfurnitures"))count++;
+                    int count=0;for(var block:pair.getSecond())if(BuiltInRegistries.BLOCK.getKey(block.value()).getNamespace().equals("mcwfurnitures")||(net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_furniture_rooms")&&key.getPath().equals("furniture/lamp")))count++;
                     if(count>0)pools.put(key.toString(),count);
                 }
             });require(pools.size()>=8,"Native CityWorld must resolve the actual furniture pools, not fall back to vanilla");

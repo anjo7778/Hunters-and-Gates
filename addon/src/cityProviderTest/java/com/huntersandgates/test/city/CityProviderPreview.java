@@ -560,7 +560,7 @@ public final class CityProviderPreview {
             var file=info.getOwningFile().getFile().getFilePath();
             var binary=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
             var pools=new java.util.TreeMap<String,Integer>();
-            BuiltInRegistries.BLOCK.getTags().forEach(pair->{var id=pair.getFirst().location();if(id.getNamespace().equals("cityworld")&&id.getPath().startsWith("furniture/"))pools.put(id.toString(),(int)pair.getSecond().stream().filter(v->BuiltInRegistries.BLOCK.getKey(v.value()).getNamespace().equals("mcwfurnitures")).count());});
+            BuiltInRegistries.BLOCK.getTags().forEach(pair->{var id=pair.getFirst().location();if(id.getNamespace().equals("cityworld")&&id.getPath().startsWith("furniture/"))pools.put(id.toString(),(int)pair.getSecond().stream().filter(v->BuiltInRegistries.BLOCK.getKey(v.value()).getNamespace().equals("mcwfurnitures")||(net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_furniture_rooms")&&id.getPath().equals("furniture/lamp"))).count());});
             pools.values().removeIf(n->n==0);
             checks.add(Map.of("step","observed pinned native furniture preview profile","version",info.getVersion().toString(),"binary_sha256",binary,"pools",pools,"configuration",initialBinding.configurationHash(),"furniture_palette",System.getProperty("huntersgates.cityFurnishingsPalette","original"),"palette_resource_sha256",observePaletteHash(level),"room_role_pools",observeRoomRolePools(level),"room_role_adapter",observeRoomRoleAdapter()));
         }catch(Exception error){throw new IllegalStateException("Cannot observe actual native furniture profile",error);}

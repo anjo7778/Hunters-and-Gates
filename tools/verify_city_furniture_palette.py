@@ -8,10 +8,10 @@ ROLES={'living_table','accent_table'}
 def verify(result,manifest,source,palette="neutral_1"):
     raw=Path(manifest).read_bytes()
     if not 0<len(raw)<=16384:raise ValueError('Palette manifest exceeds its bound')
-    expected=json.loads(raw.decode('utf-8'));pools=expected.get('pools')
-    if expected.get('schema')!=1 or expected.get('policy') not in POLICIES.values() or expected.get('binary_sha256')!=PIN or not isinstance(pools,dict) or set(pools)!=NAMES:raise ValueError('Wrong selected native furniture manifest')
-    for entries in pools.values():
-        if not isinstance(entries,list) or not 1<=len(entries)<=8 or any(not isinstance(x,str) or not re.fullmatch(r'mcwfurnitures:[a-z0-9_]{1,96}',x) for x in entries) or len(set(entries))!=len(entries):raise ValueError('Invalid selected native furniture references')
+    expected=json.loads(raw.decode('utf-8'));pools=expected.get('pools');room_profile=expected.get('policy')==POLICIES['neutral_2'];selected_names=NAMES|{'lamp'} if room_profile else NAMES
+    if expected.get('schema')!=1 or expected.get('policy') not in POLICIES.values() or expected.get('binary_sha256')!=PIN or not isinstance(pools,dict) or set(pools)!=selected_names:raise ValueError('Wrong selected native furniture manifest')
+    for name,entries in pools.items():
+        if not isinstance(entries,list) or not 1<=len(entries)<=8 or any(not isinstance(x,str) or not (x=='minecraft:lantern' if name=='lamp' else re.fullmatch(r'mcwfurnitures:[a-z0-9_]{1,96}',x)) for x in entries) or len(set(entries))!=len(entries):raise ValueError('Invalid selected native furniture references')
     original_counts=expected.get('original_pool_counts',{})
     if palette not in ('original','neutral_1','neutral_2') or set(original_counts)!=NAMES or any(type(x) is not int or not 1<=x<=1024 for x in original_counts.values()):raise ValueError('Missing original source-bound furniture pool baseline')
     roles={}
@@ -32,7 +32,7 @@ def verify(result,manifest,source,palette="neutral_1"):
     observed=observations[0]
     expected_sha=hashlib.sha256(raw).hexdigest() if palette!='original' else ''
     if observed.get('furniture_palette')!=palette or observed.get('palette_resource_sha256')!=expected_sha or observed.get('binary_sha256')!=PIN:raise ValueError('The selected palette resource/binary was not actually observed')
-    counts={'cityworld:furniture/'+name:(len(pools[name]) if palette!='original' else original_counts[name]) for name in NAMES}
+    counts={'cityworld:furniture/'+name:(len(pools[name]) if palette!='original' else original_counts[name]) for name in (selected_names if palette!='original' else NAMES)}
     if observed.get('pools')!=counts or any(type(x) is not int for x in observed['pools'].values()):raise ValueError('Actual resolved native pools differ from the selected palette')
     role_entries=0
     if palette=='neutral_2':

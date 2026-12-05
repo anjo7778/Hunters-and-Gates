@@ -60,6 +60,9 @@
       "mcwfurnitures:dark_oak_desk",
       "mcwfurnitures:oak_modern_desk",
       "mcwfurnitures:dark_oak_modern_desk"
+    ],
+    "lamp": [
+      "minecraft:lantern"
     ]
   },
   "original_reference_source": "412e1b57be718a80ea48816e8c1029b8e7a57c81",

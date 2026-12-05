@@ -107,11 +107,13 @@ public final class NativeSocietyExpandedWeaponGameTests {
         var observer = TestHunters.unawakened(helper);
         var target = EntityType.HUSK.create(level);
         boolean[] closed = {false};
+        NativeWeaponFundsObservation[] fundsScope = {null};
         @SuppressWarnings("unchecked")
         Consumer<LivingDamageEvent.Post>[] damageListener = new Consumer[]{null};
         Runnable close = () -> {
             if (closed[0]) return;
             closed[0] = true;
+            if (fundsScope[0] != null) fundsScope[0].close();
             if (damageListener[0] != null) NeoForge.EVENT_BUS.unregister(damageListener[0]);
             f.entities.forEach(NativeWeaponRollObservation::untrack);
             try {
@@ -126,7 +128,10 @@ public final class NativeSocietyExpandedWeaponGameTests {
         helper.testInfo.addListener(new GameTestListener() {
             public void testStructureLoaded(GameTestInfo info) {}
             public void testPassed(GameTestInfo info, GameTestRunner runner) { close.run(); }
-            public void testFailed(GameTestInfo info, GameTestRunner runner) { close.run(); }
+            public void testFailed(GameTestInfo info, GameTestRunner runner) {
+                if (fundsScope[0] != null) fundsScope[0].failed(info.getError());
+                close.run();
+            }
             public void testAddedForRerun(GameTestInfo old, GameTestInfo next, GameTestRunner runner) { close.run(); }
         });
         try {
@@ -171,6 +176,7 @@ public final class NativeSocietyExpandedWeaponGameTests {
             long originalXp = profile.xp;
             long originalCeiling = profile.powerCeiling;
             var funds = new NativeWeaponFundsObservation(f, seller, profile, itemId, role);
+            fundsScope[0] = funds;
             funds.observe("before_purchase", f.state);
             var lot = f.sellToNpc(seller, profile, original);
             funds.lot(lot.id);
@@ -321,6 +327,7 @@ public final class NativeSocietyExpandedWeaponGameTests {
                 }
             });
         } catch (Throwable failure) {
+            if (fundsScope[0] != null) fundsScope[0].failed(failure);
             try { close.run(); } catch (Throwable cleanupFailure) { failure.addSuppressed(cleanupFailure); }
             if (failure instanceof RuntimeException runtime) throw runtime;
             throw new IllegalStateException("Native melee fixture setup", failure);

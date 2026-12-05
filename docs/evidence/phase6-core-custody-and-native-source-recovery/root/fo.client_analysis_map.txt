@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "actual_b0c9_ferry_complete_retained_episode_evidence_map",
+  "source_commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "original_run": 47461937434,
+  "original_job": 145489336418,
+  "original_report": "701d29e1d95ef8092914d21ac61d72f54be2bea2",
+  "recovery_proof": "4224c19c60fad5c94effa9f203d8467698752318",
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-complete-episode/original-report-and-first8-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72041954e5c105b9ad387d9bd86a926835ea4876",
+      "bytes": 167705,
+      "sha256": "2b1e8241267e54679561857420f5194bcf094d44e5deba64422ca8d4b916dca0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-complete-episode/source-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5be48235039684b805d1c1a84d5c699f22ae3c61",
+      "bytes": 37421,
+      "sha256": "d91be6bc5802fff964c69025feec80706caec67f00eda3b47e01981c860558ce"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-complete-episode/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "beecd6e7b5098540f6f4ffbcac7753179b3e99d5",
+      "bytes": 3046,
+      "sha256": "17d6830cdbd428f39e9b731443b2a554ef9035d5cb56fe5bc4a9546c5fd8468a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-complete-episode/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdb275c1ae593bd55059c46856f8761e99e9a801",
+      "bytes": 8618,
+      "sha256": "532c25990604cebfa48be7d240a9999734e7017e1bbda8fbb39304d79fcb4b5a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-complete-episode/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6e3e343e3123b984203c77ba280d0c87d60f101",
+      "bytes": 855,
+      "sha256": "0eb772466a0ea6fa621015cc6090840f21ab4fe256c91db82f7cc079cad933b1"
+    }
+  ],
+  "total_files": 5,
+  "total_bytes": 217645,
+  "scope": "Only newly derived evidence and exact original/source slices. Original failure and strict nonterminal/sampling bounds preserved; no new request or runtime."
+}

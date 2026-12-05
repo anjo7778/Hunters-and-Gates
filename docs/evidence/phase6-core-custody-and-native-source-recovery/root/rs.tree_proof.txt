@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "root_actual_regenerated_source_reader_tree_proof",
+  "commit": "0c8623f8cfa01e1a19f89c6fedb45345edee572b",
+  "tree": "6445662b1171be2eeb0fd33d627f41c410655fa3",
+  "ordered_parents": [
+    "de2bede323f6090b90e2ad4f02c268751f98c4c7"
+  ],
+  "fullplan": {
+    "size_bytes": 3279239,
+    "sha256": "259434ee2147dbe0a6cc074c345bfe963791a87098946c7d7d7bc5e80f7ea7de",
+    "git_blob": "a3ce221edde06f5a871fd12ac24fe6794ae7282a"
+  },
+  "root_fill_review": "5119635ea7a57bb07369ec745f6948e97e05a9ff",
+  "all_recursive_leaves_exact": true,
+  "all_directory_hashes_recomputed": true,
+  "all_actual_directories_exact": true,
+  "counts": {
+    "base_leaves": 7506,
+    "candidate_leaves": 7507,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7506,
+    "added": 1,
+    "replaced": 0,
+    "removed": 0
+  },
+  "changes": [
+    {
+      "path": ".github/workflows/phase6-retained-regenerated-native-source.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9be719386123ed391eb482ad58d31dbdbca31339"
+    }
+  ],
+  "source_tree": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+  "scope": "Ready-only standalone inspector of one new retained copy. No runtime outcome, source equivalence or release qualification."
+}

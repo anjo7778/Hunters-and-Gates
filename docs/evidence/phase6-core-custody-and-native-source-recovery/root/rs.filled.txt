@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "kind": "frozen_fixed_retained_current_regenerated_native_source_inspection_contract",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-retained-regenerated-native-source-20261205",
+  "workflow_path": ".github/workflows/phase6-retained-regenerated-native-source.yml",
+  "sole_parent": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "source_tree": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+  "candidate_commit": "0c8623f8cfa01e1a19f89c6fedb45345edee572b",
+  "candidate_tree": "6445662b1171be2eeb0fd33d627f41c410655fa3",
+  "reader_run": null,
+  "reader_job": null,
+  "source_artifacts": {
+    "producer": {
+      "size_bytes": 36886,
+      "sha256": "f72f7068906908c8d9d7ef029ed08fdf543c6fb68d04f20912e686a24c4bb04e",
+      "git_blob": "02c9eb4ea397a80673d20c5cf6a61b611f9ffb4a"
+    },
+    "workflow": {
+      "size_bytes": 49620,
+      "sha256": "9d660f5d0b0ee345ec0f7afd89fba8d3b0b91d7b877ab7563cb1d9b110e76474",
+      "git_blob": "897e6073db76c21d826c5a942d2450b11d83a638"
+    },
+    "spec": {
+      "size_bytes": 5001,
+      "sha256": "cf76b7a1815a6d29b75701909af7a1ee5f7d9ed1b729c68bdd17ffead2bd575a",
+      "git_blob": "fd87523d7010971ef1dc771439007f1bd2de33de"
+    },
+    "decoder": {
+      "size_bytes": 29300,
+      "sha256": "e8e52c77b406e4e4ac2feaba74f58af18e10341a0f9c581027c4741bce12d383",
+      "git_blob": "c24c2f88d22d9ad5fa6cb437e483a0bf0448a9b2"
+    },
+    "full_derivation": {
+      "size_bytes": 281612,
+      "sha256": "5b88170445da363e25ab4d0703350ebc16b872a51f6cc222faa81ea81b3ecb48",
+      "git_blob": "71694502b72009f7d52b4a9748ec7d197fc0a4b3"
+    },
+    "patch": {
+      "size_bytes": 200330,
+      "sha256": "0a3304dbabf4e244f7ebede959945d05b99b6c3dc5563987551f1a6e11a709df",
+      "git_blob": "38c4ab7be8db5585f2c288d5b9127758b5bdfd26"
+    },
+    "checker": {
+      "size_bytes": 6865,
+      "sha256": "8891518db40ebae2adf5c21de05a0f15e299595171e27f65ec61745988e44d1a",
+      "git_blob": "19025cf9abf4bd230afaeacd215ab44f32981273"
+    },
+    "full_proof": {
+      "size_bytes": 8783,
+      "sha256": "a4f5d4de3ccc0571b22b286168cdcd70100a524a47c62154c36d8c60639f2324",
+      "git_blob": "98bfa860cd6f2f65d01781db1c97dadbfc866728"
+    },
+    "ready_spec": {
+      "size_bytes": 5000,
+      "sha256": "c20d1d17441b5ae1795b54f55aa6da72e19502183b95fb3aecb49d58fd381ca9",
+      "git_blob": "9ad35a478a3d79dbfea7dd190f92889340646d2e"
+    },
+    "ready_workflow": {
+      "size_bytes": 49619,
+      "sha256": "47dbb2b4c1f22964cca09300885e79e7f85b4a8d5e6970a426eb2f95fad2e033",
+      "git_blob": "9be719386123ed391eb482ad58d31dbdbca31339"
+    }
+  },
+  "metadata_binding": "bc84fd693c8bd6cd4eaab06430db9d379fd1d4f9",
+  "original_ownership": {
+    "owner": "root",
+    "new_retained_copy_artifact_id": 15911565129,
+    "acquisitions_at_metadata_binding": 0,
+    "maximum_attempts": 1,
+    "original_actions_logs_requested_by_author": 0,
+    "original_artifacts_requested_by_author": 0,
+    "spent_underlying_artifact_id": 15908906435,
+    "underlying_original_retry_forbidden": true
+  },
+  "source_scope": {
+    "description": "12 fixed complete contemporary regenerated sources from the exact retained pinned NeoForge21.1.259/ModDev2.0.149 archive",
+    "selectors": [
+      "net/minecraft/world/entity/item/ItemEntity.java",
+      "net/minecraft/world/entity/player/Player.java",
+      "net/minecraft/world/entity/Entity.java",
+      "net/minecraft/server/network/ServerGamePacketListenerImpl.java",
+      "net/minecraft/Util.java",
+      "net/minecraft/util/thread/ProcessorHandle.java",
+      "net/minecraft/world/level/chunk/storage/ChunkStorage.java",
+      "net/minecraft/world/level/chunk/storage/RegionFileStorage.java",
+      "net/minecraft/world/level/chunk/storage/RegionFile.java",
+      "net/minecraft/server/level/WorldGenRegion.java",
+      "net/minecraft/world/level/levelgen/blending/Blender.java",
+      "net/minecraft/world/level/Level.java"
+    ],
+    "archive": {
+      "path": "inputs/sourcesWithNeoForge.zip",
+      "bytes": 9400903,
+      "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+      "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897"
+    },
+    "historical_archive": {
+      "filename": "sourcesWithNeoForge.zip",
+      "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+      "bytes": 9400903,
+      "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+    },
+    "historical_archive_recovered": false,
+    "historical_member_identity_claimed": false,
+    "installed_runtime_bytecode_equivalence": false
+  },
+  "custody": {
+    "prior_receipt": {
+      "path": "inspection.json",
+      "bytes": 84167,
+      "sha256": "e42a97f672f94251a47dbce8ce386e856996cac4131c64193de2132e5d761c4e",
+      "git_blob": "e023125164420058566ebd41366d42b4ca0fa85e"
+    },
+    "required_manifest": {
+      "path": "source-archive-member-manifest.json",
+      "bytes": 5722764,
+      "sha256": "c77416cba17d02f18fdf237d2b41f46142d10e77ec9959dcc45cf57643689593",
+      "git_blob": "dfbea8e01ab274b703d11f66bc8b1e9ddfc5861c",
+      "members": 7342,
+      "expanded_bytes": 34038415
+    },
+    "full_prior_receipt_byte_equality": true,
+    "complete_inner_manifest_reconstructed_and_byte_equal": true,
+    "all_outer_and_inner_members_crc_and_complete_hash": true,
+    "previous_outer_zip_member_hash_checked_not_recursively_extracted": true,
+    "source_checkout_clean_before_after": true,
+    "untouched_outer_and_inner_retention_days": 90,
+    "source_export_requires_all_12_regular_complete_members": true
+  },
+  "limits": {
+    "outer": {
+      "zip": 134217728,
+      "member": 16777216,
+      "expanded": 536870912,
+      "members": 512
+    },
+    "inner": {
+      "inner_archive": 16777216,
+      "inner_member": 2097152,
+      "inner_expanded": 268435456,
+      "inner_members": 32768,
+      "manifest": 8388608,
+      "selected_source_total": 2097152,
+      "source_path_chars": 512
+    },
+    "portable_payload_total": 4194304,
+    "inspection_receipt": 1048576,
+    "helper_job_minutes": 15,
+    "strict_utility_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "decoder": {
+    "factory_source": {
+      "size_bytes": 29300,
+      "sha256": "e8e52c77b406e4e4ac2feaba74f58af18e10341a0f9c581027c4741bce12d383",
+      "git_blob": "c24c2f88d22d9ad5fa6cb437e483a0bf0448a9b2"
+    },
+    "not_invoked_during_preparation": true,
+    "full_framing_prefix_unchanged": true,
+    "exact_manifest_omission_required": true,
+    "manifest_strict_or_permissive_json_parsing": false,
+    "source_text": "Strict UTF-8 when possible; exact verified bytes with explicit unavailable state for only known strict codec errors.",
+    "archive_retrieval_or_replay": false
+  },
+  "fill_contract": {
+    "allowed_changes": "Only ready:false to true in the exact spec and its embedded workflow copy after source/decoder and concrete tree reviews; producer and decoder unchanged.",
+    "helper_tree": "Add exactly the frozen standalone workflow at the declared path to sole parent de2bede; preserve every parent leaf.",
+    "source_commit_parent_check": "Original de2bede is sole child of 0c3c9, and the new helper is sole child of de2bede.",
+    "launch_and_original_ownership": "Root only; this contract grants no ref, dispatch, original acquisition or helper-log call."
+  },
+  "independent_producer_peer": "78fc226e4f50533c0ff9096b8a912bf07eefd485",
+  "independent_decoder_peer": "e106c63729075f40655ce0f5bd6cc5e36f684c19",
+  "concrete_tree_peer": "d5e3ac2c48efd12ca7e0f4283b2e2af11abb9f6b",
+  "verification": {
+    "indexed_edits": [
+      7,
+      11,
+      1,
+      13
+    ],
+    "unified_hunks": [
+      11,
+      13,
+      1,
+      5
+    ],
+    "unchanged_python_defs": 16,
+    "unchanged_javascript_blocks": 9,
+    "unchanged_framing_bytes": 3745,
+    "v8_syntax_only": true,
+    "python_or_native_execution": false,
+    "decoder_factory_called": false,
+    "accepted_log_controls": false
+  },
+  "limitations": [
+    "The historical cc2300 whole archive remains unrecovered.",
+    "These 12 current members are not covered by historical member pins; no such identities are inferred.",
+    "The full 5,722,764-byte manifest remains hosted with an exact portable omission under the unchanged4MiB cap.",
+    "The decoder verifies transported bytes and source/receipt binding; ZIP CRC/hash and complete manifest byte equality remain assertions of the reviewed hosted inspector.",
+    "Actual selected member identities, availability and runtime/helper outcome remain unobserved until root's single retained-copy inspection."
+  ],
+  "source_review_status": "Both complementary content peers clear; concrete helper tree, ready fill and root acquisition remain pending.",
+  "concrete_tree_proof": "65e0be93ba1c66ebe0ba6d4927d4c47a201848f7",
+  "root_source_review": "c1728939f6bcc5b05fedcbf7f114d19600680f08",
+  "root_fill_review": "5119635ea7a57bb07369ec745f6948e97e05a9ff",
+  "root_tree_proof": "d89786c661ee2d100708d99f94d2563ac1502098",
+  "full_tree_plan": {
+    "size_bytes": 3279239,
+    "sha256": "259434ee2147dbe0a6cc074c345bfe963791a87098946c7d7d7bc5e80f7ea7de",
+    "git_blob": "a3ce221edde06f5a871fd12ac24fe6794ae7282a"
+  },
+  "original_helper_log": {
+    "owner": "/root",
+    "maximum": 1,
+    "requests": 0
+  },
+  "actual_outcome": "not_launched"
+}

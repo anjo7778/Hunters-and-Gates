@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "retained_regenerated_source_inspector_launch_readback",
+  "branch": "diagnostic/phase6-retained-regenerated-native-source-20261205",
+  "commit": "0c8623f8cfa01e1a19f89c6fedb45345edee572b",
+  "tree": "6445662b1171be2eeb0fd33d627f41c410655fa3",
+  "ordered_parents": [
+    "de2bede323f6090b90e2ad4f02c268751f98c4c7"
+  ],
+  "launch_intent": "b8a88acaab35de396eee04dc554c6dd76b998576",
+  "artifact_consumed": "d8d1ace4ffbe9d03f668ebfd91cd8bf694e9ac22",
+  "filled_contract": "f414b6d0f6f6ee6e79d1fbf3dcde54a02439d852",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-retained-regenerated-native-source-20261205",
+    "node_id": "REF_kwDOWB8r6NoASHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtcmV0YWluZWQtcmVnZW5lcmF0ZWQtbmF0aXZlLXNvdXJjZS0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-retained-regenerated-native-source-20261205",
+    "object": {
+      "sha": "0c8623f8cfa01e1a19f89c6fedb45345edee572b",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0c8623f8cfa01e1a19f89c6fedb45345edee572b"
+    }
+  },
+  "exact_ref_readback": true,
+  "registration_pending": true
+}

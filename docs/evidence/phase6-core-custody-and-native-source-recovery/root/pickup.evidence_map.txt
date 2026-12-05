@@ -1,0 +1,38 @@
+{
+  "kind": "phase6_npc_original_core_custody_contract_evidence_map_v1",
+  "source_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-npc-original-core-custody-contract/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c7e6f8a5403e13eeb5ecff3491d97daf7dccb85",
+      "bytes": 11487,
+      "sha256": "eab3d6317ea73cb22dfeaaa838db87854e3924b2b03d1327afec857478114ec8"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-core-custody-contract/literal-source-and-document-ranges.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30e63d32b514dbb1c1c8e84fdc29249126c5cdaf",
+      "bytes": 92611,
+      "sha256": "e3622027ac2d04e039ae1fb7d875897403e8b30e261a06a6a9db0a6b3d4d5baf"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-core-custody-contract/verify-literal-source-bindings.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "708f4f6a9ff0b5ddbfc183c120bfec21992efdd3",
+      "bytes": 2740,
+      "sha256": "885f7837cc5cfc77e1988883477509fe0fc8216fa40a8897167526044dd8b9ad"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-core-custody-contract/static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40982e58c8430e2dcf827c6c49f2a5b910fe37ff",
+      "bytes": 5355,
+      "sha256": "bd2aeb435197110b29919bc5d3bc1ffd08540215277403e495edd6f94015db80"
+    }
+  ]
+}

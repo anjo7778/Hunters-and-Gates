@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "kind": "independent_actual_b0c9_complete_report_and_controller_check",
+  "status": "evidence_verified",
+  "inputs": {
+    "report": {
+      "size_bytes": 148208,
+      "sha256": "c1e5dc8bcced2b45466c9d9213aa118d9b40f573f90e295c840f791ed2fde2fc",
+      "git_blob": "701d29e1d95ef8092914d21ac61d72f54be2bea2"
+    },
+    "protocol": {
+      "size_bytes": 19743,
+      "sha256": "885acd399fd0cb9581584c5a0687c6ccbb4bae87ae9ba6889765f8d38cdd8327",
+      "git_blob": "875b39cd8fd8ef029e9c669d07bdc7ca0eab8d96"
+    },
+    "inspection": {
+      "size_bytes": 16804,
+      "sha256": "05f918edfb543d1bbfcb5d988fa7f1ab40e0d05d142bdcc827058e276e16aa13",
+      "git_blob": "0f21797eece0e1a92b03ba968ef3c08f075ae344"
+    },
+    "recovery": {
+      "size_bytes": 5836,
+      "sha256": "766ea10dd5c2ffe6d7f581ae68c78c0906d0ea5c553ee9d29cd87b8a6f636fd6",
+      "git_blob": "4224c19c60fad5c94effa9f203d8467698752318"
+    },
+    "watchdog": {
+      "size_bytes": 17841,
+      "sha256": "e621a830da8448a370d06e852e018620a0d10ab03fbadc24696cf2381ed4762b",
+      "git_blob": "5300a2c6f8f607423f76927d5ded6d16307e8b0d"
+    },
+    "source": {
+      "size_bytes": 140948,
+      "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+      "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+    }
+  },
+  "literal_identity": {
+    "size_bytes": 130333,
+    "sha256": "a875dceb942f82500bcc729c9cc460dd63262a7314f444703dafe2d2281fe244",
+    "git_blob": "1086ecba77af5d255ed19cdeb34eafc4c2abd42e"
+  },
+  "source_spans_identity": {
+    "size_bytes": 31869,
+    "sha256": "40e343df60c4a3a797976b0cb85deb3dc1c8125c4514cca2ec5ef820f7441fe7",
+    "git_blob": "ac4c16bb27ca2831519380f98f423da9f0aabefa"
+  },
+  "checks": [
+    {
+      "name": "whole original report identity",
+      "passed": true
+    },
+    {
+      "name": "whole derived protocol identity",
+      "passed": true
+    },
+    {
+      "name": "whole original watchdog identity",
+      "passed": true
+    },
+    {
+      "name": "exact executed controller source",
+      "passed": true
+    },
+    {
+      "name": "actual source and native schedule failure",
+      "passed": true
+    },
+    {
+      "name": "leg1 and watchdog reason",
+      "passed": true
+    },
+    {
+      "name": "custody does not grant acceptance",
+      "passed": true
+    },
+    {
+      "name": "original report equals hosted custody identity",
+      "passed": true
+    },
+    {
+      "name": "derived section bound to whole original",
+      "passed": true
+    },
+    {
+      "name": "whole original observer value equals derived",
+      "passed": true
+    },
+    {
+      "name": "root recovery declares full accounted transport with no acceptance",
+      "passed": true
+    },
+    {
+      "name": "complete literal span set",
+      "passed": true
+    },
+    {
+      "name": "literal complete bytes status",
+      "passed": true
+    },
+    {
+      "name": "literal exact byte offsets status",
+      "passed": true
+    },
+    {
+      "name": "literal whole value status",
+      "passed": true
+    },
+    {
+      "name": "literal complete bytes source_commit",
+      "passed": true
+    },
+    {
+      "name": "literal exact byte offsets source_commit",
+      "passed": true
+    },
+    {
+      "name": "literal whole value source_commit",
+      "passed": true
+    },
+    {
+      "name": "literal complete bytes recorded_at",
+      "passed": true
+    },
+    {
+      "name": "literal exact byte offsets recorded_at",
+      "passed": true
+    },
+    {
+      "name": "literal whole value recorded_at",
+      "passed": true
+    },
+    {
+      "name": "literal complete bytes current_step",
+      "passed": true
+    },
+    {
+      "name": "literal exact byte offsets current_step",
+      "passed": true
+    },
+    {
+      "name": "literal whole value current_step",
+      "passed": true
+    },
+    {
+      "name": "literal complete bytes error",
+      "passed": true
+    },
+    {
+      "name": "literal exact byte offsets error",
+      "passed": true
+    },
+    {
+      "name": "literal whole value error",
+      "passed": true
+    },
+    {
+      "name": "literal complete bytes ticket_transactions",
+      "passed": true
+    },
+    {
+      "name": "literal exact byte offsets ticket_transactions",
+      "passed": true
+    },
+    {
+      "name": "literal whole value ticket_transactions",
+      "passed": true
+    },
+    {
+      "name": "literal complete bytes native_waits",
+      "passed": true
+    },
+    {
+      "name": "literal exact byte offsets native_waits",
+      "passed": true
+    },
+    {
+      "name": "literal whole value native_waits",
+      "passed": true
+    },
+    {
+      "name": "literal complete bytes native_journey_observations",
+      "passed": true
+    },
+    {
+      "name": "literal exact byte offsets native_journey_observations",
+      "passed": true
+    },
+    {
+      "name": "literal whole value native_journey_observations",
+      "passed": true
+    },
+    {
+      "name": "literal complete bytes native_rail_protocol_observation",
+      "passed": true
+    },
+    {
+      "name": "literal exact byte offsets native_rail_protocol_observation",
+      "passed": true
+    },
+    {
+      "name": "literal whole value native_rail_protocol_observation",
+      "passed": true
+    },
+    {
+      "name": "literal complete bytes journeys",
+      "passed": true
+    },
+    {
+      "name": "literal exact byte offsets journeys",
+      "passed": true
+    },
+    {
+      "name": "literal whole value journeys",
+      "passed": true
+    },
+    {
+      "name": "literal complete bytes screenshots",
+      "passed": true
+    },
+    {
+      "name": "literal exact byte offsets screenshots",
+      "passed": true
+    },
+    {
+      "name": "literal whole value screenshots",
+      "passed": true
+    },
+    {
+      "name": "literal complete bytes watchdog",
+      "passed": true
+    },
+    {
+      "name": "literal exact byte offsets watchdog",
+      "passed": true
+    },
+    {
+      "name": "literal whole value watchdog",
+      "passed": true
+    },
+    {
+      "name": "exact complete source span preparation identity",
+      "passed": true
+    },
+    {
+      "name": "exact complete source span ordinary boarding, original selector and observation",
+      "passed": true
+    },
+    {
+      "name": "exact complete source span FERRY support, closure, entry and guide",
+      "passed": true
+    },
+    {
+      "name": "exact complete source span exact same-door equality",
+      "passed": true
+    },
+    {
+      "name": "full LAST8 retention counts",
+      "passed": true
+    },
+    {
+      "name": "no release in retained LAST8",
+      "passed": true
+    },
+    {
+      "name": "first closed held preparation replacement",
+      "passed": true
+    },
+    {
+      "name": "second closed held preparation replacement",
+      "passed": true
+    },
+    {
+      "name": "later selected boat exact original door identity",
+      "passed": true
+    },
+    {
+      "name": "same retained paid actor context",
+      "passed": true
+    },
+    {
+      "name": "nonterminal observer snapshot scope",
+      "passed": true
+    },
+    {
+      "name": "observed contexts only and no captured admission calls",
+      "passed": true
+    },
+    {
+      "name": "event kind and absent bound server object",
+      "passed": true
+    },
+    {
+      "name": "declared observer errors and context/event drops zero",
+      "passed": true
+    },
+    {
+      "name": "all retained context return totals",
+      "passed": true
+    },
+    {
+      "name": "actual canMount and box return distinction",
+      "passed": true
+    },
+    {
+      "name": "retained local native IDs remain zero; omitted intermediate details explicit",
+      "passed": true
+    },
+    {
+      "name": "all211 original wait rows unboarded",
+      "passed": true
+    },
+    {
+      "name": "last captured native remainder from direct arithmetic",
+      "passed": true
+    },
+    {
+      "name": "last16 boarding selections unavailable and grounded",
+      "passed": true
+    },
+    {
+      "name": "later journey and boarded capture not reached",
+      "passed": true
+    },
+    {
+      "name": "source nearest selection and reset boundary",
+      "passed": true
+    }
+  ],
+  "check_count": 70,
+  "snapshot": {
+    "nanos": "961372934492",
+    "terminal": false,
+    "last_transition_age_ns": "96295383868",
+    "latest_retained_start_age_ns": "34416127"
+  },
+  "limits": [
+    "Only saved complete originals and source text used; no original log/ZIP/native/ref action.",
+    "First three preparation transition payloads are omitted from LAST8. This proof does not reconstruct their timestamps or substitute an invented history.",
+    "The observer snapshot is nonterminal and may be reused until the next existing report point. Absence is limited to its captured scope/window.",
+    "Proposal to retain prepared exact-door selection does not establish runtime efficacy, admission or qualified full itinerary."
+  ]
+}

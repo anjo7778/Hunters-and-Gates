@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_ferry_retention_tree_and_source_composition_proof",
+  "status": "clear",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "candidate_commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "candidate_tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "ordered_candidate_parents": [
+    "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+  ],
+  "parent_commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "parent_tree": "b9c134684f265632614976753b855cc2eadacf4d",
+  "ordered_base_parents": [
+    "d17238bbd54c6a75834b05249d135f6175f77d0e"
+  ],
+  "complete_plan": {
+    "size_bytes": 3279678,
+    "sha256": "4e1d8b28ddb232197f20f4fccfdc86a87a79a303d1de5697e208c616b2bc950f",
+    "git_blob": "2ffcd9a7bd251fcc53a19858d27cb2c163732a7d"
+  },
+  "counts": {
+    "base_leaves": 7507,
+    "candidate_leaves": 7508,
+    "preserved": 7506,
+    "replacements": 1,
+    "additions": 1,
+    "removals": 0,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "production_preserved": 2654,
+    "prior_workflows_preserved": 22,
+    "candidate_workflows": 23,
+    "unchanged_other_clientTest_files": 123
+  },
+  "replacements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06401be5cef3dd683d76f5e42554ac73b7f3319e"
+    }
+  ],
+  "additions": [
+    {
+      "path": ".github/workflows/phase6-ferry-prepared-door-retention.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbab874036bc0a131130b3cd52b796264c9aba18"
+    }
+  ],
+  "every_leaf_tuple_matches_plan": true,
+  "every_directory_reencoded_and_matches_actual_api_and_plan": true,
+  "root_hashes_reencoded": true,
+  "source": {
+    "size_bytes": 143617,
+    "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+    "git_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e"
+  },
+  "workflow": {
+    "size_bytes": 2754,
+    "sha256": "2b83e653da35c54188967c46d904075a6dbbed7da2553c900944663767d037dc",
+    "git_blob": "fbab874036bc0a131130b3cd52b796264c9aba18"
+  },
+  "whole_original_job": {
+    "size_bytes": 2466,
+    "sha256": "0d03e0213b69f76ef71496fff4ee5b37a8712577cdc36241f48a3bc09b36b62d",
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8"
+  },
+  "complete_original_steps": 9,
+  "api_response_hashes": {
+    "parent_commit": {
+      "bytes": 1229,
+      "sha256": "ab99b9d6a72a4592813b8f14f1c18f3141beeb46b4d07a3c9a9c66288614ae82",
+      "scope": "Fresh complete Git API response body; hash receipt only, not an uploaded raw-response blob claim."
+    },
+    "candidate_commit": {
+      "bytes": 1230,
+      "sha256": "4cc092d61c6ce99dc2df1abebda3ef2753d7bee0cf41feca201d8cfdcfe2ca59",
+      "scope": "Fresh complete Git API response body; hash receipt only, not an uploaded raw-response blob claim."
+    },
+    "parent_tree": {
+      "bytes": 2421675,
+      "sha256": "18386e9065f0f1f48b46bd4e9948b3a050ffb1e5a2ed6dd8a445bf1ea19fc392",
+      "scope": "Fresh complete Git API response body; hash receipt only, not an uploaded raw-response blob claim."
+    },
+    "candidate_tree": {
+      "bytes": 2421951,
+      "sha256": "738039f829357fdb3ba0089ae4db8cb0d4103c02a93b91f246fda603c7376ff9",
+      "scope": "Fresh complete Git API response body; hash receipt only, not an uploaded raw-response blob claim."
+    }
+  },
+  "static_checks": 50713,
+  "limitations": [
+    "Commit SHA/tree/ordered-parent bindings are fresh Git API observations; this does not claim reconstruction of raw commit objects.",
+    "Every tree object was independently re-encoded from all actual leaf tuples, including all 941 directory hashes in each tree.",
+    "This proves immutable source composition only; no ref/launch/original endpoint/native or Java execution was performed."
+  ]
+}

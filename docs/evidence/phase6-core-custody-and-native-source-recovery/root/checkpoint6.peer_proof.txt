@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_additive_evidence_checkpoint6_tree_peer",
+  "status": "clear",
+  "candidate_commit": "0d05aebf4c9de9a8aa79e3958e019ff763a9b8ec",
+  "candidate_tree": "1d202266993342bdfd926f4aa06c6296b1930562",
+  "ordered_parents": [
+    "af7a40cde24cf87674238cafd20691a1a40924fa"
+  ],
+  "parent_commit": "af7a40cde24cf87674238cafd20691a1a40924fa",
+  "parent_tree": "66d647093c87be167517d795e256c53bfcfa02ba",
+  "parent_ordered_parents": [
+    "b2dd2ee2d2a32bb206c44b1c59db6df5c3a94406"
+  ],
+  "frozen_at_utc": "2026-12-05 02:46:44 UTC",
+  "expected_plan": {
+    "git_blob": "b569ce20c716192a65afc6621006ce7a4cbafe17",
+    "announced_size_bytes": 4092927,
+    "announced_sha256": "63cae0bb38c3eef94b44afd55fa4671e868270c1877cb842d5d185d7dfbf920f",
+    "full_bytes_read": false,
+    "verified": false
+  },
+  "fallback": "Authorized complete fresh parent + all220 frozen index rows + independently hashed INDEX/README; all9259 actual tuples and1175 directory/root hashes compared.",
+  "inputs": {
+    "parent_commit": {
+      "size_bytes": 1241,
+      "sha256": "ee0d87a117667c177de7daed18889a1eb45d0c97e1a137c30d4236fd6a755820",
+      "git_blob": "b29e3d0e5dfd432f2277423496c8625a7c249e17"
+    },
+    "candidate_commit": {
+      "size_bytes": 1241,
+      "sha256": "5083d7f4637a55e1fbe181aa4f43a19e724785ff5c984e2384b5c6558b11b242",
+      "git_blob": "457259be91e8b4631290024e09c0dd5d7b8c6c0b"
+    },
+    "parent_tree": {
+      "size_bytes": 2945664,
+      "sha256": "5e9bf549c03357feb9c52c57c8faadc28aa2c96a7001428cef6bb0de92c6cd4f",
+      "git_blob": "20f3af4c7e958a5766879afc59e696dc3b52b7b3"
+    },
+    "candidate_tree": {
+      "size_bytes": 3014717,
+      "sha256": "10b20a326ca80c01ed9558044b3ae31527dd278978712bb8ce5084cdb23aef1c",
+      "git_blob": "9b97e92ea77bdb83d49f8cdd3f041394626543b5"
+    },
+    "index": {
+      "size_bytes": 97576,
+      "sha256": "9c7bbcbad4447dedfeb7ab1a90378960a0cf8dd5be935583300006efbb57a065",
+      "git_blob": "766d5334c17258bb37c067258e3deba89395873b"
+    },
+    "readme": {
+      "size_bytes": 4071,
+      "sha256": "0eaab32ad37c36108d8f28176108a3919d2688e21551196d9d9ccf086705051e",
+      "git_blob": "11de22953bbbd8dc165040a1dd1922173ae42222"
+    },
+    "plan_failure": {
+      "size_bytes": 722,
+      "sha256": "40559b68751d2b2226c4042844263222f04b5504a811b97e68ac8bfb77b97d2a",
+      "git_blob": "347667f5df3cb363553e4762f61d19535f94e9f1"
+    }
+  },
+  "parent_audit": {
+    "leaves": 9037,
+    "directories": 1163,
+    "root": "66d647093c87be167517d795e256c53bfcfa02ba",
+    "all_directory_hashes_verified": true
+  },
+  "candidate_audit": {
+    "leaves": 9259,
+    "directories": 1175,
+    "root": "1d202266993342bdfd926f4aa06c6296b1930562",
+    "all_directory_hashes_verified": true
+  },
+  "delta": {
+    "preserved": 9037,
+    "replaced": 0,
+    "added": 222,
+    "deleted": 0,
+    "all_added_under_docs_evidence": true
+  },
+  "index": {
+    "files": 220,
+    "total_declared_bytes": 18572761,
+    "all_actual_paths_and_blob_sha_and_sizes_match": true
+  },
+  "inherited_workflows": 19,
+  "checks": [
+    {
+      "name": "fresh parent ordered lineage and root",
+      "passed": true
+    },
+    {
+      "name": "fresh candidate exact sole parent and root",
+      "passed": true
+    },
+    {
+      "name": "both recursive APIs complete",
+      "passed": true
+    },
+    {
+      "name": "whole exact frozen index",
+      "passed": true
+    },
+    {
+      "name": "whole exact frozen README",
+      "passed": true
+    },
+    {
+      "name": "fixed index parent cutoff and count",
+      "passed": true
+    },
+    {
+      "name": "all indexed declared bytes sum",
+      "passed": true
+    },
+    {
+      "name": "unique full indexed paths",
+      "passed": true
+    },
+    {
+      "name": "all additions fixed evidence blobs",
+      "passed": true
+    },
+    {
+      "name": "parent root and unique actual paths",
+      "passed": true
+    },
+    {
+      "name": "parent complete actual leaf count",
+      "passed": true
+    },
+    {
+      "name": "parent independent reencoded root",
+      "passed": true
+    },
+    {
+      "name": "parent full directory counts including root",
+      "passed": true
+    },
+    {
+      "name": "parent all actual directory hashes reencoded",
+      "passed": true
+    },
+    {
+      "name": "candidate root and unique actual paths",
+      "passed": true
+    },
+    {
+      "name": "candidate complete actual leaf count",
+      "passed": true
+    },
+    {
+      "name": "candidate independent reencoded root",
+      "passed": true
+    },
+    {
+      "name": "candidate full directory counts including root",
+      "passed": true
+    },
+    {
+      "name": "candidate all actual directory hashes reencoded",
+      "passed": true
+    },
+    {
+      "name": "all9037parent tuples preserved",
+      "passed": true
+    },
+    {
+      "name": "no indexed overwrite of parent",
+      "passed": true
+    },
+    {
+      "name": "exact220indexed plus2self-reference exclusions",
+      "passed": true
+    },
+    {
+      "name": "every reconstructed candidate tuple equals actual",
+      "passed": true
+    },
+    {
+      "name": "reconstructed expected root exact",
+      "passed": true
+    },
+    {
+      "name": "every reconstructed directory equals actual",
+      "passed": true
+    },
+    {
+      "name": "no unindexed additional delta or non-evidence edit",
+      "passed": true
+    },
+    {
+      "name": "all222 additions are docs/evidence",
+      "passed": true
+    },
+    {
+      "name": "every indexed actual blob size matches declaration",
+      "passed": true
+    },
+    {
+      "name": "index and README actual sizes",
+      "passed": true
+    },
+    {
+      "name": "every inherited workflow unchanged",
+      "passed": true
+    },
+    {
+      "name": "README preserves evidence-only integration boundary",
+      "passed": true
+    },
+    {
+      "name": "later independent LAST8 analysis not silently added",
+      "passed": true
+    },
+    {
+      "name": "single unavailable plan fetch honestly retained",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Full oversized plan read returned Transport closed without bytes and was not retried; no full-plan hash comparison is claimed.",
+    "This peer verifies every referenced path/mode/type/blob identity and declared blob size, not a new download/rehash of all18,572,761 indexed file-content bytes.",
+    "Original and binary/base64 readback proofs remain the separately saved owner receipts; no direct binary readback or new original acquisition occurred.",
+    "No later frozen-state updates, source equivalence to integration, ref action or runtime acceptance are inferred."
+  ]
+}

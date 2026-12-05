@@ -1,0 +1,1512 @@
+{
+  "schema": 1,
+  "kind": "checkpoint7_complete_evidence_file_index",
+  "frozen_at_utc": "2026-12-05 03:23:48 UTC",
+  "prefix": "docs/evidence/phase6-core-custody-and-native-source-recovery",
+  "indexed_files": 162,
+  "indexed_bytes": 15421798,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02c9eb4ea397a80673d20c5cf6a61b611f9ffb4a",
+      "size_bytes": 36886,
+      "sha256": "f72f7068906908c8d9d7ef029ed08fdf543c6fb68d04f20912e686a24c4bb04e",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/workflow.unfilled.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "897e6073db76c21d826c5a942d2450b11d83a638",
+      "size_bytes": 49620,
+      "sha256": "9d660f5d0b0ee345ec0f7afd89fba8d3b0b91d7b877ab7563cb1d9b110e76474",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/spec.unfilled.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd87523d7010971ef1dc771439007f1bd2de33de",
+      "size_bytes": 5001,
+      "sha256": "cf76b7a1815a6d29b75701909af7a1ee5f7d9ed1b729c68bdd17ffead2bd575a",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c24c2f88d22d9ad5fa6cb437e483a0bf0448a9b2",
+      "size_bytes": 29300,
+      "sha256": "e8e52c77b406e4e4ac2feaba74f58af18e10341a0f9c581027c4741bce12d383",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/full-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71694502b72009f7d52b4a9748ec7d197fc0a4b3",
+      "size_bytes": 281612,
+      "sha256": "5b88170445da363e25ab4d0703350ebc16b872a51f6cc222faa81ea81b3ecb48",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/producer-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e73d087f99862f1565946b189ca579a596f8693d",
+      "size_bytes": 223286,
+      "sha256": "c378e8fbd2a5cb43c26a991fab3f2cd27cf4105f5c69cc9b2fa7132f64b74281",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/reader.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38c4ab7be8db5585f2c288d5b9127758b5bdfd26",
+      "size_bytes": 200330,
+      "sha256": "0a3304dbabf4e244f7ebede959945d05b99b6c3dc5563987551f1a6e11a709df",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/preservation-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19025cf9abf4bd230afaeacd215ab44f32981273",
+      "size_bytes": 6865,
+      "sha256": "8891518db40ebae2adf5c21de05a0f15e299595171e27f65ec61745988e44d1a",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98bfa860cd6f2f65d01781db1c97dadbfc866728",
+      "size_bytes": 8783,
+      "sha256": "a4f5d4de3ccc0571b22b286168cdcd70100a524a47c62154c36d8c60639f2324",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c11a216a60a1c8f6369bdd0a4ed4bef2d4788daf",
+      "size_bytes": 11190,
+      "sha256": "0a4086f7328baa3809926a1bd2b3d5327336befce9c66236fca8875d01b3c838",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fd600fef2b3c12b493ee1fd8f1eeafcc79dfb11",
+      "size_bytes": 660,
+      "sha256": "37907cbc99dab563ac078062e32e7b9568dcbc16fc784d1e85d8074b61c3534d",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7a2924af362d817612a24d57910322597ff4bad",
+      "size_bytes": 8256,
+      "sha256": "1b584c47e4ad41601a7b63ed54a6f0c4668bbafc2ef6bf99fa650fc607edace3",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cc412c05374d95b8f719449ed3f69200bea417f",
+      "size_bytes": 6020,
+      "sha256": "0aef45cd1d00171a4a976d71b391d238d6366a2062b2523319338c08172dfbf4",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a59a6846a8cee983b41d3bd665d5113195f6ef50",
+      "size_bytes": 6029,
+      "sha256": "733ba9220ff5e520de60f50a84285cf3979575d48c600bafa84e211941781c92",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31839e791e6b4ccc922c29cba5fe3233dc69ef53",
+      "size_bytes": 4779,
+      "sha256": "21851e3f838a77706e7c7027a1f2bb998b683c0c288529facf93f6a5d1eadf55",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/producer-peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78fc226e4f50533c0ff9096b8a912bf07eefd485",
+      "size_bytes": 6545,
+      "sha256": "6fe0c31a4fd46585b25347dd7c7c4a8cd531aca3275102520e4d8c38fff4a4fb",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/producer-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce221e912f0ec51ca4f9154fbf4fd58aa1df6dbe",
+      "size_bytes": 10664,
+      "sha256": "4240d3879fb90f12e0aff58bd81bbca9fd60e0ac7f9c3a88f12924aaaa0fc761",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/producer-peer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c95a9a508fe5b9e135e4f3ce7683a6e9468c955f",
+      "size_bytes": 8788,
+      "sha256": "087eed1a6f2acfaae5165c92fffece84461f130f3d9ff4249ff13608a1aeef6c",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/producer-peer-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "688e875929f5292d808758f50d8ab80a4dd6e236",
+      "size_bytes": 4179,
+      "sha256": "2bb2f740d90abdb17205c273371ca5d7cf00d8ca7547ff78db97c51c71404e01",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/decoder-peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e106c63729075f40655ce0f5bd6cc5e36f684c19",
+      "size_bytes": 6437,
+      "sha256": "a02705353f7e9223e0e7ceaf9e49d394220e6c66def53bf931227969710b0994",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/decoder-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f8aab87c9cab51ea969612c0f4554273ffef205",
+      "size_bytes": 16695,
+      "sha256": "ffd6e9b650ae9932d78a40dc4fbe1905be3a5fc03a251d82beb22d4ea5647702",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/decoder-peer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc7eefd9d64d101b4e8355419d52fdb42e683ec0",
+      "size_bytes": 13004,
+      "sha256": "89bab0b4b18644a9b6e4bfc6f3140cc0f1b7f2f32dc7ebfb3d16d64b4403bfae",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/retained-copy-metadata-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc84fd693c8bd6cd4eaab06430db9d379fd1d4f9",
+      "size_bytes": 2787,
+      "sha256": "c7dc044ed8b75c12a064f52ad014a1564ead4ac437666d8d83ec9a70a5154976",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-retained-regenerated-native-source-preparation-de2bede/prior-complete-mismatch-inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e023125164420058566ebd41366d42b4ca0fa85e",
+      "size_bytes": 84167,
+      "sha256": "e42a97f672f94251a47dbce8ce386e856996cac4131c64193de2132e5d761c4e",
+      "map_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06401be5cef3dd683d76f5e42554ac73b7f3319e",
+      "bytes": 143617,
+      "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 143617
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d9e01203c19c89cf370cc8ac7c3c5578009cbce",
+      "bytes": 876,
+      "sha256": "121e1ebd94e5cc2955314d3afd55dca9a4789fdee4c1abff23c03bbca21acdaf",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 876
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2aaa51bcf9ec98cec4badfbef42d6a330fd2e8b",
+      "bytes": 3765,
+      "sha256": "e61f0e12d8ffd497acbda9ce13bece5ee2306ab346f539c01fe9ebaeb20c0175",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 3765
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/change.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03ee2f6d774d9901b681664ca733763ae37bc79f",
+      "bytes": 6606,
+      "sha256": "850d30e9b5bdb359d818a8d1106752dea34808d1c1a003ba05ff0eed76797609",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 6606
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddea1a98ecd108f310c39c2bcf9dd003816e5bf0",
+      "bytes": 6335,
+      "sha256": "db3eb1787932cf9a139e6bea403ad13886190fea00405bcd087042c9433fccf3",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 6335
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e592d71f4a0b213be288d116e3daa074ce97d1ea",
+      "bytes": 10114,
+      "sha256": "e0cbea0577857534cb4d79fb05b62bfda98516fb95f0dc77eb5ca9651ea5563f",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 10114
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6febde2f60785908c4784b0d0cd29a8a16f7e936",
+      "bytes": 21505,
+      "sha256": "a4d43333f33241a122c4ba52dea4e37d81df1a5ba965eb2a12fb6c4c5a259b73",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 21505
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/source-analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8cd0f98db8d19c7795b81dc0d2057cbfb0a1712",
+      "bytes": 7547,
+      "sha256": "6e82e2b1d576b918a7c0bede614876f0c9e6b5cf32090b473c5e0c4a044eb7e0",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 7547
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/ci-source-peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4f7d2e8bfd1242ec4c47d98d7d3652c61947b3e",
+      "bytes": 4634,
+      "sha256": "f996338b65ab9e9865882a28c8d46f4ec02431e8a6ec52811a69e0d6027d8d56",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 4634
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/ci-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "114445410a95d3e69728b787e4bdea07a66763db",
+      "bytes": 9529,
+      "sha256": "8269b87eec289d57523ae2380d7a0f326dfc7220d2a3990d81b34f77356467b3",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 9529
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/ci-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb07d3d26374e189e074b4a082fe0457964b049e",
+      "bytes": 5485,
+      "sha256": "fa9e6ce83a4a2f64fcc32db0c55bdf1f0d3b3c06fdd9acc4cd71c376e5acd9c6",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 5485
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/native-source-peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7e9313a3ffbbd4ccf82a6f2c8e686df2c17f51f",
+      "bytes": 6073,
+      "sha256": "74b8b7b82cd24954d1d61fe73df17fb3692ff217fccc940c277828542cee12b9",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 6073
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/native-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fbca919167a4a4e63c0f8571200b62194e4af13",
+      "bytes": 4139,
+      "sha256": "ff078f9ee7b151ebdbd1a9f113f37a71ca25a8409220b069cc0dc41de5fd557b",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 4139
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/native-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "673ebe90a5ebfb3ed25d3f9e9719fc53696832b1",
+      "bytes": 3945,
+      "sha256": "d6e39c4f2a959d84e6aeb2b405bc2910763910e777ce186fdca34a7b23e6022e",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 3945
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/prospective-entry-pad-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4420074797de240179ff9699d6872a44132e184f",
+      "bytes": 5638,
+      "sha256": "8adf5da0e54ca40fb2bd46c44ec86becdbbf55475a4dcc956ec277c32c75ceed",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 5638
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/prospective-entry-pad-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac8d4c5c37d291c144b5d78fcc332c8e2a4ec249",
+      "bytes": 47382,
+      "sha256": "5ffa6f6f3048ac5f348a119550a3f0e891b4a2e7637ff5284fef8c27ab14dd0e",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 47382
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/phase6-ferry-prepared-door-retention.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbab874036bc0a131130b3cd52b796264c9aba18",
+      "bytes": 2754,
+      "sha256": "2b83e653da35c54188967c46d904075a6dbbed7da2553c900944663767d037dc",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 2754
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/wrapper-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64f3afbc8f789b07e18c1bc904aa693b71853c91",
+      "bytes": 1350,
+      "sha256": "4d4bd2346a57b6855e1c8091b2e8fe24ec43caa45130ce57ca352fb7ad8c795b",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 1350
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/wrapper.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b5f7a7fbade28132934e4f54234631a80326fef",
+      "bytes": 793,
+      "sha256": "146471a1f79eebd16a6510c98c8887a8d2728e34ff2e5d7ea27e259dfe3e9c65",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 793
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/wrapper-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b45b4817896fdefb8573972816c364552c4bf776",
+      "bytes": 3514,
+      "sha256": "07f4c2ad37fa7b2bf2c0e2c114c208be6c14689c0084e449da9742d9b0039bd4",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 3514
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/wrapper-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d090ec4f8550255356fe9e506a33ed5b93583240",
+      "bytes": 2139,
+      "sha256": "06318f619091d66a82d70d5ede0b44b907cb285f4f79ad128114873546a29b88",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 2139
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/wrapper-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14e630fb389798ba8d881f3f8bf1f6e5c4f7f350",
+      "bytes": 3195,
+      "sha256": "f85605c8a2f6d8b805febe6e82563713f42aeb8f18c1907a6aa001b979247583",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 3195
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38df30e4017cc53de6e6071e0fa25050410c0b31",
+      "bytes": 2042,
+      "sha256": "5136d89dcccce9a1c603cf1e5a37a975ee592d3b7a1cb50ed372473972c00322",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 2042
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/wrapper-peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1839438299194314b4bffe93292b2aa6c7a2e591",
+      "bytes": 2025,
+      "sha256": "45107c7fb95b7d6d695e24abe5f3a4c3ba67fae9dee8fb6fa2fcfe687b35563c",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 2025
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/wrapper-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c70cbddbc31cb4805e6f5f32955973395a57a54f",
+      "bytes": 2427,
+      "sha256": "0d88434fde6c3241e45f541be398d2346d236db924ca9151fb9fed2d14dc24cb",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 2427
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-retention/wrapper-peer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea9aa6ce77846c012b74042309ed8feb6c18a4c6",
+      "bytes": 2567,
+      "sha256": "a9df4e22a14b90e2c1b391cb0b6513b9d12679c988b91b5a6211a278bd6e2b8d",
+      "map_key": "fd.evidence_map",
+      "size_bytes": 2567
+    },
+    {
+      "path": "docs/evidence/phase6-windows-outboard-67576-actual/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6de13446755546bc60b66cac5dc3ac9e3962f392",
+      "bytes": 11329,
+      "sha256": "075a3729a82705c9980e77c8b2b1b74f9ea76c5e02f524aeef3a3ac9d2124581",
+      "map_key": "wo.actual_analysis_map",
+      "size_bytes": 11329
+    },
+    {
+      "path": "docs/evidence/phase6-windows-outboard-67576-actual/complete-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a8ce0af243c82651692259f44e662572ff1c7e3",
+      "bytes": 128667,
+      "sha256": "d415abbfad70b688ee63b9ff31f72fb5a14ace21b5c12f478c4794911cdc28c4",
+      "map_key": "wo.actual_analysis_map",
+      "size_bytes": 128667
+    },
+    {
+      "path": "docs/evidence/phase6-windows-outboard-67576-actual/source-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d02f4270c0cd1c690fa8d5e74a63e73ac362b61",
+      "bytes": 78767,
+      "sha256": "d04edbc09ae2d18f4cec162c6ed4f06d6035948309c3b5af800bba2e2beb4ce4",
+      "map_key": "wo.actual_analysis_map",
+      "size_bytes": 78767
+    },
+    {
+      "path": "docs/evidence/phase6-windows-outboard-67576-actual/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b66ec83927d4a7b82b9c2699955bead4f2d409e",
+      "bytes": 9529,
+      "sha256": "1c1e0ab1522b09ac9d67426251cf1f9aa48c546089352914cabf12760e15d494",
+      "map_key": "wo.actual_analysis_map",
+      "size_bytes": 9529
+    },
+    {
+      "path": "docs/evidence/phase6-windows-outboard-67576-actual/check-evidence.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70ec2b2d4aa628a4a2933123b1fff082ffef9c88",
+      "bytes": 9637,
+      "sha256": "f0d8aaf3fff9e3cf2e4b2235829c58cc72edda0fe97417fb6b9214096a62faf0",
+      "map_key": "wo.actual_analysis_map",
+      "size_bytes": 9637
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-complete-episode/original-report-and-first8-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72041954e5c105b9ad387d9bd86a926835ea4876",
+      "bytes": 167705,
+      "sha256": "2b1e8241267e54679561857420f5194bcf094d44e5deba64422ca8d4b916dca0",
+      "map_key": "fo.client_analysis_map",
+      "size_bytes": 167705
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-complete-episode/source-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5be48235039684b805d1c1a84d5c699f22ae3c61",
+      "bytes": 37421,
+      "sha256": "d91be6bc5802fff964c69025feec80706caec67f00eda3b47e01981c860558ce",
+      "map_key": "fo.client_analysis_map",
+      "size_bytes": 37421
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-complete-episode/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "beecd6e7b5098540f6f4ffbcac7753179b3e99d5",
+      "bytes": 3046,
+      "sha256": "17d6830cdbd428f39e9b731443b2a554ef9035d5cb56fe5bc4a9546c5fd8468a",
+      "map_key": "fo.client_analysis_map",
+      "size_bytes": 3046
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-complete-episode/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdb275c1ae593bd55059c46856f8761e99e9a801",
+      "bytes": 8618,
+      "sha256": "532c25990604cebfa48be7d240a9999734e7017e1bbda8fbb39304d79fcb4b5a",
+      "map_key": "fo.client_analysis_map",
+      "size_bytes": 8618
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-complete-episode/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6e3e343e3123b984203c77ba280d0c87d60f101",
+      "bytes": 855,
+      "sha256": "0eb772466a0ea6fa621015cc6090840f21ab4fe256c91db82f7cc079cad933b1",
+      "map_key": "fo.client_analysis_map",
+      "size_bytes": 855
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-preparation-analysis/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "769479f41f904da1d314a19c5dea46f4ec8edd5c",
+      "bytes": 9629,
+      "sha256": "46ad001b2a1f1b30b86bc382efe039bf53b9b7d5084d994ea14235b2415179be",
+      "map_key": "fo.ci_analysis_map",
+      "size_bytes": 9629
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-preparation-analysis/complete-original-field-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1086ecba77af5d255ed19cdeb34eafc4c2abd42e",
+      "bytes": 130333,
+      "sha256": "a875dceb942f82500bcc729c9cc460dd63262a7314f444703dafe2d2281fe244",
+      "map_key": "fo.ci_analysis_map",
+      "size_bytes": 130333
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-preparation-analysis/controller-source-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac4c16bb27ca2831519380f98f423da9f0aabefa",
+      "bytes": 31869,
+      "sha256": "40e343df60c4a3a797976b0cb85deb3dc1c8125c4514cca2ec5ef820f7441fe7",
+      "map_key": "fo.ci_analysis_map",
+      "size_bytes": 31869
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-preparation-analysis/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd2445830cf1cf95cf7802eee05fe8e4ad174cc3",
+      "bytes": 8918,
+      "sha256": "28a2dab22d93364d59662443a7ede383f51466e48ad5bed8e201d35ea393ad6b",
+      "map_key": "fo.ci_analysis_map",
+      "size_bytes": 8918
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-preparation-analysis/check.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "756582af5101b6cc3b3d553a03f3e7a90f08e00e",
+      "bytes": 8269,
+      "sha256": "b2e8bf80f0d9fd9b4324ab40b024bb94e07cc4c1a45e13936773e38eb9a6aad5",
+      "map_key": "fo.ci_analysis_map",
+      "size_bytes": 8269
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-core-custody-contract/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c7e6f8a5403e13eeb5ecff3491d97daf7dccb85",
+      "bytes": 11487,
+      "sha256": "eab3d6317ea73cb22dfeaaa838db87854e3924b2b03d1327afec857478114ec8",
+      "map_key": "pickup.evidence_map",
+      "size_bytes": 11487
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-core-custody-contract/literal-source-and-document-ranges.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30e63d32b514dbb1c1c8e84fdc29249126c5cdaf",
+      "bytes": 92611,
+      "sha256": "e3622027ac2d04e039ae1fb7d875897403e8b30e261a06a6a9db0a6b3d4d5baf",
+      "map_key": "pickup.evidence_map",
+      "size_bytes": 92611
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-core-custody-contract/verify-literal-source-bindings.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "708f4f6a9ff0b5ddbfc183c120bfec21992efdd3",
+      "bytes": 2740,
+      "sha256": "885f7837cc5cfc77e1988883477509fe0fc8216fa40a8897167526044dd8b9ad",
+      "map_key": "pickup.evidence_map",
+      "size_bytes": 2740
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-core-custody-contract/static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40982e58c8430e2dcf827c6c49f2a5b910fe37ff",
+      "bytes": 5355,
+      "sha256": "bd2aeb435197110b29919bc5d3bc1ffd08540215277403e495edd6f94015db80",
+      "map_key": "pickup.evidence_map",
+      "size_bytes": 5355
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/gametest/framework/GameTestHelper.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b03547f337ad9f1e035de784ef995870a923a0a6",
+      "size_bytes": 43982,
+      "sha256": "b6f853221e379c1413ab80c74b6ca90a063061fbc8c4a771b885939adb57005b",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/gametest/framework/GameTestInfo.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53fd80e72a8f371c56a5a0aeaec2a33f4fa02a32",
+      "size_bytes": 12018,
+      "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/gametest/framework/GameTestRunner.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3676d89405734bd524a9ca3a187f5a40a41c6dd0",
+      "size_bytes": 10080,
+      "sha256": "abfbaad0ff667c8ac8fd30d13ce37bc9708040637ba4a5b4db2fa9e47229538a",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/gametest/framework/GameTestSequence.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f4ca16b2dac7e369110effd59471fce7def2c74",
+      "size_bytes": 4929,
+      "sha256": "25f74df973952dd617e879510b2d8cdc6a70eb74a6a4dc98012f3571a0854904",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/gametest/framework/GameTestServer.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec294885cd08771f95868e14e29e5d4df08d4258",
+      "size_bytes": 12362,
+      "sha256": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/gametest/framework/GameTestTicker.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bca7bbd9a66794906f04bfff3a9df63ee187b791",
+      "size_bytes": 1159,
+      "sha256": "084cf8b156631ab19729ecca1f13589379bcf97ac2e8372db90487fcefd38d55",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/gametest/framework/JUnitLikeTestReporter.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bcfa383824d42cf0bb679e545644e997ec398cd",
+      "size_bytes": 3331,
+      "sha256": "1ba97b06d42e4836ac482610088d270e975aece03fc18887aec63c7f5605c963",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/server/MinecraftServer.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1367e4404138c5b86921ed7c31aabde6b25a4729",
+      "size_bytes": 83629,
+      "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/server/level/ChunkGenerationTask.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d275cda3a58671dbce77bc5bf8383e06924a1f75",
+      "size_bytes": 7136,
+      "sha256": "4eac7a513787444ae16acadb5f4bc1c07682356edb2a1cc3a1ef5e0ccc98794d",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/server/level/ChunkHolder.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe",
+      "size_bytes": 14918,
+      "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/server/level/ChunkMap.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69683598ada39f97dfd83ee0670676cfca578951",
+      "size_bytes": 60373,
+      "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/server/level/ChunkTaskPriorityQueueSorter.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bf341a192cf965000bb2a4aea297237aae3143a",
+      "size_bytes": 9401,
+      "sha256": "da2a616c658c29332599be75054026bf4643453cce137272e7bd88d701b5b167",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/server/level/DistanceManager.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "615bef180899066145b2e066aa795965272ca185",
+      "size_bytes": 23492,
+      "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/server/level/GenerationChunkHolder.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa22a330ac97eeeba5335a648c43008f6b50cbfd",
+      "size_bytes": 13192,
+      "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/server/level/ServerChunkCache.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "124b918e9ad650c910343b884d8a880decdc91e0",
+      "size_bytes": 22621,
+      "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/server/level/ServerLevel.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ea26a88f5885242ee58dd0bfa5c877827b977b0",
+      "size_bytes": 77451,
+      "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/server/level/Ticket.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60310e3ae72c6e91b370f38162834f48289c0e35",
+      "size_bytes": 2301,
+      "sha256": "7ee631cb9ac4d977d20d37112ca2f246fde1794a473faeb0445ed83c3f950044",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/util/SortedArraySet.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "303c09e4807a1ce4a602120ae20cfd6a6c5787f8",
+      "size_bytes": 6333,
+      "sha256": "b6e7f72ef110f026d29b28a64fe930fb2b30ebc45bf831c2af87434cff83e0da",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/util/thread/BlockableEventLoop.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9444dc3b3d3e9e95c0959301ca4aba2f1cfd6455",
+      "size_bytes": 4762,
+      "sha256": "042868a63fd726b69217efe694d3acea684b128b552ea72b15dad66c86b3d912",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/util/thread/ProcessorMailbox.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0f9dd4aecd93d4339650071ed071129015894d5",
+      "size_bytes": 4670,
+      "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/util/thread/ReentrantBlockableEventLoop.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c2443e3af2ee59f99f791f8886c8aa69c875802",
+      "size_bytes": 689,
+      "sha256": "f1eb2aec1fe0fe1a44c87e5c6ca130c46a87aad93bdda997136bcbb4766678f1",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/util/thread/StrictQueue.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39db1b807e17fb04815b9c56a6ee774c05b34693",
+      "size_bytes": 2945,
+      "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/world/level/chunk/status/ChunkPyramid.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cbeb1c21d86970215f6646e85cae37d334b910a",
+      "size_bytes": 4378,
+      "sha256": "5e0f31fc8ff435f2d82667712958a5bbd2f732a6ffe9300a8c88c0f2b89d910c",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/world/level/chunk/status/ChunkStatusTasks.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "300db52caabe5cb65a157800f8b4f669f4c10064",
+      "size_bytes": 11504,
+      "sha256": "60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/world/level/chunk/status/ChunkStep.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d8093005b5b557aa8bd3b4389f7122c09295be3",
+      "size_bytes": 6161,
+      "sha256": "d567d5fe44a80323fdde0b83b930343d70ffb8d0272bc5b069ea0538bc2981d2",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b5558449190caeec32df8c1c15ecd5040ed351b",
+      "size_bytes": 6510,
+      "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/world/level/chunk/storage/IOWorker.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58ebd6e97c3369e0bf611c59df95e737ae6ea6ca",
+      "size_bytes": 11438,
+      "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03e6e9d0d35772dbf071abfb5801800ff1b20e2b",
+      "size_bytes": 1991,
+      "sha256": "9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/world/level/entity/ChunkEntities.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4a82dc75eea735517bc133102343a75ea5be2ac",
+      "size_bytes": 606,
+      "sha256": "947e3cb5d30dbdb733eb02ddfa37e7e88af3f2db097df98bba9a8199f044c2e9",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfccad50c90b20bdf41183165cb35688b4fff020",
+      "size_bytes": 20144,
+      "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-recovered-historical-native-members/net/neoforged/neoforge/gametest/GameTestHooks.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7e0b485763976d4093ce968c0fea442567f8c06",
+      "size_bytes": 4321,
+      "sha256": "94aaab3ae341e8f0b9ecc861fda7f0eac5017dc145d397bde28b1c42f93b818b",
+      "custody": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/wo.actual_analysis_handoff.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dfbad38b6c44594b068665aacc689e6531bdb07",
+      "size_bytes": 2646,
+      "sha256": "b5fdca5eaed978a995d3f2abe46efb5dc43ceb65d6fca5df966334ea7b477673",
+      "cached_key": "wo.actual_analysis_handoff"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/wo.actual_analysis_map.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d6b6611430d8a9928c6a449db3d53cbdbe93581",
+      "size_bytes": 1847,
+      "sha256": "81efd245b7f68ca293488196672c9472f09fad78fd606a2b43b12100e96a13cb",
+      "cached_key": "wo.actual_analysis_map"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/wo.terminal.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d8eb72b9e4ab7e4edb8c7ed8f896da5957e5327",
+      "size_bytes": 20807,
+      "sha256": "92142b0a65ca86e253c9e054c71d7126b42b180b409952594888ba96be50621a",
+      "cached_key": "wo.terminal"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/wo.log_intent.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cd2fe55314551972cc64c9fd22810c11a7d0663",
+      "size_bytes": 508,
+      "sha256": "7c735faba4973c81827bb8daae79396728bafca080866c0989a3178ce11399c1",
+      "cached_key": "wo.log_intent"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/wo.log_consumed.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35c4fd8687ef2b3fd84ba37aa12c8374db89d8a7",
+      "size_bytes": 378,
+      "sha256": "8f4995b33a37ad7334a893a9b03a610d5faf0f18ac4265ddd66b308851a17c9b",
+      "cached_key": "wo.log_consumed"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/wo.original_log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6c77a0848723f812e8c8273ffd7670d41306f97",
+      "size_bytes": 603065,
+      "sha256": "19b8bdd080b77e17f8f224c221816780027eeded1f5eb8dfeca8817cee911a3a",
+      "cached_key": "wo.original_log"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/wo.log_custody.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0818e43eccd72e0c067e9d4c7f6e1e69c2075d3b",
+      "size_bytes": 784,
+      "sha256": "d199796de4f117a657d4e6ba068f23ba97e6296a29067b028ff562ec58090551",
+      "cached_key": "wo.log_custody"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/wo.record_bundle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bee38506518ab5555348d530cf0a3901e5ea4ceb",
+      "size_bytes": 72088,
+      "sha256": "7cd4576c94c931dd070811822ed43a8fc8e4f2969025e53c16b7451067515085",
+      "cached_key": "wo.record_bundle"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/mi.terminal.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1123e3224c832a2d30ab56dfe468eeee2f65a20e",
+      "size_bytes": 18940,
+      "sha256": "7612a6d8ceac4405fed330706779e74d8a87d2bd98499816ab1f984a99c03419",
+      "cached_key": "mi.terminal"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/mi.log_intent.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d234efd3ba2afe79b9abe6c1715f535c56b5e4e6",
+      "size_bytes": 508,
+      "sha256": "225285d5b3cc836ac43dfb117fb97c694c24acc0b0221c4c9d3a173bb45474c5",
+      "cached_key": "mi.log_intent"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/mi.log_consumed.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6dc18fe095ccc14df79ce46903a136cd0014425",
+      "size_bytes": 378,
+      "sha256": "03ceddde15e1688332f964e8c1da44013f28209165e26fe30cd6437d49b462ad",
+      "cached_key": "mi.log_consumed"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/mi.original_log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f91e48565d5d710b8c7ff3f09fff8863843148a2",
+      "size_bytes": 1022078,
+      "sha256": "a1fe575058bc147b8c90590999c810d9c67691bf66b869d3d87bf07b9db0c4db",
+      "cached_key": "mi.original_log"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/mi.log_custody.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6dbd31e925a527b373ebaeb7ed360ec2693f5ea4",
+      "size_bytes": 785,
+      "sha256": "fae03634f32d35d1f1bded4469703f974bd8fb699e51f4678934d892851a28c8",
+      "cached_key": "mi.log_custody"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/mi.member_map.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+      "size_bytes": 26543,
+      "sha256": "582cbc58f7efc72edba0a61158db4c011bdcef29ec5fbfa99edfee0ed0f4ba4f",
+      "cached_key": "mi.member_map"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/mi.recovery_proof.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3c185fdeb1f86e5e0d0ba0974c756c89dae1bb6",
+      "size_bytes": 21185,
+      "sha256": "55b67340a6847255cd92ce44bd26d94cfddaccb92f5c4e0f2ba400e2cf6cd30f",
+      "cached_key": "mi.recovery_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/mi.retained_copy_binding.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc84fd693c8bd6cd4eaab06430db9d379fd1d4f9",
+      "size_bytes": 2787,
+      "sha256": "c7dc044ed8b75c12a064f52ad014a1564ead4ac437666d8d83ec9a70a5154976",
+      "cached_key": "mi.retained_copy_binding"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/mi.payload.inspection.json.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e023125164420058566ebd41366d42b4ca0fa85e",
+      "size_bytes": 84167,
+      "sha256": "e42a97f672f94251a47dbce8ce386e856996cac4131c64193de2132e5d761c4e",
+      "cached_key": "mi.payload.inspection.json"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fd.author_handoff.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd5bc6c87b6e8ee6c29fcbd42a7e22ddac522ae1",
+      "size_bytes": 3304,
+      "sha256": "e4b25b0afb0a383f9791ca8909972afd353639ada7c8a375fbd933eaba9800dc",
+      "cached_key": "fd.author_handoff"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fd.evidence_map.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76fc89b6909bcadf17e8112b7ead89f4d965c0ea",
+      "size_bytes": 9049,
+      "sha256": "38da533ba9719a94b170ea5e76a5cf693c271de82684520e332e734d79bb1819",
+      "cached_key": "fd.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fd.root_source_review.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "905835e445fc04ba25be14c683836c8ec4cb58fc",
+      "size_bytes": 3772,
+      "sha256": "8c2d863528b7b3832c81fb3a6c0ab5ce3fa9cb8759abb30deab78f59930c02bf",
+      "cached_key": "fd.root_source_review"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fd.wrapper_review.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd4dc144302282006590a62497fb934f2984a30a",
+      "size_bytes": 1144,
+      "sha256": "f6689d7e2065914a471825bd07e010db775db416a8fd8c0427f10fc5f2dfe3b5",
+      "cached_key": "fd.wrapper_review"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fd.fullplan.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ffcd9a7bd251fcc53a19858d27cb2c163732a7d",
+      "size_bytes": 3279678,
+      "sha256": "4e1d8b28ddb232197f20f4fccfdc86a87a79a303d1de5697e208c616b2bc950f",
+      "cached_key": "fd.fullplan"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fd.tree_proof.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "995f16aa01a7d9373375f24ef0b3fae2172afc70",
+      "size_bytes": 1495,
+      "sha256": "bfc32c5b2e8d36a1a2d39efaed54df220dcc3c96e05cfe67b803b9fd0e1f7e9d",
+      "cached_key": "fd.tree_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fd.concrete_peer.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7312addb9400c58528da1ace288ad6d66d47dfdd",
+      "size_bytes": 3537,
+      "sha256": "631c2cea0ab988f1948f6c37737acb6870c866496c44465ee7c1cd563284ad81",
+      "cached_key": "fd.concrete_peer"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fd.concrete_proof.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2176cd7ecebd534747fd3a99aba8135092235036",
+      "size_bytes": 3837,
+      "sha256": "0d2df5fe9d90918e1b5037c1719b2b47fc4d62811bd697f29adabced1507698b",
+      "cached_key": "fd.concrete_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fd.filled.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "043bed8be55c8d70d0f911f1666a6713eb84fa94",
+      "size_bytes": 5225,
+      "sha256": "5c834ddd69ed032e8875ef27fce438c9c577685227652613546154eb347dbf89",
+      "cached_key": "fd.filled"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fd.launch_intent.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bbe66ea8ad2dc294fac7a3cdf235dfb3e77ce3e",
+      "size_bytes": 890,
+      "sha256": "985750db662a6c77aa7b71256690d5637f6df7229bbacb5bda995cfac836a150",
+      "cached_key": "fd.launch_intent"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fd.launch_readback.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3836008ab4abcd04f02825c64e81340d1ed3e42",
+      "size_bytes": 1026,
+      "sha256": "250acf7e6db91b93b5bf8958d235bc8227c87dff694355dd759611cd60e27563",
+      "cached_key": "fd.launch_readback"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fd.registration.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14aaac2ba8221bd7927ef906f083891d493a8c78",
+      "size_bytes": 1038,
+      "sha256": "08edf6df901c1a2779556e96b6d56a28594b4ac914346290e2c6d759143c9e00",
+      "cached_key": "fd.registration"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fo.client_analysis_map.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1482bfdcb4fd799c2a900dbb5ecae51cd8d14a64",
+      "size_bytes": 2102,
+      "sha256": "314f60da3fc738df8fe2d656e6c8001254af11dde54de394824cc7099e4b99a3",
+      "cached_key": "fo.client_analysis_map"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fo.ci_analysis_map.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a51628861e5770861a646e411174efdaa8a5f64c",
+      "size_bytes": 2060,
+      "sha256": "0996978c96e8912fd09a6043c8178642890faa7cb69b0c99e6e79e10389e22f2",
+      "cached_key": "fo.ci_analysis_map"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/fo.transition_union_proof.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24e8b0956a4c731454d1b48b7c34e2079dcf0a0b",
+      "size_bytes": 27422,
+      "sha256": "06bcdc1ef50398a81ae536056b26c04f21d706c3c126245b558c11a30325e1f2",
+      "cached_key": "fo.transition_union_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/native.primary_source_analysis.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd0fcb4f93476667043a9e7aed56b050b89a4dda",
+      "size_bytes": 10060,
+      "sha256": "11e1992d504679fdec549156a17d67adbcf5ea7d196dc2394ccc1e6705b08f7e",
+      "cached_key": "native.primary_source_analysis"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/pickup.evidence_map.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4daeac8f22920098a499f7ba7d4750ed30aa5f44",
+      "size_bytes": 1430,
+      "sha256": "faec8e00402915b69c8c6862c6d89d20ffe0ccb2b2563984141692e275aa6350",
+      "cached_key": "pickup.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.final_contract.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7a2924af362d817612a24d57910322597ff4bad",
+      "size_bytes": 8256,
+      "sha256": "1b584c47e4ad41601a7b63ed54a6f0c4668bbafc2ef6bf99fa650fc607edace3",
+      "cached_key": "rs.final_contract"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.author_handoff.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f332b5e3b09945806fde64a6f9f4c224b79f6292",
+      "size_bytes": 3137,
+      "sha256": "0ed99720cfa470c9f83f3f8d25859cfded6b2ab6a520714bb714db74dace47fd",
+      "cached_key": "rs.author_handoff"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.evidence_map.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bb87864857ae3a682bbecd278d299a6942df18a",
+      "size_bytes": 8512,
+      "sha256": "6b42c09f1cb48c8b7bfb90c16595ea2a272e289785fd509b84c58d236971d128",
+      "cached_key": "rs.evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.root_source_review.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1728939f6bcc5b05fedcbf7f114d19600680f08",
+      "size_bytes": 3119,
+      "sha256": "69a69e61634721e1e0d9733ac5a40005842aa8a74b49e7c7867598345ce54d41",
+      "cached_key": "rs.root_source_review"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.root_fill_review.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5119635ea7a57bb07369ec745f6948e97e05a9ff",
+      "size_bytes": 1413,
+      "sha256": "d3b66aadfc7e8b4eb3aaf46203cd784466262f70d0e84d3c8804854f85b4dab3",
+      "cached_key": "rs.root_fill_review"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.ready_spec.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ad35a478a3d79dbfea7dd190f92889340646d2e",
+      "size_bytes": 5000,
+      "sha256": "c20d1d17441b5ae1795b54f55aa6da72e19502183b95fb3aecb49d58fd381ca9",
+      "cached_key": "rs.ready_spec"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.ready_workflow.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9be719386123ed391eb482ad58d31dbdbca31339",
+      "size_bytes": 49619,
+      "sha256": "47dbb2b4c1f22964cca09300885e79e7f85b4a8d5e6970a426eb2f95fad2e033",
+      "cached_key": "rs.ready_workflow"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.fullplan.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3ce221edde06f5a871fd12ac24fe6794ae7282a",
+      "size_bytes": 3279239,
+      "sha256": "259434ee2147dbe0a6cc074c345bfe963791a87098946c7d7d7bc5e80f7ea7de",
+      "cached_key": "rs.fullplan"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.tree_proof.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d89786c661ee2d100708d99f94d2563ac1502098",
+      "size_bytes": 1266,
+      "sha256": "f5592a3084a4f535f5b1741808808ee71d336db350968fab5beb9ea07dfb38a2",
+      "cached_key": "rs.tree_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/p6.pr_progress4_body.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8631a3af1917b79bb6a3a993e94e697b8abdb1d7",
+      "size_bytes": 26557,
+      "sha256": "c4feae8e2e7806df3e98f4420e57b9148326888b60459c432a0277105b04595e",
+      "cached_key": "p6.pr_progress4_body"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/p6.pr_progress4_intent.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc20e693ec2e43a10403655db5e869964ec42550",
+      "size_bytes": 1008,
+      "sha256": "e59d02420053c6b42b11514e684991f1dcd18b77ae6947142999bfb1dcfc18b0",
+      "cached_key": "p6.pr_progress4_intent"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/p6.pr_progress4_readback.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02122ab5af896367e441e57eb85a63d20f86ab16",
+      "size_bytes": 762,
+      "sha256": "49d8df6e1e22ebe54333da8b943bd9c431407e35bd5e09d15b0677f1ff960279",
+      "cached_key": "p6.pr_progress4_readback"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/checkpoint6.root_proof.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d07a000e423602992dad24dd781924e830bd471",
+      "size_bytes": 1682,
+      "sha256": "46d7b418a28d5da08632754a069954dec04926e4db9aabf0c12d571480fc6c77",
+      "cached_key": "checkpoint6.root_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/checkpoint6.peer.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5739e3db6014082e90c18fa7c1f9a0fd8c9dfcda",
+      "size_bytes": 3335,
+      "sha256": "9569d139e84676b460d58f3428c564373e9764b817b582d5e5c741f65aa29ac5",
+      "cached_key": "checkpoint6.peer"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/checkpoint6.peer_proof.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50521fd38c86ced2b4c7cc7f474adb3e8a44e6c3",
+      "size_bytes": 6647,
+      "sha256": "3834a01e986dca6aaec855b61f403931e0e00dab85e5940a39321e844f6db21e",
+      "cached_key": "checkpoint6.peer_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/checkpoint6.fullplan.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b569ce20c716192a65afc6621006ce7a4cbafe17",
+      "size_bytes": 4092927,
+      "sha256": "63cae0bb38c3eef94b44afd55fa4671e868270c1877cb842d5d185d7dfbf920f",
+      "cached_key": "checkpoint6.fullplan"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/checkpoint6.cas_intent.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "012a344c77c764ca53d0294dabf49e950a3b3434",
+      "size_bytes": 1189,
+      "sha256": "2d4a991dfda7477bc21e65e8fed67b15bb1c72610f280fc163ed17c3cd140ba1",
+      "cached_key": "checkpoint6.cas_intent"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/checkpoint6.cas_readback.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7751e33e16318c488e00416f9d63136626412fdd",
+      "size_bytes": 939,
+      "sha256": "e6a0aff06bcea4f4a4a0864d618c551dba30663e627888f2d31f52ce48edb9ae",
+      "cached_key": "checkpoint6.cas_readback"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.concrete_peer.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5e3ac2c48efd12ca7e0f4283b2e2af11abb9f6b",
+      "size_bytes": 5383,
+      "sha256": "a3fb882a6c651f73b4001820a748ebb8ddaf5cbee3034d671bbac4ed9382a56a",
+      "cached_key": "rs.concrete_peer"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.concrete_proof.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65e0be93ba1c66ebe0ba6d4927d4c47a201848f7",
+      "size_bytes": 4547,
+      "sha256": "1ea57a95a1a3c59b6cdefa57fdcbf953e6868294763302a70ae04595fe989308",
+      "cached_key": "rs.concrete_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.concrete_checker.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33a4433d525b99afe485212a4cdce77fde1088ec",
+      "size_bytes": 8687,
+      "sha256": "024892d8c057a17b59b016b67f24d0ae4d3d63cd37a0d9e350bf125f623f9e73",
+      "cached_key": "rs.concrete_checker"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.filled.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f414b6d0f6f6ee6e79d1fbf3dcde54a02439d852",
+      "size_bytes": 9359,
+      "sha256": "7c470ddc9ea6d81d486bfab84214369a8768ef25a55845e854bec402a33d760c",
+      "cached_key": "rs.filled"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.launch_intent.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8a88acaab35de396eee04dc554c6dd76b998576",
+      "size_bytes": 1051,
+      "sha256": "266857d2c6a641d5c3c82fc1a87eec82010f844aa7a23c72a99622ffdf8367fb",
+      "cached_key": "rs.launch_intent"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.artifact_consumed.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8d1ace4ffbe9d03f668ebfd91cd8bf694e9ac22",
+      "size_bytes": 765,
+      "sha256": "a6899ca981664d0f5eafb07bc9e99c7befc0386646240c392e1abb5112f054bb",
+      "cached_key": "rs.artifact_consumed"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.launch_readback.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5b0e841cbed73e87e90456b8016bec2b3c3f4db",
+      "size_bytes": 1221,
+      "sha256": "2bfe4cf3682a9a760ae3f56f189cf186c9e881e1023a6ab5af96910b3793bcc1",
+      "cached_key": "rs.launch_readback"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/root/rs.registration.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19ba547d5bc91d38762241bb9fdbe5abb0d93c74",
+      "size_bytes": 1121,
+      "sha256": "47ab5c24e0335747379c5b9a992ffec8803d63647d58072c4060aea154fc8670",
+      "cached_key": "rs.registration"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/custody_snapshot.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "621d6e2ced0fb1da8f83c02b6a9ccc3d1dfff979",
+      "size_bytes": 64319,
+      "sha256": "eadd459315f8ae37447d358a92edd4c032685b05d4d5a1f948b367f7872c03e7"
+    },
+    {
+      "path": "docs/evidence/phase6-core-custody-and-native-source-recovery/states.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "370898cfa362702072a2a226f1289730236b84f2",
+      "size_bytes": 6684,
+      "sha256": "e9a75890e89cf00e1288fdb47408dd46e3052fb042e89f9819c2c5343acbc78d"
+    }
+  ],
+  "scope": "AllcompleteGitobjectsverifiedbyroot; maps preserve their original frozen scope. Index/README not self-indexed. Every prior leaf preserved."
+}

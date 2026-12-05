@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "one_file_ferry_prepared_door_retention_and_actual_pad_readiness_source_map",
+  "base_commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "elements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06401be5cef3dd683d76f5e42554ac73b7f3319e",
+      "bytes": 143617,
+      "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+      "base_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+    }
+  ],
+  "source_changes": 1,
+  "production_changes": 0,
+  "scope": "FERRY fixture preparation selection and ordinary same-goal recenter only; original fully eligible native doors, actual standing release radius, planner, guards, clocks and deadline unchanged.",
+  "runtime_qualification": "pending"
+}

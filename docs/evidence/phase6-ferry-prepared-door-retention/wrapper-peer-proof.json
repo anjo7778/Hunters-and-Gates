@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_ferry_wrapper_copy_proof",
+  "inputs": {
+    "base": {
+      "size_bytes": 2724,
+      "sha256": "d0c4c34b3944a1ff3db77b1ee9a7312a3b01d9076ea792868b6d7a4d41735078",
+      "git_blob": "45a413b108ce26512711380a5230b3a7716e48f5"
+    },
+    "candidate": {
+      "size_bytes": 2754,
+      "sha256": "2b83e653da35c54188967c46d904075a6dbbed7da2553c900944663767d037dc",
+      "git_blob": "fbab874036bc0a131130b3cd52b796264c9aba18"
+    },
+    "derivation": {
+      "size_bytes": 1350,
+      "sha256": "4d4bd2346a57b6855e1c8091b2e8fe24ec43caa45130ce57ca352fb7ad8c795b",
+      "git_blob": "64f3afbc8f789b07e18c1bc904aa693b71853c91"
+    },
+    "contract": {
+      "size_bytes": 3195,
+      "sha256": "f85605c8a2f6d8b805febe6e82563713f42aeb8f18c1907a6aa001b979247583",
+      "git_blob": "14e630fb389798ba8d881f3f8bf1f6e5c4f7f350"
+    }
+  },
+  "whole_job": {
+    "size_bytes": 2466,
+    "sha256": "0d03e0213b69f76ef71496fff4ee5b37a8712577cdc36241f48a3bc09b36b62d",
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8"
+  },
+  "checks": [
+    {
+      "name": "base_hash",
+      "passed": true
+    },
+    {
+      "name": "candidate_hash",
+      "passed": true
+    },
+    {
+      "name": "three_header_edits",
+      "passed": true
+    },
+    {
+      "name": "forward_0",
+      "passed": true
+    },
+    {
+      "name": "forward_1",
+      "passed": true
+    },
+    {
+      "name": "forward_2",
+      "passed": true
+    },
+    {
+      "name": "full_forward",
+      "passed": true
+    },
+    {
+      "name": "reverse_2",
+      "passed": true
+    },
+    {
+      "name": "reverse_1",
+      "passed": true
+    },
+    {
+      "name": "reverse_0",
+      "passed": true
+    },
+    {
+      "name": "full_reverse",
+      "passed": true
+    },
+    {
+      "name": "whole_jobs_exact",
+      "passed": true
+    },
+    {
+      "name": "nine_original_steps",
+      "passed": true
+    },
+    {
+      "name": "header_only_change_positions",
+      "passed": true
+    },
+    {
+      "name": "pending_actuals",
+      "passed": true
+    },
+    {
+      "name": "contract_exact_source_branch_path_parent",
+      "passed": true
+    },
+    {
+      "name": "contract_job_bytes",
+      "passed": true
+    },
+    {
+      "name": "original_bounds_and_flags",
+      "passed": true
+    }
+  ],
+  "scope": "Complete byte comparisons and static contract only; no YAML/runtime execution, refs, launch or original requests."
+}

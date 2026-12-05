@@ -1,0 +1,541 @@
+{
+  "schema": 1,
+  "kind": "static_ferry_prepared_door_retention_and_actual_pad_readiness_proof",
+  "status": "passed",
+  "base_commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "baseline": {
+    "size_bytes": 140948,
+    "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+    "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+  },
+  "candidate": {
+    "size_bytes": 143617,
+    "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+    "git_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e"
+  },
+  "planner": {
+    "size_bytes": 7103,
+    "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+    "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+  },
+  "indexed_spans": 5,
+  "unified_hunks": 5,
+  "whole_forward_reverse": true,
+  "original_prefix_except_one_boolean_exact": true,
+  "whole_walk_after_removing_three_declared_deltas_exact": true,
+  "whole_suffix_from_closure_exact": true,
+  "protected_methods": [
+    {
+      "name": "verifyAirPoseMath",
+      "size_bytes": 2477,
+      "sha256": "89fd2095c7438d319c4cbfee89162820641dbeb0194a0e656dda1a7797644b5d",
+      "git_blob": "bf9e14e38cf9e900256c13d27631afffebd8eed8"
+    },
+    {
+      "name": "appendJourneys",
+      "size_bytes": 156,
+      "sha256": "19a6470d2cbc1653c3cf3cd99dd73d076e22f6516e8dbae0f5a55b43843798b1",
+      "git_blob": "c510788c2b2975f5e33fadef200bc055cdb62cf5"
+    },
+    {
+      "name": "appendFerryJourneys",
+      "size_bytes": 85,
+      "sha256": "ba6d00f999be0610009d3bddec3bdf2405699436fc71ab1762628406a87f1c30",
+      "git_blob": "f3291d6007f067161342adadf994b54cf375d4fc"
+    },
+    {
+      "name": "appendReloadVerification",
+      "size_bytes": 968,
+      "sha256": "c64c587bec9d8e8b714a2f9e2252dccb2c3083f77c23226f18cc1f3ad3f834be",
+      "git_blob": "2e8dd45eb6be0fd6c1100740ff059f7e74a9dfd2"
+    },
+    {
+      "name": "append",
+      "size_bytes": 7090,
+      "sha256": "fab9f4f5a019420cacceb9a8a90aa46b401ebc99958d3143b3f7b36c50c2173e",
+      "git_blob": "2c44facf774b2159451277355b32c20630cef367"
+    },
+    {
+      "name": "appendLeg",
+      "size_bytes": 5091,
+      "sha256": "bb67db25ef5b7564416a20dfd4cd8bbfe03cfae7f0d230479ec20d2e6ce0a0f2",
+      "git_blob": "adecb5785846df3fd9ff88a85118dcbdb5086998"
+    },
+    {
+      "name": "select",
+      "size_bytes": 2861,
+      "sha256": "a60a922da8552f11c0d0b2c4f1afcccb5261ef53ba7889c8f3326a059dfbc74b",
+      "git_blob": "710ce82e19b22152c59717c5c0f3498f8431115c"
+    },
+    {
+      "name": "exploreFerry",
+      "size_bytes": 1442,
+      "sha256": "f50d010e8fc232f03752db1729d42ddba7df44b84457080b2351ec16da1f393e",
+      "git_blob": "16d134dd661be4fad40c7997f515b9fed0a7c897"
+    },
+    {
+      "name": "explore",
+      "size_bytes": 3088,
+      "sha256": "5f1f9aa164d29e9656fff4f267952e235ccaed68debbbef6f14fb5ac9c7c5375",
+      "git_blob": "c1049088b4361c9698036d42079985d797845433"
+    },
+    {
+      "name": "releaseEndpoint",
+      "size_bytes": 389,
+      "sha256": "036528f83e73a4eb7eb89ca12915410b79d0e8077f1df5df0189a1fcf936f052",
+      "git_blob": "c1f2b2d87667faa0e601725f14fcd3efa466f5de"
+    },
+    {
+      "name": "ferryContextMatches",
+      "size_bytes": 330,
+      "sha256": "df6b45af44a36e7065785f21e91138ad6483d210960da0ad141b1ce4c8780626",
+      "git_blob": "8f79f2aacf2aff19051a02108845bde5fbe178c4"
+    },
+    {
+      "name": "resetFerryPreparation",
+      "size_bytes": 229,
+      "sha256": "833eff75998908cff294856c98509bced044f6ff290610513b711d3f537b05fb",
+      "git_blob": "c0cb508862fd17ea9bad1932c8adcdec75f3fc8f"
+    },
+    {
+      "name": "resetFerryPath",
+      "size_bytes": 191,
+      "sha256": "9c51e43a6b56fb801d95d463ea6073d4572f77d3c097330b12d378f1f187dfac",
+      "git_blob": "45a69bfb0376238efa1f934608458454620ae73f"
+    },
+    {
+      "name": "ferrySupportMatches",
+      "size_bytes": 727,
+      "sha256": "0770668a8557be2d3ef800e51c7a7edc38f59c4ea1a0476549f1619e25bb9c85",
+      "git_blob": "146137f375c6df0e61fb13e2fa14a2490e8479e5"
+    },
+    {
+      "name": "observePreparedFerryClosure",
+      "size_bytes": 535,
+      "sha256": "5b41ddf228b7e174f7ca57cce70603237a3ef914682e49c01a0a7a225c32b147",
+      "git_blob": "4f09163e8826fc98c843d27a301d8f317da7eff7"
+    },
+    {
+      "name": "releaseFerryEntry",
+      "size_bytes": 1006,
+      "sha256": "b1dd883e96dc27bae039eb1085942b2f0c7172e81489ba1de0deeb457efda413",
+      "git_blob": "d0127f934ec0418b65dc9902494ddc2a5d94c0ee"
+    },
+    {
+      "name": "guideFerryPreparation",
+      "size_bytes": 6603,
+      "sha256": "db13581f773de29335583917ef5b3cdbd9666eba9e751d0ee382c2ea1342546f",
+      "git_blob": "5a4967185898c707cf8e9f33bc80f8d4235223a5"
+    },
+    {
+      "name": "recordFerryPreparation",
+      "size_bytes": 3202,
+      "sha256": "b7f9eef7177c62aa4bc6f1fe3ecfacd9ced8d9120db724a7bc7be7b951d2a0ca",
+      "git_blob": "df33f33e81c850e1060ea571a82faf1de95fb921"
+    },
+    {
+      "name": "continueRailRiderInput",
+      "size_bytes": 4931,
+      "sha256": "49055c86c956f8c30a7dcc445cf59db728715b4f383245180a1e53234fa2472d",
+      "git_blob": "b783a4cfc2ca370e291714794693411a742047ce"
+    },
+    {
+      "name": "railFloorSegment",
+      "size_bytes": 1881,
+      "sha256": "e09bc45d498a829a0fac01ed785384370dc3b9d011ad08aada9a766e35032bf9",
+      "git_blob": "f61dbebf736c5525fcc82198ed269a9957c5000f"
+    },
+    {
+      "name": "recordRailRiderInput",
+      "size_bytes": 1552,
+      "sha256": "e7dd46155d6b13dc54f0d48448df4a3467bbc6cf87de3ea879f7cc19953fe4d9",
+      "git_blob": "527a30ab8c32ca10875e6eec63be81ff4152e95c"
+    },
+    {
+      "name": "guideRailApproach",
+      "size_bytes": 8943,
+      "sha256": "8a9a80e0f6b3f83ac8d44dac83c8e286a1bf7153c08bd5e84b14940cf178cfe2",
+      "git_blob": "3f5e797e18ab3fa15366b6ad2cc243b33f8b9e6a"
+    },
+    {
+      "name": "holdRailPreparedWindow",
+      "size_bytes": 1296,
+      "sha256": "885055431e5f0a8ac89cffdcdb3700cc6fd468506fe586a16349ffa30dbc0262",
+      "git_blob": "ab7da1f31cd112bcb96a2ef06032fb5bb3e88e0b"
+    },
+    {
+      "name": "observePreparedRailClosure",
+      "size_bytes": 487,
+      "sha256": "561c96e5ad1ea4bf38fd4f20dee5b3ccbb2cc27266fd85fa817d333c7aa1e7d5",
+      "git_blob": "9b17829cad9145b592987e16a542d79ddb39fe63"
+    },
+    {
+      "name": "recordRailPreparation",
+      "size_bytes": 2577,
+      "sha256": "ec4547f38e1ee87bf9b40e3cfdd09d61588b35e24094dc360d9454fa2e1782dc",
+      "git_blob": "a68a23b954131dd9610a8a7cbe7eededcd2caaa9"
+    },
+    {
+      "name": "observeRailGuide",
+      "size_bytes": 637,
+      "sha256": "54b185e9d1edf42e32b668d3155a3b9db6e55149aea181a60978647d10376517",
+      "git_blob": "6806eac781fa31df249fa873dd9f1c9bade1f487"
+    },
+    {
+      "name": "railReleaseMatches",
+      "size_bytes": 156,
+      "sha256": "82b7f605ca98cf82e93aa74c7b980f0743822e2e1259ae509e0555d72c0bfc60",
+      "git_blob": "16d33dd13c927955bdf8842820bb146209b6c01b"
+    },
+    {
+      "name": "sameRailDoor",
+      "size_bytes": 221,
+      "sha256": "0098f0c6667331059567fe04f07b3cf0fdad8ca538b33d31d3bc05a61b0bd37c",
+      "git_blob": "945ecb41387079c60462f9eb0e4b7dfae4c741c1"
+    },
+    {
+      "name": "invalidateRailPath",
+      "size_bytes": 267,
+      "sha256": "ac54ef5da80264e1399d2548522eeb46f06208f5d7af39863104defac94af677",
+      "git_blob": "94ca8b09967c9e097058314a552ed1d50b38d191"
+    },
+    {
+      "name": "onRailApproachSegment",
+      "size_bytes": 517,
+      "sha256": "7a2f3ee36a7509f724cb0a7e3788ffb95b0fe6cb8d5c5b53f68f28c2504f66a2",
+      "git_blob": "0a131e40dee48153c935cb64475352ff25cedf23"
+    },
+    {
+      "name": "railSupports",
+      "size_bytes": 1826,
+      "sha256": "a596e41441997df03d1af69cde47fc34a6878ea067b50a1880f1df13718e81ad",
+      "git_blob": "c71ce98306759dc89f118d595722ea1a74393e28"
+    },
+    {
+      "name": "recordRailApproach",
+      "size_bytes": 1986,
+      "sha256": "9f1c59e921cdf94474cc8318ab5a95c6b82b6ba16d3838f8c830d450c2a017cb",
+      "git_blob": "b7a365dd7e9b3f1bfb83a6fab18eb1e927c7b821"
+    },
+    {
+      "name": "airMode",
+      "size_bytes": 115,
+      "sha256": "8d23b25397736108cf3208bef81043bac1bc34501169efd9dc680afdc4351760",
+      "git_blob": "fab8bdcde83759c800a2d99587e0062efbdf7d67"
+    },
+    {
+      "name": "atAirDoorPad",
+      "size_bytes": 435,
+      "sha256": "2e7612b502795e57c8b49822a605499c7462bfd33952cbc6bdd0ac09e1a77b87",
+      "git_blob": "7ae70365b99364e01750e9d78a447028604ef20a"
+    },
+    {
+      "name": "guideAirApproach",
+      "size_bytes": 5739,
+      "sha256": "3c069118218e70fe20f421f135860ccb9f4ab92b6cb4029ff34ba3b20b005372",
+      "git_blob": "982e886cf1c5aeee0f6eea5304da75bdc462c517"
+    },
+    {
+      "name": "observeRailBoarding",
+      "size_bytes": 4390,
+      "sha256": "a0108499ddc8c237ad85c64dc6763e3d9cd4963cc0c6cc1cf2d9ae96081db0d5",
+      "git_blob": "da0d06a9be42a7c573852e1ff63402d2ef6acb76"
+    },
+    {
+      "name": "setRailWaitingCrouch",
+      "size_bytes": 337,
+      "sha256": "63238342a6f9580bc503509cf01fb9c5b7054be8c7ec6056524796c22ef55954",
+      "git_blob": "5beda99d8b4be9140b7309797caca8509e732951"
+    },
+    {
+      "name": "railClientPosture",
+      "size_bytes": 694,
+      "sha256": "b70916465bc17f0cccea94d40c1f85d3edc8f7a1452cf1dd6dec6bba4302a3de",
+      "git_blob": "2b9216b2f968cc4be7404eaa2aad573a42288d10"
+    },
+    {
+      "name": "railServerPosture",
+      "size_bytes": 1874,
+      "sha256": "9ef08db357d1529a82dd0b9b15b8b5794d0ee80287c276d687b5907e356a7f4c",
+      "git_blob": "1dc789ddcdccff9b87722cb01b79b9a65d1815c4"
+    },
+    {
+      "name": "charterOffer",
+      "size_bytes": 1309,
+      "sha256": "e20c0485f5223751926e3d8e89b5121fe2f8c4fed88a9afef6c594ef67563429",
+      "git_blob": "afebb55a9fc9089df1a36a88cf5a889e6bc269ff"
+    },
+    {
+      "name": "nativeWait",
+      "size_bytes": 5662,
+      "sha256": "9b0676d76e8591ccfb791713a10ce79842adbdc8dbaa43ca267a2d586ca13658",
+      "git_blob": "41a7c68aeefdfc9c951d9e423566981f52c68f9b"
+    },
+    {
+      "name": "boundedNativeWait",
+      "size_bytes": 165,
+      "sha256": "f8b85bd770b5fd068cf539b513a7ba1d8792d23dceaaa2245848553b76c97883",
+      "git_blob": "e2eb49fe69f8b9af5886641fe6a5f16956511f47"
+    },
+    {
+      "name": "stopWalking",
+      "size_bytes": 148,
+      "sha256": "7b79a9b607ec35a06835077efa0fa228386941a88b2c2fac1d50688262348abb",
+      "git_blob": "e4cdf8cb8c0966e1e84e5c3bbcc7cd69a8a42bd3"
+    },
+    {
+      "name": "nativeScene",
+      "size_bytes": 1777,
+      "sha256": "c27e64f538b1365a6f762ee89849906095917e3e1f4e36dfafb49f9315b94de7",
+      "git_blob": "eb07361e4c07d1828b5b50ffae45d724aa5fcad7"
+    },
+    {
+      "name": "observe",
+      "size_bytes": 506,
+      "sha256": "583d4d427a269044f490ae90515a05879156fd4c66c54877c2947ba6d44e93f4",
+      "git_blob": "b8d7946743e2aa04e884c25fb98aec7bd4caa25f"
+    },
+    {
+      "name": "observePassenger",
+      "size_bytes": 4382,
+      "sha256": "5c6d4000ea8c8495a3b3f000a5ef3079dd23940862b0076fb743ccebd08950fc",
+      "git_blob": "2f2302ded3b797940e5f11b029b520ccdcf91640"
+    },
+    {
+      "name": "nativeAirRiderPose",
+      "size_bytes": 1000,
+      "sha256": "88eaae40990210a369db55487c13d9aa3713b515c677c828db9fb7b219246399",
+      "git_blob": "460902396f44322318ccd7fed61c5dca99ed7af4"
+    },
+    {
+      "name": "observeMovement",
+      "size_bytes": 272,
+      "sha256": "34c49fd1d3b6cd347361f610d0167656d133928a3b425e28c3caa508436c6493",
+      "git_blob": "31ef3baf724ef89acd1198213ffe5276039cdf39"
+    },
+    {
+      "name": "observeMovementState",
+      "size_bytes": 9003,
+      "sha256": "ede89828046f777a8993babf1ca9760b7862d24be0807a9d0fe43c701bebd178",
+      "git_blob": "ea21945fa0490aee85c9f6acdc4c47e9e3a447db"
+    },
+    {
+      "name": "nativeFinalPlatformWitness",
+      "size_bytes": 1777,
+      "sha256": "0434ff46c7c2bf817f7b2cb3e0d24bb509062748abf90efb14a6fabf3d3950dc",
+      "git_blob": "923ad3d361356ba5622db5a2a81d0e2fb2cffc15"
+    },
+    {
+      "name": "nativeCarPoseInputs",
+      "size_bytes": 1150,
+      "sha256": "95da424818bf7d0bc87e67830c64c4e49e03504442e2866a997960efa7801ed6",
+      "git_blob": "e8618d5e12c2f3efd73518b84bbbe8d3e96d0afc"
+    },
+    {
+      "name": "nativeVehicleObservation",
+      "size_bytes": 1875,
+      "sha256": "983716b70dd8f6a8d2542767e091b6cc5badd7d5f54ef193bf65753ac519ffb0",
+      "git_blob": "c2cfb6821bbea7aa992b63cedb72f8be61e4513d"
+    },
+    {
+      "name": "sample",
+      "size_bytes": 343,
+      "sha256": "e62e2aaacb977c06a150ff9643b539930151dd70c54b2afe44f062058c647017",
+      "git_blob": "7d8fbd239b059aef676b5931e1424efb6d82ee22"
+    },
+    {
+      "name": "receipt",
+      "size_bytes": 2629,
+      "sha256": "b41c5efbd37d46c2e678b0d9916f3338312eb2f22049b5c8ae1835e35f743f61",
+      "git_blob": "c03b1c192a01556484280e377389c1577761c989"
+    },
+    {
+      "name": "ready",
+      "size_bytes": 141,
+      "sha256": "6453f260fcb57781c7d3348fa884aafcf56950af83e0b1208313331343a99f63",
+      "git_blob": "90de340091321579db98a4c04981e3710df393d9"
+    },
+    {
+      "name": "platform",
+      "size_bytes": 250,
+      "sha256": "8d8bd27373800c36d3b7328941c2e0e3b7fe0f0a42166ba77fbadad2a288144d",
+      "git_blob": "f82a93fc8aed4e2db8eee073097bbd8598ecc708"
+    },
+    {
+      "name": "point",
+      "size_bytes": 76,
+      "sha256": "f9381ba1bcf15ed78713adcaebdc013e0c6a605ceff4aa853a6c5c580bf6d65e",
+      "git_blob": "4cc796df0383b397028e2a5f15c3aab550bd4cc9"
+    },
+    {
+      "name": "require",
+      "size_bytes": 123,
+      "sha256": "2eca1660e073c90391fd9b04af14353ee838a5506727ff429268d4af6d460e8a",
+      "git_blob": "4f47be269e9e85486aeecd98a52bb06d656e53a2"
+    }
+  ],
+  "checks_count": 154,
+  "checks": [
+    "BASE_HASH",
+    "CANDIDATE_HASH",
+    "UNCHANGED_PLANNER_HASH",
+    "INDEXED_IDENTITIES",
+    "FIVE_FIXED_EDITS",
+    "INDEXED_FORWARD_ferry_recenter_phase",
+    "INDEXED_FORWARD_carry_recenter_input_past_fleet_observation",
+    "INDEXED_FORWARD_retain_only_the_current_fully_eligible_prepared_door",
+    "INDEXED_FORWARD_do_not_overwrite_this_ticks_recenter_request",
+    "INDEXED_FORWARD_restore_actual_pad_readiness_with_existing_ordinary_input",
+    "INDEXED_REVERSE_restore_actual_pad_readiness_with_existing_ordinary_input",
+    "INDEXED_REVERSE_do_not_overwrite_this_ticks_recenter_request",
+    "INDEXED_REVERSE_retain_only_the_current_fully_eligible_prepared_door",
+    "INDEXED_REVERSE_carry_recenter_input_past_fleet_observation",
+    "INDEXED_REVERSE_ferry_recenter_phase",
+    "FULL_INDEXED_RECONSTRUCTION",
+    "PATCH_SOURCE_TRAILING_NEWLINE",
+    "PATCH_HUNK_ORDER",
+    "PATCH_DECLARED_COUNTS",
+    "PATCH_HUNK_ORDER",
+    "PATCH_DECLARED_COUNTS",
+    "PATCH_HUNK_ORDER",
+    "PATCH_DECLARED_COUNTS",
+    "PATCH_HUNK_ORDER",
+    "PATCH_DECLARED_COUNTS",
+    "PATCH_HUNK_ORDER",
+    "PATCH_FINAL_EMPTY_LINE",
+    "PATCH_DECLARED_COUNTS",
+    "PATCH_SOURCE_TRAILING_NEWLINE",
+    "PATCH_HUNK_ORDER",
+    "PATCH_DECLARED_COUNTS",
+    "PATCH_HUNK_ORDER",
+    "PATCH_DECLARED_COUNTS",
+    "PATCH_HUNK_ORDER",
+    "PATCH_DECLARED_COUNTS",
+    "PATCH_HUNK_ORDER",
+    "PATCH_DECLARED_COUNTS",
+    "PATCH_HUNK_ORDER",
+    "PATCH_FINAL_EMPTY_LINE",
+    "PATCH_DECLARED_COUNTS",
+    "FULL_FIVE_HUNK_RECONSTRUCTION",
+    "METHOD_EXACT_verifyAirPoseMath",
+    "METHOD_EXACT_appendJourneys",
+    "METHOD_EXACT_appendFerryJourneys",
+    "METHOD_EXACT_appendReloadVerification",
+    "METHOD_EXACT_append",
+    "METHOD_EXACT_appendLeg",
+    "METHOD_EXACT_select",
+    "METHOD_EXACT_exploreFerry",
+    "METHOD_EXACT_explore",
+    "METHOD_EXACT_releaseEndpoint",
+    "METHOD_EXACT_ferryContextMatches",
+    "METHOD_EXACT_resetFerryPreparation",
+    "METHOD_EXACT_resetFerryPath",
+    "METHOD_EXACT_ferrySupportMatches",
+    "METHOD_EXACT_observePreparedFerryClosure",
+    "METHOD_EXACT_releaseFerryEntry",
+    "METHOD_EXACT_guideFerryPreparation",
+    "METHOD_EXACT_recordFerryPreparation",
+    "METHOD_EXACT_continueRailRiderInput",
+    "METHOD_EXACT_railFloorSegment",
+    "METHOD_EXACT_recordRailRiderInput",
+    "METHOD_EXACT_guideRailApproach",
+    "METHOD_EXACT_holdRailPreparedWindow",
+    "METHOD_EXACT_observePreparedRailClosure",
+    "METHOD_EXACT_recordRailPreparation",
+    "METHOD_EXACT_observeRailGuide",
+    "METHOD_EXACT_railReleaseMatches",
+    "METHOD_EXACT_sameRailDoor",
+    "METHOD_EXACT_invalidateRailPath",
+    "METHOD_EXACT_onRailApproachSegment",
+    "METHOD_EXACT_railSupports",
+    "METHOD_EXACT_recordRailApproach",
+    "METHOD_EXACT_airMode",
+    "METHOD_EXACT_atAirDoorPad",
+    "METHOD_EXACT_guideAirApproach",
+    "METHOD_EXACT_observeRailBoarding",
+    "METHOD_EXACT_setRailWaitingCrouch",
+    "METHOD_EXACT_railClientPosture",
+    "METHOD_EXACT_railServerPosture",
+    "METHOD_EXACT_charterOffer",
+    "METHOD_EXACT_nativeWait",
+    "METHOD_EXACT_boundedNativeWait",
+    "METHOD_EXACT_stopWalking",
+    "METHOD_EXACT_nativeScene",
+    "METHOD_EXACT_observe",
+    "METHOD_EXACT_observePassenger",
+    "METHOD_EXACT_nativeAirRiderPose",
+    "METHOD_EXACT_observeMovement",
+    "METHOD_EXACT_observeMovementState",
+    "METHOD_EXACT_nativeFinalPlatformWitness",
+    "METHOD_EXACT_nativeCarPoseInputs",
+    "METHOD_EXACT_nativeVehicleObservation",
+    "METHOD_EXACT_sample",
+    "METHOD_EXACT_receipt",
+    "METHOD_EXACT_ready",
+    "METHOD_EXACT_platform",
+    "METHOD_EXACT_point",
+    "METHOD_EXACT_require",
+    "WALK_UNIQUE_EDIT_do_not_overwrite_this_ticks_recenter_request",
+    "WALK_UNIQUE_EDIT_retain_only_the_current_fully_eligible_prepared_door",
+    "WALK_UNIQUE_EDIT_carry_recenter_input_past_fleet_observation",
+    "WHOLE_WALK_UNWRAP_EXACT",
+    "WHOLE_ORIGINAL_PREFIX_EXCEPT_ONE_BOOLEAN",
+    "WHOLE_SUFFIX_FROM_CLOSURE_EXACT",
+    "ORIGINAL_WAIT_THEN_HOLD_FLEET_DIAGNOSTICS_AND_EARLY_RETURN_if(bounded&&!nativeWait(ride,leg",
+    "ORIGINAL_WAIT_THEN_HOLD_FLEET_DIAGNOSTICS_AND_EARLY_RETURN_VehicleRidingMovement.isRiding(l",
+    "ORIGINAL_WAIT_THEN_HOLD_FLEET_DIAGNOSTICS_AND_EARLY_RETURN_if(mc.player==null||mc.level==nu",
+    "ORIGINAL_WAIT_THEN_HOLD_FLEET_DIAGNOSTICS_AND_EARLY_RETURN_boolean recenteringFerry=ferry&&",
+    "ORIGINAL_WAIT_THEN_HOLD_FLEET_DIAGNOSTICS_AND_EARLY_RETURN_for(VehicleExtension vehicle:Min",
+    "ORIGINAL_WAIT_THEN_HOLD_FLEET_DIAGNOSTICS_AND_EARLY_RETURN_Door selected=doors.stream().min",
+    "ORIGINAL_WAIT_THEN_HOLD_FLEET_DIAGNOSTICS_AND_EARLY_RETURN_if(ferry){\n            var prepa",
+    "ORIGINAL_WAIT_THEN_HOLD_FLEET_DIAGNOSTICS_AND_EARLY_RETURN_if(diagnostic){",
+    "ORIGINAL_WAIT_THEN_HOLD_FLEET_DIAGNOSTICS_AND_EARLY_RETURN_if(recenteringFerry)return false",
+    "ORIGINAL_WAIT_THEN_HOLD_FLEET_DIAGNOSTICS_AND_EARLY_RETURN_if(selected==null){",
+    "RETAIN_ONLY_CURRENT_SUPPORTED_UNRELEASED_CONTEXT",
+    "FRESH_ORIGINAL_ELIGIBLE_LIST_EXACT_DOOR_ONLY",
+    "NO_FABRICATED_DOOR",
+    "RECENTER_INPUT_AND_AUTHORIZATION_ORDER_if(!ferryContextMatches(ride,leg",
+    "RECENTER_INPUT_AND_AUTHORIZATION_ORDER_mc.options.keyUp.setDown(false);",
+    "RECENTER_INPUT_AND_AUTHORIZATION_ORDER_if(!atAirDoorPad(prepared.door.t",
+    "RECENTER_INPUT_AND_AUTHORIZATION_ORDER_prepared.held=false;prepared.clo",
+    "RECENTER_INPUT_AND_AUTHORIZATION_ORDER_if(!ferryRecenteringGoalValid(pr",
+    "RECENTER_INPUT_AND_AUTHORIZATION_ORDER_if(mc.player.isShiftKeyDown()&&m",
+    "RECENTER_INPUT_AND_AUTHORIZATION_ORDER_var delta=prepared.goal.subtract",
+    "RECENTER_INPUT_AND_AUTHORIZATION_ORDER_mc.player.setYRot((float)Math.to",
+    "RECENTER_INPUT_AND_AUTHORIZATION_ORDER_mc.options.keyUp.setDown(true);",
+    "RECENTER_INPUT_AND_AUTHORIZATION_ORDER_return true;",
+    "RECENTER_INPUT_AND_AUTHORIZATION_ORDER_prepared.held=mc.player.isShiftK",
+    "SAME_GOAL_GEOMETRY_AND_LOADED_QUERY_ORDER_mc.level.getBlockState(mc.player",
+    "SAME_GOAL_GEOMETRY_AND_LOADED_QUERY_ORDER_Math.abs(mc.player.getY()-door.y",
+    "SAME_GOAL_GEOMETRY_AND_LOADED_QUERY_ORDER_new Vec3(mc.player.getX(),door.y",
+    "SAME_GOAL_GEOMETRY_AND_LOADED_QUERY_ORDER_Math.abs(goal.y-door.y)<.65&&Mat",
+    "SAME_GOAL_GEOMETRY_AND_LOADED_QUERY_ORDER_new Vec3(goal.x,door.y,goal.z).d",
+    "SAME_GOAL_GEOMETRY_AND_LOADED_QUERY_ORDER_body.minX+delta.x>=top.minX+1e-5",
+    "SAME_GOAL_GEOMETRY_AND_LOADED_QUERY_ORDER_body.minZ+delta.z>=top.minZ+1e-5",
+    "SAME_GOAL_GEOMETRY_AND_LOADED_QUERY_ORDER_BoardingApproachPath.supported(m",
+    "SAME_GOAL_GEOMETRY_AND_LOADED_QUERY_ORDER_mc.level.getBlockState(BlockPos.",
+    "NO_NEW_JUMP_OR_PLANNER_CALL",
+    "NO_NEW_MUTATOR_.teleportTo(",
+    "NO_NEW_MUTATOR_.setPos(",
+    "NO_NEW_MUTATOR_.setDeltaMovement(",
+    "NO_NEW_MUTATOR_.setGameTime(",
+    "NO_NEW_MUTATOR_.setDayTime(",
+    "NO_NEW_MUTATOR_setPickupDelay",
+    "NO_NEW_MUTATOR_getChunkSource(",
+    "NO_NEW_MUTATOR_setChunkForced(",
+    "NO_NEW_MUTATOR_addRegionTicket(",
+    "NO_NEW_MUTATOR_startRiding(",
+    "NO_NEW_MUTATOR_sendUpdate(",
+    "NO_NEW_MUTATOR_setDoor",
+    "NO_NEW_MUTATOR_new FerryPreparation(",
+    "EXISTING_EIGHT_TRANSITION_RETENTION",
+    "TWO_NEW_EXISTING_BOUNDED_HISTORY_PHASES"
+  ],
+  "interpretation": [
+    "Observed b0c9 selection churn is separate from the prospective held-position radius risk.",
+    "Current fully eligible door membership and exact identity remain required; absence holds without synthesizing a door.",
+    "Ordinary input restores actual existing pad readiness only toward the same supported goal; original release radius is unchanged.",
+    "No native execution, modelled actor simulation, Java compile, runtime convergence or admission success is claimed."
+  ]
+}

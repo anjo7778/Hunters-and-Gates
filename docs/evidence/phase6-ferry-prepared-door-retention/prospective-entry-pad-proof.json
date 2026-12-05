@@ -1,0 +1,779 @@
+{
+  "schema": 1,
+  "kind": "ferry_existing_goal_release_pad_static_scope",
+  "original_sources": {
+    "controller": {
+      "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074",
+      "size_bytes": 140948,
+      "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8"
+    },
+    "planner": {
+      "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603",
+      "size_bytes": 7103,
+      "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7"
+    },
+    "original_report": {
+      "git_blob": "701d29e1d95ef8092914d21ac61d72f54be2bea2",
+      "size_bytes": 148208,
+      "sha256": "c1e5dc8bcced2b45466c9d9213aa118d9b40f573f90e295c840f791ed2fde2fc"
+    }
+  },
+  "selected_controller_spans": [
+    {
+      "first_line": 503,
+      "last_line": 529,
+      "utf8_start": 36224,
+      "utf8_length": 2015,
+      "identity": {
+        "size_bytes": 2015,
+        "sha256": "2a47ff52651d8a16a195a2f2d80f7b100e314d9e43fa4fbe581eaec1c750dc15",
+        "git_blob": "256333942237882d4ed262e695889aa610ef8e99"
+      },
+      "text": "    private boolean walkIntoVehicle(Ride ride,Leg leg){\n        boolean rail=ride.filter.equals(\"RAIL\")||ride.filter.equals(\"METRO\");\n        boolean ferry=ride.filter.equals(\"FERRY\");\n        if(RailPassengerProtocolObservation.enabled()){\n            int selectedCar=leg.door.get(\"car\") instanceof Number value?value.intValue():-1;\n            RailPassengerProtocolObservation.select(rail||RailPassengerProtocolObservation.ferryEnabled()&&ride.filter.equals(\"FERRY\"),\n                    mc.player,ride.ticket,ride.name,ride.legs.indexOf(leg)+1,\n                    leg.vehicle,selectedCar,leg.nativeModel);\n        }\n        if(rail){observeRailBoarding(ride,leg);if(leg.railWaitHeightLost)return false;}\n        require(mc.player==null||mc.player.isAlive(),\"The disposable native passenger died during boarding\");\n        boolean bounded=boundedNativeWait(ride);\n        if(bounded&&!nativeWait(ride,leg))return false;\n        if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){\n            if(ferry)resetFerryPreparation(ride,leg,\"native_local_attachment_observed\");\n            if(rail&&bounded&&(leg.nativeReading==null||!leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))){\n                continueRailRiderInput(ride,leg);return false;\n            }\n            if(rail&&!leg.railRiderInputEvents.isEmpty())recordRailRiderInput(ride,leg,\"server_riding_acknowledged\",null,null);\n            stopWalking();\n            return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));\n        }\n        if(ferry&&leg.ferryPreparation!=null&&(!ferryContextMatches(ride,leg,leg.ferryPreparation)||mc.level==null||mc.screen!=null))\n            resetFerryPreparation(ride,leg,\"client_or_paid_context_invalidated\");\n        if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}\n        if(rail&&leg.railPreparedWindow!=null)holdRailPreparedWindow(ride,leg);\n        if(ferry)holdFerryPreparation(ride,leg);\n"
+    },
+    {
+      "first_line": 537,
+      "last_line": 545,
+      "utf8_start": 38695,
+      "utf8_length": 695,
+      "identity": {
+        "size_bytes": 695,
+        "sha256": "f41ffd3f6a5604a3496440192d3d56d4f7b7b3e67e9603e89942cfdee830ac30",
+        "git_blob": "a55f02d55770264525cc9811febf1f69650d229f"
+      },
+      "text": "        for(VehicleExtension vehicle:MinecraftClientData.getInstance().vehicles){\n            var extra=vehicle.vehicleExtraData;\n            counts[0]++;\n            boolean origin=extra.getThisPlatformId()==leg.originPlatform;\n            boolean destination=extra.getNextPlatformId()==leg.destinationPlatform;\n            boolean route=extra.getThisRouteId()==leg.nativeRoute||extra.getNextRouteId()==leg.nativeRoute;\n            boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&vehicle.persistentVehicleData.checkCanOpenDoors();\n            if(rail&&!open)observePreparedRailClosure(ride,leg,vehicle);\n            if(ferry&&!open)observePreparedFerryClosure(ride,leg,vehicle);\n"
+    },
+    {
+      "first_line": 585,
+      "last_line": 613,
+      "utf8_start": 42682,
+      "utf8_length": 2943,
+      "identity": {
+        "size_bytes": 2943,
+        "sha256": "ce321c87915185d9b23e56aa9ba49032bf5373dd71d0c158cfc3a2be8bdcb33e",
+        "git_blob": "af3f840be04a593f151eb95b3bcf1f946a6b7fa4"
+      },
+      "text": "        Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);\n        if(diagnostic){\n            leg.diagnosticAt=now;leg.diagnosticSamples++;\n            Map<String,Object> facts=new LinkedHashMap<>();facts.put(\"journey\",ride.name);facts.put(\"sample\",leg.diagnosticSamples);\n            facts.put(\"client_tick\",mc.level.getGameTime());facts.put(\"player\",point(mc.player.position()));\n            facts.put(\"origin_platform\",Long.toString(leg.originPlatform));facts.put(\"destination_platform\",Long.toString(leg.destinationPlatform));\n            facts.put(\"route\",Long.toString(leg.nativeRoute));facts.put(\"counts\",List.of(counts[0],counts[1],counts[2],counts[3],counts[4],counts[5]));\n            facts.put(\"counts_order\",List.of(\"visible_vehicles\",\"at_origin\",\"matching_itinerary\",\"open_stopped_fleet\",\"native_door_boxes\",\"platform_valid_boxes\"));\n            facts.put(\"fleet\",fleetFacts);facts.put(\"doors\",doorFacts);facts.put(\"selected\",selected==null?\"none\":Long.toString(selected.vehicle));\n            facts.put(\"on_ground\",mc.player.onGround());facts.put(\"horizontal_collision\",mc.player.horizontalCollision);\n            facts.put(\"below_player\",mc.level.getBlockState(mc.player.blockPosition().below()).toString());\n            if(rail)facts.put(\"actual_waiting_input\",railClientPosture());\n            if(bounded&&leg.nativeReading!=null){\n                facts.put(\"last_server_tick\",leg.nativeReading.serverTick());facts.put(\"last_native_millis\",leg.nativeReading.nativeMillis());\n                facts.put(\"last_native_fleet\",leg.nativeReading.fleet());\n            }\n            Map<String,Object> safe=Map.copyOf(facts);\n            if(leg.boardingDecisions.size()==MAX_BOARDING_DECISIONS)leg.boardingDecisions.removeFirst();\n            leg.boardingDecisions.addLast(safe);\n            h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_boarding_decisions\",Map.of(\n                    \"schema\",1,\"kind\",\"read_only_native_boarding_decisions_v1\",\"interval_millis\",BOARDING_DECISION_NANOS/1_000_000L,\n                    \"history_limit\",MAX_BOARDING_DECISIONS,\"observations_total\",leg.diagnosticSamples,\"history\",List.copyOf(leg.boardingDecisions),\n                    \"scope\",\"Existing client-native itinerary, doors and platform predicates; no native state mutations or chunk requests\"));\n            LOG.info(\"Native passenger boarding diagnostic {}\",new com.google.gson.Gson().toJson(facts));\n            if(bounded&&leg.nativeReading!=null)LOG.info(\"Native passenger timetable diagnostic {}\",new com.google.gson.Gson().toJson(Map.of(\n                    \"journey\",ride.name,\"server_tick\",leg.nativeReading.serverTick(),\"native_millis\",leg.nativeReading.nativeMillis(),\n                    \"deadline_native_millis\",leg.nativeReading.bound().deadlineMillis(),\"fleet\",leg.nativeReading.fleet())));\n        }\n        if(selected==null){\n"
+    },
+    {
+      "first_line": 631,
+      "last_line": 638,
+      "utf8_start": 46959,
+      "utf8_length": 533,
+      "identity": {
+        "size_bytes": 533,
+        "sha256": "6a12d67321c781ba0539365c2962533af976746927e5336b1f621ea912b147a3",
+        "git_blob": "c611a8e3b695495d06b985f17d550e1fc6e613f6"
+      },
+      "text": "            if(ferry){\n                var prepared=leg.ferryPreparation;\n                if(prepared!=null&&prepared.released)resetFerryPreparation(ride,leg,\"eligible_open_door_lost\");\n                else if(prepared!=null&&prepared.support==null){resetFerryPath(prepared);prepared.recovery=null;}\n                mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n                return false;\n            }\n            if(!airMode(ride)||!guideAirApproach(ride,leg,null))stopWalking();\n"
+    },
+    {
+      "first_line": 663,
+      "last_line": 680,
+      "utf8_start": 49276,
+      "utf8_length": 1368,
+      "identity": {
+        "size_bytes": 1368,
+        "sha256": "aaafaa530b710993f1c5791bb4dfed6275dd2c071b8bef2e4a9182c84fb13099",
+        "git_blob": "43292ce869511ce1729337fddf1de272169c97bb"
+      },
+      "text": "        leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;\n        leg.door=Map.of(\"native_model\",selected.model,\"car\",selected.car,\"native_door_box\",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),\"world_target\",point(selected.target),\"native_platform_validation\",true);\n        if(RailPassengerProtocolObservation.ferryEnabled()&&ride.filter.equals(\"FERRY\"))\n            RailPassengerProtocolObservation.select(true,mc.player,ride.ticket,ride.name,ride.legs.indexOf(leg)+1,\n                    selected.vehicle,selected.car,selected.model);\n        if(ferry&&!guideFerryPreparation(ride,leg,selected))return false;\n        if(airMode(ride)){\n            if(atAirDoorPad(selected.target)){\n                leg.approachPath=List.of();leg.approachPoint=0;\n            }else{\n                if(!guideAirApproach(ride,leg,selected.target))stopWalking();\n                return false;\n            }\n        }\n        Vec3 delta=selected.target.subtract(mc.player.position());\n        mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);\n        mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);\n        if(rail)recordRailApproach(ride,leg,selected,\"standing_forward_requested\",railSupports());\n"
+    },
+    {
+      "first_line": 686,
+      "last_line": 738,
+      "utf8_start": 50909,
+      "utf8_length": 3804,
+      "identity": {
+        "size_bytes": 3804,
+        "sha256": "b55720840a6c064edab75c8a06783c65a85619c22b4744dca6cfd2b3734a2451",
+        "git_blob": "6120527975a3ba93c99c57dae6f92fb26dc4351e"
+      },
+      "text": "    private boolean ferryContextMatches(Ride ride,Leg leg,FerryPreparation prepared){\n        return prepared!=null&&prepared.player==mc.player&&prepared.level==mc.level&&prepared.ticket!=null&&prepared.ticket.equals(ride.ticket)\n                &&prepared.journey.equals(ride.name)&&prepared.leg==ride.legs.indexOf(leg)+1;\n    }\n    private void resetFerryPreparation(Ride ride,Leg leg,String reason){\n        var prepared=leg.ferryPreparation;leg.ferryPreparation=null;\n        if(prepared!=null)recordFerryPreparation(ride,leg,prepared,reason,null);\n    }\n    private static void resetFerryPath(FerryPreparation prepared){\n        prepared.path=List.of();prepared.point=0;prepared.from=null;prepared.plannedAt=0;prepared.pathReleased=false;\n    }\n    private boolean ferrySupportMatches(FerryPreparation prepared){\n        if(mc.player!=prepared.player||mc.level==null||mc.level!=prepared.level||prepared.support==null||prepared.goal==null||!mc.player.onGround())return false;\n        var body=mc.player.getBoundingBox();\n        return prepared.goal.subtract(mc.player.position()).horizontalDistanceSqr()<.01\n                &&Math.abs(prepared.goal.y-mc.player.getY())<.02\n                &&railSupports().stream().anyMatch(s->s.block.equals(prepared.support.block)&&s.top.equals(prepared.support.top)\n                        &&body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5\n                        &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5);\n    }\n    private void holdFerryPreparation(Ride ride,Leg leg){\n        var prepared=leg.ferryPreparation;\n        if(prepared==null||prepared.support==null||prepared.released)return;\n        if(!ferryContextMatches(ride,leg,prepared)||!ferrySupportMatches(prepared)){\n            resetFerryPreparation(ride,leg,\"held_support_or_context_invalidated\");return;\n        }\n        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n        prepared.held=mc.player.isShiftKeyDown()&&mc.player.isCrouching()\n                &&!mc.options.keyUp.isDown()&&!mc.options.keyJump.isDown();\n        if(prepared.held&&!prepared.heldRecorded){\n            prepared.heldRecorded=true;recordFerryPreparation(ride,leg,prepared,\"actual_crouched_hold\",null);\n        }\n    }\n    private void observePreparedFerryClosure(Ride ride,Leg leg,VehicleExtension vehicle){\n        var prepared=leg.ferryPreparation;\n        if(!ferryContextMatches(ride,leg,prepared)||!prepared.held||prepared.closed||prepared.released\n                ||vehicle.getId()!=prepared.door.vehicle)return;\n        double multiplier=vehicle.vehicleExtraData.getDoorMultiplier();\n        if(multiplier<=0){\n            prepared.closed=true;recordFerryPreparation(ride,leg,prepared,\"positive_same_vehicle_closure\",multiplier);\n        }\n    }\n    private boolean releaseFerryEntry(Ride ride,Leg leg,FerryPreparation prepared){\n        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(false);\n        if(!prepared.entering){\n            if(!ferrySupportMatches(prepared)){resetFerryPreparation(ride,leg,\"support_lost_before_standing_release\");return false;}\n            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return false;\n            prepared.entering=true;recordFerryPreparation(ride,leg,prepared,\"actual_standing_release\",null);\n        }\n        boolean standing=!mc.player.isShiftKeyDown()&&!mc.player.isCrouching()&&!mc.options.keyShift.isDown();\n        if(standing&&Math.abs(mc.player.getY()-prepared.door.target.y)<.65\n                &&new Vec3(mc.player.getX(),prepared.door.target.y,mc.player.getZ()).distanceToSqr(prepared.door.target)<=1.8*1.8)return true;\n        resetFerryPreparation(ride,leg,\"entry_pad_or_posture_invalidated\");return false;\n"
+    },
+    {
+      "first_line": 740,
+      "last_line": 831,
+      "utf8_start": 54719,
+      "utf8_length": 6597,
+      "identity": {
+        "size_bytes": 6597,
+        "sha256": "94cb95dcf3b2e0da8a26f524112833a6ec53062c49d8105687d7a63daf6a9567",
+        "git_blob": "ce4357b3a2eab7ba5f4b95d898a41b62658666b7"
+      },
+      "text": "    private boolean guideFerryPreparation(Ride ride,Leg leg,Door door){\n        var prepared=leg.ferryPreparation;\n        if(!ferryContextMatches(ride,leg,prepared)||!sameRailDoor(prepared.door,door)){\n            resetFerryPreparation(ride,leg,\"selected_door_or_context_changed\");\n            prepared=new FerryPreparation(++leg.ferryPreparationSequence,ride,ride.legs.indexOf(leg)+1,mc.player,mc.level,door);\n            leg.ferryPreparation=prepared;\n        }\n        // This caller has just passed the original complete open-door selector.\n        // A released authorization is local to this exact actor/ticket/leg/door.\n        if(prepared.released)return releaseFerryEntry(ride,leg,prepared);\n        if(prepared.support!=null){\n            if(!prepared.held||!prepared.closed)return false;\n            prepared.released=true;recordFerryPreparation(ride,leg,prepared,\"fresh_same_door_revalidated\",null);\n            return releaseFerryEntry(ride,leg,prepared);\n        }\n        var supports=railSupports();var body=mc.player.getBoundingBox();\n        var centerFloor=BlockPos.containing(mc.player.position().add(0,-1e-5,0));\n        boolean supported=supports.stream().anyMatch(s->s.block.equals(centerFloor)\n                &&mc.player.getX()>=s.top.minX&&mc.player.getX()<=s.top.maxX\n                &&mc.player.getZ()>=s.top.minZ&&mc.player.getZ()<=s.top.maxZ);\n        boolean firm=supports.stream().anyMatch(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5\n                &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5);\n        boolean standing=!mc.player.isShiftKeyDown()&&!mc.player.isCrouching()&&!mc.options.keyShift.isDown();\n        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);\n        if(!prepared.path.isEmpty()&&(prepared.point>=prepared.path.size()\n                ||!onRailApproachSegment(mc.player.position(),prepared.from,prepared.path.get(prepared.point))))resetFerryPath(prepared);\n        if((!prepared.pathReleased||!standing)&&(prepared.recovery!=null||!firm)){\n            setRailWaitingCrouch(true);\n            if(!mc.player.onGround()||!mc.player.isShiftKeyDown()||!mc.player.isCrouching())return false;\n            resetFerryPath(prepared);\n            if(prepared.recovery==null){if(supports.isEmpty())return false;prepared.recovery=supports.getFirst();}\n            var expected=prepared.recovery;\n            var original=supports.stream().filter(s->s.block.equals(expected.block)&&s.top.equals(expected.top)).findFirst().orElse(null);\n            if(original==null){prepared.recovery=null;return false;}\n            var delta=original.center.subtract(mc.player.position());\n            boolean centered=delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02\n                    &&body.minX>=original.top.minX+1e-5&&body.maxX<=original.top.maxX-1e-5\n                    &&body.minZ>=original.top.minZ+1e-5&&body.maxZ<=original.top.maxZ-1e-5;\n            if(!centered){\n                mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);\n                mc.options.keyUp.setDown(true);return false;\n            }\n            prepared.recovery=null;\n        }\n        long now=System.nanoTime();\n        if(prepared.path.isEmpty()){\n            if(!mc.player.onGround()||!firm){setRailWaitingCrouch(true);return false;}\n            if(prepared.plannedAt==0||now-prepared.plannedAt>=1_000_000_000L){\n                prepared.plannedAt=now;\n                prepared.path=BoardingApproachPath.find(mc.level,mc.level::hasChunkAt,mc.player.position(),door.target,\n                        mc.player.getBbWidth(),mc.player.getBbHeight(),s->s.getBlock() instanceof org.mtr.block.PlatformHelper).orElse(List.of());\n                prepared.point=0;prepared.from=mc.player.position();\n                if(!prepared.path.isEmpty())prepared.goal=prepared.path.getLast();\n            }\n            if(prepared.path.isEmpty()){setRailWaitingCrouch(true);return false;}\n        }\n        var point=prepared.path.get(prepared.point);var goal=prepared.path.getLast();\n        if(!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())\n                ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,goal,mc.player.getBbWidth(),mc.player.getBbHeight())){\n            resetFerryPath(prepared);setRailWaitingCrouch(true);return false;\n        }\n        if(!prepared.pathReleased||!standing){\n            if(!firm||!mc.player.onGround()){resetFerryPath(prepared);setRailWaitingCrouch(true);return false;}\n            prepared.pathReleased=true;setRailWaitingCrouch(false);\n            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return false;\n        }\n        if(supported&&atAirDoorPad(door.target)&&firm&&mc.player.onGround()\n                &&goal.subtract(mc.player.position()).horizontalDistanceSqr()<.01&&Math.abs(goal.y-mc.player.getY())<.02){\n            var support=supports.stream().filter(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5\n                    &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5).findFirst().orElse(null);\n            if(support!=null){\n                prepared.goal=goal;prepared.support=support;resetFerryPath(prepared);\n                mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n                recordFerryPreparation(ride,leg,prepared,\"supported_goal_prepared\",null);return false;\n            }\n        }\n        while(prepared.point<prepared.path.size()){\n            point=prepared.path.get(prepared.point);var delta=point.subtract(mc.player.position());\n            boolean last=prepared.point==prepared.path.size()-1;\n            if(!last&&delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02){\n                prepared.from=point;prepared.point++;continue;\n            }\n            if(last&&delta.horizontalDistanceSqr()<1e-8&&Math.abs(delta.y)<.02\n                    ||!onRailApproachSegment(mc.player.position(),prepared.from,point)\n                    ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())){\n                resetFerryPath(prepared);setRailWaitingCrouch(true);return false;\n            }\n            mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);\n            mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);\n            return false;\n        }\n        return false;\n"
+    },
+    {
+      "first_line": 1185,
+      "last_line": 1187,
+      "utf8_start": 88123,
+      "utf8_length": 215,
+      "identity": {
+        "size_bytes": 215,
+        "sha256": "834ac8a3ebf1b999127306d2b7eacadcd926ded96209cab1e3555ab288f23092",
+        "git_blob": "639fb6d5030faf057c75efa55d03d41e599f03bd"
+      },
+      "text": "    private static boolean sameRailDoor(Door a,Door b){\n        return a!=null&&b!=null&&a.vehicle==b.vehicle&&a.car==b.car&&a.model.equals(b.model)\n                &&a.box.equals(b.box)&&a.target.equals(b.target);\n"
+    },
+    {
+      "first_line": 1193,
+      "last_line": 1229,
+      "utf8_start": 88611,
+      "utf8_length": 2657,
+      "identity": {
+        "size_bytes": 2657,
+        "sha256": "3b8a76088d47ff24de60288372f43f589b04e4a22f97634ede4338c0ee17f806",
+        "git_blob": "4d04e16b1dced27c52fe9142838658373580cc49"
+      },
+      "text": "    /** Drift invalidates the guide before another forward request. The vertical\n     * allowance preserves the planner's ordinary one-block steps and jumps. */\n    private static boolean onRailApproachSegment(Vec3 actual,Vec3 from,Vec3 to){\n        if(from==null)return false;\n        double dx=to.x-from.x,dz=to.z-from.z,length=dx*dx+dz*dz;\n        double along=length<1e-8?0:Math.max(0,Math.min(1,((actual.x-from.x)*dx+(actual.z-from.z)*dz)/length));\n        double x=from.x+along*dx,z=from.z+along*dz;\n        return (actual.x-x)*(actual.x-x)+(actual.z-z)*(actual.z-z)<=.2*.2\n                &&actual.y>=Math.min(from.y,to.y)-.02&&actual.y<=Math.max(from.y,to.y)+.65;\n    }\n    /** At most nine loaded cells under the current body and 32 actual shape\n     * boxes. No adjacent unattached platform is a recovery destination. */\n    private List<RailSupport> railSupports(){\n        if(mc.player==null||mc.level==null||!mc.player.onGround())return List.of();\n        var body=mc.player.getBoundingBox();double y=mc.player.getY();\n        if(body.getXsize()<=0||body.getXsize()>2||body.getZsize()<=0||body.getZsize()>2)return List.of();\n        int floor=(int)Math.floor(y-1e-5),shapes=0;var result=new ArrayList<RailSupport>();\n        for(var pos:BlockPos.betweenClosed((int)Math.floor(body.minX),floor,(int)Math.floor(body.minZ),\n                (int)Math.floor(body.maxX),floor,(int)Math.floor(body.maxZ))){\n            if(!mc.level.hasChunkAt(pos))continue;\n            var state=mc.level.getBlockState(pos);\n            if(!state.getFluidState().isEmpty()||state.is(Blocks.MAGMA_BLOCK)||state.is(Blocks.CACTUS)||state.is(Blocks.POWDER_SNOW))continue;\n            for(var local:state.getCollisionShape(mc.level,pos).toAabbs()){\n                if(++shapes>32)return List.of();\n                var top=local.move(pos);\n                if(Math.abs(top.maxY-y)>.02||top.maxX<=body.minX||top.minX>=body.maxX\n                        ||top.maxZ<=body.minZ||top.minZ>=body.maxZ\n                        ||top.getXsize()<body.getXsize()+2e-5||top.getZsize()<body.getZsize()+2e-5)continue;\n                var center=new Vec3((top.minX+top.maxX)/2,top.maxY,(top.minZ+top.maxZ)/2);\n                if(BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,center,mc.player.getBbWidth(),mc.player.getBbHeight()))\n                    result.add(new RailSupport(pos.immutable(),top,center));\n            }\n        }\n        result.sort(Comparator.comparingDouble((RailSupport s)->s.center.distanceToSqr(mc.player.position()))\n                .thenComparingInt(s->s.block.getX()).thenComparingInt(s->s.block.getZ()));\n        return List.copyOf(result);\n    }\n"
+    },
+    {
+      "first_line": 1249,
+      "last_line": 1255,
+      "utf8_start": 93369,
+      "utf8_length": 435,
+      "identity": {
+        "size_bytes": 435,
+        "sha256": "2e7612b502795e57c8b49822a605499c7462bfd33952cbc6bdd0ac09e1a77b87",
+        "git_blob": "7ae70365b99364e01750e9d78a447028604ef20a"
+      },
+      "text": "    private boolean atAirDoorPad(Vec3 door){\n        if(mc.player==null||mc.level==null||!mc.player.onGround())return false;\n        var below=mc.player.blockPosition().below();\n        return mc.level.getBlockState(below).getBlock() instanceof org.mtr.block.PlatformHelper\n                &&Math.abs(mc.player.getY()-door.y)<.65\n                &&new Vec3(mc.player.getX(),door.y,mc.player.getZ()).distanceToSqr(door)<=1.8*1.8;\n    }\n"
+    }
+  ],
+  "selected_planner_spans": [
+    {
+      "first_line": 24,
+      "last_line": 27,
+      "utf8_start": 978,
+      "utf8_length": 398,
+      "identity": {
+        "size_bytes": 398,
+        "sha256": "32d7b9da26e4009b900415cd6486656540f1c9239a81c3f99675231d531cb4df",
+        "git_blob": "9838a4484e4e3a27ff6d39fb0e52899734d6911b"
+      },
+      "text": "    public static Optional<List<Vec3>> find(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,\n            double width,double height,Predicate<BlockState> platform) {\n        if (!finite(from)||!finite(door)||!Double.isFinite(width)||!Double.isFinite(height)\n                ||width<=0||width>2||height<=0||height>4||from.distanceToSqr(door)>RADIUS*RADIUS) return Optional.empty();\n"
+    },
+    {
+      "first_line": 44,
+      "last_line": 65,
+      "utf8_start": 2591,
+      "utf8_length": 1595,
+      "identity": {
+        "size_bytes": 1595,
+        "sha256": "ee07690d162bf549f2f29991f4ce460074918a6ccb7c53fd85cfff762b2cd5b0",
+        "git_blob": "cba24b1413bd8d15cf1383b3429e4bb7b2ed4046"
+      },
+      "text": "        Node start=column.apply(sx,sz).stream().filter(n->Math.abs(n.feet.y-from.y)<.65)\n                .min(Comparator.comparingDouble(n->n.feet.distanceToSqr(from))).orElse(null);\n        if(start==null)return Optional.empty();\n        Set<Key> goals=new HashSet<>();\n        int dx=(int)Math.floor(door.x),dz=(int)Math.floor(door.z);\n        for(int x=dx-2;x<=dx+2;x++)for(int z=dz-2;z<=dz+2;z++)for(var n:column.apply(x,z)){\n            var below=BlockPos.containing(n.feet.add(0,-EPS,0));\n            if(Math.abs(n.feet.y-door.y)<.65&&horizontal(n.feet,door)<=1.8*1.8&&platform.test(world.getBlockState(below)))goals.add(n.key);\n        }\n        if(goals.isEmpty())return Optional.empty();\n        var queue=new PriorityQueue<Entry>(Comparator.comparingDouble(Entry::score).thenComparingDouble(Entry::cost)\n                .thenComparingInt(e->e.node.key.x).thenComparingInt(e->e.node.key.z));\n        Map<Key,Double> costs=new HashMap<>();Map<Key,Node> previous=new HashMap<>();\n        costs.put(start.key,0d);queue.add(new Entry(start,0,heuristic(start.feet,door)));\n        int expanded=0;\n        while(!queue.isEmpty()&&expanded++<MAX_EXPANSIONS){\n            var e=queue.remove();if(e.cost>costs.getOrDefault(e.node.key,Double.POSITIVE_INFINITY)+EPS)continue;\n            if(goals.contains(e.node.key)){\n                var path=new ArrayList<Vec3>();Node at=e.node;\n                while(at!=null){path.add(at.feet);at=previous.get(at.key);if(path.size()>256)return Optional.empty();}\n                Collections.reverse(path);return Optional.of(List.copyOf(path));\n            }\n"
+    },
+    {
+      "first_line": 87,
+      "last_line": 102,
+      "utf8_start": 5484,
+      "utf8_length": 1291,
+      "identity": {
+        "size_bytes": 1291,
+        "sha256": "8484d0a03fd7784e6293723c17da8a1b0639031690d20e3e30b08ca9c5d19d41",
+        "git_blob": "be9162c75614296ed8c615b64e8ea8948132e216"
+      },
+      "text": "    public static boolean supported(BlockGetter world,Predicate<BlockPos> loaded,Vec3 feet,double width,double height){\n        if(!finite(feet)||!clear(world,loaded,feet,width,height))return false;\n        var at=BlockPos.containing(feet.add(0,-EPS,0));if(!loaded.test(at))return false;\n        var state=world.getBlockState(at);var shape=state.getCollisionShape(world,at);\n        return state.getFluidState().isEmpty()&&!shape.isEmpty()&&Math.abs(at.getY()+shape.max(Direction.Axis.Y)-feet.y)<.02;\n    }\n    private static boolean clear(BlockGetter world,Predicate<BlockPos> loaded,Vec3 feet,double width,double height){\n        var body=new AABB(feet.x-width/2+EPS,feet.y+EPS,feet.z-width/2+EPS,\n                feet.x+width/2-EPS,feet.y+height-EPS,feet.z+width/2-EPS);\n        for(var pos:BlockPos.betweenClosed((int)Math.floor(body.minX),(int)Math.floor(body.minY),(int)Math.floor(body.minZ),\n                (int)Math.floor(body.maxX),(int)Math.floor(body.maxY),(int)Math.floor(body.maxZ))){\n            if(!loaded.test(pos))return false;\n            var state=world.getBlockState(pos);if(!state.getFluidState().isEmpty())return false;\n            for(var box:state.getCollisionShape(world,pos).toAabbs())if(body.intersects(box.move(pos)))return false;\n        }\n        return true;\n"
+    }
+  ],
+  "report_path": "native_journey_observations.coastal_ferry_leg1_fresh_ferry_window",
+  "original_preparation_history": {
+    "history": [
+      {
+        "actual_shift": true,
+        "origin_platform": "3377904327237898182",
+        "native_route": "6456240991227426451",
+        "native_vehicle": "-1541324691034685594",
+        "actual_standing_release": false,
+        "world_target": [
+          2938.875,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "actual_crouching": true,
+        "positive_closure_observed": true,
+        "leg": 1,
+        "schema": 1,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "crouched_hold_observed": true,
+        "same_current_world": true,
+        "native_door_box": [
+          1.125,
+          1,
+          -1,
+          1.5,
+          1,
+          0.75
+        ],
+        "journey": "coastal_ferry",
+        "client_tick": 4100,
+        "observation_nanos": "701307610217",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_position": [
+          2939.5301547924855,
+          64,
+          -1674.5
+        ],
+        "preparation": 1,
+        "native_model": "oak_boat_medium_two_level",
+        "phase": "selected_door_or_context_changed",
+        "fresh_window_released": false,
+        "platform_goal": [
+          2939.5,
+          64,
+          -1674.5
+        ],
+        "same_current_actor": true,
+        "retained_prepared_support": true,
+        "retained_collision_top": [
+          2939,
+          63,
+          -1675,
+          2940,
+          64,
+          -1674
+        ],
+        "retained_support_block": [
+          2939,
+          63,
+          -1675
+        ]
+      },
+      {
+        "actual_shift": false,
+        "origin_platform": "3377904327237898182",
+        "native_route": "6456240991227426451",
+        "native_vehicle": "2363642810692157641",
+        "actual_standing_release": false,
+        "world_target": [
+          2950.125,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "actual_crouching": false,
+        "positive_closure_observed": false,
+        "leg": 1,
+        "schema": 1,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "crouched_hold_observed": false,
+        "same_current_world": true,
+        "native_door_box": [
+          -1.5,
+          1,
+          -1,
+          -1.125,
+          1,
+          0.75
+        ],
+        "journey": "coastal_ferry",
+        "client_tick": 4155,
+        "observation_nanos": "703969369260",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_position": [
+          2948.594375337104,
+          64,
+          -1673.4999956765926
+        ],
+        "preparation": 2,
+        "native_model": "oak_boat_medium_two_level",
+        "phase": "supported_goal_prepared",
+        "fresh_window_released": false,
+        "platform_goal": [
+          2948.5,
+          64,
+          -1673.5
+        ],
+        "same_current_actor": true,
+        "retained_prepared_support": true,
+        "retained_collision_top": [
+          2948,
+          63,
+          -1674,
+          2949,
+          64,
+          -1673
+        ],
+        "retained_support_block": [
+          2948,
+          63,
+          -1674
+        ]
+      },
+      {
+        "actual_shift": true,
+        "origin_platform": "3377904327237898182",
+        "native_route": "6456240991227426451",
+        "native_vehicle": "2363642810692157641",
+        "actual_standing_release": false,
+        "world_target": [
+          2950.125,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "actual_crouching": true,
+        "positive_closure_observed": false,
+        "leg": 1,
+        "schema": 1,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "crouched_hold_observed": true,
+        "same_current_world": true,
+        "native_door_box": [
+          -1.5,
+          1,
+          -1,
+          -1.125,
+          1,
+          0.75
+        ],
+        "journey": "coastal_ferry",
+        "client_tick": 4157,
+        "observation_nanos": "704100015619",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_position": [
+          2948.520804745685,
+          64,
+          -1673.4999956765926
+        ],
+        "preparation": 2,
+        "native_model": "oak_boat_medium_two_level",
+        "phase": "actual_crouched_hold",
+        "fresh_window_released": false,
+        "platform_goal": [
+          2948.5,
+          64,
+          -1673.5
+        ],
+        "same_current_actor": true,
+        "retained_prepared_support": true,
+        "retained_collision_top": [
+          2948,
+          63,
+          -1674,
+          2949,
+          64,
+          -1673
+        ],
+        "retained_support_block": [
+          2948,
+          63,
+          -1674
+        ]
+      },
+      {
+        "journey": "coastal_ferry",
+        "client_tick": 4179,
+        "native_vehicle": "2363642810692157641",
+        "native_door_box": [
+          -1.5,
+          1,
+          -1,
+          -1.125,
+          1,
+          0.75
+        ],
+        "same_current_world": true,
+        "observation_nanos": "705194587635",
+        "preparation": 2,
+        "schema": 1,
+        "native_model": "oak_boat_medium_two_level",
+        "native_route": "6456240991227426451",
+        "origin_platform": "3377904327237898182",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_shift": true,
+        "same_current_actor": true,
+        "phase": "positive_same_vehicle_closure",
+        "positive_closure_observed": true,
+        "actual_crouching": true,
+        "fresh_window_released": false,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "retained_collision_top": [
+          2948,
+          63,
+          -1674,
+          2949,
+          64,
+          -1673
+        ],
+        "platform_goal": [
+          2948.5,
+          64,
+          -1673.5
+        ],
+        "actual_standing_release": false,
+        "world_target": [
+          2950.125,
+          64.05,
+          -1672.8125
+        ],
+        "observed_door_multiplier": -1,
+        "car": 0,
+        "retained_support_block": [
+          2948,
+          63,
+          -1674
+        ],
+        "leg": 1,
+        "actual_position": [
+          2948.4946428991775,
+          64,
+          -1673.4999956765926
+        ],
+        "retained_prepared_support": true,
+        "crouched_hold_observed": true
+      },
+      {
+        "actual_shift": true,
+        "origin_platform": "3377904327237898182",
+        "native_route": "6456240991227426451",
+        "native_vehicle": "2363642810692157641",
+        "actual_standing_release": false,
+        "world_target": [
+          2950.125,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "actual_crouching": true,
+        "positive_closure_observed": true,
+        "leg": 1,
+        "schema": 1,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "crouched_hold_observed": true,
+        "same_current_world": true,
+        "native_door_box": [
+          -1.5,
+          1,
+          -1,
+          -1.125,
+          1,
+          0.75
+        ],
+        "journey": "coastal_ferry",
+        "client_tick": 7305,
+        "observation_nanos": "861548115644",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_position": [
+          2948.4946428991775,
+          64,
+          -1673.4999956765926
+        ],
+        "preparation": 2,
+        "native_model": "oak_boat_medium_two_level",
+        "phase": "selected_door_or_context_changed",
+        "fresh_window_released": false,
+        "platform_goal": [
+          2948.5,
+          64,
+          -1673.5
+        ],
+        "same_current_actor": true,
+        "retained_prepared_support": true,
+        "retained_collision_top": [
+          2948,
+          63,
+          -1674,
+          2949,
+          64,
+          -1673
+        ],
+        "retained_support_block": [
+          2948,
+          63,
+          -1674
+        ]
+      },
+      {
+        "actual_shift": false,
+        "origin_platform": "3377904327237898182",
+        "native_route": "6456240991227426451",
+        "native_vehicle": "-1541324691034685594",
+        "actual_standing_release": false,
+        "world_target": [
+          2938.875,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "actual_crouching": false,
+        "positive_closure_observed": false,
+        "leg": 1,
+        "schema": 1,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "crouched_hold_observed": false,
+        "same_current_world": true,
+        "native_door_box": [
+          1.125,
+          1,
+          -1,
+          1.5,
+          1,
+          0.75
+        ],
+        "journey": "coastal_ferry",
+        "client_tick": 7349,
+        "observation_nanos": "863668731844",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_position": [
+          2940.403038625128,
+          64,
+          -1673.4999956765926
+        ],
+        "preparation": 3,
+        "native_model": "oak_boat_medium_two_level",
+        "phase": "supported_goal_prepared",
+        "fresh_window_released": false,
+        "platform_goal": [
+          2940.5,
+          64,
+          -1673.5
+        ],
+        "same_current_actor": true,
+        "retained_prepared_support": true,
+        "retained_collision_top": [
+          2940,
+          63,
+          -1674,
+          2941,
+          64,
+          -1673
+        ],
+        "retained_support_block": [
+          2940,
+          63,
+          -1674
+        ]
+      },
+      {
+        "actual_shift": true,
+        "origin_platform": "3377904327237898182",
+        "native_route": "6456240991227426451",
+        "native_vehicle": "-1541324691034685594",
+        "actual_standing_release": false,
+        "world_target": [
+          2938.875,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "actual_crouching": true,
+        "positive_closure_observed": false,
+        "leg": 1,
+        "schema": 1,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "crouched_hold_observed": true,
+        "same_current_world": true,
+        "native_door_box": [
+          1.125,
+          1,
+          -1,
+          1.5,
+          1,
+          0.75
+        ],
+        "journey": "coastal_ferry",
+        "client_tick": 7351,
+        "observation_nanos": "863762215440",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_position": [
+          2940.476609216444,
+          64,
+          -1673.4999956765926
+        ],
+        "preparation": 3,
+        "native_model": "oak_boat_medium_two_level",
+        "phase": "actual_crouched_hold",
+        "fresh_window_released": false,
+        "platform_goal": [
+          2940.5,
+          64,
+          -1673.5
+        ],
+        "same_current_actor": true,
+        "retained_prepared_support": true,
+        "retained_collision_top": [
+          2940,
+          63,
+          -1674,
+          2941,
+          64,
+          -1673
+        ],
+        "retained_support_block": [
+          2940,
+          63,
+          -1674
+        ]
+      },
+      {
+        "journey": "coastal_ferry",
+        "client_tick": 7377,
+        "native_vehicle": "-1541324691034685594",
+        "native_door_box": [
+          1.125,
+          1,
+          -1,
+          1.5,
+          1,
+          0.75
+        ],
+        "same_current_world": true,
+        "observation_nanos": "865077550624",
+        "preparation": 3,
+        "schema": 1,
+        "native_model": "oak_boat_medium_two_level",
+        "native_route": "6456240991227426451",
+        "origin_platform": "3377904327237898182",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_shift": true,
+        "same_current_actor": true,
+        "phase": "positive_same_vehicle_closure",
+        "positive_closure_observed": true,
+        "actual_crouching": true,
+        "fresh_window_released": false,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "retained_collision_top": [
+          2940,
+          63,
+          -1674,
+          2941,
+          64,
+          -1673
+        ],
+        "platform_goal": [
+          2940.5,
+          64,
+          -1673.5
+        ],
+        "actual_standing_release": false,
+        "world_target": [
+          2938.875,
+          64.05,
+          -1672.8125
+        ],
+        "observed_door_multiplier": -1,
+        "car": 0,
+        "retained_support_block": [
+          2940,
+          63,
+          -1674
+        ],
+        "leg": 1,
+        "actual_position": [
+          2940.502771062915,
+          64,
+          -1673.4999956765926
+        ],
+        "retained_prepared_support": true,
+        "crouched_hold_observed": true
+      }
+    ],
+    "history_limit": 8,
+    "scope": "Last eight FERRY-only preparation transitions; real full support, actual crouch, same-vehicle closure and fresh exact-door selection. Local attachment is not authority admission; native clocks, timers, guards and deadlines are unchanged.",
+    "events_omitted": 3,
+    "schema": 1,
+    "events_total": 11
+  },
+  "arithmetic": [
+    {
+      "preparation": 1,
+      "phase": "selected_door_or_context_changed",
+      "client_tick": 4100,
+      "actual_door_horizontal_squared": 3.276884052116743,
+      "goal_door_horizontal_squared": 3.23828125,
+      "actual_goal_horizontal_squared": 0.0009093115098446863,
+      "actual_pad_condition": false,
+      "nominal_radial_margin": 0.00047749388900397705
+    },
+    {
+      "preparation": 2,
+      "phase": "supported_goal_prepared",
+      "client_tick": 4155,
+      "actual_door_horizontal_squared": 2.8154621639993134,
+      "goal_door_horizontal_squared": 3.11328125,
+      "actual_goal_horizontal_squared": 0.008906704272163557,
+      "actual_pad_condition": true,
+      "nominal_radial_margin": 0.035550723313362065
+    },
+    {
+      "preparation": 2,
+      "phase": "actual_crouched_hold",
+      "client_tick": 4157,
+      "actual_door_horizontal_squared": 3.046092719300465,
+      "goal_door_horizontal_squared": 3.11328125,
+      "actual_goal_horizontal_squared": 0.00043283746170634817,
+      "actual_pad_condition": true,
+      "nominal_radial_margin": 0.035550723313362065
+    },
+    {
+      "preparation": 2,
+      "phase": "positive_same_vehicle_closure",
+      "client_tick": 4179,
+      "actual_door_horizontal_squared": 3.1307145815357904,
+      "goal_door_horizontal_squared": 3.11328125,
+      "actual_goal_horizontal_squared": 0.00002869854791421264,
+      "actual_pad_condition": true,
+      "nominal_radial_margin": 0.035550723313362065
+    },
+    {
+      "preparation": 2,
+      "phase": "selected_door_or_context_changed",
+      "client_tick": 7305,
+      "actual_door_horizontal_squared": 3.1307145815357904,
+      "goal_door_horizontal_squared": 3.11328125,
+      "actual_goal_horizontal_squared": 0.00002869854791421264,
+      "actual_pad_condition": true,
+      "nominal_radial_margin": 0.035550723313362065
+    },
+    {
+      "preparation": 3,
+      "phase": "supported_goal_prepared",
+      "client_tick": 7349,
+      "actual_door_horizontal_squared": 2.807552345216287,
+      "goal_door_horizontal_squared": 3.11328125,
+      "actual_goal_horizontal_squared": 0.009401508235775945,
+      "actual_pad_condition": true,
+      "nominal_radial_margin": 0.035550723313362065
+    },
+    {
+      "preparation": 3,
+      "phase": "actual_crouched_hold",
+      "client_tick": 7351,
+      "actual_door_horizontal_squared": 3.037802387532159,
+      "goal_door_horizontal_squared": 3.11328125,
+      "actual_goal_horizontal_squared": 0.0005471287740506562,
+      "actual_pad_condition": true,
+      "nominal_radial_margin": 0.035550723313362065
+    },
+    {
+      "preparation": 3,
+      "phase": "positive_same_vehicle_closure",
+      "client_tick": 7377,
+      "actual_door_horizontal_squared": 3.1222889385973627,
+      "goal_door_horizontal_squared": 3.11328125,
+      "actual_goal_horizontal_squared": 0.000007678808371539817,
+      "actual_pad_condition": true,
+      "nominal_radial_margin": 0.035550723313362065
+    }
+  ],
+  "checked_assertions": {
+    "first_preparation_nominal_goal_inside_unchanged_pad": true,
+    "first_preparation_actual_position_outside_unchanged_pad": true,
+    "first_preparation_actual_goal_error_inside_existing_support_tolerance": true,
+    "first_preparation_reset_record_has_release_false": true,
+    "second_and_third_retained_preparations_actual_pad_true": true,
+    "source_release_failure_resets_before_return": true,
+    "source_selected_null_ferry_overwrites_forward": true,
+    "no_source_edits_or_runtime": true
+  },
+  "limits": [
+    "The authoritative original report remains the complete stored Git blob; selected values are derived evidence.",
+    "Only the report's last eight preparation transitions are copied here; its first three omitted rows are not reconstructed by this proof.",
+    "The potential release-pad reset is not the measured cause of the original preparation-one selected-door reset.",
+    "Arithmetic verifies the existing predicates, not native movement convergence, stopping dynamics or a complete pickup/boarding geometry."
+  ]
+}

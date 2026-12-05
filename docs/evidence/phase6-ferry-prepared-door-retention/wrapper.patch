@@ -1,0 +1,22 @@
+diff --git a/.github/workflows/phase6-ferry-prepared-door-retention.yml b/.github/workflows/phase6-ferry-prepared-door-retention.yml
+index 45a413b..fbab874 100644
+--- a/.github/workflows/phase6-ferry-prepared-door-retention.yml
++++ b/.github/workflows/phase6-ferry-prepared-door-retention.yml
+@@ -1,14 +1,14 @@
+-name: Phase 6 native ferry fresh-opening validation
++name: Phase 6 native ferry prepared door retention validation
+ 
+ on:
+   push:
+-    branches: ['diagnostic/phase6-ferry-fresh-opening-20261205']
++    branches: ['diagnostic/phase6-ferry-prepared-door-retention-20261205']
+ 
+ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: phase6-ferry-fresh-opening-${{ github.ref }}
++  group: phase6-ferry-prepared-door-retention-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ jobs:

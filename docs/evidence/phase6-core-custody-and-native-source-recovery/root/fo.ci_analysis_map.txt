@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "independent_original_ferry_preparation_analysis_map",
+  "source_commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "original_report": "701d29e1d95ef8092914d21ac61d72f54be2bea2",
+  "prefix": "docs/evidence/phase6-ferry-b0c9-preparation-analysis",
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-preparation-analysis/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "769479f41f904da1d314a19c5dea46f4ec8edd5c",
+      "bytes": 9629,
+      "sha256": "46ad001b2a1f1b30b86bc382efe039bf53b9b7d5084d994ea14235b2415179be"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-preparation-analysis/complete-original-field-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1086ecba77af5d255ed19cdeb34eafc4c2abd42e",
+      "bytes": 130333,
+      "sha256": "a875dceb942f82500bcc729c9cc460dd63262a7314f444703dafe2d2281fe244"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-preparation-analysis/controller-source-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac4c16bb27ca2831519380f98f423da9f0aabefa",
+      "bytes": 31869,
+      "sha256": "40e343df60c4a3a797976b0cb85deb3dc1c8125c4514cca2ec5ef820f7441fe7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-preparation-analysis/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd2445830cf1cf95cf7802eee05fe8e4ad174cc3",
+      "bytes": 8918,
+      "sha256": "28a2dab22d93364d59662443a7ede383f51466e48ad5bed8e201d35ea393ad6b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-b0c9-preparation-analysis/check.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "756582af5101b6cc3b3d553a03f3e7a90f08e00e",
+      "bytes": 8269,
+      "sha256": "b2e8bf80f0d9fd9b4324ab40b024bb94e07cc4c1a45e13936773e38eb9a6aad5"
+    }
+  ],
+  "file_count": 5,
+  "total_bytes": 189018,
+  "scope": "Complete saved original report/source analysis only; no new source, refs, runtime or original endpoints. Source correction proposal is not qualification."
+}

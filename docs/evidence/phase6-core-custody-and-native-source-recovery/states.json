@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "kind": "phase6_checkpoint7_frozen_observed_state",
+  "frozen_at_utc": "2026-12-05 03:23:48 UTC",
+  "current_combined_source": {
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "checks": 21,
+    "success": 16,
+    "failure": 5,
+    "qualified": false,
+    "release_or_pack_activation": false
+  },
+  "windows_outboard": {
+    "commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+    "run": 47468941168,
+    "job": 145512535831,
+    "conclusion": "failure",
+    "original_log": {
+      "size_bytes": 603065,
+      "sha256": "19b8bdd080b77e17f8f224c221816780027eeded1f5eb8dfeca8817cee911a3a",
+      "git_blob": "c6c77a0848723f812e8c8273ffd7670d41306f97"
+    },
+    "records": "bee38506518ab5555348d530cf0a3901e5ea4ceb",
+    "finding": "Actual original player pickup at item10/body2357 before the first escrow observation at body2360. Phase0 fails at its unchanged4000tick bound.",
+    "scope": "No cause transferred to earlier db6/fdd40 originals."
+  },
+  "npc_custody_design": {
+    "contract": "2c7e6f8a5403e13eeb5ecff3491d97daf7dccb85",
+    "source": "5417125541833abf18c2217062576a75a232580b",
+    "documentation": "06a8ee1122f4a5d49fdee4687b5714e27f70edfe",
+    "decision": "Later explicit contract review establishes existing helper-only physical original custody during the valid private native session. Root approved authoring a narrow Pre.FALSE guard using entire npcCoreOwner; code and actual denied-player/natural-NPC acceptance are not included here.",
+    "lifecycle_limit": "No new durable authority after private session loss; no raw-tag/UUID-only fallback."
+  },
+  "historical_native_members": {
+    "commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+    "run": 47469307909,
+    "job": 145513752878,
+    "conclusion": "success",
+    "original_log": {
+      "size_bytes": 1022078,
+      "sha256": "a1fe575058bc147b8c90590999c810d9c67691bf66b869d3d87bf07b9db0c4db",
+      "git_blob": "f91e48565d5d710b8c7ff3f09fff8863843148a2"
+    },
+    "inspection": "e023125164420058566ebd41366d42b4ca0fa85e",
+    "member_map": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+    "recovery_proof": "d3c185fdeb1f86e5e0d0ba0974c756c89dae1bb6",
+    "count": 31,
+    "total_bytes": 488827,
+    "individually_historical_size_sha256_matched": true,
+    "all_full_utf8_readback": true,
+    "historical_whole_archive_recovered": false,
+    "manifest": "Complete5722764byte manifest retained by host with exact portable omission."
+  },
+  "ferry_complete_prior_episode": {
+    "source": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+    "conclusion": "failure",
+    "whole_report": "701d29e1d95ef8092914d21ac61d72f54be2bea2",
+    "transition_union": "24e8b0956a4c731454d1b48b7c34e2079dcf0a0b",
+    "finding": "11published transitions reconstruct via full report and overlapping original console. Prepared contexts lost on nearest eligible boat reselection; no fresh/standing release observed.",
+    "native_entry_residual_field": "residual_millis0 is entry state, not terminal remaining time.",
+    "last_retained_report": "Nonterminal snapshot; actual native-schedule failure is independent."
+  },
+  "ferry_current": {
+    "commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+    "tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+    "parent": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+    "branch": "diagnostic/phase6-ferry-prepared-door-retention-20261205",
+    "workflow": ".github/workflows/phase6-ferry-prepared-door-retention.yml",
+    "filled_contract": "043bed8be55c8d70d0f911f1666a6713eb84fa94",
+    "launch_intent": "9bbe66ea8ad2dc294fac7a3cdf235dfb3e77ce3e",
+    "original_log_owner": "/root",
+    "original_log_maximum": 1,
+    "original_log_requests": 0,
+    "original_artifact_requests": 0,
+    "status": "in_progress",
+    "launch_readback": "c3836008ab4abcd04f02825c64e81340d1ed3e42",
+    "run_id": 47471492426,
+    "job_id": 145520865885,
+    "registration": "14aaac2ba8221bd7927ef906f083891d493a8c78",
+    "last_observed_state": "in_progress",
+    "source_only_review": "905835e445fc04ba25be14c683836c8ec4cb58fc",
+    "runtime_success": false
+  },
+  "contemporary_source_reader": {
+    "commit": "0c8623f8cfa01e1a19f89c6fedb45345edee572b",
+    "tree": "6445662b1171be2eeb0fd33d627f41c410655fa3",
+    "parent": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+    "branch": "diagnostic/phase6-retained-regenerated-native-source-20261205",
+    "workflow": ".github/workflows/phase6-retained-regenerated-native-source.yml",
+    "filled_contract": "f414b6d0f6f6ee6e79d1fbf3dcde54a02439d852",
+    "launch_intent": "b8a88acaab35de396eee04dc554c6dd76b998576",
+    "artifact_id": 15911565129,
+    "artifact_consumed": "d8d1ace4ffbe9d03f668ebfd91cd8bf694e9ac22",
+    "original_log_owner": "/root",
+    "original_log_maximum": 1,
+    "original_log_requests": 0,
+    "status": "queued",
+    "launch_readback": "d5b0e841cbed73e87e90456b8016bec2b3c3f4db",
+    "run_id": 47472879640,
+    "job_id": 145525386472,
+    "registration": "19ba547d5bc91d38762241bb9fdbe5abb0d93c74",
+    "last_observed_state": "queued",
+    "required_current_members": 12,
+    "required_complete_frames": 14,
+    "manifest_omission": 1,
+    "actual_source_recovery": false,
+    "scope": "Current regenerated source from exact7cb486 retained archive. No historicalcc2300 or historical new-member/installedbytecode equivalence."
+  },
+  "remaining_native_timing": {
+    "analysis": "dd0fcb4f93476667043a9e7aed56b050b89a4dda",
+    "fix_validated": false,
+    "scope": "Fast GameTest callbacks do not establish lostI/O; cold-signal predicate separate. Journey movement-chunk dependency still needs actual operand binding."
+  },
+  "root_original_budgets": {
+    "logs_consumed": 32,
+    "pending_logs": [
+      {
+        "run_id": 47471492426,
+        "job_id": 145520865885,
+        "owner": "/root",
+        "registration": "14aaac2ba8221bd7927ef906f083891d493a8c78",
+        "original_log_requests": 0
+      },
+      {
+        "run_id": 47472879640,
+        "job_id": 145525386472,
+        "owner": "/root",
+        "registration": "19ba547d5bc91d38762241bb9fdbe5abb0d93c74",
+        "original_log_requests": 0
+      }
+    ],
+    "original_zips_consumed": [
+      15863950227,
+      15856377223,
+      15872616582,
+      15891426291,
+      15890779731,
+      15893564932,
+      15894166469,
+      15897865907,
+      15899196582,
+      15904020160,
+      15904527193,
+      15907648205,
+      15908906435
+    ],
+    "retained_copy_zips_consumed": [
+      15898779197,
+      15911565129
+    ]
+  },
+  "scope": "Frozen observations only. Existing failures remain failures; no final combined21/native release13/pack14 completion."
+}

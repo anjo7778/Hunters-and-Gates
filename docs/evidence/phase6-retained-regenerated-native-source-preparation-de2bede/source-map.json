@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "unfilled_read_only_inspector_source_map",
+  "base_commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "helper_branch": "diagnostic/phase6-retained-regenerated-native-source-20261205",
+  "ready": false,
+  "tree_elements": [
+    {
+      "path": ".github/workflows/phase6-retained-regenerated-native-source.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "897e6073db76c21d826c5a942d2450b11d83a638",
+      "size_bytes": 49620
+    }
+  ],
+  "scope": "One additive pending workflow only. Root fills only ready, verifies the complete actual helper tree and sole parent, and owns every reference/original acquisition."
+}

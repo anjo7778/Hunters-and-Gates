@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kind": "actual_ferry_complete_retained_episode_static_proof",
+  "status": "passed",
+  "report": {
+    "size_bytes": 148208,
+    "sha256": "c1e5dc8bcced2b45466c9d9213aa118d9b40f573f90e295c840f791ed2fde2fc",
+    "git_blob": "701d29e1d95ef8092914d21ac61d72f54be2bea2"
+  },
+  "watchdog": {
+    "size_bytes": 17841,
+    "sha256": "e621a830da8448a370d06e852e018620a0d10ab03fbadc24696cf2381ed4762b",
+    "git_blob": "5300a2c6f8f607423f76927d5ded6d16307e8b0d"
+  },
+  "controller": {
+    "size_bytes": 140948,
+    "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+    "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+  },
+  "native_timetable": {
+    "size_bytes": 14302,
+    "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+    "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56"
+  },
+  "literal_fields": 9,
+  "all_first8_literal_slices_exact": true,
+  "union": {
+    "first8": 8,
+    "last8": 8,
+    "overlap": 5,
+    "unique": 11,
+    "declared_total": 11,
+    "report_omitted": 3,
+    "all_rows_same_ticket_actor_world_leg": true,
+    "released_rows": 0,
+    "reset_ticks": [
+      4100,
+      7305
+    ]
+  },
+  "protocol": {
+    "kind": "current_retained_nonterminal_state",
+    "snapshot_is_terminal": false,
+    "closed": false,
+    "captured_nanos": "961372934492",
+    "contexts": 3,
+    "contexts_dropped": 0,
+    "events": 3,
+    "events_dropped": 0,
+    "calls_total": 0,
+    "local_start_calls": 9736,
+    "local_start_returns": 9736,
+    "box_contains_returns": 1595,
+    "box_contains_true": 0,
+    "call_details_omitted": 9730,
+    "already_zero_native_calls_omitted": 14786,
+    "observer_errors": 0
+  },
+  "wait": {
+    "entry_millis": 1796434629393,
+    "deadline_millis": 1796435067843,
+    "budget_millis": 438450,
+    "budget_ticks": 8769,
+    "frozen_entry_residual_millis": 0,
+    "progress_rows": 211,
+    "first": {
+      "wall_elapsed_millis": 0,
+      "riding_native_vehicle": "",
+      "server_tick": 564,
+      "native_millis": 1796434629393
+    },
+    "last": {
+      "wall_elapsed_millis": 427106,
+      "riding_native_vehicle": "",
+      "server_tick": 9275,
+      "native_millis": 1796435064943
+    },
+    "nonempty_requested_riding_rows": 0,
+    "last_report_remaining_millis": 2900,
+    "native_delta_millis": 435550,
+    "server_tick_delta": 8711,
+    "each_native_delta_matches_50ms": true
+  },
+  "watchdog_reason": "native-schedule",
+  "watchdog_elapsed_ms": 726492,
+  "watchdog_total_limit_ms": 2700000,
+  "originals_reacquired": false,
+  "model_or_native_execution": false,
+  "whole_derived_protocol_matches_original": true,
+  "unexecuted_release_risk": {
+    "preparation": 1,
+    "original_bound_horizontal_squared": 3.24,
+    "nominal_goal_horizontal_squared": 3.23828125,
+    "observed_hold_horizontal_squared": 3.276884052116743,
+    "actual_release_refusal_observed": false,
+    "source_on_refusal": "resetFerryPreparation(entry_pad_or_posture_invalidated), return false",
+    "actual_future_effect_unmeasured": true
+  }
+}

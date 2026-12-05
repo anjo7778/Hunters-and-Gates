@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "ferry_prepared_door_retention_and_actual_entry_readiness_indexed_derivation",
+  "index_unit": "UTF-16 code units, forward edits apply to then-current text, reverse in reverse order",
+  "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "base": {
+    "size_bytes": 140948,
+    "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+    "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+  },
+  "candidate": {
+    "size_bytes": 143617,
+    "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+    "git_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e"
+  },
+  "edits": [
+    {
+      "label": "ferry_recenter_phase",
+      "index": 10608,
+      "before": "        boolean pathReleased,held,heldRecorded,closed,released,entering;\n",
+      "after": "        boolean pathReleased,held,heldRecorded,closed,released,entering,recentering;\n"
+    },
+    {
+      "label": "carry_recenter_input_past_fleet_observation",
+      "index": 38202,
+      "before": "        if(ferry)holdFerryPreparation(ride,leg);\n",
+      "after": "        boolean recenteringFerry=ferry&&holdFerryPreparation(ride,leg);\n"
+    },
+    {
+      "label": "retain_only_the_current_fully_eligible_prepared_door",
+      "index": 42717,
+      "before": "        Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);\n",
+      "after": "        Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);\n        if(ferry){\n            var prepared=leg.ferryPreparation;\n            if(ferryContextMatches(ride,leg,prepared)&&prepared.support!=null&&!prepared.released)\n                selected=doors.stream().filter(door->sameRailDoor(prepared.door,door))\n                        .min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);\n        }\n"
+    },
+    {
+      "label": "do_not_overwrite_this_ticks_recenter_request",
+      "index": 46014,
+      "before": "        if(selected==null){\n            if(rail){\n",
+      "after": "        if(recenteringFerry)return false;\n        if(selected==null){\n            if(rail){\n"
+    },
+    {
+      "label": "restore_actual_pad_readiness_with_existing_ordinary_input",
+      "index": 52845,
+      "before": "    private void holdFerryPreparation(Ride ride,Leg leg){\n        var prepared=leg.ferryPreparation;\n        if(prepared==null||prepared.support==null||prepared.released)return;\n        if(!ferryContextMatches(ride,leg,prepared)||!ferrySupportMatches(prepared)){\n            resetFerryPreparation(ride,leg,\"held_support_or_context_invalidated\");return;\n        }\n        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n        prepared.held=mc.player.isShiftKeyDown()&&mc.player.isCrouching()\n                &&!mc.options.keyUp.isDown()&&!mc.options.keyJump.isDown();\n        if(prepared.held&&!prepared.heldRecorded){\n            prepared.heldRecorded=true;recordFerryPreparation(ride,leg,prepared,\"actual_crouched_hold\",null);\n        }\n    }\n",
+      "after": "    private boolean holdFerryPreparation(Ride ride,Leg leg){\n        var prepared=leg.ferryPreparation;\n        if(prepared==null||prepared.support==null||prepared.released)return false;\n        if(!ferryContextMatches(ride,leg,prepared)||!ferrySupportMatches(prepared)){\n            resetFerryPreparation(ride,leg,\"held_support_or_context_invalidated\");return false;\n        }\n        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n        if(!atAirDoorPad(prepared.door.target)){\n            prepared.held=false;prepared.closed=false;\n            if(!ferryRecenteringGoalValid(prepared)){\n                resetFerryPreparation(ride,leg,\"entry_pad_or_goal_invalidated\");return false;\n            }\n            if(!prepared.recentering){\n                prepared.recentering=true;recordFerryPreparation(ride,leg,prepared,\"same_goal_entry_pad_recentering\",null);\n            }\n            if(mc.player.isShiftKeyDown()&&mc.player.isCrouching()){\n                var delta=prepared.goal.subtract(mc.player.position());\n                mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);\n                mc.options.keyUp.setDown(true);\n            }\n            return true;\n        }\n        prepared.held=mc.player.isShiftKeyDown()&&mc.player.isCrouching()\n                &&!mc.options.keyUp.isDown()&&!mc.options.keyJump.isDown();\n        if(prepared.recentering){\n            prepared.recentering=false;recordFerryPreparation(ride,leg,prepared,\"actual_entry_pad_restored\",null);\n        }\n        if(prepared.held&&!prepared.heldRecorded){\n            prepared.heldRecorded=true;recordFerryPreparation(ride,leg,prepared,\"actual_crouched_hold\",null);\n        }\n        return false;\n    }\n    /** Recenter only horizontal drift on the same full support toward its original goal. */\n    private boolean ferryRecenteringGoalValid(FerryPreparation prepared){\n        var goal=prepared.goal;var door=prepared.door.target;var top=prepared.support.top;\n        var delta=goal.subtract(mc.player.position());var body=mc.player.getBoundingBox();\n        return mc.level.getBlockState(mc.player.blockPosition().below()).getBlock() instanceof org.mtr.block.PlatformHelper\n                &&Math.abs(mc.player.getY()-door.y)<.65\n                &&new Vec3(mc.player.getX(),door.y,mc.player.getZ()).distanceToSqr(door)>1.8*1.8\n                &&Math.abs(goal.y-door.y)<.65&&Math.abs(goal.y-top.maxY)<.02\n                &&new Vec3(goal.x,door.y,goal.z).distanceToSqr(door)<=1.8*1.8\n                &&body.minX+delta.x>=top.minX+1e-5&&body.maxX+delta.x<=top.maxX-1e-5\n                &&body.minZ+delta.z>=top.minZ+1e-5&&body.maxZ+delta.z<=top.maxZ-1e-5\n                &&BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,goal,mc.player.getBbWidth(),mc.player.getBbHeight())\n                &&mc.level.getBlockState(BlockPos.containing(goal.add(0,-1e-5,0))).getBlock() instanceof org.mtr.block.PlatformHelper;\n    }\n"
+    }
+  ]
+}

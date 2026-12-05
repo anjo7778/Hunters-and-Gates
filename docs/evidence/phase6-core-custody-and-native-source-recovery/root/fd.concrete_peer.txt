@@ -1,0 +1,33 @@
+# Independent complete Ferry candidate tree and composition peer
+
+**CLEAR for immutable tree and reviewed-source composition. Native qualification remains pending.**
+
+## Actual candidate and parent
+
+Fresh Git commit APIs bind candidate `dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c` to tree `4186f83a48a7523bc63bda990b9959c6bb7f53c4` with the sole ordered parent `b0c9d0e12c1b2c04067f71e6339641b45fa64a17`. The fresh parent commit binds tree `b9c134684f265632614976753b855cc2eadacf4d` and sole ordered parent `d17238bbd54c6a75834b05249d135f6175f77d0e`.
+
+Complete recursive tree APIs for both roots returned truncated=false. Every actual path/mode/type/blob tuple equals immutable full plan `2ffcd9a7bd251fcc53a19858d27cb2c163732a7d` (3,279,678 bytes; SHA256 4e1d8b28ddb232197f20f4fccfdc86a87a79a303d1de5697e208c616b2bc950f). Both trees were independently re-encoded from all actual leaf tuples; every one of the 941 directory hashes per tree and both root hashes agrees with the actual API and plan.
+
+## Exact changes
+
+The parent contains 7,507 leaves and the candidate 7,508. Exactly 7,506 leaves are preserved, with one replacement, one addition and no removal:
+
+- Replacement: `addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java`, original `80ffc0f45a90187ec178e5febd05187f184dc074` to reviewed `06401be5cef3dd683d76f5e42554ac73b7f3319e` (143,617 bytes).
+- Addition: `.github/workflows/phase6-ferry-prepared-door-retention.yml` = reviewed `fbab874036bc0a131130b3cd52b796264c9aba18` (2,754 bytes).
+
+All 2,654 production leaves, all 22 prior workflows and all other 123 clientTest leaves are unchanged. The candidate contains 23 workflows. All remaining inherited paths, resources, validators and evidence are covered by the complete tuple comparison, without substitutions from another tree.
+
+## Source and wrapper bindings
+
+Exact candidate content hashes match the previously uploaded/read-back source and wrapper. The actual tree sizes agree. The complete 2,466-byte jobs block equals the actual parent's `phase6-ferry-fresh-opening.yml` / `45a413b108ce26512711380a5230b3a7716e48f5`, preserving all nine steps and native/strict/custody operations.
+
+Source semantics were independently cleared by CI `b4f7d2e8bfd1242ec4c47d98d7d3652c61947b3e` and native `d7e9313a3ffbbd4ccf82a6f2c8e686df2c17f51f`. Wrapper copy/plumbing was independently cleared in `1839438299194314b4bffe93292b2aa6c7a2e591`. This tree peer binds that exact reviewed composition; it does not repeat or expand their behavioral conclusions.
+
+## Reproducibility and limits
+
+Independent checker: `a546a5054bec38467e15aa798b0bc7274623b490`.
+Independent proof: `2176cd7ecebd534747fd3a99aba8135092235036`.
+
+The proof retains hashes and sizes of the fresh complete API response bodies and all source/composition counts. Those response hashes are not claims that the raw API bodies were uploaded as blobs. The complete actual leaf/directory values equal the immutable plan, and the checker accepts that plan plus the four fresh fixed-object API responses and three reviewed content strings. It uses the previously reviewed Git hashing helper `28038afa3843be48e4a18ebed257a9790242d5a4`.
+
+Commit SHA/tree/ordered-parent facts come from the Git APIs; no raw commit-object reconstruction is claimed. The static field comparisons and tree re-encoding are not Java/native tests. No ref, launch, original endpoint, archive acquisition or runtime action was performed. Root remains responsible for the later launch and actual full native result.

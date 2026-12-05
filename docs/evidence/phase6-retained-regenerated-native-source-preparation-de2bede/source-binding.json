@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "kind": "immutable_regenerated_source_reader_source_and_custody_binding",
+  "metadata_binding": "bc84fd693c8bd6cd4eaab06430db9d379fd1d4f9",
+  "actual_source_commit_api": {
+    "sha": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+    "node_id": "C_kwDOWB8r6NoAKGRlMmJlZGUzMjNmNjA5MGI5MGUyYWQ0ZjAyYzI2ODc1MWY5OGM0Yzc",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/de2bede323f6090b90e2ad4f02c268751f98c4c7",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/de2bede323f6090b90e2ad4f02c268751f98c4c7",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T02:42:05Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T02:42:05Z"
+    },
+    "tree": {
+      "sha": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/ad099a2e13072e83d6ca954115b0d6f146b97948"
+    },
+    "message": "Inspect retained source archive against individually pinned historical members",
+    "parents": [
+      {
+        "sha": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "actual_selected_directory_rows": [
+    {
+      "name": "phase6-pinned-io-mismatch-inspection.yml",
+      "path": ".github/workflows/phase6-pinned-io-mismatch-inspection.yml",
+      "sha": "7e0088ca3ba13c73b84fecb812314fd60ad28eb6",
+      "size": 74718,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/.github/workflows/phase6-pinned-io-mismatch-inspection.yml?ref=de2bede323f6090b90e2ad4f02c268751f98c4c7",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/de2bede323f6090b90e2ad4f02c268751f98c4c7/.github/workflows/phase6-pinned-io-mismatch-inspection.yml",
+      "git_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/7e0088ca3ba13c73b84fecb812314fd60ad28eb6",
+      "download_url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/de2bede323f6090b90e2ad4f02c268751f98c4c7/.github/workflows/phase6-pinned-io-mismatch-inspection.yml",
+      "type": "file",
+      "_links": {
+        "self": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/.github/workflows/phase6-pinned-io-mismatch-inspection.yml?ref=de2bede323f6090b90e2ad4f02c268751f98c4c7",
+        "git": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/7e0088ca3ba13c73b84fecb812314fd60ad28eb6",
+        "html": "https://github.com/anjo7778/Hunters-and-Gates/blob/de2bede323f6090b90e2ad4f02c268751f98c4c7/.github/workflows/phase6-pinned-io-mismatch-inspection.yml"
+      }
+    },
+    {
+      "name": "phase6-pinned-io-default-source.yml",
+      "path": ".github/workflows/phase6-pinned-io-default-source.yml",
+      "sha": "56e1f0e9087a50cc095be2a2b60fb6933491bf0c",
+      "size": 39805,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/.github/workflows/phase6-pinned-io-default-source.yml?ref=de2bede323f6090b90e2ad4f02c268751f98c4c7",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/de2bede323f6090b90e2ad4f02c268751f98c4c7/.github/workflows/phase6-pinned-io-default-source.yml",
+      "git_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/56e1f0e9087a50cc095be2a2b60fb6933491bf0c",
+      "download_url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/de2bede323f6090b90e2ad4f02c268751f98c4c7/.github/workflows/phase6-pinned-io-default-source.yml",
+      "type": "file",
+      "_links": {
+        "self": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/.github/workflows/phase6-pinned-io-default-source.yml?ref=de2bede323f6090b90e2ad4f02c268751f98c4c7",
+        "git": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/56e1f0e9087a50cc095be2a2b60fb6933491bf0c",
+        "html": "https://github.com/anjo7778/Hunters-and-Gates/blob/de2bede323f6090b90e2ad4f02c268751f98c4c7/.github/workflows/phase6-pinned-io-default-source.yml"
+      }
+    },
+    {
+      "name": "build.gradle",
+      "path": "addon/build.gradle",
+      "sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "size": 71260,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/build.gradle?ref=de2bede323f6090b90e2ad4f02c268751f98c4c7",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/de2bede323f6090b90e2ad4f02c268751f98c4c7/addon/build.gradle",
+      "git_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "download_url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/de2bede323f6090b90e2ad4f02c268751f98c4c7/addon/build.gradle",
+      "type": "file",
+      "_links": {
+        "self": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/build.gradle?ref=de2bede323f6090b90e2ad4f02c268751f98c4c7",
+        "git": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+        "html": "https://github.com/anjo7778/Hunters-and-Gates/blob/de2bede323f6090b90e2ad4f02c268751f98c4c7/addon/build.gradle"
+      }
+    },
+    {
+      "name": "settings.gradle",
+      "path": "addon/settings.gradle",
+      "sha": "76ec4f65d627eb1c8282dca33231c1dd2af9da59",
+      "size": 270,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/settings.gradle?ref=de2bede323f6090b90e2ad4f02c268751f98c4c7",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/de2bede323f6090b90e2ad4f02c268751f98c4c7/addon/settings.gradle",
+      "git_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/76ec4f65d627eb1c8282dca33231c1dd2af9da59",
+      "download_url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/de2bede323f6090b90e2ad4f02c268751f98c4c7/addon/settings.gradle",
+      "type": "file",
+      "_links": {
+        "self": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/settings.gradle?ref=de2bede323f6090b90e2ad4f02c268751f98c4c7",
+        "git": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/76ec4f65d627eb1c8282dca33231c1dd2af9da59",
+        "html": "https://github.com/anjo7778/Hunters-and-Gates/blob/de2bede323f6090b90e2ad4f02c268751f98c4c7/addon/settings.gradle"
+      }
+    },
+    {
+      "name": "gradle.properties",
+      "path": "addon/gradle.properties",
+      "sha": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+      "size": 252,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/gradle.properties?ref=de2bede323f6090b90e2ad4f02c268751f98c4c7",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/de2bede323f6090b90e2ad4f02c268751f98c4c7/addon/gradle.properties",
+      "git_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/6976dfa0395136bdf427d82218bd52f2bd5a7397",
+      "download_url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/de2bede323f6090b90e2ad4f02c268751f98c4c7/addon/gradle.properties",
+      "type": "file",
+      "_links": {
+        "self": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/gradle.properties?ref=de2bede323f6090b90e2ad4f02c268751f98c4c7",
+        "git": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/6976dfa0395136bdf427d82218bd52f2bd5a7397",
+        "html": "https://github.com/anjo7778/Hunters-and-Gates/blob/de2bede323f6090b90e2ad4f02c268751f98c4c7/addon/gradle.properties"
+      }
+    }
+  ],
+  "source_bytes": [
+    {
+      "path": ".github/workflows/phase6-pinned-io-mismatch-inspection.yml",
+      "bytes": 74718,
+      "sha256": "0f43c1d31c77109df32d090aa5f5cb559a793b7195e94f3d695a68c18c452311",
+      "git_blob": "7e0088ca3ba13c73b84fecb812314fd60ad28eb6"
+    },
+    {
+      "path": ".github/workflows/phase6-pinned-io-default-source.yml",
+      "bytes": 39805,
+      "sha256": "6ae8027ebeada959face37e310aa0243ec18bcbd57a0473d4b2de7878c5efee4",
+      "git_blob": "56e1f0e9087a50cc095be2a2b60fb6933491bf0c"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    {
+      "path": "addon/settings.gradle",
+      "bytes": 270,
+      "sha256": "62b63804572ee936328cdd8e7a911292a9fd9903d8c5af47cd4663e6b47bc80e",
+      "git_blob": "76ec4f65d627eb1c8282dca33231c1dd2af9da59"
+    },
+    {
+      "path": "addon/gradle.properties",
+      "bytes": 252,
+      "sha256": "3ccbfd30aadf46abe15a4c15209085be647192982d04b99082aaaee23173d526",
+      "git_blob": "6976dfa0395136bdf427d82218bd52f2bd5a7397"
+    }
+  ],
+  "version_literals": [
+    {
+      "path": "addon/build.gradle",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "line": 6,
+      "text": "    id 'net.neoforged.moddev' version '2.0.149'"
+    },
+    {
+      "path": "addon/gradle.properties",
+      "git_blob": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+      "line": 7,
+      "text": "neo_version=21.1.259"
+    }
+  ],
+  "saved_prior_receipt": {
+    "size_bytes": 84167,
+    "sha256": "e42a97f672f94251a47dbce8ce386e856996cac4131c64193de2132e5d761c4e",
+    "git_blob": "e023125164420058566ebd41366d42b4ca0fa85e"
+  },
+  "prior_manifest": {
+    "path": "source-archive-member-manifest.json",
+    "bytes": 5722764,
+    "sha256": "c77416cba17d02f18fdf237d2b41f46142d10e77ec9959dcc45cf57643689593",
+    "git_blob": "dfbea8e01ab274b703d11f66bc8b1e9ddfc5861c",
+    "members": 7342,
+    "expanded_bytes": 34038415
+  },
+  "prior_inner": {
+    "path": "inputs/sourcesWithNeoForge.zip",
+    "bytes": 9400903,
+    "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+    "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897"
+  },
+  "current_selected_member_pins_available": false,
+  "selected_identities_derived_only_from_actual_full_inner_members": true,
+  "whole_manifest_body_available_in_git": false,
+  "whole_manifest_identity_is_retained_artifact_member_not_new_git_read": true,
+  "scope": [
+    "Fresh immutable commit and directory APIs plus exact five saved source bodies independently rehashed; no native/artifact endpoint used.",
+    "Exact prior e023 raw bytes were read from Git. Its complete member-manifest identity and retained archive identity agree with bc84.",
+    "The complete dfbea8 manifest and 7a8e9ac inner ZIP are retained artifact identities; their raw bodies were not requested through Git or artifact tools.",
+    "Known historical archive cc2300 mismatch is preserved; these 12 unpinned current members receive no historical identity claim."
+  ]
+}

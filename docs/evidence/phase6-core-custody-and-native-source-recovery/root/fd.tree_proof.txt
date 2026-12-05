@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_ferry_prepared_door_candidate_proof",
+  "commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "ordered_parents": [
+    "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+  ],
+  "full_plan": {
+    "size_bytes": 3279678,
+    "sha256": "4e1d8b28ddb232197f20f4fccfdc86a87a79a303d1de5697e208c616b2bc950f",
+    "git_blob": "2ffcd9a7bd251fcc53a19858d27cb2c163732a7d"
+  },
+  "counts": {
+    "base_leaves": 7507,
+    "candidate_leaves": 7508,
+    "preserved": 7506,
+    "replacements": 1,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "all_actual_leaf_tuples_equal_full_reviewed_plan": true,
+  "all_parent_and_candidate_directory_hashes_reencoded": true,
+  "source_map": "6d9e01203c19c89cf370cc8ac7c3c5578009cbce",
+  "root_source": "905835e445fc04ba25be14c683836c8ec4cb58fc",
+  "source_peers": [
+    "b4f7d2e8bfd1242ec4c47d98d7d3652c61947b3e",
+    "d7e9313a3ffbbd4ccf82a6f2c8e686df2c17f51f"
+  ],
+  "workflow": {
+    "size_bytes": 2754,
+    "sha256": "2b83e653da35c54188967c46d904075a6dbbed7da2553c900944663767d037dc",
+    "git_blob": "fbab874036bc0a131130b3cd52b796264c9aba18"
+  },
+  "root_wrapper": "fd4dc144302282006590a62497fb934f2984a30a",
+  "independent_wrapper": "1839438299194314b4bffe93292b2aa6c7a2e591",
+  "scope": "Exact onefixture replacement and one fulloriginalwrapper addition; no other leaf changes. Native runtime, final qualification and ref action not performed."
+}

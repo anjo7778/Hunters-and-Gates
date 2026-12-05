@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "atomic_absent_branch_full_ferry_validation_launch",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-prepared-door-retention-20261205",
+  "commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "ordered_parents": [
+    "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+  ],
+  "filled_contract": "043bed8be55c8d70d0f911f1666a6713eb84fa94",
+  "root_complete_tree": "995f16aa01a7d9373375f24ef0b3fae2172afc70",
+  "independent_tree": "7312addb9400c58528da1ace288ad6d66d47dfdd",
+  "full_plan": "2ffcd9a7bd251fcc53a19858d27cb2c163732a7d",
+  "original_log_owner": "/root",
+  "original_log_maximum": 1,
+  "original_log_requests": 0,
+  "original_artifact_requests": 0,
+  "action": "Create exact newbranch only after freshabsence; no forced ref move, native rerun or old original request."
+}

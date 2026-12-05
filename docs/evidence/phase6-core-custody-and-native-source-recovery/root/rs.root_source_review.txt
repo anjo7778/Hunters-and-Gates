@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "root_regenerated_source_reader_review",
+  "reversal": [
+    {
+      "name": "producer",
+      "indexed_edits": 7,
+      "complete_forward_reverse_exact": true,
+      "baseline": {
+        "size_bytes": 51264,
+        "sha256": "2058bc1d2f96a6213b51519d848f6959b7bb33773ce30d5eaef3c6d21aa0b2ea",
+        "git_blob": "568b1c21637ca3ea319f492e4f6cd3403ff7ac39"
+      },
+      "candidate": {
+        "size_bytes": 36886,
+        "sha256": "f72f7068906908c8d9d7ef029ed08fdf543c6fb68d04f20912e686a24c4bb04e",
+        "git_blob": "02c9eb4ea397a80673d20c5cf6a61b611f9ffb4a"
+      }
+    },
+    {
+      "name": "workflow",
+      "indexed_edits": 11,
+      "complete_forward_reverse_exact": true,
+      "baseline": {
+        "size_bytes": 74719,
+        "sha256": "a5cf1e43f70c3bc90d3cd3de000f50efd5a3d393717a315e0c04ea05da2e5ef8",
+        "git_blob": "e1f70bca8dbd435f8db22729e6c159658930eabd"
+      },
+      "candidate": {
+        "size_bytes": 49620,
+        "sha256": "9d660f5d0b0ee345ec0f7afd89fba8d3b0b91d7b877ab7563cb1d9b110e76474",
+        "git_blob": "897e6073db76c21d826c5a942d2450b11d83a638"
+      }
+    },
+    {
+      "name": "spec",
+      "indexed_edits": 1,
+      "complete_forward_reverse_exact": true,
+      "baseline": {
+        "size_bytes": 14960,
+        "sha256": "4d264f7ddfef804c7674fee334620942698404632c4bbf104a04698231cbf777",
+        "git_blob": "730f621834e2a8598a5a1f21b373c7aa0f91708d"
+      },
+      "candidate": {
+        "size_bytes": 5001,
+        "sha256": "cf76b7a1815a6d29b75701909af7a1ee5f7d9ed1b729c68bdd17ffead2bd575a",
+        "git_blob": "fd87523d7010971ef1dc771439007f1bd2de33de"
+      }
+    },
+    {
+      "name": "decoder",
+      "indexed_edits": 13,
+      "complete_forward_reverse_exact": true,
+      "baseline": {
+        "size_bytes": 40532,
+        "sha256": "a8c1109fd51b8966e4624f5a0a10152b5c0ad300d510e7f741b7c870d10a3cca",
+        "git_blob": "8cffe282713c9d5134b673eb6bb47999718e2ae9"
+      },
+      "candidate": {
+        "size_bytes": 29300,
+        "sha256": "e8e52c77b406e4e4ac2feaba74f58af18e10341a0f9c581027c4741bce12d383",
+        "git_blob": "c24c2f88d22d9ad5fa6cb437e483a0bf0448a9b2"
+      }
+    }
+  ],
+  "producer_unchanged_embedded": true,
+  "spec_unchanged_embedded": true,
+  "decoder_syntax_only": true,
+  "decoder_factory_invoked": false,
+  "producer_peer": "78fc226e4f50533c0ff9096b8a912bf07eefd485",
+  "decoder_peer": "e106c63729075f40655ce0f5bd6cc5e36f684c19",
+  "reviewed_logic": [
+    "One new retained copy15911565129; no spent original or log reacquisition.",
+    "Authenticates exact e023 prior receipt and its failed0c3c9 original/history boundary.",
+    "Checks actual whole7cb486 source archive and reconstructs complete5,722,764byte manifest against exact prior raw bytes.",
+    "All12fixed whole new members required;14frames plus one exact manifest omission.",
+    "Complete CRC/hash, clean checkout before/after, same limits and90day retention.",
+    "Contemporary source only; no historicalcc2300/member or installedbytecode equivalence."
+  ],
+  "runtime_observation": false,
+  "concrete_tree_review_pending": true
+}

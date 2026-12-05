@@ -1,0 +1,2390 @@
+{
+  "schema": 1,
+  "kind": "retained_mismatching_source_archive_comparison",
+  "inspection_complete": true,
+  "native_acceptance_granted": false,
+  "historical_archive_recovered": false,
+  "historical_archive_matched": false,
+  "original_source_recovery_status": "inspection_error",
+  "source": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "source_tree": "f670de1f88f900518b0d65a13be515740d223340",
+  "source_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_role": "push_head",
+  "inspection_commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "fixed_original_spec": {
+    "schema": 1,
+    "ready": true,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+    "source_tree": "f670de1f88f900518b0d65a13be515740d223340",
+    "source_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "source_role": "push_head",
+    "source_event": "push",
+    "source_branch": "diagnostic/phase6-pinned-io-default-source-20261205",
+    "source_workflow": ".github/workflows/phase6-pinned-io-default-source.yml",
+    "source_workflow_git_blob": "56e1f0e9087a50cc095be2a2b60fb6933491bf0c",
+    "run_id": 47463325956,
+    "run_attempt": 1,
+    "run_conclusion": "failure",
+    "job_id": 145493935241,
+    "job_name": "inspect-pinned-io-sources",
+    "job_conclusion": "failure",
+    "artifact_id": 15908906435,
+    "artifact_name": "phase6-pinned-io-source-47463325956",
+    "artifact_bytes": 8193620,
+    "artifact_sha256": "3621b57c47eddbc939e0a8f06f2378289ff36efb215fb769910155b6d09a0846",
+    "helper_branch": "diagnostic/phase6-pinned-io-mismatch-inspection-20261205",
+    "helper_parent": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+    "tested_source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "expected_receipt": {
+      "path": "inspection.json",
+      "bytes": 18129,
+      "sha256": "7e0f66ab2d116fa1b66b5bc31e8064ff51709a7a7865311ddfce359f15651631",
+      "git_blob": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775"
+    },
+    "expected_process_log": {
+      "path": "dependency-source-materialization.log",
+      "bytes": 4708,
+      "sha256": "b3d4d20830dced1af1e71f23887787f44bd1d4422ff43ca3a6e66b628ff87929",
+      "git_blob": "0d428877478ba16d2387201fe422fc9875f24017"
+    },
+    "metadata_binding": "50a6640515b1a632a88bdcfa558889bbada2c668",
+    "original_actions_log": {
+      "git_blob": "463f6742448572c3de8e3fab3b3bedc236e4388f",
+      "bytes": 152501,
+      "sha256": "8a185614ab21140af16a7af6042421a20c23df91ece80293b43cd912f93a020b",
+      "custody": "7265e410d23bfdd9f81b9e76dc465708a903b018",
+      "scope": "Already consumed and saved by root. This inspector never requests any Actions log or reruns materialization."
+    },
+    "event_head": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+    "expected_inner_archive": {
+      "path": "inputs/sourcesWithNeoForge.zip",
+      "bytes": 9400903,
+      "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+      "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897"
+    },
+    "historical_archive": {
+      "filename": "sourcesWithNeoForge.zip",
+      "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+      "bytes": 9400903,
+      "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+    },
+    "historical_inventories": [
+      {
+        "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json",
+        "git_blob": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+        "sha256": "faa7d7c897306b42adc4118d214d7a2e70a8b5ae0d8885b13d577a1875c54e11",
+        "array": "pinned_source_files",
+        "path_key": "path",
+        "bytes_key": "bytes",
+        "count": 21,
+        "bytes": 7081
+      },
+      {
+        "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json",
+        "git_blob": "e90933e8833bc5b1191e1786934cdda454f6e608",
+        "sha256": "a73ca94d52a7a71fc0771d2786a009087762f2374938739bda92745da4d93868",
+        "array": "files",
+        "path_key": "member",
+        "bytes_key": "size",
+        "count": 16,
+        "bytes": 3077
+      }
+    ],
+    "historical_member_pins": [
+      {
+        "member": "net/minecraft/gametest/framework/GameTestHelper.java",
+        "bytes": 43982,
+        "sha256": "b6f853221e379c1413ab80c74b6ca90a063061fbc8c4a771b885939adb57005b",
+        "provenance": [
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 15
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/gametest/framework/GameTestInfo.java",
+        "bytes": 12018,
+        "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 9
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/gametest/framework/GameTestRunner.java",
+        "bytes": 10080,
+        "sha256": "abfbaad0ff667c8ac8fd30d13ce37bc9708040637ba4a5b4db2fa9e47229538a",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 10
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/gametest/framework/GameTestSequence.java",
+        "bytes": 4929,
+        "sha256": "25f74df973952dd617e879510b2d8cdc6a70eb74a6a4dc98012f3571a0854904",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 11
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/gametest/framework/GameTestServer.java",
+        "bytes": 12362,
+        "sha256": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 12
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/gametest/framework/GameTestTicker.java",
+        "bytes": 1159,
+        "sha256": "084cf8b156631ab19729ecca1f13589379bcf97ac2e8372db90487fcefd38d55",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 13
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/gametest/framework/JUnitLikeTestReporter.java",
+        "bytes": 3331,
+        "sha256": "1ba97b06d42e4836ac482610088d270e975aece03fc18887aec63c7f5605c963",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 15
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/server/MinecraftServer.java",
+        "bytes": 83629,
+        "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 16
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/server/level/ChunkGenerationTask.java",
+        "bytes": 7136,
+        "sha256": "4eac7a513787444ae16acadb5f4bc1c07682356edb2a1cc3a1ef5e0ccc98794d",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 1
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/server/level/ChunkHolder.java",
+        "bytes": 14918,
+        "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 2
+          },
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 1
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/server/level/ChunkMap.java",
+        "bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 3
+          },
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 5
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/server/level/ChunkTaskPriorityQueueSorter.java",
+        "bytes": 9401,
+        "sha256": "da2a616c658c29332599be75054026bf4643453cce137272e7bd88d701b5b167",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 7
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/server/level/DistanceManager.java",
+        "bytes": 23492,
+        "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+        "provenance": [
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/server/level/GenerationChunkHolder.java",
+        "bytes": 13192,
+        "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 14
+          },
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 2
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/server/level/ServerChunkCache.java",
+        "bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 19
+          },
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 4
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/server/level/ServerLevel.java",
+        "bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 20
+          },
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 3
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/server/level/Ticket.java",
+        "bytes": 2301,
+        "sha256": "7ee631cb9ac4d977d20d37112ca2f246fde1794a473faeb0445ed83c3f950044",
+        "provenance": [
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 13
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/util/SortedArraySet.java",
+        "bytes": 6333,
+        "sha256": "b6e7f72ef110f026d29b28a64fe930fb2b30ebc45bf831c2af87434cff83e0da",
+        "provenance": [
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 14
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/util/thread/BlockableEventLoop.java",
+        "bytes": 4762,
+        "sha256": "042868a63fd726b69217efe694d3acea684b128b552ea72b15dad66c86b3d912",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/util/thread/ProcessorMailbox.java",
+        "bytes": 4670,
+        "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 17
+          },
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 11
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/util/thread/ReentrantBlockableEventLoop.java",
+        "bytes": 689,
+        "sha256": "f1eb2aec1fe0fe1a44c87e5c6ca130c46a87aad93bdda997136bcbb4766678f1",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 18
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/util/thread/StrictQueue.java",
+        "bytes": 2945,
+        "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72",
+        "provenance": [
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 12
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/world/level/chunk/status/ChunkPyramid.java",
+        "bytes": 4378,
+        "sha256": "5e0f31fc8ff435f2d82667712958a5bbd2f732a6ffe9300a8c88c0f2b89d910c",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 4
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/world/level/chunk/status/ChunkStatusTasks.java",
+        "bytes": 11504,
+        "sha256": "60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 5
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/world/level/chunk/status/ChunkStep.java",
+        "bytes": 6161,
+        "sha256": "d567d5fe44a80323fdde0b83b930343d70ffb8d0272bc5b069ea0538bc2981d2",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 6
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/world/level/chunk/storage/EntityStorage.java",
+        "bytes": 6510,
+        "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80",
+        "provenance": [
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 8
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/world/level/chunk/storage/IOWorker.java",
+        "bytes": 11438,
+        "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc",
+        "provenance": [
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 10
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java",
+        "bytes": 1991,
+        "sha256": "9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153",
+        "provenance": [
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 9
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/world/level/entity/ChunkEntities.java",
+        "bytes": 606,
+        "sha256": "947e3cb5d30dbdb733eb02ddfa37e7e88af3f2db097df98bba9a8199f044c2e9",
+        "provenance": [
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 7
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+        "bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "provenance": [
+          {
+            "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+            "index": 6
+          }
+        ]
+      },
+      {
+        "member": "net/neoforged/neoforge/gametest/GameTestHooks.java",
+        "bytes": 4321,
+        "sha256": "94aaab3ae341e8f0b9ecc861fda7f0eac5017dc145d397bde28b1c42f93b818b",
+        "provenance": [
+          {
+            "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+            "index": 8
+          }
+        ]
+      }
+    ],
+    "historical_pin_union_count": 31,
+    "historical_pin_overlap_count": 6,
+    "historical_archive_recovered": false,
+    "limits": {
+      "inner_archive": 16777216,
+      "inner_member": 2097152,
+      "inner_expanded": 268435456,
+      "inner_members": 32768,
+      "manifest": 8388608,
+      "matched_source_total": 2097152,
+      "source_path_chars": 512
+    },
+    "scope": "Read-only comparison of the exact retained mismatching archive. Complete source members may be exported only when independently recorded historical size/SHA256 both match. Full historical archive remains unrecovered; no unpinned historical identity or container-only explanation is inferred."
+  },
+  "original_run_conclusion": "failure",
+  "original_job_conclusion": "failure",
+  "original_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-05T02:04:27Z",
+      "completed_at": "2026-12-05T02:04:29Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-05T02:04:29Z",
+      "completed_at": "2026-12-05T02:04:36Z"
+    },
+    {
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-05T02:04:36Z",
+      "completed_at": "2026-12-05T02:04:36Z"
+    },
+    {
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-05T02:04:36Z",
+      "completed_at": "2026-12-05T02:04:36Z"
+    },
+    {
+      "name": "Recover and hash the exact primary source archive without running the game",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 5,
+      "started_at": "2026-12-05T02:04:36Z",
+      "completed_at": "2026-12-05T02:07:35Z"
+    },
+    {
+      "name": "Retain the complete pinned archive and original selected source bytes",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-05T02:07:35Z",
+      "completed_at": "2026-12-05T02:07:37Z"
+    },
+    {
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-05T02:07:37Z",
+      "completed_at": "2026-12-05T02:07:37Z"
+    },
+    {
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 11,
+      "started_at": "2026-12-05T02:07:37Z",
+      "completed_at": "2026-12-05T02:07:37Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-05T02:07:37Z",
+      "completed_at": "2026-12-05T02:07:37Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-12-05T02:07:37Z",
+      "completed_at": "2026-12-05T02:07:37Z"
+    }
+  ],
+  "original_zip": {
+    "bytes": 8193620,
+    "sha256": "3621b57c47eddbc939e0a8f06f2378289ff36efb215fb769910155b6d09a0846",
+    "git_blob": "b5efbee985c15d16cf15608e718c98cfb351658e"
+  },
+  "original_zip_retained_in_inspection_artifact": "original.zip",
+  "members": [
+    {
+      "name": "dependency-source-materialization.log",
+      "directory": false,
+      "crc32": "34ddf3e0",
+      "bytes": 4708,
+      "sha256": "b3d4d20830dced1af1e71f23887787f44bd1d4422ff43ca3a6e66b628ff87929",
+      "git_blob": "0d428877478ba16d2387201fe422fc9875f24017"
+    },
+    {
+      "name": "inputs/sourcesWithNeoForge.zip",
+      "directory": false,
+      "crc32": "942ecd5a",
+      "bytes": 9400903,
+      "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+      "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897"
+    },
+    {
+      "name": "inspection.json",
+      "directory": false,
+      "crc32": "d6769070",
+      "bytes": 18129,
+      "sha256": "7e0f66ab2d116fa1b66b5bc31e8064ff51709a7a7865311ddfce359f15651631",
+      "git_blob": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775"
+    }
+  ],
+  "all_member_crcs_checked": true,
+  "canonical_source_helper_workflow": [
+    {
+      "path": ".github/workflows/phase6-pinned-io-default-source.yml",
+      "bytes": 39805,
+      "sha256": "6ae8027ebeada959face37e310aa0243ec18bcbd57a0473d4b2de7878c5efee4",
+      "git_blob": "56e1f0e9087a50cc095be2a2b60fb6933491bf0c"
+    },
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json",
+      "bytes": 7081,
+      "sha256": "faa7d7c897306b42adc4118d214d7a2e70a8b5ae0d8885b13d577a1875c54e11",
+      "git_blob": "9802633f7589a5c25e6c204ed46d1a2194202cfb"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json",
+      "bytes": 3077,
+      "sha256": "a73ca94d52a7a71fc0771d2786a009087762f2374938739bda92745da4d93868",
+      "git_blob": "e90933e8833bc5b1191e1786934cdda454f6e608"
+    }
+  ],
+  "original_receipt_byte_identical_to_saved_git_blob": true,
+  "saved_receipt": {
+    "bytes": 18129,
+    "sha256": "7e0f66ab2d116fa1b66b5bc31e8064ff51709a7a7865311ddfce359f15651631",
+    "git_blob": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775"
+  },
+  "retained_inner_archive": {
+    "bytes": 9400903,
+    "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+    "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897",
+    "path": "inputs/sourcesWithNeoForge.zip"
+  },
+  "historical_archive": {
+    "filename": "sourcesWithNeoForge.zip",
+    "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  },
+  "historical_inventory_provenance": [
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json",
+      "bytes": 7081,
+      "sha256": "faa7d7c897306b42adc4118d214d7a2e70a8b5ae0d8885b13d577a1875c54e11",
+      "git_blob": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+      "pin_rows": 21
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json",
+      "bytes": 3077,
+      "sha256": "a73ca94d52a7a71fc0771d2786a009087762f2374938739bda92745da4d93868",
+      "git_blob": "e90933e8833bc5b1191e1786934cdda454f6e608",
+      "pin_rows": 16
+    }
+  ],
+  "historical_pin_union_count": 31,
+  "historical_pin_overlap_count": 6,
+  "member_comparisons": [
+    {
+      "member": "net/minecraft/gametest/framework/GameTestHelper.java",
+      "expected": {
+        "bytes": 43982,
+        "sha256": "b6f853221e379c1413ab80c74b6ca90a063061fbc8c4a771b885939adb57005b"
+      },
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 15
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 43982,
+        "sha256": "b6f853221e379c1413ab80c74b6ca90a063061fbc8c4a771b885939adb57005b",
+        "git_blob": "b03547f337ad9f1e035de784ef995870a923a0a6",
+        "crc32": "3d141fb1"
+      }
+    },
+    {
+      "member": "net/minecraft/gametest/framework/GameTestInfo.java",
+      "expected": {
+        "bytes": 12018,
+        "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 9
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 12018,
+        "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57",
+        "git_blob": "53fd80e72a8f371c56a5a0aeaec2a33f4fa02a32",
+        "crc32": "294e1cc2"
+      }
+    },
+    {
+      "member": "net/minecraft/gametest/framework/GameTestRunner.java",
+      "expected": {
+        "bytes": 10080,
+        "sha256": "abfbaad0ff667c8ac8fd30d13ce37bc9708040637ba4a5b4db2fa9e47229538a"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 10
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 10080,
+        "sha256": "abfbaad0ff667c8ac8fd30d13ce37bc9708040637ba4a5b4db2fa9e47229538a",
+        "git_blob": "3676d89405734bd524a9ca3a187f5a40a41c6dd0",
+        "crc32": "18c3c95c"
+      }
+    },
+    {
+      "member": "net/minecraft/gametest/framework/GameTestSequence.java",
+      "expected": {
+        "bytes": 4929,
+        "sha256": "25f74df973952dd617e879510b2d8cdc6a70eb74a6a4dc98012f3571a0854904"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 11
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 4929,
+        "sha256": "25f74df973952dd617e879510b2d8cdc6a70eb74a6a4dc98012f3571a0854904",
+        "git_blob": "6f4ca16b2dac7e369110effd59471fce7def2c74",
+        "crc32": "2b3b005a"
+      }
+    },
+    {
+      "member": "net/minecraft/gametest/framework/GameTestServer.java",
+      "expected": {
+        "bytes": 12362,
+        "sha256": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 12
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 12362,
+        "sha256": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d",
+        "git_blob": "ec294885cd08771f95868e14e29e5d4df08d4258",
+        "crc32": "74a3ffc8"
+      }
+    },
+    {
+      "member": "net/minecraft/gametest/framework/GameTestTicker.java",
+      "expected": {
+        "bytes": 1159,
+        "sha256": "084cf8b156631ab19729ecca1f13589379bcf97ac2e8372db90487fcefd38d55"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 13
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 1159,
+        "sha256": "084cf8b156631ab19729ecca1f13589379bcf97ac2e8372db90487fcefd38d55",
+        "git_blob": "bca7bbd9a66794906f04bfff3a9df63ee187b791",
+        "crc32": "055370bc"
+      }
+    },
+    {
+      "member": "net/minecraft/gametest/framework/JUnitLikeTestReporter.java",
+      "expected": {
+        "bytes": 3331,
+        "sha256": "1ba97b06d42e4836ac482610088d270e975aece03fc18887aec63c7f5605c963"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 15
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 3331,
+        "sha256": "1ba97b06d42e4836ac482610088d270e975aece03fc18887aec63c7f5605c963",
+        "git_blob": "7bcfa383824d42cf0bb679e545644e997ec398cd",
+        "crc32": "ff1aae6e"
+      }
+    },
+    {
+      "member": "net/minecraft/server/MinecraftServer.java",
+      "expected": {
+        "bytes": 83629,
+        "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 16
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 83629,
+        "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed",
+        "git_blob": "1367e4404138c5b86921ed7c31aabde6b25a4729",
+        "crc32": "19b2d990"
+      }
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkGenerationTask.java",
+      "expected": {
+        "bytes": 7136,
+        "sha256": "4eac7a513787444ae16acadb5f4bc1c07682356edb2a1cc3a1ef5e0ccc98794d"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 1
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 7136,
+        "sha256": "4eac7a513787444ae16acadb5f4bc1c07682356edb2a1cc3a1ef5e0ccc98794d",
+        "git_blob": "d275cda3a58671dbce77bc5bf8383e06924a1f75",
+        "crc32": "dd8d9663"
+      }
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkHolder.java",
+      "expected": {
+        "bytes": 14918,
+        "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 2
+        },
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 1
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 14918,
+        "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+        "git_blob": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe",
+        "crc32": "86a4230e"
+      }
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkMap.java",
+      "expected": {
+        "bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 3
+        },
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 5
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951",
+        "crc32": "d329a714"
+      }
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkTaskPriorityQueueSorter.java",
+      "expected": {
+        "bytes": 9401,
+        "sha256": "da2a616c658c29332599be75054026bf4643453cce137272e7bd88d701b5b167"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 7
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 9401,
+        "sha256": "da2a616c658c29332599be75054026bf4643453cce137272e7bd88d701b5b167",
+        "git_blob": "1bf341a192cf965000bb2a4aea297237aae3143a",
+        "crc32": "2de8c032"
+      }
+    },
+    {
+      "member": "net/minecraft/server/level/DistanceManager.java",
+      "expected": {
+        "bytes": 23492,
+        "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760"
+      },
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 0
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 23492,
+        "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+        "git_blob": "615bef180899066145b2e066aa795965272ca185",
+        "crc32": "83ebfe14"
+      }
+    },
+    {
+      "member": "net/minecraft/server/level/GenerationChunkHolder.java",
+      "expected": {
+        "bytes": 13192,
+        "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 14
+        },
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 2
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 13192,
+        "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+        "git_blob": "fa22a330ac97eeeba5335a648c43008f6b50cbfd",
+        "crc32": "ee71bbe1"
+      }
+    },
+    {
+      "member": "net/minecraft/server/level/ServerChunkCache.java",
+      "expected": {
+        "bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 19
+        },
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 4
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0",
+        "crc32": "3f7daec3"
+      }
+    },
+    {
+      "member": "net/minecraft/server/level/ServerLevel.java",
+      "expected": {
+        "bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 20
+        },
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 3
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0",
+        "crc32": "6efade00"
+      }
+    },
+    {
+      "member": "net/minecraft/server/level/Ticket.java",
+      "expected": {
+        "bytes": 2301,
+        "sha256": "7ee631cb9ac4d977d20d37112ca2f246fde1794a473faeb0445ed83c3f950044"
+      },
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 13
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 2301,
+        "sha256": "7ee631cb9ac4d977d20d37112ca2f246fde1794a473faeb0445ed83c3f950044",
+        "git_blob": "60310e3ae72c6e91b370f38162834f48289c0e35",
+        "crc32": "219cc149"
+      }
+    },
+    {
+      "member": "net/minecraft/util/SortedArraySet.java",
+      "expected": {
+        "bytes": 6333,
+        "sha256": "b6e7f72ef110f026d29b28a64fe930fb2b30ebc45bf831c2af87434cff83e0da"
+      },
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 14
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 6333,
+        "sha256": "b6e7f72ef110f026d29b28a64fe930fb2b30ebc45bf831c2af87434cff83e0da",
+        "git_blob": "303c09e4807a1ce4a602120ae20cfd6a6c5787f8",
+        "crc32": "6168a9b4"
+      }
+    },
+    {
+      "member": "net/minecraft/util/thread/BlockableEventLoop.java",
+      "expected": {
+        "bytes": 4762,
+        "sha256": "042868a63fd726b69217efe694d3acea684b128b552ea72b15dad66c86b3d912"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 0
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 4762,
+        "sha256": "042868a63fd726b69217efe694d3acea684b128b552ea72b15dad66c86b3d912",
+        "git_blob": "9444dc3b3d3e9e95c0959301ca4aba2f1cfd6455",
+        "crc32": "1d7a2ad5"
+      }
+    },
+    {
+      "member": "net/minecraft/util/thread/ProcessorMailbox.java",
+      "expected": {
+        "bytes": 4670,
+        "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 17
+        },
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 11
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 4670,
+        "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6",
+        "git_blob": "c0f9dd4aecd93d4339650071ed071129015894d5",
+        "crc32": "95bbfe0a"
+      }
+    },
+    {
+      "member": "net/minecraft/util/thread/ReentrantBlockableEventLoop.java",
+      "expected": {
+        "bytes": 689,
+        "sha256": "f1eb2aec1fe0fe1a44c87e5c6ca130c46a87aad93bdda997136bcbb4766678f1"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 18
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 689,
+        "sha256": "f1eb2aec1fe0fe1a44c87e5c6ca130c46a87aad93bdda997136bcbb4766678f1",
+        "git_blob": "0c2443e3af2ee59f99f791f8886c8aa69c875802",
+        "crc32": "47a92b66"
+      }
+    },
+    {
+      "member": "net/minecraft/util/thread/StrictQueue.java",
+      "expected": {
+        "bytes": 2945,
+        "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72"
+      },
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 12
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 2945,
+        "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72",
+        "git_blob": "39db1b807e17fb04815b9c56a6ee774c05b34693",
+        "crc32": "b0d836d9"
+      }
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/status/ChunkPyramid.java",
+      "expected": {
+        "bytes": 4378,
+        "sha256": "5e0f31fc8ff435f2d82667712958a5bbd2f732a6ffe9300a8c88c0f2b89d910c"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 4
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 4378,
+        "sha256": "5e0f31fc8ff435f2d82667712958a5bbd2f732a6ffe9300a8c88c0f2b89d910c",
+        "git_blob": "4cbeb1c21d86970215f6646e85cae37d334b910a",
+        "crc32": "d85b3ab4"
+      }
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/status/ChunkStatusTasks.java",
+      "expected": {
+        "bytes": 11504,
+        "sha256": "60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 5
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 11504,
+        "sha256": "60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc",
+        "git_blob": "300db52caabe5cb65a157800f8b4f669f4c10064",
+        "crc32": "df2ea4dd"
+      }
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/status/ChunkStep.java",
+      "expected": {
+        "bytes": 6161,
+        "sha256": "d567d5fe44a80323fdde0b83b930343d70ffb8d0272bc5b069ea0538bc2981d2"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 6
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 6161,
+        "sha256": "d567d5fe44a80323fdde0b83b930343d70ffb8d0272bc5b069ea0538bc2981d2",
+        "git_blob": "1d8093005b5b557aa8bd3b4389f7122c09295be3",
+        "crc32": "59aa7622"
+      }
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "expected": {
+        "bytes": 6510,
+        "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80"
+      },
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 8
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 6510,
+        "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80",
+        "git_blob": "3b5558449190caeec32df8c1c15ecd5040ed351b",
+        "crc32": "bc97d815"
+      }
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/IOWorker.java",
+      "expected": {
+        "bytes": 11438,
+        "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc"
+      },
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 10
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 11438,
+        "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc",
+        "git_blob": "58ebd6e97c3369e0bf611c59df95e737ae6ea6ca",
+        "crc32": "e8688b7a"
+      }
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java",
+      "expected": {
+        "bytes": 1991,
+        "sha256": "9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153"
+      },
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 9
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 1991,
+        "sha256": "9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153",
+        "git_blob": "03e6e9d0d35772dbf071abfb5801800ff1b20e2b",
+        "crc32": "61c61f1a"
+      }
+    },
+    {
+      "member": "net/minecraft/world/level/entity/ChunkEntities.java",
+      "expected": {
+        "bytes": 606,
+        "sha256": "947e3cb5d30dbdb733eb02ddfa37e7e88af3f2db097df98bba9a8199f044c2e9"
+      },
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 7
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 606,
+        "sha256": "947e3cb5d30dbdb733eb02ddfa37e7e88af3f2db097df98bba9a8199f044c2e9",
+        "git_blob": "a4a82dc75eea735517bc133102343a75ea5be2ac",
+        "crc32": "e6592a83"
+      }
+    },
+    {
+      "member": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "expected": {
+        "bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395"
+      },
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 6
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020",
+        "crc32": "1d8205fa"
+      }
+    },
+    {
+      "member": "net/neoforged/neoforge/gametest/GameTestHooks.java",
+      "expected": {
+        "bytes": 4321,
+        "sha256": "94aaab3ae341e8f0b9ecc861fda7f0eac5017dc145d397bde28b1c42f93b818b"
+      },
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 8
+        }
+      ],
+      "status": "matched",
+      "actual": {
+        "directory": false,
+        "bytes": 4321,
+        "sha256": "94aaab3ae341e8f0b9ecc861fda7f0eac5017dc145d397bde28b1c42f93b818b",
+        "git_blob": "d7e0b485763976d4093ce968c0fea442567f8c06",
+        "crc32": "652f4250"
+      }
+    }
+  ],
+  "member_comparison_counts": {
+    "matched": 31,
+    "mismatched": 0,
+    "missing": 0
+  },
+  "inner_manifest": {
+    "output": "source-archive-member-manifest.json",
+    "bytes": 5722764,
+    "sha256": "c77416cba17d02f18fdf237d2b41f46142d10e77ec9959dcc45cf57643689593",
+    "git_blob": "dfbea8e01ab274b703d11f66bc8b1e9ddfc5861c",
+    "members": 7342,
+    "expanded_bytes": 34038415
+  },
+  "all_inner_member_crcs_checked": true,
+  "all_inner_member_complete_hashes_checked": true,
+  "inner_zip_hash_unchanged_after_inspection": true,
+  "selected_original_exports": [
+    {
+      "name": "inspection.json",
+      "output": "original-source-inspection.json",
+      "layer": "outer",
+      "role": "original_source_recovery_receipt",
+      "original": {
+        "bytes": 18129,
+        "sha256": "7e0f66ab2d116fa1b66b5bc31e8064ff51709a7a7865311ddfce359f15651631",
+        "git_blob": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775"
+      },
+      "payload": {
+        "bytes": 18129,
+        "sha256": "7e0f66ab2d116fa1b66b5bc31e8064ff51709a7a7865311ddfce359f15651631",
+        "git_blob": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775"
+      },
+      "payload_format": "raw",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "dependency-source-materialization.log",
+      "output": "dependency-source-materialization.log",
+      "layer": "outer",
+      "role": "original_dependency_process_log",
+      "original": {
+        "bytes": 4708,
+        "sha256": "b3d4d20830dced1af1e71f23887787f44bd1d4422ff43ca3a6e66b628ff87929",
+        "git_blob": "0d428877478ba16d2387201fe422fc9875f24017"
+      },
+      "payload": {
+        "bytes": 4708,
+        "sha256": "b3d4d20830dced1af1e71f23887787f44bd1d4422ff43ca3a6e66b628ff87929",
+        "git_blob": "0d428877478ba16d2387201fe422fc9875f24017"
+      },
+      "payload_format": "raw",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/gametest/framework/GameTestHelper.java",
+      "output": "matched-members/net/minecraft/gametest/framework/GameTestHelper.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 43982,
+        "sha256": "b6f853221e379c1413ab80c74b6ca90a063061fbc8c4a771b885939adb57005b",
+        "git_blob": "b03547f337ad9f1e035de784ef995870a923a0a6"
+      },
+      "payload": {
+        "bytes": 43982,
+        "sha256": "b6f853221e379c1413ab80c74b6ca90a063061fbc8c4a771b885939adb57005b",
+        "git_blob": "b03547f337ad9f1e035de784ef995870a923a0a6"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 15
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/gametest/framework/GameTestInfo.java",
+      "output": "matched-members/net/minecraft/gametest/framework/GameTestInfo.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 12018,
+        "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57",
+        "git_blob": "53fd80e72a8f371c56a5a0aeaec2a33f4fa02a32"
+      },
+      "payload": {
+        "bytes": 12018,
+        "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57",
+        "git_blob": "53fd80e72a8f371c56a5a0aeaec2a33f4fa02a32"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 9
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/gametest/framework/GameTestRunner.java",
+      "output": "matched-members/net/minecraft/gametest/framework/GameTestRunner.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 10080,
+        "sha256": "abfbaad0ff667c8ac8fd30d13ce37bc9708040637ba4a5b4db2fa9e47229538a",
+        "git_blob": "3676d89405734bd524a9ca3a187f5a40a41c6dd0"
+      },
+      "payload": {
+        "bytes": 10080,
+        "sha256": "abfbaad0ff667c8ac8fd30d13ce37bc9708040637ba4a5b4db2fa9e47229538a",
+        "git_blob": "3676d89405734bd524a9ca3a187f5a40a41c6dd0"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 10
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/gametest/framework/GameTestSequence.java",
+      "output": "matched-members/net/minecraft/gametest/framework/GameTestSequence.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 4929,
+        "sha256": "25f74df973952dd617e879510b2d8cdc6a70eb74a6a4dc98012f3571a0854904",
+        "git_blob": "6f4ca16b2dac7e369110effd59471fce7def2c74"
+      },
+      "payload": {
+        "bytes": 4929,
+        "sha256": "25f74df973952dd617e879510b2d8cdc6a70eb74a6a4dc98012f3571a0854904",
+        "git_blob": "6f4ca16b2dac7e369110effd59471fce7def2c74"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 11
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/gametest/framework/GameTestServer.java",
+      "output": "matched-members/net/minecraft/gametest/framework/GameTestServer.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 12362,
+        "sha256": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d",
+        "git_blob": "ec294885cd08771f95868e14e29e5d4df08d4258"
+      },
+      "payload": {
+        "bytes": 12362,
+        "sha256": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d",
+        "git_blob": "ec294885cd08771f95868e14e29e5d4df08d4258"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 12
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/gametest/framework/GameTestTicker.java",
+      "output": "matched-members/net/minecraft/gametest/framework/GameTestTicker.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 1159,
+        "sha256": "084cf8b156631ab19729ecca1f13589379bcf97ac2e8372db90487fcefd38d55",
+        "git_blob": "bca7bbd9a66794906f04bfff3a9df63ee187b791"
+      },
+      "payload": {
+        "bytes": 1159,
+        "sha256": "084cf8b156631ab19729ecca1f13589379bcf97ac2e8372db90487fcefd38d55",
+        "git_blob": "bca7bbd9a66794906f04bfff3a9df63ee187b791"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 13
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/gametest/framework/JUnitLikeTestReporter.java",
+      "output": "matched-members/net/minecraft/gametest/framework/JUnitLikeTestReporter.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 3331,
+        "sha256": "1ba97b06d42e4836ac482610088d270e975aece03fc18887aec63c7f5605c963",
+        "git_blob": "7bcfa383824d42cf0bb679e545644e997ec398cd"
+      },
+      "payload": {
+        "bytes": 3331,
+        "sha256": "1ba97b06d42e4836ac482610088d270e975aece03fc18887aec63c7f5605c963",
+        "git_blob": "7bcfa383824d42cf0bb679e545644e997ec398cd"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 15
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/server/MinecraftServer.java",
+      "output": "matched-members/net/minecraft/server/MinecraftServer.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 83629,
+        "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed",
+        "git_blob": "1367e4404138c5b86921ed7c31aabde6b25a4729"
+      },
+      "payload": {
+        "bytes": 83629,
+        "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed",
+        "git_blob": "1367e4404138c5b86921ed7c31aabde6b25a4729"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 16
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/server/level/ChunkGenerationTask.java",
+      "output": "matched-members/net/minecraft/server/level/ChunkGenerationTask.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 7136,
+        "sha256": "4eac7a513787444ae16acadb5f4bc1c07682356edb2a1cc3a1ef5e0ccc98794d",
+        "git_blob": "d275cda3a58671dbce77bc5bf8383e06924a1f75"
+      },
+      "payload": {
+        "bytes": 7136,
+        "sha256": "4eac7a513787444ae16acadb5f4bc1c07682356edb2a1cc3a1ef5e0ccc98794d",
+        "git_blob": "d275cda3a58671dbce77bc5bf8383e06924a1f75"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 1
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/server/level/ChunkHolder.java",
+      "output": "matched-members/net/minecraft/server/level/ChunkHolder.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 14918,
+        "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+        "git_blob": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe"
+      },
+      "payload": {
+        "bytes": 14918,
+        "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+        "git_blob": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 2
+        },
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 1
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/server/level/ChunkMap.java",
+      "output": "matched-members/net/minecraft/server/level/ChunkMap.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "payload": {
+        "bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 3
+        },
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 5
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/server/level/ChunkTaskPriorityQueueSorter.java",
+      "output": "matched-members/net/minecraft/server/level/ChunkTaskPriorityQueueSorter.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 9401,
+        "sha256": "da2a616c658c29332599be75054026bf4643453cce137272e7bd88d701b5b167",
+        "git_blob": "1bf341a192cf965000bb2a4aea297237aae3143a"
+      },
+      "payload": {
+        "bytes": 9401,
+        "sha256": "da2a616c658c29332599be75054026bf4643453cce137272e7bd88d701b5b167",
+        "git_blob": "1bf341a192cf965000bb2a4aea297237aae3143a"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 7
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/server/level/DistanceManager.java",
+      "output": "matched-members/net/minecraft/server/level/DistanceManager.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 23492,
+        "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+        "git_blob": "615bef180899066145b2e066aa795965272ca185"
+      },
+      "payload": {
+        "bytes": 23492,
+        "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+        "git_blob": "615bef180899066145b2e066aa795965272ca185"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 0
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/server/level/GenerationChunkHolder.java",
+      "output": "matched-members/net/minecraft/server/level/GenerationChunkHolder.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 13192,
+        "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+        "git_blob": "fa22a330ac97eeeba5335a648c43008f6b50cbfd"
+      },
+      "payload": {
+        "bytes": 13192,
+        "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+        "git_blob": "fa22a330ac97eeeba5335a648c43008f6b50cbfd"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 14
+        },
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 2
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/server/level/ServerChunkCache.java",
+      "output": "matched-members/net/minecraft/server/level/ServerChunkCache.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0"
+      },
+      "payload": {
+        "bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 19
+        },
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 4
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/server/level/ServerLevel.java",
+      "output": "matched-members/net/minecraft/server/level/ServerLevel.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "payload": {
+        "bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 20
+        },
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 3
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/server/level/Ticket.java",
+      "output": "matched-members/net/minecraft/server/level/Ticket.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 2301,
+        "sha256": "7ee631cb9ac4d977d20d37112ca2f246fde1794a473faeb0445ed83c3f950044",
+        "git_blob": "60310e3ae72c6e91b370f38162834f48289c0e35"
+      },
+      "payload": {
+        "bytes": 2301,
+        "sha256": "7ee631cb9ac4d977d20d37112ca2f246fde1794a473faeb0445ed83c3f950044",
+        "git_blob": "60310e3ae72c6e91b370f38162834f48289c0e35"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 13
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/util/SortedArraySet.java",
+      "output": "matched-members/net/minecraft/util/SortedArraySet.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 6333,
+        "sha256": "b6e7f72ef110f026d29b28a64fe930fb2b30ebc45bf831c2af87434cff83e0da",
+        "git_blob": "303c09e4807a1ce4a602120ae20cfd6a6c5787f8"
+      },
+      "payload": {
+        "bytes": 6333,
+        "sha256": "b6e7f72ef110f026d29b28a64fe930fb2b30ebc45bf831c2af87434cff83e0da",
+        "git_blob": "303c09e4807a1ce4a602120ae20cfd6a6c5787f8"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 14
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/util/thread/BlockableEventLoop.java",
+      "output": "matched-members/net/minecraft/util/thread/BlockableEventLoop.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 4762,
+        "sha256": "042868a63fd726b69217efe694d3acea684b128b552ea72b15dad66c86b3d912",
+        "git_blob": "9444dc3b3d3e9e95c0959301ca4aba2f1cfd6455"
+      },
+      "payload": {
+        "bytes": 4762,
+        "sha256": "042868a63fd726b69217efe694d3acea684b128b552ea72b15dad66c86b3d912",
+        "git_blob": "9444dc3b3d3e9e95c0959301ca4aba2f1cfd6455"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 0
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/util/thread/ProcessorMailbox.java",
+      "output": "matched-members/net/minecraft/util/thread/ProcessorMailbox.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 4670,
+        "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6",
+        "git_blob": "c0f9dd4aecd93d4339650071ed071129015894d5"
+      },
+      "payload": {
+        "bytes": 4670,
+        "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6",
+        "git_blob": "c0f9dd4aecd93d4339650071ed071129015894d5"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 17
+        },
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 11
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/util/thread/ReentrantBlockableEventLoop.java",
+      "output": "matched-members/net/minecraft/util/thread/ReentrantBlockableEventLoop.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 689,
+        "sha256": "f1eb2aec1fe0fe1a44c87e5c6ca130c46a87aad93bdda997136bcbb4766678f1",
+        "git_blob": "0c2443e3af2ee59f99f791f8886c8aa69c875802"
+      },
+      "payload": {
+        "bytes": 689,
+        "sha256": "f1eb2aec1fe0fe1a44c87e5c6ca130c46a87aad93bdda997136bcbb4766678f1",
+        "git_blob": "0c2443e3af2ee59f99f791f8886c8aa69c875802"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 18
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/util/thread/StrictQueue.java",
+      "output": "matched-members/net/minecraft/util/thread/StrictQueue.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 2945,
+        "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72",
+        "git_blob": "39db1b807e17fb04815b9c56a6ee774c05b34693"
+      },
+      "payload": {
+        "bytes": 2945,
+        "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72",
+        "git_blob": "39db1b807e17fb04815b9c56a6ee774c05b34693"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 12
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/world/level/chunk/status/ChunkPyramid.java",
+      "output": "matched-members/net/minecraft/world/level/chunk/status/ChunkPyramid.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 4378,
+        "sha256": "5e0f31fc8ff435f2d82667712958a5bbd2f732a6ffe9300a8c88c0f2b89d910c",
+        "git_blob": "4cbeb1c21d86970215f6646e85cae37d334b910a"
+      },
+      "payload": {
+        "bytes": 4378,
+        "sha256": "5e0f31fc8ff435f2d82667712958a5bbd2f732a6ffe9300a8c88c0f2b89d910c",
+        "git_blob": "4cbeb1c21d86970215f6646e85cae37d334b910a"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 4
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/world/level/chunk/status/ChunkStatusTasks.java",
+      "output": "matched-members/net/minecraft/world/level/chunk/status/ChunkStatusTasks.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 11504,
+        "sha256": "60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc",
+        "git_blob": "300db52caabe5cb65a157800f8b4f669f4c10064"
+      },
+      "payload": {
+        "bytes": 11504,
+        "sha256": "60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc",
+        "git_blob": "300db52caabe5cb65a157800f8b4f669f4c10064"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 5
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/world/level/chunk/status/ChunkStep.java",
+      "output": "matched-members/net/minecraft/world/level/chunk/status/ChunkStep.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 6161,
+        "sha256": "d567d5fe44a80323fdde0b83b930343d70ffb8d0272bc5b069ea0538bc2981d2",
+        "git_blob": "1d8093005b5b557aa8bd3b4389f7122c09295be3"
+      },
+      "payload": {
+        "bytes": 6161,
+        "sha256": "d567d5fe44a80323fdde0b83b930343d70ffb8d0272bc5b069ea0538bc2981d2",
+        "git_blob": "1d8093005b5b557aa8bd3b4389f7122c09295be3"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 6
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "output": "matched-members/net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 6510,
+        "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80",
+        "git_blob": "3b5558449190caeec32df8c1c15ecd5040ed351b"
+      },
+      "payload": {
+        "bytes": 6510,
+        "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80",
+        "git_blob": "3b5558449190caeec32df8c1c15ecd5040ed351b"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 8
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/world/level/chunk/storage/IOWorker.java",
+      "output": "matched-members/net/minecraft/world/level/chunk/storage/IOWorker.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 11438,
+        "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc",
+        "git_blob": "58ebd6e97c3369e0bf611c59df95e737ae6ea6ca"
+      },
+      "payload": {
+        "bytes": 11438,
+        "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc",
+        "git_blob": "58ebd6e97c3369e0bf611c59df95e737ae6ea6ca"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 10
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java",
+      "output": "matched-members/net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 1991,
+        "sha256": "9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153",
+        "git_blob": "03e6e9d0d35772dbf071abfb5801800ff1b20e2b"
+      },
+      "payload": {
+        "bytes": 1991,
+        "sha256": "9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153",
+        "git_blob": "03e6e9d0d35772dbf071abfb5801800ff1b20e2b"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 9
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/world/level/entity/ChunkEntities.java",
+      "output": "matched-members/net/minecraft/world/level/entity/ChunkEntities.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 606,
+        "sha256": "947e3cb5d30dbdb733eb02ddfa37e7e88af3f2db097df98bba9a8199f044c2e9",
+        "git_blob": "a4a82dc75eea735517bc133102343a75ea5be2ac"
+      },
+      "payload": {
+        "bytes": 606,
+        "sha256": "947e3cb5d30dbdb733eb02ddfa37e7e88af3f2db097df98bba9a8199f044c2e9",
+        "git_blob": "a4a82dc75eea735517bc133102343a75ea5be2ac"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 7
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "output": "matched-members/net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "payload": {
+        "bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "e90933e8833bc5b1191e1786934cdda454f6e608",
+          "index": 6
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": "net/neoforged/neoforge/gametest/GameTestHooks.java",
+      "output": "matched-members/net/neoforged/neoforge/gametest/GameTestHooks.java",
+      "layer": "inner",
+      "role": "individually_matched_historical_source_member",
+      "original": {
+        "bytes": 4321,
+        "sha256": "94aaab3ae341e8f0b9ecc861fda7f0eac5017dc145d397bde28b1c42f93b818b",
+        "git_blob": "d7e0b485763976d4093ce968c0fea442567f8c06"
+      },
+      "payload": {
+        "bytes": 4321,
+        "sha256": "94aaab3ae341e8f0b9ecc861fda7f0eac5017dc145d397bde28b1c42f93b818b",
+        "git_blob": "d7e0b485763976d4093ce968c0fea442567f8c06"
+      },
+      "payload_format": "raw",
+      "historical_size_sha256_matched": true,
+      "historical_archive_recovered": false,
+      "provenance": [
+        {
+          "inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+          "index": 8
+        }
+      ],
+      "text_state": "raw_bytes_not_decoded",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": true,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    },
+    {
+      "name": null,
+      "output": "source-archive-member-manifest.json",
+      "layer": "derived",
+      "role": "complete_retained_inner_member_manifest",
+      "original": {
+        "bytes": 5722764,
+        "sha256": "c77416cba17d02f18fdf237d2b41f46142d10e77ec9959dcc45cf57643689593",
+        "git_blob": "dfbea8e01ab274b703d11f66bc8b1e9ddfc5861c"
+      },
+      "payload": {
+        "bytes": 5722764,
+        "sha256": "c77416cba17d02f18fdf237d2b41f46142d10e77ec9959dcc45cf57643689593",
+        "git_blob": "dfbea8e01ab274b703d11f66bc8b1e9ddfc5861c"
+      },
+      "payload_format": "raw",
+      "status": "retained_in_inspection_artifact",
+      "retained_in_original_zip": false,
+      "retained_in_inspection_artifact": true,
+      "portable_completion_requires_end_marker": true
+    }
+  ],
+  "all_original_member_hashes_unchanged_after_inspection": true,
+  "original_zip_hash_unchanged_after_inspection": true,
+  "source_checkout_clean_before_and_after": true,
+  "portable_aggregate_payload_limit": 4194304,
+  "archive_limits": {
+    "zip": 134217728,
+    "member": 16777216,
+    "expanded": 536870912,
+    "members": 512
+  },
+  "inner_archive_limits": {
+    "inner_archive": 16777216,
+    "inner_member": 2097152,
+    "inner_expanded": 268435456,
+    "inner_members": 32768,
+    "manifest": 8388608,
+    "matched_source_total": 2097152,
+    "source_path_chars": 512
+  },
+  "dependency_or_native_rerun": false,
+  "actions_log_request": false,
+  "scope": [
+    "One new retained outer artifact acquisition; no original Actions-log request or materialization rerun.",
+    "Outer ZIP and untouched mismatching inner ZIP remain retained; all members are CRC/hash checked.",
+    "Both historical inventories and all six overlapping pins must agree before comparison or export.",
+    "Each exported Java member independently matches its complete historical size and SHA256.",
+    "The complete historical archive remains unrecovered; unpinned historical identity is not inferred.",
+    "No old full directory exists to prove container-only differences; actual ZIP metadata is observational.",
+    "Successful comparison does not grant source-wide, native, gameplay, acceptance or release qualification."
+  ]
+}

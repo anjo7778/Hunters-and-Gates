@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "source_tree": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+  "source_parent": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "source_role": "push_head",
+  "source_event": "push",
+  "source_branch": "diagnostic/phase6-pinned-io-mismatch-inspection-20261205",
+  "source_workflow": ".github/workflows/phase6-pinned-io-mismatch-inspection.yml",
+  "source_workflow_git_blob": "7e0088ca3ba13c73b84fecb812314fd60ad28eb6",
+  "run_id": 47469307909,
+  "run_attempt": 1,
+  "run_conclusion": "success",
+  "job_id": 145513752878,
+  "job_name": "inspect-retained-source-mismatch",
+  "job_conclusion": "success",
+  "artifact_id": 15911565129,
+  "artifact_name": "phase6-original-io-source-mismatch-47469307909",
+  "artifact_bytes": 17198684,
+  "artifact_sha256": "5cde0638460e8dad10206cc34bd919c3d1a798e412f62745d9cfc13a95cea2f2",
+  "helper_branch": "diagnostic/phase6-retained-regenerated-native-source-20261205",
+  "helper_parent": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "tested_source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "expected_receipt": {
+    "path": "inspection.json",
+    "bytes": 84167,
+    "sha256": "e42a97f672f94251a47dbce8ce386e856996cac4131c64193de2132e5d761c4e",
+    "git_blob": "e023125164420058566ebd41366d42b4ca0fa85e"
+  },
+  "expected_inner_archive": {
+    "path": "inputs/sourcesWithNeoForge.zip",
+    "bytes": 9400903,
+    "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+    "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897"
+  },
+  "expected_manifest": {
+    "path": "source-archive-member-manifest.json",
+    "bytes": 5722764,
+    "sha256": "c77416cba17d02f18fdf237d2b41f46142d10e77ec9959dcc45cf57643689593",
+    "git_blob": "dfbea8e01ab274b703d11f66bc8b1e9ddfc5861c",
+    "members": 7342,
+    "expanded_bytes": 34038415
+  },
+  "expected_previous_outer_zip": {
+    "path": "original.zip",
+    "bytes": 8193620,
+    "sha256": "3621b57c47eddbc939e0a8f06f2378289ff36efb215fb769910155b6d09a0846",
+    "git_blob": "b5efbee985c15d16cf15608e718c98cfb351658e"
+  },
+  "metadata_binding": "bc84fd693c8bd6cd4eaab06430db9d379fd1d4f9",
+  "original_actions_log": {
+    "git_blob": "f91e48565d5d710b8c7ff3f09fff8863843148a2",
+    "bytes": 1022078,
+    "sha256": "a1fe575058bc147b8c90590999c810d9c67691bf66b869d3d87bf07b9db0c4db",
+    "custody": "6dbd31e925a527b373ebaeb7ed360ec2693f5ea4",
+    "scope": "Already consumed and saved by root. This inspector never requests any Actions log or reruns materialization."
+  },
+  "event_head": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "previous_acquisition": {
+    "artifact_id": 15908906435,
+    "consumed_receipt": "aff4d9037fcc77f4e9b210a0a14aa7a77a114f2f",
+    "reacquisition_forbidden": true,
+    "source_commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+    "source_tree": "f670de1f88f900518b0d65a13be515740d223340",
+    "source_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "inspection_kind": "retained_mismatching_source_archive_comparison"
+  },
+  "historical_archive": {
+    "filename": "sourcesWithNeoForge.zip",
+    "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  },
+  "historical_archive_recovered": false,
+  "historical_member_identity_claimed": false,
+  "source_generation": {
+    "neoforge": "21.1.259",
+    "moddev": "2.0.149",
+    "scope": "Current regenerated source bytes from the exact retained pinned pipeline archive; not historical member identity or installed runtime bytecode identity."
+  },
+  "requested_source_members": [
+    "net/minecraft/world/entity/item/ItemEntity.java",
+    "net/minecraft/world/entity/player/Player.java",
+    "net/minecraft/world/entity/Entity.java",
+    "net/minecraft/server/network/ServerGamePacketListenerImpl.java",
+    "net/minecraft/Util.java",
+    "net/minecraft/util/thread/ProcessorHandle.java",
+    "net/minecraft/world/level/chunk/storage/ChunkStorage.java",
+    "net/minecraft/world/level/chunk/storage/RegionFileStorage.java",
+    "net/minecraft/world/level/chunk/storage/RegionFile.java",
+    "net/minecraft/server/level/WorldGenRegion.java",
+    "net/minecraft/world/level/levelgen/blending/Blender.java",
+    "net/minecraft/world/level/Level.java"
+  ],
+  "limits": {
+    "inner_archive": 16777216,
+    "inner_member": 2097152,
+    "inner_expanded": 268435456,
+    "inner_members": 32768,
+    "manifest": 8388608,
+    "selected_source_total": 2097152,
+    "source_path_chars": 512
+  },
+  "scope": "Read only the exact new retained artifact and its unchanged current regenerated source archive. Reconstruct and byte-compare the complete prior member manifest before exporting the 12 fixed complete members. Neither the historical cc2300 archive nor historical identity of these members is recovered or inferred."
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "additive_evidence_exact_expected_sha_CAS_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-source-evidence-20261204",
+  "expected_sha": "af7a40cde24cf87674238cafd20691a1a40924fa",
+  "new_sha": "0d05aebf4c9de9a8aa79e3958e019ff763a9b8ec",
+  "new_tree": "1d202266993342bdfd926f4aa06c6296b1930562",
+  "ordered_parents": [
+    "af7a40cde24cf87674238cafd20691a1a40924fa"
+  ],
+  "force": false,
+  "full_plan": {
+    "size_bytes": 4092927,
+    "sha256": "63cae0bb38c3eef94b44afd55fa4671e868270c1877cb842d5d185d7dfbf920f",
+    "git_blob": "b569ce20c716192a65afc6621006ce7a4cbafe17"
+  },
+  "root_actual_proof": "1d07a000e423602992dad24dd781924e830bd471",
+  "independent_peer": "5739e3db6014082e90c18fa7c1f9a0fd8c9dfcda",
+  "independent_proof": "50521fd38c86ced2b4c7cc7f474adb3e8a44e6c3",
+  "peer_scope": "Exact complete-index plus actual parent reconstruction after single full-plan transport failure. Peer did not verify unavailable plan bytes or rehash all indexed file bodies.",
+  "frozen_at_utc": "2026-12-05 02:46:44 UTC",
+  "scope": "All9037priorleavespreserved;222docsevidenceadditionsonly. No source qualification or merge."
+}

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "current_regenerated_source_peer_saved_input_bindings",
+  "source_api": {
+    "commit": {
+      "sha": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+      "node_id": "C_kwDOWB8r6NoAKGRlMmJlZGUzMjNmNjA5MGI5MGUyYWQ0ZjAyYzI2ODc1MWY5OGM0Yzc",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/de2bede323f6090b90e2ad4f02c268751f98c4c7",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/de2bede323f6090b90e2ad4f02c268751f98c4c7",
+      "author": {
+        "name": "Jonatan",
+        "email": "58578469+anjo7778@users.noreply.github.com",
+        "date": "2026-12-05T02:42:05Z"
+      },
+      "committer": {
+        "name": "Jonatan",
+        "email": "58578469+anjo7778@users.noreply.github.com",
+        "date": "2026-12-05T02:42:05Z"
+      },
+      "tree": {
+        "sha": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/ad099a2e13072e83d6ca954115b0d6f146b97948"
+      },
+      "message": "Inspect retained source archive against individually pinned historical members",
+      "parents": [
+        {
+          "sha": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+          "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "commit_response_identity": {
+      "size_bytes": 1237,
+      "sha256": "dc6c6c863fcec43d20ef92525eda52f02052d583c50ea6fd63c36706d53a7d89",
+      "git_blob": "a1adf841b6ff9f16305cc2c75d5f4f3d695c56cc"
+    },
+    "workflow_directory_response_identity": {
+      "size_bytes": 24575,
+      "sha256": "31cef067bfc9870d782de42fcdb1f640d42bcca9442e3bfeb0fbdf9bd125c16a",
+      "git_blob": "f42d780f0489278bda16e356816150c11136cf08"
+    },
+    "addon_directory_response_identity": {
+      "size_bytes": 11222,
+      "sha256": "069568667c91e980026b003de2f20dff6e03f15deb5ff7e458d64b89709fba74",
+      "git_blob": "58547b2f77b7319ddb42ac60415e7ea0ba4f4503"
+    },
+    "selected_entries": [
+      {
+        "path": ".github/workflows/phase6-pinned-io-default-source.yml",
+        "type": "file",
+        "sha": "56e1f0e9087a50cc095be2a2b60fb6933491bf0c",
+        "size": 39805
+      },
+      {
+        "path": ".github/workflows/phase6-pinned-io-mismatch-inspection.yml",
+        "type": "file",
+        "sha": "7e0088ca3ba13c73b84fecb812314fd60ad28eb6",
+        "size": 74718
+      },
+      {
+        "path": "addon/build.gradle",
+        "type": "file",
+        "sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+        "size": 71260
+      },
+      {
+        "path": "addon/gradle.properties",
+        "type": "file",
+        "sha": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+        "size": 252
+      },
+      {
+        "path": "addon/settings.gradle",
+        "type": "file",
+        "sha": "76ec4f65d627eb1c8282dca33231c1dd2af9da59",
+        "size": 270
+      }
+    ]
+  },
+  "saved_metadata": {
+    "size_bytes": 2787,
+    "sha256": "c7dc044ed8b75c12a064f52ad014a1564ead4ac437666d8d83ec9a70a5154976",
+    "git_blob": "bc84fd693c8bd6cd4eaab06430db9d379fd1d4f9"
+  },
+  "saved_prior_receipt": {
+    "size_bytes": 84167,
+    "sha256": "e42a97f672f94251a47dbce8ce386e856996cac4131c64193de2132e5d761c4e",
+    "git_blob": "e023125164420058566ebd41366d42b4ca0fa85e"
+  },
+  "first_three_derivation": {
+    "size_bytes": 223286,
+    "sha256": "c378e8fbd2a5cb43c26a991fab3f2cd27cf4105f5c69cc9b2fa7132f64b74281",
+    "git_blob": "e73d087f99862f1565946b189ca579a596f8693d"
+  },
+  "full_four_derivation": {
+    "size_bytes": 281612,
+    "sha256": "5b88170445da363e25ab4d0703350ebc16b872a51f6cc222faa81ea81b3ecb48",
+    "git_blob": "71694502b72009f7d52b4a9748ec7d197fc0a4b3"
+  },
+  "original_endpoint_requests": 0,
+  "scope": "Fresh Git commit/directory APIs and preserved Git blobs only; no original artifact/Actions-log endpoint."
+}

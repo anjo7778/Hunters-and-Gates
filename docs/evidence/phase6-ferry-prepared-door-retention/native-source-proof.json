@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "indexed_spans": 5,
+  "unified_hunks": 5,
+  "whole_forward_exact": true,
+  "whole_reverse_exact": true,
+  "protected_methods": [
+    {
+      "name": "ferryContextMatches",
+      "size_bytes": 329,
+      "sha256": "711a274468ca9ce4bde4a6045550573a4458537a0f379a993cc0412eabf67d5a",
+      "git_blob": "36d268b11189b247151c4a380e51eb82c44e1645"
+    },
+    {
+      "name": "resetFerryPreparation",
+      "size_bytes": 228,
+      "sha256": "f10176dc2590687719b7c212242dad0e9e48ca50b1c99a69870731081da20257",
+      "git_blob": "665ba211d71fb7cdf5b2f818a88af7262b84be0c"
+    },
+    {
+      "name": "resetFerryPath",
+      "size_bytes": 190,
+      "sha256": "1e81b517057237da0ce770b468919c079fb0682c1d6a7e43e23d93f53de48f53",
+      "git_blob": "36b4bdefba7da45749e4af4b1343bd8b9ebd9462"
+    },
+    {
+      "name": "ferrySupportMatches",
+      "size_bytes": 726,
+      "sha256": "5efd23e95e45328acf6b913ed513b623691568fb08de72da61fa382cd05b5da1",
+      "git_blob": "7a8fee12756b05a2c7e2df8763ff4fbaedce578f"
+    },
+    {
+      "name": "observePreparedFerryClosure",
+      "size_bytes": 534,
+      "sha256": "1a7559d3adfc7ff6ac7d7fae9be1bdfb48b068ede8eda79f823106884c537573",
+      "git_blob": "ca3239f9240f0b9ac318f8b804e3046b6352b9e9"
+    },
+    {
+      "name": "releaseFerryEntry",
+      "size_bytes": 1005,
+      "sha256": "e31cfc026e8f99ef26d2a5977418f2f914211824a49ca38efb77a44668af3f77",
+      "git_blob": "5ec730a88820715df5cc67d77ab6878fca703b1c"
+    },
+    {
+      "name": "guideFerryPreparation",
+      "size_bytes": 6602,
+      "sha256": "ec8262d1d5265d26a1b7f765ba7c439c66635ead1cc8ecff59d9dbeec97974d7",
+      "git_blob": "2e8f18ef198f25a1403a011134bc8cc4b982aa92"
+    },
+    {
+      "name": "recordFerryPreparation",
+      "size_bytes": 3201,
+      "sha256": "3ea9db12f01478421d47e465660b9e049bdf78cbec8208f6a15c8d35e6fbd92e",
+      "git_blob": "0cf74142e3e5a319687f84b7a3fdfead2e3874cc"
+    },
+    {
+      "name": "sameRailDoor",
+      "size_bytes": 220,
+      "sha256": "9f9457b3c8c8ea5ee92e517b5ecb0e4954adbf3eaf00eb813f707569fbc7c643",
+      "git_blob": "909c589c974d4f640a056334c99605d49fb3cc51"
+    },
+    {
+      "name": "onRailApproachSegment",
+      "size_bytes": 516,
+      "sha256": "9b2e9eef3f79c9df8a6336fd90e27e945ae23de26d85202ed396b024e9143e95",
+      "git_blob": "67c72836b65656a6d16f4eab02a46350b46653b2"
+    },
+    {
+      "name": "railSupports",
+      "size_bytes": 1825,
+      "sha256": "af6f6cdab0ca49fad671f6b8febd76f78a5fc3d37347afbf39460ad5b1d431f6",
+      "git_blob": "9af3f8d6a71df0e27ebdeb8d631ed3bd8b5ad7c4"
+    },
+    {
+      "name": "atAirDoorPad",
+      "size_bytes": 434,
+      "sha256": "ad3caa014fffd402df20b0f0329035efc90965a13e848fccbb5c962d43d3d5dc",
+      "git_blob": "739719bb8688d26f5ede7039b5d2a01fe91d6261"
+    },
+    {
+      "name": "guideRailApproach",
+      "size_bytes": 8942,
+      "sha256": "63901a1e1c6cf91e5b7e1271642db517c4e3d3782d10d7219cbb93844cbac93d",
+      "git_blob": "9fcd3f6da00d2a774cd670fc94495613a0e9971b"
+    },
+    {
+      "name": "guideAirApproach",
+      "size_bytes": 5738,
+      "sha256": "21336061c63752e5feb6cf9edca06ef1946bf5ff2f7387975b1cfeffdb568390",
+      "git_blob": "5a4a3ad0201a8573b178b660349ac05d91b4c667"
+    },
+    {
+      "name": "abandonEndpointExploration",
+      "size_bytes": 379,
+      "sha256": "49dd72e9a9d0b6817dc8e688da715965dd8698aa46ac4a9e44fe808243de7792",
+      "git_blob": "d5eb3edca0b4ba0aada5bcf76e7cbe9d3ed66989"
+    }
+  ],
+  "original_selector_block": {
+    "size_bytes": 4118,
+    "sha256": "b96f1a3043389a9af5a3b1cf079cceb7ed0e1bf8ef334885f4f8dedf422d0b2b",
+    "git_blob": "dda35d4b8691f224ae47edee21d0e0273b035f65"
+  },
+  "base": {
+    "size_bytes": 140948,
+    "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+    "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+  },
+  "candidate": {
+    "size_bytes": 143617,
+    "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+    "git_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e"
+  },
+  "scope": "Pure text reconstruction and preservation; no Java, native, decoder, runtime or acceptance execution"
+}

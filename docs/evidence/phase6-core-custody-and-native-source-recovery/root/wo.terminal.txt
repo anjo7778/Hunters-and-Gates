@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "kind": "exact_terminal_original_job_metadata",
+  "run": {
+    "id": 47468941168,
+    "name": "Phase 6 Windows native NPC outboard fixture",
+    "node_id": "WFR_kwLOWB8r6M8AAAALDV6PcA",
+    "head_branch": "diagnostic/phase6-windows-npc-outboard-20261205",
+    "head_sha": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+    "path": ".github/workflows/phase6-windows-npc-outboard.yml",
+    "display_title": "Validate NPC outboard fixture approach with original Windows acceptance",
+    "run_number": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "workflow_id": 441612617,
+    "check_suite_id": 128362483958,
+    "check_suite_node_id": "CS_kwDOWB8r6M8AAAAd4wAQ9g",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47468941168",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47468941168",
+    "pull_requests": [],
+    "created_at": "2026-12-05T02:40:36Z",
+    "updated_at": "2026-12-05T02:48:40Z",
+    "actor": {
+      "login": "anjo7778",
+      "id": 58578469,
+      "node_id": "MDQ6VXNlcjU4NTc4NDY5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/58578469?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/anjo7778",
+      "html_url": "https://github.com/anjo7778",
+      "followers_url": "https://api.github.com/users/anjo7778/followers",
+      "following_url": "https://api.github.com/users/anjo7778/following{/other_user}",
+      "gists_url": "https://api.github.com/users/anjo7778/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/anjo7778/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/anjo7778/subscriptions",
+      "organizations_url": "https://api.github.com/users/anjo7778/orgs",
+      "repos_url": "https://api.github.com/users/anjo7778/repos",
+      "events_url": "https://api.github.com/users/anjo7778/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/anjo7778/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-05T02:40:36Z",
+    "triggering_actor": {
+      "login": "anjo7778",
+      "id": 58578469,
+      "node_id": "MDQ6VXNlcjU4NTc4NDY5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/58578469?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/anjo7778",
+      "html_url": "https://github.com/anjo7778",
+      "followers_url": "https://api.github.com/users/anjo7778/followers",
+      "following_url": "https://api.github.com/users/anjo7778/following{/other_user}",
+      "gists_url": "https://api.github.com/users/anjo7778/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/anjo7778/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/anjo7778/subscriptions",
+      "organizations_url": "https://api.github.com/users/anjo7778/orgs",
+      "repos_url": "https://api.github.com/users/anjo7778/repos",
+      "events_url": "https://api.github.com/users/anjo7778/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/anjo7778/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47468941168/jobs",
+    "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47468941168/logs",
+    "check_suite_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-suites/128362483958",
+    "artifacts_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47468941168/artifacts",
+    "cancel_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47468941168/cancel",
+    "rerun_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47468941168/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/workflows/441612617",
+    "head_commit": {
+      "id": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+      "tree_id": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+      "message": "Validate NPC outboard fixture approach with original Windows acceptance",
+      "timestamp": "2026-12-05T02:38:17Z",
+      "author": {
+        "name": "Jonatan",
+        "email": "58578469+anjo7778@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "Jonatan",
+        "email": "58578469+anjo7778@users.noreply.github.com"
+      }
+    },
+    "repository": {
+      "id": 1478437864,
+      "node_id": "R_kgDOWB8r6A",
+      "name": "Hunters-and-Gates",
+      "full_name": "anjo7778/Hunters-and-Gates",
+      "private": false,
+      "owner": {
+        "login": "anjo7778",
+        "id": 58578469,
+        "node_id": "MDQ6VXNlcjU4NTc4NDY5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/58578469?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/anjo7778",
+        "html_url": "https://github.com/anjo7778",
+        "followers_url": "https://api.github.com/users/anjo7778/followers",
+        "following_url": "https://api.github.com/users/anjo7778/following{/other_user}",
+        "gists_url": "https://api.github.com/users/anjo7778/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/anjo7778/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/anjo7778/subscriptions",
+        "organizations_url": "https://api.github.com/users/anjo7778/orgs",
+        "repos_url": "https://api.github.com/users/anjo7778/repos",
+        "events_url": "https://api.github.com/users/anjo7778/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/anjo7778/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates",
+      "description": "Hunters & Gates: Minecraft 1.21.1 NeoForge modpack manifests, configuration and compatibility tests",
+      "fork": false,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates",
+      "forks_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/forks",
+      "keys_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/teams",
+      "hooks_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/hooks",
+      "issue_events_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/events",
+      "assignees_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/tags",
+      "blobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/languages",
+      "stargazers_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/stargazers",
+      "contributors_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contributors",
+      "subscribers_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/subscribers",
+      "subscription_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/subscription",
+      "commits_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/merges",
+      "archive_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/downloads",
+      "issues_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/labels{/name}",
+      "releases_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/deployments"
+    },
+    "head_repository": {
+      "id": 1478437864,
+      "node_id": "R_kgDOWB8r6A",
+      "name": "Hunters-and-Gates",
+      "full_name": "anjo7778/Hunters-and-Gates",
+      "private": false,
+      "owner": {
+        "login": "anjo7778",
+        "id": 58578469,
+        "node_id": "MDQ6VXNlcjU4NTc4NDY5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/58578469?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/anjo7778",
+        "html_url": "https://github.com/anjo7778",
+        "followers_url": "https://api.github.com/users/anjo7778/followers",
+        "following_url": "https://api.github.com/users/anjo7778/following{/other_user}",
+        "gists_url": "https://api.github.com/users/anjo7778/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/anjo7778/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/anjo7778/subscriptions",
+        "organizations_url": "https://api.github.com/users/anjo7778/orgs",
+        "repos_url": "https://api.github.com/users/anjo7778/repos",
+        "events_url": "https://api.github.com/users/anjo7778/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/anjo7778/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates",
+      "description": "Hunters & Gates: Minecraft 1.21.1 NeoForge modpack manifests, configuration and compatibility tests",
+      "fork": false,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates",
+      "forks_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/forks",
+      "keys_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/teams",
+      "hooks_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/hooks",
+      "issue_events_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/events",
+      "assignees_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/tags",
+      "blobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/languages",
+      "stargazers_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/stargazers",
+      "contributors_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contributors",
+      "subscribers_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/subscribers",
+      "subscription_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/subscription",
+      "commits_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/merges",
+      "archive_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/downloads",
+      "issues_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/labels{/name}",
+      "releases_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/deployments"
+    }
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 145512535831,
+        "name": "windows-workshop-qualification",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 47468941168,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Require Windows and the exact candidate source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Prepare hash-verified pinned native dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Compile exact combined production and fixture classes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Exercise real Windows file locks, failed saves and separate-JVM restart",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Acquire the NPC-first Aegis in its own fresh Windows native world",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 9
+          },
+          {
+            "name": "Independently require the single Windows NPC acquisition and original custody receipts",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 10
+          },
+          {
+            "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Execute every required native workshop case including ordinary scheduler ticks",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Require complete exact-source Windows and native evidence without skips",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 27
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          }
+        ]
+      }
+    ]
+  },
+  "commit": {
+    "sha": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+    "node_id": "C_kwDOWB8r6NoAKDY3NTc2YmRlNTZjZGFkOTlkNjY1M2ZjMmEzODFlMWU0MjJiNjliY2Y",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/67576bde56cdad99d6653fc2a381e1e422b69bcf",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/67576bde56cdad99d6653fc2a381e1e422b69bcf",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T02:38:17Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T02:38:17Z"
+    },
+    "tree": {
+      "sha": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9"
+    },
+    "message": "Validate NPC outboard fixture approach with original Windows acceptance",
+    "parents": [
+      {
+        "sha": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "registration": "5aea285ff19af99be01ef419457ef98428f77a19",
+  "filled_contract": "9dbf0e40de89084629f9a4a9357d0e1db1d8e24f",
+  "tree_binding": {
+    "root": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+    "leaves": 7515,
+    "directories": 941,
+    "all_actual_leaf_tuples_match_reviewed_candidate": true,
+    "all_directory_hashes_verified": true
+  },
+  "scope": "Terminal run/job metadata bound; normalized jobs omit head/attempt, so exact job/run/name bind through the run. Original log not yet requested."
+}

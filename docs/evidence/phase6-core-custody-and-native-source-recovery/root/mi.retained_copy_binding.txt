@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "terminal_success_retained_source_copy_metadata_binding",
+  "reader_commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "reader_tree": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+  "reader_parent": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "run": 47469307909,
+  "job": 145513752878,
+  "attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "terminal": "1123e3224c832a2d30ab56dfe468eeee2f65a20e",
+  "original_log": {
+    "size_bytes": 1022078,
+    "sha256": "a1fe575058bc147b8c90590999c810d9c67691bf66b869d3d87bf07b9db0c4db",
+    "git_blob": "f91e48565d5d710b8c7ff3f09fff8863843148a2"
+  },
+  "log_custody": "6dbd31e925a527b373ebaeb7ed360ec2693f5ea4",
+  "inspection": {
+    "size_bytes": 84167,
+    "sha256": "e42a97f672f94251a47dbce8ce386e856996cac4131c64193de2132e5d761c4e",
+    "git_blob": "e023125164420058566ebd41366d42b4ca0fa85e"
+  },
+  "individual_member_map": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+  "recovery": "d3c185fdeb1f86e5e0d0ba0974c756c89dae1bb6",
+  "retained_artifact": {
+    "id": 15911565129,
+    "name": "phase6-original-io-source-mismatch-47469307909",
+    "size_in_bytes": 17198684,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15911565129",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15911565129/zip",
+    "expired": false,
+    "created_at": "2026-12-05T02:50:12Z",
+    "expires_at": "2027-03-05T02:44:33Z",
+    "updated_at": "2026-12-05T02:50:12Z",
+    "digest": "sha256:5cde0638460e8dad10206cc34bd919c3d1a798e412f62745d9cfc13a95cea2f2",
+    "workflow_run": {
+      "id": 47469307909,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-pinned-io-mismatch-inspection-20261205",
+      "head_sha": "de2bede323f6090b90e2ad4f02c268751f98c4c7"
+    }
+  },
+  "retained_copy_acquisitions": 0,
+  "underlying_original_artifact": 15908906435,
+  "underlying_original_spent": "aff4d9037fcc77f4e9b210a0a14aa7a77a114f2f",
+  "inner_archive": {
+    "path": "inputs/sourcesWithNeoForge.zip",
+    "bytes": 9400903,
+    "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+    "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897"
+  },
+  "whole_manifest": {
+    "bytes": 5722764,
+    "sha256": "c77416cba17d02f18fdf237d2b41f46142d10e77ec9959dcc45cf57643689593",
+    "git_blob": "dfbea8e01ab274b703d11f66bc8b1e9ddfc5861c"
+  },
+  "scope": "Metadata only; this new retained-copy artifact has not been acquired. Original15908906435 and original Actions logs remain spent. Whole historicalcc2300archive remains unrecovered. Separate contemporaneous regenerated source identities must not be labeled historical matches without independent pins."
+}

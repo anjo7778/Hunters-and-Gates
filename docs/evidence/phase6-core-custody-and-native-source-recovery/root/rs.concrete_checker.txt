@@ -1,0 +1,55 @@
+(function verifyRegeneratedSourceReaderTree(input,H){
+ let count=0;const need=(x,m)=>{count++;if(!x)throw Error(m);};
+ function same(a,b){if(a===b)return true;if(Array.isArray(a)||Array.isArray(b))return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>same(v,b[i]));if(!a||!b||typeof a!=="object"||typeof b!=="object")return false;const x=Object.keys(a).sort(),y=Object.keys(b).sort();return x.length===y.length&&x.every((k,i)=>k===y[i]&&same(a[k],b[k]));}
+ const p=JSON.parse(input.plan),bc=JSON.parse(input.parentCommit),cc=JSON.parse(input.candidateCommit),bt=JSON.parse(input.parentTree),ct=JSON.parse(input.candidateTree);
+ const parent="de2bede323f6090b90e2ad4f02c268751f98c4c7",parentTree="ad099a2e13072e83d6ca954115b0d6f146b97948",commit="0c8623f8cfa01e1a19f89c6fedb45345edee572b",tree="6445662b1171be2eeb0fd33d627f41c410655fa3";
+ const path=".github/workflows/phase6-retained-regenerated-native-source.yml",workflowSha="9be719386123ed391eb482ad58d31dbdbca31339";
+ need(H.blob(input.plan)==="a3ce221edde06f5a871fd12ac24fe6794ae7282a","COMPLETE_PLAN");
+ need(bc.sha===parent&&bc.tree.sha===parentTree&&same(bc.parents.map(x=>x.sha),["0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b"]),"ACTUAL_PARENT_COMMIT_TREE_ORDERED_PARENTS");
+ need(cc.sha===commit&&cc.tree.sha===tree&&same(cc.parents.map(x=>x.sha),[parent]),"ACTUAL_CANDIDATE_COMMIT_TREE_SOLE_PARENT");
+ need(p.parent_commit===parent&&p.parent_tree===parentTree&&p.expected_candidate_tree===tree&&same(p.parent_ordered_parents,bc.parents.map(x=>x.sha)),"PLAN_PARENT_BINDINGS");
+ const norm=a=>a.map(e=>({path:e.path,mode:e.mode,type:e.type,sha:e.sha})).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
+ function inspect(t,root,n,leaves,dirs,label){
+  need(t.sha===root&&t.truncated===false&&Array.isArray(t.tree),label+"_UNTRUNCATED");
+  const paths=new Set();for(const e of t.tree){need(typeof e.path==="string"&&e.path.length>0&&!paths.has(e.path),label+"_UNIQUE_PATH");paths.add(e.path);need(/^[a-f0-9]{40}$/.test(e.sha)&&["blob","tree","commit"].includes(e.type),label+"_ENTRY_IDENTITY");need(e.type==="tree"?e.mode==="040000":["100644","100755","120000","160000"].includes(e.mode),label+"_MODE");}
+  const actual=norm(t.tree.filter(x=>x.type!=="tree"));need(actual.length===n&&same(actual,norm(leaves)),label+"_ALL_LEAF_TUPLES");
+  const actualDirs=Object.fromEntries([["",root],...t.tree.filter(x=>x.type==="tree").map(x=>[x.path,x.sha])]),encoded=H.treeInfo(actual);
+  need(encoded.root===root&&Object.keys(encoded.directories).length===941&&Object.keys(actualDirs).length===941,label+"_ROOT_DIRECTORY_COUNT");
+  need(same(encoded.directories,actualDirs)&&same(actualDirs,dirs),label+"_ALL_DIRECTORY_HASHES_REENCODED");
+  return actual;
+ }
+ const base=inspect(bt,parentTree,7506,p.base_leaves,p.base_directories,"BASE"),candidate=inspect(ct,tree,7507,p.candidate_leaves,p.candidate_directories,"CANDIDATE");
+ const bm=new Map(base.map(x=>[x.path,x])),cm=new Map(candidate.map(x=>[x.path,x]));
+ const add=candidate.filter(x=>!bm.has(x.path)),replace=candidate.filter(x=>bm.has(x.path)&&!same(x,bm.get(x.path))),remove=base.filter(x=>!cm.has(x.path));
+ const expected={path,mode:"100644",type:"blob",sha:workflowSha};
+ need(same(add,[expected])&&replace.length===0&&remove.length===0&&same(p.changes,[expected]),"ONLY_READY_WORKFLOW_ADDITION");
+ need(base.every(x=>same(x,cm.get(x.path))),"ALL_7506_PARENT_LEAVES_EXACT");
+ const production=base.filter(x=>x.path.startsWith("addon/src/main/")),workflows=base.filter(x=>x.path.startsWith(".github/workflows/"));
+ need(production.length===2654&&production.every(x=>same(x,cm.get(x.path))),"ALL_2654_PRODUCTION_EXACT");
+ need(workflows.length===21&&workflows.every(x=>same(x,cm.get(x.path)))&&candidate.filter(x=>x.path.startsWith(".github/workflows/")).length===22,"ALL_21_PRIOR_WORKFLOWS_EXACT");
+ const counts={base_leaves:7506,candidate_leaves:7507,base_directories:941,candidate_directories:941,preserved:7506,added:1,replaced:0,removed:0};
+ need(same(p.counts,counts),"ALL_PLAN_COUNTS");
+ need(H.blob(input.baseWorkflow)==="897e6073db76c21d826c5a942d2450b11d83a638"&&H.blob(input.readyWorkflow)===workflowSha,"FIXED_WORKFLOW_BYTES");
+ need(H.blob(input.baseSpec)==="fd87523d7010971ef1dc771439007f1bd2de33de"&&H.blob(input.readySpec)==="9ad35a478a3d79dbfea7dd190f92889340646d2e","FIXED_SPEC_BYTES");
+ need(input.baseWorkflow.split('"ready":false').length===2&&input.readyWorkflow===input.baseWorkflow.replace('"ready":false','"ready":true'),"WORKFLOW_ONLY_READY_FORWARD");
+ need(input.readyWorkflow.replace('"ready":true','"ready":false')===input.baseWorkflow,"WORKFLOW_ONLY_READY_REVERSE");
+ need(input.baseSpec.split('"ready": false').length===2&&input.readySpec===input.baseSpec.replace('"ready": false','"ready": true'),"SPEC_ONLY_READY_FORWARD");
+ need(input.readySpec.replace('"ready": true','"ready": false')===input.baseSpec,"SPEC_ONLY_READY_REVERSE");
+ const s=JSON.parse(input.readySpec),old=JSON.parse(input.baseSpec);need(s.ready===true&&same(s,{...old,ready:true}),"READY_SPEC_SEMANTICS");
+ const embeddedSpec=input.readyWorkflow.match(/^        (\{"schema":1,"ready":true,.*\})$/m);need(embeddedSpec&&same(JSON.parse(embeddedSpec[1]),s),"EXACT_EMBEDDED_READY_SPEC");
+ need(H.blob(input.producer)==="02c9eb4ea397a80673d20c5cf6a61b611f9ffb4a"&&H.blob(input.decoder)==="c24c2f88d22d9ad5fa6cb437e483a0bf0448a9b2","PRODUCER_DECODER_UNCHANGED");
+ need(same(H.identity(input.producer),p.producer)&&same(H.identity(input.decoder),p.decoder)&&same(H.identity(input.readySpec),p.ready_spec),"PLAN_CONTENT_IDENTITIES");
+ const start=input.readyWorkflow.indexOf('          """Recover fixed contemporary regenerated source'),end=input.readyWorkflow.indexOf("      - name: Retain untouched ZIPs",start);
+ need(start>0&&end>start,"SCRIPT_EMBEDDING_BOUNDS");
+ need(input.readyWorkflow.slice(start,end).split("\n").map(l=>l.startsWith("          ")?l.slice(10):l).join("\n")===input.producer,"ENTIRE_PRODUCER_EMBEDDING_EXACT");
+ const decoderSpec=JSON.parse(input.decoder.match(/^const FIXED_SPEC=(\{.*\});$/m)[1]);need(same(decoderSpec,old)&&same({...decoderSpec,ready:true},s),"EXACT_DECODER_READY_CONTRACT");
+ const canonical=JSON.parse(input.decoder.match(/^const CANONICAL=(\{.*\});$/m)[1]);
+ need(Object.keys(canonical).length===5,"FIVE_SOURCE_PINS");for(const [path,id]of Object.entries(canonical))need(bm.get(path)?.sha===id.git_blob&&cm.get(path)?.sha===id.git_blob,"SOURCE_PIN_"+path);
+ need(s.source_commit===parent&&s.source_tree===parentTree&&s.helper_parent===parent&&s.source_parent===bc.parents[0].sha&&s.source_role==="push_head"&&s.source_event==="push","EXACT_SOURCE_HELPER_ROLES");
+ need(s.artifact_id===15911565129&&s.previous_acquisition.artifact_id===15908906435&&s.previous_acquisition.reacquisition_forbidden===true,"NEW_COPY_ONLY");
+ need(s.historical_archive_recovered===false&&s.historical_member_identity_claimed===false&&s.expected_inner_archive.sha256!==s.historical_archive.sha256,"NO_HISTORICAL_RELABELLING");
+ need(s.helper_branch===p.branch&&input.readyWorkflow.includes("branches: ['"+p.branch+"']"),"EXACT_BRANCH");
+ need(ct.tree.find(x=>x.path===path).size===49619&&H.utf8(input.readyWorkflow).length===49619&&H.utf8(input.readySpec).length===5000,"ACTUAL_READY_SIZES");
+ const apiId=raw=>({bytes:H.utf8(raw).length,sha256:H.sha256(H.utf8(raw)),scope:"Hash receipt for fresh full API response; no uploaded raw API blob claim."});
+ return{schema:1,kind:"independent_complete_regenerated_source_reader_tree_and_ready_fill_proof",status:"clear",candidate_commit:commit,candidate_tree:tree,ordered_candidate_parents:cc.parents.map(x=>x.sha),source_parent:parent,parent_tree:parentTree,ordered_base_parents:bc.parents.map(x=>x.sha),full_plan:H.identity(input.plan),counts:{...counts,production_preserved:2654,prior_workflows_preserved:21,candidate_workflows:22},only_addition:expected,all_leaf_tuples_exact:true,all_941_directories_per_tree_reencoded:true,only_ready_boolean_changes:true,ready_workflow:H.identity(input.readyWorkflow),ready_spec:H.identity(input.readySpec),producer:H.identity(input.producer),decoder:H.identity(input.decoder),canonical_source_pins:canonical,source_role:s.source_role,artifact_id:s.artifact_id,spent_underlying_artifact_id:s.previous_acquisition.artifact_id,api_response_hashes:{parent_commit:apiId(input.parentCommit),candidate_commit:apiId(input.candidateCommit),parent_tree:apiId(input.parentTree),candidate_tree:apiId(input.candidateTree)},checks_count:count,scope:"Complete immutable tree/composition/readiness proof only. No original request, archive, ref, launch, native/Java execution, decoder factory or log parse; current regenerated bytes never gain historical identity."};
+})

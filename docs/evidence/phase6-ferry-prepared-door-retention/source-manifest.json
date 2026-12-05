@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "frozen_one_file_ferry_prepared_door_retention_and_actual_entry_readiness_candidate",
+  "base_commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "base_tree": "b9c134684f265632614976753b855cc2eadacf4d",
+  "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "baseline": {
+    "size_bytes": 140948,
+    "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+    "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+  },
+  "candidate": {
+    "size_bytes": 143617,
+    "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+    "git_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "source_map": {
+    "size_bytes": 876,
+    "sha256": "121e1ebd94e5cc2955314d3afd55dca9a4789fdee4c1abff23c03bbca21acdaf",
+    "git_blob": "6d9e01203c19c89cf370cc8ac7c3c5578009cbce",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "patch": {
+    "size_bytes": 6606,
+    "sha256": "850d30e9b5bdb359d818a8d1106752dea34808d1c1a003ba05ff0eed76797609",
+    "git_blob": "03ee2f6d774d9901b681664ca733763ae37bc79f",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "derivation": {
+    "size_bytes": 6335,
+    "sha256": "db3eb1787932cf9a139e6bea403ad13886190fea00405bcd087042c9433fccf3",
+    "git_blob": "ddea1a98ecd108f310c39c2bcf9dd003816e5bf0",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "checker": {
+    "size_bytes": 10114,
+    "sha256": "e0cbea0577857534cb4d79fb05b62bfda98516fb95f0dc77eb5ca9651ea5563f",
+    "git_blob": "e592d71f4a0b213be288d116e3daa074ce97d1ea",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "proof": {
+    "size_bytes": 21505,
+    "sha256": "a4d43333f33241a122c4ba52dea4e37d81df1a5ba965eb2a12fb6c4c5a259b73",
+    "git_blob": "6febde2f60785908c4784b0d0cd29a8a16f7e936",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "unchanged_planner": {
+    "size_bytes": 7103,
+    "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+    "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+  },
+  "actual_episode_analysis": "bdb275c1ae593bd55059c46856f8761e99e9a801",
+  "complete_original_first8_last8_selection": "72041954e5c105b9ad387d9bd86a926835ea4876",
+  "actual_episode_source_proof": "5be48235039684b805d1c1a84d5c699f22ae3c61",
+  "prospective_pad_review": "4420074797de240179ff9699d6872a44132e184f",
+  "prospective_pad_proof": "ac8d4c5c37d291c144b5d78fcc332c8e2a4ec249",
+  "changed_behavior_scope": [
+    "For a current supported unreleased FERRY preparation, select only its exact vehicle/car/model/native-box/world-target from the existing freshly fully eligible list.",
+    "If only the actual horizontal pad distance has drifted outside the unchanged radius, request crouch and ordinary forward/yaw toward the same retained loaded supported goal; no jump or new goal.",
+    "Clear held/closure while recentering; resume original hold/positive closure/fresh exact-door/standing release only after actual pad readiness is restored."
+  ],
+  "source_changes": 1,
+  "production_changes": 0,
+  "independent_peers": "pending",
+  "runtime_qualification": "pending",
+  "actual_candidate_commit": null,
+  "actual_candidate_tree": null,
+  "actual_run": null,
+  "limits": [
+    "Original b0c9 selected-door churn is directly observed; the first-A pad risk is source-supported and was not an observed release failure.",
+    "Native convergence, door timing, local floor match and server admission remain unproved.",
+    "All original Rail/Air and subsequent methods, native selectors, release guard, planner geometry, clocks, deadlines, observer limits and cleanup are preserved as bound by the static proof."
+  ]
+}

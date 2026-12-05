@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "final_ferry_prepared_door_retention_source_and_complete_wrapper_handoff",
+  "static_review_status": "clear",
+  "source_parent": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "source": {
+    "size_bytes": 143617,
+    "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+    "git_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "source_map": {
+    "size_bytes": 876,
+    "sha256": "121e1ebd94e5cc2955314d3afd55dca9a4789fdee4c1abff23c03bbca21acdaf",
+    "git_blob": "6d9e01203c19c89cf370cc8ac7c3c5578009cbce",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "source_manifest": "b2aaa51bcf9ec98cec4badfbef42d6a330fd2e8b",
+  "patch": "03ee2f6d774d9901b681664ca733763ae37bc79f",
+  "indexed_derivation": "ddea1a98ecd108f310c39c2bcf9dd003816e5bf0",
+  "source_checker": "e592d71f4a0b213be288d116e3daa074ce97d1ea",
+  "source_proof": "6febde2f60785908c4784b0d0cd29a8a16f7e936",
+  "source_analysis": "f8cd0f98db8d19c7795b81dc0d2057cbfb0a1712",
+  "source_peers": [
+    "b4f7d2e8bfd1242ec4c47d98d7d3652c61947b3e",
+    "d7e9313a3ffbbd4ccf82a6f2c8e686df2c17f51f"
+  ],
+  "workflow_path": ".github/workflows/phase6-ferry-prepared-door-retention.yml",
+  "push_branch": "diagnostic/phase6-ferry-prepared-door-retention-20261205",
+  "workflow": {
+    "size_bytes": 2754,
+    "sha256": "2b83e653da35c54188967c46d904075a6dbbed7da2553c900944663767d037dc",
+    "git_blob": "fbab874036bc0a131130b3cd52b796264c9aba18",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "wrapper_contract": "14e630fb389798ba8d881f3f8bf1f6e5c4f7f350",
+  "wrapper_peer": "1839438299194314b4bffe93292b2aa6c7a2e591",
+  "wrapper_proof": "d090ec4f8550255356fe9e506a33ed5b93583240",
+  "complete_original_job": {
+    "size_bytes": 2466,
+    "sha256": "0d03e0213b69f76ef71496fff4ee5b37a8712577cdc36241f48a3bc09b36b62d",
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8"
+  },
+  "complete_original_steps": 9,
+  "evidence_map": {
+    "size_bytes": 9049,
+    "sha256": "38da533ba9719a94b170ea5e76a5cf693c271de82684520e332e734d79bb1819",
+    "git_blob": "76fc89b6909bcadf17e8112b7ead89f4d965c0ea"
+  },
+  "original_episode_evidence_map": "1482bfdcb4fd799c2a900dbb5ecae51cd8d14a64",
+  "composition": {
+    "clientTest_replacements": 1,
+    "new_workflows": 1,
+    "other_source_changes": 0
+  },
+  "actual_commit": null,
+  "actual_tree": null,
+  "actual_run": null,
+  "runtime_qualification": "pending",
+  "launch_owner": "root",
+  "limits": [
+    "The observed selected-door churn and prospective actual-pad readiness risk remain distinct.",
+    "Only original fully eligible current doors can authorize entry; same retained goal, original full support, actual crouch/standing and all native guards remain required.",
+    "No planner goal/radius, clock/deadline, 24-second pause, native timer, actor authority or custody mutation.",
+    "All source peers are clear; the earlier source manifest and wrapper contract preserve their author-time pending states, resolved here by the actual peer identities.",
+    "No original endpoint, ref, Java/native execution, behavioural simulation or success claim occurred."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "truthful_phase6_PR_progress_update_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 206,
+  "expected_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "previous_body": {
+    "size_bytes": 34521,
+    "sha256": "fea92a2fdb4774da64bcfe184b44ccaacc90ca786eb23d23ffec9c17dc7bbf6a",
+    "git_blob": "fe063c85d1d65ba0fd55d77dfe145b1cde9209e2"
+  },
+  "new_body": {
+    "size_bytes": 26557,
+    "sha256": "c4feae8e2e7806df3e98f4420e57b9148326888b60459c432a0277105b04595e",
+    "git_blob": "8631a3af1917b79bb6a3a993e94e697b8abdb1d7"
+  },
+  "protected_suffix_characters": 13217,
+  "protected_suffix_exact": true,
+  "original_submission_tail_characters": 6179,
+  "scope": "Progress only. Existing qualification remains16success/5failure. Latest Windowsfailed; Ferry sourceunderreview;31individually historical sourcefiles recovered with wholearchivefailure retained. No source merge/release/activation claim."
+}

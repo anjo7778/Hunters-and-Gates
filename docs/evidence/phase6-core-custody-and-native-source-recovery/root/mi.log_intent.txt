@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "one_original_log_request_intent",
+  "owner": "/root",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47469307909,
+  "job_id": 145513752878,
+  "attempt": 1,
+  "commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "terminal_metadata": "1123e3224c832a2d30ab56dfe468eeee2f65a20e",
+  "maximum": 1,
+  "requests_before": 0,
+  "policy": "Save full exact decoded UTF8 including BOM before analysis. A failure permanently spends this budget; no retry or alternate original."
+}

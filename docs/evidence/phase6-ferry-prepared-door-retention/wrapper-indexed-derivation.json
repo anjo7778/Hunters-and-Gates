@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "complete_original_ferry_job_header_only_indexed_derivation",
+  "index_unit": "UTF-16 code units; forward edits apply in order to then-current text, reverse in reverse order",
+  "path": ".github/workflows/phase6-ferry-prepared-door-retention.yml",
+  "base": {
+    "size_bytes": 2724,
+    "sha256": "d0c4c34b3944a1ff3db77b1ee9a7312a3b01d9076ea792868b6d7a4d41735078",
+    "git_blob": "45a413b108ce26512711380a5230b3a7716e48f5"
+  },
+  "candidate": {
+    "size_bytes": 2754,
+    "sha256": "2b83e653da35c54188967c46d904075a6dbbed7da2553c900944663767d037dc",
+    "git_blob": "fbab874036bc0a131130b3cd52b796264c9aba18"
+  },
+  "edits": [
+    {
+      "label": "display_name",
+      "index": 0,
+      "before": "name: Phase 6 native ferry fresh-opening validation",
+      "after": "name: Phase 6 native ferry prepared door retention validation"
+    },
+    {
+      "label": "exact_push_branch",
+      "index": 75,
+      "before": "    branches: ['diagnostic/phase6-ferry-fresh-opening-20261205']",
+      "after": "    branches: ['diagnostic/phase6-ferry-prepared-door-retention-20261205']"
+    },
+    {
+      "label": "non_cancelling_concurrency",
+      "index": 195,
+      "before": "  group: phase6-ferry-fresh-opening-${{ github.ref }}",
+      "after": "  group: phase6-ferry-prepared-door-retention-${{ github.ref }}"
+    }
+  ]
+}

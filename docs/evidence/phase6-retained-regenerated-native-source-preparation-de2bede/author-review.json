@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "kind": "retained_current_regenerated_source_inspector_author_review",
+  "verdict": "source_and_paired_decoder_reviews_clear_pending_root_concrete_gate",
+  "ready": false,
+  "code_files": [
+    {
+      "role": "producer",
+      "size_bytes": 36886,
+      "sha256": "f72f7068906908c8d9d7ef029ed08fdf543c6fb68d04f20912e686a24c4bb04e",
+      "git_blob": "02c9eb4ea397a80673d20c5cf6a61b611f9ffb4a"
+    },
+    {
+      "role": "workflow",
+      "size_bytes": 49620,
+      "sha256": "9d660f5d0b0ee345ec0f7afd89fba8d3b0b91d7b877ab7563cb1d9b110e76474",
+      "git_blob": "897e6073db76c21d826c5a942d2450b11d83a638"
+    },
+    {
+      "role": "spec",
+      "size_bytes": 5001,
+      "sha256": "cf76b7a1815a6d29b75701909af7a1ee5f7d9ed1b729c68bdd17ffead2bd575a",
+      "git_blob": "fd87523d7010971ef1dc771439007f1bd2de33de"
+    },
+    {
+      "role": "decoder",
+      "size_bytes": 29300,
+      "sha256": "e8e52c77b406e4e4ac2feaba74f58af18e10341a0f9c581027c4741bce12d383",
+      "git_blob": "c24c2f88d22d9ad5fa6cb437e483a0bf0448a9b2"
+    }
+  ],
+  "baseline_code": [
+    {
+      "role": "producer",
+      "size_bytes": 51264,
+      "sha256": "2058bc1d2f96a6213b51519d848f6959b7bb33773ce30d5eaef3c6d21aa0b2ea",
+      "git_blob": "568b1c21637ca3ea319f492e4f6cd3403ff7ac39"
+    },
+    {
+      "role": "workflow",
+      "size_bytes": 74719,
+      "sha256": "a5cf1e43f70c3bc90d3cd3de000f50efd5a3d393717a315e0c04ea05da2e5ef8",
+      "git_blob": "e1f70bca8dbd435f8db22729e6c159658930eabd"
+    },
+    {
+      "role": "spec",
+      "size_bytes": 14960,
+      "sha256": "4d264f7ddfef804c7674fee334620942698404632c4bbf104a04698231cbf777",
+      "git_blob": "730f621834e2a8598a5a1f21b373c7aa0f91708d"
+    },
+    {
+      "role": "decoder",
+      "size_bytes": 40532,
+      "sha256": "a8c1109fd51b8966e4624f5a0a10152b5c0ad300d510e7f741b7c870d10a3cca",
+      "git_blob": "8cffe282713c9d5134b673eb6bb47999718e2ae9"
+    }
+  ],
+  "full_derivation": {
+    "size_bytes": 281612,
+    "sha256": "5b88170445da363e25ab4d0703350ebc16b872a51f6cc222faa81ea81b3ecb48",
+    "git_blob": "71694502b72009f7d52b4a9748ec7d197fc0a4b3"
+  },
+  "patch": {
+    "size_bytes": 200330,
+    "sha256": "0a3304dbabf4e244f7ebede959945d05b99b6c3dc5563987551f1a6e11a709df",
+    "git_blob": "38c4ab7be8db5585f2c288d5b9127758b5bdfd26"
+  },
+  "proof": {
+    "size_bytes": 8783,
+    "sha256": "a4f5d4de3ccc0571b22b286168cdcd70100a524a47c62154c36d8c60639f2324",
+    "git_blob": "98bfa860cd6f2f65d01781db1c97dadbfc866728"
+  },
+  "checker": {
+    "size_bytes": 6865,
+    "sha256": "8891518db40ebae2adf5c21de05a0f15e299595171e27f65ec61745988e44d1a",
+    "git_blob": "19025cf9abf4bd230afaeacd215ab44f32981273"
+  },
+  "unchanged_python_functions": [
+    "require",
+    "unique",
+    "invalid_constant",
+    "decode",
+    "identity",
+    "write_json",
+    "read_bounded",
+    "api",
+    "validate_spec",
+    "git",
+    "source_proof",
+    "download_original",
+    "inspect_zip",
+    "check_originals",
+    "export_frames",
+    "saved_receipt"
+  ],
+  "unchanged_javascript_blocks": [
+    "need",
+    "obj",
+    "keys",
+    "int",
+    "same",
+    "checkId",
+    "rawFrame",
+    "validateExpected",
+    "memberRow"
+  ],
+  "unchanged_whole_framing_prefix": {
+    "size_bytes": 3745,
+    "sha256": "d09dd9d8072e047dc7c9073fe31329d1caf26a7b6723a88dd2bb5f926515bbbc",
+    "git_blob": "c3978258097287d9da7d87d0b0fbfc3b99ff3562"
+  },
+  "findings": [
+    "Only new artifact15911565129 can be acquired; the original15908906435 endpoint and all Actions-log endpoints are absent from callable acquisition paths.",
+    "Source proof checks exact de2bede/tree/sole0c3c9 parent and five canonical byte pins; new helper must be sole child de2bede.",
+    "Original API run/job success and artifact exact name/size/digest/head/branch/attempt are checked before the single tokenless storage download.",
+    "Current outer all-member CRC/hash and posthash checks precede and follow inner work. Inner pre-read declared expansion is combined with outer expansion, and all7342 inner members are completely CRC/hashed.",
+    "Exact prior e023 receipt and all required outer members are fully hash checked. Inner7cb486, historicalcc2300 and previous outerZIP identities remain separate.",
+    "The complete inner manifest is rebuilt using the unchanged metadata/header serialization and required to match the exact retained dfbea8 bytes and identity. It is not parsed permissively.",
+    "All12 fixed current source members must exist as complete regular files and fit the unchanged2MiB selected-source aggregate; no partial file can be exported.",
+    "Portable receipt, prior receipt and all12 source frames are required. The complete5.7MiB manifest must have its exact aggregate omission; authoritative whole bytes remain in90day artifact custody.",
+    "Decoder carries exact source/spec, whole saved helper-log identity, anchored timestamp/BOM rules, strict base64/fullSHA/Git, 14 complete frames plus one exact manifest-omission record and current-source-versus-historical scope.",
+    "Strict UTF8 failures yield raw-only text state for only known codec errors; no guessed charset, replacement, permissive JSON fallback or complete archive recovery claim.",
+    "Checks executed only inV8 for source reconstruction and syntax compilation. No Python, materialization, native/JVM, decoder factory or accepted-log simulation ran."
+  ],
+  "limitations": [
+    "Actual archive acquisition, selected source identities/text and hosted outcome remain pending.",
+    "Regenerated source does not by itself establish historical member or installed native bytecode identity.",
+    "Fullmanifest semantic replay is unavailable in portable output; exact hosted reconstruction/byte equality is explicit.",
+    "No runtime cause, gameplay correction, acceptance or release qualification is asserted."
+  ],
+  "independent_producer_peer": "78fc226e4f50533c0ff9096b8a912bf07eefd485",
+  "independent_decoder_peer": "e106c63729075f40655ce0f5bd6cc5e36f684c19",
+  "code_unchanged_after_independent_reviews": true
+}

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "kind": "frozen_retained_current_regenerated_source_reader_preparation_manifest",
+  "source_map": {
+    "size_bytes": 660,
+    "sha256": "37907cbc99dab563ac078062e32e7b9568dcbc16fc784d1e85d8074b61c3534d",
+    "git_blob": "5fd600fef2b3c12b493ee1fd8f1eeafcc79dfb11"
+  },
+  "contract": {
+    "size_bytes": 8256,
+    "sha256": "1b584c47e4ad41601a7b63ed54a6f0c4668bbafc2ef6bf99fa650fc607edace3",
+    "git_blob": "b7a2924af362d817612a24d57910322597ff4bad"
+  },
+  "code_unchanged_after_peers": true,
+  "code_files": [
+    {
+      "role": "producer",
+      "size_bytes": 36886,
+      "sha256": "f72f7068906908c8d9d7ef029ed08fdf543c6fb68d04f20912e686a24c4bb04e",
+      "git_blob": "02c9eb4ea397a80673d20c5cf6a61b611f9ffb4a"
+    },
+    {
+      "role": "workflow",
+      "size_bytes": 49620,
+      "sha256": "9d660f5d0b0ee345ec0f7afd89fba8d3b0b91d7b877ab7563cb1d9b110e76474",
+      "git_blob": "897e6073db76c21d826c5a942d2450b11d83a638"
+    },
+    {
+      "role": "spec",
+      "size_bytes": 5001,
+      "sha256": "cf76b7a1815a6d29b75701909af7a1ee5f7d9ed1b729c68bdd17ffead2bd575a",
+      "git_blob": "fd87523d7010971ef1dc771439007f1bd2de33de"
+    },
+    {
+      "role": "decoder",
+      "size_bytes": 29300,
+      "sha256": "e8e52c77b406e4e4ac2feaba74f58af18e10341a0f9c581027c4741bce12d383",
+      "git_blob": "c24c2f88d22d9ad5fa6cb437e483a0bf0448a9b2"
+    }
+  ],
+  "preservation": {
+    "full_derivation": {
+      "size_bytes": 281612,
+      "sha256": "5b88170445da363e25ab4d0703350ebc16b872a51f6cc222faa81ea81b3ecb48",
+      "git_blob": "71694502b72009f7d52b4a9748ec7d197fc0a4b3"
+    },
+    "first_three_derivation": {
+      "size_bytes": 223286,
+      "sha256": "c378e8fbd2a5cb43c26a991fab3f2cd27cf4105f5c69cc9b2fa7132f64b74281",
+      "git_blob": "e73d087f99862f1565946b189ca579a596f8693d"
+    },
+    "patch": {
+      "size_bytes": 200330,
+      "sha256": "0a3304dbabf4e244f7ebede959945d05b99b6c3dc5563987551f1a6e11a709df",
+      "git_blob": "38c4ab7be8db5585f2c288d5b9127758b5bdfd26"
+    },
+    "checker": {
+      "size_bytes": 6865,
+      "sha256": "8891518db40ebae2adf5c21de05a0f15e299595171e27f65ec61745988e44d1a",
+      "git_blob": "19025cf9abf4bd230afaeacd215ab44f32981273"
+    },
+    "proof": {
+      "size_bytes": 8783,
+      "sha256": "a4f5d4de3ccc0571b22b286168cdcd70100a524a47c62154c36d8c60639f2324",
+      "git_blob": "98bfa860cd6f2f65d01781db1c97dadbfc866728"
+    }
+  },
+  "source_binding": {
+    "size_bytes": 11190,
+    "sha256": "0a4086f7328baa3809926a1bd2b3d5327336befce9c66236fca8875d01b3c838",
+    "git_blob": "c11a216a60a1c8f6369bdd0a4ed4bef2d4788daf"
+  },
+  "author_review": {
+    "size_bytes": 6020,
+    "sha256": "0aef45cd1d00171a4a976d71b391d238d6366a2062b2523319338c08172dfbf4",
+    "git_blob": "1cc412c05374d95b8f719449ed3f69200bea417f"
+  },
+  "readme": {
+    "size_bytes": 6029,
+    "sha256": "733ba9220ff5e520de60f50a84285cf3979575d48c600bafa84e211941781c92",
+    "git_blob": "a59a6846a8cee983b41d3bd665d5113195f6ef50"
+  },
+  "producer_peer": {
+    "review": {
+      "size_bytes": 6545,
+      "sha256": "6fe0c31a4fd46585b25347dd7c7c4a8cd531aca3275102520e4d8c38fff4a4fb",
+      "git_blob": "78fc226e4f50533c0ff9096b8a912bf07eefd485"
+    },
+    "proof": {
+      "size_bytes": 10664,
+      "sha256": "4240d3879fb90f12e0aff58bd81bbca9fd60e0ac7f9c3a88f12924aaaa0fc761",
+      "git_blob": "ce221e912f0ec51ca4f9154fbf4fd58aa1df6dbe"
+    },
+    "checker": {
+      "size_bytes": 8788,
+      "sha256": "087eed1a6f2acfaae5165c92fffece84461f130f3d9ff4249ff13608a1aeef6c",
+      "git_blob": "c95a9a508fe5b9e135e4f3ce7683a6e9468c955f"
+    },
+    "binding": {
+      "size_bytes": 4179,
+      "sha256": "2bb2f740d90abdb17205c273371ca5d7cf00d8ca7547ff78db97c51c71404e01",
+      "git_blob": "688e875929f5292d808758f50d8ab80a4dd6e236"
+    }
+  },
+  "decoder_peer": {
+    "review": {
+      "size_bytes": 6437,
+      "sha256": "a02705353f7e9223e0e7ceaf9e49d394220e6c66def53bf931227969710b0994",
+      "git_blob": "e106c63729075f40655ce0f5bd6cc5e36f684c19"
+    },
+    "proof": {
+      "size_bytes": 16695,
+      "sha256": "ffd6e9b650ae9932d78a40dc4fbe1905be3a5fc03a251d82beb22d4ea5647702",
+      "git_blob": "9f8aab87c9cab51ea969612c0f4554273ffef205"
+    },
+    "checker": {
+      "size_bytes": 13004,
+      "sha256": "89bab0b4b18644a9b6e4bfc6f3140cc0f1b7f2f32dc7ebfb3d16d64b4403bfae",
+      "git_blob": "dc7eefd9d64d101b4e8355419d52fdb42e683ec0"
+    }
+  },
+  "ready": false,
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "run": null,
+  "job": null,
+  "actual_source_recovery": false,
+  "root_original_ownership": true,
+  "scope": "Preparation and complementary source reviews only. Exactly12 complete contemporary regenerated sources may be recovered from the new retained copy; historical cc2300 and historical member identities remain unclaimed."
+}

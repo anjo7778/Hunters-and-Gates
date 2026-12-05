@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "root_actual_complete_additive_checkpoint6_tree",
+  "commit": "0d05aebf4c9de9a8aa79e3958e019ff763a9b8ec",
+  "tree": "1d202266993342bdfd926f4aa06c6296b1930562",
+  "ordered_parents": [
+    "af7a40cde24cf87674238cafd20691a1a40924fa"
+  ],
+  "plan": {
+    "size_bytes": 4092927,
+    "sha256": "63cae0bb38c3eef94b44afd55fa4671e868270c1877cb842d5d185d7dfbf920f",
+    "git_blob": "b569ce20c716192a65afc6621006ce7a4cbafe17"
+  },
+  "index": {
+    "size_bytes": 97576,
+    "sha256": "9c7bbcbad4447dedfeb7ab1a90378960a0cf8dd5be935583300006efbb57a065",
+    "git_blob": "766d5334c17258bb37c067258e3deba89395873b"
+  },
+  "readme": {
+    "size_bytes": 4071,
+    "sha256": "0eaab32ad37c36108d8f28176108a3919d2688e21551196d9d9ccf086705051e",
+    "git_blob": "11de22953bbbd8dc165040a1dd1922173ae42222"
+  },
+  "counts": {
+    "base_leaves": 9037,
+    "candidate_leaves": 9259,
+    "preserved": 9037,
+    "replacements": 0,
+    "additions": 222,
+    "removals": 0,
+    "directories": 1175,
+    "indexed_files": 220,
+    "indexed_bytes": 18572761
+  },
+  "all_complete_parent_and_candidate_leaf_tuples_verified": true,
+  "all_directory_and_root_hashes_reencoded": true,
+  "all_additions_under_docs_evidence": true,
+  "all_parent_leaves_unchanged": true,
+  "root_index_content_verification": "All indexed UTF8 artifacts retained/rehashed in full; compressed binary artifacts exact-created and verified through complete strict base64-copy readback/decode/hash, not directbinary readback.",
+  "inherited_non_evidence_differences_preserved": true,
+  "implementation_source_merge_forbidden": true,
+  "scope": "Immutable evidence snapshot only; no native acceptance or ref action."
+}

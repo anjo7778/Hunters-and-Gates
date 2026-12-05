@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "exact_retained_regenerated_source_reader_original_job_registration",
+  "commit": "0c8623f8cfa01e1a19f89c6fedb45345edee572b",
+  "tree": "6445662b1171be2eeb0fd33d627f41c410655fa3",
+  "ordered_parents": [
+    "de2bede323f6090b90e2ad4f02c268751f98c4c7"
+  ],
+  "branch": "diagnostic/phase6-retained-regenerated-native-source-20261205",
+  "workflow": ".github/workflows/phase6-retained-regenerated-native-source.yml",
+  "run_id": 47472879640,
+  "job_id": 145525386472,
+  "job_name": "inspect-retained-regenerated-sources",
+  "attempt": 1,
+  "event": "push",
+  "state": "queued",
+  "launch_intent": "b8a88acaab35de396eee04dc554c6dd76b998576",
+  "launch_readback": "d5b0e841cbed73e87e90456b8016bec2b3c3f4db",
+  "filled_contract": "f414b6d0f6f6ee6e79d1fbf3dcde54a02439d852",
+  "retained_copy_artifact": 15911565129,
+  "artifact_consumed": "d8d1ace4ffbe9d03f668ebfd91cd8bf694e9ac22",
+  "original_log_owner": "/root",
+  "original_log_request_budget": 1,
+  "original_log_requests": 0,
+  "scope": "Twelve contemporary regenerated sources; no historical archive recovery, bytecode or runtime acceptance."
+}

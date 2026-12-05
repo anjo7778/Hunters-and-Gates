@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "independent_concrete_regenerated_source_reader_tree_and_ready_fill_review",
+  "status": "clear",
+  "reviewer": "merge_client_acceptance",
+  "candidate": {
+    "commit": "0c8623f8cfa01e1a19f89c6fedb45345edee572b",
+    "tree": "6445662b1171be2eeb0fd33d627f41c410655fa3",
+    "ordered_parents": [
+      "de2bede323f6090b90e2ad4f02c268751f98c4c7"
+    ]
+  },
+  "parent": {
+    "commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+    "tree": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+    "ordered_parents": [
+      "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b"
+    ]
+  },
+  "full_plan": {
+    "size_bytes": 3279239,
+    "sha256": "259434ee2147dbe0a6cc074c345bfe963791a87098946c7d7d7bc5e80f7ea7de",
+    "git_blob": "a3ce221edde06f5a871fd12ac24fe6794ae7282a"
+  },
+  "proof": {
+    "size_bytes": 4547,
+    "sha256": "1ea57a95a1a3c59b6cdefa57fdcbf953e6868294763302a70ae04595fe989308",
+    "git_blob": "65e0be93ba1c66ebe0ba6d4927d4c47a201848f7"
+  },
+  "checker": {
+    "size_bytes": 8687,
+    "sha256": "024892d8c057a17b59b016b67f24d0ae4d3d63cd37a0d9e350bf125f623f9e73",
+    "git_blob": "33a4433d525b99afe485212a4cdce77fde1088ec"
+  },
+  "hash_tree_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "result": [
+    "Fresh complete Git commit and recursive-tree API responses for parent and candidate are untruncated. Every leaf path/mode/type/SHA tuple matches the complete plan, and both roots plus every one of the 941 directory objects per tree independently re-encode to the actual API identities.",
+    "All 7,506 parent leaves are preserved exactly. The only addition is the reviewed ready workflow; there are no replacements or deletions. All 2,654 production leaves and all 21 prior workflows are unchanged; the candidate has 7,507 leaves and 22 workflows.",
+    "The candidate has exactly the stated de2bede parent, whose exact ordered parent is 0c3c9fb. The API parent and tree identities match the plan, source spec and helper source-role contract.",
+    "The ready workflow and ready spec each reverse byte-for-byte to their frozen pending versions by the sole ready false-to-true boolean change. Complete Python embedding and embedded ready spec match their standalone bytes. Producer 02c9 and decoder c24c remain unchanged.",
+    "All five canonical source pins from the reviewed decoder exist with the exact fixed blob identities in both actual trees. The source event is push_head on de2bede, not a PR test merge.",
+    "The fixed new retained copy is artifact 15911565129. The previously acquired artifact 15908906435 stays explicitly forbidden for reacquisition. The current 7cb486 regenerated source archive is not relabelled as historical cc2300 recovery."
+  ],
+  "counts": {
+    "base_leaves": 7506,
+    "candidate_leaves": 7507,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7506,
+    "added": 1,
+    "replaced": 0,
+    "removed": 0,
+    "production_preserved": 2654,
+    "prior_workflows_preserved": 21,
+    "candidate_workflows": 22
+  },
+  "only_addition": {
+    "path": ".github/workflows/phase6-retained-regenerated-native-source.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9be719386123ed391eb482ad58d31dbdbca31339"
+  },
+  "ready_workflow": {
+    "size_bytes": 49619,
+    "sha256": "47dbb2b4c1f22964cca09300885e79e7f85b4a8d5e6970a426eb2f95fad2e033",
+    "git_blob": "9be719386123ed391eb482ad58d31dbdbca31339"
+  },
+  "ready_spec": {
+    "size_bytes": 5000,
+    "sha256": "c20d1d17441b5ae1795b54f55aa6da72e19502183b95fb3aecb49d58fd381ca9",
+    "git_blob": "9ad35a478a3d79dbfea7dd190f92889340646d2e"
+  },
+  "pending_workflow": "897e6073db76c21d826c5a942d2450b11d83a638",
+  "pending_spec": "fd87523d7010971ef1dc771439007f1bd2de33de",
+  "producer": {
+    "size_bytes": 36886,
+    "sha256": "f72f7068906908c8d9d7ef029ed08fdf543c6fb68d04f20912e686a24c4bb04e",
+    "git_blob": "02c9eb4ea397a80673d20c5cf6a61b611f9ffb4a"
+  },
+  "decoder": {
+    "size_bytes": 29300,
+    "sha256": "e8e52c77b406e4e4ac2feaba74f58af18e10341a0f9c581027c4741bce12d383",
+    "git_blob": "c24c2f88d22d9ad5fa6cb437e483a0bf0448a9b2"
+  },
+  "prior_decoder_semantic_peer": "e106c63729075f40655ce0f5bd6cc5e36f684c19",
+  "final_author_contract": "b7a2924af362d817612a24d57910322597ff4bad",
+  "final_author_evidence_map": "2bb87864857ae3a682bbecd278d299a6942df18a",
+  "method": "Pure V8 static source/composition verification. Actual API tuples and directory encodings were checked; this does not claim every unchanged leaf body was newly downloaded. The proof records hashes of full fresh API responses without claiming those raw responses were uploaded as evidence blobs.",
+  "limits": [
+    "This is immutable source/tree/ready-fill clearance, not a successful acquisition, runtime qualification or native acceptance.",
+    "No original Actions log or artifact endpoint, archive download, ref mutation, launch, Java/native execution, decoder factory or log parsing was performed in this peer.",
+    "Root retains acquisition-budget, branch, actual helper run/job, terminal state and original-log custody ownership. Those future actual bindings require root's separate check.",
+    "All prior decoder limits remain: 12 complete current source frames plus receipts, exact manifest omission under the unchanged 4 MiB transport bound, strict byte/hash checks, and no historical or installed-bytecode equivalence claim."
+  ]
+}

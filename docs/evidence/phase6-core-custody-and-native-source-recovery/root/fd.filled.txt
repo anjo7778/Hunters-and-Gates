@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "root_filled_complete_ferry_prepared_door_retention_qualification",
+  "ready": true,
+  "source_parent": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "source_role": "push_head",
+  "workflow_path": ".github/workflows/phase6-ferry-prepared-door-retention.yml",
+  "push_branch": "diagnostic/phase6-ferry-prepared-door-retention-20261205",
+  "workflow": {
+    "size_bytes": 2754,
+    "sha256": "2b83e653da35c54188967c46d904075a6dbbed7da2553c900944663767d037dc",
+    "git_blob": "fbab874036bc0a131130b3cd52b796264c9aba18",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "source_map": "6d9e01203c19c89cf370cc8ac7c3c5578009cbce",
+  "source_manifest": "b2aaa51bcf9ec98cec4badfbef42d6a330fd2e8b",
+  "source_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e",
+  "baseline_workflow": "45a413b108ce26512711380a5230b3a7716e48f5",
+  "whole_original_job": {
+    "size_bytes": 2466,
+    "sha256": "0d03e0213b69f76ef71496fff4ee5b37a8712577cdc36241f48a3bc09b36b62d",
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8"
+  },
+  "derivation": {
+    "size_bytes": 1350,
+    "sha256": "4d4bd2346a57b6855e1c8091b2e8fe24ec43caa45130ce57ca352fb7ad8c795b",
+    "git_blob": "64f3afbc8f789b07e18c1bc904aa693b71853c91",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "patch": {
+    "size_bytes": 793,
+    "sha256": "146471a1f79eebd16a6510c98c8887a8d2728e34ff2e5d7ea27e259dfe3e9c65",
+    "git_blob": "2b5f7a7fbade28132934e4f54234631a80326fef",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "checker": {
+    "size_bytes": 3514,
+    "sha256": "07f4c2ad37fa7b2bf2c0e2c114c208be6c14689c0084e449da9742d9b0039bd4",
+    "git_blob": "b45b4817896fdefb8573972816c364552c4bf776",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "proof": {
+    "size_bytes": 2139,
+    "sha256": "06318f619091d66a82d70d5ede0b44b907cb285f4f79ad128114873546a29b88",
+    "git_blob": "d090ec4f8550255356fe9e506a33ed5b93583240",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "actual_commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "actual_tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "actual_run_id": null,
+  "actual_run_attempt": null,
+  "actual_job_id": null,
+  "actual_artifact": null,
+  "source_delta": "One reviewed clientTest replacement only, plus this new isolated wrapper; all inherited observers and prior source files stay unchanged.",
+  "header_only_changes": [
+    "display name",
+    "exact push branch",
+    "non-cancelling concurrency group"
+  ],
+  "full_job_preserved": [
+    "all nine original steps",
+    "45-minute job and 35-minute native command/30-second kill grace",
+    "original full-pack profile and resource limits",
+    "FERRY observation property",
+    "seed 70 / 8 countries / 4096 size / 3 regionals",
+    "native 24-second server pause and same-world reopen",
+    "original strict verifier and actual original-frame requirements",
+    "original collector/upload/pins/permissions/14-day retention"
+  ],
+  "source_peers": [
+    "b4f7d2e8bfd1242ec4c47d98d7d3652c61947b3e",
+    "d7e9313a3ffbbd4ccf82a6f2c8e686df2c17f51f"
+  ],
+  "runtime_qualification": "Pending. This is metadata, not an executable approval gate; root independently binds concrete source/tree and actual run.",
+  "wrapper_peer": "1839438299194314b4bffe93292b2aa6c7a2e591",
+  "ordered_parents": [
+    "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+  ],
+  "pending_contract": "14e630fb389798ba8d881f3f8bf1f6e5c4f7f350",
+  "author_handoff": "cd5bc6c87b6e8ee6c29fcbd42a7e22ddac522ae1",
+  "proofs": {
+    "full_plan": {
+      "size_bytes": 3279678,
+      "sha256": "4e1d8b28ddb232197f20f4fccfdc86a87a79a303d1de5697e208c616b2bc950f",
+      "git_blob": "2ffcd9a7bd251fcc53a19858d27cb2c163732a7d"
+    },
+    "root_source": "905835e445fc04ba25be14c683836c8ec4cb58fc",
+    "root_wrapper": "fd4dc144302282006590a62497fb934f2984a30a",
+    "root_actual_tree": "995f16aa01a7d9373375f24ef0b3fae2172afc70",
+    "independent_tree": "7312addb9400c58528da1ace288ad6d66d47dfdd",
+    "independent_tree_proof": "2176cd7ecebd534747fd3a99aba8135092235036"
+  },
+  "preservation": {
+    "base_leaves": 7507,
+    "candidate_leaves": 7508,
+    "preserved": 7506,
+    "replacements": 1,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "actual_failure": {
+    "commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+    "run": 47461937434,
+    "job": 145489336418,
+    "original_log": "14ccb7306268c1a21e1c93136d23fbe969aa113c",
+    "whole_report": "701d29e1d95ef8092914d21ac61d72f54be2bea2",
+    "whole_protocol": "875b39cd8fd8ef029e9c669d07bdc7ca0eab8d96",
+    "watchdog": "5300a2c6f8f607423f76927d5ded6d16307e8b0d",
+    "transition_union": "24e8b0956a4c731454d1b48b7c34e2079dcf0a0b",
+    "scope": "Observed preparation replacement by competing eligible doors; separate prospective actual-radius risk. Original native-schedule deadline failure remains."
+  },
+  "original_log": {
+    "owner": "/root",
+    "maximum": 1,
+    "requests": 0,
+    "run_id": null,
+    "job_id": null,
+    "attempt": null
+  },
+  "original_artifact_requests": 0,
+  "native_acceptance_granted": false,
+  "scope": "Exact isolated FERRY fixture source plus fulloriginaljob. No broader acceptance, production change or deadline relaxation."
+}

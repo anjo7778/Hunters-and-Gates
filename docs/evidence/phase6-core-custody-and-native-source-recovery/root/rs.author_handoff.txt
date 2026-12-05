@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "final_retained_current_regenerated_source_reader_handoff",
+  "status": "frozen_code_and_both_content_peers_clear__root_concrete_tree_and_acquisition_pending",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_map": {
+    "size_bytes": 660,
+    "sha256": "37907cbc99dab563ac078062e32e7b9568dcbc16fc784d1e85d8074b61c3534d",
+    "git_blob": "5fd600fef2b3c12b493ee1fd8f1eeafcc79dfb11"
+  },
+  "evidence_map": {
+    "size_bytes": 8512,
+    "sha256": "6b42c09f1cb48c8b7bfb90c16595ea2a272e289785fd509b84c58d236971d128",
+    "git_blob": "2bb87864857ae3a682bbecd278d299a6942df18a"
+  },
+  "manifest": {
+    "size_bytes": 4779,
+    "sha256": "21851e3f838a77706e7c7027a1f2bb998b683c0c288529facf93f6a5d1eadf55",
+    "git_blob": "31839e791e6b4ccc922c29cba5fe3233dc69ef53"
+  },
+  "contract": {
+    "size_bytes": 8256,
+    "sha256": "1b584c47e4ad41601a7b63ed54a6f0c4668bbafc2ef6bf99fa650fc607edace3",
+    "git_blob": "b7a2924af362d817612a24d57910322597ff4bad"
+  },
+  "files": [
+    {
+      "role": "producer",
+      "size_bytes": 36886,
+      "sha256": "f72f7068906908c8d9d7ef029ed08fdf543c6fb68d04f20912e686a24c4bb04e",
+      "git_blob": "02c9eb4ea397a80673d20c5cf6a61b611f9ffb4a"
+    },
+    {
+      "role": "workflow",
+      "size_bytes": 49620,
+      "sha256": "9d660f5d0b0ee345ec0f7afd89fba8d3b0b91d7b877ab7563cb1d9b110e76474",
+      "git_blob": "897e6073db76c21d826c5a942d2450b11d83a638"
+    },
+    {
+      "role": "spec",
+      "size_bytes": 5001,
+      "sha256": "cf76b7a1815a6d29b75701909af7a1ee5f7d9ed1b729c68bdd17ffead2bd575a",
+      "git_blob": "fd87523d7010971ef1dc771439007f1bd2de33de"
+    },
+    {
+      "role": "decoder",
+      "size_bytes": 29300,
+      "sha256": "e8e52c77b406e4e4ac2feaba74f58af18e10341a0f9c581027c4741bce12d383",
+      "git_blob": "c24c2f88d22d9ad5fa6cb437e483a0bf0448a9b2"
+    }
+  ],
+  "source_parent": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "branch": "diagnostic/phase6-retained-regenerated-native-source-20261205",
+  "workflow_path": ".github/workflows/phase6-retained-regenerated-native-source.yml",
+  "producer_peer": "78fc226e4f50533c0ff9096b8a912bf07eefd485",
+  "decoder_peer": "e106c63729075f40655ce0f5bd6cc5e36f684c19",
+  "original_ownership": {
+    "owner": "root",
+    "new_retained_copy_artifact_id": 15911565129,
+    "acquisitions_at_metadata_binding": 0,
+    "maximum_attempts": 1,
+    "original_actions_logs_requested_by_author": 0,
+    "original_artifacts_requested_by_author": 0,
+    "spent_underlying_artifact_id": 15908906435,
+    "underlying_original_retry_forbidden": true
+  },
+  "ready": false,
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "run": null,
+  "job": null,
+  "source_unchanged_after_peers": true,
+  "source_claim": "Current regenerated source only; no historical member identity, historical whole-archive recovery, installed bytecode equivalence or runtime acceptance.",
+  "next_action": "Root may form the additive concrete workflow tree, fill only ready, obtain independent complete tree/parent review, then separately acquire the one fixed retained copy and one original helper log. This handoff performs none of those actions."
+}

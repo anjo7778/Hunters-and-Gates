@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "exact_ferry_absent_branch_create_readback",
+  "intent": "9bbe66ea8ad2dc294fac7a3cdf235dfb3e77ce3e",
+  "response": {
+    "branch": "diagnostic/phase6-ferry-prepared-door-retention-20261205"
+  },
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-ferry-prepared-door-retention-20261205",
+    "node_id": "REF_kwDOWB8r6NoAQ3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtZmVycnktcHJlcGFyZWQtZG9vci1yZXRlbnRpb24tMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-ferry-prepared-door-retention-20261205",
+    "object": {
+      "sha": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+    }
+  },
+  "verified_commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "verified_tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "ordered_parents": [
+    "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+  ]
+}

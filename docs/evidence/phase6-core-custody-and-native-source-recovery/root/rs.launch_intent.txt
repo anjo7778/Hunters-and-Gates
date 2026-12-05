@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "atomic_absent_branch_fixed_retained_copy_inspection_launch",
+  "branch": "diagnostic/phase6-retained-regenerated-native-source-20261205",
+  "commit": "0c8623f8cfa01e1a19f89c6fedb45345edee572b",
+  "tree": "6445662b1171be2eeb0fd33d627f41c410655fa3",
+  "ordered_parents": [
+    "de2bede323f6090b90e2ad4f02c268751f98c4c7"
+  ],
+  "filled_contract": "f414b6d0f6f6ee6e79d1fbf3dcde54a02439d852",
+  "full_plan": "a3ce221edde06f5a871fd12ac24fe6794ae7282a",
+  "root_tree": "d89786c661ee2d100708d99f94d2563ac1502098",
+  "independent_tree": "d5e3ac2c48efd12ca7e0f4283b2e2af11abb9f6b",
+  "artifact": {
+    "id": 15911565129,
+    "bytes": 17198684,
+    "sha256": "5cde0638460e8dad10206cc34bd919c3d1a798e412f62745d9cfc13a95cea2f2",
+    "maximum": 1,
+    "owner": "/root",
+    "scope": "new_retained_copy"
+  },
+  "original_helper_log": {
+    "owner": "/root",
+    "maximum": 1,
+    "requests": 0
+  },
+  "action": "New branch after fresh404absence. Spend new retained-copy ZIP budget before launch; never retry spent underlying original."
+}

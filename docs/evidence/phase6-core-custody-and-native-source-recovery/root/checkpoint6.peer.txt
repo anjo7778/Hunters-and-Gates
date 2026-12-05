@@ -1,0 +1,27 @@
+# Independent additive Phase 6 evidence checkpoint 6 tree review
+
+Status: CLEAR with the explicitly authorized complete-index reconstruction.
+
+Candidate 0d05aebf4c9de9a8aa79e3958e019ff763a9b8ec has root 1d202266993342bdfd926f4aa06c6296b1930562 and sole ordered parent af7a40cde24cf87674238cafd20691a1a40924fa. Fresh parent metadata confirms root 66d647093c87be167517d795e256c53bfcfa02ba and sole parent b2dd2ee2d2a32bb206c44b1c59db6df5c3a94406.
+
+## Read limitation and reconstruction
+
+The single requested read of full plan b569ce20c716192a65afc6621006ce7a4cbafe17 returned Transport closed with no structured text. It was not retried. The announced 4,092,927-byte plan and SHA256 63cae0bb38c3eef94b44afd55fa4671e868270c1877cb842d5d185d7dfbf920f were therefore not independently rehashed. Exact failed-read receipt: 347667f5df3cb363553e4762f61d19535f94e9f1.
+
+Root explicitly authorized reconstruction from the fresh complete parent plus the full frozen index and README. Both fresh recursive trees were untruncated. Complete index 766d5334c17258bb37c067258e3deba89395873b (97,576 bytes) and README 11de22953bbbd8dc165040a1dd1922173ae42222 (4,071 bytes) were fetched and independently rehashed.
+
+All 220 unique indexed entries, plus the exact INDEX.json and README.md additions under docs/evidence/phase6-drop-pickup-and-source-mismatch, reconstruct all 9,259 actual candidate path/mode/type/blob tuples from the 9,037 complete parent leaves. No changed path or unindexed extra is omitted from the comparison. The declared 220-file total 18,572,761 bytes equals the sum of the individual index rows, and every actual blob size/hash at those paths agrees.
+
+## Full Git object and preservation checks
+
+Independent Git tree-object reencoding reproduces every 1,163 parent directory and 1,175 candidate directories, including both roots. The reconstructed complete expected leaf set independently yields the exact actual candidate root and every candidate directory hash.
+
+All 9,037 parent leaves remain byte-identity exact. The only delta is 222 new docs/evidence leaves: no replacements, deletions, production edits, test edits, resources or active-workflow changes. All 19 inherited workflow leaves are preserved. The README correctly retains the evidence branch's inherited non-evidence differences and forbids treating it as an implementation overlay.
+
+The index cutoff remains 2026-12-05 02:46:44 UTC. Later independent LAST8 preparation-analysis paths are absent as requested. Running/queued observations in the frozen README are not rewritten or promoted to later outcomes.
+
+## Proof and scope
+
+Independent proof: 50521fd38c86ced2b4c7cc7f474adb3e8a44e6c3. Reproducible checker: 21cec79b176770000be9bd2d0a3fe28868336900. Thirty-three aggregate checks cover complete actual trees, ordered parents, all index references/sizes, all directory hashes, the exact delta and explicit fallback boundary.
+
+This review did not reread all 18.57 MB of indexed original content bodies. Their complete original UTF-8 and binary/base64 custody proofs remain the separately saved owner evidence. This peer verifies the complete referenced Git tree and declared sizes, not a new direct binary readback, original log/archive acquisition, source qualification or release acceptance. No refs, original endpoints, native runtime or source edits occurred.

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "root_original_ferry_wrapper_header_only_review",
+  "base": {
+    "size_bytes": 2724,
+    "sha256": "d0c4c34b3944a1ff3db77b1ee9a7312a3b01d9076ea792868b6d7a4d41735078",
+    "git_blob": "45a413b108ce26512711380a5230b3a7716e48f5"
+  },
+  "candidate": {
+    "size_bytes": 2754,
+    "sha256": "2b83e653da35c54188967c46d904075a6dbbed7da2553c900944663767d037dc",
+    "git_blob": "fbab874036bc0a131130b3cd52b796264c9aba18"
+  },
+  "derivation": "64f3afbc8f789b07e18c1bc904aa693b71853c91",
+  "three_spans_forward_reverse": true,
+  "whole_jobs_exact": {
+    "size_bytes": 2466,
+    "sha256": "0d03e0213b69f76ef71496fff4ee5b37a8712577cdc36241f48a3bc09b36b62d",
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8"
+  },
+  "declared_steps": 9,
+  "branch": "diagnostic/phase6-ferry-prepared-door-retention-20261205",
+  "path": ".github/workflows/phase6-ferry-prepared-door-retention.yml",
+  "independent_peer": "1839438299194314b4bffe93292b2aa6c7a2e591",
+  "scope": "Onlyname/pushbranch/concurrency;fullpack/resourceflags/nativecommands/original24spauseandrequire-clock-pause strictgate/45mjob/35mcommand preserved exactly."
+}

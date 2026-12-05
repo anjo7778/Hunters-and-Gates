@@ -1,0 +1,1328 @@
+{
+  "schema": 1,
+  "kind": "complete_original_ferry_preparation_report_and_first8_literal_selection",
+  "source_commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "original_report": {
+    "size_bytes": 148208,
+    "sha256": "c1e5dc8bcced2b45466c9d9213aa118d9b40f573f90e295c840f791ed2fde2fc",
+    "git_blob": "701d29e1d95ef8092914d21ac61d72f54be2bea2"
+  },
+  "original_watchdog": {
+    "size_bytes": 17841,
+    "sha256": "e621a830da8448a370d06e852e018620a0d10ab03fbadc24696cf2381ed4762b",
+    "git_blob": "5300a2c6f8f607423f76927d5ded6d16307e8b0d"
+  },
+  "original_native_joblog": {
+    "size_bytes": 975601,
+    "sha256": "75c802179e83752dbd8bbf5a6665c8a20796c2d2e2cda695ea1fb6948d542868",
+    "git_blob": "14ccb7306268c1a21e1c93136d23fbe969aa113c"
+  },
+  "recovery_proof": "4224c19c60fad5c94effa9f203d8467698752318",
+  "report_fields": [
+    {
+      "field": "status",
+      "start_byte": 29,
+      "end_byte": 37,
+      "start_line": 3,
+      "end_line": 3,
+      "text": "\"failed\""
+    },
+    {
+      "field": "source_commit",
+      "start_byte": 58,
+      "end_byte": 100,
+      "start_line": 4,
+      "end_line": 4,
+      "text": "\"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\""
+    },
+    {
+      "field": "recorded_at",
+      "start_byte": 119,
+      "end_byte": 151,
+      "start_line": 5,
+      "end_line": 5,
+      "text": "\"2026-12-05T01:46:30.920889963Z\""
+    },
+    {
+      "field": "current_step",
+      "start_byte": 171,
+      "end_byte": 238,
+      "start_line": 6,
+      "end_line": 6,
+      "text": "\"walk through the actual native open doors for coastal_ferry leg 1\""
+    },
+    {
+      "field": "error",
+      "start_byte": 251,
+      "end_byte": 320,
+      "start_line": 7,
+      "end_line": 7,
+      "text": "\"Disposable city fixture watchdog: native-schedule deadline exceeded\""
+    },
+    {
+      "field": "watchdog",
+      "start_byte": 147884,
+      "end_byte": 148206,
+      "start_line": 5086,
+      "end_line": 5095,
+      "text": "{\n    \"reason\": \"native-schedule\",\n    \"step_sequence\": 47,\n    \"step_elapsed_ms\": 38,\n    \"total_elapsed_ms\": 726492,\n    \"step_limit_ms\": 240000,\n    \"total_limit_ms\": 2700000,\n    \"diagnostic_file\": \"diagnostic-watchdog-modern-smoke.txt\",\n    \"evidence_scope\": \"last completed report; no post-timeout world queries\"\n  }"
+    },
+    {
+      "field": "native_waits",
+      "start_byte": 27816,
+      "end_byte": 71802,
+      "start_line": 1125,
+      "end_line": 2668,
+      "text": "{\n    \"coastal_ferry\": {\n      \"entry_native_millis\": 1796434629393,\n      \"stop_grace_millis\": 10000,\n      \"final_client_visibility\": {},\n      \"budget_ticks\": 8769,\n      \"schema\": 1,\n      \"entry_server_tick\": 564,\n      \"entry_fleet\": [\n        {\n          \"siding\": \"8098672736667306119\",\n          \"current_platform\": \"0\",\n          \"door_multiplier\": -1,\n          \"vehicle\": \"-1541324691034685594\",\n          \"on_route\": false,\n          \"next_route\": \"0\",\n          \"head\": [\n            2943.0,\n            63.0,\n            -1575.5\n          ],\n          \"next_platform\": \"0\",\n          \"current_route\": \"0\"\n        },\n        {\n          \"siding\": \"-5979277201130571124\",\n          \"current_platform\": \"0\",\n          \"door_multiplier\": -1,\n          \"vehicle\": \"2363642810692157641\",\n          \"on_route\": false,\n          \"next_route\": \"0\",\n          \"head\": [\n            2927.0,\n            63.0,\n            -1671.5\n          ],\n          \"next_platform\": \"0\",\n          \"current_route\": \"0\"\n        }\n      ],\n      \"quantum_millis\": 50,\n      \"schedule_revalidations\": 211,\n      \"rotation_millis\": 438449,\n      \"budget_millis\": 438450,\n      \"native_transport_mode\": \"BOAT\",\n      \"final_fleet\": [\n        {\n          \"siding\": \"8098672736667306119\",\n          \"current_platform\": \"2762400051391007414\",\n          \"door_multiplier\": -1,\n          \"vehicle\": \"-1541324691034685594\",\n          \"on_route\": false,\n          \"next_route\": \"1445749655785454749\",\n          \"head\": [\n            2943.0,\n            63.0,\n            -1575.5\n          ],\n          \"next_platform\": \"2762400051391007414\",\n          \"current_route\": \"0\"\n        },\n        {\n          \"siding\": \"-5979277201130571124\",\n          \"current_platform\": \"3377904327237898182\",\n          \"door_multiplier\": -1,\n          \"vehicle\": \"2363642810692157641\",\n          \"on_route\": false,\n          \"next_route\": \"6456240991227426451\",\n          \"head\": [\n            2927.0,\n            63.0,\n            -1671.5\n          ],\n          \"next_platform\": \"3377904327237898182\",\n          \"current_route\": \"0\"\n        }\n      ],\n      \"residual_millis\": 0,\n      \"policy\": \"finite_native_ferry_rotation_v1\",\n      \"deadline_native_millis\": 1796435067843,\n      \"progress\": [\n        {\n          \"wall_elapsed_millis\": 0,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 564,\n          \"native_millis\": 1796434629393\n        },\n        {\n          \"wall_elapsed_millis\": 2052,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 773,\n          \"native_millis\": 1796434639843\n        },\n        {\n          \"wall_elapsed_millis\": 4056,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 813,\n          \"native_millis\": 1796434641843\n        },\n        {\n          \"wall_elapsed_millis\": 6102,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 854,\n          \"native_millis\": 1796434643893\n        },\n        {\n          \"wall_elapsed_millis\": 8098,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 894,\n          \"native_millis\": 1796434645893\n        },\n        {\n          \"wall_elapsed_millis\": 10149,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 935,\n          \"native_millis\": 1796434647943\n        },\n        {\n          \"wall_elapsed_millis\": 12132,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 973,\n          \"native_millis\": 1796434649843\n        },\n        {\n          \"wall_elapsed_millis\": 14237,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1016,\n          \"native_millis\": 1796434651993\n        },\n        {\n          \"wall_elapsed_millis\": 16203,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1056,\n          \"native_millis\": 1796434653993\n        },\n        {\n          \"wall_elapsed_millis\": 18249,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1097,\n          \"native_millis\": 1796434656043\n        },\n        {\n          \"wall_elapsed_millis\": 20349,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1139,\n          \"native_millis\": 1796434658143\n        },\n        {\n          \"wall_elapsed_millis\": 22348,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1179,\n          \"native_millis\": 1796434660143\n        },\n        {\n          \"wall_elapsed_millis\": 24403,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1220,\n          \"native_millis\": 1796434662193\n        },\n        {\n          \"wall_elapsed_millis\": 26447,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1260,\n          \"native_millis\": 1796434664193\n        },\n        {\n          \"wall_elapsed_millis\": 28499,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1302,\n          \"native_millis\": 1796434666293\n        },\n        {\n          \"wall_elapsed_millis\": 30534,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1342,\n          \"native_millis\": 1796434668293\n        },\n        {\n          \"wall_elapsed_millis\": 32603,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1384,\n          \"native_millis\": 1796434670393\n        },\n        {\n          \"wall_elapsed_millis\": 34648,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1425,\n          \"native_millis\": 1796434672443\n        },\n        {\n          \"wall_elapsed_millis\": 36749,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1467,\n          \"native_millis\": 1796434674543\n        },\n        {\n          \"wall_elapsed_millis\": 38748,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1507,\n          \"native_millis\": 1796434676543\n        },\n        {\n          \"wall_elapsed_millis\": 40849,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1549,\n          \"native_millis\": 1796434678643\n        },\n        {\n          \"wall_elapsed_millis\": 42899,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1590,\n          \"native_millis\": 1796434680693\n        },\n        {\n          \"wall_elapsed_millis\": 44961,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1631,\n          \"native_millis\": 1796434682743\n        },\n        {\n          \"wall_elapsed_millis\": 46948,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1671,\n          \"native_millis\": 1796434684743\n        },\n        {\n          \"wall_elapsed_millis\": 48998,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1712,\n          \"native_millis\": 1796434686793\n        },\n        {\n          \"wall_elapsed_millis\": 51051,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1753,\n          \"native_millis\": 1796434688843\n        },\n        {\n          \"wall_elapsed_millis\": 53101,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1794,\n          \"native_millis\": 1796434690893\n        },\n        {\n          \"wall_elapsed_millis\": 55100,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1834,\n          \"native_millis\": 1796434692893\n        },\n        {\n          \"wall_elapsed_millis\": 57148,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1875,\n          \"native_millis\": 1796434694943\n        },\n        {\n          \"wall_elapsed_millis\": 59200,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1916,\n          \"native_millis\": 1796434696993\n        },\n        {\n          \"wall_elapsed_millis\": 61198,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1956,\n          \"native_millis\": 1796434698993\n        },\n        {\n          \"wall_elapsed_millis\": 63201,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 1996,\n          \"native_millis\": 1796434700993\n        },\n        {\n          \"wall_elapsed_millis\": 65299,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2038,\n          \"native_millis\": 1796434703093\n        },\n        {\n          \"wall_elapsed_millis\": 67351,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2079,\n          \"native_millis\": 1796434705143\n        },\n        {\n          \"wall_elapsed_millis\": 69350,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2119,\n          \"native_millis\": 1796434707143\n        },\n        {\n          \"wall_elapsed_millis\": 71399,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2160,\n          \"native_millis\": 1796434709193\n        },\n        {\n          \"wall_elapsed_millis\": 73452,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2201,\n          \"native_millis\": 1796434711243\n        },\n        {\n          \"wall_elapsed_millis\": 75570,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2243,\n          \"native_millis\": 1796434713343\n        },\n        {\n          \"wall_elapsed_millis\": 77648,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2285,\n          \"native_millis\": 1796434715443\n        },\n        {\n          \"wall_elapsed_millis\": 79706,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2326,\n          \"native_millis\": 1796434717493\n        },\n        {\n          \"wall_elapsed_millis\": 81748,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2367,\n          \"native_millis\": 1796434719543\n        },\n        {\n          \"wall_elapsed_millis\": 83754,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2407,\n          \"native_millis\": 1796434721543\n        },\n        {\n          \"wall_elapsed_millis\": 85799,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2448,\n          \"native_millis\": 1796434723593\n        },\n        {\n          \"wall_elapsed_millis\": 87848,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2489,\n          \"native_millis\": 1796434725643\n        },\n        {\n          \"wall_elapsed_millis\": 89848,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2529,\n          \"native_millis\": 1796434727643\n        },\n        {\n          \"wall_elapsed_millis\": 91912,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2570,\n          \"native_millis\": 1796434729693\n        },\n        {\n          \"wall_elapsed_millis\": 93948,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2611,\n          \"native_millis\": 1796434731743\n        },\n        {\n          \"wall_elapsed_millis\": 95949,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2651,\n          \"native_millis\": 1796434733743\n        },\n        {\n          \"wall_elapsed_millis\": 97971,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2691,\n          \"native_millis\": 1796434735743\n        },\n        {\n          \"wall_elapsed_millis\": 100054,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2733,\n          \"native_millis\": 1796434737843\n        },\n        {\n          \"wall_elapsed_millis\": 102099,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2774,\n          \"native_millis\": 1796434739893\n        },\n        {\n          \"wall_elapsed_millis\": 104098,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2814,\n          \"native_millis\": 1796434741893\n        },\n        {\n          \"wall_elapsed_millis\": 106098,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2854,\n          \"native_millis\": 1796434743893\n        },\n        {\n          \"wall_elapsed_millis\": 108181,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2895,\n          \"native_millis\": 1796434745943\n        },\n        {\n          \"wall_elapsed_millis\": 110178,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2936,\n          \"native_millis\": 1796434747993\n        },\n        {\n          \"wall_elapsed_millis\": 112218,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 2977,\n          \"native_millis\": 1796434750043\n        },\n        {\n          \"wall_elapsed_millis\": 114221,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3017,\n          \"native_millis\": 1796434752043\n        },\n        {\n          \"wall_elapsed_millis\": 116245,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3057,\n          \"native_millis\": 1796434754043\n        },\n        {\n          \"wall_elapsed_millis\": 118301,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3099,\n          \"native_millis\": 1796434756143\n        },\n        {\n          \"wall_elapsed_millis\": 120338,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3139,\n          \"native_millis\": 1796434758143\n        },\n        {\n          \"wall_elapsed_millis\": 122346,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3179,\n          \"native_millis\": 1796434760143\n        },\n        {\n          \"wall_elapsed_millis\": 124377,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3220,\n          \"native_millis\": 1796434762193\n        },\n        {\n          \"wall_elapsed_millis\": 126442,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3261,\n          \"native_millis\": 1796434764243\n        },\n        {\n          \"wall_elapsed_millis\": 128494,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3302,\n          \"native_millis\": 1796434766293\n        },\n        {\n          \"wall_elapsed_millis\": 130496,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3342,\n          \"native_millis\": 1796434768293\n        },\n        {\n          \"wall_elapsed_millis\": 132549,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3384,\n          \"native_millis\": 1796434770393\n        },\n        {\n          \"wall_elapsed_millis\": 134592,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3424,\n          \"native_millis\": 1796434772393\n        },\n        {\n          \"wall_elapsed_millis\": 136600,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3465,\n          \"native_millis\": 1796434774443\n        },\n        {\n          \"wall_elapsed_millis\": 138626,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3505,\n          \"native_millis\": 1796434776443\n        },\n        {\n          \"wall_elapsed_millis\": 140652,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3546,\n          \"native_millis\": 1796434778493\n        },\n        {\n          \"wall_elapsed_millis\": 142701,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3587,\n          \"native_millis\": 1796434780543\n        },\n        {\n          \"wall_elapsed_millis\": 144742,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3627,\n          \"native_millis\": 1796434782543\n        },\n        {\n          \"wall_elapsed_millis\": 146748,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3668,\n          \"native_millis\": 1796434784593\n        },\n        {\n          \"wall_elapsed_millis\": 148800,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3709,\n          \"native_millis\": 1796434786643\n        },\n        {\n          \"wall_elapsed_millis\": 150850,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3750,\n          \"native_millis\": 1796434788693\n        },\n        {\n          \"wall_elapsed_millis\": 152904,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3791,\n          \"native_millis\": 1796434790743\n        },\n        {\n          \"wall_elapsed_millis\": 154943,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3831,\n          \"native_millis\": 1796434792743\n        },\n        {\n          \"wall_elapsed_millis\": 156985,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3872,\n          \"native_millis\": 1796434794793\n        },\n        {\n          \"wall_elapsed_millis\": 159104,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3915,\n          \"native_millis\": 1796434796943\n        },\n        {\n          \"wall_elapsed_millis\": 161106,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3955,\n          \"native_millis\": 1796434798943\n        },\n        {\n          \"wall_elapsed_millis\": 163178,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 3996,\n          \"native_millis\": 1796434800993\n        },\n        {\n          \"wall_elapsed_millis\": 165182,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4036,\n          \"native_millis\": 1796434802993\n        },\n        {\n          \"wall_elapsed_millis\": 167234,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4077,\n          \"native_millis\": 1796434805043\n        },\n        {\n          \"wall_elapsed_millis\": 169265,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4118,\n          \"native_millis\": 1796434807093\n        },\n        {\n          \"wall_elapsed_millis\": 171299,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4159,\n          \"native_millis\": 1796434809143\n        },\n        {\n          \"wall_elapsed_millis\": 173341,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4199,\n          \"native_millis\": 1796434811143\n        },\n        {\n          \"wall_elapsed_millis\": 175401,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4241,\n          \"native_millis\": 1796434813243\n        },\n        {\n          \"wall_elapsed_millis\": 177453,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4282,\n          \"native_millis\": 1796434815293\n        },\n        {\n          \"wall_elapsed_millis\": 179501,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4323,\n          \"native_millis\": 1796434817343\n        },\n        {\n          \"wall_elapsed_millis\": 181503,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4363,\n          \"native_millis\": 1796434819343\n        },\n        {\n          \"wall_elapsed_millis\": 183553,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4404,\n          \"native_millis\": 1796434821393\n        },\n        {\n          \"wall_elapsed_millis\": 185582,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4444,\n          \"native_millis\": 1796434823393\n        },\n        {\n          \"wall_elapsed_millis\": 187600,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4485,\n          \"native_millis\": 1796434825443\n        },\n        {\n          \"wall_elapsed_millis\": 189634,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4525,\n          \"native_millis\": 1796434827443\n        },\n        {\n          \"wall_elapsed_millis\": 191663,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4566,\n          \"native_millis\": 1796434829493\n        },\n        {\n          \"wall_elapsed_millis\": 193675,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4606,\n          \"native_millis\": 1796434831493\n        },\n        {\n          \"wall_elapsed_millis\": 195700,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4647,\n          \"native_millis\": 1796434833543\n        },\n        {\n          \"wall_elapsed_millis\": 197730,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4687,\n          \"native_millis\": 1796434835543\n        },\n        {\n          \"wall_elapsed_millis\": 199733,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4727,\n          \"native_millis\": 1796434837543\n        },\n        {\n          \"wall_elapsed_millis\": 201750,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4768,\n          \"native_millis\": 1796434839593\n        },\n        {\n          \"wall_elapsed_millis\": 203788,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4808,\n          \"native_millis\": 1796434841593\n        },\n        {\n          \"wall_elapsed_millis\": 205816,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4849,\n          \"native_millis\": 1796434843643\n        },\n        {\n          \"wall_elapsed_millis\": 207830,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4889,\n          \"native_millis\": 1796434845643\n        },\n        {\n          \"wall_elapsed_millis\": 209852,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4930,\n          \"native_millis\": 1796434847693\n        },\n        {\n          \"wall_elapsed_millis\": 211894,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 4970,\n          \"native_millis\": 1796434849693\n        },\n        {\n          \"wall_elapsed_millis\": 213943,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5011,\n          \"native_millis\": 1796434851743\n        },\n        {\n          \"wall_elapsed_millis\": 215946,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5051,\n          \"native_millis\": 1796434853743\n        },\n        {\n          \"wall_elapsed_millis\": 217945,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5091,\n          \"native_millis\": 1796434855743\n        },\n        {\n          \"wall_elapsed_millis\": 219987,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5132,\n          \"native_millis\": 1796434857793\n        },\n        {\n          \"wall_elapsed_millis\": 222035,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5173,\n          \"native_millis\": 1796434859843\n        },\n        {\n          \"wall_elapsed_millis\": 224036,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5213,\n          \"native_millis\": 1796434861843\n        },\n        {\n          \"wall_elapsed_millis\": 226036,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5253,\n          \"native_millis\": 1796434863843\n        },\n        {\n          \"wall_elapsed_millis\": 228094,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5294,\n          \"native_millis\": 1796434865893\n        },\n        {\n          \"wall_elapsed_millis\": 230154,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5336,\n          \"native_millis\": 1796434867993\n        },\n        {\n          \"wall_elapsed_millis\": 232176,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5376,\n          \"native_millis\": 1796434869993\n        },\n        {\n          \"wall_elapsed_millis\": 234190,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5416,\n          \"native_millis\": 1796434871993\n        },\n        {\n          \"wall_elapsed_millis\": 236195,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5456,\n          \"native_millis\": 1796434873993\n        },\n        {\n          \"wall_elapsed_millis\": 238253,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5498,\n          \"native_millis\": 1796434876093\n        },\n        {\n          \"wall_elapsed_millis\": 240276,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5538,\n          \"native_millis\": 1796434878093\n        },\n        {\n          \"wall_elapsed_millis\": 242302,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5579,\n          \"native_millis\": 1796434880143\n        },\n        {\n          \"wall_elapsed_millis\": 244351,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5620,\n          \"native_millis\": 1796434882193\n        },\n        {\n          \"wall_elapsed_millis\": 246379,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5660,\n          \"native_millis\": 1796434884193\n        },\n        {\n          \"wall_elapsed_millis\": 248382,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5700,\n          \"native_millis\": 1796434886193\n        },\n        {\n          \"wall_elapsed_millis\": 250391,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5740,\n          \"native_millis\": 1796434888193\n        },\n        {\n          \"wall_elapsed_millis\": 252399,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5781,\n          \"native_millis\": 1796434890243\n        },\n        {\n          \"wall_elapsed_millis\": 254454,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5822,\n          \"native_millis\": 1796434892293\n        },\n        {\n          \"wall_elapsed_millis\": 256480,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5862,\n          \"native_millis\": 1796434894293\n        },\n        {\n          \"wall_elapsed_millis\": 258512,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5903,\n          \"native_millis\": 1796434896343\n        },\n        {\n          \"wall_elapsed_millis\": 260529,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5943,\n          \"native_millis\": 1796434898343\n        },\n        {\n          \"wall_elapsed_millis\": 262591,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 5984,\n          \"native_millis\": 1796434900393\n        },\n        {\n          \"wall_elapsed_millis\": 264627,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6025,\n          \"native_millis\": 1796434902443\n        },\n        {\n          \"wall_elapsed_millis\": 266659,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6066,\n          \"native_millis\": 1796434904493\n        },\n        {\n          \"wall_elapsed_millis\": 268733,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6107,\n          \"native_millis\": 1796434906543\n        },\n        {\n          \"wall_elapsed_millis\": 270735,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6147,\n          \"native_millis\": 1796434908543\n        },\n        {\n          \"wall_elapsed_millis\": 272779,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6188,\n          \"native_millis\": 1796434910593\n        },\n        {\n          \"wall_elapsed_millis\": 274834,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6229,\n          \"native_millis\": 1796434912643\n        },\n        {\n          \"wall_elapsed_millis\": 276881,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6270,\n          \"native_millis\": 1796434914693\n        },\n        {\n          \"wall_elapsed_millis\": 278925,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6311,\n          \"native_millis\": 1796434916743\n        },\n        {\n          \"wall_elapsed_millis\": 280955,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6352,\n          \"native_millis\": 1796434918793\n        },\n        {\n          \"wall_elapsed_millis\": 283009,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6393,\n          \"native_millis\": 1796434920843\n        },\n        {\n          \"wall_elapsed_millis\": 285036,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6433,\n          \"native_millis\": 1796434922843\n        },\n        {\n          \"wall_elapsed_millis\": 287060,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6474,\n          \"native_millis\": 1796434924893\n        },\n        {\n          \"wall_elapsed_millis\": 289081,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6514,\n          \"native_millis\": 1796434926893\n        },\n        {\n          \"wall_elapsed_millis\": 291133,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6555,\n          \"native_millis\": 1796434928943\n        },\n        {\n          \"wall_elapsed_millis\": 293139,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6595,\n          \"native_millis\": 1796434930943\n        },\n        {\n          \"wall_elapsed_millis\": 295166,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6636,\n          \"native_millis\": 1796434932993\n        },\n        {\n          \"wall_elapsed_millis\": 297170,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6676,\n          \"native_millis\": 1796434934993\n        },\n        {\n          \"wall_elapsed_millis\": 299199,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6717,\n          \"native_millis\": 1796434937043\n        },\n        {\n          \"wall_elapsed_millis\": 301253,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6758,\n          \"native_millis\": 1796434939093\n        },\n        {\n          \"wall_elapsed_millis\": 303311,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6799,\n          \"native_millis\": 1796434941143\n        },\n        {\n          \"wall_elapsed_millis\": 305330,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6839,\n          \"native_millis\": 1796434943143\n        },\n        {\n          \"wall_elapsed_millis\": 307340,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6879,\n          \"native_millis\": 1796434945143\n        },\n        {\n          \"wall_elapsed_millis\": 309370,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6920,\n          \"native_millis\": 1796434947193\n        },\n        {\n          \"wall_elapsed_millis\": 311376,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 6960,\n          \"native_millis\": 1796434949193\n        },\n        {\n          \"wall_elapsed_millis\": 313390,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7000,\n          \"native_millis\": 1796434951193\n        },\n        {\n          \"wall_elapsed_millis\": 315463,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7042,\n          \"native_millis\": 1796434953293\n        },\n        {\n          \"wall_elapsed_millis\": 317532,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7083,\n          \"native_millis\": 1796434955343\n        },\n        {\n          \"wall_elapsed_millis\": 319533,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7123,\n          \"native_millis\": 1796434957343\n        },\n        {\n          \"wall_elapsed_millis\": 321598,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7165,\n          \"native_millis\": 1796434959443\n        },\n        {\n          \"wall_elapsed_millis\": 323632,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7205,\n          \"native_millis\": 1796434961443\n        },\n        {\n          \"wall_elapsed_millis\": 325685,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7246,\n          \"native_millis\": 1796434963493\n        },\n        {\n          \"wall_elapsed_millis\": 327703,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7287,\n          \"native_millis\": 1796434965543\n        },\n        {\n          \"wall_elapsed_millis\": 329726,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7327,\n          \"native_millis\": 1796434967543\n        },\n        {\n          \"wall_elapsed_millis\": 331784,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7368,\n          \"native_millis\": 1796434969593\n        },\n        {\n          \"wall_elapsed_millis\": 333854,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7410,\n          \"native_millis\": 1796434971693\n        },\n        {\n          \"wall_elapsed_millis\": 335911,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7451,\n          \"native_millis\": 1796434973743\n        },\n        {\n          \"wall_elapsed_millis\": 337950,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7492,\n          \"native_millis\": 1796434975793\n        },\n        {\n          \"wall_elapsed_millis\": 339999,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7533,\n          \"native_millis\": 1796434977843\n        },\n        {\n          \"wall_elapsed_millis\": 342016,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7573,\n          \"native_millis\": 1796434979843\n        },\n        {\n          \"wall_elapsed_millis\": 344034,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7613,\n          \"native_millis\": 1796434981843\n        },\n        {\n          \"wall_elapsed_millis\": 346095,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7654,\n          \"native_millis\": 1796434983893\n        },\n        {\n          \"wall_elapsed_millis\": 348110,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7695,\n          \"native_millis\": 1796434985943\n        },\n        {\n          \"wall_elapsed_millis\": 350155,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7736,\n          \"native_millis\": 1796434987993\n        },\n        {\n          \"wall_elapsed_millis\": 352174,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7776,\n          \"native_millis\": 1796434989993\n        },\n        {\n          \"wall_elapsed_millis\": 354199,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7817,\n          \"native_millis\": 1796434992043\n        },\n        {\n          \"wall_elapsed_millis\": 356207,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7857,\n          \"native_millis\": 1796434994043\n        },\n        {\n          \"wall_elapsed_millis\": 358245,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7897,\n          \"native_millis\": 1796434996043\n        },\n        {\n          \"wall_elapsed_millis\": 360276,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7938,\n          \"native_millis\": 1796434998093\n        },\n        {\n          \"wall_elapsed_millis\": 362292,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 7978,\n          \"native_millis\": 1796435000093\n        },\n        {\n          \"wall_elapsed_millis\": 364303,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8019,\n          \"native_millis\": 1796435002143\n        },\n        {\n          \"wall_elapsed_millis\": 366334,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8059,\n          \"native_millis\": 1796435004143\n        },\n        {\n          \"wall_elapsed_millis\": 368324,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8099,\n          \"native_millis\": 1796435006143\n        },\n        {\n          \"wall_elapsed_millis\": 370401,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8141,\n          \"native_millis\": 1796435008243\n        },\n        {\n          \"wall_elapsed_millis\": 372444,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8181,\n          \"native_millis\": 1796435010243\n        },\n        {\n          \"wall_elapsed_millis\": 374446,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8221,\n          \"native_millis\": 1796435012243\n        },\n        {\n          \"wall_elapsed_millis\": 376498,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8263,\n          \"native_millis\": 1796435014343\n        },\n        {\n          \"wall_elapsed_millis\": 378500,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8303,\n          \"native_millis\": 1796435016343\n        },\n        {\n          \"wall_elapsed_millis\": 380548,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8344,\n          \"native_millis\": 1796435018393\n        },\n        {\n          \"wall_elapsed_millis\": 382576,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8384,\n          \"native_millis\": 1796435020393\n        },\n        {\n          \"wall_elapsed_millis\": 384594,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8424,\n          \"native_millis\": 1796435022393\n        },\n        {\n          \"wall_elapsed_millis\": 386599,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8465,\n          \"native_millis\": 1796435024443\n        },\n        {\n          \"wall_elapsed_millis\": 388623,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8505,\n          \"native_millis\": 1796435026443\n        },\n        {\n          \"wall_elapsed_millis\": 390636,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8545,\n          \"native_millis\": 1796435028443\n        },\n        {\n          \"wall_elapsed_millis\": 392651,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8586,\n          \"native_millis\": 1796435030493\n        },\n        {\n          \"wall_elapsed_millis\": 394699,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8627,\n          \"native_millis\": 1796435032543\n        },\n        {\n          \"wall_elapsed_millis\": 396752,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8668,\n          \"native_millis\": 1796435034593\n        },\n        {\n          \"wall_elapsed_millis\": 398785,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8708,\n          \"native_millis\": 1796435036593\n        },\n        {\n          \"wall_elapsed_millis\": 400801,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8749,\n          \"native_millis\": 1796435038643\n        },\n        {\n          \"wall_elapsed_millis\": 402827,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8789,\n          \"native_millis\": 1796435040643\n        },\n        {\n          \"wall_elapsed_millis\": 404838,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8829,\n          \"native_millis\": 1796435042643\n        },\n        {\n          \"wall_elapsed_millis\": 406876,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8870,\n          \"native_millis\": 1796435044693\n        },\n        {\n          \"wall_elapsed_millis\": 408901,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8911,\n          \"native_millis\": 1796435046743\n        },\n        {\n          \"wall_elapsed_millis\": 410937,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8951,\n          \"native_millis\": 1796435048743\n        },\n        {\n          \"wall_elapsed_millis\": 412943,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 8991,\n          \"native_millis\": 1796435050743\n        },\n        {\n          \"wall_elapsed_millis\": 414998,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 9033,\n          \"native_millis\": 1796435052843\n        },\n        {\n          \"wall_elapsed_millis\": 417003,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 9073,\n          \"native_millis\": 1796435054843\n        },\n        {\n          \"wall_elapsed_millis\": 419057,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 9114,\n          \"native_millis\": 1796435056893\n        },\n        {\n          \"wall_elapsed_millis\": 421099,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 9155,\n          \"native_millis\": 1796435058943\n        },\n        {\n          \"wall_elapsed_millis\": 423101,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 9195,\n          \"native_millis\": 1796435060943\n        },\n        {\n          \"wall_elapsed_millis\": 425103,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 9235,\n          \"native_millis\": 1796435062943\n        },\n        {\n          \"wall_elapsed_millis\": 427106,\n          \"riding_native_vehicle\": \"\",\n          \"server_tick\": 9275,\n          \"native_millis\": 1796435064943\n        }\n      ],\n      \"final_schedules\": [\n        {\n          \"path_sections\": 12,\n          \"routes\": [\n            {\n              \"platforms\": [\n                \"3377904327237898182\",\n                \"2762400051391007414\",\n                \"3377904327237898182\"\n              ],\n              \"route\": \"6456240991227426451\"\n            }\n          ],\n          \"repeat_infinitely\": false,\n          \"depot\": \"1612196485444484738\",\n          \"vehicle\": \"2363642810692157641\",\n          \"departures\": [\n            0,\n            83333,\n            166666,\n            250000,\n            333333,\n            416666,\n            500000,\n            583333,\n            666666,\n            750000,\n            833333,\n            916666,\n            1000000,\n            1083333,\n            1166666\n          ],\n          \"use_real_time\": false,\n          \"maximum_gap_millis\": 83334,\n          \"max_vehicles\": 1,\n          \"active_at_capture\": false,\n          \"serves_itinerary\": true,\n          \"siding\": \"-5979277201130571124\",\n          \"repeat_millis\": 1200000,\n          \"circuit_millis\": 72979,\n          \"manual\": false\n        },\n        {\n          \"path_sections\": 20,\n          \"routes\": [\n            {\n              \"platforms\": [\n                \"2762400051391007414\",\n                \"3377904327237898182\"\n              ],\n              \"route\": \"1445749655785454749\"\n            },\n            {\n              \"platforms\": [\n                \"3377904327237898182\",\n                \"2762400051391007414\",\n                \"3377904327237898182\"\n              ],\n              \"route\": \"6456240991227426451\"\n            },\n            {\n              \"platforms\": [\n                \"3377904327237898182\",\n                \"2762400051391007414\"\n              ],\n              \"route\": \"3507863179053775743\"\n            }\n          ],\n          \"repeat_infinitely\": false,\n          \"depot\": \"-6192325726921147533\",\n          \"vehicle\": \"-1541324691034685594\",\n          \"departures\": [\n            0,\n            133333,\n            266666,\n            400000,\n            533333,\n            666666,\n            800000,\n            933333,\n            1066666\n          ],\n          \"use_real_time\": false,\n          \"maximum_gap_millis\": 133334,\n          \"max_vehicles\": 1,\n          \"active_at_capture\": false,\n          \"serves_itinerary\": true,\n          \"siding\": \"8098672736667306119\",\n          \"repeat_millis\": 1200000,\n          \"circuit_millis\": 128702,\n          \"manual\": false\n        }\n      ],\n      \"component_section_count\": 8,\n      \"destination_platform\": \"2762400051391007414\",\n      \"schedules\": [\n        {\n          \"manual\": false,\n          \"routes\": [\n            {\n              \"platforms\": [\n                \"3377904327237898182\",\n                \"2762400051391007414\",\n                \"3377904327237898182\"\n              ],\n              \"route\": \"6456240991227426451\"\n            }\n          ],\n          \"repeat_infinitely\": false,\n          \"depot\": \"1612196485444484738\",\n          \"vehicle\": \"2363642810692157641\",\n          \"departures\": [\n            0,\n            83333,\n            166666,\n            250000,\n            333333,\n            416666,\n            500000,\n            583333,\n            666666,\n            750000,\n            833333,\n            916666,\n            1000000,\n            1083333,\n            1166666\n          ],\n          \"use_real_time\": false,\n          \"maximum_gap_millis\": 83334,\n          \"max_vehicles\": 1,\n          \"serves_itinerary\": true,\n          \"active_at_entry\": false,\n          \"path_sections\": 12,\n          \"siding\": \"-5979277201130571124\",\n          \"repeat_millis\": 1200000,\n          \"circuit_millis\": 72979\n        },\n        {\n          \"manual\": false,\n          \"routes\": [\n            {\n              \"platforms\": [\n                \"2762400051391007414\",\n                \"3377904327237898182\"\n              ],\n              \"route\": \"1445749655785454749\"\n            },\n            {\n              \"platforms\": [\n                \"3377904327237898182\",\n                \"2762400051391007414\",\n                \"3377904327237898182\"\n              ],\n              \"route\": \"6456240991227426451\"\n            },\n            {\n              \"platforms\": [\n                \"3377904327237898182\",\n                \"2762400051391007414\"\n              ],\n              \"route\": \"3507863179053775743\"\n            }\n          ],\n          \"repeat_infinitely\": false,\n          \"depot\": \"-6192325726921147533\",\n          \"vehicle\": \"-1541324691034685594\",\n          \"departures\": [\n            0,\n            133333,\n            266666,\n            400000,\n            533333,\n            666666,\n            800000,\n            933333,\n            1066666\n          ],\n          \"use_real_time\": false,\n          \"maximum_gap_millis\": 133334,\n          \"max_vehicles\": 1,\n          \"serves_itinerary\": true,\n          \"active_at_entry\": false,\n          \"path_sections\": 20,\n          \"siding\": \"8098672736667306119\",\n          \"repeat_millis\": 1200000,\n          \"circuit_millis\": 128702\n        }\n      ],\n      \"native_route\": \"6456240991227426451\",\n      \"stall_wall_limit_millis\": 240000,\n      \"fixture_total_limit_millis\": 2700000,\n      \"origin_platform\": \"3377904327237898182\"\n    }\n  }"
+    },
+    {
+      "field": "native_journey_observations",
+      "start_byte": 71837,
+      "end_byte": 123605,
+      "start_line": 2669,
+      "end_line": 4395,
+      "text": "{\n    \"coastal_ferry_leg1_boarding_decisions\": {\n      \"scope\": \"Existing client-native itinerary, doors and platform predicates; no native state mutations or chunk requests\",\n      \"observations_total\": 211,\n      \"history\": [\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2950.3261450446457,\n                63.0,\n                -1671.1989831080718\n              ],\n              \"next_platform\": \"2762400051391007414\",\n              \"current_route\": \"3507863179053775743\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435032543,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [\n            {\n              \"moving\": true,\n              \"origin\": \"3377904327237898182\",\n              \"destination\": \"2762400051391007414\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"route\": \"3507863179053775743\",\n              \"native_doors_open\": false,\n              \"next_route\": \"0\",\n              \"head\": [\n                2944.5,\n                63.0,\n                -1657.1481653078524\n              ]\n            }\n          ],\n          \"last_server_tick\": 8627,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 196,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            1,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 8667\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2944.5,\n                63.0,\n                -1656.7814986411847\n              ],\n              \"next_platform\": \"2762400051391007414\",\n              \"current_route\": \"3507863179053775743\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435034593,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [\n            {\n              \"moving\": true,\n              \"origin\": \"3377904327237898182\",\n              \"destination\": \"2762400051391007414\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"route\": \"3507863179053775743\",\n              \"native_doors_open\": false,\n              \"next_route\": \"0\",\n              \"head\": [\n                2944.5,\n                63.0,\n                -1640.1564986411856\n              ]\n            }\n          ],\n          \"last_server_tick\": 8668,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 197,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            1,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 8708\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2944.5,\n                63.0,\n                -1640.1148319745173\n              ],\n              \"next_platform\": \"2762400051391007414\",\n              \"current_route\": \"3507863179053775743\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435036593,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [\n            {\n              \"moving\": true,\n              \"origin\": \"3377904327237898182\",\n              \"destination\": \"2762400051391007414\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"route\": \"3507863179053775743\",\n              \"native_doors_open\": false,\n              \"next_route\": \"0\",\n              \"head\": [\n                2944.5,\n                63.0,\n                -1623.398165307852\n              ]\n            }\n          ],\n          \"last_server_tick\": 8708,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 198,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            1,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 8748\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2944.5,\n                63.0,\n                -1623.0314986411854\n              ],\n              \"next_platform\": \"2762400051391007414\",\n              \"current_route\": \"3507863179053775743\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435038643,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [\n            {\n              \"moving\": true,\n              \"origin\": \"3377904327237898182\",\n              \"destination\": \"2762400051391007414\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"route\": \"3507863179053775743\",\n              \"native_doors_open\": false,\n              \"next_route\": \"0\",\n              \"head\": [\n                2944.5,\n                63.0,\n                -1606.6564986411852\n              ]\n            }\n          ],\n          \"last_server_tick\": 8749,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 199,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            1,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 8789\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2944.5,\n                63.0,\n                -1606.3648319745203\n              ],\n              \"next_platform\": \"2762400051391007414\",\n              \"current_route\": \"3507863179053775743\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435040643,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [\n            {\n              \"moving\": true,\n              \"origin\": \"3377904327237898182\",\n              \"destination\": \"2762400051391007414\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"route\": \"3507863179053775743\",\n              \"native_doors_open\": false,\n              \"next_route\": \"0\",\n              \"head\": [\n                2946.5138222141463,\n                63.0,\n                -1589.876698267131\n              ]\n            }\n          ],\n          \"last_server_tick\": 8789,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 200,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            1,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 8829\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2946.473916082279,\n                63.0,\n                -1589.9683906123546\n              ],\n              \"next_platform\": \"2762400051391007414\",\n              \"current_route\": \"3507863179053775743\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435042643,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [\n            {\n              \"moving\": true,\n              \"origin\": \"3377904327237898182\",\n              \"destination\": \"2762400051391007414\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"route\": \"3507863179053775743\",\n              \"native_doors_open\": false,\n              \"next_route\": \"0\",\n              \"head\": [\n                2957.7864967193823,\n                63.0,\n                -1578.0239489156322\n              ]\n            }\n          ],\n          \"last_server_tick\": 8829,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 201,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            1,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 8870\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2958.048275115671,\n                63.0,\n                -1577.89533916215\n              ],\n              \"next_platform\": \"2762400051391007414\",\n              \"current_route\": \"3507863179053775743\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435044693,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [\n            {\n              \"moving\": true,\n              \"origin\": \"3377904327237898182\",\n              \"destination\": \"2762400051391007414\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"route\": \"3507863179053775743\",\n              \"native_doors_open\": false,\n              \"next_route\": \"0\",\n              \"head\": [\n                2962.588941924273,\n                63.0,\n                -1575.5\n              ]\n            }\n          ],\n          \"last_server_tick\": 8870,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 202,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            1,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 8910\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"2762400051391007414\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2962.2306085909468,\n                63.0,\n                -1575.5\n              ],\n              \"next_platform\": \"0\",\n              \"current_route\": \"0\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435046743,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [],\n          \"last_server_tick\": 8911,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 203,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            0,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 8951\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"2762400051391007414\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2952.565594051367,\n                63.0,\n                -1575.5\n              ],\n              \"next_platform\": \"0\",\n              \"current_route\": \"0\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435048743,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [],\n          \"last_server_tick\": 8951,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 204,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            0,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 8991\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"0\",\n              \"door_multiplier\": 1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2952.5,\n                63.0,\n                -1575.5\n              ],\n              \"next_platform\": \"0\",\n              \"current_route\": \"0\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435050743,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [],\n          \"last_server_tick\": 8991,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 205,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            0,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 9032\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"0\",\n              \"door_multiplier\": 1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2952.5,\n                63.0,\n                -1575.5\n              ],\n              \"next_platform\": \"0\",\n              \"current_route\": \"0\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435052843,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [],\n          \"last_server_tick\": 9033,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 206,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            0,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 9072\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"0\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2952.5,\n                63.0,\n                -1575.5\n              ],\n              \"next_platform\": \"0\",\n              \"current_route\": \"0\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435054843,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [],\n          \"last_server_tick\": 9073,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 207,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            0,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 9113\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"0\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2952.5,\n                63.0,\n                -1575.5\n              ],\n              \"next_platform\": \"0\",\n              \"current_route\": \"0\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435056893,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [],\n          \"last_server_tick\": 9114,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 208,\n          \"on_ground\": true,\n          \"counts\": [\n            2,\n            0,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 9154\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"0\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2949.735396,\n                63.0,\n                -1575.5\n              ],\n              \"next_platform\": \"0\",\n              \"current_route\": \"0\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435058943,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [],\n          \"last_server_tick\": 9155,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 209,\n          \"on_ground\": true,\n          \"counts\": [\n            1,\n            0,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 9194\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"0\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": true,\n              \"next_route\": \"0\",\n              \"head\": [\n                2938.7585102399,\n                63.0,\n                -1575.5\n              ],\n              \"next_platform\": \"0\",\n              \"current_route\": \"0\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435060943,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [],\n          \"last_server_tick\": 9195,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 210,\n          \"on_ground\": true,\n          \"counts\": [\n            1,\n            0,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 9234\n        },\n        {\n          \"horizontal_collision\": false,\n          \"last_native_fleet\": [\n            {\n              \"siding\": \"8098672736667306119\",\n              \"current_platform\": \"2762400051391007414\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"-1541324691034685594\",\n              \"on_route\": false,\n              \"next_route\": \"1445749655785454749\",\n              \"head\": [\n                2943.0,\n                63.0,\n                -1575.5\n              ],\n              \"next_platform\": \"2762400051391007414\",\n              \"current_route\": \"0\"\n            },\n            {\n              \"siding\": \"-5979277201130571124\",\n              \"current_platform\": \"3377904327237898182\",\n              \"door_multiplier\": -1,\n              \"vehicle\": \"2363642810692157641\",\n              \"on_route\": false,\n              \"next_route\": \"6456240991227426451\",\n              \"head\": [\n                2927.0,\n                63.0,\n                -1671.5\n              ],\n              \"next_platform\": \"3377904327237898182\",\n              \"current_route\": \"0\"\n            }\n          ],\n          \"below_player\": \"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\n          \"player\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"last_native_millis\": 1796435062943,\n          \"journey\": \"coastal_ferry\",\n          \"doors\": [],\n          \"fleet\": [],\n          \"last_server_tick\": 9235,\n          \"counts_order\": [\n            \"visible_vehicles\",\n            \"at_origin\",\n            \"matching_itinerary\",\n            \"open_stopped_fleet\",\n            \"native_door_boxes\",\n            \"platform_valid_boxes\"\n          ],\n          \"origin_platform\": \"3377904327237898182\",\n          \"destination_platform\": \"2762400051391007414\",\n          \"sample\": 211,\n          \"on_ground\": true,\n          \"counts\": [\n            1,\n            0,\n            0,\n            0,\n            0,\n            0\n          ],\n          \"selected\": \"none\",\n          \"route\": \"6456240991227426451\",\n          \"client_tick\": 9274\n        }\n      ],\n      \"schema\": 1,\n      \"kind\": \"read_only_native_boarding_decisions_v1\",\n      \"history_limit\": 16,\n      \"interval_millis\": 2000\n    },\n    \"coastal_ferry_leg1_fresh_ferry_window\": {\n      \"history\": [\n        {\n          \"actual_shift\": true,\n          \"origin_platform\": \"3377904327237898182\",\n          \"native_route\": \"6456240991227426451\",\n          \"native_vehicle\": \"-1541324691034685594\",\n          \"actual_standing_release\": false,\n          \"world_target\": [\n            2938.875,\n            64.05,\n            -1672.8125\n          ],\n          \"car\": 0,\n          \"actual_crouching\": true,\n          \"positive_closure_observed\": true,\n          \"leg\": 1,\n          \"schema\": 1,\n          \"ticket\": \"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\n          \"crouched_hold_observed\": true,\n          \"same_current_world\": true,\n          \"native_door_box\": [\n            1.125,\n            1.0,\n            -1.0,\n            1.5,\n            1.0,\n            0.75\n          ],\n          \"journey\": \"coastal_ferry\",\n          \"client_tick\": 4100,\n          \"observation_nanos\": \"701307610217\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"actual_position\": [\n            2939.5301547924855,\n            64.0,\n            -1674.5\n          ],\n          \"preparation\": 1,\n          \"native_model\": \"oak_boat_medium_two_level\",\n          \"phase\": \"selected_door_or_context_changed\",\n          \"fresh_window_released\": false,\n          \"platform_goal\": [\n            2939.5,\n            64.0,\n            -1674.5\n          ],\n          \"same_current_actor\": true,\n          \"retained_prepared_support\": true,\n          \"retained_collision_top\": [\n            2939.0,\n            63.0,\n            -1675.0,\n            2940.0,\n            64.0,\n            -1674.0\n          ],\n          \"retained_support_block\": [\n            2939,\n            63,\n            -1675\n          ]\n        },\n        {\n          \"actual_shift\": false,\n          \"origin_platform\": \"3377904327237898182\",\n          \"native_route\": \"6456240991227426451\",\n          \"native_vehicle\": \"2363642810692157641\",\n          \"actual_standing_release\": false,\n          \"world_target\": [\n            2950.125,\n            64.05,\n            -1672.8125\n          ],\n          \"car\": 0,\n          \"actual_crouching\": false,\n          \"positive_closure_observed\": false,\n          \"leg\": 1,\n          \"schema\": 1,\n          \"ticket\": \"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\n          \"crouched_hold_observed\": false,\n          \"same_current_world\": true,\n          \"native_door_box\": [\n            -1.5,\n            1.0,\n            -1.0,\n            -1.125,\n            1.0,\n            0.75\n          ],\n          \"journey\": \"coastal_ferry\",\n          \"client_tick\": 4155,\n          \"observation_nanos\": \"703969369260\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"actual_position\": [\n            2948.594375337104,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"preparation\": 2,\n          \"native_model\": \"oak_boat_medium_two_level\",\n          \"phase\": \"supported_goal_prepared\",\n          \"fresh_window_released\": false,\n          \"platform_goal\": [\n            2948.5,\n            64.0,\n            -1673.5\n          ],\n          \"same_current_actor\": true,\n          \"retained_prepared_support\": true,\n          \"retained_collision_top\": [\n            2948.0,\n            63.0,\n            -1674.0,\n            2949.0,\n            64.0,\n            -1673.0\n          ],\n          \"retained_support_block\": [\n            2948,\n            63,\n            -1674\n          ]\n        },\n        {\n          \"actual_shift\": true,\n          \"origin_platform\": \"3377904327237898182\",\n          \"native_route\": \"6456240991227426451\",\n          \"native_vehicle\": \"2363642810692157641\",\n          \"actual_standing_release\": false,\n          \"world_target\": [\n            2950.125,\n            64.05,\n            -1672.8125\n          ],\n          \"car\": 0,\n          \"actual_crouching\": true,\n          \"positive_closure_observed\": false,\n          \"leg\": 1,\n          \"schema\": 1,\n          \"ticket\": \"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\n          \"crouched_hold_observed\": true,\n          \"same_current_world\": true,\n          \"native_door_box\": [\n            -1.5,\n            1.0,\n            -1.0,\n            -1.125,\n            1.0,\n            0.75\n          ],\n          \"journey\": \"coastal_ferry\",\n          \"client_tick\": 4157,\n          \"observation_nanos\": \"704100015619\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"actual_position\": [\n            2948.520804745685,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"preparation\": 2,\n          \"native_model\": \"oak_boat_medium_two_level\",\n          \"phase\": \"actual_crouched_hold\",\n          \"fresh_window_released\": false,\n          \"platform_goal\": [\n            2948.5,\n            64.0,\n            -1673.5\n          ],\n          \"same_current_actor\": true,\n          \"retained_prepared_support\": true,\n          \"retained_collision_top\": [\n            2948.0,\n            63.0,\n            -1674.0,\n            2949.0,\n            64.0,\n            -1673.0\n          ],\n          \"retained_support_block\": [\n            2948,\n            63,\n            -1674\n          ]\n        },\n        {\n          \"journey\": \"coastal_ferry\",\n          \"client_tick\": 4179,\n          \"native_vehicle\": \"2363642810692157641\",\n          \"native_door_box\": [\n            -1.5,\n            1.0,\n            -1.0,\n            -1.125,\n            1.0,\n            0.75\n          ],\n          \"same_current_world\": true,\n          \"observation_nanos\": \"705194587635\",\n          \"preparation\": 2,\n          \"schema\": 1,\n          \"native_model\": \"oak_boat_medium_two_level\",\n          \"native_route\": \"6456240991227426451\",\n          \"origin_platform\": \"3377904327237898182\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"actual_shift\": true,\n          \"same_current_actor\": true,\n          \"phase\": \"positive_same_vehicle_closure\",\n          \"positive_closure_observed\": true,\n          \"actual_crouching\": true,\n          \"fresh_window_released\": false,\n          \"ticket\": \"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\n          \"retained_collision_top\": [\n            2948.0,\n            63.0,\n            -1674.0,\n            2949.0,\n            64.0,\n            -1673.0\n          ],\n          \"platform_goal\": [\n            2948.5,\n            64.0,\n            -1673.5\n          ],\n          \"actual_standing_release\": false,\n          \"world_target\": [\n            2950.125,\n            64.05,\n            -1672.8125\n          ],\n          \"observed_door_multiplier\": -1.0,\n          \"car\": 0,\n          \"retained_support_block\": [\n            2948,\n            63,\n            -1674\n          ],\n          \"leg\": 1,\n          \"actual_position\": [\n            2948.4946428991775,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"retained_prepared_support\": true,\n          \"crouched_hold_observed\": true\n        },\n        {\n          \"actual_shift\": true,\n          \"origin_platform\": \"3377904327237898182\",\n          \"native_route\": \"6456240991227426451\",\n          \"native_vehicle\": \"2363642810692157641\",\n          \"actual_standing_release\": false,\n          \"world_target\": [\n            2950.125,\n            64.05,\n            -1672.8125\n          ],\n          \"car\": 0,\n          \"actual_crouching\": true,\n          \"positive_closure_observed\": true,\n          \"leg\": 1,\n          \"schema\": 1,\n          \"ticket\": \"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\n          \"crouched_hold_observed\": true,\n          \"same_current_world\": true,\n          \"native_door_box\": [\n            -1.5,\n            1.0,\n            -1.0,\n            -1.125,\n            1.0,\n            0.75\n          ],\n          \"journey\": \"coastal_ferry\",\n          \"client_tick\": 7305,\n          \"observation_nanos\": \"861548115644\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"actual_position\": [\n            2948.4946428991775,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"preparation\": 2,\n          \"native_model\": \"oak_boat_medium_two_level\",\n          \"phase\": \"selected_door_or_context_changed\",\n          \"fresh_window_released\": false,\n          \"platform_goal\": [\n            2948.5,\n            64.0,\n            -1673.5\n          ],\n          \"same_current_actor\": true,\n          \"retained_prepared_support\": true,\n          \"retained_collision_top\": [\n            2948.0,\n            63.0,\n            -1674.0,\n            2949.0,\n            64.0,\n            -1673.0\n          ],\n          \"retained_support_block\": [\n            2948,\n            63,\n            -1674\n          ]\n        },\n        {\n          \"actual_shift\": false,\n          \"origin_platform\": \"3377904327237898182\",\n          \"native_route\": \"6456240991227426451\",\n          \"native_vehicle\": \"-1541324691034685594\",\n          \"actual_standing_release\": false,\n          \"world_target\": [\n            2938.875,\n            64.05,\n            -1672.8125\n          ],\n          \"car\": 0,\n          \"actual_crouching\": false,\n          \"positive_closure_observed\": false,\n          \"leg\": 1,\n          \"schema\": 1,\n          \"ticket\": \"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\n          \"crouched_hold_observed\": false,\n          \"same_current_world\": true,\n          \"native_door_box\": [\n            1.125,\n            1.0,\n            -1.0,\n            1.5,\n            1.0,\n            0.75\n          ],\n          \"journey\": \"coastal_ferry\",\n          \"client_tick\": 7349,\n          \"observation_nanos\": \"863668731844\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"actual_position\": [\n            2940.403038625128,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"preparation\": 3,\n          \"native_model\": \"oak_boat_medium_two_level\",\n          \"phase\": \"supported_goal_prepared\",\n          \"fresh_window_released\": false,\n          \"platform_goal\": [\n            2940.5,\n            64.0,\n            -1673.5\n          ],\n          \"same_current_actor\": true,\n          \"retained_prepared_support\": true,\n          \"retained_collision_top\": [\n            2940.0,\n            63.0,\n            -1674.0,\n            2941.0,\n            64.0,\n            -1673.0\n          ],\n          \"retained_support_block\": [\n            2940,\n            63,\n            -1674\n          ]\n        },\n        {\n          \"actual_shift\": true,\n          \"origin_platform\": \"3377904327237898182\",\n          \"native_route\": \"6456240991227426451\",\n          \"native_vehicle\": \"-1541324691034685594\",\n          \"actual_standing_release\": false,\n          \"world_target\": [\n            2938.875,\n            64.05,\n            -1672.8125\n          ],\n          \"car\": 0,\n          \"actual_crouching\": true,\n          \"positive_closure_observed\": false,\n          \"leg\": 1,\n          \"schema\": 1,\n          \"ticket\": \"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\n          \"crouched_hold_observed\": true,\n          \"same_current_world\": true,\n          \"native_door_box\": [\n            1.125,\n            1.0,\n            -1.0,\n            1.5,\n            1.0,\n            0.75\n          ],\n          \"journey\": \"coastal_ferry\",\n          \"client_tick\": 7351,\n          \"observation_nanos\": \"863762215440\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"actual_position\": [\n            2940.476609216444,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"preparation\": 3,\n          \"native_model\": \"oak_boat_medium_two_level\",\n          \"phase\": \"actual_crouched_hold\",\n          \"fresh_window_released\": false,\n          \"platform_goal\": [\n            2940.5,\n            64.0,\n            -1673.5\n          ],\n          \"same_current_actor\": true,\n          \"retained_prepared_support\": true,\n          \"retained_collision_top\": [\n            2940.0,\n            63.0,\n            -1674.0,\n            2941.0,\n            64.0,\n            -1673.0\n          ],\n          \"retained_support_block\": [\n            2940,\n            63,\n            -1674\n          ]\n        },\n        {\n          \"journey\": \"coastal_ferry\",\n          \"client_tick\": 7377,\n          \"native_vehicle\": \"-1541324691034685594\",\n          \"native_door_box\": [\n            1.125,\n            1.0,\n            -1.0,\n            1.5,\n            1.0,\n            0.75\n          ],\n          \"same_current_world\": true,\n          \"observation_nanos\": \"865077550624\",\n          \"preparation\": 3,\n          \"schema\": 1,\n          \"native_model\": \"oak_boat_medium_two_level\",\n          \"native_route\": \"6456240991227426451\",\n          \"origin_platform\": \"3377904327237898182\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"actual_shift\": true,\n          \"same_current_actor\": true,\n          \"phase\": \"positive_same_vehicle_closure\",\n          \"positive_closure_observed\": true,\n          \"actual_crouching\": true,\n          \"fresh_window_released\": false,\n          \"ticket\": \"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\n          \"retained_collision_top\": [\n            2940.0,\n            63.0,\n            -1674.0,\n            2941.0,\n            64.0,\n            -1673.0\n          ],\n          \"platform_goal\": [\n            2940.5,\n            64.0,\n            -1673.5\n          ],\n          \"actual_standing_release\": false,\n          \"world_target\": [\n            2938.875,\n            64.05,\n            -1672.8125\n          ],\n          \"observed_door_multiplier\": -1.0,\n          \"car\": 0,\n          \"retained_support_block\": [\n            2940,\n            63,\n            -1674\n          ],\n          \"leg\": 1,\n          \"actual_position\": [\n            2940.502771062915,\n            64.0,\n            -1673.4999956765926\n          ],\n          \"retained_prepared_support\": true,\n          \"crouched_hold_observed\": true\n        }\n      ],\n      \"history_limit\": 8,\n      \"scope\": \"Last eight FERRY-only preparation transitions; real full support, actual crouch, same-vehicle closure and fresh exact-door selection. Local attachment is not authority admission; native clocks, timers, guards and deadlines are unchanged.\",\n      \"events_omitted\": 3,\n      \"schema\": 1,\n      \"events_total\": 11\n    }\n  }"
+    },
+    {
+      "field": "native_rail_protocol_observation",
+      "start_byte": 123645,
+      "end_byte": 142637,
+      "start_line": 4396,
+      "end_line": 4955,
+      "text": "{\n    \"admission_operand_limit\": 24,\n    \"guide_last_limit\": 6,\n    \"different_server_object_calls_omitted\": 0,\n    \"kind\": \"bounded_original_rail_protocol_observation_v1\",\n    \"context_limit\": 16,\n    \"first_limit\": 16,\n    \"local_start_calls_total\": 9736,\n    \"local_start_observations\": [\n      {\n        \"retained_calls\": [\n          {\n            \"native_before\": {\n              \"native_vehicle\": \"0\",\n              \"native_siding\": \"0\",\n              \"native_car\": 0,\n              \"send_position_update_time\": \"0\",\n              \"native_cooldown\": 5,\n              \"native_shift_holding_ticks\": 0.0,\n              \"native_local_position\": [\n                0.0,\n                0.0,\n                0.0\n              ]\n            },\n            \"session\": 1,\n            \"can_mount_vehicle\": \"-1541324691034685594\",\n            \"return_nanos\": \"594924188892\",\n            \"native_after\": {\n              \"native_vehicle\": \"0\",\n              \"native_siding\": \"0\",\n              \"native_car\": 0,\n              \"send_position_update_time\": \"0\",\n              \"native_cooldown\": 5,\n              \"native_shift_holding_ticks\": 0.0,\n              \"native_local_position\": [\n                0.0,\n                0.0,\n                0.0\n              ]\n            },\n            \"box_contains_true\": 0,\n            \"begin_nanos\": \"594923925624\",\n            \"can_mount_returns\": 1,\n            \"can_mount_captured\": true,\n            \"first_box_call\": {\n              \"original_call_index\": 1,\n              \"original_result\": false,\n              \"box\": [\n                1.125,\n                1.0,\n                -1.0,\n                1.5,\n                1.0,\n                0.75\n              ],\n              \"local_position\": [\n                3.0,\n                1.0,\n                5.23647044455538\n              ]\n            },\n            \"arguments\": {\n              \"depot\": \"-6192325726921147533\",\n              \"vehicle\": \"-1541324691034685594\",\n              \"siding\": \"8098672736667306119\",\n              \"car\": 0,\n              \"yaw\": 1.5707963267948966,\n              \"local_position\": [\n                3.0,\n                1.0,\n                5.23647044455538\n              ]\n            },\n            \"box_contains_returns\": 1,\n            \"original_can_mount_result\": true,\n            \"first_matching_box_call\": {},\n            \"thread\": \"Render thread\",\n            \"context\": 1,\n            \"start_call\": 1,\n            \"returned_normally\": true\n          },\n          {\n            \"native_before\": {\n              \"native_vehicle\": \"0\",\n              \"native_siding\": \"0\",\n              \"native_car\": 0,\n              \"send_position_update_time\": \"0\",\n              \"native_cooldown\": 5,\n              \"native_shift_holding_ticks\": 0.0,\n              \"native_local_position\": [\n                0.0,\n                0.0,\n                0.0\n              ]\n            },\n            \"session\": 1,\n            \"can_mount_vehicle\": \"-1541324691034685594\",\n            \"return_nanos\": \"861459234142\",\n            \"native_after\": {\n              \"native_vehicle\": \"0\",\n              \"native_siding\": \"0\",\n              \"native_car\": 0,\n              \"send_position_update_time\": \"0\",\n              \"native_cooldown\": 5,\n              \"native_shift_holding_ticks\": 0.0,\n              \"native_local_position\": [\n                0.0,\n                0.0,\n                0.0\n              ]\n            },\n            \"box_contains_true\": 0,\n            \"begin_nanos\": \"861459164667\",\n            \"can_mount_returns\": 1,\n            \"can_mount_captured\": true,\n            \"first_box_call\": {\n              \"original_call_index\": 1,\n              \"original_result\": false,\n              \"box\": [\n                1.125,\n                1.0,\n                -1.0,\n                1.5,\n                1.0,\n                0.75\n              ],\n              \"local_position\": [\n                1.9999956765925617,\n                1.0,\n                9.402218439775424\n              ]\n            },\n            \"arguments\": {\n              \"depot\": \"-6192325726921147533\",\n              \"vehicle\": \"-1541324691034685594\",\n              \"siding\": \"8098672736667306119\",\n              \"car\": 0,\n              \"yaw\": 1.5707963267948966,\n              \"local_position\": [\n                1.9999956765925617,\n                1.0,\n                9.402218439775424\n              ]\n            },\n            \"box_contains_returns\": 1,\n            \"original_can_mount_result\": true,\n            \"first_matching_box_call\": {},\n            \"thread\": \"Render thread\",\n            \"context\": 1,\n            \"start_call\": 5329,\n            \"returned_normally\": true\n          }\n        ],\n        \"box_contains_returns\": 527,\n        \"latest_call\": 5329,\n        \"box_contains_true\": 0,\n        \"context\": 1,\n        \"first_floor_match_call\": \"not_observed\",\n        \"first_call\": 1,\n        \"session\": 1,\n        \"exceptional_returns\": 0,\n        \"returns_observed\": 2115,\n        \"can_mount_true_calls\": 2115,\n        \"intermediate_call_details_omitted\": 2113,\n        \"can_mount_returns\": 2115\n      },\n      {\n        \"retained_calls\": [\n          {\n            \"native_before\": {\n              \"native_vehicle\": \"0\",\n              \"native_siding\": \"0\",\n              \"native_car\": 0,\n              \"send_position_update_time\": \"0\",\n              \"native_cooldown\": 5,\n              \"native_shift_holding_ticks\": 0.0,\n              \"native_local_position\": [\n                0.0,\n                0.0,\n                0.0\n              ]\n            },\n            \"session\": 1,\n            \"can_mount_vehicle\": \"2363642810692157641\",\n            \"return_nanos\": \"701330684969\",\n            \"native_after\": {\n              \"native_vehicle\": \"0\",\n              \"native_siding\": \"0\",\n              \"native_car\": 0,\n              \"send_position_update_time\": \"0\",\n              \"native_cooldown\": 5,\n              \"native_shift_holding_ticks\": 0.0,\n              \"native_local_position\": [\n                0.0,\n                0.0,\n                0.0\n              ]\n            },\n            \"box_contains_true\": 0,\n            \"begin_nanos\": \"701330641003\",\n            \"can_mount_returns\": 1,\n            \"can_mount_captured\": true,\n            \"first_box_call\": {\n              \"original_call_index\": 1,\n              \"original_result\": false,\n              \"box\": [\n                -1.5,\n                1.0,\n                -1.0,\n                -1.125,\n                1.0,\n                0.75\n              ],\n              \"local_position\": [\n                -3.0000000000000013,\n                1.0,\n                10.378605657612752\n              ]\n            },\n            \"arguments\": {\n              \"depot\": \"1612196485444484738\",\n              \"vehicle\": \"2363642810692157641\",\n              \"siding\": \"-5979277201130571124\",\n              \"car\": 0,\n              \"yaw\": -1.5707963267948966,\n              \"local_position\": [\n                -3.0000000000000013,\n                1.0,\n                10.378605657612752\n              ]\n            },\n            \"box_contains_returns\": 1,\n            \"original_can_mount_result\": true,\n            \"first_matching_box_call\": {},\n            \"thread\": \"Render thread\",\n            \"context\": 2,\n            \"start_call\": 1585,\n            \"returned_normally\": true\n          },\n          {\n            \"native_before\": {\n              \"native_vehicle\": \"0\",\n              \"native_siding\": \"0\",\n              \"native_car\": 0,\n              \"send_position_update_time\": \"0\",\n              \"native_cooldown\": 5,\n              \"native_shift_holding_ticks\": 0.0,\n              \"native_local_position\": [\n                0.0,\n                0.0,\n                0.0\n              ]\n            },\n            \"session\": 1,\n            \"can_mount_vehicle\": \"2363642810692157641\",\n            \"return_nanos\": \"961338518365\",\n            \"native_after\": {\n              \"native_vehicle\": \"0\",\n              \"native_siding\": \"0\",\n              \"native_car\": 0,\n              \"send_position_update_time\": \"0\",\n              \"native_cooldown\": 5,\n              \"native_shift_holding_ticks\": 0.0,\n              \"native_local_position\": [\n                0.0,\n                0.0,\n                0.0\n              ]\n            },\n            \"box_contains_true\": 0,\n            \"begin_nanos\": \"961338502160\",\n            \"can_mount_returns\": 1,\n            \"can_mount_captured\": true,\n            \"first_box_call\": {},\n            \"arguments\": {\n              \"depot\": \"1612196485444484738\",\n              \"vehicle\": \"2363642810692157641\",\n              \"siding\": \"-5979277201130571124\",\n              \"car\": 0,\n              \"yaw\": -1.5707963267948966,\n              \"local_position\": [\n                -1.9999956765925597,\n                1.0,\n                -16.002771062915144\n              ]\n            },\n            \"box_contains_returns\": 0,\n            \"original_can_mount_result\": true,\n            \"first_matching_box_call\": {},\n            \"thread\": \"Render thread\",\n            \"context\": 2,\n            \"start_call\": 9736,\n            \"returned_normally\": true\n          }\n        ],\n        \"box_contains_returns\": 467,\n        \"latest_call\": 9736,\n        \"box_contains_true\": 0,\n        \"context\": 2,\n        \"first_floor_match_call\": \"not_observed\",\n        \"first_call\": 1585,\n        \"session\": 1,\n        \"exceptional_returns\": 0,\n        \"returns_observed\": 5535,\n        \"can_mount_true_calls\": 5535,\n        \"intermediate_call_details_omitted\": 5533,\n        \"can_mount_returns\": 5535\n      },\n      {\n        \"retained_calls\": [\n          {\n            \"native_before\": {\n              \"native_vehicle\": \"0\",\n              \"native_siding\": \"0\",\n              \"native_car\": 0,\n              \"send_position_update_time\": \"0\",\n              \"native_cooldown\": 5,\n              \"native_shift_holding_ticks\": 0.0,\n              \"native_local_position\": [\n                0.0,\n                0.0,\n                0.0\n              ]\n            },\n            \"session\": 1,\n            \"can_mount_vehicle\": \"-1541324691034685594\",\n            \"return_nanos\": \"861568110694\",\n            \"native_after\": {\n              \"native_vehicle\": \"0\",\n              \"native_siding\": \"0\",\n              \"native_car\": 0,\n              \"send_position_update_time\": \"0\",\n              \"native_cooldown\": 5,\n              \"native_shift_holding_ticks\": 0.0,\n              \"native_local_position\": [\n                0.0,\n                0.0,\n                0.0\n              ]\n            },\n            \"box_contains_true\": 0,\n            \"begin_nanos\": \"861568098115\",\n            \"can_mount_returns\": 1,\n            \"can_mount_captured\": true,\n            \"first_box_call\": {\n              \"original_call_index\": 1,\n              \"original_result\": false,\n              \"box\": [\n                1.125,\n                1.0,\n                -1.0,\n                1.5,\n                1.0,\n                0.75\n              ],\n              \"local_position\": [\n                1.9999956765925617,\n                1.0,\n                9.402218439775424\n              ]\n            },\n            \"arguments\": {\n              \"depot\": \"-6192325726921147533\",\n              \"vehicle\": \"-1541324691034685594\",\n              \"siding\": \"8098672736667306119\",\n              \"car\": 0,\n              \"yaw\": 1.5707963267948966,\n              \"local_position\": [\n                1.9999956765925617,\n                1.0,\n                9.402218439775424\n              ]\n            },\n            \"box_contains_returns\": 1,\n            \"original_can_mount_result\": true,\n            \"first_matching_box_call\": {},\n            \"thread\": \"Render thread\",\n            \"context\": 3,\n            \"start_call\": 5331,\n            \"returned_normally\": true\n          },\n          {\n            \"native_before\": {\n              \"native_vehicle\": \"0\",\n              \"native_siding\": \"0\",\n              \"native_car\": 0,\n              \"send_position_update_time\": \"0\",\n              \"native_cooldown\": 5,\n              \"native_shift_holding_ticks\": 0.0,\n              \"native_local_position\": [\n                0.0,\n                0.0,\n                0.0\n              ]\n            },\n            \"session\": 1,\n            \"can_mount_vehicle\": \"-1541324691034685594\",\n            \"return_nanos\": \"954407437642\",\n            \"native_after\": {\n              \"native_vehicle\": \"0\",\n              \"native_siding\": \"0\",\n              \"native_car\": 0,\n              \"send_position_update_time\": \"0\",\n              \"native_cooldown\": 5,\n              \"native_shift_holding_ticks\": 0.0,\n              \"native_local_position\": [\n                0.0,\n                0.0,\n                0.0\n              ]\n            },\n            \"box_contains_true\": 0,\n            \"begin_nanos\": \"954407436650\",\n            \"can_mount_returns\": 1,\n            \"can_mount_captured\": true,\n            \"first_box_call\": {},\n            \"arguments\": {\n              \"depot\": \"-6192325726921147533\",\n              \"vehicle\": \"-1541324691034685594\",\n              \"siding\": \"8098672736667306119\",\n              \"car\": 0,\n              \"yaw\": -1.5707963267948966,\n              \"local_position\": [\n                -97.99999567659256,\n                1.0,\n                9.485488937084925\n              ]\n            },\n            \"box_contains_returns\": 0,\n            \"original_can_mount_result\": true,\n            \"first_matching_box_call\": {},\n            \"thread\": \"Render thread\",\n            \"context\": 3,\n            \"start_call\": 9537,\n            \"returned_normally\": true\n          }\n        ],\n        \"box_contains_returns\": 601,\n        \"latest_call\": 9537,\n        \"box_contains_true\": 0,\n        \"context\": 3,\n        \"first_floor_match_call\": \"not_observed\",\n        \"first_call\": 5331,\n        \"session\": 1,\n        \"exceptional_returns\": 0,\n        \"returns_observed\": 2086,\n        \"can_mount_true_calls\": 2086,\n        \"intermediate_call_details_omitted\": 2084,\n        \"can_mount_returns\": 2086\n      }\n    ],\n    \"snapshot_captured_nanos\": \"961372934492\",\n    \"sessions_total\": 1,\n    \"schema\": 1,\n    \"contexts_dropped\": 0,\n    \"last_events\": [],\n    \"contexts_total\": 3,\n    \"guide_plan_node_limit\": 32,\n    \"limits\": \"Racing cross-thread scalar observations; finite retention can omit intermediate events or older contexts. Call returns after terminal closure are not captured; original delayed callbacks are still forwarded. Passive nanos never govern fixture/native work. Instrumentation overhead is not measured; no prior failure cause is established.\",\n    \"guide_observations\": [],\n    \"snapshot_is_terminal\": false,\n    \"server_reference_scope\": \"First actual ServerPlayer argument matching the armed client UUID; subsequent observations require that same object. This is not another authority validation.\",\n    \"events_dropped\": 0,\n    \"local_start_contexts_dropped\": 0,\n    \"contexts\": [\n      {\n        \"id\": 1,\n        \"player\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n        \"session\": 1,\n        \"actual_client_object_identity\": \"874562350\",\n        \"first_actual_server_object_identity\": \"\",\n        \"ticket\": \"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\n        \"journey\": \"coastal_ferry\",\n        \"leg\": 1,\n        \"selected_vehicle\": \"-1541324691034685594\",\n        \"selected_car\": 0,\n        \"selected_model\": \"oak_boat_medium_two_level\"\n      },\n      {\n        \"id\": 2,\n        \"player\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n        \"session\": 1,\n        \"actual_client_object_identity\": \"874562350\",\n        \"first_actual_server_object_identity\": \"\",\n        \"ticket\": \"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\n        \"journey\": \"coastal_ferry\",\n        \"leg\": 1,\n        \"selected_vehicle\": \"2363642810692157641\",\n        \"selected_car\": 0,\n        \"selected_model\": \"oak_boat_medium_two_level\"\n      },\n      {\n        \"id\": 3,\n        \"player\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n        \"session\": 1,\n        \"actual_client_object_identity\": \"874562350\",\n        \"first_actual_server_object_identity\": \"\",\n        \"ticket\": \"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\n        \"journey\": \"coastal_ferry\",\n        \"leg\": 1,\n        \"selected_vehicle\": \"-1541324691034685594\",\n        \"selected_car\": 0,\n        \"selected_model\": \"oak_boat_medium_two_level\"\n      }\n    ],\n    \"events_total\": 3,\n    \"guide_first_limit\": 2,\n    \"last_limit\": 80,\n    \"local_start_scope\": \"Actual startRiding calls for the armed actor and selected vehicle/car only. First/latest/first floor-match return per retained context; first/first matching original box calls within each. Counts include other observed returns, not unevaluated predicates. Native field snapshots are not an authority acknowledgement. In-flight or omitted calls cannot prove absence.\",\n    \"observer_errors\": 0,\n    \"observation_profile\": \"FERRY\",\n    \"guide_scope\": \"Original returned path and actual guide branches only; compound branch labels do not identify an unrecorded operand. Same-phase/waypoint inputs coalesce. Latest nonnull-body row is retained separately with its own observed time/phase; it is not a new sample at a later bodyless invalidation. No additional support/world/authority query.\",\n    \"observation_closed\": false,\n    \"calls_total\": 0,\n    \"first_events\": [\n      {\n        \"sequence\": 1,\n        \"observation_nanos\": \"594877901546\",\n        \"thread\": \"Render thread\",\n        \"context\": 1,\n        \"session\": 1,\n        \"context_is_current_session\": true,\n        \"call\": 0,\n        \"kind\": \"controller_selected_context\",\n        \"facts\": {}\n      },\n      {\n        \"sequence\": 2,\n        \"observation_nanos\": \"701307592199\",\n        \"thread\": \"Render thread\",\n        \"context\": 2,\n        \"session\": 1,\n        \"context_is_current_session\": true,\n        \"call\": 0,\n        \"kind\": \"controller_selected_context\",\n        \"facts\": {}\n      },\n      {\n        \"sequence\": 3,\n        \"observation_nanos\": \"861548084477\",\n        \"thread\": \"Render thread\",\n        \"context\": 3,\n        \"session\": 1,\n        \"context_is_current_session\": true,\n        \"call\": 0,\n        \"kind\": \"controller_selected_context\",\n        \"facts\": {}\n      }\n    ],\n    \"scope\": \"Actual original-call sequence only; scheduling, per-segment transport invocation, authority result and exit delivery are distinct. No packet receipt or native admission is inferred from motion or a scheduling return.\",\n    \"guide_contexts_dropped\": 0,\n    \"already_zero_native_calls_omitted\": 14786,\n    \"snapshot_kind\": \"current_retained_nonterminal_state\",\n    \"local_start_returns_observed\": 9736,\n    \"snapshot_scope\": \"Retained observer buffers at snapshot_captured_nanos; reused by step reports until the next existing 15-second memory/report point. Row times remain their original observations. This is not a new native/world query or a terminal closure.\",\n    \"local_start_context_limit\": 3,\n    \"guide_context_limit\": 3,\n    \"output_bytes_limit\": 131072\n  }"
+    }
+  ],
+  "first8_log_rows": [
+    {
+      "line": 2934,
+      "start_byte": 543245,
+      "end_byte": 544335,
+      "raw": "2026-12-05T01:40:23.3960314Z [01:40:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_FERRY_FRESH_OPENING {\"actual_shift\":false,\"origin_platform\":\"3377904327237898182\",\"native_route\":\"6456240991227426451\",\"native_vehicle\":\"-1541324691034685594\",\"actual_standing_release\":false,\"world_target\":[2938.875,64.05,-1672.8125],\"car\":0,\"actual_crouching\":false,\"positive_closure_observed\":false,\"leg\":1,\"schema\":1,\"ticket\":\"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\"crouched_hold_observed\":false,\"same_current_world\":true,\"native_door_box\":[1.125,1.0,-1.0,1.5,1.0,0.75],\"journey\":\"coastal_ferry\",\"client_tick\":2004,\"observation_nanos\":\"596477519739\",\"owner\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"actual_position\":[2939.430415904297,64.0,-1674.5],\"preparation\":1,\"native_model\":\"oak_boat_medium_two_level\",\"phase\":\"supported_goal_prepared\",\"fresh_window_released\":false,\"platform_goal\":[2939.5,64.0,-1674.5],\"same_current_actor\":true,\"retained_prepared_support\":true,\"retained_collision_top\":[2939.0,63.0,-1675.0,2940.0,64.0,-1674.0],\"retained_support_block\":[2939,63,-1675]}\n",
+      "value": {
+        "actual_shift": false,
+        "origin_platform": "3377904327237898182",
+        "native_route": "6456240991227426451",
+        "native_vehicle": "-1541324691034685594",
+        "actual_standing_release": false,
+        "world_target": [
+          2938.875,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "actual_crouching": false,
+        "positive_closure_observed": false,
+        "leg": 1,
+        "schema": 1,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "crouched_hold_observed": false,
+        "same_current_world": true,
+        "native_door_box": [
+          1.125,
+          1,
+          -1,
+          1.5,
+          1,
+          0.75
+        ],
+        "journey": "coastal_ferry",
+        "client_tick": 2004,
+        "observation_nanos": "596477519739",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_position": [
+          2939.430415904297,
+          64,
+          -1674.5
+        ],
+        "preparation": 1,
+        "native_model": "oak_boat_medium_two_level",
+        "phase": "supported_goal_prepared",
+        "fresh_window_released": false,
+        "platform_goal": [
+          2939.5,
+          64,
+          -1674.5
+        ],
+        "same_current_actor": true,
+        "retained_prepared_support": true,
+        "retained_collision_top": [
+          2939,
+          63,
+          -1675,
+          2940,
+          64,
+          -1674
+        ],
+        "retained_support_block": [
+          2939,
+          63,
+          -1675
+        ]
+      },
+      "timestamp": "2026-12-05T01:40:23.3960314Z"
+    },
+    {
+      "line": 2935,
+      "start_byte": 544335,
+      "end_byte": 545420,
+      "raw": "2026-12-05T01:40:23.3964765Z [01:40:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_FERRY_FRESH_OPENING {\"actual_shift\":true,\"origin_platform\":\"3377904327237898182\",\"native_route\":\"6456240991227426451\",\"native_vehicle\":\"-1541324691034685594\",\"actual_standing_release\":false,\"world_target\":[2938.875,64.05,-1672.8125],\"car\":0,\"actual_crouching\":true,\"positive_closure_observed\":false,\"leg\":1,\"schema\":1,\"ticket\":\"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\"crouched_hold_observed\":true,\"same_current_world\":true,\"native_door_box\":[1.125,1.0,-1.0,1.5,1.0,0.75],\"journey\":\"coastal_ferry\",\"client_tick\":2006,\"observation_nanos\":\"596562433600\",\"owner\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"actual_position\":[2939.5039912539432,64.0,-1674.5],\"preparation\":1,\"native_model\":\"oak_boat_medium_two_level\",\"phase\":\"actual_crouched_hold\",\"fresh_window_released\":false,\"platform_goal\":[2939.5,64.0,-1674.5],\"same_current_actor\":true,\"retained_prepared_support\":true,\"retained_collision_top\":[2939.0,63.0,-1675.0,2940.0,64.0,-1674.0],\"retained_support_block\":[2939,63,-1675]}\n",
+      "value": {
+        "actual_shift": true,
+        "origin_platform": "3377904327237898182",
+        "native_route": "6456240991227426451",
+        "native_vehicle": "-1541324691034685594",
+        "actual_standing_release": false,
+        "world_target": [
+          2938.875,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "actual_crouching": true,
+        "positive_closure_observed": false,
+        "leg": 1,
+        "schema": 1,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "crouched_hold_observed": true,
+        "same_current_world": true,
+        "native_door_box": [
+          1.125,
+          1,
+          -1,
+          1.5,
+          1,
+          0.75
+        ],
+        "journey": "coastal_ferry",
+        "client_tick": 2006,
+        "observation_nanos": "596562433600",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_position": [
+          2939.5039912539432,
+          64,
+          -1674.5
+        ],
+        "preparation": 1,
+        "native_model": "oak_boat_medium_two_level",
+        "phase": "actual_crouched_hold",
+        "fresh_window_released": false,
+        "platform_goal": [
+          2939.5,
+          64,
+          -1674.5
+        ],
+        "same_current_actor": true,
+        "retained_prepared_support": true,
+        "retained_collision_top": [
+          2939,
+          63,
+          -1675,
+          2940,
+          64,
+          -1674
+        ],
+        "retained_support_block": [
+          2939,
+          63,
+          -1675
+        ]
+      },
+      "timestamp": "2026-12-05T01:40:23.3964765Z"
+    },
+    {
+      "line": 2938,
+      "start_byte": 548316,
+      "end_byte": 549441,
+      "raw": "2026-12-05T01:40:25.2936857Z [01:40:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_FERRY_FRESH_OPENING {\"journey\":\"coastal_ferry\",\"client_tick\":2042,\"native_vehicle\":\"-1541324691034685594\",\"native_door_box\":[1.125,1.0,-1.0,1.5,1.0,0.75],\"same_current_world\":true,\"observation_nanos\":\"598460508923\",\"preparation\":1,\"schema\":1,\"native_model\":\"oak_boat_medium_two_level\",\"native_route\":\"6456240991227426451\",\"origin_platform\":\"3377904327237898182\",\"owner\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"actual_shift\":true,\"same_current_actor\":true,\"phase\":\"positive_same_vehicle_closure\",\"positive_closure_observed\":true,\"actual_crouching\":true,\"fresh_window_released\":false,\"ticket\":\"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\"retained_collision_top\":[2939.0,63.0,-1675.0,2940.0,64.0,-1674.0],\"platform_goal\":[2939.5,64.0,-1674.5],\"actual_standing_release\":false,\"world_target\":[2938.875,64.05,-1672.8125],\"observed_door_multiplier\":-1.0,\"car\":0,\"retained_support_block\":[2939,63,-1675],\"leg\":1,\"actual_position\":[2939.5301547924855,64.0,-1674.5],\"retained_prepared_support\":true,\"crouched_hold_observed\":true}\n",
+      "value": {
+        "journey": "coastal_ferry",
+        "client_tick": 2042,
+        "native_vehicle": "-1541324691034685594",
+        "native_door_box": [
+          1.125,
+          1,
+          -1,
+          1.5,
+          1,
+          0.75
+        ],
+        "same_current_world": true,
+        "observation_nanos": "598460508923",
+        "preparation": 1,
+        "schema": 1,
+        "native_model": "oak_boat_medium_two_level",
+        "native_route": "6456240991227426451",
+        "origin_platform": "3377904327237898182",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_shift": true,
+        "same_current_actor": true,
+        "phase": "positive_same_vehicle_closure",
+        "positive_closure_observed": true,
+        "actual_crouching": true,
+        "fresh_window_released": false,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "retained_collision_top": [
+          2939,
+          63,
+          -1675,
+          2940,
+          64,
+          -1674
+        ],
+        "platform_goal": [
+          2939.5,
+          64,
+          -1674.5
+        ],
+        "actual_standing_release": false,
+        "world_target": [
+          2938.875,
+          64.05,
+          -1672.8125
+        ],
+        "observed_door_multiplier": -1,
+        "car": 0,
+        "retained_support_block": [
+          2939,
+          63,
+          -1675
+        ],
+        "leg": 1,
+        "actual_position": [
+          2939.5301547924855,
+          64,
+          -1674.5
+        ],
+        "retained_prepared_support": true,
+        "crouched_hold_observed": true
+      },
+      "timestamp": "2026-12-05T01:40:25.2936857Z"
+    },
+    {
+      "line": 3040,
+      "start_byte": 660500,
+      "end_byte": 661596,
+      "raw": "2026-12-05T01:42:08.1936838Z [01:42:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_FERRY_FRESH_OPENING {\"actual_shift\":true,\"origin_platform\":\"3377904327237898182\",\"native_route\":\"6456240991227426451\",\"native_vehicle\":\"-1541324691034685594\",\"actual_standing_release\":false,\"world_target\":[2938.875,64.05,-1672.8125],\"car\":0,\"actual_crouching\":true,\"positive_closure_observed\":true,\"leg\":1,\"schema\":1,\"ticket\":\"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\"crouched_hold_observed\":true,\"same_current_world\":true,\"native_door_box\":[1.125,1.0,-1.0,1.5,1.0,0.75],\"journey\":\"coastal_ferry\",\"client_tick\":4100,\"observation_nanos\":\"701307610217\",\"owner\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"actual_position\":[2939.5301547924855,64.0,-1674.5],\"preparation\":1,\"native_model\":\"oak_boat_medium_two_level\",\"phase\":\"selected_door_or_context_changed\",\"fresh_window_released\":false,\"platform_goal\":[2939.5,64.0,-1674.5],\"same_current_actor\":true,\"retained_prepared_support\":true,\"retained_collision_top\":[2939.0,63.0,-1675.0,2940.0,64.0,-1674.0],\"retained_support_block\":[2939,63,-1675]}\n",
+      "value": {
+        "actual_shift": true,
+        "origin_platform": "3377904327237898182",
+        "native_route": "6456240991227426451",
+        "native_vehicle": "-1541324691034685594",
+        "actual_standing_release": false,
+        "world_target": [
+          2938.875,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "actual_crouching": true,
+        "positive_closure_observed": true,
+        "leg": 1,
+        "schema": 1,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "crouched_hold_observed": true,
+        "same_current_world": true,
+        "native_door_box": [
+          1.125,
+          1,
+          -1,
+          1.5,
+          1,
+          0.75
+        ],
+        "journey": "coastal_ferry",
+        "client_tick": 4100,
+        "observation_nanos": "701307610217",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_position": [
+          2939.5301547924855,
+          64,
+          -1674.5
+        ],
+        "preparation": 1,
+        "native_model": "oak_boat_medium_two_level",
+        "phase": "selected_door_or_context_changed",
+        "fresh_window_released": false,
+        "platform_goal": [
+          2939.5,
+          64,
+          -1674.5
+        ],
+        "same_current_actor": true,
+        "retained_prepared_support": true,
+        "retained_collision_top": [
+          2939,
+          63,
+          -1675,
+          2940,
+          64,
+          -1674
+        ],
+        "retained_support_block": [
+          2939,
+          63,
+          -1675
+        ]
+      },
+      "timestamp": "2026-12-05T01:42:08.1936838Z"
+    },
+    {
+      "line": 3043,
+      "start_byte": 664642,
+      "end_byte": 665745,
+      "raw": "2026-12-05T01:42:10.7937525Z [01:42:10] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_FERRY_FRESH_OPENING {\"actual_shift\":false,\"origin_platform\":\"3377904327237898182\",\"native_route\":\"6456240991227426451\",\"native_vehicle\":\"2363642810692157641\",\"actual_standing_release\":false,\"world_target\":[2950.125,64.05,-1672.8125],\"car\":0,\"actual_crouching\":false,\"positive_closure_observed\":false,\"leg\":1,\"schema\":1,\"ticket\":\"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\"crouched_hold_observed\":false,\"same_current_world\":true,\"native_door_box\":[-1.5,1.0,-1.0,-1.125,1.0,0.75],\"journey\":\"coastal_ferry\",\"client_tick\":4155,\"observation_nanos\":\"703969369260\",\"owner\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"actual_position\":[2948.594375337104,64.0,-1673.4999956765926],\"preparation\":2,\"native_model\":\"oak_boat_medium_two_level\",\"phase\":\"supported_goal_prepared\",\"fresh_window_released\":false,\"platform_goal\":[2948.5,64.0,-1673.5],\"same_current_actor\":true,\"retained_prepared_support\":true,\"retained_collision_top\":[2948.0,63.0,-1674.0,2949.0,64.0,-1673.0],\"retained_support_block\":[2948,63,-1674]}\n",
+      "value": {
+        "actual_shift": false,
+        "origin_platform": "3377904327237898182",
+        "native_route": "6456240991227426451",
+        "native_vehicle": "2363642810692157641",
+        "actual_standing_release": false,
+        "world_target": [
+          2950.125,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "actual_crouching": false,
+        "positive_closure_observed": false,
+        "leg": 1,
+        "schema": 1,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "crouched_hold_observed": false,
+        "same_current_world": true,
+        "native_door_box": [
+          -1.5,
+          1,
+          -1,
+          -1.125,
+          1,
+          0.75
+        ],
+        "journey": "coastal_ferry",
+        "client_tick": 4155,
+        "observation_nanos": "703969369260",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_position": [
+          2948.594375337104,
+          64,
+          -1673.4999956765926
+        ],
+        "preparation": 2,
+        "native_model": "oak_boat_medium_two_level",
+        "phase": "supported_goal_prepared",
+        "fresh_window_released": false,
+        "platform_goal": [
+          2948.5,
+          64,
+          -1673.5
+        ],
+        "same_current_actor": true,
+        "retained_prepared_support": true,
+        "retained_collision_top": [
+          2948,
+          63,
+          -1674,
+          2949,
+          64,
+          -1673
+        ],
+        "retained_support_block": [
+          2948,
+          63,
+          -1674
+        ]
+      },
+      "timestamp": "2026-12-05T01:42:10.7937525Z"
+    },
+    {
+      "line": 3044,
+      "start_byte": 665745,
+      "end_byte": 666842,
+      "raw": "2026-12-05T01:42:10.9966543Z [01:42:10] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_FERRY_FRESH_OPENING {\"actual_shift\":true,\"origin_platform\":\"3377904327237898182\",\"native_route\":\"6456240991227426451\",\"native_vehicle\":\"2363642810692157641\",\"actual_standing_release\":false,\"world_target\":[2950.125,64.05,-1672.8125],\"car\":0,\"actual_crouching\":true,\"positive_closure_observed\":false,\"leg\":1,\"schema\":1,\"ticket\":\"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\"crouched_hold_observed\":true,\"same_current_world\":true,\"native_door_box\":[-1.5,1.0,-1.0,-1.125,1.0,0.75],\"journey\":\"coastal_ferry\",\"client_tick\":4157,\"observation_nanos\":\"704100015619\",\"owner\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"actual_position\":[2948.520804745685,64.0,-1673.4999956765926],\"preparation\":2,\"native_model\":\"oak_boat_medium_two_level\",\"phase\":\"actual_crouched_hold\",\"fresh_window_released\":false,\"platform_goal\":[2948.5,64.0,-1673.5],\"same_current_actor\":true,\"retained_prepared_support\":true,\"retained_collision_top\":[2948.0,63.0,-1674.0,2949.0,64.0,-1673.0],\"retained_support_block\":[2948,63,-1674]}\n",
+      "value": {
+        "actual_shift": true,
+        "origin_platform": "3377904327237898182",
+        "native_route": "6456240991227426451",
+        "native_vehicle": "2363642810692157641",
+        "actual_standing_release": false,
+        "world_target": [
+          2950.125,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "actual_crouching": true,
+        "positive_closure_observed": false,
+        "leg": 1,
+        "schema": 1,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "crouched_hold_observed": true,
+        "same_current_world": true,
+        "native_door_box": [
+          -1.5,
+          1,
+          -1,
+          -1.125,
+          1,
+          0.75
+        ],
+        "journey": "coastal_ferry",
+        "client_tick": 4157,
+        "observation_nanos": "704100015619",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_position": [
+          2948.520804745685,
+          64,
+          -1673.4999956765926
+        ],
+        "preparation": 2,
+        "native_model": "oak_boat_medium_two_level",
+        "phase": "actual_crouched_hold",
+        "fresh_window_released": false,
+        "platform_goal": [
+          2948.5,
+          64,
+          -1673.5
+        ],
+        "same_current_actor": true,
+        "retained_prepared_support": true,
+        "retained_collision_top": [
+          2948,
+          63,
+          -1674,
+          2949,
+          64,
+          -1673
+        ],
+        "retained_support_block": [
+          2948,
+          63,
+          -1674
+        ]
+      },
+      "timestamp": "2026-12-05T01:42:10.9966543Z"
+    },
+    {
+      "line": 3047,
+      "start_byte": 669890,
+      "end_byte": 671028,
+      "raw": "2026-12-05T01:42:12.1047020Z [01:42:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_FERRY_FRESH_OPENING {\"journey\":\"coastal_ferry\",\"client_tick\":4179,\"native_vehicle\":\"2363642810692157641\",\"native_door_box\":[-1.5,1.0,-1.0,-1.125,1.0,0.75],\"same_current_world\":true,\"observation_nanos\":\"705194587635\",\"preparation\":2,\"schema\":1,\"native_model\":\"oak_boat_medium_two_level\",\"native_route\":\"6456240991227426451\",\"origin_platform\":\"3377904327237898182\",\"owner\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"actual_shift\":true,\"same_current_actor\":true,\"phase\":\"positive_same_vehicle_closure\",\"positive_closure_observed\":true,\"actual_crouching\":true,\"fresh_window_released\":false,\"ticket\":\"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\"retained_collision_top\":[2948.0,63.0,-1674.0,2949.0,64.0,-1673.0],\"platform_goal\":[2948.5,64.0,-1673.5],\"actual_standing_release\":false,\"world_target\":[2950.125,64.05,-1672.8125],\"observed_door_multiplier\":-1.0,\"car\":0,\"retained_support_block\":[2948,63,-1674],\"leg\":1,\"actual_position\":[2948.4946428991775,64.0,-1673.4999956765926],\"retained_prepared_support\":true,\"crouched_hold_observed\":true}\n",
+      "value": {
+        "journey": "coastal_ferry",
+        "client_tick": 4179,
+        "native_vehicle": "2363642810692157641",
+        "native_door_box": [
+          -1.5,
+          1,
+          -1,
+          -1.125,
+          1,
+          0.75
+        ],
+        "same_current_world": true,
+        "observation_nanos": "705194587635",
+        "preparation": 2,
+        "schema": 1,
+        "native_model": "oak_boat_medium_two_level",
+        "native_route": "6456240991227426451",
+        "origin_platform": "3377904327237898182",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_shift": true,
+        "same_current_actor": true,
+        "phase": "positive_same_vehicle_closure",
+        "positive_closure_observed": true,
+        "actual_crouching": true,
+        "fresh_window_released": false,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "retained_collision_top": [
+          2948,
+          63,
+          -1674,
+          2949,
+          64,
+          -1673
+        ],
+        "platform_goal": [
+          2948.5,
+          64,
+          -1673.5
+        ],
+        "actual_standing_release": false,
+        "world_target": [
+          2950.125,
+          64.05,
+          -1672.8125
+        ],
+        "observed_door_multiplier": -1,
+        "car": 0,
+        "retained_support_block": [
+          2948,
+          63,
+          -1674
+        ],
+        "leg": 1,
+        "actual_position": [
+          2948.4946428991775,
+          64,
+          -1673.4999956765926
+        ],
+        "retained_prepared_support": true,
+        "crouched_hold_observed": true
+      },
+      "timestamp": "2026-12-05T01:42:12.1047020Z"
+    },
+    {
+      "line": 3202,
+      "start_byte": 845538,
+      "end_byte": 846647,
+      "raw": "2026-12-05T01:44:48.3945155Z [01:44:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_FERRY_FRESH_OPENING {\"actual_shift\":true,\"origin_platform\":\"3377904327237898182\",\"native_route\":\"6456240991227426451\",\"native_vehicle\":\"2363642810692157641\",\"actual_standing_release\":false,\"world_target\":[2950.125,64.05,-1672.8125],\"car\":0,\"actual_crouching\":true,\"positive_closure_observed\":true,\"leg\":1,\"schema\":1,\"ticket\":\"43b0fd2a-9286-4ab0-a156-1a3cb558aad5\",\"crouched_hold_observed\":true,\"same_current_world\":true,\"native_door_box\":[-1.5,1.0,-1.0,-1.125,1.0,0.75],\"journey\":\"coastal_ferry\",\"client_tick\":7305,\"observation_nanos\":\"861548115644\",\"owner\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"actual_position\":[2948.4946428991775,64.0,-1673.4999956765926],\"preparation\":2,\"native_model\":\"oak_boat_medium_two_level\",\"phase\":\"selected_door_or_context_changed\",\"fresh_window_released\":false,\"platform_goal\":[2948.5,64.0,-1673.5],\"same_current_actor\":true,\"retained_prepared_support\":true,\"retained_collision_top\":[2948.0,63.0,-1674.0,2949.0,64.0,-1673.0],\"retained_support_block\":[2948,63,-1674]}\n",
+      "value": {
+        "actual_shift": true,
+        "origin_platform": "3377904327237898182",
+        "native_route": "6456240991227426451",
+        "native_vehicle": "2363642810692157641",
+        "actual_standing_release": false,
+        "world_target": [
+          2950.125,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "actual_crouching": true,
+        "positive_closure_observed": true,
+        "leg": 1,
+        "schema": 1,
+        "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+        "crouched_hold_observed": true,
+        "same_current_world": true,
+        "native_door_box": [
+          -1.5,
+          1,
+          -1,
+          -1.125,
+          1,
+          0.75
+        ],
+        "journey": "coastal_ferry",
+        "client_tick": 7305,
+        "observation_nanos": "861548115644",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "actual_position": [
+          2948.4946428991775,
+          64,
+          -1673.4999956765926
+        ],
+        "preparation": 2,
+        "native_model": "oak_boat_medium_two_level",
+        "phase": "selected_door_or_context_changed",
+        "fresh_window_released": false,
+        "platform_goal": [
+          2948.5,
+          64,
+          -1673.5
+        ],
+        "same_current_actor": true,
+        "retained_prepared_support": true,
+        "retained_collision_top": [
+          2948,
+          63,
+          -1674,
+          2949,
+          64,
+          -1673
+        ],
+        "retained_support_block": [
+          2948,
+          63,
+          -1674
+        ]
+      },
+      "timestamp": "2026-12-05T01:44:48.3945155Z"
+    }
+  ],
+  "union_basis": {
+    "first_log_rows": 8,
+    "report_last_rows": 8,
+    "semantically_identical_overlap": 5,
+    "total_unique_rows": 11,
+    "report_events_total": 11,
+    "report_events_omitted": 3
+  },
+  "complete_retained_preparation_union": [
+    {
+      "actual_shift": false,
+      "origin_platform": "3377904327237898182",
+      "native_route": "6456240991227426451",
+      "native_vehicle": "-1541324691034685594",
+      "actual_standing_release": false,
+      "world_target": [
+        2938.875,
+        64.05,
+        -1672.8125
+      ],
+      "car": 0,
+      "actual_crouching": false,
+      "positive_closure_observed": false,
+      "leg": 1,
+      "schema": 1,
+      "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+      "crouched_hold_observed": false,
+      "same_current_world": true,
+      "native_door_box": [
+        1.125,
+        1,
+        -1,
+        1.5,
+        1,
+        0.75
+      ],
+      "journey": "coastal_ferry",
+      "client_tick": 2004,
+      "observation_nanos": "596477519739",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "actual_position": [
+        2939.430415904297,
+        64,
+        -1674.5
+      ],
+      "preparation": 1,
+      "native_model": "oak_boat_medium_two_level",
+      "phase": "supported_goal_prepared",
+      "fresh_window_released": false,
+      "platform_goal": [
+        2939.5,
+        64,
+        -1674.5
+      ],
+      "same_current_actor": true,
+      "retained_prepared_support": true,
+      "retained_collision_top": [
+        2939,
+        63,
+        -1675,
+        2940,
+        64,
+        -1674
+      ],
+      "retained_support_block": [
+        2939,
+        63,
+        -1675
+      ]
+    },
+    {
+      "actual_shift": true,
+      "origin_platform": "3377904327237898182",
+      "native_route": "6456240991227426451",
+      "native_vehicle": "-1541324691034685594",
+      "actual_standing_release": false,
+      "world_target": [
+        2938.875,
+        64.05,
+        -1672.8125
+      ],
+      "car": 0,
+      "actual_crouching": true,
+      "positive_closure_observed": false,
+      "leg": 1,
+      "schema": 1,
+      "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+      "crouched_hold_observed": true,
+      "same_current_world": true,
+      "native_door_box": [
+        1.125,
+        1,
+        -1,
+        1.5,
+        1,
+        0.75
+      ],
+      "journey": "coastal_ferry",
+      "client_tick": 2006,
+      "observation_nanos": "596562433600",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "actual_position": [
+        2939.5039912539432,
+        64,
+        -1674.5
+      ],
+      "preparation": 1,
+      "native_model": "oak_boat_medium_two_level",
+      "phase": "actual_crouched_hold",
+      "fresh_window_released": false,
+      "platform_goal": [
+        2939.5,
+        64,
+        -1674.5
+      ],
+      "same_current_actor": true,
+      "retained_prepared_support": true,
+      "retained_collision_top": [
+        2939,
+        63,
+        -1675,
+        2940,
+        64,
+        -1674
+      ],
+      "retained_support_block": [
+        2939,
+        63,
+        -1675
+      ]
+    },
+    {
+      "journey": "coastal_ferry",
+      "client_tick": 2042,
+      "native_vehicle": "-1541324691034685594",
+      "native_door_box": [
+        1.125,
+        1,
+        -1,
+        1.5,
+        1,
+        0.75
+      ],
+      "same_current_world": true,
+      "observation_nanos": "598460508923",
+      "preparation": 1,
+      "schema": 1,
+      "native_model": "oak_boat_medium_two_level",
+      "native_route": "6456240991227426451",
+      "origin_platform": "3377904327237898182",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "actual_shift": true,
+      "same_current_actor": true,
+      "phase": "positive_same_vehicle_closure",
+      "positive_closure_observed": true,
+      "actual_crouching": true,
+      "fresh_window_released": false,
+      "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+      "retained_collision_top": [
+        2939,
+        63,
+        -1675,
+        2940,
+        64,
+        -1674
+      ],
+      "platform_goal": [
+        2939.5,
+        64,
+        -1674.5
+      ],
+      "actual_standing_release": false,
+      "world_target": [
+        2938.875,
+        64.05,
+        -1672.8125
+      ],
+      "observed_door_multiplier": -1,
+      "car": 0,
+      "retained_support_block": [
+        2939,
+        63,
+        -1675
+      ],
+      "leg": 1,
+      "actual_position": [
+        2939.5301547924855,
+        64,
+        -1674.5
+      ],
+      "retained_prepared_support": true,
+      "crouched_hold_observed": true
+    },
+    {
+      "actual_shift": true,
+      "origin_platform": "3377904327237898182",
+      "native_route": "6456240991227426451",
+      "native_vehicle": "-1541324691034685594",
+      "actual_standing_release": false,
+      "world_target": [
+        2938.875,
+        64.05,
+        -1672.8125
+      ],
+      "car": 0,
+      "actual_crouching": true,
+      "positive_closure_observed": true,
+      "leg": 1,
+      "schema": 1,
+      "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+      "crouched_hold_observed": true,
+      "same_current_world": true,
+      "native_door_box": [
+        1.125,
+        1,
+        -1,
+        1.5,
+        1,
+        0.75
+      ],
+      "journey": "coastal_ferry",
+      "client_tick": 4100,
+      "observation_nanos": "701307610217",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "actual_position": [
+        2939.5301547924855,
+        64,
+        -1674.5
+      ],
+      "preparation": 1,
+      "native_model": "oak_boat_medium_two_level",
+      "phase": "selected_door_or_context_changed",
+      "fresh_window_released": false,
+      "platform_goal": [
+        2939.5,
+        64,
+        -1674.5
+      ],
+      "same_current_actor": true,
+      "retained_prepared_support": true,
+      "retained_collision_top": [
+        2939,
+        63,
+        -1675,
+        2940,
+        64,
+        -1674
+      ],
+      "retained_support_block": [
+        2939,
+        63,
+        -1675
+      ]
+    },
+    {
+      "actual_shift": false,
+      "origin_platform": "3377904327237898182",
+      "native_route": "6456240991227426451",
+      "native_vehicle": "2363642810692157641",
+      "actual_standing_release": false,
+      "world_target": [
+        2950.125,
+        64.05,
+        -1672.8125
+      ],
+      "car": 0,
+      "actual_crouching": false,
+      "positive_closure_observed": false,
+      "leg": 1,
+      "schema": 1,
+      "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+      "crouched_hold_observed": false,
+      "same_current_world": true,
+      "native_door_box": [
+        -1.5,
+        1,
+        -1,
+        -1.125,
+        1,
+        0.75
+      ],
+      "journey": "coastal_ferry",
+      "client_tick": 4155,
+      "observation_nanos": "703969369260",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "actual_position": [
+        2948.594375337104,
+        64,
+        -1673.4999956765926
+      ],
+      "preparation": 2,
+      "native_model": "oak_boat_medium_two_level",
+      "phase": "supported_goal_prepared",
+      "fresh_window_released": false,
+      "platform_goal": [
+        2948.5,
+        64,
+        -1673.5
+      ],
+      "same_current_actor": true,
+      "retained_prepared_support": true,
+      "retained_collision_top": [
+        2948,
+        63,
+        -1674,
+        2949,
+        64,
+        -1673
+      ],
+      "retained_support_block": [
+        2948,
+        63,
+        -1674
+      ]
+    },
+    {
+      "actual_shift": true,
+      "origin_platform": "3377904327237898182",
+      "native_route": "6456240991227426451",
+      "native_vehicle": "2363642810692157641",
+      "actual_standing_release": false,
+      "world_target": [
+        2950.125,
+        64.05,
+        -1672.8125
+      ],
+      "car": 0,
+      "actual_crouching": true,
+      "positive_closure_observed": false,
+      "leg": 1,
+      "schema": 1,
+      "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+      "crouched_hold_observed": true,
+      "same_current_world": true,
+      "native_door_box": [
+        -1.5,
+        1,
+        -1,
+        -1.125,
+        1,
+        0.75
+      ],
+      "journey": "coastal_ferry",
+      "client_tick": 4157,
+      "observation_nanos": "704100015619",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "actual_position": [
+        2948.520804745685,
+        64,
+        -1673.4999956765926
+      ],
+      "preparation": 2,
+      "native_model": "oak_boat_medium_two_level",
+      "phase": "actual_crouched_hold",
+      "fresh_window_released": false,
+      "platform_goal": [
+        2948.5,
+        64,
+        -1673.5
+      ],
+      "same_current_actor": true,
+      "retained_prepared_support": true,
+      "retained_collision_top": [
+        2948,
+        63,
+        -1674,
+        2949,
+        64,
+        -1673
+      ],
+      "retained_support_block": [
+        2948,
+        63,
+        -1674
+      ]
+    },
+    {
+      "journey": "coastal_ferry",
+      "client_tick": 4179,
+      "native_vehicle": "2363642810692157641",
+      "native_door_box": [
+        -1.5,
+        1,
+        -1,
+        -1.125,
+        1,
+        0.75
+      ],
+      "same_current_world": true,
+      "observation_nanos": "705194587635",
+      "preparation": 2,
+      "schema": 1,
+      "native_model": "oak_boat_medium_two_level",
+      "native_route": "6456240991227426451",
+      "origin_platform": "3377904327237898182",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "actual_shift": true,
+      "same_current_actor": true,
+      "phase": "positive_same_vehicle_closure",
+      "positive_closure_observed": true,
+      "actual_crouching": true,
+      "fresh_window_released": false,
+      "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+      "retained_collision_top": [
+        2948,
+        63,
+        -1674,
+        2949,
+        64,
+        -1673
+      ],
+      "platform_goal": [
+        2948.5,
+        64,
+        -1673.5
+      ],
+      "actual_standing_release": false,
+      "world_target": [
+        2950.125,
+        64.05,
+        -1672.8125
+      ],
+      "observed_door_multiplier": -1,
+      "car": 0,
+      "retained_support_block": [
+        2948,
+        63,
+        -1674
+      ],
+      "leg": 1,
+      "actual_position": [
+        2948.4946428991775,
+        64,
+        -1673.4999956765926
+      ],
+      "retained_prepared_support": true,
+      "crouched_hold_observed": true
+    },
+    {
+      "actual_shift": true,
+      "origin_platform": "3377904327237898182",
+      "native_route": "6456240991227426451",
+      "native_vehicle": "2363642810692157641",
+      "actual_standing_release": false,
+      "world_target": [
+        2950.125,
+        64.05,
+        -1672.8125
+      ],
+      "car": 0,
+      "actual_crouching": true,
+      "positive_closure_observed": true,
+      "leg": 1,
+      "schema": 1,
+      "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+      "crouched_hold_observed": true,
+      "same_current_world": true,
+      "native_door_box": [
+        -1.5,
+        1,
+        -1,
+        -1.125,
+        1,
+        0.75
+      ],
+      "journey": "coastal_ferry",
+      "client_tick": 7305,
+      "observation_nanos": "861548115644",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "actual_position": [
+        2948.4946428991775,
+        64,
+        -1673.4999956765926
+      ],
+      "preparation": 2,
+      "native_model": "oak_boat_medium_two_level",
+      "phase": "selected_door_or_context_changed",
+      "fresh_window_released": false,
+      "platform_goal": [
+        2948.5,
+        64,
+        -1673.5
+      ],
+      "same_current_actor": true,
+      "retained_prepared_support": true,
+      "retained_collision_top": [
+        2948,
+        63,
+        -1674,
+        2949,
+        64,
+        -1673
+      ],
+      "retained_support_block": [
+        2948,
+        63,
+        -1674
+      ]
+    },
+    {
+      "actual_shift": false,
+      "origin_platform": "3377904327237898182",
+      "native_route": "6456240991227426451",
+      "native_vehicle": "-1541324691034685594",
+      "actual_standing_release": false,
+      "world_target": [
+        2938.875,
+        64.05,
+        -1672.8125
+      ],
+      "car": 0,
+      "actual_crouching": false,
+      "positive_closure_observed": false,
+      "leg": 1,
+      "schema": 1,
+      "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+      "crouched_hold_observed": false,
+      "same_current_world": true,
+      "native_door_box": [
+        1.125,
+        1,
+        -1,
+        1.5,
+        1,
+        0.75
+      ],
+      "journey": "coastal_ferry",
+      "client_tick": 7349,
+      "observation_nanos": "863668731844",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "actual_position": [
+        2940.403038625128,
+        64,
+        -1673.4999956765926
+      ],
+      "preparation": 3,
+      "native_model": "oak_boat_medium_two_level",
+      "phase": "supported_goal_prepared",
+      "fresh_window_released": false,
+      "platform_goal": [
+        2940.5,
+        64,
+        -1673.5
+      ],
+      "same_current_actor": true,
+      "retained_prepared_support": true,
+      "retained_collision_top": [
+        2940,
+        63,
+        -1674,
+        2941,
+        64,
+        -1673
+      ],
+      "retained_support_block": [
+        2940,
+        63,
+        -1674
+      ]
+    },
+    {
+      "actual_shift": true,
+      "origin_platform": "3377904327237898182",
+      "native_route": "6456240991227426451",
+      "native_vehicle": "-1541324691034685594",
+      "actual_standing_release": false,
+      "world_target": [
+        2938.875,
+        64.05,
+        -1672.8125
+      ],
+      "car": 0,
+      "actual_crouching": true,
+      "positive_closure_observed": false,
+      "leg": 1,
+      "schema": 1,
+      "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+      "crouched_hold_observed": true,
+      "same_current_world": true,
+      "native_door_box": [
+        1.125,
+        1,
+        -1,
+        1.5,
+        1,
+        0.75
+      ],
+      "journey": "coastal_ferry",
+      "client_tick": 7351,
+      "observation_nanos": "863762215440",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "actual_position": [
+        2940.476609216444,
+        64,
+        -1673.4999956765926
+      ],
+      "preparation": 3,
+      "native_model": "oak_boat_medium_two_level",
+      "phase": "actual_crouched_hold",
+      "fresh_window_released": false,
+      "platform_goal": [
+        2940.5,
+        64,
+        -1673.5
+      ],
+      "same_current_actor": true,
+      "retained_prepared_support": true,
+      "retained_collision_top": [
+        2940,
+        63,
+        -1674,
+        2941,
+        64,
+        -1673
+      ],
+      "retained_support_block": [
+        2940,
+        63,
+        -1674
+      ]
+    },
+    {
+      "journey": "coastal_ferry",
+      "client_tick": 7377,
+      "native_vehicle": "-1541324691034685594",
+      "native_door_box": [
+        1.125,
+        1,
+        -1,
+        1.5,
+        1,
+        0.75
+      ],
+      "same_current_world": true,
+      "observation_nanos": "865077550624",
+      "preparation": 3,
+      "schema": 1,
+      "native_model": "oak_boat_medium_two_level",
+      "native_route": "6456240991227426451",
+      "origin_platform": "3377904327237898182",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "actual_shift": true,
+      "same_current_actor": true,
+      "phase": "positive_same_vehicle_closure",
+      "positive_closure_observed": true,
+      "actual_crouching": true,
+      "fresh_window_released": false,
+      "ticket": "43b0fd2a-9286-4ab0-a156-1a3cb558aad5",
+      "retained_collision_top": [
+        2940,
+        63,
+        -1674,
+        2941,
+        64,
+        -1673
+      ],
+      "platform_goal": [
+        2940.5,
+        64,
+        -1673.5
+      ],
+      "actual_standing_release": false,
+      "world_target": [
+        2938.875,
+        64.05,
+        -1672.8125
+      ],
+      "observed_door_multiplier": -1,
+      "car": 0,
+      "retained_support_block": [
+        2940,
+        63,
+        -1674
+      ],
+      "leg": 1,
+      "actual_position": [
+        2940.502771062915,
+        64,
+        -1673.4999956765926
+      ],
+      "retained_prepared_support": true,
+      "crouched_hold_observed": true
+    }
+  ],
+  "note": "Report values and first eight log rows above are complete original slices. The joined union is derived by exact observation_nanos with full semantic agreement of overlaps. This does not create post-snapshot events."
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "windows_outboard_actual_episode_five_file_evidence_map",
+  "source_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "original_log": "c6c77a0848723f812e8c8273ffd7670d41306f97",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-windows-outboard-67576-actual/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6de13446755546bc60b66cac5dc3ac9e3962f392",
+      "bytes": 11329,
+      "sha256": "075a3729a82705c9980e77c8b2b1b74f9ea76c5e02f524aeef3a3ac9d2124581"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-outboard-67576-actual/complete-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a8ce0af243c82651692259f44e662572ff1c7e3",
+      "bytes": 128667,
+      "sha256": "d415abbfad70b688ee63b9ff31f72fb5a14ace21b5c12f478c4794911cdc28c4"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-outboard-67576-actual/source-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d02f4270c0cd1c690fa8d5e74a63e73ac362b61",
+      "bytes": 78767,
+      "sha256": "d04edbc09ae2d18f4cec162c6ed4f06d6035948309c3b5af800bba2e2beb4ce4"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-outboard-67576-actual/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b66ec83927d4a7b82b9c2699955bead4f2d409e",
+      "bytes": 9529,
+      "sha256": "1c1e0ab1522b09ac9d67426251cf1f9aa48c546089352914cabf12760e15d494"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-outboard-67576-actual/check-evidence.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70ec2b2d4aa628a4a2933123b1fff082ffef9c88",
+      "bytes": 9637,
+      "sha256": "f0d8aaf3fff9e3cf2e4b2235829c58cc72edda0fe97417fb6b9214096a62faf0"
+    }
+  ],
+  "scope": "Additive evidence only. No source correction, refs or original acquisition."
+}

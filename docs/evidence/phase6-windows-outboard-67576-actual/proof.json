@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "kind": "independent_original_67576_complete_episode_proof",
+  "inputs": {
+    "original_log": {
+      "size_bytes": 603065,
+      "sha256": "19b8bdd080b77e17f8f224c221816780027eeded1f5eb8dfeca8817cee911a3a",
+      "git_blob": "c6c77a0848723f812e8c8273ffd7670d41306f97"
+    },
+    "literal": {
+      "size_bytes": 128667,
+      "sha256": "d415abbfad70b688ee63b9ff31f72fb5a14ace21b5c12f478c4794911cdc28c4",
+      "git_blob": "6a8ce0af243c82651692259f44e662572ff1c7e3"
+    },
+    "source_spans": {
+      "size_bytes": 78767,
+      "sha256": "d04edbc09ae2d18f4cec162c6ed4f06d6035948309c3b5af800bba2e2beb4ce4",
+      "git_blob": "2d02f4270c0cd1c690fa8d5e74a63e73ac362b61"
+    },
+    "terminal": {
+      "size_bytes": 20807,
+      "sha256": "92142b0a65ca86e253c9e054c71d7126b42b180b409952594888ba96be50621a",
+      "git_blob": "9d8eb72b9e4ab7e4edb8c7ed8f896da5957e5327"
+    },
+    "custody": {
+      "size_bytes": 784,
+      "sha256": "d199796de4f117a657d4e6ba068f23ba97e6296a29067b028ff562ec58090551",
+      "git_blob": "0818e43eccd72e0c067e9d4c7f6e1e69c2075d3b"
+    }
+  },
+  "checks": [
+    {
+      "name": "whole_original_log_identity",
+      "pass": true
+    },
+    {
+      "name": "same_episode_metadata",
+      "pass": true
+    },
+    {
+      "name": "terminal_metadata_identity",
+      "pass": true
+    },
+    {
+      "name": "terminal_commit_parent_tree",
+      "pass": true
+    },
+    {
+      "name": "terminal_run_failure",
+      "pass": true
+    },
+    {
+      "name": "terminal_job_failure",
+      "pass": true
+    },
+    {
+      "name": "native_and_strict_npc_failed",
+      "pass": true
+    },
+    {
+      "name": "other_required_steps_success",
+      "pass": true
+    },
+    {
+      "name": "root_once_only_custody_identity",
+      "pass": true
+    },
+    {
+      "name": "root_once_only_custody",
+      "pass": true
+    },
+    {
+      "name": "five_complete_records",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_CORE_LIVE_TARGET_literal_full_range",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_CORE_LIVE_TARGET_byte_offsets",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_CORE_LIVE_TARGET_complete_json_reconstruction",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_CORE_DAMAGE_literal_full_range",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_CORE_DAMAGE_byte_offsets",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_CORE_DAMAGE_complete_json_reconstruction",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_CORE_DROP_literal_full_range",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_CORE_DROP_byte_offsets",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_CORE_DROP_complete_json_reconstruction",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_CORE_COLLECTION_literal_full_range",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_CORE_COLLECTION_byte_offsets",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_CORE_COLLECTION_complete_json_reconstruction",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_PHASE0_TERMINAL_literal_full_range",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_PHASE0_TERMINAL_byte_offsets",
+      "pass": true
+    },
+    {
+      "name": "HG_NPC_PHASE0_TERMINAL_complete_json_reconstruction",
+      "pass": true
+    },
+    {
+      "name": "HG_GOD_ORIGINAL_LAIR_RETAINED_literal_full_range",
+      "pass": true
+    },
+    {
+      "name": "HG_GOD_ORIGINAL_LAIR_RETAINED_byte_offsets",
+      "pass": true
+    },
+    {
+      "name": "HG_GOD_ORIGINAL_LAIR_RETAINED_complete_json_reconstruction",
+      "pass": true
+    },
+    {
+      "name": "windows_workshop_qualification_literal_full_range",
+      "pass": true
+    },
+    {
+      "name": "windows_workshop_qualification_byte_offsets",
+      "pass": true
+    },
+    {
+      "name": "windows_workshop_qualification_complete_json_reconstruction",
+      "pass": true
+    },
+    {
+      "name": "source_checkout_exact_literal",
+      "pass": true
+    },
+    {
+      "name": "original_runtime_command_and_optins_exact_literal",
+      "pass": true
+    },
+    {
+      "name": "original_admission_controls_exact_literal",
+      "pass": true
+    },
+    {
+      "name": "original_boss_death_exact_literal",
+      "pass": true
+    },
+    {
+      "name": "native_failure_assertion_and_case_exact_literal",
+      "pass": true
+    },
+    {
+      "name": "native_task_exit_and_strict_failure_exact_literal",
+      "pass": true
+    },
+    {
+      "name": "ordinary_workshop_all55pass_exact_literal",
+      "pass": true
+    },
+    {
+      "name": "original_upload_custody_exact_literal",
+      "pass": true
+    },
+    {
+      "name": "same_exact_armed_body_and_drop",
+      "pass": true
+    },
+    {
+      "name": "expected_actual_player",
+      "pass": true
+    },
+    {
+      "name": "actual_original_player_post",
+      "pass": true
+    },
+    {
+      "name": "pre3_post1_leave1_no_event_error",
+      "pass": true
+    },
+    {
+      "name": "pre_first_and_latest_only",
+      "pass": true
+    },
+    {
+      "name": "post_at_tick10_count1_to0",
+      "pass": true
+    },
+    {
+      "name": "leave_at_tick10_discarded",
+      "pass": true
+    },
+    {
+      "name": "actual_callback_order",
+      "pass": true
+    },
+    {
+      "name": "actual_playerTouch_discard_stack",
+      "pass": true
+    },
+    {
+      "name": "listener_lifecycle_clean",
+      "pass": true
+    },
+    {
+      "name": "first_escrow_after_item_removed",
+      "pass": true
+    },
+    {
+      "name": "all_200_captured_ticks_no_collect",
+      "pass": true
+    },
+    {
+      "name": "first_last_filtered_empty_no_lot",
+      "pass": true
+    },
+    {
+      "name": "no_live_target_snapshot",
+      "pass": true
+    },
+    {
+      "name": "actual_damage_calls_recorded",
+      "pass": true
+    },
+    {
+      "name": "damage_no_capture_omissions_or_god_refusal",
+      "pass": true
+    },
+    {
+      "name": "phase0_original_bound_unreached_later_paths",
+      "pass": true
+    },
+    {
+      "name": "workshop_exact_scope_pass",
+      "pass": true
+    },
+    {
+      "name": "source_npc_fixture_373_bound",
+      "pass": true
+    },
+    {
+      "name": "source_npc_fixture_475_bound",
+      "pass": true
+    },
+    {
+      "name": "source_npc_fixture_613_bound",
+      "pass": true
+    },
+    {
+      "name": "source_god_fixture_598_bound",
+      "pass": true
+    },
+    {
+      "name": "source_god_fixture_765_bound",
+      "pass": true
+    },
+    {
+      "name": "source_god_fixture_817_bound",
+      "pass": true
+    },
+    {
+      "name": "source_discovery_243_bound",
+      "pass": true
+    },
+    {
+      "name": "source_discovery_299_bound",
+      "pass": true
+    },
+    {
+      "name": "source_escrow_80_bound",
+      "pass": true
+    },
+    {
+      "name": "source_escrow_146_bound",
+      "pass": true
+    },
+    {
+      "name": "source_drop_observer_81_bound",
+      "pass": true
+    },
+    {
+      "name": "source_drop_observer_167_bound",
+      "pass": true
+    },
+    {
+      "name": "source_drop_observer_373_bound",
+      "pass": true
+    },
+    {
+      "name": "source_drop_observer_488_bound",
+      "pass": true
+    },
+    {
+      "name": "leaf_addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "pass": true
+    },
+    {
+      "name": "leaf_addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "leaf_addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "leaf_addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "pass": true
+    },
+    {
+      "name": "leaf_addon/src/main/java/com/huntersandgates/equipment/ArtifactContent.java",
+      "pass": true
+    },
+    {
+      "name": "leaf_addon/src/main/java/com/huntersandgates/equipment/CatalogArtifactContent.java",
+      "pass": true
+    },
+    {
+      "name": "leaf_addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "pass": true
+    },
+    {
+      "name": "leaf_addon/src/main/java/com/huntersandgates/equipment/UniqueAegisLedger.java",
+      "pass": true
+    },
+    {
+      "name": "leaf_addon/src/main/java/com/huntersandgates/equipment/UniqueAegisService.java",
+      "pass": true
+    },
+    {
+      "name": "leaf_addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "pass": true
+    },
+    {
+      "name": "leaf_addon/src/main/java/com/huntersandgates/society/commerce/NpcArtifactUse.java",
+      "pass": true
+    },
+    {
+      "name": "native20tick_cadence_preserved",
+      "pass": true
+    },
+    {
+      "name": "removed_original_drop_rejected_by_provenance",
+      "pass": true
+    },
+    {
+      "name": "unreached_inventory_assertion_after_missing_lot_return",
+      "pass": true
+    },
+    {
+      "name": "prior_episode_different_physical_identities",
+      "pass": true
+    },
+    {
+      "name": "prior_pickup433_not_current10",
+      "pass": true
+    },
+    {
+      "name": "prior_one_false_collect_current_none",
+      "pass": true
+    }
+  ],
+  "comparison": {
+    "prior_original_log": "4bf5adb97ec187c35bedfafcf4d833ba3f1038d7",
+    "prior_analysis": "7fd29ac9f19a145285a2a27bd4478fdbe727fd60",
+    "current": "c6c77a0848723f812e8c8273ffd7670d41306f97"
+  },
+  "scope": "Pure V8 exact text/JSON/hash and observed-record/source checks. No native simulation, original endpoints, inventory delta inference, or transfer of current cause into an earlier episode."
+}

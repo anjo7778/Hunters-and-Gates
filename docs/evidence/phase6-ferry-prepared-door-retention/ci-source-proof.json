@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_prepared_door_source_preservation_proof",
+  "inputs": {
+    "base": {
+      "size_bytes": 140948,
+      "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+      "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+    },
+    "candidate": {
+      "size_bytes": 143617,
+      "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+      "git_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e"
+    },
+    "patch": {
+      "size_bytes": 6606,
+      "sha256": "850d30e9b5bdb359d818a8d1106752dea34808d1c1a003ba05ff0eed76797609",
+      "git_blob": "03ee2f6d774d9901b681664ca733763ae37bc79f"
+    },
+    "derivation": {
+      "size_bytes": 6335,
+      "sha256": "db3eb1787932cf9a139e6bea403ad13886190fea00405bcd087042c9433fccf3",
+      "git_blob": "ddea1a98ecd108f310c39c2bcf9dd003816e5bf0"
+    },
+    "source_map": {
+      "size_bytes": 876,
+      "sha256": "121e1ebd94e5cc2955314d3afd55dca9a4789fdee4c1abff23c03bbca21acdaf",
+      "git_blob": "6d9e01203c19c89cf370cc8ac7c3c5578009cbce"
+    }
+  },
+  "checks": [
+    {
+      "name": "exact_full_base",
+      "pass": true
+    },
+    {
+      "name": "exact_full_candidate",
+      "pass": true
+    },
+    {
+      "name": "five_indexed_edits",
+      "pass": true
+    },
+    {
+      "name": "forward_span_0",
+      "pass": true
+    },
+    {
+      "name": "forward_span_1",
+      "pass": true
+    },
+    {
+      "name": "forward_span_2",
+      "pass": true
+    },
+    {
+      "name": "forward_span_3",
+      "pass": true
+    },
+    {
+      "name": "forward_span_4",
+      "pass": true
+    },
+    {
+      "name": "entire_forward_candidate",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_4",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_3",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_2",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_1",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_0",
+      "pass": true
+    },
+    {
+      "name": "entire_reverse_base",
+      "pass": true
+    },
+    {
+      "name": "patch_false_1_count",
+      "pass": true
+    },
+    {
+      "name": "patch_false_1_context",
+      "pass": true
+    },
+    {
+      "name": "patch_false_2_count",
+      "pass": true
+    },
+    {
+      "name": "patch_false_2_context",
+      "pass": true
+    },
+    {
+      "name": "patch_false_3_count",
+      "pass": true
+    },
+    {
+      "name": "patch_false_3_context",
+      "pass": true
+    },
+    {
+      "name": "patch_false_4_count",
+      "pass": true
+    },
+    {
+      "name": "patch_false_4_context",
+      "pass": true
+    },
+    {
+      "name": "patch_false_5_count",
+      "pass": true
+    },
+    {
+      "name": "patch_false_5_context",
+      "pass": true
+    },
+    {
+      "name": "five_unified_hunks_false",
+      "pass": true
+    },
+    {
+      "name": "full_unified_forward",
+      "pass": true
+    },
+    {
+      "name": "patch_true_1_count",
+      "pass": true
+    },
+    {
+      "name": "patch_true_1_context",
+      "pass": true
+    },
+    {
+      "name": "patch_true_2_count",
+      "pass": true
+    },
+    {
+      "name": "patch_true_2_context",
+      "pass": true
+    },
+    {
+      "name": "patch_true_3_count",
+      "pass": true
+    },
+    {
+      "name": "patch_true_3_context",
+      "pass": true
+    },
+    {
+      "name": "patch_true_4_count",
+      "pass": true
+    },
+    {
+      "name": "patch_true_4_context",
+      "pass": true
+    },
+    {
+      "name": "patch_true_5_count",
+      "pass": true
+    },
+    {
+      "name": "patch_true_5_context",
+      "pass": true
+    },
+    {
+      "name": "five_unified_hunks_true",
+      "pass": true
+    },
+    {
+      "name": "full_unified_reverse",
+      "pass": true
+    },
+    {
+      "name": "protected_method_ferryContextMatches",
+      "pass": true
+    },
+    {
+      "name": "protected_method_resetFerryPreparation",
+      "pass": true
+    },
+    {
+      "name": "protected_method_resetFerryPath",
+      "pass": true
+    },
+    {
+      "name": "protected_method_ferrySupportMatches",
+      "pass": true
+    },
+    {
+      "name": "protected_method_observePreparedFerryClosure",
+      "pass": true
+    },
+    {
+      "name": "protected_method_releaseFerryEntry",
+      "pass": true
+    },
+    {
+      "name": "protected_method_guideFerryPreparation",
+      "pass": true
+    },
+    {
+      "name": "protected_method_recordFerryPreparation",
+      "pass": true
+    },
+    {
+      "name": "protected_method_sameRailDoor",
+      "pass": true
+    },
+    {
+      "name": "protected_method_atAirDoorPad",
+      "pass": true
+    },
+    {
+      "name": "protected_method_guideAirApproach",
+      "pass": true
+    },
+    {
+      "name": "protected_method_nativeWait",
+      "pass": true
+    },
+    {
+      "name": "protected_method_continueRailRiderInput",
+      "pass": true
+    },
+    {
+      "name": "whole_remaining_closure_rail_air_wait_suffix_exact",
+      "pass": true
+    },
+    {
+      "name": "whole_original_eligible_fleet_exact",
+      "pass": true
+    },
+    {
+      "name": "original_wait_and_local_attachment_precede_recenter",
+      "pass": true
+    },
+    {
+      "name": "recenter_returns_only_after_fleet_and_diagnostics",
+      "pass": true
+    },
+    {
+      "name": "no_new_world_native_mutators_in_edits",
+      "pass": true
+    },
+    {
+      "name": "only_current_eligible_door_is_selected",
+      "pass": true
+    },
+    {
+      "name": "recenter_invalidates_prior_hold_and_closure",
+      "pass": true
+    },
+    {
+      "name": "new_source_map_single_exact_file",
+      "pass": true
+    }
+  ],
+  "protected_methods": [
+    {
+      "name": "ferryContextMatches",
+      "identity": {
+        "size_bytes": 329,
+        "sha256": "711a274468ca9ce4bde4a6045550573a4458537a0f379a993cc0412eabf67d5a",
+        "git_blob": "36d268b11189b247151c4a380e51eb82c44e1645"
+      }
+    },
+    {
+      "name": "resetFerryPreparation",
+      "identity": {
+        "size_bytes": 228,
+        "sha256": "f10176dc2590687719b7c212242dad0e9e48ca50b1c99a69870731081da20257",
+        "git_blob": "665ba211d71fb7cdf5b2f818a88af7262b84be0c"
+      }
+    },
+    {
+      "name": "resetFerryPath",
+      "identity": {
+        "size_bytes": 190,
+        "sha256": "1e81b517057237da0ce770b468919c079fb0682c1d6a7e43e23d93f53de48f53",
+        "git_blob": "36b4bdefba7da45749e4af4b1343bd8b9ebd9462"
+      }
+    },
+    {
+      "name": "ferrySupportMatches",
+      "identity": {
+        "size_bytes": 726,
+        "sha256": "5efd23e95e45328acf6b913ed513b623691568fb08de72da61fa382cd05b5da1",
+        "git_blob": "7a8fee12756b05a2c7e2df8763ff4fbaedce578f"
+      }
+    },
+    {
+      "name": "observePreparedFerryClosure",
+      "identity": {
+        "size_bytes": 534,
+        "sha256": "1a7559d3adfc7ff6ac7d7fae9be1bdfb48b068ede8eda79f823106884c537573",
+        "git_blob": "ca3239f9240f0b9ac318f8b804e3046b6352b9e9"
+      }
+    },
+    {
+      "name": "releaseFerryEntry",
+      "identity": {
+        "size_bytes": 1005,
+        "sha256": "e31cfc026e8f99ef26d2a5977418f2f914211824a49ca38efb77a44668af3f77",
+        "git_blob": "5ec730a88820715df5cc67d77ab6878fca703b1c"
+      }
+    },
+    {
+      "name": "guideFerryPreparation",
+      "identity": {
+        "size_bytes": 6602,
+        "sha256": "ec8262d1d5265d26a1b7f765ba7c439c66635ead1cc8ecff59d9dbeec97974d7",
+        "git_blob": "2e8f18ef198f25a1403a011134bc8cc4b982aa92"
+      }
+    },
+    {
+      "name": "recordFerryPreparation",
+      "identity": {
+        "size_bytes": 3201,
+        "sha256": "3ea9db12f01478421d47e465660b9e049bdf78cbec8208f6a15c8d35e6fbd92e",
+        "git_blob": "0cf74142e3e5a319687f84b7a3fdfead2e3874cc"
+      }
+    },
+    {
+      "name": "sameRailDoor",
+      "identity": {
+        "size_bytes": 220,
+        "sha256": "9f9457b3c8c8ea5ee92e517b5ecb0e4954adbf3eaf00eb813f707569fbc7c643",
+        "git_blob": "909c589c974d4f640a056334c99605d49fb3cc51"
+      }
+    },
+    {
+      "name": "atAirDoorPad",
+      "identity": {
+        "size_bytes": 434,
+        "sha256": "ad3caa014fffd402df20b0f0329035efc90965a13e848fccbb5c962d43d3d5dc",
+        "git_blob": "739719bb8688d26f5ede7039b5d2a01fe91d6261"
+      }
+    },
+    {
+      "name": "guideAirApproach",
+      "identity": {
+        "size_bytes": 5738,
+        "sha256": "21336061c63752e5feb6cf9edca06ef1946bf5ff2f7387975b1cfeffdb568390",
+        "git_blob": "5a4a3ad0201a8573b178b660349ac05d91b4c667"
+      }
+    },
+    {
+      "name": "nativeWait",
+      "identity": {
+        "size_bytes": 5661,
+        "sha256": "7af9f1e15562a587575f25f6d088a2ec2a7427eb9306d02bb4d0d6483a5bf2a3",
+        "git_blob": "ab3e8e5156e05e9f522fbeced185193f927cba1c"
+      }
+    },
+    {
+      "name": "continueRailRiderInput",
+      "identity": {
+        "size_bytes": 4930,
+        "sha256": "be6743fa08d21072ac1ecaffdd2368330639e8e3f9eba553395efe06c522840a",
+        "git_blob": "e2e8602a260e79a3e94859895c37d3394217e991"
+      }
+    }
+  ],
+  "protected_suffix_identity": {
+    "size_bytes": 87770,
+    "sha256": "b86b0245338d6237d1a85361447dde4f01de492a98b50694a599fc010249d9f7",
+    "git_blob": "383a9bc1ef3dcf435987665749c8fd1c9c6a73e9"
+  },
+  "eligible_fleet_identity": {
+    "size_bytes": 3987,
+    "sha256": "40c6531f9070c064b2674259d36bacd83966215380fee476ab2c5804a96592a7",
+    "git_blob": "a84bfadd2067432dec5a9a1ac513ffd4f95b607a"
+  },
+  "scope": "Pure V8 exact text and source-bound static checks only. No Java compilation, native execution, accepted-log simulation, refs or original requests; runtime efficacy remains pending."
+}

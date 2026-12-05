@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfurnitures:oak_counter",
+    "mcwfurnitures:dark_oak_counter",
+    "mcwfurnitures:oak_cupboard_counter",
+    "mcwfurnitures:dark_oak_cupboard_counter"
+  ]
+}

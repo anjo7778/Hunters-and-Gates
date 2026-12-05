@@ -529,6 +529,16 @@ public final class CityProviderPreview {
     private CompletableFuture<Void> onServer(Runnable task){
         return CompletableFuture.runAsync(task,mc.getSingleplayerServer());
     }
+    private static String observePaletteHash(ServerLevel level)throws Exception{
+        var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("huntersgates_city_architecture","furniture-palette.json");
+        var selected=level.getServer().getResourceManager().getResource(id);
+        if(selected.isEmpty())return "";
+        try(var input=selected.orElseThrow().open()){
+            byte[] bytes=input.readNBytes(16_385);
+            if(bytes.length>16_384)throw new IllegalStateException("Native furniture palette observation exceeds its bound");
+            return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+        }
+    }
     private void observeFurnitureBinary(ServerLevel level){
         try{
             var info=net.neoforged.fml.ModList.get().getModContainerById("mcwfurnitures").orElseThrow().getModInfo();
@@ -537,7 +547,7 @@ public final class CityProviderPreview {
             var pools=new java.util.TreeMap<String,Integer>();
             BuiltInRegistries.BLOCK.getTags().forEach(pair->{var id=pair.getFirst().location();if(id.getNamespace().equals("cityworld")&&id.getPath().startsWith("furniture/"))pools.put(id.toString(),(int)pair.getSecond().stream().filter(v->BuiltInRegistries.BLOCK.getKey(v.value()).getNamespace().equals("mcwfurnitures")).count());});
             pools.values().removeIf(n->n==0);
-            checks.add(Map.of("step","observed pinned native furniture preview profile","version",info.getVersion().toString(),"binary_sha256",binary,"pools",pools,"configuration",initialBinding.configurationHash()));
+            checks.add(Map.of("step","observed pinned native furniture preview profile","version",info.getVersion().toString(),"binary_sha256",binary,"pools",pools,"configuration",initialBinding.configurationHash(),"furniture_palette",System.getProperty("huntersgates.cityFurnishingsPalette","original"),"palette_resource_sha256",observePaletteHash(level)));
         }catch(Exception error){throw new IllegalStateException("Cannot observe actual native furniture profile",error);}
     }
     private void positionAtResidence(LotInfo lot){

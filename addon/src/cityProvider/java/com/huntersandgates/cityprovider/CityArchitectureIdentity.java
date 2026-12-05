@@ -39,7 +39,40 @@ final class CityArchitectureIdentity {
             String actual=HexFormat.of().formatHex(digest.digest());
             if(!actual.equals(pin.get("sha256").getAsString()))throw new IllegalStateException("Native furniture differs from the pinned original binary");
             resources.put("native-furniture/mcwfurnitures",info.getVersion()+"/"+actual);
+            captureFurniturePalette(level,resources,actual);
         }catch(java.io.IOException|java.security.NoSuchAlgorithmException failure){throw new IllegalStateException("Native furniture identity cannot be read",failure);}
+    }
+    private static void captureFurniturePalette(ServerLevel level,TreeMap<String,String> resources,String binary)throws java.io.IOException,java.security.NoSuchAlgorithmException{
+        var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("huntersgates_city_architecture","furniture-palette.json");
+        var selected=level.getServer().getResourceManager().getResource(id);
+        if(selected.isEmpty())return; // The original optional-furniture profile retains its prior identity.
+        byte[] bytes;
+        try(var input=selected.orElseThrow().open()){
+            bytes=input.readNBytes(16_385);
+            if(bytes.length>16_384)throw new IllegalStateException("Native furniture palette exceeds its bound");
+        }
+        var manifest=com.google.gson.JsonParser.parseString(new String(bytes,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        if(manifest.get("schema").getAsInt()!=1||!manifest.get("policy").getAsString().equals("contemporary_neutral_1")
+                ||!manifest.get("binary_sha256").getAsString().equals(binary))throw new IllegalStateException("Native furniture palette differs from its selected original binary");
+        var expected=manifest.getAsJsonObject("pools");
+        var names=java.util.Set.of("bookshelf","cabinet","chair","counter","desk","drawer","sink","sofa","table","wardrobe");
+        if(!expected.keySet().equals(names))throw new IllegalStateException("Native furniture palette has missing or unknown categories");
+        for(String name:names){
+            var entries=expected.getAsJsonArray(name);
+            if(entries.isEmpty()||entries.size()>8)throw new IllegalStateException("Native furniture category exceeds its bound: "+name);
+            var planned=new java.util.TreeSet<String>();
+            for(var item:entries){
+                String value=item.getAsString();
+                if(!value.matches("mcwfurnitures:[a-z0-9_]{1,96}")||!planned.add(value))throw new IllegalStateException("Invalid or duplicate native furniture reference");
+            }
+            var tag=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cityworld","furniture/"+name));
+            var actual=new java.util.TreeSet<String>();
+            net.minecraft.core.registries.BuiltInRegistries.BLOCK.getTag(tag).orElseThrow(()->new IllegalStateException("Missing native furniture category "+name))
+                    .forEach(holder->actual.add(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(holder.value()).toString()));
+            if(!actual.equals(planned))throw new IllegalStateException("Resolved native furniture palette differs from its original selected references: "+name);
+        }
+        resources.put("native-furniture/selected-palette", "contemporary_neutral_1/"+java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes)));
     }
     static String capture(ServerLevel level){
         var pools=new TreeMap<String,List<String>>();var resources=new TreeMap<String,String>();

@@ -40,6 +40,16 @@ public final class CityFurnitureNativeProbe {
     private static TestHunters fixture;private static BlockPos storage,chair,storageStand,chairStand;
     private static Map<String,Integer> materials;private static LotInfo selected;
     private static UUID seat;private static long began;private static int phase,candidateIndex,seatTicks,settlementTicks;private static boolean finished,dismounted;
+    private static String observePaletteHash(ServerLevel level)throws Exception{
+        var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("huntersgates_city_architecture","furniture-palette.json");
+        var selected=level.getServer().getResourceManager().getResource(id);
+        if(selected.isEmpty())return "";
+        try(var input=selected.orElseThrow().open()){
+            byte[] bytes=input.readNBytes(16_385);
+            if(bytes.length>16_384)throw new IllegalStateException("Native furniture palette observation exceeds its bound");
+            return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+        }
+    }
     private static void require(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
     @SubscribeEvent public static void begin(ServerStartedEvent event){
         if(!Boolean.getBoolean("huntersgates.cityFurnishingsProof"))return;
@@ -57,7 +67,7 @@ public final class CityFurnitureNativeProbe {
                     if(count>0)pools.put(key.toString(),count);
                 }
             });require(pools.size()>=8,"Native CityWorld must resolve the actual furniture pools, not fall back to vanilla");
-            checks.add(Map.of("name","actual_pinned_native_furniture_and_resolved_pools","mod_version",info.getVersion().toString(),"binary_sha256",binary,"configuration",configuration,"pools",pools));
+            checks.add(Map.of("name","actual_pinned_native_furniture_and_resolved_pools","mod_version",info.getVersion().toString(),"binary_sha256",binary,"configuration",configuration,"pools",pools,"furniture_palette",System.getProperty("huntersgates.cityFurnishingsPalette","original"),"palette_resource_sha256",observePaletteHash(level)));
             if(REOPEN){
                 byte[] original=Files.readAllBytes(FMLPaths.GAMEDIR.get().resolve("city-furniture-native-result.json"));previousHash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(original));
                 previous=com.google.gson.JsonParser.parseString(new String(original,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();

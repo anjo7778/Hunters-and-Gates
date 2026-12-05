@@ -108,6 +108,9 @@ def cityArchitectureEnabled = providers.gradleProperty('cityArchitecture').map {
 def cityFurnishingsEnabled = providers.gradleProperty('cityFurnishings').map { it.toBoolean() }.getOrElse(false)
 def cityFurnishingsProof = providers.gradleProperty('cityFurnishingsProof').map { it.toBoolean() }.getOrElse(false)
 def cityFurnishingsReopen = providers.gradleProperty('cityFurnishingsReopen').map { it.toBoolean() }.getOrElse(false)
+def cityFurnishingsPalette = providers.gradleProperty('cityFurnishingsPalette').getOrElse('original')
+if (!(cityFurnishingsPalette in ['original','neutral_1']) || (cityFurnishingsPalette != 'original' && !cityFurnishingsEnabled))
+    throw new GradleException('Choose a supported furniture palette only with the explicit native furniture profile.')
 if (cityFurnishingsProof && !cityFurnishingsEnabled) throw new GradleException('Furniture native proof requires its explicitly selected dependency profile.')
 if (cityFurnishingsReopen && !cityFurnishingsProof) throw new GradleException('Furniture reopen requires its original native proof profile.')
 if (cityFurnishingsEnabled && !cityArchitectureEnabled) throw new GradleException('Native furniture requires the explicit original architecture/provider profile; no old world is silently adopted.')
@@ -155,7 +158,7 @@ if (cityTerrainCandidate != null) {
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityCivilizationEnabled ? '-native-civilization' : '') + (cityConstructionEnabled ? '-native-construction' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (cityFurnishingsEnabled ? '-native-furnishings' : '') + (cityFacilityProof ? '-facility-proof' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
+        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityCivilizationEnabled ? '-native-civilization' : '') + (cityConstructionEnabled ? '-native-construction' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (cityFurnishingsEnabled ? '-native-furnishings-' + cityFurnishingsPalette : '') + (cityFacilityProof ? '-facility-proof' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -256,6 +259,8 @@ sourceSets {
         runtimeClasspath += sourceSets.main.output
     }
     cityArchitecture {
+        output.resourcesDir = layout.buildDirectory.dir('resources/cityArchitecture-' + (cityFurnishingsEnabled ? cityFurnishingsPalette : 'base')).get().asFile
+        if (cityFurnishingsPalette == 'neutral_1') resources.srcDir 'src/cityFurnishingsNeutral/resources'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
@@ -388,6 +393,7 @@ neoForge {
             systemProperty 'huntersgates.cityPreviewTerrain', providers.gradleProperty('cityPreviewTerrain').getOrElse('false')
             systemProperty 'huntersgates.cityPreviewCivilization', cityConstructionEnabled.toString()
             systemProperty 'huntersgates.cityPreviewFurnishings', cityFurnishingsEnabled.toString()
+            systemProperty 'huntersgates.cityFurnishingsPalette', cityFurnishingsPalette
             systemProperty 'huntersgates.cityPreviewKeepOpen', providers.gradleProperty('cityPreviewKeepOpen').getOrElse('false')
             systemProperty 'huntersgates.cityPreviewSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
             programArguments.addAll('--username', 'HG_City_Preview', '--width', '1280', '--height', '720')
@@ -414,6 +420,7 @@ neoForge {
             systemProperty 'huntersgates.cityProviderNative', 'true'
             systemProperty 'huntersgates.cityArchitectureProof', cityArchitectureEnabled.toString()
             systemProperty 'huntersgates.cityFurnishingsProof', cityFurnishingsProof.toString()
+            systemProperty 'huntersgates.cityFurnishingsPalette', cityFurnishingsPalette
             systemProperty 'huntersgates.cityFurnishingsReopen', cityFurnishingsReopen.toString()
             def streetProof = providers.gradleProperty('cityArchitectureStreetProof').getOrElse('false').toBoolean()
             if (streetProof && !cityArchitectureEnabled) throw new GradleException('Street-to-door proof requires original architecture.')
